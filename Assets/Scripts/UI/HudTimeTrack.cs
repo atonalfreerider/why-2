@@ -497,7 +497,8 @@ namespace Why.UI
         /// <summary>The time of what the pointer is over, above it: a view's own, or the moment on the bare line.</summary>
         void TickMoment(float dt)
         {
-            bool show = (hovering && (over.Stop != null || over.Moment)) || dragging;
+            // "The rules" has no time of its own: no empty plate over it
+            bool show = hovering && (over.Moment || !string.IsNullOrEmpty(over.Stop?.When)) || dragging && !string.IsNullOrEmpty(dragStop?.When);
             float alpha = Mathf.MoveTowards(moment.alpha, show ? 1 : 0, dt * 8);
             if (alpha != moment.alpha)
             {

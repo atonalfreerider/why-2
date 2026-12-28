@@ -309,6 +309,8 @@ namespace Why.Frontier
             {
                 now.End();
                 now.came = false;
+                // those pictures are seen straight on: the river goes back to its own first view
+                if (!NextState.Away && FrontierMode.Now == Mode.Next && FrontierRoot.Here) GraphRoot.Instance.Rig.FlyTo(NextStage.Opening(), Still ? 0 : 1.2f);
                 return;
             }
 
@@ -319,11 +321,18 @@ namespace Why.Frontier
             {
                 NextYear.Settle();
                 if (!year) NextState.There(null);
+                if (!year && FrontierRoot.Here) GraphRoot.Instance.Rig.FlyTo(NextStage.Opening(), 0);
                 now.landNext = Settles;
                 return;
             }
 
-            if (!May) return;
+            if (!May)
+            {
+                // no plates fly to something asked about, as to a forecast found by name: the river has its own first view still
+                if (!year && FrontierRoot.Here) GraphRoot.Instance.Rig.FlyTo(NextStage.Opening(), 1.2f);
+                return;
+            }
+
             if (year)
             {
                 now.Begin(Kind.ToYear, 1.15f, 1.12f);

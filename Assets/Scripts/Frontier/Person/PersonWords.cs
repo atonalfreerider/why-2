@@ -102,7 +102,8 @@ namespace Why.Frontier
             string says = s.Work.Moat.says;
             if (Mathf.Abs(s.Rarer) > 0.25f && PersonState.Net.RareIs.Length > 4) says = Could(s.Rare, "could do this work");
             // what the rings round their neck are, in the words of the crowns on the Tree; the reason stands before it, not as its end
-            string rows = s.MoatIs == "none" ? "" : "\n<alpha=#B0>" + Wrapped("each ring is a year that a rival with enough money would need", most);
+            // past the rings that are drawn a ring is no longer a year: nothing is said of them
+            string rows = s.MoatIs == "none" || Mathf.RoundToInt(s.MoatYears) > PersonMoat.MostYears ? "" : "\n<alpha=#B0>" + Wrapped("each ring is a year that a rival with enough money would need", most);
             return $"<alpha=#FF>{Moat(s.MoatIs, s.MoatYears)}{Soft}\n{Wrapped(says, most)}{rows}";
         }
 

@@ -201,6 +201,8 @@ namespace Why.UI
         public void Layout(Vector2 size, bool isPortrait, float safeBottom)
         {
             canvas = size;
+            // turned the other way, a card may have other parts and other buttons: whoever writes it is asked again
+            if (portrait != isPortrait) asked = false;
             portrait = isPortrait;
             footed = safeBottom + 140;
             FrontierUi.Solid(panel, portrait);

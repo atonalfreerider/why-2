@@ -196,7 +196,7 @@ def build(book, locked):
         p, g, v, w = (f[f"{i}.{k}"] for k in ("people-2031", "growth-2031", "voters-2030", "war-2031"))
         makes = [round(g["makes_2026"]), round(g["makes_2031"])]
         span5 = [round(g["makes_2026"] * (1 + g[k] / 100) ** 5) for k in ("low", "high")]      # the same range as of the growth, over the five years
-        yes = lambda a, text: dict(chance=a["chance"], reader=word(a), says=f"reading model: {of100(word(a))} of 100", text=text)
+        yes = lambda a, text: dict(chance=a["chance"], reader=word(a), says=f"reading model: \u2248 {of100(word(a))} of 100", text=text)
         d = 1 if p["high"] - p["low"] < 3 and p["high"] < 100 else 0                                # "between 22 and 23" says nothing
         unit = g["makes_2026"] >= 1000
         worth = lambda v: f"{v / 1000:.2f}" if unit else f"{v:,.0f}"

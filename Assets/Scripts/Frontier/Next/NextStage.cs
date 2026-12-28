@@ -118,6 +118,9 @@ namespace Why.Frontier
         static float swing = -1, free;
         static CameraPose from;
 
+        /// <summary>The picture the swing set out to: it ends where that one is seen from.</summary>
+        static NextPicture swingFor;
+
         /// <summary>A passage leads there: no swing past the first view is added to it.</summary>
         internal static void NoSwing()
         {
@@ -141,6 +144,7 @@ namespace Why.Frontier
             {
                 from = rig.Pose;
                 swing = 0;
+                swingFor = NextState.Picture;
                 arrived = true;
             }
             else if (swing >= 0 && (rig.UserActive || rig.Flying)) swing = -1;
@@ -160,6 +164,20 @@ namespace Why.Frontier
 
         /// <summary>The first view of the tab that is open.</summary>
         static CameraPose View() => NextState.Away ? NextPictures.Now.Pose() : Opening();
+
+        /// <summary>
+        /// A picture that is no river has opened: the camera goes to where it is seen from, unless it is bound for that place already. A
+        /// swing into this picture ends there by itself and is left alone; one that set out for another picture is ended by this flight,
+        /// for its goal would jump under it.
+        /// </summary>
+        internal static void Look(CameraRig rig, CameraPose to)
+        {
+            if (swing >= 0 && swingFor == NextState.Picture || Same(rig.Goal, to)) return;
+            rig.FlyTo(to, Passage.Still ? 0 : 1.1f);
+        }
+
+        static bool Same(CameraPose a, CameraPose b) =>
+            (a.Target - b.Target).sqrMagnitude < 1e-4f && Mathf.Abs(a.Distance - b.Distance) < 1e-2f && Mathf.Abs(Mathf.DeltaAngle(a.Yaw, b.Yaw)) + Mathf.Abs(a.Pitch - b.Pitch) < 0.1f;
 
         static void Limit(CameraRig rig, bool on)
         {

@@ -107,8 +107,6 @@ namespace Why.Laws
         public void Tick(float dt)
         {
             if (root == null) return;
-            // turned the other way, it has other sides and other buttons
-            if (Upright != ScreenLayout.IsPortrait) FrontierCards.AskAgain();
             clock += dt;
             grown = Mathf.MoveTowards(grown, 1, dt / Growing);
             Drift();

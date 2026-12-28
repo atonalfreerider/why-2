@@ -450,9 +450,16 @@ namespace Why.Frontier
 
         static bool HasScreen(CameraRig rig)
         {
+            bool turned = shape != ScreenLayout.OrientationVersion;
+            shape = ScreenLayout.OrientationVersion;
             GraphRoot root = GraphRoot.Instance;
             if (root == null || root.TourActive || Open < 0.5f) return false;
             bool own = root.CurrentPreset != null && root.CurrentPreset.Id == View;
+            // a turned window: until the camera has arrived where the new shape is seen from, it stands as for the old one (upright, far off
+            // to leave a card room). The present does not go for that, and what is picked stays; come by the wheel, one is not flown out
+            if (turned && Here) reshaping = root.CurrentPreset;
+            else if (!rig.Flying) reshaping = null;
+            if (reshaping != null && reshaping == root.CurrentPreset) return true;
             if (own && rig.Flying) return true;
             // passing by is no visit: the opening's camera rides over the lands, and so may a flight to another view
             if (GraphReveal.On || (!own && rig.Flying && !Here)) return false;
@@ -461,6 +468,11 @@ namespace Why.Frontier
             return Mathf.Abs(Focus.x - 0.4f) < 9f && Mathf.Abs(Focus.z - 0.1f) < 6.5f &&
                    Across < (own ? OwnFrom : Here ? FarFrom : NearFrom);
         }
+
+        /// <summary>The shape of the screen when that was last asked; and the view under which it turned, while the camera is under way to the new one.</summary>
+        static int shape;
+
+        static ViewPreset reshaping;
 
         static readonly Plane[] frame = new Plane[6];
 

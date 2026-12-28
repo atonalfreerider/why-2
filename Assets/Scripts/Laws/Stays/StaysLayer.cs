@@ -552,6 +552,8 @@ namespace Why.Laws
             Named = null;
             Appear = carding = cardTop = 0;
             read = null;
+            // the picture was left by a key while the line was held: it is let go
+            Release();
             foreach (Kin k in Kins)
             {
                 k.Alpha = k.Gather = 0;

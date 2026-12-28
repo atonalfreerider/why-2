@@ -67,7 +67,7 @@ namespace Why.Laws
         /// <summary>The clocks of the two pictures, seconds; and where a test holds it (NaN: it runs).</summary>
         float allTime, oneTime, held = float.NaN;
 
-        bool wasOpen, everOpen, walked, dirtyAll = true, dirtyOne = true;
+        bool wasOpen, walked, dirtyAll = true, dirtyOne = true;
         int shaped = -1;
         int hot = -1, pointed = -1;
         CameraPose seen;
@@ -334,8 +334,7 @@ namespace Why.Laws
             if (!wasOpen)
             {
                 wasOpen = true;
-                if (here && !rig.Flying) rig.FlyTo(Pose(), everOpen ? 1.1f : 0);
-                everOpen = true;
+                if (here) NextStage.Look(rig, Pose());
                 laid = false;
             }
 

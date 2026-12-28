@@ -525,7 +525,9 @@ namespace Why.Economy.Layers
             {
                 Text = "<b>AI build-out ≈ " + LandFacts.Money(total) + "</b>\n" + LandFacts.Percent(toChips) + " chips · " + LandFacts.Percent(1 - toChips) + " data centres",
                 At = buildOutAt, Role = LabelRole.Name, SizePx = 15, Rank = 700,
-                Color = Roles.Encoded(Color.Lerp(Amber, White, .4f)), Plate = Roles.Encoded(Roles.InkBacking), PixelOffset = new Vector2(0, -34), OnTop = true
+                Color = Roles.Encoded(Color.Lerp(Amber, White, .4f)), Plate = Roles.Encoded(Roles.InkBacking), PixelOffset = new Vector2(0, -34), OnTop = true,
+                // under the tour's card it stands beside it
+                Fallbacks = new[] { new Vector2(280, 30), new Vector2(280, -90) }
             };
             buildOutTold = "<b>The AI build-out pours down the hill</b>\nthe hyperscalers' investment × the AI share Jev judged\nUS 2025: computers $" +
                 computers.ToString("0", LandFacts.Ci) + "B, data centres $" + centers.ToString("0", LandFacts.Ci) + "B";

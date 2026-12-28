@@ -104,7 +104,7 @@ namespace Why.UI
             });
             if (GraphScene.IsEconomy)
             {
-                // the economy's 22 views need a column of their own to read at full size
+                // the economy's 26 views need a column of their own to read at full size
                 thirdColumn = ColumnRect("ViewsColumn");
                 leftHeight = Column(leftColumn, new[] { navigate, EconomyGuide() });
                 thirdHeight = Column(thirdColumn, EconomyViewSections());

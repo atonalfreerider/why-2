@@ -13,7 +13,7 @@ say what may come next: every forecast can be turned back and tested on what rea
 | **Path** | Time runs clockwise. From the Big Bang at 6 o'clock the path circles a super-logarithmic clock of deep time (`Ft(t) = t^(t^(-1.4 - 2.39t))`): stars and the Sun, Earth, life near 10 o'clock. At 3 o'clock, 5,000 years ago, it stops being a clock: human history leaves the circle on a straight branch with near-linear time, ending at the present moment. |
 | **Color** | Used for the three levels of the universe: **red** = all matter, **green** = all life, **blue** = humans and what they know. The economy keeps them for what a thing is made of: goods on their way, the plates of the Tree, what lies open. **Gold** is kept for great wealth, and on the map for the most watched and the most powerful. Everything else is neutral grey. |
 | **Height** | The same hierarchy: matter at the bottom, life above it, humans on top. Human lifelines rise and fall with modeled social market value. |
-| **Radius** | Relevance to us. The inner track is our own lineage (universe, Milky Way, Sun, Earth, first cells ... great apes, civilizations); everything that split off along the way drifts outward and fades. |
+| **Radius** | How far from us. The inner track is our own line: the matter that became the Sun, the Earth, the first cells ... great apes, civilizations. Outward lies what is not our way: in the red part space itself, a blade for every thousandfold size; in the green the branches of life that split off; in the blue the other peoples. |
 | **Glow** | Attention: our lineage, famous figures, and whatever the guide is pointing at. |
 
 **The rules.** There was no before. In its place stands, under the Big Bang, one white drawing: E8, 240 points in eight dimensions, each joined to its 56
@@ -155,11 +155,11 @@ Tree) and [DATA.md](Docs/DATA.md); how the forms were chosen, with the ones that
 | **United States 1950 - now.** Gender-separated lifelines rising and falling with social market value, with the people of the moment. | **Following a figure.** Isaac Newton's life among his contemporaries, with who shaped him and whom he shaped. |
 | ![Guided tour](Docs/images/tour.jpg) | ![Vertical mode](Docs/images/vertical.jpg) |
 | **Guided tour.** 67 stops with attention arrows, 63 of them spoken, from the Big Bang to this moment. | **Vertical mode.** Every view, the tour and the HUD re-laid out for 9:16 phone videos. |
-| ![What moves people up or down the hill](Docs/images/economy-mobility.jpg) | ![Where you stand](Docs/images/economy-you.jpg) |
+| ![Who moved up or down, and what came with it](Docs/images/economy-mobility.jpg) | ![Where you stand](Docs/images/economy-you.jpg) |
 | **What moves people up or down.** The decade's ladder: five rungs of household income in 2015 and 2025, streams of people that climbed or fell, what came with the moves, the forces at each rung, and the model against the tax records. | **Where you stand.** Your household placed among the year's simulated Americans: your rung on your hill, where your money flows and which way, your runway, and the odds of people like you. |
-| ![Companies spend too](Docs/images/economy-strategy.jpg) | ![The price of money and the edge of trade](Docs/images/economy-money.jpg) |
+| ![Companies spend too](Docs/images/economy-strategy.jpg) | ![The price of money, and trade](Docs/images/economy-money.jpg) |
 | **Companies spend too.** Each large firm's year of money from its filing, in the directions it flows, with Jev's arrows for which way it moves the firm; the AI build-out pouring down the hill. | **The price of money and the edge of trade.** The state's levers on the market layer: interest rates and the tariff rate on the wave's own time axis. |
-| ![The same hills on China's state](Docs/images/economy-regimes-china.jpg) | ![The same hills on Saudi Arabia's state](Docs/images/economy-regimes-saudi.jpg) |
+| ![What if: the US economy on China's state](Docs/images/economy-regimes-china.jpg) | ![What if: on Saudi Arabia's state](Docs/images/economy-regimes-saudi.jpg) |
 | **What if: China's government.** The same US hills on China's state: a bedrock 33% of GDP deep, and steel summits where the state controls the industry's largest firm (banks, oil, the grid, telecom), gold where private firms lead (Huawei, Tencent, JD.com). | **What if: Saudi Arabia's government.** A state that lives on oil (the amber stratum, 60% of its revenue) and controls the oil, chemicals, telecom and power summits; its vote threads nearly vanish (electoral democracy 0.02 of 1, V-Dem). |
 
 ## Your life
@@ -189,7 +189,7 @@ their own life, on their own computer only: nothing is sent anywhere, and a run 
 | / | find anything by name: a law, a moment, a view, a life, a person or a firm of today |
 | T | guided tour (director mode): Space / Right next, Left back, P pause, M mute the narration, Esc exit; it ends by continuing into the present, where you are shown around |
 | Tab | down into the present and back up to the clock |
-| R | in the economy: replay the wave - the crest advances a year at a time from 1950 to the latest year with what changed in each (again to pause, Shift + R from the start; also the play button on the year chip) |
+| R | in the economy scene: play the years, from the one shown on, with what changed in each (again to pause, Shift + R from 1950; also the play button on the year chip) |
 | F | people of this time: famous figures alive at the moment you are looking at; click one to follow their life |
 | G | scale probe: point at the red layer to read the distance from us in metres, and how many metres (and years) one unit of the graph stands for there |
 | V | vertical mode: a 9:16 layout for recording phone videos (again to go back) |
@@ -214,10 +214,8 @@ In the present (0 or Tab), which opens in the Tree:
 The whole model has a spoken, guided walkthrough in John's own voice (an ElevenLabs clone, "JohnV4"), top to
 bottom: it opens with why the graph exists - understand cause and effect and you can build a working model of the
 universe from the Big Bang to this moment - walks the three levels across 67 stops (63 of them spoken), and at its end leads into the
-present, where a walk of fifteen stops goes on in writing. The older economy scene has a tour of its own (T there), 21 stops: the wave,
-its foundation, the price of money, other foundations, layers, companies, what they spend and who gets ahead, golden circles, attention,
-rivers of desire and fear, what moves people up or down, one person's mind, tit for tat, the ladder, where you stand.
-Its six newest stops (`hills_money`,
+present, where a walk of fifteen stops goes on in writing. The older economy scene has a tour of its own (T there), 21 stops, from families through time to
+where you stand. Its six newest stops (`hills_money`,
 `hills_regimes`, `hills_strategy`, `hills_attention`, `hills_mobility`, `hills_you`) are written and checked but not yet
 voiced, so they read their on-screen text until `python3 Tools/synthesize-narration-elevenlabs.py --only economy_narration`
 is run.
@@ -273,104 +271,29 @@ back); record with Unity Recorder or any screen recorder. In a built player, V o
 
 ## The economy scene
 
-Open `Assets/Scenes/Economy.unity` and press Play. The economy is a wave moving forward through time: the road of
-United States lives (1946 to now) and the economy share one time axis, and at its end the population's cross-section
-opens into a hillside of industries. Each rib behind the crest is one year's economy, widening as real output grows;
-raw materials, manufacturing and infrastructure, services and tech stand on one another on a government bedrock, each
-industry a ridge as wide as its share of value added. The crest is the shown year. 75 companies live on the ridges like
-people on the road: born, rising and falling with their (approximate) market value, failing, bought or reaching the
-crest, colored by how Jev judged each one sells (need, manufactured want or fear). People live on the slope of the
-industry that pays them, class by altitude (those government pays stand on the valley floor in front of the hills); their
-spending runs to each industry's market as rivers of desire and fear (split by the fear share of what is bought there),
-saving leaves over the crest into the future and debt arrives from it. Every stored firm sits inside a gold inner circle
-of elite owners. The old torus renderers remain in code but are disabled through `EconomyLayouts`.
+Open `Assets/Scenes/Economy.unity` and press Play, or choose "The American economy" among the views (C). It is the first drawing
+of the economy this project made: the United States as a hill country whose ridges are industries and whose layers are government,
+raw materials, manufacturing and infrastructure, services and tech. The crest in front is the year shown, the years back to 1947
+lie behind it, and a road of American lives since 1950 (simulated) ends at the same present. It joins measured national accounts to
+a model of people whose motives, choices and dealings with each other are assumed; "≈" marks what is judged, recalled, estimated
+or simulated.
 
-Above the wave float the United States' most followed people, from the social graph (Instagram follows and its
-force-directed layout, resolved to Wikidata and judged by Jev): white stars, brighter than the gold pool of wealth
-beside them, in the graph's category clouds. A popular person who runs a listed company (Musk, Zuckerberg, Bezos, Gates,
-Cook) stands on that company's gold inner circle instead; officeholders of the shown year sit on the government. The
-government is a grey block beneath the whole wave: along time its depth is federal outlays as a share of GDP (OMB),
-split into social programs, the military, interest and the rest, with receipts drawn inside it. Taxes come in from
-households and from each industry's profits; regulation goes up into each hill and regulatory capture comes back down
-(Jev); the year's president, legislators and reform movements sit on and in front of its crest edge. The keyless
-`social` view frames the cloud; scrubbing the year rebuilds all of it for that year.
+[`Docs/ECONOMY.md`](Docs/ECONOMY.md) goes through all 26 views, the controls, the model and its limits. In short:
 
-Keys 1–9 and 0: overview, population/families, the wave, ownership, class, rivers, the 3D mind, society, social
-infrastructure and companies. Three keyless views follow one person (the inspected person, else the striver notable):
-`atom` (the person on their hillside with a 3D mind of five desire and five fear drives above them, and the pulls of
-those drives across the landscape), `dilemma` (a live tit-for-tat arena with spouse, coworker, neighbor, boss and the
-other tribe, and the groups' cooperation above) and `ladder` (their life across the wave, rung by rung). Orbit and
-zoom with the existing camera controls. Click a player for its historical inspector. The collapsed **Inspect / simulate**
-control opens an independent scenario ledger: choose a player, adjust reason/fear, step or play years, and reset.
-All players run the scenario program; assets, debt, consumption and support transfers are accounted for separately
-from historical records. The same selected player's state appears in the 3D mind view. Comma/period and the year
-scrubber still select historical years. T runs the wave tour.
+* **The US economy**, where it opens: industries as cut stones as large as their share of the year's output, the market values of
+  their companies as gold stones beside them, owners and households at the right, and eight roads of money between them all.
+* **The wave**: the layers, government as the bedrock, what industries buy from each other, 1972, families through time.
+* **The contest**: 88 firms as peaks with gold above a normal profit; advantage as walls, and its history; who holds power; the same
+  industries on the state of Sweden, China, Saudi Arabia or the Soviet Union.
+* **Money**: where a household's dollar goes, rivers of desire and fear, companies that live and die, what firms spend on, interest
+  rates and trade, attention.
+* **People**: class as height on the hill that pays you, who moved up or down within ten years, one decision, encounters that repeat,
+  one betrayal.
+* **One life**: one person up close, the ladder, cooperate or cheat, and "Where do you stand?" (nothing you enter is stored or sent).
 
-**The wave replayed (R, or the play button on the year chip).** The crest advances a year at a time from 1950 (the first
-year the land opens; the ribs of 1947-49 already lie in its wake) to the latest year, so cause and effect plays out on the
-wave: each year's land is built on a worker while the year before is on screen, and the crest moves on only once the
-year is shown - about a second a year, quicker through quiet years, longer at a turning point. A caption at the bottom of
-the screen says what changed: GDP and its real growth, the market's real value added (the wave's width; a fall narrows
-the wave), the tiers' shares of the market, the federal funds and tariff rates, federal outlays and receipts, the stored
-companies born and ended, and in the mobility view the decade's ladder. Turning points are read off the data, not
-authored - the four deepest falls of the market's real value added (1958, 1982, 2008-09, 2020), the four largest
-swings of the federal funds rate (its peaks in 1974 and 1981, its troughs in 1983 and 1993) and the largest move of the
-tariff rate (2024-26) - and are ticked on the year chip's scrubber (hover one to read it); once the crest has passed one,
-its year's rib in the wake is traced faintly in its colour, with a pin and its tag above the rib. Every view keeps working:
-views framed on the crest (landscape, capture, people, rivers, foundation, social, strategy, mobility) follow it, while
-the overview, the companies and the money chart frame the whole time axis and the wave grows across them. Moving the year
-yourself pauses the replay; the guided tour stops it.
-
-Six more keyless views ask how the economy moves the people and the companies on it, and what it stands on (the preset
-bar and the tour reach them; focused views keep the wave as faint ground and quiet everything else):
-
-* `mobility` - **what moves people up or down the hill**: the hill's altitude pulled out beside the wave as the decade's
-  ladder, five rungs of household income ten years ago and now, joined by streams of people that climbed (gold), fell
-  (rose) or stayed; what came with the climbs and falls of prime-age adults (found work, married, a child, a home; a lost
-  job, a divorce, debt discharged), each with its lift over everyone's rate; the forces at each rung (saving, income from
-  ownership, debt service, fear, runway, in control); and the model against the published decade matrices (like for like
-  - adults 25+, fifths ranked within the panel - the bottom fifth stays 58% and the top 66%, against the US Treasury's
-  55% and 61% for 1996-2005). The people view gives every cohort an arrow from where its members stood ten years before.
-* `you` - **where you stand**: steppers (no keyboard, so they work with hands in the headset) for age, household
-  income, net worth, debt, saving, industry, partner, home and business; the model places you among the year's
-  simulated adults (income and wealth percentiles) on your rung of your hill, draws your spending's rivers split by fear,
-  which way the income it pays flows (uphill to people ranked above you, or down), a cushion ring (the years of spending
-  the net worth covers, the home counted), the years to living on what you own, and, on a ruler of the income fifths
-  beside you, where people like you were ten years later: a step for each fifth they reached, its ribbon as wide as the
-  share who ended there. Nothing entered is stored or sent.
-* `strategy` - **companies spend too**: every stored firm's latest fiscal year from its audited filing
-  (`Tools/corporate`), in the directions its money flows: operations out to its suppliers and workers (by its industry's
-  accounts), investment and research forward over the crest split into fear and desire lanes, advertising up to the
-  attention platforms, deals across, buybacks and dividends up to the owners, taxes and lobbying into the state; white
-  arrows for which way Jev judged the money moves each firm (climb into AI, reach down into its own supply, spread across,
-  lean on the state, harvest); the hyperscalers' AI build-out ($449B in 2025 as each firm counts it, some with leased halls and some without; guided $805B for 2026) pouring down into
-  computers and data centers; a panel steps through the firms with the US totals beside them. Behind the crest each
-  firm's trail runs along its lifeline through its fiscal years 2015-2025 (XBRL data of its 10-Ks on SEC EDGAR, each year
-  judged by Jev on its numbers alone): a lane split into fear and desire for the year's investment and research, a gold
-  stalk for its owners, the turns of direction named, so the AI race and the cycle can be read (the 23 firms with both
-  ends invested and researched $205B in 2015 and $920B in 2025).
-* `money` - **the price of money and the edge of trade**: the federal funds, 30-year mortgage and 10-year Treasury rates
-  and the effective tariff rate (customs duties over goods imports) on the wave's own time axis, with trade's share of GDP.
-* `regimes` - **other foundations**: the same hills on another state, as a model change - the United States, Sweden,
-  China, Saudi Arabia and the Soviet Union around 1980, picked with buttons in a panel (or stepped through). The bedrock is
-  as deep as the regime's government spending (IMF), in strata of what it lives on (OECD tax structures, the budgets' own
-  categories); a summit turns from gold to steel where the state controls the industry's largest firm (the Fortune Global
-  500 2026 and its government-ownership flag, or national leaders for Sweden and Saudi Arabia; the state's share of listed
-  firms' value from the OECD); grey and gold strands for its rules and the industries
-  shaping them (Jev); a steel lane of every river through the state; votes (V-Dem), trade (World Bank) and the top 1%'s
-  shares (WID, latest observed years). The panel says what is measured, what is judged and what the drawing chooses.
-* `social` now also rings every star by how many of the other most-followed accounts follow it (influence among the
-  influential, from the graph's directed follows: Obama 70, Snoop Dogg 69, Rihanna 67) and draws the attention loop:
-  companies pay the platforms ($295B of US digital ads in 2025), platforms and brands pay creators (about $37B), people give
-  about two hours a day and take in wants, and spend.
-
-The economy-only population geometry joins recorded parents at the mid-plane at birth and draws marriage links.
-The original causality scene's population geometry is unchanged. Psychological weights, terrain elevation, synthetic
-portfolios and allowance amounts are model assumptions. Stored macroeconomic data retain their existing vintage;
-the September 30, 2026 BEA revision has not been incorporated, and 2026 estimates are labeled. This is an exploratory
-model, not a calibrated forecast. See `Docs/hills-design/IMPLEMENTATION.md` for scope, validation and sources.
-
-The narrated economy tour is part of the walkthrough (see Narration); generated audio stays out of Git.
+The words at the foot choose a view, 1 to 9 and 0 lead to ten of them, R plays the years, T starts the tour, H shows the rest.
+It is an exploratory model, not a calibrated forecast; the revision of the national accounts of 30 September 2026 is not in its
+industry files yet.
 
 ## Project
 

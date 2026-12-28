@@ -207,7 +207,7 @@ namespace Why.UI
             }),
             ("An earlier drawing", new[]
             {
-                Scene("economy", "The American economy", "The first drawing: 22 views of one country", GraphScene.Economy)
+                Scene("economy", "The American economy", "The first drawing: 26 views of one country", GraphScene.Economy)
             })
         };
 

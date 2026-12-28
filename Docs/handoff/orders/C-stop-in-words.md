@@ -1,5 +1,7 @@
 # C, package D: a stop says how much in words, not in hundredths
-From track 1, 22 December 2026 · for track 2 · open
+From track 1, 22 December 2026 · for track 2 · done, 28 December 2026
+
+Came out: a stop says how much in five words, on names, card, pointer and headline, and the line about all that still goes on stands clear of the slab; the numbers stand behind "more".
 
 **Question.** Can a viewer see who falls, in what order and roughly how far, without reading a number that we cannot stand behind?
 

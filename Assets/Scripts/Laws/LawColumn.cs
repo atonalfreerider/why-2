@@ -517,7 +517,7 @@ namespace Why.Laws
             int most = SystemInfo.deviceType == DeviceType.Handheld ? Mathf.Min(n, 4) : n;
             // upright, the key to the colours stands over the bar of views: the line stays over both
             // in the Tree's picture words come at the right foot, some a little later than this line: it stands over their place from the start
-            float low = !portrait ? present && FrontierMode.Now == Mode.Why && PersonState.Self == null ? Mathf.Max(100, ChainShiftPanel.FootTop + 8) : 100 : Mathf.Max(176f, Director.PanelPlacement.LegendTop + 10);
+            float low = !portrait ? present && FrontierMode.Now == Mode.Why && PersonState.Self == null ? TreeTop - LineHigh : 100 : Mathf.Max(176f, Director.PanelPlacement.LegendTop + 10);
             bool next = present && (key == "next" || key == "next-year") && PersonState.Self == null;
             bool leftFirst = present && (next || key == "stays" || key == "person");
 
@@ -597,6 +597,9 @@ namespace Why.Laws
             for (int i = 0; i < count; i++) wide = Mathf.Max(wide, here[i].formula.w * LeastEm / LawFormula.Letter + 2 * Pad - 8);
             return Mathf.Min(Mathf.Ceil(wide), WidestClock);
         }
+
+        /// <summary>How high the line stands on the Tree of a wide screen, from the foot to its top: lists at the right end above it.</summary>
+        internal static float TreeTop => Mathf.Max(100, ChainShiftPanel.FootTop + 8) + LineHigh;
 
         /// <summary>Puts a panel so far from the left and from the foot (canvas units).</summary>
         static void Place(RectTransform t, float x, float y, Vector2 size) => t.Place(Vector2.zero, Vector2.zero, new Vector2(x, y), size);

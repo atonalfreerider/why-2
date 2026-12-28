@@ -81,6 +81,14 @@ namespace Why.Frontier
         Vector3 under;
         bool waits;
 
+        /// <summary>In how many rows the line about all that goes on stands, and whether there is no place for it; the view it was laid for, and the slab then.</summary>
+        int broken;
+        bool nowhere;
+
+        CameraPose aimed;
+        int slabbed;
+        readonly List<Vector3> hung = new List<Vector3>();
+
         public override void Prepare(GraphContext ctx) => net = ctx.Shared<ChainNet>(ChainNet.SharedKey);
 
         public override void Upload(GraphContext ctx)
@@ -302,10 +310,23 @@ namespace Why.Frontier
 
             if (high > form.Ground) places.Add(new Vector3(centre, high - 0.15f, 0));
             Rect free = ChainRoot.Free;
-            // under the ground is room for a line of words
-            if (!ChainRoot.Upright) free = Rect.MinMaxRect(0.10f, 0.135f, 0.90f, 0.93f);
+            // where no land lies under it, the line about all that goes on stands under the lowest root: room for it is kept there
+            float line = 0;
+            if (!ChainLandLayer.Stops)
+            {
+                foreach (ChainNet.Node n in net.Nodes)
+                {
+                    if (Roots(n)) places.Add(Bottom(n));
+                }
+
+                float screen = ScreenLayout.Height / Mathf.Max(0.1f, ScreenLayout.LabelScale);
+                line = (2 * LineHalf(ChainRoot.Upright ? 2 : 1).y + 16) / screen;
+            }
+
+            if (!ChainRoot.Upright) free = Rect.MinMaxRect(0.10f, 0.135f + line, 0.90f, 0.93f);
             else
             {
+                free.yMin += line;
                 // under the longest that the headline will say
                 foreach (string words in ChainWords.Told(told)) free.yMax = Mathf.Min(free.yMax, 1 - (UI.FrontierReadout.FootOf(words) + 10) / UiFactory.CanvasSize.y);
                 Top = free.yMax - 0.5f;
@@ -314,6 +335,23 @@ namespace Why.Frontier
             CameraPose pose = ChainRoot.Frame(places, free, ChainRoot.Pitch, 0);
             // where a whole land stands still, the lands lie under the ground
             return ChainLandLayer.Stops ? ChainLandLayer.Room(pose, places, free.yMax - 0.5f, true) : pose;
+        }
+
+        /// <summary>A thing in the ground, whose root one sees; and how deep its fingers reach.</summary>
+        static bool Roots(ChainNet.Node n) => n.Here && ChainTreeLaw.Leaves(n) > 0 && ChainForm.Now.Of(n).At.y < ChainForm.Now.Ground;
+
+        static Vector3 Bottom(ChainNet.Node n)
+        {
+            ChainForm.Body b = ChainForm.Now.Of(n);
+            return b.At - new Vector3(0, Mathf.Max(b.Tall, 0.86f * (0.35f + 2.6f * b.Knot)), 0);
+        }
+
+        /// <summary>Half as wide and as high as the line about all that goes on, label pixels, in its longest words.</summary>
+        static Vector2 LineHalf(int lines)
+        {
+            int rows = 0, letters = 0;
+            foreach (string row in ChainWords.StillDone(2, lines).Split('\n')) (rows, letters) = (rows + 1, Mathf.Max(letters, row.Length));
+            return NameSize * new Vector2(0.24f * letters + 0.1f, 0.1f + 0.6f * rows);
         }
 
         // ---- the names
@@ -351,7 +389,7 @@ namespace Why.Frontier
             sum = new LabelSpec
             {
                 // the longest it may say, for its room
-                Text = ChainWords.StillDone(2, ChainRoot.Upright), Fixed = true, OnTop = true, Hidden = true, Align = TextAlignmentOptions.Center, SizePx = NameSize, Priority = 400, Color = GraphStyle.Text
+                Text = ChainWords.StillDone(2, broken = ChainRoot.Upright ? 2 : 1), Fixed = true, OnTop = true, Hidden = true, Align = TextAlignmentOptions.Center, SizePx = NameSize, Priority = 400, Color = GraphStyle.Text
             };
             specs.Add(sum);
             Array.Clear(shade, 0, Shades);
@@ -389,6 +427,14 @@ namespace Why.Frontier
                 Rect slab = ChainLandLayer.Lies(pose, true);
                 slab.yMax = Mathf.Max(slab.yMax, ChainRoot.OnScreen(new Vector3(0, form.Ground, 0), pose).y);
                 places.Keep(slab);
+                // nor does a name lie across the chains; their first link is at their own crown
+                ChainLandLayer.Chains(hung, true);
+                for (int k = 0; k + Piece < hung.Count; k += Piece)
+                {
+                    Vector2 a = places.On(hung[k % ChainLandLayer.Steps == 0 ? k + 1 : k]), b = places.On(hung[k + Piece]), r = new Vector2(6, 0);
+                    Vector2 least = Vector2.Min(a, b) - r, most = Vector2.Max(a, b) + r;
+                    places.Keep(0.5f * (least + most), 0.5f * (most - least));
+                }
             }
 
             HashSet<ChainNet.Node> rooted = new HashSet<ChainNet.Node>(told.All());
@@ -441,13 +487,13 @@ namespace Why.Frontier
 
             for (int i = 0; i < names.Count; i++)
             {
-                if (i == main) Line(places);
+                if (i == main) Line(places, pose);
                 int key = names[i].Node.Index;
                 (Vector2 at, Vector2 half) = places.Of(key);
                 names[i].Spots = places.For(at, half, names[i].Half, i < main && half.x > 1.2f * names[i].Half.x && half.y > 1.4f * names[i].Half.y, key);
             }
 
-            if (main == names.Count) Line(places);
+            if (main == names.Count) Line(places, pose);
             // something small before a large crown has no name rather than one that seems to be that crown's
             all += names.RemoveAll(n => !told.Stopped(n.Node) && !told.Spoken.Contains(n.Node) && n.Spots[0].Cost >= ChainSpots.Wrong);
             if (all == 0) return;
@@ -457,22 +503,58 @@ namespace Why.Frontier
             context.Labels.Replace(this, specs);
         }
 
-        /// <summary>The line about all that goes on stands under the ground, as near to it and to the middle as roots and names leave it room.</summary>
-        void Line(ChainSpots places)
+        /// <summary>So many steps of a chain make one piece that names keep off.</summary>
+        const int Piece = 4;
+
+        /// <summary>
+        /// The line about all that goes on stands under the ground: where a whole land stands still beside its slab, never on it, and in
+        /// more rows where it is too long for either side; else in the middle under the lowest root.
+        /// </summary>
+        void Line(ChainSpots places, CameraPose pose)
         {
-            const int Aside = 25, Deep = 5;
-            List<(Vector2, float)> ways = new List<(Vector2, float)>();
-            List<Vector3> at = new List<Vector3>();
-            for (int k = 0; k < Aside * Deep; k++)
+            const float Apart = 14;
+            nowhere = false;
+            if (!ChainLandLayer.Stops)
             {
-                float aside = (k % Aside + 1) / 2 * (k % 2 == k / Aside % 2 ? 0.3f : -0.3f);
-                at.Add(new Vector3(centre + aside, ChainForm.Now.Ground - 0.31f - 0.24f * (k / Aside), 0));
-                ways.Add((places.On(at[k]), 1.6f * Mathf.Abs(aside) + 1.5f * (k / Aside)));
+                float low = places.On(new Vector3(centre, ChainForm.Now.Ground, 0)).y;
+                foreach (ChainNet.Node n in net.Nodes)
+                {
+                    if (Roots(n)) low = Mathf.Min(low, places.On(Bottom(n)).y);
+                }
+
+                Vector2 half = LineHalf(broken), at = new Vector2(places.On(new Vector3(centre, ChainForm.Now.Ground, 0)).x, low - 6 - half.y);
+                places.Keep(at, half);
+                under = places.Seen(at);
+                return;
             }
 
-            int rows = 0, letters = 0;
-            foreach (string row in sum.Text.Split('\n')) (rows, letters) = (rows + 1, Mathf.Max(letters, row.Length));
-            under = at[places.Best(ways, sum.SizePx * new Vector2(0.24f * letters + 0.1f, 0.1f + 0.6f * rows))];
+            Rect slab = ChainLandLayer.Lies(pose, true);
+            (Vector2 least, Vector2 most) = (places.Point(slab.min), places.Point(slab.max));
+            // a land at the edge hangs a little over it
+            float over = 0.05f * (most.x - least.x);
+            // the land's name stands beyond the end that is nearer to the land: the line takes the other one, so as not to push it onto the slab
+            (Vector3 land, Vector3 left, Vector3 end) = ChainLandLayer.Now.Ends;
+            bool named = places.On(end).x - places.On(land).x < places.On(land).x - places.On(left).x;
+            List<(Vector2, float)> ways = new List<(Vector2, float)>();
+            for (int rows = broken; rows <= 3; rows++)
+            {
+                Vector2 half = LineHalf(rows);
+                ways.Clear();
+                for (int k = 0; k < 10; k++)
+                {
+                    bool right = k % 2 == 1;
+                    float x = right ? most.x + over + Apart + half.x : least.x - over - Apart - half.x;
+                    ways.Add((new Vector2(x, most.y - half.y - (k / 2) * 0.9f * half.y), 0.4f * (k / 2) + (right == named ? 0.1f : 0)));
+                }
+
+                int best = places.Free(ways, half, least.y);
+                if (best < 0) continue;
+                broken = rows;
+                under = places.Seen(ways[best].Item1);
+                return;
+            }
+
+            nowhere = true;
         }
 
         static readonly Color Low = new Color(1, 1, 1, Strong), Middle = new Color(0.90f, 0.92f, 0.96f, Strong), Whole = new Color(0.72f, 0.75f, 0.81f, Strong);
@@ -530,12 +612,12 @@ namespace Why.Frontier
             }
 
             double part = ChainState.Fallen / Math.Max(1, told.Drawn);
-            bool none = part < 5e-5;
+            bool none = part < 5e-5 || nowhere;
             int goes = ChainWords.StopStep((float)(1 - part));
             if (!none && goes != summed)
             {
                 summed = goes;
-                context.Labels.SetText(sum, ChainWords.StillDone(goes, ChainRoot.Upright));
+                context.Labels.SetText(sum, ChainWords.StillDone(goes, broken));
                 changed = true;
             }
 
@@ -656,9 +738,17 @@ namespace Why.Frontier
                     waits = false;
                     laid = ChainRoot.Version;
                     Call();
-                    CameraPose view = View();
-                    Place(view);
-                    if (FrontierMode.Now == Mode.Why) rig.FlyTo(view, 1.8f);
+                    aimed = View();
+                    slabbed = ChainLandLayer.Now != null ? ChainLandLayer.Now.Laid : 0;
+                    Place(aimed);
+                    if (FrontierMode.Now == Mode.Why) rig.FlyTo(aimed, 1.8f);
+                }
+                // the lands have come under the ground: now one knows where their chains hang, and the places are sought once more
+                else if (!waits && ChainLandLayer.Stops && ChainLandLayer.Now != null && slabbed != ChainLandLayer.Now.Laid)
+                {
+                    slabbed = ChainLandLayer.Now.Laid;
+                    Call();
+                    Place(aimed);
                 }
 
                 hush.Only(None);

@@ -284,11 +284,14 @@ namespace Why.Frontier
         /// <summary>The same where it will come to rest.</summary>
         Vector3 Then(Vector2 map, float height) => toOrigin + toEast * map.x + toNorth * map.y + toUp * height;
 
-        /// <summary>Points of the chains that hang on the land, chain space, so many of each from the crown down: no name of the Tree stands on them.</summary>
-        internal static void Chains(List<Vector3> into)
+        /// <summary>
+        /// Points of the chains that hang on the land, chain space, so many of each from the crown down: no name of the Tree stands on them.
+        /// coming: also of one that has been laid and is not there yet.
+        /// </summary>
+        internal static void Chains(List<Vector3> into, bool coming = false)
         {
             into.Clear();
-            if (Now == null || Now.Zone < 0 || Now.there <= 0 || Now.TileOf(Now.Zone) < 0) return;
+            if (Now == null || Now.Zone < 0 || !coming && Now.there <= 0 || Now.TileOf(Now.Zone) < 0) return;
             for (int i = 0; i < Now.hangs.Count; i++)
             {
                 ChainForm.Body b = ChainForm.Now.Of(Now.net.Nodes[Now.hangs[i]]);

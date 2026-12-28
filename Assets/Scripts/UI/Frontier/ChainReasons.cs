@@ -876,7 +876,8 @@ namespace Why.UI
         void Stack(Vector2 size, CameraPose pose)
         {
             columnX = size.x - HudKit.Margin - Column;
-            float foot = size.y - (columnX < 0.5f * size.x + RowRight ? ColumnFootHigh : ColumnFoot);
+            // at the right foot stands the line about the rules at work: the list ends above it
+            float foot = size.y - Mathf.Max(columnX < 0.5f * size.x + RowRight ? ColumnFootHigh : ColumnFoot, Laws.LawColumn.TreeTop + 8);
             int n = 0;
             while (n < Reasons && reasons[n].Link != null)
             {
@@ -1356,7 +1357,8 @@ namespace Why.UI
             for (int i = 0; i < names.Count; i++)
             {
                 Rect q = names[i].letters;
-                if (q.yMin / scale - 5 < y && q.yMax / scale + 5 > y && q.xMax / scale > from) least = Mathf.Min(least, q.xMin / scale - 16);
+                // nor does it run close under a name, like a stroke under a word
+                if (q.yMin / scale - 14 < y && q.yMax / scale + 5 > y && q.xMax / scale > from) least = Mathf.Min(least, q.xMin / scale - 16);
             }
 
             ChainGpu now = ChainGpu.Now;

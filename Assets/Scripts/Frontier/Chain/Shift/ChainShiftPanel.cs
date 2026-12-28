@@ -895,7 +895,8 @@ namespace Why.Frontier
             Vector2 box = HudKit.Measure(number, "A\nA", Wide);
             if (sides) HudKit.PlaceTopLeft(number.rectTransform, 0, y + 10, new Vector2(Wide, box.y));
             float tall = y + (sides ? 14 + box.y : 0);
-            HudKit.PlaceTopLeft(column, size.x - m - Wide, size.y - low - ColumnFoot - tall, new Vector2(Wide, tall));
+            // and above the line about the rules at work, which stands at this foot too
+            HudKit.PlaceTopLeft(column, size.x - m - Wide, size.y - Mathf.Max(low + ColumnFoot, Laws.LawColumn.TreeTop + 8) - tall, new Vector2(Wide, tall));
         }
 
         // ---- what pushes a picked thing

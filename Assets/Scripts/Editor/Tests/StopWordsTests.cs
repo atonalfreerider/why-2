@@ -28,7 +28,7 @@ namespace Why.Tests
         public void WhereMoneyFailsToComeItIsSaidOfTheIncome(int step, bool many, string words) => Assert.AreEqual(words, ChainWords.StopIncome(step, many));
 
         [Test]
-        public void TheLineUnderTheGroundSpeaksOfWhatIsDrawn() => Assert.AreEqual("Of the work drawn here, little is still done.", ChainWords.StillDone(3, false));
+        public void TheLineUnderTheGroundSpeaksOfWhatIsDrawn() => Assert.AreEqual("Of the work drawn here, little is still done.", ChainWords.StillDone(3, 1));
 
         [Test]
         public void HowTheRuleDidComesFromTheFile() => StringAssert.StartsWith("Tried on 21 real stops: whether, right in 18.", ChainWords.StopsTried());

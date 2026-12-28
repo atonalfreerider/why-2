@@ -59,7 +59,8 @@ namespace Why.Frontier
         public static string StopIncome(int step, bool many) => step == 2 ? "half " + (many ? "their" : "its") + " income left" : Amounts[step] + " income left";
 
         /// <summary>How much of the work that the tree shows goes on, in the same five words. Of what it does not draw it knows nothing: that stands on electricity too.</summary>
-        public static string StillDone(int step, bool twoLines) => "Of the work drawn here," + (twoLines ? "\n" : " ") + Amounts[step] + " is still done.";
+        public static string StillDone(int step, int rows) =>
+            rows < 3 ? "Of the work drawn here," + (rows == 2 ? "\n" : " ") + Amounts[step] + " is still done." : "Of the work drawn\nhere, " + Amounts[step] + "\nis still done.";
 
         /// <summary>The number for all work, for whoever asks for it: only what is drawn is counted as lost, so it is that much at least. <paramref name="lost"/>: 0 to 1.</summary>
         internal static string Lost(double lost, int of) => lost * of < 0.995 ? "Of the work drawn here hardly any is lost" : "At least " + OfAll(lost, of) + " of all work is lost";
@@ -490,8 +491,11 @@ namespace Why.Frontier
             if (shock.Stops(n.Index) && shock.Part(n.Index) > 0.95f) return back && left > 0.5f ? many ? "run again" : "runs again" : ChainState.Passage(n) ? "closed" : "stopped";
             // a trade that has stopped in one land says from the start what is left of it, though its leaves come down a moment later
             if (shock.Stops(n.Index) && !back) left = Mathf.Min(left, shock.MadeAfter(n.Index, since));
-            // of one that never loses a fifth one does not say how long it lasts
-            float more = net.Today && !back && !shock.Stops(n.Index) && left >= Shows && shock.Least(n.Index) < 0.8f && shock.LeftAfter(n.Index, since) >= Shows ? hit[n.Index] - since : 0;
+            // of one that never loses a fifth one does not say how long it lasts. Where what it makes will still fall for lack of stock,
+            // that time is told, though it has lost customers already; words of income are for those that lack nothing they use
+            bool waits = net.Today && !back && !shock.Stops(n.Index) && shock.MadeAfter(n.Index, since) >= Shows;
+            float more = !waits ? 0 : shock.LeastMade[n.Index] < 0.8f ? dry[n.Index] - since :
+                left >= Shows && shock.LeastPaid[n.Index] < 0.8f && shock.LeftAfter(n.Index, since) >= Shows ? hit[n.Index] - since : 0;
             if (more > 0) return "\u2248 " + Long(more) + " left";
             int of = Mathf.Min(Mathf.RoundToInt(100 * Mathf.Clamp01(left)), !back && since >= hit[n.Index] ? 99 : 100);
             if (of >= 100) return back && shock.LeftAfter(n.Index, since) < Shows ? "whole again" : many ? "still stand" : "still stands";
@@ -557,15 +561,23 @@ namespace Why.Frontier
         }
 
         // by thing: so many months later it begins to lose leaves, for want of something or of money, as far as one sees it; never: infinity
-        float[] hit;
+        /// <summary>By thing: the month in which it starts to make less for lack of something, whatever it has lost in customers before.</summary>
+        float[] hit, dry;
 
         void Falls()
         {
             hit = new float[net.Nodes.Count];
+            dry = new float[net.Nodes.Count];
             foreach (ChainNet.Node n in net.Nodes)
             {
-                hit[n.Index] = float.PositiveInfinity;
+                hit[n.Index] = dry[n.Index] = float.PositiveInfinity;
                 if (!n.Here || shock.Stops(n.Index) || shock.Least(n.Index) >= Shows) continue;
+                if (shock.LeastMade[n.Index] < Shows)
+                {
+                    int m = 0;
+                    while (m < shock.Steps - 1 && shock.MadeAfter(n.Index, shock.When(m)) >= Shows) m++;
+                    dry[n.Index] = shock.Because[n.Index] is ChainNet.Link b && b.stock > 0 && shock.Empty(b) < shock.When(m) ? shock.Empty(b) : shock.When(m);
+                }
                 int s = 0;
                 while (s < shock.Steps - 1 && shock.LeftAfter(n.Index, shock.When(s)) >= Shows) s++;
                 // who loses a buyer at once and lacks something later is told of when that happens
@@ -806,7 +818,7 @@ namespace Why.Frontier
             }
 
             // what one sees rise again is said when it begins, if the last word of all does not say it just then
-            if (eases > 0 && eases < 30) Insert(new Scened { From = eases, Line = "Slowly some of it comes back." });
+            if (eases > 0 && eases < 30) Insert(new Scened { From = eases, Line = "Slowly some of the lost work comes back." });
             if (last > 28) return;
             ChainNet.Node low = all[0];
             foreach (ChainNet.Node n in all) low = Down(n, ChainShock.Months) > Down(low, ChainShock.Months) ? n : low;

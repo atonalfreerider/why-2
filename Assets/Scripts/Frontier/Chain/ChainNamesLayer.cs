@@ -553,6 +553,8 @@ namespace Why.Frontier
             if (s.z <= 0) return false;
             n.Middle = s;
             n.Half = Leaves(b, s.z);
+            // the free place is measured from the outer edge of the rings of its moat: no word begins on them
+            if (full && Lit(n.Of) > 0) n.Half = Vector2.Max(n.Half, Rings(n).half);
             if (n.Root) n.Soil = On(new Vector3(b.At.x, ChainForm.Now.Ground, b.At.z)).y - s.y;
             return s.x > 0 && s.x < screenWide && s.y > 0 && s.y < screenHigh;
         }
@@ -574,6 +576,9 @@ namespace Why.Frontier
 
         /// <summary>The crowns one sees, and how much each counts: the smallest hardly.</summary>
         readonly List<(int of, Rect at, float part)> crowns = new List<(int, Rect, float)>();
+
+        /// <summary>The limbs of what is lit, piece by piece: from and to on the screen, half their thickness, and what they join.</summary>
+        readonly List<(Vector2 a, Vector2 b, float half, int from, int to)> limbs = new List<(Vector2, Vector2, float, int, int)>();
 
         /// <summary>All that shines and has some breadth: the middle of its leaves on the screen, half their breadth and height.</summary>
         readonly List<(int of, Vector2 at, Vector2 half)> bodies = new List<(int, Vector2, Vector2)>();
@@ -603,6 +608,7 @@ namespace Why.Frontier
             ChainForm form = ChainForm.Now;
             here = 0;
             crowns.Clear();
+            limbs.Clear();
             bodies.Clear();
             for (int i = 0; i < names.Length; i++)
             {
@@ -615,7 +621,13 @@ namespace Why.Frontier
                 Vector2 half = Leaves(b, s.z);
                 float glow = Light(i);
                 if (half.x > 2 * unit && glow >= 0.3f) bodies.Add((i, s, half));
-                if (half.x > 3 * unit && glow > 0.3f) crowns.Add((i, new Rect(s.x - 0.85f * half.x, s.y - 0.85f * half.y, 1.7f * half.x, 1.7f * half.y), Mathf.Min(1, half.x / (7 * unit))));
+                if (half.x > 3 * unit && glow > 0.3f)
+                {
+                    // where it has the rings of a moat it reaches as far as they do
+                    Vector2 edge = lit && Lit(i) > 0 ? Vector2.Max(0.85f * half, Rings(names[i]).half) : 0.85f * half;
+                    crowns.Add((i, new Rect((Vector2)s - edge, 2 * edge), Mathf.Min(1, half.x / (7 * unit))));
+                }
+
                 float light = Shine(glow);
                 // the twigs open upward from where its wood meets to its leaves
                 Vector3 foot = On(b.Foot);
@@ -647,6 +659,18 @@ namespace Why.Frontier
                 float thick = l.Moment == net.Now ? form.Thick(l) : 0;
                 if (thick <= 0) continue;
                 float light = Shine(Light(l));
+                if (lit && Light(l) >= Bright)
+                {
+                    const int Pieces = 8;
+                    Vector3 from = On(Way(l, 0));
+                    for (int k = 1; k <= Pieces; k++)
+                    {
+                        Vector3 to = On(Way(l, k * (ChainGpu.WaySteps - 1) / Pieces));
+                        if (from.z > 0 && to.z > 0) limbs.Add((from, to, thick * to.z, l.from, l.to));
+                        from = to;
+                    }
+                }
+
                 // a short one has more steps than it crosses cells
                 Vector2 span = On(Way(l, 0)) - On(Way(l, ChainGpu.WaySteps - 1));
                 int stride = Mathf.Clamp((int)(ChainGpu.WaySteps * cell / (1.5f * span.magnitude + cell)), 1, 8);
@@ -750,6 +774,28 @@ namespace Why.Frontier
             return true;
         }
 
+        /// <summary>
+        /// While something is lit no word lies on another lit thing or across a limb that shines: it would be read as that one's name, and
+        /// push that one's name out. The picked one's name has to stand somewhere.
+        /// </summary>
+        bool Glares(Name n, Rect q, bool lit)
+        {
+            if (!lit || n.Rank >= ChainNames.Always) return false;
+            for (int k = 0; k < crowns.Count; k++)
+            {
+                (int of, Rect at, float _) = crowns[k];
+                if (of != n.Of && Lit(of) > 0 && q.Overlaps(at)) return true;
+            }
+
+            for (int k = 0; k < limbs.Count; k++)
+            {
+                (Vector2 a, Vector2 b, float half, int from, int to) = limbs[k];
+                if (from != n.Of && to != n.Of && Through(a, b, new Rect(q.x - half, q.y - half, q.width + 2 * half, q.height + 2 * half))) return true;
+            }
+
+            return false;
+        }
+
         /// <summary>All places a little way off, the nearest first, px.</summary>
         static Vector2[] round;
 
@@ -836,7 +882,7 @@ namespace Why.Frontier
                 if (cost >= best) continue;
                 Vector2 spot = Spot(n, j, h);
                 Rect q = At(n.Middle + spot, Places[j].side, broad, h);
-                if ((cost += (lit ? 6 : 9) * Covered(q)) >= best || q.yMin < button.z || !Room(Wider(q))) continue;
+                if ((cost += (lit ? 6 : 9) * Covered(q)) >= best || q.yMin < button.z || !Room(Wider(q)) || Glares(n, q, lit)) continue;
                 if ((cost += Near(n, q, lit)) >= best || (cost += Crossed(q)) >= best) continue;
                 if (below > 0 && (cost += OnCrown(n, q, button, rings)) >= best) continue;
                 (best, place, rows, found, at) = (cost, j, r, q, Letters(spot, Places[j].side, broad - w, below));
@@ -861,7 +907,7 @@ namespace Why.Frontier
                     float cost = least + ((to - shore).magnitude + 0.25f * Mathf.Abs(to.y)) / far - (k < 0 ? keep : 0);
                     if (cost >= best || cost >= most) continue;
                     Rect q = At(from, to.x < 0 ? -1 : 1, broad, h);
-                    if ((cost += 6 * Covered(q)) >= best || q.yMin < button.z || !Room(Wider(q))) continue;
+                    if ((cost += 6 * Covered(q)) >= best || q.yMin < button.z || !Room(Wider(q)) || Glares(n, q, lit)) continue;
                     if ((cost += Crossed(q) + 0.9f * Along(from, end)) >= best) continue;
                     if ((cost += Astray(n.Of, q, lit)) >= best || (cost += Struck(n.Of, from, end, lit)) >= best) continue;
                     if (below > 0 && (cost += OnCrown(n, q, button, rings)) >= best) continue;
@@ -892,7 +938,12 @@ namespace Why.Frontier
         /// <summary>What a second row costs: on an upright screen there is less room beside things.</summary>
         static float Second => ChainRoot.Upright ? 0.08f : 0.22f;
 
-        Rect Wider(Rect r) => new Rect(r.x - Ends * unit, r.y - Air * unit, r.width + 2 * Ends * unit, r.height + 2 * Air * unit);
+        Rect Wider(Rect r)
+        {
+            // the label system's own room is in pixels of the window: in a small one two names would else be one too near for it
+            float air = Mathf.Max(Air * unit, labels.Padding + 0.3f);
+            return new Rect(r.x - Ends * unit, r.y - air, r.width + 2 * Ends * unit, r.height + 2 * air);
+        }
 
         /// <summary>The place on the edge of its own leaves that is nearest to a name, from their middle.</summary>
         static Vector2 Shore(Name n, Vector2 to)

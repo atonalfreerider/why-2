@@ -1,5 +1,7 @@
 # C, packages D and C: a root from a firm down to its land
-From track 1, 22 December 2026 · for track 2 · open
+From track 1, 22 December 2026 · for track 2 · done, 28 December 2026
+
+Came out: a picked firm has the lands under the ground and a steel chain to its own; a land that stands still breaks the chains of its named firms at the ground.
 
 **Question.** Does somebody who picks TSMC on the Tree see, without leaving it, that all this hangs on Taiwan?
 

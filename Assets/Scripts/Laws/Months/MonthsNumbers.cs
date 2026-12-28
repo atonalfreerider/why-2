@@ -188,8 +188,8 @@ namespace Why.Laws
         static string Times(float f, bool fine) =>
             f >= 10 ? f.ToString("0", Plain) : fine || f < 0.95f ? f.ToString("0.00", Plain) : f.ToString("0.0", Plain);
 
-        /// <summary>A chance of a hundred, never quite none and never quite all.</summary>
-        public static string Chance(float p) => p < 0.01f ? "less than 1 of 100" : p > 0.99f ? "more than 99 of 100" : Math.Round(100 * p).ToString("0", Plain) + " of 100";
+        /// <summary>A chance of a hundred, never quite none and never quite all. It is rounded as the pages of the forecast round it: 0.485 is 48 there and here.</summary>
+        public static string Chance(float p) => p < 0.01f ? "less than 1 of 100" : p > 0.99f ? "more than 99 of 100" : Math.Round(100 * Math.Round(p, 4)).ToString("0", Plain) + " of 100";
 
         /// <summary>A year with its fraction as a day.</summary>
         public static DateTime Date(float year)

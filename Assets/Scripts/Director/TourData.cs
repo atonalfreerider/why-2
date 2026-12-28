@@ -17,10 +17,19 @@ namespace Why.Director
         [JsonProperty("focus")] public string Focus;
 
         /// <summary>Above 0: the camera comes this close (the share of the view's own distance it keeps) and centres on
-        /// <see cref="CloseOnKey"/> (the anchor when empty), for a stop about something too small to see in the whole view.</summary>
+        /// <see cref="CloseOnKey"/> (the anchor when empty), for a stop about something too small to see in the whole view.
+        /// <see cref="CloseOnKey"/> alone only centres on it.</summary>
         [JsonProperty("closer")] public float Closer;
 
         [JsonProperty("closeOn")] public string CloseOnKey;
+
+        /// <summary>The stop's own turn of the camera, where the view's does not show what is said; absent: the view's.
+        /// Degrees about the upright (0 looks north) and down from level, and how far off the camera stands, as the view
+        /// counts it on a wide screen (a tall one stands as much farther as the view itself does).</summary>
+        [JsonProperty("yaw")] public float? Yaw;
+
+        [JsonProperty("pitch")] public float? Pitch;
+        [JsonProperty("distance")] public float? Distance;
 
         /// <summary>Anchor key ("kind:id") the attention arrow points at.</summary>
         [JsonProperty("anchor")] public string AnchorKey;

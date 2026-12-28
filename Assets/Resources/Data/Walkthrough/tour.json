@@ -68,6 +68,11 @@
         "civ:egyptians"
       ],
       "hold": 12,
+      "closeOn": "civ:egyptians",
+      "yaw": 90,
+      "pitch": 16,
+      "distance": 11,
+      "side": "right top",
       "pictures": [
         "three-levels-stack"
       ]

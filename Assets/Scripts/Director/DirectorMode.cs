@@ -253,6 +253,12 @@ namespace Why.Director
             root.FocusChanged += OnFocusChanged;
             root.OrientationChanged += OnOrientationChanged;
             BuildUi();
+            // for a list of pictures: tour=5 stands at the fifth stop with its whole text, 0 at the title card, one past the last at the end card
+            Frontier.FrontierShots.Setting("tour", v =>
+            {
+                if (v == "none") ExitTour();
+                else if (int.TryParse(v, out int stop)) PlayFrom(stop - 1);
+            });
         }
 
         public override void OnLoaded(GraphRoot graphRoot)
@@ -806,10 +812,15 @@ namespace Why.Director
             focusing = true;
             root.Focus(preset, TransitionSeconds);
             focusing = false;
-            if (anchor == null) return false;
+            CameraPose pose = preset.Pose();
+            bool turned = step != null && Turn(ref pose, step, preset);
+            if (anchor == null)
+            {
+                if (turned) root.Rig.FlyTo(pose, TransitionSeconds);
+                return false;
+            }
 
             Vector3 world = anchor.WorldUnder(preset.Warp());
-            CameraPose pose = preset.Pose();
             bool wholeGraph = preset.Polar && preset.PolarArc < 0;
             if (preset.Polar || preset.FixedTarget.HasValue || ScreenLayout.IsPortrait)
             {
@@ -822,11 +833,11 @@ namespace Why.Director
                 pose.Target += along * (AnchorFraming * Vector3.Dot(world - pose.Target, along));
             }
 
-            if (step != null && step.Closer > 0)
+            if (step != null && (step.Closer > 0 || !string.IsNullOrEmpty(step.CloseOnKey)))
             {
-                // the view's own framing would keep it too small to read: come close and centre on it
+                // the view's own framing would keep it too small to read, or look past it: centre on it, and come close
                 pose.Target = Anchors.TryGet(step.CloseOnKey, out Anchor on) ? on.WorldUnder(preset.Warp()) : world;
-                pose.Distance *= step.Closer;
+                if (step.Closer > 0) pose.Distance *= step.Closer;
             }
 
             Camera cam = root.Rig.Cam;
@@ -839,6 +850,15 @@ namespace Why.Director
             PanelPlacement.ViewportUnderPose(pose, cam.fieldOfView, ScreenLayout.Aspect, world, out Vector2 viewport);
             PanelPlacement.ClampToScreen(Vector2.Scale(viewport, size), false, size, out canvasPoint, out _);
             return true;
+        }
+
+        /// <summary>The stop's own yaw, pitch and distance in place of the view's; true: it has one of them.</summary>
+        static bool Turn(ref CameraPose pose, TourStep step, ViewPreset preset)
+        {
+            if (step.Yaw.HasValue) pose.Yaw = step.Yaw.Value;
+            if (step.Pitch.HasValue) pose.Pitch = step.Pitch.Value;
+            if (step.Distance.HasValue) pose.Distance *= step.Distance.Value / preset.Distance;
+            return step.Yaw.HasValue || step.Pitch.HasValue || step.Distance.HasValue;
         }
 
         /// <summary>

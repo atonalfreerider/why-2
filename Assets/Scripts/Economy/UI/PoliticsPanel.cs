@@ -1023,7 +1023,7 @@ namespace Why.Economy.UI
             float x = Pad + w * .5f;
             if (made)
             {
-                toggleLabel.text = open ? "Hide ▼" : "More ►";
+                toggleLabel.text = open ? "Hide" : "More  ›";
                 Mark(toggleBack, toggleLabel, open, true);
                 x = Pad + w - ToggleWidth;
                 Place((RectTransform)toggle.transform, x, HeaderTop, ToggleWidth, 24);

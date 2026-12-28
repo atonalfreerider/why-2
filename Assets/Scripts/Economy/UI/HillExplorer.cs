@@ -63,12 +63,12 @@ namespace Why.Economy.UI
         {
             root=graphRoot;Instance=this;Depth=0;EvidenceOnly=false;Industry=Company=Group=-1;
             var canvas=UiFactory.CreateCanvas("Explore economic hierarchy",46,transform);canvasRect=(RectTransform)canvas.transform;
-            chip=(RectTransform)UiFactory.Button(canvas.transform,"Explore the hill","Explore the hill ►",12,()=>{Expand();Refresh();}).transform;
+            chip=(RectTransform)UiFactory.Button(canvas.transform,"Explore the hill","Explore the hill  ›",12,()=>{Expand();Refresh();}).transform;
             chip.anchorMin=chip.anchorMax=chip.pivot=Vector2.zero;chip.anchoredPosition=new Vector2(HudKit.Margin,HudKit.Margin);chip.sizeDelta=new Vector2(ChipWidth,ChipHeight);
             panel=UiFactory.Panel(canvas.transform,"Explore",new Color(.018f,.027f,.04f,.94f)).rectTransform;
             panel.anchorMin=panel.anchorMax=panel.pivot=Vector2.zero;panel.anchoredPosition=new Vector2(HudKit.Margin,HudKit.Margin);panel.sizeDelta=new Vector2(Width,356);
             title=Text("Path",14,10,10,268,25);
-            Button("Hide ▼",282,8,62,()=>expanded=false);
+            Button("Hide",282,8,62,()=>expanded=false);
             details=Text("Evidence",11,10,37,334,56);details.textWrappingMode=TextWrappingModes.Normal;
             Button("Up",10,97,70,()=>Up());Button("Go into",84,97,112,()=>DiveSelected());
             dependency=Button("Trades with",200,97,144,()=>{dependencies=!dependencies;page=0;Refresh();});

@@ -15,7 +15,8 @@ namespace Why
     {
         public static readonly Color PanelColor = new Color(0.035f, 0.038f, 0.05f, 0.86f);
         public static readonly Color PanelBorder = new Color(1f, 1f, 1f, 0.08f);
-        public static readonly Color ButtonColor = new Color(1f, 1f, 1f, 0.06f);
+        /// <summary>Dark glass, as every word stands on: a breath of white over black comes out as mid grey, and the letters lost themselves in it.</summary>
+        public static readonly Color ButtonColor = new Color(0.085f, 0.1f, 0.15f, 0.45f);
         public static readonly Color ButtonHover = new Color(1f, 1f, 1f, 0.14f);
         public static readonly Color ButtonActive = new Color(1f, 1f, 1f, 0.24f);
 

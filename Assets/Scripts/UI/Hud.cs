@@ -307,7 +307,6 @@ namespace Why.UI
         {
             RectTransform group = UiFactory.Rect(parent, "TopButtons").Fill();
             Button tour = TopButton(group, "TourButton", ButtonName("Guided tour", "T", true), root.RequestTour);
-            ((Image)tour.targetGraphic).color = new Color(1, 1, 1, 0.1f);
             tourRect = (RectTransform)tour.transform;
             if (GraphScene.IsPersonal) tourRect.gameObject.SetActive(false);
             Button helpButton = TopButton(group, "HelpButton", ButtonName("Help", "H", true), () => help.Toggle());
@@ -316,11 +315,10 @@ namespace Why.UI
             {
                 Button viewsButton = TopButton(group, "ViewsButton", ButtonName("Views", "C", true), () => views.Toggle());
                 viewsRect = (RectTransform)viewsButton.transform;
-                // dark glass, as the rest of the universe's words stand on: a light one lost its letters over the lines behind it
-                ((Image)tour.targetGraphic).color = new Color(0.085f, 0.1f, 0.15f, 0.45f);
-                ((Image)helpButton.targetGraphic).color = ((Image)viewsButton.targetGraphic).color = new Color(0.05f, 0.058f, 0.085f, 0.42f);
+                ((Image)viewsButton.targetGraphic).color = QuietButton;
             }
 
+            ((Image)helpButton.targetGraphic).color = QuietButton;
             PlaceTopButtons(HudKit.Margin, HudKit.Margin);
             // the graph's labels keep out from under the buttons, and so from the strip between them and the screen's edges
             // (the group fades out for the tour); the group itself fills the screen, so each button is a block
@@ -349,6 +347,9 @@ namespace Why.UI
         float TopButtonsWidth => (tourRect.gameObject.activeSelf ? tourRect.sizeDelta.x + HudKit.Gap * 0.6f : 0f) + helpRect.sizeDelta.x
             + (viewsRect != null ? viewsRect.sizeDelta.x + HudKit.Gap * 0.6f : 0f);
 
+        /// <summary>The fill of the buttons beside the tour's, which comes first.</summary>
+        static readonly Color QuietButton = new Color(0.05f, 0.058f, 0.085f, 0.42f);
+
         static Button TopButton(RectTransform parent, string name, string label, System.Action onClick)
         {
             Button b = HudKit.Button(parent, name, label, HudKit.SizeBody, onClick);
@@ -358,7 +359,7 @@ namespace Why.UI
         }
 
         static string ButtonName(string name, string key, bool keyed) => !keyed ? name : name + "  <color=#" +
-            UiFactory.Hex(Universe ? Color.Lerp(GraphStyle.TextDim, GraphStyle.Text, 0.35f) : GraphStyle.TextDim) + ">(" + key + ")</color>";
+            UiFactory.Hex(Color.Lerp(GraphStyle.TextDim, GraphStyle.Text, 0.35f)) + ">(" + key + ")</color>";
 
         /// <summary>Gives a top button its label and the width it takes.</summary>
         static void NameButton(RectTransform button, string label)

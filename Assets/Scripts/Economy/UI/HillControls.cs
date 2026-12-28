@@ -54,7 +54,7 @@ namespace Why.Economy.UI
             Add("Next year",()=>{Bring(false);Step();}); Add("Play / pause",()=>{playing=!playing;if(playing)Bring(false);}); Add("Reset",Reset);
             Add("Sellers push +",Pressure);
             Add("Sources",()=>dataBasis=!dataBasis);
-            toggle=UiFactory.Button(panel,"Inspect","What if? ►",12,()=>{expanded=!expanded;if(expanded)HillExplorer.Instance?.Fold();});
+            toggle=UiFactory.Button(panel,"Inspect","What if?  ›",12,()=>{expanded=!expanded;if(expanded)HillExplorer.Instance?.Fold();});
             var tr=(RectTransform)toggle.transform;tr.anchorMin=tr.anchorMax=new Vector2(1,1);tr.pivot=new Vector2(1,1);
             tr.anchoredPosition=new Vector2(-8,-8);tr.sizeDelta=new Vector2(116,23);
         }
@@ -148,7 +148,7 @@ namespace Why.Economy.UI
             text.text=expanded?summary:"";
             text.gameObject.SetActive(expanded);
             foreach(var button in buttons)button.gameObject.SetActive(expanded);
-            toggle.GetComponentInChildren<TextMeshProUGUI>().text=expanded?"×":"What if? ►";
+            toggle.GetComponentInChildren<TextMeshProUGUI>().text=expanded?"×":"What if?  ›";
             // Closed, the chip is just its button; open, the panel keeps proportional on portrait screens. It stands under the
             // HUD's title, whose panel grows with the view's subtitle.
             hud??=new HudBlocks(root);

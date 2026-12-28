@@ -66,7 +66,7 @@ namespace Why.Personal
             panel.sizeDelta = new Vector2(PanelWidth, PanelHeight);
 
             headerText = Text(panel, "Header", "<b>Your life: its causes, and what may come next</b>", 13.5f, 14, 10, PanelWidth - 100, 22);
-            var hide = UiFactory.Button(panel, "Hide", "Hide ►", 11, () => SetExpanded(false));
+            var hide = UiFactory.Button(panel, "Hide", "Hide", 11, () => SetExpanded(false));
             Place((RectTransform)hide.transform, PanelWidth - 74, 8, 60, 22);
 
             badgeText = Text(panel, "Badge", "", 10.5f, 14, 34, PanelWidth - 28, 18);

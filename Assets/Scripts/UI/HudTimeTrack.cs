@@ -1125,7 +1125,8 @@ namespace Why.UI
         /// How far a plate reaches past a block, and past a single word: most of its softness lies outside the letters. Little
         /// over and under a block: the years of the graph's axis stand close over the key.
         /// </summary>
-        const float SpillX = 18f, SpillY = 8f, WordSpillX = 26f, WordSpillY = 17f;
+        public const float SpillX = 18f, SpillY = 8f;
+        const float WordSpillX = 26f, WordSpillY = 17f;
 
         /// <summary>How much of the picture a plate hides: blended in linear light, less lets the graph's lines through the letters.</summary>
         const float Cover = 0.96f;

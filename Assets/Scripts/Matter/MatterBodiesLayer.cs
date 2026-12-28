@@ -543,6 +543,9 @@ namespace Why.Matter
             public Vector3 End;
             public float Lit;
 
+            /// <summary>How much of it is there as an icon over the fan, and how much of its line is drawn (0 to 1).</summary>
+            public float Floats, Line;
+
             public int Id;
             public FacetMesh Facets, Finer;
 
@@ -656,7 +659,7 @@ namespace Why.Matter
                     LabelSpec label = new LabelSpec
                     {
                         Text = look == Look.Moon ? shell.Name : SpaceNames.Lines(shell.Name, shell.Width), Fixed = true, Priority = 60, SizePx = NamePx, Color = ViewNames.Bright,
-                        Ids = IdRange.Single(body.Id), Hidden = true, Tier = GlanceTier.Sizes, Glance = FirstGlance.Rank(shell.Name), OnClick = () => SpacePointer.Pick(shell)
+                        Ids = IdRange.Single(body.Id), Hidden = true, Glance = FirstGlance.Rank(shell.Name), OnClick = () => SpacePointer.Pick(shell)
                     };
                     names.Watch(ctx, label);
                     body.Names[spot.View] = label;
@@ -708,6 +711,7 @@ namespace Why.Matter
 
             names.ShadeWith(AddMesh, "NamesOfBodies", GraphMaterials.QueueMatter + 2, MatterBodies.NameShade);
             leads.Build(AddMesh);
+            ctx.Labels.Obstacles.Add(InTheWay);
             current = this;
             places = new SpacePlaces(Views, Search);
             FastFlight.Reset();
@@ -917,6 +921,7 @@ namespace Why.Matter
                     {
                         Size = body.Size, ToU = LiesAt(body, view), Radius = across * Edge(body.Look), Height = across * Edge(body.Look) * (Flat(body.Look) ? Mathf.Sin(spot.Above * Mathf.Deg2Rad) : 1),
                         Name = body.Names.ContainsKey(view) && (view != "overview" || FirstGlance.Rank(body.Shell.Name) > 0) ? body.Shell.Name.Length * letter : 0,
+                        Said = Mathf.Max(body.Shell.Name.Length, 0.78f * body.Shell.Width.Length) * letter,
                         Ride = mooned ? MoonWay * across : 0, Moon = mooned ? rides.Px * scale : 0,
                         Needed = body.Look is Look.Sky or Look.Galaxy or Look.Sun or Look.Earth or Look.YoungEarth
                     });
@@ -927,7 +932,6 @@ namespace Why.Matter
             CameraPose pose = own.Pose();
             SpaceChain.Room room = RoomOf(view, warp, pose);
             SpaceLaw law = SpaceLaw.For(view, warp, ScreenLayout.IsPortrait);
-            SpaceChain.Dump(view, all, looks.ConvertAll(l => l.ToString()).ToArray(), law, warp, pose, room); // TEMP
             return stop =>
             {
                 SpaceChain.Place[] found = new SpaceChain.Place[all.Count], byLook = new SpaceChain.Place[Enum.GetValues(typeof(Look)).Length];
@@ -976,10 +980,14 @@ namespace Why.Matter
             Camera cam = rig.Cam;
             float tan = 2 * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad) / Mathf.Max(cam.pixelHeight, 1);
             leads.Begin();
+            ticked = Time.frameCount;
+            // (in the whole graph the names that its first picture leaves out come with somebody who comes nearer, and the tour does without them)
+            bool every = lastView != "overview" || !FirstGlance.Held && !GraphRoot.Instance.TourActive;
             foreach (Body body in bodies)
             {
                 bool here = body.Now.HasValue && (body.Look != Look.Moon || earth != null), lights = here && body.Alpha <= 0;
                 float alpha, grown = 1;
+                body.Floats = body.Line = 0;
                 if (grows && here)
                 {
                     if (body.Look != Look.Moon) Ride(body, front.x, front.y);
@@ -1017,7 +1025,7 @@ namespace Why.Matter
                 bool shown = alpha > 0.002f;
                 if (body.Renderer.enabled != shown) body.Renderer.enabled = shown;
                 if (body.Head != null) body.Head.Shown = shown;
-                if (body.Name != null && body.Name.Hidden == (here && !leaving && alpha > 0.5f && names.There && !(moonHid && body == moon) && !Said(body)))
+                if (body.Name != null && body.Name.Hidden == (here && !leaving && alpha > 0.5f && names.There && (every || body.Name.Glance > 0) && !(moonHid && body == moon) && !Said(body)))
                 {
                     body.Name.Hidden = !body.Name.Hidden;
                     moved = true;
@@ -1056,7 +1064,8 @@ namespace Why.Matter
                 Set(body, at, rig.Cam);
                 if (body.Leads)
                 {
-                    float edge = body.Drawn * Edge(body.Look), there = alpha * (grows ? Mathf.Clamp01(3 * body.S / body.To.S - 2) : 1);
+                    float edge = body.Drawn * Edge(body.Look), there = body.Line = alpha * (grows ? Mathf.Clamp01(3 * body.S / body.To.S - 2) : 1);
+                    body.Floats = alpha;
                     if (Flat(body.Look)) leads.Add(at + Vector3.ProjectOnPlane(body.End - at, body.Turn * Vector3.up).normalized * edge, 0, body.End, there, body.Lit);
                     else leads.Add(at, edge, body.End, there, body.Lit);
                 }
@@ -1135,6 +1144,24 @@ namespace Why.Matter
             head.Tick();
         }
 
+        int ticked;
+
+        /// <summary>No name but its own lies on an icon that floats over the fan, or on the line that leads from it.</summary>
+        void InTheWay(List<Obstacle> into)
+        {
+            if (Time.frameCount - ticked > 1) return;
+            Camera cam = GraphRoot.Instance.Rig.Cam;
+            float px = LabelSystem.UiScale;
+            foreach (Body body in bodies)
+            {
+                if (body.Floats < 0.3f || !body.Now.HasValue) continue;
+                Vector3 at = cam.WorldToScreenPoint(body.Place.position), end = cam.WorldToScreenPoint(body.End);
+                if (at.z <= 0) continue;
+                into.Add(new Obstacle { From = at, To = at, Half = 0.8f * Oval(body.Look, body.Now.Value, body.Drawn * GraphRoot.Instance.Rig.PixelsPerUnit(body.Place.position), px), Of = body.Name });
+                if (body.Line > 0.3f && end.z > 0) into.Add(new Obstacle { From = at, To = end, Half = 2 * px * Vector2.one, Of = body.Name });
+            }
+        }
+
         /// <summary>The arrow of the tour says the name of what it points at: the body does not say it again.</summary>
         bool Said(Body body) => director != null && body.Thing != null && director.AttentionTarget == body.Thing;
 
@@ -1173,12 +1200,16 @@ namespace Why.Matter
                     3 => new Vector2(0, high + 28),
                     _ => new Vector2(0, -high - 22)
                 }, body == moon ? 0 : 1.5f);
-                // a name of the first picture must stand: where its place is cut by the edge or taken, it slides to a side, or goes over
-                if (FirstGlance.Held && body.Name.Glance > 0 && side is 0 or 3)
+                // a name of the first picture must stand: where its place is cut by the edge or taken, it slides to a side, or goes over; one that comes later, for which no place was
+                // looked for, takes the first side of its icon that is free
+                if (lastView != "overview" || body == moon) body.Name.Fallbacks = null;
+                else if (side is 0 or 3)
                 {
                     Vector2[] others = body.Name.Fallbacks ??= new Vector2[3];
-                    others[0] = new Vector2(0.5f * body.Name.Width, -high - 22);
-                    others[1] = new Vector2(-0.5f * body.Name.Width, -high - 22);
+                    float wide = 0.5f * body.Name.Width;
+                    bool first = body.Name.Glance > 0;
+                    others[0] = first ? new Vector2(wide, -high - 22) : new Vector2(half + 12 + wide, 0);
+                    others[1] = first ? new Vector2(-wide, -high - 22) : new Vector2(-half - 12 - wide, 0);
                     others[2] = new Vector2(0, high + 28);
                 }
             }

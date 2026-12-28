@@ -271,7 +271,11 @@ namespace Why.Frontier
             FrontierState.LensChanged -= OnLens;
         }
 
-        void OnLens(Lens lens) => Ebb(lens == Lens.People);
+        void OnLens(Lens lens)
+        {
+            Ebb(lens == Lens.People);
+            Relay();
+        }
 
         /// <summary>The sea tells who owns more: when another question is asked, or one goes back to the clock, it falls. Where people stand it is back at the viewer's feet, once they have a place.</summary>
         void Ebb(bool people)
@@ -450,8 +454,8 @@ namespace Why.Frontier
             slot.Bottom = Mathf.Min(slot.Bottom, floor - Asked);
             float x = slot.Line;
             Put(scrim.rectTransform, 0, slot.Top - 110, x + (tall ? 30 : 200), slot.Bottom - slot.Top + 190);
-            // a tall screen has no words on the thread's right
-            Put(column, 20, slot.Top - 40, tall ? x - 10 : x + 104, slot.Bottom - slot.Top + 40);
+            // a tall screen has no words on the thread's right, but for those that say how many follow
+            Put(column, 20, slot.Top - 40, x + (!tall ? 104 : FrontierState.Lens == Lens.Attention ? 48 : -10), slot.Bottom - slot.Top + 40);
             // it takes no more of a tall screen than a thumb needs: the lands begin right beside it
             Put(hot, 20, slot.Top, tall ? x - 6 : x + 6, slot.Bottom - slot.Top + 12);
             float w = HudKit.Measure(tens, tens.text).x;

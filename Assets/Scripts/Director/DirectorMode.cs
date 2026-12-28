@@ -102,8 +102,8 @@ namespace Why.Director
         string captionLine, captionBroken; // in one line, and in two for where one has no room beside the ring
         bool captionTwo;
 
-        /// <summary>The ring at the arrow's tip, and on a portrait screen the short arrow itself, as blocks that move the graph's labels aside (LabelSystem.MoveAside) while they show.</summary>
-        RectTransform ringKeepOut, wayKeepOut;
+        /// <summary>The ring at the arrow's tip as a block that moves the graph's labels aside (LabelSystem.MoveAside) while it shows; the arrow itself does so by <see cref="ArrowInTheWay"/>.</summary>
+        RectTransform ringKeepOut;
 
         /// <summary>How broad the arrow is with its head, and a little (canvas units).</summary>
         const float ArrowBreadth = 16f;
@@ -338,11 +338,7 @@ namespace Why.Director
             ringKeepOut.sizeDelta = Vector2.one * 2f * (AttentionArrow.RingRadius + 2f);
             ringKeepOut.gameObject.SetActive(false);
             LabelSystem.MoveAside(ringKeepOut);
-            wayKeepOut = UiFactory.Rect(layer, "WayKeepOut");
-            wayKeepOut.anchorMin = wayKeepOut.anchorMax = Vector2.zero;
-            wayKeepOut.pivot = new Vector2(0.5f, 0.5f);
-            wayKeepOut.gameObject.SetActive(false);
-            LabelSystem.MoveAside(wayKeepOut);
+            root.Labels.Obstacles.Add(ArrowInTheWay);
             caption = UiFactory.Text(layer, "Caption", "", CaptionSize, GraphStyle.Text, TextAlignmentOptions.MidlineLeft);
             caption.textWrappingMode = TextWrappingModes.NoWrap;
             caption.rectTransform.anchorMin = caption.rectTransform.anchorMax = Vector2.zero;
@@ -1062,19 +1058,15 @@ namespace Why.Director
                 // the ring stands at a target on screen (a clamped one gets none)
                 ringKeepOut.anchoredPosition = tip;
                 if (ringKeepOut.gameObject.activeSelf == clamped) ringKeepOut.gameObject.SetActive(!clamped);
-                bool shortWay = ScreenLayout.IsPortrait && !clamped;
-                wayKeepOut.anchoredPosition = 0.5f * (start + tip);
-                wayKeepOut.sizeDelta = new Vector2(Mathf.Abs(start.x - tip.x), Mathf.Abs(start.y - tip.y)) + ArrowBreadth * Vector2.one;
-                if (wayKeepOut.gameObject.activeSelf != shortWay) wayKeepOut.gameObject.SetActive(shortWay);
                 float captionAlpha = alpha * Smooth(Mathf.InverseLerp(0.5f, 1f, arrowReveal));
-                PlaceCaption(tip, clamped, offscreenDir, captionAlpha, size);
+                PlaceCaption(start, outward, tip, clamped, offscreenDir, captionAlpha, size);
                 if (captionAlpha > 0.5f && captionWidth > 0) Said(true);
                 KeepPanelClear(panelRect, tip, clamped, size);
             }
             else
             {
                 arrow.ClearArrow(alpha);
-                KeepOut(false);
+                if (ringKeepOut.gameObject.activeSelf) ringKeepOut.gameObject.SetActive(false);
                 SetCaptionAlpha(0);
             }
 
@@ -1111,6 +1103,8 @@ namespace Why.Director
             captionLine = CaptionText(arrowTarget, arrowCaption);
             captionBroken = Broken(captionLine);
             captionDate = captionLine.Contains(DateGap) ? arrowTarget.When(arrowTarget.YearsAgo) : null;
+            const string ago = " years ago";
+            captionYears = captionDate != null && captionDate.EndsWith(ago, System.StringComparison.Ordinal) ? captionDate.Substring(0, captionDate.Length - ago.Length) : null;
             captionWidth = caption.GetPreferredValues(captionLine).x;
             brokenWidth = caption.GetPreferredValues(captionBroken).x;
             captionTwo = false;
@@ -1135,17 +1129,26 @@ namespace Why.Director
         {
             attentionShown = false;
             arrow.ClearArrow(0);
-            KeepOut(false);
+            if (ringKeepOut.gameObject.activeSelf) ringKeepOut.gameObject.SetActive(false);
             arrow.Markers.Clear();
             arrow.Animate(dt);
             SetCaptionAlpha(0);
             Said(false);
         }
 
-        void KeepOut(bool on)
+        /// <summary>No name stands across the arrow.</summary>
+        void ArrowInTheWay(List<Obstacle> into)
         {
-            if (ringKeepOut.gameObject.activeSelf != on) ringKeepOut.gameObject.SetActive(on);
-            if (wayKeepOut.gameObject.activeSelf != on) wayKeepOut.gameObject.SetActive(on);
+            if (!attentionShown || arrowTarget == null) return;
+            float scale = canvas.scaleFactor;
+            const int pieces = 10;
+            Vector2 last = arrow.On(0) * scale;
+            for (int i = 1; i <= pieces; i++)
+            {
+                Vector2 next = arrow.On(i / (float)pieces) * scale;
+                into.Add(new Obstacle { From = last, To = next, Half = 0.5f * ArrowBreadth * scale * Vector2.one, MovesAside = true });
+                last = next;
+            }
         }
 
         /// <summary>
@@ -1165,7 +1168,7 @@ namespace Why.Director
         readonly List<LabelSpec> saidTwice = new List<LabelSpec>();
         readonly List<(LabelSpec spec, Rect letters, float em)> onScreen = new List<(LabelSpec, Rect, float)>();
         float nextSaid;
-        string captionDate;
+        string captionDate, captionYears; // as a caption has it, and as a mark of the axis
 
         void Said(bool beside)
         {
@@ -1184,7 +1187,7 @@ namespace Why.Director
             root.Labels.Shown(onScreen);
             foreach ((LabelSpec s, Rect _, float _) in onScreen)
             {
-                if (s.Twin || s.AnchorKey != arrowTarget.Key && !SameWords(s.Text, captionDate)) continue;
+                if (s.Twin || s.AnchorKey != arrowTarget.Key && !SameWords(s.Text, captionDate) && !SameWords(s.Text, captionYears)) continue;
                 s.Twin = true;
                 saidTwice.Add(s);
                 root.Labels.MarkDirty();
@@ -1212,31 +1215,35 @@ namespace Why.Director
 
         /// <summary>
         /// Names the target beside its ring, on the far side from the incoming arrow so the line never
-        /// crosses the text (for clamped targets: inward from the screen edge).
+        /// crosses the text (for clamped targets: inward from the screen edge). On the clock, where all that
+        /// surrounds a ring is full, a wide screen has it at the arrow's other end, on the dark beside the card.
         /// </summary>
-        void PlaceCaption(Vector2 tip, bool clamped, Vector2 offscreenDir, float alpha, Vector2 size)
+        void PlaceCaption(Vector2 start, Vector2 outward, Vector2 tip, bool clamped, Vector2 offscreenDir, float alpha, Vector2 size)
         {
             SetCaptionAlpha(alpha);
             if (alpha <= 0.001f) return;
 
-            float gap = clamped ? 20f : AttentionArrow.RingRadius + 10f;
+            float gap = clamped ? 20f : AttentionArrow.RingRadius + 10f, along = Mathf.Abs(tip.x - start.x) - 2 * gap;
+            bool atCard = !clamped && !ScreenLayout.IsPortrait && !GraphScene.IsEconomy && GraphWarp.Current.Unroll < 0.5f && Mathf.Abs(outward.x) > 0.5f && along > brokenWidth;
             float toLeft = tip.x - gap - 12f, toRight = size.x - 12f - tip.x - gap;
             // in a narrow window neither side may hold one line: then the date goes under the name (and stays there while the picture drifts)
-            bool two = captionWidth > Mathf.Max(toLeft, toRight) - (captionTwo ? 24f : 0f);
+            bool two = captionWidth > (atCard ? along : Mathf.Max(toLeft, toRight)) - (captionTwo ? 24f : 0f);
             if (two != captionTwo)
             {
                 captionTwo = two;
                 caption.text = two ? captionBroken : captionLine;
             }
 
-            float width = two ? brokenWidth : captionWidth, high = (two ? 2 : 1) * CaptionSize * 1.35f;
-            bool left = clamped ? offscreenDir.x > 0.3f : arrow.TipDirection.x < -0.3f;
-            if (width > (left ? toLeft : toRight)) left = toLeft > toRight;
+            float width = two ? brokenWidth : captionWidth, high = (two ? 2 : 1) * CaptionSize * 1.35f, edge = 0.5f * high + 7f;
+            bool left = atCard ? outward.x < 0 : clamped ? offscreenDir.x > 0.3f : arrow.TipDirection.x < -0.3f;
+            if (!atCard && width > (left ? toLeft : toRight)) left = toLeft > toRight;
 
-            float y = clamped ? tip.y - offscreenDir.y * 24f : tip.y, edge = 0.5f * high + 7f;
+            float y = clamped ? tip.y - offscreenDir.y * 24f : tip.y;
             // a name too long even so keeps inside the window
             float over = Mathf.Max(0, width - (left ? toLeft : toRight));
-            Vector2 pos = new Vector2(tip.x + (left ? over - gap : gap - over), Mathf.Clamp(y, edge, size.y - edge));
+            // (at the card on that side of the arrow which it does not bend to)
+            Vector2 pos = atCard ? new Vector2(start.x, start.y + (tip.y > start.y ? -1 : 1) * (0.5f * high + 9f)) : new Vector2(tip.x + (left ? over - gap : gap - over), y);
+            pos.y = Mathf.Clamp(pos.y, edge, size.y - edge);
             RectTransform rt = caption.rectTransform;
             rt.pivot = new Vector2(left ? 1 : 0, 0.5f);
             rt.anchoredPosition = pos;

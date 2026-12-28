@@ -1083,16 +1083,17 @@ namespace Why.Causes
             else if (!clock && inside.y < -0.7f)
             {
                 // under the axis, on the first row that has room, a little aside before one row lower; at the screen's edge it
-                // leans away from it
+                // leans away from it, and where the line runs aslant a long name slides along until neither end meets that
                 int edge = Edge(p);
-                float x = edge == 1 ? -9 : edge == 2 ? 9 : 0;
                 if (edge > 0) label.Align = edge == 1 ? TextAlignmentOptions.Left : TextAlignmentOptions.Right;
-                label.PixelOffset = new Vector2(x, -52);
-                label.Fallbacks = new[]
+                Vector2 At(float row, float aside)
                 {
-                    new Vector2(x - 22, -52), new Vector2(x + 22, -52), new Vector2(x, -74), new Vector2(x - 22, -74), new Vector2(x + 22, -74),
-                    new Vector2(x, -96), new Vector2(x, -118)
-                };
+                    float x = edge == 1 ? -9 : edge == 2 ? 9 : Slide(p, row);
+                    return new Vector2(edge > 0 || x == 0 ? x + aside : x + Mathf.Sign(x) * (aside + Mathf.Abs(aside)), row);
+                }
+
+                label.PixelOffset = At(-52, 0);
+                label.Fallbacks = new[] { At(-52, -22), At(-52, 22), At(-74, 0), At(-74, -22), At(-74, 22), At(-96, 0), At(-118, 0) };
             }
             else if (upright && !touched)
             {
@@ -1121,6 +1122,20 @@ namespace Why.Causes
             }
 
             Put(label, p);
+        }
+
+        /// <summary>How far aside of its light (px at 1080p) the middle of a name stands in a row so far under that, so that our line, which may run aslant over it, keeps off both its ends.</summary>
+        float Slide(TurningPoint p, float row)
+        {
+            Camera cam = root.Rig.Cam;
+            float px = ScreenLayout.LabelScale;
+            Vector2 light = dots[p.Index].Screen, older = cam.WorldToScreenPoint(GraphWarp.ToWorld(p.Arc + 0.004f, 0, 0)), younger = cam.WorldToScreenPoint(GraphWarp.ToWorld(p.Arc - 0.004f, 0, 0)),
+                rim = cam.WorldToScreenPoint(dots[p.Index].World + GraphWarp.NormalAt(p.Arc, GraphWarp.Current) * SpaceThread.HalfBreadth(p.Arc));
+            float across = younger.x - older.x, half = 0.5f * NameWidth(p) / px;
+            if (Mathf.Abs(across) < 1) return 0;
+            // between the upper edge of its letters and the lower edge of the line, at the light
+            float slope = (younger.y - older.y) / across, room = Mathf.Max(0, -row - 15 - (rim - light).magnitude / px);
+            return Mathf.Abs(slope) * half <= room ? 0 : Mathf.Sign(slope) * (half - room / Mathf.Abs(slope));
         }
 
         /// <summary>Whether something of the picture stands where a name beside our line would (pixels from the bottom left).</summary>

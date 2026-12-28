@@ -293,9 +293,12 @@ namespace Why.Matter
             names.Bare(names.Fine(ctx, new LabelSpec
             {
                 Text = a.Label, Data = new Vector3(Mathf.Max(a.U, GraphStyle.HandoffFadeStartArc), GraphStyle.MatterY, 0), Priority = priority, SizePx = tier == 1 ? 15 : 14, Color = tier == 1 ? GraphStyle.Text : Quiet,
-                Align = TextAlignmentOptions.Left, PixelOffset = new Vector2(6, 8), AnchorKey = a.Key, HandoffFade = true, Ids = nameIds, Plate = Axis.TimeAxisLayer.Behind
+                Align = TextAlignmentOptions.Left, PixelOffset = new Vector2(6, 8), AnchorKey = a.Key, HandoffFade = true, Ids = nameIds, Plate = OnTheLine
             }, MatterBodiesLayer.StandsIn(item.Id)));
         }
+
+        /// <summary>What a name stands on that comes from close by: there our own line is broad and bright, and the name lies on it.</summary>
+        static readonly Color OnTheLine = new Color(0.012f, 0.009f, 0.011f, 0.95f);
 
         /// <summary>Text a step back from the names, still easy to read over the fan.</summary>
         static readonly Color Quiet = new Color(0.82f, 0.82f, 0.85f);
@@ -318,7 +321,10 @@ namespace Why.Matter
                 double after = e.AfterBigBangYears ?? 0;
                 string name = PlainNames.TryGetValue(e.Id, out string plain) ? plain : a.Label;
                 bool ladder = mark.AtBigBang;
-                if (ladder && after > 0) name += "  <color=#CF8570>" + SinceBigBang(after) + "</color>";
+                // (the first stars, the ladder's last row: their time is a model's, nobody has seen them)
+                bool foot = e.Id == "first_stars";
+                string plainly = name;
+                if ((ladder || foot) && after > 0) name += "  <color=#CF8570>" + (foot ? "\u2248 " : "") + SinceBigBang(after) + "</color>";
                 bool first = e.Id == "big_bang";
                 if (first)
                 {
@@ -345,15 +351,13 @@ namespace Why.Matter
                 LabelSpec label = shown ? names.Own(ctx, Label(), views) : null;
                 if (TooMany.Contains(e.Id)) names.Wide(label);
                 if (SaidByCauses.Contains(e.Id)) names.InTour(label);
-                if (ladder)
-                {
-                    label ??= names.Fine(ctx, Label(), null, "cosmos");
-                    names.Bare(label);
-                }
-                else
+                if (ladder) label ??= names.Fine(ctx, Label(), null, "cosmos");
+                if (ladder || foot) names.Bare(label);
+                if (!ladder)
                 {
                     LabelSpec near = Label();
-                    near.Plate = Axis.TimeAxisLayer.Behind;
+                    near.Text = plainly;
+                    near.Plate = OnTheLine;
                     names.Bare(names.Fine(ctx, near, SaidByLife.TryGetValue(e.Id, out string[] life) ? life : views));
                 }
             }

@@ -106,6 +106,13 @@ namespace Why.Matter
                 }
             }
 
+            // and the rules beside them, with the strand that runs from there to the Big Bang
+            List<Rect> rules = new List<Rect>();
+            List<Vector2[]> strands = new List<Vector2[]>();
+            Laws.RootsLayer.Keeps(ViewPresets.Get(view), warp, pose, rules, strands);
+            foreach (Vector2[] strand in strands)
+                for (int i = 1; i < strand.Length; i++) fan.Add((strand[i - 1], strand[i]));
+
             Vector2 tip = SpaceChain.Project(GraphWarp.OnPath(law.Along(reading.size, law.Ends), law.Outward(law.Ends), GraphStyle.MatterY, warp), pose, wide, high);
             Rect keep = Rect.MinMaxRect(Edge * unit + half.x, 0.3f * high, wide - Edge * unit - half.x, high - (tall ? HeadTall : HeadWide) * unit - half.y);
             tip = new Vector2(Mathf.Clamp(tip.x, 0, wide), Mathf.Clamp(tip.y, 0, high));
@@ -123,6 +130,8 @@ namespace Why.Matter
             {
                 foreach ((Vector2 a, Vector2 b) in fan)
                     if (SpaceChain.Runs(a, b, at, half + Apart * px * Vector2.one)) return false;
+                foreach (Rect r in rules)
+                    if (r.Overlaps(new Rect(at - half, 2 * half))) return false;
                 return true;
             }
         }

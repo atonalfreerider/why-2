@@ -439,6 +439,7 @@ namespace Why.Matter
                     rock.Material = FacetMesh.Material(GraphMaterials.QueueLife + 6);
                     if (rock.Material == null) return;
                     rock.Material.SetFloat("_Lift", 1.1f);
+                    rock.Material.SetFloat("_ZWrite", 0); // the names it passes stay readable over it
                     rock.Renderer = AddMesh("Rock " + p.Id, rock.Facets.ToMesh("Rock " + p.Id, new Bounds(Vector3.zero, Vector3.one * 6)), rock.Material);
                     rock.Renderer.enabled = false;
                     rock.Facets = null;

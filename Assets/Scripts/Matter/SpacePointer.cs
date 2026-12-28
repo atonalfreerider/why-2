@@ -29,10 +29,7 @@ namespace Why.Matter
 
         const float LightSpeed = 7;
 
-        /// <summary>The pointer is on a blade of space, an icon, its line or its name.</summary>
-        public static bool OnBlade => Over != null;
-
-        /// <summary>What it is on, or what a tap holds; or null.</summary>
+        /// <summary>What the pointer is on, or what a tap holds, of the blades of space, the icons, their lines and names; or null.</summary>
         public static SpaceShell Over { get; private set; }
 
         static SpacePointer current;

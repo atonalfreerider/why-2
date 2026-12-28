@@ -8,10 +8,9 @@ namespace Why
     /// <summary>What a name belongs to, for bringing it back: pointing at a tier brings that tier's names.</summary>
     public enum GlanceTier : byte
     {
-        /// <summary>Comes only with somebody who comes nearer.</summary>
+        /// <summary>Comes only with somebody who comes nearer (what an icon or a blade is called says the card at the pointer).</summary>
         None,
 
-        Sizes,
         Line,
         Lands,
 
@@ -89,10 +88,8 @@ namespace Why
             Camera cam = rig.Cam;
             if (!cam.pixelRect.Contains(at)) return GlanceTier.None;
             if (OnLine(cam, at)) return GlanceTier.Line;
-            Ray ray = cam.ScreenPointToRay(at);
-            if (MatterBodiesLayer.Under(rig, at, out _)) return GlanceTier.Sizes;
-            if (OnLand(rig, ray)) return GlanceTier.Lands;
-            return SpacePointer.OnBlade ? GlanceTier.Sizes : GlanceTier.None;
+            // (an icon stands before the lands)
+            return !MatterBodiesLayer.Under(rig, at, out _) && OnLand(rig, cam.ScreenPointToRay(at)) ? GlanceTier.Lands : GlanceTier.None;
         }
 
         static bool OnLine(Camera cam, Vector2 at)

@@ -819,7 +819,7 @@ namespace Why.Laws
         {
             Vector2 screen = Screen_ * l.zoom;
             float high = Mathf.Max(0, l.size[1] - screen.y), top = l.corner[1];
-            float from_ = kind != null && l.eqs.TryGetValue(RootsData.KindKey + kind, out float[] at) ? Mathf.Clamp(top - at[1] - 130 * l.zoom, 0, high) : 0;
+            float from_ = kind != null && l.eqs.TryGetValue(RootsData.KindKey + kind, out float[] at) ? Mathf.Clamp(top - at[1] - 155 * l.zoom, 0, high) : 0;
             // (a screen higher than the page, or than the one it was made for, has it in its middle)
             float spare = Mathf.Max(0, screen.y - l.size[1]) * 0.5f;
             return new Vector2(l.corner[0] + l.size[0] * 0.5f, top + spare - from_ - screen.y * 0.5f);
@@ -1057,6 +1057,11 @@ namespace Why.Laws
             stepped = Mathf.MoveTowards(stepped, LawDesk.Shown != null && stand == Stand.Rules && !root.TourActive ? 1 : 0, GraphTime.Delta * 3);
             RootsSheet s = visible && !root.TourActive ? Standing() : null;
             bool small = stand != Stand.Rules;
+            // what a flight brings under a pointer that has not moved since is not what it points at
+            Vector2 screen = PointerInput.Position;
+            bool released = PointerInput.ReleasedThisFrame, pressed = PointerInput.PressedThisFrame;
+            if (rig.Flying) (waits, waitsAt) = (true, screen);
+            else if (pressed || (screen - waitsAt).sqrMagnitude > 16 * LabelSystem.UiScale * LabelSystem.UiScale) waits = false;
             RootItem at = null;
             bool star = false;
             int question = -1;
@@ -1070,11 +1075,6 @@ namespace Why.Laws
                 return;
             }
 
-            Vector2 screen = PointerInput.Position;
-            bool released = PointerInput.ReleasedThisFrame, pressed = PointerInput.PressedThisFrame;
-            // what a flight brings under a pointer that has not moved since is not what it points at
-            if (rig.Flying) (waits, waitsAt) = (true, screen);
-            else if (pressed || (screen - waitsAt).sqrMagnitude > 16 * LabelSystem.UiScale * LabelSystem.UiScale) waits = false;
             // at a press and its release the interface is asked afresh: its own answer is from the last movement, and after a card was closed
             // by key it would still say that the card is under the pointer
             bool ui = Hud.SheetUp || ((released || pressed) && !PointerInput.IsXr ? OverUiNow(screen) : HudKit.PointerOverUi());

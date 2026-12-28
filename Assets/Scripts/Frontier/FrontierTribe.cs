@@ -239,7 +239,7 @@ namespace Why.Frontier
             }
         }
 
-        /// <summary>Turns, grows and carries a run of vertices about a point: a flower opens and leans, a halo faces the eye.</summary>
+        /// <summary>Turns, grows and carries a run of vertices about a point: a crown leans on its forks, a halo faces the eye.</summary>
         public void Turn(Vector3[] rest, int vertex, int count, Vector3 about, Quaternion turn, float grow, Vector3 by)
         {
             Vector3 x = turn * new Vector3(grow, 0, 0), y = turn * new Vector3(0, grow, 0), z = turn * new Vector3(0, 0, grow);
@@ -585,7 +585,7 @@ namespace Why.Frontier
     }
 
     /// <summary>
-    /// What is taken on the screen of the composed view, in cells: nobody stands where they would hide a river, a flower or a word,
+    /// What is taken on the screen of the composed view, in cells: nobody stands where they would hide a river, a crown or a word,
     /// or somebody closer. Points are pixels from the top left; the cells reach a little beyond the screen.
     /// </summary>
     internal sealed class Crowding
@@ -778,7 +778,7 @@ namespace Why.Frontier
 
         /// <summary>
         /// Gathers a person's people and draws them; they look as they did as <paramref name="born"/>, in another year.
-        /// <paramref name="room"/> is what the rivers, the flowers and the words take on the screen, <paramref name="words"/> are those
+        /// <paramref name="room"/> is what the rivers, the crowns and the words take on the screen, <paramref name="words"/> are those
         /// no line may run through, <paramref name="star"/> is what everybody looks up at. Nearer to the eye than <paramref name="fold"/>
         /// patches nobody can be: the shader folds up strokes that near.
         /// </summary>

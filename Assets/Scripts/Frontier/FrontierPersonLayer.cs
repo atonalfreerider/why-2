@@ -709,7 +709,7 @@ namespace Why.Frontier
         /// <summary>What a part of the scene shows, and so when: the person, on a dimmer land, at all times, the rest only while the years rest, their money and their people under the lenses that ask for them.</summary>
         enum Belongs { Person, Scene, Money, People }
 
-        LightMesh veil, stage, bed, glow, haze, bonds, grains, wall, things, blossoms, self, figures, sparks;
+        LightMesh veil, stage, bed, glow, haze, bonds, grains, wall, things, plates, self, figures, sparks;
         Transform veilPlace;
         readonly List<(Material material, Belongs to)> materials = new List<(Material, Belongs)>();
         readonly List<MeshRenderer> renderers = new List<MeshRenderer>();
@@ -723,14 +723,17 @@ namespace Why.Frontier
             public readonly Vector2[] Across = new Vector2[Steps * Columns];
 
             public float Span;
+
+            /// <summary>How high over the ground each of its points runs: close to the person it rises to the mind.</summary>
+            public readonly float[] Lift = new float[Steps];
         }
 
         readonly Way trunk = new Way(), lower = new Way(), thread = new Way();
         readonly Way[] strands = new Way[Five];
-        readonly Vector2[] flowers = new Vector2[Five], tips = new Vector2[Five];
-        readonly float[] bloom = new float[Five];
-        readonly int[] petals = new int[Five + 1];   // where each flower begins in its mesh
-        Vector3[] still;                             // and the flowers at rest
+        readonly Vector2[] ends = new Vector2[Five], tips = new Vector2[Five];
+        readonly float[] broad = new float[Five];
+        readonly int[] begins = new int[Five + 1];   // where each crown begins in its mesh
+        Vector3[] still;                             // and the crowns at rest
         readonly Vector3[] marks = new Vector3[2 * Five];   // where each want and fear can be pointed at
         Vector3 crown;                                      // and over the wall, where the names of the fears stand
         float wallEnd;                                      // where the wall's near end is on the screen
@@ -767,7 +770,7 @@ namespace Why.Frontier
             grains = Piece("Grains", LightMesh.Kind.Packets, 16384, GraphMaterials.Packets(Color.white, 1, Ground + 6, true), Belongs.Money);
             wall = Piece("Wall", LightMesh.Kind.Sheet, 2048, Sheet(Ground + 8, false), Belongs.Money);
             things = Piece("Edges", LightMesh.Kind.Line, 1024, GraphMaterials.Line(Color.white, 1, Ground + 9), Belongs.Money);
-            blossoms = Piece("Blossoms", LightMesh.Kind.Line, 4096, GraphMaterials.Line(Color.white, 1, Ground + 10), Belongs.Money);
+            plates = Piece("Crowns", LightMesh.Kind.Sheet, 4096, Sheet(Ground + 10, false), Belongs.Money);
             figures = Piece("Figures", LightMesh.Kind.Line, 32768, GraphMaterials.Line(Color.white, 1, Figures, false), Belongs.People);
             self = Piece("Self", LightMesh.Kind.Line, 8192, GraphMaterials.Line(Color.white, 1, Figures + 2, false), Belongs.Person);
             sparks = Piece("Sparks", LightMesh.Kind.Line, 2048, GraphMaterials.Line(Color.white, 1, Figures + 4), Belongs.People);
@@ -1061,7 +1064,7 @@ namespace Why.Frontier
             Vector3 eye = root.InverseTransformPoint(cam.position), ahead = root.InverseTransformDirection(cam.forward);
             Wake();
             Face(eye, ahead, root.InverseTransformDirection(cam.up));
-            if (!grains.Growing && !things.Growing && !blossoms.Growing && !haze.Growing) Thin(eye, ahead);
+            if (!grains.Growing && !things.Growing && !plates.Growing && !haze.Growing) Thin(eye, ahead);
             Breathe();
             tribe.Tick(age, rig.Pose.Yaw, who.Temper, people * calm, eye, ahead);
             float turned = Mathf.Abs(Mathf.DeltaAngle(rig.Pose.Yaw, view.Yaw));
@@ -1134,13 +1137,13 @@ namespace Why.Frontier
             grains.Clear();
             wall.Clear();
             things.Clear();
-            blossoms.Clear();
+            plates.Clear();
             room.Clear();
             parts.Clear();
             Floor();
             Rivers();
             Wall();
-            Blossoms();
+            Crowns();
             Rooting();
             Labels();
             bed.Build();
@@ -1150,8 +1153,8 @@ namespace Why.Frontier
             grains.Build();
             wall.Build();
             things.Build();
-            blossoms.Build();
-            still = blossoms.CopyShape();
+            plates.Build();
+            still = plates.CopyShape();
         }
 
         /// <summary>Their people, and what these add to the ground.</summary>
@@ -1198,7 +1201,7 @@ namespace Why.Frontier
             haze.Shine(age);
             wall.Shine(age);
             things.Shine(age);
-            blossoms.Shine(age);
+            plates.Shine(age);
         }
 
         /// <summary>Strokes that belong together, with points along them.</summary>
@@ -1266,7 +1269,7 @@ namespace Why.Frontier
                 float score = -0.5f * Mathf.Abs(Mathf.DeltaAngle(looking, view.Yaw)) / 180, high = 0.45f * PersonView.Room.Size;
                 for (int i = 0; i < Five; i++)
                 {
-                    score += 0.35f * Mathf.Clamp(ground.At(flowers[i].x, flowers[i].y) / 10, -1, 1) + 0.5f * Mathf.Min(1, (tips[i] - view.Me).magnitude / high);
+                    score += 0.35f * Mathf.Clamp(ground.At(ends[i].x, ends[i].y) / 10, -1, 1) + 0.5f * Mathf.Min(1, (tips[i] - view.Me).magnitude / high);
                     score -= 0.5f * Mathf.Clamp01((Rock(i) - 2) / 4);
                     for (int j = 1; j < Steps; j++) score -= 0.12f * Mathf.Max(0, (strands[i].At[j] - strands[i].At[j - 1]).magnitude - 2);
                 }
@@ -1277,10 +1280,10 @@ namespace Why.Frontier
             }
         }
 
-        /// <summary>By how many patches the ground beside a flower comes out toward the eye: on a cliff the rock there would hide half of it.</summary>
+        /// <summary>By how many patches the ground beside a crown comes out toward the eye: on a cliff the rock there would hide half of it.</summary>
         float Rock(int i)
         {
-            float deep = view.Deep(ground.On(flowers[i])), most = 0;
+            float deep = view.Deep(ground.On(ends[i])), most = 0;
             for (int side = -1; side <= 1; side += 2)
             {
                 if (view.Under(tips[i] + new Vector2(0.04f * side * PersonView.Room.Size, 0), out Vector2 next)) most = Mathf.Max(most, deep - view.Deep(ground.On(next)));
@@ -1306,7 +1309,7 @@ namespace Why.Frontier
             place = Feet();
             PersonView there = new PersonView(ground) { Pitch = view.Pitch };
             float side = land.PersonSide, to = closer ? PersonView.Room.Near : PersonView.Room.Far, far = to / side, at = 0.85f * far;
-            // closer in, the flowers are not to grow in under the card
+            // closer in, the crowns are not to come in under the card
             there.Face(view.Yaw, far, closer && !PersonView.Upright ? 0.012f : 0);
             // the rig holds its target to the land, whose every fold is not in the ground the view was found on: the eye stays, the target gives way
             float Above(float deep)
@@ -1396,7 +1399,7 @@ namespace Why.Frontier
             Vector2 middle = Vector2.zero;
             for (int i = 0; i < Five; i++)
             {
-                flowers[i] = view.Near(view.Me + new Vector2(wideRoom * f.Fan[i].x, -highRoom * f.Fan[i].y), 27, Clear * Fold, out tips[i]);
+                ends[i] = view.Near(view.Me + new Vector2(wideRoom * f.Fan[i].x, -highRoom * f.Fan[i].y), 27, Clear * Fold, out tips[i]);
                 middle += tips[i] / Five;
             }
 
@@ -1408,6 +1411,7 @@ namespace Why.Frontier
             Vector2 side = new Vector2(-way.y, way.x) / Mathf.Max(1, reach);
             Lay(trunk, s => Bend(view.Me, b, c, fork, s) + side * (sway * Mathf.Sin(Mathf.PI * s) * Mathf.Sin(9.5f * s + 0.6f)));
             Widen(trunk, 2.1f * trunkHalf + 0.1f, final);
+            Raise(trunk, 0.56f);
 
             float room = view.Me.x - f.Left * Screen.width;
             Vector2 mouth = view.Me + new Vector2(-0.66f * room, f.Mouth * h);
@@ -1415,6 +1419,7 @@ namespace Why.Frontier
             Vector2 p = Vector2.Lerp(view.Me, end, 0.36f) + new Vector2(0, -0.012f * h), q = Vector2.Lerp(view.Me, end, 0.70f) + new Vector2(0, 0.004f * h);
             Lay(lower, s => Bend(view.Me, p, q, end, s) + new Vector2(0, 0.0065f * h * Mathf.Sin(Mathf.PI * s) * Mathf.Sin(10.5f * s + 2.1f)));
             Widen(lower, 2.9f * lowHalf + 0.1f, final);
+            Raise(lower, 0.44f);
 
             float edge = -1, sum = Mathf.Max(1e-4f, day.Want);
             for (int i = 0; i < Five; i++)
@@ -1422,8 +1427,18 @@ namespace Why.Frontier
                 float part = day.Wants[i] / sum;
                 Strand(i, (edge + part) * trunkHalf);
                 Widen(strands[i], 3.2f * part * trunkHalf + 0.25f, final);
+                Raise(strands[i], 0.56f);
                 edge += 2 * part;
             }
+        }
+
+        /// <summary>
+        /// What is earned runs through the mind: close to the person a river leaves the ground and passes in at the nape, or comes out at
+        /// the brow, <paramref name="high"/> of the height of their head.
+        /// </summary>
+        static void Raise(Way way, float high)
+        {
+            for (int i = 0; i < Steps; i++) way.Lift[i] = high * Tall * Mathf.SmoothStep(1, 0, Mathf.InverseLerp(0.12f * Tall, 1.5f * Tall, way.At[i].magnitude));
         }
 
         /// <summary>Lays a way drawn on the screen on the ground.</summary>
@@ -1473,7 +1488,7 @@ namespace Why.Frontier
         // where along the trunk each strand leaves it
         static readonly float[] Leaves = { 0.6f, 0.84f, 1f, 0.92f, 0.72f };
 
-        /// <summary>The way to one of the wants: along the trunk at its own place in it, then off to its flower.</summary>
+        /// <summary>The way to one of the wants: along the trunk at its own place in it, then off to its crown.</summary>
         void Strand(int i, float off)
         {
             const float cut = 0.5f;
@@ -1494,7 +1509,7 @@ namespace Why.Frontier
                     float open = off * Spring(s * 1.6f);
                     strands[i].At[k] = Vector2.Lerp(Along(trunk, a, open), Along(trunk, a + 1, open), t - a);
                 }
-                else strands[i].At[k] = k == Steps - 1 ? flowers[i] : Next(strands[i].At[k - 1], Bend(from, b, c, to, (s - cut) / (1 - cut)), ref waits);
+                else strands[i].At[k] = k == Steps - 1 ? ends[i] : Next(strands[i].At[k - 1], Bend(from, b, c, to, (s - cut) / (1 - cut)), ref waits);
             }
         }
 
@@ -1638,19 +1653,20 @@ namespace Why.Frontier
         {
             for (int i = 0; i < Steps; i++)
             {
-                float s = i / (Steps - 1f), middle = beside == null ? 0 : beside(s);
+                float s = i / (Steps - 1f), middle = beside == null ? 0 : beside(s), lies = m == bed ? 1 - Mathf.Clamp01(2 * way.Lift[i]) : 1;
                 for (int k = 0; k < Profile.Length; k++)
                 {
-                    Paint(m, ground.On(Along(way, i, middle + Profile[k] * half(s)), above), c, alpha * Swell[k] * fade(s), when(s));
+                    // a bed only where the river lies on the ground
+                    Paint(m, ground.On(Along(way, i, middle + Profile[k] * half(s)), above + way.Lift[i]), c, alpha * Swell[k] * fade(s) * lies, when(s));
                     if (i > 0 && k > 0) Join(m, Profile.Length);
                 }
             }
         }
 
         /// <summary>Keeps people off a place, as it is seen.</summary>
-        void Keep(Vector2 at, float r)
+        void Keep(Vector2 at, float r, float above = 0)
         {
-            Vector3 p = ground.On(at);
+            Vector3 p = ground.On(at, above);
             float px = r * view.Pixels(p) + 2;
             room.Disc(view.OnScreen(p), px, px);
         }
@@ -1694,7 +1710,7 @@ namespace Why.Frontier
             }
 
             Together(grains, from, Points(lower));
-            for (int i = 1; i < Steps; i++) Keep(lower.At[i], 1.1f * lowHalf + 0.05f);
+            for (int i = 1; i < Steps; i++) Keep(lower.At[i], 1.1f * lowHalf + 0.05f, lower.Lift[i]);
 
             // toward their wants: strands side by side that part, one to each thing they want
             float sum = Mathf.Max(1e-4f, day.Want);
@@ -1712,7 +1728,7 @@ namespace Why.Frontier
                 from = grains.Vertices;
                 Lanes(strands[i], wide, Mathf.RoundToInt(4 + 58 * half), c, speed * 0.9f, when, 0x21 + (uint)i);
                 Together(grains, from, Points(strands[i]));
-                for (int k = 1; k < Steps; k++) Keep(strands[i].At[k], half + 0.12f);
+                for (int k = 1; k < Steps; k++) Keep(strands[i].At[k], half + 0.12f, strands[i].Lift[k]);
             }
         }
 
@@ -1720,7 +1736,7 @@ namespace Why.Frontier
         Vector3[] Points(Way way)
         {
             Vector3[] at = new Vector3[Steps / 6 + 2];
-            for (int i = 0; i < at.Length; i++) at[i] = ground.On(way.At[Mathf.Min(6 * i, Steps - 1)]);
+            for (int i = 0; i < at.Length; i++) at[i] = ground.On(way.At[Mathf.Min(6 * i, Steps - 1)], way.Lift[Mathf.Min(6 * i, Steps - 1)]);
             return at;
         }
 
@@ -1738,7 +1754,7 @@ namespace Why.Frontier
                 for (int i = 0; i < Steps; i++)
                 {
                     float s = i / (Steps - 1f), off = Mathf.Clamp(q + swing * Mathf.Sin(waves * s + turn), -1.2f, 1.2f) * half(s) + (beside == null ? 0 : beside(s));
-                    grains.Point(ground.On(Along(way, i, off), 0.14f), size, 0.6f, ink, power, when(s));
+                    grains.Point(ground.On(Along(way, i, off), 0.14f + way.Lift[i]), size, 0.6f, ink, power, when(s));
                 }
 
                 grains.Lane(PacketKind.Money, own / (0.36f + 0.5f * H(10)), own, H(11));
@@ -1747,82 +1763,161 @@ namespace Why.Frontier
 
         // ---------------------------------------------------------------- what they end in
 
-        // a petal from its root to its tip: how far out, how wide
-        static readonly float[] Out = { 0, 0.14f, 0.3f, 0.46f, 0.62f, 0.76f, 0.88f, 0.96f, 1f }, Broad = { 0.10f, 0.34f, 0.6f, 0.84f, 1f, 0.96f, 0.74f, 0.44f, 0.1f };
+        /// <summary>The first plates of a crown as corners and middle, in lengths of a side: triangles that lie edge to edge, one hexagon round the other, each filled from its far side to its near one.</summary>
+        static readonly List<(Vector2 a, Vector2 b, Vector2 c, Vector2 middle)> Lattice = Triangles(6);
 
-        const int Pollen = 78;
+        static List<(Vector2 a, Vector2 b, Vector2 c, Vector2 middle)> Triangles(int far)
+        {
+            List<(Vector2 a, Vector2 b, Vector2 c, Vector2 middle)> all = new List<(Vector2, Vector2, Vector2, Vector2)>();
+            Vector2 At(int i, int j) => new Vector2(i + 0.5f * j, 0.8660254f * j);
+            void Add(Vector2 a, Vector2 b, Vector2 c) => all.Add((a, b, c, (a + b + c) / 3));
+            for (int i = -2 * far; i < 2 * far; i++)
+            {
+                for (int j = -2 * far; j < 2 * far; j++)
+                {
+                    Add(At(i, j), At(i + 1, j), At(i, j + 1));
+                    Add(At(i + 1, j), At(i + 1, j + 1), At(i, j + 1));
+                }
+            }
 
-        /// <summary>The five flowers the strands end in, each as large on the screen as the money that goes there: petals of light with a fine edge, full of grains.</summary>
-        void Blossoms()
+            // the nearest first, and among those as near from both sides at once: any number of them is one compact piece, and never a star
+            int Ring(Vector2 p) => Mathf.CeilToInt(Mathf.Max(Mathf.Abs(p.y), Mathf.Max(Mathf.Abs(0.8660254f * p.x + 0.5f * p.y), Mathf.Abs(0.8660254f * p.x - 0.5f * p.y))) / 0.8660254f - 0.01f);
+            int Turn(Vector2 p) => 2 * Mathf.RoundToInt(100 * Mathf.Abs(Mathf.Atan2(p.x, p.y))) + (p.x > 0 ? 1 : 0);
+            all.RemoveAll(t => Ring(t.middle) > far);
+            all.Sort((p, q) => Ring(p.middle) != Ring(q.middle) ? Ring(p.middle).CompareTo(Ring(q.middle)) : Turn(p.middle).CompareTo(Turn(q.middle)));
+            return all;
+        }
+
+        /// <summary>
+        /// The five crowns the strands end in, cut like those of the Tree: thin plates that lie on three forks, one for each cent of
+        /// their dollar that goes there. A want of less than half a cent is one smaller plate.
+        /// </summary>
+        void Crowns()
         {
             float rich = Mathf.Clamp(Mathf.Pow((float)day.Dollars * day.Want / 50, 0.12f), 0.75f, 1.25f), sum = Mathf.Max(0.02f, day.Want);
-            // open to the view and to the sky
-            Vector3 face = (0.72f * -view.Ahead + 0.7f * Vector3.up).normalized, b = Vector3.Cross(face, view.Across);
+            // they lie nearly level, a little open to the view
+            Vector3 face = (0.5f * -view.Ahead + 0.86f * Vector3.up).normalized, b = Vector3.Cross(face, view.Across).normalized;
             if (b.y < 0) b = -b;
+            Vector3 lamp = (-0.5f * view.Across + 0.75f * Vector3.up - 0.45f * view.Ahead).normalized;
+            List<int> order = new List<int>();
             for (int i = 0; i < Five; i++)
             {
                 Tier t5 = day.WantTiers[i];
-                Color32 edge = FrontierTribe.Wears(t5, 0.18f), petal = FrontierTribe.Wears(t5), dust = FrontierTribe.Wears(t5, 0.22f), heart = FrontierTribe.Wears(t5, 0.6f);
-                float when = TrunkStarts + RiverSeconds * 1.05f + 0.08f * i;
-                Vector3 foot = ground.On(flowers[i], 0.1f);
+                Color hue = FrontierTribe.Wears(t5), edge = FrontierTribe.Wears(t5, 0.3f);
+                float when = TrunkStarts + RiverSeconds * 1.05f + 0.08f * i, cents = 100 * day.Wants[i];
+                int count = Mathf.Clamp(Mathf.RoundToInt(cents), 1, Lattice.Count);
+                Vector3 foot = ground.On(ends[i], 0.1f);
                 // so much nearer to the eye it is clear of the rock beside it
                 foot = Vector3.MoveTowards(foot, view.Eye, Mathf.Clamp(1.3f * Rock(i) - 1.5f, 0, 10));
                 // the same money is the same area wherever it stands
-                float size = bloom[i] = Mathf.Max(0.0085f, 0.054f * rich * Mathf.Sqrt(day.Wants[i] / sum)) * PersonView.Room.Size / view.Pixels(foot);
-                Vector3 c = marks[i] = foot + view.Up * (0.62f * size);
-                Halo(c, 2.3f * size, FrontierTribe.Wears(t5) * 0.2f, when);
-                Halo(c, 0.5f * size, (Color)heart * 0.7f, when);
-                float round = 1.15f * size * view.Pixels(c);
+                float px = view.Pixels(foot), side = 0.0165f * rich * Mathf.Sqrt(0.5f / sum) * Mathf.Sqrt(Mathf.Clamp(cents / count, 0.3f, 1)) * PersonView.Room.Size / px;
+                Vector2 middle = Vector2.zero;
+                float reach = 0;
+                for (int k = 0; k < count; k++) middle += Lattice[k].middle / count;
+                for (int k = 0; k < count; k++) reach = Mathf.Max(reach, (Lattice[k].middle - middle).magnitude + 0.5f);
+                float size = broad[i] = reach * side;
+                Vector3 c = marks[i] = foot + Vector3.up * (0.5f * size + 0.45f * side);
+                Halo(c, 1.9f * size + 0.6f * side, hue * 0.13f, when);
+                float round = 1.1f * size * view.Pixels(c);
                 room.Disc(view.OnScreen(c), round, round);
                 // and room for its name
                 Vector2 name = new Vector2(3.1f * (facts.wants[i].Length + 11), 9) * LabelSystem.UiScale, over = view.OnScreen(c) - new Vector2(i == 0 ? name.x - round : 0, round + name.y);
                 room.Box(over - name, over + name, Crowding.Scene);
-                petals[i] = blossoms.Vertices;
-                for (int k = 0; k < 5; k++)
+                begins[i] = plates.Vertices;
+
+                // the rim stands a little higher than the middle
+                Vector3 P(Vector2 at)
                 {
-                    float a = 2 * Mathf.PI * (k / 5f + 0.05f * i) + 0.5f * Mathf.PI, cos = Mathf.Cos(a), sin = Mathf.Sin(a);
-                    Vector3 d = (view.Across * cos + b * sin) * size, w = (b * cos - view.Across * sin) * size, cup = face * (0.30f * size);
-                    Vector3 Petal(float t, float side) => c + d * (0.08f + 0.92f * t) + w * side + cup * (t * t);
-                    for (int j = 0; j < Out.Length; j++) blossoms.Point(Petal(Out[j], 0), 0.8f * size * Broad[j], 0, petal, Mathf.Lerp(0.62f, 0.16f, Mathf.Sqrt(Out[j])), when + 0.06f * k);
-                    blossoms.Stroke();
-                    for (int j = 1 - Out.Length; j < Out.Length; j++)
+                    Vector2 p = (at - middle) * side;
+                    return c + view.Across * p.x + b * p.y + face * (0.2f * p.sqrMagnitude / size);
+                }
+
+                void Quad(Vector3 p, Vector3 q, Vector3 r, Vector3 s, Color low, Color high, float born)
+                {
+                    int v = Paint(plates, p, low, 1, born);
+                    Paint(plates, q, low, 1, born);
+                    Paint(plates, r, high, 1, born);
+                    Paint(plates, s, high, 1, born);
+                    plates.Face(v, v + 1, v + 2);
+                    plates.Face(v, v + 2, v + 3);
+                }
+
+                // the forks, each of two facets
+                for (int k = 0; k < (count < 3 ? 1 : 3); k++)
+                {
+                    float turn = (90 + 120 * k) * Mathf.Deg2Rad, half = (0.05f + 0.012f * reach) * side;
+                    Vector3 tip = count < 3 ? c : P(middle + 0.52f * reach * new Vector2(Mathf.Cos(turn), Mathf.Sin(turn))), low = foot - Vector3.up * (0.2f * side);
+                    Vector3 across = Vector3.Cross(tip - low, view.Ahead).normalized * half;
+                    if (Vector3.Dot(across, view.Across) > 0) across = -across;
+                    Quad(low + 1.5f * across, low, tip, tip + across, hue * 0.34f, hue * 0.26f, when);
+                    Quad(low, low - 1.5f * across, tip - across, tip, hue * 0.10f, hue * 0.07f, when);
+                }
+
+                // from the far end to the near one: what is nearer covers what is behind it
+                order.Clear();
+                for (int k = 0; k < count; k++) order.Add(k);
+                order.Sort((p, q) => Lattice[q].middle.y.CompareTo(Lattice[p].middle.y));
+                float line = 1.5f / view.Pixels(c), thick = 0.13f * side;
+                foreach (int k in order)
+                {
+                    (Vector2 a0, Vector2 b0, Vector2 c0, Vector2 m) = Lattice[k];
+                    Vector2[] corner = { a0, b0, c0 };
+                    Vector3[] on = { P(Vector2.Lerp(m, a0, 0.93f)), P(Vector2.Lerp(m, b0, 0.93f)), P(Vector2.Lerp(m, c0, 0.93f)) };
+                    Vector3 centre = P(m), up = Vector3.Cross(on[1] - on[0], on[2] - on[0]).normalized;
+                    if (Vector3.Dot(up, face) < 0) up = -up;
+                    float born = when + 0.5f * k / count, lit = Mathf.Clamp01(Vector3.Dot(up, lamp));
+                    // one facet, one colour: how it lies to the light, and a grain of its own
+                    Color tone = hue * ((0.10f + 0.50f * lit * lit) * (0.8f + 0.4f * FrontierLand.Hash(k, i, 541u)));
+                    for (int e = 0; e < 3; e++)
                     {
-                        int at = Mathf.Abs(j);
-                        blossoms.Point(Petal(Out[Out.Length - 1 - at], (j < 0 ? -0.4f : 0.4f) * Broad[Out.Length - 1 - at]), 0, 1.25f, edge, 1.25f - 0.09f * at, when + 0.06f * k + 0.1f);
+                        // its thickness, where one sees it: at the near rim
+                        if (Shared(k, corner[e], corner[(e + 1) % 3], count) || Vector2.Dot(0.5f * (corner[e] + corner[(e + 1) % 3]) - m, Vector2.down) < 0.1f) continue;
+                        Quad(on[e] - up * thick, on[(e + 1) % 3] - up * thick, on[(e + 1) % 3], on[e], hue * 0.05f, hue * 0.09f, born);
                     }
 
-                    blossoms.Stroke();
-                    for (int g = k; g < 12 + (Pollen - 12) * many; g += 5)
+                    int v = Paint(plates, on[0], tone, 1, born);
+                    Paint(plates, on[1], tone, 1, born);
+                    Paint(plates, on[2], tone, 1, born);
+                    plates.Face(v, v + 1, v + 2);
+                    for (int e = 0; e < 3; e++)
                     {
-                        float H(uint n) => FrontierLand.Hash(g, i, 540u + n);
-                        bool inner = g < 12;
-                        // on the petal in lines that run out from the heart
-                        float t = inner ? 0.02f + 0.16f * H(0) : 0.18f + 0.74f * Mathf.Sqrt(H(0)), across01 = Mathf.Round(H(1) * 6) / 3 - 1;
-                        Vector3 at = Petal(t, inner ? 0.12f * (H(1) - 0.5f) : 0.34f * across01 * Mathf.Sin(Mathf.PI * Mathf.Pow(t, 0.8f)));
-                        float px = inner ? 2.1f : 1.2f + 0.5f * H(3);
-                        for (int j = 0; j < 2; j++) blossoms.Point(at + view.Across * (0.012f * size * j), 0, px, inner ? heart : dust, inner ? 2.6f : 0.5f + 1.3f * H(2), when + 0.3f);
-                        blossoms.Stroke();
+                        // light only where the form turns: along the rim
+                        if (Shared(k, corner[e], corner[(e + 1) % 3], count)) continue;
+                        Vector3 p = on[e], q = on[(e + 1) % 3], inward = Vector3.ProjectOnPlane(centre - p, q - p).normalized * line;
+                        Quad(p + inward, q + inward, q, p, edge * 0.9f, edge * 0.9f, born);
                     }
                 }
             }
 
-            petals[Five] = blossoms.Vertices;
+            begins[Five] = plates.Vertices;
             for (int i = 0; i < Five; i++)
             {
-                Vector3[] at = { marks[i] - view.Ahead * bloom[i] };
-                parts.Add(new Part { Mesh = blossoms, From = petals[i], Count = petals[i + 1] - petals[i], At = at });
-                parts.Add(new Part { Mesh = haze, From = 2 * i * HaloVertices, Count = 2 * HaloVertices, At = at });
+                Vector3[] at = { marks[i] - view.Ahead * broad[i] };
+                parts.Add(new Part { Mesh = plates, From = begins[i], Count = begins[i + 1] - begins[i], At = at });
+                parts.Add(new Part { Mesh = haze, From = i * HaloVertices, Count = HaloVertices, At = at });
             }
         }
 
-        /// <summary>The flowers open and lean a little, slowly; one of them a frame.</summary>
+        /// <summary>Whether another of the first plates lies at that edge.</summary>
+        static bool Shared(int plate, Vector2 from, Vector2 to, int count)
+        {
+            Vector2 beyond = from + to - Lattice[plate].middle; // the middle of the plate on its other side
+            for (int k = 0; k < count; k++)
+            {
+                if ((Lattice[k].middle - beyond).sqrMagnitude < 0.01f) return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>The crowns lean a little on their forks, slowly; one of them a frame.</summary>
         void Breathe()
         {
-            int i = Time.frameCount % Five, from = petals[i], length = petals[i + 1] - from;
+            int i = Time.frameCount % Five, from = begins[i], length = begins[i + 1] - from;
             float time = (float)(FlowClock.Seconds % 3600);
-            Quaternion lean = Quaternion.AngleAxis(4f * Mathf.Sin(0.37f * time + i), view.Ahead);
-            blossoms.Turn(still, from, length, marks[i], lean, 1 + 0.045f * Mathf.Sin(0.9f * time + 1.7f * i), view.Across * (0.03f * bloom[i] * Mathf.Sin(0.5f * time + 2 * i)));
-            blossoms.SendShape(from, length);
+            Quaternion lean = Quaternion.AngleAxis(2.2f * Mathf.Sin(0.37f * time + i), view.Ahead);
+            plates.Turn(still, from, length, marks[i], lean, 1 + 0.012f * Mathf.Sin(0.9f * time + 1.7f * i), view.Across * (0.015f * broad[i] * Mathf.Sin(0.5f * time + 2 * i)));
+            plates.SendShape(from, length);
         }
 
         /// <summary>
@@ -2059,9 +2154,10 @@ namespace Why.Frontier
             bool you = kind == "you";
             string wants = $"toward what {(you ? "you" : "they")} want", fears = $"away from what {(you ? "you" : "they")} fear", lifts = $"of each dollar, and lifts {(you ? "you" : "them")}";
             const string none = "nothing stays";
+            string plate = upright ? "" : "\na plate: a cent of each dollar"; // under what they want: what one plate of a crown is
             string Small(string s) => $"<size=78%><color=#{ColorUtility.ToHtmlStringRGB(FrontierLaw.People)}>{s}</color></size>";
             string About(double share) => $"\u2248{Amount(day.Dollars * share)} a day\n";
-            Word(About(day.Want) + Small(wants), wants.Length, view.Me + (upright ? new Vector2(0.13f, 0.045f) * h : new Vector2(Mathf.Max(0.104f * w, 0.09f * h), -0.004f * h)), TextAlignmentOptions.Left, ready);
+            Word(About(day.Want) + Small(wants + plate), Mathf.Max(wants.Length, plate.Length), view.Me + (upright ? new Vector2(0.13f, 0.045f) * h : new Vector2(Mathf.Max(0.104f * w, 0.09f * h), -0.004f * h)), TextAlignmentOptions.Left, ready);
             Word(About(day.Fear) + Small(fears), fears.Length, new Vector2(Mathf.Clamp(wallEnd + 90 * LabelSystem.UiScale, view.Me.x - 0.146f * w, view.Me.x - 0.118f * w), Mathf.Min(foot, view.Me.y + 0.114f * h)), TextAlignmentOptions.Center, ready);
             if (cents < 1) Word(Small(none), none.Length, view.Me + new Vector2(upright ? 0.06f * w : 0, 0.056f * h), TextAlignmentOptions.Center, ready);
             else Word($"\u2248{cents}\u00a2 stays\n{Small(lifts)}", lifts.Length, new Vector2(view.Me.x + (upright ? 0.16f * w : 0), Mathf.Min(foot, view.Me.y + (0.040f + 0.094f * Depth) * h)), TextAlignmentOptions.Center, ready);
@@ -2102,9 +2198,9 @@ namespace Why.Frontier
                     continue;
                 }
 
-                // the lowest flower is the furthest to the right: its name must not run on under the card; on a phone they stand too close
+                // the lowest crown is the furthest to the right: its name must not run on under the card; on a phone they stand too close
                 // to each other for names
-                if (!upright) Name(line, i == 0 ? TextAlignmentOptions.Right : TextAlignmentOptions.Center, marks[i] + view.Up * (1.12f * bloom[i]) + view.Across * (i == 0 ? 1.1f * bloom[i] : 0), 11);
+                if (!upright) Name(line, i == 0 ? TextAlignmentOptions.Right : TextAlignmentOptions.Center, marks[i] + view.Up * (1.0f * broad[i]) + view.Across * (i == 0 ? 1.1f * broad[i] : 0), 11);
             }
 
             Name("<line-height=150%>" + stones, TextAlignmentOptions.Center, crown, 2 * NameLine);

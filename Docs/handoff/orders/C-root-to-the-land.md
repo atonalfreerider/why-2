@@ -20,3 +20,5 @@ From track 1, 22 December 2026 · for track 2 · open
 The sketch to look at: `python3 Docs/handoff/design/avenue/make.py`, then `avenue.html`, button "TSMC".
 
 ## Answer
+
+Built on 28 December: a picked firm has the lands of "Where" under the ground line and a steel chain down to the one it is at home in, whose name leads to "Where"; a land that stands still has the chains of its four largest firms, broken at the ground line; what has no land reads "all over the world". Left: no slab before 1980, where the lands have no sizes (only Aramco in 1955); a small land such as Taiwan is a small light on the slab; nobody who has not seen it has been asked.

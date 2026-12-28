@@ -67,7 +67,8 @@ namespace Why.UI
         {
             ChainLandLayer layer = ChainLandLayer.Now;
             string now = null;
-            if (layer != null && FrontierHud.Shown && FrontierMode.Now == Mode.Why)
+            // they come when the camera has arrived: a place chosen on the way would be a poor one
+            if (layer != null && FrontierHud.Shown && FrontierMode.Now == Mode.Why && !root.Rig.Flying)
             {
                 if (layer.Everywhere) now = everywhere ??= "<color=#" + UiFactory.Hex(FrontierUi.Quiet) + "><size=18>all over the world</size></color>";
                 else if (layer.Zone >= 0 && layer.There > 0.75f)
@@ -139,7 +140,7 @@ namespace Why.UI
                 case 7: return new Vector2(at.x, at.y + half + Off + size.y * 0.5f);
                 case 8: return at + new Vector2(half + 90 + size.x * 0.5f, 0);
                 case 9: return at + new Vector2(-half - 90 - size.x * 0.5f, 0);
-                case 10: return new Vector2(foot.x, foot.y + size.y * 0.5f);
+                case 10: return new Vector2(foot.x, foot.y - size.y * 0.5f);
                 default: return at + new Vector2(half + 200 + size.x * 0.5f, 0);
             }
         }
@@ -155,7 +156,9 @@ namespace Why.UI
             bool Free(int k)
             {
                 Vector2 at = Place(layer, k) * scale, s = size * scale;
-                Rect r = new Rect(at - 0.5f * s - new Vector2(4, 2), s + new Vector2(8, 4));
+                // the dark patch behind the words must not dim a name either
+                Vector2 more = new Vector2(16, 3) * scale;
+                Rect r = new Rect(at - 0.5f * s - more, s + 2 * more);
                 if (r.xMin < 4 || r.xMax > ScreenLayout.Width - 4 || r.yMin < 4 || r.yMax > ScreenLayout.Height - 4) return false;
                 if (ChainReasons.Covers(r)) return false;
                 for (int i = 0; i < names.Count; i++)

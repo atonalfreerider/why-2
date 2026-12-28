@@ -44,7 +44,9 @@ namespace Why.Frontier
         MeshRenderer slab, links;
 
         readonly Vector4[] tiles = new Vector4[32], p0 = new Vector4[Roots], p1 = new Vector4[Roots], p2 = new Vector4[Roots], p3 = new Vector4[Roots], look = new Vector4[Roots];
-        readonly float[] mix = { 1, 0, 0, 0, 0, 0, 0, 0 };
+
+        /// <summary>The lands are as large as their power, whatever "Where" measures them by at the time.</summary>
+        static readonly float[] byPower = { 1, 0, 0, 0, 0, 0, 0, 0 };
 
         /// <summary>Of each tile the middle of its largest piece of land, and half the span of that piece, map units at its size of 2025.</summary>
         Vector2[] middle, half;
@@ -139,12 +141,12 @@ namespace Why.Frontier
         // ---- the slab's size on the screen
 
         /// <summary>The slab's middle and half its size, map units, for a year; and the lit land's place.</summary>
-        static Vector4 Plate(FrontierLand land, float year, float[] mix, Vector4[] into)
+        static Vector4 Plate(FrontierLand land, float year, Vector4[] into)
         {
             Vector2 low = new Vector2(float.PositiveInfinity, float.PositiveInfinity), high = -low;
             foreach (FrontierLand.Tile t in land.Tiles)
             {
-                Vector2 at = land.Will(t.Index, year, mix, out float size, out _);
+                Vector2 at = land.Will(t.Index, year, byPower, out float size, out _);
                 if (into != null) into[t.Index] = new Vector4(at.x, at.y, size, into[t.Index].w);
                 float r = 0.62f * t.half * size;
                 low = Vector2.Min(low, at - new Vector2(r, 0.8f * r));
@@ -155,12 +157,10 @@ namespace Why.Frontier
             return new Vector4(mid.x, mid.y, halves.x, halves.y);
         }
 
-        static readonly float[] byPower = { 1, 0, 0, 0, 0, 0, 0, 0 };
-
         /// <summary>How broad and how high the slab is on a screen, in heights of the screen.</summary>
         internal static Vector2 Size(float year)
         {
-            Vector4 p = Plate(FrontierRoot.Land, year, byPower, null);
+            Vector4 p = Plate(FrontierRoot.Land, year, null);
             float broad = (ChainRoot.Upright ? ShareUpright : Share) * ScreenLayout.Aspect;
             return new Vector2(broad, broad * p.w / p.z * Mathf.Sin((Tilt + ChainRoot.Pitch) * Mathf.Deg2Rad) + 0.015f);
         }
@@ -212,7 +212,7 @@ namespace Why.Frontier
             Quaternion look = Quaternion.Euler(pose.Pitch, pose.Yaw, 0), turn = Quaternion.Euler(0, pose.Yaw, 0);
             float tall = 2 * Mathf.Tan(CameraRig.FieldOfView * Mathf.Deg2Rad * 0.5f);
             Vector3 eye = ChainRoot.EyeOf(pose);
-            plate = Plate(land, year, mix, tiles);
+            plate = Plate(land, year, tiles);
             float broad = Size(year).x, top = line - Gap, room = top - Floor(stop);
             Vector3 eastward = turn * Vector3.right;
             Vector3 northward = turn * new Vector3(0, Mathf.Sin(Tilt * Mathf.Deg2Rad), Mathf.Cos(Tilt * Mathf.Deg2Rad));
@@ -406,7 +406,7 @@ namespace Why.Frontier
                 p1[i] = from + new Vector3(0.1f * (to.x - from.x), -0.42f * drop, 0.9f);
                 p2[i] = to + new Vector3(0, 0.55f * drop, -0.15f);
                 p3[i] = to;
-                look[i] = new Vector4(Mathf.SmoothStep(0, 1, grown[i]), Stopped ? 0.85f : 1, Stopped ? 0.14f : 0, grounds);
+                look[i] = new Vector4(Mathf.SmoothStep(0, 1, grown[i]), Stopped ? 0.85f : 1, Stopped ? 0.015f : 0, grounds);
             }
 
             links.enabled = hangs.Count > 0;

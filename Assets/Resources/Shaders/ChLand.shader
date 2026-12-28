@@ -37,7 +37,7 @@ Shader "Why/ChLand"
             float _Broad;                           // how bright the lit land itself is: a broad one less
 
             float4 _P0[CH_ROOTS], _P1[CH_ROOTS], _P2[CH_ROOTS], _P3[CH_ROOTS];   // a root's way: from the crown to the land
-            float4 _Look[CH_ROOTS];                 // how far it has grown (0 to 1), light, half the gap at the ground (0: whole), the ground's height
+            float4 _Look[CH_ROOTS];                 // how far it has grown (0 to 1), light, half the gap at the ground line (heights of the screen; 0: whole), the ground's height
 
             struct Attributes
             {
@@ -59,6 +59,13 @@ Shader "Why/ChLand"
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
+            // how high a place is seen, in heights of the screen from its middle
+            float Seen(float3 p)
+            {
+                float3 v = TransformWorldToView(TransformObjectToWorld(p));
+                return 0.5 * abs(UNITY_MATRIX_P._m11) * v.y / max(-v.z, 1e-4);
+            }
+
             Varyings Vert(Attributes v)
             {
                 Varyings o = (Varyings)0;
@@ -77,7 +84,9 @@ Shader "Why/ChLand"
                 float len = length(way);
                 if (len < 1e-5) return o;
                 float3 along = way / len;
-                if (look.z > 0 && abs(p.y - look.w) < look.z) return o;
+                // where it breaks: at the ground line as one sees it, though the chain hangs behind it
+                float over = look.z > 0 ? Seen(p) - Seen(float3(p.x, look.w, 0)) : 1;
+                if (look.z > 0 && abs(over) < look.z) return o;
                 float px;
                 ChainClip(p, px);
                 float one = max(1, min(_ScreenParams.x, _ScreenParams.y) / 1080) / max(px, 1e-3);
@@ -95,7 +104,7 @@ Shader "Why/ChLand"
                 o.positionCS = ChainClip(p, px);
                 // one light that runs down from the crown to the land, a plate after the other
                 float at = frac(_ChShow.w * 0.16), near = exp(-pow((s - at) * 14, 2));
-                float light = look.y * (1 + 1.1 * near) * (look.z > 0 && p.y < look.w ? 0.34 : 1);
+                float light = look.y * (1 + 1.1 * near) * (over < 0 ? 0.34 : 1);
                 o.is = float4(light * _Stone.z, 0, 0, 0);
             #else
                 int t = (int)round(v.of.x);

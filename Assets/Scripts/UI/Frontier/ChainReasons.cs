@@ -979,7 +979,7 @@ namespace Why.UI
         }
 
         /// <summary>A line runs through a box, or past it nearer than so much.</summary>
-        static bool Through(Vector2 a, Vector2 b, Rect q, float air)
+        internal static bool Through(Vector2 a, Vector2 b, Rect q, float air)
         {
             float from = 0, to = 1;
             for (int k = 0; k < 2; k++)

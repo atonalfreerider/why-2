@@ -280,7 +280,8 @@ namespace Why.Frontier
             into.Add(new Vector3(-0.6f * half, low, 0));
             into.Add(new Vector3(0.6f * half, low, 0));
             // on a wide screen the near rim of the ring reaches highest
-            into.Add(upright ? new Vector3(0, 10.25f, 0) : new Vector3(0, Today(false) + 0.34f, -RingRadius));
+            // on a tall screen the ring stays clear of a sentence of three lines at the top
+            into.Add(upright ? new Vector3(0, 10.9f, 0) : new Vector3(0, Today(false) + 0.34f, -RingRadius));
         }
 
         /// <summary>

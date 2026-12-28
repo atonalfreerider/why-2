@@ -8,7 +8,8 @@ namespace Why.UI
 {
     /// <summary>
     /// What one may ask of any thing while something has stopped. Under the pointer: how much of it is left. After a click a small card
-    /// beside it, on no name: on what it stands that has stopped, how long its stock lasts, and one button that stops this instead. On a
+    /// beside it, on no name: on what it stands that has stopped, how long its stock lasts, and one button that stops this instead. The
+    /// picture and the card say how much in words; behind "more" stand the numbers, with how far the rule was right on real stops. On a
     /// screen held upright the card stands at the foot of the tree, over all rows.
     /// </summary>
     public sealed class ChainStopCard : GraphModule
@@ -17,7 +18,7 @@ namespace Why.UI
         const int SortingOrder = 41;
 
         /// <summary>How wide its lines may be, the room round them, how high the button is, and how high the rows at the foot of a wide screen.</summary>
-        const float Wide = 264, Edge = 16, Press = 44, Rows = 124;
+        const float Wide = 264, Unfolded = 330, Edge = 16, Press = 44, Rows = 124;
 
         const float TitleSize = 18, Size = 15;
 
@@ -26,7 +27,10 @@ namespace Why.UI
         GraphRoot root;
         Canvas canvas;
         RectTransform card, button, pointer;
-        TextMeshProUGUI title, left, why, pointed;
+        TextMeshProUGUI title, left, why, numbers, pointed;
+        FrontierWord more;
+        bool unfolded;
+        int hundred;
         Image rim;
         UiFade cardFade, pointerFade;
         ChainNet.Node told, hovered;
@@ -49,6 +53,9 @@ namespace Why.UI
             button = (RectTransform)HudKit.Button(card, "Instead", "What if this stops instead?", Size + 1, Instead).transform;
             rim = button.GetComponent<Image>();
             FrontierUi.Clickable(button.gameObject);
+            more = new FrontierWord(card, "More", "more", Size, FrontierUi.Quiet, Unfold) { Reach = 8 };
+            numbers = Text(card, "Numbers", Size - 0.5f, FrontierUi.Quiet);
+            numbers.lineSpacing = 4;
             LabelSystem.KeepClear(card);
             cardFade = new UiFade(card.gameObject, 0, 7, true);
 
@@ -71,6 +78,7 @@ namespace Why.UI
             told = hovered = null;
             of = null;
             layout = days = -1;
+            unfolded = false;
             cardFade.Snap(0);
             pointerFade.Snap(0);
         }
@@ -87,8 +95,11 @@ namespace Why.UI
             float dt = GraphTime.Delta;
             bool here = Here;
             ChainNet.Node now = here ? ChainState.Picked : null;
+            // a card that has gone is forgotten: the next one comes folded
+            if (now == null && cardFade.Alpha <= 0) told = null;
             if (now != null && (now != told || of != ChainState.Story || layout != ScreenLayout.Version))
             {
+                if (now != told || of != ChainState.Story) unfolded = false;
                 told = now;
                 of = ChainState.Story;
                 layout = ScreenLayout.Version;
@@ -103,6 +114,7 @@ namespace Why.UI
             cardFade.Show(now != null && placed);
             cardFade.Tick(dt);
             if (cardFade.Alpha > 0 && told != null && placed) Stand();
+            more.Tick(dt);
             Point(here, dt);
         }
 
@@ -113,14 +125,30 @@ namespace Why.UI
             int day = Mathf.RoundToInt(10 * since);
             if (day == days && placed) return;
             days = day;
-            string is_ = of.Under(told, ChainState.Left(told.Index), since), because = of.Why(told, since);
-            if (placed && left.text == is_ && why.text == because) return;
+            string is_ = ChainWords.Titled(of.Under(told, ChainState.Left(told.Index), since, out int of100)), because = of.Why(told, since), counted = unfolded ? Counted(of100) : "";
+            if (placed && left.text == is_ && why.text == because && numbers.text == counted) return;
+            hundred = of100;
             title.text = ChainWords.Label(told);
             left.text = is_;
             why.text = because;
+            numbers.text = counted;
             Lay();
             if (!placed) Place();
             placed = true;
+        }
+
+        /// <summary>What the word stands for, how much of all work is lost, and how far such numbers are to be believed.</summary>
+        string Counted(int of100) =>
+            (of100 < 0 ? "" : (of100 == 0 ? "Less than \u2248 1" : "\u2248 " + of100) + " of 100 left\n") + ChainWords.Lost(ChainState.Fallen / of.Whole, of.Scale) + "\n" + ChainWords.StopsTried();
+
+        /// <summary>The numbers, or no more of them. The card grows downward, on a tall screen upward, and what stood stays where it is.</summary>
+        void Unfold()
+        {
+            unfolded = !unfolded;
+            numbers.text = unfolded ? Counted(hundred) : "";
+            float high = size.y;
+            Lay();
+            off.y -= 0.5f * (size.y - high);
         }
 
         void Lay()
@@ -128,19 +156,31 @@ namespace Why.UI
             bool upright = ScreenLayout.IsPortrait, asks = !of.Stopped(told) || of.Middle.Count > 1;
             float wide = upright ? UiFactory.CanvasSize.x - 2 * HudKit.PortraitMargin - 2 * Edge : Wide;
             Vector2 a = HudKit.Measure(title, title.text, wide), b = HudKit.Measure(left, left.text, wide), c = upright ? HudKit.Measure(why, why.text, wide) : FrontierUi.Balanced(why, wide);
-            if (!upright) wide = Mathf.Max(a.x, b.x, c.x, asks ? 236 : 0);
+            if (!upright) wide = Mathf.Max(a.x, b.x, c.x, asks ? 236 : 0, unfolded ? Unfolded : 0);
             float y = Edge - 3;
             HudKit.PlaceTopLeft(title.rectTransform, Edge, y, new Vector2(wide, a.y));
             y += a.y + 1;
             HudKit.PlaceTopLeft(left.rectTransform, Edge, y, new Vector2(wide, b.y));
             y += b.y + 7;
-            HudKit.PlaceTopLeft(why.rectTransform, Edge, y, new Vector2(wide, c.y));
+            // the reason keeps its lines when the numbers make the card broader
+            HudKit.PlaceTopLeft(why.rectTransform, Edge, y, new Vector2(upright ? wide : c.x + 1, c.y));
             y += c.y + 12;
             button.gameObject.SetActive(asks);
             if (asks)
             {
                 HudKit.PlaceTopLeft(button, Edge - 4, y, new Vector2(wide + 8, Press));
-                y += Press + 12;
+                y += Press + 6;
+            }
+
+            more.Text.text = unfolded ? "less" : "more";
+            more.Place(Edge, y + 9);
+            y += 26;
+            numbers.gameObject.SetActive(unfolded);
+            if (unfolded)
+            {
+                Vector2 d = HudKit.Measure(numbers, numbers.text, wide);
+                HudKit.PlaceTopLeft(numbers.rectTransform, Edge, y, new Vector2(wide, d.y));
+                y += d.y + 10;
             }
 
             size = new Vector2(wide + 2 * Edge, y);

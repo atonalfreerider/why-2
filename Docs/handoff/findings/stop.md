@@ -5,23 +5,15 @@ Picture lines start with `mode=why`.
 
 ## Open, worst first
 
-### 1. On a 540 x 960 phone the two offers lie over the lowest root tips (small; seen)
-Under "What may come?" the row "What if it stops?" with its two names crosses the ends of the roots. It can be read; at 1080 x 2160 the row stands clear.
-**Where:** ChainStopBar.cs, `OverBeside` and `LayOffersUpright`. A screen as short as this has no free row; more room would need the tree framed higher.
-**Check:** list starting `@540x960`: `a mode=why lens=future wait=7`.
-
-### 2. In a small window the larger letters leave a name or two out (small; seen)
+### 1. In a small window the larger letters leave a name or two out (small; seen)
 At 1280 x 720, Taiwan's month 3 has no name for ASML, and TSMC's month 6 none for AMD. A name that would read as another crown's is left out rather than put there.
 **Where:** ChainStopLayer.cs, `Place`; ChainSpots.cs.
 **Check:** list starting `@1280x720`: `a stop=Taiwan month=3 wait=7`, `b stop=tsmc month=6 wait=7`.
 
-### 3. Seen from near, the button lies on the outer rings of ASML's moat (small; seen)
-A second click on ASML brings the camera close; the name and "What if it stops?" then lie over the front left rings, where the name is hard to read. Its leaves stay free, and a click on them does not stop it.
-**Where:** ChainReasons.cs, `LayStop`; ChainNamesLayer.cs, `OnCrown`.
-**Check:** `mode=why node=asml wait=7`, `press=.508,.486 then=3`.
-
 ## Repaired since
 
+- On a 540 x 960 phone the two offers lay over the lowest root tips: the row stands on a dark patch now (seen, 28 December).
+- Seen from near, name and button lay on the rings of ASML's moat: both now stand off them, with a line back (seen, 28 December).
 - "Oil has used up its stock" beside oil that reads ≈ 99 of 100: where a way is closed it now says "begins to run short" (seen, after this check).
 - "Run short" covered anything from 20 to 92 of 100: above 85 it now says "a little short" (seen, after this check).
 - Banks and railways have the needs they lacked: sixteen things need banks, four need railways (`everyday` in `chain.json`; seen).

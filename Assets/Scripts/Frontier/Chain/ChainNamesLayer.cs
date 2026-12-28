@@ -735,12 +735,13 @@ namespace Why.Frontier
 
         /// <summary>
         /// What it costs that the button would lie on the picked crown: on its leaves, where a click has to reach the crown (a small one
-        /// is pointed at within some px of its middle, ChainLayer), or on the rings of its moat.
+        /// is pointed at within some px of its middle, ChainLayer), or that it or the name over it would lie on the rings of its moat.
         /// </summary>
         float OnCrown(Name n, Rect whole, Vector3 button, (Vector2 at, Vector2 half) rings)
         {
             if (Lies(whole, button, n.Middle, Vector2.Max(n.Half, Reached * unit * Vector2.one))) return 3;
-            return rings.half.x > 0 && Lies(whole, button, rings.at, rings.half) ? 2.5f : 0;
+            // seen from near the rings are large: then both rather stand a way off, with a line
+            return rings.half.x > 0 && Lies(whole, new Vector3(whole.width, whole.height), rings.at, rings.half) ? 6 : 0;
         }
 
         /// <summary>The oval the rings of its moat take on the screen; none: nothing.</summary>

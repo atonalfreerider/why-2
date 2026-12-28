@@ -9,7 +9,7 @@ namespace Why.Frontier
     /// <summary>
     /// What one sees while something has stopped, beside the wood that runs dry and the leaves that fall: the open wood where its limbs
     /// were cut through, what drips out of it as long as anything still runs there, a dotted outline where a crown hung (ChCut.shader),
-    /// and the names with what is left of a hundred. The tree has gathered round what stopped (<see cref="ChainStory"/> says who belongs
+    /// and the names with a word for what is left. The tree has gathered round what stopped (<see cref="ChainStory"/> says who belongs
     /// there and who is named); the camera goes where all of it can be seen.
     /// </summary>
     public sealed class ChainStopLayer : GraphLayer
@@ -62,7 +62,7 @@ namespace Why.Frontier
         readonly List<Name> names = new List<Name>();
         readonly List<LabelSpec> specs = new List<LabelSpec>();
         LabelSpec sum;
-        string summed;
+        int summed;
         ChainStory told;
         readonly ChainHush hush = new ChainHush();
         CameraPose? back;
@@ -311,24 +311,30 @@ namespace Why.Frontier
                     Text = ChainWords.Label(n) + "\n\u2248 10 months left", Fixed = true, OnTop = true, Hidden = true, Align = TextAlignmentOptions.Center, SizePx = main ? MainSize : NameSize, Priority = 300 - k, Color = GraphStyle.Text
                 };
                 name.Shape = ChainSpots.Outline(ChainLeavesLayer.PadOf(net, n.Index));
-                // as wide as "≈ 10 months left", or as "stopped"
-                name.Half = name.Spec.SizePx * new Vector2(Mathf.Max(0.29f * ChainWords.Label(n).Length, 0.25f * (main ? 8 : 15)), 1.15f);
+                // as wide as "≈ 10 months left" or "stopped"; where money fails to come, as the longest this name will say from the bar's first
+                // step on. In the weeks before it, hardly anything is missed yet: room for those words would leave names out all the years after
+                int letters = main ? 8 : 15;
+                for (int m = 3; !main && m <= ChainShock.Months; m += 3)
+                {
+                    string said = told.Under(n, ChainState.Shock.LeftAfter(n.Index, m), m);
+                    if (said.StartsWith("paid", StringComparison.Ordinal)) letters = Mathf.Max(letters, said.Length);
+                }
+
+                name.Half = name.Spec.SizePx * new Vector2(Mathf.Max(0.29f * ChainWords.Label(n).Length, 0.25f * letters), 1.15f);
                 names.Add(name);
                 specs.Add(name.Spec);
             }
 
             sum = new LabelSpec
             {
-                Text = Down("Less than \u2248 1 of 1,000"), Fixed = true, OnTop = true, Hidden = true, Align = TextAlignmentOptions.Center, SizePx = NameSize, Priority = 400, Color = GraphStyle.Text
+                // the longest it may say, for its room
+                Text = ChainWords.StillDone(2, ChainRoot.Upright), Fixed = true, OnTop = true, Hidden = true, Align = TextAlignmentOptions.Center, SizePx = NameSize, Priority = 400, Color = GraphStyle.Text
             };
             specs.Add(sum);
             Array.Clear(shade, 0, Shades);
-            summed = null;
+            summed = -1;
             context.Labels.Replace(this, specs);
         }
-
-        /// <summary>The line about all that is lost, on a tall screen in two. The trees of past years are America's.</summary>
-        static string Down(string many) => many + " of all work" + (ChainRoot.Upright ? "\n" : " ") + "in " + (ChainState.Net.Moments[ChainState.Net.Now].land == "USA" ? "America" : "the world") + " is lost";
 
         /// <summary>How large the second line is beside the first, of a hundred: on a finger's screen no smaller.</summary>
         static int Second => ChainRoot.Upright ? 100 : 94;
@@ -418,7 +424,7 @@ namespace Why.Frontier
             context.Labels.Replace(this, specs);
         }
 
-        /// <summary>The line about all that is down stands under the ground, as near to it and to the middle as roots and names leave it room.</summary>
+        /// <summary>The line about all that goes on stands under the ground, as near to it and to the middle as roots and names leave it room.</summary>
         void Line(ChainSpots places)
         {
             const int Aside = 15, Deep = 5;
@@ -464,9 +470,10 @@ namespace Why.Frontier
                 {
                     name.Said = under;
                     // what is left of it is what one looks for: the less, the stronger the letters
-                    bool falls = left < 0.93f;
-                    context.Labels.SetText(name.Spec, left < 0.6f && under[0] == '\u2248' ? $"{ChainWords.Label(name.Node)}\n<size={Second}%><b><cspace=-0.04em>{under}</cspace></b>" : $"{ChainWords.Label(name.Node)}\n<size={Second}%>{under}");
-                    name.Spec.Color = left < 0.6f ? Low : falls || under[0] == '\u2248' ? Middle : Whole;
+                    // half gone or worse, and no time left to say: those are bold
+                    bool falls = left < 0.93f, deep = ChainWords.StopStep(left) >= 2 && under[0] != '\u2248';
+                    context.Labels.SetText(name.Spec, deep ? $"{ChainWords.Label(name.Node)}\n<size={Second}%><b><cspace=-0.04em>{under}</cspace></b>" : $"{ChainWords.Label(name.Node)}\n<size={Second}%>{under}");
+                    name.Spec.Color = deep || left < 0.6f ? Low : falls || under[0] == '\u2248' ? Middle : Whole;
                     changed = true;
                 }
 
@@ -486,11 +493,11 @@ namespace Why.Frontier
 
             double part = ChainState.Fallen / told.Whole;
             bool none = part < 5e-5;
-            string said = none ? summed ?? " " : Down(ChainWords.OfAll(part, told.Scale));
-            if (said != summed)
+            int goes = ChainWords.StopStep((float)(1 - part));
+            if (!none && goes != summed)
             {
-                summed = said;
-                context.Labels.SetText(sum, said);
+                summed = goes;
+                context.Labels.SetText(sum, ChainWords.StillDone(goes, ChainRoot.Upright));
                 changed = true;
             }
 

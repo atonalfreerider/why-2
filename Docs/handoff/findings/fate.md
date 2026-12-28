@@ -4,13 +4,9 @@ State: 27 December 2026, seen in pictures of a build of this day. "Seen": in a p
 
 ## Open, worst first
 
-### 1. On upright screens a crown's odds lie over the golden ring (small; seen)
-The ring runs through the words under Meta and washes them out: at 540 x 960 at the fourth stop of "Show me around" under "What may come?" ("≈ 1 in 35 gone or bought"), and at 1080 x 2160, outside any tour, in year 3 of the same question ("≈ 1 in 90 gone or bought"; the second line asks `fate=3 wait=5`). It was so before this day's changes.
-**Where:** the placing of the names on the Tree (`ChainNamesLayer.cs`); the ring is no thing the names keep clear of.
-**Check:** list starting `@540x960`: `a mode=why lens=future wait=6 guide=1 then=2`, `b guide=3 wait=4`.
-
 ## Repaired since
 
+- On upright screens a crown's odds lay over the golden ring: names keep clear of it now, and one with no other place is left out, as Meta on a phone (seen, 28 December).
 - Whole tree, open against settled: at ten years the firms at the top throw off dust and trades change little (seen; areas and light not measured again).
 - A single future that ends now drops its leaves and leaves a bare stem (seen).
 - Drag on the whole tree or on the stage no longer throws one out; crowns swing back; the wheel is limited (drag seen, wheel read).

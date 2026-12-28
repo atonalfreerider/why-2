@@ -882,11 +882,12 @@ namespace Why.Frontier
             }
 
             Buds.Clear();
-            Release();
-            // whoever holds one goes on holding it: it goes through the tree anew
-            ChainField.Push held = Why == Pushing.Held ? now?.Push : null;
+            // whoever holds one goes on holding it, and years that still wait on their pushes go on being told: the one that is there goes through
+            // the tree anew
+            (Blow was, Pushing why) = (now, Why);
+            if (was != null && why != Pushing.Held && !(why == Pushing.Step && stage != Stage.None)) was = null;
             Hush();
-            Show(held, Pushing.Held);
+            if (was != null) Show(was.Push, why, was.Share);
         }
 
         static bool upright;

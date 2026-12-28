@@ -24,7 +24,9 @@ namespace Why.Frontier
         const float Still = 0.3f, Patience = 2f;
 
         /// <summary>Where at its crown a name may stand: beside it, level, a little higher or lower; over it, under it. And how far off it, in points.</summary>
-        static readonly Vector2[] Ways = { new Vector2(1, 0), new Vector2(-1, 0), new Vector2(1, 0.45f), new Vector2(-1, 0.45f), new Vector2(1, -0.45f), new Vector2(-1, -0.45f), new Vector2(0, 1), new Vector2(0, -1) };
+        static readonly Vector2[] Ways = { new Vector2(1, 0), new Vector2(-1, 0), new Vector2(1, 0.45f), new Vector2(-1, 0.45f), new Vector2(1, -0.45f), new Vector2(-1, -0.45f), new Vector2(0, 1), new Vector2(0, -1),
+            // all of it below its crown: for one that hangs right under the golden ring
+            new Vector2(1, -1), new Vector2(-1, -1) };
 
         static readonly float[] Off = { 4, 10 };
 
@@ -283,6 +285,9 @@ namespace Why.Frontier
             return Mathf.Sqrt(x * x + y * y);
         }
 
+        /// <summary>Half the breadth of the golden ring as it looks, label units.</summary>
+        const float RingAir = 7;
+
         /// <summary>Looks for the best place of name k at a crown, and gives back what it costs; now: the place it has, which it keeps if none is much better.</summary>
         float Stand(int k, int i, int now)
         {
@@ -337,9 +342,10 @@ namespace Why.Frontier
 
             for (int j = 0; j < k; j++) cost += 8 * Shared(r, taken[j]) / room;
             foreach (Rect w in words) cost += 6 * Shared(r, w) / room;
+            // the golden ring runs through no letters: its band is some units broad, and between two places of it it runs straight on
             for (int j = 0; circled && j < ring.Length; j++)
             {
-                if (r.Contains(ring[j])) cost += 0.12f;
+                if (UI.ChainReasons.Through(ring[j], ring[(j + 1) % ring.Length], r, RingAir * LabelSystem.UiScale)) cost += j % 2 == 0 ? 1.2f : 0.6f;
             }
 
             return r.xMin < 0.3f * head || r.xMax > words[1].width - 0.3f * head ? cost + 6 : cost;

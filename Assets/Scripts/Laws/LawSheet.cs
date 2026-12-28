@@ -100,7 +100,7 @@ namespace Why.Laws
                 row.transition = Selectable.Transition.None;
                 Image ground = (Image)row.targetGraphic;
                 RectTransform r = (RectTransform)row.transform;
-                Image dot = UiFactory.Panel(r, "Dot", LawUi.Hue(law.Level), false);
+                Image dot = UiFactory.Panel(r, "Dot", LawUi.White(law.Grade), false);
                 dot.pixelsPerUnitMultiplier = 3.4f;
                 TextMeshProUGUI name = HudKit.Line(r, "Name", LawUi.Rich(law.name) + "\u00A0\u203A", 17, new Color(0.93f, 0.94f, 0.97f));
                 name.textWrappingMode = TextWrappingModes.Normal;

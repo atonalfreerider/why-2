@@ -358,7 +358,7 @@ namespace Why.Domination
             if (found < 0) return null;
             // no finer than the series can tell
             double ago = nowYear - when, step = ago > 2000 ? 100 : ago > 200 ? 10 : 1;
-            int told = (int)(Math.Round(when / step) * step);
+            int told = (int)Math.Min(DeepTime.RoundYear(when, step), Math.Floor(nowYear));
             if (!pointed.TryGetValue((found, told), out LabelSpec label)) pointed[(found, told)] = label = Say(found, told);
             return label;
         }
@@ -375,10 +375,12 @@ namespace Why.Domination
             Anchors.TryGet(of ?? "", out Anchor own);
             string said = "In " + (year < 1 ? 1 - year + " BCE" : year.ToString()) + ": " + amount + ".";
             string key = "strata:" + index + ":" + year;
+            // the year that runs is now
+            double ago = year >= Math.Floor(nowYear) ? 0 : nowYear - year;
             Anchors.Register(new Anchor
             {
                 Key = key, Label = s.Name, Blurb = own == null ? said : said + "\n\n" + own.Blurb,
-                Level = own?.Level ?? GraphLevel.Humans, YearsAgo = nowYear - year, EndYearsAgo = nowYear - year, Y = s.Y, Rho = Stratum.Rho
+                Level = own?.Level ?? GraphLevel.Humans, YearsAgo = ago, EndYearsAgo = ago, Y = s.Y, Rho = Stratum.Rho
             });
             return new LabelSpec { Text = s.Name, AnchorKey = key };
         }

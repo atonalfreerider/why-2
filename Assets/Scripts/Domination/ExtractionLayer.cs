@@ -96,6 +96,18 @@ namespace Why.Domination
 
             List<Material_> materials = root["materials"]?.ToObject<List<Material_>>() ?? new List<Material_>();
             List<Event_> events = root["events"]?.ToObject<List<Event_>>() ?? new List<Event_>();
+            // the file counts its years back from the year it was made in, not from today
+            double since = now - (root.Value<double?>("countedFrom") ?? now);
+            foreach (Material_ m in materials)
+            {
+                if (m != null && m.firstYearsAgo > 0) m.firstYearsAgo += since;
+            }
+
+            foreach (Event_ e in events)
+            {
+                if (e != null && e.yearsAgo > 0) e.yearsAgo += since;
+            }
+
             Vector3 at = minerals.Center(1850, now);
             Anchors.Register(new Anchor
             {

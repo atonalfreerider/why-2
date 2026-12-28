@@ -15,6 +15,7 @@ namespace Why
         public double YearsAgo;     // start (or the moment) of the thing
         public double EndYearsAgo;  // end of the thing (0 = extant); equal to YearsAgo for moments
         public double BeganYearsAgo; // the true start, where YearsAgo is only the place to fly to (0: YearsAgo is the start)
+        public double Step;         // the source knows the years only in steps this long: a card says "about" and a round year (0: exact)
         public float Y;
         public float Rho;
         public IdRange Ids = IdRange.Empty;
@@ -26,6 +27,18 @@ namespace Why
         /// only describe the moment it is about.
         /// </summary>
         public Vector3? Fixed;
+
+        /// <summary>What a date begins with that its source knows only roughly.</summary>
+        public const string About = "about ";
+
+        /// <summary>A date of this thing in words, no finer than its source knows it.</summary>
+        public string When(double yearsAgo)
+        {
+            double now = DeepTime.NowYear;
+            return Step > 0 && yearsAgo > Step
+                ? About + DeepTime.FormatYearsAgo(now - DeepTime.RoundYear(now - yearsAgo, Step), now)
+                : DeepTime.FormatYearsAgo(yearsAgo, now);
+        }
 
         /// <summary>Arc of the anchor point (the start of the thing).</summary>
         public float U => DeepTime.Arc(YearsAgo);

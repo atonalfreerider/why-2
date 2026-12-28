@@ -28,6 +28,9 @@ namespace Why.Figures
 
         public bool AliveIn(double year, double nowYear) => year >= born && year <= End(nowYear);
 
+        /// <summary>Full years lived by a year: from 1 BCE to 1 CE is one year, not two.</summary>
+        public int AgeIn(double year) => (int)(year - born) - (born < 0 && year >= 1 ? 1 : 0);
+
         public string Years
         {
             get

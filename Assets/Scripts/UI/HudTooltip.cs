@@ -140,13 +140,13 @@ namespace Why.UI
         /// <summary>"66 million years ago - now", "1452 - 1519", or a single moment.</summary>
         static string TimeSpan(Anchor a)
         {
-            double now = DeepTime.NowYear;
             double began = a.BeganYearsAgo > 0 ? a.BeganYearsAgo : a.YearsAgo;
-            string start = DeepTime.FormatYearsAgo(began, now);
+            string start = a.When(began);
             double span = Math.Abs(began - a.EndYearsAgo);
             if (span <= Math.Max(0.5, 0.01 * began)) return start;
-            string end = DeepTime.FormatYearsAgo(a.EndYearsAgo, now);
-            return end == start ? start : start + " - " + end;
+            string end = a.When(a.EndYearsAgo);
+            if (end == start) return start;
+            return start + " - " + (end.StartsWith(Anchor.About, StringComparison.Ordinal) ? end.Substring(Anchor.About.Length) : end);
         }
     }
 }

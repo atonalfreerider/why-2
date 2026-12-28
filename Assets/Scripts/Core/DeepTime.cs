@@ -100,8 +100,15 @@ namespace Why
             }
         }
 
-        /// <summary>Years ago of a (fractional) calendar year; negative years are BCE.</summary>
-        public static double YearsAgoFromCalendar(double year, double nowYear) => nowYear - year;
+        /// <summary>Years ago of a year as history counts it: negative years are BCE, and after 1 BCE (-1) comes 1 CE; the clock counts a year 0 between.</summary>
+        public static double YearsAgoFromCalendar(double year, double nowYear) => nowYear - (year < 0 ? year + 1 : year);
+
+        /// <summary>A year of the clock moved to the nearest that is told as a round number: with steps of 50, 1977 BCE to 2000 BCE and 1474 to 1450.</summary>
+        public static double RoundYear(double year, double step)
+        {
+            double told = Math.Max(1, Math.Round((year < 1 ? 1 - year : year) / step) * step);
+            return year < 1 ? 1 - told : told;
+        }
 
         public static double CalendarFromYearsAgo(double yearsAgo, double nowYear) => nowYear - yearsAgo;
 

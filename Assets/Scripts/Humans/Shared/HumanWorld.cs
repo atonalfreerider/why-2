@@ -14,6 +14,7 @@ namespace Why.Humans
         public string Id, Key, Name, Region, Blurb, Source;
         public string[] Parents = Array.Empty<string>();
         public double StartYear, EndYear; // calendar; EndYear = +inf when extant
+        public double Step; // years between the slices its source was read in: none of its dates is known more finely (0: exact)
 
         /// <summary>Histomap samples sorted by calendar year: left position and width in Histomap units.</summary>
         public readonly List<Sample> Samples = new List<Sample>();
@@ -162,6 +163,23 @@ namespace Why.Humans
             Merge(power);
             Merge(civFile.extension ?? new Dictionary<string, Dictionary<string, Slot>>());
 
+            // the smallest gap between two slices of a source
+            double Apart(Dictionary<string, Dictionary<string, Slot>> src)
+            {
+                double[] ago = (src ?? new Dictionary<string, Dictionary<string, Slot>>()).Keys
+                    .Select(k => double.TryParse(k, NumberStyles.Float, CultureInfo.InvariantCulture, out double ya) ? ya : 0).OrderBy(ya => ya).ToArray();
+                double least = 0;
+                for (int i = 1; i < ago.Length; i++)
+                {
+                    double gap = ago[i] - ago[i - 1];
+                    if (gap > 0 && (least <= 0 || gap < least)) least = gap;
+                }
+
+                return least;
+            }
+
+            double chartStep = Apart(power), addedStep = Apart(civFile.extension);
+
             // civ metadata: every key that has data, described by civilizations.json when available
             Dictionary<string, CivDto> meta = new Dictionary<string, CivDto>();
             foreach (CivDto c in civFile.civs ?? new List<CivDto>())
@@ -193,7 +211,8 @@ namespace Why.Humans
                     Region = m?.region,
                     Blurb = m?.blurb,
                     Source = m?.source ?? "Histomap (Sparks 1931)",
-                    Parents = m?.parents ?? Array.Empty<string>()
+                    Parents = m?.parents ?? Array.Empty<string>(),
+                    Step = power.Values.Any(v => v.ContainsKey(key)) ? chartStep : addedStep
                 };
 
                 foreach (KeyValuePair<double, Dictionary<string, Slot>> slice in slices.OrderBy(s => s.Key))

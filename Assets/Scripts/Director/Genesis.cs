@@ -127,6 +127,7 @@ namespace Why.Director
             root.Focus(end, 0.01f);
             GraphWarp.Set(end.Warp());
             CameraPose to = end.Pose();
+            int turned = ScreenLayout.OrientationVersion;
             Vector3 bang = Tip(0);
             CameraPose from = new CameraPose { Target = bang, Yaw = to.Yaw + FirstYaw, Pitch = FirstPitch, Distance = to.Distance * FirstDistance };
             root.Rig.SetPose(from);
@@ -140,7 +141,6 @@ namespace Why.Director
             if (root.Bloom != null) bloomBase = root.Bloom.intensity.value;
 
             float t = 0, growStart = FlashSeconds * OpensAfter, letGo = -1;
-            int turned = ScreenLayout.OrientationVersion;
             while (t < seconds)
             {
                 if (turned != ScreenLayout.OrientationVersion)

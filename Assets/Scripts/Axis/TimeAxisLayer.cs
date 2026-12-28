@@ -115,7 +115,8 @@ namespace Why.Axis
         Vector3[] screen;        // tick -> screen position of its base, per view
 
         int lastCam = -1, lastWarp = -1, lastLaw = -1, lastWidth, lastHeight;
-        bool lastTour;
+        bool lastTour, lastHere;
+        GlanceTier lastPointed;
 
         /// <summary>No date stands so near a place where a blade of space leaves the line (px at 1080p).</summary>
         const float FootClear = 40;
@@ -398,8 +399,10 @@ namespace Why.Axis
             keyTop = ScreenLayout.IsPortrait ? Director.PanelPlacement.LegendTop * height / Mathf.Max(UiFactory.CanvasSize.y, 1) : 0;
             // (a tour that begins or ends changes what stands beside the Big Bang's date, though nothing moves)
             bool tour = GraphRoot.Instance != null && GraphRoot.Instance.TourActive;
+            // (nor does it when the pointer on the line brings its dates: one of them has to carry "years ago" then)
+            bool sameNames = tour == lastTour && FirstGlance.Pointed == lastPointed && FirstGlance.Here == lastHere;
             if (rig.Version == lastCam && GraphWarp.Version == lastWarp && SpaceLaw.Version == lastLaw && width == lastWidth && height == lastHeight &&
-                Mathf.Abs(keyTop - lastKeyTop) < 1 && tour == lastTour)
+                Mathf.Abs(keyTop - lastKeyTop) < 1 && sameNames)
             {
                 return;
             }
@@ -418,6 +421,8 @@ namespace Why.Axis
             lastHeight = height;
             lastKeyTop = keyTop;
             lastTour = tour;
+            lastPointed = FirstGlance.Pointed;
+            lastHere = FirstGlance.Here;
 
             Camera cam = rig.Cam;
             float ui = LabelSystem.UiScale;

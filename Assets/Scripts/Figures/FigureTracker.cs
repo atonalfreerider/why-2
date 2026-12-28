@@ -341,7 +341,7 @@ namespace Why.Figures
                 if (row.Figure == null) continue;
                 Figure f = row.Figure;
                 row.Mark.Show(f.role);
-                string age = portraitLayout ? "" : ", age " + (int)(year - f.born); // two people side by side leave no room for it
+                string age = portraitLayout ? "" : ", age " + f.AgeIn(year); // two people side by side leave no room for it
                 row.Label.text = $"{f.name}\n<size={TextSize}><color=#{UiFactory.Hex(Dim)}>{Roles.Word(f.role, f.id)}, {StateAt(f, year)}{age}</color></size>";
             }
 

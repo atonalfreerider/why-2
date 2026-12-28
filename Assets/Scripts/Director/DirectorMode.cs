@@ -1150,7 +1150,7 @@ namespace Why.Director
                 if (char.IsDigit(ch)) return label;
             }
 
-            string when = DeepTime.FormatYearsAgo(a.YearsAgo, DeepTime.NowYear);
+            string when = a.When(a.YearsAgo);
             return $"{label}    <color=#{UiFactory.Hex(GraphStyle.TextDim)}>{when}</color>";
         }
 

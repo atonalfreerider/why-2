@@ -354,7 +354,7 @@ namespace Why.Humans.Lives
         }
 
         /// <summary>Years ago of a year as figures.json counts it, straight from 1 BCE (-1) to 1 CE; the clock counts a year 0 between.</summary>
-        double YearsAgo(double year) => world.NowYear - (year < 0 ? year + 1 : year);
+        double YearsAgo(double year) => DeepTime.YearsAgoFromCalendar(year, world.NowYear);
 
         /// <summary>"Marie Curie, scientist", the role quieter than the name.</summary>
         static string Title(FamousLife life)

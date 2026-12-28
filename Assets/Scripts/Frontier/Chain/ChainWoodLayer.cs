@@ -5,8 +5,8 @@ using UnityEngine.Rendering;
 namespace Why.Frontier
 {
     /// <summary>
-    /// The wood of the tree: limbs with the sap that falls in them, knots, twigs and roots, the goods that climb along them, rings of
-    /// steel where a state can close the way, the ground it stands in and a trace of light behind it. The meshes only say which limb,
+    /// The wood of the tree: limbs with the sap that falls in them, knots, twigs and roots, the goods that climb along them, the ground
+    /// it stands in and a trace of light behind it. The meshes only say which limb,
     /// how far along and how far round; Why/ChWood and Why/ChSap find the place each frame, so wood grows, bends into another year and
     /// gathers round what is picked without being built again.
     /// </summary>
@@ -21,9 +21,8 @@ namespace Why.Frontier
         /// <summary>How many goods climb along one limb at most, and how many limbs, the thickest first, have air beside them and goods.</summary>
         const int Goods = 24, Airy = 240;
 
-        static readonly int RingId = Shader.PropertyToID("_ChRing"), BroadId = Shader.PropertyToID("_Broad");
+        static readonly int BroadId = Shader.PropertyToID("_Broad");
 
-        readonly Vector4[] ring = new Vector4[ChainSap.Rings + 1];
         readonly List<Mesh> made = new List<Mesh>();
         ChainNet net;
         ChainSap sap;
@@ -49,7 +48,7 @@ namespace Why.Frontier
             index = new List<int>();
         }
 
-        // ---- knots, twigs, roots, rings
+        // ---- knots, twigs, roots
 
         /// <summary>
         /// The knot of a thing, where its limbs meet, the limbs into which that parts under its plates, and the fingers of its root: many for what
@@ -127,7 +126,6 @@ namespace Why.Frontier
             small = SystemInfo.deviceType == DeviceType.Handheld || Mathf.Min(Display.main.systemWidth, Display.main.systemHeight) < 720;
             sap = new ChainSap(net);
             for (int i = 0; i < net.Nodes.Count; i++) Parts(form, i);
-            for (int j = 0; j < ChainSap.Rings; j++) Tube(j, 3, Vector3.zero, Vector4.zero, 11, 4);
             part = Wood("Chain knots, twigs and roots");
             part.EnableKeyword("CH_PARTS");
             Add("Knots, twigs and roots", part);
@@ -242,7 +240,7 @@ namespace Why.Frontier
         const float Broad = 6.6f, Upright = 3.2f;
 
         /// <summary>
-        /// The ground as on the clock, green on red, and under it the rock, cut open: flat facets, a thin layer of each, and a few layers of
+        /// The ground as on the clock, green on red, and what lies under it, cut open: flat facets, a thin layer of each, and a few layers of
         /// loose slivers below, all of it gone toward both sides and toward the deep. Why/ChStrata draws it.
         /// </summary>
         void Soil()
@@ -367,18 +365,6 @@ namespace Why.Frontier
         {
             if (sap == null || ChainGpu.Now == null || ChainRoot.Shown <= 0.002f || !(ChainForm.Now is ChainTree form)) return;
             sap.Write(form);
-            for (int j = 0; j < ChainSap.Rings; j++)
-            {
-                bool there = j < sap.Closable.Count;
-                float want = there ? 1 : 0;
-                Vector4 r = ring[j];
-                if (there && (int)r.x != sap.Closable[j].limb.Index && r.z > 0.02f) want = 0;
-                else if (there) (r.x, r.y) = (sap.Closable[j].limb.Index, sap.Closable[j].at);
-                r.z = Mathf.MoveTowards(r.z, want, 2 * GraphTime.Delta);
-                ring[j] = r;
-            }
-
-            part.SetVectorArray(RingId, ring);
             if (laid != ChainRoot.Version) reach = Reach(form);
             laid = ChainRoot.Version;
             broad = broad <= 0 ? reach : Mathf.Lerp(broad, reach, 1 - Mathf.Exp(-2 * GraphTime.Delta));

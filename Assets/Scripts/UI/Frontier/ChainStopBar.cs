@@ -25,7 +25,7 @@ namespace Why.UI
         const float Whole = ChainShock.Months, OfferSize = 16f, Row = 27;
 
         /// <summary>On a screen no wider than this, canvas units, the offers stand over the row of questions, so high.</summary>
-        const float Narrow = 1300, OverRow = 142;
+        const float Narrow = 1300, OverRow = 142, OverBeside = 238;
 
         /// <summary>How near to a rest a drag lands on it, in months.</summary>
         const float Snap = 0.7f;
@@ -57,8 +57,8 @@ namespace Why.UI
         /// <summary>Something has stopped, or is still on its way back: the row of months stands where else the years are, and no press there reaches those.</summary>
         static bool Held => ChainState.Shock != null;
 
-        /// <summary>Nothing has stopped and nothing is picked, and what is to come is what is asked.</summary>
-        static bool Asks => ChainState.Net != null && ChainState.Shock == null && FrontierState.Lens == Lens.Future && FrontierState.Picked == null && !ScreenLayout.IsPortrait && ChainOffer.All.Count > 0;
+        /// <summary>Nothing has stopped and nothing is picked, and what is to come is what is asked. Upright only of today's tree: under an old one there is no room.</summary>
+        static bool Asks => ChainState.Net != null && ChainState.Shock == null && FrontierState.Lens == Lens.Future && FrontierState.Picked == null && (!ScreenLayout.IsPortrait || ChainState.Net.Today) && ChainOffer.All.Count > 0;
 
         public override void Init(GraphRoot root)
         {
@@ -228,6 +228,8 @@ namespace Why.UI
                 marks[i].rectTransform.Place(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(at, 0), new Vector2(6, 6));
                 if (month == 0) continue;
                 words[i].Text.text = Named(month);
+                // in a small window too the months can be read: not under 13 px
+                words[i].Text.fontSize = Mathf.Max(FrontierUi.Small, 13 / Mathf.Max(0.1f, ScreenLayout.UiScale));
                 float w = words[i].Fit(), first = i > 1 ? width * MonthOf(1) / Whole + 0.5f * w + 8 : 0;
                 bool room = at + 0.5f * w < free && (i == 1 || at - 0.5f * w > first);
                 words[i].Show(room);
@@ -248,7 +250,7 @@ namespace Why.UI
             LayStill(portrait);
             listed = null;
             // a word can only be measured where it is shown
-            if (Asks) LayOffers(size.x < Narrow ? OverRow : foot + 6);
+            if (Asks) LayOffers(portrait ? bottom + OverBeside : size.x < Narrow ? OverRow : foot + 6);
         }
 
         /// <summary>On the map: what is stopped, and the word that lets it run again, over all rows at the foot.</summary>
@@ -271,8 +273,15 @@ namespace Why.UI
             listed = ChainOffer.All;
             offered = listed.Count == 0 ? 0 : listed[0].GetHashCode();
             foreach (FrontierWord w in tries) Destroy(w.Rect.gameObject);
-            tries = new FrontierWord[listed.Count];
+            bool upright = ScreenLayout.IsPortrait;
+            tries = new FrontierWord[Tried(listed)];
             float wide = HudKit.Measure(question, question.text).x, down = Row + 1;
+            if (upright)
+            {
+                LayOffersUpright(foot, wide);
+                return;
+            }
+
             HudKit.PlaceTopLeft(question.rectTransform, 6, 0, new Vector2(wide + 4, 22));
             for (int i = 0; i < tries.Length; i++, down += Row)
             {
@@ -290,6 +299,25 @@ namespace Why.UI
             }
 
             offers.Place(new Vector2(1, 0), new Vector2(1, 0), new Vector2(-HudKit.Margin, foot), new Vector2(wide + 12, down));
+        }
+
+        /// <summary>So many of them are offered: on a screen held upright, where they stand in one row, two.</summary>
+        static int Tried(IReadOnlyList<ChainOffer> all) => ScreenLayout.IsPortrait ? Mathf.Min(2, all.Count) : all.Count;
+
+        /// <summary>One row over "Look at one": the question and two of them beside it.</summary>
+        void LayOffersUpright(float foot, float wide)
+        {
+            const float High = 30, Gap = 18;
+            HudKit.PlaceTopLeft(question.rectTransform, 0, 0.5f * High - 11, new Vector2(wide + 4, 22));
+            float x = wide + Gap;
+            for (int i = 0; i < tries.Length; i++)
+            {
+                ChainOffer o = listed[i];
+                tries[i] = new FrontierWord(offers, o.Name, o.Name, OfferSize, FrontierUi.Plain, o.Run) { Reach = 6 };
+                x = tries[i].Place(x, 0.5f * High) + Gap;
+            }
+
+            offers.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, foot), new Vector2(x - Gap, High));
         }
 
         static void Line(Image image, float x, float w, float h) =>
@@ -310,7 +338,7 @@ namespace Why.UI
             if (!asks) ChainOffer.Pointed = null;
             if (away && (layoutVersion != ScreenLayout.Version || marked != ChainState.Story)) Layout();
             if (!stops && !asks) return;
-            if (layoutVersion != ScreenLayout.Version || stops && marked != ChainState.Story || asks && (listed != ChainOffer.All || listed.Count != tries.Length || offered != listed[0].GetHashCode())) Layout();
+            if (layoutVersion != ScreenLayout.Version || stops && marked != ChainState.Story || asks && (listed != ChainOffer.All || tries.Length != Tried(listed) || offered != listed[0].GetHashCode())) Layout();
             if (asks)
             {
                 ChainOffer pointed = null;

@@ -4,7 +4,8 @@ namespace Why.Frontier
 {
     /// <summary>
     /// Big stays big. Money falls like light on the whole wood; a giant's crown catches nearly all of it, and under it it is dark. Of a
-    /// hundred small firms so many wither as have in ten years, more of them in the shade than out of it; the giant stands.
+    /// hundred small firms so many wither as have in ten years, in an order of chance, the same in every run: that one giant starves those nearest to
+    /// it was not counted. The giant stands.
     /// </summary>
     sealed class BigPlay : LawPlay
     {
@@ -45,14 +46,13 @@ namespace Why.Frontier
             made = new Vector3[Small];
             float[] order = new float[Small];
             int[] who = new int[Small];
-            for (int i = 0; i < Small; i++) (order[i], who[i]) = (Mathf.Abs(foot[i].x) / crown.x + Rand(-0.62f, 0.62f), i);
+            for (int i = 0; i < Small; i++) (order[i], who[i]) = (Rand(), i);
             System.Array.Sort(order, who);
             float ends = Read(small, 10);
             float[] turn = new float[Small];
             for (int r = 0; r < Small; r++) turn[r] = Rand();
             for (int r = 0; r < Small; r++)
             {
-                // it goes hard with those in its shade, though not with all, and with some in the light; in an order of their own
                 int i = who[r];
                 bool dies = r + 0.5f < Small * (1 - ends);
                 float years = dies ? Reaches(small, 1 - turn[r] * (1 - ends)) : 99;

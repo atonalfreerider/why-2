@@ -7,7 +7,7 @@ namespace Why.Frontier
 {
     /// <summary>
     /// The form of the Why mode: a tree. Everything stands on what it needs; from every leaf, a billion dollars a year that stays with
-    /// a thing, a fibre runs down to the rock. <see cref="ChainTreeLaw"/> grows it, once for each year; this keeps those trees, and
+    /// a thing, a fibre runs down to the ground. <see cref="ChainTreeLaw"/> grows it, once for each year; this keeps those trees, and
     /// when something is picked it lets the part that hangs on it grow again round it, in front, while the rest steps back. Wood,
     /// leaves, sap and people are layers of their own that read the tables (<see cref="ChainGpu"/>).
     /// </summary>

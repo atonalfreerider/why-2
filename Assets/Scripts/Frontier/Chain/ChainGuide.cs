@@ -132,7 +132,7 @@ namespace Why.Frontier
         /// <summary>One touches here, one does not click.</summary>
         static bool Fingers => Application.isMobilePlatform || ScreenLayout.IsPortrait || Mouse.current == null && Touchscreen.current != null;
 
-        static string Loud(string words) => "<b><color=#FFFFFF>" + words + "</color></b>";
+        static string Loud(string words) => "<b><cspace=-0.04em><color=#FFFFFF>" + words + "</color></cspace></b>";
 
         /// <summary>The six lines, and what is lit while each is said.</summary>
         Beat[] Tell()

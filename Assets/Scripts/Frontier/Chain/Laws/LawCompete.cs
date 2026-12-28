@@ -9,7 +9,8 @@ namespace Why.Frontier
     sealed class CompetePlay : LawPlay
     {
         const int Copies = 6, Leaves = 100, Gold = 95;
-        const float Opens = 0.14f, Grows = 0.12f;
+        // a copier shoots up the moment it is counted: what stands is never more than the label names
+        const float Opens = 0.14f, Grows = 0.03f;
 
         /// <summary>When each of them stands. The price was counted with one of them, with two, four and six: so the last four come two by two.</summary>
         static readonly float[] stands = { 0, 0.29f, 0.45f, 0.61f, 0.61f, 0.77f, 0.77f };
@@ -69,7 +70,7 @@ namespace Why.Frontier
                     Vector3 at = ends[1 + 6 * j], way = new Vector3(at.x, 0.45f, at.z - 0.3f).normalized;
                     Blades.Add(new LawBlade
                     {
-                        Plant = k, At = at + 0.12f * way, Way = way, Sun = 1, High = 0.6f, Chance = Rand(), Is = ink, Turns = ink, When = 9, Opens = Comes(k) - 0.02f + 0.02f * j, Loose = 2, Lands = 3, Into = -1, Long = leaf
+                        Plant = k, At = at + 0.12f * way, Way = way, Sun = 1, High = 0.6f, Chance = Rand(), Is = ink, Turns = ink, When = 9, Opens = Comes(k) + 0.02f + 0.02f * j, Loose = 2, Lands = 3, Into = -1, Long = leaf
                     });
                 }
             }
@@ -97,7 +98,7 @@ namespace Why.Frontier
             p.Flare = 0;
             for (int k = 1; k <= Copies; k++)
             {
-                float grown = Step(Comes(k) - Grows, Comes(k), t);
+                float grown = Step(Comes(k), Comes(k) + Grows, t);
                 ref LawPlant q = ref Plants[k];
                 q.Stand(foot[k], foot[k] + (top[k] - foot[k]) * grown, 0.036f * Mathf.Lerp(0.5f, 1, grown), 0.022f * Mathf.Lerp(0.5f, 1, grown));
                 q.There = Step(0, 0.08f, grown);

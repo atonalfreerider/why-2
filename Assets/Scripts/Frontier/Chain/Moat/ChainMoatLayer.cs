@@ -119,7 +119,7 @@ namespace Why.Frontier
         string asked, askedTall;
 
         /// <summary>What the sentence at the top is while one asks: what a ring means, and what they show today.</summary>
-        static string Sentence(bool tall) => ChainMoatWords.Now is not string shows ? null : $"{Says}\n<b><color=#FFFFFF>{(tall ? shows : shows.Replace(". ", ".\n"))}</color></b>";
+        static string Sentence(bool tall) => ChainMoatWords.Now is not string shows ? null : $"{Says}\n<b><cspace=-0.04em><color=#FFFFFF>{(tall ? shows : shows.Replace(". ", ".\n"))}</color></cspace></b>";
 
         /// <summary>One asks who is hard to push out, of today, and no scene has the stage.</summary>
         internal static bool Asking => FrontierState.Lens == Lens.Power && ChainState.Net != null && ChainState.Net.Today && ChainState.Shock == null && ChainScene.Now == Scene.None;

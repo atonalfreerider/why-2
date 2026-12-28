@@ -76,7 +76,7 @@ namespace Why.Frontier
         bool hooked;
 
         // of each year: how many leaves each crown has, what part of all work is missing, and of what the drawn work is made
-        float[][] leaves;
+        float[][] leaves, few;
         int[] share;
         string[] who;
         Vector3 works;
@@ -113,6 +113,18 @@ namespace Why.Frontier
         LabelSystem labels;
         LabelSpec label;
 
+        /// <summary>
+        /// Upright the narrow screen is full of the Tree: behind it stand half as many trees, darker, each with twice the leaves, so that
+        /// the wood still has all of them (<see cref="Most"/> lets such a crown be as much larger).
+        /// </summary>
+        float[] Stood(int moment) => (ChainRoot.Upright ? few : leaves)[moment];
+
+        static float Most => ChainRoot.Upright ? Largest * 1.414f : Largest;
+
+        const float Duller = 0.62f;
+
+        bool stoodUpright;
+
         /// <summary>The name is pointed at: the line at the foot says what the wood is.</summary>
         bool Pointed => labels != null && labels.Hovered == label && !label.Hidden;
 
@@ -133,9 +145,9 @@ namespace Why.Frontier
             Vector4 into = Vector4.zero;
             for (int k = 0; k < Crowns; k++)
             {
-                float n = w.leaves[w.net.Now][k];
+                float n = w.Stood(w.net.Now)[k];
                 if (n <= 1) continue;
-                ChainTreeLaw.Pad(leaf, n, Largest, 0, out float wide, out float high);
+                ChainTreeLaw.Pad(leaf, n, Most, 0, out float wide, out float high);
                 Vector3 spot = (upright ? Tall : Wide)[k];
                 float tall = Mathf.Sqrt(wide * high) * Higher[Kind[k]], broad = Mathf.Sqrt(wide * high) * Broader[Kind[k]];
                 Vector2 seen = new Vector2(spot.x, Mathf.Max(spot.y, ground + (upright ? 0.80f : 0.42f) + tall));
@@ -157,6 +169,7 @@ namespace Why.Frontier
             if (net == null) return;
             double all = net.Moments[net.Moments.Count - 1].gdp;
             leaves = new float[net.Moments.Count][];
+            few = new float[net.Moments.Count][];
             share = new int[net.Moments.Count];
             who = new string[net.Moments.Count];
             double[] of = new double[3];
@@ -185,14 +198,22 @@ namespace Why.Frontier
                 double missing = Math.Max(0, all - drawn);
                 share[m] = (int)Math.Round(100 * missing / all);
                 int crowns = Mathf.Clamp(Mathf.RoundToInt((float)missing / Each), Fewest, Crowns);
-                float weights = 0;
-                for (int k = 0; k < crowns; k++) weights += Weight[k];
-                leaves[m] = new float[Crowns];
-                for (int k = 0; k < crowns; k++) leaves[m][k] = (float)missing * Weight[k] / weights;
+                leaves[m] = Shared((float)missing, crowns);
+                few[m] = Shared((float)missing, (crowns + 1) / 2);
             }
 
             double sum = Math.Max(1e-9, of[0] + of[1] + of[2]);
             works = new Vector3((float)(of[0] / sum), (float)(of[1] / sum), (float)(of[2] / sum));
+        }
+
+        /// <summary>So many leaves on so many crowns.</summary>
+        static float[] Shared(float all, int crowns)
+        {
+            float weights = 0;
+            for (int k = 0; k < crowns; k++) weights += Weight[k];
+            float[] of = new float[Crowns];
+            for (int k = 0; k < crowns; k++) of[k] = all * Weight[k] / weights;
+            return of;
         }
 
         public override void Upload(GraphContext ctx)
@@ -214,7 +235,8 @@ namespace Why.Frontier
             };
             labels.Replace(this, new List<LabelSpec> { label });
 
-            for (int k = 0; k < Crowns; k++) from[k] = to[k] = shown[k] = leaves[net.Now][k];
+            stoodUpright = ChainRoot.Upright;
+            for (int k = 0; k < Crowns; k++) from[k] = to[k] = shown[k] = Stood(net.Now)[k];
             ChainState.Turned += Turn;
             standing = this;
         }
@@ -237,7 +259,7 @@ namespace Why.Frontier
             for (int k = 0; k < Crowns; k++)
             {
                 from[k] = shown[k];
-                to[k] = leaves[net.Now][k];
+                to[k] = Stood(net.Now)[k];
             }
 
             since = 0;
@@ -260,6 +282,14 @@ namespace Why.Frontier
             }
 
             if (laid != ChainRoot.Version || Mathf.Abs(shape - ScreenLayout.Aspect) > 0.01f) Lay();
+            // the screen was turned: the other wood stands there at once
+            if (stoodUpright != ChainRoot.Upright)
+            {
+                stoodUpright = ChainRoot.Upright;
+                for (int k = 0; k < Crowns; k++) from[k] = shown[k] = to[k] = Stood(net.Now)[k];
+                since = Turns;
+            }
+
             since = Mathf.Min(Turns, since + Mathf.Min(dt, 0.05f));
             float u = since / Turns;
 
@@ -302,7 +332,7 @@ namespace Why.Frontier
                 // the farther back it stands the larger it is made, so that on the screen it keeps the size its leaves ask for
                 float far = (spot.z - eye.z) / -eye.z;
                 // as large as the law says; its kind decides how that is shared between breadth and height
-                ChainTreeLaw.Pad(leaf, n, Largest, 0, out float wide, out float high);
+                ChainTreeLaw.Pad(leaf, n, Most, 0, out float wide, out float high);
                 float r = Mathf.Sqrt(wide * high), shaped = 0.93f + 0.14f * (k * 0.618f % 1);
                 int kind = Kind[k];
                 float broad = r * Broader[kind] * shaped, tall = r * Higher[kind] / shaped;
@@ -325,7 +355,7 @@ namespace Why.Frontier
             paint.SetVectorArray(AtId, at);
             paint.SetVectorArray(UpId, up);
             paint.SetVectorArray(BaseId, foot);
-            paint.SetVector(ShowId, new Vector4(light, upright ? 1 : 0, 0, 0));
+            paint.SetVector(ShowId, new Vector4(upright ? Duller * light : light, upright ? 1 : 0, 0, 0));
             Name(rig, eye, u, open, ground);
         }
 

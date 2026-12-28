@@ -11,12 +11,6 @@ namespace Why.Frontier
     /// </summary>
     public sealed partial class ChainSap
     {
-        /// <summary>How many necks have a ring of steel at the first glance.</summary>
-        public const int Rings = 7;
-
-        /// <summary>How many necks are found for that, whoever draws the steel round them.</summary>
-        const int Necks = 7;
-
         const int Rows = 13, Steps = ChainGpu.WaySteps, Finer = 4;
 
         /// <summary>Seconds a drop needs from who pays to who is paid: of the shortest limb, and of a long one.</summary>
@@ -75,13 +69,6 @@ namespace Why.Frontier
         /// <summary>The one in use (null: no wood).</summary>
         public static ChainSap Now { get; private set; }
 
-        /// <summary>
-        /// The necks a state can close, the strongest first, at most <see cref="Necks"/>: the limb, and how far along it the neck is, 0 at who
-        /// pays, 1 at who is paid. Of each thing whose trade a state can stop (an export control, a sanction, a licence, a strait) the
-        /// strength of that gate times how hard it is to go round the thing decides; the neck is on the thickest limb out of it that is one.
-        /// </summary>
-        public IReadOnlyList<(ChainNet.Link limb, float at)> Closable => closable;
-
         /// <summary>What there is to know of a limb: as it shall be, and as it is on the way there.</summary>
         struct Limb
         {
@@ -138,7 +125,6 @@ namespace Why.Frontier
         readonly Vector4[] texels;
         readonly Vector4[] before;
         readonly Texture2D table, ways;
-        readonly List<(ChainNet.Link limb, float at)> closable = new List<(ChainNet.Link, float)>();
         readonly Vector3[] tangents = new Vector3[Steps];
         readonly float[] along = new float[Steps], rooms = new float[Steps];
         readonly float[] above, feet, tops, knot, below, most, there, comes, falls, bends = new float[Steps];
@@ -392,7 +378,6 @@ namespace Why.Frontier
             ways.Apply(false, false);
             Come(form);
             Rank(form);
-            Close(form);
             awake = Settles;
         }
 
@@ -690,44 +675,6 @@ namespace Why.Frontier
             for (int k = 0; k < all.Count; k++) first[all[k].Index] = Mathf.Lerp(first[all[k].Index], Much, Mathf.Pow(0.88f, Mathf.Max(0, k - 5)));
             foreach (ChainNet.Link l in form.Stair) first[l.Index] = OnTheWay;
         }
-
-        /// <summary>The seven necks that a state can close.</summary>
-        void Close(ChainForm form)
-        {
-            closable.Clear();
-            List<(float value, int node)> gates = new List<(float, int)>();
-            foreach (ChainNet.Gate g in net.Gates)
-            {
-                if (g.node < 0 || !net.Nodes[g.node].Here || !(g.kind == "export control" || g.kind == "sanction" || g.kind == "licence" || g.kind == "strait")) continue;
-                float value = g.strength * net.Nodes[g.node].gate;
-                int at = gates.FindIndex(o => o.node == g.node);
-                if (at < 0) gates.Add((value, g.node));
-                else if (value > gates[at].value) gates[at] = (value, g.node);
-            }
-
-            gates.Sort((a, b) => b.value.CompareTo(a.value));
-            foreach ((float _, int node) in gates)
-            {
-                ChainNet.Link best = null;
-                foreach (ChainNet.Link l in net.Nodes[node].Feeds)
-                {
-                    if (form.Thick(l) <= 0) continue;
-                    if (best == null || Seen(form, l) > Seen(form, best)) best = l;
-                }
-
-                if (best == null) continue;
-                // the place along it that lies as far over who is paid as its neck
-                int i = best.Index * Steps;
-                float want = 1 - to[best.Index].Neck / to[best.Index].Whole;
-                int s = 0;
-                while (s < Steps - 2 && before[i + s + 1].y < want) s++;
-                closable.Add((best, (s + Mathf.InverseLerp(before[i + s].y, before[i + s + 1].y, want)) / (Steps - 1)));
-                if (closable.Count == Necks) return;
-            }
-        }
-
-        /// <summary>How well one sees that a limb is drawn together.</summary>
-        static float Seen(ChainForm form, ChainNet.Link l) => form.Thick(l) * l.Gate * l.Gate;
 
         // ---- each frame
 

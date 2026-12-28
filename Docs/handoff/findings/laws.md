@@ -1,24 +1,13 @@
 # Laws of competition on the Tree: what is still open
-Checked on 22 December 2026 against the build of the checkpoint. "Seen": in a picture of the running app. "Read": in the code or data.
+State: 27 December 2026, seen in pictures of a build of this day. "Seen": in a picture of the running app. "Read": in the code or data.
 
 ## Open, worst first
-### 1. One Escape closes the "Ways to see" sheet and the law (small; seen)
-A viewer opens the sheet (C) over a playing law and presses Escape to shut it. The sheet goes, and the law goes with it: they land on the resting Tree.
-**Where:** Assets/Scripts/Frontier/FrontierPicks.cs:147, Assets/Scripts/UI/HudViews.cs:360.
-**Do:** Escape takes only the topmost thing. FrontierPicks skips `ChainScene.Leave()` if the sheet is open, or was closed by this same key press (the order of the two updates must not matter).
-**Check:** lines `mode=why law=compete lawtime=.86 wait=6`, `key=C wait=2`, `key=Escape wait=3`; the law must still be there.
 
-### 2. "compete": the label names fewer copiers than one sees (small; seen)
-"$46, two copy it" stands beside four grown copying stems, because the next two grow before they are counted. The same happens later with "four copy it" and six stems.
-**Where:** Assets/Scripts/Frontier/Chain/Laws/LawCompete.cs:12 (`Grows = 0.12f`) and the count in `At`.
-**Do:** Let the stems shoot up in about 0.03 instead of 0.12, so that they stand when the number and price change.
-**Check:** `mode=why law=compete lawtime=.6` and `lawtime=.76`; count the side stems against the label.
-
-### 3. "big": small firms die by nearness to Walmart (small; seen, read)
-The order of dying still follows the distance to the big crown, with some chance mixed in, so the picture suggests the named giant starves them, which nobody counted. No other giant is shown, although the sentence says 7 of 100 giants go. The first critic noted that the main session had accepted this staging.
-**Where:** Assets/Scripts/Frontier/Chain/Laws/LawBig.cs:48 (`order[i]`), and the word "Walmart" in `At`.
-**Do:** Only if the owner wants it changed: order by chance alone, or add a few giants behind of which one falls.
-**Check:** `mode=why law=big lawtime=.8`.
+### 1. Escape over the help sheet also leaves what lies under it (small; seen)
+Press H over a playing law, then Escape: the sheet goes and the law goes with it. Over a stop, the months run back. The sheet of views (C) no longer does this.
+**Where:** Assets/Scripts/UI/Hud.cs, `HandleKeys` (another helper's file on this day, so not touched); Assets/Scripts/UI/HudViews.cs, `HasEscape`.
+**Do:** Let `HasEscape` be true for the help sheet too, open or shut by this same press.
+**Check:** `mode=why law=compete lawtime=.86 wait=6`, `key=H wait=2`, `key=Escape wait=3`; the law must still be there.
 
 ## Repaired since
 - A click on the sentence, number, explanation or play no longer leaves the law; only empty dark does (read).
@@ -41,6 +30,10 @@ The order of dying still follows the distance to the big crown, with some chance
 - At rest the waiting sign is now drawn as a seed of down (read; none appeared in the one picture).
 - On a phone a finger glides over the nine marks and lets go on one (read).
 - The last law is remembered, a picked thing leads back to it where it fits, and seen laws are marked.
+- Escape over the sheet of views shuts only the sheet; the law under it plays on, and a stop stays (seen).
+- "compete": the stems shoot up as they are counted, so no more stand than the label names (seen at .6 and .76).
+- "big": the small firms die in an order of chance, the same in every run (seen).
 
 ## Could not be decided
 - Whether all nine plays are beautiful: that is the owner's judgement. Eight were looked at in one or more stills; "survive" was not, and none in motion.
+- Whether "big" should show giants behind the named one, of which one falls (7 of 100 go): the order settled only how the small ones die.

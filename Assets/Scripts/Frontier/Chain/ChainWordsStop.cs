@@ -440,7 +440,7 @@ namespace Why.Frontier
             int of = Mathf.Min(Mathf.RoundToInt(100 * Mathf.Clamp01(left)), !back && since >= hit[n.Index] ? 99 : 100);
             if (of >= 100) return back && shock.LeftAfter(n.Index, since) < Shows ? again : many ? "still stand" : "still stands";
             if (ChainState.Running && Lingers(since) == null) of = Mathf.Clamp(5 * Mathf.RoundToInt(0.2f * of), 1, 95);
-            bool paid = Below.Contains(n) || !Named.Contains(n) && shock.MadeAfter(n.Index, since) > left + 0.02f;
+            bool paid = Below.Contains(n) || shock.MadeAfter(n.Index, since) > left + 0.02f;
             return (paid ? "paid \u2248 " : "\u2248 ") + of.ToString(CultureInfo.InvariantCulture) + " of 100";
         }
 
@@ -643,6 +643,8 @@ namespace Why.Frontier
             float first = Hit(all[0]), last = 0;
             double told = 0;
             bool asked = !net.Today;
+            List<ChainNet.Node> saidLast = null;
+            float saidBy = 0;
             if (ChainState.Passage(Main) && net.Today) Add(0, Known());
             if (first > Same / 2) Add(scenes.Count == 0 ? 0 : 0.3f, Start(all[0], first));
             for (int at = 0, next; at < all.Count; at = next)
@@ -667,6 +669,7 @@ namespace Why.Frontier
                 {
                     Add(once ? 0 : from, line);
                     Spoken.UnionWith(now);
+                    (saidLast, saidBy) = (now, until);
                 }
 
                 if (asked || last > 26 || until - last < 2 * Asks && next < all.Count) continue;
@@ -676,6 +679,7 @@ namespace Why.Frontier
                 Add(asks, Instead());
             }
 
+            StandsStill(saidLast, saidBy);
             if (last > 28) return;
             double worst = 0, end = shock.LostAfter(ChainShock.Months);
             for (int m = 0; m <= ChainShock.Months; m++) worst = Math.Max(worst, shock.LostAfter(m));
@@ -685,6 +689,21 @@ namespace Why.Frontier
             float left = shock.LeftAfter(low.Index, ChainShock.Months);
             Spoken.Add(low);
             Add(34, back ? "Everyone above stands again." : left >= Shows || left > 0.85f && end < 0.6 * worst ? "Nearly all of it is back." : $"Even now {ChainWords.Call(low)} {(ChainWords.Many(low) ? "run" : "runs")} {(left > Little ? "a little " : "")}short.");
+        }
+
+        /// <summary>
+        /// Those of whom the last such sentence said that they run short may go on falling long after it: from the month in which they all
+        /// but stop, that is said, before whatever is said later.
+        /// </summary>
+        void StandsStill(List<ChainNet.Node> of, float said)
+        {
+            if (of == null || of.TrueForAll(n => shock.MadeAfter(n.Index, said) < Still)) return;
+            float month = Mathf.Floor(said) + 1;
+            while (month <= ChainShock.Months && !of.TrueForAll(n => shock.MadeAfter(n.Index, month) < Still)) month++;
+            if (month > ChainShock.Months) return;
+            int at = scenes.FindIndex(o => o.from > month);
+            (string names, bool many) = ChainWords.Both(of);
+            scenes.Insert(at < 0 ? scenes.Count : at, (month, $"{names} almost {(many ? "stand" : "stands")} still."));
         }
 
         /// <summary>How many leaves of it are down.</summary>
@@ -728,12 +747,18 @@ namespace Why.Frontier
             return false;
         }
 
-        /// <summary>Somebody whom one sees is hit later than that.</summary>
+        /// <summary>Somebody whom one sees is hit later than that, or was hit before and then still loses over a tenth more.</summary>
         bool Further(float than)
         {
             foreach (ChainNet.Node n in net.Nodes)
             {
-                if (Hit(n) > than + 0.01f && !float.IsPositiveInfinity(Hit(n)) && ChainTreeLaw.Leaves(n) >= Seen) return true;
+                if (float.IsPositiveInfinity(Hit(n)) || ChainTreeLaw.Leaves(n) < Seen) continue;
+                if (Hit(n) > than + 0.01f) return true;
+                float was = shock.LeftAfter(n.Index, than);
+                for (float month = Mathf.Floor(than) + 1; month <= ChainShock.Months; month++)
+                {
+                    if (was - shock.LeftAfter(n.Index, month) > 0.1f) return true;
+                }
             }
 
             return false;

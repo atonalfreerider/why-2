@@ -8,7 +8,7 @@ namespace Why.Frontier
 {
     /// <summary>
     /// How the Tree grows, in one year and for one shape of the screen. One law makes it: a leaf is a billion dollars a year that stays
-    /// with a thing, and everything hangs on the one thing it could least do without, down to the rock, so the wood is as thick as all
+    /// with a thing, and everything hangs on the one thing it could least do without, down to the ground, so the wood is as thick as all
     /// the leaves above it weigh. Height is counted, not chosen: how many steps of work lie beneath a thing
     /// (<see cref="ChainNet.Node.level"/>). Nobody names the trunk: it is what carries most. What carries something and stands on
     /// nothing known stands in the ground itself. What else a thing needs shows when it is picked.
@@ -1809,7 +1809,7 @@ namespace Why.Frontier
         // ---- the limbs
 
         /// <summary>
-        /// The way of every limb: out of the rock, up through the trunk, out along its bough; in the crown through the gaps left for it.
+        /// The way of every limb: out of the ground, up through the trunk, out along its bough; in the crown through the gaps left for it.
         /// Then they push each other aside until they lie side by side, and all bend alike.
         /// </summary>
         void Limbs()
@@ -1974,7 +1974,7 @@ namespace Why.Frontier
 
         Vector3 Tip(int i) => new Vector3(tip[i].x, tip[i].y, deep[i] * 0.25f).normalized;
 
-        /// <summary>From the rock to what stands on it: up into the trunk, through it, and out.</summary>
+        /// <summary>From the ground to what stands on it: up into the trunk, through it, and out.</summary>
         Vector3[] OutOfTheGround(ChainNet.Link a, Vector2 low, Vector2 high)
         {
             Vector3 root = Foot[a.from], to = Foot[a.to], foot = new Vector3(low.x, Space.Ground, low.y);

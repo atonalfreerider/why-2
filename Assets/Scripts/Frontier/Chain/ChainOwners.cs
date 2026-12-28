@@ -686,7 +686,7 @@ namespace Why.Frontier
 
         static bool tall;
 
-        static string Loud(string words) => $"<b><color=#FFFFFF>{words}</color></b>";
+        static string Loud(string words) => $"<b><cspace=-0.04em><color=#FFFFFF>{words}</color></cspace></b>";
 
         /// <summary>Of a year before today, and how high the flame was beside that of the year before it that is known.</summary>
         static string Before(ChainOwners o)

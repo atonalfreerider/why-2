@@ -34,7 +34,7 @@ namespace Why.UI
         const float PushedTall = 190f, FootTall = 146f;
 
         /// <summary>The way one came stands in the row of the interface's own way back: so far from the margin, with its middle at this height; the name under it.</summary>
-        const float PathFrom = 148f, RowWide = 33f, RowTall = 103f, NameWide = 50f, NameTall = 119f;
+        const float PathFrom = 148f, RulesWide = 76f, RowWide = 33f, RowTall = 103f, NameWide = 50f, NameTall = 119f;
 
         /// <summary>How near to the paid end of a stream a hairline ends: at its neck. Where it would strike out a name there it slides along the limb, no further than this.</summary>
         const float Neck = 0.8f, NeckHigh = 0.48f, NeckLow = 0.92f;
@@ -624,7 +624,7 @@ namespace Why.UI
         void Path()
         {
             trail.RemoveAll(t => t.node != null && !t.node.Here);
-            float room = (upright ? canvasRect.rect.width - 2 * HudKit.PortraitMargin : canvasRect.rect.width * 0.5f - 114 - HudKit.Margin) - PathFrom;
+            float room = (upright ? canvasRect.rect.width - 2 * HudKit.PortraitMargin : canvasRect.rect.width * 0.5f - 114 - HudKit.Margin) - PathFrom - (upright ? RulesWide : 0);
             for (int most = Crumbs - 1; most > 0; most--)
             {
                 if (Steps(most) <= room) break;

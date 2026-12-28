@@ -12,6 +12,9 @@ namespace Why.Laws
     {
         public const string Path = "Data/laws/clocks";
 
+        /// <summary>What it means that a law "beats" the simple guess.</summary>
+        public string beat = "";
+
         public Dictionary<string, ClockTier> tiers = new Dictionary<string, ClockTier>();
         public ClockCase[] cases = Array.Empty<ClockCase>();
 
@@ -74,19 +77,25 @@ namespace Why.Laws
         public float[][] at = Array.Empty<float[]>();
         public string[] said = Array.Empty<string>();
 
-        /// <summary>Which points lie outside the window and were put on its edge.</summary>
+        /// <summary>Which points lie outside the window and were put on its edge: there the path leaves the picture.</summary>
         public int[] off;
     }
 
     /// <summary>One setting of the clock.</summary>
     public sealed class ClockRun
     {
-        public string clock = "", line = "", nearest = "", nearest_end = "", near = "", among = "";
+        public string clock = "", line = "", nearest = "", near = "", among = "";
+
+        /// <summary>The head over the misses, the moment at the chart's right edge (and, of the weather, [place, moment] at its left one), what is
+        /// said in place of "The clock stands at", and, where the height is stretched and this run has its own axis, its marks.</summary>
+        public string ended = "", end = "", stands = "", scale_note = "";
+
+        public object[] begin;
+        public object[][] scale;
         public float t;
         public bool first;
         public float[][] known = Array.Empty<float[]>(), came = Array.Empty<float[]>();
         public ClockPath[] paths = Array.Empty<ClockPath>();
-        public string[] truth = Array.Empty<string>();
         public ClockAxis axis;
     }
 
@@ -95,6 +104,11 @@ namespace Why.Laws
     {
         public string name = "", measured = "", said = "", guess = "", law = "";
         public float? m, s, g;
+
+        /// <summary>Of "pairs": where nought lies on the rail, and what stands over the rows that share a measure.</summary>
+        public float? z;
+
+        public string head = "";
 
         /// <summary>Of "miss": for each distance its words, the miss in words and the miss on 0..1.</summary>
         public object[][] at;
@@ -116,13 +130,14 @@ namespace Why.Laws
     public sealed class ClockCase
     {
         public string id = "", tier = "", name = "", title = "", title_for = "", moment = "", why = "", more = "", turned = "", verdict = "", kind = "", note = "";
-        public string unit = "", said_name = "", guess_name = "", after = "";
+        public string unit = "", said_name = "", guess_name = "", after = "", counted = "", scale_note = "";
+        public object[][] scale;
         public float ratio;
         public int sure, forecasts, of;
         public ClockName won, best_law, best_simple, expected;
         public ClockSpoke[] laws = Array.Empty<ClockSpoke>();
         public ClockSource[] sources = Array.Empty<ClockSource>();
-        public bool log, own, steps;
+        public bool own, steps;
         public ClockAxis axis;
         public ClockRun[] runs;
         public object[][] ticks;

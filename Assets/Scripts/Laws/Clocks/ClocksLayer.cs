@@ -71,6 +71,7 @@ namespace Why.Laws
         int hot = -1, pointed = -1;
         CameraPose seen;
         bool laid;
+        float laidZoom = -1;
 
         /// <summary>How far the picture of one clock has drawn in to the left, to leave room for a law's card at the right: 0 not, 1 all the way.</summary>
         float aside;
@@ -120,7 +121,7 @@ namespace Why.Laws
             string moment = one.moment ?? "";
             int ask = title.IndexOf(". ", StringComparison.Ordinal);
             if (moment.EndsWith("?", StringComparison.Ordinal) && moment.EndsWith(ask >= 0 ? title.Substring(ask + 2) : title, StringComparison.Ordinal)) moment = "";
-            string stands = r != null ? "The clock stands at " + r.clock + "." : "";
+            string stands = r == null ? "" : !string.IsNullOrEmpty(r.stands) ? r.stands : "The clock stands at " + r.clock + ".";
             if (r != null && !string.IsNullOrEmpty(r.line)) stands += " Shown: " + r.line + ".";
             score = moment.Length > 0 && stands.Length > 0 ? moment + "\n" + stands : moment + stands;
         }
@@ -242,6 +243,7 @@ namespace Why.Laws
             if (!inside) return;
             int n = book.Sorted.Count, at = book.Sorted.IndexOf(one);
             // straight on to it: no flight out and in again
+            Front();
             Open(book.Sorted[((at + by) % n + n) % n]);
         }
 
@@ -255,6 +257,7 @@ namespace Why.Laws
             ClockRun from = Run;
             slideFrom = slide < 1 ? sliding : Clock(from);
             run = to;
+            Front();
             slide = !one.own && !one.steps && from != null ? 0 : 1;
             sliding = slideFrom;
             oneTime = 0;
@@ -263,6 +266,16 @@ namespace Why.Laws
         }
 
         void Replay() => oneTime = Mathf.Min(oneTime, ReplayFrom);
+
+        /// <summary>A drag turns the flat picture, and the words around it stay where they are: it comes back to face the viewer.</summary>
+        void Front()
+        {
+            CameraRig rig = root.Rig;
+            CameraPose now = rig.Pose, front = Pose();
+            if (rig.Flying || Mathf.Abs(Mathf.DeltaAngle(now.Yaw, front.Yaw)) < 0.5f && Mathf.Abs(Mathf.DeltaAngle(now.Pitch, front.Pitch)) < 0.5f
+                && (now.Target - front.Target).sqrMagnitude < 0.01f) return;
+            rig.FlyTo(front, 0.6f);
+        }
 
         /// <summary>How far what stands in the middle of the screen moves to the left while a law's card is open.</summary>
         float Drawn => 0.5f * UiFactory.CanvasSize.x * (1 - Aside);
@@ -380,7 +393,8 @@ namespace Why.Laws
         void Keys(CameraRig rig)
         {
             Keyboard kb = Keyboard.current;
-            if (kb == null || HudKit.TypingInField()) return;
+            // an Escape that closes the help or the sheet of views closes nothing here
+            if (kb == null || HudKit.TypingInField() || Hud.SheetUp) return;
             if (!inside) return;
             if (kb.escapeKey.wasPressedThisFrame)
             {
@@ -402,20 +416,22 @@ namespace Why.Laws
         void Pointer(CameraRig rig, bool may, float tAll)
         {
             int over = -1;
-            Mouse mouse = Mouse.current;
-            bool overUi = HudKit.PointerOverUi();
-            if (may && mouse != null && !overUi && !CameraRig.InputLocked && rig.Cam != null)
+            // a mouse, a finger or a headset's ray
+            bool there = PointerInput.Available;
+            // let go after a drag, wherever
+            if (down && there && PointerInput.ReleasedThisFrame && (PointerInput.Position - pressed).magnitude > 8 * LabelSystem.UiScale) Front();
+            if (may && there && !HudKit.PointerOverUi() && !CameraRig.InputLocked && rig.Cam != null)
             {
-                Vector2 at = mouse.position.ReadValue();
+                Vector2 at = PointerInput.Position;
                 if (!inside && zoom <= 0) over = PlateAt(rig.Cam, at, tAll);
                 else if (inside && zoom >= 1) over = PathAt(at);
-                if (mouse.leftButton.wasPressedThisFrame)
+                if (PointerInput.PressedThisFrame)
                 {
                     down = true;
                     pressed = at;
                 }
 
-                if (mouse.leftButton.wasReleasedThisFrame && down)
+                if (PointerInput.ReleasedThisFrame && down)
                 {
                     down = false;
                     if (over >= 0 && (at - pressed).magnitude <= 8 * LabelSystem.UiScale)
@@ -425,7 +441,7 @@ namespace Why.Laws
                     }
                 }
             }
-            else if (mouse == null || !mouse.leftButton.isPressed) down = false;
+            else if (!there || PointerInput.ReleasedThisFrame) down = false;
 
             // a test may point by name
             if (over < 0 && !inside) over = pointed;
@@ -455,7 +471,8 @@ namespace Why.Laws
             }
 
             float there = NextStage.Shown * NextStage.Shown;
-            float allShow = there * (1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.15f, 0.75f, zoom)));
+            // the plates of all are gone before they have grown to the heading
+            float allShow = there * (1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.02f, 0.42f, zoom)));
             float oneShow = there * Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.2f, 0.7f, zoom));
             bool all = allShow > 0.003f, single = oneShow > 0.003f && one != null;
             if (allR.enabled != all) allR.enabled = all;
@@ -481,11 +498,14 @@ namespace Why.Laws
             if (canvas.enabled != on) canvas.enabled = on;
             if (!on) return;
             CameraPose now = rig.Pose;
-            bool moved = !laid || zoom > 0 && zoom < 1 || now.Target != seen.Target || now.Yaw != seen.Yaw || now.Pitch != seen.Pitch || now.Distance != seen.Distance;
+            // also the frame in which the flight arrives, or the words would stay where the frame before had them
+            bool moved = !laid || zoom != laidZoom || now.Target != seen.Target || now.Yaw != seen.Yaw || now.Pitch != seen.Pitch || now.Distance != seen.Distance;
             if (moved)
             {
                 laid = true;
                 seen = now;
+                laidZoom = zoom;
+                grabStale = true;
                 float scale = UiFactory.CanvasScale, high = UiFactory.CanvasSize.y;
                 allWords.Place(rig.Cam, allRoot, allMesh, scale, high);
                 tipWords.Place(rig.Cam, allRoot, allMesh, scale, high);
@@ -495,7 +515,8 @@ namespace Why.Laws
                 if (rig.Flying) laid = false;
             }
 
-            float all = show * (1 - Mathf.InverseLerp(0, 0.3f, zoom)), single = show * Mathf.InverseLerp(0.75f, 1, zoom);
+            // gone early: they ride with the plates, which grow past the tabs
+            float all = show * (1 - Mathf.InverseLerp(0, 0.12f, zoom)), single = show * Mathf.InverseLerp(0.75f, 1, zoom);
             allWords.Fade(tAll, all, -1);
             tipWords.Fade(1e3f, inside ? 0 : all, -1);
             float glass = inside || tipWords.Count == 0 ? 0 : all;

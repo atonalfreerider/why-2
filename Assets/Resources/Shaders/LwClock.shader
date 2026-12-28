@@ -6,6 +6,9 @@ Shader "Why/LwClock"
     Properties
     {
         _Show ("How much of it is there", Float) = 1
+        _T ("The clock of the picture", Float) = 0
+        _Hot ("What the pointer is on", Float) = -1
+        _Unit ("One canvas unit on the stage", Float) = 0.006
     }
 
     SubShader
@@ -28,13 +31,13 @@ Shader "Why/LwClock"
             #include "WhyPerson.hlsl"
             #include "WhyFacet.hlsl"
 
+            // all of it for each material: the overview and one clock are drawn in the flight together, each on a clock of its own
             CBUFFER_START(UnityPerMaterial)
                 float _Show;
+                float _T;       // the clock of the picture, seconds
+                float _Hot;     // what the pointer is on (-1 nothing)
+                float _Unit;    // one canvas unit on the stage
             CBUFFER_END
-
-            float _T;       // the clock of the picture, seconds
-            float _Hot;     // what the pointer is on (-1 nothing)
-            float _Unit;    // one canvas unit on the stage
 
             struct Attributes
             {

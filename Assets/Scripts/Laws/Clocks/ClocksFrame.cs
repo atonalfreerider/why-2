@@ -20,7 +20,16 @@ namespace Why.Laws
         Image bar, knob;
         readonly List<Image> dots = new List<Image>();
         TextMeshProUGUI firstClock, nowClock, lastClock, panelMore, panelMine, panelNote, panelSources;
-        bool unfolded;
+
+        /// <summary>The moment under each dot, where all of them have room.</summary>
+        readonly List<TextMeshProUGUI> moments = new List<TextMeshProUGUI>();
+
+        const int MostNamed = 12;
+
+        /// <summary>Above so many moments there are no dots: they would run into one smear. The rail and its handle say it.</summary>
+        const int MostDots = 25;
+
+        bool unfolded, grabStale = true;
         Rect panelAt;
 
         ClockCase framed;
@@ -60,6 +69,7 @@ namespace Why.Laws
             bar.sprite = null;
             for (int i = 0; i < 64; i++) dots.Add(Dot(line, "Clock", new Color(0.78f, 0.80f, 0.86f)));
             knob = Dot(line, "Here", Color.white);
+            for (int i = 0; i < MostNamed; i++) moments.Add(FrontierUi.Bare(HudKit.Line(line, "Moment", "", 14, Quietly, FontStyles.Normal, TextAlignmentOptions.Center)));
             firstClock = FrontierUi.Bare(HudKit.Line(line, "First", "", 14, Quietly, FontStyles.Normal, TextAlignmentOptions.Center));
             lastClock = FrontierUi.Bare(HudKit.Line(line, "Last", "", 14, Quietly, FontStyles.Normal, TextAlignmentOptions.Center));
             nowClock = FrontierUi.Bare(HudKit.Line(line, "Now", "", 15, Bright, FontStyles.Normal, TextAlignmentOptions.Center));
@@ -123,7 +133,8 @@ namespace Why.Laws
 
             shut.Place(wide - pad - 40, y + 10);
             y += 30 + pad * 0.5f;
-            float foot = Mathf.Min(tall ? 96 : 92, Mathf.Max(4, size.y - y - 8));
+            // (upright it stands above the two rows of the pictures' names)
+            float foot = Mathf.Min(tall ? 114 : 92, Mathf.Max(4, size.y - y - 8));
             panel.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, foot), new Vector2(wide, y));
             panelAt = new Rect(0.5f * (size.x - wide), foot, wide, y);
             panel.SetAsLastSibling();
@@ -147,7 +158,7 @@ namespace Why.Laws
             Vector2 size = UiFactory.CanvasSize;
             int n = book.Sorted.Count, at = book.Sorted.IndexOf(one);
             ClockCase earlier = book.Sorted[(at + n - 1) % n], later = book.Sorted[(at + 1) % n];
-            float y = size.y - (tall ? 28 : 36);
+            float y = size.y - 35;
 
             before.Text.fontSize = next_.Text.fontSize = tall ? 26 : 16;
             before.Text.text = tall ? "‹" : "‹  " + earlier.name;
@@ -165,16 +176,16 @@ namespace Why.Laws
             line.gameObject.SetActive(many);
             grab.gameObject.SetActive(one.kind == "line" && runs > 0);
             if (!many) return;
-            lineWide = tall ? size.x - 108 : Mathf.Min(640, size.x - 900);
+            lineWide = tall ? size.x - 108 : Mathf.Clamp(size.x - 900, 420, 640);
             lineLeft = 0.5f * (size.x - lineWide);
             line.Place(new Vector2(0, 1), new Vector2(0, 0.5f), new Vector2(lineLeft - 12, -y), new Vector2(lineWide + 24, 30));
             HudKit.PlaceTopLeft(bar.rectTransform, 12, 14, new Vector2(lineWide, 2));
             for (int i = 0; i < dots.Count; i++)
             {
-                bool used = i < runs;
+                bool used = i < runs && runs <= MostDots;
                 dots[i].gameObject.SetActive(used);
                 if (!used) continue;
-                float d = runs > 24 ? 4 : 8;
+                const float d = 8;
                 dots[i].rectTransform.Place(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(12 + lineWide * one.runs[i].t, 0), new Vector2(d, d));
             }
 
@@ -202,6 +213,35 @@ namespace Why.Laws
             float left = lineLeft + now - 12 - 0.5f * c, right = left + c;
             firstClock.gameObject.SetActive(run > 0 && (!tall || left > 46 + a + 10));
             lastClock.gameObject.SetActive(run < runs - 1 && (!tall || right < size.x - 46 - b - 10));
+
+            // every moment under its dot, where no two would touch; else the open one and the two ends
+            bool every = runs <= MostNamed;
+            float taken = -1e6f;
+            for (int i = 0; i < moments.Count; i++)
+            {
+                bool used = every && i < runs;
+                if (used)
+                {
+                    moments[i].text = Short(one.runs[i]);
+                    float wide = HudKit.Measure(moments[i], moments[i].text).x, middle = lineWide * one.runs[i].t + 12;
+                    moments[i].rectTransform.Place(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(middle, -18), new Vector2(wide + 4, 18));
+                    every = middle - 0.5f * wide > taken + 9;
+                    taken = middle + 0.5f * wide;
+                }
+
+                moments[i].gameObject.SetActive(used && i != run);
+            }
+
+            if (every)
+            {
+                nowClock.rectTransform.anchoredPosition = new Vector2(12 + lineWide * one.runs[run].t, -18);
+                firstClock.gameObject.SetActive(false);
+                lastClock.gameObject.SetActive(false);
+            }
+            else
+            {
+                foreach (TextMeshProUGUI m in moments) m.gameObject.SetActive(false);
+            }
         }
 
         /// <summary>A moment as short as the line of clocks needs it: a town where each run is a town.</summary>
@@ -259,6 +299,7 @@ namespace Why.Laws
             {
                 frame.gameObject.SetActive(on);
                 framedShape = -1;
+                grabStale = true;
             }
 
             if (unfolded && !may) Unfold(false);
@@ -296,8 +337,10 @@ namespace Why.Laws
             rule.Rest = fold.Rest;
             rule.Show(said > 0.01f && !unfolded && leads != null);
 
-            if (grab.gameObject.activeSelf && root.Rig.Cam != null)
+            // the handle follows the curtain only when something has moved
+            if (grabStale && grab.gameObject.activeSelf && root.Rig.Cam != null)
             {
+                grabStale = false;
                 float scale = UiFactory.CanvasScale;
                 Camera cam = root.Rig.Cam;
                 Vector2 high = (Vector2)cam.WorldToScreenPoint(oneRoot.TransformPoint(oneMesh.Place(curtainAt, curtainFrom))) / scale;

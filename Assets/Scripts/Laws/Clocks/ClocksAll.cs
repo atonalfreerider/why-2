@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using Why.UI;
@@ -100,7 +101,8 @@ namespace Why.Laws
                 float x = b.Left + (k + 0.5f) * pitch, y = HeightOf(b, c.ratio, half + 2), start = b.Steel - half - 2, when = Falls[c.Tier] + FallAfter * k;
                 plates.Add(new Vector2(x, y));
                 restsAt.Add(new Vector2(x, start));
-                ClockMesh.Style plate = ClockMesh.Style.Of(c.Tier, c.verdict == "better" ? 1.15f : c.verdict == "draw" ? 0.95f : 0.85f);
+                // bright: it beat "as before", and so many are counted under its tier; dim: it did not
+                ClockMesh.Style plate = ClockMesh.Style.Of(c.Tier, c.verdict == "better" ? 1.2f : 0.5f);
                 plate.Move = ClockMesh.Move.Fall;
                 plate.At = when;
                 plate.Lasts = FallSeconds;
@@ -131,42 +133,56 @@ namespace Why.Laws
                 }
             }
 
+            // the thought of it, in the room that the people's plates leave free; said before the names, so that they keep clear of it
+            Band people = bands[2];
+            float middle = tall ? 0.5f * (people.Steel + people.White) + 2 : 0.5f * (people.Steel + people.White) + 36;
+            float across = tall ? 0.5f * wide : Mathf.Min(0.5f * (people.Left + people.Right), wide - 250);
+            ClockWords.Word thought = allWords.Say("The nearer to us,\nthe less our laws help.", tall ? 22 : 40, Bright, new Vector2(across, middle), new Vector2(0.5f, 0.5f), 0,
+                TextAlignmentOptions.Center);
+            thought.From = SentenceAt;
+
+            // what "beat" means, and so what the bright plates are
+            if (!tall) allWords.Say(book.beat, 15, Quietly, new Vector2(0.5f * wide, people.White + 138), new Vector2(0.5f, 0.5f)).From = SentenceAt;
+            else
+                allWords.Say(book.beat, 12, Quietly, new Vector2(0.5f * wide, ClockWords.Box(thought).yMax + 2), new Vector2(0.5f, 1), wide - 40,
+                    TextAlignmentOptions.Top).From = SentenceAt;
+
             List<Rect> named = Names(bands, tall);
             Marks(bands, named);
-
-            // the thought of it, in the room that the people's plates leave free
-            Band people = bands[2];
-            float middle = tall ? 0.5f * (people.Steel + people.White) + 10 : 0.5f * (people.Steel + people.White) + 36;
-            float across = tall ? 0.5f * wide + 30 : Mathf.Min(0.5f * (people.Left + people.Right), wide - 250);
-            allWords.Say("The nearer to us,\nthe less a law helps.", tall ? 22 : 40, Bright, new Vector2(across, middle), new Vector2(0.5f, 0.5f), 0,
-                TextAlignmentOptions.Center).From = SentenceAt;
 
             allMesh.Write(allCut);
             laid = false;
             if (!inside) Tip();
         }
 
-        /// <summary>Loose marks of steel from the bar of the guess down to every plate that got away from it; they leave the names clear.</summary>
+        /// <summary>How far below the steel bar a plate that got away begins: the room for its marks.</summary>
+        (float from, float to) Way(Band[] bands, int i) => (bands[book.Sorted[i].Tier].Steel + 11, plates[i].y - 0.5f * plateSize.y - 2);
+
+        /// <summary>Loose marks of steel from the bar of the guess down to every plate that got away from it; they leave the names clear. Where a
+        /// plate got only a little way, its one mark is as short as the way is.</summary>
         void Marks(Band[] bands, List<Rect> named)
         {
             for (int i = 0; i < book.Sorted.Count; i++)
             {
                 ClockCase c = book.Sorted[i];
                 Vector2 p = plates[i];
-                float start = restsAt[i].y, half = 0.5f * plateSize.y, when = Falls[c.Tier] + FallAfter * IndexInTier(i);
-                if (c.verdict != "better" || p.y <= start) continue;
+                float start = restsAt[i].y, when = Falls[c.Tier] + FallAfter * IndexInTier(i);
+                (float from, float to) = Way(bands, i);
+                // (on a phone the smallest ways are shorter than any mark: the plate's brightness says it)
+                if (c.verdict != "better" || to - from < 3) continue;
                 ClockMesh.Style mark = ClockMesh.Style.Of(ClockMesh.Steel, 1.15f);
                 mark.Move = ClockMesh.Move.Loose;
                 mark.Lasts = 0.25f;
                 mark.Id = i;
                 mark.Near = -4;
-                for (float at = bands[c.Tier].Steel + 20; at < p.y - half - 9; at += 21)
+                float length = Mathf.Min(12, to - from);
+                for (float at = from; at + length <= to + 0.5f; at += 21)
                 {
-                    Rect dash = new Rect(p.x - 3, at - 7, 6, 14);
-                    if (named.Exists(r => r.Overlaps(dash))) continue;
+                    Rect dash = new Rect(p.x - 3, at, 6, length);
+                    if (at > from && named.Exists(r => r.Overlaps(dash))) continue;
                     // as the plate passes it
                     mark.At = when + FallSeconds * Mathf.Sqrt(Mathf.Clamp01((at - start) / Mathf.Max(1, p.y - start)));
-                    allMesh.Plank(new Vector2(p.x, at - 6), new Vector2(p.x, at + 6), 6, mark);
+                    allMesh.Plank(new Vector2(p.x, at), new Vector2(p.x, at + length), 6, mark);
                 }
             }
         }
@@ -181,7 +197,11 @@ namespace Why.Laws
             for (int i = 0; i < n; i++) allMesh.Plank(new Vector2(from + i * each + 2, y + 4), new Vector2(from + (i + 1) * each - 2, y + 4), 10, s);
         }
 
-        /// <summary>The names of those that are named: each below its plate, or else where there is room.</summary>
+        static float Apart(Rect r, Vector2 p) =>
+            Vector2.Distance(p, new Vector2(Mathf.Clamp(p.x, r.xMin, r.xMax), Mathf.Clamp(p.y, r.yMin, r.yMax)));
+
+        /// <summary>The names of those that are named. Each stands plainly beside its own plate, nearer to it than to any other; where there is no
+        /// such room, farther off with a line of steel from the plate to it.</summary>
         List<Rect> Names(Band[] bands, bool tall)
         {
             List<Rect> named = new List<Rect>();
@@ -195,7 +215,15 @@ namespace Why.Laws
                 taken.Add(new Rect(0, b.Steel - 2, across, 11));
                 taken.Add(new Rect(0, b.White - 2, across, 11));
             }
+            // and the first mark below each plate that got away
+            for (int i = 0; i < plates.Count; i++)
+            {
+                (float from, float to) = Way(bands, i);
+                if (book.Sorted[i].verdict == "better" && to - from >= 3) taken.Add(new Rect(plates[i].x - 3, from, 6, Mathf.Min(12, to - from)));
+            }
+
             float size = tall ? 13 : 15;
+            List<(Vector2 a, Vector2 b)> ties = new List<(Vector2 a, Vector2 b)>();
             foreach (string id in Named)
             {
                 int at = book.Sorted.FindIndex(c => c.id == id);
@@ -210,19 +238,59 @@ namespace Why.Laws
                     (new Vector2(0, -down), new Vector2(0.5f, 0)), (new Vector2(0, down + 30), new Vector2(0.5f, 1)), (new Vector2(0, -down - 30), new Vector2(0.5f, 0)),
                     (new Vector2(side, 24), new Vector2(0, 0.5f)), (new Vector2(-side, 24), new Vector2(1, 0.5f)), (new Vector2(0, down + 58), new Vector2(0.5f, 1)),
                     // farther off, where a narrow screen leaves no room near by
-                    (new Vector2(70, down), new Vector2(0.5f, 1)), (new Vector2(84, down + 20), new Vector2(0.5f, 1)), (new Vector2(side + 44, -14), new Vector2(0, 0.5f))
+                    (new Vector2(70, down), new Vector2(0.5f, 1)), (new Vector2(84, down + 20), new Vector2(0.5f, 1)), (new Vector2(side + 44, -14), new Vector2(0, 0.5f)),
+                    (new Vector2(side + 30, 34), new Vector2(0, 0.5f)), (new Vector2(-side - 30, 34), new Vector2(1, 0.5f)), (new Vector2(0, down + 44), new Vector2(0.5f, 1)),
+                    (new Vector2(0, -down - 56), new Vector2(0.5f, 0)), (new Vector2(-70, down + 28), new Vector2(0.5f, 1)), (new Vector2(56, -down - 34), new Vector2(0.5f, 0)),
+                    (new Vector2(-56, -down - 34), new Vector2(0.5f, 0))
                 };
                 bool placed = false;
-                foreach ((Vector2 off, Vector2 pivot) in places)
+                for (int pass = 0; pass < 2 && !placed; pass++)
                 {
-                    word.At = p + off;
-                    word.Pivot = pivot;
-                    Rect box = ClockWords.Box(word);
-                    if (box.xMin < 6 || box.xMax > UiFactory.CanvasSize.x - 6 || taken.Exists(t => t.Overlaps(box))) continue;
-                    placed = true;
-                    taken.Add(box);
-                    named.Add(box);
-                    break;
+                    foreach ((Vector2 off, Vector2 pivot) in places)
+                    {
+                        word.At = p + off;
+                        word.Pivot = pivot;
+                        Rect box = ClockWords.Box(word);
+                        // two names keep a little air between them
+                        Rect wider = new Rect(box.x - 5, box.y, box.width + 10, box.height);
+                        if (box.xMin < 6 || box.xMax > across - 6 || taken.Exists(t => t.Overlaps(wider))) continue;
+                        // nor does it stand on the line to another name
+                        if (ties.Exists(t => Enumerable.Range(0, 21).Any(s => wider.Contains(Vector2.Lerp(t.a, t.b, s / 20f))))) continue;
+                        float own = Apart(box, p), other = float.MaxValue;
+                        for (int k = 0; k < plates.Count; k++)
+                        {
+                            if (k != at) other = Mathf.Min(other, Apart(box, plates[k]));
+                        }
+
+                        Vector2 end = new Vector2(Mathf.Clamp(p.x, box.xMin + 4, box.xMax - 4), Mathf.Clamp(p.y, box.yMin, box.yMax));
+                        if (pass == 0)
+                        {
+                            if (own > 0.5f * Mathf.Max(w, h) + 9 || own >= other - 2) continue;
+                        }
+                        else
+                        {
+                            // the line to it runs through no other plate and no name
+                            bool clear = true;
+                            for (int s = 1; s < 20 && clear; s++)
+                            {
+                                Vector2 q = Vector2.Lerp(p, end, s / 20f);
+                                if (Mathf.Abs(q.x - p.x) <= 0.5f * w && Mathf.Abs(q.y - p.y) <= 0.5f * h) continue;
+                                clear = !named.Exists(r => r.Contains(q));
+                                for (int k = 0; k < plates.Count && clear; k++)
+                                    clear = k == at || Mathf.Abs(q.x - plates[k].x) > 0.5f * w || Mathf.Abs(q.y - plates[k].y) > 0.5f * h;
+                            }
+
+                            // and crosses no other such line
+                            if (!clear || ties.Exists(t => Cross(t.a, t.b, p, end))) continue;
+                            Tie(p, end, Falls[c.Tier] + FallAfter * IndexInTier(at) + FallSeconds);
+                            ties.Add((p, end));
+                        }
+
+                        placed = true;
+                        taken.Add(box);
+                        named.Add(box);
+                        break;
+                    }
                 }
 
                 word.Text.rectTransform.pivot = word.Pivot;
@@ -232,6 +300,30 @@ namespace Why.Laws
             }
 
             return named;
+        }
+
+        static bool Cross(Vector2 a, Vector2 b, Vector2 c, Vector2 d)
+        {
+            float Side(Vector2 from, Vector2 to, Vector2 p) => (to.x - from.x) * (p.y - from.y) - (to.y - from.y) * (p.x - from.x);
+            return Side(a, b, c) * Side(a, b, d) < 0 && Side(c, d, a) * Side(c, d, b) < 0;
+        }
+
+        /// <summary>A line of small steel pieces from a plate to its name, which had to stand farther off.</summary>
+        void Tie(Vector2 plate, Vector2 name, float when)
+        {
+            Vector2 way = name - plate;
+            float length = way.magnitude;
+            if (length < 1) return;
+            way /= length;
+            // from just outside the plate to just before the letters
+            float from = Mathf.Min(Mathf.Abs(way.x) > 1e-3f ? 0.5f * plateSize.x / Mathf.Abs(way.x) : length, Mathf.Abs(way.y) > 1e-3f ? 0.5f * plateSize.y / Mathf.Abs(way.y) : length) + 2;
+            ClockMesh.Style s = ClockMesh.Style.Of(ClockMesh.Steel, 1.4f);
+            s.Move = ClockMesh.Move.Appear;
+            s.At = when;
+            s.Near = -3;
+            // beside its plate a name needs none: a stub would read as a stroke before the word
+            if (length - from < 13) return;
+            for (float at = from; at < length - 3; at += 9) allMesh.Plank(plate + way * at, plate + way * Mathf.Min(length - 2, at + 6), 3, s);
         }
 
         int IndexInTier(int at)
@@ -286,9 +378,18 @@ namespace Why.Laws
             if (hot < 0 || hot >= plates.Count || inside) return;
             ClockCase c = book.Sorted[hot];
             Vector2 p = float.IsNaN(held) ? plates[hot] : PlateNow(hot, held * FallEnd);
-            string miss = c.best_law != null && c.best_simple != null
-                ? "“" + c.best_law.name + "” missed " + c.ratio.ToString("0.00", plain) + " times as far as “" + c.best_simple.name + "”."
-                : "";
+            // the law and the best simple guess, each with how far off it was, in the data's own words
+            string Said(ClockName of)
+            {
+                foreach (ClockSpoke s in c.laws)
+                {
+                    if (of != null && s.id == of.id) return s.name + ": " + s.miss;
+                }
+
+                return "";
+            }
+
+            string miss = Said(c.best_law) + "\n" + Said(c.best_simple);
             float wide = UiFactory.CanvasSize.x;
             bool above = p.y > UiFactory.CanvasSize.y * 0.3f;
             float way = above ? -1 : 1;

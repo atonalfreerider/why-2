@@ -344,9 +344,15 @@ namespace Why.UI
 
         // ------------------------------------------------------------------ per frame
 
+        static int sheetFrame = -9;
+
+        /// <summary>The help or the sheet of views is open, or was a moment ago: the Escape that closes it closes nothing behind it.</summary>
+        public static bool SheetUp => Time.frameCount - sheetFrame <= 1;
+
         void Update()
         {
             if (!loaded) return;
+            if (help.Open || views != null && views.Open) sheetFrame = Time.frameCount;
 
             bool tour = root.TourActive;
             if (tour != tourWasActive)

@@ -41,6 +41,8 @@ namespace Why.Laws
             oneMesh.Begin(size, StageHigh);
             oneWords.Clear();
             ClearPaths();
+            // said first: how much room they take decides how far the picture above them may reach
+            SayUnder(size);
             switch (one.kind)
             {
                 case "line" when one.runs != null && one.runs.Length > 0: Line(size); break;
@@ -49,42 +51,54 @@ namespace Why.Laws
                 case "miss" when one.rows != null: Miss(size); break;
             }
 
-            Under(size);
+            Under();
             oneMesh.Write(oneCut);
             laid = false;
         }
 
+        /// <summary>The words under the picture, from the top: which came nearest, why, and how typical it is.</summary>
+        readonly ClockWords.Word[] below = new ClockWords.Word[3];
+
+        /// <summary>By how much they stand higher than usual: on a phone many lines move up, so that "More" stays clear of the row of views at
+        /// the foot, and the picture above gives way by as much.</summary>
+        float lift;
+
         /// <summary>Which law came nearest, why, and small how typical what is shown is. The why is what one is to take away.</summary>
-        void Under(Vector2 size)
+        void SayUnder(Vector2 size)
         {
             bool tall = ScreenLayout.IsPortrait;
             ClockRun r = Run;
             string near = r != null ? r.near
                 : one.won != null ? "Nearest" + (one.forecasts > 1 ? " over all " + one.forecasts.ToString("N0", plain) + " forecasts" : "") + ": " + one.won.name + "." : "";
             float x = 0.5f * size.x, y = tall ? size.y - 215 : size.y - 236, wrap = tall ? size.x - 28 : 1120;
-            float from = slide < 1 ? 0 : runsAt + 0.3f * runsFor;
-            int first = oneWords.Count;
             ClockWords.Word head = oneWords.Say(near, tall ? 16 : 22, Bright, new Vector2(x, y), new Vector2(0.5f, 1), wrap, TextAlignmentOptions.Top, true);
             head.Fixed = true;
-            head.From = from;
             y += head.Size.y + (tall ? 5 : 7);
             ClockWords.Word why = oneWords.Say(one.why, tall ? 16 : 23, Plainly, new Vector2(x, y), new Vector2(0.5f, 1), wrap, TextAlignmentOptions.Top);
             why.Fixed = true;
-            why.From = from + 0.3f;
             y += why.Size.y + (tall ? 4 : 8);
+            ClockWords.Word among = null;
             if (r != null && !string.IsNullOrEmpty(r.among))
             {
-                ClockWords.Word among = oneWords.Say(r.among, tall ? 13 : 15, Quietly, new Vector2(x, y), new Vector2(0.5f, 1), wrap, TextAlignmentOptions.Top);
+                among = oneWords.Say(r.among, tall ? 13 : 15, Quietly, new Vector2(x, y), new Vector2(0.5f, 1), wrap, TextAlignmentOptions.Top);
                 among.Fixed = true;
-                among.From = from + 0.5f;
                 y += among.Size.y + 4;
             }
 
-            // on a phone many lines move up, so that "More" stays clear of the row of views at the foot
-            float lift = tall ? Mathf.Max(0, y + 111 - size.y) : 0;
-            for (int i = first; i < oneWords.Count; i++) oneWords[i].At.y -= lift;
+            lift = tall ? Mathf.Max(0, y + 138 - size.y) : 0;
+            (below[0], below[1], below[2]) = (head, why, among);
+            foreach (ClockWords.Word w in below)
+                if (w != null) w.At.y -= lift;
             under = y - lift;
-            Lead(r);
+        }
+
+        /// <summary>When those words come, which the picture above has to say, and the law they lead to.</summary>
+        void Under()
+        {
+            float from = slide < 1 ? 0 : runsAt + 0.3f * runsFor;
+            for (int i = 0; i < below.Length; i++)
+                if (below[i] != null) below[i].From = from + (i == 0 ? 0 : i == 1 ? 0.3f : 0.5f);
+            Lead(Run);
             underFrom = from + 0.6f;
         }
 

@@ -786,7 +786,7 @@ namespace Why.Frontier
             float d = FrontierRoot.Distance;
             Vector3 f = FrontierRoot.Focus;
             // from afar: the water south of the lands; on a tall screen, looked at from the south-west, that under their lower right
-            Vector3 water = ScreenLayout.IsPortrait ? new Vector3(-3.2f, 0, -3.8f) : new Vector3(1.5f, 0, -3.0f);
+            Vector3 water = ScreenLayout.IsPortrait ? new Vector3(-2.5f, 0, -3.45f) : new Vector3(1.5f, 0, -3.0f);
             return FrontierRoot.ToWorld(d > 6 ? water : new Vector3(f.x, Mathf.Max(0, f.y), f.z - 0.32f * d));
         }
 

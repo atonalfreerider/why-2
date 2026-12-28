@@ -120,14 +120,14 @@ def look_at(era, entry, known, problems, asked):
         if i not in core.CHECKS:
             bad("no @check function")
         else:
-            t = time.time()
+            t = time.process_time()
             try:
                 p = core.CHECKS[i]()
             except Exception as e:
                 p = None
                 bad(f"@check: {type(e).__name__}: {e}")
-            if time.time() - t > 8:
-                bad(f"@check took {time.time() - t:.0f} s, 8 are allowed")
+            if time.process_time() - t > 8:
+                bad(f"@check took {time.process_time() - t:.0f} s, 8 are allowed")
             if p is not None and not number(p):
                 bad(f"@check gave {p!r}, one number is wanted")
                 p = None
@@ -137,7 +137,7 @@ def look_at(era, entry, known, problems, asked):
                 out.update(predicted=float(f"{p:.6g}"), measured=m, error=e, unit=c["unit"], fitted=bool(c.get("fitted")),
                            miss_percent=round(100 * miss / m, 2) if m else None, sigmas=round(abs(miss) / e, 1) if e else None)
     if i in core.CURVES:
-        t = time.time()
+        t = time.process_time()
         try:
             k = core.CURVES[i]()
             if not all(x in k for x in ("x", "xunit", "y", "yunit", "line")):
@@ -152,7 +152,7 @@ def look_at(era, entry, known, problems, asked):
                 out["curve"] = True
         except Exception as e:
             bad(f"@curve: {type(e).__name__}: {e}")
-        if time.time() - t > 8:
+        if time.process_time() - t > 8:
             bad("@curve is too slow")
     return out
 

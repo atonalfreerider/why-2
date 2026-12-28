@@ -30,11 +30,15 @@ namespace Why.Laws
         /// <summary>The ends of the paths on the screen and their names, for the pointer.</summary>
         readonly List<Vector2> pathEnds = new List<Vector2>();
 
+        /// <summary>Which paths end out of the window: -1 over its top, 1 under its foot, 0 within it.</summary>
+        readonly List<int> pathOut = new List<int>();
+
         readonly List<ClockWords.Word> pathNames = new List<ClockWords.Word>();
 
         void ClearPaths()
         {
             pathEnds.Clear();
+            pathOut.Clear();
             pathNames.Clear();
         }
 
@@ -42,8 +46,11 @@ namespace Why.Laws
         {
             bool tall = ScreenLayout.IsPortrait;
             ClockRun r = Run;
-            if (tall) (left, right, top, foot) = (46, size.x - 16, 300, size.y - 440);
-            else (left, right, top, foot) = (170, size.x - 500, 238, size.y - 300);
+            // a height stretched by factors has marks with their values at the left
+            object[][] scale = r.scale ?? one.scale;
+            string note = !string.IsNullOrEmpty(r.scale_note) ? r.scale_note : one.scale_note;
+            if (tall) (left, right, top, foot) = (scale != null && scale.Length > 0 ? 80 : 46, size.x - 16, 300, size.y - 440 - lift);
+            else (left, right, top, foot) = (170, size.x - 400, 212, size.y - 286);
 
             // the window
             float clock = slide < 1 ? sliding : Clock(r), far = r.came[r.came.Length - 1][0] - Clock(r);
@@ -64,12 +71,22 @@ namespace Why.Laws
             if (ends != null && ends.Length > 1)
             {
                 TextAlignmentOptions aligned = tall ? TextAlignmentOptions.Left : TextAlignmentOptions.Right;
-                oneWords.Say(ends[1], tall ? 13 : 15, Quietly, new Vector2(tall ? 8 : left - 16, top + 2), new Vector2(tall ? 0 : 1, 0.5f), tall ? 0 : 140, aligned);
-                oneWords.Say(ends[0], tall ? 13 : 15, Quietly, new Vector2(tall ? 8 : left - 16, foot - 2), new Vector2(tall ? 0 : 1, 0.5f), tall ? 0 : 140, aligned);
+                // these words stand: they are there at once, also while the curtain moves
+                oneWords.Say(ends[1], tall ? 13 : 15, Quietly, new Vector2(tall ? 8 : left - 16, top + 2), new Vector2(tall ? 0 : 1, 0.5f), tall ? 0 : 140, aligned).From = -1;
+                oneWords.Say(ends[0], tall ? 13 : 15, Quietly, new Vector2(tall ? 8 : left - 16, foot - 2), new Vector2(tall ? 0 : 1, 0.5f), tall ? 0 : 140, aligned).From = -1;
             }
 
-            if (!string.IsNullOrEmpty(one.unit))
-                oneWords.Say(Capital(one.unit), tall ? 13 : 15, Quietly, new Vector2(tall ? 8 : 24, top - (tall ? 22 : 34)), new Vector2(0, 0.5f), tall ? Mathf.Max(130, x0 - 0.5f * curtainWide - 18) : Mathf.Max(230, x0 - 130));
+            Scale(scale, tall);
+            string unit = Capital(one.unit);
+            if (tall && !string.IsNullOrEmpty(note)) unit = string.IsNullOrEmpty(unit) ? note : unit + ". " + note;
+            if (!string.IsNullOrEmpty(unit))
+            {
+                float room = tall ? Mathf.Max(130, x0 - 0.5f * curtainWide - 18) : Mathf.Max(230, x0 - 130);
+                oneWords.Say(unit, tall ? 13 : 15, Quietly, new Vector2(tall ? 8 : 24, top - (tall ? 14 : 34)), new Vector2(0, tall ? 0 : 0.5f), room).From = -1;
+            }
+
+            // under the lowest value, where no year stands
+            if (!tall && !string.IsNullOrEmpty(note)) oneWords.Say(note, 14, Quietly, new Vector2(24, foot + 40), new Vector2(0, 1), 132).From = -1;
             Years(r, clock, tall);
             // until the curtain has arrived only what was known is shown
             if (slide < 1) return;
@@ -91,20 +108,40 @@ namespace Why.Laws
                 loose.Move = ClockMesh.Move.Loose;
                 loose.Id = i;
                 loose.Near = nearest ? 3 : -3 - i;
-                float lost = 1e6f;
-                List<(Vector2 a, Vector2 b)> planks = Planks(points, tall ? 17 : 26, tall ? 4 : 7);
-                foreach ((Vector2 a, Vector2 b) in planks)
+                loose.Lasts = 0.3f;
+                float lost = 1e6f, width = nearest ? thick * 0.82f : thick * 0.66f;
+
+                void Put(Vector2 a, Vector2 b)
                 {
                     float mid = 0.5f * (a.x + b.x), share = Mathf.Clamp01((mid - x0) / ahead);
-                    if (lost > 1e5f && Mathf.Abs(0.5f * (a.y + b.y) - HeightAt(came, mid)) > Astray * tall01) lost = CameAt + CameFor * share;
+                    // the nearest stays bright to the end: it is the one to be seen
+                    if (!nearest && lost > 1e5f && Mathf.Abs(0.5f * (a.y + b.y) - HeightAt(came, mid)) > Astray * tall01) lost = CameAt + CameFor * share;
                     loose.At = PathsAt + PathsFor * share;
-                    loose.Lasts = 0.3f;
                     loose.From = (a - b) * 0.6f;
                     loose.Dark = lost;
-                    oneMesh.Plank(a, b, nearest ? thick * 0.82f : thick * 0.66f, loose);
+                    oneMesh.Plank(a, b, width, loose);
                 }
 
-                pathEnds.Add(points[points.Count - 1]);
+                Vector2 last = points[0];
+                int gone = 0;
+                foreach ((List<Vector2> part, bool leaves) in Within(points, path.off))
+                {
+                    foreach ((Vector2 a, Vector2 b) in Planks(part, tall ? 17 : 26, tall ? 4 : 7)) Put(a, b);
+                    last = part[part.Count - 1];
+                    gone = 0;
+                    if (!leaves) continue;
+                    // out of the window: a head that points over its edge, and no line along it
+                    float way = last.y < 0.5f * (top + foot) ? -1 : 1;
+                    gone = (int)way;
+                    Vector2 tip = last + new Vector2(0, way * (tall ? 14 : 21));
+                    float wing = tall ? 9 : 13;
+                    Put(tip + new Vector2(-wing, -way * wing), tip);
+                    Put(tip + new Vector2(wing, -way * wing), tip);
+                    last = tip;
+                }
+
+                pathEnds.Add(last);
+                pathOut.Add(gone);
             }
 
             // what came: solid, plank by plank, with a white rim where it was measured
@@ -138,7 +175,28 @@ namespace Why.Laws
             curtainAt = x;
             curtainFrom = from;
             curtainTo = to;
-            curtainWide = Run != null ? oneWords.Say(Run.clock, tall ? 16 : 20, Bright, new Vector2(x, from - (tall ? 4 : 6)), new Vector2(0.5f, 0)).Size.x : 0;
+            curtainWide = 0;
+            if (Run == null) return;
+            ClockWords.Word when = oneWords.Say(Run.clock, tall ? 16 : 20, Bright, new Vector2(x, from - (tall ? 4 : 6)), new Vector2(0.5f, 0));
+            when.From = -1;
+            curtainWide = when.Size.x;
+        }
+
+        /// <summary>Marks with their values beside a chart whose height is stretched: equal steps are equal factors.</summary>
+        void Scale(object[][] scale, bool tall)
+        {
+            if (scale == null) return;
+            foreach (object[] mark in scale)
+            {
+                float y = Y(Convert.ToSingle(mark[0], plain));
+                // the two ends have their own words
+                if (y < top + 30 || y > foot - 30) continue;
+                ClockMesh.Style tick = ClockMesh.Style.Of(ClockMesh.Steel, 0.9f);
+                tick.Near = -7;
+                oneMesh.Plank(new Vector2(left - (tall ? 4 : 10), y), new Vector2(left + 3, y), 4, tick);
+                oneWords.Say((string)mark[1], tall ? 12 : 14, Quietly, new Vector2(left - (tall ? 7 : 16), y), new Vector2(1, 0.5f), tall ? left - 9 : 140,
+                    TextAlignmentOptions.Right).From = -1;
+            }
         }
 
         float curtainAt, curtainFrom, curtainTo;
@@ -156,6 +214,7 @@ namespace Why.Laws
                 float x = X(t);
                 if (x < left - 2 || x > right + 2 || string.IsNullOrEmpty(text)) return;
                 ClockWords.Word w = oneWords.Say(text, size, Quietly, new Vector2(x, y), new Vector2(0.5f, 0.5f));
+                w.From = -1;
                 // the letters stay on the screen where the mark is at its edge
                 w.At.x = Mathf.Clamp(w.At.x, 0.5f * w.Size.x + 4, UiFactory.CanvasSize.x - 0.5f * w.Size.x - 4);
                 Rect box = ClockWords.Box(w);
@@ -170,6 +229,10 @@ namespace Why.Laws
                 ClockMesh.Style tick = ClockMesh.Style.Of(ClockMesh.Steel, 0.9f);
                 oneMesh.Slab(new Vector2(x, foot + 6), new Vector2(x, foot + 15), 4, tick);
             }
+
+            // first and always the moment at which the misses are counted, and where it is told the one at the left edge
+            if (r.came.Length > 0) Mark(r.came[r.came.Length - 1][0], r.end);
+            if (r.begin != null && r.begin.Length > 1) Mark(Convert.ToSingle(r.begin[0], plain), (string)r.begin[1]);
 
             if (one.steps && one.ticks != null)
             {
@@ -222,7 +285,7 @@ namespace Why.Laws
             ClockMesh.Style lead = ClockMesh.Style.Of(one.Tier, 0.5f);
             lead.Move = ClockMesh.Move.Appear;
             lead.At = PathsAt + PathsFor;
-            float end = right + (tall ? 0 : 56);
+            float end = right + (tall ? 0 : 50);
             for (int k = 0; k < n; k++)
             {
                 int i = order[k];
@@ -249,13 +312,30 @@ namespace Why.Laws
                 // a small plate as bright as its path, and a leader from the end of the path to it
                 lead.Id = i;
                 lead.Bright = nearest ? 1.15f : 0.55f;
-                if (!tall)
+                if (pathOut[i] != 0)
+                {
+                    // no line runs to a path that has left: its head stands beside the name, pointing where it went
+                    float way = pathOut[i];
+                    Vector2 tip = new Vector2(tall ? 21 : end - 10, y[k] - (tall ? 0 : 2) + way * 6);
+                    oneMesh.Plank(tip + new Vector2(-8, -way * 10), tip, 6, lead);
+                    oneMesh.Plank(tip + new Vector2(8, -way * 10), tip, 6, lead);
+                }
+                else if (!tall)
                 {
                     Vector2 a = pathEnds[i] + new Vector2(9, 0), b = new Vector2(end - 12, y[k] - 2);
                     for (float s = 0.1f; s < 0.85f; s += 0.2f) oneMesh.Plank(Vector2.Lerp(a, b, s), Vector2.Lerp(a, b, s + 0.09f), 3.5f, lead);
                     oneMesh.Plate(new Vector2(end - 9, y[k] - 2), 11, 9, lead);
                 }
                 else oneMesh.Plate(new Vector2(21, y[k]), 14, 10, lead);
+            }
+
+            // what the numbers beside the names are; on a phone also in which order the names stand
+            if (n > 0 && !tall)
+                oneWords.Say(r.ended, 15, Quietly, new Vector2(end, y[0] - 30), new Vector2(0, 0)).From = CameAt + CameFor + 0.3f;
+            else if (n > 0)
+            {
+                oneWords.Say("From the top down, as they end", 13, Quietly, new Vector2(14, y[0] - 26), new Vector2(0, 0.5f)).From = PathsAt + PathsFor;
+                oneWords.Say(r.ended, 13, Quietly, new Vector2(UiFactory.CanvasSize.x - 14, y[0] - 26), new Vector2(1, 0.5f)).From = CameAt + CameFor + 0.3f;
             }
 
             // "what came", above or below the middle of what came, clear of every line there
@@ -268,34 +348,48 @@ namespace Why.Laws
                 lines.Add(points);
             }
 
-            // close beside what came, where no line runs through the word: try along it, above and below
-            float x = 0, stands = 0;
+            // close beside what came, where no line runs through the word: try along it, above and below. Its own line counts many times as much
+            // as a path, and the curtain is a line too.
+            List<Vector2> before = new List<Vector2>();
+            foreach (float[] p in r.known) before.Add(P(p));
+            if (before.Count > 1) lines.Add(before);
+            ClockWords.Word word = oneWords.Say("what came", tall ? 14 : 17, Bright, Vector2.zero, new Vector2(0.5f, 0.5f));
+            float half = 0.5f * word.Size.x + 3, x = came[0].x + half + 8, stands = top;
             int crossed = int.MaxValue;
-            Vector2[] beside = { new Vector2(0, -21), new Vector2(0, 21), new Vector2(-58, -16), new Vector2(58, 16), new Vector2(-58, 16), new Vector2(58, -16) };
-            foreach (float share in new[] { 0.62f, 0.72f, 0.52f, 0.82f, 0.42f, 0.9f, 0.32f })
+            Vector2[] beside =
+            {
+                new Vector2(0, -21), new Vector2(0, 21), new Vector2(-58, -16), new Vector2(58, 16), new Vector2(-58, 16), new Vector2(58, -16),
+                new Vector2(0, -38), new Vector2(0, 38), new Vector2(0, -58), new Vector2(0, 58)
+            };
+            foreach (float share in new[] { 0.62f, 0.72f, 0.52f, 0.82f, 0.42f, 0.9f, 0.32f, 0.22f, 1f })
             {
                 float here = Mathf.Lerp(came[0].x, came[came.Count - 1].x, share), at = HeightAt(came, here);
                 // above and below it, and, where it is steep, to the sides
                 foreach (Vector2 off in beside)
                 {
-                    float there = here + off.x, middle = at + off.y;
-                    int through = 0;
-                    foreach (List<Vector2> points in lines)
+                    float there = Mathf.Clamp(here + off.x, left + half, right - half), middle = at + off.y;
+                    int through = Mathf.Abs(there - X(Clock(r))) < half + 8 ? 40 : 0;
+                    for (int l = 0; l < lines.Count; l++)
                     {
-                        for (float dx = -44; dx <= 44; dx += 8)
+                        List<Vector2> points = lines[l];
+                        float from = points[0].x, to = points[points.Count - 1].x;
+                        for (float dx = -half; dx <= half; dx += 7)
                         {
-                            if (Mathf.Abs(HeightAt(points, there + dx) - middle) < 14) through++;
+                            if (there + dx < from || there + dx > to) continue;
+                            if (Mathf.Abs(HeightAt(points, there + dx) - middle) < 14) through += l == 0 ? 5 : 1;
                         }
                     }
 
-                    if (middle < top - 8 || middle > foot + 4 || through >= crossed) continue;
+                    // far from its line it names nothing
+                    through = through * 8 + (int)(Mathf.Abs(off.y) / 8);
+                    if (middle < top - 8 || middle > foot - 8 || through >= crossed) continue;
                     crossed = through;
                     x = there;
                     stands = middle;
                 }
             }
 
-            ClockWords.Word word = oneWords.Say("what came", tall ? 14 : 17, Bright, new Vector2(x, stands), new Vector2(0.5f, 0.5f));
+            word.At = new Vector2(x, stands);
             word.At.x = Mathf.Clamp(word.At.x, 0.5f * word.Size.x + 4, UiFactory.CanvasSize.x - 0.5f * word.Size.x - 4);
             word.From = CameAt + CameFor * 0.62f;
         }
@@ -350,6 +444,32 @@ namespace Why.Laws
             }
 
             foreach ((Vector2 a, Vector2 b) in Planks(points, longest, gap)) oneMesh.Plank(a, b, thick, style);
+        }
+
+        /// <summary>The parts of a path that lie within the window. Each ends where it meets the edge, and says whether it leaves there.</summary>
+        static List<(List<Vector2> part, bool leaves)> Within(List<Vector2> points, int[] off)
+        {
+            List<(List<Vector2>, bool)> parts = new List<(List<Vector2>, bool)>();
+            List<Vector2> part = new List<Vector2>();
+            for (int i = 0; i < points.Count; i++)
+            {
+                bool outside = off != null && Array.IndexOf(off, i) >= 0;
+                if (!outside)
+                {
+                    // back in from the edge
+                    if (part.Count == 0 && i > 0) part.Add(points[i - 1]);
+                    part.Add(points[i]);
+                }
+                else if (part.Count > 0)
+                {
+                    part.Add(points[i]);
+                    parts.Add((part, true));
+                    part = new List<Vector2>();
+                }
+            }
+
+            if (part.Count > 1) parts.Add((part, false));
+            return parts;
         }
 
         /// <summary>A line cut into planks: short pieces are joined as long as the line stays within a few units of one plank, long ones are

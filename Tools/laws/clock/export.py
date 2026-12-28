@@ -26,6 +26,13 @@ Choices the order left open:
     is not the nearest here: "why" and "more" speak of the case.
   - a path that leaves the window is held at its edge; "off" lists those points, "said" still holds the true number.
   - "own": true means that each run has its own "axis" (prices, firms, weather, homes, and wherever one window would flatten the lines).
+  - where the nearest on the way, the nearest at the end and the winner of the case are three, "near" leaves out the one at the end: two names at
+    most, the case's winner last. "ended" is the head over the misses (they are those at the last distance), "end" the moment at the right edge of
+    the chart, "begin" (weather) the one at its left edge, "stands" what is said in place of "The clock stands at ...".
+  - "log": the height is stretched so that equal steps are equal factors. "scale" then gives a few marks with their values ([height, text]) and
+    "scale_note" what they step by, beside the case or, where each run has its own axis, beside the run.
+  - pairs: "z" is where nought lies on a row's rail (none on a stretched rail, which has "ticks" instead); where rows are on different measures,
+    "head" stands over the first row of each.
   - "unit" says what is counted. A number in words is rounded once, to at most three figures; "right on it" is a miss that rounds to
     nought between two numbers that read the same.
   - a note speaks of the laws by the names on the screen (NAMES in screen.py), not by their ids.
@@ -240,6 +247,7 @@ ELEMENTS = dict(x.split(":") for x in (
     "Sm:Samarium Eu:Europium Gd:Gadolinium Tb:Terbium Dy:Dysprosium Ho:Holmium Er:Erbium Tm:Thulium Yb:Ytterbium Lu:Lutetium Hf:Hafnium "
     "Ta:Tantalum W:Tungsten Re:Rhenium Os:Osmium Ir:Iridium Pt:Platinum Au:Gold Hg:Mercury Tl:Thallium Pb:Lead Bi:Bismuth").split())
 PROPERTY = {"weight": ("weight", ""), "density": ("density", " g/cm³"), "melt": ("melting point", " K")}
+HEADS = {"weight": "Weight of one atom (hydrogen is 1)", "melt": "Melting point, in kelvin: degrees above the greatest cold there is", "density": "Density"}
 AMINO = {"Ala": "Alanine", "Asp": "Aspartic acid", "Glu": "Glutamic acid", "Ile": "Isoleucine", "Leu": "Leucine", "Ser": "Serine", "Val": "Valine"}
 THINGS = {"Automatic transmission": "Automatic transmission, in new cars", "Power steering": "Power steering, in new cars",       # what is counted there is no home
           "Disk brakes": "Disk brakes, in new cars", "Radial tires": "Radial tires, on new cars", "Electronic ignition": "Electronic ignition, in new cars",
@@ -348,7 +356,7 @@ def digits(x, decimals, commas=True, most=99):
 
 def one(text):
     """1 day, not 1 days."""
-    return re.sub(r"^([+−]?1 (?:day|point|cent|minute|spot|dollar))s\b", r"\1", text)
+    return re.sub(r"^([+−]?1 (?:day|point|cent|minute|second|hour|spot|dollar))s\b", r"\1", text)
 
 
 def shape(form):
@@ -366,6 +374,11 @@ def value(case, x, plus=None, form=None):
         x, tail = x * 1e6, ""
     if case == "firms":
         tail = " dollars"
+    if case == "thinking":                                              # seconds and hours, where minutes would be read as neither
+        if abs(x) < 1:
+            x, tail = x * 60, " seconds"
+        elif abs(x) >= 120:
+            x, tail = x / 60, " hours"
     if kind == "%":
         x, tail, dec = x * 100, "%" + tail, 1
     if kind == "g":
@@ -473,6 +486,32 @@ def moment(case, t, mod=None):
 
 
 # ---------------------------------------------------------------- a line
+
+STEPS = {1: "ten times", 2: "a hundred times", 3: "a thousand times", 4: "ten thousand times"}
+
+
+def marks(lo, hi, told):
+    """A few marks for a height stretched by factors, between ln lo and ln hi: ([[0 to 1, value]], what one mark is to the one below)."""
+    def inside(x):
+        return lo + 0.07 * (hi - lo) < math.log(x) < hi - 0.07 * (hi - lo)
+
+    def among(mantissas):
+        return [m * 10.0 ** k for k in range(-6, 16) for m in mantissas if inside(m * 10.0 ** k)]
+
+    found, note = among((1,)), ""
+    if len(found) >= 2:
+        stride = math.ceil(len(found) / 4)
+        found = found[(len(found) - 1) % stride::stride]
+        note = f"Each mark is {STEPS[stride]} the one below."
+    else:
+        found = among((1, 2, 5))
+        if len(found) < 2:
+            found = among((1, 1.5, 2, 3, 5, 7))
+
+    def short(x):
+        return one(re.sub(r"\.(\d*?)0+(?= |$)", lambda m: "." + m[1] if m[1] else "", told(x)))
+
+    return [[round((math.log(x) - lo) / (hi - lo), 4), short(x)] for x in found], note
 
 def miss_of(plan, row, law, simple):
     """As clock.py scores it: silence gets the miss of the worst simple guess, and the miss of a chance is squared."""
@@ -615,7 +654,12 @@ def nearest(case, sc, plan, rows, paths):
     def named(k):
         return screen.name(case, k)
 
-    text = f"Nearest: {named(way)}." if end == way else f"Nearest on the whole way: {named(way)}. At the end: {named(end)}."
+    if end == way:
+        text = f"Nearest: {named(way)}."
+    elif way != sc["won"]:                                       # three would be said: the head over the misses carries the end
+        text = f"Nearest on the whole way: {named(way)}."
+    else:
+        text = f"Nearest on the whole way: {named(way)}. At the end: {named(end)}."
     if way != sc["won"]:
         text += f" Over all {sc['forecasts']:,} forecasts: {named(sc['won'])}."
     return dict(nearest=way, nearest_end=end, near=text)
@@ -685,6 +729,8 @@ def line_picture(case, sc, mod, result):
             low = max(low, 0.0)
         if case in ("homes", "moths"):
             high = min(high, 100.0)
+        if case == "flu-school":                                                 # no window above the boys there are
+            high = min(high, f(mod.BOYS))
         return low, high
 
     common = window(built)
@@ -742,6 +788,16 @@ def line_picture(case, sc, mod, result):
             return [round(min(max(u(t), 0), 1), 4), round(min(max((f(x) - w[0]) / (w[1] - w[0]), 0), 1), 4)]
 
         run = dict(clock=moment(case, b["at"], mod), t=round(bar[i], 4), line=line_name(case, b["line"]))
+        # the moment the misses are counted at, which is the right edge of the chart
+        last = b["rows"][-1]["ahead"]
+        end = "100 years on" if tides else moment(case, b["at"] + last, mod)
+        run["ended"] = f"At the end, {end.replace('Generation', 'generation')}:"
+        if not tides:                                                        # there the steps are named
+            run["end"] = end
+        if case == "weather":                                                # the window begins two reaches before the clock
+            run["begin"] = [round(u(b["at"] - 2 * last), 4), moment(case, b["at"] - 2 * last, mod)]
+        if comet:
+            run["stands"] = f"Known: back to {run['clock']}."
         if key is not None and b["at"] == key:
             run["first"] = True
         if case == "weather":
@@ -771,12 +827,21 @@ def line_picture(case, sc, mod, result):
             run["among"] = among(case, sc, plan, b["rows"], b["group"])
         if own:
             run["axis"] = dict(t=t_text, v=v_axis(w, b))
+            if log:
+                run["scale"], run["scale_note"] = marks(w[0], w[1], lambda x, b=b: told(b, x))
         out.append(run)
     if not any(r.get("first") for r in out):
         out[0]["first"] = True
     first = next(i for i, r in enumerate(out) if r.get("first"))
     u, t_text = time_axis(built[first])
     picture = dict(kind="line", log=log or comet, unit=UNITS[case], axis=dict(t=t_text, v=v_axis(window([built[first]]) if own else common, built[first])), own=own, runs=out)
+    if comet:                                                                # days to both sides of nought, stretched the same way
+        top = common[1]
+        days = [n for n in (100, 1000, 10000) if f(n) < 0.93 * top]
+        picture["scale"] = [[round(0.5 + sign * f(n) / (2 * top), 4), f"{n:,}"] for sign in (-1, 1) for n in days]
+        picture["scale_note"] = "Each mark is ten times as many days as the one nearer the middle."
+    elif log and not own:
+        picture["scale"], picture["scale_note"] = marks(common[0], common[1], lambda x: told(built[first], x))
     if tides:
         picture["steps"] = True
         picture["ticks"] = [[round(0.4 + 0.6 * (i + 1) / len(ticks), 4), text] for i, text in
@@ -805,7 +870,9 @@ def pairs_picture(case, sc, mod, result):
     ends = {}
     for r in rows:
         ends.setdefault(scale(r), []).extend(vals(r))
-    out = []
+    if case == "elements":                                       # each measure by itself, or three scales would stand one under another unsaid
+        rows = sorted(rows, key=lambda r: list(PROPERTY).index(scale(r)))
+    out, ticks, last = [], [], None
     for r in rows:
         v = ends[scale(r)]
         if log:
@@ -821,8 +888,21 @@ def pairs_picture(case, sc, mod, result):
             return "" if x is None else value(case, x) + tail
 
         s, g = r["said"].get(law), r["said"].get(guess)
-        out.append(dict(name=item_name(case, items[r["line"]]), measured=words(r["true"]), m=place(r["true"]), said=words(s), s=place(s), guess=words(g), g=place(g)))
-    return dict(kind="pairs", unit=UNITS[case], log=log, said_name=screen.name(case, law), guess_name=screen.name(case, guess), of=len(result["rows"]), rows=out)
+        row = dict(name=item_name(case, items[r["line"]]), measured=words(r["true"]), m=place(r["true"]), said=words(s), s=place(s), guess=words(g), g=place(g))
+        if log:
+            ticks = [[place(x), f"{x:g}"] for x in (10.0 ** k for k in range(-6, 7)) if lo < math.log(x) < hi]
+        else:
+            row["z"] = place(0.0)
+        if case == "elements":
+            row["name"] = row["name"].removesuffix(f", {PROPERTY[scale(r)][0]}")
+            if scale(r) != last:
+                row["head"], last = HEADS[scale(r)], scale(r)
+        out.append(row)
+    picture = dict(kind="pairs", unit="" if case == "elements" else UNITS[case], log=log, said_name=screen.name(case, law),
+                   guess_name=screen.name(case, guess), of=len(result["rows"]), rows=out)
+    if log:
+        picture["ticks"], picture["scale_note"] = ticks, "Equal steps along a rail are equal factors."
+    return picture
 
 
 def share_picture(case, sc, mod, result):
@@ -836,7 +916,7 @@ def share_picture(case, sc, mod, result):
         lost = sum(r["true"] < was[r["line"]] for r in result["rows"])
         points_said = statistics.mean(was[r["line"]] - s for r, s in zip(result["rows"], said))
         points = statistics.mean(was[r["line"]] - r["true"] for r in result["rows"])
-        return dict(kind="share", after="at the next election",
+        return dict(kind="share", after="at the next election", counted="Lost votes",
                     groups=[dict(name="Governing parties that lose votes", n=n, said=whole(100 * lost_said / n), came=whole(100 * lost / n))],
                     points=dict(said=f"{digits(points_said, 2)} points lost", came=f"{digits(points, 1)} points lost"))
     ahead = {"genera": 10, "empires": 100, "democracies": 10, "leaders": 5, "chiefs": 5}[case]
@@ -870,7 +950,7 @@ def share_picture(case, sc, mod, result):
     if any(g["n"] < 20 for g in out):
         sys.exit(f"{case}: a group of fewer than 20")
     what = {"genera": "after 10 million years", "empires": "after 100 years", "democracies": "after 10 years"}.get(case, "after 5 years")
-    return dict(kind="share", after=what, groups=out)
+    return dict(kind="share", after=what, counted="Still there", groups=out)
 
 
 def miss_picture(case, sc, mod, result):
@@ -1019,7 +1099,8 @@ def build():
         t = tiers.setdefault(c["tier"], dict(better=0, draw=0, worse=0, of=0))
         t[c["verdict"]] += 1
         t["of"] += 1
-    return dict(tiers=tiers, cases=cases)
+    beat = "Bright plates beat “as before”: at least a tenth nearer, or 3 in 100 where a chance is foretold."
+    return dict(beat=beat, tiers=tiers, cases=cases)
 
 
 def main():

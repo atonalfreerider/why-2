@@ -336,7 +336,7 @@ namespace Why.Laws
             float stone = RootsBuild.Stone * unit / Mathf.Max(0.1f, cam.WorldToScreenPoint(layer.World(Vector3.zero)).z);
             room.Take(new Rect(middle - new Vector2(stone * 0.8f, stone * 1.15f), new Vector2(stone * 1.6f, stone * 2.3f)));
             // and the end of the red line that comes out of it on the left
-            room.Take(new Rect(middle.x - 3.4f * stone, middle.y - 5, 3.4f * stone, 10));
+            room.Take(new Rect(middle.x - 2.6f * stone, middle.y - 5, 2.6f * stone, 10));
             Seek(bang, middle, 12, 260, screen);
 
             // what can follow: by the cone; the other universes: by the far ends of their lines

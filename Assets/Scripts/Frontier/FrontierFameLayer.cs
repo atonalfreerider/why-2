@@ -5,8 +5,8 @@ using UnityEngine;
 namespace Why.Frontier
 {
     /// <summary>
-    /// The famous: a night sky of people over the lands they belong to. A star is made of its followers, one white speck a
-    /// million, and stands at the height of their number, on the same ruler as money. Below it hangs the mist of everyone else
+    /// The famous: a night sky of people over the lands they belong to. A star is made of its followers, one speck a
+    /// million, gold for the most watched and fading to grey, and stands at the height of their number, on the same ruler as money. Below it hangs the mist of everyone else
     /// who is watched, ten times thinner with every step up. Under the Attention lens the land quiets, the names come up and
     /// attention rises to them from the crowds.
     /// </summary>
@@ -144,7 +144,7 @@ namespace Why.Frontier
                         if ((m - new Vector2(s.U, s.V)).magnitude < 0.35f + 0.5f * chance.Chance()) break;
                     }
 
-                    grains.Packets(FlowEnd.Ground(s.Tile, m.x, m.y), FlowEnd.At(s.Tile, s.U, s.V, s.Steps), FrontierLaw.Attention, 1, 14 + 10 * chance.Chance(), 1.1f, 0.6f,
+                    grains.Packets(FlowEnd.Ground(s.Tile, m.x, m.y), FlowEnd.At(s.Tile, s.U, s.V, s.Steps), FrontierLaw.Watched(s.Millions * 1e6).linear, 1, 14 + 10 * chance.Chance(), 1.1f, 0.6f,
                         FlowRise.Up, bow: 0.16f * (chance.Chance() - 0.5f), streak: true);
                 }
             }
@@ -208,7 +208,7 @@ namespace Why.Frontier
                 FrontierSky.Name n = names[s.Index] = s.Label = new FrontierSky.Name(new LabelSpec
                 {
                     Text = $"{s.Name} {FrontierSky.Watchers}{FrontierLaw.Short(s.Millions * 1e6, 3)}</color>", Priority = 4 + (s.Side >= 0 ? 1 : 0), Rank = s.Millions, SizePx = s.Millions > 400 ? 14 : 12.5f,
-                    Color = FrontierLaw.Attention, Plate = FrontierSky.Shade, OnClick = () => FrontierSky.Click(me.Pick)
+                    Color = FrontierLaw.Watched(s.Millions * 1e6, true), Plate = FrontierSky.Shade, OnClick = () => FrontierSky.Click(me.Pick)
                 }, s.Tile, s.U, s.V, s.Steps, s.Radius) { Who = s.Index };
                 FrontierLabels.Add(this, n.Spec, s.Tile, s.U, s.V, s.Steps, when: () => n.Shown);
             }
@@ -360,7 +360,7 @@ namespace Why.Frontier
             // down to where they stand: at the height of what they own if that is known, else to the ground
             FlowEnd low = s.Owner >= 0 ? FlowEnd.At(s.Tile, s.U, s.V, sky.Owners[s.Owner].Steps) : FlowEnd.Ground(s.Tile, s.U, s.V);
             FrontierFlows f = new FrontierFlows();
-            f.Thread(low, FlowEnd.At(s.Tile, s.U, s.V, s.Steps), FrontierLaw.Attention, 1.5f, 0.8f, segments: 16, pulses: 0.25f);
+            f.Thread(low, FlowEnd.At(s.Tile, s.U, s.V, s.Steps), FrontierLaw.Watched(s.Millions * 1e6).linear, 1.5f, 0.8f, segments: 16, pulses: 0.25f);
             if (threadFilter.sharedMesh != null) Destroy(threadFilter.sharedMesh);
             threadFilter.sharedMesh = f.ToMesh("FrontierStarThread");
 
@@ -376,7 +376,7 @@ namespace Why.Frontier
                 int tile = 0;
                 while (tile < land.Tiles.Count - 1 && (at -= land.Tiles[tile].people) > 0) tile++;
                 Vector2 m = Anywhere(tile, chance, 0.01f);
-                f.Packets(FlowEnd.Ground(tile, m.x, m.y), FlowEnd.At(s.Tile, s.U, s.V, s.Steps), FrontierLaw.Attention, 1, 16 + 14 * chance.Chance(), 1.3f, 1.1f,
+                f.Packets(FlowEnd.Ground(tile, m.x, m.y), FlowEnd.At(s.Tile, s.U, s.V, s.Steps), FrontierLaw.Watched(s.Millions * 1e6).linear, 1, 16 + 14 * chance.Chance(), 1.3f, 1.1f,
                     FlowRise.Straight, arc: 1.2f + 2.2f * chance.Chance(), bow: 0.5f * (chance.Chance() - 0.5f), streak: true);
             }
 
@@ -391,11 +391,11 @@ namespace Why.Frontier
             string where = (s.LandSure < 0.6f ? "≈ " : "") + land.Zones[s.Zone].name;
             Card card = new Card
             {
-                Title = s.Name, Subtitle = where, Accent = FrontierLaw.Attention,
+                Title = s.Name, Subtitle = where, Accent = FrontierLaw.Watched(s.Millions * 1e6, true),
                 Text = $"Watched by one person in ≈{FrontierLaw.Short(FrontierSky.Everyone / (s.Millions * 1e6))}. {(o != null ? $"One of {sky.Both} people on both ladders: watched and rich." : "Not on Forbes' list of billionaires.")}",
                 Source = "Followers summed over Instagram, TikTok, YouTube and X, 2025; one person can count four times. Land and field judged by AI."
             };
-            card.Row("Followers", FrontierLaw.Short(s.Millions * 1e6, 3), color: FrontierLaw.Attention)
+            card.Row("Followers", FrontierLaw.Short(s.Millions * 1e6, 3), color: FrontierLaw.Watched(s.Millions * 1e6, true))
                 .Row("Fortune", o != null ? FrontierLaw.In(FrontierLaw.Gilt, FrontierLaw.Money(o.Billions * 1e9, 3)) : "unknown", color: FrontierLaw.Capital)
                 .Row("Field", (s.FieldSure < 0.6f ? "≈ " : "") + sky.Fields[s.Field]);
             if (s.Born > 0) card.Row(s.Group > 0 ? "Since" : "Born", (s.BornAssumed > 0 ? "≈" : "") + s.Born);

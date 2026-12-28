@@ -24,30 +24,35 @@ float4 _FrShow;                   // whole frontier's alpha, people, how loose t
 float4 _FrCrowd;                  // the side of a patch by which it is reckoned for how many a light stands, the same for all lands; how far the close lights reach from the focus, strength of the painted crowd, -
 float4 _FrClose;                  // the close square of ground: half side (0: none), share of even spacing, cells a side; the rank where the ground gives out
 float4 _FrSea;                    // where the sea stands in steps, how far it is raised 0..1, true height 0..1, the goal in steps (0: none)
-float4 _FrWork[FR_TILES];         // what parts a land's people by their work: farming | making | care | knowing (FrontierTiers.Cuts); how far its colours are up 0..1
-float4 _FrWorkWas[FR_TILES];      // the same a moment ago: whoever stands between the two has just changed their work
-float4 _FrFair[FR_TILES];         // how much more or less light each work gets there: matter, life, mind (FrontierTiers.Fair)
+float _FrHold[FR_TILES];          // by zone row: the steps of money that its share of the world's power is coloured like (FrontierGroundLayer)
+float _FrHeld;                    // how far the lands are coloured by that share instead of by what their people own, 0..1
 
-// the clock's three tiers, gold, steel: the same numbers as in the network of causes (WhyMountain.hlsl), and the tiers as light: green held
-// back until none outshines the others, yet a step lighter than red, which is how the color-blind tell the two apart
+// The clock's three tiers say what a thing is made of, and on the map nothing but goods on their way and what lies open wears them. The same
+// numbers as in the network of causes (WhyMountain.hlsl), and as light: green held back until none outshines the others, yet a step lighter
+// than red, which is how the color-blind tell the two apart. Gold and steel.
 #define FR_MATTER float3(1.0, 0.10, 0.06)
 #define FR_LIFE float3(0.16, 1.0, 0.22)
 #define FR_MIND float3(0.20, 0.42, 1.0)
-#define FR_GOLD float3(1.0, 0.68, 0.22)
+#define FR_GOLD float3(1.0, 0.48, 0.055)
 #define FR_STEEL float3(0.58, 0.64, 0.72)
-float3 FrTier(int t) { return t == 0 ? FR_MATTER : t == 1 ? FR_LIFE : FR_MIND; }
 float3 FrTierLight(int t) { return t == 0 ? FR_MATTER : t == 1 ? FR_LIFE * 0.78 : FR_MIND; }
 
-// What the light of a work is multiplied by in its land, so that all who live from it shine together as brightly as they are many. Close up who
-// owes more than they own has half the light, standing under the resting sea: that much they get back, they are people like all others.
-float FrFair(int tile, int tier, float steps) { return _FrFair[tile][tier] * (steps < 0 ? lerp(1.8, 1, smoothstep(0.8, 6, _FrView.z)) : 1); }
-
-// The light of a work: a step paler and darker at rest, full where its land's colours are brought up (0..1).
-float3 FrWorkLight(int t, float up)
+// What a light is coloured by is what its height says: dark grey below $1,000, mid grey at $10,000, pale grey at $100,000, pale gold near
+// $600,000, gold from $1 million, smoothly between by the logarithm. The knots are those amounts in steps; the colours are the ones the eye
+// is to see, here as linear light (FrontierLaw.Wealth has them as they are written).
+float3 FrWealth(float steps)
 {
-    float3 c = FrTierLight(t);
-    return lerp(c, dot(c, float3(0.25, 0.55, 0.20)).xxx, 0.40 * (1 - up) * (1 - up)) * lerp(0.24, 1, up);
+    float3 c = lerp(float3(0.064, 0.069, 0.084), float3(0.178, 0.195, 0.224), saturate((steps - 0.30) / 0.74));
+    c = lerp(c, float3(0.479, 0.495, 0.523), saturate((steps - 1.04) / 0.96));
+    c = lerp(c, float3(0.891, 0.692, 0.319), saturate((steps - 2.00) / 0.78));
+    return lerp(c, FR_GOLD, saturate((steps - 2.78) / 0.22));
 }
+
+// The colour of what stands on a land: that of what its people own, or, where one asks who holds power, that of its share.
+float3 FrLit(int zone, float steps) { return FrWealth(lerp(steps, _FrHold[zone], _FrHeld)); }
+
+// The most seen are gold, by how many watch them (steps of followers): 150 million and more, pale gold at 80, pale grey at 30, mid grey at 10.
+float3 FrSeen(float steps) { return FrWealth(3 - (8.18 - steps) * 1.7); }
 
 // A place's folds and the works of its people are laid out as if everyone had the same room: this much is one unit of that in a tile (FrontierLand.Even).
 float FrEven(int tile) { return _FrTile[tile].w * _FrZone[tile].z; }
@@ -196,72 +201,12 @@ float FrFine(float2 xz)
 // Owners: gold from a million dollars on, nowhere below it.
 float FrOwner(float steps) { return step(3.0, steps); }
 
-// The normal quantile of a rank: how far someone stands from the middle of their land (Abramowitz and Stegun 26.2.23).
-float FrNormal(float rank)
-{
-    float above = pow(10, -rank), p = clamp(min(above, 1 - above), 1e-7, 0.5), w = sqrt(-2 * log(p));
-    float z = w - (2.515517 + w * (0.802853 + w * 0.010328)) / (1 + w * (1.432788 + w * (0.189269 + w * 0.001308)));
-    return above < 0.5 ? z : -z;
-}
-
-// Where the people of a place stand in their land's order of work, from farming (low) over making and care to knowing (high): mostly
-// what they own, the rest a chance that neighbours share, as in villages, works and offices (FrontierTiers.Score). Waves shorter than
-// a dozen pixels are left out, so that no pixel mixes two colours. fine: a pixel in world units; own: a person's own chance, -.5 to .5,
-// and how much of it shows: all of it where single people are told apart, none from afar.
-float FrWorkOf(int tile, float2 m, float rank, float fine, float2 own)
-{
-    float even = FrEven(tile);
-    float2 p = m / even;
-    fine /= even;
-    float sum = 0, all = 0, l = 0.34, a = 1;
-    for (int o = 0; o < 8; o++)
-    {
-        float k = o == 0 ? 1 : a * smoothstep(9, 18, l / max(fine, 1e-9));
-        if (k <= 0) break;
-        sum += k * FrNoise(p / l, 701u + 16u * (uint)tile + (uint)o);
-        all += k * k;
-        l *= 0.34;
-        a *= 0.45;
-    }
-    own.y *= 0.2;
-    return 0.55 * FrNormal(rank) + 0.83516 * (sum / 0.2262 + own.y * own.x * 3.4641) / sqrt(all + own.y * own.y);
-}
-
-// The tier of the work at a place in that order: farming is life, making matter, care life, knowing mind.
-int FrTierOf(int tile, float s)
-{
-    float4 cut = _FrWork[tile];
-    return s < cut.x ? 1 : s < cut.y ? 0 : s < cut.z ? 1 : 2;
-}
-
-// Dark where two colours meet, so they do not run into a third.
-float FrSeam(int tile, float s, float wide)
-{
-    float3 d = abs(s - _FrWork[tile].xyz);
-    return smoothstep(0, wide, min(d.x, min(d.y, d.z)));
-}
-
-// The same on a surface: how many pixels away the next colour is.
-float FrSeamPixels(int tile, float s)
-{
-    float3 d = abs(s - _FrWork[tile].xyz);
-    return min(d.x, min(d.y, d.z)) / max(fwidth(s), 1e-5);
-}
-
-// Whose work has just changed: 1 at the moment it does, 0 when it has settled.
-float FrTurned(int tile, float s)
-{
-    float3 was = _FrWorkWas[tile].xyz, way = _FrWork[tile].xyz - was, far = abs(way) < 1e-4 ? 1 : way, t = (s - was) / far;
-    t = t * step(0, t) * step(t, 1) * smoothstep(1e-4, 0.03, abs(way));
-    return max(t.x, max(t.y, t.z));
-}
-
-// The ground's colour by height: night, a little less deep the higher it lies, dark gold where a million dollars begins. The people on it
-// are the picture, the ground is the body that hides what lies behind it.
+// The ground's colour by height: dark neutral grey, a little less deep the higher it lies, dark gold where a million dollars begins. The people
+// on it are the picture, the ground is the body that hides what lies behind it.
 float3 FrTint(float h)
 {
-    float3 c = lerp(float3(0.004, 0.005, 0.010), float3(0.007, 0.009, 0.018), smoothstep(-0.2, 1.2, h));
-    c = lerp(c, float3(0.021, 0.026, 0.044), smoothstep(1.2, 2.9, h));
+    float3 c = lerp(float3(0.0088, 0.0090, 0.0098), float3(0.0140, 0.0145, 0.0156), smoothstep(-0.2, 1.2, h));
+    c = lerp(c, float3(0.030, 0.031, 0.034), smoothstep(1.2, 2.9, h));
     c = lerp(c, float3(0.130, 0.080, 0.028), smoothstep(2.95, 3.35, h));
     c = lerp(c, float3(0.300, 0.190, 0.056), smoothstep(3.5, 5.0, h));
     // among people the ground steps back further, and from afar the people draw it

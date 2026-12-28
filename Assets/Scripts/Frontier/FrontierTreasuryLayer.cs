@@ -58,27 +58,12 @@ namespace Why.Frontier
 
         /// <summary>What an arm of a river pays for.</summary>
         internal static Tier Tier(object[] arm) => FrontierTiers.Now.Arm((string)arm[0]);
-
-        /// <summary>What a river pays for in all, as shares: matter, life, mind.</summary>
-        internal static Vector3 Mix(object[][] arms)
-        {
-            Vector3 mix = Vector3.zero;
-            float all = 0;
-            foreach (object[] arm in arms)
-            {
-                float share = System.Convert.ToSingle(arm[1]);
-                mix[(int)Tier(arm)] += share;
-                all += share;
-            }
-
-            return mix / Mathf.Max(all, 1e-6f);
-        }
     }
 
     /// <summary>
     /// The two rivers of a state, under the Power lens. Taxes run in the state's steel along the ground to the capital; from there the
-    /// money leaves in two, in the colours of what it pays for. What holds off a fear arches over to the wall, the state's shield, and
-    /// closes round it: each stretch of the wall is as long as the share that goes against one fear, and says which. What goes toward a
+    /// money leaves in two, grey like all money that is not owners' gain; the cards say what each pays for.
+    /// What holds off a fear arches over to the wall, the state's shield, and closes round it: each stretch of the wall is as long as the share that goes against one fear, and says which. What goes toward a
     /// desire branches to the cities in loose threads, and opens there. Both are as wide as the root of their money. Only one land shows
     /// them: the picked one, or the one before a near eye.
     /// </summary>
@@ -113,7 +98,7 @@ namespace Why.Frontier
         MeshRenderer body;
         Material material;
         readonly FrontierMoneyMesh.Place[] way = new FrontierMoneyMesh.Place[512];
-        readonly List<(Vector3 At, string Name, float Share, Tier Tier)> falls = new List<(Vector3, string, float, Tier)>();
+        readonly List<(Vector3 At, string Name, float Share)> falls = new List<(Vector3, string, float)>();
         uint dice;
         int zone = -1, version = -1;
         float shown, year = float.NaN, since;
@@ -230,21 +215,8 @@ namespace Why.Frontier
             if (wall.Count == 0) return spring;
             float start = Nearest(wall, spring), total = 0;
             Vector2 foot = shore.At(wall, start);
-            Vector3 crest = Arch(r.tile, spring, new Vector3(foot.x, foot.y, top), half, StateRivers.Mix(r.fears));
+            Vector3 crest = Arch(r.tile, spring, new Vector3(foot.x, foot.y, top), half);
             foreach (object[] arm in r.fears) total += Share(arm);
-
-            // whose stretch a part of the way round is, counted from the foot of the arch in the middle of the first one
-            Color Wears(float round)
-            {
-                float left = Mathf.Repeat(round + 0.5f * Share(r.fears[0]) / total, 1) * total;
-                foreach (object[] arm in r.fears)
-                {
-                    left -= Share(arm);
-                    if (left <= 0) return FrontierTiers.Light(StateRivers.Tier(arm));
-                }
-
-                return FrontierTiers.Light(StateRivers.Tier(r.fears[0]));
-            }
 
             // round the wall both ways from there, less and less; and a stretch for each fear, as long as its share
             for (int side = -1; side <= 1; side += 2)
@@ -259,7 +231,7 @@ namespace Why.Frontier
                         Vector2 p = Round(wall, start + side * reach * s, 2.5f * wide);
                         way[i] = new FrontierMoneyMesh.Place
                         {
-                            At = new Vector3(p.x, p.y, top), Half = wide, Tint = Wears(side * 0.5f * s), Light = WallLight * (band == 0 ? 0.10f : band == 1 ? 0.42f : 0.9f)
+                            At = new Vector3(p.x, p.y, top), Half = wide, Tint = FrontierLaw.Rest, Light = WallLight * (band == 0 ? 0.10f : band == 1 ? 0.42f : 0.9f)
                         };
                     }
 
@@ -273,7 +245,7 @@ namespace Why.Frontier
                     float at = start + side * Chance() * reach;
                     Vector2 a = shore.At(wall, at), b = shore.At(wall, at + side * hop / wall.Step);
                     Vector3 off = new Vector3(Chance() - 0.5f, Chance() - 0.5f, (Chance() - 0.5f) / FrontierLaw.StepHeight) * (1.6f * half);
-                    mesh.Grain(r.tile, new Vector3(a.x, a.y, top) + off, new Vector3(b.x, b.y, top) + off, Vector2.zero, Chance(), hop / Pace, 0.9f + 0.8f * Chance(), 0.0008f, Wears((at - start) / wall.Count), WallLight * (0.5f + Chance()));
+                    mesh.Grain(r.tile, new Vector3(a.x, a.y, top) + off, new Vector3(b.x, b.y, top) + off, Vector2.zero, Chance(), hop / Pace, 0.9f + 0.8f * Chance(), 0.0008f, FrontierLaw.Rest, WallLight * (0.5f + Chance()));
                 }
             }
 
@@ -282,7 +254,7 @@ namespace Why.Frontier
             {
                 float part = Share(arm) / total;
                 Vector2 mid = shore.At(wall, start + (gone + 0.5f * part) * wall.Count), end = shore.At(wall, start + (gone + part) * wall.Count);
-                falls.Add((new Vector3(mid.x, mid.y, top), (string)arm[0], Share(arm), StateRivers.Tier(arm)));
+                falls.Add((new Vector3(mid.x, mid.y, top), (string)arm[0], Share(arm)));
                 Post(r.tile, new Vector3(end.x, end.y, top));
                 gone += part;
             }
@@ -318,27 +290,25 @@ namespace Why.Frontier
                 if (i < cities.Count)
                 {
                     Vector3 end = new Vector3(to.x, to.y, ground);
-                    Tier buys = StateRivers.Tier(r.wants[i]);
-                    Vector3 top = Curve(r.tile, spring, over, end, half, buys);
+                    Vector3 top = Curve(r.tile, spring, over, end, half);
                     if (i == 0) crest = top;
-                    Bloom(r.tile, end, 0.035f + 2f * half, FrontierTiers.Light(buys));
-                    falls.Add((end, (string)r.wants[i][0], Share(r.wants[i]), buys));
+                    Bloom(r.tile, end, 0.035f + 2f * half, FrontierLaw.Rest);
+                    falls.Add((end, (string)r.wants[i][0], Share(r.wants[i])));
                 }
             }
 
             return crest;
         }
 
-        Vector3 Curve(int tile, Vector3 from, Vector3 over, Vector3 to, float half, Tier buys)
+        Vector3 Curve(int tile, Vector3 from, Vector3 over, Vector3 to, float half)
         {
             Vector3 On(float s) => (1 - s) * (1 - s) * from + 2 * s * (1 - s) * over + s * s * to;
-            Color tint = FrontierTiers.Light(buys);
             for (int i = 0; i < Places; i++)
             {
                 float s = i / (Places - 1f), open = 4 * s * (1 - s);
                 way[i] = new FrontierMoneyMesh.Place
                 {
-                    At = On(s), Half = half * (0.8f + 0.9f * open), Tint = new Color(buys == Tier.Matter ? 1 : 0, buys == Tier.Life ? 1 : 0, (int)buys), Aside = 0.4f + 0.6f * open,
+                    At = On(s), Half = half * (0.8f + 0.9f * open), Tint = FrontierLaw.Rest, Aside = 0.4f + 0.6f * open,
                     Light = 0.62f * BranchLight * Mathf.SmoothStep(0, 1, 10 * s) * Mathf.SmoothStep(0, 1, 14 * (1 - s))
                 };
             }
@@ -354,7 +324,7 @@ namespace Why.Frontier
                 Vector3 a = On(s), b = On(e), m = On(0.5f * (s + e)) - 0.5f * (a + b), off = new Vector3(Chance() - 0.5f, Chance() - 0.5f, (Chance() - 0.5f) / FrontierLaw.StepHeight) * (2.6f * half);
                 Vector2 d = new Vector2(b.x - a.x, b.y - a.y);
                 float bow = (m.x * -d.y + m.y * d.x) / Mathf.Max(d.magnitude, 1e-5f);
-                mesh.Grain(tile, a + off, b + off, new Vector2(bow, m.z), Chance(), 0.22f * length / Pace, 0.9f + 0.8f * Chance(), 0.0008f, tint, BranchLight * (0.5f + Chance()), true);
+                mesh.Grain(tile, a + off, b + off, new Vector2(bow, m.z), Chance(), 0.22f * length / Pace, 0.9f + 0.8f * Chance(), 0.0008f, FrontierLaw.Rest, BranchLight * (0.5f + Chance()), true);
             }
 
             return On(0.45f);
@@ -362,18 +332,16 @@ namespace Why.Frontier
 
         // ---------------------------------------------------------------- parts of both
 
-        /// <summary>The dense arch over to the wall: a red, a green and a blue current side by side. Returns its highest place.</summary>
-        /// <param name="buys">How much of it each has.</param>
-        Vector3 Arch(int tile, Vector3 from, Vector3 to, float half, Vector3 buys)
+        /// <summary>The dense arch over to the wall. Returns its highest place.</summary>
+        Vector3 Arch(int tile, Vector3 from, Vector3 to, float half)
         {
             Vector2 d = new Vector2(to.x - from.x, to.y - from.y);
             float far = d.magnitude, arc = 1.7f + 1.1f * far;
             Vector3 On(float s) => Vector3.Lerp(from, to, s) + new Vector3(0, 0, arc) * (4 * s * (1 - s));
-            Color tint = new Color(buys.x, buys.y, (int)FrontierTiers.Most(buys.x, buys.y, buys.z));
             for (int i = 0; i < Places; i++)
             {
                 float s = i / (Places - 1f);
-                way[i] = new FrontierMoneyMesh.Place { At = On(s), Half = half, Tint = tint, Light = 0.6f * WallLight * Mathf.SmoothStep(0, 1, 10 * s) };
+                way[i] = new FrontierMoneyMesh.Place { At = On(s), Half = half, Tint = FrontierLaw.Rest, Light = 0.6f * WallLight * Mathf.SmoothStep(0, 1, 10 * s) };
             }
 
             mesh.Ribbon(tile, way, Places, 0.8f, Pace, 0.4f, Chance(), true);
@@ -382,10 +350,8 @@ namespace Why.Frontier
             int grains = Mathf.RoundToInt(Mathf.Clamp(60 * length * (0.4f + half / 0.01f), 20, 320));
             for (int i = 0; i < grains; i++)
             {
-                // each keeps to the current of its colour
-                Tier t = MoneyRiver.What(buys, Chance());
-                float lo = t == Tier.Matter ? 0 : t == Tier.Life ? buys.x : buys.x + buys.y, place = lo + buys[(int)t] * (0.15f + 0.7f * Chance());
-                mesh.Grain(tile, from, to, new Vector2(0, arc), Chance(), length / Pace * (0.8f + 0.4f * Chance()), 0.9f + 0.8f * Chance(), 0.0008f, FrontierTiers.Light(t), WallLight * (0.5f + Chance()), false, (2 * place - 1) * half);
+                float place = 0.15f + 0.7f * Chance();
+                mesh.Grain(tile, from, to, new Vector2(0, arc), Chance(), length / Pace * (0.8f + 0.4f * Chance()), 0.9f + 0.8f * Chance(), 0.0008f, FrontierLaw.Rest, WallLight * (0.5f + Chance()), false, (2 * place - 1) * half);
             }
 
             return On(0.5f);
@@ -475,11 +441,11 @@ namespace Why.Frontier
             FrontierLabels.Clear(this);
             Sum(r.tile, fear, "away from fear", day * (1 - r.desire), new Vector2(38, 26));
             Sum(r.tile, desire, "toward desire", day * r.desire, new Vector2(0, 30));
-            foreach ((Vector3 at, string name, float share, Tier tier) in falls)
+            foreach ((Vector3 at, string name, float share) in falls)
             {
                 FrontierLabels.Add(this, new LabelSpec
                 {
-                    Text = $"{name} <color=#{ColorUtility.ToHtmlStringRGB(GraphStyle.Text)}>{(r.rough ? "≈" : "")}{100 * share:0}%</color>", Role = LabelRole.Name, SizePx = 14, Priority = 7 + share, Color = FrontierTiers.Word(tier),
+                    Text = $"{name} <color=#{ColorUtility.ToHtmlStringRGB(GraphStyle.Text)}>{(r.rough ? "≈" : "")}{100 * share:0}%</color>", Role = LabelRole.Name, SizePx = 14, Priority = 7 + share, Color = FrontierLaw.People,
                     PixelOffset = new Vector2(0, 26), Align = TextAlignmentOptions.Center, Plate = Behind
                 }, r.tile, at.x, at.y, at.z, 0, PeopleFrom, From, Shown);
             }

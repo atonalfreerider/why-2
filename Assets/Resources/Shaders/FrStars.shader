@@ -1,5 +1,6 @@
 // What hangs in the air over the lands, made of points: a fortune is a cluster of gold specks, one a billion dollars, the
-// followed are clusters of white ones, one a million followers, each at the height of its number (WhyFrontier.hlsl). The
+// followed are clusters of specks, one a million followers, each at the height of its number and, like the ground's lights, gold
+// for the most seen and fading to grey (WhyFrontier.hlsl). The
 // brightest speck in the middle is the person. From afar a cluster is one soft light, as bright as it has specks; close it
 // opens into them. A mist of single specks stands for everyone else who is watched.
 Shader "Why/FrStars"
@@ -149,7 +150,9 @@ Shader "Why/FrStars"
                 #endif
                 o.posCS = cs;
                 // so dim the grading takes gold for orange: a halo is paler than its specks
-                o.color = float4(lerp(_Color.rgb, 1, kind == 1 ? 0.3 : 0) * power, alpha * (1 - FrHaze(p)));
+                // the followed have the colour of their number, never so dark that their speck is lost
+                float3 base = _Follow > 0.5 ? max(FrSeen(v.at.w), float3(0.22, 0.23, 0.26)) : _Color.rgb;
+                o.color = float4(lerp(base, 1, kind == 1 ? 0.3 : 0) * power, alpha * (1 - FrHaze(p)));
                 o.uv = float4(v.how.x == 2 ? 3 : -1, v.how.x == 1 ? 3 : -1, size, kind);
                 return o;
             }

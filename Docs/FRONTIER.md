@@ -90,24 +90,25 @@ Everything up to this year has a surface. Everything after it is loose grain, br
 | Stratum | Steps | Who |
 | --- | --- | --- |
 | Below the shore | below 0 | People who owe more than they own |
-| Working ground | 0 to 3 | People who live on what they earn, in the colour of what they work on |
+| Working ground | 0 to 3 | People who live on what they earn, from dark grey below $1,000 over pale grey at $100,000 to pale gold |
 | High ground | 3 to about 5 | People who live on what they own. Gold. Seen from afar the ground gives out at about one owner in 1,000, among people at one in 20,000; whoever owns more floats free above the peaks |
-| The air | 6 and up | No land reaches it. Owners as gold sparks, companies as living bodies at the height of their value, the famous as white stars at the height of their following |
+| The air | 6 and up | No land reaches it. Owners as gold sparks, companies as living bodies at the height of their value, the famous as stars at the height of their following, gold for the most watched |
 
-### Colours: one role each, never reused
+### Colours: gold, fading to grey
 
-The clock's three colours go on here, and nothing else has a hue of its own. **Red** works on matter: makes and moves. **Green** works on
-life: feeds and cares. **Blue** works on the mind: knows. **Gold** is a spike of wealth, a person above a million dollars or what a company
-keeps beyond an ordinary tenth. **White** is being seen, and the viewer. **Steel** is a state's hand.
+On the map a light has the colour of what its height says. **Grey** to **gold** by what its people own, smoothly by the logarithm: dark grey below
+$1,000, mid grey at $10,000, pale grey at $100,000, pale gold near $600,000, gold from $1 million and brighter the more. The famous go the same
+way by how many watch them: gold from 150 million followers, pale grey at 40 million. Under Power a light has the colour of its land's hold, gold
+for who holds most; under Money only owners and what a company keeps beyond an ordinary tenth are gold. Seen from far, a few bright gold heights
+stand over a wide quiet grey. The ground and the mist are neutral dark grey. **White** is the viewer, **steel** a state's hand.
 
-One light has one colour, that of its work, and two are never mixed: red beside green would read as gold. So neighbours do alike, in villages,
-works and offices, and a land seen from afar is a mosaic of three clear colours. How many work on what is measured by land and year
-(`tiers.json`); that farm work sits lowest among what people own, making in the middle and knowing on top, with much overlap, is assumed. Drag
-the year: China turns from green to red to blue while it rises.
+**Red** (matter: makes and moves), **green** (life: feeds and cares) and **blue** (the mind: knows) are left to what a thing is made of, where it
+moves or lies open: goods at sea, the grains of an opened company, the narrow places, a head, and the cards. What people live from is measured by
+land and year (`tiers.json`) and told in the card of a land and of a person; that farm work sits lowest among what people own, making in the middle
+and knowing on top, with much overlap, is assumed.
 
-A company is made of grains of what it works on, matter at the base and mind on top. Goods wear what they are, a dollar what it buys. So
-desire and fear are not told by a colour but by how a river runs: toward a desire it rises, opens and runs ahead; away from a fear it stays low
-and closes round its owner like a wall. `FrontierTiers` holds what has which colour, `FrontierLaw` gold, steel and white.
+Toward a desire a river of money rises, opens and runs ahead; away from a fear it stays low and closes round its owner like a wall.
+`FrontierTiers` holds what has which tier, `FrontierLaw` the colours of the map (`Wealth`, `Watched`, gold, steel and white).
 
 ### Temper: the same three settings for every actor
 
@@ -168,7 +169,7 @@ A lens changes the light, never the places. Only the small words over Power lay 
 | Lens | Question | What comes up |
 | --- | --- | --- |
 | People | Where does everyone stand? | The ground, its people, the cities, the sea |
-| Money | Where does each dollar go? | Two rivers from people to companies (rose toward desire, ice away from fear), wages coming down in blue. Inside a company the rose turns gold and rises to its owners. Only what stays lifts you |
+| Money | Where does each dollar go? | Two rivers from people to companies (one leaps toward desire, one keeps low away from fear, both grey), wages coming down as grey rain. Inside a company what is kept turns gold and rises to its owners. Only what stays lifts you |
 | Power | Who holds power? | How large each land is, in numbers and lever by lever. States as steel walls, as high on the ruler as what they spend per person a year, with their soldiers; goods squeezing through straits; and the moves between states as stepping stones: a favour returned lays a stone, one withheld leaves a gap |
 | Attention | Who is watched? | The stars, each made of its followers, one speck a million, and the attention that rises to them |
 | Future | What can happen next? | The ground comes loose. What could happen stands in it as events with odds |
@@ -181,7 +182,7 @@ Between states the moves lie as stepping stones, one round after the other (`Fro
 
 **The air** holds two kinds of people (`FrontierOwnersLayer`, `FrontierFameLayer`, both on `FrontierSky`). A gold spark is one of the
 3,428 billionaires: 64 stand by name over their company's seat, the others follow a curve fitted so that each land's count and total
-are met, and swarm over its cities. A white star is one of the 968 most followed people alive, made of one speck for each million who
+are met, and swarm over its cities. A star is one of the 968 most followed people alive, made of one speck for each million who
 follow; a mist under them stands for everyone else with a following. Sixteen people are both, and a picked light drops a thread to the
 ground that carries both of its lights. At true height the stars go out, the camera comes down, and a few gold needles are all that
 stands.
@@ -273,7 +274,7 @@ x west to east, y up, z south to north, world units; the lands span about x -5.7
 | --- | --- |
 | `FrontierLaw` | The law: steps, dollars, followers, where the ground ends, colours, `Money(…)` and `Short(…)` for text |
 | `FrontierPowerShares`, `FrontierPowerWords` | How large each land is in each year and by which measure, and what is said about it |
-| `FrontierTiers` | Which colour everything has, and who does what: mirrored by `FrWorkOf` in `WhyFrontier.hlsl` |
+| `FrontierTiers` | Which of the three tiers everything belongs to, and who does what |
 | `FrontierLand` | The data: tiles, zones, cities, the richest, trade, blocs; rank and height at any place; `Find`, `Raycast`, `TileAt`. Mirrors `WhyFrontier.hlsl`: change both or neither |
 | `PowerShares`, `PowerWords` | Every land's share of the world by lever and year, how far it may stray, and what is said about it: under a name, in a sentence, on the card |
 | `FrontierRoot` | Place, year, focus, distance; `Measure`, what the lands are as large as; `Here` and `Back` (who has the screen); `TileSpace(i)`, `WorldAt`, `WorldGround`; `Version` changes whenever places on the ground move; `Perch` and `Touch` let the camera rest on what stands in the air |

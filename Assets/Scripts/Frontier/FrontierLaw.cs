@@ -108,17 +108,47 @@ namespace Why.Frontier
 
         // ---------------------------------------------------------------- colours
         //
-        // Hue belongs to the clock's three tiers: red matter, green life, blue mind (GraphStyle, FrontierTiers). Gold is where wealth
-        // spikes, white is being seen, steel the state. Nothing else has a colour of its own.
+        // On the map a light is coloured by what its height says: gold for the richest and the most seen, fading through pale grey to dark grey.
+        // Steel is the state. The hues of the clock's three tiers (red matter, green life, blue mind: GraphStyle, FrontierTiers) say what a thing
+        // is made of: goods on their way, what lies open, a head.
 
-        /// <summary>People as such, before it is told what they live from, and everything plain.</summary>
-        public static readonly Color People = new Color(0.70f, 0.73f, 0.80f);
+        /// <summary>People as such and everything plain.</summary>
+        public static readonly Color People = new Color(0.72f, 0.73f, 0.75f);
 
         /// <summary>Wealth beyond the ordinary: more than a million dollars, or what a company keeps beyond a tenth of what it sells.</summary>
-        public static readonly Color Capital = new Color(1f, 0.68f, 0.22f);
+        public static readonly Color Capital = new Color(1f, 0.72f, 0.26f);
 
         /// <summary>The same in type: a step paler.</summary>
         public static readonly Color Gilt = Color.Lerp(Capital, Color.white, 0.3f);
+
+        /// <summary>Money on its way that is not gold, as light (raw numbers for a shader, as <see cref="Color.linear"/> gives them).</summary>
+        public static readonly Color Rest = new Color(0.34f, 0.35f, 0.38f);
+
+        // by what is owned, in steps of money: below $1,000, $10,000, $100,000, about $600,000, $1 million
+        static readonly float[] knots = { 0.30f, 1.04f, 2.00f, 2.78f, 3.00f };
+
+        static readonly Color[] ramp = { new Color(0.28f, 0.29f, 0.32f), new Color(0.46f, 0.48f, 0.51f), new Color(0.72f, 0.73f, 0.75f), new Color(0.95f, 0.85f, 0.60f), Capital };
+
+        /// <summary>
+        /// The colour of who owns this much (in steps, <see cref="Money(double)"/>), smoothly from dark grey to gold. As written here for the
+        /// interface; meshes and shaders take <see cref="Color.linear"/> (FrWealth in WhyFrontier.hlsl).
+        /// </summary>
+        public static Color Wealth(float steps)
+        {
+            int i = 0;
+            while (i < knots.Length - 2 && steps > knots[i + 1]) i++;
+            return Color.Lerp(ramp[i], ramp[i + 1], Mathf.InverseLerp(knots[i], knots[i + 1], steps));
+        }
+
+        /// <summary>
+        /// The colour of who is watched by this many: gold from 150 million, pale grey at 30, dark grey below 3 (FrSeen). In small type no
+        /// darker than pale grey.
+        /// </summary>
+        public static Color Watched(double followers, bool type = false)
+        {
+            float steps = 3f - (8.18f - (float)Math.Log10(Math.Max(1, followers))) * 1.7f;
+            return Wealth(type ? Mathf.Max(2, steps) : steps);
+        }
 
         /// <summary>The state: rules, taxes, force.</summary>
         public static readonly Color State = new Color(0.58f, 0.64f, 0.72f);
@@ -126,7 +156,7 @@ namespace Why.Frontier
         /// <summary>For bars that only stand beside another to compare it with.</summary>
         public static readonly Color Quiet = new Color(0.44f, 0.47f, 0.54f);
 
-        /// <summary>Attention.</summary>
+        /// <summary>The viewer, and attention as such.</summary>
         public static readonly Color Attention = new Color(0.95f, 0.96f, 1f);
 
         /// <summary>Words in a color of their own, inside a longer text or in a card's row.</summary>

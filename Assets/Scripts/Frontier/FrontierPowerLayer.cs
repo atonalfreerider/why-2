@@ -714,7 +714,7 @@ namespace Why.Frontier
             }
         }
 
-        /// <summary>People through the open gates, out and in, more where the gate is wider, each in the colour of the work they live from.</summary>
+        /// <summary>People through the open gates, out and in, more where the gate is wider.</summary>
         void BuildPassers()
         {
             System.Random chance = new System.Random(65);
@@ -722,11 +722,10 @@ namespace Why.Frontier
             foreach (Gate g in gates)
             {
                 int people = Mathf.RoundToInt((4 + 34 * g.Open) / spare);
-                Vector3 live = FrontierTiers.Now.TiersOf(g.Zone, FrontierLand.BaseYear);
                 float way = Mathf.Atan2(g.Out.y, g.Out.x);
                 for (int i = 0; i < people; i++)
                 {
-                    lights.Light(new Vector4(3, g.Loop.Tile, g.Zone, Next()), new Vector4(g.At.x, g.At.y, way, g.Half * 0.85f * g.Open), new Vector4(Next(), (0.09f + 0.06f * Next()) * (i % 2 == 0 ? 1 : -1), 2 * Next() - 1, (int)MoneyRiver.What(live, Next())));
+                    lights.Light(new Vector4(3, g.Loop.Tile, g.Zone, Next()), new Vector4(g.At.x, g.At.y, way, g.Half * 0.85f * g.Open), new Vector4(Next(), (0.09f + 0.06f * Next()) * (i % 2 == 0 ? 1 : -1), 2 * Next() - 1, 0));
                 }
             }
         }

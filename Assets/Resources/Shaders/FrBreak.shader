@@ -78,7 +78,8 @@ Shader "Why/FrBreak"
                 ws += (right * e.x + up * e.y) * size;
                 o.posCS = TransformWorldToHClip(ws);
                 o.e = e;
-                float3 light = FrWorkLight(FrTierOf(tile, FrWorkOf(tile, u * q.w, t.x, 0.02, 0)), _FrWork[tile].w) * (0.16 + 0.55 * FrHash(id, slot, 508u));
+                int zone = (int)round(_FrZone[tile].x);
+                float3 light = FrLit(zone, FrGroundSteps(zone, t.x)) * (0.16 + 0.55 * FrHash(id, slot, 508u));
                 // where it meets the water it shines for a moment
                 light = lerp(light, float3(0.26, 0.38, 0.60), 0.8 * exp(-abs(over) * 34) * smoothstep(0, 0.12, age));
                 o.c = float4(light, saturate(1 + over / 0.10) * (age > 0 ? 1 : 0) * _FrShow.x);

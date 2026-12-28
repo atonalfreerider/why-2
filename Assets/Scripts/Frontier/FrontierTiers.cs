@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace Why.Frontier
 {
-    /// <summary>The clock's three tiers. On the map everything wears the one it deals with most, never two of them mixed.</summary>
+    /// <summary>The clock's three tiers: what a thing is made of. Goods on their way, what lies open and the cards wear them; the map's lights do not.</summary>
     public enum Tier
     {
         Matter, Life, Mind
@@ -23,7 +23,7 @@ namespace Why.Frontier
     /// The one place that knows which tier a thing on the map has: every kind of work, of goods, of what a dollar buys and every
     /// company, as judged by AI, and the measured shares of the people of each land in each work by year
     /// (Tools/frontier/build_tiers.py). And who does what: the people of a land stand in an order of work, mostly by what they own,
-    /// the rest by a chance that neighbours share, and are parted at the measured shares. Mirrors FrWorkOf in WhyFrontier.hlsl.
+    /// the rest by a chance that neighbours share, and are parted at the measured shares.
     /// </summary>
     public sealed class FrontierTiers
     {
@@ -56,7 +56,7 @@ namespace Why.Frontier
             public List<ZoneShares> zones;
             public Dictionary<string, float[]> goods, companies;
             public Dictionary<string, Kept> keeps;
-            public Dictionary<string, int> buys, state, arms, events;
+            public Dictionary<string, int> buys, state, arms;
             public float[][] ways;
             public float[][][] motives;
         }
@@ -88,38 +88,22 @@ namespace Why.Frontier
             return mind >= most ? Tier.Mind : life >= most ? Tier.Life : Tier.Matter;
         }
 
-        // ---------------------------------------------------------------- the order of work (mirrors WhyFrontier.hlsl)
+        // ---------------------------------------------------------------- the order of work
 
         /// <summary>How much of someone's place in the order of work is what they own; the rest is chance.</summary>
         const float Pull = 0.55f;
 
-        /// <summary>
-        /// The chance neighbours share: waves over the land, the longest first; how much of it is a person's own. The short waves are weak, so
-        /// that a light keeps its color as one comes closer and they are drawn: of ten, eight to nine do.
-        /// </summary>
+        /// <summary>The chance neighbours share: waves over the land, the longest first; how much of it is a person's own.</summary>
         const float WaveLength = 0.34f, WaveRatio = 0.34f, WaveFade = 0.45f, NoiseSpread = 0.2262f, Own = 0.2f;
 
         const int Waves = 8;
 
-        /// <summary>From how many pixels on a wave is drawn, and is drawn whole.</summary>
-        const float WaveFrom = 9, WaveWhole = 18;
-
         /// <summary>The people who are asked in each land to find where the shares part them.</summary>
         static int Asked => SystemInfo.deviceType == DeviceType.Handheld ? 2000 : 5000;
 
-        /// <summary>As the ground is seen with this many waves, and last with all of them and everyone's own chance.</summary>
-        const int Depths = 5;
-
-        /// <summary>With how many waves less one the whole world is drawn, and a land.</summary>
-        const int FarDepth = 1, NearDepth = 3;
-
-        /// <summary>At so many even places in a land's order of work it is known how much light falls on all up to there.</summary>
-        const int Parts = 256;
-
         TierFile file;
         ZoneShares[] byZone;
-        float[][][] sorted;    // zone, depth, the scores of those asked in order
-        Vector4[][] lit;       // zone, place in the order: the light on all up to there and how many they are, from afar (x, y) and from near (z, w)
+        float[][] sorted;      // zone, the scores of those asked in order
 
         public IReadOnlyList<WorkFacts> Kinds => file.work;
 
@@ -128,10 +112,9 @@ namespace Why.Frontier
             FrontierTiers t = new FrontierTiers { file = JsonConvert.DeserializeObject<TierFile>(json) };
             Dictionary<string, ZoneShares> shares = t.file.zones.ToDictionary(z => z.id);
             t.byZone = land.Zones.Select(z => shares[z.id]).ToArray();
-            t.sorted = new float[land.Zones.Count][][];
-            t.lit = new Vector4[land.Zones.Count][];
+            t.sorted = new float[land.Zones.Count][];
             int asked = Asked;
-            Parallel.For(0, land.Zones.Count, z => t.sorted[z] = Ask(land, z, asked, out t.lit[z]));
+            Parallel.For(0, land.Zones.Count, z => t.sorted[z] = Ask(land, z, asked));
             Now = t;
             return t;
         }
@@ -174,15 +157,10 @@ namespace Why.Frontier
             return Pull * Quantile(rank) + Mathf.Sqrt(1 - Pull * Pull) * n;
         }
 
-        /// <summary>
-        /// The scores of people spread evenly over a land, in order: as they are, and as they look with only the longest waves drawn. And how the
-        /// light that falls on them adds up in that order (<see cref="Fair"/>).
-        /// </summary>
-        static float[][] Ask(FrontierLand land, int zone, int count, out Vector4[] lit)
+        /// <summary>The scores of people spread evenly over a land, in order.</summary>
+        static float[] Ask(FrontierLand land, int zone, int count)
         {
-            float[][] found = new float[Depths][];
-            for (int d = 0; d < Depths; d++) found[d] = new float[count];
-            Vector2[] light = new Vector2[count];
+            float[] found = new float[count];
             List<int> tiles = land.Zones[zone].Tiles;
             double people = 0, before = 0;
             foreach (int i in tiles) people += land.Tiles[i].people;
@@ -198,131 +176,20 @@ namespace Why.Frontier
                     Vector2 m = new Vector2((float)(n * 0.7548776662466927 % 1), (float)(n * 0.5698402909980532 % 1)) * (2 * half) - new Vector2(half, half);
                     Vector2 r = land.Rank(i, m);
                     if (r.y <= 0) continue;
-                    light[k] = Lit(land, i, m, land.Steps(zone, r.x));
-                    if (light[k].x > 0) light[k] *= InSight(land, zone, i, m);
-                    float plain = Quantile(land.Rank(i, m, false).x), sum = 0, all = 0, l = WaveLength, a = 1, rest = Mathf.Sqrt(1 - Pull * Pull);
                     m = land.Even(i, m);
-                    for (int o = 0; o < Depths - 1; o++, l *= WaveRatio, a *= WaveFade)
-                    {
-                        sum += a * Noise(m / l, (uint)(701 + 16 * i + o));
-                        all += a * a;
-                        found[o][k] = Pull * plain + rest * sum / NoiseSpread / Mathf.Sqrt(all);
-                    }
-
-                    found[Depths - 1][k] = Score(i, m, r.x, Mathf.FloorToInt(m.x / land.PersonSide), Mathf.FloorToInt(m.y / land.PersonSide));
-                    k++;
+                    found[k++] = Score(i, m, r.x, Mathf.FloorToInt(m.x / land.PersonSide), Mathf.FloorToInt(m.y / land.PersonSide));
                 }
             }
 
-            lit = new Vector4[Parts + 1];
-            Vector2[] order = new Vector2[count];
-            for (int d = 0; d < Depths; d++)
-            {
-                if (d != FarDepth && d != NearDepth)
-                {
-                    Array.Sort(found[d]);
-                    continue;
-                }
-
-                Array.Copy(light, order, count);
-                Array.Sort(found[d], order);
-                double sum = 0;
-                for (int n = 0, all = 0, part = 1; n < count; n++)
-                {
-                    float one = d == FarDepth ? order[n].x : order[n].y;
-                    if (one >= 0)
-                    {
-                        sum += one;
-                        all++;
-                    }
-
-                    for (; part <= Parts && n + 1 >= (long)part * count / Parts; part++)
-                    {
-                        if (d == FarDepth) (lit[part].x, lit[part].y) = ((float)sum, all);
-                        else (lit[part].z, lit[part].w) = ((float)sum, all);
-                    }
-                }
-            }
-
+            Array.Sort(found);
             return found;
         }
 
-        /// <summary>The eye sees twice the light as only a third brighter: what it sees grows with this power of the light.</summary>
-        const float Eye = 1 / 2.2f;
-
-        /// <summary>
-        /// How brightly a person's light is seen from afar (x) and from near (y), as Why/FrPeople has it: more on crests and on slopes to the sun,
-        /// more for those who own more. Less than nothing for an owner of a million: that light is gold.
-        /// </summary>
-        static Vector2 Lit(FrontierLand land, int tile, Vector2 m, float steps)
-        {
-            if (steps >= 3) return -Vector2.one;
-            float half = land.Tiles[tile].half, rich = Mathf.Clamp01(steps / 2.6f);
-            int n = land.Size, x = Mathf.Clamp((int)((m.x / half * 0.5f + 0.5f) * n), 0, n - 1), y = Mathf.Clamp((int)((m.y / half * 0.5f + 0.5f) * n), 0, n - 1), at = 2 * ((tile * n + y) * n + x);
-            float crest = land.Crest[at] / 255f, sun = 0.2f + 0.8f * 2 * land.Crest[at + 1] / 255f;
-            float light = crest < 0.5f ? Mathf.Lerp(0.22f, 1, 2 * crest) : Mathf.Lerp(1, 2.6f, 2 * crest - 1);
-            return new Vector2(Mathf.Pow(light * sun * (0.54f + 0.25f * rich * rich), Eye), Mathf.Pow(light * (0.5f + 0.5f * sun) * (0.36f + 0.34f * rich) * (steps < 0 ? 0.9f : 1), Eye));
-        }
-
-        /// <summary>
-        /// How much of the picture a place fills where the whole world is in sight (x), and where a land is (y): seen from the south, a slope toward
-        /// the viewer fills more than level ground (1), one that falls away less, and what lies behind a ridge nothing.
-        /// </summary>
-        static Vector2 InSight(FrontierLand land, int zone, int tile, Vector2 m)
-        {
-            // how steep the ground looks from there: its height at that distance against how steeply one looks down on it (46 and 38 degrees)
-            Vector2 steep = FrontierLaw.StepHeight * new Vector2(FrontierRoot.LiftAt(11) / 1.04f, FrontierRoot.LiftAt(2.6f) / 0.78f);
-            float Up(float south) => land.StepsDrawn(zone, FrontierLaw.GroundRank(land.Rank(tile, m - new Vector2(0, south), false).x));
-            float cell = 2 * land.Tiles[tile].half / land.Size, here = Up(0), over = 0;
-            for (float d = 1.5f * cell; d < 0.7f; d *= 1.5f) over = Mathf.Max(over, (Up(d) - here) / (d + 0.5f * cell));
-            // the lights on a slope are as many as on level ground, their glow on it is spread over all of it
-            float slope = (Up(-cell) - Up(cell)) / (2 * cell);
-            return new Vector2(over * steep.x > 1 ? 0 : 0.5f + 0.5f * Mathf.Clamp(1 + slope * steep.x, 0, 3), over * steep.y > 1 ? 0 : 0.5f + 0.5f * Mathf.Clamp(1 + slope * steep.y, 0, 3));
-        }
-
-        /// <summary>
-        /// By how much the lights of each work (matter, life, mind) are raised or held back, so that to the eye they shine together as brightly as
-        /// they are many. Who farms stands low, mostly in the shade and often behind a hill, who knows stands on the crests in the sun: with the same
-        /// light for all a land of farmers would look like one of workshops and offices. The hills and valleys of each color stay as they are.
-        /// </summary>
-        /// <param name="afar">From near (0) to where the whole world is in sight (1), as FrAfar in WhyFrontier.hlsl.</param>
-        public Vector3 Fair(int zone, float year, float afar)
-        {
-            Vector4 s = Shares(zone, year), farm = UpTo(zone, s.x), make = UpTo(zone, s.x + s.y), care = UpTo(zone, s.x + s.y + s.z), all = UpTo(zone, 1);
-            return new Vector3(One(make - farm, all, afar), One(farm + care - make, all, afar), One(all - care, all, afar));
-        }
-
-        static float One(Vector4 of, Vector4 all, float afar)
-        {
-            // too few to say: the more so the nearer to the land's own light
-            float far = all.x / all.y, near = all.z / all.w, few = 0.004f * all.y;
-            return Mathf.Clamp(Mathf.Pow(Mathf.Lerp((of.w + few) / (of.z / near + few), (of.y + few) / (of.x / far + few), afar), 1 / Eye), 0.4f, 2.6f);
-        }
-
-        Vector4 UpTo(int zone, float share)
-        {
-            float x = Mathf.Clamp01(share) * Parts;
-            int i = Mathf.Min((int)x, Parts - 1);
-            return Vector4.LerpUnclamped(lit[zone][i], lit[zone][i + 1], x - i);
-        }
-
-        /// <summary>The scores that part a land's people into the four callings, for a year, as the ground is drawn when a pixel is this wide (0: as it is).</summary>
-        public Vector3 Cuts(int zone, float year, float pixel = 0)
+        /// <summary>The scores that part a land's people into the four callings, for a year.</summary>
+        public Vector3 Cuts(int zone, float year)
         {
             Vector4 s = Shares(zone, year);
-            Vector3 upTo = new Vector3(s.x, s.x + s.y, s.x + s.y + s.z);
-            int depth = 0;
-            float part = 0, l = WaveLength * WaveRatio;
-            for (int o = 1; o < Depths; o++, l *= WaveRatio)
-            {
-                float k = pixel <= 0 ? 1 : Mathf.SmoothStep(0, 1, Mathf.InverseLerp(WaveFrom, WaveWhole, l / pixel));
-                if (k <= 0) break;
-                depth = o;
-                part = k;
-                if (k < 1) break;
-            }
-
-            return depth == 0 ? Cut(sorted[zone][0], upTo) : Vector3.Lerp(Cut(sorted[zone][depth - 1], upTo), Cut(sorted[zone][depth], upTo), part);
+            return Cut(sorted[zone], new Vector3(s.x, s.x + s.y, s.x + s.y + s.z));
         }
 
         static Vector3 Cut(float[] s, Vector3 upTo) => new Vector3(At(s, upTo.x), At(s, upTo.y), At(s, upTo.z));
@@ -428,9 +295,6 @@ namespace Why.Frontier
 
         /// <summary>The tier of an arm of a state's two rivers, by its name in rivers.json.</summary>
         public Tier Arm(string name) => file.arms.TryGetValue(name, out int t) ? (Tier)t : Tier.Mind;
-
-        /// <summary>What an event of the future strikes or brings; none when it is about the wealth of owners or a quarrel of states.</summary>
-        public Tier? Event(string id) => file.events.TryGetValue(id, out int t) ? (Tier?)t : null;
 
         /// <summary>What a company works on, as shares: matter, life, mind.</summary>
         public Vector3 Company(string id) => id != null && file.companies.TryGetValue(id, out float[] c) ? new Vector3(c[0], c[1], c[2]) : new Vector3(0, 0, 1);

@@ -39,7 +39,7 @@ Shader "Why/FrGround"
                 float3 posWS : TEXCOORD0;
                 float3 normal : TEXCOORD1;
                 float4 h : TEXCOORD2;     // steps, coast distance, tile, rank
-                float3 m : TEXCOORD3;     // place in the tile; where its people stand in the land's order of work
+                float2 m : TEXCOORD3;     // place in the tile
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -85,9 +85,7 @@ Shader "Why/FrGround"
                 o.posWS = TransformObjectToWorld(p);
                 o.posCS = TransformWorldToHClip(o.posWS);
                 o.h = float4(steps, r0.y, tile, r0.x);
-                // no wave shorter than a few cells, or the colours would follow the triangles
-                float dots = FrDots() * (_Near > 0.5 ? FrPixelNear(p.xz) : FrPixel(p));
-                o.m = float3(m, FrWorkOf(tile, m, r0.x, max(dots, 0.4 * cell), 0));
+                o.m = m;
                 return o;
             }
 
@@ -135,7 +133,7 @@ Shader "Why/FrGround"
 
             // The people beyond the close lights, painted on the ground: the light of the levels that stand a few pixels apart there.
             // Their distance is taken on the screen, so they stay round however the ground leans.
-            float3 FrCrowd(int tile, float2 m, float2 gx, float2 gy, float3 worker, float gold)
+            float3 FrCrowd(int tile, float2 m, float2 gx, float2 gy, float3 colour)
             {
                 float det = gx.x * gy.y - gx.y * gy.x;
                 det = abs(det) < 1e-16 ? 1e-16 : det;
@@ -160,7 +158,7 @@ Shader "Why/FrGround"
                         lit += up * wake * saturate(1.35 - 1.1 * dot(s, s));
                     }
                 }
-                return lit * sqrt(sparse) * lerp(worker, FR_GOLD, gold);
+                return lit * sqrt(sparse) * colour;
             }
 
             float4 frag(Varyings i) : SV_Target
@@ -193,22 +191,15 @@ Shader "Why/FrGround"
                 float2 light = FrLight(tile, i.m.xy, 0.12, 1.9);
                 float afar = FrAfar(), crest = light.x * lerp(1, 0.25 + 0.75 * light.y, 0.5 + 0.5 * afar);
                 lam = lerp(lam, 0.52, 0.8 * afar);                      // from afar the mesh is too coarse to shade: the sun is in the map
-                float3 c = FrTint(h) * (0.10 + 0.22 * sky + 1.75 * pow(abs(lam), 1.35)) * crest;
-                // what the people of this place live from; two colours never meet, the ground between them stays dark
-                float score = i.m.z, high = FrOwner(h);
-                int tier = FrTierOf(tile, score);
-                float3 work = FrWorkLight(tier, _FrWork[tile].w) * smoothstep(0.4, 2.2, FrSeamPixels(tile, score)) * (1 + 1.8 * FrTurned(tile, score));
-                // every work shines as brightly as it is many, and its ground with it; among streets that already has a little of its color
-                float3 fair = FrFair(tile, tier, h), hue = FrTierLight(tier);
-                work *= fair;
-                c *= lerp(1, lerp(hue / max(hue.r, max(hue.g, hue.b)), fair, afar), max(afar, 0.45 * smoothstep(0.03, 0.25, _FrView.z) * (1 - smoothstep(0.2, 1.6, _FrView.z))) * (1 - high) * step(0, coast));
-                // from some way off a slope takes on the colour of the lights on it: night blue under red ones would look violet, under green ones teal
-                float3 full = FrTierLight(tier);
-                c *= lerp(1, full / max(full.r, max(full.g, full.b)), 0.8 * smoothstep(0.2, 1.6, _FrView.z) * (1 - high) * step(0, coast));
-                // from afar the ground wears the colour of what its people live from, evenly: only people are points of light on it. The richer a little the
+                float high = FrOwner(h);
+                int zone = (int)round(_FrZone[tile].x);
+                // where one asks who holds power, a land's body is as gold as its share
+                float3 c = FrTint(lerp(h, _FrHold[zone], _FrHeld)) * (0.10 + 0.22 * sky + 1.75 * pow(abs(lam), 1.35)) * crest;
+                // from afar the ground wears the colour of what its people own, evenly: only people are points of light on it. The richer a little the
                 // brighter: more, and the colour of the rich would stand for all
+                float3 owned = FrLit(zone, h);
                 float rich = saturate(h / 2.6);
-                c += lerp(work, FR_GOLD, high) * ((0.054 + 0.050 * rich * rich + high * (0.05 + 0.16 * saturate((h - 3) * 0.6))) * crest * afar * step(0, coast));
+                c += owned * ((0.054 + 0.050 * rich * rich + high * (0.05 + 0.16 * saturate((h - 3) * 0.6))) * crest * afar * step(0, coast));
 
                 // a contour for every ten times more money; the one at a million is where the high ground begins
                 float w = max(fwidth(h), 1e-5);
@@ -218,7 +209,7 @@ Shader "Why/FrGround"
                 // no lines where they would merge into a slab, nor down the cliffs of a coast, where they would only be zigzags
                 float room = saturate(1.4 - 4.5 * w) * smoothstep(0.4, 1.4, coast / FrShelf(tile));
                 float gold = step(2.5, level);
-                float3 quiet = float3(0.243, 0.250, 0.268), lc = lerp(quiet, FR_GOLD, gold);   // gray as a line on a chart: blue is the light of those who know
+                float3 quiet = float3(0.247, 0.250, 0.258), lc = lerp(quiet, FR_GOLD, gold);   // grey as a line on a chart
                 float strong = level == 3 ? 1.5 : 0.75;
                 // from some way off only the one at a million speaks, the others are a hint
                 float quieter = lerp(1, 0.4, smoothstep(0.6, 2.4, _FrView.z) * (1 - gold));
@@ -244,7 +235,7 @@ Shader "Why/FrGround"
                     UNITY_BRANCH if (beyond > 0)
                     {
                         float power = (0.36 + 0.34 * rich + high * (0.20 + saturate((h - 3) * 0.6))) * (h < 0 ? 0.5 : 1);
-                        c += FrCrowd(tile, i.m.xy, gx, gy, work, high) * (power * beyond * _FrCrowd.z * crest);
+                        c += FrCrowd(tile, i.m.xy, gx, gy, owned) * (power * beyond * _FrCrowd.z * crest);
                     }
                 }
 
@@ -253,9 +244,9 @@ Shader "Why/FrGround"
                 float shore = 1 - smoothstep(lerp(0.8, 0.35, afar), lerp(2.2 + 1.2 * _FrSea.y, 1.25, afar), abs(h - _FrSea.x) / w);
                 float under = FrUnder(h) * _FrSea.y;
                 c *= 1 + 0.7 * _FrSea.y * (1 - under);
-                c = lerp(c, dot(c, float3(0.3, 0.5, 0.2)) * float3(0.08, 0.13, 0.25) + float3(0.001, 0.003, 0.007), under * 0.80);
+                c = lerp(c, dot(c, float3(0.3, 0.5, 0.2)) * float3(0.13, 0.135, 0.145) + float3(0.003, 0.003, 0.0033), under * 0.80);
                 // at rest and from some way off it would only be a zigzag in and out of every inlet
-                c += shore * float3(0.22, 0.29, 0.42) * lerp(lerp(0.40, 0.07, smoothstep(0.3, 1.2, _FrView.z)), lerp(2.2, 1.2, afar), _FrSea.y) * step(0, coast);
+                c += shore * float3(0.28, 0.29, 0.31) * lerp(lerp(0.40, 0.07, smoothstep(0.3, 1.2, _FrView.z)), lerp(2.2, 1.2, afar), _FrSea.y) * step(0, coast);
                 // where the viewer wants to stand: a second shore, up on the land
                 float goal = (1 - smoothstep(1.0, 2.8, abs(h - _FrSea.w) / w)) * step(1e-3, _FrSea.w) * step(0, coast);
                 c = lerp(c, float3(1.5, 1.6, 1.9), goal);
@@ -263,14 +254,14 @@ Shader "Why/FrGround"
                 UNITY_BRANCH if (coast <= 0)
                 {
                     float bed = TransformWorldToObject(i.posWS).y, deep = step(bed, FrHeight(_FrSea.x)) * exp(8 * min(0, bed) / _FrView.z);
-                    c += deep * exp(coast * 2.64 / FrShelf(tile)) * float3(0.24, 0.40, 0.70) * (1 - 0.8 * _FrSea.y);
+                    c += deep * exp(coast * 2.64 / FrShelf(tile)) * float3(0.37, 0.39, 0.42) * (1 - 0.8 * _FrSea.y);
                 }
 
                 c *= _FrZone[tile].y * FrSure(tile, coast);
-                c = lerp(c, float3(0.012, 0.013, 0.018), FrHaze(i.posWS));
-                // gray as the lines are the shore and the shallows
-                c = lerp(c, dot(c, float3(0.2126, 0.7152, 0.0722)) * float3(0.97, 1, 1.08) * lerp(1, 0.4, step(coast, 0)), 0.85 * max(step(coast, 0), shore) * (1 - FrHaze(i.posWS)));
-                return float4(c * _FrShow.x + float3(0.012, 0.013, 0.018) * (1 - _FrShow.x), 1);
+                c = lerp(c, float3(0.0125, 0.0128, 0.0140), FrHaze(i.posWS));
+                // grey as the lines are the shore and the shallows
+                c = lerp(c, dot(c, float3(0.2126, 0.7152, 0.0722)) * lerp(1, 0.4, step(coast, 0)), 0.85 * max(step(coast, 0), shore) * (1 - FrHaze(i.posWS)));
+                return float4(c * _FrShow.x + float3(0.0125, 0.0128, 0.0140) * (1 - _FrShow.x), 1);
             }
             ENDHLSL
         }

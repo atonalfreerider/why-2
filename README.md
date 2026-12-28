@@ -11,7 +11,7 @@ say what may come next: every forecast can be turned back and tested on what rea
 | | |
 | --- | --- |
 | **Path** | Time runs clockwise. From the Big Bang at 6 o'clock the path circles a super-logarithmic clock of deep time (`Ft(t) = t^(t^(-1.4 - 2.39t))`): stars and the Sun, Earth, life near 10 o'clock. At 3 o'clock, 5,000 years ago, it stops being a clock: human history leaves the circle on a straight branch with near-linear time, ending at the present moment. |
-| **Color** | Used for the three levels of the universe: **red** = all matter, **green** = all life, **blue** = humans and what they know. The economy keeps them: a thing has the colour of what it works on. **Gold** is kept for great wealth. Everything else is neutral grey. |
+| **Color** | Used for the three levels of the universe: **red** = all matter, **green** = all life, **blue** = humans and what they know. The economy keeps them for what a thing is made of: goods on their way, the plates of the Tree, what lies open. **Gold** is kept for great wealth, and on the map for the most watched and the most powerful. Everything else is neutral grey. |
 | **Height** | The same hierarchy: matter at the bottom, life above it, humans on top. Human lifelines rise and fall with modeled social market value. |
 | **Radius** | Relevance to us. The inner track is our own lineage (universe, Milky Way, Sun, Earth, first cells ... great apes, civilizations); everything that split off along the way drifts outward and fades. |
 | **Glow** | Attention: our lineage, famous figures, and whatever the guide is pointing at. |
@@ -94,8 +94,8 @@ business would.
 ![The map: land is power, lights are people](Docs/images/frontier.jpg)
 
 **Where: the map.** Every land is as large as its power, the mean of seven shares: what it makes, its arms, its atom bombs, its money, its knowledge,
-what it owns and what others need from it. Its lights are its people, in the colour of their work; height is what they own, one step for each ten times
-more. Drag the sea to an amount of money, and whoever is still dry owns more. **Place me** asks for four things anyone knows and lets a hundred lives
+what it owns and what others need from it. Its lights are its people; height is what they own, one step for each ten times more, and the colour says
+the same: dark grey below $1,000, pale grey at $100,000, gold from $1 million. Drag the sea to an amount of money, and whoever is still dry owns more. **Place me** asks for four things anyone knows and lets a hundred lives
 like yours walk to where they end up. Nothing you enter leaves the computer.
 
 ![What next: the past runs into what could come](Docs/images/next.jpg)

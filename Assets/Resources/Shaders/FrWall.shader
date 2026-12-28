@@ -177,7 +177,7 @@ Shader "Why/FrWall"
             // a: kind (0 on the wall, 1 at sea, 2 warhead, 3 someone passing a gate), tile, zone, chance
             // b: on the wall: first point of its outline, points in it, where it stands, points a second
             //    at sea: which fleet, nothing, turn, phase; at a gate: its middle u, v, which way is out, half its width
-            // c: at sea: half length and half width of the round, place in the group; at a gate: phase, passages a second, place across it, the tier they live from
+            // c: at sea: half length and half width of the round, place in the group; at a gate: phase, passages a second, place across it
             Varyings vert(Attributes v)
             {
                 Varyings o = (Varyings)0;
@@ -251,7 +251,7 @@ Shader "Why/FrWall"
                     // seen once the gate itself is
                     there *= smoothstep(150, 320, 1 / px);
                     size = max(1.35, 0.0015 / px);
-                    col = FrTierLight((int)round(v.c.w));
+                    col = float3(0.30, 0.31, 0.34);
                     power = 2.6 * wake;
                 }
                 else

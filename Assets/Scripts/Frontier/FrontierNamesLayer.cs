@@ -1339,10 +1339,10 @@ namespace Why.Frontier
                 Source = (measured ? "Work: ILO, 2025" : "Work: " + (year > FrontierLand.BaseYear ? "a projection" : FrontierTiers.Now.Assumed(z.Index, year) ? "assumed for this year" : "ILO, but how services divide is assumed")) + "; which work is which was judged by AI. "
                     + (measured ? "Wealth: WID.world. Billionaires: Forbes, March 2026." : "Fortunes are assumed to grow with income per person; how wealth is shared stays as in 2025.")
             };
-            // what its people live from, in the colours the land has
+            // the card wears the colour its land has: what the middle adult owns. What its people live from has its own three hues, here only
             Vector3 live = FrontierTiers.Now.TiersOf(z.Index, year);
             PowerWords.Row(card, z.Index);
-            card.Accent = FrontierTiers.Color(FrontierTiers.Most(live.x, live.y, live.z));
+            card.Accent = FrontierLaw.Wealth(FrontierLaw.Money(middle));
             card.Row("Feeds and cares", $"≈{100 * live.y:0} of 100", live.y, FrontierTiers.Color(Tier.Life));
             card.Row("Makes and moves", $"≈{100 * live.x:0} of 100", live.x, FrontierTiers.Color(Tier.Matter));
             card.Row("Knows", $"≈{100 * live.z:0} of 100", live.z, FrontierTiers.Color(Tier.Mind));

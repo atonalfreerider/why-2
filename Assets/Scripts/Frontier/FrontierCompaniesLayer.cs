@@ -1052,13 +1052,9 @@ namespace Why.Frontier
                 float far = new Vector2(a.x - b.x, a.z - b.z).magnitude, arc = Mathf.Clamp(0.42f * far, 0.15f, 3f), bow = 0.05f * far * (l.owns ? -1 : 1);
                 Vector2 way = new Vector2(b.x - a.x, b.z - a.z) / Mathf.Max(far, 1e-4f);
                 FlowEnd from = Rim(l.From, way), to = Rim(l.To, -way);
-                // to own is a plain thread; money wears what it buys, the work of whoever is paid
+                // to own is a plain thread; money runs along the other in grey grains
                 flows.Thread(from, to, FrontierLaw.State, l.owns ? 2f : 1.3f, l.owns ? 0.7f : 0.30f, FlowRise.Straight, arc, bow, 40);
-                for (int t = 0; t < 3 && !l.owns; t++)
-                {
-                    int grains = Mathf.RoundToInt((6 + 4 * far) * l.To.Works[t]);
-                    if (grains > 0) flows.Packets(from, to, FrontierTiers.Light((Tier)t), grains, 3.5f + 1.1f * far, 2.8f, 1.5f, FlowRise.Straight, arc, bow);
-                }
+                if (!l.owns) flows.Packets(from, to, FrontierLaw.Rest, Mathf.RoundToInt(6 + 4 * far), 3.5f + 1.1f * far, 2.8f, 1.5f, FlowRise.Straight, arc, bow);
             }
 
             Mesh old = linksMesh.sharedMesh;

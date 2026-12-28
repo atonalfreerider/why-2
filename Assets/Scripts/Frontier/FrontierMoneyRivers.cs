@@ -21,9 +21,6 @@ namespace Why.Frontier
         /// <summary>What runs through each place, as shares of all its tile's spending: toward a desire, away from a fear.</summary>
         public readonly List<Vector2> Flow = new List<Vector2>();
 
-        /// <summary>What it buys at each place, as shares of matter and of life; the rest is mind.</summary>
-        public readonly List<Vector2> Buys = new List<Vector2>();
-
         /// <summary>On the ground: the rank of the ground each place lies on, and how many steps it runs above it.</summary>
         public readonly List<Vector2> Bed = new List<Vector2>();
 
@@ -293,11 +290,11 @@ namespace Why.Frontier
             }
         }
 
-        /// <summary>One company a river from the summit ends at: where it floats, where its seat stands, what reaches it (toward a desire, away from a fear), and what it sells: the shares of matter and of life.</summary>
+        /// <summary>One company a river from the summit ends at: where it floats, where its seat stands, and what reaches it (toward a desire, away from a fear).</summary>
         public struct Mouth
         {
             public Vector3 At;
-            public Vector2 Seat, Flow, Sells;
+            public Vector2 Seat, Flow;
         }
 
         /// <summary>How high what is wanted leaps over the ground, against the length of a leap.</summary>
@@ -306,7 +303,7 @@ namespace Why.Frontier
         /// <summary>About how long a leap over the ground is, in world units.</summary>
         const float LeapLong = 0.62f;
 
-        /// <summary>The net on which money finds its way from a summit to where several companies take it, and what each cell buys.</summary>
+        /// <summary>The net on which money finds its way from a summit to where several companies take it.</summary>
         sealed class Fan
         {
             const int N = 96;
@@ -315,10 +312,9 @@ namespace Why.Frontier
             public readonly Net Net;
             public readonly int End;
 
-            /// <summary>Where the mouths are, by cell; and of what flows through a cell the shares of matter and life: of all the companies it leads to.</summary>
+            /// <summary>Where the mouths are, by cell.</summary>
             public readonly Dictionary<int, int> Mouths = new Dictionary<int, int>();
 
-            public readonly Dictionary<int, Vector2> Buys = new Dictionary<int, Vector2>();
             readonly Vector2 corner;
             readonly float cell;
 
@@ -351,12 +347,6 @@ namespace Why.Frontier
                 }
 
                 Net.Run(End, 0.6f, 0.02f);
-                foreach (Mouth m in mouths)
-                    for (int k = Cell(to(m)); k >= 0; k = Net.Next[k])
-                    {
-                        Buys.TryGetValue(k, out Vector2 b);
-                        Buys[k] = b + flow(m) / Mathf.Max(Net.Flow[k].x, 1e-9f) * m.Sells;
-                    }
             }
 
             int Cell(Vector2 p) => Mathf.Clamp((int)((p.y - corner.y) / cell), 0, N - 1) * N + Mathf.Clamp((int)((p.x - corner.x) / cell), 0, N - 1);
@@ -409,7 +399,6 @@ namespace Why.Frontier
                     int k = run[Mathf.Max(i - extra, 1)];
                     r.At.Add(p[i]);
                     r.Flow.Add(new Vector2(fan.Net.Flow[k].x, 0));
-                    r.Buys.Add(fan.Buys.TryGetValue(k, out Vector2 b) ? b : Vector2.zero);
                     r.Leap.Add(new Vector2(0, r.Stem ? Mathf.SmoothStep(0, 1, 2.5f * i / p.Count) : 1));
                 }
 
@@ -457,7 +446,6 @@ namespace Why.Frontier
                     r.Bed.Add(new Vector2(high, over));
                     r.At.Add(new Vector3(p[i].x, p[i].y, Mathf.Max(0, ground(high)) + over));
                     r.Flow.Add(new Vector2(0, fan.Net.Flow[k].x));
-                    r.Buys.Add(fan.Buys.TryGetValue(k, out Vector2 b) ? b : Vector2.zero);
                 }
 
                 reaches.Add(r);

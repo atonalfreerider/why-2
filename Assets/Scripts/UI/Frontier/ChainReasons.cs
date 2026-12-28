@@ -69,6 +69,12 @@ namespace Why.UI
         /// <summary>Words of this part stand there now, px from the lower left corner: a name of the picture finds no room.</summary>
         public static bool Covers(Rect place) => Among(kept, place);
 
+        /// <summary>
+        /// The room of the button under the picked name, px: how broad it is, how far under the letters it reaches, and how low on the
+        /// screen it may go; zero where it does not stand there. The names' layer finds the two one place.
+        /// </summary>
+        internal static Vector3 StopRoom { get; private set; }
+
         /// <summary>The two lines at the height of the picked one only come through there while the camera flies.</summary>
         internal static bool Passes(Rect place) => Among(passing, place);
 
@@ -119,6 +125,15 @@ namespace Why.UI
         /// <summary>Where the button waits in the column, and whether it has left it for the name of the picked one.</summary>
         float stopRow;
         bool stopUnder;
+
+        /// <summary>Whose name the button waits for, where it stood under it, and for how long that name has not been seen.</summary>
+        ChainNet.Node stopOf;
+        Vector2 stopAt;
+        bool stopStood;
+        float stopLost, stopRested;
+
+        /// <summary>So long all must have rested before it first comes, and so long it waits for a name that stays away, s.</summary>
+        const float Comes = 0.4f, Patience = 2.5f;
         float whoFoot, sheetTop, nameWide, moreAt, looks, end, endGoal, push, pushTo = -1, pushMost, glide, grabbed, share, filled, levelOn, columnX, stopLit;
         Reason held, last;
 
@@ -295,6 +310,7 @@ namespace Why.UI
             kept.Clear();
             passing.Clear();
             Hairlines.Clear();
+            StopRoom = default;
             Title = null;
             Edge = 0;
             canvas = UiFactory.CreateCanvas("Why is it here", SortingOrder, transform);
@@ -381,7 +397,8 @@ namespace Why.UI
             FrontierUi.Patch(pointer).rectTransform.Fill(-30, -16, -30, -44);
             pointed = Text(pointer, "Words", 15, FrontierUi.Plain);
             pointed.rectTransform.Fill();
-            blocks = new[] { who, sheet, column, over.rectTransform, under.rectTransform, stopRect };
+            // not the button: under a name it is one with that name (StopRoom), at the left or in the card it lies within these
+            blocks = new[] { who, sheet, column, over.rectTransform, under.rectTransform };
             foreach (RectTransform block in blocks) LabelSystem.KeepClear(block);
             pointerFade = new UiFade(pointer.gameObject, 0, 7, false);
             fade = new UiFade(content.gameObject, 0, 4, true);
@@ -775,7 +792,8 @@ namespace Why.UI
             (stopRow, stopUnder) = (y, false);
             HudKit.PlaceTopLeft(stopRect, 0, y, new Vector2(HudKit.Measure(stopText, stopText.text).x + 34, 44));
             more.Show(known.Count > 0);
-            more.Text.text = unfolded ? "less" : "more";
+            // the button has left for the name, so the word says itself what it opens more about
+            more.Text.text = unfolded ? "less" : ChainState.Picked != null ? "more about " + ChainWords.Call(ChainState.Picked) : "more";
             more.Reach = 5;
             more.Place(stopRect.sizeDelta.x + 18, y + 22);
             y += 44;
@@ -789,35 +807,52 @@ namespace Why.UI
         }
 
         /// <summary>
-        /// The button stands under the name of the picked one; while that name is not to be seen it waits in the column at the left, where
-        /// it takes the place of "more". It must not stand first where the name wants to be, or the name would go elsewhere.
+        /// The button stands under the name of the picked one. It waits unseen until the picture has come to rest with that name in it,
+        /// stays where it is while the name is gone for a moment; only where the name stays away does it take its place in the
+        /// column at the left, before "more".
         /// </summary>
-        void LayStop(Vector2 size)
+        void LayStop(Vector2 size, float dt)
         {
             ChainNet.Node n = ChainState.Picked;
-            if (upright || n == null) return;
+            StopRoom = default;
+            if (upright || n == null)
+            {
+                stopOf = null;
+                stopRect.localScale = Vector3.one;
+                return;
+            }
+
             LabelSpec name = ChainNamesLayer.PickedName;
             shownNow.Clear();
             root.Labels.Shown(shownNow);
             float scale = Mathf.Max(1e-4f, canvas.scaleFactor), wide = stopRect.sizeDelta.x;
-            Vector2 top = default;
-            bool seen = false;
+            if (stopRect.gameObject.activeInHierarchy) StopRoom = new Vector3(wide, 9 + 44, ColumnFootHigh) * scale;
+            // at a new pick the names layer may still tell of the old one and the flight has not begun; and until all has come to rest a
+            // name is on its way
+            bool rests = n == stopOf && !root.Rig.Flying && ChainState.Settled01 >= 1, seen = false;
+            if (n != stopOf) (stopOf, stopStood, stopLost) = (n, false, 0);
+            stopRested = rests ? stopRested + dt : 0;
             foreach ((LabelSpec spec, Rect letters, float _) in shownNow)
             {
-                if (spec == name) (top, seen) = (new Vector2(letters.center.x, letters.yMin) / scale - new Vector2(0, 9), true);
+                if (spec != name || !stopStood && stopRested < Comes) continue;
+                Vector2 top = new Vector2(letters.center.x, letters.yMin) / scale - new Vector2(0, 9);
+                stopAt = new Vector2(Mathf.Round(Mathf.Clamp(top.x - 0.5f * wide, HudKit.Margin, size.x - HudKit.Margin - wide)),
+                    Mathf.Round(Mathf.Clamp(size.y - top.y, ColumnTop, size.y - ColumnFootHigh - 44)));
+                seen = stopStood = true;
             }
 
-            if (seen != stopUnder)
+            // while things are still on their way the time counts for a quarter
+            stopLost = seen ? 0 : stopLost + (stopStood || rests ? dt : 0.25f * dt);
+            bool under = stopLost < Patience;
+            if (under != stopUnder)
             {
-                stopUnder = seen;
-                more.Place(seen ? 0 : wide + 18, stopRow + 22);
-                if (!seen) HudKit.PlaceTopLeft(stopRect, 0, stopRow, stopRect.sizeDelta);
+                stopUnder = under;
+                more.Place(under ? 0 : wide + 18, stopRow + 22);
+                if (!under) HudKit.PlaceTopLeft(stopRect, 0, stopRow, stopRect.sizeDelta);
             }
 
-            if (!seen) return;
-            float x = Mathf.Round(Mathf.Clamp(top.x - 0.5f * wide, HudKit.Margin, size.x - HudKit.Margin - wide));
-            float y = Mathf.Round(Mathf.Clamp(size.y - top.y, ColumnTop, size.y - ColumnFootHigh - 44));
-            HudKit.PlaceTopLeft(stopRect, x - who.anchoredPosition.x, y + who.anchoredPosition.y, stopRect.sizeDelta);
+            stopRect.localScale = under && !stopStood ? Vector3.zero : Vector3.one;
+            if (under && stopStood) HudKit.PlaceTopLeft(stopRect, stopAt.x - who.anchoredPosition.x, stopAt.y + who.anchoredPosition.y, stopRect.sizeDelta);
         }
 
         /// <summary>How far to the right the words at the left run: beyond that there is room for the names of the picture.</summary>
@@ -1099,6 +1134,7 @@ namespace Why.UI
                 kept.Clear();
                 passing.Clear();
                 Hairlines.Clear();
+                StopRoom = default;
                 return;
             }
 
@@ -1148,7 +1184,7 @@ namespace Why.UI
             Tint(stopFill, Color.Lerp(Glass, GlassLit, stopLit));
             Tint(stopRim, Alpha(FrontierUi.Bright, Mathf.Lerp(0.16f, 0.55f, stopLit)));
             Fill(dt);
-            LayStop(size);
+            LayStop(size, dt);
             if (upright && Mathf.Abs(glide) > 1 && !PointerInput.Pressed)
             {
                 push = Mathf.Clamp(push + glide * dt, 0, pushMost);

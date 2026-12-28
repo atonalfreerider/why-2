@@ -4,8 +4,8 @@ State: 27 December 2026, seen in pictures of a build of this day. "Seen": in a p
 
 ## Open, worst first
 
-### 1. In the tour on a small upright screen a crown's odds lie over the golden ring (small; seen)
-At 540 x 960, fourth stop of "Show me around" under "What may come?": "≈ 1 in 35 gone or bought" under Meta is washed out by the ring. It was so before this day's changes.
+### 1. On upright screens a crown's odds lie over the golden ring (small; seen)
+The ring runs through the words under Meta and washes them out: at 540 x 960 at the fourth stop of "Show me around" under "What may come?" ("≈ 1 in 35 gone or bought"), and at 1080 x 2160, outside any tour, in year 3 of the same question ("≈ 1 in 90 gone or bought"; the second line asks `fate=3 wait=5`). It was so before this day's changes.
 **Where:** the placing of the names on the Tree (`ChainNamesLayer.cs`); the ring is no thing the names keep clear of.
 **Check:** list starting `@540x960`: `a mode=why lens=future wait=6 guide=1 then=2`, `b guide=3 wait=4`.
 
@@ -35,7 +35,10 @@ At 540 x 960, fourth stop of "Show me around" under "What may come?": "≈ 1 in 
 - `ChainReasons` no longer lays out without a title (read).
 - A past year says why nothing happens (seen); "Show me how" walks through the years ahead (read).
 - Upright, two long names in a pair are broken, each within its half; the "1 in 10" line stands under its moat line and the name under the breadcrumb (seen at 540 x 960 and 1080 x 2160).
-- Upright, the rule of solid plates and the source stand under the odds; "What wears its moat" is left out where both do not fit, and no line shows half faded (seen at both sizes).
+- Upright, the source stands under the odds of a thing or a pair, with the rule of solid plates where it fits; where even the shortest source does not fit, "What wears its moat" stands instead, so never both are gone, and no line shows half faded (seen at both sizes).
+- In pairs at 1080 x 2160 the moat lines stand with the source again, and China's line wraps inside the screen (seen at both upright sizes).
+- At 540 x 960 the odds of a thing with a two-line name stand clear of its crown (seen with insurers and wholesalers).
+- Upright, two long buttons under a pair no longer run off both edges (seen).
 
 ## Could not be decided
 

@@ -10,6 +10,16 @@ Under "What may come?" the row "What if it stops?" with its two names crosses th
 **Where:** ChainStopBar.cs, `OverBeside` and `LayOffersUpright`. A screen as short as this has no free row; more room would need the tree framed higher.
 **Check:** list starting `@540x960`: `a mode=why lens=future wait=7`.
 
+### 2. In a small window the larger letters leave a name or two out (small; seen)
+At 1280 x 720, Taiwan's month 3 has no name for ASML, and TSMC's month 6 none for AMD. A name that would read as another crown's is left out rather than put there.
+**Where:** ChainStopLayer.cs, `Place`; ChainSpots.cs.
+**Check:** list starting `@1280x720`: `a stop=Taiwan month=3 wait=7`, `b stop=tsmc month=6 wait=7`.
+
+### 3. Seen from near, the button lies on the outer rings of ASML's moat (small; seen)
+A second click on ASML brings the camera close; the name and "What if it stops?" then lie over the front left rings, where the name is hard to read. Its leaves stay free, and a click on them does not stop it.
+**Where:** ChainReasons.cs, `LayStop`; ChainNamesLayer.cs, `OnCrown`.
+**Check:** `mode=why node=asml wait=7`, `press=.508,.486 then=3`.
+
 ## Repaired since
 
 - "Oil has used up its stock" beside oil that reads ≈ 99 of 100: where a way is closed it now says "begins to run short" (seen, after this check).
@@ -42,8 +52,10 @@ Under "What may come?" the row "What if it stops?" with its two names crosses th
 - The plain steel cuffs are gone; a state has one sign, its hand (seen under Power and in stops).
 - Where a thing already hit falls much further later, the line no longer says that it climbs no further; where all of them fall under the mark it says they almost stand still (seen, USA month 18).
 - A named crown that loses income at month 0 says "paid" too (seen, Taiwan).
-- "What if it stops?" stands under the picked name, 44 high; while that name is not seen it waits in the column. Upright under Future two offers are shown, for today's tree only (seen).
-- In small windows the month marks and the names at the crowns are not under 13 px (seen at 1280 x 720); the rest of the app was not looked at.
+- "What if it stops?" stands under the picked name, 44 high. It comes once, when the picture has come to rest, and stands off the crown and, from the opening distance, off its moat rings; the name and the button no longer push each other round (seen for twelve things at 1920 x 1080 and 1280 x 720, each twice a second apart). Where no name is seen it takes its place in the column after a moment. On a phone it stands in the sheet at the foot, and under Future two offers are shown, for today's tree only (seen).
+- The word under the button says what it tells more about: "more about NVIDIA" (seen).
+- In small windows the month marks and the names at the crowns are not under 13 px, all four month words stand, and "Let it run again" is clear of the last (seen at 1280 x 720); the rest of the app was not looked at.
+- In a small window a name far from its own crown no longer stands on another's: TSMC's in America's month 9 stood on the schools (seen).
 - "Rock" for the ground is gone from the comments.
 
 ## Could not be decided

@@ -272,7 +272,8 @@ namespace Why.Frontier
                 else if (c.Size.x > small) any = Away(c, at, letters, any);
             }
 
-            return (other < 0.8f * own ? 25 : other < own + Clearly ? 12 : any <= 0 && own > 0 || own > Far && any < 0.4f * own ? Wrong : any < own ? 4 : 0) + (key >= net.Nodes.Count && own > Lost ? 12 : 0);
+            // far from its own and on another crown it is that one's name, however near the next named one is
+            return (own > Far && any <= 0 ? Wrong : other < 0.8f * own ? 25 : other < own + Clearly ? 12 : any <= 0 && own > 0 || own > Far && any < 0.4f * own ? Wrong : any < own ? 4 : 0) + (key >= net.Nodes.Count && own > Lost ? 12 : 0);
         }
 
         /// <summary>How far letters are from the nearest leaves of a crown, or <paramref name="least"/> if that is nearer.</summary>

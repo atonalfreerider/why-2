@@ -27,7 +27,7 @@ Nothing that is known. (State: evening of 27 December 2026.)
 - At rest the waiting sign is now drawn as a seed of down (read; none appeared in the one picture).
 - On a phone a finger glides over the nine marks and lets go on one (read).
 - The last law is remembered, a picked thing leads back to it where it fits, and seen laws are marked.
-- Escape over the sheet of views shuts only the sheet; the law under it plays on, and a stop stays (seen).
+- Escape over the sheet of views shuts only the sheet; the law under it plays on, a stop stays, "Show me around" goes on, and a tree turned by hand stays turned (seen).
 - "compete": the stems shoot up as they are counted, so no more stand than the label names (seen at .6 and .76).
 - "big": the small firms die in an order of chance, the same in every run (seen).
 

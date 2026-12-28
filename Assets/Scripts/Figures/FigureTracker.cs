@@ -154,7 +154,7 @@ namespace Why.Figures
             List<FamousLife> famous = ctx.Shared<List<FamousLife>>(FamousLives.SharedKey);
             if (drawn == null || famous == null || graphRoot.Labels == null) return;
             foreach (FamousLife life in famous) lives[life.Id] = life;
-            followed = new FollowedLife(canvas.transform, graphRoot.Labels, drawn);
+            followed = new FollowedLife(canvas.transform, graphRoot.Labels, drawn, transform);
             // only the people whose lives are drawn can be followed
             figures = (ctx.Shared<List<Figure>>(FigureLinksLayer.SharedKey) ?? new List<Figure>()).Where(f => lives.ContainsKey(f.id)).ToList();
             Frontier.FrontierShots.Setting("figure", id =>

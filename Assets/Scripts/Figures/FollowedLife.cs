@@ -23,7 +23,10 @@ namespace Why.Figures
         /// <summary>How bright the line is ahead of the light, and how long it takes to dim when the life begins again (s).</summary>
         const float Ahead = 0.12f, DimSeconds = 0.8f;
 
-        const float TextSize = 16f, TextHeight = 24f, OverLight = 14f;
+        const float TextSize = 16f, TextHeight = 24f, OverLight = Above + HeadHigh + 12f;
+
+        /// <summary>How high the head is that lives the life, and how far over the light it stands (px at 1080p).</summary>
+        const float HeadHigh = 46f, Above = 7f;
 
         /// <summary>Room for the mark of the role before the name, and between the letters and the screen's edge (px at 1080p).</summary>
         const float MarkRoom = 18f, Edge = 8f;
@@ -62,6 +65,8 @@ namespace Why.Figures
         readonly RectTransform plate;
         readonly CanvasGroup group;
         readonly TextMeshProUGUI moment;
+        /// <summary>Who lives it: a head where the light is, looking the way time runs.</summary>
+        readonly Head head;
 
         /// <summary>Straight pieces of the bright lines, in the world and on the screen.</summary>
         readonly List<(Vector3 a, Vector3 b)> lines = new List<(Vector3, Vector3)>();
@@ -79,8 +84,9 @@ namespace Why.Figures
         int shownYear, camera;
         bool placed;
 
-        public FollowedLife(Transform canvas, LabelSystem labels, FamousLives drawn)
+        public FollowedLife(Transform canvas, LabelSystem labels, FamousLives drawn, Transform world)
         {
+            head = new Head(world, HeadShapes.Anyone, PeoplesData.Blue, GraphMaterials.QueueHumans + 30, "Followed life") { Lives = false, Run = 0.5f, Bright = 1.7f };
             this.labels = labels;
             this.drawn = drawn;
             name = new LabelSpec { Text = " ", Priority = 900, SizePx = 20, Color = Color.white, Hidden = true, Undimmed = true,
@@ -131,6 +137,7 @@ namespace Why.Figures
         {
             if (life == null) return;
             life = null;
+            head.Shown = false;
             name.Hidden = born.Hidden = end.Hidden = true;
             labels.MarkDirty();
             drawn.Follow(-1, null, 0, 1);
@@ -247,8 +254,26 @@ namespace Why.Figures
 
             float at = along * (life.Points.Length - 1);
             int k = Mathf.Min((int)at, life.Points.Length - 2);
-            Vector3 screen = rig.Cam.WorldToScreenPoint(GraphWarp.ToWorld(Vector3.Lerp(life.Points[k], life.Points[k + 1], at - k)));
+            Vector3 here = GraphWarp.ToWorld(Vector3.Lerp(life.Points[k], life.Points[k + 1], at - k)), screen = rig.Cam.WorldToScreenPoint(here);
+            Stand(rig, here, GraphWarp.ToWorld(life.Points[k + 1]) - GraphWarp.ToWorld(life.Points[k]));
             plate.position = screen.z > 0 ? new Vector3(screen.x, screen.y + OverLight * UiFactory.CanvasScale, 0) : new Vector3(0, -1e4f, 0);
+        }
+
+        /// <summary>The head over the light: as large on the screen from everywhere, seen from the side, its face the way the life goes.</summary>
+        void Stand(CameraRig rig, Vector3 here, Vector3 way)
+        {
+            Transform eye = rig.Cam.transform;
+            float per = rig.PixelsPerUnit(here);
+            head.Shown = head.Shape != null && per > 0;
+            if (!head.Shown) return;
+            float size = HeadHigh * LabelSystem.UiScale / (per * (head.Shape.Top - head.Shape.Foot));
+            Vector3 along = Vector3.ProjectOnPlane(way, eye.forward);
+            Quaternion facing = Quaternion.LookRotation(along.sqrMagnitude > 1e-12f ? along.normalized : eye.right, eye.up);
+            // it stands on the light, so that neither the light nor the line runs through its face
+            Vector3 chin = here + eye.up * (Above * LabelSystem.UiScale / per - head.Shape.Foot * size);
+            head.Root.SetPositionAndRotation(chin, facing);
+            head.Root.localScale = Vector3.one * (size / Mathf.Max(1e-6f, head.Root.parent.lossyScale.x));
+            head.Tick();
         }
 
         void Say()

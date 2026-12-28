@@ -228,7 +228,8 @@ namespace Why.Economy.Layers
                 labels[f].transform.rotation=rig.Cam.transform.rotation;
                 badges[f].transform.rotation=rig.Cam.transform.rotation;
                 badges[f].color=related?new Color(1,.78f,.30f):new Color(.40f,.55f,.66f);
-                badges[f].gameObject.SetActive(!quietFirm&&(lod>=1||related||snapshot.Land.Towers[f].MarketCap>2000));
+                // in the companies' and the attention views the tickers would be a few unreadable marks among the views' own names
+                badges[f].gameObject.SetActive(!quietFirm&&LandView.PresetId!="companies"&&LandView.PresetId!="social"&&(lod>=1||related||snapshot.Land.Towers[f].MarketCap>2000));
                 labels[f].text=FirmText(f);
             }
             EconomyEmphasis.Apply(structure,Part.Supply);EconomyEmphasis.Apply(rivalry,Part.Rivalry);

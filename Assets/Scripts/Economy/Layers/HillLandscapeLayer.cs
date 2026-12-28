@@ -356,7 +356,7 @@ namespace Why.Economy.Layers
             // pool is the money's destination (capture, people), at about 11 px capitals from any distance.
             if (capital)
             {
-                bool show=!mind && !social && view!="section" && view!="rivers" && view!="roots" && view!="foundation" && !PersonFocus.IsView(view) && !EconomyViews.Focused(view);
+                bool show=!mind && !social && view!="section" && view!="rivers" && view!="roots" && view!="foundation" && view!="companies" && view!="y1972" && !PersonFocus.IsView(view) && !EconomyViews.Focused(view);
                 capital.gameObject.SetActive(show);
                 if (show)
                 {

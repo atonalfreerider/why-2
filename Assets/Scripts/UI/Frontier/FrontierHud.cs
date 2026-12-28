@@ -627,6 +627,14 @@ namespace Why.UI
             }
 
             Left = Mathf.Round(x);
+            // not on a name of the picture: beside the pointer as ever, else under it, else a line further off
+            foreach (float way in new[] { up, -24, up + 24, -48 })
+            {
+                if (GraphRoot.Instance.Labels.Meets(new Rect(Left * scale, (at.y + way - 0.5f * size.y) * scale, size.x * scale, size.y * scale))) continue;
+                up = way;
+                break;
+            }
+
             Foot = Mathf.Round(at.y + up - 11);
             holder.Place(Vector2.zero, new Vector2(0, 0.5f), new Vector2(Left, Mathf.Round(at.y + up)), size);
         }

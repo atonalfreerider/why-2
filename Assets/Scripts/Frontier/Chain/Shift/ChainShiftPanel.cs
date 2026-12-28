@@ -772,7 +772,7 @@ namespace Why.Frontier
             y += pace.text.Length > 0 ? box.y + 24 : 14;
             foreach (Whose w in whose)
             {
-                if (Along(w, x, y, x + 520)) y += 26;
+                if (Along(w, x, y, x + 520) > 0) y += 26;
             }
 
             // short lines: beside a long one the tree has no room
@@ -828,9 +828,13 @@ namespace Why.Frontier
             float room = end - (past ? 142 : 0);
             count.gameObject.SetActive(true);
             pace.fontSize = Name;
+            // the names end before the year or the world, which stand large at the right
             for (int k = whose.Length - 1; k >= 0; k--)
             {
-                if (Along(whose[k], m, y, room)) y -= Line;
+                int lines = Along(whose[k], m, y, end - 142, Line);
+                // once more, so much higher as it took further lines
+                if (lines > 1) Along(whose[k], m, y - (lines - 1) * Line, end - 142, Line);
+                y -= lines * Line;
             }
 
             y += 10;

@@ -134,7 +134,7 @@ namespace Why.UI
 
         /// <summary>So long all must have rested before it first comes, and so long it waits for a name that stays away, s.</summary>
         const float Comes = 0.4f, Patience = 2.5f;
-        float whoFoot, sheetTop, nameWide, moreAt, looks, end, endGoal, push, pushTo = -1, pushMost, glide, grabbed, share, filled, levelOn, columnX, stopLit;
+        float whoFoot, sheetTop, moreAt, looks, end, endGoal, push, pushTo = -1, pushMost, glide, grabbed, share, filled, levelOn, columnX, stopLit;
         Reason held, last;
 
         // what the pointer is over, and the one that was picked when the button went down
@@ -1068,8 +1068,6 @@ namespace Why.UI
             ChainNet.Node n = ChainState.Picked;
             levelFits = n != null && ChainState.Chain.Count > 0 && ChainForm.Now != null;
             if (!levelFits) return;
-            // it ends before the name that may stand beside the thing itself
-            nameWide = upright ? 36 : HudKit.Measure(over, Title).x * 24 / over.fontSize;
             Vector2 On(Vector3 at) => ChainRoot.OnScreen(at, pose) * size.y + 0.5f * size;
             Vector3 Stand(ChainNet.Node of) => ChainForm.Now.Stand(of);
             float right = (upright ? HudKit.PortraitMargin : HudKit.Margin) + Mathf.Max(over.rectTransform.sizeDelta.x, under.rectTransform.sizeDelta.x) + 8;
@@ -1285,7 +1283,8 @@ namespace Why.UI
                 Vector3 at = ChainGpu.Now.At[n.Index], p = OnCanvas(at);
                 float reach = ChainGpu.Now.Reach[n.Index] * ChainRoot.PixelsAtOne / Mathf.Max(0.1f, p.z) / Mathf.Max(1e-4f, canvas.scaleFactor);
                 y = levelAt = Mathf.Round(p.y);
-                x1 = p.x - Mathf.Max(reach + nameWide + 28, upright ? 50 : 130);
+                // it comes close to the thing itself; where a name stands at its height, <see cref="Ends"/> stops it before the name
+                x1 = p.x - Mathf.Max(reach + 24, upright ? 50 : 60);
                 float room = Mathf.Max(over.rectTransform.sizeDelta.x, under.rectTransform.sizeDelta.x);
                 x0 = upright ? HudKit.PortraitMargin : HudKit.Margin;
                 if (!upright && size.y - y < whoFoot + 44) x0 = HudKit.Margin + Words + 24;

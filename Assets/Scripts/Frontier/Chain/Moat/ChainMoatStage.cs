@@ -731,6 +731,23 @@ namespace Why.Frontier
         /// <summary>No crown of one who tries is broader than this on each side of its stem, in pixels.</summary>
         const float Broadest = 56;
 
+        /// <summary>Where the middle of words so broad stands that are left of the rings: at their height no panel lies under them.</summary>
+        internal float Beside(float x, float half, float low, float high)
+        {
+            const int Round = 64;
+            const float Air = 8;
+            if (x >= See(ring.Middle).x) return x;
+            float far = MoatRings.Outer(ring), clear = x;
+            for (int i = 0; i < Round; i++)
+            {
+                float turn = 2 * Mathf.PI * i / Round, on = far * Mathf.Sin(turn);
+                Vector2 p = See(ring.Middle + new Vector3(far * Mathf.Cos(turn), ring.Rise * on, on));
+                if (p.y >= low && p.y <= high) clear = Mathf.Min(clear, p.x - half - Air);
+            }
+
+            return clear;
+        }
+
         /// <summary>The far edge of the crown of one who tries: its name stands over that.</summary>
         internal Vector3 Crest(Rival r)
         {

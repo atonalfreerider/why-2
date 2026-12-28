@@ -77,18 +77,18 @@ namespace Why.Laws
             {
                 // a phone: one band for each tier, under each other; in a walk under its words and its buttons, down to where the tabs would be
                 float top = walked ? 288 : 212, foot = high - (walked ? 64 : 108), each = (foot - top) / 3;
-                pitch = (wide - 90) / 16f;
+                pitch = (wide - 94) / 16f;
                 for (int t = 0; t < 3; t++)
                 {
                     float y = top + t * each;
                     bands[t] = new Band { Left = 14, Right = 14 + count[t] * pitch, Steel = y + each * 0.36f, White = y + each * 0.90f, Over = each * 0.20f };
-                    Bar(10, wide - 76, bands[t].Steel, ClockMesh.Steel, 1.05f);
-                    Bar(10, wide - 76, bands[t].White, ClockMesh.White, 1.5f);
+                    Bar(10, wide - 80, bands[t].Steel, ClockMesh.Steel, 1.05f);
+                    Bar(10, wide - 80, bands[t].White, ClockMesh.White, 1.5f);
                 }
 
                 plateSize = new Vector2(pitch * 0.86f, pitch * 0.62f);
-                allWords.Say("as before", 13, Plainly, new Vector2(wide - 8, bands[0].Steel + 3), new Vector2(1, 0.5f));
-                allWords.Say("what came", 13, Plainly, new Vector2(wide - 8, bands[0].White + 3), new Vector2(1, 0.5f));
+                allWords.Say("as before", 13, Plainly, new Vector2(wide - 12, bands[0].Steel + 3), new Vector2(1, 0.5f));
+                allWords.Say("what came", 13, Plainly, new Vector2(wide - 12, bands[0].White + 3), new Vector2(1, 0.5f));
             }
 
             int[] nth = new int[3];

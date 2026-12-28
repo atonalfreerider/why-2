@@ -117,6 +117,8 @@ namespace Why.Frontier
 
         ChainNet net;
         ChainNet.Node node, next;
+        Lens asked;
+        bool folk;
         ChainField.Moat moat;
         MoatRings.Shape ring;
         MoatRings rings;
@@ -312,6 +314,8 @@ namespace Why.Frontier
                 return;
             }
 
+            // the question one had: one step back brings it again
+            if (next == null) (asked, folk) = (FrontierState.Lens, ChainFolkLayer.Asked);
             next = n;
             steer = 1.5f;
             sent = null;
@@ -319,7 +323,7 @@ namespace Why.Frontier
             arrived = false;
             if (!ChainLentNames.Has(this)) ChainLentNames.Take(this, new List<(int, string)>());
             FrontierPicks.Only = this;
-            // it is an answer to that question, and the tree one comes back to shows all others to it
+            // it is an answer to that question
             FrontierState.Lens = Lens.Power;
         }
 
@@ -334,7 +338,14 @@ namespace Why.Frontier
             }
 
             if (ReferenceEquals(FrontierPicks.Only, this)) FrontierPicks.Only = null;
-            if (to != Scene.None || FrontierMode.Now != Mode.Why || !FrontierRoot.Here) return;
+            if (to != Scene.None) return;
+            // unless another one was asked in the meantime
+            if (FrontierState.Lens == Lens.Power)
+            {
+                FrontierState.Lens = asked;
+                ChainFolkLayer.Asked = folk;
+            }
+            if (FrontierMode.Now != Mode.Why || !FrontierRoot.Here) return;
             if (ChainState.Picked != null) ChainView.Closer(false);
             else GraphRoot.Instance.Rig.FlyTo(ChainRoot.Opening(), 1.2f);
         }

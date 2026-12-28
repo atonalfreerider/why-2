@@ -29,7 +29,13 @@ namespace Why.Frontier
         const string Line = "Somebody does every piece of this work.\n<b><cspace=-0.04em><color=#FFFFFF>Where would you stand?</color></cspace></b>";
 
         /// <summary>Somebody asked who does the work: at the first glance, which has the same question, the tree is there as a whole.</summary>
-        public static bool Asked { get; private set; }
+        public static bool Asked { get; internal set; }
+
+        /// <summary>
+        /// The Tree as one comes to it shows what stays, in plates of money, and answers none of the five words: none is lit until somebody
+        /// asks. A person has words of their own.
+        /// </summary>
+        public static bool Unasked => !Asked && FrontierState.Lens == Lens.People && ChainRoot.Shown > 0.5f && !(PersonState.Self != null && PersonRoot.Stage != null && PersonRoot.Stage.gameObject.activeSelf && !PersonRoot.Leaving);
 
         /// <summary>How far the people have come forward, 0 to 1.</summary>
         public static float Forward { get; private set; }

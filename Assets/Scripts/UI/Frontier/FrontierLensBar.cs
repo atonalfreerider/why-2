@@ -199,7 +199,8 @@ namespace Why.UI
 
         public void Tick(float dt)
         {
-            int chosen = (int)FrontierState.Lens, shown = chosen;
+            // -1: the picture answers none of the five, and no word is lit
+            int chosen = FrontierMode.Now == Mode.Why && ChainFolkLayer.Unasked ? -1 : (int)FrontierState.Lens, shown = chosen;
             bool here = Asks(0) != null;
             barFade.Show(here);
             barFade.Tick(dt);
@@ -219,7 +220,7 @@ namespace Why.UI
             }
 
             // the question under the pointer, else the one being asked
-            string now = Asks(shown);
+            string now = shown < 0 ? null : Asks(shown);
             if (now != null && (shown != asked || now != asks))
             {
                 asking = asked < 0 ? 0 : Mathf.MoveTowards(asking, 0, dt * 9);
@@ -231,7 +232,7 @@ namespace Why.UI
                     Over(shown);
                 }
             }
-            else asking = Mathf.MoveTowards(asking, 1, dt * 5);
+            else asking = Mathf.MoveTowards(asking, shown < 0 ? 0 : 1, dt * (shown < 0 ? 9 : 5));
 
             // over the levers of power
             float lift = FrontierLeverRow.High * Mathf.SmoothStep(0, 1, FrontierLeverRow.Up);
@@ -244,20 +245,25 @@ namespace Why.UI
             question.color = shown == chosen ? FrontierUi.Bright : FrontierUi.Quiet;
             question.alpha = asking;
 
-            // the line glides to the chosen word
-            float x = words[chosen].Rect.anchoredPosition.x + 6, w = words[chosen].Rect.sizeDelta.x - 12, k = 1 - Mathf.Exp(-14 * dt);
-            if (lineW <= 0)
+            // the line glides to the chosen word; where there is none, the next one is underlined where it stands
+            if (underlineImage.enabled != chosen >= 0) underlineImage.enabled = chosen >= 0;
+            if (chosen < 0) lineW = 0;
+            else
             {
-                lineX = x;
-                lineW = w;
-            }
+                float x = words[chosen].Rect.anchoredPosition.x + 6, w = words[chosen].Rect.sizeDelta.x - 12, k = 1 - Mathf.Exp(-14 * dt);
+                if (lineW <= 0)
+                {
+                    lineX = x;
+                    lineW = w;
+                }
 
-            // and lies still once it is there: a canvas is built again for the smallest move
-            bool there = Mathf.Abs(x - lineX) + Mathf.Abs(w - lineW) < 0.2f;
-            lineX = there ? x : Mathf.Lerp(lineX, x, k);
-            lineW = there ? w : Mathf.Lerp(lineW, w, k);
-            HudKit.PlaceTopLeft(underline, lineX, 61, new Vector2(lineW, 2));
-            underlineImage.color = there ? Lenses[chosen].color : Color.Lerp(underlineImage.color, Lenses[chosen].color, k);
+                // and lies still once it is there: a canvas is built again for the smallest move
+                bool there = Mathf.Abs(x - lineX) + Mathf.Abs(w - lineW) < 0.2f;
+                lineX = there ? x : Mathf.Lerp(lineX, x, k);
+                lineW = there ? w : Mathf.Lerp(lineW, w, k);
+                HudKit.PlaceTopLeft(underline, lineX, 61, new Vector2(lineW, 2));
+                underlineImage.color = there ? Lenses[chosen].color : Color.Lerp(underlineImage.color, Lenses[chosen].color, k);
+            }
 
             Step next = Next();
             if (next != step)

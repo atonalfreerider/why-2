@@ -317,7 +317,8 @@ namespace Why.Domination
         LabelSpec Under(Vector2 at)
         {
             GraphRoot root = GraphRoot.Instance;
-            if (people < 0.5f || body == null || !body.enabled || root == null || root.Rig == null) return null;
+            // (nothing while the camera flies: the card of the year that was clicked stays, or closes)
+            if (people < 0.5f || body == null || !body.enabled || root == null || root.Rig == null || root.Rig.Flying) return null;
             CameraRig rig = root.Rig;
             float nearest = 1, yScale = GraphWarp.Current.YScale;
             int found = -1;
@@ -376,7 +377,7 @@ namespace Why.Domination
             string key = "strata:" + index + ":" + year;
             Anchors.Register(new Anchor
             {
-                Key = key, Label = own?.Label ?? s.Name, Blurb = own == null ? said : said + "\n\n" + own.Blurb,
+                Key = key, Label = s.Name, Blurb = own == null ? said : said + "\n\n" + own.Blurb,
                 Level = own?.Level ?? GraphLevel.Humans, YearsAgo = nowYear - year, EndYearsAgo = nowYear - year, Y = s.Y, Rho = Stratum.Rho
             });
             return new LabelSpec { Text = s.Name, AnchorKey = key };

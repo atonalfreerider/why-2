@@ -100,10 +100,10 @@ namespace Why.Life
             foreach (Kind kind in kinds)
             {
                 Standing s = kind.Standing;
-                if (s == null || s.Alpha < 0.5f || kind.Now?.Name == null) continue;
+                if (s == null || s.Alpha < 0.5f || kind.Now == null) continue;
                 Vector3 place = s.Place, middle = rig.Cam.WorldToScreenPoint(place);
                 float radius = s.Radius * rig.PixelsPerUnit(place);
-                if (middle.z > 0 && ((Vector2)middle - at).sqrMagnitude < radius * radius) return kind.Now.Value.Name;
+                if (middle.z > 0 && ((Vector2)middle - at).sqrMagnitude < radius * radius) return kind.Now.Value.Card;
             }
 
             return null;

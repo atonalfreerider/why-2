@@ -72,6 +72,9 @@ namespace Why.Life
             public readonly bool Ended;
             public readonly LabelSpec Name;
 
+            /// <summary>What answers the pointer on the figure: its name, or the unwritten one with its branch's card.</summary>
+            public readonly LabelSpec Card;
+
             readonly int side;
             readonly Narrow narrow;
 
@@ -82,7 +85,7 @@ namespace Why.Life
             /// <summary>Pointing at these keeps it lit as well: the extinction that ended it, the clade it stands beside.</summary>
             public readonly IdRange EndedBy, Beside;
 
-            public Stand(string view, string figure, Vector3 data, float px, Vector2 shift, int side, Narrow narrow, float id, bool ended, LabelSpec name, IdRange endedBy,
+            public Stand(string view, string figure, Vector3 data, float px, Vector2 shift, int side, Narrow narrow, float id, bool ended, LabelSpec name, LabelSpec card, IdRange endedBy,
                 IdRange beside)
             {
                 EndedBy = endedBy;
@@ -97,6 +100,7 @@ namespace Why.Life
                 Id = id;
                 Ended = ended;
                 Name = name;
+                Card = card;
             }
         }
 
@@ -110,7 +114,7 @@ namespace Why.Life
             new Name("earth", On.Clade, "life", 4100, "Life begins"),
 
             new Name("life", On.Clade, "life", 4000, "Life begins"),
-            new Name("life", On.Clade, Ours, 2500, "Our ancestors", 15),
+            new Name("life", On.Clade, Ours, 2900, "Our ancestors", 15), // clear of the tour's pointer at the first complex cells
             new Name("life", On.Clade, "bacteria", 1500, "Bacteria", 16, "bacterium", 32, 2, narrow: Narrow.Left),
             new Name("life", On.Lost, "trilobites", 330, "", 0, "trilobite", 25),
             new Name("life", On.Event, "end_permian_extinction", 251.9, "The Great Dying"),
@@ -298,7 +302,7 @@ namespace Why.Life
                 if (Anchors.TryGet("clade:" + b.Beside, out Anchor clade)) beside = IdRange.Single(clade.Ids.Min);
             }
 
-            stands.Add(new Stand(name.View, name.Figure, label.Data, name.FigurePx, name.Shift, name.Side, name.Narrow, anchor.Ids.Min, name.On == On.Lost, named ? label : null,
+            stands.Add(new Stand(name.View, name.Figure, label.Data, name.FigurePx, name.Shift, name.Side, name.Narrow, anchor.Ids.Min, name.On == On.Lost, named ? label : null, label,
                 endedBy, beside));
         }
 
@@ -325,7 +329,7 @@ namespace Why.Life
                 Anchors.Register(new Anchor
                 {
                     Key = "lost:" + b.Id, Label = b.Name, Blurb = b.Blurb, Level = GraphLevel.Life, YearsAgo = DeepTime.YearsAgo(u),
-                    EndYearsAgo = b.EndMya * 1e6, Y = GraphStyle.LifeY, Rho = life.LostRho(i, 0.5f, u), Ids = b.Ids, Tier = 2
+                    EndYearsAgo = b.EndMya * 1e6, BeganYearsAgo = b.StartMya * 1e6, Y = GraphStyle.LifeY, Rho = life.LostRho(i, 0.5f, u), Ids = b.Ids, Tier = 2
                 });
             }
         }

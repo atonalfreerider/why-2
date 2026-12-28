@@ -50,6 +50,14 @@ namespace Why.Humans.Lives
         /// <summary>Where they stand between the middle of the stream (0) and its edge (1).</summary>
         const float SidePlace = 0.72f;
 
+        /// <summary>Where a famous name has a word's place, the pair moves to another: it looks whether both words stand, this
+        /// many frames after placing them and then every <see cref="SideAgain"/> while the view rests (the famous names come later
+        /// than the lines), and gives up after <see cref="SideTries"/> places.</summary>
+        const int SideSettle = 8, SideAgain = 60, SideTries = 40;
+        readonly HashSet<int> sideRefused = new HashSet<int>();
+        readonly List<(LabelSpec spec, Rect letters, float em)> sideLaid = new List<(LabelSpec, Rect, float)>(512);
+        int sideWait = -1;
+
         // materials
         const float LineIntensity = 0.75f;
         const float RhoFade = 5f;
@@ -74,6 +82,7 @@ namespace Why.Humans.Lives
         LabelSpec womenLabel, menLabel;
         float uploadedAt;
         int labeledProbe = -1, sideProbe = -1, sideCamera = -1, sideWarp = -1;
+        ViewPreset sideView;
         List<Civ> streams;
 
         /// <summary>One mesh with an animated level-of-detail alpha; its mesh may be uploaded later.</summary>
@@ -166,9 +175,11 @@ namespace Why.Humans.Lives
         static LabelSpec SideLabel(string text) => new LabelSpec
         {
             Text = text,
-            Priority = 60, // over the famous names (36): which side is which is what the stream says
-            SizePx = 18,
-            Color = GraphStyle.Text,
+            // smaller and dimmer than the names of peoples, which they are not, and under the famous names (36), which keep their place
+            Priority = 35,
+            SizePx = 15,
+            Color = Color.Lerp(GraphStyle.TextDim, GraphStyle.Text, 0.5f),
+            Undimmed = true, // the tour's stops that compare the two halves dim every other name
             Align = TMPro.TextAlignmentOptions.Center,
             Hidden = true
         };
@@ -289,8 +300,9 @@ namespace Why.Humans.Lives
 
         /// <summary>
         /// "Women" and "Men" once, in the two halves of the widest stream on the screen, once one is wide enough to hold them
-        /// (<see cref="SidesFromPx"/>); in the stream the tour's stop speaks of where it can. The place is chosen when the view
-        /// holds still.
+        /// (<see cref="SidesFromPx"/>); in the stream the tour's stop speaks of where it can, else in the one that has them while
+        /// it holds them, so that a small step of the camera does not send them to another people. The place is chosen when the
+        /// view holds still.
         /// </summary>
         void PlaceSideLabels(GraphContext ctx, CameraRig rig, bool allowed)
         {
@@ -302,9 +314,39 @@ namespace Why.Humans.Lives
                     sideCamera = rig.Version;
                     sideWarp = GraphWarp.Version;
                     float from = SidesFromPx * LabelSystem.UiScale;
-                    int spoken = Spoken();
-                    sideProbe = spoken < 0 ? -1 : lod.Widest(rig.Cam, SidePlace, from, ctx.Labels, spoken);
+                    // another view chooses anew: where they stood does not hang on the way one came
+                    ViewPreset view = GraphRoot.Instance != null ? GraphRoot.Instance.CurrentPreset : null;
+                    int want = Spoken();
+                    if (want < 0 && view == sideView && sideProbe >= 0) want = lod.At(sideProbe).Stream;
+                    sideView = view;
+                    sideProbe = want < 0 ? -1 : lod.Widest(rig.Cam, SidePlace, from, ctx.Labels, want);
                     if (sideProbe < 0) sideProbe = lod.Widest(rig.Cam, SidePlace, from, ctx.Labels);
+                    sideRefused.Clear();
+                    sideWait = SideSettle;
+                }
+                else if (!rig.Flying && sideWait >= 0 && sideWait-- == 0 && sideProbe >= 0 && !womenLabel.Hidden)
+                {
+                    sideLaid.Clear();
+                    ctx.Labels.Shown(sideLaid);
+                    bool stands = false;
+                    foreach (var l in sideLaid) stands |= l.spec == womenLabel;
+                    if (stands)
+                    {
+                        sideWait = SideAgain;
+                    }
+                    else if (sideRefused.Count < SideTries)
+                    {
+                        // this place is taken: the next widest
+                        sideRefused.Add(sideProbe);
+                        float from = SidesFromPx * LabelSystem.UiScale;
+                        int next = lod.Widest(rig.Cam, SidePlace, from, ctx.Labels, lod.At(sideProbe).Stream, sideRefused);
+                        if (next < 0) next = lod.Widest(rig.Cam, SidePlace, from, ctx.Labels, -1, sideRefused);
+                        if (next >= 0)
+                        {
+                            sideProbe = next;
+                            sideWait = SideSettle;
+                        }
+                    }
                 }
 
                 show = sideProbe >= 0;

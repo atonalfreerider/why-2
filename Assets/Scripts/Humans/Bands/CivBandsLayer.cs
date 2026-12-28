@@ -155,7 +155,9 @@ namespace Why.Humans.Bands
                 Show(labels.TallEdge, named && tall);
                 Show(labels.People, StreamViews.Peopled(view));
                 Show(labels.Measure, StreamViews.Measured(view));
-                // the first measure also says whom it leaves out, which the view of all civilizations has to say
+                // the first measure also says whom it leaves out, which the view of all civilizations has to say; on a tall screen
+                // that view has no room for it between the time axis and the streams, so it stands over them
+                labels.PlaceMeasure(tall && view == "civilizations");
                 if (view == "civilizations" && labels.Measure.Count > 0) labels.Measure[0].Hidden = false;
                 ctx.Labels?.MarkDirty();
             }

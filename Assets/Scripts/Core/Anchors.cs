@@ -14,6 +14,7 @@ namespace Why
         public GraphLevel Level;
         public double YearsAgo;     // start (or the moment) of the thing
         public double EndYearsAgo;  // end of the thing (0 = extant); equal to YearsAgo for moments
+        public double BeganYearsAgo; // the true start, where YearsAgo is only the place to fly to (0: YearsAgo is the start)
         public float Y;
         public float Rho;
         public IdRange Ids = IdRange.Empty;

@@ -447,7 +447,8 @@ namespace Why.Frontier
         /// <summary>Those are shown that have a place and whose things have come and have their light.</summary>
         void Look(Camera cam, bool settled, bool lit)
         {
-            if (!ahead || rounds++ < Rounds) Seek(cam, lit);
+            // while something stands before the tree no name of it shows: none is looked for
+            if (!ChainScene.Before && (!ahead || rounds++ < Rounds)) Seek(cam, lit);
             settled &= stood >= Stand && !anew;
             foreach (Name n in names)
             {
@@ -827,14 +828,12 @@ namespace Why.Frontier
         /// </summary>
         float Astray(int of, Rect q, bool lit)
         {
-            float cost = 0, wide = (lit ? 18 : 30) * unit, most = lit ? 0.7f : 1.2f;
-            Vector2 middle = q.center;
+            float cost = 0, wide = (lit ? 18 : 30) * unit, most = lit ? 0.7f : 1.2f, x0 = q.x - wide, x1 = q.x + q.width + wide, y0 = q.y - wide, y1 = q.y + q.height + wide;
             for (int k = 0; k < crowns.Count; k++)
             {
                 (int i, Rect at, float part) = crowns[k];
-                Vector2 to = at.center, half = 0.5f * at.size;
-                if (i == of || most * part <= cost || Mathf.Abs(to.x - middle.x) > half.x + 0.5f * q.width + wide || Mathf.Abs(to.y - middle.y) > half.y + 0.5f * q.height + wide) continue;
-                cost = Mathf.Max(cost, most * part * (1 - Gap(q, to, half) / wide));
+                if (i == of || most * part <= cost || !Reaches(at, x0, y0, x1, y1)) continue;
+                cost = Mathf.Max(cost, most * part * (1 - Gap(q, at.center, 0.5f * at.size) / wide));
             }
 
             return cost;
@@ -854,16 +853,30 @@ namespace Why.Frontier
 
         float Struck(int of, Vector2 a, Vector2 b, bool lit)
         {
-            float cost = 0;
-            for (int k = 0; k < crowns.Count; k++) cost += crowns[k].of != of && Through(a, b, crowns[k].at) ? (lit ? 0.8f : 1.6f) * crowns[k].part : 0;
-            for (int k = 0; k < taken.Count; k++) cost += Through(a, b, taken[k]) ? 0.9f : 0;
+            // most lie far from so short a line: they are told apart before one counts
+            float cost = 0, x0 = Mathf.Min(a.x, b.x), x1 = Mathf.Max(a.x, b.x), y0 = Mathf.Min(a.y, b.y), y1 = Mathf.Max(a.y, b.y);
+            for (int k = 0; k < crowns.Count; k++)
+            {
+                (int i, Rect at, float part) = crowns[k];
+                if (i != of && Reaches(at, x0, y0, x1, y1) && Through(a, b, at)) cost += (lit ? 0.8f : 1.6f) * part;
+            }
+
+            for (int k = 0; k < taken.Count; k++) cost += Reaches(taken[k], x0, y0, x1, y1) && Through(a, b, taken[k]) ? 0.9f : 0;
             for (int k = 0; k < leads.Count; k++)
             {
                 (Vector2 c, Vector2 d) = leads[k];
+                if (Mathf.Max(c.x, d.x) < x0 || Mathf.Min(c.x, d.x) > x1 || Mathf.Max(c.y, d.y) < y0 || Mathf.Min(c.y, d.y) > y1) continue;
                 cost += Turn(a, b, c) * Turn(a, b, d) < 0 && Turn(c, d, a) * Turn(c, d, b) < 0 ? lit ? 0.6f : 1.5f : 0;
             }
 
             return cost;
+        }
+
+        /// <summary>A place touches the box between two corners.</summary>
+        static bool Reaches(in Rect q, float x0, float y0, float x1, float y1)
+        {
+            float x = q.x, y = q.y;
+            return x <= x1 && x + q.width >= x0 && y <= y1 && y + q.height >= y0;
         }
 
         /// <summary>How much wood and how many leaves a hairline runs over, on average.</summary>
@@ -885,20 +898,19 @@ namespace Why.Frontier
         static bool Through(Vector2 a, Vector2 b, Rect q)
         {
             float from = 0, to = 1;
-            for (int k = 0; k < 2; k++)
-            {
-                float e = b[k] - a[k], low = q.min[k] - a[k], high = q.max[k] - a[k];
-                if (Mathf.Abs(e) < 1e-6f)
-                {
-                    if (low > 0 || high < 0) return false;
-                    continue;
-                }
+            return Within(a.x, b.x, q.x, q.x + q.width, ref from, ref to) && Within(a.y, b.y, q.y, q.y + q.height, ref from, ref to) && from < to;
+        }
 
-                from = Mathf.Max(from, Mathf.Min(low / e, high / e));
-                to = Mathf.Min(to, Mathf.Max(low / e, high / e));
-            }
-
-            return from < to;
+        /// <summary>What part of a way from a to b lies between two bounds; false: it runs beside them.</summary>
+        static bool Within(float a, float b, float low, float high, ref float from, ref float to)
+        {
+            float e = b - a;
+            (low, high) = (low - a, high - a);
+            if (e < 1e-6f && e > -1e-6f) return low <= 0 && high >= 0;
+            (low, high) = e > 0 ? (low / e, high / e) : (high / e, low / e);
+            if (low > from) from = low;
+            if (high < to) to = high;
+            return true;
         }
 
         // ---- every frame: they go with their things

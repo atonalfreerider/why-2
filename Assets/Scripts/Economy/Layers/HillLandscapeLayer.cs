@@ -197,7 +197,9 @@ namespace Why.Economy.Layers
         {
             Text=LandService.Model.Data.Industries[industry].Name,
             At=(namedIn==SupplyView?Port(Current.Hills[industry].Summit):Current.Hills[industry].Summit)+Vector3.up*1.2f,
-            Role=LabelRole.Name,Rank=rank<0?2000:1000-rank,OnTop=true,
+            // of the same part as the moments' names over their plates, so that the hills' names stand first and do not jump
+            // when a plate is pointed at
+            Part=namedIn==NamedView?"moments.names":null,Role=LabelRole.Name,Rank=rank<0?2000:1000-rank,OnTop=true,
             Plate=EconomyStyle.Roles.Encoded(EconomyStyle.Roles.InkBacking),PixelOffset=new Vector2(0,14),
             Fallbacks=new[]{new Vector2(0,36),new Vector2(0,58),new Vector2(0,80)},
         };

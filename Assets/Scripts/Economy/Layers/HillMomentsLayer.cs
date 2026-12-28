@@ -87,6 +87,9 @@ namespace Why.Economy.Layers
         /// <summary>How near the pointer comes to a plate's top before it is named (px at 1080 lines).</summary>
         const float NearPx = 40;
 
+        /// <summary>The place of the pointed plate's name among the labels of one priority: before the hills' names.</summary>
+        const float PointedRank = 3000;
+
         /// <summary>The years <c>-smokeextra moments</c> captures, the wait for a year's land, and the settling after a focus (the
         /// smoke test's own, 2.6 s).</summary>
         static readonly int[] SmokeYears = { 1985, 2025 };
@@ -164,6 +167,9 @@ namespace Why.Economy.Layers
             labels.Clear();
             if (show && first >= 0) labels.Add(plates[first].Name);
             if (show && near >= 0 && near != first) labels.Add(plates[near].Name);
+            // the pointed plate is named before every hill, so that it never goes without its name; the hills' names stay
+            // where they are unless it needs their place
+            for (int i = 0; i < plates.Count; i++) plates[i].Name.Rank = i == near ? PointedRank : 0;
             if (labels.Count > 0) HillLabels.Set(this, labels);
             else HillLabels.Clear(this);
         }

@@ -150,9 +150,10 @@ namespace Why.UI
             ("How it came to be", new[]
             {
                 Clock("overview", "Everything", "How did it get from the Big Bang to us?"), Clock("cosmos", "Cosmos", "Where does matter come from?"),
-                Clock("life", "Life", "Who grew out of whom?"), Clock("hominins", "Hominins", "Which ape became us?"), Clock("prehistory", "Peoples", "How did we fill the Earth?"),
-                Clock("civilizations", "Civilizations", "Who held power, from west to east?"), Clock("smv", "Lives of women and men", "Who was sought after, and when?", "Women and men"),
-                Clock("footprint", "Human footprint", "What do we take from life and matter?")
+                Clock("life", "Life", "Who grew out of whom?"), Clock("hominins", "Hominins", "Which ape became us?"), Clock("prehistory", "Prehistory", "How did we fill the Earth?"),
+                Clock("civilizations", "Civilizations", "Who held power, from west to east?"), Clock("footprint", "Human footprint", "What do we take from life and matter?"),
+                Clock("modern", "Modern era", "Who gained power since 1776?"), Clock("smv", "Women and men", "Who was sought after, and when?"),
+                Clock("present", "Lives today", "Who is alive now?")
             }),
             ("Why it is as it is", new[]
             {

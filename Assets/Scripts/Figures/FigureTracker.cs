@@ -329,10 +329,19 @@ namespace Why.Figures
                 return;
             }
 
-            yearUnderCamera = year;
             double now = DeepTime.NowYear;
+            // "Lives today" aims at the middle of the lives it shows, years ago: until one goes elsewhere in it, its people are today's
+            bool today = false;
+            if (preset != null && preset.Id == "present")
+            {
+                GraphWarp.Inverse(preset.Pose().Target, out float aim, out float _);
+                today = Math.Abs(year - (DeepTime.NowYear - DeepTime.YearsAgo(aim))) < 3;
+            }
+
+            if (today) year = now;
+            yearUnderCamera = year;
             List<Figure> alive = figures.Where(f => f.AliveIn(year, now)).OrderByDescending(f => f.prominence).Take(portraitLayout ? PortraitRows : MaxRows).ToList();
-            panelTitle.text = "Alive in " + FormatYear(year);
+            panelTitle.text = today ? "Alive today" : "Alive in " + FormatYear(year);
             for (int i = 0; i < rows.Count; i++)
             {
                 Row row = rows[i];

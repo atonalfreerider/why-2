@@ -8,6 +8,8 @@ prehistory view=prehistory bare=1 wait=2.5
 civilizations view=civilizations bare=1 wait=2.5
 smv view=smv bare=1 wait=2.5
 footprint view=footprint bare=1 wait=2.5
+modern view=modern bare=1 wait=2.5
+present view=present bare=1 wait=2.5
 
 @1024x576
 where view=frontier bare=1 wait=2.5

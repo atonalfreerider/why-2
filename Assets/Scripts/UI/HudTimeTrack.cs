@@ -70,7 +70,7 @@ namespace Why.UI
         /// </summary>
         static readonly (string name, string view, double from)[] Chapters =
         {
-            ("Cosmos", "cosmos", DeepTime.AgeU), ("Earth", "earth", 4.54e9), ("Life", "life", 3.5e9), ("Humans", "hominins", 7e6),
+            ("Cosmos", "cosmos", DeepTime.AgeU), ("Earth", "earth", 4.54e9), ("Life", "life", 3.5e9), ("Hominins", "hominins", 7e6),
             ("Civilizations", "civilizations", GraphWarp.BasePath.HandoffYearsAgo), ("The present", "frontier", 0)
         };
 

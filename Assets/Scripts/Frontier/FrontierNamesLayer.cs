@@ -142,7 +142,7 @@ namespace Why.Frontier
             foreach (Town t in towns)
             {
                 // two cities the map holds as one mountain: the greater one names it
-                if (t.City.tile == c.tile && (t.Top - top).sqrMagnitude < 0.03f * 0.03f) return;
+                if (t.City.tile == c.tile && (t.Top - top).sqrMagnitude < OneMountain * OneMountain) return;
             }
 
             Town town = new Town { City = c, Top = top };
@@ -159,12 +159,31 @@ namespace Why.Frontier
 
         static readonly Dictionary<(int tile, float u, float v), Vector2> summits = new Dictionary<(int tile, float u, float v), Vector2>();
 
+        /// <summary>Closer than this the summits of two cities are one mountain (world units of a tile).</summary>
+        const float OneMountain = 0.03f;
+
+        static bool Taken(List<Vector2> taken, Vector2 at)
+        {
+            foreach (Vector2 t in taken) if ((t - at).sqrMagnitude < OneMountain * OneMountain) return true;
+            return false;
+        }
+
         /// <summary>A city's place in the data lies among its people; its name stands on the mountain beside it. Looked for once per city.</summary>
         internal static Vector2 Summit(FrontierLand.City c)
         {
             if (summits.TryGetValue((c.tile, c.u, c.v), out Vector2 best)) return best;
             const float reach = 0.06f, step = 0.005f;
             FrontierLand land = FrontierRoot.Land;
+            // a greater city close by takes its mountain first: the lesser looks for one of its own, or the map would not name it
+            List<Vector2> taken = new List<Vector2>();
+            bool met = false;
+            foreach (FrontierLand.City o in land.Cities)
+            {
+                if (o.tile != c.tile) continue;
+                if (o.u == c.u && o.v == c.v) met = true;
+                else if (o.weight > c.weight || o.weight == c.weight && !met) taken.Add(Summit(o));
+            }
+
             best = new Vector2(c.u, c.v);
             float most = float.NegativeInfinity;
             for (float y = -reach; y <= reach; y += step)
@@ -174,7 +193,7 @@ namespace Why.Frontier
                     float off = Mathf.Sqrt(x * x + y * y);
                     if (off > reach) continue;
                     Vector2 r = land.Rank(c.tile, land.Scaled(c.tile, c.u + x, c.v + y), false);
-                    if (r.y < 0.004f || r.x - 12 * off <= most) continue;
+                    if (r.y < 0.004f || r.x - 12 * off <= most || Taken(taken, new Vector2(c.u + x, c.v + y))) continue;
                     most = r.x - 12 * off;
                     best = new Vector2(c.u + x, c.v + y);
                 }

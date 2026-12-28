@@ -245,7 +245,7 @@ namespace Why.Frontier
             new Stop
             {
                 Mode = Mode.Where, Lens = Lens.People, Go = FrontierPlaces.GoWorld,
-                Says = () => Say("The same world as a map.", "Land is power. Every light is people.")
+                Says = () => Say("The same world as a map. Each land is as large as its power:", Largest())
             },
             new Stop
             {
@@ -280,6 +280,35 @@ namespace Why.Frontier
                 Says = () => Say("You stand in this too.", "Find your place, and the ways that lead up.")
             }
         };
+
+        /// <summary>The two lands with the most power today, and how much of every hundred each has, as their cards say it.</summary>
+        static string Largest()
+        {
+            FrontierLand land = FrontierRoot.Land;
+            int first = -1, second = -1;
+            float most = 0, next = 0;
+            for (int z = 0; z < land.Zones.Count; z++)
+            {
+                float share = land.Shares.Share(z, Measure.Power, FrontierState.Today);
+                if (share > most)
+                {
+                    second = first;
+                    next = most;
+                    first = z;
+                    most = share;
+                }
+                else if (share > next)
+                {
+                    second = z;
+                    next = share;
+                }
+            }
+
+            return $"{The(land, first)} {PowerShares.Say(most)} of 100, {The(land, second)} {PowerShares.Say(next)}.";
+        }
+
+        // today's name: the walk may come from a year in which a land was called otherwise
+        static string The(FrontierLand land, int z) => land.Zones[z].id is "USA" or "EU27" or "MEA" ? "the " + land.Called(z) : land.Called(z);
 
         /// <summary>One of the pictures beside the rivers.</summary>
         static void See(NextPicture picture)

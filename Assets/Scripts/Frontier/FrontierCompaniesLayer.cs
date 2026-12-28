@@ -31,8 +31,11 @@ namespace Why.Frontier
         /// </summary>
         const float OpenFromPx = 100f, OpenPx = 160f, AsidePx = 84f;
 
+        /// <summary>From this camera distance on the bodies are seen with all lands at once, and are tied down to their own.</summary>
+        const float ThreadsFrom = 4.5f;
+
         /// <summary>How much of its light the land keeps behind an opened body.</summary>
-        const float LandBehind = 0.2f;
+        const float LandBehind = 0.09f;   // in linear light: seen, about a third, so that the lands' gold does not outshine the body's own
 
         static readonly int DataId = Shader.PropertyToID("_CoData"), LifeId = Shader.PropertyToID("_CoLife"), LookId = Shader.PropertyToID("_CoLook"), BodyId = Shader.PropertyToID("_Body"), FootId = Shader.PropertyToID("_Foot"), GrowId = Shader.PropertyToID("_Grow");
 
@@ -494,7 +497,8 @@ namespace Why.Frontier
                 v.w = Mathf.MoveTowards(v.w, own || lens == Lens.Money ? 1 : 0.35f, dt * 1.5f);
                 life[i] = v;
                 Vector4 seat = life[companies.Count + i];
-                seat.x = Mathf.MoveTowards(seat.x, looked || tie || picked == null && chosen[i] && !crowded[i] ? 1 : 0, dt * 2);
+                // from afar every body in sight has its thread: it floats over other lands than its own
+                seat.x = Mathf.MoveTowards(seat.x, looked || tie || picked == null && (chosen[i] && !crowded[i] || seen && d > ThreadsFrom) ? 1 : 0, dt * 2);
                 life[companies.Count + i] = seat;
                 if (v.x > 0 && !Large(c)) rest = true;
                 if (!looked || p <= secondPx || v.x < 0.5f || !Framed(view, at[i], 1 + p / half.y)) continue;
@@ -519,6 +523,7 @@ namespace Why.Frontier
             lifeTexture.Apply(false);
             crown = Mathf.MoveTowards(crown, picked != null ? 1 : 0, dt * 2);
             float threads = Mathf.Max(FrontierRoot.True, Mathf.InverseLerp(5f, 3.4f, d) * Mathf.Lerp(0.35f, 1, Mathf.InverseLerp(0.3f, 1f, d)));
+            if (picked == null) threads = Mathf.Max(threads, Mathf.InverseLerp(ThreadsFrom, 7f, d));
             Shader.SetGlobalVector(LookId, new Vector4(picked?.Index ?? -1, crown, threads, Mathf.InverseLerp(4.5f, 7.5f, d)));
 
             bool large = today > 0.01f;

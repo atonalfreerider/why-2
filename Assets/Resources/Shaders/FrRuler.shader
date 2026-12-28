@@ -117,8 +117,8 @@ Shader "Why/FrRuler"
                 float big = _Grain * (0.75 + 0.75 * step(0.86, frac(v.a.w * 7.31)));
                 o.posCS = Shifted(TransformObjectToHClip(float3(p.x, y, p.y)), v.corner * (big + 1));
                 o.uv = float4(v.corner * (big + 1), big, 0);
-                // from the branch's pale light to the blue of the people
-                o.color = float4(lerp(float3(0.62, 0.78, 1), float3(0.26, 0.47, 1.0), smoothstep(0, 0.6, t)), show * _Alpha * _FrShow.x);
+                // steel, pale where it leaves the branch and quieter where it comes ashore: blue is the light of those who know
+                o.color = float4(FR_STEEL * lerp(1.2, 0.73, smoothstep(0, 0.6, t)), show * _Alpha * _FrShow.x);
                 return o;
             }
 

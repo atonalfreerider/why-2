@@ -1,3 +1,7 @@
+using System.Globalization;
+using System.IO;
+using System.Reflection;
+using System.Text.RegularExpressions;
 using NUnit.Framework;
 using UnityEngine;
 using Why.Frontier;
@@ -80,6 +84,39 @@ namespace Why.Tests
                 if (t.id != id) continue;
                 Vector2 at = land.Place(t.Index, lon, lat);
                 Assert.That(land.Rank(t.Index, land.Scaled(t.Index, at.x, at.y)).y, Is.LessThan(-0.01f), id);
+            }
+        }
+
+        /// <summary>
+        /// The stage of one person paints its ground itself (FrontierPersonLayer.Tint), from the colors typed in FrTint (WhyFrontier.hlsl):
+        /// here they are read from the shader and laid side by side, up to where only the map turns its crests gold.
+        /// </summary>
+        [Test]
+        public void ThePersonStandsOnTheMapsGround()
+        {
+            string body = File.ReadAllText(Path.Combine(Application.dataPath, "Resources/Shaders/WhyFrontier.hlsl"));
+            body = body.Substring(body.IndexOf("float3 FrTint(float h)", System.StringComparison.Ordinal));
+            body = body.Substring(0, body.IndexOf("return", System.StringComparison.Ordinal));
+            MatchCollection steps = Regex.Matches(body, @"lerp\((float3\([^)]*\)|c), float3\(([^)]*)\), smoothstep\(([-\d.]+), ([-\d.]+), h\)\)");
+            Assert.That(steps.Count, Is.GreaterThanOrEqualTo(3), "FrTint is written in another way: adjust this check");
+            float Number(string s) => float.Parse(s, CultureInfo.InvariantCulture);
+            Color Of(string s)
+            {
+                string[] v = s.Replace("float3(", "").Replace(")", "").Split(',');
+                return new Color(Number(v[0]), Number(v[1]), Number(v[2]));
+            }
+
+            MethodInfo tint = typeof(FrontierPersonLayer).GetMethod("Tint", BindingFlags.NonPublic | BindingFlags.Static);
+            Color night = new Color(0.012f, 0.015f, 0.026f);
+            for (int k = 0; k <= 74; k++)
+            {
+                float h = -0.2f + 0.05f * k;
+                Color c = Of(steps[0].Groups[1].Value);
+                foreach (Match m in steps) c = Color.Lerp(c, Of(m.Groups[2].Value), Mathf.SmoothStep(0, 1, Mathf.InverseLerp(Number(m.Groups[3].Value), Number(m.Groups[4].Value), h)));
+                Color map = 0.6f * Color.Lerp(c, night, 0.5f), stage = (Color)tint.Invoke(null, new object[] { h });
+                Assert.That(stage.r, Is.EqualTo(map.r).Within(1e-5f), $"red at {h}");
+                Assert.That(stage.g, Is.EqualTo(map.g).Within(1e-5f), $"green at {h}");
+                Assert.That(stage.b, Is.EqualTo(map.b).Within(1e-5f), $"blue at {h}");
             }
         }
 

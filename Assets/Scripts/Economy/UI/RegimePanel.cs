@@ -42,7 +42,7 @@ namespace Why.Economy.UI
             panel.anchoredPosition = new Vector2(-18, -176); panel.sizeDelta = new Vector2(Width, Height);
             var title = Text("Title", 15, 12, 10, Width - 24, 22); title.text = "<b>WHAT IF: ANOTHER GOVERNMENT</b>";
             var note = Text("Note", 10.5f, 12, 32, Width - 24, 30); note.textWrappingMode = TextWrappingModes.Normal; note.color = new Color(.7f, .76f, .84f);
-            note.text = "A thought experiment: the US hills on another state's foundation. Pick a state; its measured structure redraws the bedrock, the summits and the strands.";
+            note.text = "A thought experiment: the US hills on another state's foundation. Pick a state; its measured structure redraws the bedrock, the summits and the rules.";
             var step = UiFactory.Button(panel, "Cycle", "step through all", 11, () => HillRegimeLayer.Pinned = -1);
             Place((RectTransform)step.transform, 12, 98, Width - 24, 22);
             cycle = (Image)step.targetGraphic; cycleLabel = step.GetComponentInChildren<TextMeshProUGUI>();

@@ -328,25 +328,19 @@ namespace Why.Economy.Layers
             var look = Bands.Look.Usual; look.Most = 14; look.Widest = 3.6f; look.Narrowest = .7f; look.Rise = 2; look.Arch = .05f;
             var fall = look; fall.Most = 8; fall.Widest = 2.8f; fall.Rise = .6f; fall.Arch = 0; fall.Light = .5f;
             cut.Clear(); cut.Fill = .3f;
-            programmes.Fill(cut, null, look);
-            Piece(chosen < 0 ? Part.Benefits : Part.Selected);
-            float out_ = programmes.Drawn; int roads = programmes.Count;
-            taxes.Fill(cut, null, fall);
-            Piece(Part.Taxes);
-            Key = HillPresets.FoundationKey(chosen < 0 ? roads : 0, out_);
-
-            // those at the ends of the roads who are not on a hill: a few cut stones
-            cut.Clear(); cut.Fill = .3f;
+            // those at the ends of the roads who are not on a hill: a few cut stones, of one piece with the roads to them
             void Stones(Vector3 at, Color colour)
             {
                 for (int i = 0; i < 5; i++) cut.Stone(at + new Vector3((i - 2) * 2.1f, (i % 2) * 1.2f - .6f, .4f), 1.1f, colour);
             }
             if (toBedrock) { Stones(bedrock, Blue); tips.Add(bedrock + new Vector3(-5, -2, 0), bedrock + new Vector3(5, 2, 0), "<b>Paid through the government</b>\npublic servants, pensioners, those out of work"); }
             if (toCloud) { Stones(cloud, Gold); tips.Add(cloud + new Vector3(-5, -2, 0), cloud + new Vector3(5, 2, 0), "<b>The top 1%</b>, who hold the debt"); }
-            var ends = new CutPiece(pieces[(int)Part.Pillars].At, "Government ends", null, Cut.Ground());
-            owned.Add(ends.Mesh);
-            cut.Into(ends.Mesh, 2000);
-            cut.Clear();
+            programmes.Fill(cut, null, look);
+            Piece(chosen < 0 ? Part.Benefits : Part.Selected);
+            float out_ = programmes.Drawn; int roads = programmes.Count;
+            taxes.Fill(cut, null, fall);
+            Piece(Part.Taxes);
+            Key = HillPresets.FoundationKey(chosen < 0 ? roads : 0, out_);
         }
 
         /// <summary>The rules as ground: at each hill's foot on the cut face a steel plate as high as Jev judged it

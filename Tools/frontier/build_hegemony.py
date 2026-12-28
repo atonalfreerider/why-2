@@ -3,7 +3,7 @@
 
 From research/moat/hegemony.json (twenty lands, every fifth year from 1980 to 2025, seven levers of power, each a share of the world, their plain
 mean, "mean7"), research/moat/republics.json (the people of the fifteen Soviet republics) and research/moat/parts.json (what the parts of four lands
-make). Everything here follows from those three files: run it again when they change, then land.py, then the builders of places (build.py, build_companies.py, build_rivers.py, build_power.py, build_sky.py).
+make). Everything here follows from those three files: run it again when they change, then land.py --layout, then the builders of places (build.py, build_companies.py, build_rivers.py, build_power.py, build_sky.py).
 
 - The end of the Soviet Union (25 December 1991) is a jump: the year stands twice in the list, before and after. Until then Ukraine, Belarus,
   Moldova and Central Asia are parts of Moscow's land. Where a land is drawn in several tiles, "parts" says

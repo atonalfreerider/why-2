@@ -109,8 +109,9 @@ def main():
             k, state, ask = t; a = jev.call(state, ask)["answers"]
             return k, {q: round(float(a[q]["score"]) if v["type"] == "score" else noul(a[q]), 3) for q, v in ask.items()}
         failed = []
-        for k, v in jev.ask_each(one, todo, 8, lambda t: f"{t[0]} ({', '.join(t[2])})", failed): done.setdefault(k, {}).update(v)
-        json.dump(done, open(OUT, "w", encoding="utf-8"), indent=0, ensure_ascii=False, sort_keys=True)
+        def save(): jev.save(OUT, done, indent=0, ensure_ascii=False, sort_keys=True)
+        for k, v in jev.ask_each(one, todo, 8, lambda t: f"{t[0]} ({', '.join(t[2])})", failed): done.setdefault(k, {}).update(v); save()
+        save()
         jev.stop_if_failed(failed, len(todo), OUT)
     print(len(todo), "asked now,", len(done), "things in all")
 

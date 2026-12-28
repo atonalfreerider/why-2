@@ -454,7 +454,8 @@ The narrow places take `year=2` (the third year), `place=0` (its card; `none` cl
 `Tools/frontier/land.py` cuts the lands out of NASA's night picture (public domain), sizes them by those shares, lets neighbours
 pull and coasts push until every year and every lever has its layout, and writes `ground.bytes` and `land.json`. The layout is
 not found twice alike, so a plain run keeps the places that `land.json` has and remakes the outlines and the ground; `--fields` remakes only the ranks,
-and `--layout` looks for new places (seven minutes). Whatever has places is made again after it: `build.py`,
+and `--layout` looks for new places (seven minutes). After new shares of power it is needed: a run whose lands would grow into each other in their
+old places stops and says so. Whatever has places is made again after it: `build.py`,
 `build_rivers.py`, `build_companies.py`, `build_sky.py`, `build_future.py`, `build_power.py`. `Tools/frontier/build.py` assembles `world.json` from
 `research/*.json` (each value with source, date and link), `wealth-curves.json` (World Inequality Database) and what Jev judged.
 Each other file of `Assets/Resources/Data/frontier` has the script of its name: `build_companies.py`, `build_money.py`,

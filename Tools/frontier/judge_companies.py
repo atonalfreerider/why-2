@@ -60,8 +60,9 @@ def main():
     todo = [c for c in items if c["id"] not in done]
     if todo and not jev.available(): sys.exit("no Jev credential")
     failed = []
-    for key, out in jev.ask_each(ask, todo, 10, lambda c: c["id"], failed): done[key] = out
-    json.dump(done, open(OUT, "w", encoding="utf-8"), indent=0, ensure_ascii=False)
+    def save(): jev.save(OUT, done, indent=0, ensure_ascii=False)
+    for key, out in jev.ask_each(ask, todo, 10, lambda c: c["id"], failed): done[key] = out; save()
+    save()
     jev.stop_if_failed(failed, len(todo), OUT)
     print(f"{len(done)} companies judged ({len(todo)} new)")
     for c in sorted(items, key=lambda c: -done[c["id"]]["desire"]):

@@ -48,14 +48,15 @@ def main():
         return {f"{s['id']}>{b['id']}": [round(a[f"own{k}"]["noul"], 3), round(a[f"stops{k}"]["score"], 3)] for k, s in enumerate(some)}
 
     failed = []
-    for r in jev.ask_each(ask, todo, 16, lambda j: f"{j[0]['id']} ({len(j[1])} suppliers from {j[1][0]['id']} on)", failed): done.update(r)
-    json.dump(done, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
-    jev.stop_if_failed(failed, len(todo), OUT)
+    def save(): jev.save(OUT, done, ensure_ascii=False, indent=0, sort_keys=True)
+    for r in jev.ask_each(ask, todo, 16, lambda j: f"{j[0]['id']} ({len(j[1])} suppliers from {j[1][0]['id']} on)", failed): done.update(r); save()
+    save()
     name = {n["id"]: n for n in N}
     found = sorted(((o * s, k, o, s) for k, (o, s) in done.items() if o >= .7 and s >= 1.8), reverse=True)
     for w, k, o, s in found:
         a, b = k.split(">")
         if a in name and b in name and (name[a]["kindOf"], name[b]["kindOf"]) not in written: print(f"{b:22} needs {a:22} uses it itself {o:.2f}   stops {s:.2f}")
+    jev.stop_if_failed(failed, len(todo), OUT)       # after the list, which goes only through answers that are there
 
 
 if __name__ == "__main__": main()

@@ -144,24 +144,33 @@ def main():
     }
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)
+    jev.written(out_path)
     print(f"wrote {out_path}: {len(items)} items, model {model}, {tokens} tokens")
 
 
 def judge(job):
+    """The whole response for one item. jev.py, run as a program, prints only the answers, so it is called here; on
+    Windows jev.ps1, which knows the key file there, prints the whole response."""
     _, iid, _, state = job
+    if os.name != "nt":
+        for attempt in range(3):
+            try:
+                return jev.call(state, QUESTIONS)
+            except RuntimeError:
+                if attempt == 2:
+                    raise
     request = {"state": state, "questions": QUESTIONS}
     fd, path = tempfile.mkstemp(suffix=".json", prefix="jev-")
     with os.fdopen(fd, "w", encoding="utf-8") as f:
         json.dump(request, f)
     try:
+        cmd = ["powershell", "-NoProfile", "-File", os.path.join(ROOT, "Tools", "jev.ps1"), "-RequestPath", path]
         for _attempt in range(3):
-            if os.name == "nt":
-                cmd = ["powershell", "-NoProfile", "-File", os.path.join(ROOT, "Tools", "jev.ps1"), "-RequestPath", path]
-            else:
-                cmd = [sys.executable, os.path.join(ROOT, "Tools", "jev.py"), path]
             run = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
             if run.returncode == 0:
-                return json.loads(run.stdout)
+                response = json.loads(run.stdout)
+                if not jev.unanswered(response, QUESTIONS):
+                    return response
         print(f"{iid}: {run.stderr.strip().splitlines()[0] if run.stderr.strip() else 'failed'}", file=sys.stderr)
         return None
     finally:

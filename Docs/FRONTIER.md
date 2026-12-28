@@ -146,9 +146,10 @@ Nothing switches off on the way down; the light you fly to splits into the light
 
 ### One person
 
-At the bottom of the zoom stands one head in a pool of light (`FrontierPersonLayer`). One river runs low from their feet to a wall
-of five courses, what they fear; the other climbs to five blossoms, what they want; both are as wide as the dollars a day
-that go there, and coloured by what the money buys. What stays goes into the ground as gold roots, and where nothing stays it says so. Around them their people light up,
+At the bottom of the zoom stands one head in a pool of light (`FrontierPersonLayer`). What they earn is parted in the mind:
+one river leaves it at the nape for a wall of five courses, what they fear; the other leaves at the brow and climbs to five crowns
+of cut plates, what they want, one plate for each cent of their dollar. Both are as wide as the dollars a day that go there, and
+coloured by what the money buys. What stays goes into the ground as gold roots, and where nothing stays it says so. Around them their people light up,
 nearest first, with one outline round the kin (`FrontierTribe`). Beads of help go over and come back; whoever stops giving goes dark;
 and now and then everybody turns to the same star. That is tit for tat, kin and imitation, played and not explained. The card's three
 bars of temper are solid as far as such a trait is inherited, and loose grain for what life adds. The year ages the same person from

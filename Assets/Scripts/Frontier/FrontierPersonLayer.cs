@@ -1433,8 +1433,8 @@ namespace Why.Frontier
         }
 
         /// <summary>
-        /// What is earned runs through the mind: close to the person a river leaves the ground and passes in at the nape, or comes out at
-        /// the brow, <paramref name="high"/> of the height of their head.
+        /// What they earn is parted in the mind: close to the person a river runs over the ground, for it leaves them at the nape or at the
+        /// brow, <paramref name="high"/> of the height of their head.
         /// </summary>
         static void Raise(Way way, float high)
         {
@@ -1682,7 +1682,7 @@ namespace Why.Frontier
         /// <summary>A river wells up at the feet and is as wide as it gets a little further on.</summary>
         static float Spring(float s) => Mathf.SmoothStep(0, 1, Mathf.Clamp01(s / 0.09f));
 
-        /// <summary>The light of a river: rises at the feet, runs out where it ends.</summary>
+        /// <summary>The light of a river: rises where it leaves the mind, runs out where it ends.</summary>
         static float Run(float s) => Spring(s) * Mathf.SmoothStep(0, 1, Mathf.Clamp01((1 - s) / 0.12f));
 
         void Rivers()

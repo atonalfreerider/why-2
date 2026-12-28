@@ -59,6 +59,9 @@ namespace Why.Frontier
         /// </summary>
         static float CrownHalf => ChainRoot.Upright ? 100 : 140;
 
+        /// <summary>A screen held upright that is not twice as high as it is wide: under the rings there is room for the words, but not for those who try as well.</summary>
+        static bool Squat => ChainRoot.Upright && Screen.height < 1.9f * Screen.width;
+
         /// <summary>No plate is drawn larger than this: one who keeps little has a small crown, and it stays small beside its rivals.</summary>
         const float Largest = 40;
 
@@ -352,7 +355,8 @@ namespace Why.Frontier
             float outer = m.Any ? MoatRings.Outer(Lie(n, px)) * px : reach * px, over = (Raised(b.At, b.Tall).y + b.Tall - middle.y) * px;
             px *= scale;
             // all of it in the middle of what is free, from the front of the outermost ring to the end of the words over the crown
-            float low = (Span.x - 0.5f) * high / scale, most = (Span.y - 0.5f) * high / scale, up = tall && m.Any ? 0.12f * high / scale : low;
+            // on a short upright one a little higher still, where no gold falls in from above
+            float low = (Span.x - 0.5f) * high / scale, most = (Span.y - 0.5f) * high / scale, up = tall && m.Any ? 0.12f * high / scale + (Squat ? Mathf.Max(0, 84 - Gap(Pours(n))) : 0) : low;
             for (int k = 0; k < 5 && !(tall && m.Any); k++)
             {
                 (float from, float to) = Ends(up, m.Any ? outer : 120, over + Room(m, Pours(n)), scale);
@@ -645,7 +649,7 @@ namespace Why.Frontier
             float px = moat.Any ? Across(node) / reach : Mathf.Min(1.1f * 26 / row, (ChainRoot.Upright ? 110 : 200) / reach);
             unit = 1 / Mathf.Max(1e-3f, px);
             ring = moat.Any ? Lie(node, px) : new MoatRings.Shape { Middle = Crown };
-            int shape = (ChainRoot.Upright ? 1 : 0) + 2 * i;
+            int shape = (Squat ? 2 : ChainRoot.Upright ? 1 : 0) + 3 * i;
             if (laid == shape && (laidAt - Centre).sqrMagnitude < 1e-8f * row && Mathf.Abs(laidSize / px - 1) < 1e-3f) return;
             laid = shape;
             laidAt = Centre;
@@ -665,6 +669,15 @@ namespace Why.Frontier
                 float reach = Middle / unit, step = tall ? 44 : reach > 140 ? 46 : 54;
                 r.Rest = Crown + new Vector3(side * (reach + (tall ? 46 : 62) + step * n + 9 * (Hash(k, 3) - 0.5f)), (Hash(k, 5) - 0.5f) * 34 - 4, (Hash(k, 7) - 0.3f) * 60) * unit;
                 r.Root = new Vector3(r.Rest.x + side * 14 * unit, r.Rest.y - 640 * unit, r.Rest.z);
+            }
+            else if (tall && Squat)
+            {
+                // nor under the words: they stand to the left of the stem, across it from them
+                Vector2 at = (named < 2 ? new[] { new Vector2(-300, 480) } : named < 3 ? new[] { new Vector2(-405, 440), new Vector2(-215, 555) } :
+                    new[] { new Vector2(-430, 415), new Vector2(-205, 465), new Vector2(-390, 600) })[Mathf.Min(k, Mathf.Clamp(named, 1, 3) - 1)];
+                r.Angle = -0.5f * Mathf.PI + at.x / 900;
+                r.Rest = ring.Middle + new Vector3(at.x * unit, -at.y * unit / 0.866f, 0);
+                r.Root = r.Rest + new Vector3(0.1f * at.x * unit, -520 * unit, 0);
             }
             else if (tall)
             {

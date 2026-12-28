@@ -113,6 +113,7 @@ namespace Why.Axis
         Vector3[] screen;        // tick -> screen position of its base, per view
 
         int lastCam = -1, lastWarp = -1, lastLaw = -1, lastWidth, lastHeight;
+        bool lastTour;
 
         /// <summary>No date stands so near a place where a blade of space leaves the line (px at 1080p).</summary>
         const float FootClear = 40;
@@ -358,7 +359,9 @@ namespace Why.Axis
             if (settle >= 0 && settle-- == 0) Words(ctx, rig.Cam);
 
             int width = Screen.width, height = Screen.height;
-            if (rig.Version == lastCam && GraphWarp.Version == lastWarp && SpaceLaw.Version == lastLaw && width == lastWidth && height == lastHeight)
+            // (a tour that begins or ends changes what stands beside the Big Bang's date, though nothing moves)
+            bool tour = GraphRoot.Instance != null && GraphRoot.Instance.TourActive;
+            if (rig.Version == lastCam && GraphWarp.Version == lastWarp && SpaceLaw.Version == lastLaw && width == lastWidth && height == lastHeight && tour == lastTour)
             {
                 return;
             }
@@ -375,6 +378,7 @@ namespace Why.Axis
             lastLaw = SpaceLaw.Version;
             lastWidth = width;
             lastHeight = height;
+            lastTour = tour;
 
             Camera cam = rig.Cam;
             float ui = LabelSystem.UiScale;

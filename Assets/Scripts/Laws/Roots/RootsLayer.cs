@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using Unity.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using Why.Axis;
@@ -338,6 +339,15 @@ namespace Why.Laws
             }
             else
             {
+                // a flight that has arrived leaves nothing to creep after: what crept moved the names once more, after they had their places.
+                // (one that a hand broke off goes on softly from where it is)
+                if (leading && !rig.Flying && Same(rig.Pose, rig.Home))
+                {
+                    float alpha = lay.Alpha;
+                    lay = want;
+                    lay.Alpha = alpha;
+                }
+
                 leading = false;
                 lay = Lay.Move(lay, want, k);
                 lay.Alpha = Mathf.MoveTowards(lay.Alpha, want.Alpha, dt * 0.8f);
@@ -601,12 +611,14 @@ namespace Why.Laws
         }
 
         /// <summary>Whether the view still stands where the near look put it, or is on its way there.</summary>
-        bool Stands(CameraRig rig)
+        bool Stands(CameraRig rig) => Same(rig.Flying ? rig.Home : rig.Pose, lookPose);
+
+        /// <summary>Whether two poses show the same picture.</summary>
+        static bool Same(CameraPose at, CameraPose to)
         {
-            CameraPose at = rig.Flying ? rig.Home : rig.Pose;
-            float near = 0.01f * lookPose.Distance;
-            return (at.Target - lookPose.Target).magnitude < near && Mathf.Abs(at.Distance - lookPose.Distance) < near &&
-                Quaternion.Angle(Quaternion.Euler(at.Pitch, at.Yaw, 0), Quaternion.Euler(lookPose.Pitch, lookPose.Yaw, 0)) < 0.5f;
+            float near = 0.01f * to.Distance;
+            return (at.Target - to.Target).magnitude < near && Mathf.Abs(at.Distance - to.Distance) < near &&
+                Quaternion.Angle(Quaternion.Euler(at.Pitch, at.Yaw, 0), Quaternion.Euler(to.Pitch, to.Yaw, 0)) < 0.5f;
         }
 
         /// <summary>A figure's pieces at rest, the fallen on the ground with them, counted from its middle as they lean.</summary>
@@ -717,8 +729,8 @@ namespace Why.Laws
             return left > wide * 0.5f ? left : wide;
         }
 
-        /// <summary>The tour's stop at "The rules" speaks from a card at the left: the fan moves into the room beside it, a little smaller
-        /// where it must.</summary>
+        /// <summary>The tour's stop at "The rules" speaks from a card: at the left of a wide screen, where the fan moves into the room beside it,
+        /// and at the foot of a tall one, where the fan moves up into the room above it. A little smaller where it must.</summary>
         void BesideTheTour(GraphRoot root, CameraRig rig)
         {
             if (stand != Stand.Rules || root.CurrentPreset == null || root.CurrentPreset.Id != RootsFrame.View) return;
@@ -733,18 +745,43 @@ namespace Why.Laws
                 return;
             }
 
-            if (fitted || look >= 0 || ScreenLayout.IsPortrait || tour == null || tour.CurrentStepId != "rules" || !tour.TryGetCardRect(out Rect card)) return;
+            if (fitted || look >= 0 || tour == null || tour.CurrentStepId != "rules" || !tour.TryGetCardRect(out Rect card)) return;
             fitted = true;
             CameraPose whole = root.CurrentPreset.Pose();
             float scale = words.Scale, wide = eye.pixelWidth / scale, high = eye.pixelHeight / scale;
             // canvas units for one of the fan's as the view is taken, and half the breadth of the whole fan
-            float unit = high / (2 * Mathf.Tan(CameraRig.FieldOfView * 0.5f * Mathf.Deg2Rad) * whole.Distance), half = 0;
-            foreach (RootsData.Form form in data.forms) half = Mathf.Max(half, Mathf.Abs(form.At.x) + form.size);
-            float left = card.xMax + 24, right = wide - 24, fits = Mathf.Min(unit, (right - left) / (2 * half));
-            whole.Distance *= unit / fits;
-            whole.Target -= Quaternion.Euler(whole.Pitch, whole.Yaw, 0) * Vector3.right * (((left + right) * 0.5f - wide * 0.5f) / fits);
+            float unit = high / (2 * Mathf.Tan(CameraRig.FieldOfView * 0.5f * Mathf.Deg2Rad) * whole.Distance);
+            if (ScreenLayout.IsPortrait) AboveTheCard(ref whole, card.yMax, high, unit);
+            else
+            {
+                float half = 0;
+                foreach (RootsData.Form form in data.forms) half = Mathf.Max(half, Mathf.Abs(form.At.x) + form.size);
+                float left = card.xMax + 24, right = wide - 24, fits = Mathf.Min(unit, (right - left) / (2 * half));
+                whole.Distance *= unit / fits;
+                whole.Target -= Quaternion.Euler(whole.Pitch, whole.Yaw, 0) * Vector3.right * (((left + right) * 0.5f - wide * 0.5f) / fits);
+            }
+
             from = lay;
             rig.FlyTo(whole, Mathf.Max(1.2f, rig.Flying ? rig.FlightSeconds * (1 - rig.FlightShare) : 0));
+        }
+
+        /// <summary>The whole fan, from what can follow down to the lowest of its figures, between the top of the screen and a card's upper edge.</summary>
+        void AboveTheCard(ref CameraPose whole, float cardTop, float high, float unit)
+        {
+            float sy = RootsFrame.Stretch(true), top = 0, foot = 0;
+            foreach (RootPart p in build.Parts)
+            {
+                if (p.Figure < 0) top = Mathf.Max(top, p.Pivot.y * sy + p.Half);
+            }
+
+            for (int f = 0; f < data.forms.Length; f++) foot = Mathf.Min(foot, data.forms[f].At.y * sy + rest[f].yMin);
+            float from_ = cardTop + 16, to = high - 80, fits = Mathf.Min(unit, (to - from_) / (top - foot));
+            Vector3 up = Quaternion.Euler(whole.Pitch, whole.Yaw, 0) * Vector3.up;
+            // how far above the Big Bang the middle of the picture stands, before and after
+            float was = Vector3.Dot(whole.Target - RootsFrame.BigBang(RootsFrame.Warp()), up);
+            float now = (top + foot) * 0.5f - ((from_ + to) * 0.5f - high * 0.5f) / fits;
+            whole.Distance *= unit / fits;
+            whole.Target += up * (now - was);
         }
 
         void Keys(GraphRoot root, CameraRig rig)
@@ -867,9 +904,11 @@ namespace Why.Laws
             }
 
             Vector2 at = PointerInput.Position;
-            bool ui = HudKit.PointerOverUi() || Hud.SheetUp;
-            bool small = stand != Stand.Rules;
             bool released = PointerInput.ReleasedThisFrame;
+            // at a press and its release the interface is asked afresh: its own answer is from the last movement, and after a card was closed
+            // by key it would still say that the card is under the pointer
+            bool ui = Hud.SheetUp || ((released || PointerInput.PressedThisFrame) && !PointerInput.IsXr ? OverUiNow(at) : HudKit.PointerOverUi());
+            bool small = stand != Stand.Rules;
             RootPart plate = null;
             int other = -1, figure = -1, question = -1;
             if (!ui && !rig.Flying)
@@ -934,6 +973,20 @@ namespace Why.Laws
 
         Vector2 hotAt;
 
+        PointerEventData asked;
+        readonly List<RaycastResult> hits = new List<RaycastResult>(8);
+
+        bool OverUiNow(Vector2 at)
+        {
+            EventSystem events = EventSystem.current;
+            if (events == null) return false;
+            if (asked == null) asked = new PointerEventData(events);
+            asked.position = at;
+            hits.Clear();
+            events.RaycastAll(asked, hits);
+            return hits.Count > 0;
+        }
+
         /// <summary>A place of the screen is on one of the limbs.</summary>
         bool OnLimb(Camera cam, Vector2 at)
         {
@@ -970,7 +1023,8 @@ namespace Why.Laws
         public static float ClearOfWood(Camera cam, Rect name, float gap)
         {
             RootsLayer r = current;
-            if (r == null || !r.built || r.aim.Alpha <= 0 || r.stand != Stand.Cosmos && r.stand != Stand.Everything) return 0;
+            // (during the tour the small fan is not drawn: there is no wood to keep off)
+            if (r == null || !r.built || r.aim.Alpha <= 0 || r.stand != Stand.Cosmos && r.stand != Stand.Everything || GraphRoot.Instance.TourActive) return 0;
             float unit = r.stage.localScale.x * cam.pixelHeight / (2 * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad)), need = 0;
             for (int l = 0; l < r.build.Lines.Length; l++)
             {

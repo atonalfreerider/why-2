@@ -74,7 +74,7 @@ namespace Why.Matter
                 law = SpaceLaw.Version;
                 last = at;
                 still = (at - rested).sqrMagnitude < RestPx * RestPx * LabelSystem.UiScale * LabelSystem.UiScale ? still + dt : 0;
-                if (still <= 0) rested = at;
+                if (still == 0) rested = at;
             }
 
             SpaceShell now = named ?? over;
@@ -117,6 +117,7 @@ namespace Why.Matter
             bool click = pressing && !moved && over != null && !rig.DraggedGround;
             pressing = false;
             if (!click) return;
+            still = float.NegativeInfinity; // what the picture brings under a pointer that has not moved since says nothing
             if (onBody)
             {
                 Come(rig, body, bodyRadius);

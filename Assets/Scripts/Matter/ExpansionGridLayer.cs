@@ -567,8 +567,10 @@ namespace Why.Matter
             if (!(r.FacetPx >= SmallestFacetPx)) yield return $"no facet can be seen in the middle of the {view.Id} view ({r.FacetPx:0.0} px)";
         }
 
+        const double FarOff = 100;
+
         /// <summary>The law is written twice (<see cref="SpaceLaw"/>, WhySpace.hlsl): the graphics card's answers all along the blades of all sizes are
-        /// compared with the code's, once a view.</summary>
+        /// compared with the code's, once a view; what lies farther along than any screen shows (<see cref="FarOff"/> units), by its share of that way.</summary>
         IEnumerable<string> SameLaw(ViewPreset view)
         {
             if (Current == null || view == null || GraphWarp.Animating) yield break;
@@ -599,16 +601,15 @@ namespace Why.Matter
             foreach (Color c in got)
             {
                 double along = SpaceLaw.Now.Along(c.g, c.r), outward = SpaceLaw.Now.Outward(c.r);
-                if (Math.Abs(along) > 100) continue; // far off any screen
-                double off1 = Math.Abs(along - c.b) + Math.Abs(outward - c.a);
-                compared++;
+                double off1 = Math.Abs(along - c.b) / Math.Max(1, Math.Abs(along) / FarOff) + Math.Abs(outward - c.a);
+                if (!double.IsNaN(off1)) compared++;
                 if (off1 <= worst) continue;
                 worst = off1;
                 where = $"{c.r:0.00} e-folds, size {c.g:0.00}: {c.b:0.000}, {c.a:0.000} there, {along:0.000}, {outward:0.000} here";
             }
 
             Debug.Log($"[Why] {LawCheck} {view.Id}: {compared} points compared, off by {worst:0.00000} units at most ({where})");
-            if (compared < n) yield return $"only {compared} points of the law could be compared";
+            if (compared < got.Length) yield return $"only {compared} of {got.Length} points of the law could be compared";
             if (worst > 0.01) yield return $"the shaders' law of space is not the code's: off by {worst:0.0000} units at {where}";
         }
 

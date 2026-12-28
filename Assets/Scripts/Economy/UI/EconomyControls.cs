@@ -108,6 +108,9 @@ namespace Why.Economy.UI
         HudFrame laidOutFrame;
         Vector2 chipSize, readoutSize;
 
+        /// <summary>What "What if?" takes of the readout's row on a tall screen, as it was laid out for.</summary>
+        float beside;
+
         /// <summary>The readout's text, made again only for another year, land or screen shape (the layout also runs while
         /// the HUD's blocks move).</summary>
         string readoutLine = "";
@@ -418,8 +421,9 @@ namespace Why.Economy.UI
             // the size the canvas has on this screen (on the frame the screen changes shape, the canvas itself may still
             // have its old size); the HUD's blocks as they are now (they move with the orientation, the F3 stats, ...)
             HudFrame frame = hud.Measure(canvasRect, UiFactory.CanvasSize);
-            if (!dirty && frame.Near(laidOutFrame)) return;
+            if (!dirty && frame.Near(laidOutFrame) && beside == HillControls.Beside) return;
             dirty = false;
+            beside = HillControls.Beside;
             laidOutFrame = frame;
             Layout(frame);
         }
@@ -517,7 +521,16 @@ namespace Why.Economy.UI
             if (readoutText.text != readoutLine) readoutText.text = readoutLine;
             bool hasReadout = readoutLine.Length > 0;
             if (hasReadout) readoutFade.Show(true);
-            Vector2 text = hasReadout ? HudKit.FitText(readoutText, EconomyUiLayout.ReadoutMaxWidth(f) - 2 * HudKit.Pad) : Vector2.zero;
+            // upright "What if?" stands in the same row: the numbers are written a little smaller rather than over it or in more lines
+            float most = EconomyUiLayout.ReadoutMaxWidth(f) - 2 * HudKit.Pad - beside;
+            readoutText.fontSize = HudKit.SizeSmall;
+            if (hasReadout && beside > 0)
+            {
+                float natural = HudKit.FitText(readoutText, 4096).x;
+                if (natural > most) readoutText.fontSize = HudKit.SizeSmall * Mathf.Max(0.85f, 0.995f * most / natural);
+            }
+
+            Vector2 text = hasReadout ? HudKit.FitText(readoutText, most) : Vector2.zero;
             readoutSize = new Vector2(Mathf.Ceil(text.x + 2 * HudKit.Pad), Mathf.Max(ReadoutHeight, text.y + 8));
             HudKit.PlaceTopLeft(readoutText.rectTransform, HudKit.Pad, 0, new Vector2(text.x, readoutSize.y));
             readoutBox = hasReadout ? EconomyUiLayout.Readout(f, chipBox, readoutSize) : UiBox.Empty;

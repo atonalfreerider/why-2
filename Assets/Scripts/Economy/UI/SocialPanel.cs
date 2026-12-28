@@ -98,7 +98,7 @@ namespace Why.Economy.UI
             sheetHeightAt = w => Content(w - 2 * HudKit.Pad, false);
             Canvas canvas = UiFactory.CreateCanvas("SocialPanel", SortingOrder, transform);
             canvasRect = (RectTransform)canvas.transform;
-            panel = HudKit.FramedPanel(canvasRect, "Social", 0.86f, true);
+            panel = HudKit.FramedPanel(canvasRect, "Social", 0.985f, true);
 
             title = HudKit.Line(panel, "Title", "A SEASON OF TIT FOR TAT", HudKit.SizeSmall, GraphStyle.TextDim, FontStyles.Bold);
             title.characterSpacing = 12;

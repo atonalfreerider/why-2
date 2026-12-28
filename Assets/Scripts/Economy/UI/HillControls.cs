@@ -22,7 +22,10 @@ namespace Why.Economy.UI
         public static void Fold()=>foldRequested=true;
         static bool foldRequested;
         /// <summary>The closed chip's size and the open panel's (reference pixels).</summary>
-        const float ChipWidth = 132, ChipHeight = 38, PanelWidth = 300, PanelHeight = 330;
+        const float ChipWidth = 132, ChipTall = 92, ChipHeight = 38, PanelWidth = 300, PanelHeight = 330;
+
+        /// <summary>On a tall screen the closed chip and the year's numbers share one row: what the numbers must leave free at its left (0: nothing).</summary>
+        internal static float Beside { get; private set; }
         GraphRoot root;
         RectTransform panel, canvasRect;
         TextMeshProUGUI text;
@@ -93,7 +96,7 @@ namespace Why.Economy.UI
             // the tour's cards carry their own key and caveats; a scenario chip over them only competed for the eye
             bool show=!root.TourActive&&LandView.PresetId!="section";
             panel.gameObject.SetActive(show);
-            if(!show){Occupied=UiBox.Empty;return;}
+            if(!show){Occupied=UiBox.Empty;Beside=0;return;}
             if(Program==null||snapshot==null)return;
             if(foldRequested){foldRequested=false;expanded=false;}
             // a group picked on the land opens the scenario on it; one picked inside the explorer leaves the explorer open
@@ -132,13 +135,17 @@ namespace Why.Economy.UI
             toggle.GetComponentInChildren<TextMeshProUGUI>().text=expanded?"What if? ▼":"What if? ►";
             // Closed, the chip is just its button; open, the panel keeps proportional on portrait screens. It stands under the
             // HUD's title, whose panel grows with the view's subtitle.
-            float width=expanded?Mathf.Min(PanelWidth,UiFactory.CanvasSize.x-2*HudKit.Margin):ChipWidth;panel.sizeDelta=new Vector2(width,expanded?PanelHeight:ChipHeight);
             hud??=new HudBlocks(root);
             HudFrame f=hud.Measure(canvasRect,UiFactory.CanvasSize);
+            float width=expanded?Mathf.Min(PanelWidth,UiFactory.CanvasSize.x-2*HudKit.Margin):f.Portrait?ChipTall:ChipWidth;panel.sizeDelta=new Vector2(width,expanded?PanelHeight:ChipHeight);
+            ((RectTransform)toggle.transform).sizeDelta=new Vector2(Mathf.Min(116,width-16),23);
             float top=Mathf.Round(EconomyUiLayout.TitleBottom(f)+f.Gap);
+            // upright the closed chip stands left of the year's numbers; open, the panel hangs beneath them
+            Beside=f.Portrait&&!expanded?width+f.Gap:0;
+            if(f.Portrait&&expanded&&!EconomyControls.Occupied.IsEmpty)top=Mathf.Max(top,Mathf.Round(EconomyControls.Occupied.Bottom+f.Gap));
             if(Mathf.Abs(panel.anchoredPosition.y+top)>.5f||Mathf.Abs(panel.anchoredPosition.x-f.Margin)>.5f)panel.anchoredPosition=new Vector2(f.Margin,-top);
             Occupied=new UiBox(panel.anchoredPosition.x,-panel.anchoredPosition.y,width,panel.sizeDelta.y);
         }
-        void OnDestroy(){PlayerMindProgram.Active=null;Occupied=UiBox.Empty;}
+        void OnDestroy(){PlayerMindProgram.Active=null;Occupied=UiBox.Empty;Beside=0;}
     }
 }

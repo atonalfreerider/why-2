@@ -95,6 +95,8 @@ Shader "Why/PnRiver"
                 float s = a.x * _River.x, ring = _River.w;
                 float2 at = float2(s, 0), own = Cord(a.x, a.z) * PN_CORD;
                 gold = 0;
+                float3 q = 0;
+                bool falls = false;
                 if (ring < -0.5)
                 {
                     // past somebody who owns a share of the firm it only runs by: its way says where (PersonRiverLayer), nothing is drawn together
@@ -125,24 +127,28 @@ Shader "Why/PnRiver"
                     cord = 1 - smoothstep(0.0, 0.55, back);
                     float3 fall = Bend(float3(0, 0, 0), float3(0, -0.50, 0.04), float3(0, -0.86, -0.22), float3(0, -1.45, -1.30), back);
                     float wide = lerp(own.x, a.x * min(_River.x, 2.4) * 0.45, smoothstep(0.15, 1.0, back));
-                    return PnCourseAt(0).at + fall + float3(wide, own.y * (1 - back), 0);
+                    q = PnCourseAt(0).at + fall + float3(wide, own.y * (1 - back), 0);
+                    falls = true;
                 }
 
-                // straight pieces with small kinks, not in the cord and not far off; behind the head smooth curves
-                at += Kink(i, p, a.z) * 0.022 * (1 - cord) * (1 - smoothstep(2.0, 2.6, p)) * (1 - gold) * smoothstep(0.0, 0.3, p);
-                float3 q = bed.at + bed.side * at.x * bed.wide;
-                q.y += at.y;
-                // spring from the heads of those who pay
-                float g = _Spring.z * smoothstep(_Spring.x, _Spring.y, p);
-                q.x = lerp(q.x, c.w + own.x * 0.5, g);
-                q.y = lerp(q.y, c.z + own.y * 0.5, g);
-                // and through the head of everyone who works for them
-                int n = (int)_PnRocks;
-                for (int k = 0; k < n; k++)
+                if (!falls)
                 {
-                    float4 r = _PnRock[k];
-                    float u = (p - r.y) / 0.42, pull = exp(-u * u) * (1 - smoothstep(0.20, 0.52, abs(s - r.x))) * r.z;
-                    q.xy = lerp(q.xy, float2(r.x, r.w) + own, pull);
+                    // straight pieces with small kinks, not in the cord and not far off; behind the head smooth curves
+                    at += Kink(i, p, a.z) * 0.022 * (1 - cord) * (1 - smoothstep(2.0, 2.6, p)) * (1 - gold) * smoothstep(0.0, 0.3, p);
+                    q = bed.at + bed.side * at.x * bed.wide;
+                    q.y += at.y;
+                    // spring from the heads of those who pay
+                    float g = _Spring.z * smoothstep(_Spring.x, _Spring.y, p);
+                    q.x = lerp(q.x, c.w + own.x * 0.5, g);
+                    q.y = lerp(q.y, c.z + own.y * 0.5, g);
+                    // and through the head of everyone who works for them
+                    int n = (int)_PnRocks;
+                    for (int k = 0; k < n; k++)
+                    {
+                        float4 r = _PnRock[k];
+                        float u = (p - r.y) / 0.42, pull = exp(-u * u) * (1 - smoothstep(0.20, 0.52, abs(s - r.x))) * r.z;
+                        q.xy = lerp(q.xy, float2(r.x, r.w) + own, pull);
+                    }
                 }
 
                 return q;

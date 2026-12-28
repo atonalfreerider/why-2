@@ -118,8 +118,13 @@ namespace Why.UI
             lenses.Keys(kb);
             modes.Keys(kb);
             if (kb.digit0Key.wasPressedThisFrame) FrontierReadout.World();
-            // the pointer lets go of the pick by itself; with no card open the same key stops the placing
-            if (kb.escapeKey.wasPressedThisFrame && !cardWasOpen) FrontierState.Placing = false;
+            // the pointer lets go of the pick by itself; with no card open the same key stops the placing, and after that, near the ground of the
+            // map with nothing picked, it leads back to the whole of it
+            if (!kb.escapeKey.wasPressedThisFrame || cardWasOpen) return;
+            if (FrontierState.Placing) FrontierState.Placing = false;
+            else if (FrontierMode.Now == Mode.Where && FrontierState.Picked == null && !FrontierWalk.Running && !Hud.SheetUp && root.CurrentPreset?.Id == FrontierRoot.View &&
+                     FrontierRoot.Distance < 0.6f * root.CurrentPreset.Pose().Distance)
+                FrontierPlaces.GoWorld();
         }
 
         void LateUpdate()

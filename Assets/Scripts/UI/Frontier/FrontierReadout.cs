@@ -98,6 +98,10 @@ namespace Why.UI
         /// <summary>What stands there once the first words have been read: who is gold.</summary>
         static readonly string Colors = Gold + " owns most, or is watched by millions.\n" + Now("Drag the sea.");
 
+        /// <summary>The same two on a phone while a card lies over the ruler and its ring: no hand is asked for what cannot be seen.</summary>
+        static readonly string FirstUnder = First.Substring(0, First.IndexOf("<b>", System.StringComparison.Ordinal) - 1),
+            ColorsUnder = Colors.Substring(0, Colors.IndexOf("<b>", System.StringComparison.Ordinal) - 1);
+
         /// <summary>So long the first words stand alone.</summary>
         const float FirstSeconds = 6f;
 
@@ -192,6 +196,9 @@ namespace Why.UI
 
         /// <summary>The way back to the clock: at the other end of its row stands what rules here, on an upright screen.</summary>
         public static RectTransform BackRow { get; private set; }
+
+        /// <summary>On an upright screen: how far down from the top of it the sentence and the line under it reach (canvas units).</summary>
+        public static float HeadFoot { get; private set; }
 
         /// <summary>The headline as it stands on the screen now.</summary>
         public static string Saying { get; private set; }
@@ -375,7 +382,8 @@ namespace Why.UI
             act = null;
             if (FrontierWalk.Running) return FrontierWalk.Line;
             if (FrontierMode.Now != Mode.Where) return Mine?.Sentence?.Invoke() ?? "";
-            if (FrontierState.TrueHeight && Reach <= Reach.Land) return TrueHeight;
+            // (laid flat the camera comes so low that it counts as being at a city: nothing is uphill there)
+            if (FrontierState.TrueHeight && Reach <= Reach.City) return TrueHeight;
             bool placed = FrontierState.You != null, wants = placed && FrontierState.Goal > 0, seen = Reach <= Reach.City;
             if (FrontierState.Placing && !(wants && seen))
             {
@@ -436,6 +444,7 @@ namespace Why.UI
         {
             string now = Words(out Action act);
             if (now == First && opened > FirstSeconds) now = Colors;
+            if (portrait && carded) now = now == First ? FirstUnder : now == Colors ? ColorsUnder : now;
             if (now != wanted)
             {
                 wanted = now;
@@ -480,6 +489,8 @@ namespace Why.UI
             // on a wide screen nothing stands under the next year's one line but its grey words: they come close
             if (!(FrontierMode.Now == Mode.Next && NextState.Away && !portrait && !FrontierWalk.Running)) s.y = Mathf.Max(s.y, block);
             y += s.y + (portrait ? 12 : 18);
+            // (the path, or how many people there are, stands on that line)
+            HeadFoot = -head.anchoredPosition.y + y + 11;
             // the walk's buttons stand under its sentence, in the path's place
             FrontierWalk.RowAt = new Vector2(head.anchoredPosition.x, s.y + 14 - head.anchoredPosition.y - sentence.Rect.anchoredPosition.y);
             HudKit.PlaceTopLeft(path, 0, 0, new Vector2(width, y));
@@ -530,6 +541,17 @@ namespace Why.UI
 
             int z = Reach >= Reach.Land && FrontierRoot.FocusTile >= 0 ? land.Tiles[FrontierRoot.FocusTile].Zone : -1;
             int c = z >= 0 && Reach >= Reach.City ? FrontierPlaces.CityNear(new Vector2(at.x, at.z), z, 0.10f + 0.35f * d) : -1;
+            // the land the camera looks at, whatever the path says below
+            int looked = z;
+            // on a phone the middle of the screen lies under the card: the path says the land the card does
+            if (portrait && carded && z >= 0 && picked != null && picked.Kind == "zone")
+            {
+                z = picked.Zone;
+                c = -1;
+            }
+
+            // laid flat, no land and no city stands out under one
+            if (FrontierState.TrueHeight && Reach <= Reach.City) z = c = -1;
             string w = null;
             // what is picked ends the path while it is in sight
             if (z >= 0 && picked != null && (picked.World - FrontierRoot.ToWorld(at)).magnitude < 1.2f * d)
@@ -576,7 +598,7 @@ namespace Why.UI
             }
 
             // once one has gone on to the cities of another land, what was picked before is let go
-            if (picked != null && picked.Kind != "you" && z >= 0 && z != picked.Zone && Reach >= Reach.City && !root.Rig.Flying)
+            if (picked != null && picked.Kind != "you" && looked >= 0 && looked != picked.Zone && Reach >= Reach.City && !root.Rig.Flying)
             {
                 // over the ground: a company or a star hangs high above it
                 Vector3 off = FrontierRoot.ToFrontier(picked.World) - at, gone = at - heldFrom;

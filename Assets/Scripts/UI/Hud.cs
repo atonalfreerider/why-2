@@ -154,11 +154,11 @@ namespace Why.UI
             // built while active so every text can be measured; the fades are created afterwards. The track first: its shade
             // lies under the other words
             FrontierShown = false;
-            if (Universe) track = new HudTimeTrack(content, root.Focus, GraphRoot.OpenScene);
+            if (Universe) track = new HudTimeTrack(content, (p, s) => Choose(p, s), GraphRoot.OpenScene);
             BuildTitle(content);
             float stackTop = BuildTopButtons(content);
             legend = new HudLegend(content);
-            if (track == null) presetBar = new HudPresetBar(content, p => root.Focus(p));
+            if (track == null) presetBar = new HudPresetBar(content, p => Choose(p));
             // the graph's labels keep out from under the track or bar while it shows (it fades out for the tour)
             RectTransform way = track != null ? track.Rect : presetBar.Rect;
             LabelSystem.KeepClear(way);
@@ -195,6 +195,14 @@ namespace Why.UI
         }
 
         // ------------------------------------------------------------------ building
+
+        /// <summary>A view chosen on the bar or the track. On an upright screen an open card of a rule would lie over it, the same view
+        /// chosen anew as well: it goes.</summary>
+        void Choose(ViewPreset p, float seconds = 2.2f)
+        {
+            if (ScreenLayout.IsPortrait) Laws.LawDesk.Show(null);
+            root.Focus(p, seconds);
+        }
 
         /// <summary>
         /// The view's title block: brand, title and subtitle on a panel that grows with them (the subtitle in full text color,

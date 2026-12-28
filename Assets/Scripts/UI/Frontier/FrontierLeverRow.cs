@@ -19,7 +19,7 @@ namespace Why.UI
         const float Size = 15, Gap = 17, Part = 34;
 
         /// <summary>On a phone, the button beside the question with the air before it.</summary>
-        const float Button = 114;
+        const float Button = 114, Raised = 8;
 
         readonly RectTransform row, underline;
         readonly Image line;
@@ -32,13 +32,13 @@ namespace Why.UI
         public static float Up { get; private set; }
 
         /// <summary>By how much the rest of a phone's page makes room for it.</summary>
-        public float Takes => open && ScreenLayout.IsPortrait ? 20 : 0;
+        public float Takes => open && ScreenLayout.IsPortrait ? 20 + Raised : 0;
 
         public FrontierLeverRow(RectTransform parent)
         {
             row = UiFactory.Rect(parent, "Levers");
             PowerShares shares = FrontierRoot.Land?.Shares;
-            string[] called = { "All", "Makes", "Arms", "Bombs", "Currency", "Knows", "Owns", "Sells", "Head count" };
+            string[] called = { "All", "Makes", "Arms", "Bombs", "Currency", "Knows", "Owns", "Sells", "Size by people" };
             for (int i = 0; i < words.Length; i++)
             {
                 Measure m = i < PowerShares.Count ? (Measure)i : Measure.People;
@@ -65,7 +65,8 @@ namespace Why.UI
             if (portrait)
             {
                 // on a phone it stands in the question's row, up against the button
-                y += High;
+                // (the shares stand a little higher, clear of the button below them)
+                y += High + Raised;
                 x = size.x - 2 * HudKit.PortraitMargin - Button - words[All].Fit();
             }
 

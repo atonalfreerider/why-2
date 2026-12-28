@@ -65,8 +65,12 @@ namespace Why.UI
 
         public bool Open { get; private set; }
 
+        /// <summary>The list of hits is down: what stands in its place steps back.</summary>
+        public static bool Listing { get; private set; }
+
         public FrontierSearch(RectTransform parent)
         {
+            Listing = false;
             box = FrontierUi.Glass(parent, "Search");
             RectTransform area = UiFactory.Rect(box, "Text area").Fill(16, 2, 40, 2);
             area.gameObject.AddComponent<RectMask2D>();
@@ -177,7 +181,7 @@ namespace Why.UI
         void Begin()
         {
             if (Open) return;
-            Open = true;
+            Open = Listing = true;
             openedFrame = Time.frameCount;
             count = 0;
             Gather();
@@ -187,7 +191,7 @@ namespace Why.UI
         void End()
         {
             if (!Open) return;
-            Open = false;
+            Open = Listing = false;
             closed = Time.unscaledTime;
             field.SetTextWithoutNotify("");
             // the hits stay good: a press on one takes the focus from the field, which ends here, before the hit hears of it

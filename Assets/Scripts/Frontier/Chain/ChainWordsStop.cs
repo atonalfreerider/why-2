@@ -50,9 +50,8 @@ namespace Why.Frontier
         /// <summary>Whose work a stop is measured against: the trees of past years are America's.</summary>
         static string WorkIn => ChainState.Net.Moments[ChainState.Net.Now].land == "USA" ? "work in America" : "work in the world";
 
-        /// <summary>How much of all that is worked for goes on, in the same five words; <paramref name="lost"/>: the part of it that is lost, 0 to 1.</summary>
-        internal static string StillDone(int step, bool twoLines) =>
-            Upper(Amounts[step]) + (step == 2 ? " of all " : " ") + WorkIn + (twoLines ? "\n" : " ") + "is still done";
+        /// <summary>How much of the work that the tree shows goes on, in the same five words. Of what it does not draw it knows nothing: that stands on electricity too.</summary>
+        public static string StillDone(int step, bool twoLines) => "Of the work drawn here," + (twoLines ? "\n" : " ") + Amounts[step] + " is still done.";
 
         /// <summary>The number behind that word, for whoever asks for it.</summary>
         internal static string Lost(double lost, int of) => OfAll(lost, of) + " of all " + WorkIn + " is lost";
@@ -283,6 +282,9 @@ namespace Why.Frontier
             foreach (ChainNet.Link l in Main.Feeds)
             {
                 double lost = l.To.Here && !shock.Stops(l.to) ? (0.01 + ChainTreeLaw.Leaves(l.To)) * (1 - shock.Least(l.to)) : 0;
+        /// <summary>All that this tree shows of it, in the same leaves: what the line under the ground is measured against.</summary>
+        public double Drawn => shock.All();
+
                 if (lost <= most) continue;
                 most = lost;
                 best = l.To;

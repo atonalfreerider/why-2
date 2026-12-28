@@ -510,7 +510,7 @@ namespace Why.Frontier
                 changed = true;
             }
 
-            double part = ChainState.Fallen / told.Whole;
+            double part = ChainState.Fallen / Math.Max(1, told.Drawn);
             bool none = part < 5e-5;
             int goes = ChainWords.StopStep((float)(1 - part));
             if (!none && goes != summed)

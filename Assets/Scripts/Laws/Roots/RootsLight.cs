@@ -70,7 +70,8 @@ namespace Why.Laws
             onLimbs = 0;
             if (limbsToo)
             {
-                route[n++] = World(from);
+                // (only where it is drawn: the small fan of "Cosmos" shows no figures and lets its limbs fade out)
+                if (lay.Figures >= 0.05f) route[n++] = World(from);
                 int side = build.SideLimb[f], main = build.MainLimb[data.forms[f].question];
                 for (int l = 0; l < 2; l++)
                 {
@@ -78,6 +79,7 @@ namespace Why.Laws
                     // from the tip back to where it began (the main limb from its fork, not from the point past it)
                     for (int i = build.Lines[limb].Length - 2; i >= 0 && n < TraceMost - PathPoints - 2; i--)
                     {
+                        if (!Drawn(limb, i)) continue;
                         Vector3 q = LimbPoint(limb, i);
                         // a little before the limb, so that it is seen on it
                         q.z -= 0.16f;
@@ -285,15 +287,22 @@ namespace Why.Laws
             question = -1;
             if (law.from.HasValue && law.from.Value < Beginning)
             {
-                if (law.Forms.Count > 0) question = Array.FindIndex(data.questions, x => x.id == law.Forms[0].question);
+                // (plain loops here and below: an open card asks this in every frame, and nothing is taken for it)
+                for (int i = 0; law.Forms.Count > 0 && question < 0 && i < data.questions.Length; i++)
+                {
+                    if (data.questions[i].id == law.Forms[0].question) question = i;
+                }
+
                 return ViewPresets.Get(RootsFrame.View);
             }
 
             double ago = law.YearsAgo;
             ViewPreset best = null;
             double span = double.MaxValue;
-            foreach (ViewPreset p in ViewPresets.All)
+            IReadOnlyList<ViewPreset> views = ViewPresets.All;
+            for (int i = 0; i < views.Count; i++)
             {
+                ViewPreset p = views[i];
                 // (no margin reaches back past the beginning of time: a view that starts there holds the first moments)
                 if (p.Polar || p.Id == RootsFrame.View || p.YaOld < Math.Min(ago * 1.02, DeepTime.AgeU) || p.YaNew > ago * 0.98) continue;
                 double width = Math.Log((p.YaOld + p.LogOffset) / (p.YaNew + p.LogOffset));

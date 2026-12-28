@@ -375,12 +375,13 @@ namespace Why
 
         public static ViewPreset Get(string id)
         {
-            foreach (ViewPreset p in All)
+            IReadOnlyList<ViewPreset> all = All;
+            for (int i = 0; i < all.Count; i++)
             {
-                if (p.Id == id) return p;
+                if (all[i].Id == id) return all[i];
             }
 
-            return All[0];
+            return all[0];
         }
 
         static double Ya(double calendarYear) => DeepTime.NowYear - calendarYear;

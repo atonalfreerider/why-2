@@ -365,8 +365,8 @@ namespace Why.Laws
             // (a turned screen is left to OnFocus, which comes later in this frame and keeps the near look)
             bool resized = ScreenLayout.Version != lookVersion && ScreenLayout.OrientationVersion == lookTurn;
             // a law's card opens or closes: the near look makes room for it, or takes it back (the room changes with the screen's size
-            // too, which the line above has judged)
-            bool card = ScreenLayout.Version == lookVersion && Mathf.Abs(FreeRight() - lookFree) > 1;
+            // too, which the line above has judged). One who has moved the view by hand keeps it, and the cells stay where they are
+            bool card = ScreenLayout.Version == lookVersion && Mathf.Abs(FreeRight() - lookFree) > 1 && Stands(rig);
             if (look >= 0 && stand == Stand.Rules && (refly || resized || card) && !away)
             {
                 refly = false;
@@ -596,7 +596,17 @@ namespace Why.Laws
             look = question;
             lookVersion = ScreenLayout.Version;
             lookTurn = ScreenLayout.OrientationVersion;
-            root.Rig.FlyTo(question < 0 ? root.CurrentPreset.Pose() : NearPose(question, root.CurrentPreset.Pose()), seconds);
+            lookPose = question < 0 ? root.CurrentPreset.Pose() : NearPose(question, root.CurrentPreset.Pose());
+            root.Rig.FlyTo(lookPose, seconds);
+        }
+
+        /// <summary>Whether the view still stands where the near look put it, or is on its way there.</summary>
+        bool Stands(CameraRig rig)
+        {
+            CameraPose at = rig.Flying ? rig.Home : rig.Pose;
+            float near = 0.01f * lookPose.Distance;
+            return (at.Target - lookPose.Target).magnitude < near && Mathf.Abs(at.Distance - lookPose.Distance) < near &&
+                Quaternion.Angle(Quaternion.Euler(at.Pitch, at.Yaw, 0), Quaternion.Euler(lookPose.Pitch, lookPose.Yaw, 0)) < 0.5f;
         }
 
         /// <summary>A figure's pieces at rest, the fallen on the ground with them, counted from its middle as they lean.</summary>
@@ -689,8 +699,9 @@ namespace Why.Laws
 
         // ------------------------------------------------------------------ room for a card
 
-        /// <summary>How far the near look was laid out to the right.</summary>
+        /// <summary>How far the near look was laid out to the right, and the pose it flew to.</summary>
         float lookFree;
+        CameraPose lookPose;
 
         /// <summary>Whether the fan was set beside the card of the tour's stop.</summary>
         bool fitted;

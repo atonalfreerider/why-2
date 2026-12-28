@@ -514,7 +514,7 @@ namespace Why.Laws
                 float scale = UiFactory.CanvasScale, high = UiFactory.CanvasSize.y;
                 allWords.Place(rig.Cam, allRoot, allMesh, scale, high);
                 tipWords.Place(rig.Cam, allRoot, allMesh, scale, high);
-                oneWords.Place(rig.Cam, oneRoot, oneMesh, scale, high, Drawn);
+                oneWords.Place(rig.Cam, oneRoot, oneMesh, scale, high, Drawn, 1 - 0.6f * (1 - Aside));
                 BehindPointed();
                 // the camera may still be coming; the words follow it once more when it has arrived
                 if (rig.Flying) laid = false;

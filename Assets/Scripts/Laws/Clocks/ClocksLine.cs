@@ -400,9 +400,8 @@ namespace Why.Laws
             float scale = UiFactory.CanvasScale;
             foreach (ClockWords.Word w in pathNames)
             {
-                Vector2 p = w.Text.rectTransform.anchoredPosition * scale;
-                float x = p.x - w.Pivot.x * w.Size.x * scale, y = p.y - w.Pivot.y * w.Size.y * scale;
-                if (screen.x >= x - 6 && screen.x <= x + w.Size.x * scale + 6 && screen.y >= y - 14 * scale && screen.y <= y + w.Size.y * scale + 4) return w.Id;
+                Rect box = oneWords.OnScreen(w, scale);
+                if (screen.x >= box.xMin - 6 && screen.x <= box.xMax + 6 && screen.y >= box.yMin - 14 * scale && screen.y <= box.yMax + 4) return w.Id;
             }
 
             return -1;

@@ -94,13 +94,25 @@ namespace Why.Laws
             return w;
         }
 
+        /// <summary>How large the letters stand that belong to the picture.</summary>
+        float size = 1;
+
+        /// <summary>The box a word takes on the screen, in pixels from the lower left.</summary>
+        public Rect OnScreen(Word w, float scale)
+        {
+            Vector2 whole = (w.Fixed ? 1 : size) * w.Size;
+            return new Rect((w.Text.rectTransform.anchoredPosition - Vector2.Scale(w.Pivot, whole)) * scale, whole * scale);
+        }
+
         /// <summary>The box a word takes in the picture, from the top left.</summary>
         public static Rect Box(Word w) => new Rect(w.At.x - w.Pivot.x * w.Size.x, w.At.y - (1 - w.Pivot.y) * w.Size.y, w.Size.x, w.Size.y);
 
         /// <summary>Lays the words over their places: a place of the picture through the picture's own transform and the camera.</summary>
         /// <param name="drawn">How far those that stand on the screen itself move to the left.</param>
-        public void Place(Camera cam, Transform picture, ClockMesh mesh, float scale, float canvasHigh, float drawn = 0)
+        /// <param name="letters">How large the letters of the picture are: smaller where the picture has made room for a card, or its rows would touch.</param>
+        public void Place(Camera cam, Transform picture, ClockMesh mesh, float scale, float canvasHigh, float drawn = 0, float letters = 1)
         {
+            size = letters;
             for (int i = 0; i < used; i++)
             {
                 Word w = words[i];
@@ -112,6 +124,8 @@ namespace Why.Laws
                     p = s.z > 0 ? new Vector2(s.x / scale, s.y / scale) : new Vector2(-4000, -4000);
                 }
 
+                float grown = w.Fixed ? 1 : letters;
+                if (w.Text.rectTransform.localScale.x != grown) w.Text.rectTransform.localScale = new Vector3(grown, grown, 1);
                 // whole pixels, or the letters swim
                 w.Text.rectTransform.anchoredPosition = new Vector2(Mathf.Round(p.x * scale) / scale, Mathf.Round(p.y * scale) / scale);
             }
@@ -128,7 +142,7 @@ namespace Why.Laws
                 if (time > w.Until) a = Mathf.Clamp01(1 - (time - w.Until) / 0.3f);
                 a = Mathf.Max(a, w.Floor) * w.Alpha;
                 if (hot >= 0 && w.Id >= 0 && w.Id != hot) a *= 0.45f;
-                bool covered = under.width > 0 && (w.Fixed || new Rect(w.Text.rectTransform.anchoredPosition - Vector2.Scale(w.Pivot, w.Size), w.Size).Overlaps(under));
+                bool covered = under.width > 0 && (w.Fixed || new Rect(w.Text.rectTransform.anchoredPosition - size * Vector2.Scale(w.Pivot, w.Size), size * w.Size).Overlaps(under));
                 a *= covered ? 0 : show;
                 if (Mathf.Abs(a - w.Shown) < 0.004f && !(a <= 0 && w.Shown > 0)) continue;
                 w.Shown = a;

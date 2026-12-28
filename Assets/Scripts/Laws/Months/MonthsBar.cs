@@ -11,9 +11,16 @@ namespace Why.Laws
     /// <summary>
     /// The words of "Six months" (<see cref="MonthsLayer"/>): those that stand over places of the picture, and the row of its groups over the
     /// row of "What next". A name lights what it names and opens it. A click on the dark or Escape, with no card open, goes back to the glance.
+    /// Another picture that speaks in the same way (<see cref="ITold"/>) has a bar that only says whose words it writes.
     /// </summary>
-    public sealed class MonthsBar : GraphModule
+    public class MonthsBar : GraphModule
     {
+        /// <summary>The picture whose words these are; null while there is none.</summary>
+        internal virtual ITold Told => MonthsLayer.Now;
+
+        /// <summary>What it is called.</summary>
+        internal virtual string Called => "Six months";
+
         /// <summary>Beside the bar of "What next", under the frontier's cards and search.</summary>
         const int SortingOrder = 41;
 
@@ -46,7 +53,7 @@ namespace Why.Laws
         public override void Init(GraphRoot graphRoot)
         {
             root = graphRoot;
-            canvas = UiFactory.CreateCanvas("Six months", SortingOrder, transform);
+            canvas = UiFactory.CreateCanvas(Called, SortingOrder, transform);
             RectTransform content = UiFactory.Rect(canvas.transform, "Content").Fill();
             sheet = FrontierUi.Sheet(content, "Words");
             sheet.gameObject.AddComponent<GraphicRaycaster>();
@@ -65,25 +72,25 @@ namespace Why.Laws
             foreach (FrontierWord w in words) Destroy(w.Rect.gameObject);
             words.Clear();
             layout = version = tips = -1;
-            MonthsLayer months = MonthsLayer.Now;
+            ITold months = Told;
             if (months == null) return;
             // a text is measured only once it has been active
             fade.Snap(1);
             for (int i = 0; i < months.Groups.Length; i++)
             {
                 int k = i;
-                words.Add(new FrontierWord(groups, months.Groups[i], months.Groups[i], WordSize, FrontierUi.Quiet, () => MonthsLayer.Now?.Choose(k)));
+                words.Add(new FrontierWord(groups, months.Groups[i], months.Groups[i], WordSize, FrontierUi.Quiet, () => Told?.Choose(k)));
             }
 
             fade.Snap(0);
         }
 
         /// <summary>The picture has the screen: not beside the clock, not under the tour.</summary>
-        bool Here => MonthsLayer.Now != null && MonthsLayer.Now.Open && FrontierHud.Shown && FrontierRoot.Here && FrontierMode.Now == Mode.Next && !root.TourActive;
+        bool Here => Told != null && Told.Open && FrontierHud.Shown && FrontierRoot.Here && FrontierMode.Now == Mode.Next && !root.TourActive;
 
         void Update()
         {
-            MonthsLayer months = MonthsLayer.Now;
+            ITold months = Told;
             if (months == null || !months.Open || !Here || HudKit.TypingInField())
             {
                 down = false;
@@ -112,7 +119,7 @@ namespace Why.Laws
             if (fade == null) return;
             float dt = GraphTime.Delta;
             bool here = Here;
-            MonthsLayer months = MonthsLayer.Now;
+            ITold months = Told;
             fade.Speed = here ? 6 : 9;
             fade.Show(here && months.Appear > 0.5f);
             fade.Tick(dt);
@@ -220,7 +227,7 @@ namespace Why.Laws
             lineW = 0;
         }
 
-        void Groups(MonthsLayer months, float dt)
+        void Groups(ITold months, float dt)
         {
             for (int i = 0; i < words.Count; i++)
             {
@@ -241,7 +248,7 @@ namespace Why.Laws
         }
 
         /// <summary>The words of the picture stand where the eye sees their places.</summary>
-        void Places(MonthsLayer months)
+        void Places(ITold months)
         {
             Camera cam = root.Rig.Cam;
             if (cam == null) return;
@@ -264,7 +271,7 @@ namespace Why.Laws
         }
 
         /// <summary>Each word as strong as what it belongs to; what the pointer rests on by its name.</summary>
-        void Lights(MonthsLayer months, float dt)
+        void Lights(ITold months, float dt)
         {
             int pointed = -1, hot = months.Hot;
             bool tipped = months.Tip.Text != null;

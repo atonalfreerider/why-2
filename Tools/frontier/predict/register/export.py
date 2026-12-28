@@ -1,14 +1,16 @@
-"""The two locked files of forecasts as the picture "What we said" shows them (order C, package D of S31).
+"""The three locked files of forecasts as the picture "What we said" shows them (order C, package D of S31).
 
     python3 Tools/frontier/predict/register/export.py            writes Assets/Resources/Data/frontier/said.json from the locked files and what has come since
     python3 Tools/frontier/predict/register/export.py --check    says whether that file still is what this program would write
     python3 Tools/frontier/predict/register/export.py --try F    writes to F with made-up truths, to see what the picture looks like once some are read
 
-The two locked files are read, never touched: this folder's 2026-12.json (22 December 2026) and Tools/laws/today/forecasts-2026-12.json (27 December).
-What came is read from outcomes.json beside this file (how: score.py) and from Tools/laws/today/truth.json (how: settle.py); neither is there before
-something has come. Who was nearer is reckoned by those two programs' own rules. All words and numbers come ready made: the app reckons nothing.
+The locked files are read, never touched: this folder's 2026-12.json (22 December 2026), Tools/laws/today/forecasts-2026-12.json (27 December) and
+Tools/laws/now/forecasts-2027-06.json (28 December). What came is read from outcomes.json beside this file (how: score.py) and from truth.json in the two
+other folders (how: their settle.py); none is there before something has come. Who was nearer is reckoned by those programs' own rules. All words and
+numbers come ready made: the app reckons nothing.
 """
 import datetime
+import importlib.util
 import json
 import math
 import pathlib
@@ -18,6 +20,7 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 LAWS = ROOT / "Tools/laws/today"
+HALF = ROOT / "Tools/laws/now"
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(LAWS))
 import score                                                                                  # noqa: E402
@@ -339,13 +342,99 @@ def today_plates(truth):
     return out
 
 
+# ------------------------------------------------------------------ the half-year: 28 December
+
+ASKED = {"fortnight": "Two weeks\u2019 work in one go", "week-surely": "A week\u2019s work, four times in five", "paid-projects": "Three of four paid projects", "last-exam": "80 of 100 in the hardest exam",
+         "at-the-screen": "75 of 100 at the screen", "new-games": "95 of 100 in new games", "run-27": "A training run above 10\u00b2\u2077", "china-six": "China less than six months behind",
+         "gpt-7": "GPT-7 is out", "claude-6": "Claude 6 is out", "google-10": "Google reads 10,000 trillion pieces", "chatgpt-1500": "1.5 billion on ChatGPT", "firms-28": "28 of 100 firms use AI",
+         "large-firms-55": "55 of 100 large firms use AI", "daily-20": "One in five uses AI daily", "rent-march": "Rent of a chip in March", "rent-june": "Rent of a chip in June",
+         "anthropic-150": "Anthropic at 150 billion a year", "openai-75": "OpenAI at 75 billion a year", "openai-listed": "OpenAI on an exchange", "nvidia-140": "NVIDIA sells for 140 billion",
+         "builders-250": "Four builders spend 250 billion", "builders-less": "Four builders spend less", "tsmc-600": "TSMC sells for 600 billion", "memory-cheaper": "Memory gets cheaper",
+         "ai-venture": "60 of 100 venture dollars into AI", "turbines": "Turbines ordered for 230 billion", "more-power": "America makes more electricity", "dearer-power": "Electricity dearer at home",
+         "oil-80": "Oil above 80 dollars", "china-cars": "Two of three new cars with a plug", "jobless-45": "Unemployment at 4.5", "young-85": "Unemployment of the young at 8.5",
+         "call-centres": "Call centres under 300,000", "programmers": "Fewer work in systems design", "cuts-ai": "20,000 jobs cut for AI", "adverts": "More adverts for software makers",
+         "output": "Output an hour up by 2.5", "fiverr": "Fewer buyers on Fiverr", "upwork": "Less money through Upwork", "founders": "150,000 new firms", "waymo-1500": "1.5 million rides a week",
+         "lorries-million": "A million miles without a driver", "lorries-200": "200 lorries without a driver", "tesla-owners": "Owners\u2019 cars as robot taxis", "fed-475": "America\u2019s interest at 4.75",
+         "bond-5": "Ten-year bonds at 5", "prices-35": "American prices up by 3.5", "growth-2": "America grows by more than 2", "tariff-8": "Tariffs paid at 8 of 100", "le-pen": "Le Pen wins in France",
+         "ceasefire": "A ceasefire in Ukraine", "hormuz": "60 ships a day through Hormuz", "taiwan": "China attacks Taiwan", "leaders": "27 of 29 leaders still there",
+         "one-ai-law": "One AI law for America", "shares-fall": "US shares fall by a fifth", "bitcoin-50": "A bitcoin above 50,000", "gold-4000": "Gold at 4,000"}
+PLACE = {"Machines": "technology", "Use": "technology", "Wheels": "technology", "Money": "firms", "Building": "matter", "Work": "people", "States": "states", "Prices": "states"}
+TOPIC = {"What machines can do": "Machines", "What it costs, who uses it": "Use", "The money": "Money", "Power and matter": "Building", "Work": "Work", "Machines that move": "Wheels", "States": "States", "Prices": "Prices"}
+
+
+def beside(name):
+    """A module of the half-year's folder under a name of its own: settle is there twice."""
+    if str(HALF) not in sys.path:
+        sys.path.append(str(HALF))
+    spec = importlib.util.spec_from_file_location("half_" + name, HALF / (name + ".py"))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def three(v):
+    """A number with three figures, as one says it."""
+    if v is None:
+        return ""
+    if abs(v) >= 1e15:
+        m, e = f"{v:.1e}".split("e")
+        return m + " \u00d7 10" + "".join("\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079"[int(c)] for c in str(int(e)))
+    return (f"{v:,.0f}" if abs(v) >= 100 else f"{v:.3g}").replace("-", "\u2212")
+
+
+def tier_of(made, group):
+    return {"matter": MATTER, "life": LIFE, "mind": MIND}.get(made, STEEL if group in ("States", "Prices") else MIND)
+
+
+def half_plates(truth):
+    half = beside("settle")
+    state = half.same_as_locked()
+    if state != "as it was locked":
+        raise SystemExit("nothing is written: the half-year's forecasts: " + state)
+    words, book = beside("words"), json.loads(half.FILE.read_text(encoding="utf-8"))
+    scales = json.loads((HALF / "kinds.json").read_text(encoding="utf-8"))
+    out = []
+    for i, x in book["lines"].items():
+        name, topic, made, unit, _ = words.W[i]
+        unit = unit if unit.startswith(",") else " " + unit
+        t = truth.get(i)
+        c = None if not t or t.get("came") is None else half.on_the_day(i, t["came"])
+        lo, hi = min(x["eighty"]), max(x["eighty"])
+        bar = rail([lo, hi, x["now"], c], lo=lo, hi=hi, mid=x["middle"], q1=min(x["half"]), q3=max(x["half"]), simple=x["now"], came=c)
+        bar["left"], bar["right"] = three(lo), three(hi)
+        nearer, farther = None, False
+        if c is not None:
+            on = lambda v: half.now.into(v, scales[i]["scale"])
+            nearer, farther = verdict(abs(on(x["middle"]) - on(c)), abs(on(x["now"]) - on(c)))
+        note = "Our rule foretold twice this step. Of steps as large as that about half came before, so half is said." if "whole" in x else ""
+        out.append(dict(id="half." + i, edition=2, group=PLACE[topic], tier=tier_of(made, topic), month=7, read="August 2027", locked=day(book["made"]), name=f"{name}, June 2027",
+                        ask=f"{name}{',' if not unit.startswith(',') else ''}{unit}: where does it stand on 30 June 2027?", ours=f"{three(x['middle'])}{unit}; eight times of ten between {three(lo)} and {three(hi)}",
+                        judged="", simple=f"{three(x['now'])}, as it is now", model="", closes="30 June 2027", who=who(x["where"]), note=note,
+                        came=None if c is None else f"{three(c)}{unit}.", nearer=nearer, farther=farther, rail=bar))
+    plain = sum(q["said"] for q in book["questions"]) / len(book["questions"])
+    for q in book["questions"]:
+        t = truth.get(q["id"])
+        c = None if not t or t.get("came") is None else float(t["came"])
+        nearer, farther = verdict((q["said"] - c) ** 2, (plain - c) ** 2) if c is not None else (None, False)
+        y, m, _ = (int(v) for v in q["by"].split("-"))
+        at = (y - 2027) * 12 + m                           # read in the month after the day it closes
+        said = [f"Money on markets said {of100(q['market'])} in 100; it is counted in."] if q["market"] is not None else []
+        said += [f"A reading model said \u2248 {of100(q['reader'])} in 100. It is not counted."] if q["reader"] is not None else []
+        topic = TOPIC[q["group"]]
+        out.append(dict(id="half." + q["id"], edition=2, group=PLACE[topic], tier=tier_of("matter" if topic in ("Building", "Wheels") else "mind" if topic not in ("States", "Prices") else "", topic),
+                        month=at, read=f"{MONTHS[at % 12]} {2027 + at // 12}", locked=day(book["made"]), name=f"{ASKED[q['id']]}, 2027", ask=q["text"], ours=f"{of100(q['said'])} in 100",
+                        judged="", simple=f"{of100(plain)} in 100, the mean of our own {len(book['questions'])} answers", model=" ".join(said), closes=day(q["by"]), who=who(q["settles"]), note="",
+                        came=None if c is None else "It happened." if c else "It did not happen.", nearer=nearer, farther=farther, rail=rail([], mid=q["said"], simple=plain, came=c, chance=True)))
+    return out
+
+
 def stand(plates, total):
     """The two lines over the wall for a set of plates: how many there are, and how they stand. total: of all, where only a group is shown."""
     read = [p for p in plates if p["came"] is not None]
     if total is None:
-        made = " and ".join(str(int(d.split()[0])) for d in sorted({p["locked"] for p in plates}, key=lambda d: int(d.split()[0])))
+        days = [str(n) for n in sorted({int(p["locked"].split()[0]) for p in plates})]
         # the days and their month stay on one line
-        count = f"{len(plates)} forecasts, made on {made.replace(' and ', ' and' + chr(160))}{chr(160)}December."
+        count = f"{len(plates)} forecasts, made on {', '.join(days[:-1])} and{chr(160)}{days[-1]}{chr(160)}December."
     else:
         count = f"{len(plates)} of the {total} forecasts."
     if not read:
@@ -355,8 +444,8 @@ def stand(plates, total):
     return count, state
 
 
-def build(came, truth, asof):
-    plates = register_plates(came) + today_plates(truth)
+def build(came, truth, asof, halves=None):
+    plates = register_plates(came) + today_plates(truth) + (half_plates(halves or {}) if (HALF / "LOCK").exists() else [])
     groups = []
     for i, w in GROUPS:
         count, state = stand(plates if i == "all" else [p for p in plates if p["group"] == i], None if i == "all" else len(plates))
@@ -373,10 +462,11 @@ def came_so_far():
     register = HERE / "outcomes.json"
     came = json.loads(register.read_text(encoding="utf-8")).get(EDITION, {}) if register.exists() else {}
     truth = json.loads(settle.TRUTH.read_text(encoding="utf-8")) if settle.TRUTH.exists() else {}
+    halves = json.loads((HALF / "truth.json").read_text(encoding="utf-8")) if (HALF / "truth.json").exists() else {}
     # the curtain of today stands after the last month something was read in, and never before the day of locking (December 2026)
-    days = [o["read"] for o in came.values() if o.get("read")] + [o["on"] for o in truth.values() if o.get("on")]
+    days = [o["read"] for o in came.values() if o.get("read")] + [o["on"] for o in [*truth.values(), *halves.values()] if o.get("on")]
     asof = max([(int(d[:4]) - 2027) * 12 + int(d[5:7]) - 1 for d in days] + [-1])
-    return came, truth, asof
+    return came, truth, asof, halves
 
 
 def made_up(until="2028-06"):
@@ -399,7 +489,11 @@ def made_up(until="2028-06"):
         else:
             side = 1 if rng.random() < 0.5 else -1
             truth[x["id"]] = dict(came=round(x["middle"] + side * abs(rng.gauss(0, 0.8)) * abs(x["high"] - x["low"]) / 2.5, 3))
-    return came, truth, last
+    halves = {}
+    if (HALF / "LOCK").exists():
+        book = json.loads((HALF / "forecasts-2027-06.json").read_text(encoding="utf-8"))
+        halves = {i: dict(came=rng.uniform(min(x["eighty"]), max(x["eighty"]))) for i, x in book["lines"].items()} | {q["id"]: dict(came=int(rng.random() < q["said"])) for q in book["questions"]}
+    return came, truth, last, halves
 
 
 def write(data):

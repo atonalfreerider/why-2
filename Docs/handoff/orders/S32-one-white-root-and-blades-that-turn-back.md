@@ -1,6 +1,6 @@
 # S32 One white root, blades that turn back, our own thread, gold that fades to grey
 
-The owner's words of 28 December 2026 (word for word in [direction.md](../direction.md), message 10). They win over everything older.
+The owner's words of 28 December 2026 (word for word in [direction.md](../direction.md), message 10). They win over everything older. *Done the same day; the blades were changed once more by [S37](S37-blades-without-an-end.md).*
 Three sketches show what is meant: [the overall view](S32-overall.jpg), [Cosmos](S32-cosmos.jpg), [The rules](S32-rules.jpg). They are sketches: the
 app draws better (facets, light, depth), but the shapes, the places and the colours are these.
 

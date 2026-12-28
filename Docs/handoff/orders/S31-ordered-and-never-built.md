@@ -1,6 +1,6 @@
 # S31 · Ordered on 22 December, never built; and the phone
 
-From track 1, 28 December 2026 · for track 2 · at work
+From track 1, 28 December 2026 · for track 2 · done the same day
 
 The owner, 28 December 2026: "just feature completion". Four orders of 22 December were never built, and the phone stood first in the table of [2-coding.md](../2-coding.md). Six packages, **A** to **F**, each for one builder with a worktree and a mirror of their own. Rules: [S-common.md](S-common.md), forms: [../forms.md](../forms.md). No film and no sound; what moves is looked at in a few single pictures one after another.
 

@@ -1,6 +1,6 @@
 # S33: laws one can turn, find and meet
 
-From track 1, 28 December 2026 · for track 2 · part A done (merged on 28 December), part B at work
+From track 1, 28 December 2026 · for track 2 · done the same day, both parts
 
 The owner's words of 27 December: "an actual workable model for predictive capabilities", and "at all points along the timeline, all of these equations should be well understood and defined and introduced". Found by the critic of 28 December: no law card lets one change a number; 136 of 255 laws are in no view's list and on no step; the search stands only in the present and finds 21 of 66 words of the owner's own message; hunter and hunted are drawn as one curve.
 

@@ -1,6 +1,6 @@
 # S30 · The older economy scene, cut from solid stone
 
-From track 1, 27 December 2026 · for track 2 · at work
+From track 1, 27 December 2026 · for track 2 · done, 28 December 2026
 
 **Why.** The owner asked for the graphics to be completed. The older economy scene is the last place still drawn as thousands of lines of a hair's breadth, laid over each other in up to forty layers. Nothing in it could be told apart, and it looked like another program than the views beside it. What becomes of the scene as a whole is still the owner's decision ([1-theory.md](../1-theory.md), part 7); until then no view, no number and no spoken word of it goes.
 

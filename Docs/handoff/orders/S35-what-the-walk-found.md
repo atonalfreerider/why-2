@@ -1,6 +1,6 @@
 # S35: what the walk through the app found
 
-*Track 1, 28 December 2026. Somebody who had not built it walked through the whole app by the page of Docs/handoff/README.md, wide and upright, and wrote down 57 faults with pictures. The pictures lie under `~/.cache/why2-forms/scratch/critic-walk/` (`~` below).*
+*Track 1, 28 December 2026 · done the same day; what each package left stands at its end. Somebody who had not built it walked through the whole app by the page of Docs/handoff/README.md, wide and upright, and wrote down 57 faults with pictures. The pictures lie under `~/.cache/why2-forms/scratch/critic-walk/` (`~` below).*
 
 **Rule for all four packages.** Look at the picture named first, then at the same place in the app of today: much has been joined since, and a fault that is gone is only noted. The mend is a proposal, what it repairs is the order. Wide 1920x1080 and 1280x720, upright 1080x1920 and 1080x2160. A name stands at its own thing or has a thin line to it; no word lies on another word, on a bright thing or closer than 24 px to the edge; what does not fit gives way, the smaller first. Spoken words (`text` in the tours) stay to the letter. No film, no sound.
 

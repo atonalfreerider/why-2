@@ -63,7 +63,7 @@ namespace Why.UI
                 room = Mathf.Min(FrontierSearch.Width, Mathf.Max(present ? FrontierSearch.Least : 0, size.x - taken - aside));
             }
 
-            bool shown = !quiet && (portrait ? sheet || present : room >= FrontierSearch.Least && !HudViews.Up);
+            bool shown = !quiet && !FrontierShots.Bared && (portrait ? sheet || present : room >= FrontierSearch.Least && !HudViews.Up);
             if (canvas.enabled != shown)
             {
                 if (!shown) search.Leave();

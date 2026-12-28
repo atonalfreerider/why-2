@@ -1,6 +1,6 @@
 # S36: what is praised, and what holds
 
-From track 1, 28 December 2026 · for track 2 · to be built when S34 is in (it uses the frame of "Six months")
+From track 1, 28 December 2026 · for track 2 · done the same day (it uses the frame of "Six months")
 
 The owner's words of 28 December: "I want the best hypotheses that have been created by business professionals, academics, researchers that would suggest corporate competitiveness, state competitiveness, and then individual competitiveness, and what are the best practices for success in a changing environment." And: "pull thought leadership, especially people who have had an accurate record of predicting the future".
 

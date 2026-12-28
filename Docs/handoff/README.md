@@ -1,6 +1,6 @@
 # Start here
 
-State of 27 December 2026. Everything is on `main`. No work is half done, and nothing that is asked for hides in an old conversation.
+State of 28 December 2026. Everything is on `main`. No work is half done, and nothing that is asked for hides in an old conversation.
 
 The next phase has four tracks. The first gets the deep thinking; the other three go to a model that costs less.
 
@@ -21,29 +21,30 @@ What the owner asked for, word for word, and what is allowed: [direction.md](dir
 ./Builds/Checkpoint/why.x86_64
 ```
 
-Half an hour, in this order. **New since 22 December** is marked with a star. The seven silent films in `Captures/films/` are from before and show the old look; none was made anew.
+Half an hour, in this order. What you asked for on 28 December comes first; ★ marks what is new since the evening before. No film was made; the seven silent ones in `Captures/films/` are from before and show the old look.
 
-1. ★ **The rules.** Let the opening run, or press any key to skip it. Under the Big Bang stands one white drawing: E8. Press "The rules" at the beginning of the bar of time: five questions branch off it, and on the branches is nothing but equations: fifteen kinds, each with a few plain words, and of their laws as many as there is room for ("+18 more ›" leads to the rest); the whiter, the better proven. Click a question and come close, where every law has its equation and its name; point at one for what it says; click it for its card: what was said, what was measured, how far off it is, and which laws in the other tiers have the same shape. Now and then a light runs from E8 to one of them.
-2. ★ **The same rules at work.** Go on along the bar of time: "Cosmos", "Complex life" and "Mammals", "Hominins" and "Prehistory". Beside a moment on the curve, at the end of a short grey line, stands in white the formula of the law that brought it about. "5 rules at work here" (**L**) opens the list for wherever you are; a law's card leads on to the old clocks that tested it.
-3. ★ **Space**: every blade is exactly a thousand times wider than the next, and two brighter lines between two of them stand at ten and at a hundred times. Each runs with our own line at first, then turns over and falls back, for what is far is left behind; downward a blade has no end, only its light has. The line itself is our own matter, one red thread from the Big Bang to the present, and from each icon a grey line leads to the moment on it when our matter was that.
-4. ★ **People are heads**: the forebears in "Hominins", each with a mind of its true size, and later everybody else. Do you still miss a body anywhere?
-5. Press **Tab**: the present. ★ The Tree has crowns of plates now, held up by forks; a moat is a set of rings, one for each year a rival would need. Press **1 to 5**; click **NVIDIA**, then **TSMC**; try "What if it stops?".
-6. ★ Zoom into **a person**: click **Hospitals** and then “a nurse ›”, or press **/**, write “nurse” and take “A nurse”. What made them comes up as roots, the river runs through the mind, the years ahead leave the brow.
-7. ★ On the card of a firm or a state press **"Coming years"**: what was forecast for it on 27 December and locked.
-8. ★ Press **Space** until "What next". At the end of the row stand **"Who stays"**, a head as solid as its chance to be there still (drag to the end of 2030), and **"Old clocks"**: 39 times the clock was set back, several laws speak, then comes what came, and one sentence says why the nearest was the nearest. Try the warmth of the Earth and pull its clock from 1940 to 2010.
-9. ★ **"Your life"**, at the right end of the bar of time, reads your own file on this computer: your next five years as roads, the narrow places, how you came here. Without such a file it shows Alex Mercer, who does not exist.
-10. **C** shows all ways to see, **T** what a stranger is shown, **H** the help.
+1. ★ **The rules.** Let the opening run, or press any key to skip it. Under the Big Bang stands one white drawing: E8. Press "The rules" at the beginning of the bar of time: five questions branch off it, and on the branches is nothing but equations: fifteen kinds, each with a few plain words, and of their laws as many as there is room for ("+18 more ›" leads to the rest); the whiter, the better proven. Click a question and come close, where every law has its equation and its name; point at one for what it says; click it for its card: what was said, what was measured, how far off it is. ★ On 162 cards one number can be turned, and the curve answers.
+2. ★ **Space**: "Everything", then "Cosmos". The inner curve runs clockwise and is our own matter alone, from the Big Bang over the cloud of the Sun to the Earth. The blades run along with it further out, then turn back and open into a spiral the other way that grows and grows: what is far from us, each blade a thousand times wider than the next. Downward they hang without an end and fade; a hundred metres down (one unit of the scene is one metre) the last of their light goes. Between two rims run two bright lines, at ten and at a hundred times, and at the tips stand the powers of ten, so that one can count from blade to blade. The icons float half way out, and a thin line leads from each to its place on the inner curve. The arcs inside are gone.
+3. ★ **The map**: press **Tab**, then "Where". Gold for the most powerful, the richest, the most seen, fading to grey. Red, green and blue are left to what a thing is made of, so a human head is blue, here and everywhere.
+4. ★ **Six months**: press **Space** until "What next"; it opens on this picture. 148 lines run into a head, and what may come by 30 June 2027 leaves it as loose plates. Point at one, click it, then try "Yes or no".
+5. ★ **What holds**, beside it: 165 praised ideas on why firms, states and persons win, and how few of them got through their tests. "In times of change" is the shortest answer to what you asked; "Who was right" names the forecasters whose words were counted.
+6. ★ **What we said**, at the end of the row: every forecast locked here, one plate each. The first is read in March 2027.
+7. **The Tree** ("Why"): crowns of plates on forks, a moat as a set of rings, one for each year a rival would need. Press **1 to 5**; click **NVIDIA**, then **TSMC**. ★ "What if it stops?" now tells in words who stands still, who lives on stock and who climbs up again; ★ from a chosen firm a root goes down to the land it stands on; ★ "All years" sets seven Trees side by side.
+8. Zoom into **a person**: click **Hospitals** and then “a nurse ›”. What made them comes up as roots, the river runs through the mind, the years ahead leave the brow. On the card of a firm or a state press "Coming years".
+9. Under "What next" also **"Who stays"**, a head as solid as its chance to be there still (drag to the end of 2030), and **"Old clocks"**: 39 times the clock was set back, several laws speak, then comes what came, and one sentence says why the nearest was the nearest. Try the warmth of the Earth and pull its clock from 1940 to 2010.
+10. **"Your life"**, at the right end of the bar of time, reads your own file on this computer: your next five years as roads, the narrow places, how you came here. Without such a file it shows Alex Mercer, who does not exist.
+11. **C** shows all ways to see, **T** what a stranger is shown, **L** the laws at work where you are (from there also all laws of that time), **H** the help. ★ **/** finds anything from everywhere: a law, a moment, a view, a life, a person of today, a firm, a land, a forecast, an idea.
 
-**Beside the build:** the book of laws ([Tools/laws](../../Tools/laws/README.md)), the old clocks ([RESULT.md](../../Tools/laws/clock/RESULT.md), and as a page [clocks/index.html](../theory/clocks/index.html)), the forecasts from today ([today](../../Tools/laws/today/README.md)), what it all adds up to ([THEORY-4.md](../theory/THEORY-4.md)), and how a page for one person's own five years is made on that person's computer and nowhere else ([Tools/personal](../../Tools/personal/README.md)).
+**Beside the build:** the book of laws ([Tools/laws](../../Tools/laws/README.md)), the old clocks ([RESULT.md](../../Tools/laws/clock/RESULT.md), and as a page [clocks/index.html](../theory/clocks/index.html)), the forecasts from today ([today](../../Tools/laws/today/README.md)), ★ the next six months ([RESULT.md](../../Tools/laws/now/RESULT.md), and as a page [six-months/index.html](../theory/six-months/index.html)), ★ whose forecasts came true ([FORECASTERS.md](../../Tools/laws/now/FORECASTERS.md)), ★ the praised ideas and their tests ([IDEAS.md](../../Tools/laws/wins/IDEAS.md)), what it all adds up to ([THEORY-4.md](../theory/THEORY-4.md)), and how a page for one person's own five years is made on that person's computer and nowhere else ([Tools/personal](../../Tools/personal/README.md)).
 
 ### Known, no need to report
 
-- *Clock:* six portraits are cut at the head (they need a download, see the decisions). In three places of the tour the recorded words describe what cannot be seen; new ones wait for the voice. "Everything" shows no formulas beside its moments: its equations stand round the white E8 under the Big Bang.
+- *Clock:* six portraits are cut at the head (they need a download, see the decisions). In some places of the tour the recorded words describe what cannot be seen, or what is drawn otherwise now; they are listed in [3-video.md](3-video.md) (V2) and wait for the voice. "Everything" shows no formulas beside its moments: its equations stand round the white E8 under the Big Bang.
 - *Famous lives* stand highest in the person's own years of height (since 28 December, order [R7](orders/R7-when-they-were-at-their-height.md)); of the 240 rows 86 are estimates, and the card shows them with "≈".
 - *Map:* upright, as on a phone, it is a small strip. In 1990 Japan looks larger than the Soviet Union, though its number is smaller.
 - *A person:* the slabs of the road are large.
 - *Your life:* "Earlier drawing" is the drawing of November and is kept on purpose: only there can one's own story be typed in, mapped, saved and loaded, and the cloud of the famous be seen. In it names lie over names, in small letters.
-- *The older economy scene:* its people are heads now, but the ladder, the bedrock, "Where do you stand?" and the overview are still drawn in many lines.
+- *The older economy scene* is cut from stone since 28 December (order [S30](orders/S30-economy-solid.md)); some of its pictures still hold many small words, above all upright. What becomes of it is yours to say.
 - *Very small phones* (540 x 960): a few words lie over roots and rings.
 - *Not tried:* a real phone, a finger, a headset. Upright was a window on the desktop.
 - *Voice:* none for the present, none for the new stop "The rules".
@@ -53,7 +54,7 @@ What is open part by part, worst first: [findings/](findings/).
 ### What helps most to hear
 
 - Where did you not understand what you saw? Which sentence did you read twice?
-- Does the new cut (heads, facets, blades, roads of plates) say more than the old look, or only something else? Where has it gone too far?
+- Does the new cut (heads, facets, blades without an end, equations alone) say more than the old look, or only something else? Where has it gone too far?
 - Which picture would you show a friend first? Which one would you leave out?
 - Is anything on the screen *wrong*, as far as you know the subject?
 - The decisions that are yours stand in [1-theory.md](1-theory.md), part 7.
@@ -154,7 +155,7 @@ Write down the first click, the first question, every place where somebody stops
 | 39 old clocks and the forecasts from 27 December 2026, as a page: every clock can be pulled, every head pressed | [clocks/index.html](../theory/clocks/index.html), `python3 Tools/laws/clock/page.py` writes its data |
 | One year ahead: 46 old years forecast from older data, then 2027 | [YEAR.md](../theory/YEAR.md), [year/index.html](../theory/year/index.html), `Tools/frontier/predict/year/` |
 | What the forecasts can and cannot do | [PREDICTION.md](../frontier-review/PREDICTION.md) |
-| The language of forms: facets, blades, planks, where a river may run | [forms.md](forms.md), orders S1 to S31; what strangers read in it: [1-theory.md](1-theory.md), part 6 |
+| The language of forms: facets, blades, planks, where a river may run | [forms.md](forms.md), orders S1 to S37; what strangers read in it: [1-theory.md](1-theory.md), part 6 |
 | Why the present looks as it does, and what was tried | [REVIEW.md](../frontier-review/REVIEW.md), [design/](design/) |
 | What is still wrong, part by part | [findings/](findings/) |
 | The eye of every session: check, build, pictures, test | `python3 Tools/look/look.py --help` |

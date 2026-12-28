@@ -1,7 +1,7 @@
 """The next six months: six plain laws on every trend line, tried at past clocks, then set to 30 June 2027. The rules stand in PLAN.md.
 
     python3 Tools/laws/now/now.py --try      made-up lines whose law is known: does the program do what it says?
-    python3 Tools/laws/now/now.py            the test at past clocks, who speaks for which kind, and the forecasts (forecasts.json)
+    python3 Tools/laws/now/now.py            the test at past clocks, who speaks for which kind, and the forecasts
     python3 Tools/laws/now/now.py --line ID  one line: its points, what each law says, its range
 """
 import bisect
@@ -407,16 +407,14 @@ def report(lines, show=True):
 def main():
     lines = load()
     rows, q50, q80 = report(lines)
-    out_, short = {}, lambda v: f"{v:,.3g}" if abs(v) < 1000 else f"{v:,.0f}"
+    short = lambda v: f"{v:,.3g}" if abs(v) < 1000 else f"{v:,.0f}"
     for x in lines:
         if why := silent(x):
             print(f"{x.id:<28} no forecast: {why}")
             continue
         f = forecast(x, rows, q50, q80)
         if f:
-            out_[x.id] = {"name": x.name, "unit": x.unit, "kind": x.kind, **{k: f[k] for k in ("law", "now", "middle", "half", "eighty")}}
             print(f"{x.id:<28} {f['law']:<8} {short(f['now']):>9} -> {short(f['middle']):>9}   ({short(f['eighty'][0])} to {short(f['eighty'][1])}) {x.unit}")
-    (HERE / "forecasts.json").write_text(json.dumps(out_, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 def made_up():

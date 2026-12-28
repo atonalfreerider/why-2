@@ -9,7 +9,7 @@ namespace Why.Laws
     /// <summary>
     /// The first glance: a sieve. Three floors, states above, firms, persons; four rooms from the fallen at the left to the well tested at the
     /// right, parted by three gates of cut stone with a door on every floor, each narrower than the one before. An idea is a thin plate, the
-    /// whiter the better it was tested and the taller the more often. The fallen lie broken before the first gate, the hardly tested lean, the
+    /// whiter the better it was tested and the taller the more often. The fallen lie broken before the first gate, those weak so far lean, the
     /// well tested stand. Beyond the last gate a head looks at them, and now and then a light runs from one of them to its eye.
     /// </summary>
     public sealed partial class WinsLayer

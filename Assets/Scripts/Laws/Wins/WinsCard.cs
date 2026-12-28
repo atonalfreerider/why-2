@@ -44,7 +44,8 @@ namespace Why.Laws
             if (i != idea) Fresh();
             (book, idea, voice) = (of, i, null);
             float light = i.tests.Length > 0 ? 0.35f + 0.65f * i.For / i.tests.Length : 0.35f;
-            return new Card { Title = i.name, Subtitle = i.who + ", " + i.year, Text = i.claim, Accent = new Color(light, light, light), Whole = true, Part = this };
+            string known = i.known.Length > 0 ? "\nKnown as " + string.Join(", ", i.known) : "";
+            return new Card { Title = i.name, Subtitle = i.who + ", " + i.year + known, Text = i.claim, Accent = new Color(light, light, light), Whole = true, Part = this };
         }
 
         public Card Of(WinsBook of, WinsBook.Voice v)
@@ -155,7 +156,7 @@ namespace Why.Laws
             {
                 WinsBook.Test t = idea.tests[i];
                 Bar(0, h + 2, 10, 13, Tone(t));
-                string who = "<color=#FFFFFF>" + t.who + ", " + t.year + "</color>" + (t.cases.Length > 0 ? "  " + t.cases : "");
+                string who = "<color=#FFFFFF>" + Begun(t.who) + ", " + t.year + "</color>" + (t.cases.Length > 0 ? "  " + t.cases : "");
                 h = Link(who + (t.url.Length > 0 ? " \u203A" : ""), Small, FrontierUi.Quiet, h, width, Opens(t.url), Aside) + 1;
                 h = Put(t.result, Usual, FrontierUi.Plain, h, width, Aside) + 10;
             }
@@ -178,6 +179,9 @@ namespace Why.Laws
             FrontierCards.AskAgain();
         }, Aside) + 4;
 
+        /// <summary>What we counted ourselves, at the head of a line; names keep their first letter as it is.</summary>
+        static string Begun(string who) => who.StartsWith("our ", StringComparison.Ordinal) ? "O" + who.Substring(1) : who;
+
         static Color Tone(WinsBook.Test t) => t.speaks > 0 ? White : t.speaks < 0 ? Dark : Half;
 
         static Action Opens(string url) => string.IsNullOrEmpty(url) ? (Action)null : () => Application.OpenURL(url);
@@ -193,10 +197,11 @@ namespace Why.Laws
                 // solid where others counted, hollow where they counted themselves
                 Bar(0, h + 5, 13, 10, voice.grade == book.Records[0] ? White : Half);
                 if (c.home) Bar(2, h + 7, 9, 6, new Color(0.075f, 0.075f, 0.082f));
-                h = Put(c.Miss ? c.result + "  <color=#" + UiFactory.Hex(FrontierUi.Quiet) + ">how far off, 0 is best</color>" : c.result, Usual, FrontierUi.Bright, h, width, Aside) + 1;
+                h = Put(c.saysWhat.Length > 0 ? c.result + "  <color=#" + UiFactory.Hex(FrontierUi.Quiet) + ">" + c.saysWhat + "</color>" : c.result, Usual, FrontierUi.Bright, h, width, Aside) + 1;
                 h = Put(c.what, Small, FrontierUi.Quiet, h, width, Aside) + 1;
                 if (c.against.Length > 0) h = Put("Beside it: " + c.against, Small, FrontierUi.Quiet, h, width, Aside) + 1;
-                h = Link((c.home ? "Counted at home: " : "Counted by others: ") + c.by + (c.url.Length > 0 ? " \u203A" : ""), Small, FrontierUi.Quiet, h, width, Opens(c.url), Aside) + 13;
+                string by = c.Ours ? Begun(c.by) : (c.home ? "Counted at home: " : "Counted by others: ") + c.by;
+                h = Link(by + (c.url.Length > 0 ? " \u203A" : ""), Small, FrontierUi.Quiet, h, width, Opens(c.url), Aside) + 13;
             }
 
             if (voice.counts.Length > Counted + 1) h = More(voice.counts.Length - Counted, " more counts \u203A", h, width);

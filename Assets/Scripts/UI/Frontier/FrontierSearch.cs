@@ -26,6 +26,10 @@ namespace Why.UI
         sealed class Entry
         {
             public string Name, Folded, Note;
+
+            /// <summary>Its other names; null where it has none.</summary>
+            public string[] Others;
+
             public Pick Pick;
             public int City = -1, Land = -1;
 
@@ -360,7 +364,12 @@ namespace Why.UI
                     Entry e = Add(p.Name, Said(list.Key), p);
                     e.Late = list.Key == "event" || list.Key == "path";
                     e.Size = float.IsNaN(p.Steps) ? 0 : p.Steps;
-                    if (p.Also != null) e.Folded = Fold(p.Name + " | " + p.Also);
+                    if (p.Also != null)
+                    {
+                        e.Folded = Fold(p.Name + " | " + p.Also);
+                        e.Others = p.Also.Split(new[] { " | " }, StringSplitOptions.RemoveEmptyEntries);
+                    }
+
                     // a law is found by its name, its title and who found it, and says whose it is
                     if (p.Data is Why.Laws.Law law)
                     {
@@ -492,6 +501,13 @@ namespace Why.UI
             return e.Size + (at == 0 ? 1 : 0) - (word ? 0 : 20) - (e.Late ? 20 : 0);
         }
 
+        /// <summary>What stands beside a name: what it is; where the letters are only in another name of it, that one, if it is short enough to stand there.</summary>
+        static string Beside(Entry e, string q)
+        {
+            if (e.Others == null || Fold(e.Name).Contains(q)) return e.Note;
+            return Array.Find(e.Others, o => o.Length <= 26 && Fold(o).Contains(q)) ?? e.Note;
+        }
+
         /// <summary>Fills the hits with the names that fit best; of two that fit as well, the one gathered first.</summary>
         void Find()
         {
@@ -516,9 +532,10 @@ namespace Why.UI
                 hits[i].Rect.gameObject.SetActive(i < count);
                 if (i >= count) continue;
                 hits[i].Name.text = found[i].Name;
-                hits[i].Note.text = found[i].Note;
+                string note = Beside(found[i], q);
+                hits[i].Note.text = note;
                 // the name takes all the room its note leaves
-                hits[i].Name.rectTransform.sizeDelta = new Vector2(hits[i].Rect.sizeDelta.x - 36 - HudKit.Measure(hits[i].Note, found[i].Note).x, 24);
+                hits[i].Name.rectTransform.sizeDelta = new Vector2(hits[i].Rect.sizeDelta.x - 36 - HudKit.Measure(hits[i].Note, note).x, 24);
             }
 
             nothing.gameObject.SetActive(count == 0);
@@ -537,7 +554,7 @@ namespace Why.UI
             {
                 hits[i].Rect.sizeDelta = new Vector2(wide - 12, RowHeight);
                 hits[i].Note.rectTransform.sizeDelta = new Vector2(Mathf.Max(200, wide - 200), 24);
-                if (i < count) hits[i].Name.rectTransform.sizeDelta = new Vector2(wide - 48 - HudKit.Measure(hits[i].Note, found[i].Note).x, 24);
+                if (i < count) hits[i].Name.rectTransform.sizeDelta = new Vector2(wide - 48 - HudKit.Measure(hits[i].Note, hits[i].Note.text).x, 24);
             }
         }
 

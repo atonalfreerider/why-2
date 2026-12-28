@@ -44,9 +44,19 @@ namespace Why.Tests
             {
                 var some = b.Changing(about);
                 Assert.GreaterOrEqual(some.Count, 5, about);
-                CollectionAssert.IsOrdered(some.Select(i => b.Grade(i)), about);
+                CollectionAssert.IsOrdered(some.Select(i => 100 * b.Grade(i) + i.Against - i.For), about + ": by grade, then by how many more tests speak for it");
                 Assert.IsTrue(some.All(i => i.deed.Length > 0 && b.Grade(i) < 2), about);
+                Assert.IsTrue(some.Take(5).All(i => i.For > i.Against), about + ": none of the first is as much refuted as borne out");
             }
+        }
+
+        [Test]
+        public void WhatEverybodyCallsItLeadsToTheIdea()
+        {
+            WinsBook b = Book;
+            foreach (string name in new[] { "five forces", "blue ocean strategy", "marshmallow test", "10,000 hours", "resource curse", "creative destruction" })
+                Assert.AreEqual(1, b.ideas.Count(i => i.known.Contains(name)), name);
+            Assert.IsTrue(b.ideas.SelectMany(i => i.known).All(k => k.Trim().Length > 0 && !k.Contains("|")));
         }
 
         [Test]
@@ -74,13 +84,14 @@ namespace Why.Tests
         public void WhatIsNullInTheFileIsAsIfItWereNotThere()
         {
             const string Text = "{\"grades\":{\"strong\":\"a\",\"fair\":\"b\",\"weak\":\"c\",\"fell\":\"d\"},\"records\":{\"good\":\"g\",\"mixed\":\"m\",\"poor\":\"p\",\"not scored\":\"n\"},\"kinds\":{\"state\":\"S\",\"firm\":\"F\",\"person\":\"P\"},"
-                + "\"ideas\":[{\"id\":\"x\",\"about\":\"firm\",\"name\":\"X\",\"grade\":\"fair\",\"when\":null,\"url\":null,\"tests\":[{\"who\":\"A\",\"year\":2020,\"cases\":null,\"result\":\"r\",\"url\":null,\"for\":1},null]}],"
-                + "\"forecasters\":[{\"id\":\"y\",\"name\":\"Y\",\"grade\":\"good\",\"says\":null,\"counts\":[{\"by\":null,\"result\":\"r\",\"against\":null,\"measure\":null,\"url\":null}]}]}";
+                + "\"ideas\":[{\"id\":\"x\",\"about\":\"firm\",\"name\":\"X\",\"grade\":\"fair\",\"when\":null,\"url\":null,\"known_as\":null,\"tests\":[{\"who\":\"A\",\"year\":2020,\"cases\":null,\"result\":\"r\",\"url\":null,\"for\":1},null]}],"
+                + "\"forecasters\":[{\"id\":\"y\",\"name\":\"Y\",\"grade\":\"good\",\"says\":null,\"counts\":[{\"by\":null,\"result\":\"r\",\"against\":null,\"says_what\":null,\"url\":null}]}]}";
             WinsBook b = WinsBook.Load(Text);
             Assert.AreEqual("", b.ideas[0].when);
             Assert.AreEqual("", b.ideas[0].tests.Single().cases);
             Assert.AreEqual("", b.voices[0].counts.Single().against);
-            Assert.IsFalse(b.voices[0].counts.Single().Miss);
+            Assert.AreEqual("", b.voices[0].counts.Single().saysWhat);
+            Assert.AreEqual(0, b.ideas[0].known.Length);
             Assert.AreEqual(0, b.voices[0].says.Length);
         }
 

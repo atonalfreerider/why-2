@@ -9,7 +9,11 @@ namespace Why.Frontier
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Offer()
         {
-            FrontierShots.Setting("over", v => Why.UI.FrontierPlaces.GoLand(FrontierRoot.Land.ZoneOf(v)));
+            FrontierShots.Setting("over", v =>
+            {
+                int zone = Zone(v);
+                if (zone >= 0) Why.UI.FrontierPlaces.GoLand(zone);
+            });
             FrontierShots.Setting("as", v => FrontierRoot.Measure = (Measure)Enum.Parse(typeof(Measure), v, true));
             FrontierShots.Setting("test", v => FrontierLandCheck.Run());
             FrontierShots.Setting("pickland", v =>
@@ -21,9 +25,18 @@ namespace Why.Frontier
                 }
 
                 FrontierLand land = FrontierRoot.Land;
-                int zone = land.ZoneOf(v);
+                int zone = Zone(v);
+                if (zone < 0) return;
                 FrontierState.Picked = new Pick { Kind = "zone", Zone = zone, Tile = land.Zones[zone].Tiles[0], Name = land.Zones[zone].name, Data = land.Zones[zone] };
             });
+        }
+
+        /// <summary>The land with this id; -1, and said, where the map has none of that name (a country inside a land has no id of its own).</summary>
+        static int Zone(string id)
+        {
+            int zone = FrontierRoot.Land.ZoneOf(id);
+            if (zone < 0) UnityEngine.Debug.LogError($"[Why] no land on the map is called '{id}'");
+            return zone;
         }
     }
 }

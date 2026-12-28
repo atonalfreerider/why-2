@@ -1286,13 +1286,13 @@
    ],
    "grade": "model",
    "why_grade": "The dollar is on one side of 89 of every 100 dollars of currency traded, as one common money would have it. But that is a yes-or-no test, at most 40 of 100 of its trade is go-between, and states signed investment treaties two by two, by the thousand.",
-   "tex": "\\frac{n (n - 1)}{2} d > n j \\Rightarrow n > 1 + 2 \\frac{j}{d}",
+   "tex": "n > 1 + \\frac{2 j}{d}",
    "line": "one common rule pays if n > 1 + 2 j/d",
    "says": "When many must deal with one another, one common money or rule saves most of the separate deals.",
    "symbols": [
     [
      "n",
-     "parties: peoples, currencies or tongues",
+     "parties: peoples, currencies or tongues; they make n(n - 1)/2 pairs",
      ""
     ],
     [

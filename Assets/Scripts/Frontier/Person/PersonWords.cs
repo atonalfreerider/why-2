@@ -577,7 +577,7 @@ namespace Why.Frontier
         /// <summary>The same for the first glance on a tall screen, where there is room for little: their name, how much stays, and the moat.</summary>
         string shortText;
         float shortWide, shortHigh;
-        float stayWide, stayHigh, crownWide, crownHigh, wearWide, compareWide, compareHigh, runWide, pastHigh, wearHigh, mayWide, mayHigh;
+        float stayWide, stayHigh, crownWide, crownHigh, wearWide, compareWide, compareHigh, runWide, pastWide, pastHigh, wearHigh, mayWide, mayHigh;
         readonly string[] twoText = new string[2], twoMay = new string[2], pointText = new string[2];
 
         /// <summary>The kind of work that a pulled one has become like.</summary>
@@ -618,6 +618,7 @@ namespace Why.Frontier
             // where one looks into the mind: how much runs past, what that is, and who counted it
             pastText = (s.Work.stock ? flows + " lies there" : flows + " a year runs past") + Small + Wrapped(s.Work.flowIs, 38) + (tall || s.Pulled || s.Own != null ? "" : "\n<alpha=#99>" + Wrapped(s.Work.source, 46));
             pastHigh = High(pastText, 18 * size);
+            pastWide = Broad(pastText, 18 * size);
             PersonLives lives = PersonFieldLayer.Now?.Of(s);
             mayText = lives == null ? null : "What may come" + Small + Counted(lives, tall);
             roadsText = lives == null ? null : "What may come" + Small + "\u2248 in ten years, on " + PersonLives.Lives.ToString("#,0", System.Globalization.CultureInfo.InvariantCulture) + " lives worked out";
@@ -817,10 +818,10 @@ namespace Why.Frontier
             return off.x + Mathf.Max(right - first, -150);
         }
 
-        /// <summary>How high on the picture the river comes between these two places across it, in units from the top; far below where it does not pass.</summary>
-        static float RiverTop(PersonCast.One o, float broad, float from, float to)
+        /// <summary>How high and how low on the picture the river comes between these two places across it, in units from the top; top under foot where it does not pass.</summary>
+        static void River(PersonCast.One o, float broad, float from, float to, out float upper, out float lower)
         {
-            float top = 1e5f;
+            float top = 1e5f, foot = -1e5f;
             Vector2 left = default, right = default;
             bool was = false;
             for (int k = 0; k <= 48; k++)
@@ -839,7 +840,7 @@ namespace Why.Frontier
                 (left, right, was) = (a, b, true);
             }
 
-            return top;
+            (upper, lower) = (top, foot);
 
             void Edge(Vector2 p, Vector2 q)
             {
@@ -851,7 +852,9 @@ namespace Why.Frontier
                     (first, last) = (Mathf.Min(a, b), Mathf.Max(a, b));
                 }
 
-                top = Mathf.Min(top, Mathf.Min(Mathf.Lerp(p.y, q.y, first), Mathf.Lerp(p.y, q.y, last)));
+                float one = Mathf.Lerp(p.y, q.y, first), other = Mathf.Lerp(p.y, q.y, last);
+                top = Mathf.Min(top, Mathf.Min(one, other));
+                foot = Mathf.Max(foot, Mathf.Max(one, other));
             }
         }
 
@@ -959,7 +962,7 @@ namespace Why.Frontier
                 {
                     // and they stand over the river, however high it comes there
                     Vector2 by = PersonRoot.Seen(crown);
-                    float bank = RiverTop(cast.Two[0], wide, by.x + apart.x - crownWide, by.x + apart.x);
+                    River(cast.Two[0], wide, by.x + apart.x - crownWide, by.x + apart.x, out float bank, out _);
                     apart.y = Mathf.Max(apart.y, by.y - bank + 8 + crownHigh / 2);
                 }
             }
@@ -967,7 +970,15 @@ namespace Why.Frontier
             Put(two[0].Crown, names, tall ? crownName : crownText, crown, apart);
             Vector2 end = names ? PersonRoot.Seen(crown) + new Vector2(apart.x, -apart.y) : default;
             source = names ? new Rect(end.x - crownWide, end.y - crownHigh / 2, crownWide, crownHigh) : default;
-            Put(past, words && inside, pastText, PersonRoot.Spot(24, tall ? Head + 22 + pastHigh / 2 : 340), Vector2.zero);
+            float told = tall ? Head + 22 + pastHigh / 2 : 340;
+            if (words && inside && !tall && !owns && FrontierState.Lens == Lens.Money && cast?.Two[0].Self != null)
+            {
+                // where the river runs behind them there, these lines stand under it
+                River(cast.Two[0], wide, 24, 24 + pastWide, out float upper, out float lower);
+                if (upper < told + pastHigh / 2 + 10 && lower > told - pastHigh / 2 - 10) told = lower + 14 + pastHigh / 2;
+            }
+
+            Put(past, words && inside, pastText, PersonRoot.Spot(24, told), Vector2.zero);
             bool kid = s.Does[PersonState.Net.Out("kin-care").Index] && alone && s.Work.Parts == 0;
             // never on a face: beside the child, toward the Tree; upright, where there is no room beside it, over its crown, clear of the roots
             Side(child, tall ? TextAlignmentOptions.Center : TextAlignmentOptions.Right);

@@ -543,6 +543,8 @@ namespace Why.Frontier
                             over.Distance *= 1.30f;
                         }
 
+                        // wide, the money stands a little higher: its rings end above the question at the foot
+                        if (!Upright && door == Lens.Money) over.At.y -= 0.15f;
                         l = Near <= 1 ? Look.Mix(first, over, Near) : Look.Mix(over, of[2], Near - 1);
                         break;
                 }

@@ -49,18 +49,20 @@ namespace Why.Frontier
             return of >= 85 ? 0 : of >= 60 ? 1 : of >= 40 ? 2 : of >= 15 ? 3 : 4;
         }
 
-        public static string StopWord(float left) => Amounts[StopStep(left)];
 
         public static string StopAmount(int step) => Amounts[step];
 
-        /// <summary>Whose work a stop is measured against: the trees of past years are America's.</summary>
-        static string WorkIn => ChainState.Net.Moments[ChainState.Net.Now].land == "USA" ? "work in America" : "work in the world";
+        /// <summary>What stands under a name once its stock is gone: "most left"; of what still makes nearly all of it, that it is a little short.</summary>
+        public static string StopLeft(int step) => step == 0 ? "a little short" : Amounts[step] + " left";
+
+        /// <summary>The same where it is money that fails to come.</summary>
+        public static string StopIncome(int step, bool many) => step == 2 ? "half " + (many ? "their" : "its") + " income left" : Amounts[step] + " income left";
 
         /// <summary>How much of the work that the tree shows goes on, in the same five words. Of what it does not draw it knows nothing: that stands on electricity too.</summary>
         public static string StillDone(int step, bool twoLines) => "Of the work drawn here," + (twoLines ? "\n" : " ") + Amounts[step] + " is still done.";
 
-        /// <summary>The number behind that word, for whoever asks for it.</summary>
-        internal static string Lost(double lost, int of) => OfAll(lost, of) + " of all " + WorkIn + " is lost";
+        /// <summary>The number for all work, for whoever asks for it: only what is drawn is counted as lost, so it is that much at least. <paramref name="lost"/>: 0 to 1.</summary>
+        internal static string Lost(double lost, int of) => lost * of < 0.995 ? "Of the work drawn here hardly any is lost" : "At least " + OfAll(lost, of) + " of all work is lost";
 
         [Serializable]
         sealed class Tried { public int of, whether; }
@@ -280,6 +282,9 @@ namespace Why.Frontier
         /// <summary>All that is worked for in a year, in leaves of today's size: what is lost is a part of that, not only of what this tree shows.</summary>
         public double Whole => Math.Max(1, net.Moments[^1].gdp);
 
+        /// <summary>All that this tree shows of it, in the same leaves: what the line under the ground is measured against.</summary>
+        public double Drawn => shock.All();
+
         /// <summary>Who loses most of those that pass a way.</summary>
         ChainNet.Node Passes()
         {
@@ -288,9 +293,6 @@ namespace Why.Frontier
             foreach (ChainNet.Link l in Main.Feeds)
             {
                 double lost = l.To.Here && !shock.Stops(l.to) ? (0.01 + ChainTreeLaw.Leaves(l.To)) * (1 - shock.Least(l.to)) : 0;
-        /// <summary>All that this tree shows of it, in the same leaves: what the line under the ground is measured against.</summary>
-        public double Drawn => shock.All();
-
                 if (lost <= most) continue;
                 most = lost;
                 best = l.To;
@@ -475,7 +477,7 @@ namespace Why.Frontier
 
         /// <summary>
         /// What stands under a name so many months later: "stopped", how long it can still go on, then how much is left in one of the five
-        /// words (<see cref="ChainWords.StopWord"/>), "paid: little left" where it is money that fails to come, or that it still stands.
+        /// words (<see cref="ChainWords.StopLeft"/>), "little income left" where it is money that fails to come, or that it still stands.
         /// <paramref name="left"/>: 0 to 1. A word changes only where it crosses a border, so nothing flickers while the months run.
         /// </summary>
         public string Under(ChainNet.Node n, float left, float since) => Under(n, left, since, out _);
@@ -485,19 +487,18 @@ namespace Why.Frontier
         {
             hundred = -1;
             bool back = ChainState.Returning, many = ChainWords.Many(n);
-            string again = many ? "run again" : "runs again";
-            if (shock.Stops(n.Index) && shock.Part(n.Index) > 0.95f) return back && left > 0.5f ? again : ChainState.Passage(n) ? "closed" : "stopped";
+            if (shock.Stops(n.Index) && shock.Part(n.Index) > 0.95f) return back && left > 0.5f ? many ? "run again" : "runs again" : ChainState.Passage(n) ? "closed" : "stopped";
             // a trade that has stopped in one land says from the start what is left of it, though its leaves come down a moment later
             if (shock.Stops(n.Index) && !back) left = Mathf.Min(left, shock.MadeAfter(n.Index, since));
             // of one that never loses a fifth one does not say how long it lasts
-            float more = net.Today && !back && !shock.Stops(n.Index) && left >= Shows && shock.Least(n.Index) < 0.8f ? hit[n.Index] - since : 0;
+            float more = net.Today && !back && !shock.Stops(n.Index) && left >= Shows && shock.Least(n.Index) < 0.8f && shock.LeftAfter(n.Index, since) >= Shows ? hit[n.Index] - since : 0;
             if (more > 0) return "\u2248 " + Long(more) + " left";
             int of = Mathf.Min(Mathf.RoundToInt(100 * Mathf.Clamp01(left)), !back && since >= hit[n.Index] ? 99 : 100);
-            if (of >= 100) return back && shock.LeftAfter(n.Index, since) < Shows ? again : many ? "still stand" : "still stands";
+            if (of >= 100) return back && shock.LeftAfter(n.Index, since) < Shows ? "whole again" : many ? "still stand" : "still stands";
             hundred = of;
             bool paid = Below.Contains(n) || shock.MadeAfter(n.Index, since) > left + 0.02f;
-            string word = ChainWords.StopWord(of / 100f);
-            return (paid ? "paid: " : "") + word + " left";
+            int step = ChainWords.StopStep(of / 100f);
+            return paid ? ChainWords.StopIncome(step, many) : ChainWords.StopLeft(step);
         }
 
         /// <summary>What the pointer says of a thing: how much of it is left, where that does not stand under its name already, and by what it fell.</summary>
@@ -1151,7 +1152,7 @@ namespace Why.Frontier
             }
 
             // of some trades the file counts the largest firms by themselves: those go on
-            if (of.zone != "world" || of.kind == "company" || ChainState.Passage(of) || of.kind == "class" || of.name.StartsWith("Other ", StringComparison.Ordinal)) return false;
+            if (of.Zone >= 0 || of.kind == "company" || ChainState.Passage(of) || of.kind == "class" || of.name.StartsWith("Other ", StringComparison.Ordinal)) return false;
             foreach (string word in Makers)
             {
                 if (said.IndexOf(word, StringComparison.Ordinal) >= 0) return true;

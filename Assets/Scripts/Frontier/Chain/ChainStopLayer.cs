@@ -336,7 +336,7 @@ namespace Why.Frontier
                 for (int m = 3; !main && m <= ChainShock.Months; m += 3)
                 {
                     string said = told.Under(n, ChainState.Shock.LeftAfter(n.Index, m), m);
-                    if (said.StartsWith("paid", StringComparison.Ordinal)) letters = Mathf.Max(letters, said.Length);
+                    if (said.EndsWith("income left", StringComparison.Ordinal)) letters = Mathf.Max(letters, said.Length);
                 }
 
                 name.Half = name.Spec.SizePx * new Vector2(Mathf.Max(0.29f * ChainWords.Label(n).Length, 0.25f * letters), 1.15f);

@@ -65,7 +65,7 @@ namespace Why.Frontier
 
         static readonly string[] first =
         {
-            "cashier", "giant-founder", "nvidia", "farmer-india", "surgeon", "hospital-nurse", "visa", "booking", "income-tax", "school-teacher", "ride-driver", "software-engineer", "big-firm-boss", "basketball-player", "app-maker",
+            "cashier", "giant-founder", "nvidia", "farmer-india", "hospital-nurse", "surgeon", "visa", "booking", "income-tax", "school-teacher", "ride-driver", "software-engineer", "big-firm-boss", "basketball-player", "app-maker",
             "landlord", "truck-driver", "cocoa-farmer", "blackrock", "suez-canal", "google-search", "home-carer", "hairdresser", "franchise-owner", "waiter", "garment-worker", "ai-lab-worker", "pharmacist", "store-manager", "musician",
             "member-of-congress", "financial-adviser", "mobile-money-agent", "asml", "saudi-oil", "house-agent", "us-farmer", "fast-food-worker", "call-centre-agent", "video-maker-100k"
         };

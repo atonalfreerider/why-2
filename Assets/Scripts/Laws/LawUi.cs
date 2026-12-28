@@ -17,6 +17,13 @@ namespace Why.Laws
             return new Color(v, v, v);
         }
 
+        /// <summary>The same ramp where it colours letters: the darkest of them can still be read.</summary>
+        public static Color Ink(LawGrade grade)
+        {
+            float v = grade == LawGrade.Law ? 0.98f : grade == LawGrade.Rule ? 0.84f : grade == LawGrade.Model ? 0.71f : grade == LawGrade.Conjecture ? 0.6f : 0.47f;
+            return new Color(v, v, v);
+        }
+
         /// <summary>
         /// The book's raised and lowered figures, larger than the font's own: at the size of small text its superscript was too small
         /// for the minus of an exponent to show at all.

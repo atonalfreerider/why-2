@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Newtonsoft.Json;
 using TMPro;
 using UnityEngine;
@@ -402,8 +403,7 @@ namespace Why.Humans.Bands
         {
             Civ c = s.Civ;
             bool humanity = c == world.Humanity;
-            string blurb = c.Blurb ?? c.Region;
-            if (!string.IsNullOrEmpty(c.Source)) blurb = string.IsNullOrEmpty(blurb) ? c.Source : blurb + " (" + c.Source + ")";
+            string blurb = string.Join(" ", new[] { c.Blurb ?? c.Region, c.Note, Width(c, humanity) }.Where(part => !string.IsNullOrEmpty(part)));
 
             Anchor anchor = new Anchor
             {
@@ -421,6 +421,16 @@ namespace Why.Humans.Bands
                 Tier = humanity || s.MaxShare > Tier1Share ? 1 : 2
             };
             Anchors.Register(anchor);
+        }
+
+        /// <summary>One sentence on where a stream's width comes from; the whole of it stands in the file (<c>source</c>).</summary>
+        static string Width(Civ c, bool humanity)
+        {
+            if (humanity) return "How many there were: HYDE 3.2 and Our World in Data.";
+            bool chart = c.Source != null && c.Source.StartsWith("Histomap"), since = c.Extant;
+            return chart
+                ? since ? "Its width: the Histomap of 1931, from 1949 on its share of the world's output." : "Its width: the Histomap of 1931."
+                : since ? "Its width is our estimate, since our copy of the Histomap of 1931 lacks it; from 1949 on it is its share of the world's output." : "Its width is our estimate, since our copy of the Histomap of 1931 lacks it.";
         }
 
         static void RegisterLineage()

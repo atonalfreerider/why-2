@@ -11,7 +11,7 @@ namespace Why.Humans
     public sealed class Civ
     {
         public int Index;            // stable index -> GraphIds.Civ(Index)
-        public string Id, Key, Name, Region, Blurb, Source;
+        public string Id, Key, Name, Region, Blurb, Source, Note; // Note: what one should know about its years
         public string[] Parents = Array.Empty<string>();
         public double StartYear, EndYear; // calendar; EndYear = +inf when extant
         public double Step; // years between the slices its source was read in: none of its dates is known more finely (0: exact)
@@ -110,7 +110,7 @@ namespace Why.Humans
 
         sealed class CivDto
         {
-            public string id, key, name, region, blurb, source;
+            public string id, key, name, region, blurb, source, note;
             public double? startYear, endYear;
             public string[] parents;
         }
@@ -211,6 +211,7 @@ namespace Why.Humans
                     Region = m?.region,
                     Blurb = m?.blurb,
                     Source = m?.source ?? "Histomap (Sparks 1931)",
+                    Note = m?.note,
                     Parents = m?.parents ?? Array.Empty<string>(),
                     Step = power.Values.Any(v => v.ContainsKey(key)) ? chartStep : addedStep
                 };

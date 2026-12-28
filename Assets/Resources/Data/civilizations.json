@@ -387,6 +387,7 @@
       ],
       "blurb": "The eastern part of Charlemagne's empire grew into a loose empire of German states that lasted until 1806. Prussia unified Germany in 1871, an industrial power at the center of two world wars.",
       "source": "Histomap (Sparks 1931); 1949-2024 extension by why-2: width = approx. share of world GDP (PPP) x 1699, from Maddison Project (1950, 1973), a Maddison / IMF WEO blend (1999) and IMF WEO (2024) estimates; continues as Germany (1949-1974 widths count West and East Germany together)",
+      "note": "It goes on as Germany; in 1949 and 1974 both German states together.",
       "names": [
         {
           "from": 874,
@@ -459,7 +460,8 @@
         "britain"
       ],
       "blurb": "Born from Britain's American colonies in 1776, the US grew through land, immigration and industry into the largest economy of the 20th century and a leader in science and technology.",
-      "source": "Not in the Histomap digitization; why-2 estimate placed in free space of each 50-year slice. Width = approx. share of world power (Maddison Project GDP shares as a guide; subjective before 1820); 1949-2024 = approx. share of world GDP (PPP), Maddison Project / IMF WEO. Drawn from the 1774 slice (the thirteen colonies on the eve of independence)"
+      "source": "Not in the Histomap digitization; why-2 estimate placed in free space of each 50-year slice. Width = approx. share of world power (Maddison Project GDP shares as a guide; subjective before 1820); 1949-2024 = approx. share of world GDP (PPP), Maddison Project / IMF WEO. Drawn from the 1774 slice (the thirteen colonies on the eve of independence)",
+      "note": "Drawn from the eve of independence on."
     },
     {
       "id": "britain",
@@ -474,7 +476,8 @@
         "normandy"
       ],
       "blurb": "Anglo-Saxon England, remade by the Norman conquest of 1066, developed Parliament and then the Industrial Revolution. Its empire and language carried both around the globe.",
-      "source": "Not in the Histomap digitization; why-2 estimate placed in free space of each 50-year slice. Width = approx. share of world power (Maddison Project GDP shares as a guide; subjective before 1820); 1949-2024 = approx. share of world GDP (PPP), Maddison Project / IMF WEO. England until 1707, then Great Britain / the United Kingdom; drawn from 1074, just after the Norman conquest"
+      "source": "Not in the Histomap digitization; why-2 estimate placed in free space of each 50-year slice. Width = approx. share of world power (Maddison Project GDP shares as a guide; subjective before 1820); 1949-2024 = approx. share of world GDP (PPP), Maddison Project / IMF WEO. England until 1707, then Great Britain / the United Kingdom; drawn from 1074, just after the Norman conquest",
+      "note": "England until 1707. Drawn from just after the Norman conquest on."
     },
     {
       "id": "russia",
@@ -489,6 +492,7 @@
       ],
       "blurb": "Muscovy threw off Mongol overlordship in 1480 and expanded across Eurasia to the Pacific. As the USSR it industrialized fast, helped defeat Nazi Germany and rivaled the US for decades.",
       "source": "Not in the Histomap digitization; why-2 estimate placed in free space of each 50-year slice. Width = approx. share of world power (Maddison Project GDP shares as a guide; subjective before 1820); 1949-2024 = approx. share of world GDP (PPP), Maddison Project / IMF WEO. Drawn from 1474 (Muscovy under Ivan III); 1949 and 1974 widths are the whole USSR",
+      "note": "At first Muscovy under Ivan III; in 1949 and 1974 the whole Soviet Union.",
       "names": [
         {
           "from": 1922,
@@ -511,7 +515,8 @@
         "chinese"
       ],
       "blurb": "Around 600 Japan's court drew on Chinese writing, Buddhism and law to build a state. After 1868 it industrialized at record speed, built an empire, and rebuilt after 1945 into an economic giant.",
-      "source": "Not in the Histomap digitization; why-2 estimate placed in free space of each 50-year slice. Width = approx. share of world power (Maddison Project GDP shares as a guide; subjective before 1820); 1949-2024 = approx. share of world GDP (PPP), Maddison Project / IMF WEO. Japan's state dates from c. 600, but before 1724 the digitized Chinese band fills the map's eastern edge, so the stream is drawn from 1724"
+      "source": "Not in the Histomap digitization; why-2 estimate placed in free space of each 50-year slice. Width = approx. share of world power (Maddison Project GDP shares as a guide; subjective before 1820); 1949-2024 = approx. share of world GDP (PPP), Maddison Project / IMF WEO. Japan's state dates from c. 600, but before 1724 the digitized Chinese band fills the map's eastern edge, so the stream is drawn from 1724",
+      "note": "The state itself is far older, from about 600."
     },
     {
       "id": "ottomans",
@@ -526,7 +531,8 @@
         "mongols"
       ],
       "blurb": "A Turkish state that rose as Mongol power fractured Anatolia, took Constantinople in 1453 and ruled three continents. Its breakup after World War I created modern Turkey and many Arab states.",
-      "source": "Not in the Histomap digitization; why-2 estimate placed in free space of each 50-year slice. Width = approx. share of world power (subjective; Maddison Project GDP shares as a guide). Drawn 1324-1874: the empire lasted until 1922, but the next slice (1924) falls after its end"
+      "source": "Not in the Histomap digitization; why-2 estimate placed in free space of each 50-year slice. Width = approx. share of world power (subjective; Maddison Project GDP shares as a guide). Drawn 1324-1874: the empire lasted until 1922, but the next slice (1924) falls after its end",
+      "note": "The empire itself lasted until 1922."
     },
     {
       "id": "mongols",
@@ -539,7 +545,8 @@
         "huns"
       ],
       "blurb": "Genghis Khan united the steppe tribes in 1206 and his heirs built the largest contiguous land empire in history. Linking Eurasia, it spread trade, ideas and the Black Death.",
-      "source": "Not in the Histomap digitization; why-2 estimate placed in free space of each 50-year slice. Width = approx. share of world power (subjective). Drawn 1224-1324 (50-year slices); the unified empire split into khanates after 1260 and the Yuan fell in 1368"
+      "source": "Not in the Histomap digitization; why-2 estimate placed in free space of each 50-year slice. Width = approx. share of world power (subjective). Drawn 1224-1324 (50-year slices); the unified empire split into khanates after 1260 and the Yuan fell in 1368",
+      "note": "It broke into parts from 1260 on; the last of them in China fell in 1368."
     }
   ],
   "extension": {

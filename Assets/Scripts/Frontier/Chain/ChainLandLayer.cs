@@ -358,7 +358,7 @@ namespace Why.Frontier
             Draw(eased);
         }
 
-        /// <summary>Who hangs on the land: the picked firm, or the largest of the firms that stand still with their land.</summary>
+        /// <summary>Who hangs on the land: the picked firm, or of the firms that stand still with their land the largest that have their name on the Tree.</summary>
         void Hang(int zone, bool stop)
         {
             List<int> were = new List<int>(hangs);
@@ -368,7 +368,7 @@ namespace Why.Frontier
             {
                 foreach (ChainNet.Node n in ChainState.Shock.Stopped)
                 {
-                    if (n.kind == "company" && n.Here) hangs.Add(n.Index);
+                    if (n.kind == "company" && n.Here && ChainState.Story.Named.Contains(n)) hangs.Add(n.Index);
                 }
 
                 hangs.Sort((a, b) => net.Nodes[b].Size.CompareTo(net.Nodes[a].Size));

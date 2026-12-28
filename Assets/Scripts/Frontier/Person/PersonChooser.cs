@@ -187,7 +187,9 @@ namespace Why.Frontier
 
             // a name stands beside its light where there is room: to the right, to the left, above, below
             List<Rect> taken = new List<Rect>();
-            foreach (Spot s in spots) taken.Add(new Rect(s.At.x - s.Size - 3, s.At.y - s.Size * (s.Ring ? 0.5f : 1) - 3, 2 * s.Size + 6, 2 * s.Size * (s.Ring ? 0.5f : 1) + 6));
+            // the room round a light shrinks with a small screen as the words' own distance does: else every name lies on its own light
+            float m = Mathf.Min(1, Unit);
+            foreach (Spot s in spots) taken.Add(new Rect(s.At.x - s.Size - 3 * m, s.At.y - s.Size * (s.Ring ? 0.5f : 1) - 3 * m, 2 * s.Size + 6 * m, 2 * s.Size * (s.Ring ? 0.5f : 1) + 6 * m));
             taken.Add(tall ? new Rect(0, h * 0.82f, w, h * 0.18f) : new Rect(0, h * 0.86f, w * 0.30f, h * 0.14f));
             for (int i = 0; i < 5; i++) edgeAt[i] = new Vector2(w * Mathf.Lerp(x0, x1, i / 4f), h * (y0 - (tall ? 0.035f : 0.045f)));
             for (int i = 0; i < 4; i++) edgeAt[5 + i] = new Vector2(24 * Unit, h * Mathf.LerpUnclamped(y0, y1, (3 * i + 0.1f) / 10.6f));
@@ -206,7 +208,7 @@ namespace Why.Frontier
                 for (int k = 0; k < 4 && !s.Named; k++)
                 {
                     Vector2 o = k == 0 ? new Vector2(r, 0) : k == 1 ? new Vector2(-r - long_, 0) : new Vector2(-long_ / 2, k == 2 ? v : -v);
-                    Rect box = new Rect(s.At.x + o.x - 4, s.At.y + o.y - 0.62f * em, long_ + 8, 1.24f * em);
+                    Rect box = new Rect(s.At.x + o.x - 4 * m, s.At.y + o.y - 0.62f * em, long_ + 8 * m, 1.24f * em);
                     if (box.xMin < 8 || box.xMax > w - 8) continue;
                     bool free = true;
                     foreach (Rect t in taken) free &= !t.Overlaps(box);

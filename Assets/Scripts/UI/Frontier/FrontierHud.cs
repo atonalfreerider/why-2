@@ -119,11 +119,16 @@ namespace Why.UI
             modes.Keys(kb);
             if (kb.digit0Key.wasPressedThisFrame) FrontierReadout.World();
             // the pointer lets go of the pick by itself; with no card open the same key stops the placing
-            if (kb.escapeKey.wasPressedThisFrame && !cardWasOpen) FrontierState.Placing = false;
+            // over the field of all work it closes the field alone
+            if (kb.escapeKey.wasPressedThisFrame && !cardWasOpen && !PersonState.Choosing && !chose) FrontierState.Placing = false;
         }
+
+        /// <summary>Whether the field of all work was open when this frame ended: the key that closes it must not reach further.</summary>
+        bool chose;
 
         void LateUpdate()
         {
+            chose = PersonState.Choosing;
             float dt = GraphTime.Delta;
             fade.Tick(dt);
             shadeFade.Tick(dt);

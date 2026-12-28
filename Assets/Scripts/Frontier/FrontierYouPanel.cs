@@ -215,7 +215,7 @@ namespace Why.Frontier
 
         const int SortingOrder = 44;
         const float Glass = 0.98f;
-        const float Width = 380, Top = 90, Head = 60, Pad = 18, Inner = Width - 2 * Pad, Small = 13, Body = 15, RowGap = 58;
+        const float Width = 380, Top = 90, Head = 60, Pad = 18, Inner = Width - 2 * Pad, Small = 13, Body = 15, RowGap = 58, DoingHigh = 36;
 
         /// <summary>The sliders' ends, in steps: from a debt of $100,000 to $100 billion; from nobody to a billion followers.</summary>
         const float WealthFrom = -2, WealthTo = 8, FollowersTo = 9;
@@ -239,11 +239,17 @@ namespace Why.Frontier
         FrontierDial age, wealth, followers, income, stays, looksAhead, bold, guard;
         TMP_InputField ageField, wealthField, followersField, incomeField, staysField;
         TextMeshProUGUI landName;
+
+        /// <summary>In the river: what the viewer does, and the way to the field where another work is chosen; it stands before "More about you".</summary>
+        RectTransform doing;
+        TextMeshProUGUI workName;
+        float doingAt;
         FrontierDollar dollar;
         readonly List<(Way way, RectTransform row, Image back, TextMeshProUGUI detail)> wayRows = new List<(Way, RectTransform, Image, TextMeshProUGUI)>();
         readonly List<(int years, Image back, TextMeshProUGUI text)> chips = new List<(int, Image, TextMeshProUGUI)>();
         float shown, height;
         int drawnVersion = -1, drawnAnswer = -1, drawnYear = -1;
+        PersonNet.Work shownWork;
 
         /// <summary>The state of the numbers when the panel put someone there by itself: closing it again takes them away.</summary>
         int begun = -1;
@@ -384,6 +390,14 @@ namespace Why.Frontier
             followersField = Row(rows, "Who follows you", y, v => SetFollowers(v));
             followers = Dial(rows, "Followers", y + 26, 0, FollowersTo, 0, line, v => SetFollowers(v < 0.02f ? 0 : Round(Math.Max(1, Math.Pow(10, v) - 1), 1)));
             y += RowGap - 8;
+            doingAt = y;
+            doing = UiFactory.Rect(rows, "Doing");
+            At(doing, 0, y, Inner, DoingHigh);
+            Label(doing, "What you do", 0);
+            Button work = HudKit.Button(doing, "Work", "", Body, () => PersonState.Choose(true));
+            work.targetGraphic.color = new Color(1, 1, 1, Rest);
+            At((RectTransform)work.transform, Inner - 190, -5, 190, 28);
+            workName = work.GetComponentInChildren<TextMeshProUGUI>();
             moreText = Link(rows, "More", "More about you", y, () =>
             {
                 moreOpen = !moreOpen;
@@ -685,7 +699,8 @@ namespace Why.Frontier
         void Update()
         {
             if (canvas == null) return;
-            bool on = FrontierState.Placing && (FrontierRoot.Presence > 0.5f || InRiver) && !root.TourActive;
+            // while they choose a work the field has the picture to itself
+            bool on = FrontierState.Placing && (FrontierRoot.Presence > 0.5f || InRiver) && !root.TourActive && !PersonState.Choosing;
             shown = Mathf.MoveTowards(shown, on ? 1 : 0, 6 * Time.unscaledDeltaTime);
             if (canvas.enabled != shown > 0) canvas.enabled = shown > 0;
             if (shown <= 0) return;
@@ -702,6 +717,13 @@ namespace Why.Frontier
             }
 
             if (screen != ScreenLayout.Version || river != InRiver) Lay();
+            PersonNet.Work does = InRiver && PersonRoot.Mine ? PersonState.Self.Work : null;
+            if (does != shownWork)
+            {
+                shownWork = does;
+                workName.text = does == null ? "" : (does.Short ?? does.who) + " \u203A";
+                Lay();
+            }
             if (!ReferenceEquals(ranked, Layer.Rank) || rankedAhead != Ahead)
             {
                 ranked = Layer.Rank;
@@ -790,6 +812,11 @@ namespace Why.Frontier
         {
             if (panel == null) return;
             float y = 74 - Head;
+            bool works = shownWork != null;
+            if (doing.gameObject.activeSelf != works) doing.gameObject.SetActive(works);
+            float link = doingAt + (works ? DoingHigh : 0);
+            ((RectTransform)moreText.transform.parent).anchoredPosition = new Vector2(0, -link);
+            rows.sizeDelta = new Vector2(Inner, link + 22);
             void Put(RectTransform rt, bool on, float gap)
             {
                 if (rt.gameObject.activeSelf != on) rt.gameObject.SetActive(on);

@@ -370,7 +370,8 @@ namespace Why.Frontier
                 Leaving = true;
                 leftAt = Since;
                 Since = 0;
-                if (FrontierMode.Now == Mode.Why) GraphRoot.Instance.Rig.FlyTo(before, 1.6f);
+                // with nothing picked the whole Tree is seen from its own distance, not from where one stood while something was
+                if (FrontierMode.Now == Mode.Why) GraphRoot.Instance.Rig.FlyTo(FrontierState.Picked == null ? ChainRoot.Opening() : before, 1.6f);
                 // the place the camera had is on their stage: the Tree itself is seen from where it always is
                 else FrontierMode.Forget(Mode.Why);
             }

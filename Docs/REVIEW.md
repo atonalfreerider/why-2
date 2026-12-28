@@ -109,9 +109,9 @@ fear drives, strategies and a prisoner's dilemma engine.
    ridge, not a tier. The golden circles make the summit legible, but a dependence-ordered stack is the deeper fix.
 8. **Open: placement is by industry, not employer.** People never connect to the 75 companies or 25 towers that employ
    them; family wealth has no place on the map.
-9. **Open: legacy weight.** The retired bowl pipeline (`LandLayout`, `MoneyRouting`, `CanalRouting`, `SocialSeason`)
-   still runs for every snapshot; `Docs/ECONOMY.md` describes the bowl; view emphasis is spread over five layers'
-   string switches.
+9. **Open: legacy weight.** The retired bowl form's builders (`LandLayout`, `MoneyRouting`, `CanalRouting` and their
+   checks) are still computed for every snapshot, though most of what they give is not shown; view emphasis is still
+   spread over several layers' string switches beside `Emphasis/EmphasisTable.cs`.
 
 ## Delivered in this pass
 
@@ -130,5 +130,5 @@ fear drives, strategies and a prisoner's dilemma engine.
 
 1. Profile on a Quest 3: frame time per scene, lifeline level of detail, bloom cost; world-width lines for the headset.
 2. A dependence-ordered economy stack with top firms as the summit tier; employer-level placement.
-3. Retire the bowl pipeline from the economy's per-snapshot build; rewrite `Docs/ECONOMY.md` for the wave.
+3. Retire the bowl form's builders from the economy's per-snapshot build.
 4. Geometry picking from `GraphWarp.Inverse`, so any band or branch can be pointed at in a headset.

@@ -273,7 +273,7 @@ the narrow places. The file of a real person lies in `~/.why-personal/` on that 
 
 ## The economy scene (`Data/economy/*.json`)
 
-The economy scene (`Assets/Scenes/Economy.unity`, see `Docs/ECONOMY.md`) reads seven files, parsed by
+The economy scene (`Assets/Scenes/Economy.unity`, see `Docs/ECONOMY.md`) reads its files from this folder; seven core ones are parsed by
 `Scripts/Economy/Data/EconomyData.cs` (which validates sums and ids and logs what does not add up). They were authored on
 2026-10-01 from BEA, Federal Reserve, BLS, Census, SSA and other tables (most through GitHub mirrors of the primary
 downloads, because the agencies' sites were not reachable), each checked by an independent pass whose fixes are logged in
@@ -291,7 +291,7 @@ Two caveats apply to all of them:
 
 ### `Data/economy/industries.json`
 
-The industry wall: each industry's value added from 1947 to 2025 plus a 2026 estimate, and how it splits between workers, taxes, depreciation and owners. The industries sum to GDP every year (within 0.09%).
+Each industry's value added from 1947 to 2025 plus a 2026 estimate, and how it splits between workers, taxes, depreciation and owners. The industries sum to GDP every year (within 0.09%).
 
 **Schema**
 
@@ -328,7 +328,7 @@ This file calibrates the 2025 money circuit. Money moves from industries to inco
 - `groups` covers bottom50, next40, next9 and top1. Each group has households, net worth (DFA 2026Q1), nine flow shares that sum to 1 across groups, `pensionShare` and a 2025 budget.
 - `groupHistory` covers net-worth shares from 1950 to 2026. `groupEquityHistory` covers equity shares from 1989 to 2026.
 - `io.flows` lists 2024 flows of at least $5B, plus the diagonal, as [supplier, user, $B] over the 25 industry ids. `finalDemand` is broken down by commodity; imports are negative.
-- `capture` lists the 25 largest companies by market cap (`name`, `ticker`, `industry`, `marketCap`, `netIncome`, `revenue`, `fiscalPeriod`, `note`). Market-cap aggregates, `incomeHistory` and `personalHistory` sit alongside it. Each company also carries its US employees for the land's named employers (the wage arcs from its tower): `usEmployees` (thousands), `usEmployeesBasis` (`"10-K FY2025"` when read from the latest annual report's human-capital section, 13 of 25; `"recalled"` otherwise, ±20%, and the tower's card marks it "≈") and `usEmployeesSource` (where the number was read, or why no US split was found).
+- `capture` lists the 25 largest companies by market cap (`name`, `ticker`, `industry`, `marketCap`, `netIncome`, `revenue`, `fiscalPeriod`, `note`). Market-cap aggregates, `incomeHistory` and `personalHistory` sit alongside it. Each company also carries its US employees: `usEmployees` (thousands), `usEmployeesBasis` (`"10-K FY2025"` when read from the latest annual report's human-capital section, 13 of 25; `"recalled"` otherwise, ±20%, marked "≈") and `usEmployeesSource` (where the number was read, or why no US split was found).
 
 **Sources**
 
@@ -414,7 +414,7 @@ The mind behind the money. For each simulated life, this file sets the drives, t
 
 ### `Data/economy/games.json`
 
-The prisoner's dilemma: each simulated person's strategy and cooperation (the lives), and the land's season of tit for tat
+The prisoner's dilemma: each simulated person's strategy and cooperation (the lives), and the season of tit for tat
 between the players (the `social` block). Shares run from 0 to 1.
 
 **Schema**
@@ -425,7 +425,7 @@ between the players (the `social` block). Shares run from 0 to 1.
 - `tribes`: `partyId` rows [year, {dem, rep, ind}] for 1952–2025, at most 4 years apart, and GSS `trust` for 1972–2024 (with trust by age, cohort and party). `distrustIndex` is the affective-polarization series the season's party term scales with (`TribesData.AffectivePolarization`). Further fields cover polarization, cross-party marriage and sorting.
 - `spec`: numbers only (the loader reads a `Dictionary<string,double>`), read by the lives (noise, continuation, distrust, party inheritance). Their explanations are in `specNotes`. `tribeSize`, `alphaSway`, `mutation`, `generations` and `gamesPerPair` (and their `specNotes`) are historical: they configured the retired games station (two tribes and a replicator floor), which the land's season replaced.
 - `checks`: engine values of the retired games station (`replicator`, `tribeGame`), kept as a historical record; nothing in the scene reads them. The season's regression values are the `[Why] Society` log lines.
-- `social` (the land's season, `Land/SocialSeason.cs`; spec 5.1-5.6):
+- `social` (the season, `Land/SocialSeason.cs`; spec 5.1-5.6):
   - the season: `rounds` 96, `pairsPerPlayer` 10, `noise` 0.02, `continuation` 0.95, `roundsPerSecond` 4, `detections` (the coalition rounds 0, 24, 48, 72, 96), `incidentRound` 48 (the betrayal);
   - the levers: `forgiveness` 0.3333 (generous tit for tat, applied to each player's share of adults on the higher OS, `higherOsReason` 0.5), `tribalMemory` 0.5 (toward the other party the default OS repays what its own side received), `learning` 0.10 and `partnerChoice` 1.0 (partner choice), `affinityBound` 2.0;
   - `affinity`: the opening's terms (same tribe through `tribeMatrix`, same group, adjacent and far rungs, generations, industry and tier, owner with worker, a class slope) and the GSS trust offsets by age (`ageTrustLogit`);
@@ -490,7 +490,7 @@ This file holds 54 household time series, mostly 1946-2026, used to calibrate Ec
 
 ### `Data/economy/groups.json`
 
-The twelve 2026 socioeconomic groups the land's players are cut from (spec 3.1-3.2; `Land/PlayerCensus.cs`). Every adult
+The twelve 2026 socioeconomic groups the players are cut from (spec 3.1-3.2; `Land/PlayerCensus.cs`). Every adult
 alive in a year lands in exactly one group by a priority rule on its own record (`PersonYear` fields only); thresholds are
 relative (a rank, a wealth group, the year's median earnings), so the same rule works for 1950 and 2025.
 
@@ -502,7 +502,7 @@ relative (a rank, a wealth group, the year's median earnings), so the same rule 
 - `cells`: a player is a cell of group × anchor × party with at least `minLines` 10 lines, or `richMinLines` 3 lines holding `richWealthShare` 1% of national net worth; smaller cells join their tier, then their group's rest.
 - `generations`: Silent, Boomer, Gen X, Millennial, Gen Z by birth year (the season's generation affinity).
 - `pseudoAnchors`: where the groups without an employer stand: pensions (comfortable retirees, at finance), Social Security (at federal), schools (students, at education), the safety net (out of work, at state and local).
-- `groups`: twelve entries with `id`, `name`, `short`, `rung` (0-5, the distance from the bowl), `role` (own, work, dependent), the `rule` in one line, the `literature` share (%), `model2025` (the model's share of adults in 2025) and `where` (where the group stands on the land).
+- `groups`: twelve entries with `id`, `name`, `short`, `rung` (0-5), `role` (own, work, dependent), the `rule` in one line, the `literature` share (%), `model2025` (the model's share of adults in 2025) and `where` (its place in the retired bowl form).
 - `sources`: each with a mark: `v` verified, `recalled`.
 
 **Sources**
@@ -514,16 +514,11 @@ relative (a rank, a wealth group, the year's median earnings), so the same rule 
 - Each group's model share for 2025 sits inside or next to its literature range (PMC 19.7% against 15-19%, frontline 21.6% against 20-25%, Social Security retirees 11.3% against 9-11%).
 - One model change came with the groups: the self-employed are never assigned to a government industry (the lives' record writer).
 
-### `Data/economy/tour.json`
+### `Data/Walkthrough/economy_tour.json`
 
-The economy's guided tour, the same schema as `Data/tour.json` (`title`, `steps[]` with `id`, `title`, `text`, `focus`,
-`anchor`, `highlight`, `hold`): twelve steps, the road, the cut, the land, the roots, capture, the people, the rivers, the
-mind, the society, one betrayal, 1972 and "any year". `focus` is an economy preset id (the year steps use the keyless
-presets `roots`, `betrayal` and `y1972`); anchors are the land's keys (`land:cut`, `land:tier:<tier>`,
-`land:root:<from>><to>`, `land:tower:<ticker>`, `land:group:<group>`, `land:river:<category>`, `land:coalition:<k>`,
-`land:owners`, `land:crown`), `smv:us` and `smv:wave` (the road of lives at the year shown, where the wave fans out;
-registered by SmvLayer). Every number in a step's text is one the scene computes and prints in its log
-at the same precision (`116 players`, `0.686`, `$21.63T`), and the check script fails the tour when one is missing.
+The economy's guided tour (21 stops, silent): `title`, `steps[]` with `id`, `title`, `text`, `focus` (a preset id),
+`anchor`, `highlight`, `hold`, and what each stop rests on (`key`, `reading`, `measured`, `assumed`, `caption`).
+`TourData.cs` loads it; in the hills it does not read a `Data/economy/tour.json` draft.
 
 ### `Data/economy/corporate-programs.json`
 
@@ -620,14 +615,8 @@ from; API downloads and Jev answers are cached in `Tools/regimes/.cache` (gitign
 Added by `Tools/social/elite.py` without rerunning the Wikidata and Jev stages: how many of the social graph's other
 accounts (the 1,139 most-followed) follow each person, from the graph's directed follow edges.
 
-### Expected values and how they were measured
+### The log lines of the land builders
 
-The land's log lines (`[Why] Land`, `Roots`, `Players`, `Money`, `Pools`, `Society`, `Society controls`, `Betrayal`,
-`Facts`, `Land checks`) are compared with expected values and tolerances by the redesign's check script
-(`landcheck.py` and its `landcheck_expected.json`, outside the repository). The spec's first values came from Python
-prototypes run on an earlier dump of the lives (119 players). After the people's package fixed the census the lives give
-116 players, so the 2025 values of the Players, Money (imports and falls), Pools and Society lines were re-measured on the
-C# build itself (harness runs of the merged tree) and replaced the prototype's; the originals are
-kept beside them for reference. The Land and Roots lines were not re-measured: they still match the prototypes (fills
-within 1 point, offsets and roots exact). Every land builder prints a checksum, and two runs print the same ones.
-The tour and `Docs/ECONOMY.md` quote the re-measured numbers.
+The app's log lines (`[Why] Land`, `Roots`, `Players`, `Money`, `Pools`, `Society`, `Society controls`, `Betrayal`,
+`Facts`, `Land checks`) print what the builders compute, several of them for the retired bowl form; the same input
+gives the same lines.

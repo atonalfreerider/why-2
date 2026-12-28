@@ -263,17 +263,17 @@ graph publishes none, so its lines are unchanged; `SmvSimulation.MarriageLog` re
 
 ### The landscape: geometry beside the timeline
 
-The economy scene opens one year of its timeline into a land on a plaza beyond the road's end (`EconomyStage.Land()`,
-a `LandFrame`; `Docs/ECONOMY.md`):
+The economy scene stands its hill country beside the road, at the road's present (`EconomyStage.Land()`, a `LandFrame`;
+`Docs/ECONOMY.md`):
 
 * Materials made with `GraphMaterials.Raw` set `_Raw = 1`: `WhyPlace` in `WhyCommon.hlsl` then places vertices through the
   renderer's transform (`TransformObjectToWorld`) instead of the warp, with no lens fade. The land's meshes are built in
-  the land's local frame (polar coordinates around the bowl's axis, `LandFrame`) and their GameObjects placed in it.
-* The land's model is a snapshot per year (`Land/LandService`: layout, players, money, season, circuit), built by
-  `LandModelLayer` at load and on a worker when the year changes; the land layers (`LandscapeLayer`, `InhabitantsLayer`,
-  `FlowsLayer`, `SocialLayer`, `SectionLayer`) rebuild from it off the main thread, upload in `Tick` and cross-fade.
-  `LandViewLayer` drives the shared view state (`LandView`: the unfold's clock, each layer group's alpha, the season's
-  round) from the focused preset's `ViewSpec` (`EconomyViews`), so a view change eases material alphas and never rebuilds.
+  the land's local frame (`LandFrame`) and their GameObjects placed in it.
+* The hill layers (`Layers/Hill*.cs`) stand on one ground, `Draw/HillGround.cs`; what a view shows of them is set by
+  `Emphasis/EmphasisTable.cs`, so a view change eases alphas.
+* `Land/LandService` holds a snapshot per year (layout, players, money, season, circuit), built by `LandModelLayer` at load
+  and on a worker when the year changes. `LandViewLayer` drives the shared view state (`LandView`) from the focused
+  preset's `ViewSpec` (`EconomyViews`).
 * `Anchor.Fixed` and `LabelSpec.Fixed` hold world positions; `Anchor.WorldUnder(warp)` resolves either kind. A land label
   shows while its view lists its label group and the group's alpha is at least 0.3 (`LabelSpec.Hidden`).
   `LabelSystem.SetText` changes a label's text after it was added (live readouts). While `LabelSystem.DataLabelsHidden`

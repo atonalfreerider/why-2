@@ -291,8 +291,9 @@ namespace Why.Frontier
 
             if (foot != null) dark.Place(foot, 1, true);
             if (picked != null || !mine) return;
-            // the greatest, then what the groups over the land one looks at are famous for, then the others
-            int left = far ? 25 : 28, first = 6;
+            // the greatest, then what the groups over the land one looks at are famous for, then the others. From afar a tall screen has the
+            // lands' own names and only so many more that one can still read what it says at a glance
+            int left = !far ? 28 : ScreenLayout.IsPortrait ? 7 : 25, first = 6;
             for (int pass = 0; pass < 2; pass++)
             {
                 for (int i = 0; i < names.Length && left > 0 && (far || pass > 0 || first > 0); i++)

@@ -208,14 +208,15 @@ namespace Why.Frontier
                 FrontierSky.Owner best = sky.Lands[land.Tiles[FrontierRoot.FocusTile].Zone].First;
                 if (!far && best != null && best.Index > 0 && best.Px > 0) dark.Place(names[best.Index], 0.35f, false, 2);
                 dark.Place(counts[first], 0.35f);
-                for (int i = 0; i < (far ? 4 : 5) && money && FrontierRoot.Distance > 1.4f; i++)
+                for (int i = 0; i < (!far ? 5 : ScreenLayout.IsPortrait ? 3 : 4) && money && FrontierRoot.Distance > 1.4f; i++)
                 {
                     if (i != first) dark.Place(counts[i], 0.1f);
                 }
             }
 
             // where the richest find no room, one far behind them does not speak for them
-            int left = real ? far ? 4 : 12 : money ? far ? 5 : 10 : far ? 0 : 4, tries = left + 8;
+            // (from afar a tall screen has room for fewer: the lands' names stand there too)
+            int left = real ? far ? 4 : 12 : money ? far ? ScreenLayout.IsPortrait ? 3 : 5 : 10 : far ? 0 : 4, tries = left + 8;
             for (int i = 1; i < names.Length && left > 0 && tries > 0; i++)
             {
                 FrontierSky.Owner o = sky.Owners[i];

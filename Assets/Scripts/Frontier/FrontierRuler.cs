@@ -141,6 +141,9 @@ namespace Why.Frontier
         static readonly Slot Wide = new Slot { Line = 104, Top = 236, Bottom = 862, Base = 812, Step = 58 };
         static readonly Slot Tall = new Slot { Line = 82, Top = 226, Bottom = 644, Base = 610, Step = 40 };
 
+        /// <summary>The height of a tall canvas of a phone as wide as 9 to 16, for which <see cref="Tall"/> is laid out.</summary>
+        const float PhoneHigh = 889;
+
         /// <summary>How far down the canvas there is room for the ruler and its words: there the legend begins (FrontierReadout).</summary>
         internal static float Floor { get; set; } = 1e6f;
 
@@ -159,11 +162,8 @@ namespace Why.Frontier
         /// <summary>The distances (<see cref="Across"/>) between which the ruler fades out with the lands.</summary>
         const float FadeFrom = 13f, FadeTo = 16f;
 
-        /// <summary>
-        /// The camera's distance as a 16:9 screen would have it for the same width of land: a narrower screen stands further back
-        /// to show as much.
-        /// </summary>
-        internal static float Across => FrontierRoot.Distance * Mathf.Clamp(ScreenLayout.Aspect * 9f / 16f, 0.25f, 1);
+        /// <summary>The camera's distance as a 16:9 screen would have it (<see cref="FrontierRoot.Across"/>).</summary>
+        internal static float Across => FrontierRoot.Across;
 
         /// <summary>True while the camera looks at the lands. Turned to the clock's other times there is no sea to move.</summary>
         static bool OverLands => Mathf.Abs(FrontierRoot.Focus.x - 0.4f) < 9 && Mathf.Abs(FrontierRoot.Focus.z - 0.1f) < 6.5f;
@@ -412,6 +412,14 @@ namespace Why.Frontier
             tall = ScreenLayout.IsPortrait;
             slot = tall ? Tall : Wide;
             floor = Floor;
+            if (tall)
+            {
+                // on a longer screen the foot of the ruler goes down with the page's: its ring stays off the lands, which stand as on a shorter one
+                float more = Mathf.Max(0, canvasRect.rect.height - PhoneHigh);
+                slot.Bottom += more;
+                slot.Base += more;
+            }
+
             slot.Bottom = Mathf.Min(slot.Bottom, floor - Asked);
             float x = slot.Line;
             Put(scrim.rectTransform, 0, slot.Top - 110, x + (tall ? 30 : 200), slot.Bottom - slot.Top + 190);

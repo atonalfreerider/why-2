@@ -935,7 +935,7 @@ namespace Why.UI
         {
             if (zone < 0) return;
             float d = Frame(zone, out Vector2 c);
-            Go(FrontierRoot.ToWorld(new Vector3(c.x, 0.08f, c.y)), d, seconds, LandPitch, 0);
+            Go(FrontierRoot.ToWorld(new Vector3(c.x, 0.08f, c.y)), d, seconds, LandPitch, FrontierView.Yaw);
         }
 
         /// <summary>From how far off a land fills its share of the picture, and the middle it is looked at from there.</summary>
@@ -947,6 +947,9 @@ namespace Why.UI
             Vector2 mid = (min + max) * 0.5f * land.Grow(tile), size = (max - min) * grown;
             float tall = 2 * Mathf.Tan(CameraRig.FieldOfView * 0.5f * Mathf.Deg2Rad), wide = tall * ScreenLayout.Aspect;
             middle = land.Centre(tile) + mid;
+            // across and into the picture as the map is looked at: on a tall screen from the south-west
+            float yaw = FrontierView.Yaw * Mathf.Deg2Rad, c = Mathf.Cos(yaw), s = Mathf.Sin(yaw);
+            size = new Vector2(c * size.x + s * size.y, s * size.x + c * size.y);
             return Mathf.Max(size.x / ((ScreenLayout.IsPortrait ? 0.9f : AcrossShare) * wide), size.y * Mathf.Sin(LandPitch * Mathf.Deg2Rad) / (DownShare * tall), 0.9f);
         }
 

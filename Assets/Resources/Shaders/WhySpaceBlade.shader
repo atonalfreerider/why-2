@@ -47,6 +47,10 @@ Shader "Why/SpaceBlade"
     // how far each blade has peeled off our line (0 to 1, from the smallest)
     #define WHY_BLADES 16
     float _WhySpaceOpen[WHY_BLADES];
+
+    // the room the small rules have before the blades (RootsLayer): its middle and half its size in shares of the screen; there no blade shows, and over so much
+    // of the screen's height they come back; how much of all that
+    float4 _WhySpaceKept, _WhySpaceKeptBy;
     #define ROWS 3.0            // facets from the rim of a blade down to its foot (BladeForm.Rows)
 
     struct Attributes
@@ -168,6 +172,12 @@ Shader "Why/SpaceBlade"
         return frac((q.x + q.y) * q.z);
     }
 
+    float Kept(float4 posCS)
+    {
+        float2 off = max(abs(GetNormalizedScreenSpaceUV(posCS) - _WhySpaceKept.xy) - _WhySpaceKept.zw, 0.0) * float2(_ScreenParams.x / _ScreenParams.y, 1.0);
+        return lerp(1.0, smoothstep(0.0, max(_WhySpaceKeptBy.x, 1e-4), length(off)), _WhySpaceKeptBy.y);
+    }
+
     // the room (px at 1080p) along one facet, outward: how far apart two of its ends stand
     float Room(float s) { return _Cells.x / max(length(float2(ddx(s), ddy(s))), 1e-6) / Px(); }
     ENDHLSL
@@ -200,7 +210,7 @@ Shader "Why/SpaceBlade"
             half4 frag(Varyings i) : SV_Target
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
-                float there = saturate(i.a.z), stands = clamp(i.b.w, 0.0, 6.0), px1 = Px();
+                float there = saturate(i.a.z) * Kept(i.posCS), stands = clamp(i.b.w, 0.0, 6.0), px1 = Px();
                 clip(there - 0.002);   // as dark as this no eye sees an edge
 
                 float whole = 1.0, lead = 0.0;

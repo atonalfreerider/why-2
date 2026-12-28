@@ -196,6 +196,9 @@ namespace Why.Frontier
 
             public bool Dot;
 
+            /// <summary>A number of followers.</summary>
+            public bool Followers => !Dot && float.IsNaN(From);
+
             /// <summary>It is known of today only and goes in other years.</summary>
             public bool Now;
 
@@ -258,10 +261,34 @@ namespace Why.Frontier
             Build();
             Relay();
             FrontierState.SeaChanged += OnSea;
+            FrontierState.LensChanged += OnLens;
             loaded = true;
         }
 
-        void OnDestroy() => FrontierState.SeaChanged -= OnSea;
+        void OnDestroy()
+        {
+            FrontierState.SeaChanged -= OnSea;
+            FrontierState.LensChanged -= OnLens;
+        }
+
+        void OnLens(Lens lens) => Ebb(lens == Lens.People);
+
+        /// <summary>The sea tells who owns more: when another question is asked, or one goes back to the clock, it falls. Where people stand it is back at the viewer's feet, once they have a place.</summary>
+        void Ebb(bool people)
+        {
+            wished = float.NaN;
+            if (intro > 0)
+            {
+                introduced = true;
+                settled = 100;
+            }
+
+            intro = 0;
+            FrontierState.Sea = people && FrontierState.You != null ? youSteps : 0;
+        }
+
+        /// <summary>The viewer was over the lands a frame ago.</summary>
+        bool wasHere;
 
         void OnSea(float s)
         {
@@ -839,6 +866,12 @@ namespace Why.Frontier
         void LateUpdate()
         {
             if (!loaded || root == null || !FrontierRoot.Ready) return;
+            if (wasHere != FrontierRoot.Here)
+            {
+                wasHere = FrontierRoot.Here;
+                if (!wasHere || FrontierState.You != null) Ebb(wasHere && FrontierState.Lens == Lens.People);
+            }
+
             float d = FrontierRoot.Distance, dt = GraphTime.Delta;
             float want = !FrontierRoot.Here || FrontierCardPanel.Covers ? 0 : FrontierRoot.Presence * (1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(FadeFrom, FadeTo, Across)));
             alpha = Mathf.MoveTowards(alpha, want, 3 * dt);
@@ -884,7 +917,7 @@ namespace Why.Frontier
         void Introduce(float dt)
         {
             if (introduced && !forced) return;
-            if (FrontierRoot.Presence < 0.99f || !OverLands || Across > FadeFrom) return;
+            if (FrontierRoot.Presence < 0.99f || !OverLands || Across > FadeFrom || FrontierState.Lens != Lens.People) return;
             if (!forced && SmokeChecks.ShotsDir != null)
             {
                 introduced = true;
@@ -965,7 +998,8 @@ namespace Why.Frontier
                     y = bottom - top < 2.4f * w.Half ? float.NaN : 0.5f * (top + bottom);
                 }
 
-                bool seen = !float.IsNaN(y) && y > slot.Top - 2 && y < slot.Bottom + 2 && !tall && (w != self || you != null && FrontierState.Goal > 0);
+                // (a tall screen has room on this side only for what the question is about: how many follow)
+                bool seen = !float.IsNaN(y) && y > slot.Top - 2 && y < slot.Bottom + 2 && (!tall || attention && w.Followers) && (w != self || you != null && FrontierState.Goal > 0);
                 w.Y = !seen ? float.NaN : y;
                 w.Crowded = false;
                 if (seen) order.Add(w);
@@ -1007,7 +1041,7 @@ namespace Why.Frontier
 
             foreach (Word w in words)
             {
-                bool stratum = !float.IsNaN(w.From), followers = !w.Dot && !stratum;
+                bool stratum = !float.IsNaN(w.From), followers = w.Followers;
                 float want = float.IsNaN(w.Y) || w.Crowded ? 0 : w.Quiet;
                 if (followers) want *= attention ? 2 : people ? 1 : 0.4f;
                 else if (attention) want *= 0.4f;
@@ -1085,7 +1119,7 @@ namespace Why.Frontier
             float tx = x + 28;
             float a = Mathf.MoveTowards(ringAlpha, resting ? 0 : 1, 5 * dt);
             ringAlpha = a;
-            float invite = resting && fresh ? (1 - a) * (1 - FrontierRoot.True) : 0;
+            float invite = resting && fresh && FrontierState.Lens is Lens.People or Lens.Money ? (1 - a) * (1 - FrontierRoot.True) : 0;
             // low down they stand a little higher than the ring, so that they end above the legend
             float tallness = sentence.rectTransform.sizeDelta.y;
             y -= Mathf.Max(0, y + Mathf.Lerp(Asked, Told + tallness, a) - floor);

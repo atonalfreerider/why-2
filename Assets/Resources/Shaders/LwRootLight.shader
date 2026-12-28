@@ -27,7 +27,7 @@ Shader "Why/LwRootLight"
             {
                 float3 pos : POSITION;      // in the world
                 float3 next : NORMAL;       // of a trace: the next place along it
-                float4 corner : TEXCOORD0;  // across, along (-1 to 1), size in the world, 0 a light 1 a trace 2 a glow
+                float4 corner : TEXCOORD0;  // across, along (-1 to 1), size in the world, 0 a light 1 a trace
                 float4 color : COLOR;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
@@ -37,7 +37,7 @@ Shader "Why/LwRootLight"
                 float4 positionCS : SV_POSITION;
                 float3 corner : TEXCOORD0;
                 float4 color : TEXCOORD1;
-                float2 at : TEXCOORD2;      // where on the screen
+                float3 at : TEXCOORD2;      // where on the screen
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -48,7 +48,7 @@ Shader "Why/LwRootLight"
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
                 float3 p = TransformWorldToView(v.pos);
                 if (v.corner.w < 0.5) p.xy += v.corner.xy * v.corner.z;
-                else // a trace, or a glow between two places
+                else
                 {
                     float3 d = TransformWorldToView(v.next) - p;
                     float2 across = normalize(float2(-d.y, d.x) + float2(1e-6, 0));
@@ -71,12 +71,6 @@ Shader "Why/LwRootLight"
                     // a cut stone of light: a bright diamond in a soft ring
                     float d = abs(i.corner.x) + abs(i.corner.y), r = dot(i.corner.xy, i.corner.xy);
                     k = smoothstep(0.42, 0.34, d) * (0.9 + 0.5 * step(i.corner.x * i.corner.y, 0.0)) + 0.34 * exp(-r * 5.0) * saturate(1.0 - r);
-                }
-                else if (i.corner.z > 1.5)
-                {
-                    // behind an equation: gone before its edge, on every side
-                    float2 r = saturate(1.0 - i.corner.xy * i.corner.xy);
-                    k = r.x * r.x * smoothstep(0.0, 0.75, r.y);
                 }
                 else k = exp(-i.corner.x * i.corner.x * 4.0) * (1.0 - smoothstep(0.7, 1.0, abs(i.corner.x)));
                 return half4(i.color.rgb * i.color.a * k * LwRootRoom(i.at), 0);

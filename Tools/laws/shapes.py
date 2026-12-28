@@ -11,8 +11,8 @@ picture is the same after a thirtieth of a turn, eight rings (radius, turn) and 
 **The layouts** are drawings on one flat sheet. A place on it is counted in canvas units of the screen it was made for (1920 x 1080 wide,
 500 x 889 tall), from the Big Bang: x to the right, y up. Every equation stands where its measured size (formulas.json) fits:
 
-- `rules`: E8 with the Big Bang at its topmost point; five main branches, one for each question; on each its kinds of law, and on their stems
-  the laws, the best proven first. Laws for which there is no room are bare twigs.
+- `rules`: E8 with the Big Bang at its topmost point; five main branches, one for each question; on each its kinds of law with what they say in
+  plain words, and on their stems the laws, the best proven first. How many more there are than there is room for stands at the end of the stem.
 - `near`: for each question a sheet of its own, on which every one of its laws has its equation and room for its name.
 - `round`: the small E8 of "Everything" with the equations of the kinds round it.
 
@@ -151,7 +151,7 @@ class Sheet:
     def __init__(self, wide, high, bang, star):
         self.wide, self.high, self.bang, self.star = wide, high, bang, star
         self.unit, self.letter = 1.0, 14.0
-        self.eqs, self.names, self.twigs, self.lines, self.words, self.ways, self.of, self.far = {}, {}, {}, [], {}, [], {}, {}
+        self.eqs, self.names, self.twigs, self.lines, self.words, self.ways, self.of, self.far, self.more = {}, {}, {}, [], {}, [], {}, {}, {}
 
     def eq(self, key, x, y, k, white, side=0):
         """An equation, its middle at y; x is its middle (side 0), its left (1) or its right end (-1)."""
@@ -193,22 +193,22 @@ def twig(x, y, tip, foot):
     return curve((x, y), (x + (tip - x) * .35, y + (foot - y) * .55), (x + (tip - x) * .6, foot), (tip, foot), TWIG)
 
 
-def hair(rng, x, y, i, m, long):
-    """A bare twig: one law more than there is room for. The root goes on in fine hairs that bend down and out, the last ones the darkest."""
-    d, share = (-1, 1)[i % 2], (i + .5) / m
-    out, down = d * long * (.2 + .8 * (1 - share) ** .7 * rng.uniform(.65, 1.0)), long * rng.uniform(.58, 1.04) * (1 - .35 * share)
-    return curve((x, y), (x + out * .15, y + down * .45), (x + out * .75, y + down * .55), (x + out, y + down), TWIG)
+def more(n):
+    """What stands at the end of a stem for the laws there is no room for; the app writes the same."""
+    return f"+{n} more \u203a"
 
 
 class Look:
     """How a stem is set: letters are heights in canvas units, at least and at most for each grade."""
     letters = ((14.5, 17), (13.5, 14.5), (13.5, 14), (13.5, 13.5), (13.5, 13.5))
     head, thick, gap, reach, after = 27, (3.0, 1.1), 7, 18, 14
-    none = False        # no law is written, only its twig is there
+    under, over = 6, 5  # how far a stem keeps from what stands across it, above and below
+    none = False        # no law is written, only how many there are, beside the stem
     own = 1             # laws of this many grades may take a row of their own
-    hairs = 26          # how long the longest hair is
-    tail = 3.4          # how fast the tail that carries the hairs grows with their number
-    named = 0           # the size of the names under the equations; 0: none
+    more, thin = 14, .9 # the size of the words for those there is no room for, and how thick the twig to them is
+    said = 15           # the size of what a kind says in plain words, under its equation
+    asks = 21           # the size of the questions
+    named = 0           # the size of the names under all equations; 0: the laws have none
 
     def __init__(self, **k):
         self.__dict__.update(k)
@@ -217,13 +217,12 @@ class Look:
 def stem(s, look, kinds, book, xs, way, bottom, room):
     """A stem down from the end of `way` (the root's line from E8 to here) through its kinds: at each its equation, under it the laws left and
     right on twigs, the best proven first, each where the root has come least far. With two places in xs the root forks under the equation. A law
-    too long for a side has a row of its own, on the stem, if its grade is one of the first `own`. What finds no room is a bare twig.
+    too long for a side has a row of its own, on the stem, if its grade is one of the first `own`. How many found no room stands on the last twig.
     Returns where the stem ends."""
     top, far, mid = way[-1][1], run(np.asarray(way))[-1], sum(xs) / len(xs)
     lay = {k: 0 if look.none else len(book[k]) for k in kinds}
-    lines_high = look.named * 1.1
-    if look.named:
-        s.letter = look.named
+    s.letter = look.named or look.said
+    off = .25 * s.letter                                                     # how far a name keeps from its equation
 
     def large(law, grade, wide):
         """The scale at which a law fits so wide a room, or 0."""
@@ -231,19 +230,21 @@ def stem(s, look, kinds, book, xs, way, bottom, room):
         k = min(look.letters[g][1] / LETTER, wide / SIZE[law][0])
         return k if k >= look.letters[g][0] / LETTER else 0
 
-    def block(law, name, k, wide):
+    def named(key):
+        return look.named or key.startswith("form:")
+
+    def block(key, name, k, wide):
         """How high an equation and the name under it are, and how the name is broken."""
-        cut = broken(name, look.named, wide)[0] if look.named else 0
-        return SIZE[law][1] * k + ((1 if cut == 0 else 2) * lines_high + 2 if look.named else 0), cut
+        cut = broken(name, s.letter, wide)[0] if named(key) else 0
+        return SIZE[key][1] * k + ((1 if cut == 0 else 2) * 1.1 * s.letter + off if named(key) else 0), cut
 
     def write(key, x, y, k, white, side, cut):
         s.eq(key, x, y + SIZE[key][1] * k / 2, k, white, side)
-        if look.named:
-            s.names[key] = (x, y + SIZE[key][1] * k + 2, side, cut)
+        if named(key):
+            s.names[key] = (x, y + SIZE[key][1] * k + off, side, cut)
 
     def go(draw):
-        rng = np.random.default_rng(len(kinds) + round(mid))
-        y, pieces = top + 5, []
+        y, pieces = top + look.over, []
         for kind in kinds:
             key = "form:" + kind
             k = min(look.head / LETTER, (room[0] + room[1] - 8) / SIZE[key][0])
@@ -252,8 +253,9 @@ def stem(s, look, kinds, book, xs, way, bottom, room):
                 write(key, mid, y, k, 1.0, 0, cut)
                 s.of[key] = len(s.ways)
                 s.far[key] = far + y - top
-            under = y + tall + 6
+            under = y + tall + look.under
             begin, ways = under, [list(way) + [(mid, under)]]
+            on = kind != kinds[-1]                                           # it goes on into the next kind, or ends here
             if len(xs) > 1:                                                  # the root forks under the equation
                 begin = under + 34
                 forks = [curve((mid, under), (mid, under + 24), (x, under + 4), (x, begin), 16) for x in xs]
@@ -264,13 +266,20 @@ def stem(s, look, kinds, book, xs, way, bottom, room):
             mine = [len(s.ways) + i for i in range(len(xs))]
             if draw:
                 s.ways += ways
+            if look.none:
+                foot = begin + (look.more * 1.4 if look.more else 8 if on else 0)
+                if draw and look.more:
+                    s.more[kind] = (mid + .7 * look.reach, begin + look.more * .7, look.more, 1, len(book[kind]), far + begin - top, mine[0])
+                pieces.append((0, begin, foot, on))
+                y = foot + look.over
+                continue
             side = {(i, d): begin + look.gap * (2 if d < 0 else 2.8) for i in range(len(xs)) for d in (-1, 1)}
-            last, left, bare = [begin] * len(xs), lay[kind], []
+            last, left, bare = [begin] * len(xs), lay[kind], 0
             for law, grade, name in book[kind]:
                 ks = {q: large(law, grade, room[(q[1] + 1) // 2] - look.reach) for q in side}
                 whole = large(law, grade, room[0] + room[1] - 8) if ORDER.index(grade) < look.own else 0
                 if left <= 0 or not (any(ks.values()) or whole):
-                    bare.append((law, grade))
+                    bare += 1
                     continue
                 left -= 1
                 if not any(ks.values()):                                     # a row of its own: the stem stops above it and goes on under it
@@ -294,19 +303,19 @@ def stem(s, look, kinds, book, xs, way, bottom, room):
                     s.twigs[law] = (p, (.75, .25 + .6 * WHITE[grade]))
                     s.of[law], s.far[law] = mine[i], far + ym - top + look.reach
                 side[i, d] += tall + look.gap
-            ends = [max(side[i, -1], side[i, 1]) - look.gap if left < lay[kind] else begin for i in range(len(xs))]
-            m = len(bare)
-            long = 4 + look.tail * m ** .8 if m else 0
-            for i, (law, grade) in enumerate(bare):
-                at = ends[0] + 3 + long * (i + .5) / m
+            tips = list(last)                                                # where the last twig leaves the stem
+            if bare and look.more:
+                i, d = min(side, key=lambda q: (side[q], -q[1]))
+                ym = side[i, d] + look.more * .55
                 if draw:
-                    s.twigs[law] = (hair(rng, xs[0], at, i, m, look.hairs), (.40 * (1 - (i + .5) / m) + .14, .22 * (1 - (i + .5) / m) + .03))
-                    s.of[law], s.far[law] = mine[0], far + at - top
-            foot = max(ends) + (3 + long + (look.hairs * .3 if kind != kinds[-1] else 0) if m else 0)
-            on = kind != kinds[-1]                                           # it goes on into the next kind, or ends in its hairs
+                    s.line(twig(xs[i], max(ym - 10, last[i]), xs[i] + d * (look.reach - 4), ym), (look.thin, look.thin), (.6, .4), far + ym - top)
+                    s.more[kind] = (xs[i] + d * look.reach, ym, look.more, d, bare, far + ym - top + look.reach, mine[i])
+                side[i, d] += look.more * 1.1 + look.gap
+            ends = [max(side[i, -1], side[i, 1]) - look.gap if left < lay[kind] or bare and look.more else begin for i in range(len(xs))]
+            foot = max(ends)
             y = foot + look.after
             for i in range(len(xs)):
-                pieces.append((i, last[i], y - 5 if on else ends[i] + long if m else max(last[i], ends[i] - 12), on))
+                pieces.append((i, last[i], y - look.over if on else max(last[i], ends[i] - 12), on))
         if draw:
             for i, a, b, on in pieces:
                 w = [look.thick[0] + (look.thick[1] - look.thick[0]) * (q - top) / max(foot - top, 1) for q in (a, b)]
@@ -338,64 +347,63 @@ def touches(a, b, air=0.0):
 TEXT = {i: text for i, text, _ in QUESTIONS}
 KINDS = {i: kinds for i, _, kinds in QUESTIONS}
 WIDE, TALL = (1920, 1080), (500, 889)
-STAR = dict(wide=((812, 160), (812, 350, 190)), tall=((250, 122), (250, 204, 82)))      # the Big Bang, and E8 right under it
+STAR = dict(wide=((812, 160), (812, 350, 190)), tall=((250, 136), (250, 218, 82)))      # the Big Bang, and E8 right under it
 
 
-def root(s, look, book, question, degrees, columns, bends, bottom, room, word=None, size=16, **more):
-    """One question: a main branch from a point of E8 (degrees from the top) to its first column, a fork to each further one, and what hangs there.
-    columns: [(x, top, kinds)]; bends: for each column the two places that draw its line."""
-    main = None
-    for (x, top, kinds), (p, q) in zip(columns, bends):
-        if main is None:
-            main = line = bent(outer(s, degrees), p, q, (x, top), more.get("over"))
-            s.line(line, look.main, (1.0, .92), 0)
-        else:
-            at = more.get("fork", 15)
-            line = curve(main[at], p, q, (x, top))
-            s.line(line, (look.main[0] * .85, look.main[1]), (.95, .92), run(main)[at])
-            line = np.concatenate([main[:at], line])
-        stem(s, look, kinds, book, (x,), line, bottom.get(x, bottom[0]), room.get(x, room[0]))
-    if word:
-        s.words[question] = (TEXT[question], *word[:2], size, word[2], .6, more.get("cut", 0))
+def root(s, look, book, question, degrees, at, ways, columns, bottom, room, over=None):
+    """One question: a main branch from a point of E8 (degrees from the top) to the question itself, which stands across it as the heading of what hangs there,
+    its middle at x, its upper edge at y. ways: the two places that draw the branch. columns: [(x, top, kinds)]; with more than one the branch forks under
+    the question. over: another piece of the way comes first (two places that draw it, the place it comes to)."""
+    x, y = at
+    main = bent(outer(s, degrees), *ways, (x, y - 3), over)
+    s.line(main, look.main, (1.0, .92), 0)
+    s.words[question] = (TEXT[question], x, y + look.asks * .5, look.asks, 1, .97, 0)
+    under = y + look.asks * 1.1
+    for cx, top, kinds in columns:
+        way = np.concatenate([main, [(x, under)]])
+        if len(columns) > 1:
+            fork = curve((x, under + 2), (x, under + 2 + (top - under) * .7), (cx, under + (top - under) * .1), (cx, top))
+            s.line(fork, (look.main[1], look.main[1] * .9), (.92, .92), run(way)[-1])
+            way = np.concatenate([way, fork])
+        stem(s, look, kinds, book, (cx,), way, bottom.get(cx, bottom[0]), room.get(cx, room[0]))
 
 
 def rules_wide(book):
     s = Sheet(*WIDE, *STAR["wide"])
     look = Look(main=(4.4, 3.0))
-    B, R = {0: 978, 172: 936}, {0: (150, 150), 172: (146, 142), 470: (142, 138), 812: (150, 150)}
-    root(s, look, book, "stays", 312, [(172, 206, KINDS["stays"])], [((500, 118), (172, 118))], B, R, (190, 192, 0))
-    root(s, look, book, "likely", 288, [(470, 316, ["chance", "disorder", "information"])], [((545, 268), (470, 246))], B, R, (454, 298, 2))
-    root(s, look, book, "cheapest", 180, [(812, 602, KINDS["cheapest"])], [((812, 560), (812, 580))], B, R, (830, 578, 0))
-    root(s, look, book, "grows", 84, [(1146, 372, KINDS["grows"])], [((1075, 328), (1146, 300))], B, R, (1164, 348, 0))
-    root(s, look, book, "reaches", 60, [(1456, 286, ["pull", "network"]), (1748, 286, ["spread", "scaling"])], [((1090, 190), (1456, 192)), ((1500, 226), (1748, 206))], B, R, (1474, 266, 0))
+    B, R = {0: 978, 172: 936, 470: 936}, {0: (150, 150), 172: (146, 142), 470: (142, 138), 812: (150, 150)}
+    root(s, look, book, "stays", 312, (172, 182), ((500, 112), (172, 112)), [(172, 0, KINDS["stays"])], B, R)
+    root(s, look, book, "likely", 288, (470, 296), ((545, 262), (470, 236)), [(470, 0, ["chance", "disorder", "information"])], B, R)
+    root(s, look, book, "cheapest", 180, (812, 566), ((812, 548), (812, 555)), [(812, 0, KINDS["cheapest"])], B, R)
+    root(s, look, book, "grows", 84, (1146, 350), ((1075, 328), (1146, 296)), [(1146, 0, KINDS["grows"])], B, R)
+    root(s, look, book, "reaches", 60, (1602, 240), ((1120, 186), (1602, 180)), [(1456, 304, ["pull", "network"]), (1748, 304, ["spread", "scaling"])], B, R)
     s.words["bang"] = ("Big Bang", 786, 146, 18, 2, .95, 0)
     return s
 
 
 def rules_tall(book):
     s = Sheet(*TALL, *STAR["tall"])
-    look = Look(letters=((8.8, 9.6), (8.8, 9.0), (8.8, 8.8), (8.8, 8.8), (8.8, 8.8)), head=16, thick=(1.6, .7), gap=3.6, reach=9, after=5, own=2, hairs=13, tail=1.3, main=(2.3, 1.7))
+    look = Look(head=16, thick=(1.6, 1.1), under=3, over=3, reach=9, main=(2.3, 1.7), none=True, more=9.6, said=10.4, asks=14.6)
     B, R = {0: 716}, {0: (76, 76)}
-    root(s, look, book, "stays", 300, [(84, 172, KINDS["stays"])], [((130, 136), (84, 128))], {0: 432}, R, (92, 157, 0), 9.4, cut=2)
-    root(s, look, book, "likely", 216, [(84, 474, ["chance", "disorder", "information"])], [((169, 452), (84, 430))], B, R, (12, 452, 0), 9.4, over=((176, 306), (169, 330), (169, 396)))
-    root(s, look, book, "cheapest", 180, [(250, 318, KINDS["cheapest"])], [((250, 296), (250, 306))], {0: 512}, R, (258, 298, 0), 9.4, cut=3)
-    root(s, look, book, "grows", 72, [(416, 196, KINDS["grows"])], [((370, 168), (416, 156))], {0: 506}, R, (424, 184, 0), 9.4)
-    root(s, look, book, "reaches", 144, [(416, 566, ["spread", "scaling"]), (250, 566, ["pull", "network"])], [((332, 556), (416, 520)), ((332, 552), (250, 520))], B, R, (426, 540, 0), 9.4,
-         over=((322, 300), (332, 330), (332, 486)), fork=24, cut=2)
-    s.words["bang"] = ("Big Bang", 238, 113, 11.5, 2, .95, 0)
+    root(s, look, book, "stays", 300, (84, 172), ((130, 150), (84, 138)), [(84, 0, KINDS["stays"])], B, R)
+    root(s, look, book, "likely", 216, (84, 440), ((167, 412), (84, 396)), [(84, 0, ["chance", "disorder", "information"])], B, R, ((186, 300), (167, 306), (167, 336)))
+    root(s, look, book, "cheapest", 180, (250, 322), ((250, 306), (250, 312)), [(250, 0, KINDS["cheapest"])], B, R)
+    root(s, look, book, "grows", 72, (416, 196), ((370, 182), (416, 162)), [(416, 0, KINDS["grows"])], B, R)
+    root(s, look, book, "reaches", 144, (333, 520), ((333, 380), (333, 480)), [(416, 566, ["spread", "scaling"]), (250, 566, ["pull", "network"])], B, R, ((314, 300), (333, 306), (333, 336)))
+    s.words["bang"] = ("Big Bang", 238, 127, 11.5, 2, .95, 0)
     return s
 
 
 def tour_wide(book):
     """The tour speaks from a card at the left: the drawing beside it, with fewer laws, as large as ever."""
     s = Sheet(*WIDE, (1180, 142), (1180, 312, 170))
-    look = Look(main=(4.2, 2.8), head=25, letters=((13.5, 16), (13.5, 14), (13.5, 14), (13.5, 13.5), (13.5, 13.5)), hairs=22, tail=2.6)
+    look = Look(main=(4.2, 2.8), head=25, letters=((13.5, 16), (13.5, 14), (13.5, 14), (13.5, 13.5), (13.5, 13.5)))
     B, R = {0: 958}, {0: (118, 118), 700: (112, 116), 1735: (138, 150), 1450: (134, 132)}
-    root(s, look, book, "stays", 300, [(700, 236, KINDS["stays"])], [((880, 130), (700, 150))], B, R, (716, 214, 0))
-    root(s, look, book, "likely", 240, [(934, 470, ["chance", "disorder", "information"])], [((985, 420), (934, 418))], B, R, (916, 446, 2))
-    root(s, look, book, "cheapest", 180, [(1180, 560, KINDS["cheapest"])], [((1180, 510), (1180, 530))], B, R, (1196, 534, 0))
-    root(s, look, book, "grows", 96, [(1450, 372, KINDS["grows"])], [((1410, 338), (1450, 330))], B, R, (1466, 350, 0))
-    root(s, look, book, "reaches", 60, [(1735, 270, KINDS["reaches"])], [((1440, 170), (1735, 178))], B, R, (1751, 250, 0))
+    root(s, look, book, "stays", 300, (700, 214), ((880, 128), (700, 146)), [(700, 0, KINDS["stays"])], B, R)
+    root(s, look, book, "likely", 240, (934, 446), ((985, 412), (934, 404)), [(934, 0, ["chance", "disorder", "information"])], B, R)
+    root(s, look, book, "cheapest", 180, (1180, 508), ((1180, 490), (1180, 498)), [(1180, 0, KINDS["cheapest"])], B, R)
+    root(s, look, book, "grows", 96, (1450, 350), ((1400, 336), (1450, 304)), [(1450, 0, KINDS["grows"])], B, R)
+    root(s, look, book, "reaches", 60, (1735, 246), ((1440, 166), (1735, 172)), [(1735, 0, KINDS["reaches"])], B, R)
     s.words["bang"] = ("Big Bang", 1156, 128, 18, 2, .95, 0)
     return s
 
@@ -403,14 +411,13 @@ def tour_wide(book):
 def tour_tall(book):
     """The tour's card stands at the foot of a tall screen: the drawing above it, the kinds alone."""
     s = Sheet(*TALL, (250, 112), (250, 164, 52))
-    look = Look(letters=((8.8, 9),) * 5, head=14, thick=(1.5, .7), gap=3, reach=9, after=5, own=0, hairs=8, tail=.7, main=(2.1, 1.6), none=True)
+    look = Look(head=14, thick=(1.5, 1.1), under=2.5, over=2.5, main=(2.1, 1.6), none=True, more=0, said=9.6, asks=12.6)
     B, R = {0: 486}, {0: (76, 76)}
-    root(s, look, book, "stays", 300, [(84, 150, KINDS["stays"])], [((150, 110), (84, 116))], B, R, (95, 140, 0), 9, cut=2)
-    root(s, look, book, "likely", 216, [(84, 312, ["chance", "disorder", "information"])], [((168, 292), (84, 276))], B, R, (12, 292, 0), 9, over=((200, 222), (168, 226), (168, 256)))
-    root(s, look, book, "cheapest", 180, [(250, 246, KINDS["cheapest"])], [((250, 222), (250, 236))], B, R, (256, 228, 0), 9, cut=3)
-    root(s, look, book, "grows", 72, [(416, 150, KINDS["grows"])], [((350, 118), (416, 122))], B, R, (424, 138, 0), 9)
-    root(s, look, book, "reaches", 144, [(416, 396, ["spread", "scaling"]), (250, 396, ["pull", "network"])], [((333, 380), (416, 364)), ((333, 380), (250, 364))], B, R, (424, 372, 0), 9,
-         over=((312, 222), (333, 238), (333, 330)), fork=24, cut=2)
+    root(s, look, book, "stays", 300, (84, 140), ((150, 118), (84, 108)), [(84, 0, KINDS["stays"])], B, R)
+    root(s, look, book, "likely", 216, (84, 288), ((168, 280), (84, 254)), [(84, 0, ["chance", "disorder", "information"])], B, R, ((204, 216), (168, 214), (168, 236)))
+    root(s, look, book, "cheapest", 180, (250, 226), ((250, 219), (250, 221)), [(250, 0, KINDS["cheapest"])], B, R)
+    root(s, look, book, "grows", 72, (416, 140), ((350, 122), (416, 112)), [(416, 0, KINDS["grows"])], B, R)
+    root(s, look, book, "reaches", 144, (333, 352), ((333, 260), (333, 330)), [(416, 388, ["spread", "scaling"]), (250, 388, ["pull", "network"])], B, R, ((296, 216), (333, 214), (333, 236)))
     s.words["bang"] = ("Big Bang", 238, 104, 11.5, 2, .95, 0)
     return s
 
@@ -436,7 +443,7 @@ def near(book, shape, question):
     s.unit = unit
     start = outer(s, degrees)
     if shape == "tall":
-        look = Look(letters=((8.8, 11),) * 5, head=17, thick=(1.8, 1.0), gap=6, reach=11, after=10, own=5, named=9.2, main=(2.4, 1.8))
+        look = Look(letters=((8.8, 11.5),) * 5, head=18, thick=(1.8, 1.0), gap=8, reach=11, after=12, own=5, named=12, main=(2.4, 1.8))
         side = -1 if start[0] < W / 2 else 1
         way = curve(start, start + ((start[0] - s.star[0]) * .5, (start[1] - s.star[1]) * .5), (W / 2 + side * 4, 40), (W / 2, 128))
         s.line(way, look.main, (1.0, .92), 0)
@@ -466,7 +473,7 @@ def round_(shape):
         x, y, r, letter, W, H, high = 236, 764, 88, 14.5, 1440, 1080, 150
         sides = (-1, many, -high, high), (1, ["network", "balance", "limit", "information"], -92, 128)
     else:
-        x, y, r, letter, W, H, high = 60, 545, 44, 9.2, *TALL, 58
+        x, y, r, letter, W, H, high = 60, 581, 44, 9.2, *TALL, 58
         sides = (1, ["least", "symmetry", "scaling", "pull", "chance", "disorder", "information"], -high, high),
     s = Sheet(W, H, None, (x, y, r))
     k = letter / LETTER
@@ -504,7 +511,7 @@ KEPT = {"rules-wide": [(0, 0, 600, 104), (1560, 0, 1920, 62), (0, 942, 400, 1080
         "near-wide": [(0, 0, 600, 104), (1560, 0, 1920, 62), (0, 942, 400, 1080), (0, 988, 1920, 1080)], "near-tall": [(0, 0, 500, 98)],
         # (the key; the button "Why are you here?" left of the present; the land: as they stand on 16:10 and on 4:3, where they come nearest)
         "round-wide": [(0, 930, 400, 1080), (539, 602, 1920, 640), (640, 640, 1920, 1080)], "round-square": [(0, 930, 400, 1080), (443, 596, 1440, 634), (560, 640, 1440, 1080)],
-        "round-cosmos": [], "round-tall": [(0, 604, 270, 889), (256, 440, 500, 604)]}
+        "round-cosmos": [], "round-tall": [(0, 660, 500, 889), (256, 440, 500, 660)]}
 
 
 def check(name, s):
@@ -524,6 +531,9 @@ def check(name, s):
         w = max(length(" ".join(p), s.letter) for p in ((text[:cut], text[cut:]) if cut else (text,)))
         a = x - w / 2 if side == 0 else x - w if side < 0 else x
         boxes["name:" + key] = (a, y, a + w, y + s.letter * 1.1 * (2 if cut else 1))
+    for key, (x, y, size, side, n, _, _) in s.more.items():
+        a = x - length(more(n), size) if side < 0 else x
+        boxes["more:" + key] = (a, y - size * .5, a + length(more(n), size), y + size * .5)
     for key, (text, x, y, size, side, _, cut) in s.words.items():
         text = text.split(" ")
         w = max(length(" ".join(p), size) for p in ((text[:cut], text[cut:]) if cut else (text,)))
@@ -540,7 +550,7 @@ def check(name, s):
         if math.hypot(max(A[0] - x, x - A[2], 0), max(A[1] - y, y - A[3], 0)) < r + 2:
             bad.append(f"{a} touches E8")
     if name.startswith("near"):
-        bad += [f"{key} has no equation" for key in s.twigs if key not in s.eqs]
+        bad += [f"{n} laws of {key} have no equation" for key, (_, _, _, _, n, _, _) in s.more.items()]
     lines = [(f"line {i}", p, max(w) / 2) for i, (p, w, _, _) in enumerate(s.lines)] + [("twig of " + k, p, .5) for k, (p, _) in s.twigs.items()]
     for key, p, half in lines:
         q = np.concatenate([p[:-1] + (p[1:] - p[:-1]) * i / 24 for i in range(24)] + [p[-1:]])
@@ -612,6 +622,8 @@ def draw(s, star, path, scale=1.0):
         text = names[key].split(" ")
         for i, part in enumerate((text[:cut], text[cut:]) if cut else (text,)):
             say(" ".join(part), x, y + s.letter * (.9 + 1.1 * i), s.letter, {-1: 2, 0: 1, 1: 0}[side], .85 if key.startswith("form:") else .6)
+    for x, y, size, side, n, _, _ in s.more.values():
+        say(more(n), x, y + size * .35, size, 2 if side < 0 else 0, .6)
     for text, x, y, size, side, white, cut in s.words.values():
         text = text.split(" ")
         for i, part in enumerate((text[:cut], text[cut:]) if cut else (text,)):
@@ -636,9 +648,10 @@ def written(name, s, book):
     out["lines"] = [[r(f[0] * u, 1), r(f[1] * u, 1), r(th[0] * u), r(th[1] * u), r(w[0]), r(w[1])] + flat(p) for p, th, w, f in s.lines]
     out["ways"] = [flat(w) for w in s.ways]
     out["eqs"] = eqs
-    # a law that is not written has its place all the same: the end of its bare twig
     out["twigs"] = {law: [r(w[0]), r(w[1]), r(s.far[law] * u, 1), s.of[law]] + [round(c, 1) for c in flat(p)] for law, (p, w) in s.twigs.items()}
     out["names"] = {key: at((x, y)) + [r(s.letter * u), side, cut] for key, (x, y, side, cut) in s.names.items()}
+    # a law that is not written has its place all the same: where the words say how many more there are of its kind
+    out["more"] = {kind: at((x, y)) + [r(size * u), side, 0, n, r(f * u, 1), w] for kind, (x, y, size, side, n, f, w) in s.more.items()}
     out["words"] = {key: at((x, y)) + [r(size * u), 1 - side, cut, white] for key, (_, x, y, size, side, white, cut) in s.words.items()}
     return out
 

@@ -716,6 +716,7 @@ namespace Why.Matter
         void OnDestroy()
         {
             if (Current == this) Current = null;
+            pointer.Drop();
             SpaceLod.Clear();
         }
     }

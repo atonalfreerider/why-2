@@ -6,6 +6,7 @@
       "title": "In the beginning, a flash",
       "text": "13.8 billion years ago, everything we can observe was packed into a space far smaller than an atom - and then it expanded. Every branch of this graph grows from that moment: matter first, then life, then us.",
       "focus": "overview",
+      "side": "right",
       "anchor": "",
       "highlight": [],
       "hold": 16,
@@ -63,6 +64,7 @@
       "text": "Color means only one thing here: red is matter, green is life, blue is humans. They are stacked in that order too, matter at the bottom, life above it and humans on top, because each level grew out of the one beneath it.",
       "focus": "overview",
       "anchor": "matter:universe",
+      "caption": "Matter begins",
       "highlight": [
         "clade:life",
         "civ:egyptians"
@@ -94,7 +96,8 @@
       "title": "Zoom into any era",
       "text": "Because no single scale fits everything, the graph can be re-scaled: focusing on a period straightens that part of the path into a timeline of its own, so a billion years or a single lifetime can fill the screen. The tour will do this as we go; afterwards press U or the number keys.",
       "focus": "overview",
-      "anchor": "time:66e6",
+      "anchor": "epoch:chicxulub",
+      "caption": "The asteroid strikes",
       "highlight": [],
       "hold": 14,
       "pictures": [

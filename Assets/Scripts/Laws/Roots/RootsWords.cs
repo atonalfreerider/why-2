@@ -128,7 +128,7 @@ namespace Why.Laws
                 Vector2 a = name.GetPreferredValues(name.text, 1000, 0);
                 wide = Mathf.Max(wide, Mathf.Min(a.x, ScreenLayout.IsPortrait ? 440 : 520));
                 Vector2 b = says.GetPreferredValues(says.text, wide, 0), c = grade.text.Length > 0 ? grade.GetPreferredValues(grade.text, wide, 0) : Vector2.zero, d = Vector2.zero;
-                // a law with no room for its equation shows it here
+                // a law a list points at, and whose equation has no room in the picture, shows it here
                 bool bare = law != null && !over.Written && law.formula != null;
                 formula.enabled = bare;
                 if (bare)

@@ -124,6 +124,7 @@ namespace Why.Axis
 
         int lastCam = -1, lastWarp = -1, lastLaw = -1, lastWidth, lastHeight;
         bool lastTour, lastHere;
+        int lastBodies = -1;
         GlanceTier lastPointed;
 
         /// <summary>No date stands so near a place where a blade of space leaves the line (px at 1080p).</summary>
@@ -276,7 +277,7 @@ namespace Why.Axis
                 Fallbacks = new[] { new Vector2(-30, 0), new Vector2(0, -38) }, // "The present" often has the place under the tip
                 AnchorKey = YouAnchor,
                 Plate = BeaconPlate,
-                Glance = 10
+                Glance = FirstGlance.Rank("You")
             });
         }
 
@@ -336,8 +337,8 @@ namespace Why.Axis
             return labelCount;
         }
 
-        /// <summary>The dark ground of a year: the arcs of the causes run behind it, not through its figures.</summary>
-        static readonly Color Behind = new Color(0.008f, 0.009f, 0.013f, 0.82f);
+        /// <summary>The dark ground of a year, and of a name that may lie on the crystals of our own line: neither these nor the strands of the causes run through its letters.</summary>
+        public static readonly Color Behind = new Color(0.008f, 0.009f, 0.013f, 0.82f);
 
         static TickStyle Style(TickClass c)
         {
@@ -429,7 +430,7 @@ namespace Why.Axis
             // (a tour that begins or ends changes what stands beside the Big Bang's date, though nothing moves)
             bool tour = GraphRoot.Instance != null && GraphRoot.Instance.TourActive;
             // (nor does it when the pointer on the line brings its dates: one of them has to carry "years ago" then)
-            bool sameNames = tour == lastTour && FirstGlance.Pointed == lastPointed && FirstGlance.Here == lastHere;
+            bool sameNames = tour == lastTour && FirstGlance.Pointed == lastPointed && FirstGlance.Here == lastHere && MatterBodiesLayer.Version == lastBodies;
             if (rig.Version == lastCam && GraphWarp.Version == lastWarp && SpaceLaw.Version == lastLaw && width == lastWidth && height == lastHeight &&
                 Mathf.Abs(keyTop - lastKeyTop) < 1 && sameNames)
             {
@@ -452,6 +453,7 @@ namespace Why.Axis
             lastTour = tour;
             lastPointed = FirstGlance.Pointed;
             lastHere = FirstGlance.Here;
+            lastBodies = MatterBodiesLayer.Version;
 
             Camera cam = rig.Cam;
             float ui = LabelSystem.UiScale;
@@ -654,6 +656,16 @@ namespace Why.Axis
             // may carry it aside along a slanting tick
             float aside = Mathf.Abs(dir.y) > Mathf.Abs(dir.x) && said[i] != null ? Mathf.Min(halfW, said[i].Length * 0.275f * label.SizePx) : halfW;
             Vector2 offset = dir * (aside * Mathf.Abs(dir.x) + halfH * Mathf.Abs(dir.y) + LabelGapPx);
+            // off our own thread, which a near view shows broader than the marks are long, and off the line where that runs aslant: as far as the date's nearest corner asks
+            Vector2 along = cam.WorldToScreenPoint(GraphWarp.ToWorld(d.x + 0.001f, d.y, TickRho)) - cam.WorldToScreenPoint(GraphWarp.ToWorld(d.x - 0.001f, d.y, TickRho));
+            Vector2 normal = new Vector2(-along.y, along.x).normalized;
+            if (Vector2.Dot(normal, dir) < 0) normal = -normal;
+            Vector2 edge = cam.WorldToScreenPoint(GraphWarp.ToWorld(d.x, d.y, 0) - GraphWarp.NormalAt(d.x, GraphWarp.Current) * SpaceThread.HalfBreadth(d.x));
+            float thread = Mathf.Max(0, Vector2.Dot(normal, edge - (Vector2)end)) / LabelSystem.UiScale;
+            offset += normal * Mathf.Max(0, Mathf.Abs(normal.x) * halfW + Mathf.Abs(normal.y) * halfH + LabelGapPx + thread - Vector2.Dot(normal, offset));
+            // and off the small pictures of what our matter was that lie on it
+            Vector2 half = new Vector2(halfW, halfH) * LabelSystem.UiScale;
+            for (int k = 0; k < 8 && MatterBodiesLayer.LiesOn(new Rect((Vector2)end + offset * LabelSystem.UiScale - half, 2 * half)); k++) offset += 6 * normal;
 
             if (nudge[i])
             {
@@ -671,7 +683,6 @@ namespace Why.Axis
 
             // the roots, small beside the clock, grow out of the Big Bang: its date keeps off their wood
             float ui = LabelSystem.UiScale;
-            Vector2 half = new Vector2(halfW, halfH) * ui;
             float Off(Vector2 at) => Laws.RootsLayer.ClearOfWood(cam, new Rect((Vector2)screen[i] + at * ui - half, 2 * half), 8 * ui) / ui;
             float off = Off(offset);
             if (off <= 0) return;

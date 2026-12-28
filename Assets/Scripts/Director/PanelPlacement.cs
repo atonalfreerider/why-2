@@ -82,11 +82,21 @@ namespace Why.Director
         /// </summary>
         public const float PortraitBottomMargin = 130f;
 
-        /// <summary>
-        /// Portrait: targets below this share of the screen height send the sheet to the top (the bottom sheet
-        /// is meant to reach up to ~45% of a 9:16 screen; with their keys and evidence the longest stops reach higher).
-        /// </summary>
-        const float PortraitLowTarget = 0.5f;
+        /// <summary>Portrait: this near a sheet's edge the point it refers to may stand (its ring, and a little).</summary>
+        const float PortraitClearance = 30f;
+
+        /// <summary>Portrait: how high the sheet of a stop of the whole graph is at most.</summary>
+        const float PortraitWholeSheet = 285f;
+
+        /// <summary>Portrait: the pictures of a stop take so much of the top edge, at least.</summary>
+        const float PortraitPictures = 176f;
+
+        /// <summary>Portrait: how long the arrow to the point is: it comes out of the dark beside that, not from the sheet across everything between.</summary>
+        public const float PortraitArrow = 70f;
+
+        /// <summary>Portrait: the band of the screen (canvas units above the bottom edge) that the pictures at the top and the sheet at the bottom leave free for the whole graph.</summary>
+        public static (float from, float to) PortraitBand(float canvasHeight) =>
+            (SlotOffset(PanelSlot.Bottom).y + PortraitWholeSheet + PortraitClearance, canvasHeight - PortraitPictures);
 
         /// <summary>
         /// Portrait: the share of the screen height a bottom sheet should reach up to, its dock included: what the
@@ -211,29 +221,26 @@ namespace Why.Director
 
         /// <summary>
         /// Portrait: the panel is a full-width sheet, so only its height is free. It docks at the bottom (above
-        /// the legend) unless the target is low on the screen, then at the top; cards prefer the center.
+        /// the legend), and at the top only where the target would lie under it there; cards prefer the center.
         /// </summary>
         static PanelSlot ChoosePortrait(Vector2 size, Vector2 canvas, bool hasTarget, Vector2 target, bool preferCenter)
         {
             if (!hasTarget) return preferCenter ? PanelSlot.Center : PanelSlot.Bottom;
-            bool low = target.y < canvas.y * PortraitLowTarget;
-            PanelSlot away = low ? PanelSlot.Top : PanelSlot.Bottom;
-            PanelSlot other = low ? PanelSlot.Bottom : PanelSlot.Top;
             PanelSlot[] candidates = preferCenter
-                ? new[] { PanelSlot.Center, away, other }
-                : new[] { away, other };
-            return FirstClear(candidates, size, canvas, target);
+                ? new[] { PanelSlot.Center, PanelSlot.Bottom, PanelSlot.Top }
+                : new[] { PanelSlot.Bottom, PanelSlot.Top };
+            return FirstClear(candidates, size, canvas, target, PortraitClearance);
         }
 
-        /// <summary>The first candidate that keeps <see cref="Clearance"/> from the target, else the farthest one.</summary>
-        static PanelSlot FirstClear(PanelSlot[] candidates, Vector2 size, Vector2 canvas, Vector2 target)
+        /// <summary>The first candidate that keeps so far from the target, else the farthest one.</summary>
+        static PanelSlot FirstClear(PanelSlot[] candidates, Vector2 size, Vector2 canvas, Vector2 target, float clearance = Clearance)
         {
             PanelSlot best = candidates[0];
             float bestDistance = -1;
             foreach (PanelSlot slot in candidates)
             {
                 float d = Distance(SlotRect(slot, size, canvas), target);
-                if (d >= Clearance) return slot;
+                if (d >= clearance) return slot;
                 if (d > bestDistance)
                 {
                     bestDistance = d;

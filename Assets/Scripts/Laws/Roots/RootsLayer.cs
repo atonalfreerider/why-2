@@ -71,6 +71,18 @@ namespace Why.Laws
         /// <summary>A flight carries the drawing from one place to the next.</summary>
         bool leading, fromRules;
 
+        /// <summary>The small rules have lost their room, for a hand came nearer: they are away until they have it again.</summary>
+        bool crowded;
+
+        /// <summary>The view one came from into "The rules", and its name: Escape and the word under the title lead back there.</summary>
+        string before, beforeName;
+        Action stepBack;
+
+        /// <summary>The kind whose equation was clicked: the light runs to it once the near look stands.</summary>
+        string called;
+
+        ViewWatch watch;
+
         int lookVersion;
 
         RootsWords words;
@@ -84,8 +96,8 @@ namespace Why.Laws
         int hot = -1, wasHot = -1;
         float dark, stepped;
         Law pointedByWord;
-        Vector2 pressAt, askedAt;
-        bool pressValid;
+        Vector2 pressAt, askedAt, waitsAt;
+        bool pressValid, waits;
 
         public override void Prepare(GraphContext ctx) => data = RootsData.Load(ctx.Text(RootsData.Path));
 
@@ -104,11 +116,12 @@ namespace Why.Laws
             label = new LabelSpec
             {
                 Text = "The rules", Priority = 45, SizePx = 16, Color = GraphStyle.Text, Fixed = true, Align = TextAlignmentOptions.Center,
-                Glance = 9, Hidden = true, OnClick = OpenView
+                Glance = FirstGlance.Rank("The rules"), Hidden = true, OnClick = OpenView
             };
             ctx.Labels.Add(label);
 
             current = this;
+            stepBack = StepBack;
             LawDesk.ShownChanged += OnShown;
             LawDesk.CanGo = CanGo;
             LawDesk.Go = Go;
@@ -124,11 +137,12 @@ namespace Why.Laws
         {
             LawDesk.ShownChanged -= OnShown;
             if (silencing) LabelSystem.Silenced = null;
+            Shader.SetGlobalVector(KeptById, default);
             DropSheets();
             eight?.Drop();
             Shine(0);
             DropLight();
-            Hud.Say(null);
+            Hud.Say(this, null);
         }
 
         static void OpenView()
@@ -171,7 +185,7 @@ namespace Why.Laws
             if (letters == null) letters = new RootLetters(transform);
             eight ??= new RootsStar(data, starShader, stage);
 
-            string shape = tall ? "tall" : "wide", name = stand == Stand.Cosmos ? "round-cosmos" : "round-" + shape;
+            string name = stand == Stand.Cosmos ? "round-cosmos" : Round;
             if (stand == Stand.Cosmos || stand == Stand.Everything)
             {
                 if (round != null && (round.Layout.name != name || (roundBang - bang).sqrMagnitude > 0.25f))
@@ -195,18 +209,22 @@ namespace Why.Laws
                 whole = null;
             }
 
-            if (whole == null) whole = new RootsSheet(data, data.Of(Whole), Kinds(shape), book, letters, stage, null);
+            if (whole == null) whole = new RootsSheet(data, data.Of(Whole), Kinds(), book, letters, stage, null);
         }
+
+        /// <summary>The layout of the small rules in "Everything": a squarish screen has less room between them and the land.</summary>
+        static string Round => ScreenLayout.IsPortrait ? "round-tall" : ScreenLayout.Aspect < 1.58f ? "round-square" : "round-wide";
 
         /// <summary>The layout of the whole drawing: the tour, which speaks from a card, has one of its own beside that card.</summary>
         static string Whole => GraphRoot.Instance.TourActive ? ScreenLayout.IsPortrait ? "tour-tall" : "tour-wide" : ScreenLayout.IsPortrait ? "rules-tall" : "rules-wide";
 
         /// <summary>The kinds round the small E8, where the whole drawing takes its equations from; made for that alone where it was not seen.</summary>
-        RootsSheet Kinds(string shape)
+        RootsSheet Kinds()
         {
-            if (round != null && round.Layout.name == "round-" + shape) return round;
+            if (round != null && round.Layout.name == Round) return round;
             round?.Drop();
-            return round = new RootsSheet(data, data.Of("round-" + shape), null, book, letters, stage, null) { Grown = 1e6f };
+            roundBang = Vector2.one * 1e6f; // (it has no strand: "Everything" makes its own)
+            return round = new RootsSheet(data, data.Of(Round), null, book, letters, stage, null) { Grown = 1e6f };
         }
 
         RootsSheet Near(int q)
@@ -233,9 +251,10 @@ namespace Why.Laws
         /// <summary>The one white strand from the small E8 up into the Big Bang, both counted from the middle of E8.</summary>
         Vector2[] Strand(float radius, Vector2 bang)
         {
-            // from its topmost point, clear of the equations' lines, and into the Big Bang from below, to the right of that name
-            Vector2 a = data.Points[data.Outer(Vector2.up)] * radius;
-            Vector2 b = a + new Vector2(bang.x * 0.12f, (bang.y - a.y) * 0.62f), c = bang + new Vector2(Mathf.Max(bang.x * 0.09f, 28), (a.y - bang.y) * 0.78f);
+            // from its topmost point, clear of the equations' lines, then low, so that the names of the largest things stand over it, and into the Big Bang nearly
+            // straight from below, to the left of that name
+            Vector2 a = data.Points[data.Outer(Vector2.up)] * radius, way = bang - a;
+            Vector2 b = a + new Vector2(way.x * 0.15f, way.y * 0.45f), c = bang - new Vector2(way.x * 0.05f, way.y * 0.8f);
             Vector2[] p = new Vector2[33];
             for (int i = 0; i < p.Length; i++)
             {
@@ -267,6 +286,12 @@ namespace Why.Laws
             look = folding = -1;
             if (whole != null) whole.Hide = -1;
             fromRules = was == Stand.Rules;
+            if (preset.Id != RootsFrame.View)
+            {
+                before = preset.Id;
+                beforeName = preset.Title;
+            }
+
             from = place;
             leading = true;
             tourSet = false;
@@ -319,23 +344,115 @@ namespace Why.Laws
             }
             else
             {
-                // its place counts from the lower left of the screen; where the Big Bang stands there, the view's own camera says
-                RootsData.Layout l = data.Of(to == Stand.Cosmos ? "round-cosmos" : tall ? "round-tall" : "round-wide");
-                Vector3 eye = Quaternion.Inverse(facing) * (RootsFrame.BigBang(preset.Warp()) - pose.Target) + Vector3.forward * pose.Distance;
-                Vector2 screen = new Vector2(ScreenLayout.Width, ScreenLayout.Height) / UiFactory.CanvasScale;
-                float u = 2 * Mathf.Max(eye.z, 0.1f) * Mathf.Tan(CameraRig.FieldOfView * 0.5f * Mathf.Deg2Rad) / screen.y;
-                Vector2 star = new Vector2(l.star[0], l.star[1]), at = screen * 0.5f + (Vector2)eye / u;
-                // (on an upright screen it hangs so far under the Big Bang, for it shares the room between that and the button "Why are you here?", which
-                // both move with the picture; but not down to the key)
-                if (tall) star.y = Mathf.Max(at.y - UnderBang, 210);
-                bang = at - star;
+                RootsData.Layout l = data.Of(to == Stand.Cosmos ? "round-cosmos" : Round);
+                Small(l, preset.Warp(), pose, out Vector2 star, out bang, out float u);
                 aim = new Place { At = -bang * u, Radius = l.star[2] * u, Unit = u };
             }
 
+            crowded = false;
             MakeSheets(bang);
         }
 
-        const float UnderBang = 107;
+        /// <summary>Where the small rules stand on the screen (canvas units from the lower left), where the Big Bang from the middle of E8, and one canvas unit in the world
+        /// there: their own place counts from the lower left of the screen; where the Big Bang stands there, the view's own camera says.</summary>
+        static void Small(RootsData.Layout l, in WarpState warp, in CameraPose pose, out Vector2 star, out Vector2 bang, out float unit)
+        {
+            Vector3 eye = Quaternion.Inverse(Quaternion.Euler(pose.Pitch, pose.Yaw, 0)) * (RootsFrame.BigBang(warp) - pose.Target) + Vector3.forward * pose.Distance;
+            Vector2 screen = UiFactory.CanvasSize;
+            unit = 2 * Mathf.Max(eye.z, 0.1f) * Mathf.Tan(CameraRig.FieldOfView * 0.5f * Mathf.Deg2Rad) / screen.y;
+            star = new Vector2(l.star[0], l.star[1]);
+            Vector2 at = screen * 0.5f + (Vector2)eye / unit;
+            // (on an upright screen they hang so far under the Big Bang, below the last blade, for they share the room between that and the button "Why are you here?",
+            // which both move with the picture; but not down to the key)
+            if (ScreenLayout.IsPortrait) star.y = Mathf.Max(at.y - UnderBang, 210);
+            bang = at - star;
+        }
+
+        const float UnderBang = 185;
+
+        /// <summary>How far round E8 and its equations the picture keeps clear of them (canvas units).</summary>
+        const float Air = 12;
+
+        /// <summary>What the small rules of a view keep of its screen (pixels from the lower left): E8 with its name, the equations to both sides, and the way of the strand to
+        /// the Big Bang. Nothing in a view without them.</summary>
+        public static void Keeps(ViewPreset view, in WarpState warp, in CameraPose pose, List<Rect> boxes, List<Vector2[]> ways)
+        {
+            RootsLayer r = current;
+            bool cosmos = view.Id == "cosmos";
+            if (r == null || !r.built || !cosmos && view.Id != "overview" || cosmos && ScreenLayout.Aspect < 1.5f) return;
+            RootsData.Layout l = r.data.Of(cosmos ? "round-cosmos" : Round);
+            Small(l, warp, pose, out Vector2 star, out Vector2 bang, out float _);
+            float k = UiFactory.CanvasScale, radius = l.star[2];
+            Keep(new Rect(-1, -1 - NameUnder / radius, 2, 2 + NameUnder / radius));
+            foreach (Rect equation in RootsSheet.Equations(l, r.book)) Keep(equation);
+            Vector2[] strand = r.Strand(radius, bang);
+            for (int i = 0; i < strand.Length; i++) strand[i] = (star + strand[i]) * k;
+            ways.Add(strand);
+
+            void Keep(Rect at) => boxes.Add(Rect.MinMaxRect((star.x + at.xMin * radius - Air) * k, (star.y + at.yMin * radius - Air) * k, (star.x + at.xMax * radius + Air) * k, (star.y + at.yMax * radius + Air) * k));
+        }
+
+        /// <summary>How far the small rules run over an edge of the screen, the key or the line of time (canvas units); below zero they have room.</summary>
+        float Past(Camera cam)
+        {
+            float most = -1000;
+            Vector2 size = UiFactory.CanvasSize;
+            for (int i = 0; i < 3; i++)
+            {
+                Rect r = OnScreen(cam, i);
+                if (r.width <= 0) continue;
+                most = Mathf.Max(most, Mathf.Max(Mathf.Max(-r.xMin, r.xMax - size.x), Mathf.Max(r.yMax - size.y, key.z - r.yMin)));
+                if (r.xMin < key.y) most = Mathf.Max(most, key.x - r.yMin);
+            }
+
+            return most;
+        }
+
+        /// <summary>The small E8 (0) and the equations to its left and right (1, 2) on the screen as it is now (canvas units from the lower left).</summary>
+        Rect OnScreen(Camera cam, int part)
+        {
+            Rect r = part == 0 ? new Rect(-1, -1, 2, 2) : round.Beside[part - 1];
+            if (r.width <= 0) return default;
+            float k = 1 / UiFactory.CanvasScale;
+            Vector2 a = k * cam.WorldToScreenPoint(stage.TransformPoint(place.At + r.min * place.Radius)), b = k * cam.WorldToScreenPoint(stage.TransformPoint(place.At + r.max * place.Radius));
+            return Rect.MinMaxRect(a.x, a.y, b.x, b.y);
+        }
+
+        static readonly int KeptId = Shader.PropertyToID("_WhySpaceKept"), KeptById = Shader.PropertyToID("_WhySpaceKeptBy");
+
+        /// <summary>How far round them the blades of space come back (canvas units).</summary>
+        const float Dusk = 76;
+
+        Vector4 keptRoom, keptBy;
+
+        /// <summary>No blade of space runs behind the small rules: they stand on black.</summary>
+        void Darken(Camera cam)
+        {
+            Vector4 room = keptRoom, by = default;
+            if (alpha > 0 && stand == Stand.Everything && round != null && !Xr.XrSession.Active)
+            {
+                Rect all = OnScreen(cam, 0);
+                for (int i = 1; i < 3; i++)
+                {
+                    Rect r = OnScreen(cam, i);
+                    if (r.width > 0) all = Rect.MinMaxRect(Mathf.Min(all.xMin, r.xMin), Mathf.Min(all.yMin, r.yMin), Mathf.Max(all.xMax, r.xMax), Mathf.Max(all.yMax, r.yMax));
+                }
+
+                // and from there to the edges of the screen and to the present: no loose end of a blade hangs beside them
+                Vector2 size = UiFactory.CanvasSize;
+                Vector3 now = cam.WorldToScreenPoint(GraphWarp.ToWorld(DeepTime.NowArc, 0, 0));
+                all = Rect.MinMaxRect(Mathf.Min(0, all.xMin), Mathf.Min(0, all.yMin), now.z > 0 ? Mathf.Clamp(now.x / UiFactory.CanvasScale, all.xMax, size.x) : all.xMax, all.yMax);
+                room = new Vector4(all.center.x / size.x, all.center.y / size.y, 0.5f * all.width / size.x, 0.5f * all.height / size.y);
+                by = new Vector4(Dusk / size.y, alpha, 0, 0);
+            }
+
+            if (room == keptRoom && by == keptBy) return;
+            Shader.SetGlobalVector(KeptId, keptRoom = room);
+            Shader.SetGlobalVector(KeptById, keptBy = by);
+        }
+
+        /// <summary>How far under E8 its name reaches (canvas units).</summary>
+        const float NameUnder = 34;
 
         /// <summary>
         /// The small rules come out of nothing while the camera is not where the view has it (a tour was left halfway): they take their
@@ -358,6 +475,13 @@ namespace Why.Laws
         {
             if (!built) return;
             GraphRoot root = GraphRoot.Instance;
+            // (a window that was drawn larger or smaller has other places for all of it)
+            if (watch.Again() is ViewPreset resized)
+            {
+                OnFocus(resized);
+                if (resized.Id == RootsFrame.View && look < 0 && !hand && !root.TourActive && !rig.Flying) rig.FlyTo(resized.Pose(), 0);
+            }
+
             // while a tour or the opening runs, nothing of this shows by itself; the tour's stop at "The rules" asks for it
             bool away = root.TourActive && stand != Stand.Rules || GraphReveal.On || GraphScene.Current != GraphScene.Why;
             float dt = GraphTime.Delta, share = rig.Flying ? rig.FlightShare : 1;
@@ -366,7 +490,14 @@ namespace Why.Laws
             // leaving "The rules" they go along for half the way, so that the flight does not pass through a black screen
             if (!away && fromRules && stand == Stand.None && rig.Flying && share < 0.5f) want = alpha;
             if (!rig.Flying || share >= 0.5f) fromRules = false;
-            if (alpha <= 0 && want > 0 && stand != Stand.Rules) AimHere(root.CurrentPreset, rig.Goal);
+            if (alpha <= 0 && want > 0 && stand != Stand.Rules && !crowded) AimHere(root.CurrentPreset, rig.Goal);
+            // once a hand has come so near that they run over an edge or the key, they go, and come back with their room
+            if (round != null && (stand == Stand.Everything || stand == Stand.Cosmos))
+            {
+                if (!leading) crowded = Past(rig.Cam) > (crowded ? 4 : 14);
+                if (crowded) want = 0;
+            }
+
             alpha = Mathf.MoveTowards(alpha, want, dt * (want < alpha ? 2.4f : 1.2f));
             if (!rig.Flying) leading = false;
             // (a flight that a hand broke off goes on softly from where it is)
@@ -374,10 +505,14 @@ namespace Why.Laws
 
             bool visible = alpha > 0.004f;
             bool here = stand == Stand.Rules && !away;
-            Hud.Say(look >= 0 && here ? data.questions[look].text : null);
+            // (what leads back stands under the name, as Escape does: from one question to all, from all to the view one came from)
+            if (!here || root.TourActive) Hud.Say(this, null);
+            else if (look >= 0) Hud.Say(this, data.questions[look].text, "The rules", stepBack);
+            else Hud.Say(this, null, hand ? "The rules" : beforeName, stepBack);
             Steer(rig, here && !root.TourActive && !Xr.XrSession.Active);
             Silence(ctx, here);
             Shine(Mathf.MoveTowards(shine, here ? 1 : 0, dt * 1.6f));
+            Darken(rig.Cam);
             // closed, with no law shown: nothing works
             if (!visible && !put && stand == Stand.None && LawDesk.Shown == null && words.Still && wordIn == 0 && !lightR.enabled && over == null) return;
 
@@ -539,8 +674,8 @@ namespace Why.Laws
 
         Vector2 canvas;
 
-        /// <summary>How far down the title reaches on an upright screen, with two lines under the name (canvas units).</summary>
-        const float TitleFoot = 88;
+        /// <summary>How far down the title reaches on an upright screen, with two lines under the name and the way back (canvas units).</summary>
+        const float TitleFoot = 114;
 
         void KeepRoom()
         {
@@ -655,6 +790,7 @@ namespace Why.Laws
             }
 
             look = question;
+            called = question >= 0 ? kind : null;
             from = place;
             root.Rig.FlyTo(NearPose(root.CurrentPreset.Pose(), kind), seconds);
             if (seconds > 0) return;
@@ -759,10 +895,16 @@ namespace Why.Laws
             else if (kb.downArrowKey.wasPressedThisFrame && (look >= 0 || hand)) Look(-1, 1.3f);
             else if (kb.escapeKey.wasPressedThisFrame)
             {
-                // a law's card closes first
+                // a law's card closes first, then the near look; then it leads back to where one came from
                 if (LawDesk.Shown != null) LawDesk.Show(null);
-                else if (look >= 0 || hand) Look(-1, 1.3f);
+                else StepBack();
             }
+        }
+
+        void StepBack()
+        {
+            if (look >= 0 || hand) Look(-1, 1.3f);
+            else if (before != null) GraphRoot.Instance.Focus(before);
         }
 
         // ------------------------------------------------------------------ room for a card
@@ -851,11 +993,18 @@ namespace Why.Laws
             Vector2 lo = (Vector2)star - Vector2.one * star.z, hi = (Vector2)star + Vector2.one * star.z;
             foreach (RootItem i in s.Items)
             {
-                lo = Vector2.Min(lo, i.Box.min);
-                hi = Vector2.Max(hi, i.Box.max);
+                With(i.Box);
+                if (i.Name.width > 0) With(i.Name);
             }
 
+            foreach ((Rect box, int _, string _) in s.Asked) With(box);
             return Rect.MinMaxRect(lo.x, lo.y, hi.x, hi.y);
+
+            void With(Rect box)
+            {
+                lo = Vector2.Min(lo, box.min);
+                hi = Vector2.Max(hi, box.max);
+            }
         }
 
         // ------------------------------------------------------------------ the pointer
@@ -883,14 +1032,15 @@ namespace Why.Laws
 
         internal bool OverStar => overStar;
 
-        /// <summary>The equation at a place of a sheet: right on it or on its name, else the nearest within so much, or a bare twig.</summary>
+        /// <summary>The equation at a place of a sheet: right on it or on its name, else the nearest within so much.</summary>
         static RootItem Under(RootsSheet s, Vector2 p, float reach)
         {
             RootItem best = null;
             float least = reach;
             foreach (RootItem i in s.Items)
             {
-                float d = i.Written ? Mathf.Min(Away(i.Box, p), i.Name.width > 0 ? Away(i.Name, p) : 1e9f) : Mathf.Max(reach * 0.35f, Vector2.Distance(p, i.At));
+                if (!i.Written) continue;
+                float d = Mathf.Min(Away(i.Box, p), i.Name.width > 0 ? Away(i.Name, p) : 1e9f);
                 if (d >= least) continue;
                 least = d;
                 best = i;
@@ -910,6 +1060,7 @@ namespace Why.Laws
             RootItem at = null;
             bool star = false;
             int question = -1;
+            string kind = null;
             if (s != null && pointedByWord != null && !small) at = s.Of(pointedByWord.id);
             if (s == null || !PointerInput.Available)
             {
@@ -921,16 +1072,19 @@ namespace Why.Laws
 
             Vector2 screen = PointerInput.Position;
             bool released = PointerInput.ReleasedThisFrame, pressed = PointerInput.PressedThisFrame;
+            // what a flight brings under a pointer that has not moved since is not what it points at
+            if (rig.Flying) (waits, waitsAt) = (true, screen);
+            else if (pressed || (screen - waitsAt).sqrMagnitude > 16 * LabelSystem.UiScale * LabelSystem.UiScale) waits = false;
             // at a press and its release the interface is asked afresh: its own answer is from the last movement, and after a card was closed
             // by key it would still say that the card is under the pointer
             bool ui = Hud.SheetUp || ((released || pressed) && !PointerInput.IsXr ? OverUiNow(screen) : HudKit.PointerOverUi());
-            if (at == null && !ui && !rig.Flying && !InKey(screen / UiFactory.CanvasScale) && OnSheet(s, rig.Cam, screen, out Vector2 p))
+            if (at == null && !ui && !waits && !InKey(screen / UiFactory.CanvasScale) && OnSheet(s, rig.Cam, screen, out Vector2 p))
             {
                 float reach = 9 * LabelSystem.UiScale * s.Layout.star[2] / (place.Radius * pixels);
                 at = Under(s, p, reach);
-                foreach ((Rect box, int q) in s.Asked)
+                foreach ((Rect box, int q, string of) in s.Asked)
                 {
-                    if (Away(box, p) < reach) question = q;
+                    if (Away(box, p) < reach) (question, kind) = (q, of);
                 }
 
                 if (at == null && question < 0)
@@ -946,7 +1100,7 @@ namespace Why.Laws
                 }
             }
 
-            if (at?.Form != null && !small) question = at.Question;
+            if (at?.Form != null && !small) (question, kind) = (at.Question, at.Form.id);
             if (small && root.Labels.Hovered != null && root.Labels.Hovered != label) (at, star) = (null, false);
             Heat(small ? at != null || star || root.Labels.Hovered == label ? 0 : -1 : look < 0 && LawDesk.Shown == null ? question : -1);
 
@@ -971,13 +1125,14 @@ namespace Why.Laws
             if (rig.DraggedGround || (screen - pressAt).sqrMagnitude > 36 * LabelSystem.UiScale * LabelSystem.UiScale) return;
             if (small)
             {
-                // (the word "The rules" has its own click)
-                if (root.Labels.Hovered == null && (at != null || star)) OpenView();
+                // (the word "The rules" has its own click; an equation opens with its question, and the light goes to it)
+                if (root.Labels.Hovered == null && at?.Form != null) Look(at.Question, 1.6f, at.Form.id);
+                else if (root.Labels.Hovered == null && star) OpenView();
                 return;
             }
 
             if (at?.Law != null) LawDesk.Show(at.Law);
-            else if (look < 0 && question >= 0) Look(question, 1.3f, at?.Form?.id);
+            else if (look < 0 && question >= 0) Look(question, 1.3f, kind);
             else if (LawDesk.Shown != null) LawDesk.Show(null);
         }
 
@@ -1019,6 +1174,9 @@ namespace Why.Laws
         // ------------------------------------------------------------------ for others
 
         static RootsLayer current;
+
+        /// <summary>The pointer is on the small rules: what lies behind them does not answer.</summary>
+        public static bool Pointed => current != null && current.stand != Stand.Rules && (current.over != null || current.overStar);
 
         /// <summary>How far to the right a name must move (pixels) so that the small E8, its equations and its strand, in "Everything" and
         /// "Cosmos", stay so far to its left; 0 where they do already.</summary>

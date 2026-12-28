@@ -28,6 +28,9 @@ namespace Why.Life
 
         const float NameGapPx = 9;
 
+        /// <summary>So much air other names leave it (px at 1080p).</summary>
+        const float AirPx = 3;
+
         sealed class Kind
         {
             public string Id;
@@ -79,6 +82,7 @@ namespace Why.Life
 
         public override void Upload(GraphContext ctx)
         {
+            current = this;
             foreach (Kind kind in kinds)
             {
                 Material material = Cut(GraphMaterials.QueueLife + 5, kind.Beats, kind.Beat);
@@ -90,6 +94,32 @@ namespace Why.Life
 
             ctx.Labels?.Things.Add(Under);
             Frontier.FrontierShots.Setting("specimen", v => specimen = v == "none" ? null : v);
+        }
+
+        static LifeFiguresLayer current;
+
+        void OnDestroy()
+        {
+            if (current == this) current = null;
+        }
+
+        /// <summary>Whether a figure of the open view has any of a place of the screen (pixels from the bottom left): asked by what looks for room beside our own line.</summary>
+        public static bool Covers(Rect r)
+        {
+            CameraRig rig = GraphRoot.Instance != null ? GraphRoot.Instance.Rig : null;
+            if (current == null || rig == null) return false;
+            foreach (Kind kind in current.kinds)
+            {
+                Standing s = kind.Standing;
+                if (s == null || kind.Now == null) continue;
+                Vector3 place = s.Goal, at = rig.Cam.WorldToScreenPoint(place);
+                if (at.z <= 0) continue;
+                float radius = s.GoalRadius * rig.PixelsPerUnit(place), air = AirPx * LabelSystem.UiScale;
+                Rect all = Rect.MinMaxRect(at.x + kind.Min.x * radius - air, at.y + kind.Min.y * radius - air, at.x + kind.Max.x * radius + air, at.y + kind.Max.y * radius + air);
+                if (all.Overlaps(r)) return true;
+            }
+
+            return false;
         }
 
         /// <summary>A figure under the pointer answers as its name does: the same card opens.</summary>

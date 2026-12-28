@@ -7,7 +7,7 @@ Shader "Why/SpaceThread"
         _Color ("Matter", Color) = (1, 0.13, 0.075, 1)
         [HDR] _Hot ("Matter at the Big Bang", Color) = (1.5, 0.95, 0.62, 1)
         _Alpha ("Alpha", Range(0, 1)) = 1
-        _Wide ("Half its breadth (units): from the Earth on, more at the Big Bang, on the human road; how fast it narrows", Vector) = (0.13, 0.19, 0.032, 2.6)
+        _Wide ("Half its breadth (units): from the Earth on, more at the Big Bang, on the human road; how fast it narrows (SpaceThread.Wide)", Vector) = (0, 0, 0, 1)
         _Under ("How much of its light it keeps under people", Range(0, 1)) = 0.6
         _Loose ("How loose it is at the Big Bang, how fast that ends; how hot, how fast that ends", Vector) = (1, 4.5, 1, 7)
         _Gain ("Light of a facet, of an edge, differences between facets, light of the run", Vector) = (3, 1.1, 0.6, 1.4)

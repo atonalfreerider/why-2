@@ -178,7 +178,16 @@ namespace Why.Life
 
         public IReadOnlyList<Stand> Stands => stands;
 
+        /// <summary>Where the green line begins (data space), which "Life begins" stands beside in Early Earth; null while there is no tree.</summary>
+        public static Vector3? Begins { get; private set; }
+
         const float FinePx = 14, CladePx = 16;
+
+        /// <summary>A name keeps its letters so far from our own line, clear of that one's light (px at 1080p).</summary>
+        const float OffOurs = 10;
+
+        /// <summary>"Life begins" in Early Earth: so far from the beginning of the green line, which lies on the crystals of ours on a tall screen (px at 1080p).</summary>
+        public static Vector2 BesideTheBeginning => new Vector2(ScreenLayout.IsPortrait ? 44 : 14, 13);
 
         /// <summary>The names the tour and a hover bring up.</summary>
         static readonly Color Quiet = new Color(0.82f, 0.90f, 0.84f);
@@ -187,7 +196,19 @@ namespace Why.Life
 
         public void OnFocus(ViewPreset preset) => names.OnFocus(preset);
 
-        public void Tick(GraphContext ctx, CameraRig rig) => names.Tick(ctx, rig);
+        public void Tick(GraphContext ctx, CameraRig rig)
+        {
+            if (begins != null && begins.PixelOffset != BesideTheBeginning)
+            {
+                begins.PixelOffset = BesideTheBeginning;
+                ctx.Labels.MarkDirty();
+            }
+
+            names.Tick(ctx, rig);
+        }
+
+        /// <summary>"Life begins" in Early Earth.</summary>
+        LabelSpec begins;
 
         public void Moved(GraphContext ctx) => names.Moved(ctx);
 
@@ -247,12 +268,12 @@ namespace Why.Life
             {
                 Text = name.Text, Priority = 62, SizePx = name.Px, Color = ViewNames.Bright, Align = TextAlignmentOptions.Center,
                 AnchorKey = key, Ids = anchor.Ids, HandoffFade = true,
-                Glance = (byte)(name.Text == "Life begins" ? 2 : 0)
+                Glance = FirstGlance.Rank(name.Text)
             };
             switch (name.On)
             {
                 case On.Clade when name.Id == Ours:
-                    label.PixelOffset = new Vector2(0, 15);
+                    label.Beside = OffOurs;
                     label.Priority = 55;
                     break;
                 case On.Clade:
@@ -260,18 +281,22 @@ namespace Why.Life
                     int node = NodeOf(life.Tree, clade), inner = nodeLineage[node];
                     if (inner == 0 && name.Id == "life")
                     {
-                        // the trunk is a line, its name stands over it
-                        label.PixelOffset = new Vector2(0, 16);
+                        // the trunk is a line, its name stands beside it
+                        label.Beside = OffOurs;
                         if (name.View == "overview")
                         {
                             // (over it the lines of the Sun and the Earth come down to our own line: MatterBodiesLayer)
+                            label.Beside = 0;
                             label.PixelOffset = new Vector2(20, -28);
                             label.Align = TextAlignmentOptions.Left;
                         }
                         else if (name.View == "earth")
                         {
-                            // (the trunk falls away to the right there)
-                            label.PixelOffset = new Vector2(6, 12);
+                            // at the very beginning of the line, which falls away from there
+                            u = DeepTime.Arc(anchor.YearsAgo);
+                            Begins = new Vector3(u, GraphStyle.LifeY, 0);
+                            label.Beside = 0;
+                            begins = label;
                             label.Align = TextAlignmentOptions.Left;
                         }
 
@@ -306,6 +331,17 @@ namespace Why.Life
             bool named = !string.IsNullOrEmpty(name.Text);
             if (named) names.Own(ctx, label, name.View);
             if (named && name.Narrow is Narrow.Unnamed or Narrow.Out) names.Wide(label);
+            if (named && label.Beside > 0)
+            {
+                // the clock's ring, and the figures close beside our line, leave a tall screen little room there: in two rows
+                names.Wide(label);
+                names.Tall(names.Own(ctx, new LabelSpec
+                {
+                    Text = name.Text.Replace(' ', '\n'), Priority = label.Priority, SizePx = label.SizePx, Color = label.Color, Align = label.Align, AnchorKey = key, Ids = label.Ids,
+                    HandoffFade = true, Data = label.Data, Beside = 1.6f * label.Beside
+                }, name.View));
+            }
+
             if (name.Figure == null) return;
             IdRange endedBy = IdRange.Empty, beside = IdRange.Empty;
             foreach (LostBranches.Branch b in life.Lost.Branches)
@@ -432,7 +468,7 @@ namespace Why.Life
                     Priority = (c.tier == 1 ? 40 : c.tier == 2 ? 20 : 8) + (ancestral ? 30 : 0),
                     SizePx = c.tier == 1 ? CladePx : FinePx,
                     Color = ancestral ? ViewNames.Bright : Quiet,
-                    PixelOffset = new Vector2(6, 13),
+                    PixelOffset = new Vector2(6, 13), Beside = ancestral ? OffOurs : 0, Align = TextAlignmentOptions.Left,
                     AnchorKey = anchor.Key,
                     HandoffFade = c.id != "hominidae",
                     Ids = IdRange.Single(anchor.Ids.Min)
@@ -490,7 +526,7 @@ namespace Why.Life
                 {
                     Text = a.Label, Data = under ? a.Data : new Vector3(a.Data.x, GraphStyle.LifeY, 0), Priority = e.tier == 1 ? 30 : e.tier == 2 ? 14 : 6,
                     SizePx = FinePx, Color = Quiet, Align = under ? TextAlignmentOptions.Right : TextAlignmentOptions.Center,
-                    PixelOffset = under ? new Vector2(-6, 0) : new Vector2(0, 16), AnchorKey = a.Key,
+                    PixelOffset = new Vector2(-6, 0), Beside = under ? 0 : OffOurs, AnchorKey = a.Key,
                     // the label brightens with its own dip: highlighting the end-Permian (whose window holds the
                     // end-Triassic's dip) lights both labels, highlighting the end-Triassic only its own
                     Ids = k >= 0 ? IdRange.Single(LifeLayer.DipIdBase + k) : a.Ids

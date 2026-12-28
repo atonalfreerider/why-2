@@ -53,7 +53,7 @@ Shader "Why/LwRootSign"
             {
                 float4 positionCS : SV_POSITION;
                 float3 uv : TEXCOORD0;
-                float2 at : TEXCOORD1;      // where on the screen
+                float3 at : TEXCOORD1;      // where on the screen
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 

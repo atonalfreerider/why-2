@@ -215,7 +215,8 @@ namespace Why.Tests
             Assert.That(wrong, Is.Empty, string.Join("\n", wrong));
         }
 
-        /// <summary>The line of each icon ends on our own line at the moment the data says our matter was that thing: within two pixels, from the view's own camera.</summary>
+        /// <summary>The line of each icon ends on our own line at the moment the data says our matter was that thing: within two pixels, from the view's own camera. In Early Earth
+        /// that of the Earth ends at the first Earth, which stands there where Theia strikes it.</summary>
         [Test]
         public void TheLineOfEachIconEndsAtItsTrueTime()
         {
@@ -232,10 +233,17 @@ namespace Why.Tests
             foreach ((string view, string thing, float u) in MatterBodiesLayer.Ends(file))
             {
                 lines++;
-                Assert.That(DeepTime.YearsAgo(u), Is.EqualTo(want[thing]).Within(0.01).Percent, $"{view}: {thing}");
+                double ya = want[thing];
+                if (view == "earth" && thing == "earth")
+                {
+                    Assert.That(MatterBodiesLayer.StruckYa, Is.LessThan(ya).And.GreaterThan(0.99 * ya), "Theia strikes the young Earth");
+                    ya = MatterBodiesLayer.StruckYa;
+                }
+
+                Assert.That(DeepTime.YearsAgo(u), Is.EqualTo(ya).Within(0.01).Percent, $"{view}: {thing}");
                 ViewPreset preset = ViewPresets.Get(view);
                 WarpState warp = preset.Warp();
-                Vector3 drawn = GraphWarp.ToWorld(u, GraphStyle.MatterY, 0, warp), true1 = GraphWarp.OnPath(SpaceLaw.For(view, warp, false).PathAt(DeepTime.ArcD(want[thing])), 0, GraphStyle.MatterY, warp);
+                Vector3 drawn = GraphWarp.ToWorld(u, GraphStyle.MatterY, 0, warp), true1 = GraphWarp.OnPath(SpaceLaw.For(view, warp, false).PathAt(DeepTime.ArcD(ya)), 0, GraphStyle.MatterY, warp);
                 Vector2 a = SpaceChain.Project(drawn, preset.Pose(), 1920, 1080), b = SpaceChain.Project(true1, preset.Pose(), 1920, 1080);
                 Assert.That((a - b).magnitude, Is.LessThan(2), $"{view}: the line of {thing} ends {(a - b).magnitude:0.0} px from its moment");
             }

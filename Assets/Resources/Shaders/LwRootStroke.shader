@@ -34,7 +34,7 @@ Shader "Why/LwRootStroke"
             {
                 float3 pos : POSITION;
                 float4 out_ : TEXCOORD0;    // which way it grows broad, to which side, half its breadth
-                float4 what : TEXCOORD1;    // how far from E8 along the root, whiteness, question + 8 times the number of its equation
+                float4 what : TEXCOORD1;    // how far from E8 along the root, whiteness, question + 8 times the number of its equation, half its breadth at most (units of the app's words; 0: none)
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -42,7 +42,7 @@ Shader "Why/LwRootStroke"
             {
                 float4 positionCS : SV_POSITION;
                 float4 d : TEXCOORD0;       // from its middle in pixels, half its breadth, how far along the root, whiteness
-                float2 at : TEXCOORD1;      // where on the screen
+                float3 at : TEXCOORD1;      // where on the screen
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -51,7 +51,10 @@ Shader "Why/LwRootStroke"
                 Varyings o = (Varyings)0;
                 UNITY_SETUP_INSTANCE_ID(v);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
-                float broad = max(v.out_.w * _LwLook.x, 0.5), reach = v.out_.z * (broad + 1.0);
+                float broad = v.out_.w * _LwLook.x;
+                if (v.what.w > 0.0) broad = min(broad, v.what.w * _ScreenParams.y / max(_LwRootScreen.y, 1.0));
+                broad = max(broad, 0.5);
+                float reach = v.out_.z * (broad + 1.0);
                 float3 p = v.pos;
                 p.xy += v.out_.xy * reach / max(_LwLook.x, 1e-6);
                 float item = floor((v.what.z + 0.5) / 8.0), question = v.what.z - 8.0 * item;

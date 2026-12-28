@@ -6,6 +6,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using Why.Laws;
+using Why.Matter;
 using Why.UI;
 
 namespace Why.Causes
@@ -37,9 +38,6 @@ namespace Why.Causes
         /// <summary>The same where the card names no law.</summary>
         const string JudgedNeed = "How much hung on it: judged by an AI";
 
-        /// <summary>The clock's middle carries the name of the turning point reached if it stands this high on screen (canvas units).</summary>
-        const float MiddleFoot = 190f;
-
         /// <summary>Seconds a step of the walk takes, a flight from a view of another kind, and a button is held before the walk goes on by itself.</summary>
         const float StepSeconds = 1.25f, OpenSeconds = 2.4f, HoldSeconds = 0.55f;
 
@@ -67,8 +65,9 @@ namespace Why.Causes
         TextMeshProUGUI title, date, blurb, why, then, nobody, judged, backTo, onTo, backLabel;
         HoldRelay back, on;
         TextMeshProUGUI captionText, startText, startWay;
-        Vector2 middleRow;
-        Image startRim;
+        Image startRim, captionGround;
+        Vector2 startOff;
+        int startFor = -1;
         UiFade cardFade, walkFade, startFade, captionFade;
         TurningPoint captionOf;
         bool captionDated;
@@ -84,6 +83,18 @@ namespace Why.Causes
 
         /// <summary>True while the card is open.</summary>
         public bool Open => layer != null && layer.Selected != null;
+
+        /// <summary>Whether the open card says in words how the one led to the other: then the picture need not say it again.</summary>
+        public bool Says(CauseLink l)
+        {
+            if (!Open) return false;
+            foreach (Row r in rows)
+            {
+                if (r.Link == l && r.Rect.gameObject.activeSelf && r.How.gameObject.activeSelf) return true;
+            }
+
+            return false;
+        }
 
         /// <summary>A law's card stands in this one's place: the turning point stays chosen and this card waits behind it.</summary>
         static bool Behind => LawCard.Current != null && LawCard.Current.Open;
@@ -111,7 +122,8 @@ namespace Why.Causes
             back = BuildStep("Back", "\u25C4  Why?", TextAlignmentOptions.TopLeft, () => Step(true), out backLabel, out backTo);
             on = BuildStep("On", "And then?  \u25BA", TextAlignmentOptions.TopRight, () => Step(false), out _, out onTo);
 
-            caption = UiFactory.Panel(canvas.transform, "Light", new Color(0.008f, 0.009f, 0.013f, 0.88f), false).rectTransform;
+            captionGround = UiFactory.Panel(canvas.transform, "Light", new Color(0.008f, 0.009f, 0.013f, 0.88f), false);
+            caption = captionGround.rectTransform;
             captionText = HudKit.Line(caption, "Name", "", 16, GraphStyle.Text, FontStyles.Normal, TextAlignmentOptions.Center);
             captionText.rectTransform.Fill();
             captionFade = new UiFade(caption.gameObject, 0, 6f, false);
@@ -628,17 +640,24 @@ namespace Why.Causes
             bool here = layer.Shown > 0.5f;
             cardFade.Show(Open && here && !Behind);
             walkFade.Show(Open && here && !Behind);
-            startFade.Show(!Open && here && !root.Rig.Flying && root.CurrentPreset != null && root.CurrentPreset.Id == "overview");
+            // (whoever has come nearer looks at something: the button would lie on it)
+            startFade.Show(!Open && here && !root.Rig.Flying && root.CurrentPreset != null && root.CurrentPreset.Id == "overview" && (FirstGlance.Held || Xr.XrSession.Active));
             cardFade.Tick(dt);
             walkFade.Tick(dt);
             startFade.Tick(dt);
             if (startFade.Alpha > 0)
             {
-                // before now, on the empty inside: under it the streams run on into the lands; on a wide screen past the dates
+                if (startFor != ScreenLayout.Version)
+                {
+                    startFor = ScreenLayout.Version;
+                    ViewPreset view = ViewPresets.Get("overview");
+                    Rect at = StartRoom(view.Warp(), view.Pose());
+                    startOff = (new Vector2(at.xMax, at.center.y) - NowOn(view.Warp(), view.Pose())) / UiFactory.CanvasScale;
+                }
+
                 Vector2 now = layer.ScreenOf(layer.Web.Now) / UiFactory.CanvasScale;
-                bool upright = ScreenLayout.IsPortrait;
-                start.pivot = new Vector2(1, upright ? 0 : 0.5f);
-                start.anchoredPosition = new Vector2(Mathf.Round(now.x - (upright ? 12 : 58)), Mathf.Round(now.y + (upright ? 6 : 0)));
+                start.pivot = new Vector2(1, 0.5f);
+                start.anchoredPosition = new Vector2(Mathf.Round(now.x + startOff.x), Mathf.Round(now.y + startOff.y));
 
                 // its rim lights up when the light on the chain arrives at now
                 float arrived = layer.LightOn == layer.Web.Now ? Mathf.Clamp01(1 - layer.LightAway) : 0;
@@ -650,125 +669,105 @@ namespace Why.Causes
             if (Open && here && !Behind) Keys(dt);
         }
 
+        /// <summary>Where now is on the screen in a view as its own camera sees it (pixels from the lower left).</summary>
+        static Vector2 NowOn(in WarpState warp, in CameraPose pose) =>
+            SpaceChain.Project(GraphWarp.ToWorld(DeepTime.NowArc, 0, 0, warp), pose, ScreenLayout.Width, ScreenLayout.Height);
+
         /// <summary>
-        /// Where the whole clock shows, the light on the chain says what it has reached, one name at a time: in the middle of the
-        /// clock's face, like the date on a watch, and beside the branch once it runs there. A turning point under the pointer is
-        /// named there with its date. In the unrolled views the names stand under the axis already.
+        /// Where "Why are you here?" stands in "Everything" (pixels from the lower left): beside now on the empty inside of the clock, past the dates; on an upright
+        /// screen under it, below the small rules; everywhere clear of these, of the land and of the key, and else at the right over the line of time.
+        /// </summary>
+        public static Rect StartRoom(in WarpState warp, in CameraPose pose)
+        {
+            float k = UiFactory.CanvasScale;
+            Vector2 size = (Current != null && Current.start != null ? Current.start.sizeDelta : new Vector2(186, 38)) * k, now = NowOn(warp, pose);
+            List<Rect> rules = new List<Rect>();
+            RootsLayer.Keeps(ViewPresets.Get("overview"), warp, pose, rules, new List<Vector2[]>());
+            bool tall = ScreenLayout.IsPortrait;
+            float foot = Mathf.Max(98, Director.PanelPlacement.LegendTop + 8) * k;
+            foreach (Vector2 off in tall ? StartsTall : StartsWide)
+            {
+                // (its right edge, and the middle of its height)
+                Rect at = new Rect(now.x + off.x * k - size.x, now.y + off.y * k - 0.5f * size.y, size.x, size.y);
+                if (at.xMin < 8 * k || at.yMin < foot || rules.Exists(r => r.Overlaps(at))) continue;
+                return at;
+            }
+
+            return new Rect(ScreenLayout.Width - 24 * k - size.x, foot + (tall ? 60 : 0) * k, size.x, size.y);
+        }
+
+        static readonly Vector2[] StartsWide = { new Vector2(-48, -8), new Vector2(-58, 0), new Vector2(-58, 30), new Vector2(-58, 60), new Vector2(-58, 90) },
+            StartsTall = { new Vector2(-83, -96), new Vector2(-22, -96), new Vector2(-22, 24) };
+
+        /// <summary>
+        /// Where the whole clock shows, the light on the chain says what it has reached: right beside it, on the inside, in letters like those of the other names and
+        /// without a ground, and only where nothing else stands and nobody says it already. A turning point under the pointer is named there with its date, on a dark
+        /// ground, and the names around make room for it. The first picture keeps to its own few names; in the unrolled views the names stand beside the axis.
         /// </summary>
         void Caption(float dt, bool here)
         {
-            TurningPoint touched = layer.Hovered, p = touched ?? layer.LightOn;
-            // (in "Everything" "The present" says it already)
-            bool show = here && !Open && p != null && !(touched == null && p == layer.Web.Now && (FirstGlance.Held || root.CurrentPreset != null && root.CurrentPreset.Id == "overview")) && GraphWarp.Current.Unroll < 0.02f && !root.Rig.Flying && (touched != null || layer.LightAway < 0.86f);
-            if (show && (p != captionOf || captionDated != (touched != null)))
+            TurningPoint touched = layer.Hovered, p = touched ?? (FirstGlance.Here ? null : layer.LightOn);
+            bool asked = touched != null, show = here && !Open && p != null && GraphWarp.Current.Unroll < 0.02f && !root.Rig.Flying && (asked || layer.LightAway < 0.86f);
+            float letters = ScreenLayout.LabelScale / UiFactory.CanvasScale;
+            if (show && (p != captionOf || captionDated != asked))
             {
                 captionOf = p;
-                captionDated = touched != null;
-                captionText.text = OnClock(p) ? CausesLayer.Wrap(p.Name, 12) : p.Name;
-                if (captionDated && p.YearsAgo > 0) captionText.text += "\n<size=14><color=#" + UiFactory.Hex(GraphStyle.TextDim) + ">" + p.When + "</color></size>";
+                captionDated = asked;
+                captionText.text = OnClock(p) ? CausesLayer.Wrap(p.Name, 14) : p.Name;
+                if (asked && p.YearsAgo > 0) captionText.text += "\n<size=88%><color=#" + UiFactory.Hex(GraphStyle.TextDim) + ">" + p.When + "</color></size>";
                 captionText.color = Color.Lerp(Color.white, GraphStyle.Level(p.Level), 0.25f);
-                captionText.fontSize = OnClock(p) ? 14 : 16; // on the clock it stands between dates
-                caption.sizeDelta = HudKit.Measure(captionText, captionText.text) + (OnClock(p) ? new Vector2(6, 4) : new Vector2(14, 6));
+                captionText.fontSize = 15 * letters;
+                caption.sizeDelta = HudKit.Measure(captionText, captionText.text) + (asked ? new Vector2(14, 6) : Vector2.zero);
+                captionGround.enabled = asked;
+                captionAt = -1;
             }
 
-            // under the pointer the labels around make room for it; for the light that passes they stay where they are, but on an
-            // upright screen, where a name is as wide as the clock's face, no date ever stands in the row across its middle
-            Vector2 middle = (Vector2)root.Rig.Cam.WorldToScreenPoint(Vector3.zero) / UiFactory.CanvasScale;
-            bool face = middle.y > MiddleFoot, asked = show && captionDated;
-            // (in "Everything" at rest the note finds itself a free place instead: none is held for it)
-            bool row = !asked && face && !FirstGlance.Held && ScreenLayout.IsPortrait && here && !Open && GraphWarp.Current.Unroll < 0.02f && !root.Rig.Flying;
-            if (captionRoom.gameObject.activeSelf != (asked || row)) captionRoom.gameObject.SetActive(asked || row);
-            if (row) captionRoom.Place(Vector2.zero, new Vector2(0.5f, 0.5f), middle, MiddleRow());
+            if (captionOf != null && (show || captionFade.Alpha > 0))
+            {
+                Vector2 toward = OnClock(captionOf) ? layer.InsideOnScreen(captionOf) : Vector2.left, light = layer.ScreenOf(captionOf) / UiFactory.CanvasScale;
+                float most = Mathf.Max(Mathf.Abs(toward.x), Mathf.Abs(toward.y), 1e-3f);
+                caption.anchorMin = caption.anchorMax = Vector2.zero;
+                caption.pivot = new Vector2(0.5f - 0.5f * toward.x / most, 0.5f - 0.5f * toward.y / most);
+                // the nearest place that is free, and it stays there while that is so
+                for (int i = 0; i < CaptionAways.Length && !asked; i++)
+                {
+                    int k = captionAt >= 0 ? (captionAt + i) % CaptionAways.Length : i;
+                    caption.anchoredPosition = light + toward * (CaptionAways[k] * letters);
+                    if (!CaptionFree()) continue;
+                    captionAt = k;
+                    break;
+                }
+
+                if (asked) caption.anchoredPosition = light + toward * ((OnClock(captionOf) ? CaptionAways[0] : 54) * letters);
+                else show &= CaptionFree();
+            }
+
+            // under the pointer the labels around make room for it; for the light that passes they stay where they are
+            asked &= show;
+            if (captionRoom.gameObject.activeSelf != asked) captionRoom.gameObject.SetActive(asked);
+            if (asked) captionRoom.Place(Vector2.zero, caption.pivot, caption.anchoredPosition, caption.sizeDelta);
             captionFade.Show(show);
             captionFade.Tick(dt);
-            FirstGlance.Note = default;
-            if (captionFade.Alpha <= 0 || captionOf == null) return;
-            caption.anchorMin = caption.anchorMax = Vector2.zero;
-            if (FirstGlance.Held && !asked)
-            {
-                // on the first picture the note stands right at the point of the line it speaks of, on the inside: in the middle of
-                // the clock it read as if it had happened at the Big Bang
-                Vector2 toward = OnClock(captionOf) ? layer.InsideOnScreen(captionOf) : Vector2.left;
-                float most = Mathf.Max(Mathf.Abs(toward.x), Mathf.Abs(toward.y), 1e-3f);
-                caption.pivot = new Vector2(0.5f - 0.5f * toward.x / most, 0.5f - 0.5f * toward.y / most);
-                caption.anchoredPosition = layer.ScreenOf(captionOf) / UiFactory.CanvasScale + toward * 14f;
-            }
-            else if (OnClock(captionOf) && face)
-            {
-                caption.pivot = new Vector2(0.5f, 0.5f);
-                caption.anchoredPosition = middle;
-            }
-            else if (OnClock(captionOf))
-            {
-                // a view close to the ring, the clock's middle under the bar: at the light, on the inside, past the dates
-                Vector2 toward = layer.InsideOnScreen(captionOf);
-                float most = Mathf.Max(Mathf.Abs(toward.x), Mathf.Abs(toward.y), 1e-3f);
-                caption.pivot = new Vector2(0.5f - 0.5f * toward.x / most, 0.5f - 0.5f * toward.y / most);
-                caption.anchoredPosition = layer.ScreenOf(captionOf) / UiFactory.CanvasScale + toward * 86f;
-            }
-            else
-            {
-                // clear of the dates beside the branch
-                caption.pivot = new Vector2(1, 0.5f);
-                caption.anchoredPosition = layer.ScreenOf(captionOf) / UiFactory.CanvasScale + new Vector2(-54, 0);
-            }
-
-            if (asked) captionRoom.Place(Vector2.zero, caption.pivot, caption.anchoredPosition, caption.sizeDelta);
-            else if (FirstGlance.Held) Settle();
         }
 
-        /// <summary>Where the passing note may stand beside its own place, in its own heights and widths.</summary>
-        static readonly Vector2[] NoteShifts = { Vector2.zero, new Vector2(0, -0.9f), new Vector2(0, 0.9f) };
+        /// <summary>How far from its light the passing name may stand (px at 1080p).</summary>
+        static readonly float[] CaptionAways = { 16, 34, 56, 78 };
 
-        int noteShift;
+        int captionAt = -1;
         readonly List<(LabelSpec spec, Rect letters, float em)> standing = new List<(LabelSpec, Rect, float)>(64);
 
-        /// <summary>
-        /// In "Everything" the note never lies on a name: it keeps the place it has while that is free, else takes another, and waits
-        /// unseen while there is none, or while it would only say again what a name there says ("Big Bang").
-        /// </summary>
-        void Settle()
+        /// <summary>Nothing else stands where the passing name does, and nothing on the screen says the same.</summary>
+        bool CaptionFree()
         {
+            float scale = UiFactory.CanvasScale;
+            Vector2 size = caption.sizeDelta;
+            Rect box = new Rect((caption.anchoredPosition - Vector2.Scale(caption.pivot, size)) * scale, size * scale);
+            if (root.Labels.Meets(box) || layer.FormulaIn(box) || MatterBodiesLayer.Covers(box)) return false;
             standing.Clear();
             root.Labels.Shown(standing);
             foreach ((LabelSpec spec, Rect _, float _) in standing)
-                if (spec.Glance > 0 && captionText.text.StartsWith(spec.Text, StringComparison.Ordinal))
-                {
-                    captionFade.Snap(0);
-                    return;
-                }
-
-            float scale = UiFactory.CanvasScale;
-            Vector2 size = caption.sizeDelta, own = caption.anchoredPosition;
-            for (int k = -1; k < NoteShifts.Length; k++)
-            {
-                int i = k < 0 ? noteShift : k;
-                Vector2 at = own + Vector2.Scale(NoteShifts[i], size);
-                Rect box = new Rect((at - Vector2.Scale(caption.pivot, size)) * scale, size * scale);
-                if (root.Labels.Meets(box) || box.Overlaps(FirstGlance.Kept) || Meets(start, box)) continue;
-                noteShift = i;
-                caption.anchoredPosition = at;
-                if (captionFade.Alpha > 0.5f) FirstGlance.Note = box;
-                return;
-            }
-
-            captionFade.Snap(0);
-        }
-
-        /// <summary>One line as wide as the widest name the light can reach on the clock.</summary>
-        Vector2 MiddleRow()
-        {
-            if (middleRow.x > 0) return middleRow;
-            float size = captionText.fontSize;
-            captionText.fontSize = 14;
-            foreach (TurningPoint p in layer.Web.Points)
-            {
-                if (OnClock(p)) middleRow = Vector2.Max(middleRow, new Vector2(HudKit.Measure(captionText, CausesLayer.Wrap(p.Name, 12)).x, 0));
-            }
-
-            middleRow = new Vector2(middleRow.x + 4, HudKit.Measure(captionText, "Fire").y);
-            captionText.fontSize = size;
-            return middleRow;
+                if (spec.Text == captionOf.Name) return false;
+            return true;
         }
 
         static bool OnClock(TurningPoint p) => p.YearsAgo > GraphWarp.BasePath.HandoffYearsAgo;

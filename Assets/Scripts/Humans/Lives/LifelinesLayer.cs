@@ -44,8 +44,14 @@ namespace Why.Humans.Lives
         /// <summary>A tier counts as shown (the HUD's "1 line = N people", the side labels) above this alpha.</summary>
         const float ShownAlpha = 0.2f;
 
+        /// <summary>The stream is in the picture as long as it passes no farther from its middle (halves of its height).</summary>
+        const float InPicture = 0.75f;
+
         /// <summary>"Women" and "Men" stand in a stream once it is this wide on the screen (px at 1080p).</summary>
         const float SidesFromPx = 110f;
+
+        /// <summary>From how near on, in shares of the view's own distance.</summary>
+        const float SidesWithin = 0.5f;
 
         /// <summary>Where they stand between the middle of the stream (0) and its edge (1).</summary>
         const float SidePlace = 0.72f;
@@ -279,7 +285,7 @@ namespace Why.Humans.Lives
             // from the whole graph the streams are the subject: the lives in them come with nearness
             famous.Tick(rig, ctx.Labels, StreamViews.Lives(presetId) * near, presetId != OverviewPresetId);
             if (famousLives != null) famousLives.enabled = famous.Visible;
-            PlaceSideLabels(ctx, rig, presence > 0.5f && presetId != OverviewPresetId);
+            PlaceSideLabels(ctx, rig, presence > 0.5f && (presetId == SmvPresetId || rig.Pose.Distance < SidesWithin * presetDistance));
             PublishLod(presetId);
         }
 
@@ -300,7 +306,8 @@ namespace Why.Humans.Lives
 
         /// <summary>
         /// "Women" and "Men" once, in the two halves of the widest stream on the screen, once one is wide enough to hold them
-        /// (<see cref="SidesFromPx"/>); in the stream the tour's stop speaks of where it can, else in the one that has them while
+        /// (<see cref="SidesFromPx"/>), and only for who has come close to one stream (<see cref="SidesWithin"/>): from further off, among
+        /// the names of peoples, they would read as two more peoples. In the stream the tour's stop speaks of where it can, else in the one that has them while
         /// it holds them, so that a small step of the camera does not send them to another people. The place is chosen when the
         /// view holds still.
         /// </summary>
@@ -368,7 +375,7 @@ namespace Why.Humans.Lives
         /// <summary>
         /// Tells the HUD how many people a line of the densest shown tier stands for in the stream nearest the
         /// camera target, while this layer's lifelines are shown (not in the smv preset, whose lines the United
-        /// States layer owns). While they are hidden, or one life is followed, it clears the readout every frame, so no value outlives the
+        /// States layer owns). While they are hidden or run past the picture's middle, or one life is followed, it clears the readout every frame, so no value outlives the
         /// lines it described; the United States layer ticks after this one and restates its own value while its
         /// lines show.
         /// </summary>
@@ -376,7 +383,7 @@ namespace Why.Humans.Lives
         {
             if (view == SmvPresetId) return;
             int stream = lod.Stream;
-            if (view == StreamViews.Follow || tiers[0].Alpha < ShownAlpha || stream < 0 || peoplePerLine[stream] <= 0)
+            if (view == StreamViews.Follow || tiers[0].Alpha < ShownAlpha || stream < 0 || peoplePerLine[stream] <= 0 || lod.Aside > InPicture)
             {
                 if (HumansLod.PeoplePerLine != 0) HumansLod.Publish(0, "");
                 return;

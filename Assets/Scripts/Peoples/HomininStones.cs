@@ -60,7 +60,7 @@ namespace Why
             Anchors.Register(new Anchor
             {
                 Key = "ability:" + source.id, Label = source.name, Blurb = string.IsNullOrEmpty(source.debated) ? source.blurb : source.blurb + " " + source.debated,
-                Level = source.at > 3e5 ? GraphLevel.Life : GraphLevel.Humans, YearsAgo = source.at, EndYearsAgo = source.at, Y = data.y, Rho = data.z,
+                Level = GraphLevel.Humans, YearsAgo = source.at, EndYearsAgo = source.at, Y = data.y, Rho = data.z,
                 Ids = IdRange.Single(id), Tier = 2
             });
             return t.Name;

@@ -29,7 +29,7 @@ namespace Why.Economy.UI
             public RawImage Picture;
             public TextMeshProUGUI Monogram, Name, Line, Credit;
             public string Id, Last;
-            public float Alpha, Target;
+            public float Alpha, Target, Height = CardH;
         }
 
         readonly List<Card> cards = new List<Card>();
@@ -164,8 +164,12 @@ namespace Why.Economy.UI
             float nameH = twoLines ? 31 : 20;
             Place(card.Name.rectTransform, x, twoLines ? 8 : 10, tw, nameH);
             float lineY = (twoLines ? 8 : 10) + nameH + 1;
-            Place(card.Line.rectTransform, x, lineY, tw, Mathf.Max(18, CardH - 22 - lineY));
-            Place(card.Credit.rectTransform, x, CardH - 22, tw, 18);
+            // a card with more to say than three lines grows downwards, so that no line runs into the credit
+            float needs = card.Line.GetPreferredValues(card.Line.text, tw, 0).y;
+            card.Height = Mathf.Max(CardH, Mathf.Ceil(lineY + needs + 22));
+            card.Rect.sizeDelta = new Vector2(CardW, card.Height);
+            Place(card.Line.rectTransform, x, lineY, tw, Mathf.Max(18, card.Height - 22 - lineY));
+            Place(card.Credit.rectTransform, x, card.Height - 22, tw, 18);
         }
 
         static string Monogram(string name)
@@ -180,14 +184,15 @@ namespace Why.Economy.UI
         void Update()
         {
             if (root == null || !root.IsLoaded) return;
-            float dt = GraphTime.Delta;
+            float dt = GraphTime.Delta, top = Top;
             for (int i = 0; i < cards.Count; i++)
             {
                 var card = cards[i];
                 card.Alpha = Mathf.MoveTowards(card.Alpha, card.Target, dt * 2.5f);
                 card.Group.alpha = Mathf.SmoothStep(0, 1, card.Alpha);
                 // a card slides in from the left as it appears
-                card.Rect.anchoredPosition = new Vector2(Left - 40 * (1 - card.Group.alpha), -(Top + i * (CardH + Gap)));
+                card.Rect.anchoredPosition = new Vector2(Left - 40 * (1 - card.Group.alpha), -top);
+                top += card.Height + Gap;
             }
         }
     }

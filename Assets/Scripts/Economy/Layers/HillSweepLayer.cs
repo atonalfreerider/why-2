@@ -61,7 +61,7 @@ namespace Why.Economy.Layers
         public override IEnumerable<string> RequiredTexts => On ? new[] { Companies.Path, Companies.LivesPath } : Array.Empty<string>();
 
         /// <summary>The view's title and subtitle in the catalog (HillPresets).</summary>
-        public const string Title = "The US economy through time";
+        public const string Title = "The US economy";
 
         public const string Subtitle = "Industries as stones, sized by what they add; their companies in gold; the past to the left.";
 
@@ -75,8 +75,8 @@ namespace Why.Economy.Layers
                 ("The state", Roles.Encoded(Steel)), ("Companies and owners (gold)", Roles.Encoded(Roles.Owners)),
                 ("Households and pay", Roles.Encoded(Roles.People)), ("Spending", Roles.Encoded(Roles.Commerce)),
             },
-            "Darker, with ≈: estimated or recalled. Sizes are shares of each year's GDP. A dollar of company value fills a quarter " +
-            "of the stone a dollar of output does. Majors: Jev's judgment.");
+            "Darker, with ≈: estimated or recalled. Sizes: shares of each year's GDP; a dollar of company value is drawn " +
+            "at a quarter. Majors: Jev's judgment.");
 
         // ------------------------------------------------------------------ the frame
 
@@ -1356,17 +1356,17 @@ namespace Why.Economy.Layers
 
             ownersMid = ownersMid / Mathf.Max(1, frame.Owners.Length) - new Vector3(ownersR + 2, 0, 0);
             Vector3 right = new Vector3(1, 0, -.6f).normalized, under = new Vector3(0, -1, -.6f).normalized, up = new Vector3(0, 1, -.6f).normalized;
-            Vector3 left = new Vector3(-1, 0, -.6f).normalized;
+            // at the base the five roads of the state stand side by side, from the left: taxes from industries, purchases,
+            // taxes from households, benefits, public pay; none of them crosses another
             return lane switch
             {
                 Lane.Spending => (households + Vector3.up * SweepLayout.HouseholdsR * .6f, services, right, 1.6f * BowOut),
                 Lane.Pay => (make, households, under, .5f * BowOut),
                 Lane.Owners => (top, ownersMid, up, .6f * BowOut),
-                // at the base the roads end apart from one another, so that each can be followed
-                Lane.TaxesIndustries => (tech, gov + new Vector3(-30, 26, 0), right, BowOut),
-                Lane.StateBuys => (gov + new Vector3(-10, 22, 0), tech + Vector3.down * 8, right, BowOut + 2 * BowStep),
-                Lane.Benefits => (gov + new Vector3(4, 0, 0), households + new Vector3(2, -SweepLayout.HouseholdsR * .8f, 0), right, .6f * BowOut),
-                Lane.TaxesHouseholds => (households + new Vector3(-7, -SweepLayout.HouseholdsR * .7f, 0), gov + new Vector3(-20, -2, 0), left, .7f * BowOut),
+                Lane.TaxesIndustries => (tech + Vector3.left * 6, gov + new Vector3(-34, 26, 0), right, .35f * BowOut),
+                Lane.StateBuys => (gov + new Vector3(-18, 22, 0), tech + new Vector3(2, -10, 0), right, .9f * BowOut),
+                Lane.Benefits => (gov + new Vector3(12, 0, 0), households + new Vector3(2, -SweepLayout.HouseholdsR * .8f, 0), right, .6f * BowOut),
+                Lane.TaxesHouseholds => (households + new Vector3(-7, -SweepLayout.HouseholdsR * .7f, 0), gov + new Vector3(-2, -2, 0), right, .25f * BowOut),
                 _ => (gov + new Vector3(30, -2, 0), households + new Vector3(13, -SweepLayout.HouseholdsR * .5f, 0), right, BowOut + 1.5f * BowStep),
             };
         }
@@ -1595,8 +1595,8 @@ namespace Why.Economy.Layers
 
         string CompanyText(SweepLayout.Placed p) => "<b>" + model.All[p.Company].Name + "</b> " + ValueText(p);
 
-        /// <summary>The owners' name, right of their circles: their income that year, the top 1%'s share of wealth (≈ where
-        /// recalled, before the Fed's distributional accounts in 1989; 1950's held before 1950) and what the circles are.</summary>
+        /// <summary>The owners' name, right of their stones: their income that year, the top 1%'s share of wealth (≈ where
+        /// recalled, before the Fed's distributional accounts in 1989; 1950's held before 1950) and what the stones are.</summary>
         string OwnersText(bool portrait, bool measuring = false)
         {
             var fl = drawnFlows;
@@ -1606,7 +1606,7 @@ namespace Why.Economy.Layers
             double share = frame.OwnerShare.Length > 0 ? frame.OwnerShare[0] : double.NaN;
             string top1 = double.IsNaN(share) ? "" : "\ntop 1% hold " + (year < DfaFirstYear ? "≈ " : "") + (100 * share).ToString("0", Ci) + "%" + (year < 1950 ? " (1950)" : "");
             if (portrait) return "<b>Owners' income</b>" + (income.Length > 0 ? "\n" + income : "") + top1;
-            return "<b>Owners' income</b>" + (income.Length > 0 ? " " + income : "") + (top1.Length > 0 ? top1 + " of wealth" : "") + "\ncircles: top 1%, next 9%, 40%, 50%";
+            return "<b>Owners' income</b>" + (income.Length > 0 ? " " + income : "") + (top1.Length > 0 ? top1 + " of wealth" : "") + "\nstones: top 1%, next 9%, 40%, 50%";
         }
 
         /// <summary>The households' name, right of their node: their spending that year and their pay (portrait: spending).</summary>

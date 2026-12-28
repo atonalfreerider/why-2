@@ -11,7 +11,8 @@ namespace Why.Causes
     /// The law at work on an arc of the chain, as its formula: where an arc at rest is long and deep enough and the book knows
     /// what carries it (<see cref="LawBook.Between"/>), the formula hangs at its lowest point, about as high as two lines of
     /// small text, in the colour of the law's tier, on a dark ground of its own shape. Where there is no room under or over a wide,
-    /// flat arc, it sits on it like the height on a contour line, and the arc runs behind it. Never over a date, a name or a sentence;
+    /// flat arc, it sits on it like the height on a contour line, and the arc runs behind it; beside an arc that stands aslant, as round
+    /// the clock's bend, it keeps to its outer side. Never over a date, a name or a sentence, and rather smaller than not at all;
     /// three in a view at most, the clearest arcs first. It comes and goes with its arc; the pointer on it says the law's name,
     /// a click opens its card.
     /// </summary>
@@ -297,15 +298,22 @@ namespace Why.Causes
 
         /// <summary>
         /// The size of a law's formula and a free place for it by its arc: hung under it, at the lowest point if that is free, else
-        /// further along; else over it; else on it, where the arc runs flat behind it. False where nowhere is free: then it is left out.
+        /// further along; else over it; else on it, where the arc runs flat behind it; else beside it, where the arc stands aslant. The
+        /// same once more with the least letters. False where nowhere is free: then it is left out.
         /// </summary>
         bool Place(Camera cam, Arc arc, Law law, Formula self, out Vector2 half, out Vector2 off, out bool onIt)
         {
+            LawFormula f = law.formula;
+            const float least = LeastEm / LawFormula.Letter;
+            float s = Mathf.Clamp(FormulaHeight / Mathf.Max(f.h, 1), least, MostEm / LawFormula.Letter);
+            if (f.w * s > WidestFormula) s = Mathf.Max(least, WidestFormula / f.w);
+            return Place(cam, arc, f, s, self, out half, out off, out onIt) || s > 1.1f * least && Place(cam, arc, f, least, self, out half, out off, out onIt);
+        }
+
+        bool Place(Camera cam, Arc arc, LawFormula f, float s, Formula self, out Vector2 half, out Vector2 off, out bool onIt)
+        {
             onIt = false;
             float px = ScreenLayout.LabelScale;
-            LawFormula f = law.formula;
-            float s = Mathf.Clamp(FormulaHeight / Mathf.Max(f.h, 1), LeastEm / LawFormula.Letter, MostEm / LawFormula.Letter);
-            if (f.w * s > WidestFormula) s = Mathf.Max(LeastEm / LawFormula.Letter, WidestFormula / f.w);
             half = new Vector2(f.w * s, f.h * s) * (0.5f * px);
             off = default;
             List<Vector2> way = arc.Way;
@@ -340,6 +348,21 @@ namespace Why.Causes
                 off = on - arc.LowAt;
                 onIt = true;
                 return true;
+            }
+
+            // beside it: as far out as the ground of its letters reaches that way, first on the side to which the arc bends
+            Vector2 bend = arc.LowAt - 0.5f * (way[0] + way[way.Count - 1]);
+            for (int side = 1; side >= -1; side -= 2)
+            {
+                foreach (float t in Along)
+                {
+                    int i = Mathf.RoundToInt(t * (way.Count - 1));
+                    Vector2 along = way[Mathf.Min(i + 1, way.Count - 1)] - way[Mathf.Max(i - 1, 0)], out_ = new Vector2(-along.y, along.x).normalized;
+                    if (Vector2.Dot(out_, bend) * side < 0) out_ = -out_;
+                    Vector2 middle = way[i] + out_ * (Mathf.Abs(out_.x) * all.x + Mathf.Abs(out_.y) * all.y + 3 * px);
+                    off = middle - arc.LowAt;
+                    if (Free(cam, new Rect(middle - all, 2 * all), self)) return true;
+                }
             }
 
             return false;

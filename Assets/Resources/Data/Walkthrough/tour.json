@@ -929,6 +929,7 @@
       "focus": "modern",
       "anchor": "war:ww2",
       "closer": 0.12,
+      "side": "bottom right",
       "highlight": [
         "war:ww1",
         "civ:holy_roman_empire",

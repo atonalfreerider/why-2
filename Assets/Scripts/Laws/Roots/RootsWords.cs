@@ -17,6 +17,9 @@ namespace Why.Laws
             public CanvasGroup Group;
             public Vector2 Size, Place;
             public bool Stands;
+
+            /// <summary>For how long it has been asked for.</summary>
+            public float For;
         }
 
         const string Eight = "240 points in eight dimensions, each joined to its 56 nearest. Nobody knows whether nature is built on it. Here it stands for all rules.";
@@ -68,10 +71,12 @@ namespace Why.Laws
             return b;
         }
 
-        static void Show(Block b, bool on)
+        /// <param name="after">So long its place is kept before its words come: what lay there has gone by then.</param>
+        static void Show(Block b, bool on, float after = 0)
         {
             on &= b.Stands;
-            float to = Mathf.MoveTowards(b.Group.alpha, on ? 1 : 0, GraphTime.Delta * 9);
+            b.For = on ? b.For + GraphTime.Delta : 0;
+            float to = Mathf.MoveTowards(b.Group.alpha, on && b.For > after ? 1 : 0, GraphTime.Delta * 9);
             if (b.At.gameObject.activeSelf != (on || to > 0)) b.At.gameObject.SetActive(on || to > 0);
             if (b.Group.alpha != to) b.Group.alpha = to;
         }
@@ -172,6 +177,9 @@ namespace Why.Laws
             Show(card, on);
         }
 
+        /// <summary>So far from its light the mark may stand at most.</summary>
+        const float Near = 90f;
+
         void Begun(RootsLayer layer, Camera cam, float scale)
         {
             Law law = LawDesk.Shown;
@@ -179,11 +187,19 @@ namespace Why.Laws
             if (on)
             {
                 Vector3 s = cam.WorldToScreenPoint(layer.ShineAt);
-                on = s.z > 0 && s.x > 0 && s.x < cam.pixelWidth && s.y > 0 && s.y < cam.pixelHeight;
+                Rect over = LawCard.Current != null ? LawCard.Current.OnScreen : default;
+                on = s.z > 0 && s.x > 0 && s.x < cam.pixelWidth && s.y > 0 && s.y < cam.pixelHeight && !over.Contains(s);
                 if (on)
                 {
                     if (begunOf != law)
                     {
+                        if (begunOf == null)
+                        {
+                            // a soft dark under the words, made when first asked for: at the edge of the screen they stand on the picture itself
+                            RectTransform under = HudSoft.Under(begun.At, "Plate").rectTransform.Fill(-14, -4, -14, -4);
+                            under.SetAsFirstSibling();
+                        }
+
                         begunOf = law;
                         // only what holds began to rule; a model and a guess speak of what began, and are not said to have ruled
                         string what = law.Grade == LawGrade.Model ? "a model of what began here"
@@ -197,16 +213,33 @@ namespace Why.Laws
                         begunText.alignment = TextAlignmentOptions.Center;
                     }
 
+                    // on the inside of the ring, where the picture is empty: a year number under it makes way. Where the edge of the screen pushes
+                    // it back over its point, on the other side
                     Vector2 screen = new Vector2(cam.pixelWidth, cam.pixelHeight) / scale, p = (Vector2)s / scale;
-                    Vector2 at = p + new Vector2(-begun.Size.x * 0.5f, 14);
-                    at.x = Mathf.Clamp(at.x, 8, screen.x - begun.Size.x - 8);
-                    if (at.y + begun.Size.y > screen.y - 8) at.y = p.y - 26 - begun.Size.y;
+                    Vector2 way = (Vector2)cam.WorldToScreenPoint(layer.ShineAt + 0.01f * (cam.transform.position - layer.ShineAt).magnitude * layer.ShineIn) / scale - p;
+                    way = way.sqrMagnitude > 1e-4f ? way.normalized : Vector2.down;
+                    // free is what the key and the law's own card leave, on an upright screen the title too
+                    float low = Director.PanelPlacement.LegendTop + 8, high = screen.y - 8, right = screen.x - 8;
+                    if (over.width > 0 && ScreenLayout.IsPortrait) (low, high) = (Mathf.Max(low, over.yMax / scale + 4), screen.y - RootsLayer.TitleFoot);
+                    else if (over.width > 0) right = Mathf.Min(right, over.xMin / scale - 8);
+                    Vector2 half = 0.5f * begun.Size, at = p;
+                    float off = 18 + Mathf.Abs(way.x) * half.x + Mathf.Abs(way.y) * half.y;
+                    for (int side = 1; side >= -1; side -= 2)
+                    {
+                        at = p + side * off * way - half;
+                        at.x = Mathf.Clamp(at.x, 8, right - begun.Size.x);
+                        at.y = Mathf.Clamp(at.y, low, high - begun.Size.y);
+                        if (!new Rect(at, begun.Size).Contains(p)) break;
+                    }
+
+                    // by its point, or not at all
+                    on = high - low >= begun.Size.y && (Vector2.Max(at, Vector2.Min(p, at + begun.Size)) - p).sqrMagnitude < Near * Near;
                     Put(begun, at);
                 }
             }
 
             if (!on) begun.Stands = false;
-            Show(begun, on);
+            Show(begun, on, 0.5f);
         }
     }
 }

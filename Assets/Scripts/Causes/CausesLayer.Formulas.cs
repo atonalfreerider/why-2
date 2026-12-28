@@ -464,6 +464,8 @@ namespace Why.Causes
             float room = NameRoom * ScreenLayout.LabelScale;
             Rect wide = Rect.MinMaxRect(r.xMin - room, r.yMin - room, r.xMax + room, r.yMax + room);
             if (root.Labels.Meets(wide)) return false;
+            // what names keep out from under, it does too: the mark where a law began to rule among it
+            if (root.Labels.UnderHud(r)) return false;
             if (CausePanel.Current != null && CausePanel.Current.Covers(r)) return false;
             if (LawCard.Current != null && LawCard.Current.Open && LawCard.Current.OnScreen.Overlaps(r)) return false;
             if (LawColumn.Current != null && LawColumn.Current.Covers(r)) return false;
@@ -483,6 +485,17 @@ namespace Why.Causes
             }
 
             return true;
+        }
+
+        /// <summary>Whether a formula stands there: the note of the light that passes keeps off it.</summary>
+        public bool Written(Rect r)
+        {
+            foreach (Formula f in formulas)
+            {
+                if (f != null && f.Law != null && f.Want && Padded(f.Rect(dots[f.At.Index].Screen)).Overlaps(r)) return true;
+            }
+
+            return false;
         }
 
         /// <summary>Whether a piece of a line passes through a rect.</summary>

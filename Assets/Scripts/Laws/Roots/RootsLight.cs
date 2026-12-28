@@ -40,6 +40,9 @@ namespace Why.Laws
 
         internal Vector3 ShineAt { get; private set; }
 
+        /// <summary>From there the way to the inside of the ring.</summary>
+        internal Vector3 ShineIn { get; private set; }
+
         void BuildLight(Material material)
         {
             light = new Mesh { name = "RootLights" };
@@ -306,6 +309,7 @@ namespace Why.Laws
                         Quad(ref q, end, end, Pixels(rig.Cam, end, 26 * beat), Color.white, false);
                         Shines = true;
                         ShineAt = end;
+                        ShineIn = -GraphWarp.NormalAt(DeepTime.Arc(Math.Clamp(open.YearsAgo, 1, DeepTime.AgeU)), GraphWarp.Current);
                     }
                 }
             }

@@ -24,6 +24,9 @@ namespace Why.Laws
         // upright: whose card shows its second side
         static Pick second;
 
+        // the year a button of such a card went on to from today, while it is still the year shown
+        static float? led;
+
         public override void Prepare(GraphContext ctx)
         {
         }
@@ -31,6 +34,7 @@ namespace Why.Laws
         public override void Upload(GraphContext ctx)
         {
             turned = second = claimed = null;
+            led = null;
             FrontierCards.RegisterComing(Write);
             FrontierShots.Setting("coming", Choose);
             FrontierShots.Setting("side", v =>
@@ -43,6 +47,20 @@ namespace Why.Laws
                 turned = v == "1" ? FrontierState.Picked : null;
                 FrontierCards.AskAgain();
             });
+        }
+
+        /// <summary>A card led the time bar forward: with that card gone (by Escape or its cross) the year is today again.</summary>
+        public override void Tick(GraphContext ctx, CameraRig rig)
+        {
+            if (led == null) return;
+            // the year was chosen elsewhere: it is the viewer's own now
+            if (Mathf.Abs(FrontierState.Year - led.Value) > 0.01f) led = null;
+            // (the upright sheet of rules takes the card only for as long as it is read)
+            else if (FrontierState.Picked == null && (LawColumn.Current == null || !LawColumn.Current.Open))
+            {
+                led = null;
+                FrontierState.Year = FrontierState.Today;
+            }
         }
 
         /// <summary>
@@ -107,7 +125,7 @@ namespace Why.Laws
                 if (FrontierState.Year < FrontierState.Today - 0.5f) return usual;
                 // on to the first date of a firm's forecast, or to the last one of a state's
                 float to = f != null ? (f.sales.Length > 0 ? f.sales[0].at : group.dates[1].at - 1) : Last(group) - 1;
-                return usual?.Button(FrontierState.Year > FrontierState.Today + 0.5f ? "Its coming years" : "Coming years", () => FrontierState.Year = Mathf.Floor(to));
+                return usual?.Button(FrontierState.Year > FrontierState.Today + 0.5f ? "Its coming years" : "Coming years", () => FrontierState.Year = (led = Mathf.Floor(to)).Value);
             }
 
             if (ReferenceEquals(pick, turned) && usual != null)

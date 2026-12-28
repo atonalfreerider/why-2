@@ -113,7 +113,7 @@ namespace Why.Economy
             // a focused view's structure stands in front of the road, whose labels step aside
             if (Focused(presetId)) s.HideRoadLabels = true;
             // the companies' lives and the attention above them name their own: the road's years and generations step aside
-            if (presetId == "companies" || presetId == "social") s.HideRoadLabels = true;
+            if (presetId == "companies" || presetId == "social" || presetId == "you") s.HideRoadLabels = true;
             // history floats over the wave of its years and politics stands alone in front of it: the wave's own names (its
             // terraces, the crown) would be read as theirs
             if (presetId == "history" || presetId == "politics") s.Labels = Array.Empty<LandGroup>();

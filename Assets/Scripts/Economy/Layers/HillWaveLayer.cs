@@ -200,7 +200,8 @@ namespace Why.Economy.Layers
             EconomyEmphasis.Multiplier("wave.lives", "a household selected", () => EmphasisTable.WaveSelection(EconomyEmphasis.View, EconomyState.SelectedPlayer >= 0));
             // the families' view holds the families alone; the tour's first stop, which shows the road opening into the
             // economy in the same view, keeps the land, the crest and the fan
-            foreach (string key in new[] { "wave.land", "wave.crest", "wave.fan" })
+            // (a chosen household's family ties run between places on the hills, which are not there)
+            foreach (string key in new[] { "wave.land", "wave.crest", "wave.fan", "hills.family" })
                 EconomyEmphasis.Multiplier(key, "the families alone", () => EconomyEmphasis.View == "section" && !(GraphRoot.Instance && GraphRoot.Instance.TourActive) ? 0 : 1);
         }
 
@@ -260,7 +261,7 @@ namespace Why.Economy.Layers
                 // too, and the tour shows both views at the default year (LandViewLayer.EnterTour), the year the attention stop's
                 // captions give for their data. In the supply chains' view the crest's line and a crown ran through it, with no
                 // plate there (the view is not one of the wave's), and the chip carries the year.
-                if (e.text == crestName && (view == HillRegimeLayer.View || view == "ladder" || view == "rivers" || view == "capture" || view == "social" || view == "roots")) show = false;
+                if (e.text == crestName && (view == HillRegimeLayer.View || view == "ladder" || view == "rivers" || view == "capture" || view == "social" || view == "roots" || view == "you")) show = false;
                 e.text.gameObject.SetActive(show);
                 if (show) e.text.transform.rotation = rig.Cam.transform.rotation;
             }

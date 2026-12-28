@@ -21,15 +21,14 @@ namespace Why.Economy.Layers
     /// <summary>
     /// The viewer on the hill (view "you"; the reading is <see cref="YouModel"/>, the household is told to the "You"
     /// panel through <see cref="YouState"/>): a bright figure at the viewer's rung on the hill of the industry they work
-    /// in (the valley floor without one), the same placement the simulated people get; their spending's rivers to the
-    /// markets it reaches, split ice / rose by what is sold by fear; the share of all wages and owners' income that goes
+    /// in (the valley floor without one), the same placement the simulated people get; their spending's roads of cut plates
+    /// to the markets it reaches, split ice / rose by what is sold by fear; the share of all wages and owners' income that goes
     /// to people ranked above them (gold, up) and below (blue, down), the population's distribution standing in for their
     /// own money's; a cushion ring around the feet (gold for the years of spending the net worth covers, the home counted;
     /// a full turn is ten); and where people like them were a decade later, on a ruler of the fifths beside the figure: a
-    /// labelled step for each fifth they reached, each joined to the figure by a white ribbon as wide as the share who
-    /// ended there, at one brightness (white whichever way it went, so gold and rose keep the meanings the view's key
-    /// gives them). The labels stack above the figure and beside the ruler. Every mark is drawn at intensity 1 and blended
-    /// (the bloom starts above 1 and is kept for what the pointer holds), so the rivers' rose and ice stay true. A reading
+    /// labelled step for each fifth they reached, each joined to the figure by a white road as broad as the share who
+    /// ended there, its plates coming apart toward what may come (white whichever way it went, so gold and rose keep the
+    /// meanings the view's key gives them). The words stand on plates in front of the land, clear of one another. A reading
     /// of the model, not advice.
     /// </summary>
     [GraphScenes(EconomyLayouts.HillsScene)]
@@ -41,15 +40,21 @@ namespace Why.Economy.Layers
         /// (EmphasisTable: full in this view, absent elsewhere), and its meshes carry the key's highlight ids.</summary>
         static readonly int[] Keys = EconomyEmphasis.Keys("you", "figure", "rivers", "flow", "futures");
         static float Id(Part part) => EconomyEmphasis.Id(Keys[(int)part]);
-        /// <summary>How far a flow's pulse brightens a line (1 = the shader's fourfold): a sheen, under the bloom.</summary>
-        const float Pulse = .2f;
-        static readonly Color Gold = new Color(1, .72f, .24f), Rose = new Color(1, .26f, .50f), Ice = new Color(.30f, .72f, 1),
-            Blue = new Color(.36f, .70f, 1), White = new Color(1, .97f, .92f), Steel = new Color(.58f, .68f, .80f);
-        readonly List<(Renderer renderer, Part part)> renderers = new List<(Renderer, Part)>();
-        readonly List<TextMeshPro> labels = new List<TextMeshPro>();
+        static readonly Color Gold = EconomyStyle.Capital, Rose = EconomyStyle.Desire, Ice = EconomyStyle.Fear,
+            Blue = EconomyStyle.Wages, White = new Color(1, .97f, .92f), Steel = EconomyStyle.Government;
+        /// <summary>How much of the way from the view's eye to its place a word is drawn: the same place on screen, in front
+        /// of the land and the roads that stand before it.</summary>
+        const float Near = .55f;
+        readonly List<(CutPiece piece, Part part)> pieces = new List<(CutPiece, Part)>();
+        /// <summary>Each word, the point it stands at, and on which side of it: -1 ends there, 0 centred, 1 starts there.</summary>
+        readonly List<(TextMeshPro text, int side)> labels = new List<(TextMeshPro, int)>();
         readonly List<UnityEngine.Object> owned = new List<UnityEngine.Object>();
+        readonly Strand strand = new Strand { Plate = 2.2f, Gap = .45f, Speed = .5f, Light = .5f, Rim = .45f };
+        readonly WorldLabelPlates plates = new WorldLabelPlates("You plate", .9f, 3295, 3296);
+        /// <summary>The way the view's eye looks and its right and up (land-local): the roads turn their flat sides to it.</summary>
+        Quaternion look = Quaternion.identity;
         LandSnapshot snapshot; HillLandscape land; YouModel model; GameObject content;
-        Head viewer; CutPiece feet; Material raisedText;
+        Head viewer; CutPiece feet;
         int version = -1, mobilityYear = -1;
         bool checkedModel;
         float clock;
@@ -76,7 +81,7 @@ namespace Why.Economy.Layers
             if (content == null) return;
             bool on = LandView.PresetId == "you";
             content.SetActive(on); if (!on) return;
-            foreach (var e in renderers) EconomyEmphasis.Apply(e.renderer, Keys[(int)e.part]);
+            foreach (var e in pieces) e.piece.Follow(Keys[(int)e.part]);
             clock = (float)FlowClock.Seconds;   // the flow clock: the figure breathes at a frozen year, alike in every capture
             // the figure breathes under the bloom: brighter, it would wash its gold cushion and the labels around it to white
             if (viewer != null)
@@ -87,7 +92,7 @@ namespace Why.Economy.Layers
                 viewer.Tick();
                 feet.Look(there, 1, Id(Part.Figure));
             }
-            foreach (var t in labels) t.transform.rotation = rig.Cam.transform.rotation;
+            foreach (var l in labels) l.text.transform.rotation = rig.Cam.transform.rotation;
         }
 
         void Build()
@@ -105,13 +110,19 @@ namespace Why.Economy.Layers
             YouState.ReadingInputs = you; YouState.Reading = r;
             content = new GameObject("You"); content.transform.SetParent(transform, false);
             int hill = you.Industry >= 0 && you.Industry < land.Hills.Length ? you.Industry : -1;
-            float z = land.CrestZ - 2.5f;
-            Vector3 at = land.Rung(snapshot.Year, hill, (float)r.IncomeRank, you.Owner, z, .7f);
+            // at the height of its rung, just before the crest's face: on the hill itself, the crest's bulge stood before the head
+            // and before the roads that leave it
+            Vector3 at = land.Rung(snapshot.Year, hill, (float)r.IncomeRank, you.Owner, land.CrestZ, .7f);
+            at.z = land.CrestZ + 1.5f;
             YouFocus.Place = at; YouFocus.Ready = true; YouFocus.Version++;
             HillPresets.RefreshYouView();
             // the view looks back from the future: its screen right, so the ruler stands beside the figure, not toward the eye
-            Vector3 right = Quaternion.Euler(0, HillPresets.You().FixedYaw - EconomyStage.Land().Yaw, 0) * Vector3.right;
-            Figure(at, r, hill >= 0 && land.Hills[hill].Tier > 0, you.Owner, right); Rivers(at, r, capture, data); Flow(at, r); Futures(at, r, right);
+            var pose = HillPresets.You().Pose();
+            look = Quaternion.Euler(pose.Pitch, pose.Yaw - EconomyStage.Land().Yaw, 0);
+            Vector3 right = Quaternion.Euler(0, pose.Yaw - EconomyStage.Land().Yaw, 0) * Vector3.right;
+            strand.Face = Vector3.up * .3f - look * Vector3.forward;
+            Figure(at, r, hill >= 0 && land.Hills[hill].Tier > 0, you.Owner, right); Futures(at, r, right); Flow(at, r); Rivers(at, r, capture, data);
+            Arrange(EconomyStage.Land().Local(pose.Target) - look * Vector3.forward * pose.Distance);
         }
 
         /// <summary>The cushion ring's full turn, in years of spending.</summary>
@@ -145,23 +156,25 @@ namespace Why.Economy.Layers
             owned.Add(feet.Mesh);
             cut.Into(feet.Mesh, 600);
             string years = r.YearsToIndependence == 0 ? "already there" : double.IsNaN(r.YearsToIndependence) ? "not within a century" : "about " + r.YearsToIndependence.ToString("0", LandFacts.Ci) + " years away";
-            // high enough that the river to the viewer's own hill, whose market stands beside them, is named under the block
-            // (just over the head), not across its lines
+            // beside the head and level with it: above, it lay over the ends of the roads that leave the brow
             Label("<b>YOU</b> · " + Ordinal(r.IncomeRank) + " percentile of household income · " + Ordinal(r.WealthRank) + " of net worth" +
-                  "\n<size=85%>" + Rung(r.IncomeRank, onHill, owner) + " · cushion: " + r.Cushion.ToString("0.0", LandFacts.Ci) + " years of spending, home included" +
+                  "\n<size=90%>" + Rung(r.IncomeRank, onHill, owner) + " · cushion: " + r.Cushion.ToString("0.0", LandFacts.Ci) + " years of spending, home included" +
                   "\nthe gold ring under your head: one turn is ten years" +
                   "\nindependence: " + PersonLife.Money(r.Independence) + ", " + years + "</size>",
-                  at - right * 1.4f + Vector3.up * 6.4f, .22f, White, TextAlignmentOptions.Right);
+                  at - right * 3.6f + Vector3.up * 1.4f, .25f, White, -1);
         }
 
         /// <summary>The viewer's brow, where what leaves their mind begins.</summary>
         Vector3 Brow() => transform.InverseTransformPoint(viewer.World(HeadShapes.Get(HeadShapes.Anyone).Brow));
 
-        /// <summary>The spending's rivers: to the markets of the industries the neighbors' mix first pays, split by fear.</summary>
+        /// <summary>How far a spending road runs toward its market.</summary>
+        const float RoadReach = 17;
+
+        /// <summary>The spending's roads: toward the markets of the industries the neighbors' mix first pays, split by fear.</summary>
         void Rivers(Vector3 at, YouModel.Result r, ValueCapture capture, Data.EconomyData data)
         {
             if (capture == null || r.Spending <= 0) return;
-            var b = new LineMeshBuilder(); var fill = new SurfaceMeshBuilder(); int n = land.Hills.Length;
+            var cut = new Cut { Fill = .45f }; int n = land.Hills.Length;
             var spend = new double[n]; var fear = new double[n];
             for (int c = 0; c < 6; c++)
                 for (int j = 0; j < n; j++)
@@ -174,17 +187,30 @@ namespace Why.Economy.Layers
             for (int k = 0; k < order.Count && k < 5; k++)
             {
                 int j = order[k]; float f = (float)(fear[j] / Math.Max(1e-9, spend[j]));
-                // an arc through the air to the market (hugging the ground, rivers zigzag over every ridge between)
-                Vector3 start = Brow(), end = land.Market(j) + Vector3.up * .4f; var path = new Vector3[29];
+                // an arc through the air to the market (hugging the ground, roads zigzag over every ridge between)
+                Vector3 start = Brow(), end = land.Market(j) + Vector3.up * .4f;
+                // a road points its way and ends in the picture: run to a far market it passed close by the eye, as broad as a house,
+                // and took its name under the title
+                end = start + Vector3.ClampMagnitude(end - start, RoadReach);
                 float lift = 2 + Vector3.Distance(start, end) * .18f;
-                for (int s = 0; s < path.Length; s++) { float t = s / 28f; path[s] = Vector3.Lerp(start, end, t) + Vector3.up * Mathf.Sin(t * Mathf.PI) * lift; }
-                float width = .25f + Mathf.Sqrt((float)(spend[j] / Math.Max(1, r.Spending))) * 1.1f;
-                Lanes(fill, b, path, width, f, k);
+                Vector3 On(float t) => Vector3.Lerp(start, end, t) + Vector3.up * Mathf.Sin(t * Mathf.PI) * lift;
+                float width = .35f + Mathf.Sqrt((float)(spend[j] / Math.Max(1, r.Spending))) * 1.8f;
+                Vector3 across = Vector3.Cross(Vector3.up, end - start).normalized;
+                // two lanes side by side, ice the part sold by fear, rose the rest
+                for (int lane = 0; lane < 2; lane++)
+                {
+                    float share = lane == 0 ? f : 1 - f, mid = lane == 0 ? -.5f + f * .5f : .5f - share * .5f;
+                    if (width * share < .15f) continue;
+                    strand.Clear();
+                    for (int s = 0; s <= 28; s++) strand.Add(On(s / 28f) + across * (width * mid), width * share, (lane == 0 ? Ice : Rose).linear);
+                    strand.Lay(cut, point: true);
+                }
+
                 if (k < 3)
                     Label(PersonLife.Money(spend[j]) + " a year → " + data.Industries[j].Name + " · " + LandFacts.Percent(f) + " sold by fear" + (capture.Judged ? " (Jev)" : ""),
-                        path[20] + Vector3.up * 1.1f, .16f, Color.Lerp(Color.Lerp(Rose, Ice, f), White, .4f));
+                        On(.45f) + Vector3.up * 1.1f, .22f, Color.Lerp(Color.Lerp(Rose, Ice, f), White, .4f));
             }
-            Surface(fill, Part.Rivers); var lr = Lines(b, Part.Rivers, true); lr.sharedMaterial.SetFloat("_FlowFreq", 2.4f); lr.sharedMaterial.SetFloat("_FlowSpeed", .6f);
+            Piece(cut, Part.Rivers);
         }
 
         /// <summary>Of all wages and owners' income in the simulated population, the share that goes to people ranked above
@@ -192,19 +218,26 @@ namespace Why.Economy.Layers
         /// the viewer's spending is assumed to pay people the way everyone's does.</summary>
         void Flow(Vector3 at, YouModel.Result r)
         {
-            var b = new LineMeshBuilder();
+            var cut = new Cut { Fill = .45f };
             float up = (float)r.Uphill, down = 1 - up;
-            Vector3 top = at + new Vector3(3 + 6 * up, 3 + 9 * up, -1), low = at + new Vector3(-3 - 6 * down, 0, -1); low.y = land.Ground(low.x, low.z) + .4f;
-            Stream(b, Id(Part.Flow), at + Vector3.up * 1.2f, top, Gold, 1.2f + 6 * up);
-            Stream(b, Id(Part.Flow), at + Vector3.up * .8f, low, Blue, 1.2f + 6 * down);
-            var lr = Lines(b, Part.Flow, true); lr.sharedMaterial.SetFloat("_FlowFreq", 1.8f); lr.sharedMaterial.SetFloat("_FlowSpeed", .7f);
+            // both toward the screen's left (the view looks back from the future), clear of what may come on the right
+            Vector3 top = at + new Vector3(3 + 6 * up, 3 + 9 * up, 0), low = at + new Vector3(4 + 6 * down, -3 - 5 * down, 0);
+            void Stream(Vector3 a, Vector3 z, Color tone, float width)
+            {
+                strand.Clear();
+                for (int s = 0; s <= 20; s++) { float t = s / 20f; strand.Add(Vector3.Lerp(a, z, t) + Vector3.up * Mathf.Sin(t * Mathf.PI) * 1.2f, width, tone.linear); }
+                strand.Lay(cut, point: true);
+            }
+            Stream(at + Vector3.up * 1.2f, top, Gold, .3f + 1.3f * up);
+            Stream(at + Vector3.up * .8f, low, Blue, .3f + 1.3f * down);
+            Piece(cut, Part.Flow);
             // over the gold stream's head, but never down in the YOU block: near the top of the ladder little goes uphill, the
             // head sinks, and the label printed across the block's lines
-            Label("<color=#FFC04A>↑ " + LandFacts.Percent(up) + "</color> of all wages and owners' income in the simulated population goes to households ranked above you" +
-                  "\nyour spending is assumed to pay people the way everyone's does · your dollar: " + Cents(r.Wages) + " wages · " + Cents(r.Owners) + " owners' surplus (" +
-                  LandFacts.Percent(r.Persuaded) + " persuaded) · " + Cents(r.Taxes) + " taxes · " + Cents(r.Upkeep) + " upkeep · " + Cents(r.Imports) + " imports",
-                  new Vector3(top.x, Mathf.Max(top.y + 1.6f, at.y + 8), top.z), .17f, Color.Lerp(Gold, White, .4f));
-            Label("<color=#6FB6FF>↓ " + LandFacts.Percent(down) + " downhill</color>", low + Vector3.up * 1.2f, .17f, Color.Lerp(Blue, White, .4f));
+            // (how each dollar splits stands in the panel)
+            Label("<color=#FFC04A>↑ " + LandFacts.Percent(up) + "</color> of all wages and owners' income in the simulated population" +
+                  "\ngoes to households ranked above you; your spending is assumed to pay as everyone's does",
+                  new Vector3(top.x, Mathf.Max(top.y + 1.6f, at.y + 8), top.z), .22f, Color.Lerp(Gold, White, .4f));
+            Label("<color=#6FB6FF>↓ " + LandFacts.Percent(down) + " downhill</color>", low + Vector3.up * 1.2f, .22f, Color.Lerp(Blue, White, .4f));
         }
 
         /// <summary>Where adults like the viewer were a decade later, on a local ruler beside the figure (to its right on
@@ -216,45 +249,55 @@ namespace Why.Economy.Layers
         void Futures(Vector3 at, YouModel.Result r, Vector3 right)
         {
             if (r.OddsLines == 0) return;
-            var b = new LineMeshBuilder();
+            var cut = new Cut { Fill = .45f };
             const float Away = 7.5f;
-            // the ribbons leave from the brow, the own fifth level with it
+            // the roads leave from the brow, the own fifth level with it
             Vector3 chest = Brow(), ruler = chest + right * Away;
             // the fifths reached, counted from the viewer's own; the steps close up when they span all five fifths
             int low = 0, high = 0;
             for (int q = 0; q < Mobility.Quintiles; q++) if (r.Reached[q] > 0) { low = Mathf.Min(low, q - r.Quintile); high = Mathf.Max(high, q - r.Quintile); }
             float step = Mathf.Min(3.4f, 10.5f / Mathf.Max(1, high - low));
+            // a step of the ruler: a short bar across it
+            void Bar(Vector3 at_, float half, float thick, Color tone)
+            {
+                Vector3 x = right * half, y = Vector3.up * thick;
+                cut.Quad(at_ - x - y, at_ + x - y, at_ + x + y, at_ - x + y, tone.linear);
+            }
             for (int q = 0; q < Mobility.Quintiles; q++)
             {
                 int dq = q - r.Quintile; if (dq < low || dq > high) continue;
                 double share = r.Reached[q]; Vector3 to = ruler + Vector3.up * (step * dq);
                 // a fifth between those reached that nobody ended in keeps a faint tick, unlabelled
-                if (share <= 0) { b.AddSegment(to - right * .25f, to + right * .25f, WithAlpha(Steel, .6f), 1.4f, 0, Id(Part.Futures)); continue; }
+                if (share <= 0) { Bar(to, .3f, .08f, Steel * .7f); continue; }
                 // every step white, the figure's own hue, whichever way it went (its label says): gold (the income uphill,
                 // the cushion) and rose (the spending on wants) keep the one meaning the view's key gives them
-                var pts = new LinePoint[17];
-                for (int s = 0; s < pts.Length; s++)
+                strand.Clear();
+                for (int s = 0; s <= 16; s++)
                 {
                     float t = s / 16f, e = t * t * (3 - 2 * t);
                     Vector3 p = Vector3.Lerp(chest, to, t); p.y = Mathf.Lerp(chest.y, to.y, e);
-                    pts[s] = new LinePoint(p, WithAlpha(White, .8f), 0, .12f + 1.3f * (float)share);
+                    strand.Add(p, .3f + 1.8f * (float)share, (White * .85f).linear);
                 }
-                b.AddPolyline(pts, Id(Part.Futures));
-                b.AddSegment(to - right * .45f, to + right * .45f, WithAlpha(White, .9f), 2.2f, 0, Id(Part.Futures));
+                // what may come lies loose
+                strand.Lay(cut, loose: .6f);
+                Bar(to, .55f, .13f, White);
                 string where = (dq > 0 ? "climbed to the " : dq < 0 ? "fell to the " : "stayed in the ") + Mobility.QuintileNames[q];
                 // under half a percent (a line or two of hundreds) would print "0% ±0": a few did end there, so "<1%", and
                 // no range, which whole percents cannot give for so few lines
                 string odds = share < .005 ? "<1%" : LandFacts.Percent(share) + " ±" + (100 * r.Margin(share)).ToString("0", LandFacts.Ci);
-                Label("<b>" + odds + "</b>\n<size=80%>" + where + "</size>", to + right * .8f, .2f, White, TextAlignmentOptions.Left);
+                Label("<b>" + odds + "</b> " + where, to + right * .9f, .22f, White, 1);
             }
             // the ruler: a fifth per step, the viewer's own fifth level with the chest
-            b.AddSegment(ruler + Vector3.up * (step * low - .8f), ruler + Vector3.up * (step * high + .8f), WithAlpha(Steel, .7f), 1.6f, 0, Id(Part.Futures));
+            strand.Clear();
+            strand.Add(ruler + Vector3.up * (step * low - .8f), .22f, (Steel * .8f).linear);
+            strand.Add(ruler + Vector3.up * (step * high + .8f), .22f, (Steel * .8f).linear);
+            strand.Lay(cut);
             // in short lines, so the heading ends before the panel on the right
             string who = r.OddsAllAges ? "adults of every age in your fifth ten years ago\ntoo few were " + Mobility.AgeBandNames[r.AgeBand] + " · "
                 : "adults in your fifth aged " + Mobility.AgeBandNames[r.AgeBand] + " ten years ago\n";
-            Label("<b>TEN YEARS LATER</b>\n<size=80%>" + who + r.OddsLines + " simulated · ± a 95% range</size>",
-                  ruler + Vector3.up * (step * high + 2.1f) - right * .4f, .19f, White, TextAlignmentOptions.Left);
-            Lines(b, Part.Futures, false);
+            Label("<b>TEN YEARS LATER</b>\n<size=92%>" + who + r.OddsLines + " simulated · ± a 95% range</size>",
+                  ruler + Vector3.up * (step * high + 2.1f), .23f, White);
+            Piece(cut, Part.Futures);
         }
 
         // ------------------------------------------------------------------ helpers
@@ -274,97 +317,70 @@ namespace Why.Economy.Layers
             string suffix = p % 100 >= 11 && p % 100 <= 13 ? "th" : p % 10 == 1 ? "st" : p % 10 == 2 ? "nd" : p % 10 == 3 ? "rd" : "th";
             return p.ToString(LandFacts.Ci) + suffix;
         }
-        static string Cents(double share) => Mathf.RoundToInt((float)share * 100).ToString(LandFacts.Ci) + "¢";
 
-        void Lanes(SurfaceMeshBuilder fill, LineMeshBuilder b, Vector3[] path, float width, float fear, int id)
+        void Piece(Cut cut, Part part)
         {
-            float split = -width * .5f + width * fear;
-            for (int lane = 0; lane < 2; lane++)
-            {
-                float e0 = lane == 0 ? -width * .5f : split + .03f, e1 = lane == 0 ? split - .03f : width * .5f;
-                if (e1 <= e0) continue;
-                Color hue = lane == 0 ? Ice : Rose; hue.a = .45f;
-                var left = new Vector3[path.Length]; var right = new Vector3[path.Length]; var mid = new LinePoint[path.Length];
-                for (int k = 0; k < path.Length; k++)
-                {
-                    Vector3 d = path[Math.Min(k + 1, path.Length - 1)] - path[Math.Max(0, k - 1)];
-                    Vector3 normal = new Vector3(-d.z, 0, d.x); normal = normal.sqrMagnitude > 1e-6f ? normal.normalized : Vector3.right;
-                    left[k] = path[k] + normal * e0; right[k] = path[k] + normal * e1;
-                    mid[k] = new LinePoint((left[k] + right[k]) * .5f + Vector3.up * .03f, hue, 1f);
-                }
-                fill.AddBand(left, right, new[] { (Color32)hue }, Id(Part.Rivers)); b.AddFlowPath(mid, Id(Part.Rivers), 1.2f, id * .37f + lane * .2f);
-            }
+            var piece = new CutPiece(content.transform, "You " + part);
+            cut.Into(piece.Mesh, 2000);
+            owned.Add(piece.Mesh); pieces.Add((piece, part));
         }
 
-        static void Stream(LineMeshBuilder b, float id, Vector3 a, Vector3 z, Color color, float width)
-        {
-            var pts = new LinePoint[21];
-            for (int s = 0; s < pts.Length; s++)
-            {
-                float t = s / 20f; Vector3 p = Vector3.Lerp(a, z, t) + Vector3.up * Mathf.Sin(t * Mathf.PI) * 1.2f;
-                pts[s] = new LinePoint(p, WithAlpha(color, Mathf.Lerp(.9f, .5f, t)), width);
-            }
-            b.AddFlowPath(pts, id, .8f);
-            Vector3 d = (z - pts[17].Data).normalized, side = Vector3.Cross(d, Vector3.up).normalized;
-            if (side.sqrMagnitude < 1e-4f) side = Vector3.forward;
-            b.AddSegment(z, z - d * 1.2f + side * .6f, color, width, 0, id);
-            b.AddSegment(z, z - d * 1.2f - side * .6f, color, width, 0, id);
-        }
-
-        static void Ring(LineMeshBuilder b, float id, Vector3 c, float r, Color color, float width, bool vertical)
-        {
-            var pts = new Vector3[33];
-            for (int s = 0; s < pts.Length; s++) { float a = s * Mathf.PI * 2 / 32; pts[s] = c + (vertical ? new Vector3(Mathf.Cos(a) * r, Mathf.Sin(a) * r, 0) : new Vector3(Mathf.Cos(a) * r, 0, Mathf.Sin(a) * r)); }
-            b.AddPolyline(pts, color, width, 0, id);
-        }
-
-        static void Arc(LineMeshBuilder b, float id, Vector3 c, float r, float a0, float a1, Color color, float width)
-        {
-            int n = Mathf.Max(2, Mathf.CeilToInt(Mathf.Abs(a1 - a0) / (Mathf.PI * 2) * 64)); var pts = new Vector3[n + 1];
-            for (int s = 0; s <= n; s++) { float a = Mathf.Lerp(a0, a1, s / (float)n); pts[s] = c + new Vector3(Mathf.Cos(a) * r, 0, Mathf.Sin(a) * r); }
-            b.AddPolyline(pts, color, width, 0, id);
-        }
-
-        /// <summary>A mesh of lines, blended: where the lanes and streams meet at the figure, the top one's hue shows instead
-        /// of a sum turning white.</summary>
-        MeshRenderer Lines(LineMeshBuilder b, Part part, bool flow)
-        {
-            Mesh mesh = b.ToMesh("You " + part); owned.Add(mesh);
-            Material material = GraphMaterials.Raw(GraphMaterials.Line(Color.white, 1, 3232, false, 0, flow ? Pulse : 0)); owned.Add(material);
-            var r = AddMesh("You " + part, mesh, material); r.transform.SetParent(content.transform, false);
-            renderers.Add((r, part)); return r;
-        }
-
-        void Surface(SurfaceMeshBuilder b, Part part)
-        {
-            Mesh mesh = b.ToMesh("You " + part); owned.Add(mesh);
-            Material material = GraphMaterials.Raw(GraphMaterials.Surface(Color.white, 1, 3230)); owned.Add(material);
-            var r = AddMesh("You " + part, mesh, material); r.transform.SetParent(content.transform, false);
-            renderers.Add((r, part));
-        }
-
-        /// <summary>A label facing the camera, drawn after every line of the view (queue 3252): the hills' outlines and the rivers
-        /// that cross the viewer's words pass under them.</summary>
-        void Label(string text, Vector3 at, float size, Color color, TextAlignmentOptions align = TextAlignmentOptions.Center)
+        /// <summary>A word facing the camera, on a dark plate (placed by <see cref="Arrange"/>).</summary>
+        void Label(string text, Vector3 at, float size, Color color, int side = 0)
         {
             var go = new GameObject("You label"); go.transform.SetParent(content.transform, false); go.transform.localPosition = at;
-            var t = go.AddComponent<TextMeshPro>(); t.text = text; t.fontSize = 24; t.alignment = align;
+            var t = go.AddComponent<TextMeshPro>(); t.text = text; t.fontSize = 24; t.alignment = TextAlignmentOptions.Center;
             t.color = color; t.textWrappingMode = TextWrappingModes.NoWrap; t.rectTransform.sizeDelta = new Vector2(60, 6);
-            if (raisedText == null && t.fontSharedMaterial != null) { raisedText = new Material(t.fontSharedMaterial) { renderQueue = 3252 }; owned.Add(raisedText); }
-            if (raisedText != null) t.fontSharedMaterial = raisedText;
-            // a left- or right-aligned label starts or ends at its point, so stacked labels keep their side of the figure
-            if (align == TextAlignmentOptions.Left) t.rectTransform.pivot = new Vector2(0, .5f);
-            else if (align == TextAlignmentOptions.Right) t.rectTransform.pivot = new Vector2(1, .5f);
-            go.transform.localScale = Vector3.one * size; labels.Add(t);
+            go.transform.localScale = Vector3.one * size;
+            plates.Raise(t); plates.AttachPlate(t, AddMesh);
+            labels.Add((t, side));
         }
 
-        static Color WithAlpha(Color c, float a) { c.a = a; return c; }
+        /// <summary>
+        /// Sets the words as the view's eye sees them: each on its side of its point, then, in the order they were made, moved
+        /// up or down, whichever is the shorter way, until its plate clears every plate set before it; then drawn
+        /// <see cref="Near"/> of the way from the eye, in front of the land and the roads.
+        /// </summary>
+        void Arrange(Vector3 eye)
+        {
+            Vector3 across = look * Vector3.right, up = look * Vector3.up, ahead = look * Vector3.forward;
+            var placed = new List<(float x, float y, float halfX, float halfY)>();
+            // the panel stands over the right of a wide screen: no word reaches under it
+            float tall = Mathf.Tan(CameraRig.FieldOfView * .5f * Mathf.Deg2Rad);
+            float right = ScreenLayout.IsPortrait ? float.PositiveInfinity : tall * ScreenLayout.Aspect * .55f;
+            foreach (var (t, side) in labels)
+            {
+                Vector3 at = t.transform.localPosition, v = at - eye; float depth = Mathf.Max(1, Vector3.Dot(v, ahead));
+                Vector3 half = WorldLabelPlates.PlateSize(t) * (t.transform.localScale.x * .5f / depth);
+                float stands = Vector3.Dot(v, across) / depth, x = Mathf.Min(stands + side * half.x, right - half.x);
+                // nor under the title above or the key and the bar below
+                float aimed = Vector3.Dot(v, up) / depth, start = Mathf.Clamp(aimed, -tall * .6f, tall * .68f);
+                float Free(float way)
+                {
+                    float y = start;
+                    // a slack, so a word moved to just beside another is not moved to the same place forever
+                    for (bool moved = true; moved;)
+                    {
+                        moved = false;
+                        foreach (var q in placed)
+                            if (Mathf.Abs(x - q.x) < half.x + q.halfX && Mathf.Abs(y - q.y) < (half.y + q.halfY) * .999f) { y = q.y + way * (half.y + q.halfY); moved = true; }
+                    }
+                    return y;
+                }
+                float higher = Free(1), lower = Free(-1), to = higher - start <= start - lower ? higher : lower;
+                placed.Add((x, to, half.x, half.y));
+                at += across * ((x - stands) * depth) + up * ((to - aimed) * depth);
+                t.transform.localPosition = Vector3.Lerp(eye, at, Near);
+                t.transform.localScale *= Near;
+            }
+        }
 
         void Clear()
         {
             foreach (var o in owned) if (o) Destroy(o);
             if (content) Destroy(content);
-            owned.Clear(); renderers.Clear(); labels.Clear(); content = null; viewer = null; feet = null; raisedText = null;
+            plates.Clear();
+            owned.Clear(); pieces.Clear(); labels.Clear(); content = null; viewer = null; feet = null;
         }
 
         void OnDestroy() { Clear(); YouFocus.Ready = false; }

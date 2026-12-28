@@ -75,6 +75,9 @@ namespace Why.Economy.Layers
         CutPiece underfoot, marks;
         float walkingSize, walkingYaw = float.NaN; TextMeshPro walkerLabel;
         readonly WorldLabelPlates plates = new WorldLabelPlates("Person plate", .9f, 3295, 3296);
+        /// <summary>The road's names are drawn after the walker's head (3300), which passes behind them.</summary>
+        readonly WorldLabelPlates namePlates = new WorldLabelPlates("Person name plate", .9f, 3305, 3306);
+        readonly List<Transform> named = new List<Transform>();
         /// <summary>The walker caption's plate, resized whenever the walker reaches another year.</summary>
         Transform walkerPlate;
         Vector3[] path; float[] pathLength; int[] pathRecord;
@@ -145,6 +148,8 @@ namespace Why.Economy.Layers
                 walkerLabel.transform.localPosition = at + Vector3.up * (2.9f * near + .4f * grow);
                 walkerLabel.transform.localScale = Vector3.one * (.14f * grow);
                 walkerLabel.transform.rotation = rig.Cam.transform.rotation;
+                float em = HillWaveLayer.EmPx(rig, walkerLabel.transform);
+                if (em > 1e-3f && em < TextPx) walkerLabel.transform.localScale *= TextPx / em;
                 int record = pathRecord[k];
                 var life = PersonFocus.Life;
                 if (record != shownRecord && life != null && record >= 0 && record < life.Records.Length)
@@ -154,7 +159,25 @@ namespace Why.Economy.Layers
                         "\nnet worth " + PersonLife.Money(r.Wealth) + (r.InControl ? " · in control" : "");
                     if (walkerPlate) walkerPlate.localScale = PlateSize(walkerLabel);
                 }
+                // no name lies on another: the caption keeps quiet while it would cross one of the road's names
+                bool free = true;
+                if (walkerPlate)
+                {
+                    Rect own = OnScreen(rig.Cam, walkerPlate);
+                    foreach (var plate in named) if (plate.gameObject.activeInHierarchy && OnScreen(rig.Cam, plate).Overlaps(own)) { free = false; break; }
+                }
+                walkerLabel.enabled = free;
+                if (walkerPlate) walkerPlate.GetComponent<Renderer>().enabled = free;
             }
+        }
+
+        /// <summary>A camera-facing plate's place and size as the camera sees them.</summary>
+        static Rect OnScreen(Camera cam, Transform plate)
+        {
+            Transform eye = cam.transform; Vector3 v = plate.position - eye.position;
+            float depth = Mathf.Max(1e-3f, Vector3.Dot(v, eye.forward));
+            Vector2 size = (Vector2)plate.lossyScale / depth;
+            return new Rect(new Vector2(Vector3.Dot(v, eye.right), Vector3.Dot(v, eye.up)) / depth - size * .5f, size);
         }
 
         // ------------------------------------------------------------------ build
@@ -323,8 +346,8 @@ namespace Why.Economy.Layers
         Vector3 Name(string text, Vector3 over, float high, Color color, (Vector3 eye, Quaternion look) from,
             List<(float x, float y, float halfX, float halfY)> placed)
         {
-            var t = Raised(Label(text, over + Vector3.up * high, .5f, color));
-            Plate(t);
+            var t = namePlates.Raise(Label(text, over + Vector3.up * high, .5f, color));
+            named.Add(namePlates.AttachPlate(t, AddMesh));
             Vector3 across = from.look * Vector3.right, up = from.look * Vector3.up, ahead = from.look * Vector3.forward;
             Vector3 v = t.transform.localPosition - from.eye; float depth = Mathf.Max(1, Vector3.Dot(v, ahead));
             // the letters as large as they will be drawn from there (TextPx of 1080 lines)
@@ -432,8 +455,8 @@ namespace Why.Economy.Layers
         {
             foreach (var o in owned) if (o) Destroy(o);
             if (content) Destroy(content);
-            plates.Clear();
-            owned.Clear(); renderers.Clear(); labels.Clear(); content = null; walker = null; walking = null; underfoot = marks = null; walkerLabel = null; path = null;
+            plates.Clear(); namePlates.Clear();
+            owned.Clear(); renderers.Clear(); labels.Clear(); named.Clear(); content = null; walker = null; walking = null; underfoot = marks = null; walkerLabel = null; path = null;
             walkerPlate = null;
         }
 

@@ -353,13 +353,15 @@ namespace Why.Economy.Layers
             // pool is the money's destination (capture, people), at about 11 px capitals from any distance.
             if (capital)
             {
-                bool show=!mind && !social && view!="section" && view!="rivers" && view!="roots" && view!="foundation" && view!="companies" && view!="y1972"&&view!="social" && !PersonFocus.IsView(view) && !EconomyViews.Focused(view);
+                bool show=!mind && !social && view!="section" && view!="rivers" && view!="roots" && view!="foundation" && view!="companies" && view!="y1972"&& !PersonFocus.IsView(view) && !EconomyViews.Focused(view);
                 capital.gameObject.SetActive(show);
                 if (show)
                 {
-                    capital.transform.localPosition=Current.CloudCenter+Vector3.up*8;
+                    // in the attention view the stones hang where the name would stand: it stands under them, to the screen's right,
+                    // and larger, so that its second line can be read from there
+                    capital.transform.localPosition=Current.CloudCenter+(view=="social"?new Vector3(-62,-4,-30):Vector3.up*8);
                     capital.transform.rotation=rig.Cam.transform.rotation;
-                    capital.transform.localScale=Vector3.one*Mathf.Max(.45f,Vector3.Distance(rig.Cam.transform.position,capital.transform.position)*.005f);
+                    capital.transform.localScale=Vector3.one*Mathf.Max(.45f,Vector3.Distance(rig.Cam.transform.position,capital.transform.position)*(view=="social"?.0064f:.005f));
                 }
             }
             Pick(rig.Cam,mind);

@@ -124,6 +124,7 @@ namespace Why.UI
 
         static readonly (string word, Color color, FrontierMark mark)
             Owned = Ramp("$1,000  \u00b7  $100,000  \u00b7  $1 million"),
+            Holds = Ramp("holds little  \u00b7  much  \u00b7  most"),
             States = ("states, soldiers", FrontierLaw.State, FrontierMark.Disc),
             Possible = ("could happen", FrontierUi.Plain, FrontierMark.Grain);
 
@@ -141,7 +142,7 @@ namespace Why.UI
             },
             new[]
             {
-                Ramp("holds little  \u00b7  much  \u00b7  most"), States,
+                Holds, States,
                 ("goods: food", Green, FrontierMark.Disc), ("fuel, machines, arms", Red, FrontierMark.Disc), ("software", Blue, FrontierMark.Disc)
             },
             new[] { Ramp("4  \u00b7  40  \u00b7  150 million followers") },
@@ -149,8 +150,12 @@ namespace Why.UI
             new[] { Owned, Possible, States }
         };
 
-        /// <summary>The same among single people under the Future lens, and in an opened company, whose layers are what it works on, as its card says.</summary>
+        /// <summary>
+        /// The same where the Power lens has no walls or goods to show, among single people under the Future lens, and in an opened company,
+        /// whose layers are what it works on, as its card says.
+        /// </summary>
         static readonly (string word, Color color, FrontierMark mark)[]
+            Unwalled = { Holds },
             NearFuture = { Owned, Possible },
             NearPeople = Keys[0],
             InCompany = { ("knowledge", Blue, FrontierMark.Disc), ("living things", Green, FrontierMark.Disc), ("matter", Red, FrontierMark.Disc), Keys[1][0] };
@@ -750,9 +755,9 @@ namespace Why.UI
 
         void Key(float dt)
         {
-            Lens lens = FrontierState.Lens == Lens.Power && !Walled ? Lens.People : FrontierState.Lens;
+            Lens lens = FrontierState.Lens;
             (string word, Color color, FrontierMark mark)[] keys = FrontierMode.Now != Mode.Where ? Own() :
-                FrontierCompaniesLayer.Within ? InCompany : lens == Lens.People && (Reach >= Reach.City || FrontierSky.Today < 0.5f) || lens == Lens.Money && Reach == Reach.Person && FrontierState.Picked == null ? NearPeople
+                FrontierCompaniesLayer.Within ? InCompany : lens == Lens.Power && !Walled ? Unwalled : lens == Lens.People && (Reach >= Reach.City || FrontierSky.Today < 0.5f) || lens == Lens.Money && Reach == Reach.Person && FrontierState.Picked == null ? NearPeople
                 : lens == Lens.Future && Reach >= Reach.City ? NearFuture : Keys[(int)lens];
             float room = Room(dt);
             if (keyed == keys && room == footWidth) return;

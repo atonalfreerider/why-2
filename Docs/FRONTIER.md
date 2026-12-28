@@ -98,8 +98,9 @@ Everything up to this year has a surface. Everything after it is loose grain, br
 
 On the map a light has the colour of what its height says. **Grey** to **gold** by what its people own, smoothly by the logarithm: dark grey below
 $1,000, mid grey at $10,000, pale grey at $100,000, pale gold near $600,000, gold from $1 million and brighter the more. The famous go the same
-way by how many watch them: gold from 150 million followers, pale grey at 40 million. Under Power a light has the colour of its land's hold, gold
-for who holds most; under Money only owners and what a company keeps beyond an ordinary tenth are gold. Seen from far, a few bright gold heights
+way by how many watch them: gold from 150 million followers, pale grey at 40 million. Under Attention the lands stay grey, so that gold is the
+watched alone. Under Power a light has the colour of its land's hold, gold for who holds most; under Money only owners and what a company keeps
+beyond an ordinary tenth are gold. Seen from far, a few bright gold heights
 stand over a wide quiet grey. The ground and the mist are neutral dark grey. **White** is the viewer, **steel** a state's hand.
 
 **Red** (matter: makes and moves), **green** (life: feeds and cares) and **blue** (the mind: knows) are left to what a thing is made of, where it

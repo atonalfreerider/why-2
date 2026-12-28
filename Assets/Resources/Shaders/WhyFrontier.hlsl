@@ -26,6 +26,7 @@ float4 _FrClose;                  // the close square of ground: half side (0: n
 float4 _FrSea;                    // where the sea stands in steps, how far it is raised 0..1, true height 0..1, the goal in steps (0: none)
 float _FrHold[FR_TILES];          // by zone row: the steps of money that its share of the world's power is coloured like (FrontierGroundLayer)
 float _FrHeld;                    // how far the lands are coloured by that share instead of by what their people own, 0..1
+float _FrMost;                    // the steps of money above which the land's colour rises no further: under the Attention lens no land is gold
 
 // The clock's three tiers say what a thing is made of, and on the map nothing but goods on their way and what lies open wears them. The same
 // numbers as in the network of causes (WhyMountain.hlsl), and as light: green held back until none outshines the others, yet a step lighter
@@ -49,7 +50,7 @@ float3 FrWealth(float steps)
 }
 
 // The colour of what stands on a land: that of what its people own, or, where one asks who holds power, that of its share.
-float3 FrLit(int zone, float steps) { return FrWealth(lerp(steps, _FrHold[zone], _FrHeld)); }
+float3 FrLit(int zone, float steps) { return FrWealth(lerp(min(steps, _FrMost), _FrHold[zone], _FrHeld)); }
 
 // The most seen are gold, by how many watch them (steps of followers): 150 million and more, pale gold at 80, pale grey at 30, mid grey at 10.
 float3 FrSeen(float steps) { return FrWealth(3 - (8.18 - steps) * 1.7); }
@@ -199,12 +200,13 @@ float FrFine(float2 xz)
 }
 
 // Owners: gold from a million dollars on, nowhere below it.
-float FrOwner(float steps) { return step(3.0, steps); }
+float FrOwner(float steps) { return step(3.0, min(steps, _FrMost)); }
 
 // The ground's colour by height: dark neutral grey, a little less deep the higher it lies, dark gold where a million dollars begins. The people
 // on it are the picture, the ground is the body that hides what lies behind it.
 float3 FrTint(float h)
 {
+    h = min(h, _FrMost);
     float3 c = lerp(float3(0.0088, 0.0090, 0.0098), float3(0.0140, 0.0145, 0.0156), smoothstep(-0.2, 1.2, h));
     c = lerp(c, float3(0.030, 0.031, 0.034), smoothstep(1.2, 2.9, h));
     c = lerp(c, float3(0.130, 0.080, 0.028), smoothstep(2.95, 3.35, h));

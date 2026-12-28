@@ -149,10 +149,11 @@ Shader "Why/FrStars"
                 cs.z -= 1e-4 * cs.w;
                 #endif
                 o.posCS = cs;
-                // so dim the grading takes gold for orange: a halo is paler than its specks
-                // the followed have the colour of their number, never so dark that their speck is lost
+                // the followed have the colour of their number, never so dark that their speck is lost, and no brighter than keeps it gold
                 float3 base = _Follow > 0.5 ? max(FrSeen(v.at.w), float3(0.22, 0.23, 0.26)) : _Color.rgb;
-                o.color = float4(lerp(base, 1, kind == 1 ? 0.3 : 0) * power, alpha * (1 - FrHaze(p)));
+                if (_Follow > 0.5) power = min(power, 1.1);
+                // so dim the grading takes gold for orange: elsewhere a halo is paler than its specks
+                o.color = float4(lerp(base, 1, kind == 1 && _Follow <= 0.5 ? 0.3 : 0) * power, alpha * (1 - FrHaze(p)));
                 o.uv = float4(v.how.x == 2 ? 3 : -1, v.how.x == 1 ? 3 : -1, size, kind);
                 return o;
             }

@@ -41,7 +41,7 @@ namespace Why.Frontier
             ViewId = Shader.PropertyToID("_FrView"), LookId = Shader.PropertyToID("_FrLook"), ShowId = Shader.PropertyToID("_FrShow"),
             SeaId = Shader.PropertyToID("_FrSea"), NearId = Shader.PropertyToID("_Near"), FocusId = Shader.PropertyToID("_Focus"), OtherId = Shader.PropertyToID("_Other"), PatchId = Shader.PropertyToID("_Patch"),
             HoleId = Shader.PropertyToID("_Hole"), CrestId = Shader.PropertyToID("_FrCrest"), CrowdId = Shader.PropertyToID("_FrCrowd"), CloseId = Shader.PropertyToID("_FrClose"),
-            HoldId = Shader.PropertyToID("_FrHold"), HeldId = Shader.PropertyToID("_FrHeld");
+            HoldId = Shader.PropertyToID("_FrHold"), HeldId = Shader.PropertyToID("_FrHeld"), MostId = Shader.PropertyToID("_FrMost");
 
         FrontierLand land;
         Vector3[] farVertices;
@@ -53,8 +53,8 @@ namespace Why.Frontier
         readonly Material[] ring = new Material[Rings];
         readonly MeshRenderer[] ringRenderers = new MeshRenderer[Rings];
         readonly Vector4[] tiles = new Vector4[32], zones = new Vector4[32];
-        readonly float[] hold = new float[32];
-        float held;
+        readonly float[] hold = new float[32], stand = new float[32];
+        float held, unseen;
         float curveYear = float.NaN;
         bool here;
 
@@ -286,6 +286,7 @@ namespace Why.Frontier
             bool first = float.IsNaN(curveYear);
             if (curveYear != land.Year) UploadCurves();
             Holds(first);
+            Stands(first);
             for (int i = 0; i < land.Tiles.Count; i++)
             {
                 FrontierLand.Tile t = land.Tiles[i];
@@ -347,7 +348,7 @@ namespace Why.Frontier
 
         /// <summary>
         /// Under the Power lens the lights of a land have the colour of its hold on what is asked about, not of what each owns: gold for
-        /// who holds most, and the less the greyer.
+        /// who holds most, and the less the greyer. Under the Attention lens no land's light is gold: that is for the most watched.
         /// </summary>
         void Holds(bool first)
         {
@@ -360,6 +361,24 @@ namespace Why.Frontier
             for (int z = 0; z < land.Zones.Count; z++) hold[z] = Mathf.Lerp(hold[z], Mathf.Clamp(3 + 2 * Mathf.Log10(land.Shares.Drawn(z, asked, land.Year) / most), 0, 3), ease);
             Shader.SetGlobalFloatArray(HoldId, hold);
             Shader.SetGlobalFloat(HeldId, held);
+            unseen = Mathf.Lerp(unseen, FrontierState.Lens == Lens.Attention ? 1 : 0, ease);
+            Shader.SetGlobalFloat(MostId, Mathf.Lerp(8, 1.6f, unseen));
+        }
+
+        /// <summary>
+        /// The land pointed at or picked stands out, and while one is picked the others step back: by their light, for their colour says
+        /// what they own. Under the Power lens the layer of the states does this.
+        /// </summary>
+        void Stands(bool first)
+        {
+            Pick picked = FrontierState.Picked, over = FrontierPicks.Hovered;
+            bool here = FrontierState.Lens != Lens.Power, one = here && picked != null && picked.Kind == "zone";
+            for (int z = 0; z < land.Zones.Count; z++)
+            {
+                bool chosen = one && picked.Zone == z || here && over != null && over.Kind == "zone" && over.Zone == z;
+                stand[z] = first ? 1 : Mathf.MoveTowards(stand[z], chosen ? 1.3f : one ? 0.6f : 1, 2 * GraphTime.Delta);
+                Dim(this, z, stand[z]);
+            }
         }
 
         void UploadCurves()

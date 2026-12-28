@@ -208,7 +208,8 @@ Shader "Why/FrGround"
                 float on = 1 - smoothstep(0.7 * w, 1.5 * w, line0);
                 // no lines where they would merge into a slab, nor down the cliffs of a coast, where they would only be zigzags
                 float room = saturate(1.4 - 4.5 * w) * smoothstep(0.4, 1.4, coast / FrShelf(tile));
-                float gold = step(2.5, level);
+                // the line at a million is gold where gold is: not under the Attention lens, and under the Power lens only on who holds most
+                float gold = step(2.5, min(level, _FrMost)) * lerp(1, step(2.6, _FrHold[zone]), _FrHeld);
                 float3 quiet = float3(0.247, 0.250, 0.258), lc = lerp(quiet, FR_GOLD, gold);   // grey as a line on a chart
                 float strong = level == 3 ? 1.5 : 0.75;
                 // from some way off only the one at a million speaks, the others are a hint

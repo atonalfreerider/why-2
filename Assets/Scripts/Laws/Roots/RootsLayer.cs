@@ -298,7 +298,9 @@ namespace Why.Laws
             }
         }
 
-        void Aim(ViewPreset preset)
+        void Aim(ViewPreset preset) => Aim(preset, preset.Pose());
+
+        void Aim(ViewPreset preset, CameraPose pose)
         {
             bool tall = ScreenLayout.IsPortrait;
             Stand to = preset.Id == "overview" ? Stand.Everything : preset.Id == "cosmos" ? Stand.Cosmos : preset.Id == RootsFrame.View ? Stand.Rules : Stand.None;
@@ -307,7 +309,7 @@ namespace Why.Laws
             stand = to;
             if (to == Stand.None) return;
             Vector2 bang = default;
-            CameraPose pose = preset.Pose();
+            laid = pose;
             facing = Quaternion.Euler(pose.Pitch, pose.Yaw, 0);
             if (to == Stand.Rules)
             {
@@ -332,6 +334,21 @@ namespace Why.Laws
             MakeSheets(bang);
         }
 
+        /// <summary>
+        /// The small rules come out of nothing while the camera is not where the view has it (a tour was left halfway): they take their
+        /// place on the screen as it is now, if the Big Bang stands there above and to the right of them.
+        /// </summary>
+        void AimHere(ViewPreset preset, CameraPose goal)
+        {
+            if ((goal.Target - laid.Target).magnitude < goal.Distance * 0.01f && Mathf.Abs(goal.Distance - laid.Distance) < goal.Distance * 0.01f
+                && Mathf.Abs(goal.Pitch - laid.Pitch) < 0.5f && Mathf.Abs(Mathf.DeltaAngle(goal.Yaw, laid.Yaw)) < 0.5f) return;
+            CameraPose was = laid;
+            Aim(preset, goal);
+            Vector2 up = -aim.At / aim.Radius, half = new Vector2(ScreenLayout.Width, ScreenLayout.Height) / UiFactory.CanvasScale * aim.Unit / aim.Radius;
+            if (up.x < 1 || up.y < 1.3f || up.x > half.x - 1.5f || up.y > half.y - 1.5f) Aim(preset, was);
+            place = from = aim;
+        }
+
         // ------------------------------------------------------------------ each frame
 
         public override void Tick(GraphContext ctx, CameraRig rig)
@@ -346,6 +363,7 @@ namespace Why.Laws
             // leaving "The rules" they go along for half the way, so that the flight does not pass through a black screen
             if (!away && fromRules && stand == Stand.None && rig.Flying && share < 0.5f) want = alpha;
             if (!rig.Flying || share >= 0.5f) fromRules = false;
+            if (alpha <= 0 && want > 0 && stand != Stand.Rules) AimHere(root.CurrentPreset, rig.Goal);
             alpha = Mathf.MoveTowards(alpha, want, dt * (want < alpha ? 2.4f : 1.2f));
             if (!rig.Flying) leading = false;
             // (a flight that a hand broke off goes on softly from where it is)
@@ -510,6 +528,9 @@ namespace Why.Laws
         }
 
         Quaternion facing = Quaternion.identity;
+
+        /// <summary>The camera the small rules were laid out for.</summary>
+        CameraPose laid;
 
         /// <summary>From a place of a sheet to the world.</summary>
         Vector3 World(RootsSheet s, Vector2 p) => stage.TransformPoint(place.At + (p - s.Layout.Centre) * (place.Radius / s.Layout.star[2]));

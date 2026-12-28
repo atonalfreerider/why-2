@@ -79,6 +79,8 @@ namespace Why.Economy.UI
         {
             if (!root || !root.IsLoaded) return;
             bool show = LandView.PresetId == HillRegimeLayer.View;
+            // upright a chosen household's card takes the foot of the screen: this panel waits
+            if (ScreenLayout.IsPortrait && (EconomyState.SelectedPlayer >= 0 || EconomyState.Person >= 0)) show = false;
             panel.gameObject.SetActive(show);
             if (!show) return;
             var regimes = Regimes.Get();

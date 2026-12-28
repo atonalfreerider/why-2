@@ -73,6 +73,7 @@ namespace Why.Economy.Layers
         Vector3 attention;
         /// <summary>What the AI build-out's name says, and where it stands (null without it).</summary>
         HillLabel buildOut;
+        int clicked = -1;
         string buildOutTold;
         Vector3 buildOutAt;
 
@@ -92,6 +93,14 @@ namespace Why.Economy.Layers
             bool on = LandView.PresetId == View;
             content.SetActive(on);
             if (!on) { Unname(); return; }
+            // a firm chosen by its stone: the explorer flies close to it, but here the picture is its year's money, so the
+            // view keeps its own
+            if (HillExplorer.Company != clicked)
+            {
+                clicked = HillExplorer.Company;
+                var preset = GraphRoot.Instance.CurrentPreset;
+                if (clicked >= 0 && preset != null && preset.Id == View) rig.FlyTo(preset.Pose(), 1.1f);
+            }
             int f = Focus(out _);
             if (f != focused) { focused = f; Focused = f; DrawFocus(); Unname(); }
             for (int i = 0; i < pieces.Length; i++) pieces[i]?.Follow(Keys[i]);

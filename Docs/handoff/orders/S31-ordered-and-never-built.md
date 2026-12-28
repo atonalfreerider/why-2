@@ -61,6 +61,8 @@ Today the lands fill a strip of 920 by 420 pixels on a screen of 1080 by 1920. T
 4. **Who stays**: on an upright screen the card never covers the head it speaks of; a hairline leads from the head to its card.
 5. **Your life** (made-up person only): "old colleagues" and "the climbing hall" have their names upright and at 1024 x 768. "How you came here" fills the wide screen: the plates climb from the lower left to the head, which stands larger in the right third.
 
+Built on 28 December: all five stand, seen in pictures on the desktop: the sheet of rules, the near looks and the card's two ways on, the old clocks, the head over its card, and the two names with the road that climbs. Left: no finger and no real phone has tried any of it, and two names of "Your life" reach their roots by a long hairline.
+
 ## Report
 
 As in [S-common.md](S-common.md), and for every line above: done (with the picture), or why not.

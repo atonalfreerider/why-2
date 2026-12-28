@@ -364,8 +364,10 @@ namespace Why.Laws
             if (wordIn > 0 && --wordIn == 0) Look(wordLook, 0);
             // (a turned screen is left to OnFocus, which comes later in this frame and keeps the near look)
             bool resized = ScreenLayout.Version != lookVersion && ScreenLayout.OrientationVersion == lookTurn;
-            // a law's card opens or closes: the near look makes room for it, or takes it back
-            if (look >= 0 && stand == Stand.Rules && (refly || resized || Mathf.Abs(FreeRight() - lookFree) > 1) && !away)
+            // a law's card opens or closes: the near look makes room for it, or takes it back (the room changes with the screen's size
+            // too, which the line above has judged)
+            bool card = ScreenLayout.Version == lookVersion && Mathf.Abs(FreeRight() - lookFree) > 1;
+            if (look >= 0 && stand == Stand.Rules && (refly || resized || card) && !away)
             {
                 refly = false;
                 Look(look, 0.6f);

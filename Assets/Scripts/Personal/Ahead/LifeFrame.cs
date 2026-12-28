@@ -512,7 +512,9 @@ namespace Why.Personal
                         if (!mine || dateWords[i].enabled) continue;
                         float x = Place(i);
                         Vector2 box = HudKit.Measure(dateWords[i], dates[i]);
-                        float centre = Mathf.Clamp(x, box.x * 0.5f + 8, size.x - box.x * 0.5f - 8);
+                        // 24 px of the screen from its sides (a phone's unit is a little over two of them)
+                        float edge = size.y > size.x ? 12 : 24;
+                        float centre = Mathf.Clamp(x, box.x * 0.5f + edge, size.x - box.x * 0.5f - edge);
                         float left = centre - box.x * 0.5f, right = centre + box.x * 0.5f;
                         bool free = true;
                         for (int k = 0; k < count; k++) free &= right + 12 < taken[2 * k] || left - 12 > taken[2 * k + 1];
@@ -522,7 +524,7 @@ namespace Why.Personal
                         count++;
                         dateWords[i].enabled = true;
                         // never off the screen
-                        float within = Mathf.Clamp(x, box.x * 0.5f + 8, size.x - box.x * 0.5f - 8);
+                        float within = centre;
                         LifeBits.Put(dateWords[i], new Vector2(0.5f, 1), new Vector2(within, lineY - 10), box);
                     }
                 }

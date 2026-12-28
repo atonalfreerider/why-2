@@ -28,6 +28,7 @@ namespace Why.Personal
         Tag[] tags;
         TextMeshProUGUI[] heights;
         TextMeshProUGUI dateWord, countWord, endWord;
+        string atEnd;
         RectTransform dateLead;
         LifeCard card;
         readonly List<int> order = new List<int>();
@@ -54,7 +55,7 @@ namespace Why.Personal
             // what the counts at the far ends are counts of, and of which day
             endWord = LifeBits.Words(root, "At the end", FrontierUi.Small, LifeBits.Steel, TextAlignmentOptions.BottomLeft);
             string last = book.dates[book.dates.Length - 1];
-            endWord.text = "On their own feet at the " + char.ToLower(last[0], CultureInfo.InvariantCulture) + last.Substring(1);
+            atEnd = "at the " + char.ToLower(last[0], CultureInfo.InvariantCulture) + last.Substring(1);
             dateLead = UiFactory.Rect(root, "Light line");
             var thread = dateLead.gameObject.AddComponent<Image>();
             thread.color = new Color(0.55f, 0.66f, 0.9f, 0.45f);
@@ -160,6 +161,8 @@ namespace Why.Personal
             countWord.fontSize = (upright ? 14 : 15) + LifeBits.Extra;
             for (int i = 0; i < heights.Length; i++) heights[i].fontSize = FrontierUi.Small + LifeBits.Extra;
             endWord.fontSize = FrontierUi.Small + LifeBits.Extra;
+            // wide on two lines: on one it reached from the screen's edge back across the beam and the last plates
+            endWord.text = "On their own feet" + (upright ? " " : "\n") + atEnd;
             wordsDirty = true;
         }
 
@@ -218,7 +221,9 @@ namespace Why.Personal
                     float high = Mathf.Min(at.y, above - 15);
                     above = high;
                     Vector2 box = HudKit.Measure(tag.End_, tag.End_.text);
-                    LifeBits.Put(tag.End_, new Vector2(0, 0.5f), new Vector2(Mathf.Min(at.x + 7, size.x - box.x - 3), high), box);
+                    // right of the beam as it stands at the last date
+                    float beside = Mathf.Max(at.x + 7, BeamAt(cam, high) + 6);
+                    LifeBits.Put(tag.End_, new Vector2(0, 0.5f), new Vector2(Mathf.Min(beside, size.x - box.x - 3), high), box);
                     tag.End_.enabled = !card.Open;
                 }
 
@@ -226,7 +231,8 @@ namespace Why.Personal
                 return;
             }
 
-            float widest = 0;
+            // 24 px of the screen from the right edge, also on a small one
+            float inset = Mathf.Max(HudKit.Margin, 24 / Mathf.Max(0.01f, UiFactory.CanvasScale)), widest = 0;
             for (int w = 0; w < tags.Length; w++)
             {
                 Tag tag = tags[w];
@@ -259,7 +265,7 @@ namespace Why.Personal
             for (int w = 0; w < tags.Length; w++)
             {
                 Tag tag = tags[w];
-                float x = Mathf.Min(tag.Place.x, size.x - tag.Rect.sizeDelta.x - 14);
+                float x = Mathf.Min(tag.Place.x, size.x - tag.Rect.sizeDelta.x - inset);
                 tag.Rect.anchoredPosition = new Vector2(Mathf.Round(x), Mathf.Round(tag.Place.y));
                 // a line from the road's end only where the name was pushed away from it: beside a level name it reads as a dash, and
                 // where the road ends under the name it would strike it through
@@ -271,7 +277,15 @@ namespace Why.Personal
             Tag first = tags[order[0]];
             endWord.enabled = true;
             LifeBits.Put(endWord, Vector2.zero,
-                new Vector2(Mathf.Min(first.Rect.anchoredPosition.x, size.x - header.x - 14), first.Place.y + first.Height * 0.5f + 8), header);
+                new Vector2(Mathf.Min(first.Rect.anchoredPosition.x, size.x - header.x - inset), first.Place.y + first.Height * 0.5f + 8), header);
+        }
+
+        /// <summary>How far to the right the beam stands, at this height of the canvas, once it has reached the last date.</summary>
+        float BeamAt(Camera cam, float y)
+        {
+            float x = map.X(book.dates.Length - 1);
+            Vector2 low = LifeBits.OnCanvas(cam, canvas, new Vector3(x, 0, 0)), high = LifeBits.OnCanvas(cam, canvas, new Vector3(x, BeamHigh, 0));
+            return Mathf.LerpUnclamped(low.x, high.x, (y - low.y) / Mathf.Max(1, high.y - low.y));
         }
 
         /// <summary>Where the one head lies on the screen.</summary>
@@ -306,7 +320,8 @@ namespace Why.Personal
                 Vector2 p = line;
                 if (map.Upright)
                 {
-                    float left = HudKit.PortraitMargin, right = size.x - box.x - 12;
+                    // at the right edge they stand left of the beam as it comes to rest
+                    float left = HudKit.PortraitMargin, right = Mathf.Min(size.x - box.x - 12, BeamAt(cam, line.y) - box.x - 8);
                     var tries = new Vector2(left, line.y);
                     for (int k = 0; k < 4; k++)
                     {
@@ -415,6 +430,8 @@ namespace Why.Personal
             if (endWord.enabled && p.y < over_.anchoredPosition.y + over_.sizeDelta.y + 4 && p.y + tall > over_.anchoredPosition.y - 4)
                 p.x = Mathf.Min(p.x, over_.anchoredPosition.x - over_.pivot.x * over_.sizeDelta.x - half - 14);
             p.x = Mathf.Clamp(p.x, half + (map.Upright ? 12 : 8), size.x - half - (map.Upright ? 12 : 8));
+            // upright at the far end there is no room to stand over the light: left of the beam then, with a short line to it
+            if (map.Upright && top.x + half + 12 > size.x && p.x + half > top.x - 8) p.x = top.x - half - 14;
 
             // no line of height runs through them: they stand just over the one that would, or under it where there is no room
             float wanted = 0;

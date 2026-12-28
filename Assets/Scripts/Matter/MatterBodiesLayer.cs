@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Threading.Tasks;
 using UnityEngine;
 using Why.Director;
 using Debug = UnityEngine.Debug;
@@ -115,23 +116,23 @@ namespace Why.Matter
                 // (the rules and their strand to the Big Bang have the lower left)
                 return tall
                     ? (Box(0.03f, 0.30f, 0.97f, 0.88f), new[] { Box(0.24f, 0.3f, 0.65f, 0.6f), Box(0.12f, 0.3f, 0.3f, 0.41f) }, new[] { Box(0.28f, 0.48f, 0.39f, 0.5f) })
-                    : (Box(0.06f, 0.36f, 0.94f, 0.92f), new[] { Box(0.36f, 0.36f, 0.58f, 0.72f), Box(0.30f, 0.36f, 0.42f, 0.54f) },
+                    : (Box(0.06f, 0.36f, 0.94f, 0.92f), new[] { Box(0.36f, 0.36f, 0.58f, 0.72f), Box(0.28f, 0.36f, 0.42f, 0.5f) },
                         new[] { Box(0.365f, 0.58f, 0.402f, 0.605f) });
             if (view == "cosmos")
                 // (on a tall screen the line of time and its dates run down the lower left)
                 return tall
                     ? (Box(0.01f, 0.185f, 0.99f, 0.88f), new[] { Box(0, 0.15f, 0.27f, 0.46f), Box(0.19f, 0.745f, 0.36f, 0.77f), Box(0.5f, 0.24f, 1, 0.32f) }, new[] { Box(0.19f, 0.745f, 0.35f, 0.77f) })
-                    : (Box(0.02f, 0.14f, 0.98f, 0.91f), new[] { Box(0, 0.57f, 0.19f, 0.80f), Box(0.1f, 0.785f, 0.32f, 0.825f), Box(0, 0.84f, 0.30f, 1) },
+                    : (Box(0.02f, 0.14f, 0.98f, 0.91f), new[] { Box(0, 0.57f, 0.19f, 0.80f), Box(0.1f, 0.775f, 0.32f, 0.835f), Box(0, 0.84f, 0.30f, 1) },
                         new[] { Box(0.565f, 0.275f, 0.64f, 0.295f) });
             // (the moments of our line are named to the right of it on a tall screen)
             if (tall)
                 return view == "stars"
                     ? (Box(0.01f, 0.20f, 0.99f, 0.88f), new[] { Box(0.19f, 0.64f, 0.36f, 0.71f) }, new[] { Box(0.21f, 0.685f, 0.36f, 0.705f), Box(0.2f, 0.645f, 0.36f, 0.67f) })
-                    : (Box(0.01f, 0.20f, 0.99f, 0.88f), new[] { Box(0.2f, 0.835f, 0.56f, 0.88f), Box(0.15f, 0.65f, 0.27f, 0.69f) }, new[] { Box(0.32f, 0.845f, 0.56f, 0.865f), Box(0.15f, 0.66f, 0.27f, 0.68f) });
+                    : (Box(0.01f, 0.20f, 0.99f, 0.88f), new[] { Box(0.15f, 0.65f, 0.27f, 0.69f) }, new[] { Box(0.15f, 0.66f, 0.27f, 0.68f) });
             // (in Early Earth the collision is named beside the line's beginning, where no icon may stand)
             Rect title = Box(0, 0.84f, 0.30f, 1), buttons = Box(0.76f, 0.91f, 1, 1);
             return view == "earth"
-                ? (Box(0.02f, 0.14f, 0.98f, 0.91f), new[] { title, buttons, Box(0.18f, 0.55f, 0.37f, 0.72f) }, new[] { Box(0.225f, 0.615f, 0.34f, 0.64f), Box(0.255f, 0.68f, 0.35f, 0.7f) })
+                ? (Box(0.02f, 0.14f, 0.98f, 0.91f), new[] { title, buttons, Box(0.18f, 0.55f, 0.37f, 0.72f) }, new[] { Box(0.23f, 0.61f, 0.35f, 0.632f), Box(0.255f, 0.68f, 0.35f, 0.7f) })
                 : (Box(0.02f, 0.14f, 0.98f, 0.91f), new[] { title, buttons }, Array.Empty<Rect>());
         }
 
@@ -229,10 +230,10 @@ namespace Why.Matter
             return true;
         }
 
-        /// <summary>The thing whose name a label is, or null; <paramref name="says"/>: the HUD has no card of its own for it.</summary>
+        /// <summary>The thing whose name a label is, or null; <paramref name="says"/> is false where the HUD has a card of its own for that label.</summary>
         public static SpaceShell Named(LabelSpec label, out bool says)
         {
-            says = false;
+            says = true;
             if (current == null || label == null) return null;
             foreach (Body body in current.bodies)
             {
@@ -418,7 +419,7 @@ namespace Why.Matter
         readonly SpaceLeads leads = new SpaceLeads();
 
         /// <summary>Where the icons of a view float, by look, for a screen.</summary>
-        readonly Dictionary<(string, int, int), SpaceChain.Place[]> chains = new Dictionary<(string, int, int), SpaceChain.Place[]>();
+        readonly Dictionary<(string, int, int), Task<SpaceChain.Place[]>> chains = new Dictionary<(string, int, int), Task<SpaceChain.Place[]>>();
         string lastView;
         bool travels;
         float fromDistance;
@@ -563,6 +564,8 @@ namespace Why.Matter
             leads.Build(AddMesh);
             current = this;
             FastFlight.Reset();
+            (int wide, int high) = Picture;
+            foreach (string view in Views) Find(view, wide, high);
         }
 
         /// <summary>How each body takes the light and moves.</summary>
@@ -653,7 +656,7 @@ namespace Why.Matter
             earth = null;
 
             Camera cam = GraphRoot.Instance != null && GraphRoot.Instance.Rig != null ? GraphRoot.Instance.Rig.Cam : null;
-            int wide = cam != null ? cam.pixelWidth : Screen.width, high = cam != null ? cam.pixelHeight : Screen.height;
+            (int wide, int high) = Picture;
             // a flight to another view: the old icons go out where they stand, the new ones grow as the camera arrives
             CameraRig flight = GraphRoot.Instance != null ? GraphRoot.Instance.Rig : null;
             travels = lastView != null && view != lastView && preset.Id != "lens" && cam != null && !Xr.XrSession.Active && flight != null && flight.Flying;
@@ -670,7 +673,8 @@ namespace Why.Matter
             }
 
             lastView = view;
-            SpaceChain.Place[] chain = Chain(preset, view, wide, high);
+            foreach (string other in Views) Find(other, wide, high); // (another screen than before)
+            SpaceChain.Place[] chain = Find(view, wide, high)?.Result;
 
             foreach (Body body in bodies)
                 if (body.Thing != null) body.Thing.Fixed = null;
@@ -721,17 +725,25 @@ namespace Why.Matter
         /// <summary>The breadth of a letter of a name, about (px at 1080p).</summary>
         const float LetterPx = 8.5f;
 
-        /// <summary>Where the icons of a view float: found once for each view and screen.</summary>
-        SpaceChain.Place[] Chain(ViewPreset preset, string view, int wide, int high)
-        {
-            if (chains.TryGetValue((view, wide, high), out SpaceChain.Place[] found)) return found;
-            ViewPreset own = preset;
-            if (preset.Id != view)
-                foreach (ViewPreset p in ViewPresets.All)
-                    if (p.Id == view) own = p;
-            if (own.Id != view) return null;
+        /// <summary>The views in which icons float.</summary>
+        static readonly string[] Views = { "overview", "cosmos", "stars", "earth" };
 
-            WarpState warp = own.Warp();
+        /// <summary>The breadth and height of the picture (pixels).</summary>
+        static (int wide, int high) Picture
+        {
+            get
+            {
+                Camera cam = GraphRoot.Instance != null && GraphRoot.Instance.Rig != null ? GraphRoot.Instance.Rig.Cam : null;
+                return cam != null ? (cam.pixelWidth, cam.pixelHeight) : (Screen.width, Screen.height);
+            }
+        }
+
+        /// <summary>Where the icons of a view float: found once for each view and screen, on a worker thread.</summary>
+        Task<SpaceChain.Place[]> Find(string view, int wide, int high)
+        {
+            if (chains.TryGetValue((view, wide, high), out Task<SpaceChain.Place[]> found)) return found;
+            if (Array.IndexOf(Views, view) < 0) return null;
+            ViewPreset own = ViewPresets.Get(view);
             float scale = Standing.Narrow * high / 1080f;
             List<SpaceChain.Body> all = new List<SpaceChain.Body>();
             List<Look> looks = new List<Look>();
@@ -749,15 +761,18 @@ namespace Why.Matter
                     looks.Add(body.Look);
                 }
 
-            found = new SpaceChain.Place[Enum.GetValues(typeof(Look)).Length];
-            SpaceChain.Place[] places = new SpaceChain.Place[all.Count];
+            WarpState warp = own.Warp();
+            CameraPose pose = own.Pose();
             (Rect keep, Rect[] clear, Rect[] words) = Room(view, high > wide);
-            Stopwatch sw = Stopwatch.StartNew();
-            SpaceChain.Solve(all, SpaceLaw.For(view, warp, high > wide), warp, own.Pose(), wide, high, keep, clear, words, places);
-            Debug.Log($"[Why] places of the icons in {view}: {sw.Elapsed.TotalMilliseconds:0} ms");
-            for (int i = 0; i < places.Length; i++) found[(int)looks[i]] = places[i];
-            chains[(view, wide, high)] = found;
-            return found;
+            return chains[(view, wide, high)] = Task.Run(() =>
+            {
+                SpaceChain.Place[] places = new SpaceChain.Place[all.Count], byLook = new SpaceChain.Place[Enum.GetValues(typeof(Look)).Length];
+                Stopwatch sw = Stopwatch.StartNew();
+                SpaceChain.Solve(all, SpaceLaw.For(view, warp, high > wide), warp, pose, wide, high, keep, clear, words, places);
+                Debug.Log($"[Why] places of the icons in {view}: {sw.Elapsed.TotalMilliseconds:0} ms");
+                for (int i = 0; i < places.Length; i++) byLook[(int)looks[i]] = places[i];
+                return byLook;
+            });
         }
 
         /// <summary>While the graph grows (Genesis) an icon comes to be when its time has come and its blade is there, and rides out on that to its place; what lies on

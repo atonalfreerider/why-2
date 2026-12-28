@@ -355,7 +355,7 @@ namespace Why.Matter
         const float LadderFoot = 42;
 
         /// <summary>The strike's name stands beside the young Earth that was struck, not over it (px).</summary>
-        static readonly Vector2 BesideTheEarth = new Vector2(28, -5);
+        static readonly Vector2 BesideTheEarth = new Vector2(40, -12);
 
         /// <summary>Time after the Big Bang for a label, e.g. "10^-36 s", "3 min", "380,000 years".</summary>
         static string SinceBigBang(double years)

@@ -5,8 +5,9 @@ namespace Why.Matter
 {
     /// <summary>
     /// Where the icons of a view float: over the fan of the blades, at mid distance, each above the blade of its own size or close to it, well apart from one
-    /// another, from our line, from words, and with lines to our own line that cross as little as they can, each with its name on the side where that has room. They are
-    /// placed one after the other, the largest first; the best few ways to do so are followed to the end.
+    /// another, from our line, from words, and with lines to our own line that cross as little as they can, each with its name on the side where that has room. They
+    /// begin anywhere and move, one after the other, until none finds a better place; of many such beginnings the one that came out best is taken. It
+    /// takes a tenth of a second or two: off the main thread.
     /// </summary>
     public static class SpaceChain
     {
@@ -39,10 +40,13 @@ namespace Why.Matter
         /// <summary>An icon may stand over a place that is so many powers of ten larger or smaller than itself.</summary>
         const double Aside = 5;
 
-        const int Outward = 9, Along = 21;
+        const int Outward = 8, Along = 17;
 
-        /// <summary>So many places of an icon are tried beside those of the others, and so many ways to place them all are followed.</summary>
-        const int Tries = 90, Ways = 24;
+        /// <summary>From so many beginnings, always the same ones; and at most so many times they all move.</summary>
+        const int Beginnings = 18, Rounds = 8, Seed = 7;
+
+        /// <summary>So many places of an icon are tried, with the sides of its name.</summary>
+        const int Tries = 300;
 
         static readonly Vector2[] Beside = { Vector2.down, Vector2.right, Vector2.left, Vector2.up };
 
@@ -122,7 +126,7 @@ namespace Why.Matter
 
                     // its line runs through no words
                     foreach (Rect c in words)
-                        if (Runs(at, end, new Vector2(c.center.x * wide, c.center.y * high), new Vector2(0.5f * c.width * wide, 0.5f * c.height * high))) cost += 36;
+                        if (Runs(at, end, new Vector2(c.center.x * wide, c.center.y * high), new Vector2(0.5f * c.width * wide, 0.5f * c.height * high))) cost += 50;
                     // off our own line, where the dates are, and with a line of its own long enough to be seen
                     float near = float.MaxValue;
                     foreach (Vector2 p in line) near = Mathf.Min(near, (p - at).sqrMagnitude);
@@ -141,19 +145,19 @@ namespace Why.Matter
                         // the middle of the two lines of its name
                         Vector2 name = at + Beside[side] * (side is 1 or 2 ? r + body.Name + 12 * px : body.Height + 30 * px), half = new Vector2(body.Name, lines);
                         float said = cost + (side == 0 ? 0 : side == 3 ? 1 : 1.5f);
-                        if (Runs(at, end, name, half)) said += 14;
+                        if (Runs(at, end, name, half)) said += 20;
                         foreach (Rect c in clear)
-                            if (Over(c, name, half)) said += 14;
+                            if (Over(c, name, half)) said += 30;
                         foreach (Rect c in words)
-                            if (Over(c, name, half)) said += 14;
-                        foreach (Vector2 p in line)
+                            if (Over(c, name, half)) said += 30;
+                        for (int p = 1; p < line.Count; p++)
                         {
-                            if (Mathf.Abs(p.x - name.x) > half.x || Mathf.Abs(p.y - name.y) > 34 * px) continue;
-                            said += 14;
+                            if (!Runs(line[p - 1], line[p], name, half + new Vector2(8, 12) * px)) continue;
+                            said += 26;
                             break;
                         }
 
-                        if (name.x < half.x || name.x > wide - half.x || name.y < 0.14f * high || name.y > 0.92f * high) said += 30;
+                        if (name.x < half.x || name.x > wide - half.x || name.y < 0.14f * high || name.y + half.y > (keep.yMax + 0.015f) * high) said += 30;
                         place.Side = side;
                         all.Add(new Try { Place = place, At = at, Name = name, Cost = said });
                     }
@@ -171,7 +175,7 @@ namespace Why.Matter
             float Covers(int a, in Try name, int b, in Try other)
             {
                 Vector2 half = new Vector2(bodies[a].Name, lines);
-                float cost = Runs(other.At, ends[b], name.Name, half) ? 14 : 0;
+                float cost = Runs(other.At, ends[b], name.Name, half) ? 26 : 0;
                 float dx = Mathf.Max(Mathf.Abs(other.At.x - name.Name.x) - half.x, 0), dy = Mathf.Max(Mathf.Abs(other.At.y - name.Name.y) - half.y, 0), room = bodies[b].Radius + 9 * px;
                 float near = dx * dx + dy * dy;
                 return near < room * room ? cost + 28 - 14 * Mathf.Sqrt(near) / room : cost;
@@ -194,40 +198,50 @@ namespace Why.Matter
                 return cost;
             }
 
-            // the ways followed, the best first: what each costs, and which place each icon has in it
-            (float cost, int way, int place)[] kept = new (float, int, int)[Ways];
-            int[][] ways = { new int[n] };
-            float[] costs = { 0 };
-            for (int b = 0; b < n; b++)
+            float cheapest = float.MaxValue;
+            int[] way = new int[n];
+            System.Random chance = new System.Random(Seed);
+            for (int beginning = 0; beginning < Beginnings; beginning++)
             {
-                if (tries[b].Length == 0) continue;
-                int count = 0;
-                for (int w = 0; w < ways.Length; w++)
-                for (int i = 0; i < tries[b].Length; i++)
+                // (the first time each at its own best place)
+                for (int b = 0; b < n; b++) way[b] = beginning == 0 || tries[b].Length == 0 ? 0 : chance.Next(tries[b].Length / 2 + 1);
+                for (int round = 0; round < Rounds; round++)
                 {
-                    float cost = costs[w] + tries[b][i].Cost, least = count < Ways ? float.MaxValue : kept[Ways - 1].cost;
-                    if (cost >= least) break; // those after it cost more by themselves
-                    for (int o = 0; o < b && cost < least; o++)
-                        if (tries[o].Length > 0) cost += Pair(b, tries[b][i], o, tries[o][ways[w][o]]);
-                    if (cost >= least) continue;
-                    int at = count < Ways ? count++ : Ways - 1;
-                    for (; at > 0 && kept[at - 1].cost > cost; at--) kept[at] = kept[at - 1];
-                    kept[at] = (cost, w, i);
+                    bool better = false;
+                    for (int b = 0; b < n; b++)
+                    {
+                        float least = float.MaxValue;
+                        int place = way[b];
+                        for (int i = 0; i < tries[b].Length && tries[b][i].Cost < least; i++)
+                        {
+                            float cost = tries[b][i].Cost;
+                            for (int o = 0; o < n && cost < least; o++)
+                                if (o != b && tries[o].Length > 0) cost += Pair(b, tries[b][i], o, tries[o][way[o]]);
+                            if (cost >= least) continue;
+                            least = cost;
+                            place = i;
+                        }
+
+                        better |= place != way[b];
+                        way[b] = place;
+                    }
+
+                    if (!better) break;
                 }
 
-                int[][] next = new int[count][];
-                costs = new float[count];
-                for (int k = 0; k < count; k++)
+                float whole = 0;
+                for (int b = 0; b < n; b++)
                 {
-                    next[k] = (int[])ways[kept[k].way].Clone();
-                    next[k][b] = kept[k].place;
-                    costs[k] = kept[k].cost;
+                    if (tries[b].Length == 0) continue;
+                    whole += tries[b][way[b]].Cost;
+                    for (int o = 0; o < b; o++)
+                        if (tries[o].Length > 0) whole += Pair(b, tries[b][way[b]], o, tries[o][way[o]]);
                 }
 
-                ways = next;
+                if (whole >= cheapest) continue;
+                cheapest = whole;
+                for (int b = 0; b < n; b++) into[b] = tries[b].Length == 0 ? default : tries[b][way[b]].Place;
             }
-
-            for (int b = 0; b < n; b++) into[b] = tries[b].Length == 0 ? default : tries[b][ways[0][b]].Place;
         }
 
         /// <summary>A piece of a line runs through a box (its middle, half its breadth and height).</summary>

@@ -22,7 +22,7 @@ namespace Why.Matter
         /// <summary>Where that line stands: beside the blade of which size, so many e-folds from its root, in pixels at 1080p.</summary>
         static readonly (bool tall, bool left, double size, float at, Vector2 off)[] Readings =
         {
-            (false, true, SpaceLaw.GreatestSize, 2.2f, new Vector2(-30, 110)), (true, false, 3, 1.9f, new Vector2(0, 0))
+            (false, true, SpaceLaw.GreatestSize, 2.2f, new Vector2(-30, 122)), (true, false, 3, 1.9f, new Vector2(0, 0))
         };
 
         const float ReadingPx = 17;

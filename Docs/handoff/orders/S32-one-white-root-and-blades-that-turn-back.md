@@ -115,6 +115,8 @@ in a view, over nothing else. Pointer and click as now.
 **The rules are white and grey in every panel:** law card, list, column "rules at work here", old formulas. In a law's picture the law's curve is white, what was
 measured grey points, the miss a darker band; no tier colours. What a law is about may still be said in words.
 
+Built on 28 December 2026: the arcs are gone from every view, with their mesh and their part of the shader; each turning point is a bead on the curve itself, one light runs along it, a touched bead lights the stretch to its causes and effects, and at most three formulas stand in white beside their moments (none in "Everything", as the sketch shows none). The law card, the list, the column and the laws' pictures are white and grey. Left: where names and dates crowd a flat view there is room for one formula or none; on an upright screen in "Cosmos" the two formulas stand over the ladder glass of the blades.
+
 ## G4 The map: gold, fading to grey
 
 The land and its people no longer carry red, green and blue. Each light is coloured by the same thing its height says: what its people own, and how

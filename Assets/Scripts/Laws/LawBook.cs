@@ -68,7 +68,7 @@ namespace Why.Laws
         }
 
         /// <summary>A share of the picture's height by which something measured stands off the line, from which the miss is drawn.</summary>
-        public const float SeenMiss = 0.04f;
+        public const float SeenMiss = 0.1f;
 
         /// <summary>Something measured stands visibly off the line.</summary>
         [JsonIgnore]

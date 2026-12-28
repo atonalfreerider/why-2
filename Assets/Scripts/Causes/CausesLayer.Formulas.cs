@@ -634,7 +634,8 @@ namespace Why.Causes
             float wide = nameWide;
             Rect r = f.Rect(dots[f.At.Index].Screen);
             float x = Mathf.Clamp(r.center.x / k - wide * 0.5f, 8, size.x - wide - 8), y = size.y - r.yMin / k + 8;
-            if (y + 30 > size.y - 132) y = size.y - r.yMax / k - 38;
+            // over the formula where the name would reach into the bar of views or the key
+            if (y + 30 > size.y - Mathf.Max(132, Director.PanelPlacement.LegendTop + 6)) y = size.y - r.yMax / k - 38;
             HudKit.PlaceTopLeft(nameTag, x, y, new Vector2(wide, 30));
         }
     }

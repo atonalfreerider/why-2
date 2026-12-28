@@ -92,7 +92,9 @@ namespace Why.Humans.Smv
     ///    their value rank, married couples drawn together and mirrored, children near the center. Every
     ///    step writes each living person's (height, rho) sample.
     ///
-    /// Deterministic for a seed (System.Random).
+    /// Deterministic for a seed (System.Random), and the same people whatever day it is run: the births of the running year have their days from the start, and
+    /// only those before now are taken in; the life courses draw from a stream of their own. So from one day to the next a child may join, a quarter may be lived
+    /// on, and nobody's past changes (it is drawn anew only when a new year of the UN's pyramid is reached, in the middle of a year).
     /// </summary>
     public sealed class SmvSimulation
     {
@@ -161,7 +163,8 @@ namespace Why.Humans.Smv
 
         readonly SmvData data;
         readonly BandAt band;
-        readonly Random rng;
+        /// <summary>Chance: who is born, dies and arrives; and, in a stream of its own, what becomes of them.</summary>
+        readonly Random rng, fate;
 
         List<SmvPerson>[,] cohorts;
         int minCohort;
@@ -188,6 +191,7 @@ namespace Why.Humans.Smv
             PeoplePerLine = peoplePerLine;
             NowYear = nowYear;
             rng = new Random(seed);
+            fate = new Random(unchecked(seed * 31 + 7));
         }
 
         /// <summary>Runs demography and the life course. Call once.</summary>
@@ -261,16 +265,9 @@ namespace Why.Humans.Smv
                 }
             }
 
-            // births from the last mid-year to now, at the last year's pace
-            double tail = NowYear - (lastMid + 0.5);
-            if (tail > 0)
-            {
-                for (int s = 0; s < 2; s++)
-                {
-                    int n = StochasticRound(Lines(lastMid, s == 1, 0) * tail);
-                    Born(s == 1, lastMid + 1, n, tail);
-                }
-            }
+            // births since the last mid-year, at that year's pace: whole years of them, of which only those before now are taken in
+            double years = Math.Ceiling(NowYear - (lastMid + 0.5));
+            for (int s = 0; s < 2 && years > 0; s++) Born(s == 1, lastMid + 1, StochasticRound(Lines(lastMid, s == 1, 0) * years), years);
         }
 
         /// <summary>Lines (fractional) for a pyramid cell.</summary>
@@ -285,8 +282,8 @@ namespace Why.Humans.Smv
             for (int j = 0; j < n; j++)
             {
                 double birth = cohort - 0.5 + span * (j + 0.1 + 0.8 * rng.NextDouble()) / n;
-                if (birth >= NowYear) continue;
-                Add(NewPerson(male, birth, birth, false), cohort);
+                SmvPerson p = NewPerson(male, birth, birth, false); // (drawn in any case, so that those after them are the same on every day)
+                if (birth < NowYear) Add(p, cohort);
             }
         }
 
@@ -555,7 +552,7 @@ namespace Why.Humans.Smv
         /// </summary>
         void PlaceNewborn(SmvPerson c, double t, int k, float center, float envelope)
         {
-            bool single = rng.NextDouble() < data.SingleParent.At(c.Birth) / 100.0;
+            bool single = fate.NextDouble() < data.SingleParent.At(c.Birth) / 100.0;
             double peak = Math.Max(24, Math.Min(31, SmvData.MedianFirstMarriageAge(false, c.Birth) + 4));
             Func<SmvPerson, double> fertility = m =>
             {
@@ -852,8 +849,8 @@ namespace Why.Humans.Smv
             if (n == 0) return null;
             for (int attempt = 0; attempt < RejectionTries; attempt++)
             {
-                SmvPerson p = list[rng.Next(n)];
-                if (rng.NextDouble() < weight(p)) return p;
+                SmvPerson p = list[fate.Next(n)];
+                if (fate.NextDouble() < weight(p)) return p;
             }
 
             if (weights.Length < n) weights = new double[n * 2];
@@ -866,7 +863,7 @@ namespace Why.Humans.Smv
             }
 
             if (total <= 0) return null;
-            double r = rng.NextDouble() * total;
+            double r = fate.NextDouble() * total;
             int lastPositive = -1;
             for (int i = 0; i < n; i++)
             {

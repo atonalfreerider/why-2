@@ -36,7 +36,7 @@ namespace Why.UI
 
         Canvas canvas;
         RectTransform canvasRect, months, track, knob, offers, still;
-        Image hit, whole, passed, playImage;
+        Image hit, whole, passed, playImage, ground;
         readonly Image[] cross = new Image[2], marks = new Image[5];
         readonly FrontierWord[] words = new FrontierWord[5];
         FrontierWord play, close;
@@ -97,6 +97,9 @@ namespace Why.UI
             }
 
             offers = UiFactory.Rect(canvasRect, "Offers");
+            // on a short screen the row lies over the lowest root tips: they go dark under it
+            ground = FrontierUi.Patch(offers);
+            ground.rectTransform.Fill(-30, -12, -30, -12);
             question = FrontierUi.Bare(HudKit.Line(offers, "Question", "What if it stops?", FrontierUi.Small + 1, FrontierUi.Quiet, FontStyles.Normal, TextAlignmentOptions.Left));
             still = HudKit.FramedPanel(canvasRect, "Still", 0.92f, true);
             stands = HudKit.Line(still, "What", " ", FrontierUi.Small + 2, FrontierUi.Bright);
@@ -280,6 +283,7 @@ namespace Why.UI
             offered = listed.Count == 0 ? 0 : listed[0].GetHashCode();
             foreach (FrontierWord w in tries) Destroy(w.Rect.gameObject);
             bool upright = ScreenLayout.IsPortrait;
+            ground.enabled = upright;
             tries = new FrontierWord[Tried(listed)];
             float wide = HudKit.Measure(question, question.text).x, down = Row + 1;
             if (upright)

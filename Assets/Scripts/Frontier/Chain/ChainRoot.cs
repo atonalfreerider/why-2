@@ -26,6 +26,12 @@ namespace Why.Frontier
         /// <summary>The screen is higher than wide: fewer things side by side, more above each other.</summary>
         public static bool Upright { get; private set; }
 
+        /// <summary>The row of all years has the stage to itself (<see cref="ChainYearsLayer"/>): the Tree alone is not drawn.</summary>
+        internal static bool Aside { get; set; }
+
+        /// <summary>How much darker the Tree is while it gives the stage to the row, 0 to 1.</summary>
+        internal static void Dim(float much) => Shader.SetGlobalFloat(AwayId, much);
+
         /// <summary>Raised when the stage changed its shape or shows another year: a form lays itself out again.</summary>
         public static int Version { get; private set; }
 
@@ -97,6 +103,7 @@ namespace Why.Frontier
             go.SetActive(false);
             Transform = go.transform;
             Shown = turned = Back = 0;
+            Aside = false;
             Shader.SetGlobalFloat(AwayId, 0);
             Shader.SetGlobalFloat(SmallId, 0);
             FrontierMode.Opening[(int)Mode.Why] = Opening;
@@ -186,7 +193,7 @@ namespace Why.Frontier
             // during a passage the whole tree stands, and sinks into the ground or rises out of it (Passage)
             Shown = Passage.HoldsTree ? 1 : FrontierRoot.Open * Mathf.Min(FrontierMode.Shown(Mode.Why), Passage.TreeMost);
             if (Back <= 0) Transform.localPosition = Place + Vector3.down * (Passage.Sunk * (Height + 4));
-            bool on = Shown > 0.002f;
+            bool on = Shown > 0.002f && !Aside;
             if (Transform.gameObject.activeSelf != on) Transform.gameObject.SetActive(on);
             if (Shape() && FrontierMode.Now == Mode.Why && FrontierRoot.Here && Back <= 0) rig.FlyTo(Opening(), 0.8f);
             Focus = ToChain(rig.Pose.Target);

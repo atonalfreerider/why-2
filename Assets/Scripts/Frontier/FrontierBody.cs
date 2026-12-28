@@ -52,7 +52,7 @@ namespace Why.Frontier
             if (Own || FrontierState.Picked != null || ChainState.Shock != null || FrontierState.Placing || FrontierWalk.Running || ChainScene.Now != Scene.None ||
                 PersonState.Self != null || HudKit.TypingInField() || NextState.Picked != null || NextState.Example != null || NextState.Stop != null) busy = Time.frameCount;
             // a law is pulled aside like a picture, and somebody in the river has handles of their own
-            rig.BodyTurns = ChainScene.Now != Scene.Law && PersonState.Self == null;
+            rig.BodyTurns = ChainScene.Now != Scene.Law && ChainScene.Now != Scene.Years && PersonState.Self == null;
             rig.BodyMinDistance = Own ? 0.12f * rig.Home.Distance : 0.3f;
             // the ring is looked at from below: from there one may look up to it still
             rig.Lowest = Own ? Mathf.Min(Under, rig.Home.Pitch - 8) : Under;

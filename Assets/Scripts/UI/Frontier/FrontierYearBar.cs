@@ -35,7 +35,7 @@ namespace Why.UI
         readonly RectTransform bar, track, knob, large;
         readonly Image hit, past, lived, tick, knobImage, playImage;
         readonly Image[] dots = new Image[Dots];
-        readonly FrontierWord play, today, first, last;
+        readonly FrontierWord play, today, first, last, all;
         readonly TextMeshProUGUI figure, note, small, place;
         readonly UiFade figureFade, barFade;
         float First = FrontierState.First, Last = FrontierState.Last, width = 460, foot, resting, stir;
@@ -56,6 +56,11 @@ namespace Why.UI
             FrontierModeBar.Years = Space;
             first = new FrontierWord(bar, "First", "1980", FrontierUi.Small, FrontierUi.Quiet, () => Go(First));
             last = new FrontierWord(bar, "Last", "2050", FrontierUi.Small, FrontierUi.Quiet, () => Go(Last));
+            all = new FrontierWord(bar, "All years", "All years", FrontierUi.Small, FrontierUi.Quiet, () =>
+            {
+                playing = false;
+                ChainYearsLayer.Toggle();
+            });
 
             track = UiFactory.Rect(bar, "Track");
             hit = track.gameObject.AddComponent<Image>();
@@ -105,6 +110,8 @@ namespace Why.UI
         void Go(float year)
         {
             (playing, held) = (false, float.NaN);
+            // from the row of all years a year is gone to, also the one already shown
+            ChainScene.End(Scene.Years);
             FrontierState.Year = year;
         }
 
@@ -161,7 +168,8 @@ namespace Why.UI
             last.Text.text = Last.ToString("0", CultureInfo.InvariantCulture);
             first.Reach = last.Reach = portrait ? 8 : 3;
             // on a phone the row runs from margin to margin
-            width = portrait ? size.x - 2 * HudKit.PortraitMargin - 118 : 440;
+            // where years can be stood side by side, the word for that takes the line's end
+            width = portrait ? size.x - 2 * HudKit.PortraitMargin - 118 - (stops != null ? 52 : 0) : 440;
             float bottom = portrait ? safeBottom + 6 : 8;
             bar.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(portrait ? -3 : 0, bottom), new Vector2(width + 128, 40));
             const float y = 12;
@@ -208,6 +216,7 @@ namespace Why.UI
                 stopWords.Add(new FrontierWord(bar, "Stop", " ", FrontierUi.Small, FrontierUi.Quiet, () =>
                 {
                     playing = false;
+                    ChainScene.End(Scene.Years);
                     FrontierState.Year = stops[i];
                 }));
                 stopMarks.Add(FrontierUi.Picture(track, "Mark", FrontierMark.Disc, FrontierUi.Bright, 6));
@@ -226,6 +235,10 @@ namespace Why.UI
                 stopMarks[i].rectTransform.Place(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(X(stops[i]), 0), new Vector2(6, 6));
             }
 
+            // past today's word: every year's Tree at once
+            all.Fit();
+            HudKit.PlaceTopLeft(all.Rect, 72 + width + 28, y + 2, all.Rect.sizeDelta);
+            all.Reach = portrait ? 6 : 2;
             first.Rect.gameObject.SetActive(!few);
             last.Rect.gameObject.SetActive(!few);
             foreach (Image d in dots) d.gameObject.SetActive(!few);
@@ -293,6 +306,10 @@ namespace Why.UI
             today.Tick(dt);
             first.Tick(dt);
             last.Tick(dt);
+            bool rows = stops != null && ChainYearsLayer.Offered;
+            if (all.Rect.gameObject.activeSelf != rows) all.Rect.gameObject.SetActive(rows);
+            all.Rest = ChainYearsLayer.Open ? FrontierUi.Bright : FrontierUi.Quiet;
+            all.Tick(dt);
 
             stir = dragging || playing ? 0.8f : Mathf.Max(0, stir - dt);
             // while the line is sent away (a law plays) the words of what plays have this corner
@@ -303,7 +320,8 @@ namespace Why.UI
             if (ScreenLayout.IsPortrait) large.anchoredPosition = new Vector2(large.anchoredPosition.x, foot + (where.IndexOf('\n') >= 0 ? 24 : 0));
             // today the year is not written over it: the row's own word says it, and a law's way in stands there
             figure.enabled = note.enabled = !now || where.Length == 0;
-            figureFade.Show(fits && FrontierMode.Now != Mode.Next && !low && (!now || stir > 0 || where.Length > 0));
+            // with all years side by side no one year is written large
+            figureFade.Show(fits && FrontierMode.Now != Mode.Next && !low && !ChainYearsLayer.Open && (!now || stir > 0 || where.Length > 0));
             figureFade.Tick(dt);
             bool near = fits && low && (!now || stir > 0);
             if (small.gameObject.activeSelf != near) small.gameObject.SetActive(near);

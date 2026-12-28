@@ -57,6 +57,9 @@ namespace Why.Frontier
         /// <summary>The whole tree of another year for the screen there is now. Main thread.</summary>
         internal static ChainTreeLaw In(int moment) => (Now as ChainTree)?.LawOf(moment, ChainRoot.Upright);
 
+        /// <summary>The same for either shape of the screen. Any thread.</summary>
+        internal static ChainTreeLaw In(int moment, bool upright) => (Now as ChainTree)?.LawOf(moment, upright);
+
         public override void Upload(GraphContext ctx)
         {
             Whole = Part = null;
@@ -309,7 +312,7 @@ namespace Why.Frontier
         }
 
         /// <summary>Of whom the Tree of the year speaks: from 2015 to today it changes from one land to the whole world, and that is said as large as the year.</summary>
-        internal static string Land => ChainCrossing.Name ?? Standing;
+        internal static string Land => ChainYearsLayer.Open ? "" : ChainCrossing.Name ?? Standing;
 
         static string Standing => ChainState.Net == null ? "" : ChainState.Net.Today ? "The world" : ChainState.Net.Moments[ChainState.Net.Now].land == "USA" ? "United States" : ChainWords.Place(ChainState.Net);
 

@@ -223,6 +223,8 @@ namespace Why.Laws
         {
             if (FrontierHud.Shown)
             {
+                // all years side by side: no one year's rules
+                if (ChainScene.Now == Scene.Years) return null;
                 if (PersonState.Self != null) return PersonState.Agents ? "machines" : "person";
                 switch (FrontierMode.Now)
                 {

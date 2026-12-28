@@ -337,7 +337,7 @@ namespace Why.Frontier
                 was[i] = first ? to : at;
             }
 
-            glided = first || !came || ChainRoot.Shown <= 0.002f ? 1 : 0;
+            glided = first || !came || ChainRoot.Aside || ChainRoot.Shown <= 0.002f ? 1 : 0;
         }
 
         /// <summary>
@@ -390,7 +390,7 @@ namespace Why.Frontier
             ChainRoot.Tick(rig);
             ChainForm form = ChainForm.Now;
             bool on = ChainRoot.Shown > 0.002f && form != null;
-            if (form != null && FrontierMode.Now == Mode.Why) Turn(on && came);
+            if (form != null && FrontierMode.Now == Mode.Why) Turn(on && came && !ChainRoot.Aside); // out of sight it is done at once
             else ChainCrossing.Forget();
             if (!on)
             {

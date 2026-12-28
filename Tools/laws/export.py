@@ -529,9 +529,9 @@ def old_clocks():
                 sys.exit(f"{i} is the simple guess in one clock and a law in another: say it in words")
             says = "Here this law is the simple guess itself. No other came nearer."
         elif n == 1:
-            says = "It came nearer than the simple guess." if near else "It came no nearer than the simple guess." if level else "The simple guess came nearer."
+            says = "It came nearer than the simple guess." if near else "It came about as near as the simple guess." if level else "The simple guess came nearer."
         elif not near:
-            says = f"In none of {n} old clocks did it come nearer than the simple guess."
+            says = f"In none of {n} old clocks did it come clearly nearer than the simple guess."
         else:
             says = f"It came nearer than the simple guess in {f'{near} of' if near < n else 'both' if n == 2 else 'all'}{'' if n == 2 and near == n else f' {n}'} old clocks."
         out[i] = dict(says=says, rows=found)

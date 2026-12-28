@@ -123,7 +123,12 @@ namespace Why.Humans.Social
             var label = new LabelSpec { Text = people.regions[region].civs.Length > 0 ? Meaning : Meaning + Elsewhere, Data = lines.Ends[first.Index], Priority = 60 + first.Fame, SizePx = 15, Color = Color.white,
                 PixelOffset = MeaningOffset, Hidden = true, Fallbacks = new[] { new Vector2(12, 18), new Vector2(12, -18), new Vector2(12, 36) } };
             ctx.Labels?.Add(label); meanings.Add((region, label));
+            if (people.regions[region].civs.Length > 0 && (loudest == null || label.Priority > loudest.Priority)) loudest = label;
         }
+
+        /// <summary>The words at the tip of the stream with the most followed of all. Upright, where the streams' own names have no room at the right
+        /// edge, only these stand and those outside the streams: the same words five times over tell nothing.</summary>
+        LabelSpec loudest;
 
         void Build(RegionCloud cloud, double now, GraphContext ctx)
         {
@@ -174,7 +179,7 @@ namespace Why.Humans.Social
             }
             foreach (var (region, label) in meanings)
             {
-                bool hide = view != PresentView || titled[region];
+                bool hide = view != PresentView || titled[region] || ScreenLayout.IsPortrait && label != loudest && people.regions[region].civs.Length > 0;
                 if (label.Hidden != hide) { label.Hidden = hide; any = true; }
                 if (hide) continue;
                 float room = (Screen.height - rig.Cam.WorldToScreenPoint(GraphWarp.ToWorld(label.Data)).y) / LabelSystem.UiScale - UnderTop;

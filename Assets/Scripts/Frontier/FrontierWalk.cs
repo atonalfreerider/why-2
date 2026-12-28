@@ -186,7 +186,7 @@ namespace Why.Frontier
             if (kb == null || HudKit.TypingInField()) return;
             if (kb.spaceKey.wasPressedThisFrame || kb.rightArrowKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame) Next();
             else if (kb.leftArrowKey.wasPressedThisFrame) Back();
-            else if (kb.escapeKey.wasPressedThisFrame && !UI.HudViews.HasEscape) Leave();
+            else if (kb.escapeKey.wasPressedThisFrame) Leave();
         }
 
         // ---------------------------------------------------------------- the stops

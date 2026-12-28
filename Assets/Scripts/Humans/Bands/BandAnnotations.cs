@@ -149,6 +149,9 @@ namespace Why.Humans.Bands
             /// <summary>The wars, from close by or when one is pointed at.</summary>
             public readonly List<LabelSpec> Wars = new List<LabelSpec>();
 
+            /// <summary>How many men a war left missing, at the bite in the stream's edge, where one is near enough to see it; and its rim there.</summary>
+            public readonly List<(LabelSpec Label, Vector3 Rim)> Missing = new List<(LabelSpec, Vector3)>();
+
             /// <summary>Stands WEST beside its end of the axis, or under it on a tall screen, which ends there.</summary>
             public void PlaceWest(bool tall) => Axis[0].PixelOffset = tall ? UnderWestEnd : ByWestEnd;
         }
@@ -179,12 +182,36 @@ namespace Why.Humans.Bands
             RegisterLineage();
             ViewLabels labels = new ViewLabels();
             foreach (WarInfo w in geometry.Wars) labels.Wars.Add(RegisterWar(ctx, world, w));
+            foreach ((Vector3 rim, Vector3 edge, float share) in geometry.Missing) labels.Missing.Add((Missing(ctx, edge, share), rim));
             RegisterPresentEdge(ctx, world, labels.Edge, labels.Measure);
             TakeAxis(world, labels);
             foreach (LabelSpec wide in labels.Edge) labels.TallEdge.Add(Tall(ctx, wide));
             RegisterPeople(ctx, world, labels.People);
             return labels;
         }
+
+        /// <summary>The words at a bite: how many of every hundred men the wars have left missing there, as the model has it.</summary>
+        static LabelSpec Missing(GraphContext ctx, Vector3 edge, float share)
+        {
+            LabelSpec label = new LabelSpec
+            {
+                Text = $"\u2248 {Mathf.RoundToInt(100 * share)} of 100 men missing",
+                Data = edge,
+                Priority = PeoplePriority,
+                SizePx = 15f,
+                Color = GraphStyle.Text,
+                Align = TextAlignmentOptions.Left,
+                PixelOffset = new Vector2(16, 16),
+                Fallbacks = MissingPlaces,
+                Plate = PlateColor,
+                Undimmed = true,
+                Hidden = true
+            };
+            ctx.Labels.Add(label);
+            return label;
+        }
+
+        static readonly Vector2[] MissingPlaces = { new Vector2(60, 22), new Vector2(120, 26), new Vector2(16, 36), new Vector2(200, 40) };
 
         /// <summary>The way on where the branch ends: the marker that opens the frontier (the HUD hides it there).</summary>
         public static LabelSpec PresentDoor { get; private set; }

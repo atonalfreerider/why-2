@@ -16,7 +16,7 @@ Nobody has tried these: a real phone, a finger, a headset, a stranger. Upright w
 
 ## The cards of the laws and the formulas in the pictures
 
-1. **Life, Civilizations and Everything show no formula** (serious for what they could say; seen). Formulas hang on arcs, and the book gives no law to the long arcs of these three. **Do:** a law for each long arc (`Tools/laws/links.json`, by hand or by `links.py`), no code.
+1. **34 of the 106 steps of the chain carry no law** (read), so their arcs stay bare: in "Civilizations" the long one from algebra to science, for instance. For some there may be none (a blow, a revolution after a lost war). **Do:** a law with a check first, then a pair in `Tools/laws/links.json` that Jev finds fitting; no code. A formula also needs room: a long one is left out where a short one would stand.
 2. **Upright, the present has no list "rules at work here"** (seen): there is no room beside the picture. **Do:** a short line that opens a sheet from below, as the card does. An upright card hides "Signs" and "Go there" under its fold.
 3. **The curve on a card has no mark at the value that was asked for** (small; read).
 4. **L opens the list everywhere but under "Why"**, where it is the key for the laws of survival; there the list opens by a click.
@@ -44,10 +44,9 @@ Nobody has tried these: a real phone, a finger, a headset, a stranger. Upright w
 
 ## Heads
 
-1. **A child reads as a small adult** (seen).
-2. One person's road: turned past 35 degrees it fills the lower right; its slabs are large; its widths do not clearly show 77, 13 and 10 of 100 (seen).
-3. Upright with two people the second head is cut a little at the left edge; beside someone both heads are small (seen).
-4. Beside habilis the hand axe stands too close (small; seen).
+1. One person's road: turned past 35 degrees it fills the lower right; its slabs are large; its widths do not clearly show 77, 13 and 10 of 100 (seen).
+2. Upright with two people the second head is cut a little at the left edge; beside someone both heads are small (seen).
+3. Beside habilis the hand axe stands too close (small; seen).
 
 ## Your life, and the older economy scene
 

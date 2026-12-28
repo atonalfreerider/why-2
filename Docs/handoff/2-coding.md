@@ -78,10 +78,9 @@ In this order of value:
 | | What | List | Files | Effort |
 | --- | --- | --- | --- | --- |
 | **1** | **The phone.** The map is a small strip, the present has no list of its rules, the near looks at the rules use only the middle of the screen. Then an hour with a real one | [land.md](findings/land.md) 1, [new-parts.md](findings/new-parts.md) | `Frontier/FrontierView.cs`, `Laws/LawColumn.cs`, `Laws/Roots/RootsLayer.cs` | high |
-| **2** | **Formulas where there are none.** "Life", "Civilizations" and "Everything" show no law on their long arcs: it needs a law for each arc, no code | [new-parts.md](findings/new-parts.md) | `Tools/laws/links.json`, `links.py` | medium |
-| **3** | **The older economy scene.** Its people are heads now; its ladder, its bedrock, "Where do you stand?" and its overview are still drawn in many lines. It needs an order first ([1-theory.md](1-theory.md)), then hands | [new-parts.md](findings/new-parts.md) | `Economy/Layers/` | high |
-| **4** | What is left on the clock, the map and the Tree | [clock.md](findings/clock.md), [land.md](findings/land.md), [recolour.md](findings/recolour.md), [fate.md](findings/fate.md), [stop.md](findings/stop.md), [tools.md](findings/tools.md) | as named there | medium |
-| **5** | The headset | below | `Xr/` | high |
+| **2** | **The older economy scene.** Its people are heads now; its ladder, its bedrock, "Where do you stand?" and its overview are still drawn in many lines. It needs an order first ([1-theory.md](1-theory.md)), then hands | [new-parts.md](findings/new-parts.md) | `Economy/Layers/` | high |
+| **3** | What is left on the clock, the map and the Tree | [clock.md](findings/clock.md), [land.md](findings/land.md), [recolour.md](findings/recolour.md), [fate.md](findings/fate.md), [stop.md](findings/stop.md), [tools.md](findings/tools.md) | as named there | medium |
+| **4** | The headset | below | `Xr/` | high |
 
 ### Speed: where it stands
 Measured on 27 December 2026 on the owner's computer with nothing else running, three starts each: **2.8 to 3.3 seconds** until the first picture, against 4.2 to 4.5 for the build of 22 December. The files are read after 0.05 s, all is prepared after 2.4 to 2.8 s, the uploads take 1.3 s together. With other programs at work it takes two to three times as long.

@@ -94,10 +94,14 @@ namespace Why.Humans.Bands
         // the men a war took: a bite as deep as their share of all men, open for as long as they are missed
         const float GapY = 0.001f;
         const float GapLeast = 0.004f;        // a smaller share of the men closes the bite
+        const float GapTold = 0.03f;          // and one of this share is told in words, from close by
         const double GapStepMin = 0.5, GapStepGrowth = 0.0025, GapStepOffset = 200;
 
         public readonly SurfaceMeshBuilder Fill = new SurfaceMeshBuilder();
         public readonly SurfaceMeshBuilder Gaps = new SurfaceMeshBuilder();
+
+        /// <summary>Where each bite is deepest: its rim and the stream's edge there (u, y, rho), and the share of all men who are missing.</summary>
+        public readonly List<(Vector3 Rim, Vector3 Edge, float Share)> Missing = new List<(Vector3, Vector3, float)>();
         public readonly LineMeshBuilder Path = new LineMeshBuilder(4_096);
         public readonly LineMeshBuilder LifePath = new LineMeshBuilder(64);
         public readonly LineMeshBuilder Links = new LineMeshBuilder(2_048);
@@ -503,6 +507,7 @@ namespace Why.Humans.Bands
                         float u = DeepTime.Arc(now - year);
                         outer.Add(new Vector3(u, GraphStyle.HumansY + GapY, hi));
                         inner.Add(new Vector3(u, GraphStyle.HumansY + GapY, hi - missing * 0.5f * (hi - lo)));
+                        if (missing > deepest.Share) deepest = (inner[inner.Count - 1], outer[outer.Count - 1], missing);
                         // the moment it has closed ends it (and may be the one the next begins from)
                         if (missing <= GapLeast && inner.Count > 1)
                         {
@@ -524,9 +529,17 @@ namespace Why.Humans.Bands
             }
         }
 
+        (Vector3 Rim, Vector3 Edge, float Share) deepest;
+
         void EndGap(Civ c)
         {
-            if (inner.Count > 1) Gaps.AddBand(inner, outer, colors, GraphIds.Civ(c.Index));
+            if (inner.Count > 1)
+            {
+                Gaps.AddBand(inner, outer, colors, GraphIds.Civ(c.Index));
+                if (deepest.Share >= GapTold) Missing.Add(deepest);
+            }
+
+            deepest = default;
             inner.Clear();
             outer.Clear();
         }

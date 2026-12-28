@@ -170,12 +170,37 @@ namespace Why.Humans.Bands
             float close = presence * Mathf.InverseLerp(WarsFromPx, WarsFullPx, rig.PixelsPerUnit(rig.Pose.Target) / LabelSystem.UiScale);
             wars.Move(Highlighter.IsHighlighted(warIds) ? presence : WarAlpha * close, step);
             NameWars(ctx, close > 0.5f);
+            NameMissing(ctx, rig, presence > 0.5f);
             names.Tick(rig, ctx.Labels, presence > 0.5f);
         }
 
         static void Show(List<LabelSpec> group, bool on)
         {
             foreach (LabelSpec label in group) label.Hidden = !on;
+        }
+
+        /// <summary>A bite of at least this many pixels (at 1080p) is told in words.</summary>
+        const float MissingPx = 7f;
+
+        void NameMissing(GraphContext ctx, CameraRig rig, bool seen)
+        {
+            bool changed = false;
+            foreach ((LabelSpec label, Vector3 rim) in labels.Missing)
+            {
+                bool hidden = !seen;
+                if (seen)
+                {
+                    Vector3 edge = GraphWarp.ToWorld(label.Data.x, label.Data.y, label.Data.z);
+                    float px = (edge - GraphWarp.ToWorld(rim.x, rim.y, rim.z)).magnitude * rig.PixelsPerUnit(edge) / LabelSystem.UiScale;
+                    // a little give, so that it does not come and go at the edge
+                    hidden = px < (label.Hidden ? MissingPx : 0.85f * MissingPx);
+                }
+
+                changed |= hidden != label.Hidden;
+                label.Hidden = hidden;
+            }
+
+            if (changed) ctx.Labels?.MarkDirty();
         }
 
         /// <summary>Names the wars from close by, and from anywhere those that are lit; not the one the tour's arrow names itself.</summary>

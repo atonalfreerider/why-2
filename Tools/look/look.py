@@ -56,7 +56,22 @@ def check(args):
     command = [sys.executable, os.path.join(ROOT, "Tools", "compile-check.py"), "--project", args.project]
     if os.path.isdir(os.path.join(MIRROR, "Library", "ScriptAssemblies")):
         command += ["--refs-from", MIRROR]
-    return subprocess.call(command)
+    return max(subprocess.call(command), tiles(args.project))
+
+
+def tiles(project):
+    """Every way on the sheet of views (key C) has its small picture: without one its tile is a dark frame."""
+    try:
+        with open(os.path.join(project, "Assets/Scripts/UI/HudViews.cs"), encoding="utf-8-sig") as f:
+            ways = re.findall(r"\b(?:Clock|Tree|Told|Next|Present|Scene)\(\"([\w-]+)\"", f.read())
+        kept = {os.path.splitext(n)[0] for n in os.listdir(os.path.join(project, "Assets/Resources/UI/views")) if not n.endswith(".meta")}
+    except OSError as e:
+        print("the sheet of views was not looked at:", e)
+        return 0
+    bare = [w for w in ways if w not in kept]
+    if bare:
+        print("no picture on the sheet of views for:", ", ".join(bare), "(python3 Tools/look/tiles.py --only ...)")
+    return 1 if bare else 0
 
 
 def race(args):

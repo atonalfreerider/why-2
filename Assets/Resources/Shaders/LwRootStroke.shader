@@ -22,6 +22,7 @@ Shader "Why/LwRootStroke"
             #pragma multi_compile_instancing
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "LwWhite.hlsl"
+            #include "LwRootRoom.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
             float4 _LwLook;     // pixels to a unit, how much of it shows, how far the root has grown
@@ -41,6 +42,7 @@ Shader "Why/LwRootStroke"
             {
                 float4 positionCS : SV_POSITION;
                 float4 d : TEXCOORD0;       // from its middle in pixels, half its breadth, how far along the root, whiteness
+                float2 at : TEXCOORD1;      // where on the screen
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -57,6 +59,7 @@ Shader "Why/LwRootStroke"
                 float lit = item < 0.5 ? 0.0 : max(abs(item - _LwLit.x) < 0.5 ? _LwLit.y : 0.0, abs(item - _LwLit.z) < 0.5 ? _LwLit.w : 0.0);
                 o.d = float4(reach, broad, v.what.x, lerp(white, 1.0, lit));
                 o.positionCS = TransformObjectToHClip(p);
+                o.at = LwRootAt(o.positionCS);
                 return o;
             }
 
@@ -67,7 +70,7 @@ Shader "Why/LwRootStroke"
                 float grown = saturate((_LwLook.z - i.d.z) / 26.0);
                 // the tip that grows is white
                 float tip = grown * saturate(1.0 - (_LwLook.z - i.d.z) / 110.0), white = lerp(i.d.w, 1.0, tip * 0.7);
-                cover *= grown * _LwLook.y;
+                cover *= grown * _LwLook.y * LwRootRoom(i.at);
                 return half4(LwWhite(white) * cover, white * cover);
             }
             ENDHLSL

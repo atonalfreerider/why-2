@@ -478,6 +478,7 @@ namespace Why.Laws
         void Put(GraphContext ctx, Camera cam, bool visible)
         {
             put = visible;
+            KeepRoom();
             // (in a headset it stands still: only the view turns it)
             stage.SetPositionAndRotation(RootsFrame.BigBang(GraphWarp.Current), Xr.XrSession.Active ? facing : cam.transform.rotation);
             float deep = Mathf.Max(0.01f, stage.InverseTransformPoint(cam.transform.position).z * -1);
@@ -525,6 +526,29 @@ namespace Why.Laws
             if ((under - labelAt).sqrMagnitude < 1e-6f) return;
             labelAt = label.Data = under;
             ctx.Labels.MarkDirty();
+        }
+
+        static readonly int KeyId = Shader.PropertyToID("_LwRootKey"), ScreenId = Shader.PropertyToID("_LwRootScreen");
+
+        /// <summary>What the words of the app keep of the screen, in canvas units: top of the key and its right edge (an upright screen gives it the whole
+        /// breadth), top of the line of time; on an upright screen, where the drawing is longer than the screen, the foot of the title too. The drawing goes dark there (LwRootRoom.hlsl) and does not answer a pointer.</summary>
+        Vector4 key;
+
+        Vector2 canvas;
+
+        /// <summary>How far down the title reaches on an upright screen, with two lines under the name (canvas units).</summary>
+        const float TitleFoot = 88;
+
+        void KeepRoom()
+        {
+            float top = Director.PanelPlacement.LegendTop;
+            bool tall = ScreenLayout.IsPortrait;
+            Vector2 size = UiFactory.CanvasSize;
+            Vector4 now = Xr.XrSession.Active || top <= 0 ? new Vector4(-100, 0, -100, 1e5f)
+                : new Vector4(top, tall ? 1e5f : Director.PanelPlacement.LegendRight, 62, tall && !GraphRoot.Instance.TourActive ? size.y - TitleFoot : 1e5f);
+            if (now == key && size == canvas) return;
+            Shader.SetGlobalVector(KeyId, key = now);
+            Shader.SetGlobalVector(ScreenId, canvas = size);
         }
 
         Quaternion facing = Quaternion.identity;
@@ -897,7 +921,7 @@ namespace Why.Laws
             // at a press and its release the interface is asked afresh: its own answer is from the last movement, and after a card was closed
             // by key it would still say that the card is under the pointer
             bool ui = Hud.SheetUp || ((released || pressed) && !PointerInput.IsXr ? OverUiNow(screen) : HudKit.PointerOverUi());
-            if (at == null && !ui && !rig.Flying && OnSheet(s, rig.Cam, screen, out Vector2 p))
+            if (at == null && !ui && !rig.Flying && !InKey(screen / UiFactory.CanvasScale) && OnSheet(s, rig.Cam, screen, out Vector2 p))
             {
                 float reach = 9 * LabelSystem.UiScale * s.Layout.star[2] / (place.Radius * pixels);
                 at = Under(s, p, reach);
@@ -953,6 +977,8 @@ namespace Why.Laws
             else if (look < 0 && question >= 0) Look(question, 1.3f, at?.Form?.id);
             else if (LawDesk.Shown != null) LawDesk.Show(null);
         }
+
+        bool InKey(Vector2 at) => at.y < key.z || at.y > key.w || at.y < key.x && at.x < key.y;
 
         static bool Near(Vector2[] line, Vector2 p, float reach)
         {

@@ -27,6 +27,7 @@ Shader "Why/LwRootSign"
             #pragma multi_compile_instancing
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "LwWhite.hlsl"
+            #include "LwRootRoom.hlsl"
 
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
@@ -52,6 +53,7 @@ Shader "Why/LwRootSign"
             {
                 float4 positionCS : SV_POSITION;
                 float3 uv : TEXCOORD0;
+                float2 at : TEXCOORD1;      // where on the screen
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -76,6 +78,7 @@ Shader "Why/LwRootSign"
                 if (_LwHot.z >= -0.5 && abs(question - _LwHot.z) < 0.5) white = 0;
                 o.uv = float3(v.uv.xy, white);
                 o.positionCS = white <= 0.0 ? float4(2, 2, 2, 1) : TransformObjectToHClip(p);
+                o.at = LwRootAt(o.positionCS);
                 return o;
             }
 
@@ -94,7 +97,7 @@ Shader "Why/LwRootSign"
                 }
 
                 s *= 0.25;
-                s *= _LwLook.x;
+                s *= _LwLook.x * LwRootRoom(i.at);
                 return half4(LwWhite(i.uv.z) * s, i.uv.z * s);
             }
             ENDHLSL

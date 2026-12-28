@@ -21,6 +21,7 @@ Shader "Why/LwRootLight"
             #pragma target 3.5
             #pragma multi_compile_instancing
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "LwRootRoom.hlsl"
 
             struct Attributes
             {
@@ -36,6 +37,7 @@ Shader "Why/LwRootLight"
                 float4 positionCS : SV_POSITION;
                 float3 corner : TEXCOORD0;
                 float4 color : TEXCOORD1;
+                float2 at : TEXCOORD2;      // where on the screen
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -54,6 +56,7 @@ Shader "Why/LwRootLight"
                 }
 
                 o.positionCS = TransformWViewToHClip(p);
+                o.at = LwRootAt(o.positionCS);
                 o.corner = float3(v.corner.xy, v.corner.w);
                 o.color = v.color;
                 return o;
@@ -76,7 +79,7 @@ Shader "Why/LwRootLight"
                     k = r.x * r.x * smoothstep(0.0, 0.75, r.y);
                 }
                 else k = exp(-i.corner.x * i.corner.x * 4.0) * (1.0 - smoothstep(0.7, 1.0, abs(i.corner.x)));
-                return half4(i.color.rgb * i.color.a * k, 0);
+                return half4(i.color.rgb * i.color.a * k * LwRootRoom(i.at), 0);
             }
             ENDHLSL
         }

@@ -17,6 +17,7 @@ Shader "Why/LwRootStar"
         HLSLINCLUDE
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
         #include "LwWhite.hlsl"
+        #include "LwRootRoom.hlsl"
 
         TEXTURE2D(_MainTex);
         SAMPLER(sampler_MainTex);
@@ -50,6 +51,7 @@ Shader "Why/LwRootStar"
             {
                 float4 positionCS : SV_POSITION;
                 float2 uv : TEXCOORD0;
+                float2 at : TEXCOORD1;      // where on the screen
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -59,6 +61,7 @@ Shader "Why/LwRootStar"
                 UNITY_SETUP_INSTANCE_ID(v);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
                 o.positionCS = TransformObjectToHClip(v.pos);
+                o.at = LwRootAt(o.positionCS);
                 o.uv = (v.pos.xy + 0.5) * _LwPart.xy;
                 return o;
             }
@@ -68,7 +71,8 @@ Shader "Why/LwRootStar"
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 // (between the threads of the lace it stays dark)
                 float white = pow(saturate(SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv).r), 1.35) * (1.0 + _LwStar.w);
-                return half4(LwWhite(white) * _LwStar.z, saturate(white) * _LwStar.z);
+                float seen = _LwStar.z * LwRootRoom(i.at);
+                return half4(LwWhite(white) * seen, saturate(white) * seen);
             }
             ENDHLSL
         }

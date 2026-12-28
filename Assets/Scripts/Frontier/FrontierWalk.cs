@@ -199,7 +199,7 @@ namespace Why.Frontier
             new Stop { Mode = Mode.Why, Lens = Lens.People, Go = FrontierMode.Open, Says = () => Say("Everything we make grows on one tree.", "Each crown stands on what it needs.") },
             new Stop
             {
-                Mode = Mode.Why, Lens = Lens.People, Go = () => Meet("nvidia"), There = () => Known("nvidia"),
+                Mode = Mode.Why, Lens = Lens.People, Go = () => Meet("tsmc"), There = () => Known("tsmc"),
                 Says = () => Say("Most machines that think run on NVIDIA\u2019s chips.", "Those come from one firm in Taiwan.")
             },
             new Stop

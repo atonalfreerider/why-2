@@ -7,8 +7,8 @@ using Why.UI;
 namespace Why.Frontier
 {
     /// <summary>
-    /// The way from the Tree to one pair of hands: while a crown is picked it is written under what is said of it who works there.
-    /// Whoever is clicked on is found in the river of money, and the crown is behind them.
+    /// The way from the Tree to one pair of hands: while a crown is picked it is written under what is said of it who works there, and in a
+    /// crown one has come near to stands the first of them. Whoever is clicked on is found in the river of money, and the crown is behind them.
     /// </summary>
     public sealed class PersonDoor : GraphModule
     {
@@ -33,6 +33,12 @@ namespace Why.Frontier
         Vector3 laid;
         bool loaded;
 
+        /// <summary>The words in the crown one has come near to; the crowns somebody works at, the best known of them for each; whom the words name now.</summary>
+        readonly LabelSpec here = new LabelSpec { Text = "Who works here", Fixed = true, Hidden = true, OnTop = true, Candidates = false, SizePx = 16, Priority = 70, Align = TextAlignmentOptions.Center, Color = Color.white, Plate = new Color(0.02f, 0.025f, 0.04f, 0.88f) };
+
+        readonly List<(int crown, PersonNet.Work who)> worked = new List<(int, PersonNet.Work)>();
+        PersonNet.Work named;
+
         public override void Init(GraphRoot graphRoot)
         {
             root = graphRoot;
@@ -43,12 +49,69 @@ namespace Why.Frontier
             LabelSystem.KeepClear(line);
         }
 
-        public override void OnLoaded(GraphRoot graphRoot) => loaded = PersonRoot.Stage != null;
+        public override void OnLoaded(GraphRoot graphRoot)
+        {
+            loaded = PersonRoot.Stage != null;
+            if (!loaded) return;
+            worked.Clear();
+            List<PersonNet.Work> all = new List<PersonNet.Work>(PersonState.Net.Works);
+            all.Sort((a, b) => PersonChooser.Rank(a.id).CompareTo(PersonChooser.Rank(b.id)));
+            foreach (PersonNet.Work w in all)
+            {
+                ChainNet.Node node = w.Person ? ChainState.Net.Of(w.at) : null;
+                if (node != null && !worked.Exists(x => x.crown == node.Index)) worked.Add((node.Index, w));
+            }
+
+            here.OnClick = () => FrontierState.Picked = PersonRoot.PickOf(named);
+            root.Labels.Replace(this, new[] { here });
+        }
+
+        /// <summary>From the nearness at which a crown fills a third of the picture it says who works there.</summary>
+        void Near(bool on)
+        {
+            int best = -1;
+            Vector3 stands = default;
+            if (on && ChainGpu.Now != null)
+            {
+                Camera cam = root.Rig.Cam;
+                float w = cam.pixelWidth, h = cam.pixelHeight, most = Mathf.Min(w, h) / 6;
+                for (int i = 0; i < worked.Count; i++)
+                {
+                    int at = worked[i].crown;
+                    Vector3 p = cam.WorldToScreenPoint(ChainRoot.ToWorld(ChainGpu.Now.At[at]));
+                    if (p.z <= 0) continue;
+                    float reach = ChainGpu.Now.Reach[at] * ChainRoot.PixelsAtOne / p.z;
+                    if (reach <= most) continue;
+                    // the words stand at its middle, or, when that is out of the picture, on whatever of it is still in it
+                    Vector3 q = new Vector3(Mathf.Clamp(p.x, 0.25f * w, 0.75f * w), Mathf.Clamp(p.y, 0.3f * h, 0.7f * h), p.z);
+                    if (((Vector2)(q - p)).sqrMagnitude > 0.81f * reach * reach) continue;
+                    (best, most, stands) = (i, reach, q);
+                }
+            }
+
+            bool changed = here.Hidden != best < 0;
+            here.Hidden = best < 0;
+            if (best >= 0)
+            {
+                Vector3 world = root.Rig.Cam.ScreenToWorldPoint(stands);
+                changed |= here.Data != world;
+                here.Data = world;
+                if (named != worked[best].who)
+                {
+                    named = worked[best].who;
+                    root.Labels.SetText(here, $"Who works here: {PersonWords.Someone(named)} \u203A");
+                }
+            }
+
+            if (changed) root.Labels.MarkDirty();
+        }
 
         void Update()
         {
             if (!loaded) return;
             bool on = FrontierHud.Shown && FrontierMode.Now == Mode.Why && PersonState.Self == null && !FrontierState.Placing && !root.TourActive && ChainState.Net.Today && ChainState.Shock == null && ChainScene.Now == Scene.None;
+            // once a crown is open its own line says who works there
+            Near(on && ChainState.Main == null);
             ChainNet.Node now = on ? ChainState.Main : null;
             if (now != null && now != of)
             {
@@ -67,7 +130,7 @@ namespace Why.Frontier
             foreach (FrontierWord w in names) w.Tick(GraphTime.Delta);
         }
 
-        /// <summary>How far from the top of the canvas this line reaches, under the card of the thing; 0: it is not shown.</summary>
+        /// <summary>How far from the top of the canvas this line reaches, under the card of the thing; 0: it is not shown. What is written below begins under it.</summary>
         internal static float Foot { get; private set; }
 
         /// <summary>How far from the left of the canvas it reaches; 0: it is not shown.</summary>

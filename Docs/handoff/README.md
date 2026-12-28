@@ -28,7 +28,7 @@ Half an hour, in this order. **New since 22 December** is marked with a star. Th
 3. ★ **Space**: every blade is exactly a thousand times wider than the next; three ribs between two, ten times each.
 4. ★ **People are heads**: the forebears in "Hominins", each with a mind of its true size, and later everybody else. Do you still miss a body anywhere?
 5. Press **Tab**: the present. ★ The Tree has crowns of plates now, held up by forks; a moat is a set of rings, one for each year a rival would need. Press **1 to 5**; click **NVIDIA**, then **TSMC**; try "What if it stops?".
-6. ★ Zoom into **a person**. What made them comes up as roots, the river runs through the mind, the years ahead leave the brow.
+6. ★ Zoom into **a person**: click **Hospitals** and then “a nurse ›”, or press **/**, write “nurse” and take “A nurse”. What made them comes up as roots, the river runs through the mind, the years ahead leave the brow.
 7. ★ On the card of a firm or a state press **"Coming years"**: what was forecast for it on 27 December and locked.
 8. ★ Press **Space** until "What next". At the end of the row stand **"Who stays"**, a head as solid as its chance to be there still (drag to the end of 2030), and **"Old clocks"**: 39 times the clock was set back, several laws speak, then comes what came, and one sentence says why the nearest was the nearest. Try the warmth of the Earth and pull its clock from 1940 to 2010.
 9. ★ **"Your life"**, at the right end of the bar of time, reads your own file on this computer: your next five years as roads, the narrow places, how you came here. Without such a file it shows Alex Mercer, who does not exist.

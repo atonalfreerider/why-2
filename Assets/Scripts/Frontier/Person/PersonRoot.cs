@@ -370,7 +370,8 @@ namespace Why.Frontier
                 Leaving = true;
                 leftAt = Since;
                 Since = 0;
-                if (FrontierMode.Now == Mode.Why) GraphRoot.Instance.Rig.FlyTo(before, 1.6f);
+                // with nothing picked the whole Tree is seen from its own distance, not from where one stood while something was
+                if (FrontierMode.Now == Mode.Why) GraphRoot.Instance.Rig.FlyTo(FrontierState.Picked == null ? ChainRoot.Opening() : before, 1.6f);
                 // the place the camera had is on their stage: the Tree itself is seen from where it always is
                 else FrontierMode.Forget(Mode.Why);
             }
@@ -453,7 +454,7 @@ namespace Why.Frontier
         static readonly Look[] tall =
         {
             new Look(0, 0.36f, -0.06f, 3.40f, 11, -128), new Look(0, 0.60f, 0.10f, 2.75f, 12, -124), new Look(0, 0.66f, 0.08f, 2.05f, 9, -136),
-            new Look(0, 0.25f, -0.05f, 4.6f, 24, -126), new Look(1.0f, 2.55f, -0.37f, 13.2f, -5, -1.1f), new Look(0, 0.40f, 1.20f, 6.4f, 26, -130), new Look(0, 0.55f, 0.15f, 7.0f, 14, -130)
+            new Look(0, 0.25f, -0.05f, 4.6f, 24, -126), new Look(1.0f, 2.55f, -0.37f, 13.2f, -5, -1.1f), new Look(-0.2f, 0.40f, 1.45f, 7.4f, 26, -130), new Look(0, 0.55f, 0.15f, 7.0f, 14, -130)
         };
 
         /// <summary>A screen longer than those these views were made for shows more above and below, not less at the sides.</summary>
@@ -505,7 +506,14 @@ namespace Why.Frontier
                     l = of[6];
                     l.At.x = 0.5f * (b - a);
                     l.Distance = Upright ? Mathf.Max(l.Distance, 2.32f * apart + 2.4f) : Mathf.Max(l.Distance, 1.14f * apart);
-                                    }
+                    if (Upright && !PersonState.Self.Owns && !PersonState.Beside.Owns)
+                    {
+                        // the narrow picture looks at the middle between them, where they stand, and a little toward the nearer one, who is drawn
+                        // larger: both rings are whole
+                        l.At.z = -0.7f;
+                        l.At += Quaternion.Euler(0, l.Yaw, 0) * new Vector3(-0.2f, 0, 0);
+                    }
+                }
             }
             else
             {
@@ -543,6 +551,15 @@ namespace Why.Frontier
                             over.Distance *= 1.30f;
                         }
 
+                        // wide, the money stands a little higher: its rings end above the question at the foot
+                        if (!Upright && door == Lens.Money) over.At.y -= 0.15f;
+                        // upright on a short screen the key of the strands lies on the rings: a step back and a little higher
+                        if (Upright && door == Lens.Money && s != null && !s.Owns)
+                        {
+                            float cramped = Mathf.InverseLerp(1440, 1280, High);
+                            over.Distance *= 1 + 0.2f * cramped;
+                            over.At.y -= 0.12f * cramped;
+                        }
                         l = Near <= 1 ? Look.Mix(first, over, Near) : Look.Mix(over, of[2], Near - 1);
                         break;
                 }
@@ -552,14 +569,72 @@ namespace Why.Frontier
             float drift = Mathf.SmoothStep(0, 1, (idle - 6) / 8) * 2 * Mathf.Sin((idle - 6) * Mathf.PI * 2 / 40);
             l.Yaw += turn + drift;
             l.Pitch = Mathf.Clamp(l.Pitch + tilt, door == Lens.Attention ? -12 : 4, 44);
+            if (door == Lens.People && PersonState.Beside == null) l = Rooted(l);
             if (aside > 0)
             {
                 // while the viewer places themselves the panel takes the right edge, on a screen held upright the lower half: they stand in the middle of the rest
+                // upright they are to stand whole between the heading and the panel: a step back, the more the shorter the screen
+                float roomy = Mathf.InverseLerp(1280, 1440, High);
+                if (Upright) l.Distance *= Mathf.Lerp(1, Mathf.Lerp(1.26f, 1.07f, roomy), Mathf.SmoothStep(0, 1, aside));
                 float part = Mathf.SmoothStep(0, 1, aside) * 2 * Mathf.Tan(0.5f * 45 * Mathf.Deg2Rad) * l.Distance;
-                l.At += Quaternion.Euler(l.Pitch, l.Yaw, 0) * (Upright ? new Vector3(-0.032f * part, -0.205f * part, 0) : new Vector3(190 * LabelSystem.UiScale / Screen.height * part, 0, 0));
+                l.At += Quaternion.Euler(l.Pitch, l.Yaw, 0) * (Upright ? new Vector3(-0.078f * part, -Mathf.Lerp(0.115f, 0.095f, roomy) * part, 0) : new Vector3(190 * LabelSystem.UiScale / Screen.height * part, 0, 0));
             }
 
             return l;
+        }
+
+        /// <summary>
+        /// While what made them is asked for, the picture goes back and aside: all five ends of the roots are seen, above the words at the
+        /// foot, with room for a name at the left of each, and the head stays under the heading.
+        /// </summary>
+        static Look Rooted(Look l)
+        {
+            PersonThreads roots = PersonThreads.Now;
+            PersonCast cast = PersonCast.Now;
+            if (roots == null || roots.Asked <= 0 || cast?.Two[0].Self == null || !cast.Two[0].Self.Work.Person) return l;
+            Camera cam = GraphRoot.Instance.Rig.Cam;
+            float high = cam.pixelHeight / LabelSystem.UiScale, wide = Width, tan = Mathf.Tan(0.5f * cam.fieldOfView * Mathf.Deg2Rad);
+            // where the top of the head may come, how low the roots may end, and where the leftmost of them; units from the top and the left
+            float ceiling = Upright ? 500 : 240, floor = high + (Upright ? PersonWords.Foot - 10 : -150), left = Upright ? 134 : 150;
+            Look to = l;
+            // nearer and farther things move unequally: a few rounds settle it
+            for (int round = 0; round < 3; round++)
+            {
+                Quaternion turned = Quaternion.Euler(to.Pitch, to.Yaw, 0), back = Quaternion.Inverse(turned);
+                Vector3 eye = to.At - turned * Vector3.forward * to.Distance;
+                Vector2 See(Vector3 p)
+                {
+                    Vector3 v = back * (p - eye);
+                    float half = 0.5f * high / (Mathf.Max(0.1f, v.z) * tan);
+                    return new Vector2(0.5f * wide + v.x * half, 0.5f * high - v.y * half);
+                }
+
+                float top = See(cast.Two[0].Body.Top).y, foot = top, edge = wide;
+                for (int i = 0; i < PersonThreads.Causes; i++)
+                {
+                    Vector2 p = See(cast.Two[0].Head + roots.End[i]);
+                    foot = Mathf.Max(foot, p.y);
+                    edge = Mathf.Min(edge, p.x);
+                }
+
+                // on a tall screen the rings round them are not to be cut off at the right either
+                float rim = edge;
+                if (Upright && cast.Moat.Stands(0))
+                {
+                    float outer = cast.Moat.Outer(0, out Vector3 middle);
+                    for (int i = 0; i < 16; i++) rim = Mathf.Max(rim, See(middle + outer * new Vector3(Mathf.Cos(Mathf.PI / 8 * i), 0, Mathf.Sin(Mathf.PI / 8 * i))).x);
+                }
+
+                // everything draws together about the middle of the picture, then moves as far as it still must
+                float far = Mathf.Max(1, (foot - top) / (floor - ceiling), (rim - edge) / (wide - 12 - left));
+                float shift = left - (0.5f * wide + (edge - 0.5f * wide) / far);
+                float right = Upright ? Mathf.Min(shift, wide - 12 - (0.5f * wide + (rim - 0.5f * wide) / far)) : Mathf.Max(0, shift), up = 0.5f * high + (foot - 0.5f * high) / far - floor;
+                to.Distance *= far;
+                float metre = 2 * tan * to.Distance / high;
+                to.At -= turned * new Vector3(right * metre, Mathf.Max(0, up) * metre, 0);
+            }
+
+            return Look.Mix(l, to, Mathf.SmoothStep(0, 1, roots.Asked));
         }
 
         static CameraPose PoseOf(Look l) => new CameraPose { Target = Stage.TransformPoint(l.At), Distance = l.Distance * Stage.lossyScale.x, Pitch = l.Pitch, Yaw = l.Yaw };
@@ -750,8 +825,9 @@ namespace Why.Frontier
             facing = drawn <= 0 ? Facing() : Mathf.LerpAngle(facing, Facing(), 1 - Mathf.Exp(-3 * dt));
             swung = Leaving ? swung * Mathf.Exp(-5 * dt) : 0.8f * Mathf.DeltaAngle((Upright ? tall : wide)[0].Yaw, now.Yaw);
             Quaternion round = Quaternion.Euler(0, swung, 0), looks = round * Quaternion.Euler(0, facing, 0);
-            // at Power a tall screen has the words at the head right where its top would be: it stands lower there
-            float low = !Upright || door != Lens.Power || PersonState.Self == null ? 0 : PersonState.Beside != null ? 0.9f * Mathf.InverseLerp(1400, 1280, High) : PersonState.Self.Owns ? 0.8f : 0;
+            // at Power a tall screen has the words at the head right where its top would be: it stands lower there. Where the heading is three
+            // lines and the way to them stands under it, the golden ring begins under both
+            float low = !Upright || PersonState.Self == null ? 0 : door == Lens.People && PersonState.Beside == null ? 0.8f : door == Lens.People ? 0.7f * Mathf.InverseLerp(1400, 1280, High) : door != Lens.Power ? PersonState.Beside != null ? 0.7f * Mathf.InverseLerp(1400, 1280, High) : 0 : PersonState.Beside != null ? 0.9f * Mathf.InverseLerp(1400, 1280, High) : PersonState.Self.Owns ? 0.8f : 0;
             lowered = drawn <= 0 ? low : Mathf.Lerp(lowered, low, 1 - Mathf.Exp(-3 * dt));
             // behind two it stands in the middle, over both
             if (PersonState.Self != null && PersonState.Beside != null)

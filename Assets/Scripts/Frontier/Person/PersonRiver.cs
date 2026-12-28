@@ -320,6 +320,16 @@ namespace Why.Frontier
         /// <summary>How much of it has come from the Tree, 0 to 1.</summary>
         public float Arrived = 1;
 
+        /// <summary>The way as it was last laid and is drawn, piece k of so many, on the stage: its middle, half its breadth across it, its light.</summary>
+        public void Course(int k, int of, out Vector3 at, out Vector3 half, out float light)
+        {
+            int i = k * (Steps - 1) / of;
+            Vector4 c = courseT[i], across = courseT[Steps + i];
+            at = Shift + new Vector3(c.x, c.y, -c.z);
+            half = new Vector3(across.x, across.y, -across.z) * (0.5f * Breadth * c.w);
+            light = across.w;
+        }
+
         /// <summary>Lays the way of the river: straight through the head, and ahead on to the limb of the crown it comes from. bend: how much it turns aside behind.</summary>
         public void Lay(float bend)
         {

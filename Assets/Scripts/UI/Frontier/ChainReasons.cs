@@ -1319,6 +1319,11 @@ namespace Why.UI
                 Vector3 at = ChainGpu.Now.At[n.Index], p = OnCanvas(at);
                 float reach = ChainGpu.Now.Reach[n.Index] * ChainRoot.PixelsAtOne / Mathf.Max(0.1f, p.z) / Mathf.Max(1e-4f, canvas.scaleFactor);
                 y = levelAt = Mathf.Round(p.y);
+                // where its words would lie on the line that says who works there, they begin under that line
+                float door = size.y - PersonDoor.Foot;
+                // upright that line runs from the left edge as this one does: there the rule itself keeps out from under it too
+                float stands = !upright || above ? over.rectTransform.sizeDelta.y : 0;
+                if (PersonDoor.Foot > 0 && y + 6 + stands > door && y - 7 - under.rectTransform.sizeDelta.y < door + 26) y = Mathf.Round(door - stands - 10);
                 // it comes close to the thing itself; where a name stands at its height, <see cref="Ends"/> stops it before the name
                 x1 = p.x - Mathf.Max(reach + 24, upright ? 50 : 60);
                 float room = Mathf.Max(over.rectTransform.sizeDelta.x, under.rectTransform.sizeDelta.x);

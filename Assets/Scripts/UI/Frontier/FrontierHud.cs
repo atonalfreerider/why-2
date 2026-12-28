@@ -118,17 +118,21 @@ namespace Why.UI
             lenses.Keys(kb);
             modes.Keys(kb);
             if (kb.digit0Key.wasPressedThisFrame) FrontierReadout.World();
-            // the pointer lets go of the pick by itself; with no card open the same key stops the placing, and after that, near the ground of the
-            // map with nothing picked, it leads back to the whole of it
-            if (!kb.escapeKey.wasPressedThisFrame || cardWasOpen) return;
+            // the pointer lets go of the pick by itself; over the field of all work the key closes the field alone. With no card open it stops the
+            // placing, and after that, near the ground of the map with nothing picked, it leads back to the whole of it
+            if (!kb.escapeKey.wasPressedThisFrame || cardWasOpen || PersonState.Choosing || chose) return;
             if (FrontierState.Placing) FrontierState.Placing = false;
             else if (FrontierMode.Now == Mode.Where && FrontierState.Picked == null && !FrontierWalk.Running && !Hud.SheetUp && root.CurrentPreset?.Id == FrontierRoot.View &&
                      FrontierRoot.Distance < 0.6f * root.CurrentPreset.Pose().Distance)
                 FrontierPlaces.GoWorld();
         }
 
+        /// <summary>Whether the field of all work was open when this frame ended: the key that closes it must not reach further.</summary>
+        bool chose;
+
         void LateUpdate()
         {
+            chose = PersonState.Choosing;
             float dt = GraphTime.Delta;
             fade.Tick(dt);
             shadeFade.Tick(dt);

@@ -367,6 +367,7 @@ Judge it by the five questions in `design/why.md`, against the three modes as th
 - **The terms of the Correlates of War data.** Two clocks (new wars, the strength of the great powers) and nothing else wait for them. The page says that by downloading one agrees: no commercial use, name every data set, hand it to no third party without written leave. Copies lie on the owner's computer only, unread by any result; nothing of them is in the repository. With a yes the two clocks are run and shown; with a no the copies are deleted.
 - **Six portraits that are cut at the head** (Hatshepsut, Confucius, the Buddha, Augustus, Newton, Einstein). A better cut needs their pictures again, 960 pixels wide, free, from Wikimedia Commons; the copies are not on the computer any more. Nothing is downloaded without a yes.
 - **Two series whose pages name no licence**, the yearly counts of wolves on Isle Royale and the weekly cases of measles. They are shown as bare counts with their source named. With a no they leave the old clocks.
+- **Seven places where the recorded voice and the picture part** since the drawing changed; they are listed in [3-video.md](3-video.md) (V2). New words need the voice; until then they stay as they are.
 
 ## 8. Where to start
 

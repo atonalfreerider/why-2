@@ -66,8 +66,11 @@ namespace Why.Frontier
         /// <summary>Plays a law (by its number; round and round), and takes the stage for it.</summary>
         public static void Open(int number)
         {
-            if (All.Count == 0 || FrontierMode.Now != Mode.Why || !ChainRoot.Ready || !ChainState.Net.Today) return;
+            if (All.Count == 0 || FrontierMode.Now != Mode.Why || !ChainRoot.Ready) return;
             number = (number % All.Count + All.Count) % All.Count;
+            // whoever comes from the map meets the tree in the year they left it in: it turns to today first, and the law waits for it
+            asked = ChainState.Net.Today || FrontierState.Year != FrontierState.Today ? -1 : number;
+            if (!ChainState.Net.Today) return;
             if (Now == number && ChainScene.Now == Scene.Law) return;
             bool first = ChainScene.Now != Scene.Law;
             Now = Last = number;
@@ -94,7 +97,21 @@ namespace Why.Frontier
             if (Now >= 0) Open(Now + by);
         }
 
-        public static void Close() => ChainScene.End(Scene.Law);
+        public static void Close()
+        {
+            asked = -1;
+            ChainScene.End(Scene.Law);
+        }
+
+        /// <summary>The law that was asked for while the tree still stood in another year; -1: none.</summary>
+        static int asked = -1;
+
+        internal static void Tick()
+        {
+            if (asked < 0) return;
+            if (FrontierMode.Now != Mode.Why || FrontierState.Year != FrontierState.Today || ChainScene.Now != Scene.None) asked = -1;
+            else if (ChainState.Net.Today) Open(asked);
+        }
 
         /// <summary>The play from its beginning.</summary>
         internal static void Again()
@@ -105,7 +122,7 @@ namespace Why.Frontier
         /// <summary>After everything was set up anew.</summary>
         internal static void Reset()
         {
-            Now = -1;
+            Now = asked = -1;
             Last = 0;
             played = false;
             Held = -1;

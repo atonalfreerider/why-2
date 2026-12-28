@@ -48,12 +48,11 @@ life views. Life dissolves before the human branch; only our lineage rises into 
 300,000 years ago).
 
 **Calories flow upward.** The food-chain order is also drawn as what it means: every level lives on the
-calories of the level beneath it. In the life views, at three moments - the Devonian seas, the age of
-dinosaurs and the Miocene grasslands - green arcs carry energy from producers to herbivores, predators and
-top predators between their actual branches (green algae, crustaceans, cephalopods, sharks; cycads, leaf
-beetles, amphibians, crocodilians; grasses, moths, swallows, falcons). Only roughly 10% of the energy passes
-each step, so every arc is about ten times thinner and dimmer than the one before, and its pulses run from
-prey to predator, inward toward our lineage.
+calories of the level beneath it. At three moments - the Devonian seas, the age of dinosaurs and the Miocene
+grasslands - a pyramid of cut slabs stands on the tree: plants below, plant eaters on them, hunters on top, each
+step a tenth of the one it lives on in volume, because only roughly 10% of the energy passes a step: of ten shards of
+light one climbs, nine leave as heat. While the tour speaks of them the steps carry the names of real families of that age (grasses, moths, swallows,
+falcons); each chain is checked against the data when the picture is built.
 
 **Beneath the humans - domination.** Under the people lies the life they control - livestock and crops, in
 green, by the land it takes - and beneath that the matter they dig up - fuels, ores and minerals, in red, by the

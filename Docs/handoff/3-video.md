@@ -48,13 +48,20 @@ it is not in this folder any more, and the app has changed much since.
 
 Result: `Docs/handoff/scripts/present-walk.json` in the format of `tour_narration.json`, and `present-walk.md` to read it: for each stop what one sees, the words, the seconds, the source of each number.
 
-**V2. The clock's tour, repaired on paper.** Its pictures have changed. Stops that describe what cannot be seen: 32 `mammals_radiate` and 33 `calorie_flow` (the green tier is now a layered cake, each layer a tenth of the one below), 43 `population_curve`, 44 `lifespans_gender` and 55 `world_wars` (one must be
-close to see women's and men's halves; the coding track changes the flights). Stop 12 `galaxies_split` was reworded on the screen, its spoken words are old. Stop 66 `convergence` says all three layers arrive together: at Now stand the blue streams and the red thread, the green ends before the branch. Stop 62 `smv_scale` and stop 44 `population_curve` now read "many people" on the screen; the recorded voice still says N. The end no longer leads into the economy but into the present ("It will return, in money, when we reach the economy", `calorie_flow`; the last three stops).
+**V2. The clock's tour, repaired on paper.** Its pictures have changed. Seven places where the voice and the picture part (counted as of 28 December 2026, with the silent stop 8 `rules`):
+- 33 `mammals_radiate` and 34 `calorie_flow`: the food chain is a layered cake now, each layer a tenth of the one below; there are no arcs that thin out. And "It will return, in money, when we reach the economy" (34) promises a scene the tour no longer leads to: it ends in the present.
+- 13 `galaxies_split`: "Other galaxies drift outward, away from our track ... Watch the red layer spread and thin as space keeps expanding." Our own line no longer sends anything out; the blades are sizes, each a thousand times wider than the next, and they do not move (orders [S32](orders/S32-one-white-root-and-blades-that-turn-back.md) and [S37](orders/S37-blades-without-an-end.md)).
+- 16 `sun_planets`: "The leftover disk built Jupiter and the other planets. Watch them split off here onto their own outer tracks." No tracks of planets are drawn.
+- 66 `convergence`: "all three levels arrive together." At Now stand the blue streams and the red thread; the green ends before the branch.
+- 67 `step_back`: "Explore any era and follow the lines from cause to effect." There are no such lines any more; beside the moments stand the equations of the laws that brought them about.
+- In the older economy scene, 15 `atom_person`: "Where they stand on this hillside". The person stands alone there, without a hill.
+
+The stops one had to see from near (44 `population_curve`, 45 `lifespans_gender`, 56 `world_wars`) are flown close since 28 December, and "a number of people shown on screen" (44, 62) still fits: the key counts them.
 Walk through all 67 against the pictures of `look.py test` and list every stop where word and picture part. Result: `Docs/handoff/scripts/tour-changes.md`, old words beside new ones. Change `tour_narration.json` only after the owner has read them.
 
-Proposed words for two of them, on paper only, 27 December 2026 (the spoken text in `tour.json` is unchanged):
-- 32 `mammals_radiate`: "With the dinosaurs gone, placental mammals radiated into the empty niches: whales, bats, horses, cats, dogs and primates. The little layered cakes above the tree show who lives on whom: plants below, plant eaters on them, hunters on top."
-- 33 `calorie_flow`: "Plants capture sunlight, and every step up passes on only about a tenth of the energy. So each layer of the cake is a tenth of the one below. Grasses feed moths, moths feed swallows, swallows feed falcons, and very few falcons can live on it."
+Proposed words for two of them, on paper only, 27 December 2026 (the spoken text in `tour_narration.json` is unchanged):
+- 33 `mammals_radiate`: "With the dinosaurs gone, placental mammals radiated into the empty niches: whales, bats, horses, cats, dogs and primates. The little layered cakes above the tree show who lives on whom: plants below, plant eaters on them, hunters on top."
+- 34 `calorie_flow`: "Plants capture sunlight, and every step up passes on only about a tenth of the energy. So each layer of the cake is a tenth of the one below. Grasses feed moths, moths feed swallows, swallows feed falcons, and very few falcons can live on it."
 
 **V3. Five short films**, 60 to 90 seconds each, as scripts with pictures. Each has one question and one answer:
 - *Who can be pushed out?* Deep and shallow moats, NVIDIA beside TSMC beside OpenAI.

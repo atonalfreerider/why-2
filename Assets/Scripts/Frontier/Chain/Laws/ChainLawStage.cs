@@ -509,6 +509,7 @@ namespace Why.Frontier
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
             if (now != this) return;
+            ChainLaws.Tick();
             Plays(rig);
         }
 

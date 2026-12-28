@@ -414,7 +414,8 @@ why.x86_64 -smoketest -screenshots DIR -smokeonly none -smokescene why -smokeext
 A line is a name and settings: `usa x=-4.6 z=0.6 y=0.1 yaw=0 pitch=40 dist=2.2 year=2040 wait=1.5`, `city=New_York`,
 `zone=IND rank=0.3` (the place where people of that rank stand; `zone=` needs its `rank=`), `view=overview`, `lens=money`, `sea=10000` and `goal=1000000`
 (dollars), `true=1`, `loose=.7`, `pick=.5,.5` (what a click there would pick, in shares of the screen). `over=USA` flies to a land, `as=pay` lays the lands out by one lever,
-`pickland=CHN` picks one. A layer adds settings of its own with `FrontierShots.Setting("key", …)`. The log says what a frame costs at each stop.
+`pickland=CHN` picks one. A layer adds settings of its own with `FrontierShots.Setting("key", …)`. The log says what a frame costs at each stop;
+with `slow=1` it names every frame of that line that took longer than 50 ms, and which layers took them (also on the way there).
 
 The list also has hands, which go through the input system and so meet the same panels, labels and lands as a viewer's:
 `press=.45,.94` clicks, `press=.05,.75,.05,.55` drags, `twice=`, `scroll=.5,.5,6`, `mouse=`, `key=Tab,Digit2`, `type=New_York`.

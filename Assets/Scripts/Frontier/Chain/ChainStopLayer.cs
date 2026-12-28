@@ -48,6 +48,10 @@ namespace Why.Frontier
             public LabelSpec Spec;
             public string Said;
 
+            /// <summary>Of what its words were made last: how much is left, the month, and whether all runs again.</summary>
+            public float Left, Since;
+            public bool Back;
+
             /// <summary>Half as wide and as high as its letters, label pixels; what one sees of its crown (<see cref="ChainSpots.Outline"/>); and the places it may take, the best first.</summary>
             public Vector2 Half;
             public Rect Shape;
@@ -475,8 +479,10 @@ namespace Why.Frontier
             foreach (Name name in names)
             {
                 int i = name.Node.Index;
-                float left = ChainState.Left(i);
-                string under = told.Under(name.Node, left, ChainState.Months);
+                float left = ChainState.Left(i), since = ChainState.Months;
+                // asked only when something of it is another than a frame ago
+                string under = name.Said != null && left == name.Left && since == name.Since && ChainState.Returning == name.Back ? name.Said : told.Under(name.Node, left, since);
+                (name.Left, name.Since, name.Back) = (left, since, ChainState.Returning);
                 if (under != name.Said)
                 {
                     name.Said = under;

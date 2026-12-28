@@ -46,8 +46,17 @@ namespace Why.Laws
             /// <summary>Stands on this line (from the top, canvas units): what is at it does not move, so that a bar rises out of it.</summary>
             public float Foot;
 
+            /// <summary>How much farther than by a hair a loose piece drifts: 0 as usual, 1 twice as far.</summary>
+            public float Sway;
+
             public static Style Of(int tier, float bright = 1) => new Style { Tier = tier, Bright = bright, Dark = 1e6f, Id = -1, Lasts = 0.5f };
         }
+
+        /// <summary>The id of a piece that belongs to another and is gone while the pointer rests on a third.</summary>
+        public static int OnlyWith(int id) => -2 - id;
+
+        /// <summary>The id of a piece that is there only while the pointer rests on another.</summary>
+        public static int ComesWith(int id) => -1000 - id;
 
         readonly List<Vector3> at = new List<Vector3>(4096);
         readonly List<Vector4> corner = new List<Vector4>(4096), turns = new List<Vector4>(4096), more = new List<Vector4>(4096), from = new List<Vector4>(4096), other = new List<Vector4>(4096);
@@ -88,7 +97,7 @@ namespace Why.Laws
             turns.Add(new Vector4(lit.x, lit.y, lit.z, s.Tier));
             more.Add(new Vector4(chance, s.At, s.Dark, s.Bright));
             Vector2 comes = s.Foot > 0 && p.y > s.Foot - 8 ? Vector2.zero : s.From;
-            from.Add(new Vector4(comes.x * unit, -comes.y * unit, 0, s.Id));
+            from.Add(new Vector4(comes.x * unit, -comes.y * unit, s.Sway, s.Id));
             other.Add(new Vector4(s.Lasts, s.Edge, s.Hidden ? 1 : 0, piece));
         }
 
@@ -162,6 +171,19 @@ namespace Why.Laws
             Vector2 topA = a + up * h + along * skew, topB = b + up * h, midA = a, midB = b - along * (0.25f * skew), lowA = a - up * h + along * (0.35f * skew), lowB = b - up * h - along * skew;
             Quad(topA, 0, topB, 0, midB, d, midA, d, true, true, false, true, s);
             Quad(midA, d, midB, d, lowB, 0, lowA, 0, false, true, true, true, s);
+        }
+
+        /// <summary>A splinter that lies along its way: a ridge from tail to nose, a lit side and a dark one.</summary>
+        public void Shard(Vector2 c, Vector2 along, float length, float thick, in Style s)
+        {
+            piece = Chance();
+            Vector2 up = new Vector2(along.y, -along.x);
+            if (up.y > 0 || up.y == 0 && up.x > 0) up = -up;
+            Vector2 tail = c - along * (0.5f * length), nose = c + along * (0.5f * length);
+            Vector2 high = c + up * (0.5f * thick) - along * (0.14f * length), low = c - up * (0.5f * thick) + along * (0.10f * length);
+            float d = 0.5f * thick;
+            Tri(tail, 0, high, 0, nose, d, new Vector3(1, 0.4f, 1), s);
+            Tri(tail, 0, nose, d, low, 0, new Vector3(1, 1, 0.4f), s);
         }
 
         /// <summary>A slab that stands upright, of the curtain or of a bar of a chart: two long faces and a ridge.</summary>

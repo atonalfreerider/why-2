@@ -2,12 +2,14 @@
 
     python3 Tools/laws/now/export.py            writes the file
     python3 Tools/laws/now/export.py --check    says whether it is up to date
+    python3 Tools/laws/now/export.py --words    writes only the words of the file anew (words.py); no number in it changes
     python3 Tools/laws/now/export.py --try DIR  true lines, INVENTED forecasts and chances: only for building the picture ("try": true in the file)
 """
 import json
 import math
 import pathlib
 import random
+import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -20,36 +22,67 @@ OUT = HERE.parents[2] / "Assets/Resources/Data/frontier/months.json"
 BACK = 3.05                                                # years of the past that the picture may show
 MADE = {"Machines that move": "Wheels", "What machines can do": "Machines", "What it costs, who uses it": "Use", "The money": "Money", "Power and matter": "Building", "Work": "Work", "States": "States", "Prices": "Prices"}
 
+INSIDE = re.compile(r"\.(json|py|md|txt|csv)\b|\b(Tools|Docs|Assets|Builds|LocalPersonal)/")
+
 
 def r4(v):
     return float(f"{v:.4g}")
 
 
 def sources():
-    """Where each line was read: the first source it names."""
+    """Where each line was read: where most of its counts stand, and where the last one does if that is another place."""
     out = {}
     for p in sorted((now.HERE / "data").glob("P*.json")):
         d = json.loads(p.read_text(encoding="utf-8"))
         for x in d["lines"]:
-            n = next((q["src"] for q in reversed(x["points"]) if q.get("src") is not None), None)
-            s = d["sources"][n] if isinstance(n, int) and 0 <= n < len(d["sources"]) else {}
-            out[x["id"]] = {"name": x["name"], "source": s.get("name", ""), "url": s.get("url", "")}
+            at = [q["src"] for q in x["points"] if isinstance(q.get("src"), int) and 0 <= q["src"] < len(d["sources"])]
+            most = max(reversed(at), key=at.count) if at else None
+            s, last = (d["sources"][most], d["sources"][at[-1]]) if at else ({}, {})
+            out[x["id"]] = {"name": x["name"], "source": s.get("name", "") + ("; the last count: " + last["name"] if last.get("name") and last is not s else ""), "url": s.get("url", "")}
     return out
 
 
-def past(x, law):
-    """What the law that speaks today said at the six clocks before, and what came."""
-    out = []
+def past(x, rows, q50, q80):
+    """What this way of reckoning, learned on all other lines, would have said at the six clocks before, and what came."""
+    out, others = [], [r for r in rows if r["line"] != x.id]
     for clock, target in now.CLOCKS:
         if target == now.TODAY:
             newest = max((d for d, _, k in x.rows if k <= now.TODAY), default=clock) if not x.best else now.TODAY
             target = min(target, newest)
             if (target - clock).days < 90:
                 continue
-        z, came = now.say(law, x, clock, target), x.truth(target)
-        if z is not None and came is not None and len(x.seen(clock)) >= 2:
-            out.append([round(now.at(clock), 3), round(now.at(target), 3), r4(now.out(z, x.scale)), r4(now.out(came, x.scale))])
+        f, came = now.forecast(x, others, q50, q80, clock, target) if len(x.seen(clock)) >= 2 else None, x.truth(target)
+        if f is not None and came is not None:
+            out.append([round(now.at(clock), 3), round(now.at(target), 3), r4(f["middle"]), r4(now.out(came, x.scale))])
     return out
+
+
+def called(x):
+    """A line as it stands on the screen; what a piece of a word is, is said wherever one is counted."""
+    short, group, made, unit, say = words.W[x["id"]]
+    if "pieces of words" in unit:
+        say = (say + " " + words.PIECE).strip()
+    return {**x, "name": short, "unit": unit, "group": group, "made": made, "glance": words.GLANCE.index(x["id"]) + 1 if x["id"] in words.GLANCE else 0, "say": say}
+
+
+def asked(q):
+    """A question as it stands on the screen."""
+    return {**q, **words.ASKS.get(q["id"], {}), "matters": words.MATTERS.index(q["id"]) + 1 if q["id"] in words.MATTERS else 0}
+
+
+def readable(b):
+    """No word for the screen may speak of our own files."""
+    for x in b["lines"] + b["asks"]:
+        for k, v in x.items():
+            if k != "url" and isinstance(v, str) and INSIDE.search(v):
+                sys.exit(f"{x['id']}: \"{v}\" names a file; say it in words (words.py)")
+    return b
+
+
+def reworded():
+    """The file that is there, its words written anew."""
+    b = json.loads(OUT.read_text(encoding="utf-8"))
+    return {**b, "groups": words.GROUPS, "laws": words.LAWS, "lines": [called(x) for x in b["lines"]], "asks": [asked(q) for q in b["asks"]]}
 
 
 def book(tried=None):
@@ -58,6 +91,7 @@ def book(tried=None):
         kinds = json.loads((HERE / "kinds.json").read_text(encoding="utf-8"))
         (now.HERE / "kinds.json").write_text(json.dumps(kinds), encoding="utf-8")
     lines = {x.id: x for x in now.load()}
+    rows, q50, q80 = now.report(list(lines.values()), show=False)
     where, rng = sources(), random.Random(6)
     if tried:
         said, asks = {}, []
@@ -91,18 +125,18 @@ def book(tried=None):
         full = where.get(i) or {"name": x.name, "source": where.get("capex-msft-cash", {}).get("source", ""), "url": where.get("capex-msft-cash", {}).get("url", "")}
         out.append({"id": i, "name": short, "full": x.name, "unit": unit, "group": group, "made": made, "glance": words.GLANCE.index(i) + 1 if i in words.GLANCE else 0, "scale": x.scale, "record": bool(x.best),
                     "say": say, "law": f["law"], "of": f["of"], "now": f["now"], "middle": f["middle"], "half": f["half"], "eighty": f["eighty"],
-                    "points": [[round(t, 3), r4(now.out(z, x.scale))] for t, z in pts], "past": [] if x.closed else past(x, f["law"]),
+                    "points": [[round(t, 3), r4(now.out(z, x.scale))] for t, z in pts], "past": [] if x.closed else past(x, rows, q50, q80), **{k: f[k] for k in ("whole", "halved", "beside") if f.get(k)},
                     "asks": [q["id"] for q in asks if q.get("from") == i], "source": full["source"], "url": full["url"]})
     made = {x["id"]: x["made"] for x in out}
     for q in asks:
         q["group"] = MADE[q["group"]]
         q["made"] = made.get(q.get("from")) or {"Machines": "mind", "Use": "mind", "Wheels": "matter", "Building": "matter", "Work": "mind"}.get(q["group"], "money")
-    return {**({"try": True} if tried else {}), "made": "2026-12-28", "for": questions.END, "today": round(now.at(now.TODAY), 3), "end": round(now.at(now.TARGET), 3), "groups": words.GROUPS, "laws": words.LAWS, "lines": out, "asks": asks}
+    return {**({"try": True} if tried else {}), "made": "2026-12-28", "for": questions.END, "today": round(now.at(now.TODAY), 3), "end": round(now.at(now.TARGET), 3), "groups": words.GROUPS, "laws": words.LAWS, "lines": [called(x) for x in out], "asks": [asked(q) for q in asks]}
 
 
 def main():
     tried = sys.argv[sys.argv.index("--try") + 1] if "--try" in sys.argv else None
-    text = json.dumps(book(tried), ensure_ascii=False, separators=(",", ":")) + "\n"
+    text = json.dumps(readable(reworded() if "--words" in sys.argv else book(tried)), ensure_ascii=False, separators=(",", ":")) + "\n"
     if "--check" in sys.argv:
         sys.exit(0 if OUT.exists() and OUT.read_text(encoding="utf-8") == text else "months.json is older than what it is made from: run export.py")
     OUT.write_text(text, encoding="utf-8")

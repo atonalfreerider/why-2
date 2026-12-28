@@ -517,10 +517,10 @@ namespace Why.UI
             }
 
             nothing.gameObject.SetActive(count == 0);
-            // a law's name and whose it is are longer than a place's: the list grows for them on a wide screen
-            bool laws = false;
-            for (int i = 0; i < count; i++) laws |= found[i].Pick?.Data is Why.Laws.Law;
-            if (beside) Widen(laws ? 440 : Width);
+            // a law's name and whose it is, or a line of the next six months, are longer than a place's: the list grows for them on a wide screen
+            bool grows = false;
+            for (int i = 0; i < count; i++) grows |= found[i].Pick?.Data is Why.Laws.Law || found[i].Pick?.Kind == Why.Laws.MonthsLayer.Kind;
+            if (beside) Widen(grows ? 440 : Width);
             Size();
         }
 

@@ -1,8 +1,11 @@
 """What each line of the next six months is called on the screen, in which group it stands and what it is made of (mind, matter, life; money and
-prices are grey). The first of a group stand first. Those with a sentence are among the headlines of the first glance.
+prices are grey). The first of a group stand first. A sentence stands on the card of its line.
 
-    id: (short name, group, made of, unit in plain words, sentence for the headlines)
+    id: (short name, group, made of, unit in plain words, sentence)
+
+A unit that begins with a comma is said after "now": "82 now, where February 2020 was 100".
 """
+PIECE = "A piece is about three quarters of an English word."
 GROUPS = ["Machines", "Use", "Money", "Building", "Work", "Wheels", "States", "Prices"]
 W = {
     # what machines can do
@@ -10,10 +13,10 @@ W = {
     "metr-80-nov": ("Longest task it finishes surely", "Machines", "mind", "minutes", ""),
     "rli": ("Paid remote projects done well", "Machines", "mind", "of 100", "Of 100 real jobs that people were paid for from afar, how many a machine does well enough."),
     "osworld-2": ("Work at a computer screen", "Machines", "mind", "of 100", ""),
-    "hle": ("The hardest exam", "Machines", "mind", "of 100", ""),
+    "hle": ("The hardest exam", "Machines", "mind", "of 100", "Of 100 questions that experts wrote to be too hard for machines, how many the best one answers."),
     "arc-agi-3": ("New games without a manual", "Machines", "mind", "of 100", ""),
     "price-o1": ("Price of the same thought", "Machines", "money", "dollars for a million pieces of words", "What it costs to have a machine think as well as the best one did in December 2024."),
-    "compute-max": ("Largest training run", "Machines", "matter", "steps of reckoning", ""),
+    "compute-max": ("Largest training run", "Machines", "matter", "calculations", "How many calculations went into the largest model that is known."),
     "lag-china": ("China's best behind America's", "Machines", "mind", "months", ""),
     "lag-open": ("Open models behind closed ones", "Machines", "mind", "months", ""),
     "eci-best": ("Best model, all tests together", "Machines", "mind", "points", ""),
@@ -21,9 +24,9 @@ W = {
     "gdpval": ("As good as a professional", "Machines", "mind", "of 100", ""),
     "frontiermath-t4": ("Research mathematics", "Machines", "mind", "of 100", ""),
     "frontiermath-t13": ("Hard mathematics", "Machines", "mind", "of 100", ""),
-    "hle-diamond": ("The hardest exam, checked part", "Machines", "mind", "of 100", ""),
-    "arc-agi-2": ("Puzzles, second set", "Machines", "mind", "of 100", ""),
-    "arc-agi-2-cost": ("Price of a solved puzzle", "Machines", "money", "dollars", ""),
+    "hle-diamond": ("The hardest exam, checked questions", "Machines", "mind", "of 100", ""),
+    "arc-agi-2": ("Picture puzzles (ARC-AGI-2)", "Machines", "mind", "of 100", ""),
+    "arc-agi-2-cost": ("Price of a solved puzzle", "Machines", "money", "dollars", "What it costs to have a machine solve one picture puzzle of ARC-AGI-2."),
     "swebench-pro": ("Mending real programs", "Machines", "mind", "of 100", ""),
     "swebench-verified": ("Mending programs, older set", "Machines", "mind", "of 100", ""),
     "osworld": ("Work at a screen, older set", "Machines", "mind", "of 100", ""),
@@ -41,9 +44,9 @@ W = {
     "gallup_daily": ("Americans who use AI at work daily", "Use", "mind", "of 100", ""),
     "users-chatgpt-weekly": ("People on ChatGPT each week", "Use", "mind", "million", "How many people OpenAI says it serves in a week."),
     "tokens-google": ("What Google's machines read and write", "Use", "mind", "trillion pieces of words a month", "Pieces of words that pass through all of Google's models in a month."),
-    "tokens-openrouter": ("What passes through OpenRouter", "Use", "mind", "trillion pieces of words a week", ""),
-    "tokens-china": ("What China's machines read and write", "Use", "mind", "trillion pieces of words a day", ""),
-    "tokens-google-api": ("What others send to Google's machines", "Use", "mind", "billion pieces of words a minute", ""),
+    "tokens-openrouter": ("What passes through OpenRouter", "Use", "mind", "trillion pieces of words a week", "OpenRouter hands questions on to the models of many makers."),
+    "tokens-china": ("What China's machines read and write", "Use", "mind", "trillion pieces of words a day", "Pieces of words that pass through the models of China in a day."),
+    "tokens-google-api": ("What others send to Google's machines", "Use", "mind", "billion pieces of words a minute", "Pieces of words that programs of others send to Google's models."),
     "users-gemini-monthly": ("People on Gemini each month", "Use", "mind", "million", ""),
     "users-doubao-monthly": ("People on Doubao each month", "Use", "mind", "million", ""),
     "users-deepseek-monthly": ("People on DeepSeek each month", "Use", "mind", "million", ""),
@@ -85,8 +88,8 @@ W = {
     "crwv-backlog": ("Work ordered at CoreWeave", "Money", "money", "billion dollars", ""),
     "rev-spacex-ai-quarter": ("Sales of SpaceX's AI", "Money", "money", "billion dollars a quarter", ""),
     # what is built for it
-    "capex-four": ("Spending of the four builders", "Building", "matter", "billion dollars a quarter", "What Microsoft, Google, Amazon and Meta spend on halls and machines in three months."),
-    "nvda-dc": ("NVIDIA's sales to data centres", "Building", "matter", "billion dollars a quarter", "What NVIDIA sells to those who build the halls in three months."),
+    "capex-four": ("Spending of the four builders", "Building", "matter", "billion dollars a quarter", "What Microsoft, Google, Amazon and Meta spend on buildings and machines in three months."),
+    "nvda-dc": ("NVIDIA's sales to data centres", "Building", "matter", "billion dollars a quarter", "What NVIDIA sells to data centres in three months."),
     "micron-revenue": ("Memory chips (Micron)", "Building", "matter", "billion dollars a quarter", ""),
     "tsmc-monthly": ("Chips made by TSMC", "Building", "matter", "billion Taiwan dollars a month", ""),
     "avgo-ai": ("Broadcom's AI chips", "Building", "matter", "billion dollars a quarter", ""),
@@ -118,10 +121,10 @@ W = {
     "jobs_call_centres": ("Jobs in call centres", "Work", "mind", "thousand people", "People who answer the telephone for American firms."),
     "jobs_legal": ("Jobs in law", "Work", "mind", "thousand people", ""),
     "jobs_accounting": ("Jobs in accounting", "Work", "mind", "thousand people", ""),
-    "adverts_software": ("Adverts for software makers", "Work", "mind", "of 100 in February 2020", ""),
+    "adverts_software": ("Adverts for software makers", "Work", "mind", ", where February 2020 was 100", ""),
     "cuts_ai_named": ("Jobs cut with AI as the reason", "Work", "mind", "jobs a month", ""),
     "cuts_announced": ("Jobs cut, all", "Work", "mind", "jobs a month", ""),
-    "output_per_hour": ("Made in an hour, more by", "Work", "mind", "per cent in a year", ""),
+    "output_per_hour": ("More made per hour of work", "Work", "mind", "per cent in a year", ""),
     "fiverr_buyers": ("Buyers of small jobs (Fiverr)", "Work", "mind", "thousand", "People and firms that bought small jobs from others on Fiverr in a year."),
     "upwork_money": ("Money through Upwork", "Work", "money", "thousand dollars a quarter", ""),
     "business_applications_employer": ("New firms likely to hire", "Work", "mind", "a month", ""),
@@ -130,7 +133,7 @@ W = {
     "pay_growth_high": ("Pay of the highest paid, more by", "Work", "money", "per cent in a year", ""),
     "jobs_software_publishers": ("Jobs at makers of programs", "Work", "mind", "thousand people", ""),
     "jobs_arch_eng": ("Jobs of architects and engineers", "Work", "mind", "thousand people", ""),
-    "adverts_all": ("Adverts for all jobs", "Work", "mind", "of 100 in February 2020", ""),
+    "adverts_all": ("Adverts for all jobs", "Work", "mind", ", where February 2020 was 100", ""),
     "upwork_clients": ("Buyers on Upwork", "Work", "mind", "thousand", ""),
     "payrolls_us": ("All jobs in America", "Work", "mind", "thousand", ""),
     "hires_rate_us": ("Newly hired in a month", "Work", "mind", "of 100 jobs", ""),
@@ -162,7 +165,7 @@ W = {
     "rate_fed": ("America's interest", "States", "money", "per cent", ""),
     "rate_ecb": ("The euro lands' interest", "States", "money", "per cent", ""),
     "rate_boj": ("Japan's interest", "States", "money", "per cent", ""),
-    "tariff_paid": ("American tariffs, as paid", "States", "money", "of 100 dollars bought", ""),
+    "tariff_paid": ("American tariffs, as paid", "States", "money", "dollars on each 100 of imports", ""),
     "imports_cn": ("America buys from China", "States", "matter", "billion dollars a year", ""),
     "us_debt": ("America's debt", "States", "money", "trillion dollars", ""),
     "us_interest_12m": ("Interest America pays", "States", "money", "billion dollars a year", ""),
@@ -174,12 +177,12 @@ W = {
     "gold": ("An ounce of gold", "Prices", "matter", "dollars", ""),
     "copper": ("A tonne of copper", "Prices", "matter", "dollars", ""),
     "gas_eu": ("Gas in Europe", "Prices", "matter", "dollars for a million units", ""),
-    "food_world": ("Food on the world market", "Prices", "life", "of 100 in 2010", ""),
+    "food_world": ("Food on the world market", "Prices", "life", ", where 2010 was 100", ""),
     "bitcoin": ("A bitcoin", "Prices", "money", "dollars", ""),
     "usgas": ("American gas", "Prices", "matter", "dollars for a million units", ""),
     "usd_broad": ("The dollar against all others", "Prices", "money", "points", ""),
     "sox-close": ("Chip makers' shares", "Prices", "money", "points", ""),
-    "sp500-top10-share": ("Weight of the ten largest firms", "Prices", "money", "of 100", ""),
+    "sp500-top10-share": ("Ten largest firms' part of shares", "Prices", "money", "of 100", "Of 100 dollars that the 500 largest listed firms of America are worth, how many the ten largest are."),
     "cpi_ea": ("Prices in the euro lands, up by", "Prices", "money", "per cent in a year", ""),
     "cpi_cn": ("Prices in China, up by", "Prices", "money", "per cent in a year", ""),
     "cpi_in": ("Prices in India, up by", "Prices", "money", "per cent in a year", ""),
@@ -188,5 +191,10 @@ W = {
 # the first glance: what runs at the top, what stands still in the middle, what falls at the foot
 GLANCE = ["metr-50-nov", "tokens-google", "rev-anthropic", "waymo_weekly", "rev-openai", "nvda-dc", "capex-four", "users-chatgpt-weekly", "us_firms_ai_now", "jobs_computer_services", "us-electricity-generation",
           "jobs_call_centres", "fiverr_buyers", "price-o1"]
-LAWS = {"stays": "It is said to stay where it is: nobody knows better.", "goes-on": "It is said to go on at the pace of the last twelve months.", "half": "It is said to go on at half the pace of the last twelve months.",
-        "fades": "It is said to go on at its pace, which halves in a year.", "usual": "It is said to go on at the usual pace of three years.", "level": "It is said to come back to the middle of the last twelve months."}
+LAWS = {"stays": "Our rule: it stays where it is, for nobody knows better.", "goes-on": "Our rule: it goes on as fast as in the last twelve months.", "half": "Our rule: it goes on half as fast as in the last twelve months.",
+        "fades": "Our rule: it goes on, but more slowly each month; after a year half as fast.", "usual": "Our rule: it goes on as fast as was usual in the last three years.", "level": "Our rule: it comes back to the middle of the last twelve months."}
+# the questions that matter most, the first first: they have their names in the picture at rest
+MATTERS = ["fortnight", "openai-listed", "shares-fall", "le-pen"]
+# what a question is called on the screen where its locked words are for whoever settles it; the sense stays to the letter
+ASKS = {"leaders": {"text": "At least 27 of the 29 states that we follow are led by whoever leads them today.", "settles": "Public record"},
+        "run-27": {"text": "A training run of more than 10^27 calculations is known."}}

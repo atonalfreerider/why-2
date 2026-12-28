@@ -622,6 +622,16 @@ namespace Why.Frontier
             ChainGpu g = ChainGpu.Now;
             Rect part = ChainRoot.Free;
             free = new Rect(part.x * cam.pixelWidth, part.y * cam.pixelHeight, part.width * cam.pixelWidth, part.height * cam.pixelHeight);
+            // on a tall screen they stand under the golden ring, as the names of the tree do
+            if (ChainRoot.Upright)
+            {
+                float rim = ChainRing.Rim(p =>
+                {
+                    Vector3 s = cam.WorldToScreenPoint(ChainRoot.ToWorld(p));
+                    return new Vector3(s.x, s.y, s.z > 0 ? ChainRoot.PixelsAtOne / s.z : 0);
+                });
+                free.yMax = Mathf.Min(free.yMax, rim);
+            }
             bodies.Clear();
             for (int i = 0; i < net.Nodes.Count; i++)
             {

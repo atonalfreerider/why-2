@@ -375,6 +375,8 @@ namespace Why.Frontier
             return new Vector3(((eye.m00 * p.x + eye.m01 * p.y + eye.m02 * p.z + eye.m03) / w + 1) * 0.5f * screenWide, ((eye.m10 * p.x + eye.m11 * p.y + eye.m12 * p.z + eye.m13) / w + 1) * 0.5f * screenHigh, ChainRoot.PixelsAtOne / w);
         }
 
+        Func<Vector3, Vector3> on;
+
         ChainForm.Body Body(int i)
         {
             ChainNet.Node node = net.Nodes[i];
@@ -481,6 +483,13 @@ namespace Why.Frontier
             {
                 Others();
                 taken.AddRange(others);
+            }
+
+            // on a tall screen the golden ring and all beside it is taken: no name of a firm lies across its rim
+            if (!lit && ChainRoot.Upright && FrontierState.Lens != Lens.Attention)
+            {
+                float rim = ChainRing.Rim(on ??= On);
+                if (rim < screenHigh) taken.Add(new Rect(0, rim, screenWide, screenHigh - rim));
             }
 
             // where the words of the first view stand
@@ -901,9 +910,12 @@ namespace Why.Frontier
         {
             float cost = 0;
             q = new Rect(q.x - Air * unit, q.y - unit, q.width + 2 * Air * unit, q.height + 2 * unit);
-            for (int k = 0; k < leads.Count; k++) cost += Through(leads[k].a, leads[k].b, q) ? 0.8f : 0;
+            for (int k = 0; k < leads.Count; k++) cost += Through(leads[k].a, leads[k].b, q) ? ChainRoot.Upright ? OverWords : 0.8f : 0;
             return cost;
         }
+
+        /// <summary>What a line through words costs on a tall screen, where the names stand close under the ring: nearly any other place is better.</summary>
+        const float OverWords = 3;
 
         float Struck(int of, Vector2 a, Vector2 b, bool lit)
         {
@@ -915,7 +927,7 @@ namespace Why.Frontier
                 if (i != of && Reaches(at, x0, y0, x1, y1) && Through(a, b, at)) cost += (lit ? 0.8f : 1.6f) * part;
             }
 
-            for (int k = 0; k < taken.Count; k++) cost += Reaches(taken[k], x0, y0, x1, y1) && Through(a, b, taken[k]) ? 0.9f : 0;
+            for (int k = 0; k < taken.Count; k++) cost += Reaches(taken[k], x0, y0, x1, y1) && Through(a, b, taken[k]) ? ChainRoot.Upright ? OverWords : 0.9f : 0;
             for (int k = 0; k < leads.Count; k++)
             {
                 (Vector2 c, Vector2 d) = leads[k];

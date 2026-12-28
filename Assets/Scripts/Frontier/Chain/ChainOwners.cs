@@ -570,6 +570,22 @@ namespace Why.Frontier
             return Middle + new Vector3(r * Mathf.Sin(a + Turn), up - r * Mathf.Cos(a) * Lean, r * Mathf.Cos(a + Turn));
         }
 
+        /// <summary>
+        /// The lowest point of the ring with those who sit on it, px from the foot of the screen, as <paramref name="on"/> sees a place (x, y
+        /// and how many px a unit is there). On a tall screen the ring takes all the width there is: a name of a firm stands below this.
+        /// </summary>
+        internal static float Rim(Func<Vector3, Vector3> on)
+        {
+            float low = float.MaxValue;
+            for (int k = -24; k <= 24; k++)
+            {
+                Vector3 s = on(At(k / 24f));
+                if (s.z > 0) low = Mathf.Min(low, s.y - 0.08f * s.z);
+            }
+
+            return low;
+        }
+
         /// <summary>Where one who steers sits.</summary>
         public static Vector3 Seat(ChainOwners.Bead b, float outward = 0, float up = 0) => At(b.Place, outward - b.In * Radius, up);
 

@@ -3,13 +3,11 @@ State: 27 December 2026. From one reader of the scripts and one who tried to ref
 
 ## Open, worst first
 
-### 1. The tile "Your life" has no picture (small; read)
-`UI/HudViews.cs:165` asks for `Assets/Resources/UI/views/life-story.jpg` (512 by 288). **Why open:** the picture is made elsewhere. Take it with the invented profile `Assets/Resources/Data/personal/sample-profile.json`, never with a real one: the repository is public.
-
-### 2. A clone shows no text until the font is there (decision of the owner)
+### 1. A clone shows no text until the font is there (decision of the owner)
 Git leaves out `Assets/TextMesh Pro` (4.2 MB, Unity's own files with the font Liberation Sans, OFL). README tells the step; `look.py build` and `.worktreeinclude` take care of worktrees. Committing the folder would end it.
 
 ## Repaired since
+- 27 December: the tile "Your life" has its picture (`Assets/Resources/UI/views/life-story.jpg`), taken by `Tools/look/tiles.py` with the made-up person.
 - 22 December: names of the judged file in `build.py`; "The Earth forms" in `Tools/causes/build.py`; the limit of half a year in `build_moats.py`; the comment on `loss` in `ChainNet.cs`; 147 everyday needs in `Docs/DATA.md`.
 - 27 December: a request to Jev that fails no longer throws away the other answers. The frontier's judging scripts save what was answered into their own files; `judge-companies.py`, `judge-purchases.py`, `judge-actor-priors.py` and `links.py`, whose files are written whole, keep it in `Tools/.jev-kept/` until the file is written (git shows the folder, so a worktree that holds paid answers is not removed unnoticed). Both ask only for what is missing the next time. `analyze.py` keeps the scores it got and names the rest; run again, it asks for all of them. `Tools/laws/today` and `Tools/laws/reads` are locked and were not looked at.
 - 27 December: `Tools/personal/analyze.py`, which reads one's own life story, sends nothing to anyone unless it is started with `--ask-jev`, and writes only what the story tells. Until then it sent chapters, finances and motives by itself, and filled gaps with invented numbers.

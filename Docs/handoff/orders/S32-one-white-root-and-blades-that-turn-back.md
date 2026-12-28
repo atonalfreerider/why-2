@@ -131,6 +131,10 @@ watched by millions. Drag the sea." and a key as one bar from grey to gold with 
 Change what follows from it: the walk through the present (`frontier-narration` or as it is called; not the spoken tours), `Help`, `README.md`, `Docs/FRONTIER.md`,
 `Docs/handoff/forms.md` where the map's colours are named. List every sentence you changed.
 
+Built on 28 December 2026: on the map the lands, lights, stars, rivers of money and of states and the closed companies now go from dark grey to gold by what is
+owned, held or watched, the key is one bar, and red, green and blue are left to goods at sea, an opened company and the cards. Left: under Power and Attention
+the sparks of single owners still hang gold over every land, and among single people on poor ground the grey is dim.
+
 ## G5 Every human head is blue
 
 Face, glass and mind of every head that stands for a person are blue (`GraphStyle.Humans` and its lighter and darker tones), awake or asleep, near or far, in every view: who will still be

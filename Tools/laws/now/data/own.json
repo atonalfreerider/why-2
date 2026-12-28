@@ -1,0 +1,39 @@
+{
+ "leaders": {
+  "p": 0.133,
+  "asks": "at least 27 of 29",
+  "middle": 25.1,
+  "each": {
+   "IND": 0.9,
+   "CHN": 0.959,
+   "USA": 0.961,
+   "IDN": 0.961,
+   "PAK": 0.948,
+   "NGA": 0.52,
+   "BRA": 0.961,
+   "BGD": 0.948,
+   "RUS": 0.959,
+   "ETH": 0.948,
+   "MEX": 0.961,
+   "JPN": 0.9,
+   "EGY": 0.959,
+   "PHL": 0.961,
+   "COD": 0.959,
+   "VNM": 0.959,
+   "IRN": 0.935,
+   "TUR": 0.959,
+   "DEU": 0.9,
+   "TZA": 0.959,
+   "GBR": 0.9,
+   "FRA": 0.06,
+   "ITA": 0.9,
+   "KOR": 0.961,
+   "ESP": 0.045,
+   "CAN": 0.9,
+   "SAU": 0.935,
+   "TWN": 0.961,
+   "NLD": 0.9
+  },
+  "law": "the calendar of elections, as in Tools/laws/today/heads.py, for 30 June 2027"
+ }
+}

@@ -2,7 +2,8 @@
 
     python3 Tools/laws/wins/states.py --fetch   the World Bank's tables (CC BY 4.0) into data/states.json.gz
     python3 Tools/laws/wins/states.py --try     made-up countries whose growth is known: does the program find what makes it?
-    python3 Tools/laws/wins/states.py           the test; writes states.json
+    python3 Tools/laws/wins/states.py --first   the test as it was first run, before the second reader
+    python3 Tools/laws/wins/states.py           the test on mended figures, and the looks taken afterwards; writes states.json
 """
 import gzip
 import json
@@ -20,6 +21,8 @@ CLOCKS, AHEAD, LEAST = (1970, 1980, 1990, 2000, 2010, 2014), 10, 2e6
 SIGN = {"poor": 1, "invests": 1, "schooled": 1, "open": 1, "makes": 1, "working": 1, "digs": -1, "calm": 1, "voters": 1, "law": 1, "research": 1, "large": 1, "growing": 1, "borrowed": -1}
 RECIPE = ("invests", "schooled", "makes", "working", "digs", "calm", "borrowed")
 DRAWS = 1000
+EAST = {"CHN", "HKG", "MAC", "TWN", "JPN", "KOR", "PRK", "MNG", "SGP", "MYS", "THA", "VNM", "IDN", "PHL", "KHM", "LAO", "MMR", "TLS", "BRN"}
+SOVIET = {"ARM", "AZE", "BLR", "EST", "GEO", "KAZ", "KGZ", "LVA", "LTU", "MDA", "RUS", "TJK", "TKM", "UKR", "UZB"}
 
 
 def fetch():
@@ -35,7 +38,8 @@ def fetch():
 
     land = requests.get("https://api.worldbank.org/v2/country/all?format=json&per_page=400", headers={"User-Agent": "research-client"}, timeout=60).json()[1]
     real = {c["id"]: c["name"] for c in land if c["region"]["id"] != "NA"}
-    out = {"read": "2026-12-28", "licence": "CC BY 4.0", "source": "World Bank, World Development Indicators and Worldwide Governance Indicators", "codes": TABLES, "names": real, "tables": {}}
+    parts = {c["id"]: c["region"]["id"] for c in land if c["region"]["id"] != "NA"}
+    out = {"read": "2026-12-28", "licence": "CC BY 4.0", "source": "World Bank, World Development Indicators and Worldwide Governance Indicators", "codes": TABLES, "names": real, "parts": parts, "tables": {}}
     with many.ThreadPoolExecutor(6) as pool:
         for name, (head, rows) in pool.map(one, TABLES):
             t = {}
@@ -49,11 +53,24 @@ def fetch():
         f.write(json.dumps(out, separators=(",", ":"), ensure_ascii=False).encode())
 
 
-def load():
+def mended(t):
+    """What the second reader found on 28 December 2026: noughts that mean "not counted", figures that cannot be, one broken line. Counted, not hidden."""
+    out = {n: {k: dict(s) for k, s in x.items()} for n, x in t.items()}
+    for n in ("makes", "invests", "open"):
+        for k, s in out[n].items():
+            out[n][k] = {y: v for y, v in s.items() if v != 0}
+    for n, most in (("credit", 400), ("research", 10)):
+        for k, s in out[n].items():
+            out[n][k] = {y: v for y, v in s.items() if v <= most}
+    out["heads"]["HND"] = {y: v for y, v in out["heads"].get("HND", {}).items() if y >= 2000}      # 13.6 points a year in the nineties, 1.2 in Maddison's table
+    return out
+
+
+def load(mend=True):
     d = json.loads(gzip.open(DATA).read())
     t = {n: {k: {int(y): v for y, v in s.items()} for k, s in x.items()} for n, x in d["tables"].items()}
     t["voters"] = {k: {y: float(c >= 2) for y, c in v} for k, v in json.loads(REGIMES.read_text()).items()}
-    return t, d["names"]
+    return mended(t) if mend else t, d["names"], d.get("parts", {})
 
 
 def places(v):
@@ -76,9 +93,10 @@ def rest(v, x):
     return out
 
 
-def table(t):
+def table(t, years=2):
+    """years: how many of the five years before the clock a mean needs. Two keeps doubtful single figures out, and with them the former Soviet lands of 1990."""
     nan, rows = float("nan"), []
-    mean5 = lambda s, c: float(np.mean(v)) if len(v := [s[y] for y in range(c - 4, c + 1) if y in s]) >= 2 else nan
+    mean5 = lambda s, c: float(np.mean(v)) if len(v := [s[y] for y in range(c - 4, c + 1) if y in s]) >= years else nan
     for c in CLOCKS:
         for k, h in t["heads"].items():
             g = lambda n: t[n].get(k, {})
@@ -134,6 +152,15 @@ def judge(land, clock, p, y, sign, clocks, rng):
             "holds": bool(right >= len(seen) - 1 and right > 0 and np.sign(lo) == np.sign(hi) == sign), "against": bool(right <= 1 and np.sign(lo) == np.sign(hi) == -sign)}
 
 
+def total(clock, Q, names=RECIPE, need=5):
+    """The recipe: the sum of the places, each with weight one, as a place among all at that clock."""
+    z = np.stack([Q[n] if SIGN[n] > 0 else 1 - Q[n] for n in names])
+    score = np.where((~np.isnan(z)).sum(0) >= need, np.nanmean(np.where(np.isnan(z).all(0), 0.5, z), 0), np.nan)
+    for c in CLOCKS:
+        score[clock == c] = places(score[clock == c])
+    return score
+
+
 def study(t, show=True):
     rng = np.random.default_rng(28)
     land, clock, y, yq, T, P, Q = table(t)
@@ -151,10 +178,7 @@ def study(t, show=True):
         a, b = judge(land, clock, P[n], y, s, CLOCKS, rng), judge(land, clock, Q[n], yq, s, CLOCKS, rng)
         res["traits"][n] = {"named": s, "alone": a, "equals": b}
         say(f"{n:<10}{'+' if s > 0 else '-':>5} | {tell(a)} | {tell(b)}   " + " ".join(f"{v:+.1f}" for v in (b or a)["by"].values()))
-    z = np.stack([Q[n] if SIGN[n] > 0 else 1 - Q[n] for n in RECIPE])
-    score = np.where((~np.isnan(z)).sum(0) >= 5, np.nanmean(np.where(np.isnan(z).all(0), 0.5, z), 0), np.nan)
-    for c in CLOCKS:
-        score[clock == c] = places(score[clock == c])
+    score = total(clock, Q)
     r = judge(land, clock, score, yq, 1, CLOCKS, rng)
     plain = judge(land, clock, score, y, 1, CLOCKS, rng)
     res["recipe"] = {"equals": r, "alone": plain}
@@ -182,6 +206,60 @@ def study(t, show=True):
     res["V3"] = bool(names and len(good) >= 2 / 3 * len(names))
     say("held up to 1990, and since 2000: " + "; ".join(f"{k} {v['before']:+.1f} -> {v['after']:+.1f}" for k, v in kept.items() if v["after"] is not None) + f"   V3 {'stands' if res['V3'] else 'falls'}")
     return res
+
+
+def after(t, parts):
+    """Looks taken after the verdict, on the word of the second reader: where the recipe breaks, and how much of it is only the part of the world."""
+    rng, out = np.random.default_rng(29), {}
+    r2 = lambda v, n=2: round(float(v), n)
+    brief = lambda q: {"gap": r2(q["gap"]), "low": r2(q["low"]), "high": r2(q["high"]), "right": f"{q['right']} of {q['clocks']}", "by": {k: r2(v, 1) for k, v in q["by"].items()}}
+    land, clock, y, yq, T, P, Q = table(t)
+    score = total(clock, Q)
+    five = clock > 1970
+    out["recipe"] = brief(judge(land, clock, np.where(five, score, np.nan), yq, 1, CLOCKS, rng))
+    best, worst = score >= 0.8, score < 0.2
+    fast, slow = np.full(len(y), np.nan), np.full(len(y), np.nan)
+    for c in CLOCKS:
+        m = (clock == c) & ~np.isnan(score)
+        if m.sum() > 10:
+            p = places(yq[m])
+            fast[m], slow[m] = p >= 0.8, p < 0.2
+    out["of 100 in its best fifth"] = {"among the fastest fifth": round(100 * np.nanmean(fast[best])), "among the slowest fifth": round(100 * np.nanmean(slow[best]))}
+    out["of 100 in its worst fifth"] = {"among the fastest fifth": round(100 * np.nanmean(fast[worst])), "among the slowest fifth": round(100 * np.nanmean(slow[worst]))}
+    east = np.isin(land, list(EAST))
+    out["without East and South-East Asia"] = brief(judge(land, clock, np.where(five & ~east, score, np.nan), yq, 1, CLOCKS, rng))
+    # the same with one year's figure enough and four of seven figures: now the former Soviet lands are in
+    l2, c2, y2, yq2, T2, P2, Q2 = table(t, years=1)
+    s2 = total(c2, Q2, need=4)
+    out["with the former Soviet lands"] = brief(judge(l2, c2, np.where(c2 > 1970, s2, np.nan), yq2, 1, CLOCKS, rng))
+    m = (c2 == 1990) & np.isin(l2, list(SOVIET)) & ~np.isnan(s2)
+    out["Soviet lands at 1990"] = {str(k): {"place": round(float(p), 2), "growth less the mean": round(float(g), 1)} for k, p, g in sorted(zip(l2[m], s2[m], y2[m]), key=lambda r: -r[1])}
+    # inside one part of the world: growth and places less their part's mean at that clock
+    inside, ys = np.full(len(y), np.nan), np.full(len(y), np.nan)
+    part = np.array([parts.get(k, "?") for k in land])
+    for c in CLOCKS[1:]:
+        for q in set(part):
+            m = (clock == c) & (part == q) & ~np.isnan(score)
+            if m.sum() >= 4:
+                inside[m], ys[m] = score[m] - score[m].mean(), yq[m] - yq[m].mean()
+        m = clock == c
+        inside[m] = places(inside[m])
+    out["inside one part of the world"] = brief(judge(land, clock, inside, ys, 1, CLOCKS, rng))
+    for n in ("poor", "makes", "digs", "invests", "large", "law", "working", "borrowed", "growing"):
+        p, v = (P[n], y) if n in ("poor", "growing") else (Q[n], yq)
+        row = {"all": brief(judge(land, clock, p, v, SIGN[n], CLOCKS, rng))}
+        if n != "law":
+            row["before 2000"] = brief(judge(land, clock, p, v, SIGN[n], CLOCKS[:3], rng))
+            row["since 2000"] = brief(judge(land, clock, p, v, SIGN[n], CLOCKS[3:], rng))
+        row["without East Asia"] = brief(judge(land, clock, np.where(east, np.nan, p), v, SIGN[n], CLOCKS, rng))
+        out[n] = row
+    # making things, once raw materials are taken out: who lives from oil makes little, by arithmetic
+    left = np.full(len(y), np.nan)
+    for c in CLOCKS:
+        m = clock == c
+        left[m] = places(rest(Q["makes"][m], Q["digs"][m]))
+    out["makes, raw materials taken out"] = brief(judge(land, clock, left, yq, 1, CLOCKS, rng))
+    return out
 
 
 def made_up(seed):
@@ -217,6 +295,12 @@ if __name__ == "__main__":
         assert n <= 14, false
         print(f"made-up countries, eight times: investing, raw materials and catching up are found every time; of 72 looks at traits that do nothing {n} said they do")
     else:
-        t, names = load()
+        t, names, parts = load(mend="--first" not in sys.argv)
         r = study(t)
+        if "--first" in sys.argv:
+            sys.exit()
+        r["after"] = after(t, parts)
+        print("\nafterwards, without a verdict")
+        for k, v in r["after"].items():
+            print(f"  {k}: {v}")
         (HERE / "states.json").write_text(json.dumps(r, indent=1, default=lambda v: v.item()) + "\n", encoding="utf-8")

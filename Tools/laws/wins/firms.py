@@ -1,7 +1,7 @@
 """Who wins among firms, and what was there before (PLAN.md, part 1). Needs numpy.
 
     python3 Tools/laws/wins/firms.py --try     made-up firms whose winners are known: does the program find them?
-    python3 Tools/laws/wins/firms.py           the test; writes firms.json
+    python3 Tools/laws/wins/firms.py           the test, what was looked at afterwards, and the counter-tests of the second reader; writes firms.json
 """
 import csv
 import gzip
@@ -64,7 +64,8 @@ def traits(f, c):
     return t
 
 
-def table(firms):
+def table(firms, start=1):
+    """start: from the mean of how many years the gain is counted (the plan: from the year of the clock alone)."""
     rows = []
     for c in CLOCKS:
         for k, f in firms.items():
@@ -74,7 +75,10 @@ def table(firms):
             e = f.get(c + AHEAD, {})
             there = any(q >= c + AHEAD for q in f)
             nan = float("nan")
-            gain = (e["op"] - y["op"]) / y["sales"] if e.get("op") is not None else nan
+            from_ = [f[q]["op"] for q in range(c - start + 1, c + 1) if f.get(q, {}).get("op") is not None]
+            if len(from_) < start:
+                continue
+            gain = (e["op"] - sum(from_) / start) / y["sales"] if e.get("op") is not None else nan
             grow = np.log(e["sales"] / y["sales"]) if e.get("sales", 0) > 0 else nan
             keep = e["op"] / e["sales"] if e.get("op") is not None and e.get("sales", 0) > 0 else nan
             if there and np.isnan(gain):
@@ -254,6 +258,80 @@ def afterwards(firms, res, show=True):
     return after
 
 
+def second(firms, show=True):
+    global DRAWS
+    DRAWS = 300                                            # enough for a range to the nearest point; this runs in a process of its own
+    """The counter-tests of the second reader (28 December 2026), worked out here anew. No verdict of the plan hangs on them; what they knock down is no longer said."""
+    rng, out = np.random.default_rng(30), {}
+    say = print if show else (lambda *a, **k: None)
+    pct = lambda v: round(100 * float(np.mean(v)), 1)
+
+    def ends_(O, clock):
+        """Winners and losers among those still there; the gone are neither."""
+        w, l = np.full(len(clock), np.nan), np.full(len(clock), np.nan)
+        for c in np.unique(clock):
+            m = (clock == c) & ~np.isnan(O["gain"])
+            p = places(O["gain"][m])
+            w[m], l[m] = p >= 0.8, p < 0.2
+        return w, l
+
+    for start in (1, 3):
+        firm, clock, T, P, O = table(firms, start)
+        w, l = ends_(O, clock)
+        fast = np.nan_to_num(T["research"]) >= 0.05
+        booked = T["margin"] > 0
+        every = np.ones(len(firm), bool)
+        o = out[f"counted from the mean of {start} year{'s' if start > 1 else ''}"] = {}
+        for name, t, m in (("cash above profit, all", "real", every), ("cash above profit, firms with a booked profit", "real", booked), ("cash above profit, research", "real", fast),
+                           ("size, research", "size", fast), ("size, others", "size", ~fast), ("building, research", "building", fast), ("building, firms with a booked profit", "building", booked)):
+            q = judge(firm, clock, P[t], w - l, 1, m, rng)
+            o[name] = {"winners less losers": pct(q["gap"]), "low": pct(q["low"]), "high": pct(q["high"]), "clocks": f"{max(q['clocks_right'], q['clocks'] - q['clocks_right'])} of {q['clocks']}"}
+        steps = lambda t, m: [pct((w - l)[m & ~np.isnan(w) & (np.minimum(4, np.floor(np.nan_to_num(P[t], nan=-1) * 5)) == s)]) for s in range(5)]
+        o["in five steps, winners less losers"] = {"building": steps("building", every), "margin": steps("margin", every)}
+        if start == 1:
+            # of all, also those that are gone: a fifth of all are winners
+            win, big, small = O["win"], fast & (P["size"] >= 0.8), fast & (P["size"] < 0.2)
+            sales = lambda m: [round(float(np.quantile(np.exp(T["size"][m]), q)) / 1e9, 2) for q in (0, 0.5, 1)]
+            o["research firms"] = {"large: winners, losers, gone of 100": [pct(win[big]), pct(l[big & ~np.isnan(l)]), pct(O["gone"][big])], "small: the same": [pct(win[small]), pct(l[small & ~np.isnan(l)]), pct(O["gone"][small])],
+                                   "large means sales in billion dollars from": sales(big)[0], "small means up to": sales(small)[2], "large firms": int(len(set(firm[big]))), "small firms": int(len(set(firm[small])))}
+            o["after a booked loss: winners, gone of 100"] = [pct(win[~booked]), pct(O["gone"][~booked])]
+            o["after a booked profit: the same"] = [pct(win[booked]), pct(O["gone"][booked])]
+            stay, mid = [], []
+            for c in CLOCKS:
+                m = (clock == c) & (P["margin"] >= 0.8) & ~np.isnan(O["keep"])
+                r = np.full(len(firm), np.nan)
+                k = (clock == c) & ~np.isnan(O["keep"])
+                r[k] = places(O["keep"][k])
+                stay += list(r[m] >= 0.8)
+                mid.append((np.median(T["margin"][m]), np.median(O["keep"][m])))
+            o["best fifth by margin, still there: of 100 again in it"] = pct(stay)
+            o["their middle margin, then and five years on"] = [round(100 * float(np.mean([a for a, _ in mid])), 1), round(100 * float(np.mean([b for _, b in mid])), 1)]
+            again, lost = [], []
+            for c in (2012, 2013, 2014, 2015):
+                a = {k: (x, y) for k, cc, x, y in zip(firm, clock, win, l) if cc == c}
+                b = {k: x for k, cc, x in zip(firm, clock, win) if cc == c + AHEAD}
+                again += [b[k] for k, (x, _) in a.items() if x and k in b]
+                lost += [b[k] for k, (_, y) in a.items() if y == 1 and k in b]
+                if c == 2012:
+                    o["winners of 2012 to 2017 that win again, losers that win next, of 100"] = [pct(again), pct(lost)]
+            o["over four starts, the same"] = [pct(again), pct(lost)]
+    # who grows fast for long: could one have picked them half way?
+    years, v = range(2011, 2025), {}
+    for y in years:
+        g = {k: np.log(f[y]["sales"] / f[y - 1]["sales"]) for k, f in firms.items() if f.get(y, {}).get("sales", 0) >= LEAST and f.get(y - 1, {}).get("sales", 0) > 0}
+        v[y] = dict(zip(g, places(np.array(list(g.values()))) >= 0.8))
+    full = [k for k in v[2011] if all(k in v[y] for y in years)]
+    first, then = {k: sum(v[y][k] for y in range(2011, 2018)) for k in full}, {k: sum(v[y][k] for y in range(2018, 2025)) for k in full}
+    early = [k for k in full if first[k] >= 5]
+    out["fast in five of the first seven years"] = {"firms": len(early), "again in the next seven": sum(then[k] >= 5 for k in early)}
+    say("\nthe second reader's counter-tests")
+    for k, x in out.items():
+        say(f" {k}")
+        for n, q in x.items():
+            say(f"   {n}: {q}")
+    return out
+
+
 def made_up(seed):
     """2,000 firms whose profit grows with research and falls with debt, nothing else. Returns what was found that is not there."""
     rng = np.random.default_rng(seed)
@@ -282,5 +360,8 @@ if __name__ == "__main__":
     else:
         firms = load()
         r = study(firms, show="--after" not in sys.argv)
-        r["after"] = afterwards(firms, r)
+        import multiprocessing                             # the two looks side by side: a minute instead of two
+        with multiprocessing.get_context("fork").Pool(2) as pool:
+            a, b = pool.apply_async(afterwards, (firms, r)), pool.apply_async(second, (firms,))
+            r["after"], r["second"] = a.get(), b.get()
         (HERE / "firms.json").write_text(json.dumps(r, indent=1, default=float) + "\n", encoding="utf-8")

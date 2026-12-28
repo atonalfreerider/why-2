@@ -214,8 +214,8 @@ namespace Why.Frontier
                 ChainShift.GiveBack();
             }
 
-            // another way of seeing, one's own place, the clock: whoever goes there has left the push
-            if (ChainShift.Why == Pushing.Held && (FrontierState.Lens != Lens.People || ChainShift.Barred || !ChainShift.TakesKey))
+            // another way of seeing, one's own place, the clock: whoever goes there has left the push. "Show me around" holds one itself.
+            if (ChainShift.Why == Pushing.Held && (FrontierState.Lens != Lens.People || ChainShift.Barred && !FrontierWalk.Running || !ChainShift.TakesKey))
             {
                 ChainShift.Forget();
                 ChainScene.End(Scene.Push);

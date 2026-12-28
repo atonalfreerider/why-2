@@ -414,7 +414,8 @@ namespace Why.Frontier
             headFade.Show(playing && !FrontierWalk.Running && !turns && ChainScene.Since > 0.15f);
             rowFade.Show(playing && !FrontierWalk.Running && ChainScene.Since > 0.15f);
             // whoever reads what was counted reads that alone
-            treeFade.Show(stands && sinceLaw > 0.9f && !open);
+            // the walk says its own words and lays none of these out: their heading stood alone on a crown and the ring
+            treeFade.Show(stands && sinceLaw > 0.9f && !open && !FrontierWalk.Running);
             // a word stands still when it comes: not before the camera has as good as arrived
             stageFade.Show(stands && ChainScene.Since > 1.15f && !(open && ScreenLayout.IsPortrait));
             pageFade.Show(playing && open);

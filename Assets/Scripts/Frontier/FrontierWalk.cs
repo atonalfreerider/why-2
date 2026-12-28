@@ -249,9 +249,15 @@ namespace Why.Frontier
             },
             new Stop
             {
-                Mode = Mode.Where, Lens = Lens.Power, Go = FrontierPlaces.GoWorld,
+                // the law's own picture: two lands, and the blow going back
+                Mode = Mode.Why, Lens = Lens.People, There = () => FrontierShots.Knows("law"),
+                Go = () =>
+                {
+                    FrontierMode.Open();
+                    FrontierShots.Do("law", "return");
+                },
                 // counted over the moves of states (field.json, the law "return"): it holds, but weakly
-                Says = () => Say("Between states a blow mostly brings a blow:", "69 times in 100. After a kindness, 50.")
+                Says = () => Say("Between states a blow mostly brings a blow:", "69 times in 100. After a kindness a blow comes 50 times.")
             },
             new Stop
             {

@@ -39,7 +39,7 @@ it is not in this folder any more, and the app has changed much since.
 7. The golden ring: those who own it all and steer it. One in a hundred owns 42 of every 100 dollars.
 8. In 1900 the top was shops: on horses, on grain, on farmers. The longest chain of work was shorter: some 5 to 8 steps. Today some 10 to 14.
 9. The same world as a map. Land is power. Every light is people.
-10. Between states a blow mostly brings a blow: 69 times in 100. After a kindness, 50.
+10. Between states a blow mostly brings a blow: 69 times in 100. After a kindness a blow comes 50 times.
 11. Money runs through every mind. What runs past, and who else could do it, decide what stays.
 12. Nobody knows next year yet, so the gates stand open. Turn the year back and see what came.
 13. 39 times the clock was set back, and our laws had to say what comes. For matter they beat the simple guess 9 times in 11, for people 4 in 16.

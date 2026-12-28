@@ -451,7 +451,16 @@ namespace Why.Frontier
             }
 
             time += dt;
-            if (tall != ChainRoot.Upright) Set(node);
+            if (tall != ChainRoot.Upright)
+            {
+                Set(node);
+                // the tree sends the camera to its own first view for the new shape: after that it goes to this one's again
+                sent = null;
+                steer = 1.5f;
+                arrived = false;
+                calm = 0;
+            }
+
             Vector3 eye = ChainRoot.ToChain(rig.Cam.transform.position);
             Lay();
             float seen = rig.Cam.WorldToScreenPoint(ChainRoot.ToWorld(Centre)).z, scale = LabelSystem.UiScale;

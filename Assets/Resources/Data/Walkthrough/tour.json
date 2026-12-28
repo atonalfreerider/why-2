@@ -62,12 +62,19 @@
       "title": "Red, green, blue: three levels",
       "text": "Color means only one thing here: red is matter, green is life, blue is humans. They are stacked in that order too, matter at the bottom, life above it and humans on top, because each level grew out of the one beneath it.",
       "focus": "overview",
+      "names": ["civ:romans", "civ:egyptians", "clade:placentals", "clade:animals", "matter:earth", "matter:milky_way"],
+      "tall": {"distance": 1.25, "down": 0.16, "right": 0.14, "picture": 170},
       "anchor": "matter:universe",
       "highlight": [
         "clade:life",
         "civ:egyptians"
       ],
       "hold": 12,
+      "closeOn": "civ:egyptians",
+      "yaw": 90,
+      "pitch": 16,
+      "distance": 11,
+      "side": "right top",
       "pictures": [
         "three-levels-stack"
       ]
@@ -77,6 +84,8 @@
       "title": "Inside means closer to us",
       "text": "Distance from the inner track measures relevance to us. The inner track is our own lineage: universe, Milky Way, Sun, Earth, first cells, animals, apes, civilizations. Everything that split off along the way - other galaxies, planets, species and peoples - drifts outward and fades.",
       "focus": "overview",
+      "arrow": "top",
+      "tall": {"distance": 1.15, "down": -0.22, "picture": 0},
       "anchor": "matter:earth",
       "highlight": [
         "matter:milky_way",
@@ -201,6 +210,8 @@
       "title": "Our galaxy, the Milky Way",
       "text": "One of those galaxies became ours. From about 13.6 billion years ago the Milky Way grew by merging with smaller galaxies, and generation after generation of its stars lived and died, enriching its gas with the carbon, oxygen and iron that would one day build the Sun, the Earth and you.",
       "focus": "cosmos",
+      "hide": ["epoch:milky_way_forms"],
+      "tall": {"down": 0.03},
       "anchor": "matter:milky_way",
       "highlight": [
         "epoch:milky_way_forms",
@@ -570,6 +581,8 @@
       "title": "Standing up",
       "text": "As cooling climates opened African forests into woodland and grassland, our lineage split from the chimpanzees' by about 7 million years ago. Walking upright freed the hands for carrying - and, eventually, for making tools.",
       "focus": "hominins",
+      "side": "right bottom",
+      "tall": {"high": true},
       "anchor": "lifeevent:first_hominins",
       "highlight": [
         "clade:hominidae",
@@ -588,6 +601,7 @@
       "title": "Tools, fire and bigger brains",
       "text": "Free hands made the oldest known stone tools, 3.3 million years old, opening up meat and marrow to fuel larger brains. Homo erectus spread out of Africa, cooking with fire released still more energy from food, and swinging ice-age climates rewarded adaptable minds.",
       "focus": "hominins",
+      "tall": {"distance": 1.25, "down": 0.05, "high": true},
       "anchor": "lifeevent:first_stone_tools",
       "highlight": [
         "lifeevent:homo_erectus",
@@ -595,6 +609,7 @@
         "epoch:ice_ages"
       ],
       "hold": 14,
+      "side": "right bottom",
       "pictures": [
         "tools-olduvai-chopper",
         "tools-dmanisi-skull",
@@ -703,7 +718,7 @@
     {
       "id": "population_curve",
       "title": "People inside the streams",
-      "text": "Look inside a stream: a population curve split by sex, men on one side and women on the other. Each thin line is a lifespan that rises and falls with modeled social market value, and each stands for N people - the count is on screen. Famous people, like Hatshepsut and Hammurabi, glow.",
+      "text": "Look inside a stream: a population curve split by sex, men on one side and women on the other. Each thin line is a lifespan that rises and falls with modeled social market value, and each stands for many people - the count is on screen. Famous people, like Hatshepsut and Hammurabi, glow.",
       "focus": "civilizations",
       "anchor": "civ:egyptians",
       "closer": 0.3,
@@ -1016,9 +1031,11 @@
       "title": "How to read a lifeline",
       "text": "Each line follows a life from birth to death. From age 18 its height follows a modeled social market value: in this model women's value peaks young, men's rises with wealth into middle age, and having children lowers both. It is a model of a popular idea, drawn so it can be examined - not a measurement.",
       "focus": "smv",
+      "tall": {"distance": 1.15, "right": 0.05, "down": -0.03, "picture": 0},
       "anchor": "smv:us",
       "highlight": [],
       "hold": 15,
+      "side": "left bottom",
       "pictures": [
         "life-and-age-of-woman-1848",
         "life-and-age-of-man-1848"
@@ -1027,8 +1044,9 @@
     {
       "id": "smv_scale",
       "title": "One line, many people",
-      "text": "No screen could draw hundreds of millions of Americans, so each line stands for N people - watch the count on screen change as you zoom. Higher-value lines run nearest the center line between the two halves, and married couples are drawn in toward it, side by side.",
+      "text": "No screen could draw hundreds of millions of Americans, so each line stands for many people - watch the count on screen change as you zoom. Higher-value lines run nearest the center line between the two halves, and married couples are drawn in toward it, side by side.",
       "focus": "smv",
+      "tall": {"right": 0.08},
       "anchor": "smv:us",
       "highlight": [
         "gen:boomers"
@@ -1043,11 +1061,11 @@
       "title": "The baby boom",
       "text": "When World War II ended, returning soldiers, early marriages and prosperity produced the baby boom: US births surged from 1946 to 1964. Children's lines start from their parents' lines, so you can watch the boomers branch from the Greatest and Silent generations.",
       "focus": "smv",
+      "unringed": ["gen:silent"],
       "anchor": "gen:boomers",
       "highlight": [
         "gen:greatest",
-        "gen:silent",
-        "war:ww2"
+        "gen:silent"
       ],
       "hold": 14,
       "pictures": [

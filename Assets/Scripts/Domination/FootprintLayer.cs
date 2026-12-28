@@ -128,7 +128,8 @@ namespace Why.Domination
             AddRisers(humanity, 1, firstRow[1], -1, 1, Food / part, now, rng);
             AddRisers(minerals, 2, firstRow[2], firstRow[1], 2, Metal / part, now, rng);
 
-            AddEnds(ctx, humanity, "", "\npeople", "", now);
+            // the world's people with their year, as the lands' line says them
+            AddEnds(ctx, humanity, "", "\npeople in " + (int)Math.Floor(now), "", now);
             AddEnds(ctx, farm, " hectares", "\nhectares", "farm:all", now);
             mineralsThen = AddEnds(ctx, minerals, " tonnes a year", "\ntonnes a year", "extraction:all", now);
             AddExchange(ctx, "food for people", humanity, farm, new Color(0.78f, 0.95f, 0.8f), now);

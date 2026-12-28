@@ -55,6 +55,7 @@ namespace Why
         public float FixedRange;          // Fixed labels hide while the camera target is farther than this (world units; 0 = never)
         public Color Plate;               // a plate drawn behind the text and icon (alpha 0 = none), for labels over bright marks
         public Vector2[] Fallbacks;       // further screen-space offsets, tried in order when PixelOffset's place is taken or off screen
+        public float Inset;               // px at 1080p it keeps from the screen's edges (0: it may run to them)
         public bool Undimmed;             // keeps its brightness while the tour highlights something else (a note in a mass's bloom)
         public LabelRole Role;            // a role label (spec 3.5): sized, placed and drawn as S04 asks (see LabelRole); None keeps the old ways
         public string Part;               // emphasis key ("capture.owners"): alpha from LabelSystem.PartAlpha, hidden below 0.3
@@ -234,6 +235,7 @@ namespace Why
             public Material Material;     // the font's own material, which every label but a role label keeps
             public LabelSpec Spec;
             public int TextVersion;       // the spec's TextVersion this slot shows
+            public TextAlignmentOptions Align; // and its alignment, which a layer may change while the label shows
             public float Alpha;
             public float Fade = 1;        // last focus/handoff fade while placed, kept while fading out
             public bool Used;
@@ -276,10 +278,11 @@ namespace Why
         /// </summary>
         readonly struct Box
         {
-            public readonly float Left, Width, Height, Margin, X0, X1, Half;
+            public readonly float Left, Width, Height, Margin, X0, X1, Half, Inset;
 
-            Box(float left, float width, float height, float margin, float x0, float x1, float half)
+            Box(float left, float width, float height, float margin, float x0, float x1, float half, float inset)
             {
+                Inset = inset;
                 Left = left;
                 Width = width;
                 Height = height;
@@ -306,7 +309,7 @@ namespace Why
                     : -margin;
                 float slack = BlockSlackPx * UiScale;
                 float half = Mathf.Max(0, size * scale * Mathf.Max(capEm, 0.5f * s.IconEm * IconGlyphFraction) - slack);
-                return new Box(left, lw, lh, margin, left + margin + slack, left + lw - margin - slack, half);
+                return new Box(left, lw, lh, margin, left + margin + slack, left + lw - margin - slack, half, s.Inset * UiScale);
             }
 
             /// <summary>
@@ -314,7 +317,7 @@ namespace Why
             /// only spaces labels apart).
             /// </summary>
             public bool OnScreen(float x, float y, float w, float h) =>
-                !(x + Left + Margin < 0 || x + Left + Width - Margin > w || y - Height * 0.5f < 0 || y + Height * 0.5f > h);
+                !(x + Left + Margin < Inset || x + Left + Width - Margin > w - Inset || y - Height * 0.5f < 0 || y + Height * 0.5f > h);
 
             public Rect Line(float x, float y) => new Rect(x + Left, y - Height * 0.5f, Width, Height);
 
@@ -455,6 +458,35 @@ namespace Why
 
         /// <summary>Labels that may not stand just now (FastFlight). Null: all may.</summary>
         public static Func<LabelSpec, bool> Silenced { get; set; }
+
+        string saidKey, saidWords;
+
+        /// <summary>Something else names this anchor in these words just now (the tour's arrow): a label of the anchor that
+        /// says no more than they do gives way. Null: nothing does.</summary>
+        public void SaidElsewhere(string anchorKey, string words)
+        {
+            if (saidKey == anchorKey && saidWords == words) return;
+            (saidKey, saidWords) = (anchorKey, words);
+            dirty = true;
+        }
+
+        HashSet<string> onlyNames, hiddenNames;
+
+        /// <summary>A stop of the tour narrows what the view says: only the names of the anchors in <paramref name="only"/>
+        /// (null: all of them), and none of those in <paramref name="without"/>. (null, null) says everything again.</summary>
+        public void Narrow(IReadOnlyCollection<string> only, IReadOnlyCollection<string> without)
+        {
+            if (only == null && without == null && onlyNames == null && hiddenNames == null) return;
+            onlyNames = only == null ? null : new HashSet<string>(only, StringComparer.Ordinal);
+            hiddenNames = without == null ? null : new HashSet<string>(without, StringComparer.Ordinal);
+            dirty = true;
+        }
+
+        bool Narrowed(LabelSpec s) => onlyNames != null && (s.AnchorKey == null || !onlyNames.Contains(s.AnchorKey)) ||
+                                      hiddenNames != null && s.AnchorKey != null && hiddenNames.Contains(s.AnchorKey);
+
+        bool Doubles(LabelSpec s) => saidKey != null && s.AnchorKey == saidKey && !string.IsNullOrEmpty(s.Text) &&
+                                     saidWords.IndexOf(s.Text, StringComparison.OrdinalIgnoreCase) >= 0;
 
         /// <summary>
         /// Main thread: adds the screen rects (pixels, origin bottom-left, as the camera projects) of the HUD's blocks shown now
@@ -1148,7 +1180,7 @@ namespace Why
                     continue;
                 }
 
-                if (s.Hidden || s.Twin || s.Soft == 0 || (dataLabelsHidden && !s.Fixed) || (Silenced != null && Silenced(s))) continue;
+                if (s.Hidden || s.Twin || s.Soft == 0 || (dataLabelsHidden && !s.Fixed) || (Silenced != null && Silenced(s)) || Doubles(s) || Narrowed(s)) continue;
                 if (s.Fixed && s.FixedRange > 0 && (rig.Pose.Target - s.Data).sqrMagnitude > s.FixedRange * s.FixedRange) continue;
                 // not said twice: asked before it takes any room, so that a name which would not show pushes no other one out
                 if (s.SaidBy != null && s.SaidBy.Text == s.Text && Stands(s.SaidBy)) continue;
@@ -1514,9 +1546,9 @@ namespace Why
                     }
                 }
 
-                if (slot != null && slot.TextVersion != s.TextVersion)
+                if (slot != null && (slot.TextVersion != s.TextVersion || slot.Align != s.Align))
                 {
-                    Assign(slot, s); // the text changed while shown
+                    Assign(slot, s); // the text or the side it stands on changed while shown
                 }
 
                 if (slot == null && s.Owner != null)
@@ -1597,6 +1629,7 @@ namespace Why
             slot.Foreign = s.OnTop && HasForeign(tmp.font, s.Text);
             tmp.text = s.Text ?? string.Empty;
             slot.TextVersion = s.TextVersion;
+            slot.Align = s.Align;
             if (slot.Foreign)
             {
                 // the child that draws the sign comes with the text's mesh, by itself only at the end of the frame: a still camera would not look again

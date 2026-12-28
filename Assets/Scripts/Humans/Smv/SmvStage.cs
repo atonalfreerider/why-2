@@ -75,6 +75,10 @@ namespace Why.Humans.Smv
         /// <summary>Where the note about a typical life may stand if the screen ends before it does.</summary>
         static readonly Vector2[] NoteFallbacks = { new Vector2(-190, 18), new Vector2(-330, 18) };
 
+        /// <summary>The same on a tall screen for a note of two lines: under its peak too, where the tour's arrow and caption take
+        /// the places over it.</summary>
+        static readonly Vector2[] TallNoteFallbacks = { new Vector2(-190, 18), new Vector2(-330, 18), new Vector2(-100, -36) };
+
         static readonly int AlphaId = Shader.PropertyToID("_Alpha"), FoldId = Shader.PropertyToID("_Fold"), PxId = Shader.PropertyToID("_Px");
         static readonly VertexAttributeDescriptor[] Layout = { new VertexAttributeDescriptor(VertexAttribute.Position, VertexAttributeFormat.Float32, 3) };
         static readonly Color Plate = new Color(0.008f, 0.016f, 0.05f, 0.8f);
@@ -97,7 +101,7 @@ namespace Why.Humans.Smv
 
         Material lines, points, moreLines, fineLines, groundMaterial;
         MeshRenderer linesRenderer, pointsRenderer, moreRenderer, fineRenderer, groundRenderer, famousRenderer;
-        LabelSpec heightNote, tallHeightNote;
+        LabelSpec heightNote, tallHeightNote, womanNote, tallWomanNote;
         readonly List<LabelSpec> sides = new List<LabelSpec>(), typical = new List<LabelSpec>(), generations = new List<LabelSpec>();
         readonly List<IdRange> generationIds = new List<IdRange>();
         float alpha = -1, fold = 1, more, fine;
@@ -428,6 +432,18 @@ namespace Why.Humans.Smv
             }
 
             Typical(woman, womanPeak, "woman");
+            if (woman != null)
+            {
+                // on a tall screen one line is wider than the room beside the arrow: it gets one of its own, of two
+                womanNote = typical[typical.Count - 1];
+                Typical(woman, womanPeak, "woman");
+                tallWomanNote = typical[typical.Count - 1];
+                tallWomanNote.Text = tallWomanNote.Text.Replace(" at ", "\nat ");
+                tallWomanNote.Fallbacks = TallNoteFallbacks;
+                typical.Remove(womanNote);
+                typical.Remove(tallWomanNote);
+            }
+
             Typical(man, manPeak, "man");
         }
 
@@ -650,6 +666,12 @@ namespace Why.Humans.Smv
             heightNote.Hidden = words != 1 || tall;
             tallHeightNote.Hidden = words != 1 || !tall;
             foreach (LabelSpec s in typical) s.Hidden = words != 1;
+            if (womanNote != null)
+            {
+                womanNote.Hidden = words != 1 || tall;
+                tallWomanNote.Hidden = words != 1 || !tall;
+            }
+
             foreach (LabelSpec s in generations) s.Hidden = words != 3 || s.AnchorKey == pointed;
             ctx.Labels?.MarkDirty();
         }

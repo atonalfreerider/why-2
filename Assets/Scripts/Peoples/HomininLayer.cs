@@ -40,6 +40,9 @@ namespace Why
         /// <summary>The second place of a line's name, under the line's end.</summary>
         static readonly Vector2[] Below = { new Vector2(3, -13) };
 
+        /// <summary>The places of a head's name over its crown (px at 1080p): where the others' stands, then a little aside and higher.</summary>
+        static readonly Vector2[] OverCrown = { new Vector2(0, 15), new Vector2(-24, 15), new Vector2(0, 27), new Vector2(-24, 27), new Vector2(-44, 27), new Vector2(0, 42) };
+
         static readonly Color GreenText = new Color(0.82f, 0.97f, 0.84f), OurText = new Color(0.94f, 0.97f, 1f), DimGreenText = new Color(0.62f, 0.80f, 0.65f);
 
         readonly Undimming undimming = new Undimming();
@@ -106,8 +109,10 @@ namespace Why
                 if (m.id == "hearth") name.PixelOffset += new Vector2(0, 14);
                 labels.Add(name);
                 stones.Add((at, name, m.id == "hearth" ? 1.2f : 0.6f));
+                // the axe's name stands to its right, clear of the head beside it
+                if (m.id != "hearth") (name.PixelOffset, name.Align) = (new Vector2(12, -26), TextAlignmentOptions.Left);
                 // where heads stand close, it goes under our line, clear of them
-                tallPlaces.Add((name, m.id == "hearth" ? new Vector2(27, -74) : new Vector2(14, -60), m.id == "hearth" ? TextAlignmentOptions.Left : TextAlignmentOptions.Center,
+                tallPlaces.Add((name, m.id == "hearth" ? new Vector2(27, -74) : new Vector2(38, -60), m.id == "hearth" ? TextAlignmentOptions.Left : TextAlignmentOptions.Center,
                     name.PixelOffset, name.Align));
             }
 
@@ -158,13 +163,12 @@ namespace Why
                 LabelSpec name = Text(s.name, at, new Vector2(0, 15), TextAlignmentOptions.Center, ours ? 18.5f : 16.5f, 9, ours ? OurText : GreenText),
                     volume = Text(Litres(s, ours), at, new Vector2(-6, -2), TextAlignmentOptions.Right, 14.5f, 8, GraphStyle.TextDim);
                 name.Fixed = volume.Fixed = true;
+                volume.With = name; // a size does not stand alone, without whose it is
                 Sign(name, s, id, labels);
                 Sign(volume, s, id, labels);
-                // over its crown the splinters run: the name stands clear above them
-                if (s.id == "habilis") name.PixelOffset = new Vector2(0, 42);
                 // on a tall screen the last two stand side by side at the frame's edge, and lines end over the first of Homo
-                float right = ours ? 34 : s.id == "neanderthal" ? 22 : s.id == "floresiensis" ? 30 : s.id == "habilis" ? 10 : 0;
-                if (right > 0) tallPlaces.Add((name, new Vector2(right, 15), TextAlignmentOptions.Right, name.PixelOffset, name.Align));
+                float right = ours ? 34 : s.id == "neanderthal" ? 22 : s.id == "floresiensis" ? 30 : s.id == "habilis" ? -30 : 0;
+                if (right != 0) tallPlaces.Add((name, new Vector2(right, 15), TextAlignmentOptions.Right, name.PixelOffset, name.Align));
                 // over their crowns the splinters run: the name stands clear above them
                 if (s.id == "erectus") tallPlaces.Add((name, new Vector2(26, 42), TextAlignmentOptions.Right, name.PixelOffset, name.Align));
                 // on a tall screen two heads stand earlier on their lines: there they would hide the hand axe and the hearth, or be hidden
@@ -380,8 +384,50 @@ namespace Why
             bool changed = false;
             foreach (LabelSpec l in lineNames) changed |= Name(l, linesNamed);
             foreach (LabelSpec l in closeLabels) changed |= Name(l, closeShown);
+            // over the crown of Homo habilis the splinters run: its name takes the first place there that none runs through
+            if (!tall)
+                foreach (Kin w in walkers)
+                    if (w.Id == "habilis") changed |= Crown(w);
             foreach (Kin w in walkers) changed |= Litre(w, wordsShown && !(tall && w.Small));
             return changed;
+
+            bool Crown(Kin w)
+            {
+                // where none is free it stands high over the crown, clear of the names of the lines under it
+                Vector2 before = w.Name.PixelOffset, at = OverCrown[OverCrown.Length - 1];
+                bool found = false;
+                foreach (Vector2 place in OverCrown)
+                {
+                    Rect letters = Letters(w.Name, place);
+                    if (Struck(letters) || OnEnd(letters, 3)) continue;
+                    // a line's name, the smaller word, gives way only where no free place spares it
+                    bool onName = OnLineName(letters);
+                    if (!found || !onName) at = place;
+                    found = true;
+                    if (!onName) break;
+                }
+
+                w.Name.PixelOffset = at;
+                return before != at;
+            }
+
+            bool OnLineName(Rect letters)
+            {
+                foreach (LabelSpec l in lineNames)
+                    if (!l.Hidden && letters.Overlaps(Letters(l, l.PixelOffset))) return true;
+                return false;
+            }
+
+            // whether the dot a splinter ends in lies on letters; on a tall screen, where names are few, the places are left as they are
+            bool OnEnd(Rect letters, float clear)
+            {
+                if (tall) return false;
+                float dot = clear * LabelSystem.UiScale;
+                Rect r = new Rect(letters.x - dot, letters.y - dot, letters.width + 2 * dot, letters.height + 2 * dot);
+                for (int i = 1; i < wayScreen.Length; i++)
+                    if (way[i].joined && (i + 1 == way.Count || !way[i + 1].joined) && r.Contains(wayScreen[i])) return true;
+                return false;
+            }
 
             // the first of the places round the head that no line runs through, no other head stands in and no name takes; hidden where
             // there is none. (The names of the heads and lines have already been chosen: the size gives way.)
@@ -398,11 +444,15 @@ namespace Why
                     if (tall && (place == 2 || place == 4 || place == 5)) continue;
                     l.Data = place == 0 ? w.Behind : place == 3 ? w.Before : place == 5 ? GraphWarp.ToWorld(w.Data) : w.Top;
                     l.Align = place == 1 ? TextAlignmentOptions.Center : place == 3 || place == 5 ? TextAlignmentOptions.Left : TextAlignmentOptions.Right;
-                    l.PixelOffset = place == 0 ? new Vector2(-6, -2) : place == 1 ? new Vector2(0, 2 * w.Name.SizePx + 16) : place == 3 ? new Vector2(7, -2) :
-                        place == 2 ? new Vector2(-0.5f * w.Name.Width - 10, 15) : place == 4 ? new Vector2(-14, 3.6f * w.Name.SizePx) : new Vector2(2, -21);
+                    // above the name: over its middle, so where the name goes aside the size goes with it
+                    Vector2 named = w.Name.PixelOffset;
+                    float over = w.Name.Align == TextAlignmentOptions.Center ? named.x : 0;
+                    l.PixelOffset = place == 0 ? new Vector2(-6, -2) : place == 1 ? new Vector2(over, named.y + 2 * w.Name.SizePx + 1) : place == 3 ? new Vector2(7, -2) :
+                        place == 2 ? new Vector2(named.x - 0.5f * w.Name.Width - 10, named.y) : place == 4 ? new Vector2(-14, 3.6f * w.Name.SizePx) : new Vector2(2, -21);
                     Rect letters = Letters(l, l.PixelOffset);
                     bool outside = letters.xMin < 0 || letters.xMax > cam.pixelWidth;
-                    if (outside || Struck(letters) || Covered(letters) && place > 0 || OverStone(letters) || Named(letters, w)) continue;
+                    // a size keeps further from an end's dot than a name: beside it, it reads as that line's
+                    if (outside || Struck(letters) || OnEnd(letters, 8) || Covered(letters) && place > 0 || OverStone(letters) || Named(letters, w)) continue;
                     l.Hidden = false;
                     return hidden || (was - l.Data).sqrMagnitude > 1e-7f || before != l.PixelOffset;
                 }

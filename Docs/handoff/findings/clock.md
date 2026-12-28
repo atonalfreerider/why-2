@@ -8,9 +8,10 @@ State, 27 December 2026: the words, names, small things and the flights of the t
 
 ## Open, worst first
 
-### 22. Six portraits are cut off at the head (serious; seen; needs the owner)
-**Where:** `Docs/research/pictures/plan.json`: `popcurve-hatshepsut`, `axial-confucius`, `axial-buddha`, `rome-augustus`, `isaac-newton-kneller`, `einstein-vienna-1921`. **Do:** `"focus": "top"` or a `"box"` round head and shoulders, then `Tools/images/pictures.py` for these six.
+### 22. Ten pictures are cut off at the head (serious; seen; needs the owner)
+**Where:** `Docs/research/pictures/plan.json`: `popcurve-hatshepsut`, `axial-confucius`, `axial-buddha`, `rome-augustus`, `isaac-newton-kneller`, `einstein-vienna-1921`; and four more, found by S35 (52): `lifespans-flavia-augustina` and `lifespans-childbirth-stele` (stop 45), `life-and-age-of-woman-1848` and `life-and-age-of-man-1848` (stop 61). **Do:** `"focus": "top"` or a `"box"` round head and shoulders, then `Tools/images/pictures.py` for these ten.
 **Still so on 27 December** (all six cards looked at). The six have no `focus` in the plan, so each is cut about the middle. **Why open:** the originals are not on this computer; the six thumbnails of 960 pixels would have to be downloaded again, which needs the owner's yes.
+**28 December:** the plan now says `"focus": "top"` for all ten; the files are unchanged. No other picture of stops 45 and 61 has the heads either, so the order of their pictures stays. **For the owner:** a yes to download the ten and run `Tools/images/pictures.py` for them.
 
 ### 21. Stops 32, 33 and 55 still describe what cannot be seen (seen)
 The spoken words of `mammals_radiate` and `calorie_flow` are unchanged; the new ones stand as a proposal in [3-video.md](../3-video.md) and wait for the owner.

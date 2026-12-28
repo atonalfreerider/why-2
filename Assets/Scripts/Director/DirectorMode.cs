@@ -108,6 +108,14 @@ namespace Why.Director
         /// <summary>The ring at the arrow's tip as a block that moves the graph's labels aside (LabelSystem.MoveAside) while it shows.</summary>
         RectTransform ringKeepOut;
 
+        /// <summary>Blocks along the arrow and on its small rings that move names aside, where the step asks it: on a tall
+        /// screen, and where the arrow bends over the picture (<see cref="TourStep.Arrow"/>).</summary>
+        readonly List<RectTransform> clears = new List<RectTransform>();
+
+        readonly List<Vector2> arrowLine = new List<Vector2>();
+        bool targetOverTop, arrowOverTop;
+        int cleared;
+
         // the step's own arrow caption, and the one the arrow shows (switched with the target while it is invisible)
         string targetCaption, arrowCaption;
 
@@ -258,6 +266,12 @@ namespace Why.Director
             root.FocusChanged += OnFocusChanged;
             root.OrientationChanged += OnOrientationChanged;
             BuildUi();
+            // for a list of pictures: tour=5 stands at the fifth stop with its whole text, 0 at the title card, one past the last at the end card
+            Frontier.FrontierShots.Setting("tour", v =>
+            {
+                if (v == "none") ExitTour();
+                else if (int.TryParse(v, out int stop)) PlayFrom(stop - 1);
+            });
         }
 
         public override void OnLoaded(GraphRoot graphRoot)
@@ -330,7 +344,9 @@ namespace Why.Director
             // arrow's ring, so the ring moves labels aside too
             captionPlate = UiFactory.Panel(layer, "CaptionPlate", CaptionPlateColor, false);
             captionPlate.rectTransform.anchorMin = captionPlate.rectTransform.anchorMax = Vector2.zero;
-            LabelSystem.MoveAside(captionPlate.rectTransform);
+            // a little wider than the plate: a name a few units into it read as cut by it
+            RectTransform about = UiFactory.Rect(captionPlate.rectTransform, "About").Fill(-6, -9, -6, -9);
+            LabelSystem.MoveAside(about);
             ringKeepOut = UiFactory.Rect(layer, "RingKeepOut");
             ringKeepOut.anchorMin = ringKeepOut.anchorMax = Vector2.zero;
             ringKeepOut.pivot = new Vector2(0.5f, 0.5f);
@@ -415,6 +431,7 @@ namespace Why.Director
             Genesis g = Genesis;
             if (g != null && g.Playing) g.Stop();
             ClearCues();
+            root.Labels.Narrow(null, null);
             target = null;
             targetCaption = null;
             markers.Clear();
@@ -595,6 +612,8 @@ namespace Why.Director
             Genesis genesis = Genesis;
             if (genesis != null && genesis.Playing) genesis.Stop();
             ClearCues();
+            root.Labels.Narrow(null, null);
+            targetOverTop = false;
 
             index = Mathf.Clamp(stop, -1, steps.Count);
             stepAge = 0;
@@ -677,7 +696,10 @@ namespace Why.Director
             stepTargetPoint = placeAt;
             target = s.Target;
             targetCaption = s.Step.Caption;
+            targetOverTop = s.Step.Arrow == "top";
+            root.Labels.Narrow(s.Step.Names, s.Step.Hide);
             markers.AddRange(s.Highlights);
+            if (s.Step.Unringed != null) markers.RemoveAll(a => s.Step.Unringed.Contains(a.Key));
             Highlight(s.Target, s.Highlights, GraphStyle.HighlightGlow, HighlightDim);
             stepDuration = s.Duration;
             narrator.Play(s.Narration);
@@ -814,12 +836,20 @@ namespace Why.Director
             focusing = true;
             root.Focus(preset, TransitionSeconds);
             focusing = false;
+            CameraPose pose = preset.Pose();
+            bool turned = step != null && Turn(ref pose, step, preset);
+            TourTall tall = ScreenLayout.IsPortrait ? step?.Tall : null;
             // upright a stop with nothing to point at has its card over the foot of the screen: the views below stand
             // their picture in the part left free (the families' view does so even with its anchor, whose card then
             // keeps to the foot)
             if (anchor == null || ScreenLayout.IsPortrait && preset.Id == "section")
             {
-                if (ScreenLayout.IsPortrait && preset.FixedTarget.HasValue && System.Array.IndexOf(OverSheet, preset.Id) >= 0) FlyAboveSheet(preset);
+                if (turned || tall != null)
+                {
+                    if (tall != null) Stand(ref pose, tall);
+                    root.Rig.FlyTo(pose, TransitionSeconds);
+                }
+                else if (ScreenLayout.IsPortrait && preset.FixedTarget.HasValue && System.Array.IndexOf(OverSheet, preset.Id) >= 0) FlyAboveSheet(preset);
                 else if (step != null && ScreenLayout.IsPortrait)
                     foreach (var under in UnderTheCard)
                     {
@@ -833,7 +863,6 @@ namespace Why.Director
             }
 
             Vector3 world = anchor.WorldUnder(preset.Warp());
-            CameraPose pose = preset.Pose();
             bool wholeGraph = preset.Polar && preset.PolarArc < 0;
             if (preset.Polar || preset.FixedTarget.HasValue || ScreenLayout.IsPortrait)
             {
@@ -846,15 +875,16 @@ namespace Why.Director
                 pose.Target += along * (AnchorFraming * Vector3.Dot(world - pose.Target, along));
             }
 
-            if (step != null && step.Closer > 0)
+            if (step != null && (step.Closer > 0 || !string.IsNullOrEmpty(step.CloseOnKey)))
             {
-                // the view's own framing would keep it too small to read: come close and centre on it
+                // the view's own framing would keep it too small to read, or look past it: centre on it, and come close
                 pose.Target = Anchors.TryGet(step.CloseOnKey, out Anchor on) ? on.WorldUnder(preset.Warp()) : world;
-                pose.Distance *= step.Closer;
+                if (step.Closer > 0) pose.Distance *= step.Closer;
             }
 
             Camera cam = root.Rig.Cam;
             if (ScreenLayout.IsPortrait) pose.Target += PortraitLift(pose, cam.fieldOfView, PortraitAnchorLift);
+            if (tall != null) Stand(ref pose, tall);
             root.Rig.FlyTo(pose, TransitionSeconds);
 
             // the screen's aspect and canvas size, not the camera's and the canvas rect's: right after an orientation
@@ -863,6 +893,23 @@ namespace Why.Director
             PanelPlacement.ViewportUnderPose(pose, cam.fieldOfView, ScreenLayout.Aspect, world, out Vector2 viewport);
             PanelPlacement.ClampToScreen(Vector2.Scale(viewport, size), false, size, out canvasPoint, out _);
             return true;
+        }
+
+        /// <summary>The stop's own framing of a tall screen: farther off, and moved right and down by shares of the screen.</summary>
+        void Stand(ref CameraPose pose, TourTall tall)
+        {
+            pose.Distance *= tall.Distance;
+            float high = 2 * pose.Distance * Mathf.Tan(root.Rig.Cam.fieldOfView * 0.5f * Mathf.Deg2Rad);
+            pose.Target += Quaternion.Euler(pose.Pitch, pose.Yaw, 0) * new Vector3(-tall.Right * high * ScreenLayout.Aspect, tall.Down * high, 0);
+        }
+
+        /// <summary>The stop's own yaw, pitch and distance in place of the view's; true: it has one of them.</summary>
+        static bool Turn(ref CameraPose pose, TourStep step, ViewPreset preset)
+        {
+            if (step.Yaw.HasValue) pose.Yaw = step.Yaw.Value;
+            if (step.Pitch.HasValue) pose.Pitch = step.Pitch.Value;
+            if (step.Distance.HasValue) pose.Distance *= step.Distance.Value / preset.Distance;
+            return step.Yaw.HasValue || step.Pitch.HasValue || step.Distance.HasValue;
         }
 
         /// <summary>
@@ -1060,6 +1107,12 @@ namespace Why.Director
                 tip = Project(cam, arrowTarget.World, scale, size, out bool clamped, out Vector2 offscreenDir);
                 Rect panelRect = panel.CanvasRect(scale);
                 Vector2 start = PanelPlacement.EdgePoint(panelRect, tip, 10f, out Vector2 outward);
+                if (arrowOverTop && !ScreenLayout.IsPortrait)
+                {
+                    start = new Vector2(Mathf.Clamp(tip.x, panelRect.xMin + 28, panelRect.xMax - 28), panelRect.yMax + 10);
+                    outward = Vector2.up;
+                }
+
                 // the viewer steered the target under the panel: no curve until the panel moves away
                 if (panelRect.Contains(tip)) start = tip;
                 arrow.SetArrow(start, outward, tip, offscreenDir, clamped, alpha, arrowReveal);
@@ -1069,9 +1122,12 @@ namespace Why.Director
                 float captionAlpha = alpha * Smooth(Mathf.InverseLerp(0.5f, 1f, arrowReveal));
                 PlaceCaption(tip, clamped, offscreenDir, captionAlpha, size);
                 KeepPanelClear(panelRect, tip, clamped, size);
+                // the picture's own name steps aside while the arrow says it
+                root.Labels.SaidElsewhere(arrowTarget.Key, captionLine);
             }
             else
             {
+                root.Labels.SaidElsewhere(null, null);
                 arrow.ClearArrow(alpha);
                 if (ringKeepOut.gameObject.activeSelf) ringKeepOut.gameObject.SetActive(false);
                 SetCaptionAlpha(0);
@@ -1079,6 +1135,10 @@ namespace Why.Director
 
             arrow.Markers.Clear();
             WarpState warp = GraphWarp.Current;
+            // a ring under the card, a photograph or the arrow's name, or half under one, is left out
+            const float Reach = 9;
+            Rect cardBox = Grown(panel.CanvasRect(scale), Reach);
+            Rect plate = captionPlate.gameObject.activeSelf ? Grown(PlateRect(), Reach) : default;
             foreach (Anchor m in arrowMarkers)
             {
                 // content beyond a lens window has faded away: a ring there would mark empty space
@@ -1090,10 +1150,59 @@ namespace Why.Director
                 Vector2 p = new Vector2(sp.x, sp.y) / scale;
                 if (p.x < 0 || p.y < 0 || p.x > size.x || p.y > size.y) continue;
                 if (arrowTarget != null && (p - tip).sqrMagnitude < 24f * 24f) continue;
+                if (cardBox.Contains(p) || plate.Contains(p) || UI.TourPictures.Shows(sp, Reach * scale)) continue;
                 arrow.Markers.Add(new Vector3(p.x, p.y, visible));
             }
 
             arrow.Animate(dt);
+            ClearNames();
+        }
+
+        static Rect Grown(Rect r, float by) => Rect.MinMaxRect(r.xMin - by, r.yMin - by, r.xMax + by, r.yMax + by);
+
+        Rect PlateRect()
+        {
+            RectTransform rt = captionPlate.rectTransform;
+            return new Rect(rt.anchoredPosition - Vector2.Scale(rt.pivot, rt.sizeDelta), rt.sizeDelta);
+        }
+
+        /// <summary>Once the arrow has grown out and the camera stands, the names under it and under its small rings move
+        /// aside (LabelSystem.MoveAside), on a tall screen or where the step bends it over the picture.</summary>
+        void ClearNames()
+        {
+            int n = 0;
+            if ((ScreenLayout.IsPortrait || arrowOverTop) && arrowReveal >= 1 && !root.Rig.Flying)
+            {
+                arrow.Path(arrowLine);
+                foreach (Vector2 p in arrowLine) Clear(n++, p);
+                foreach (Vector3 m in arrow.Markers) Clear(n++, m);
+            }
+
+            // under the last card of a tall screen a country's name must not end against the screen's side
+            if (ScreenLayout.IsPortrait && index >= steps.Count && !root.Rig.Flying)
+            {
+                Vector2 on = CanvasSize;
+                Clear(n++, new Vector2(on.x - 6, on.y / 2), 12, on.y);
+            }
+
+            for (int i = n; i < cleared; i++) clears[i].gameObject.SetActive(false);
+            cleared = n;
+        }
+
+        void Clear(int i, Vector2 at, float width = 18, float height = 18)
+        {
+            if (i == clears.Count)
+            {
+                RectTransform made = UiFactory.Rect(ringKeepOut.parent, "Clear");
+                made.anchorMin = made.anchorMax = Vector2.zero;
+                made.pivot = new Vector2(0.5f, 0.5f);
+                LabelSystem.MoveAside(made);
+                clears.Add(made);
+            }
+
+            clears[i].anchoredPosition = at;
+            clears[i].sizeDelta = new Vector2(width, height);
+            if (!clears[i].gameObject.activeSelf) clears[i].gameObject.SetActive(true);
         }
 
         /// <summary>Switches the arrow to the current step's anchor while it is invisible.</summary>
@@ -1102,6 +1211,7 @@ namespace Why.Director
             arrowVersion = stepVersion;
             arrowTarget = target;
             arrowCaption = targetCaption;
+            arrowOverTop = targetOverTop;
             arrowMarkers.Clear();
             arrowMarkers.AddRange(markers);
             arrowReveal = 0;
@@ -1131,11 +1241,13 @@ namespace Why.Director
         void HideAttention(float dt)
         {
             attentionShown = false;
+            root.Labels.SaidElsewhere(null, null);
             arrow.ClearArrow(0);
             if (ringKeepOut.gameObject.activeSelf) ringKeepOut.gameObject.SetActive(false);
             arrow.Markers.Clear();
             arrow.Animate(dt);
             SetCaptionAlpha(0);
+            ClearNames();
         }
 
         /// <summary>Canvas position of a world point, clamped to the screen edge when off screen or behind.</summary>

@@ -88,7 +88,7 @@ namespace Why.UI
         const float CaptionSize = 13f, CreditSize = 10f, PortraitCaptionSize = 11.5f, PortraitCreditSize = 9f;
 
         /// <summary>The most lines of a caption (an ellipsis ends a longer one); the credit is never cut.</summary>
-        const int CaptionLines = 4, PortraitCaptionLines = 3;
+        const int CaptionLines = 4, PortraitCaptionLines = 4;
 
         /// <summary>
         /// The point the narration's arrow points at, kept clear by the cards: a band this far above and below it (its ring, 15
@@ -279,6 +279,23 @@ namespace Why.UI
             LoadIndex();
         }
 
+        /// <summary>Whether a photograph stands at this point of the screen (pixels): the arrow's rings keep off it.</summary>
+        public static bool Shows(Vector2 screen, float reach)
+        {
+            if (current == null) return false;
+            foreach (Card c in current.cards)
+            {
+                if (c.ShownAlpha <= 0.05f) continue;
+                for (int i = -1; i < 4; i++)
+                {
+                    Vector2 off = i < 0 ? Vector2.zero : new Vector2(i == 0 ? reach : i == 1 ? -reach : 0, i == 2 ? reach : i == 3 ? -reach : 0);
+                    if (RectTransformUtility.RectangleContainsScreenPoint(c.Rect, screen + off, null)) return true;
+                }
+            }
+
+            return false;
+        }
+
         void OnDestroy()
         {
             foreach (Card c in cards) Release(c);
@@ -436,6 +453,7 @@ namespace Why.UI
             entries.Clear();
             heights.Clear();
             if (step == null || step.Pictures == null || index == null) return;
+            if (ScreenLayout.IsPortrait && step.Tall?.Picture <= 0) return;
             foreach (string id in step.Pictures)
             {
                 if (string.IsNullOrEmpty(id) || missing.Contains(id) || entries.Exists(e => e.Id == id)) continue;
@@ -488,9 +506,11 @@ namespace Why.UI
                 canvasFrame = Time.frameCount;
                 dirty = true;
                 snap = true; // other canvas units: every card goes straight to its new place
+                if (portrait != laidPortrait && step?.Tall?.Picture != null) BuildEntries(step); // a tall screen may show none
             }
 
             float title = hud != null ? hud.TitleBottom : (portrait ? HudKit.PortraitMargin : HudKit.Margin) + 100f;
+            if (portrait && step?.Tall?.High == true) title = HudKit.PortraitMargin;
             float legend = PanelPlacement.LegendTop > 0 ? PanelPlacement.LegendTop
                 : portrait ? PanelPlacement.PortraitBottomMargin : PanelPlacement.LandscapeBottomMargin;
             // the stop's highest only within one canvas: a new stop, size or orientation starts from where the legend block
@@ -668,6 +688,8 @@ namespace Why.UI
             float bottom = size.y - legendTop - LegendGap;
             float row = size.x - 2 * x;
             float narrowest = portrait ? RowCardMinWidth : ColumnMinWidth;
+            // a stop may ask a tall screen for smaller cards (TourTall)
+            float? asked = portrait ? shownStep?.Tall?.Picture : null;
 
             // obstacles, in canvas units down from the top
             Rect cardBox = hasCard ? Down(card, size.y) : default;
@@ -678,7 +700,7 @@ namespace Why.UI
             int anchors = portrait ? 2 : 1;
             for (int n = most; n >= 1; n--)
             {
-                float widest = portrait ? Mathf.Min(RowCardWidth, (row - (n - 1) * CardGap) / n) : ColumnWidth;
+                float widest = portrait ? Mathf.Min(asked ?? RowCardWidth, (row - (n - 1) * CardGap) / n) : ColumnWidth;
                 for (float w = Mathf.Floor(widest); w >= narrowest; w -= WidthStep)
                 {
                     float blockWidth = portrait ? n * w + (n - 1) * CardGap : w;
@@ -1024,7 +1046,8 @@ namespace Why.UI
 
             // the graph's labels keep out from under a card while it shows (the universe's labels, and the economy's hills' labels
             // through the HUD's blocks)
-            LabelSystem.KeepClear(rect);
+            // (a little wider than the card, so that no name is squeezed between two or stands against one)
+            LabelSystem.KeepClear(UiFactory.Rect(rect, "About").Fill(-6, -6, -6, -6));
             HudBlocks.Register(rect);
             panel.gameObject.SetActive(false);
             return new Card { Rect = rect, Frame = frameRect, Group = group, Picture = picture, Caption = caption, Credit = credit };

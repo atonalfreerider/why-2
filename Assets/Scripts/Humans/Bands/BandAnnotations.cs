@@ -214,6 +214,7 @@ namespace Why.Humans.Bands
                 Align = TextAlignmentOptions.Left,
                 PixelOffset = new Vector2(16, 16),
                 Fallbacks = MissingPlaces,
+                Inset = 24,
                 Plate = PlateColor,
                 Undimmed = true,
                 Hidden = true
@@ -222,7 +223,8 @@ namespace Why.Humans.Bands
             return label;
         }
 
-        static readonly Vector2[] MissingPlaces = { new Vector2(60, 22), new Vector2(120, 26), new Vector2(16, 36), new Vector2(200, 40) };
+        // the last two stand before the bite, for one at the screen's right edge
+        static readonly Vector2[] MissingPlaces = { new Vector2(60, 22), new Vector2(120, 26), new Vector2(16, 36), new Vector2(200, 40), new Vector2(-190, 22), new Vector2(-190, 40) };
 
         /// <summary>The way on where the branch ends: the marker that opens the frontier (the HUD hides it there).</summary>
         public static LabelSpec PresentDoor { get; private set; }

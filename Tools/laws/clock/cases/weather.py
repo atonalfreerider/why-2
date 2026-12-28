@@ -29,7 +29,7 @@ CHANGES = [dict(what="a day's mean is (highest + lowest) / 2", why="most station
                 why="the plan leaves the sum open", seen_score=False)]
 
 NOTE = ("No comparison with a great computing centre was made. Four stations have only 81 to 83 of 100 days, so 204 of 3,360 forecasts have no truth and "
-        "Moscow has no clock after April 2013. The days themselves were on average 0.4 K warmer than the usual of the 30 years before. The program does not "
+        "Moscow has no clock after April 2013. The days themselves were on average 0.4 °C warmer than the usual of the 30 years before. The program does not "
         "peek at this case; nonsense put after each of the 480 clocks changed no forecast.")
 
 HERE = pathlib.Path(__file__).resolve().parent

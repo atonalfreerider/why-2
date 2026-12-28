@@ -469,11 +469,11 @@ namespace Why.Frontier
             return -1;
         }
 
-        /// <summary>Wholly in the picture and not under the foot of the page, where the label system would drop it.</summary>
+        /// <summary>Wholly in the picture, clear of its sides, and not under the foot of the page, where the label system would drop it.</summary>
         static bool Open(CameraRig rig, Rect r)
         {
             float w = rig.Cam.pixelWidth, h = rig.Cam.pixelHeight, s = LabelSystem.UiScale;
-            if (r.xMin < 0 || r.xMax > w || r.yMin < 0 || r.yMax > h) return false;
+            if (r.xMin < 24 * s || r.xMax > w - 24 * s || r.yMin < 0 || r.yMax > h) return false;
             return ScreenLayout.IsPortrait ? r.yMin > 0.27f * h : r.yMin > 142 * s || r.xMax < 0.5f * w - 278 * s || r.xMin > 0.5f * w + 420 * s;
         }
 

@@ -53,6 +53,7 @@ namespace Why.UI
         }
 
         const string Folder = "UI/views/";
+        const float CloseSize = 36;
         const float Side = 88, TallSide = HudKit.PortraitMargin, Between = 18, Apart = 72, HeadHeight = 36, NameHeight = 25, AskLine = 18.5f, GroupGap = 26;
 
         /// <summary>
@@ -66,6 +67,7 @@ namespace Why.UI
         readonly RectTransform panel, content;
         readonly ScrollRect scroll;
         readonly TextMeshProUGUI title, hint;
+        readonly RectTransform close;
         readonly List<Group> groups = new List<Group>();
         Vector2 size;
         bool tall;
@@ -124,6 +126,7 @@ namespace Why.UI
 
             title = HudKit.Line(panel, "Title", "Ways to see", 27, GraphStyle.Text);
             hint = HudKit.Line(panel, "Hint", "C or Esc to close", HudKit.SizeBody, GraphStyle.TextDim, FontStyles.Normal, TextAlignmentOptions.TopRight);
+            close = (RectTransform)HudKit.Button(panel, "Close", "\u00D7", 22, () => Show(false)).transform;
 
             RectTransform window = UiFactory.Rect(panel, "Window");
             window.gameObject.AddComponent<RectMask2D>();
@@ -147,9 +150,10 @@ namespace Why.UI
             ("How it came to be", new[]
             {
                 Clock("overview", "Everything", "How did it get from the Big Bang to us?"), Clock("cosmos", "Cosmos", "Where does matter come from?"),
-                Clock("life", "Life", "Who grew out of whom?"), Clock("hominins", "Hominins", "Which ape became us?"), Clock("prehistory", "Peoples", "How did we fill the Earth?"),
-                Clock("civilizations", "Civilizations", "Who held power, from west to east?"), Clock("smv", "Lives of women and men", "Who was sought after, and when?", "Women and men"),
-                Clock("footprint", "Human footprint", "What do we take from life and matter?")
+                Clock("life", "Life", "Who grew out of whom?"), Clock("hominins", "Hominins", "Which ape became us?"), Clock("prehistory", "Prehistory", "How did we fill the Earth?"),
+                Clock("civilizations", "Civilizations", "Who held power, from west to east?"), Clock("footprint", "Human footprint", "What do we take from life and matter?"),
+                Clock("modern", "Modern era", "Who gained power since 1776?"), Clock("smv", "Women and men", "Who was sought after, and when?"),
+                Clock("present", "Lives today", "Who is alive now?")
             }),
             ("Why it is as it is", new[]
             {
@@ -350,7 +354,8 @@ namespace Why.UI
             float side = tall ? TallSide : Side, top = (tall ? 14 : 44) + above, inner = size.x - 2 * side;
             hint.gameObject.SetActive(!tall);
             HudKit.PlaceTopLeft(title.rectTransform, side, top, HudKit.FitText(title));
-            hint.rectTransform.Place(Vector2.one, Vector2.one, new Vector2(-side, -top - 10), HudKit.FitText(hint));
+            close.Place(Vector2.one, Vector2.one, new Vector2(-side, -top), new Vector2(CloseSize, CloseSize));
+            hint.rectTransform.Place(Vector2.one, Vector2.one, new Vector2(-side - CloseSize - 14, -top - 9), HudKit.FitText(hint));
             scroll.viewport.Fill(0, below, 0, top + (tall ? 44 : 62));
 
             float y = 0, room = size.y - below - top - 62;

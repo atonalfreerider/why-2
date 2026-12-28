@@ -39,7 +39,7 @@ it is not in this folder any more, and the app has changed much since.
 7. The golden ring: those who own it all and steer it. One in a hundred owns 42 of every 100 dollars.
 8. In 1900 the top was shops: on horses, on grain, on farmers. The longest chain of work was shorter: some 5 to 8 steps. Today some 10 to 14.
 9. The same world as a map. Land is power. Every light is people.
-10. Between states a blow mostly brings a blow: 69 times in 100. After a kindness, 50.
+10. Between states a blow mostly brings a blow: 69 times in 100. After a kindness a blow comes 50 times.
 11. Money runs through every mind. What runs past, and who else could do it, decide what stays.
 12. Nobody knows next year yet, so the gates stand open. Turn the year back and see what came.
 13. 39 times the clock was set back, and our laws had to say what comes. For matter they beat the simple guess 9 times in 11, for people 4 in 16.
@@ -49,7 +49,7 @@ it is not in this folder any more, and the app has changed much since.
 Result: `Docs/handoff/scripts/present-walk.json` in the format of `tour_narration.json`, and `present-walk.md` to read it: for each stop what one sees, the words, the seconds, the source of each number.
 
 **V2. The clock's tour, repaired on paper.** Its pictures have changed. Stops that describe what cannot be seen: 32 `mammals_radiate` and 33 `calorie_flow` (the green tier is now a layered cake, each layer a tenth of the one below), 43 `population_curve`, 44 `lifespans_gender` and 55 `world_wars` (one must be
-close to see women's and men's halves; the coding track changes the flights). Stop 12 `galaxies_split` was reworded on the screen, its spoken words are old. The end no longer leads into the economy but into the present ("It will return, in money, when we reach the economy", `calorie_flow`; the last three stops).
+close to see women's and men's halves; the coding track changes the flights). Stop 12 `galaxies_split` was reworded on the screen, its spoken words are old. Stop 66 `convergence` says all three layers arrive together: at Now stand the blue streams and the red thread, the green ends before the branch. Stop 62 `smv_scale` and stop 44 `population_curve` now read "many people" on the screen; the recorded voice still says N. The end no longer leads into the economy but into the present ("It will return, in money, when we reach the economy", `calorie_flow`; the last three stops).
 Walk through all 67 against the pictures of `look.py test` and list every stop where word and picture part. Result: `Docs/handoff/scripts/tour-changes.md`, old words beside new ones. Change `tour_narration.json` only after the owner has read them.
 
 Proposed words for two of them, on paper only, 27 December 2026 (the spoken text in `tour.json` is unchanged):

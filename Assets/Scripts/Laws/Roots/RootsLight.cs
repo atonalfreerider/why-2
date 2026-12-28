@@ -293,7 +293,7 @@ namespace Why.Laws
                     {
                         float to = Mathf.Min(routeAt[i], grown);
                         Vector3 a = route[i - 1];
-                        if (!under[i] && to - from_ > 1e-5f) Quad(ref q, a, AlongRoute(to), Pixels(rig.Cam, a, 2.6f), new Color(1, 1, 1, 0.32f), true);
+                        if (!under[i] && to - from_ > 1e-5f) Quad(ref q, a, AlongRoute(to), Pixels(rig.Cam, a, 2.8f), new Color(1, 1, 1, 0.45f), true);
                         from_ = routeAt[i];
                     }
 

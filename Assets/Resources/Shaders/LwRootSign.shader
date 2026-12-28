@@ -83,23 +83,17 @@ Shader "Why/LwRootSign"
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 float2 a = ddx(i.uv.xy), b = ddy(i.uv.xy);
-                float s;
-                if (_LwHot.w > 0.5)
+                // four looks inside the pixel: thin strokes stay thin and whole, also where the letters are smaller than their picture
+                float2 at[4] = { 0.125 * a + 0.375 * b, -0.125 * a - 0.375 * b, 0.375 * a - 0.125 * b, -0.375 * a + 0.125 * b };
+                float s = 0, soft = max(fwidth(SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv.xy).a) * 0.6, 1e-4);
+                [unroll] for (int k = 0; k < 4; k++)
                 {
-                    // (letters of the app's font: each point says how far the edge is)
-                    float d = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv.xy).a, soft = max(fwidth(d), 1e-4);
-                    s = saturate((d - 0.5) / soft + 0.5);
-                }
-                else
-                {
-                    // four looks inside the pixel: thin strokes stay thin and whole, also where the letters are smaller than their picture
-                    s = SAMPLE_TEXTURE2D_BIAS(_MainTex, sampler_MainTex, i.uv.xy + 0.125 * a + 0.375 * b, -1.2).a
-                      + SAMPLE_TEXTURE2D_BIAS(_MainTex, sampler_MainTex, i.uv.xy - 0.125 * a - 0.375 * b, -1.2).a
-                      + SAMPLE_TEXTURE2D_BIAS(_MainTex, sampler_MainTex, i.uv.xy + 0.375 * a - 0.125 * b, -1.2).a
-                      + SAMPLE_TEXTURE2D_BIAS(_MainTex, sampler_MainTex, i.uv.xy - 0.375 * a + 0.125 * b, -1.2).a;
-                    s *= 0.25;
+                    float d = SAMPLE_TEXTURE2D_GRAD(_MainTex, sampler_MainTex, i.uv.xy + at[k], a * 0.44, b * 0.44).a;
+                    // (letters of the app's font say how far the edge is)
+                    s += _LwHot.w > 0.5 ? saturate((d - 0.48) / soft + 0.5) : d;
                 }
 
+                s *= 0.25;
                 s *= _LwLook.x;
                 return half4(LwWhite(i.uv.z) * s, i.uv.z * s);
             }

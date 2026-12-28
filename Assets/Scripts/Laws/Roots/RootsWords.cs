@@ -157,12 +157,13 @@ namespace Why.Laws
             if (on)
             {
                 Vector2 screen = new Vector2(cam.pixelWidth, cam.pixelHeight) / scale, p = layer.CardAt(cam) / scale;
-                // under the pointer to the right; where the screen ends, to the other side
+                // under the pointer to the right; where the screen ends, or the key and the line of time begin, to the other side
+                float low = Mathf.Max(100, Director.PanelPlacement.LegendTop + 8);
                 Vector2 at = p + new Vector2(18, -card.Size.y - 16);
                 if (at.x + card.Size.x > screen.x - 8) at.x = p.x - 14 - card.Size.x;
-                if (at.y < 8) at.y = p.y + 20;
+                if (at.y < low) at.y = p.y + 20;
                 at.x = Mathf.Clamp(at.x, 8, Mathf.Max(8, screen.x - card.Size.x - 8));
-                at.y = Mathf.Clamp(at.y, 8, Mathf.Max(8, screen.y - card.Size.y - 8));
+                at.y = Mathf.Clamp(at.y, low, Mathf.Max(low, screen.y - card.Size.y - 8));
                 Put(card, at);
             }
             else card.Stands = false;

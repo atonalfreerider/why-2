@@ -82,7 +82,7 @@ namespace Why.Laws
 
         bool overStar;
         int hot = -1, wasHot = -1;
-        float dark;
+        float dark, stepped;
         Law pointedByWord;
         Vector2 pressAt, askedAt;
         bool pressValid;
@@ -199,7 +199,7 @@ namespace Why.Laws
         }
 
         /// <summary>The layout of the whole drawing: the tour, which speaks from a card, has one of its own beside that card.</summary>
-        static string Whole => (GraphRoot.Instance.TourActive ? "tour-" : "rules-") + (ScreenLayout.IsPortrait ? "tall" : "wide");
+        static string Whole => GraphRoot.Instance.TourActive ? ScreenLayout.IsPortrait ? "tour-tall" : "tour-wide" : ScreenLayout.IsPortrait ? "rules-tall" : "rules-wide";
 
         /// <summary>The kinds round the small E8, where the whole drawing takes its equations from; made for that alone where it was not seen.</summary>
         RootsSheet Kinds(string shape)
@@ -464,8 +464,10 @@ namespace Why.Laws
             // pixels to a unit of the world, there
             pixels = cam.pixelHeight / (2 * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad) * deep);
             eight?.Tick(cam, place.At, place.Radius, pixels, -12 * Smooth(turned), visible ? alpha : 0, overStar ? 0.12f : 0);
-            int bright = hot >= 0 ? hot : wasHot;
-            float dim = Mathf.Lerp(1, 0.42f, dark);
+            // the others go back while the pointer is on one question; all go back a little while a law is shown, and its way stands out
+            const int None = 99;
+            int bright = stepped > 0 ? None : hot >= 0 ? hot : wasHot;
+            float dim = Mathf.Min(Mathf.Lerp(1, 0.42f, dark), Mathf.Lerp(1, 0.6f, stepped));
             Tick(round);
             Tick(whole);
             foreach (RootsSheet s in near) Tick(s);
@@ -723,7 +725,8 @@ namespace Why.Laws
         void MakeRoom(CameraRig rig)
         {
             LawCard card = LawCard.Current;
-            bool open = stand == Stand.Rules && LawDesk.Shown != null && card != null && card.Open;
+            // (on an upright screen the card takes nearly all of it and shows the equation itself: nothing to make room for)
+            bool open = stand == Stand.Rules && LawDesk.Shown != null && card != null && card.Open && !ScreenLayout.IsPortrait;
             if (!open)
             {
                 roomFor = null;
@@ -742,7 +745,7 @@ namespace Why.Laws
             Rect box = OnScreen(s, i, rig.Cam), over_ = card.OnScreen;
             float air = 24 * ScreenLayout.UiScale;
             if (!box.Overlaps(new Rect(over_.x - air, over_.y - air, over_.width + 2 * air, over_.height + 2 * air))) return;
-            Vector2 way = ScreenLayout.IsPortrait ? new Vector2(0, over_.yMax + 3 * air - box.yMin) : new Vector2(over_.xMin - 3 * air - box.xMax, 0);
+            Vector2 way = new Vector2(over_.xMin - 3 * air - box.xMax, 0);
             if (!aside) asideFrom = rig.Pose;
             aside = true;
             pulled = false;
@@ -851,6 +854,7 @@ namespace Why.Laws
         void Pointer(GraphRoot root, CameraRig rig, bool visible)
         {
             dark = Mathf.MoveTowards(dark, hot >= 0 && stand == Stand.Rules ? 1 : 0, GraphTime.Delta * 5);
+            stepped = Mathf.MoveTowards(stepped, LawDesk.Shown != null && stand == Stand.Rules && !root.TourActive ? 1 : 0, GraphTime.Delta * 3);
             RootsSheet s = visible && !root.TourActive ? Standing() : null;
             bool small = stand != Stand.Rules;
             RootItem at = null;
@@ -894,7 +898,7 @@ namespace Why.Laws
 
             if (at?.Form != null && !small) question = at.Question;
             if (small && root.Labels.Hovered != null && root.Labels.Hovered != label) (at, star) = (null, false);
-            Heat(small ? at != null || star || root.Labels.Hovered == label ? 0 : -1 : look < 0 ? question : -1);
+            Heat(small ? at != null || star || root.Labels.Hovered == label ? 0 : -1 : look < 0 && LawDesk.Shown == null ? question : -1);
 
             Law was = over?.Law, now = at?.Law;
             if (was != now)

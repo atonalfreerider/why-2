@@ -81,6 +81,7 @@ namespace Why.Economy.Layers
         readonly List<(TextMeshPro text, int lod)> labels = new List<(TextMeshPro, int)>();
         readonly List<UnityEngine.Object> owned = new List<UnityEngine.Object>();
         LandSnapshot snapshot; HillLandscape land; GameObject content;
+        CutPiece officeholders;
         int selection = -2, lod;
         HillLandscape seatedFor;
         readonly WorldLabelPlates plates = new WorldLabelPlates("Government plate", .75f);
@@ -107,6 +108,7 @@ namespace Why.Economy.Layers
             content.SetActive(!hidden); if (hidden) return;
             lod = view == "foundation" ? 2 : rig.Pose.Distance < 35 ? 2 : rig.Pose.Distance < 100 ? 1 : 0;
             foreach (var e in renderers) EconomyEmphasis.Apply(e.renderer, Keys[(int)e.part]);
+            officeholders?.Look(EconomyEmphasis.Get(Keys[(int)Part.Seats]), 1, Id(Part.Seats));
             foreach (var e in labels)
             {
                 bool show = view == "foundation" || lod >= e.lod && view != "society" && view != "betrayal" && view != "capture" && !PersonFocus.IsView(view) && !EconomyViews.Focused(view);
@@ -366,18 +368,27 @@ namespace Why.Economy.Layers
             // Reform movements press on the state from outside: they stand in front of the block, not on it.
             int Rank(Seat s) => s.Office.Contains("reform") ? 5 : s.Office.Contains("head of state") || s.Office.StartsWith("President of") ? 0 : s.Office.StartsWith("Vice President") ? 1 : s.National && s.Executive ? 2 : s.National ? 3 : 4;
             list.Sort((a, c) => Rank(a).CompareTo(Rank(c)));
-            var b = new LineMeshBuilder(); float x0 = land.XMin + 4, span = land.XMax - land.XMin - 8; int front = 0, back = 0, outside = 0;
+            // every head and the ring it stands on in one mesh: one draw call, however many they are
+            var cut = new Cut(); HeadShape shape = HeadShapes.Get(HeadShapes.Anyone);
+            float size = 3.1f / (shape.Top - shape.Foot);
+            // three quarters to the view, looking in along the crest
+            var facing = Quaternion.Euler(0, (ViewPresets.Get("foundation")?.Pose().Yaw ?? 168) - EconomyStage.Land().Yaw + 180 + 62, 0);
+            float x0 = land.XMin + 4, span = land.XMax - land.XMin - 8; int front = 0, back = 0, outside = 0;
             foreach (var s in list)
             {
                 int rank = Rank(s); bool local = rank == 4, reform = rank == 5; int k = reform ? outside++ : local ? back++ : front++;
                 s.At = new Vector3(x0 + (k + .5f) * Mathf.Min(7f, span / Math.Max(1, list.Count)), HillLandscape.Bedrock + .3f, land.CrestZ + (reform ? 4 : local ? -6 : -1.8f));
-                Color c = reform ? new Color(.92f, .94f, .98f) : new Color(.70f, .74f, .80f);
-                MindDiagram.Head(b, s.At + Vector3.up * .1f, 1.9f, c, 1.6f, Id(Part.Seats), 1);
-                Circle(b, Id(Part.Seats), s.At, .7f, WithAlpha(c, .6f), 1.2f, 1);
-                Label(s.Name + "\n" + s.Office, s.At + Vector3.up * 2.6f, .16f, new Color(.86f, .9f, .95f), rank <= 1 || reform ? 0 : 1);
+                cut.Head(shape, s.At + Vector3.up * (.12f - shape.Foot * size), facing, size, PeoplesData.Blue);
+                // who presses from outside stands on a brighter ring
+                Color ring = reform ? new Color(.30f, .36f, .46f) : new Color(.10f, .14f, .22f);
+                cut.Ring(s.At, .75f, 1.1f, 8, 0, Mathf.PI * 2, .08f, .08f, ring);
+                Label(s.Name + "\n" + s.Office, s.At + Vector3.up * 3.9f, .16f, new Color(.86f, .9f, .95f), rank <= 1 || reform ? 0 : 1);
                 seats.Add(s);
             }
-            Lines(b, Part.Seats, false, true);
+            officeholders = new CutPiece(content.transform, "Officeholders");
+            owned.Add(officeholders.Mesh);
+            cut.Into(officeholders.Mesh, 600);
+            officeholders.Look(EconomyEmphasis.Get(Keys[(int)Part.Seats]), 1, Id(Part.Seats));
             if (seatedFor != land) { seatedFor = land; SeatsVersion++; }
         }
 

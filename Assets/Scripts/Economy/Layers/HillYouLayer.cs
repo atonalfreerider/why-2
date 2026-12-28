@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using Why.Economy.Draw;
 using Why.Economy.Emphasis;
 using Why.Economy.Land;
 using Why.Economy.Model;
@@ -48,7 +49,7 @@ namespace Why.Economy.Layers
         readonly List<TextMeshPro> labels = new List<TextMeshPro>();
         readonly List<UnityEngine.Object> owned = new List<UnityEngine.Object>();
         LandSnapshot snapshot; HillLandscape land; YouModel model; GameObject content;
-        MeshRenderer figure; Material raisedText;
+        Head viewer; CutPiece feet; Material raisedText;
         int version = -1, mobilityYear = -1;
         bool checkedModel;
         float clock;
@@ -78,7 +79,14 @@ namespace Why.Economy.Layers
             foreach (var e in renderers) EconomyEmphasis.Apply(e.renderer, Keys[(int)e.part]);
             clock = (float)FlowClock.Seconds;   // the flow clock: the figure breathes at a frozen year, alike in every capture
             // the figure breathes under the bloom: brighter, it would wash its gold cushion and the labels around it to white
-            if (figure) figure.sharedMaterial.SetColor("_Color", Color.white * (.85f + .15f * Mathf.Sin(clock * 2.2f)));
+            if (viewer != null)
+            {
+                float there = EconomyEmphasis.Get(Keys[(int)Part.Figure]);
+                viewer.Alpha = there;
+                viewer.Bright = 1 + .25f * Mathf.Sin(clock * 2.2f);
+                viewer.Tick();
+                feet.Look(there, 1, Id(Part.Figure));
+            }
             foreach (var t in labels) t.transform.rotation = rig.Cam.transform.rotation;
         }
 
@@ -113,22 +121,29 @@ namespace Why.Economy.Layers
         /// and to the left of the figure (the ruler of futures stands to its right).</summary>
         void Figure(Vector3 at, YouModel.Result r, bool onHill, bool owner, Vector3 right)
         {
-            var b = new LineMeshBuilder();
-            float id = Id(Part.Figure);
-            // a head, looking toward the ruler of what may come
-            MindDiagram.Head(b, at + Vector3.up * .15f, 2.9f, White, 3, id, 1, right);
-            Ring(b, id, at, 1.2f, WithAlpha(White, .8f), 2.2f, false);
-            // The cushion: the gold arc fills a tenth of the ring per year of spending (net worth with the home, so it is
-            // not held to the model's three years of financial assets), a tick at each year.
+            // a head, looking toward the ruler of what may come, a little toward whoever looks
+            HeadShape shape = HeadShapes.Get(HeadShapes.Anyone);
+            float size = 3.2f / (shape.Top - shape.Foot);
+            Vector3 faces = right * .85f + Vector3.Cross(Vector3.up, right) * .55f;
+            viewer = new Head(content.transform, HeadShapes.Anyone, PeoplesData.Blue, 3300, "You") { Run = .6f, MindBright = .6f };
+            viewer.Place(at + Vector3.up * (.2f - shape.Foot * size), Quaternion.LookRotation(faces), size);
+            viewer.Shown = true;
+            // The cushion: ten plates round the feet, one a year of spending (net worth with the home, so it is not held to
+            // the model's three years of financial assets); as much of them gold as is there.
             float share = Mathf.Clamp01((float)(r.Cushion / CushionYears));
-            Arc(b, id, at + Vector3.up * .05f, 1.7f, 0, Mathf.PI * 2, WithAlpha(Steel, .35f), 1.4f);
+            var cut = new Cut();
+            Vector3 on = at + Vector3.up * .06f;
             for (int k = 0; k < CushionYears; k++)
             {
-                float a = -Mathf.PI * .5f + k * Mathf.PI * 2 / CushionYears; Vector3 d = new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a));
-                b.AddSegment(at + Vector3.up * .05f + d * 1.55f, at + Vector3.up * .05f + d * 1.85f, WithAlpha(Steel, .6f), 1.2f, 0, id);
+                float a = -Mathf.PI * .5f + k * Mathf.PI * 2 / CushionYears, step = Mathf.PI * 2 / CushionYears;
+                float full = Mathf.Clamp01(share * CushionYears - k);
+                cut.Ring(on, 1.45f, 1.95f, 1, a, a + step, .06f, .08f, new Color(.06f, .09f, .13f));
+                if (full > 0) cut.Ring(on + Vector3.up * .05f, 1.45f, 1.95f, 1, a + .06f * step, a + step * (.06f + .88f * full), 0, .12f, new Color(.62f, .34f, .03f));
             }
-            if (share > 0) Arc(b, id, at + Vector3.up * .06f, 1.7f, -Mathf.PI * .5f, -Mathf.PI * .5f + share * Mathf.PI * 2, Gold, 4);
-            figure = Lines(b, Part.Figure, false);
+
+            feet = new CutPiece(content.transform, "Cushion");
+            owned.Add(feet.Mesh);
+            cut.Into(feet.Mesh, 600);
             string years = r.YearsToIndependence == 0 ? "already there" : double.IsNaN(r.YearsToIndependence) ? "not within a century" : "about " + r.YearsToIndependence.ToString("0", LandFacts.Ci) + " years away";
             // high enough that the river to the viewer's own hill, whose market stands beside them, is named under the block
             // (just over the head), not across its lines
@@ -345,7 +360,7 @@ namespace Why.Economy.Layers
         {
             foreach (var o in owned) if (o) Destroy(o);
             if (content) Destroy(content);
-            owned.Clear(); renderers.Clear(); labels.Clear(); content = null; figure = null; raisedText = null;
+            owned.Clear(); renderers.Clear(); labels.Clear(); content = null; viewer = null; feet = null; raisedText = null;
         }
 
         void OnDestroy() { Clear(); YouFocus.Ready = false; }

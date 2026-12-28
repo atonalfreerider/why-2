@@ -40,7 +40,7 @@ OWNERS = {
     "WP15": ["HillWaveLayer.cs", "HillLandscapeLayer.cs", "HillReplayLayer.cs"],
     "WP16": ["HillFoundationLayer.cs", "HillRegimeLayer.cs", "HillMoneyLayer.cs", "HillMobilityLayer.cs"],
     "WP17": ["HillActivityLayer.cs", "HillCaptureLayer.cs", "HillStrategyLayer.cs", "HillSocialLayer.cs"],
-    "WP18": ["HillPersonLayer.cs", "HillDilemmaLayer.cs", "HillYouLayer.cs", "MindDiagram.cs"],
+    "WP18": ["HillPersonLayer.cs", "HillDilemmaLayer.cs", "HillYouLayer.cs"],
 }
 OWNER = {f: wp for wp, files in OWNERS.items() for f in files}
 

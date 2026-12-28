@@ -162,10 +162,28 @@ namespace Why.Economy.Draw
             }
         }
 
+        /// <summary>A whole head as one more piece of this mesh, closed and solid, for many that stand still: all the heads cut
+        /// into one mesh are drawn at once. <paramref name="underChin"/>: the point under the chin on the neck's axis;
+        /// <paramref name="size"/>: units for a metre of head.</summary>
+        public void Head(HeadShape shape, Vector3 underChin, Quaternion facing, float size, Color tier, float rim = .6f)
+        {
+            float fill = Fill;
+            foreach (int[] f in shape.Facets)
+            {
+                Vector3 hard = Vector3.zero;
+                for (int k = 0; k < 3; k++) hard[k] = shape.Hard.Contains(HeadShape.Between(f[(k + 1) % 3], f[(k + 2) % 3])) ? rim : 0;
+                Tri(underChin + facing * (shape.Points[f[0]] * size), underChin + facing * (shape.Points[f[1]] * size),
+                    underChin + facing * (shape.Points[f[2]] * size), tier, hard);
+            }
+
+            Fill = fill;
+        }
+
         /// <summary>Fills a mesh with what was cut; the bounds are given once and large, so that it is never culled away.</summary>
         public Mesh Into(Mesh mesh, float reach)
         {
             mesh.Clear();
+            mesh.indexFormat = at.Count > 65000 ? IndexFormat.UInt32 : IndexFormat.UInt16;
             mesh.SetVertices(at);
             mesh.SetColors(colour);
             mesh.SetUVs(0, corner);

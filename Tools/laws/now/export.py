@@ -84,12 +84,14 @@ def book(tried=None):
         short, group, made, unit, say = words.W[i]
         pts = [p for p in x.seen(now.TODAY) if p[0] >= now.at(now.TODAY) - BACK]
         before = now.when(x.seen(now.TODAY), now.at(now.TODAY) - BACK)
+        if x.closed:                                       # its history may not be copied: two single facts
+            pts, before = [min(pts, key=lambda p: abs(p[0] - pts[-1][0] + 1)), pts[-1]], None
         if before is not None and pts and pts[0][0] > now.at(now.TODAY) - BACK + 0.02:
             pts = [(now.at(now.TODAY) - BACK, before if not x.best else [z for t, z in x.seen(now.TODAY) if t <= now.at(now.TODAY) - BACK][-1])] + pts
         full = where.get(i) or {"name": x.name, "source": where.get("capex-msft-cash", {}).get("source", ""), "url": where.get("capex-msft-cash", {}).get("url", "")}
         out.append({"id": i, "name": short, "full": full["name"], "unit": unit, "group": group, "made": made, "glance": words.GLANCE.index(i) + 1 if i in words.GLANCE else 0, "scale": x.scale, "record": bool(x.best),
                     "say": say, "law": f["law"], "of": f["of"], "now": f["now"], "middle": f["middle"], "half": f["half"], "eighty": f["eighty"],
-                    "points": [[round(t, 3), r4(now.out(z, x.scale))] for t, z in pts], "past": past(x, f["law"]),
+                    "points": [[round(t, 3), r4(now.out(z, x.scale))] for t, z in pts], "past": [] if x.closed else past(x, f["law"]),
                     "asks": [q["id"] for q in asks if q.get("from") == i], "source": full["source"], "url": full["url"]})
     made = {x["id"]: x["made"] for x in out}
     for q in asks:

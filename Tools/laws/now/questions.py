@@ -10,7 +10,7 @@ A question takes our own number from one of four places, in this order:
   share    how often such a thing happened in half a year before: (k + 1) of (n + 2)
   nothing  then only the others speak
 The others: money on markets counts twice, a forecaster with a counted good record once, our own number once, in log odds. What a language
-model judges is locked beside it (reader.json) and never mixed in.
+model judges (Jev as "reader", the writer of these questions as "writer") is locked beside it (reader.json) and never mixed in.
 """
 import datetime
 import json
@@ -102,7 +102,7 @@ ask("bond-5", G, "Ten-year American bonds pay 5 per cent or more on the last tra
 ask("prices-35", G, "American consumer prices are 3.5 per cent or more above a year before in May 2027.", "BLS, report of June 2027", by="2027-05-31", odd=FIRST, line="cpi_us", over=3.5)
 ask("growth-2", G, "The American economy grew by more than 2.0 per cent a year in January to March 2027.", "BEA, first estimate of 29 April", by="2027-03-31", odd=FIRST, market=["gdp-q1"])
 ask("tariff-8", G, "What is really paid in American tariffs is 8 per cent of imports or more in April 2027.", "Customs receipts over imports, as in the line", by="2027-04-30", odd=FIRST, line="tariff_paid", over=8)
-ask("le-pen", G, "Marine Le Pen wins the election for president of France.", "Constitutional Council", by="2027-05-02", market=["lepen"])
+ask("le-pen", G, "Marine Le Pen wins the election for president of France.", "Constitutional Council", by="2027-04-25", odd="The second round, if there is one; if the day is moved again, the day of the last round, up to 31 August.", market=["lepen"])
 ask("ceasefire", G, "Russia and Ukraine have agreed a ceasefire.", "The market's own rules", market=["ceasefire"])
 ask("hormuz", G, "Ships pass the Strait of Hormuz as they did before.", "The market's own rules", market=["hormuz"])
 ask("taiwan", G, "China has invaded Taiwan.", "The market's own rules", market=["taiwan"])
@@ -180,17 +180,19 @@ class Chances:
             return self.own[q["own"]]["p"]
         return None
 
+    def around(self, q, value):
+        """The chance when somebody else names the middle: theirs, with our own breadth around it."""
+        x = self.lines[q["line"]]
+        f = now.forecast(x, self.rows, self.q50, self.q80, target=now.day(q["by"]))
+        p = now.beyond(x, {**f, "z": now.into(value, x.scale)}, self.mark(x, q["over"] if "over" in q else q["under"]))
+        return p if "over" in q else 1 - p
+
     def money(self, q):
         ps = [self.market[m]["p"] for m in q.get("market", [])]
         if ps:
             return back(sum(map(into, ps)) / len(ps))
-        if "futures" in q:                                 # where the market stands, with our own breadth around it
-            name = q["futures"]
-            x = self.lines[q["line"]]
-            f = now.forecast(x, self.rows, self.q50, self.q80, target=now.day(q["by"]))
-            f = {**f, "z": now.into(self.market[name]["value"], x.scale)}
-            p = now.beyond(x, f, q["over"] if "over" in q else q["under"])
-            return p if "over" in q else 1 - p
+        if "futures" in q:
+            return self.around(q, self.market[q["futures"]]["value"])
         if "swing" in q:                                   # the chance to touch a mark, from what options cost
             name, part = q["swing"]
             v = self.market[name]
@@ -202,7 +204,7 @@ class Chances:
     def all(self):
         for q in Q:
             ours, money = self.ours(q), self.money(q)
-            others = [o for o in self.others if o["id"] == q["id"]]
+            others = [{**o, "p": o["p"] if "p" in o else round(self.around(q, o["value"]), 3)} for o in self.others if o["id"] == q["id"]]
             yield q, ours, money, others, together(ours, money, others)
 
 
@@ -225,7 +227,7 @@ def main():
         r = lambda p: None if p is None else round(p, 3)
         row = {k: q[k] for k in ("id", "group", "text", "by", "settles", "odd")}
         row |= {"said": r(said), "ours": r(ours), "market": r(money), "others": r(back(sum(into(o["p"]) for o in others) / len(others))) if others else None,
-                "who": [{k: o[k] for k in ("who", "p", "said", "url")} for o in others], "reader": r(judged.get("p")),
+                "who": [{k: o[k] for k in ("who", "p", "said", "url", "how")} for o in others], "reader": r(judged.get("p")), "writer": r(judged.get("writer")),
                 "from": q.get("line") or q.get("promise") or q.get("own") or (f"{q['share'][0]} of {q['share'][1]} {q['share'][2]}" if "share" in q else None)}
         done.append(row)
     if "--write" in sys.argv:

@@ -1,0 +1,42 @@
+[
+ {
+  "id": "growth-2",
+  "who": "Survey of Professional Forecasters",
+  "p": 0.52,
+  "said": "2026-11-16",
+  "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/spf-q4-2026",
+  "how": "They say 2.1 in the middle and 17.4 in 100 for a falling quarter; a bell through both gives 52 in 100 above 2.0."
+ },
+ {
+  "id": "jobless-45",
+  "who": "Survey of Professional Forecasters",
+  "value": 4.2,
+  "said": "2026-11-16",
+  "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/spf-q4-2026",
+  "how": "Their middle for April to June 2027, with our own breadth."
+ },
+ {
+  "id": "taiwan",
+  "who": "The superforecasters (Good Judgment)",
+  "p": 0.01,
+  "said": "2026-11-17",
+  "url": "https://goodjudgment.substack.com/p/superforecasting-the-week-ahead-17-68a",
+  "how": "They say 2 in 100 until the end of June 2028; spread evenly over that time it is less than 1 until June 2027."
+ },
+ {
+  "id": "nvidia-140",
+  "who": "NVIDIA's own outlook",
+  "value": 144,
+  "said": "2026-11-17",
+  "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+  "how": "It expects sales of 130 for the quarter to January and 75 per cent more for the year after. In seven of seven quarters more came than it said, 4.9 per cent on average; with that, at one steady pace, and with 93 of 100 dollars from data centres as now, it is 144 for the quarter to April. Without it, 139."
+ },
+ {
+  "id": "memory-cheaper",
+  "who": "Deloitte",
+  "p": 0.29,
+  "said": "2026-12-03",
+  "url": "https://www.deloitte.com/us/en/about/press-room/deloitte-2027-technology-media-and-telecommunications-predictions-ai-growth-reshapes-the-economics-of-competition.html",
+  "how": "It says that the shortage gets worse in 2027 and gives no chance. 71 of 100 of its forecasts came true."
+ }
+]

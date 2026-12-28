@@ -22,6 +22,7 @@ LAG = {"day": 1, "week": 10, "two weeks": 20, "month": 40, "quarter": 50, "half-
 EVERY = {"day": 1 / 365, "week": 1 / 52, "two weeks": 1 / 26, "month": 1 / 12, "quarter": 1 / 4, "half-year": 1 / 2, "year": 1.0}
 MOST = 5.0
 OLD = 270                                                  # a line whose newest point is older than this serves the test only
+AT_HOME = pathlib.Path.home() / ".cache/why2-laws/now28/closed.json"     # whole histories that may not be copied here (collect.py); without them such a line is not worked out anew
 FULL = 97.0                                                # a test with a ceiling that is as full as this gets no forecast: there is nothing left to foretell
 
 
@@ -59,16 +60,18 @@ def out(z, scale):
 class Line:
     """points: (time, value on its scale, when known), in order of time; best: +1 the highest so far counts, -1 the lowest, 0 each value for itself."""
 
-    def __init__(self, id, name, kind, scale, freq, points, best=0, unit="", until=None, rests=""):
+    def __init__(self, id, name, kind, scale, freq, points, best=0, unit="", until=None, rests="", closed=False):
         self.id, self.name, self.kind, self.scale, self.best, self.unit = id, name, kind, scale, best, unit
         self.until = day(until) if until else None         # the day on which this way of counting ended: no truth after it
         self.rests = rests                                 # why it serves the test at past clocks but gets no forecast from today
+        self.closed = closed                               # only two single facts of it may be shown
         self.freq = next((k for k in EVERY if k in str(freq)), None)
         rows = []
+        least = min((p["v"] for p in points if p["v"] > 0), default=1) / 2 if scale == "log" else None
         for p in points:
             d = day(p["d"])
             known = day(p["known"]) if p.get("known") else d + datetime.timedelta(days=LAG.get(self.freq, 0))
-            rows.append((d, into(p["v"], scale), max(known, d)))
+            rows.append((d, into(p["v"] if least is None else max(p["v"], least), scale), max(known, d)))    # nothing at all counts as half of the least there ever was
         rows.sort(key=lambda r: (r[0], r[1]))
         self.rows = rows
 
@@ -330,6 +333,9 @@ def together(xs):
 def load():
     kinds = json.loads((HERE / "kinds.json").read_text(encoding="utf-8"))
     raw = {x["id"]: x for p in sorted((HERE / "data").glob("P*.json")) for x in json.loads(p.read_text(encoding="utf-8"))["lines"]}
+    home = json.loads(AT_HOME.read_text(encoding="utf-8")) if AT_HOME.exists() else {}
+    for i in home:
+        raw[i] = {**raw[i], "points": home[i]}
     if missing := [i for i in raw if i not in kinds]:
         sys.exit(f"no kind given in kinds.json: {missing}")
     lines = []
@@ -342,8 +348,10 @@ def load():
             x = {**raw[i], **({"points": remade(k["how"], raw[i])} if "how" in k else {}), **{n: k[n] for n in ("name", "unit", "freq") if n in k}}
         else:
             sys.exit(f"{i}: has a kind but no points")
+        if x.get("closed") and i not in home:
+            continue
         if len(x["points"]) >= 2:
-            lines.append(Line(i, x["name"], k["kind"], k["scale"], x["freq"], bridged(k, x["points"]), k.get("best", 0), x["unit"], k.get("until"), k.get("rests", "")))
+            lines.append(Line(i, x["name"], k["kind"], k["scale"], x["freq"], bridged(k, x["points"]), k.get("best", 0), x["unit"], k.get("until"), k.get("rests", ""), bool(x.get("closed"))))
     return lines
 
 
@@ -437,6 +445,8 @@ def made_up():
     assert abs(b[0]["v"] - 44.3) < 1e-9 and b[1]["v"] == 48.7, "what was counted both ways joins the two ways"
     ended = Line("ended", "", "score", "share", "by model", [{"d": "2025-01-31", "v": 10}, {"d": "2025-04-30", "v": 20}], best=1, until="2025-05-31")
     assert ended.truth(datetime.date(2025, 5, 1)) is not None and ended.truth(datetime.date(2025, 6, 30)) is None and silent(ended), "no truth after a count has ended"
+    none = Line("none", "", "count", "log", "month", [{"d": "2025-07-31", "v": 8}, {"d": "2025-08-31", "v": 0}])
+    assert abs(out(none.rows[1][1], "log") - 4) < 1e-9, "a month with nothing has no logarithm"
     late = Line("late", "", "money", "log", "quarter", [{"d": "2025-03-31", "v": 1}, {"d": "2025-06-30", "v": 2, "known": "2025-08-01"}])
     assert len(late.seen(datetime.date(2025, 7, 1))) == 1, "nothing may be seen before it was known"
     print("made-up lines: every law wins where it should, nothing is seen too early")

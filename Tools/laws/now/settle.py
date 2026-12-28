@@ -76,7 +76,7 @@ def count(book, truth):
             out["N5 too high on machines and their use"] = mean((c < x["middle"]) == (x["middle"] >= x["now"]) for x, c in fast)
         out["worst"] = sorted(((round(far(x, c) / (abs(x["eighty"][1] - x["eighty"][0]) / 2 or 1), 1), i) for i, x, c in lines), reverse=True)[:5]
     if asked:
-        who = {"together": "said", "our own number": "ours", "the market": "market", "forecasters": "others", "the reader": "reader"}
+        who = {"together": "said", "our own number": "ours", "the market": "market", "forecasters": "others", "Jev": "reader", "the writer of the questions": "writer"}
         out["squared miss"] = {w: (round(mean((q[k] - c) ** 2 for q, c in asked if q.get(k) is not None), 4), sum(q.get(k) is not None for q, _ in asked)) for w, k in who.items()}
         both = [(q, c) for q, c in asked if q.get("ours") is not None and (q.get("market") is not None or q.get("others") is not None)]
         if both:

@@ -97,6 +97,9 @@ namespace Why.UI
         /// <summary>How far the world stands to the left of its place, for what was picked lay under the card (canvas units).</summary>
         float aside;
 
+        /// <summary>The same as it moves, for what stands at the left edge and would now lie on the lands; 0 again once the viewer has gone elsewhere.</summary>
+        public static float Stepped { get; private set; }
+
         /// <summary>No further is the world moved for one land: the others are what it is held against. A wider card may move it as much more.</summary>
         const float MostAside = 190;
 
@@ -519,6 +522,7 @@ namespace Why.UI
             sincePick += dt;
             Covers = portrait && shown > 0;
             Reaches = Covers ? foot + height : 0;
+            Stepped = Mathf.MoveTowards(Stepped, FrontierRoot.Here && Stays(rig) ? aside : 0, dt * 320);
             if (shown <= 0)
             {
                 if (panel.gameObject.activeSelf) panel.gameObject.SetActive(false);
@@ -681,13 +685,16 @@ namespace Why.UI
         {
             if (rig.Flying) return;
             float by = to - aside;
-            bool same = aside == 0 || (rig.Pose.Target - asideAt.Target).magnitude < 0.35f * rig.Pose.Distance && Mathf.Abs(Mathf.Log(rig.Pose.Distance / asideAt.Distance)) < 0.3f;
+            bool same = aside == 0 || Stays(rig);
             aside = same ? to : 0;
             if (!same || Mathf.Abs(by) < 1) return;
             CameraPose pose = rig.Pose;
             pose.Target += rig.Cam.transform.right * (by * scale / FrontierRoot.PixelsAtOne * pose.Distance);
             asideAt = FrontierRoot.Fly(rig, pose, 0.9f);
         }
+
+        /// <summary>The viewer still looks from about where the world was moved for them.</summary>
+        bool Stays(CameraRig rig) => (rig.Pose.Target - asideAt.Target).magnitude < 0.35f * rig.Pose.Distance && Mathf.Abs(Mathf.Log(rig.Pose.Distance / asideAt.Distance)) < 0.3f;
 
         CameraPose asideAt;
 

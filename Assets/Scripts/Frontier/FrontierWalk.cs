@@ -82,7 +82,7 @@ namespace Why.Frontier
             HudKit.PlaceTopLeft((RectTransform)next.transform, 0, 0, new Vector2(104, 34));
             HudKit.PlaceTopLeft(back, 114, 0, new Vector2(64, 34));
             HudKit.PlaceTopLeft(count.rectTransform, 194, 7, new Vector2(56, 20));
-            leave.Place(250, 17);
+            leave.Place(264, 17);
             fade = new UiFade(row.gameObject, 0, 5, true);
             LabelSystem.KeepClear(row);
         }
@@ -181,7 +181,7 @@ namespace Why.Frontier
                 return;
             }
 
-            row.Place(new Vector2(0, 1), new Vector2(0, 1), RowAt == Vector2.zero ? new Vector2(-1000, 0) : new Vector2(RowAt.x, -RowAt.y), new Vector2(310, 34));
+            row.Place(new Vector2(0, 1), new Vector2(0, 1), RowAt == Vector2.zero ? new Vector2(-1000, 0) : new Vector2(RowAt.x, -RowAt.y), new Vector2(324, 34));
             Keyboard kb = Keyboard.current;
             if (kb == null || HudKit.TypingInField()) return;
             if (kb.spaceKey.wasPressedThisFrame || kb.rightArrowKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame) Next();
@@ -192,7 +192,7 @@ namespace Why.Frontier
         // ---------------------------------------------------------------- the stops
 
         /// <summary>What there is to know, and in white what to keep.</summary>
-        static string Say(string plain, string bright) => $"{plain}\n<b><color=#FFFFFF>{bright}</color></b>";
+        static string Say(string plain, string bright) => $"{plain}\n<b><cspace=-0.04em><color=#FFFFFF>{bright}</color></cspace></b>";
 
         List<Stop> Stops() => new List<Stop>
         {

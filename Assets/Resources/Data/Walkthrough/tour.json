@@ -928,8 +928,11 @@
       "text": "The same industry made war industrial. World War I killed about 20 million people and World War II about 75 million; in this model roughly a quarter of German and a fifth of Soviet military-age men die, a scar you can see as a gap on the men's side of those streams.",
       "focus": "modern",
       "anchor": "war:ww2",
+      "closer": 0.3,
       "highlight": [
         "war:ww1",
+        "civ:holy_roman_empire",
+        "civ:russia",
         "figure:adolf_hitler",
         "figure:winston_churchill",
         "figure:joseph_stalin",

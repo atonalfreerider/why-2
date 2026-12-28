@@ -44,7 +44,7 @@ namespace Why.Frontier
             {
                 saidWith = with_;
                 saidWithout = without;
-                said = Words(PersonState.Net.Outputs[i].id) + "\n<b><color=#FFFFFF>" + (with_ == without ? $"Sell twice as much: still \u2248 {with_} of 100 stay." : $"Sell twice as much, and{(PersonRoot.Upright ? " " : "\n")}\u2248 {with_} of 100 would stay, not {without}.") + "</color></b>";
+                said = Words(PersonState.Net.Outputs[i].id) + "\n<b><cspace=-0.04em><color=#FFFFFF>" + (with_ == without ? $"Sell twice as much: still \u2248 {with_} of 100 stay." : $"Sell twice as much, and{(PersonRoot.Upright ? " " : "\n")}\u2248 {with_} of 100 would stay, not {without}.") + "</color></cspace></b>";
             }
 
             return said;

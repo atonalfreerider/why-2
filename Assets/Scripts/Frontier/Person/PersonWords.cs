@@ -231,7 +231,7 @@ namespace Why.Frontier
 
         // ---------------------------------------------------------------- the words at the screen's edge
 
-        static string Say(string plain, string bright) => $"{plain}\n<b><color=#FFFFFF>{bright}</color></b>";
+        static string Say(string plain, string bright) => $"{plain}\n<b><cspace=-0.04em><color=#FFFFFF>{bright}</color></cspace></b>";
 
         static readonly string[] Lines =
         {

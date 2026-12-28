@@ -1002,7 +1002,8 @@ namespace Why.Frontier
                 else if (attention) want *= 0.4f;
                 else if (!people) want *= stratum ? 0 : 0.5f;
                 if (stratum || followers) want *= 1 - flat;
-                if (w.Now) want *= Mathf.InverseLerp(0.2f, 0.8f, FrontierSky.Today);
+                // these are read where the lands end: a world that has stepped aside for a card lies under them
+                if (w.Now) want *= Mathf.InverseLerp(0.2f, 0.8f, FrontierSky.Today) * (1 - Mathf.InverseLerp(60, 120, FrontierCardPanel.Stepped));
                 // the ring's own words come first
                 if (want > 0 && w != self && w.Y + w.Half > blockTop - 3 && w.Y - w.Half < blockBottom + 3) want = 0;
                 w.Alpha = Mathf.MoveTowards(w.Alpha, Mathf.Min(1, want), 5 * dt);

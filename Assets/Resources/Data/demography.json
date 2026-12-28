@@ -601,7 +601,7 @@
       "name": "World War II",
       "startYear": 1939,
       "endYear": 1945,
-      "civs": ["united_states", "britain", "russia", "holy_roman_empire", "japan", "france", "chinese"],
+      "civs": ["holy_roman_empire", "russia", "japan", "britain", "france", "chinese", "united_states"],
       "deaths": 75000000.0,
       "maleExcessMortality": 0.08,
       "blurb": "Nazi Germany's conquests in Europe and Japan's war in Asia (under way in China since 1937) became the deadliest conflict in history, including the Holocaust and the first atomic bombs. The outcome led to the United Nations, the US-Soviet Cold War and the end of European colonial empires.",

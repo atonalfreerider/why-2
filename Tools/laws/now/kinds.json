@@ -1,0 +1,400 @@
+{
+ "metr-50-nov": {
+  "kind": "ability",
+  "scale": "log",
+  "best": 1
+ },
+ "metr-80-nov": {
+  "kind": "ability",
+  "scale": "log",
+  "best": 1
+ },
+ "compute-max": {
+  "kind": "ability",
+  "scale": "log",
+  "best": 1
+ },
+ "eci-best": {
+  "kind": "ability",
+  "scale": "plain",
+  "best": 1
+ },
+ "metr-50": {
+  "left_out": "the older fit of the same thing; the refit of November 2026 goes further"
+ },
+ "metr-80": {
+  "left_out": "the older fit of the same thing; the refit of November 2026 goes further"
+ },
+ "hle": {
+  "kind": "score",
+  "scale": "share",
+  "best": 1
+ },
+ "hle-diamond": {
+  "kind": "score",
+  "scale": "share",
+  "best": 1
+ },
+ "arc-agi-2": {
+  "kind": "score",
+  "scale": "share",
+  "best": 1
+ },
+ "arc-agi-3": {
+  "kind": "score",
+  "scale": "share",
+  "best": 1
+ },
+ "swebench-verified": {
+  "kind": "score",
+  "scale": "share",
+  "best": 1
+ },
+ "swebench-pro": {
+  "kind": "score",
+  "scale": "share",
+  "best": 1
+ },
+ "frontiermath-t13": {
+  "kind": "score",
+  "scale": "share",
+  "best": 1
+ },
+ "frontiermath-t4": {
+  "kind": "score",
+  "scale": "share",
+  "best": 1
+ },
+ "osworld": {
+  "kind": "score",
+  "scale": "share",
+  "best": 1
+ },
+ "osworld-2": {
+  "kind": "score",
+  "scale": "share",
+  "best": 1
+ },
+ "rli": {
+  "kind": "score",
+  "scale": "share",
+  "best": 1
+ },
+ "gdpval": {
+  "kind": "score",
+  "scale": "share",
+  "best": 1
+ },
+ "apex-agents": {
+  "kind": "score",
+  "scale": "share",
+  "best": 1
+ },
+ "arc-agi-2-cost": {
+  "kind": "cheaper",
+  "scale": "log",
+  "best": -1
+ },
+ "price-gpt4": {
+  "kind": "cheaper",
+  "scale": "log",
+  "best": -1
+ },
+ "price-o1": {
+  "kind": "cheaper",
+  "scale": "log",
+  "best": -1
+ },
+ "models-1e25": {
+  "kind": "use",
+  "scale": "log"
+ },
+ "tokens-google": {
+  "kind": "use",
+  "scale": "log"
+ },
+ "tokens-google-api": {
+  "kind": "use",
+  "scale": "log"
+ },
+ "tokens-openrouter": {
+  "kind": "use",
+  "scale": "log"
+ },
+ "tokens-china": {
+  "kind": "use",
+  "scale": "log"
+ },
+ "lag-open": {
+  "kind": "rate",
+  "scale": "plain"
+ },
+ "lag-china": {
+  "kind": "rate",
+  "scale": "plain"
+ },
+ "release-gap-openai": {
+  "left_out": "not a line but a row of events; it answers the questions on releases"
+ },
+ "release-gap-anthropic": {
+  "left_out": "not a line but a row of events; it answers the questions on releases"
+ },
+ "release-gap-google": {
+  "left_out": "not a line but a row of events; it answers the questions on releases"
+ },
+ "release-gap-xai": {
+  "left_out": "not a line but a row of events; it answers the questions on releases"
+ },
+ "release-gap-meta": {
+  "left_out": "not a line but a row of events; it answers the questions on releases"
+ },
+ "release-gap-deepseek": {
+  "left_out": "not a line but a row of events; it answers the questions on releases"
+ },
+ "release-gap-alibaba": {
+  "left_out": "not a line but a row of events; it answers the questions on releases"
+ },
+ "tokens-openai-api": {
+  "left_out": "two points are no line"
+ },
+ "agent-turn-999": {
+  "left_out": "two points are no line"
+ },
+ "agent-longest-claim": {
+  "left_out": "claims of firms, each under its own conditions"
+ },
+ "rev-openai": {
+  "kind": "money",
+  "scale": "log"
+ },
+ "rev-anthropic": {
+  "kind": "money",
+  "scale": "log"
+ },
+ "rev-anthropic-quarter": {
+  "kind": "money",
+  "scale": "log"
+ },
+ "rev-spacex-ai-quarter": {
+  "kind": "money",
+  "scale": "log"
+ },
+ "capex-msft": {
+  "kind": "money",
+  "scale": "log"
+ },
+ "capex-googl": {
+  "kind": "money",
+  "scale": "log"
+ },
+ "capex-amzn": {
+  "kind": "money",
+  "scale": "log"
+ },
+ "capex-meta": {
+  "kind": "money",
+  "scale": "log"
+ },
+ "capex-orcl": {
+  "kind": "money",
+  "scale": "log"
+ },
+ "nvda-dc": {
+  "kind": "money",
+  "scale": "log"
+ },
+ "amd-dc": {
+  "kind": "money",
+  "scale": "log"
+ },
+ "avgo-ai": {
+  "kind": "money",
+  "scale": "log"
+ },
+ "tsmc-monthly": {
+  "kind": "money",
+  "scale": "log"
+ },
+ "dram-industry-revenue": {
+  "kind": "money",
+  "scale": "log"
+ },
+ "micron-revenue": {
+  "kind": "money",
+  "scale": "log"
+ },
+ "gcloud-revenue": {
+  "kind": "money",
+  "scale": "log"
+ },
+ "msft-rpo": {
+  "kind": "money",
+  "scale": "log"
+ },
+ "aws-backlog": {
+  "kind": "money",
+  "scale": "log"
+ },
+ "google-rpo": {
+  "kind": "money",
+  "scale": "log"
+ },
+ "oracle-rpo": {
+  "kind": "money",
+  "scale": "log"
+ },
+ "gev-orders": {
+  "kind": "money",
+  "scale": "log"
+ },
+ "gev-backlog": {
+  "kind": "money",
+  "scale": "log"
+ },
+ "vc-total": {
+  "kind": "money",
+  "scale": "log"
+ },
+ "vc-ai": {
+  "kind": "money",
+  "scale": "log"
+ },
+ "skhynix-op": {
+  "kind": "money",
+  "scale": "plain"
+ },
+ "capex-four": {
+  "kind": "money",
+  "scale": "log",
+  "how": "sum",
+  "of": [
+   "capex-msft",
+   "capex-googl",
+   "capex-amzn",
+   "capex-meta"
+  ],
+  "name": "Capital spending of Microsoft, Alphabet, Amazon and Meta together",
+  "unit": "USD bn a quarter",
+  "freq": "quarter"
+ },
+ "users-chatgpt-weekly": {
+  "kind": "use",
+  "scale": "log"
+ },
+ "users-gemini-monthly": {
+  "kind": "use",
+  "scale": "log"
+ },
+ "users-metaai-monthly": {
+  "kind": "use",
+  "scale": "log"
+ },
+ "users-doubao-monthly": {
+  "kind": "use",
+  "scale": "log"
+ },
+ "users-deepseek-monthly": {
+  "kind": "use",
+  "scale": "log"
+ },
+ "vc-ai-share": {
+  "kind": "use",
+  "scale": "share"
+ },
+ "dram-contract-qoq": {
+  "kind": "rate",
+  "scale": "plain"
+ },
+ "azure-growth": {
+  "kind": "rate",
+  "scale": "plain"
+ },
+ "aws-growth": {
+  "kind": "rate",
+  "scale": "plain"
+ },
+ "gcloud-growth": {
+  "kind": "rate",
+  "scale": "plain"
+ },
+ "us-electricity-generation": {
+  "kind": "use",
+  "scale": "log",
+  "how": "sum12",
+  "name": "US electricity made in twelve months",
+  "unit": "TWh"
+ },
+ "us-price-homes": {
+  "kind": "rate",
+  "scale": "plain",
+  "how": "yoy",
+  "unit": "% on a year before"
+ },
+ "us-price-commercial": {
+  "kind": "rate",
+  "scale": "plain",
+  "how": "yoy",
+  "unit": "% on a year before"
+ },
+ "h100-rent-index": {
+  "kind": "price",
+  "scale": "log"
+ },
+ "h100-contract-1y": {
+  "kind": "price",
+  "scale": "log"
+ },
+ "sp500-close": {
+  "kind": "price",
+  "scale": "log"
+ },
+ "sp500-top10-share": {
+  "kind": "price",
+  "scale": "share"
+ },
+ "rev-mistral": {
+  "left_out": "fewer than five points"
+ },
+ "h100-rent-ornn": {
+  "left_out": "fewer than five points"
+ },
+ "b200-rent-index": {
+  "left_out": "fewer than five points"
+ },
+ "gev-gas-gw": {
+  "left_out": "fewer than five points"
+ },
+ "dc-twh-us": {
+  "left_out": "fewer than five points"
+ },
+ "dc-twh-world": {
+  "left_out": "fewer than five points"
+ },
+ "rev-xai": {
+  "left_out": "since the merger part of another line"
+ },
+ "rev-other-labs": {
+  "left_out": "several firms in one list"
+ },
+ "capex-msft-cash": {
+  "left_out": "the same thing as its neighbour, counted another way"
+ },
+ "nvda-total": {
+  "left_out": "the same thing as its neighbour, counted another way"
+ },
+ "micron-op": {
+  "left_out": "the same thing as its neighbour, counted another way"
+ },
+ "us-price-industrial": {
+  "left_out": "the same thing as its neighbour, counted another way"
+ },
+ "capex-outlook": {
+  "left_out": "what a firm says of its own future; it goes into the questions"
+ },
+ "nvda-outlook": {
+  "left_out": "what a firm says of its own future; it goes into the questions"
+ },
+ "avgo-ai-outlook": {
+  "left_out": "what a firm says of its own future; it goes into the questions"
+ }
+}

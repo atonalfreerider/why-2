@@ -59,3 +59,9 @@ What each said alone is locked too, so that at the end one sees who was worth li
 `forecasts-2027-06.json` with its fingerprint before 1 January 2027 is over, after a second reader has worked out ten lines and ten chances anew. It is never written again. In July and August 2027 [settle.py](settle.py) counts. No advice what to buy; no word on any person's health or death.
 
 ## Changes
+
+All on 28 December 2026, before a value of any line had been seen by me.
+
+1. **A quarter to nine.** Kinds and scales of the first two packages were given from the list of names, units and dates. Left out, each with its reason in [kinds.json](kinds.json): second countings of one thing, lines with fewer than five points, what firms say about their own future (it goes into the questions), the days between two releases (events, not a line).
+2. A monthly line that swings with the seasons is turned into sums of twelve months or into per cent on a year before. The spending of the four largest builders is added up as one more line.
+3. A line whose newest point is more than 270 days old serves the test at past clocks but gets no forecast.

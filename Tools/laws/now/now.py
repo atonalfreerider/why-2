@@ -21,6 +21,7 @@ TODAY, TARGET = datetime.date(2026, 12, 28), datetime.date(2027, 6, 30)
 LAG = {"day": 1, "week": 10, "two weeks": 20, "month": 40, "quarter": 50, "half-year": 75, "year": 150}      # days until a value is known, where nobody noted it
 EVERY = {"day": 1 / 365, "week": 1 / 52, "two weeks": 1 / 26, "month": 1 / 12, "quarter": 1 / 4, "half-year": 1 / 2, "year": 1.0}
 MOST = 5.0
+OLD = 270                                                  # a line whose newest point is older than this serves the test only
 
 
 def day(s):
@@ -275,17 +276,51 @@ def beyond(line, f, mark):
     return min(max(p, 0.01), 0.99)
 
 
+def known(x, p):
+    f = next((n for n in EVERY if n in str(x["freq"])), None)
+    return day(p["known"]) if p.get("known") else day(p["d"]) + datetime.timedelta(days=LAG.get(f, 0))
+
+
+def remade(how, x):
+    """A monthly line without its seasons: the sum of twelve months, or per cent on a year before."""
+    pts = sorted(x["points"], key=lambda p: day(p["d"]))
+    out_ = []
+    for i, p in enumerate(pts):
+        d = day(p["d"])
+        if how == "sum12":
+            year = [q for q in pts[:i + 1] if 0 <= (d.year - day(q["d"]).year) * 12 + d.month - day(q["d"]).month < 12]
+            if len(year) == 12:
+                out_.append({"d": str(d), "known": str(max(known(x, q) for q in year)), "v": sum(q["v"] for q in year)})
+        else:
+            before = [q for q in pts[:i] if (d.year - day(q["d"]).year) * 12 + d.month - day(q["d"]).month == 12]
+            if before:
+                out_.append({"d": str(d), "known": str(known(x, p)), "v": 100 * (p["v"] / before[-1]["v"] - 1)})
+    return out_
+
+
+def together(xs):
+    """The sum of several lines on the days that all of them have."""
+    by = [{day(p["d"]): (p["v"], known(x, p)) for p in x["points"]} for x in xs]
+    return [{"d": str(d), "known": str(max(b[d][1] for b in by)), "v": sum(b[d][0] for b in by)} for d in sorted(set.intersection(*(set(b) for b in by)))]
+
+
 def load():
     kinds = json.loads((HERE / "kinds.json").read_text(encoding="utf-8"))
+    raw = {x["id"]: x for p in sorted((HERE / "data").glob("P*.json")) for x in json.loads(p.read_text(encoding="utf-8"))["lines"]}
+    if missing := [i for i in raw if i not in kinds]:
+        sys.exit(f"no kind given in kinds.json: {missing}")
     lines = []
-    for p in sorted((HERE / "data").glob("P*.json")):
-        for x in json.loads(p.read_text(encoding="utf-8"))["lines"]:
-            k = kinds.get(x["id"])
-            if k is None:
-                sys.exit(f"{x['id']}: no kind given in kinds.json")
-            if "left_out" in k:
-                continue
-            lines.append(Line(x["id"], x["name"], k["kind"], k["scale"], k.get("freq", x["freq"]), x["points"], k.get("best", 0), x["unit"]))
+    for i, k in kinds.items():
+        if "left_out" in k:
+            continue
+        if "of" in k:
+            x = {"id": i, **{n: k[n] for n in ("name", "unit", "freq")}, "points": together([raw[o] for o in k["of"]])}
+        elif i in raw:
+            x = {**raw[i], **({"points": remade(k["how"], raw[i])} if "how" in k else {}), **{n: k[n] for n in ("name", "unit", "freq") if n in k}}
+        else:
+            sys.exit(f"{i}: has a kind but no points")
+        if len(x["points"]) >= 2:
+            lines.append(Line(i, x["name"], k["kind"], k["scale"], x["freq"], x["points"], k.get("best", 0), x["unit"]))
     return lines
 
 
@@ -330,6 +365,9 @@ def main():
     rows, q50, q80 = report(lines)
     out_, short = {}, lambda v: f"{v:,.3g}" if abs(v) < 1000 else f"{v:,.0f}"
     for x in lines:
+        if (TODAY - x.rows[-1][0]).days > OLD:
+            print(f"{x.id:<28} no forecast: nobody has counted since {x.rows[-1][0]}")
+            continue
         f = forecast(x, rows, q50, q80)
         if f:
             out_[x.id] = {"name": x.name, "unit": x.unit, "kind": x.kind, **{k: f[k] for k in ("law", "now", "middle", "half", "eighty")}}
@@ -369,6 +407,9 @@ def made_up():
     assert f["eighty"][0] <= f["half"][0] <= f["middle"] <= f["half"][1] <= f["eighty"][1]
     assert abs(beyond(x, f, f["middle"]) - 0.5) < 1e-9 and abs(beyond(x, f, f["eighty"][1]) - 0.1) < 0.002, "the chance and the range must say the same"
     assert day("2026-Q3") == datetime.date(2026, 9, 30) and day("2026-02") == datetime.date(2026, 2, 28) and day("2025") == datetime.date(2025, 12, 31)
+    m = {"freq": "month", "points": [{"d": f"{2024 + i // 12}-{i % 12 + 1:02d}", "v": 1 + i} for i in range(24)]}
+    assert len(remade("sum12", m)) == 13 and remade("sum12", m)[0]["v"] == 78 and remade("yoy", m)[0]["v"] == 1200, "twelve months, and a year before"
+    assert together([m, m])[3] == {"d": "2024-04-30", "known": "2024-06-09", "v": 8}
     late = Line("late", "", "money", "log", "quarter", [{"d": "2025-03-31", "v": 1}, {"d": "2025-06-30", "v": 2, "known": "2025-08-01"}])
     assert len(late.seen(datetime.date(2025, 7, 1))) == 1, "nothing may be seen before it was known"
     print("made-up lines: every law wins where it should, nothing is seen too early")

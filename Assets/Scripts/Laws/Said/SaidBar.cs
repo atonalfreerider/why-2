@@ -130,7 +130,7 @@ namespace Why.Laws
             fade.Speed = here ? 3 : 9;
             fade.Show(here && SaidLayer.Now.Appear > 0.5f);
             fade.Tick(dt);
-            hadCard = FrontierState.Picked != null;
+            hadCard = FrontierState.Picked != null || LawDesk.Shown != null;
             SaidLayer said = SaidLayer.Now;
             if (said == null) return;
             if (!here || hadCard) said.Pointed = null;

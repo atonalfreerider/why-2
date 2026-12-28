@@ -123,7 +123,7 @@ namespace Why.Laws
             fade.Speed = here ? 6 : 9;
             fade.Show(here && months.Appear > 0.5f);
             fade.Tick(dt);
-            hadCard = FrontierState.Picked != null;
+            hadCard = FrontierState.Picked != null || LawDesk.Shown != null;
             if (months == null) return;
             if (!here) months.Pointed = -1;
             if (fade.Alpha <= 0 && !fade.Shown) return;

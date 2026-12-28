@@ -1,0 +1,4363 @@
+{
+ "read": "2026-12-28",
+ "how_to_read": [
+  "leans: 'too early' means that they foretell more, or sooner, than comes; 'too late' means less, or later; 'none' means that the misses lie on both sides.",
+  "grade: follows the result, not fame and not the size of the count. 'small_count' marks a grade that rests on fewer than ten settled statements.",
+  "own: the forecaster, or the house that runs the forecast, counted himself. Such counts come out better than those of others: Kurzweil 86 % by his own count, 24 to 42 % by others.",
+  "'worked out for this file from dated statements' means: the forecast and the outcome were looked up one by one and compared here; the count is shown.",
+  "says: 'p' is a probability from 0 to 1, 'value' a number in the unit that the claim names. 'range' belongs to the value; where there is no value it belongs to the probability and shows how far the group's members lie apart.",
+  "says: 'said' is the day it was published; for markets it is the day the price was read. A statement without p and value is one whose author gave no number.",
+  "says: 'for' is the last day of the time the claim speaks of. The number itself is often published weeks later; 'settles' says by whom.",
+  "Kalshi's prices are the middle between bid and offer. Small markets are marked in the note.",
+  "Statements come from forecasters graded good or mixed and from markets only; the poor ones and those without a score have a record and no statement.",
+  "note: where it holds the words 'Second reading', a second reader opened the page again on 28 December 2026 and says what he changed, added or could not check.",
+  "Envisioning's counts are made by machines: numbers by a fixed rule (a hit lies within half a point, or within 10 % for amounts), sentences by two AI graders who do not see each other's verdict and a third for the differences. The house says itself that the rates of different series make no ranking.",
+  "Markets were read twice on 28 December 2026, a few hours apart; where the second price lay 0.03 or more away, the note gives it."
+ ],
+ "records": [
+  {
+   "id": "superforecasters",
+   "name": "The superforecasters (Good Judgment)",
+   "kind": "group",
+   "field": "politics, war, economy; since 2022 also AI",
+   "scored": [
+    {
+     "by": "IARPA, a US intelligence research office; told by the winning team (2014)",
+     "own": false,
+     "what": "the whole project's best pooled forecast (thousands of members, not the superforecasters alone); world politics and economy, from 2011 on",
+     "measure": "share of days on the right side of 50 %; lead over a control group",
+     "result": "right side on 86.2 % of all daily forecasts; 60 % better than the plain average of the control group",
+     "against": "40 % better than the other teams of the contest",
+     "url": "https://faculty.wharton.upenn.edu/wp-content/uploads/2015/07/2014---forecasting-tournaments-tools-for-increasing-transparency-and-improving-debate.pdf"
+    },
+    {
+     "by": "Forecasting Research Institute, ForecastBench, table read on 28 December 2026",
+     "own": false,
+     "what": "their forecasts of 2024, 578 scored questions",
+     "measure": "Brier score adjusted for how hard the question was (0 is best)",
+     "result": "0.107, shared third place",
+     "against": "best machine team 0.102 (difference may be chance, p 0.76); the public 0.143",
+     "url": "https://github.com/forecastingresearch/forecastbench-datasets/tree/main/leaderboards/csv"
+    },
+    {
+     "by": "Forecasting Research Institute, 22 September 2026",
+     "own": false,
+     "what": "four tests of AI, asked in mid-2022",
+     "measure": "average probability given to what then came",
+     "result": "9.7 %; for a gold medal at the mathematics olympiad by 2025 only 2.3 %",
+     "against": "experts 24.6 % and 8.6 %",
+     "url": "https://forecastingresearch.org/research/ai-progress-accuracy-update",
+     "note": "Second reading: the page is dated 22 September, not 23."
+    },
+    {
+     "by": "Good Judgment itself, 4 November 2026",
+     "own": true,
+     "what": "16 races for the US Senate, the day before the vote",
+     "measure": "Brier score",
+     "result": "0.086",
+     "against": "Polymarket 0.101 on the same races",
+     "url": "https://goodjudgment.substack.com/p/superforecasters-outscored-polymarket"
+    }
+   ],
+   "leans": "too late",
+   "grade": "good",
+   "why": "The best tested group for politics and economy up to about a year ahead. On what AI can do they were slower than the experts, who were too slow themselves: treat their late dates for machines with care.",
+   "note": "Second reading: one test points the other way. In the institute's pilot of early 2025 ten superforecasters gave 45 % (eight experts 31.5 %) to AI that beats a team of five at month-long projects by early 2027, and 20 % (experts 5.5 %) to AI that replaces a top researcher by January 2027. The institute expects neither in time (https://forecastingresearch.org/research/recursive-self-improvement)."
+  },
+  {
+   "id": "metaculus",
+   "name": "Metaculus (forecast of the community)",
+   "kind": "group",
+   "field": "everything that can be asked with a date; much AI",
+   "scored": [
+    {
+     "by": "Metaculus itself, 1 May 2023",
+     "own": true,
+     "what": "64 settled yes-or-no questions on AI",
+     "measure": "Brier score",
+     "result": "community 0.207; its own weighted forecast 0.182",
+     "against": "0.25 for always saying 50 %",
+     "url": "https://forum.effectivealtruism.org/posts/e9htD7txe8RDdcehm/exploring-metaculus-s-ai-track-record"
+    },
+    {
+     "by": "A post on the EA Forum, 3 March 2023",
+     "own": true,
+     "what": "64 questions that stood on both sites (not chosen at random)",
+     "measure": "average Brier score over time",
+     "result": "0.084, better on 48 of 64",
+     "against": "Manifold 0.107",
+     "url": "https://ea.greaterwrong.com/posts/PGqu4MD3AKHun7kaF/predictive-performance-on-metaculus-vs-manifold-markets",
+     "note": "Second reading: the writer works for Metaculus, so this is an own count; it was marked as an outside one."
+    },
+    {
+     "by": "brier.fyi, 971 questions matched over four sites, to 14 October 2025",
+     "own": false,
+     "what": "the same question on several sites",
+     "measure": "Brier score against the average of the sites (minus is better)",
+     "result": "politics +0.003, economy +0.003, science -0.006, technology +0.004",
+     "against": "Polymarket -0.001, -0.011, -0.025, -0.001 in the same order",
+     "url": "https://brier.fyi"
+    }
+   ],
+   "leans": "not known",
+   "grade": "good",
+   "why": "Well calibrated and better than play money; about level with the money markets on the same questions. Its running forecasts are hidden without a login; the two under 'says' are told by the Forecasting Research Institute, which read them on 20 November 2026."
+  },
+  {
+   "id": "manifold",
+   "name": "Manifold (market with play money)",
+   "kind": "market",
+   "field": "everything; anybody may ask",
+   "scored": [
+    {
+     "by": "A post on LessWrong, 30 November 2026",
+     "own": false,
+     "what": "15,031 questions a week after they opened, weak ones removed",
+     "measure": "Brier score",
+     "result": "0.1489",
+     "against": "0.2205 for the share that usually comes true",
+     "url": "https://www.lesswrong.com/posts/pAHpPqXjshrKnduWQ/are-polymarket-and-manifold-well-calibrated-on-non-garbage-2",
+     "note": "Second reading: day and number of questions added."
+    },
+    {
+     "by": "A post on the EA Forum, 3 March 2023",
+     "own": false,
+     "what": "64 questions that stood on both sites",
+     "measure": "average Brier score over time",
+     "result": "0.107",
+     "against": "Metaculus 0.084",
+     "url": "https://ea.greaterwrong.com/posts/PGqu4MD3AKHun7kaF/predictive-performance-on-metaculus-vs-manifold-markets",
+     "note": "Second reading: the writer works for Metaculus, the rival."
+    },
+    {
+     "by": "brier.fyi, 971 matched questions, to 14 October 2025",
+     "own": false,
+     "what": "the same question on several sites",
+     "measure": "Brier score against the average of the sites (minus is better)",
+     "result": "politics +0.005, economy +0.010, science +0.008, technology +0.005: the worst of the four sites in each",
+     "against": "Kalshi -0.006, -0.008, +0.004, -0.014 in the same order",
+     "url": "https://brier.fyi",
+     "note": "Second reading: it said 'worst or next to worst'; the table has it last in all four fields."
+    }
+   ],
+   "leans": "not known",
+   "grade": "mixed",
+   "why": "Better than a base rate, but behind the money markets and Metaculus wherever the same question was compared. Small questions have a handful of traders."
+  },
+  {
+   "id": "polymarket",
+   "name": "Polymarket (market with money)",
+   "kind": "market",
+   "field": "politics, war, economy, technology",
+   "scored": [
+    {
+     "by": "arXiv 2610.28277, 2026",
+     "own": false,
+     "what": "who wins the US election of 2024, every day from 7 October to 5 November",
+     "measure": "average daily Brier score",
+     "result": "0.166 for the country, 0.167 for the seven contested states",
+     "against": "Betfair 0.176, Kalshi 0.185, Nate Silver 0.241, 538 0.252, The Economist 0.252",
+     "url": "https://arxiv.org/abs/2610.28277",
+     "note": "Second reading: one single election, and seven states, not all. In 24 small races for the House the polls did better: 538 had 0.192, Kalshi 0.241, Polymarket 0.229 on 16 of them."
+    },
+    {
+     "by": "arXiv 2612.15568, December 2026",
+     "own": false,
+     "what": "491,202 questions",
+     "measure": "gap between price and share that came true; skill against the base rate",
+     "result": "skill 0.54 to 0.73; gap under 1 point where most money lies, over 3 points in the quarter with the least",
+     "against": "the base rate",
+     "url": "https://arxiv.org/abs/2612.15568"
+    },
+    {
+     "by": "arXiv 2610.36639, 2026",
+     "own": false,
+     "what": "208 events of war that nobody had put in a calendar (193 of them were traded a day before), and 51 decisions of central banks",
+     "measure": "right side of 50 % a day before",
+     "result": "56 % for the events of war (109 of 193), 43 % a week before; 51 of 51 for the central banks. Only about one eighth of what the prices know is about when, the rest about whether",
+     "against": "the decisions of the central banks: 100 % a day before, 98 % a week before",
+     "url": "https://arxiv.org/abs/2610.36639",
+     "note": "Second reading: 'a coin gives 50 %' is taken out. Only events that did happen are counted, so whoever always says yes would have 100 %. The middle price a day before was 0.32 for 49 military strikes and for 22 ceasefires, 0.97 for 61 talks and meetings."
+    },
+    {
+     "by": "PDiTO, open code on GitHub",
+     "own": false,
+     "what": "questions of January to September 2026, price fixed before the end",
+     "measure": "Brier score 30, 7 and 1 days before",
+     "result": "0.112, 0.069, 0.049",
+     "against": "Kalshi 0.165, 0.102, 0.098",
+     "url": "https://github.com/PDiTO/pm-calibration"
+    },
+    {
+     "by": "A post on LessWrong, 30 November 2026",
+     "own": false,
+     "what": "12,514 questions a week after they opened, weak ones removed",
+     "measure": "Brier score",
+     "result": "0.0904",
+     "against": "0.1731 for the share that usually comes true",
+     "url": "https://www.lesswrong.com/posts/pAHpPqXjshrKnduWQ/are-polymarket-and-manifold-well-calibrated-on-non-garbage-2",
+     "note": "Second reading: added, from the page already used for Manifold."
+    }
+   ],
+   "leans": "none",
+   "grade": "good",
+   "why": "Very good on what is scheduled and has much money in it. The day before a strike that did come, its middle price was still only 0.32. Thin questions lean towards yes."
+  },
+  {
+   "id": "kalshi",
+   "name": "Kalshi (market with money, under US supervision)",
+   "kind": "market",
+   "field": "economy, interest rates, politics",
+   "scored": [
+    {
+     "by": "Federal Reserve staff, paper 2026-010, 12 February 2026",
+     "own": false,
+     "what": "US consumer prices, unemployment and rate decisions",
+     "measure": "average miss in points; right or wrong the day before",
+     "result": "prices 0.063, core prices 0.080, unemployment 0.107; the rate decision the day before never wrong since 2022",
+     "against": "economists' consensus 0.081, 0.070, 0.109",
+     "url": "https://www.federalreserve.gov/econres/feds/files/2026010pap.pdf",
+     "note": "Second reading: these are the middle values of Kalshi's prices on the day of release. Read as average or as most likely value, its core prices miss by 0.070, level with the economists. The lead on headline prices is proven only weakly (at the 10 % level)."
+    },
+    {
+     "by": "arXiv 2610.28277, 2026",
+     "own": false,
+     "what": "who wins the US election of 2024, every day from 7 October to 5 November",
+     "measure": "average daily Brier score",
+     "result": "0.185 for the country, 0.182 for the seven contested states",
+     "against": "Polymarket 0.166 and 0.167; Nate Silver 0.241 (country)",
+     "url": "https://arxiv.org/abs/2610.28277",
+     "note": "Second reading: one single election, and seven states, not all. On 24 small races for the House the polls of 538 did better (0.192 against 0.241)."
+    },
+    {
+     "by": "PDiTO, open code on GitHub",
+     "own": false,
+     "what": "questions of January to September 2026, price fixed before the end",
+     "measure": "Brier score 30, 7 and 1 days before",
+     "result": "0.165, 0.102, 0.098",
+     "against": "Polymarket 0.112, 0.069, 0.049, but on other questions; on 2,840 lines on sport listed on both the two are equal",
+     "url": "https://github.com/PDiTO/pm-calibration"
+    }
+   ],
+   "leans": "none",
+   "grade": "good",
+   "why": "As good as the economists on prices and jobs, better than them on the headline inflation number. Where nobody bids, its last price is worth little; this file takes the middle between bid and offer there."
+  },
+  {
+   "id": "samotsvety",
+   "name": "Samotsvety (a small team of forecasters)",
+   "kind": "group",
+   "field": "world politics, technology",
+   "scored": [
+    {
+     "by": "the team's own page, numbers from the platforms INFER and Good Judgment Open",
+     "own": true,
+     "what": "INFER contests of 2020 and 2021; single members on Good Judgment Open",
+     "measure": "relative score (more negative is better); error against the median user",
+     "result": "first in 2020 with -0.912, first in 2021 with -3.259; members' error 0.63 to 0.82 of the median user's",
+     "against": "second places -0.062 and -0.889; paid professionals -0.267 in 2021",
+     "url": "https://samotsvety.org/track-record/"
+    }
+   ],
+   "leans": "not known",
+   "grade": "good",
+   "why": "Far ahead of all others in two public contests, by platform numbers that the team shows itself. No newer score and no new public list for 2027 found; part of the team now writes as Sentinel."
+  },
+  {
+   "id": "sentinel",
+   "name": "Sentinel (weekly forecasts on world dangers)",
+   "kind": "group",
+   "field": "war, AI, cyber attacks, disease",
+   "scored": [
+    {
+     "by": "the group itself, 18 November 2025",
+     "own": true,
+     "what": "its settled questions; how many, the text does not say",
+     "measure": "Brier score",
+     "result": "0.178",
+     "against": "none given; 0.25 is always saying 50 %",
+     "url": "https://forum.effectivealtruism.org/posts/GAFwc5jGFjqSetJiu/sentinel-early-detection-and-response-for-global"
+    }
+   ],
+   "leans": "not known",
+   "grade": "mixed",
+   "why": "A fair score by its own count without a rival. It asks about frightening things and its members lie far apart, so each number comes with a wide range."
+  },
+  {
+   "id": "fri-panels",
+   "name": "The panels of the Forecasting Research Institute (XPT 2022, LEAP since 2025)",
+   "kind": "group",
+   "field": "AI: ability, spread, money, work, risk",
+   "scored": [
+    {
+     "by": "Forecasting Research Institute, 22 September 2026",
+     "own": true,
+     "what": "statements on AI from 2022 to 2026 that can be judged by now",
+     "measure": "median forecast against what came",
+     "result": "experts gave 24.6 % on average to four results that came. FrontierMath end of 2025: 31 % foretold, 40.7 % came. Hard coding test end of 2026: 14 % foretold, 53.8 % by May. Work hours with AI 2025: 4 % foretold, 5.7 % came. Too high: untrained people in a laboratory trial 22.5 % foretold, 5.2 % came",
+     "against": "superforecasters 9.7 % on the same four; largest training run of 2024: experts $65m, superforecasters $35m, came $45.8m",
+     "url": "https://forecastingresearch.org/research/ai-progress-accuracy-update",
+     "note": "Second reading: the page is dated 22 September, not 23."
+    },
+    {
+     "by": "Forecasting Research Institute, 22 September and 27 August 2026",
+     "own": true,
+     "what": "yearly pace of income of OpenAI and Anthropic together at the end of 2026, asked in summer 2026",
+     "measure": "billion dollars",
+     "result": "experts 70, superforecasters 90",
+     "against": "about 140 already in September (the institute), 131 in October (Epoch AI)",
+     "url": "https://forecastingresearch.org/research/ai-progress-accuracy-update",
+     "note": "Second reading: 22 September, not 23. The panel had been shown $72bn for the middle of 2026; the institute itself suspects the way it asked."
+    },
+    {
+     "by": "Forecasting Research Institute, 2 September 2025",
+     "own": true,
+     "what": "38 of 172 questions of the 2022 tournament that had settled",
+     "measure": "distance from the median participant in standard deviations",
+     "result": "experts and superforecasters level (0.18 apart, may be chance); the public 1.82 worse",
+     "against": "single forecasters no better than 'nothing changes' or 'the line goes on'; the pooled group better than both by size, but only weakly proven against 'nothing changes' and not proven against 'the line goes on'",
+     "url": "https://forecastingresearch.org/research/near-term-xpt-accuracy",
+     "note": "Second reading: put more exactly. On the AI questions alone both simple rules did far worse: distance 1.89 for 'nothing changes' and 1.35 for 'the line goes on', against 1.04 and 0.94 on all questions; 1.01 for the middle superforecaster and 0.88 for the pooled group."
+    },
+    {
+     "by": "Forecasting Research Institute, LEAP wave 13, 19 November 2026",
+     "own": true,
+     "what": "39 votes on data centres in the US in 2026: share that would go against them",
+     "measure": "median forecast against what came",
+     "result": "all 39 went against them; experts had said 75 %, superforecasters 80 %",
+     "against": "the public 54 %",
+     "url": "https://leap.forecastingresearch.org/reports/wave13",
+     "note": "Second reading: added, the newest settled question of the panel. The result lay above the upper end that experts (90 %) and superforecasters (95 %) had given."
+    }
+   ],
+   "leans": "too late",
+   "grade": "mixed",
+   "why": "The most careful record on AI, and it says of itself that it was mostly too low on ability and money, and too high on driverless cars and on harm by laymen. The institute scores its own panels and warns that misses on the low side show up first."
+  },
+  {
+   "id": "machines",
+   "name": "Machines that forecast (best bots of the Metaculus contests)",
+   "kind": "group",
+   "field": "the same questions as professional forecasters",
+   "scored": [
+    {
+     "by": "Metaculus, FutureEval, 1 December 2026",
+     "own": false,
+     "what": "ten best bots against ten professionals, quarter by quarter; summer 2026: 97 questions",
+     "measure": "head-to-head score (0 is level)",
+     "result": "-11.3 in the third quarter of 2024, -8.9 in the fourth, -17.7 and -20.0 in the first two of 2025, -1.3 in spring 2026, -0.3 in summer 2026 (95 % range -6.5 to +6.0)",
+     "against": "professionals; the best single bot -3.6; four single professionals stand above every bot",
+     "url": "https://www.lesswrong.com/posts/aE2tGcQ3gxgWRjkvf/futureeval-summer-2026-results-pros-beat-bots-gap-remains",
+     "note": "Second reading: it said 'autumn 2024' and 'spring 2025' and left out two quarters. The gap first grew and then closed."
+    },
+    {
+     "by": "Forecasting Research Institute, ForecastBench, table read on 28 December 2026",
+     "own": false,
+     "what": "tournament table",
+     "measure": "Brier score adjusted for how hard the question was",
+     "result": "best machine team 0.102",
+     "against": "superforecasters of 2024 0.107; plain language models at best 0.152",
+     "url": "https://github.com/forecastingresearch/forecastbench-datasets/tree/main/leaderboards/csv"
+    }
+   ],
+   "leans": "not known",
+   "grade": "good",
+   "why": "As a team they caught up with professionals within a year. A single model without tools is still clearly behind."
+  },
+  {
+   "id": "futuresearch",
+   "name": "FutureSearch (firm that forecasts with machines)",
+   "kind": "group",
+   "field": "AI firms, markets, politics",
+   "scored": [
+    {
+     "by": "Metaculus, FutureEval, 1 December 2026",
+     "own": false,
+     "what": "282 bots on 326 live questions, summer 2026",
+     "measure": "average score against the others",
+     "result": "17.80, second place and best firm",
+     "against": "first place 17.91, a hobby bot",
+     "url": "https://www.lesswrong.com/posts/aE2tGcQ3gxgWRjkvf/futureeval-summer-2026-results-pros-beat-bots-gap-remains"
+    },
+    {
+     "by": "the firm itself",
+     "own": true,
+     "what": "trades on paper, spring to 11 August 2026",
+     "measure": "gain",
+     "result": "Kalshi +49.8 %, Polymarket -19.6 %",
+     "against": "0 % is not taking part",
+     "url": "https://markets.futuresearch.ai"
+    },
+    {
+     "by": "the firm itself, on its own pages",
+     "own": true,
+     "what": "Anthropic's listing, as it stood from 26 October 2026 on",
+     "measure": "middle of the forecast against what came",
+     "result": "day of pricing: 24 November foretold, 18 November came (at its one-in-ten edge); worth on the first day: $1,810bn foretold (1,260 to 2,520), $1,280bn came; Anthropic lists before OpenAI: 93 %, yes",
+     "against": "none",
+     "url": "https://futuresearch.ai/anthropic-openai-ipo-dates-valuations/",
+     "note": "Second reading: the firm grades these calls itself, so this is an own count; the worth is added. The call on Google now has a row of its own, because the page cited did not hold it."
+    },
+    {
+     "by": "the firm itself, on its own pages",
+     "own": true,
+     "what": "when Google's Gemini 4 can be used by everybody, said in August 2026",
+     "measure": "middle of the forecast against what came",
+     "result": "15 June 2027 foretold (15 March 2027 to 15 February 2028); came 13 October 2026, five months before the early edge",
+     "against": "none",
+     "url": "https://futuresearch.ai/blog/google-deepmind-reorg-forecast/",
+     "note": "Second reading: address found; it had stood without a page that shows it."
+    },
+    {
+     "by": "the firm itself, on its own pages",
+     "own": true,
+     "what": "when Google's Gemini 3.5 Pro can be used by everybody, said on 18 June 2026",
+     "measure": "middle of the forecast against what came",
+     "result": "1 July 2026 foretold (23 June to 6 August); still not out on 7 August",
+     "against": "none",
+     "url": "https://futuresearch.ai/google-frontier-forecast/",
+     "note": "Second reading: added, a miss on the other side."
+    },
+    {
+     "by": "the firm itself, on its own pages",
+     "own": true,
+     "what": "first paid ride in Waymo's new car, said in May 2026",
+     "measure": "middle of the forecast against what came",
+     "result": "1 October 2026 foretold (20 July 2026 to 15 March 2027); came 29 July 2026",
+     "against": "none",
+     "url": "https://futuresearch.ai/waymo-financial-forecast/",
+     "note": "Second reading: added."
+    }
+   ],
+   "leans": "none",
+   "grade": "mixed",
+   "why": "Strong in an open contest, uneven with money by its own numbers. It grades its own calls in public, which few firms do, and these miss on both sides.",
+   "note": "Second reading: leans was 'not known'. Of its graded dates one came later than its range, one much sooner, two inside the range or at its edge."
+  },
+  {
+   "id": "line-goes-on",
+   "name": "The line goes on (extrapolation)",
+   "kind": "method",
+   "field": "anything with a past",
+   "scored": [
+    {
+     "by": "Way, Ives, Mealy and Farmer, 2022",
+     "own": false,
+     "what": "cost of solar power 2010 to 2020: 2,905 projections by large energy models",
+     "measure": "fall of cost per year",
+     "result": "forecasts drawn from the trend came much nearer than the models; the cost fell by about 15 % a year",
+     "against": "the models: 2.6 % a year on average, not one of them above 6 %",
+     "url": "https://www.inet.ox.ac.uk/files/energy_transition_paper-INET-working-paper.pdf",
+     "note": "Second reading: the paper does not say that the past trend pointed to 15 % (over the long run the fall was nearer 10 % a year). The old address refused; this is the authors' own copy."
+    },
+    {
+     "by": "Meng, Way, Verdolini and Diaz Anadon, 2021",
+     "own": false,
+     "what": "cost of energy technologies in 2019, forecast earlier",
+     "measure": "distance from what came",
+     "result": "simple cost models nearer to the outcome",
+     "against": "experts asked one by one; both too slow on progress",
+     "url": "https://www.inet.ox.ac.uk/publications/comparing-expert-elicitation-and-model-based-probabilistic-technology-cost-forecasts-for-the-energy-transition"
+    },
+    {
+     "by": "Philip Tetlock, 1984 to 2003",
+     "own": false,
+     "what": "about 28,000 forecasts on states and economies",
+     "measure": "accuracy",
+     "result": "a little better than the average expert",
+     "against": "some 280 experts; the better half of them sometimes beat it by a little, and formal statistical models beat it",
+     "url": "https://www.cato-unbound.org/print-issue/323",
+     "note": "Second reading: 'better than every kind of expert' is not what the page says. The page has 'some 280' experts and no years; 284 and 1984 to 2003 come from the book."
+    },
+    {
+     "by": "Forecasting Research Institute, 2 September 2025",
+     "own": false,
+     "what": "38 settled questions of 2022",
+     "measure": "accuracy",
+     "result": "level with the median superforecaster and expert",
+     "against": "only group medians came close to beating it",
+     "url": "https://forecastingresearch.org/research/near-term-xpt-accuracy",
+     "note": "Second reading: true for all 38 questions together. On those about AI alone the line did worse (distance 1.35, against 1.01 for the middle superforecaster and 0.88 for the pooled group)."
+    }
+   ],
+   "leans": "too late",
+   "grade": "good",
+   "why": "The rival to beat for costs and slow numbers. It fails at turns, and it is too low when growth itself speeds up: on AI it did worse than a pooled panel, and METR's line of 2025 was too slow for 2026.",
+   "note": "Second reading: 'ability of machines' taken out of the things it is good for."
+  },
+  {
+   "id": "as-now",
+   "name": "As now (nothing changes)",
+   "kind": "method",
+   "field": "anything",
+   "scored": [
+    {
+     "by": "Envisioning, Hindsight, 28 December 2026",
+     "own": false,
+     "what": "699 IMF growth forecasts for the same year and 675 for the next year, against 'as last year'",
+     "measure": "share within half a point",
+     "result": "'as last year' 27 % and 19 %",
+     "against": "IMF 49 % and 31 %",
+     "url": "https://www.envisioning.com/hindsight/findings/growth-forecasts"
+    },
+    {
+     "by": "Envisioning, Hindsight, 28 December 2026",
+     "own": false,
+     "what": "official forecasters by distance",
+     "measure": "who beats both simple guesses (as last year; average of five years)",
+     "result": "beaten by 8 of 9 forecasters for the same year; by none of 5 two years out, by none of 4 from three years on",
+     "against": "IMF, OECD, Fed, energy offices and others",
+     "url": "https://www.envisioning.com/hindsight/findings/how-far-ahead"
+    },
+    {
+     "by": "Tom Stark, Philadelphia Fed, 2010",
+     "own": false,
+     "what": "US growth, jobs and interest rates, 1985 to 2007",
+     "measure": "root mean square error (large misses weigh more)",
+     "result": "loses by 20 to 30 % on growth and 25 to 40 % on unemployment; not beaten on long interest rates at the far end",
+     "against": "the Survey of Professional Forecasters",
+     "url": "https://www.philadelphiafed.org/-/media/frbp/assets/economy/reports/research-rap/2010/realistic-evaluation-of-real-time-forecasts.pdf",
+     "note": "Second reading: it said 'average error'."
+    }
+   ],
+   "leans": "too late",
+   "grade": "mixed",
+   "why": "Easy to beat for the next few quarters, hard to beat from two years on. Wrong by nature for whatever grows."
+  },
+  {
+   "id": "epoch",
+   "name": "The yearly AI survey that Epoch AI scored (421 people, for 2025)",
+   "kind": "group",
+   "field": "tests of AI and income of AI firms",
+   "scored": [
+    {
+     "by": "Epoch AI, 16 January 2026",
+     "own": false,
+     "what": "six numbers for the end of 2025, asked at the end of 2024",
+     "measure": "median forecast against what came",
+     "result": "RE-Bench 1.1 foretold, 1.13 came; SWE-bench 88 %, 80.9 %; Cybench 62 %, 82 %; OSWorld 60 %, 72.6 %; FrontierMath 40 %, 40.7 %; income of the AI firms $16bn, $30.4bn",
+     "against": "none of the simple methods was scored beside it",
+     "url": "https://epoch.ai/gradient-updates/how-well-did-forecasters-predict-2025-ai-progress"
+    }
+   ],
+   "leans": "too late",
+   "grade": "mixed",
+   "why": "Near on two tests, a little high on one, low on two, and half of the real income. Ability was foreseen better than money.",
+   "small_count": true
+  },
+  {
+   "id": "metr",
+   "name": "METR's line for the length of tasks that machines finish",
+   "kind": "method",
+   "field": "how long a task AI finishes half of the time",
+   "scored": [
+    {
+     "by": "worked out for this file from dated statements; start Claude 3.7 Sonnet, 24 February 2025, 60.4 minutes",
+     "own": false,
+     "what": "five of the seven later record models of METR's own table",
+     "measure": "measured minutes over the minutes of the line",
+     "result": "line 'doubles every 7 months': 7 Aug 2025 103 against 203 measured; 24 Nov 2025 147, 293; 11 Dec 2025 155, 352; 5 Feb 2026 186, 719; 7 Apr 2026 227, 1,045: too low by 4.6 times after 13 months",
+     "against": "line 'doubles every 4 months': 154, 286, 315, 433, 613: too low by 1.7 times",
+     "url": "https://metr.org/assets/benchmark_results_1_1.yaml",
+     "note": "Second reading: two were left out. o3, 16 Apr 2025: 71 on the slow line, 81 on the fast one, 120 measured. Gemini 3 Pro, 18 Nov 2025: 144, 276, 224 measured. So the four-month line fitted until the end of 2025 and was too slow only from 2026 on. METR's own fit is 129 days (104 to 158) without values above 16 hours; the table has not changed since 8 September 2026."
+    },
+    {
+     "by": "METR itself, 20 November 2026",
+     "own": true,
+     "what": "new and longer tasks",
+     "measure": "time to double",
+     "result": "3.6 months (95 % range 2.1 to 4.9); newest models near 40 hours, range 12 to over 1,000 hours",
+     "against": "7 months in the paper of March 2025",
+     "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+     "note": "Second reading: on the new tasks that can be checked beyond doubt, taken alone, the time is 1.65 months (0.79 to 3.99). With other guesses of how long people need, the newest models stand near 30 hours."
+    }
+   ],
+   "leans": "too late",
+   "grade": "mixed",
+   "why": "The direction held for years and the pace was too slow. Values above 16 hours are very uncertain, by METR's own word.",
+   "small_count": true
+  },
+  {
+   "id": "ai-futures",
+   "name": "AI Futures Project (authors of 'AI 2027')",
+   "kind": "group",
+   "field": "pace of AI",
+   "scored": [
+    {
+     "by": "the authors themselves, 12 February 2026",
+     "own": true,
+     "what": "their forecasts for 2025",
+     "measure": "pace against the scenario",
+     "result": "about 65 % of the foretold pace (75 % in July 2026); SWE-bench 85 % foretold for mid-2025, 74.5 % came",
+     "against": "none",
+     "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions"
+    },
+    {
+     "by": "ai2027-tracker, 5 October 2026, told by whyworry.si",
+     "own": false,
+     "what": "66 statements of the scenario",
+     "measure": "state of each",
+     "result": "13 came, 2 ahead of time, 8 on time, 6 behind, 22 beginning, 15 not testable yet",
+     "against": "none",
+     "url": "https://whyworry.si/guides/ai-2027",
+     "note": "Second reading: confirmed. The '23 of 29' under 'why' leaves out the 22 that are only beginning and the 15 that cannot be tested yet."
+    },
+    {
+     "by": "worked out for this file from dated statements",
+     "own": false,
+     "what": "the leading firm in December 2026",
+     "measure": "billion dollars a year; worth",
+     "result": "$55bn a year foretold (TIKR; $35bn as MIT Technology Review reads it), Anthropic's pace $81bn on 31 October 2026; worth $3,000bn foretold (TIKR; $2,500bn on the authors' own page), $1,090bn to $1,680bn since the listing",
+     "against": "none",
+     "url": "https://www.tikr.com/blog/ai-2027s-author-predicted-the-top-ai-lab-would-earn-55-billion-a-year-by-now-heres-where-anthropic-stands",
+     "note": "Second reading: the sources differ on what the scenario said, so both stand here. Upper end raised from 1,530 (TIKR) to 1,680: closing price of 4 December times shares outstanding; 1,650 on 14 December (https://futuresearch.ai/fact-sheets/anthropic/)."
+    }
+   ],
+   "leans": "too early",
+   "grade": "good",
+   "why": "Of 29 statements that an outside tracker could judge, 23 came or are on time. The scenario ran a little ahead of the world on tests of ability and behind it on income. MIT Technology Review (9 December 2026) finds the technical part mostly right, the part on society weak. Its large claims are dated 2027 and are still open."
+  },
+  {
+   "id": "kokotajlo",
+   "name": "Daniel Kokotajlo",
+   "kind": "person",
+   "field": "pace of AI",
+   "scored": [
+    {
+     "by": "Jonny Spicer, 24 February 2025",
+     "own": false,
+     "what": "35 statements for 2022 to 2024 from his essay 'What 2026 looks like' (2021)",
+     "measure": "right, partly, wrong",
+     "result": "19 right, 9 partly or unclear, 7 wrong (sum of the yearly rows; the post's own total line prints 8 and 6)",
+     "against": "none",
+     "url": "https://www.lesswrong.com/posts/u9Kr97di29CkMvjaj/evaluating-what-2026-looks-like-so-far"
+    },
+    {
+     "by": "Forecast Fools",
+     "own": false,
+     "what": "two statements on 2027 and 2028",
+     "measure": "settled",
+     "result": "none settled yet",
+     "against": "none",
+     "url": "https://forecastfools.com/forecaster/daniel-kokotajlo/"
+    }
+   ],
+   "leans": "too early",
+   "grade": "good",
+   "why": "More than half of a scenario written before ChatGPT came true. For 2025 his dates were about a third too fast. Watch which date he uses: the podcast of 1 December 2026 repeats his August numbers, his team's text of 10 November is earlier by a year. On 23 December the team wrote that automated AI research comes probably in 2027, but may well come in 2028 or 2029.",
+   "note": "Second reading: newest word added (https://blog.aifutures.org/p/brake-before-reaching-the-cliff)."
+  },
+  {
+   "id": "aschenbrenner",
+   "name": "Leopold Aschenbrenner ('Situational Awareness', 2024)",
+   "kind": "person",
+   "field": "AI, money, power, states",
+   "scored": [
+    {
+     "by": "Myles Marino, 30 November 2026",
+     "own": false,
+     "what": "84 of 634 statements that were due before 2027, picked out with the help of AI, ties go to the author",
+     "measure": "share that came",
+     "result": "about 68 %; Nvidia's income of 2025 $200bn foretold, $216bn came",
+     "against": "analysts of 2024: $125bn",
+     "url": "https://buttondown.com/myles/archive/situational-awareness-graded/"
+    },
+    {
+     "by": "A post on the EA Forum, 10 June 2026",
+     "own": false,
+     "what": "eight main claims",
+     "measure": "state of each",
+     "result": "3 on the way, 1 wrong, 2 open, 2 too early to say",
+     "against": "none",
+     "url": "https://forum.effectivealtruism.org/posts/awAbNh3AnDwKjQtXR/situational-awareness-a-two-year-scorecard"
+    }
+   ],
+   "leans": "none",
+   "grade": "mixed",
+   "why": "Right on machines and money, wrong on states: no theft of models known, no state project. His fund now says one firm could reach $1,000bn a year by the end of 2027; Sentinel gives that 7 %."
+  },
+  {
+   "id": "cotra",
+   "name": "Ajeya Cotra",
+   "kind": "person",
+   "field": "pace of AI",
+   "scored": [
+    {
+     "by": "Epoch AI, 16 January 2026",
+     "own": false,
+     "what": "survey for the end of 2025, 421 people",
+     "measure": "rank",
+     "result": "third",
+     "against": "420 others",
+     "url": "https://epoch.ai/gradient-updates/how-well-did-forecasters-predict-2025-ai-progress"
+    },
+    {
+     "by": "she herself, 14 August 2026",
+     "own": true,
+     "what": "ten forecasts for 2026",
+     "measure": "pace against her forecast",
+     "result": "marks came 30 to 50 % faster than she had foretold",
+     "against": "none",
+     "url": "https://www.planned-obsolescence.org/p/hurtling-through-2026",
+     "note": "Second reading: it said 'in 30 to 50 % less time', which is not the same."
+    },
+    {
+     "by": "she herself, 5 March 2026",
+     "own": true,
+     "what": "length of task at the end of 2026",
+     "measure": "hours",
+     "result": "24 foretold on 14 January 2026 (range 15 to 40); passed between summer and autumn: about 12 on 5 March and 17 on 7 April by METR's old table, about 30 and 40 for the best models of autumn on its new tasks",
+     "against": "none",
+     "url": "https://www.planned-obsolescence.org/p/i-underestimated-ai-capabilities",
+     "note": "Second reading: it said 'passed early in the year'. On 5 March she raised her guess to more than 100 hours by the end of 2026, which is above the newest measured value."
+    }
+   ],
+   "leans": "too late",
+   "grade": "good",
+   "why": "Among the best in an open contest and says plainly where she was too slow. She gives no number for 2027, because she may have seen confidential information.",
+   "note": "Second reading: her texts of 6 November and 18 December 2026 opened."
+  },
+  {
+   "id": "gwern",
+   "name": "Gwern Branwen",
+   "kind": "person",
+   "field": "politics in contests; AI in essays",
+   "scored": [
+    {
+     "by": "Good Judgment Project, told on his own page",
+     "own": true,
+     "what": "three seasons of the contest",
+     "measure": "rank",
+     "result": "28 of 204, 184 of 245, 41 of 343",
+     "against": "other members of his groups",
+     "url": "https://gwern.net/prediction-market"
+    }
+   ],
+   "leans": "not known",
+   "grade": "mixed",
+   "why": "Twice near the top, once near the bottom. Known for seeing early that larger models get better, but nobody has scored that as dated statements."
+  },
+  {
+   "id": "kurzweil",
+   "name": "Ray Kurzweil",
+   "kind": "person",
+   "field": "technology, 10 to 30 years ahead",
+   "scored": [
+    {
+     "by": "he himself, 2010",
+     "own": true,
+     "what": "147 statements for 2009",
+     "measure": "share right",
+     "result": "86 % (127), partly 17, wrong 3",
+     "against": "none",
+     "url": "https://singularityhub.com/2011/01/04/kurzweil-defends-his-predictions-again-was-he-86-correct/"
+    },
+    {
+     "by": "volunteers on LessWrong, 2013",
+     "own": false,
+     "what": "172 statements for 2009",
+     "measure": "share true or weakly true",
+     "result": "42 %; 46 % false; a second group 30 % and 57 %",
+     "against": "his own count of 86 %",
+     "url": "https://www.lesswrong.com/posts/kbA6T3xpxtko36GgP/assessing-kurzweil-the-results"
+    },
+    {
+     "by": "34 volunteers on LessWrong, 2020",
+     "own": false,
+     "what": "105 statements for 2019",
+     "measure": "share true or weakly true",
+     "result": "24 %; about 65 % false or weakly false",
+     "against": "none",
+     "url": "https://www.lesswrong.com/posts/NcGBmDEe5qXB7dFBF/assessing-kurzweil-predictions-about-2019-the-results",
+     "note": "Second reading: both numbers stand only in the graph of the post, not in its text."
+    },
+    {
+     "by": "Envisioning, Hindsight, 28 December 2026",
+     "own": false,
+     "what": "257 dated statements 1990 to 2024",
+     "measure": "hit, partly, miss",
+     "result": "37 % hit (96), 76 partly, 85 missed",
+     "against": "none",
+     "url": "https://www.envisioning.com/hindsight/ray-kurzweil"
+    }
+   ],
+   "leans": "too early",
+   "grade": "mixed",
+   "why": "The gap between his own 86 % and 24 to 42 % by others is the best known case of why own counts are marked here. Direction often right, dates too early, worse the further ahead."
+  },
+  {
+   "id": "brooks",
+   "name": "Rodney Brooks",
+   "kind": "person",
+   "field": "robots, driverless cars, AI, space",
+   "scored": [
+    {
+     "by": "he himself, 1 January 2026; colours counted for this file",
+     "own": true,
+     "what": "26 of his statements of 2018 with a verdict",
+     "measure": "verdict",
+     "result": "22 right, 2 too hopeful, 1 too gloomy, 1 in doubt",
+     "against": "none",
+     "url": "https://rodneybrooks.com/predictions-scorecard-2026-january-01/",
+     "note": "Second reading: the page opens; the 26 colours were not counted again."
+    },
+    {
+     "by": "Forecast Fools",
+     "own": false,
+     "what": "three settled statements",
+     "measure": "right or wrong",
+     "result": "1 right, 2 wrong (driverless rides came two years before his date; no end of the deep-learning wave in 2020)",
+     "against": "none",
+     "url": "https://forecastfools.com/forecaster/rodney-brooks/"
+    }
+   ],
+   "leans": "too late",
+   "grade": "mixed",
+   "why": "A long, open, yearly list, which is rare. Most of it says 'not before', which is easier to get right, and the outside count is small and much worse."
+  },
+  {
+   "id": "marcus",
+   "name": "Gary Marcus",
+   "kind": "person",
+   "field": "limits of AI, one year ahead",
+   "scored": [
+    {
+     "by": "Forecast Fools",
+     "own": false,
+     "what": "14 settled statements",
+     "measure": "right, partly, wrong",
+     "result": "13 right, 1 partly; boldness 1.1 of 5",
+     "against": "none",
+     "url": "https://forecastfools.com/forecaster/gary-marcus/"
+    },
+    {
+     "by": "Whizi, August 2026",
+     "own": false,
+     "what": "four of his 25 statements for 2025",
+     "measure": "right or wrong",
+     "result": "all four right, and none of the year's successes on his list",
+     "against": "the nine others in the same table, mostly heads of firms: five marked as complete failures",
+     "url": "https://whizi.io/resources/ai-predictions-scorecard/"
+    },
+    {
+     "by": "he himself, 20 December 2026",
+     "own": true,
+     "what": "six statements for 2026; 17 for 2025",
+     "measure": "right",
+     "result": "4 right and 2 mostly right for 2026; 16 of 17 for 2025",
+     "against": "none",
+     "url": "https://garymarcus.substack.com/p/nine-predictions-for-2027-from-a"
+    }
+   ],
+   "leans": "none",
+   "grade": "good",
+   "why": "Almost always right because he says cautious things about what will not happen. He does not see successes coming."
+  },
+  {
+   "id": "altman",
+   "name": "Sam Altman",
+   "kind": "person",
+   "field": "AI",
+   "scored": [
+    {
+     "by": "Forecast Fools",
+     "own": false,
+     "what": "2 of 10 statements settled",
+     "measure": "right, partly, wrong",
+     "result": "1 right (an AI research assistant by September 2026, by his own firm's word), 1 partly (agents join the workforce in 2025)",
+     "against": "none",
+     "url": "https://forecastfools.com/forecaster/sam-altman/"
+    },
+    {
+     "by": "Whizi, August 2026",
+     "own": false,
+     "what": "agents join the workforce in 2025",
+     "measure": "school mark",
+     "result": "C minus",
+     "against": "none",
+     "url": "https://whizi.io/resources/ai-predictions-scorecard/"
+    }
+   ],
+   "leans": "too early",
+   "grade": "mixed",
+   "why": "Two settled statements are no real record. He tends to say 'may', which is hard to judge.",
+   "small_count": true
+  },
+  {
+   "id": "amodei",
+   "name": "Dario Amodei",
+   "kind": "person",
+   "field": "AI",
+   "scored": [
+    {
+     "by": "Forecast Fools",
+     "own": false,
+     "what": "2 of 9 statements settled",
+     "measure": "right, partly, wrong",
+     "result": "0 right, 1 partly (90 % of code in six months), 1 wrong (nearly all code in twelve)",
+     "against": "none",
+     "url": "https://forecastfools.com/forecaster/dario-amodei/"
+    },
+    {
+     "by": "Whizi, August 2026",
+     "own": false,
+     "what": "the same two",
+     "measure": "school mark",
+     "result": "C plus and F",
+     "against": "none",
+     "url": "https://whizi.io/resources/ai-predictions-scorecard/"
+    }
+   ],
+   "leans": "too early",
+   "grade": "poor",
+   "why": "Two settled statements only. Three more fall due soon: powerful AI as early as 2026 (31 December 2026); machines do most or all of a software engineer's work from end to end (20 January 2027, said in Davos a year before); systems at the level of a Nobel Prize by late 2026 or early 2027 (31 March 2027, said on 13 February 2026).",
+   "small_count": true,
+   "note": "Second reading: the first and the third date added."
+  },
+  {
+   "id": "hassabis",
+   "name": "Demis Hassabis",
+   "kind": "person",
+   "field": "AI",
+   "scored": [
+    {
+     "by": "Forecast Fools",
+     "own": false,
+     "what": "5 statements",
+     "measure": "settled",
+     "result": "none settled yet",
+     "against": "none",
+     "url": "https://forecastfools.com/forecaster/demis-hassabis/"
+    }
+   ],
+   "leans": "not known",
+   "grade": "not scored",
+   "why": "None of his dated statements has fallen due. The nearest, of 21 October 2026, speaks of two to three years, so late 2028 to late 2029.",
+   "note": "Second reading: it said 'all in 2029 or later'."
+  },
+  {
+   "id": "huang",
+   "name": "Jensen Huang",
+   "kind": "person",
+   "field": "chips, computing, robots",
+   "scored": [
+    {
+     "by": "Forecast Fools",
+     "own": false,
+     "what": "5 of 11 statements settled, 2016 to 2025",
+     "measure": "right, partly, wrong",
+     "result": "4 right, 1 partly",
+     "against": "none",
+     "url": "https://forecastfools.com/forecaster/jensen-huang/"
+    }
+   ],
+   "leans": "not known",
+   "grade": "good",
+   "why": "A small count, and partly on things his own firm brings about. Better tested through his firm's quarterly outlook (next entry).",
+   "small_count": true
+  },
+  {
+   "id": "nvidia-outlook",
+   "name": "Nvidia's own outlook for the next quarter",
+   "kind": "method",
+   "field": "its income, three months ahead",
+   "scored": [
+    {
+     "by": "worked out for this file from dated statements, from the firm's releases",
+     "own": false,
+     "what": "seven quarters to October 2026, outlook and result in $bn",
+     "measure": "result over outlook",
+     "result": "43.0 and 44.1; 45.0 and 46.7; 54.0 and 57.0; 65.0 and 68.1; 78.0 and 81.6; 91.0 and 96.2; 108.0 and 115.8: 7 of 7 above, each time above the upper edge of 2 % too; 4.9 % on average",
+     "against": "the firm's own range of plus or minus 2 %",
+     "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+     "note": "Second reading: all fourteen numbers checked against the firm's own releases. The outlook of 45.0 already left out about 8 of lost sales to China."
+    }
+   ],
+   "leans": "too late",
+   "grade": "good",
+   "why": "Reliable and always a little low: 2.6 to 7.2 % under what comes.",
+   "small_count": true
+  },
+  {
+   "id": "musk",
+   "name": "Elon Musk",
+   "kind": "person",
+   "field": "cars, rockets, AI, robots",
+   "scored": [
+    {
+     "by": "twoweeks.lol, read on 28 December 2026",
+     "own": false,
+     "what": "383 dated promises; 249 of them settled or late",
+     "measure": "kept in time",
+     "result": "58 of 249 (23 %); 94 late, 20 partly, 66 missed, 11 given up",
+     "against": "none",
+     "url": "https://twoweeks.lol/",
+     "note": "Second reading: 248 settled or late and one disputed; the share stays 23 %."
+    },
+    {
+     "by": "Clearer Thinking, 17 April 2025",
+     "own": false,
+     "what": "43 dated statements",
+     "measure": "in time",
+     "result": "7 of 43 (16 %)",
+     "against": "none",
+     "url": "https://www.clearerthinking.org/post/how-good-is-elon-musk-at-predicting-the-future-and-what-would-it-take-to-become-an-accurate-predict"
+    },
+    {
+     "by": "The New York Times, June 2026, told by Ara",
+     "own": false,
+     "what": "602 dated promises",
+     "measure": "kept",
+     "result": "19 % kept, 35 % late or never, 33 % too vague to judge",
+     "against": "none",
+     "url": "https://en.ara.cat/media/musk-and-the-tricky-carrots_129_5759523.html",
+     "note": "Second reading: 19 % confirmed; the 35 and the 33 % could not be confirmed."
+    },
+    {
+     "by": "Forecast Fools",
+     "own": false,
+     "what": "11 settled statements",
+     "measure": "right or wrong",
+     "result": "2 right, 9 wrong",
+     "against": "none",
+     "url": "https://forecastfools.com/forecaster/elon-musk/"
+    }
+   ],
+   "leans": "too early",
+   "grade": "poor",
+   "why": "Four separate counts agree: about one promise in five comes in time. Much comes later, so the direction tells more than the date."
+  },
+  {
+   "id": "ai-researchers",
+   "name": "Surveys of AI researchers (Grace and others, 2016 to 2024)",
+   "kind": "group",
+   "field": "when machines can do what",
+   "scored": [
+    {
+     "by": "AI Impacts, guest post, 1 March 2023",
+     "own": true,
+     "what": "32 marks of the survey of 2016 that could be judged",
+     "measure": "Brier score; number that came",
+     "result": "0.19; about 9 expected, 10 came",
+     "against": "0.26 to 0.27 if every answer had been half as long again, later or sooner",
+     "url": "https://blog.aiimpacts.org/p/scoring-forecasts-from-the-2016-expert-survey-on-progress-in-ai",
+     "note": "Second reading: written by a guest, but on the blog of the house that runs the survey, so marked as an own count."
+    },
+    {
+     "by": "yage.ai, 30 September 2026",
+     "own": false,
+     "what": "even chance that machines do every task better",
+     "measure": "year named",
+     "result": "2061 when asked in 2016, 2059 in 2022, 2047 in 2023, 2042 in 2024",
+     "against": "none",
+     "url": "https://yage.ai/share/expert-ai-forecast-scoreboard-en-20260930.html"
+    }
+   ],
+   "leans": "too late",
+   "grade": "mixed",
+   "why": "Good on the count of near marks. Their far date moved 19 years closer within eight years, so it is no anchor."
+  },
+  {
+   "id": "ai-firms-plans",
+   "name": "What AI firms tell investors about their own income",
+   "kind": "method",
+   "field": "income and spending, one to two years ahead",
+   "scored": [
+    {
+     "by": "worked out for this file from dated statements, from press reports",
+     "own": false,
+     "what": "Anthropic's plan of February 2025 for 2027, and its best case for 2026",
+     "measure": "billion dollars a year",
+     "result": "for 2027: 12 in the base case, 34.5 at best; the third quarter of 2026 alone brought 17.0. For the end of 2026: 26 at best; the pace on 31 October was 81",
+     "against": "none",
+     "url": "https://finance.yahoo.com/news/anthropic-projects-soaring-growth-34-002016708.html"
+    },
+    {
+     "by": "Epoch AI, guest post, 10 December 2026",
+     "own": false,
+     "what": "Anthropic's goal for 2026",
+     "measure": "billion dollars a year",
+     "result": "at least 20 as the goal, 26 at best; 81 in October",
+     "against": "none",
+     "url": "https://epochai.substack.com/p/what-happens-if-ai-revenue-growth"
+    },
+    {
+     "by": "The Information, told by TNW, 2 December 2026",
+     "own": false,
+     "what": "OpenAI's cash used in 2026",
+     "measure": "against its own forecast",
+     "result": "$45bn, about 80 % more than it had forecast",
+     "against": "none",
+     "url": "https://thenextweb.com/news/openai-cash-burn-45-billion-2026-the-information"
+    }
+   ],
+   "leans": "too late",
+   "grade": "mixed",
+   "why": "Income came far above plan at Anthropic, spending far above plan at OpenAI. Reported numbers, not from filings, except Anthropic's since October.",
+   "small_count": true
+  },
+  {
+   "id": "ai-heads",
+   "name": "Heads of AI and software firms, taken together",
+   "kind": "group",
+   "field": "what AI will do and how fast firms take it up, one year ahead",
+   "scored": [
+    {
+     "by": "Whizi, August 2026",
+     "own": false,
+     "what": "dated statements of 2024 and 2025: eighteen graded, ten shown, nine of them by present or former heads of firms",
+     "measure": "school mark for what the words promised by their own date",
+     "result": "five complete failures (Benioff, Amodei's second, Schmidt, Zuckerberg, Musk), C minus (Altman), C (Siemiatkowski), C plus (Amodei's first), B minus (Murati)",
+     "against": "Gary Marcus, a critic: A minus",
+     "url": "https://whizi.io/resources/ai-predictions-scorecard/"
+    }
+   ],
+   "leans": "too early",
+   "grade": "poor",
+   "why": "What they said about ability mostly came; what they said about its use in firms failed almost every time. So their dates for machines and their dates for jobs are two different things.",
+   "small_count": true,
+   "note": "Second reading: added. The writer sells access to AI models. Altman, Amodei and Musk also stand in rows of their own."
+  },
+  {
+   "id": "seba",
+   "name": "Tony Seba",
+   "kind": "person",
+   "field": "electric cars, batteries, sun",
+   "scored": [
+    {
+     "by": "worked out for this file from dated statements",
+     "own": false,
+     "what": "three dated statements",
+     "measure": "price in dollars; share of new cars",
+     "result": "an electric car with a range of 200 miles: $15,616 foretold for 2023, cheapest $15,741 (adjusted, his count). Electric cars cost no more than petrol cars by 2020 (said in 2018): no. All new cars electric by 2025 (said in 2018): one in four came",
+     "against": "none",
+     "url": "https://thedriven.io/2018/08/31/the-driven-podcast-by-2025-all-new-cars-will-be-electric/",
+     "note": "Second reading: the one on 2020 stands on the same page of 2018 and was left out."
+    },
+    {
+     "by": "RethinkX, his own firm",
+     "own": true,
+     "what": "a list of statements that came true",
+     "measure": "hits only",
+     "result": "no misses shown, so no rate can be worked out",
+     "against": "none",
+     "url": "https://www.rethinkx.com/getting-it-right"
+    }
+   ],
+   "leans": "too early",
+   "grade": "mixed",
+   "why": "Prices about right, the speed at which people take things up far too fast. Nobody outside has scored his whole list, as far as could be found.",
+   "small_count": true
+  },
+  {
+   "id": "naam",
+   "name": "Ramez Naam",
+   "kind": "person",
+   "field": "cost of solar power",
+   "scored": [
+    {
+     "by": "he himself, 14 May 2020",
+     "own": true,
+     "what": "his forecasts of 2011 and 2015",
+     "measure": "price in 2020",
+     "result": "less than half of what he had expected in 2011; 10 to 15 years ahead of that forecast, 7 to 10 ahead of the one of 2015",
+     "against": "IEA: 30 to 40 years ahead of its plan of 2014, price under a quarter of its forecast of 2010",
+     "url": "https://www.rameznaam.com/p/solars-future-is-insanely-cheap-2020"
+    }
+   ],
+   "leans": "too late",
+   "grade": "mixed",
+   "why": "The nearest of all by his own count, and still too slow. No outside score and no new list for 2027 found.",
+   "small_count": true
+  },
+  {
+   "id": "bnef",
+   "name": "BloombergNEF",
+   "kind": "group",
+   "field": "batteries, sun, electric cars",
+   "scored": [
+    {
+     "by": "worked out for this file from dated statements",
+     "own": false,
+     "what": "price of battery packs one year ahead, $ per kWh, foretold and came",
+     "measure": "average miss",
+     "result": "2022: 135, 151; 2023: 152, 139; 2024: 133, 115; 2025: 112, 108; 2026: 105, 117. Average miss 12.6",
+     "against": "'as last year' 14.2 (dollars of different years are mixed, so read as rough)",
+     "url": "https://about.bnef.com/insights/clean-transport/battery-pack-prices-rise-5-to-117-per-kilowatt-hour-as-storage-demand-and-policy-changes-push-up-costs-bloombergnef/",
+     "note": "Second reading: the 105 for 2026 is not on BloombergNEF's own page of December 2025, which only says that prices fall again. 152 and 133 are in dollars of the year in which they were said. In 2022 it had also put the price below $100 by 2026."
+    },
+    {
+     "by": "worked out for this file from dated statements",
+     "own": false,
+     "what": "new solar power in GW",
+     "measure": "forecast for the same year as time went on",
+     "result": "2025: 698 foretold in March 2025, 655 came. 2026: 753 (early 2025), 649 (December 2025), 584 (October 2026), 556 (November 2026)",
+     "against": "none",
+     "url": "https://www.pv-magazine-australia.com/2026/10/19/bloombergnef-forecasts-584-gw-of-solar-installations-in-2026/",
+     "note": "Second reading: the 698 of March 2025 was not found again."
+    },
+    {
+     "by": "Envisioning, Hindsight, 28 December 2026",
+     "own": false,
+     "what": "electric cars, 9 settled forecasts",
+     "measure": "hits",
+     "result": "3 of 9",
+     "against": "none",
+     "url": "https://www.envisioning.com/hindsight/bloombergnef"
+    }
+   ],
+   "leans": "none",
+   "grade": "mixed",
+   "why": "One year ahead hardly better than 'as last year' for batteries: it missed the rise of 2022 and that of 2026. For the sun it was long too low, and since 2025 too high."
+  },
+  {
+   "id": "iea-sun",
+   "name": "The International Energy Agency's outlook for the sun",
+   "kind": "group",
+   "field": "new solar power",
+   "scored": [
+    {
+     "by": "Researchers of LUT University, opinion piece in pv magazine, 11 April 2025",
+     "own": false,
+     "what": "World Energy Outlooks of 1993 to 2022",
+     "measure": "growth foretold against growth that came",
+     "result": "too low in all outlooks, for the sun most of all",
+     "against": "none",
+     "url": "https://www.pv-magazine.com/2025/04/11/ieas-world-energy-outlook-systemically-underestimates-solar-pv-development/",
+     "note": "Second reading: an opinion piece by people who make rival projections. They find the demand for energy largely right."
+    },
+    {
+     "by": "Voronoi, 1 August 2026",
+     "own": false,
+     "what": "outlook of 2020",
+     "measure": "new solar power in GW a year",
+     "result": "about 150 for 2030; 582 came in 2024 already (3.9 times)",
+     "against": "none (the agency calls them scenarios, not forecasts)",
+     "url": "https://www.voronoiapp.com/energy/Solar-Deployment-Outran-the-IEAs-2020-Outlook-8721"
+    },
+    {
+     "by": "Envisioning, Hindsight, 28 December 2026",
+     "own": false,
+     "what": "50 settled numbers of the World Energy Outlook, 2000 to 2025",
+     "measure": "hit, partly, miss",
+     "result": "10 % hit (5), 13 partly, 32 missed; 41.8 % too low on average; 5 of 11 at three to five years, none of 29 at six to ten",
+     "against": "none",
+     "url": "https://www.envisioning.com/hindsight/iea",
+     "note": "Second reading: lean and distance added."
+    }
+   ],
+   "leans": "too late",
+   "grade": "poor",
+   "why": "The lowest hit rate on the whole board of Envisioning. Not used under 'says'."
+  },
+  {
+   "id": "eia",
+   "name": "US Energy Information Administration",
+   "kind": "group",
+   "field": "oil, gas, power",
+   "scored": [
+    {
+     "by": "Envisioning, Hindsight, 28 December 2026",
+     "own": false,
+     "what": "4,205 settled numbers, 1982 to 2026",
+     "measure": "share within 10 % of what came",
+     "result": "46 %: same year 73 %, next year 70 %, two years 65 %, three to five 56 %, six to ten 42 %, later 25 %",
+     "against": "beats only one of two simple guesses for this year and the next, neither from two years on",
+     "url": "https://www.envisioning.com/hindsight/us-eia",
+     "note": "Second reading: distances and rival added."
+    },
+    {
+     "by": "worked out for this file from dated statements",
+     "own": false,
+     "what": "price of Brent oil in 2026",
+     "measure": "dollars a barrel",
+     "result": "55 foretold in December 2025 (Rigzone, 12 December 2025), about 96 came (its own estimate of December 2026): the war with Iran lay between",
+     "against": "none",
+     "url": "https://www.ogj.com/general-interest/economics-markets/news/55423792/eia-brent-to-average-85-bbl-in-2027-as-global-oil-inventories-build"
+    }
+   ],
+   "leans": "too early",
+   "grade": "mixed",
+   "why": "Fair in calm years. An oil price one year ahead is not a number to lean on.",
+   "note": "Second reading: leans was 'not known'; its numbers ran 11.3 % too high on average. The oil price of 2026 missed the other way."
+  },
+  {
+   "id": "spf",
+   "name": "Survey of Professional Forecasters (Philadelphia Fed)",
+   "kind": "group",
+   "field": "US growth, jobs, prices",
+   "scored": [
+    {
+     "by": "Tom Stark, Philadelphia Fed, 2010",
+     "own": true,
+     "what": "forecasts of 1985 to 2007 as they stood",
+     "measure": "root mean square error (large misses weigh more)",
+     "result": "growth 20 to 30 % and unemployment 25 to 40 % below 'as now'",
+     "against": "a simple rule from the past is as good on growth beyond the first quarter; 'as now' as good on long interest rates at the far end",
+     "url": "https://www.philadelphiafed.org/-/media/frbp/assets/economy/reports/research-rap/2010/realistic-evaluation-of-real-time-forecasts.pdf",
+     "note": "Second reading: it said 'average error'."
+    }
+   ],
+   "leans": "not known",
+   "grade": "good",
+   "why": "The best tested forecast of the US economy for the next two or three quarters. The large test is old and was made by the bank that runs the survey."
+  },
+  {
+   "id": "imf",
+   "name": "International Monetary Fund",
+   "kind": "group",
+   "field": "growth and prices, all countries",
+   "scored": [
+    {
+     "by": "Envisioning, Hindsight, 28 December 2026",
+     "own": false,
+     "what": "1,420 settled numbers, 1990 to 2026",
+     "measure": "share within half a point",
+     "result": "40 %; growth in the same year 49 %, in the next year 31 %",
+     "against": "'as last year' 27 % and 19 %",
+     "url": "https://www.envisioning.com/hindsight/imf"
+    },
+    {
+     "by": "IMF staff, working paper 26/164, 2026",
+     "own": true,
+     "what": "growth forecasts, 29 economies, made up to 2023",
+     "measure": "root mean square error; lean",
+     "result": "2.47 points over three years, 2.46 over five; 0.5 points too high on average",
+     "against": "a moving average of the past 2.92 and 2.75; a statistical model 2.92 and 2.79",
+     "url": "https://www.imf.org/-/media/files/publications/wp/2026/english/wpiea2026164-source-pdf.pdf.md",
+     "note": "Second reading: it said 'average error' and had one distance only. Envisioning finds a smaller lean on growth: 0.3 too low for the same year, 0.2 too high for the next."
+    }
+   ],
+   "leans": "too early",
+   "grade": "mixed",
+   "why": "Better than a simple guess for this year and the next and, by its own staff's count, over five years. Foretells more growth a year ahead than comes.",
+   "note": "Second reading: 'not beyond' was not borne out for the IMF and is taken out."
+  },
+  {
+   "id": "oecd",
+   "name": "OECD (Economic Outlook)",
+   "kind": "group",
+   "field": "growth, prices and jobs of the rich countries",
+   "scored": [
+    {
+     "by": "Envisioning, Hindsight, 28 December 2026",
+     "own": false,
+     "what": "918 of 954 numbers, 1990 to 2026",
+     "measure": "share within half a point",
+     "result": "43 % (399), 95 % range 40 to 47 %; growth in the same year 54 %, in the next year 35 %",
+     "against": "'as last year' 27 % and 20 %; average of five years 31 % and 24 %",
+     "url": "https://www.envisioning.com/hindsight/findings/growth-forecasts"
+    }
+   ],
+   "leans": "too early",
+   "grade": "mixed",
+   "why": "Much like the IMF: better than a simple guess for this year and the next, and 0.4 points too hopeful on growth a year ahead.",
+   "note": "Second reading: added. Its own site refuses scripts, so its outlook of December 2026 does not stand under 'says'. On the same board the World Bank has 41 % (225 of 543)."
+  },
+  {
+   "id": "ecb",
+   "name": "European Central Bank (staff projections)",
+   "kind": "group",
+   "field": "growth and prices of the euro area",
+   "scored": [
+    {
+     "by": "Envisioning, Hindsight, 28 December 2026",
+     "own": false,
+     "what": "518 of 566 numbers, 2000 to 2026",
+     "measure": "share within half a point",
+     "result": "58 % (299), 95 % range 53 to 62 %: same year 79 %, next year 44 %, two years 44 %",
+     "against": "beats both simple guesses for this year and the next, and one of them two years ahead; the other four houses compared at two years beat neither",
+     "url": "https://www.envisioning.com/hindsight/ecb",
+     "note": "Second reading: the comparison stands on the board's page on distances (https://www.envisioning.com/hindsight/findings/how-far-ahead), which has 45 and 39 % for the next year and the one after."
+    }
+   ],
+   "leans": "none",
+   "grade": "good",
+   "why": "The best rate among the central banks and budget offices on the board. The score rests on two numbers for each year, so it hardly covers what the bank says on wages and output per worker.",
+   "note": "Second reading: added, because it gives numbers for wages and output per worker in 2027."
+  },
+  {
+   "id": "fed",
+   "name": "The Federal Reserve's own projections",
+   "kind": "group",
+   "field": "US growth, jobs, prices, its own rate",
+   "scored": [
+    {
+     "by": "Envisioning, Hindsight, 28 December 2026",
+     "own": false,
+     "what": "1,100 settled numbers, 2007 to 2026",
+     "measure": "share within half a point",
+     "result": "51 %: same year 75 %, one year ahead 52 %, two years 33 %, three to five 27 %",
+     "against": "beats both simple guesses for this year and the next, neither from two years on",
+     "url": "https://www.envisioning.com/hindsight/federal-reserve",
+     "note": "Second reading: numbers of the Fed's own page on the board; the board's page on distances has 74, 50 and 32."
+    },
+    {
+     "by": "worked out for this file from dated statements",
+     "own": false,
+     "what": "middle forecasts of 10 December 2025 for 2026 and its estimate of 9 December 2026",
+     "measure": "per cent",
+     "result": "growth 2.3 and 2.9; unemployment 4.4 and 4.1; prices 2.4 and 3.7; core prices 2.5 and 3.3; its own rate 3.4 and 4.1",
+     "against": "none",
+     "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20251210.htm"
+    }
+   ],
+   "leans": "none",
+   "grade": "mixed",
+   "why": "All five numbers for 2026 were off; it foretold one cut of its own rate and then raised it twice.",
+   "note": "Second reading: leans was 'not known'; its numbers ran 0.07 points low on average, with a typical miss of 0.87."
+  },
+  {
+   "id": "cbo",
+   "name": "US Congressional Budget Office",
+   "kind": "group",
+   "field": "US growth, prices, output, budget",
+   "scored": [
+    {
+     "by": "Envisioning, Hindsight, 28 December 2026",
+     "own": false,
+     "what": "1,441 of 1,557 numbers, 1976 to 2026",
+     "measure": "share within half a point, or within 10 % for amounts",
+     "result": "31 % (440), 95 % range 28 to 33 %; one year ahead 32 %, two years 23 %, three to five 14 %",
+     "against": "beats both simple guesses for the same year, neither from the next year on",
+     "url": "https://www.envisioning.com/hindsight/findings/how-far-ahead"
+    }
+   ],
+   "leans": "not known",
+   "grade": "mixed",
+   "why": "The official numbers for the US Congress. From the next year on they were no better than a simple guess.",
+   "note": "Second reading: added. The count of 440 stands on https://www.envisioning.com/hindsight/findings/published-accuracy. Its newest outlook was not opened."
+  },
+  {
+   "id": "banks",
+   "name": "Large banks and brokers",
+   "kind": "group",
+   "field": "share prices, spending and income of firms",
+   "scored": [
+    {
+     "by": "Nationwide, 2012 to 2025",
+     "own": false,
+     "what": "consensus for the S&P 500 at year's end",
+     "measure": "direction and size of the miss",
+     "result": "too low in 12 of 14 years, 6 % on average",
+     "against": "none",
+     "url": "https://www.nationwide.com/financial-professionals/blog/markets-economy/articles/why-stock-market-forecasts-often-miss-the-mark",
+     "note": "Second reading: the page refused, so not checked again."
+    },
+    {
+     "by": "Jonathan Levin, Bloomberg Opinion, in WealthManagement, 22 December 2023",
+     "own": false,
+     "what": "every yearly consensus since 2000",
+     "measure": "direction",
+     "result": "+8.3 % on average and never once a fall",
+     "against": "shares fell in several of those years",
+     "url": "https://www.wealthmanagement.com/equities/us-stocks-go-high-when-strategists-go-low",
+     "note": "Second reading: writer and day added."
+    },
+    {
+     "by": "worked out for this file from dated statements",
+     "own": false,
+     "what": "S&P 500 at the end of 2026: average target of January 2026 and the level of late December 2026",
+     "measure": "points",
+     "result": "7,555 foretold, about 7,300 on 22 December: 3 % too high",
+     "against": "none",
+     "url": "https://www.nationwide.com/financial-professionals/blog/markets-economy/articles/why-stock-market-forecasts-often-miss-the-mark",
+     "note": "Second reading: the page refused, so the 7,555 was not checked again."
+    },
+    {
+     "by": "Goldman Sachs, 18 December 2025, and the state of autumn 2026",
+     "own": true,
+     "what": "spending of the large cloud firms",
+     "measure": "growth foretold and come",
+     "result": "about 20 % foretold at the start of 2024 and of 2025, over 50 % came both times; $527bn foretold for 2026, about $800bn by September 2026",
+     "against": "none",
+     "url": "https://www.goldmansachs.com/insights/articles/why-ai-companies-may-invest-more-than-500-billion-in-2026",
+     "note": "Second reading: the page refused, so not checked again; about $800bn for 2026 is confirmed by PYMNTS."
+    }
+   ],
+   "leans": "too late",
+   "grade": "mixed",
+   "why": "For share prices the forecast is close to 'the usual rise' every year and never warns of a fall. For AI spending the banks were far too low three years running."
+  },
+  {
+   "id": "brynjolfsson",
+   "name": "Erik Brynjolfsson",
+   "kind": "person",
+   "field": "output per hour, effect of AI",
+   "scored": [
+    {
+     "by": "Long Bets, bet 868, open until 2030",
+     "own": false,
+     "what": "US output per hour outside farms grows by more than 1.8 % a year from 2020 to 2029",
+     "measure": "bet of $400",
+     "result": "not settled; ahead: 2.4 % a year from the first quarter of 2020 to the third of 2026",
+     "against": "Robert Gordon: no more than 1.8 %",
+     "url": "https://longbets.org/868/",
+     "note": "Second reading: 'his opponent says he will lose' could not be confirmed and is taken out. The bet is judged when the number for the last quarter of 2029 is out."
+    },
+    {
+     "by": "worked out for this file from the series of the US Bureau of Labor Statistics (St. Louis Fed, OPHNFB)",
+     "own": false,
+     "what": "state of the bet",
+     "measure": "per cent a year",
+     "result": "2.4 from the first quarter of 2020 to the third of 2026 (index 104.679 and 122.317), and 2.4 over the last four quarters. For Gordon to win, growth would have to stay under about 0.6 a year to the end of 2029",
+     "against": "Robert Gordon: no more than 1.8",
+     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=OPHNFB",
+     "note": "Second reading: takes the place of a press digest whose page showed no text."
+    }
+   ],
+   "leans": "not known",
+   "grade": "not scored",
+   "why": "One bet, well ahead with three years to go. That is a sign, not a record."
+  },
+  {
+   "id": "gordon",
+   "name": "Robert Gordon",
+   "kind": "person",
+   "field": "output per hour, growth",
+   "scored": [
+    {
+     "by": "Long Bets, bet 868, open until 2030",
+     "own": false,
+     "what": "US output per hour outside farms grows by no more than 1.8 % a year from 2020 to 2029",
+     "measure": "bet of $400",
+     "result": "not settled; behind: 2.4 % a year up to the third quarter of 2026",
+     "against": "Erik Brynjolfsson",
+     "url": "https://longbets.org/868/",
+     "note": "Second reading: 'reported as conceding' could not be confirmed and is taken out."
+    }
+   ],
+   "leans": "not known",
+   "grade": "not scored",
+   "why": "The other side of the same bet."
+  },
+  {
+   "id": "silver",
+   "name": "Nate Silver",
+   "kind": "person",
+   "field": "US elections, sport",
+   "scored": [
+    {
+     "by": "FiftyPlusOne, a rival, 5 November 2026",
+     "own": false,
+     "what": "midterm elections of 2026: who holds the House and the Senate, race by race",
+     "measure": "Brier score",
+     "result": "House 0.0016, Senate 0.032 (best of all), single House races 0.030",
+     "against": "FiftyPlusOne 0.0003 and 0.043; Polymarket 0.003 and 0.056; Kalshi 0.004 and 0.060; markets 0.026 on single races",
+     "url": "https://blog.fiftyplusone.news/p/fiftyplusone-first-among-forecasters"
+    },
+    {
+     "by": "arXiv 2610.28277, 2026",
+     "own": false,
+     "what": "who wins the US election of 2024, every day from 7 October to 5 November",
+     "measure": "average daily Brier score",
+     "result": "0.241",
+     "against": "Polymarket 0.166; 538 0.252; The Economist 0.252",
+     "url": "https://arxiv.org/abs/2610.28277"
+    }
+   ],
+   "leans": "not known",
+   "grade": "good",
+   "why": "At the top in 2026, behind the markets in 2024. Nothing found from him on January to June 2027."
+  },
+  {
+   "id": "dalio",
+   "name": "Ray Dalio",
+   "kind": "person",
+   "field": "debt crises, share prices",
+   "scored": [
+    {
+     "by": "worked out for this file from dated statements, from two lists of his warnings",
+     "own": false,
+     "what": "warnings of a fall or a crisis: 2015, January 2016, September 2018, January 2019, October 2022, September 2023",
+     "measure": "a crisis within about two years",
+     "result": "for the years 2015 to 2022: 1 of 5 (2020, and that through the pandemic); shares rose strongly after the last two",
+     "against": "holding shares and doing nothing",
+     "url": "https://realinvestmentadvice.com/resources/blog/ray-dalio-is-predicting-a-financial-crisis-again/"
+    },
+    {
+     "by": "A Wealth of Common Sense, March 2025",
+     "own": false,
+     "what": "the same warnings",
+     "measure": "dates against share prices",
+     "result": "no crisis of the kind he meant followed; only the warning of January 2019 came true in form (2020, through the pandemic)",
+     "against": "none",
+     "url": "https://awealthofcommonsense.com/2025/03/predicting-a-financial-crisis/",
+     "note": "Second reading: the writer grants that one. Still open: a 'heart attack' of US debt within about three years, said on 3 March 2025."
+    }
+   ],
+   "leans": "too early",
+   "grade": "poor",
+   "why": "He warns often and a crisis comes seldom. This judges his public warnings, not the results of his fund.",
+   "small_count": true
+  },
+  {
+   "id": "tetlock-experts",
+   "name": "Experts on politics (Philip Tetlock's study)",
+   "kind": "group",
+   "field": "states, wars, economies",
+   "scored": [
+    {
+     "by": "Philip Tetlock, 1984 to 2003, summed up in 2011",
+     "own": false,
+     "what": "284 experts, about 28,000 forecasts",
+     "measure": "accuracy against chance and simple rules",
+     "result": "a little better than chance",
+     "against": "a little worse than simply drawing the line on, though the better half beat it at times; formal models beat them all",
+     "url": "https://www.cato-unbound.org/print-issue/323",
+     "note": "Second reading: the page has 'some 280' experts and no years; 284 and 1984 to 2003 come from the book."
+    }
+   ],
+   "leans": "not known",
+   "grade": "poor",
+   "why": "The reason why this file asks everybody for a score: titles and fame added next to nothing."
+  },
+  {
+   "id": "friedman",
+   "name": "George Friedman ('The Next 100 Years', 2009)",
+   "kind": "person",
+   "field": "states, wars",
+   "scored": [
+    {
+     "by": "Al Habtoor Research Centre, 16 September 2026; claims counted for this file",
+     "own": false,
+     "what": "eight main claims for the time to 2026",
+     "measure": "right in direction or wrong",
+     "result": "4 right in direction (Russia's new confrontation, Poland's rise, Japan arming, Turkey's reach), 4 wrong (China and Russia did not break up, NATO did not fall apart, America withdrew less)",
+     "against": "none",
+     "url": "https://www.habtoorresearch.com/george-friedman-next-100-years/",
+     "note": "Second reading: the page refused, so not checked again."
+    }
+   ],
+   "leans": "too early",
+   "grade": "mixed",
+   "why": "Good at who will clash with whom, wrong on collapses. His firm's yearly report card is by its own hand and was not found.",
+   "small_count": true
+  },
+  {
+   "id": "zeihan",
+   "name": "Peter Zeihan",
+   "kind": "person",
+   "field": "states, trade, energy",
+   "scored": [],
+   "leans": "not known",
+   "grade": "not scored",
+   "why": "No count by anybody found after three tries. Without a score there is no record, whatever his fame."
+  },
+  {
+   "id": "eurasia-group",
+   "name": "Eurasia Group ('Top Risks')",
+   "kind": "group",
+   "field": "states, one year ahead",
+   "scored": [
+    {
+     "by": "Envisioning, Hindsight, 28 December 2026",
+     "own": false,
+     "what": "yearly lists of 2007 to 2025: 184 risks and 72 named false alarms with a verdict",
+     "measure": "share of the risks that came; share of the false alarms that stayed calm",
+     "result": "129 of 184 risks came (70 %, 95 % range 57 to 82 %), 46 in part, 9 not; 49 of 72 false alarms stayed calm (68 %); of the list for 2025 10 of 13",
+     "against": "none; the lists give no probabilities",
+     "url": "https://www.envisioning.com/hindsight/eurasia-group/top-risks"
+    }
+   ],
+   "leans": "not known",
+   "grade": "mixed",
+   "why": "About seven in ten of its named risks came, but it names no chances, so nobody can tell whether it knows more than a careful reader of the news. Its lists come out in the first days of January.",
+   "note": "Second reading: added. The board says that a list of risks is meant to hold some that do not come, so the first share is no hit rate, and that the two must not be added."
+  },
+  {
+   "id": "deloitte",
+   "name": "Deloitte (yearly forecasts on technology and media)",
+   "kind": "group",
+   "field": "technology markets, one year ahead",
+   "scored": [
+    {
+     "by": "Envisioning, Hindsight, 28 December 2026",
+     "own": false,
+     "what": "213 of 466 statements, 2002 to 2026",
+     "measure": "share that came",
+     "result": "71 % (152), 95 % range 64 to 78 %; for the same year 75 % (130 of 173), for the next 56 % (18 of 32)",
+     "against": "Gartner 29 %, CCS Insight 36 % by the same graders",
+     "url": "https://www.envisioning.com/hindsight/deloitte",
+     "note": "Second reading: most of what was graded was said for the same year, and 202 of 450 statements cannot be measured at all. Gartner looks three to five years ahead, so the two rates are no fair race."
+    }
+   ],
+   "leans": "not known",
+   "grade": "good",
+   "why": "The best rate among those with more than a hundred graded statements, but mostly for the year in which they were said."
+  },
+  {
+   "id": "forrester",
+   "name": "Forrester",
+   "kind": "group",
+   "field": "firms and their technology, one year ahead",
+   "scored": [
+    {
+     "by": "Envisioning, Hindsight, 28 December 2026",
+     "own": false,
+     "what": "33 of 109 statements, 2015 to 2027",
+     "measure": "share that came",
+     "result": "61 % (20), 95 % range 42 to 77 %",
+     "against": "none",
+     "url": "https://www.envisioning.com/hindsight/forrester"
+    }
+   ],
+   "leans": "not known",
+   "grade": "mixed",
+   "why": "Fair, on a small count."
+  },
+  {
+   "id": "deepwater",
+   "name": "Deepwater Asset Management (Gene Munster)",
+   "kind": "group",
+   "field": "large technology firms, one year ahead",
+   "scored": [
+    {
+     "by": "Envisioning, Hindsight, 28 December 2026",
+     "own": false,
+     "what": "67 of 91 statements, 2018 to 2027",
+     "measure": "share that came",
+     "result": "52 % (35), 95 % range 40 to 64 %",
+     "against": "none",
+     "url": "https://www.envisioning.com/hindsight/deepwater"
+    }
+   ],
+   "leans": "not known",
+   "grade": "mixed",
+   "why": "One in two."
+  },
+  {
+   "id": "tunguz",
+   "name": "Tomasz Tunguz",
+   "kind": "person",
+   "field": "software, AI and venture capital, one year ahead",
+   "scored": [
+    {
+     "by": "Envisioning, Hindsight, 28 December 2026",
+     "own": false,
+     "what": "48 of 76 statements, 2018 to 2027",
+     "measure": "share that came",
+     "result": "50 % (24), 95 % range 36 to 64 %",
+     "against": "none",
+     "url": "https://www.envisioning.com/hindsight/tomasz-tunguz"
+    },
+    {
+     "by": "he himself, 30 November 2026",
+     "own": true,
+     "what": "12 statements for 2026",
+     "measure": "points",
+     "result": "9.3 of 12",
+     "against": "none",
+     "url": "https://tomtunguz.com/scoring-2026-predictions/"
+    }
+   ],
+   "leans": "not known",
+   "grade": "mixed",
+   "why": "One in two by outsiders, three in four by his own count for 2026."
+  },
+  {
+   "id": "economist",
+   "name": "The Economist ('The World Ahead')",
+   "kind": "group",
+   "field": "world politics and economy, one year ahead",
+   "scored": [
+    {
+     "by": "Envisioning, Hindsight, 28 December 2026",
+     "own": false,
+     "what": "128 of 154 statements, 1987 to 2026",
+     "measure": "share that came",
+     "result": "58 % (74), 95 % range 49 to 66 %",
+     "against": "none",
+     "url": "https://www.envisioning.com/hindsight/the-economist"
+    }
+   ],
+   "leans": "not known",
+   "grade": "mixed",
+   "why": "Better than one in two. Its list for 2027 stands behind a paywall, so nothing under 'says'."
+  },
+  {
+   "id": "gartner",
+   "name": "Gartner (yearly 'strategic predictions')",
+   "kind": "group",
+   "field": "firms and their technology, some years ahead",
+   "scored": [
+    {
+     "by": "Envisioning, Hindsight, 28 December 2026",
+     "own": false,
+     "what": "48 of 234 statements, 2004 to 2026",
+     "measure": "share that came",
+     "result": "29 % (14), 95 % range 18 to 44 %",
+     "against": "Deloitte 71 % by the same graders",
+     "url": "https://www.envisioning.com/hindsight/gartner",
+     "note": "Second reading: 134 of 186 statements cannot be measured. Those for three to five years ahead came in 24 % (8 of 33); Deloitte speaks mostly of the same year, so the two rates are no fair race."
+    },
+    {
+     "by": "Envisioning, Hindsight, 28 December 2026",
+     "own": false,
+     "what": "its other series, the Hype Cycle: 403 of 941 dated technologies, 1995 to 2025",
+     "measure": "share that came",
+     "result": "60 %, 95 % range 46 to 73 %",
+     "against": "its own yearly predictions 29 %",
+     "url": "https://www.envisioning.com/hindsight"
+    }
+   ],
+   "leans": "not known",
+   "grade": "poor",
+   "why": "The grade is for the yearly predictions, fewer than one in three. The Hype Cycle, which only says how many years a technology still needs, does twice as well."
+  },
+  {
+   "id": "wef",
+   "name": "World Economic Forum",
+   "kind": "group",
+   "field": "technology and world risks, one to ten years ahead",
+   "scored": [
+    {
+     "by": "Envisioning, Hindsight, 28 December 2026",
+     "own": false,
+     "what": "20 of 21 dated marks for technology, said in September 2015",
+     "measure": "share that came by its year",
+     "result": "15 % (3), 95 % range 5 to 36 %",
+     "against": "none",
+     "url": "https://www.envisioning.com/hindsight/world-economic-forum"
+    },
+    {
+     "by": "Envisioning, Hindsight, 28 December 2026",
+     "own": false,
+     "what": "'Top 10 Emerging Technologies', 86 of 140, 2012 to 2026",
+     "measure": "share that came",
+     "result": "21 % (18), 95 % range 12 to 33 %",
+     "against": "none",
+     "url": "https://www.envisioning.com/hindsight/world-economic-forum"
+    },
+    {
+     "by": "Envisioning, Hindsight, 28 December 2026",
+     "own": false,
+     "what": "Global Risks Report: 84 large events of 2007 to 2025 against the list of the January before",
+     "measure": "place on the list",
+     "result": "80 of 84 stood on the list; near its top 12 of 51 (2007 to 2020), 4 of 15 (2021 and 2022), 9 of 18 (2023 to 2025). The pandemic of 2020 and the wars of 2022 and 2023 stood lower down",
+     "against": "none",
+     "url": "https://www.envisioning.com/hindsight/findings/global-risks"
+    }
+   ],
+   "leans": "too early",
+   "grade": "poor",
+   "why": "Three of twenty dated marks for technology came. Nearly every large shock stood somewhere on its lists of risks, but the pandemic and the war of 2022 stood low.",
+   "note": "Second reading: added, because its lists are often quoted. It changed its way of ranking risks in 2021 and 2023, so the board gives no single rate. Its report on jobs was not looked into."
+  },
+  {
+   "id": "ark",
+   "name": "ARK Invest ('Big Ideas')",
+   "kind": "group",
+   "field": "prices and markets of new technology",
+   "scored": [
+    {
+     "by": "Envisioning, Hindsight, 28 December 2026",
+     "own": false,
+     "what": "37 of 262 targets, 2017 to 2026",
+     "measure": "share that came",
+     "result": "16 % (6), 95 % range 8 to 31 %",
+     "against": "none",
+     "url": "https://www.envisioning.com/hindsight/ark-invest"
+    }
+   ],
+   "leans": "not known",
+   "grade": "poor",
+   "why": "Among the three lowest rates on the board."
+  }
+ ],
+ "says": [
+  {
+   "who": "fri-panels",
+   "said": "2026-12-10",
+   "for": "2026-12-31",
+   "claim": "Losses through crime on the internet in 2026, $bn in prices of 2025",
+   "p": null,
+   "value": 26.5,
+   "range": [
+    26,
+    27
+   ],
+   "url": "https://leap.forecastingresearch.org/reports/wave14",
+   "settles": "FBI, yearly report of its complaint centre, spring 2027",
+   "note": "20.9 for 2025; medians of the groups lie between 26 and 27"
+  },
+  {
+   "who": "fri-panels",
+   "said": "2026-11-19",
+   "for": "2026-12-31",
+   "claim": "What the middle firm among the top tenth of AI spenders spends on AI per employee in December 2026, $ a month",
+   "p": null,
+   "value": 900,
+   "range": [
+    875,
+    925
+   ],
+   "url": "https://leap.forecastingresearch.org/reports/wave13",
+   "settles": "Ramp AI Index, value for December 2026",
+   "note": "675.60 in August 2026; the middle is worked out here. Second reading: added."
+  },
+  {
+   "who": "fri-panels",
+   "said": "2026-11-19",
+   "for": "2026-12-31",
+   "claim": "What the middle firm of the Ramp index spends on AI per employee in December 2026, $ a month",
+   "p": null,
+   "value": 17.5,
+   "range": [
+    17,
+    18
+   ],
+   "url": "https://leap.forecastingresearch.org/reports/wave13",
+   "settles": "Ramp AI Index, value for December 2026",
+   "note": "12.50 in August 2026; the middle is worked out here. Second reading: added."
+  },
+  {
+   "who": "fri-panels",
+   "said": "2026-11-19",
+   "for": "2026-12-31",
+   "claim": "Yearly pace of income of OpenAI and Anthropic together at the end of 2026, $bn",
+   "p": null,
+   "value": 175,
+   "range": null,
+   "url": "https://leap.forecastingresearch.org/reports/wave13",
+   "settles": "reports of both firms, early 2027",
+   "note": "Experts, superforecasters and experts on AI risk all say 175, the public 160. In summer the superforecasters had said 90. Second reading: Anthropic stood at 81 on 31 October, OpenAI near 50 at the end of November, unchanged since September (reported; https://futuresearch.ai/fact-sheets/openai/)."
+  },
+  {
+   "who": "futuresearch",
+   "said": "2026-11-26",
+   "for": "2026-12-31",
+   "claim": "Anthropic's income in the last quarter of 2026, $bn",
+   "p": null,
+   "value": 21.4,
+   "range": [
+    19.5,
+    23.8
+   ],
+   "url": "https://futuresearch.ai/anthropic-financial-forecast/",
+   "settles": "Anthropic, first results as a listed firm, early 2027",
+   "note": "17.0 in the third quarter. Range is one in ten to nine in ten"
+  },
+  {
+   "who": "kalshi",
+   "said": "2026-12-28",
+   "for": "2026-12-31",
+   "claim": "US unemployment in December 2026 is above 4.0 %",
+   "p": 0.385,
+   "value": null,
+   "range": null,
+   "url": "https://api.elections.kalshi.com/trade-api/v2/markets/KXU3-26DEC-T4.0",
+   "settles": "US Bureau of Labor Statistics, 8 January 2027",
+   "note": "Middle between bid 0.37 and offer 0.40; above 3.9 % about 0.81. Little money in it: read as rough"
+  },
+  {
+   "who": "fri-panels",
+   "said": "2026-12-10",
+   "for": "2027-01-12",
+   "claim": "New weaknesses (CVEs) that Microsoft closes on its January patch day",
+   "p": null,
+   "value": null,
+   "range": [
+    1712,
+    1797
+   ],
+   "url": "https://leap.forecastingresearch.org/reports/wave14",
+   "settles": "Zero Day Initiative, review of 12 January 2027",
+   "note": "Worked out from 'medians 21 to 27 % above the record of 1,415 of October'; November had 1,090; the public says 1,417"
+  },
+  {
+   "who": "kalshi",
+   "said": "2026-12-28",
+   "for": "2027-01-27",
+   "claim": "The Fed raises its rate by a quarter point on 27 January",
+   "p": 0.885,
+   "value": null,
+   "range": null,
+   "url": "https://api.elections.kalshi.com/trade-api/v2/markets/KXFEDDECISION-27JAN-H25",
+   "settles": "Federal Reserve",
+   "note": "No change 0.105; Polymarket the same 0.885 with $28m traded"
+  },
+  {
+   "who": "superforecasters",
+   "said": "2026-12-07",
+   "for": "2027-01-27",
+   "claim": "The Fed raises its rate on 27 January",
+   "p": 0.5,
+   "value": null,
+   "range": null,
+   "url": "https://goodjudgment.substack.com/p/superforecasting-the-week-ahead-7",
+   "settles": "Federal Reserve",
+   "note": "Said two days before the rise of 9 December; the market has moved from there to 0.885"
+  },
+  {
+   "who": "fri-panels",
+   "said": "2026-12-10",
+   "for": "2027-01-31",
+   "claim": "Number of jobs in the occupations most exposed to AI, index (November 2022 = 100)",
+   "p": null,
+   "value": 103.9,
+   "range": [
+    103.7,
+    104.0
+   ],
+   "url": "https://leap.forecastingresearch.org/reports/wave14",
+   "settles": "Canaries Dashboard, value for January 2027",
+   "note": "103.9 in September 2026; medians of the groups, middle worked out here"
+  },
+  {
+   "who": "nvidia-outlook",
+   "said": "2026-11-17",
+   "for": "2027-01-31",
+   "claim": "Nvidia's income in the quarter to the end of January 2027, $bn",
+   "p": null,
+   "value": 130.0,
+   "range": [
+    126.1,
+    133.9
+   ],
+   "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+   "settles": "Nvidia, results in late February 2027",
+   "note": "The last seven outlooks were beaten by 2.6 to 7.2 %"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-01-31",
+   "claim": "No American air or missile strike hits Iran until the end of January",
+   "p": 0.355,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/us-iran-effective-ceasefire-continues-throughptptpt-20261130",
+   "settles": "wide reports under the market's rules",
+   "note": "So a strike by then has 0.645. The price fell from 0.435 to 0.355 within the hours of this reading; $4.1m traded"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-01-31",
+   "claim": "Rent of an Nvidia H100 averages more than $2.70 an hour in January 2027",
+   "p": 0.485,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/h100-average-rental-price-in-january-2027",
+   "settles": "Ornn, H100 index",
+   "note": "Above 2.60 0.645, above 3.00 0.125; $6.0m traded"
+  },
+  {
+   "who": "futuresearch",
+   "said": "2026-11-26",
+   "for": "2027-02-17",
+   "claim": "Anthropic is worth more than $1,000bn 90 days after its listing",
+   "p": 0.58,
+   "value": null,
+   "range": null,
+   "url": "https://futuresearch.ai/anthropic-financial-forecast/",
+   "settles": "Nasdaq, closing price times shares outstanding",
+   "note": "Middle forecast 1,070, range 680 to 1,700. Second reading: since then 1,090 (24 November), 1,680 (4 December) and 1,650 (14 December), by closing price times shares outstanding, as the statement counts (https://futuresearch.ai/fact-sheets/anthropic/); TIKR's 1,530 for 4 December counts another way and is taken out. The 90th day is 17 February 2027."
+  },
+  {
+   "who": "sentinel",
+   "said": "2026-11-30",
+   "for": "2027-02-28",
+   "claim": "A major method that protects data on its way (cryptographic protocol) is broken",
+   "p": 0.74,
+   "value": null,
+   "range": [
+    0.55,
+    0.83
+   ],
+   "url": "https://blog.sentinel-team.org/p/microsoft-and-meta-issue-ai-safety",
+   "settles": "public proof or statement of a security office"
+  },
+  {
+   "who": "sentinel",
+   "said": "2026-11-30",
+   "for": "2027-02-28",
+   "claim": "One widely used piece of software for encryption (cryptographic implementation) is broken",
+   "p": 0.94,
+   "value": null,
+   "range": [
+    0.8,
+    0.98
+   ],
+   "url": "https://blog.sentinel-team.org/p/microsoft-and-meta-issue-ai-safety",
+   "settles": "public proof or statement of a security office",
+   "note": "Second reading: added. Not the same as a broken method (0.74): the group notes that smaller cases have happened already."
+  },
+  {
+   "who": "sentinel",
+   "said": "2026-11-09",
+   "for": "2027-02-28",
+   "claim": "The war with Iran is over",
+   "p": 0.385,
+   "value": null,
+   "range": [
+    0.3,
+    0.5
+   ],
+   "url": "https://blog.sentinel-team.org/p/anthropic-warns-of-imminent-dramatically",
+   "settles": "wide reports"
+  },
+  {
+   "who": "sentinel",
+   "said": "2026-11-09",
+   "for": "2027-03-15",
+   "claim": "A superintelligence exists by about mid-March 2027 (the early edge, one in ten, of the group's forecast)",
+   "p": 0.1,
+   "value": null,
+   "range": null,
+   "url": "https://blog.sentinel-team.org/p/anthropic-warns-of-imminent-dramatically",
+   "settles": "judgement; no agreed test exists",
+   "note": "Even chance in the first months of 2028 (members between mid-2027 and 2029), nine in ten only by 2047; said on the condition that no strong state action comes"
+  },
+  {
+   "who": "kalshi",
+   "said": "2026-12-28",
+   "for": "2027-03-17",
+   "claim": "The Fed raises its rate by a quarter point on 17 March",
+   "p": 0.615,
+   "value": null,
+   "range": null,
+   "url": "https://api.elections.kalshi.com/trade-api/v2/markets/KXFEDDECISION-27MAR-H25",
+   "settles": "Federal Reserve",
+   "note": "No change 0.365; Polymarket 0.625"
+  },
+  {
+   "who": "superforecasters",
+   "said": "2026-12-07",
+   "for": "2027-03-17",
+   "claim": "The Fed raises its rate on 17 March",
+   "p": 0.58,
+   "value": null,
+   "range": null,
+   "url": "https://goodjudgment.substack.com/p/superforecasting-the-week-ahead-7",
+   "settles": "Federal Reserve"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-03-20",
+   "claim": "The US government shuts down for lack of a budget",
+   "p": 0.38,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/government-shutdown-by",
+   "settles": "US Office of Management and Budget",
+   "note": "Little money in it: read as rough ($14,000). Money runs out on 19 March"
+  },
+  {
+   "who": "ecb",
+   "said": "2026-12-17",
+   "for": "2027-03-31",
+   "claim": "Pay per employee in the euro area in the first quarter of 2027, per cent above a year before",
+   "p": null,
+   "value": 3.8,
+   "range": null,
+   "url": "https://www.ecb.europa.eu/press/projections/html/ecb.projections202612_eurosystemstaff~871a29237f.en.html",
+   "settles": "Eurostat and ECB, June 2027",
+   "note": "3.3 in the last quarter of 2026, 3.7 for the whole of 2027; after prices 0.7 for the year. Second reading: added."
+  },
+  {
+   "who": "kalshi",
+   "said": "2026-12-28",
+   "for": "2027-03-31",
+   "claim": "The US economy grows by more than 2.0 % at yearly rate in the first quarter of 2027",
+   "p": 0.555,
+   "value": null,
+   "range": null,
+   "url": "https://api.elections.kalshi.com/trade-api/v2/markets/KXGDP-27APR29-T2.0",
+   "settles": "US Bureau of Economic Analysis, 29 April 2027",
+   "note": "Middle between bid 0.51 and offer 0.60. Little money in it: read as rough"
+  },
+  {
+   "who": "manifold",
+   "said": "2026-12-28",
+   "for": "2027-03-31",
+   "claim": "A model at least as good as Claude Fable 5 costs a tenth or less",
+   "p": 0.935,
+   "value": null,
+   "range": null,
+   "url": "https://manifold.markets/BenAybar/will-any-model-at-least-as-good-as",
+   "settles": "the person who asked decides, from price lists",
+   "note": "26 traders, play money"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-03-31",
+   "claim": "Miguel Díaz-Canel no longer leads Cuba",
+   "p": 0.38,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/miguel-daz-canel-out-as-leader-of-cuba-by-june-30",
+   "settles": "wide reports under the market's rules",
+   "note": "Price after the US attack on Cuba of the same day; 0.27 by 31 January. Little money in it: read as rough"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-03-31",
+   "claim": "OpenAI has gone public",
+   "p": 0.145,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/openai-ipo-by",
+   "settles": "first trade of the share",
+   "note": "$3.4m traded in all dates"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-03-31",
+   "claim": "Rent of an Nvidia H100 averages more than $2.60 an hour in March 2027",
+   "p": 0.565,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/h100-average-rental-price-in-march-2027",
+   "settles": "Ornn, H100 index",
+   "note": "Above 2.80 0.435: the market expects flat rents; $2.2m traded"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-03-31",
+   "claim": "The Communist Party no longer rules Cuba",
+   "p": 0.185,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/cuban-regime-falls-in-2026",
+   "settles": "wide reports under the market's rules",
+   "note": "Price after the US attack on Cuba of the same day; 0.08 by 31 January; $4.3m traded in all dates"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-03-31",
+   "claim": "The US announces the end or a general pause of its blockade of Iran",
+   "p": 0.27,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/us-announces-end-of-iranian-blockade-byptptpt-20260713152715080",
+   "settles": "US government",
+   "note": "$59m traded in all dates"
+  },
+  {
+   "who": "sentinel",
+   "said": "2026-12-07",
+   "for": "2027-03-31",
+   "claim": "A public proof, or a statement by an AI firm or a security office, that large numbers can be factored fast",
+   "p": 0.32,
+   "value": null,
+   "range": [
+    0.2,
+    0.5
+   ],
+   "url": "https://blog.sentinel-team.org/p/cryptography-warnings-from-nsa-and",
+   "settles": "the proof or the statement itself",
+   "note": "OpenAI and Anthropic said in December that unreleased models found weaknesses in common codes"
+  },
+  {
+   "who": "sentinel",
+   "said": "2026-12-07",
+   "for": "2027-03-31",
+   "claim": "Bitcoin is stolen through a new attack on its signature method (secp256k1)",
+   "p": 0.23,
+   "value": null,
+   "range": [
+    0.1,
+    0.5
+   ],
+   "url": "https://blog.sentinel-team.org/p/cryptography-warnings-from-nsa-and",
+   "settles": "public record of coins"
+  },
+  {
+   "who": "spf",
+   "said": "2026-11-16",
+   "for": "2027-03-31",
+   "claim": "Growth of the US economy in the first quarter of 2027, per cent at yearly rate",
+   "p": null,
+   "value": 2.1,
+   "range": null,
+   "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/spf-q4-2026",
+   "settles": "US Bureau of Economic Analysis, 29 April 2027",
+   "note": "Chance of a falling quarter 17.4 %"
+  },
+  {
+   "who": "spf",
+   "said": "2026-11-16",
+   "for": "2027-03-31",
+   "claim": "New jobs in the US per month in the first quarter of 2027",
+   "p": null,
+   "value": 65000,
+   "range": null,
+   "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/spf-q4-2026",
+   "settles": "US Bureau of Labor Statistics",
+   "note": "90,000 for the last quarter of 2026"
+  },
+  {
+   "who": "superforecasters",
+   "said": "2026-12-22",
+   "for": "2027-04-08",
+   "claim": "A US strike on Iran kills at least five people",
+   "p": 0.55,
+   "value": null,
+   "range": null,
+   "url": "https://goodjudgment.substack.com/p/superforecasting-the-week-ahead-22-0c9",
+   "settles": "wide reports",
+   "note": "Before 9 April. The market gives 0.645 for any US strike already by the end of January"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-04-25",
+   "claim": "Marine Le Pen wins the French presidency",
+   "p": 0.4955,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/next-french-presidential-election",
+   "settles": "French Constitutional Council",
+   "note": "Lisnard 0.292, Mélenchon 0.085; $214m traded. Second reading: the file had 2 May; the rounds are on 11 and 25 April 2027 (https://en.wikipedia.org/wiki/2027_French_presidential_election)."
+  },
+  {
+   "who": "kalshi",
+   "said": "2026-12-28",
+   "for": "2027-04-28",
+   "claim": "The Fed raises its rate by a quarter point on 28 April",
+   "p": 0.27,
+   "value": null,
+   "range": null,
+   "url": "https://api.elections.kalshi.com/trade-api/v2/markets/KXFEDDECISION-27APR-H25",
+   "settles": "Federal Reserve",
+   "note": "No change 0.625, a cut 0.09; Polymarket 0.285"
+  },
+  {
+   "who": "kalshi",
+   "said": "2026-12-28",
+   "for": "2027-04-28",
+   "claim": "The upper edge of the Fed's rate stands above 4.50 % after 28 April",
+   "p": 0.645,
+   "value": null,
+   "range": null,
+   "url": "https://api.elections.kalshi.com/trade-api/v2/markets/KXFED-27APR-T4.50",
+   "settles": "Federal Reserve",
+   "note": "4.25 % now; middle between bid 0.63 and offer 0.66"
+  },
+  {
+   "who": "fri-panels",
+   "said": "2026-12-10",
+   "for": "2027-04-30",
+   "claim": "Number of jobs in the occupations most exposed to AI, index (November 2022 = 100)",
+   "p": null,
+   "value": 103.3,
+   "range": [
+    103.3,
+    103.6
+   ],
+   "url": "https://leap.forecastingresearch.org/reports/wave14",
+   "settles": "Canaries Dashboard, value for April 2027",
+   "note": "Experts 103.3, superforecasters 103.6, the public 104.1. Least exposed: 108.5 to 109.0"
+  },
+  {
+   "who": "sentinel",
+   "said": "2026-12-14",
+   "for": "2027-04-30",
+   "claim": "The US government shuts down for lack of a budget",
+   "p": 0.22,
+   "value": null,
+   "range": [
+    0.13,
+    0.55
+   ],
+   "url": "https://blog.sentinel-team.org/p/anthropic-releases-alignment-risk",
+   "settles": "US Office of Management and Budget",
+   "note": "The share of the last ten years is the same 22 %"
+  },
+  {
+   "who": "sentinel",
+   "said": "2026-11-30",
+   "for": "2027-05-30",
+   "claim": "The Islamic Republic of Iran falls",
+   "p": 0.14,
+   "value": null,
+   "range": [
+    0.1,
+    0.2
+   ],
+   "url": "https://blog.sentinel-team.org/p/microsoft-and-meta-issue-ai-safety",
+   "settles": "wide reports",
+   "note": "32 % within twelve months. Twice the market's number"
+  },
+  {
+   "who": "fri-panels",
+   "said": "2026-12-10",
+   "for": "2027-05-31",
+   "claim": "Share of US workers who use generative AI at work, per cent",
+   "p": null,
+   "value": 47.5,
+   "range": [
+    46,
+    49
+   ],
+   "url": "https://leap.forecastingresearch.org/reports/wave14",
+   "settles": "GenAI Adoption Tracker, wave of May 2027",
+   "note": "40.5 in August 2026; the middle is worked out here. Second reading: for November 2026 the groups say 42 to 44."
+  },
+  {
+   "who": "fri-panels",
+   "said": "2026-12-10",
+   "for": "2027-05-31",
+   "claim": "Share of US working hours saved by generative AI, by the workers' own word, per cent",
+   "p": null,
+   "value": 2.8,
+   "range": [
+    2.5,
+    3.1
+   ],
+   "url": "https://leap.forecastingresearch.org/reports/wave14",
+   "settles": "GenAI Adoption Tracker, wave of May 2027",
+   "note": "2.1 in August 2026; the middle is worked out here. Second reading: for November 2026 the groups say 2.2 to 2.4."
+  },
+  {
+   "who": "fri-panels",
+   "said": "2026-12-10",
+   "for": "2027-05-31",
+   "claim": "Share of US working hours spent with generative AI, per cent",
+   "p": null,
+   "value": 6.9,
+   "range": [
+    6.6,
+    7.1
+   ],
+   "url": "https://leap.forecastingresearch.org/reports/wave14",
+   "settles": "GenAI Adoption Tracker, wave of May 2027",
+   "note": "5.3 in August 2026; the middle is worked out here. Second reading: for November 2026 the groups say 5.8 to 6."
+  },
+  {
+   "who": "futuresearch",
+   "said": "2026-11-26",
+   "for": "2027-05-31",
+   "claim": "Anthropic states that one of its models has reached the danger level that it calls ASL-4, or its equal",
+   "p": 0.87,
+   "value": null,
+   "range": null,
+   "url": "https://futuresearch.ai/anthropic-financial-forecast/",
+   "settles": "Anthropic, safety papers",
+   "note": "Second reading: probably met already. On 10 December 2026 Anthropic wrote that an unreleased model ('Model 7') is the first to cross its threshold for AI research by itself (https://futuresearch.ai/fact-sheets/ai-frontier/). Its rules of 2026 no longer use the name ASL-4, so it is open whether this counts. Metaculus (15 people, read on 20 November) has March 2028."
+  },
+  {
+   "who": "futuresearch",
+   "said": "2026-11-26",
+   "for": "2027-05-31",
+   "claim": "Anthropic's best public model costs $50 or more per million tokens written",
+   "p": 0.13,
+   "value": null,
+   "range": null,
+   "url": "https://futuresearch.ai/anthropic-financial-forecast/",
+   "settles": "Anthropic, price list",
+   "note": "Second reading: since 21 December Opus 5.6 stands above Fable 5.2 on Epoch's index, so which model counts as the best is open."
+  },
+  {
+   "who": "futuresearch",
+   "said": "2026-11-26",
+   "for": "2027-05-31",
+   "claim": "Price of Anthropic's best public model, $ per million tokens written",
+   "p": null,
+   "value": 40,
+   "range": [
+    30,
+    52
+   ],
+   "url": "https://futuresearch.ai/anthropic-financial-forecast/",
+   "settles": "Anthropic, price list",
+   "note": "Lower end is one in four, upper end nine in ten. $40 today (Claude Fable 5.2). Second reading: since 21 December Opus 5.6 stands above Fable 5.2 on Epoch's index, so which model counts as the best is open."
+  },
+  {
+   "who": "kokotajlo",
+   "said": "2026-11-10",
+   "for": "2027-05-31",
+   "claim": "AI does AI research so well that a firm would rather have it alone than the best human researchers of the world without AI (his middle date)",
+   "p": 0.5,
+   "value": null,
+   "range": null,
+   "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the",
+   "settles": "judgement of the authors; no outside test",
+   "note": "Holds only if nobody slows down. Second reading: added. Eli Lifland of the same group has August 2027; futuresearch gives AI that does the work of a leading firm's researchers 16 % by the end of June."
+  },
+  {
+   "who": "kalshi",
+   "said": "2026-12-28",
+   "for": "2027-06-09",
+   "claim": "The Fed raises its rate by a quarter point on 9 June",
+   "p": 0.32,
+   "value": null,
+   "range": null,
+   "url": "https://api.elections.kalshi.com/trade-api/v2/markets/KXFEDDECISION-27JUN-H25",
+   "settles": "Federal Reserve",
+   "note": "No change 0.62"
+  },
+  {
+   "who": "machines",
+   "said": "2026-12-25",
+   "for": "2027-06-25",
+   "claim": "Attacks on computers that begin by then and are helped by AI cause damage of $2.2bn or more",
+   "p": 0.59,
+   "value": null,
+   "range": [
+    0.21,
+    0.83
+   ],
+   "url": "https://airo.forecastingresearch.org/",
+   "settles": "published estimates of the damage, else a panel of at least five experts",
+   "note": "Four language models, asked every week by the Forecasting Research Institute; the stronger ones weigh more. 0.73 within twelve months. Damage counts for three years after the start. Second reading: added."
+  },
+  {
+   "who": "machines",
+   "said": "2026-12-25",
+   "for": "2027-06-25",
+   "claim": "Attacks on computers that begin by then and are helped by AI cause damage of $22bn or more",
+   "p": 0.19,
+   "value": null,
+   "range": [
+    0.05,
+    0.43
+   ],
+   "url": "https://airo.forecastingresearch.org/",
+   "settles": "published estimates of the damage, else a panel of at least five experts",
+   "note": "Four language models, as above; one says 0.43, the three others 0.05 to 0.06. 0.31 within twelve months. Second reading: added."
+  },
+  {
+   "who": "futuresearch",
+   "said": "2026-11-26",
+   "for": "2027-06-30",
+   "claim": "AI at a leading firm can do the work of that firm's AI researchers",
+   "p": 0.16,
+   "value": null,
+   "range": null,
+   "url": "https://futuresearch.ai/recursive-self-improvement-forecast/",
+   "settles": "judgement; no agreed test exists",
+   "note": "Middle date May 2028; 0.04 for doing all of it as well as the best people. Second reading: added, against the 0.5 by the end of May of Kokotajlo."
+  },
+  {
+   "who": "futuresearch",
+   "said": "2026-11-26",
+   "for": "2027-06-30",
+   "claim": "AI at a leading firm does better research than the best human scientists",
+   "p": 0.12,
+   "value": null,
+   "range": null,
+   "url": "https://futuresearch.ai/anthropic-financial-forecast/",
+   "settles": "judgement; no agreed test exists",
+   "note": "A further 19 % by mid-2028, 69 % later than that"
+  },
+  {
+   "who": "futuresearch",
+   "said": "2026-11-26",
+   "for": "2027-06-30",
+   "claim": "Anthropic's income in the second quarter of 2027, $bn",
+   "p": null,
+   "value": 29.5,
+   "range": [
+    22,
+    40
+   ],
+   "url": "https://futuresearch.ai/anthropic-financial-forecast/",
+   "settles": "Anthropic, results in summer 2027",
+   "note": "Range is one in ten to nine in ten"
+  },
+  {
+   "who": "futuresearch",
+   "said": "2026-11-26",
+   "for": "2027-06-30",
+   "claim": "OpenAI's yearly pace of income in the middle of 2027, $bn",
+   "p": null,
+   "value": 89,
+   "range": [
+    61.7,
+    130
+   ],
+   "url": "https://futuresearch.ai/openai-financial-forecast/",
+   "settles": "OpenAI, prospectus or press reports",
+   "note": "About 50 at the end of November 2026 (reported). Range is one in ten to nine in ten. Second reading: added."
+  },
+  {
+   "who": "kalshi",
+   "said": "2026-12-28",
+   "for": "2027-06-30",
+   "claim": "OpenAI's listing is official: its papers are declared effective, the price is set or an exchange has given it a ticker",
+   "p": 0.705,
+   "value": null,
+   "range": null,
+   "url": "https://api.elections.kalshi.com/trade-api/v2/markets/KXIPOOPENAI-DATE-27JUL01",
+   "settles": "US Securities and Exchange Commission or the exchange",
+   "note": "Middle between bid 0.69 and offer 0.72; does not ask for the first trade. Second reading: the claim read 'has officially announced that it goes public'; by the market's rules a mere announcement is not enough."
+  },
+  {
+   "who": "kalshi",
+   "said": "2026-12-28",
+   "for": "2027-06-30",
+   "claim": "The US economy grows by more than 2.0 % at yearly rate in the second quarter of 2027",
+   "p": 0.54,
+   "value": null,
+   "range": null,
+   "url": "https://api.elections.kalshi.com/trade-api/v2/markets/KXGDP-27JUL29-T2.0",
+   "settles": "US Bureau of Economic Analysis, 29 July 2027",
+   "note": "Middle between bid 0.50 and offer 0.58. Little money in it: read as rough"
+  },
+  {
+   "who": "line-goes-on",
+   "said": "2026-11-24",
+   "for": "2027-06-30",
+   "claim": "Length of task that the best model finishes half of the time, hours, if METR's pace of November 2026 goes on",
+   "p": null,
+   "value": 174,
+   "range": null,
+   "url": "https://forecastingresearch.org/research/recursive-self-improvement",
+   "settles": "METR, time horizon table",
+   "note": "A month of work. Second reading: added. The institute's sum gives about June 2027, Peter Wildeford's page May 2027 (December 2026 to July 2028); METR itself has 200 hours for July."
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-06-30",
+   "claim": "China invades Taiwan",
+   "p": 0.055,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/will-china-invade-taiwan-by-june-30-2027",
+   "settles": "wide reports under the market's rules",
+   "note": "$741,000 traded"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-06-30",
+   "claim": "Iran's Supreme Leader Mojtaba Khamenei no longer leads",
+   "p": 0.185,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/iran-leadership-change-by",
+   "settles": "wide reports",
+   "note": "$32m traded in all dates"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-06-30",
+   "claim": "OpenAI has gone public",
+   "p": 0.575,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/openai-ipo-by",
+   "settles": "first trade of the share",
+   "note": "Second reading: 0.545 a few hours later. OpenAI's president called 2027 the most likely year on 8 December; no public prospectus by the middle of December (https://futuresearch.ai/fact-sheets/openai/)."
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-06-30",
+   "claim": "Rent of an Nvidia B200 averages more than $8 an hour in June 2027",
+   "p": 0.445,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/b200-average-rental-price-in-june-2027",
+   "settles": "Ornn, B200 index",
+   "note": "Above 7 0.585, above 10 0.225; $1.5m traded"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-06-30",
+   "claim": "Russia and Ukraine keep a ceasefire for ten days or more",
+   "p": 0.175,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/russia-x-ukraine-ceasefire-by",
+   "settles": "wide reports under the market's rules",
+   "note": "0.105 by 31 March; $6.7m traded in all dates"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-06-30",
+   "claim": "Tesla and SpaceX announce that they become one firm",
+   "p": 0.27,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/tesla-and-spacex-merger-officially-announced-by-june-30",
+   "settles": "announcement of either firm",
+   "note": "$2.9m traded in all dates"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-06-30",
+   "claim": "The Communist Party no longer rules Cuba",
+   "p": 0.24,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/cuban-regime-falls-in-2026",
+   "settles": "wide reports under the market's rules",
+   "note": "Price after the US attack on Cuba of the same day; 0.315 by 31 December"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-06-30",
+   "claim": "The House of Representatives impeaches Donald Trump",
+   "p": 0.43,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/will-trump-be-impeached-by-december-31-2026",
+   "settles": "US House of Representatives",
+   "note": "0.245 by 31 March"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-06-30",
+   "claim": "The Islamic Republic of Iran falls",
+   "p": 0.075,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/will-the-iranian-regime-fall-by-june-30-2027",
+   "settles": "wide reports"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-06-30",
+   "claim": "The S&P 500 closes 20 % or more below its record (at 6,255 points or less)",
+   "p": 0.355,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/sp-500-bear-market-by",
+   "settles": "S&P 500, closing levels",
+   "note": "Little money in it: read as rough ($45,000); 0.23 by 31 March. Second reading: the mark moves with every new record; 6,255 goes with the 7,818.93 of 6 October 2026."
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-06-30",
+   "claim": "The US and Iran announce an agreement on ships in the Strait of Hormuz",
+   "p": 0.295,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/us-iran-hormuz-agreement-byptptpt-20260803235957575",
+   "settles": "both governments",
+   "note": "0.14 by 31 March, 0.45 by 31 December. Little money in it: read as rough"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-06-30",
+   "claim": "The US announces the end or a general pause of its blockade of Iran",
+   "p": 0.42,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/us-announces-end-of-iranian-blockade-byptptpt-20260713152715080",
+   "settles": "US government"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-06-30",
+   "claim": "The test number RSA-2048 is factored in public",
+   "p": 0.075,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/will-rsa-2048-be-factored-by",
+   "settles": "factors published",
+   "note": "0.0335 by 31 March"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-06-30",
+   "claim": "US crude oil passes its record of $147.27 a barrel",
+   "p": 0.085,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/crude-oil-all-time-high-by",
+   "settles": "CME, daily high of the front month",
+   "note": "0.045 by 31 March; $8.2m traded"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-06-30",
+   "claim": "Vladimir Putin no longer leads Russia",
+   "p": 0.065,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/putin-out-before-2027",
+   "settles": "wide reports",
+   "note": "$36m traded in all dates"
+  },
+  {
+   "who": "sentinel",
+   "said": "2026-12-07",
+   "for": "2027-06-30",
+   "claim": "A clash of Russian and NATO forces in the Baltic kills at least ten people",
+   "p": 0.11,
+   "value": null,
+   "range": [
+    0.025,
+    0.5
+   ],
+   "url": "https://blog.sentinel-team.org/p/cryptography-warnings-from-nsa-and",
+   "settles": "wide reports"
+  },
+  {
+   "who": "sentinel",
+   "said": "2026-12-21",
+   "for": "2027-06-30",
+   "claim": "OpenAI has gone public",
+   "p": 0.6,
+   "value": null,
+   "range": [
+    0.5,
+    0.7
+   ],
+   "url": "https://blog.sentinel-team.org/p/trump-says-ball-in-chinas-court-on",
+   "settles": "first trade of the share",
+   "note": "Second reading: the market says 0.545 to 0.575; futuresearch has its middle date at 16 November 2027."
+  },
+  {
+   "who": "sentinel",
+   "said": "2026-12-14",
+   "for": "2027-06-30",
+   "claim": "Share of Anthropic's own model development that is led by AI, per cent",
+   "p": null,
+   "value": 67,
+   "range": [
+    50,
+    85
+   ],
+   "url": "https://blog.sentinel-team.org/p/anthropic-releases-alignment-risk",
+   "settles": "Anthropic, R&D Automation Index",
+   "note": "26 % in August 2026. Second reading: on 21 December, a week after this forecast, the firm published a newer value: about half in late November (https://www.anthropic.com/research/ai-changing-ai-research)."
+  },
+  {
+   "who": "sentinel",
+   "said": "2026-12-14",
+   "for": "2027-06-30",
+   "claim": "Share of Anthropic's own model development that runs without people, per cent",
+   "p": null,
+   "value": 14,
+   "range": [
+    2,
+    50
+   ],
+   "url": "https://blog.sentinel-team.org/p/anthropic-releases-alignment-risk",
+   "settles": "Anthropic, R&D Automation Index",
+   "note": "0 % in August 2026. Second reading: still 0 % in late November: none of 542 fields of work (published 21 December, https://www.anthropic.com/research/ai-changing-ai-research)."
+  },
+  {
+   "who": "sentinel",
+   "said": "2026-12-14",
+   "for": "2027-06-30",
+   "claim": "The US or one of its states limits by law or order the use of AI on codes (cryptography)",
+   "p": 0.66,
+   "value": null,
+   "range": [
+    0.55,
+    0.75
+   ],
+   "url": "https://blog.sentinel-team.org/p/anthropic-releases-alignment-risk",
+   "settles": "text of the law or order"
+  },
+  {
+   "who": "sentinel",
+   "said": "2026-12-14",
+   "for": "2027-06-30",
+   "claim": "The US overthrows the government of Cuba",
+   "p": 0.44,
+   "value": null,
+   "range": [
+    0.25,
+    0.67
+   ],
+   "url": "https://blog.sentinel-team.org/p/anthropic-releases-alignment-risk",
+   "settles": "wide reports",
+   "note": "Said two weeks BEFORE the attack of 28 December, and still higher than the market after it"
+  },
+  {
+   "who": "spf",
+   "said": "2026-11-16",
+   "for": "2027-06-30",
+   "claim": "Growth of the US economy in the second quarter of 2027, per cent at yearly rate",
+   "p": null,
+   "value": 2.2,
+   "range": null,
+   "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/spf-q4-2026",
+   "settles": "US Bureau of Economic Analysis, 29 July 2027",
+   "note": "Chance of a falling quarter 20.9 %"
+  },
+  {
+   "who": "spf",
+   "said": "2026-11-16",
+   "for": "2027-06-30",
+   "claim": "New jobs in the US per month in the second quarter of 2027",
+   "p": null,
+   "value": 49300,
+   "range": null,
+   "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/spf-q4-2026",
+   "settles": "US Bureau of Labor Statistics"
+  },
+  {
+   "who": "spf",
+   "said": "2026-11-16",
+   "for": "2027-06-30",
+   "claim": "US unemployment in the second quarter of 2027, per cent",
+   "p": null,
+   "value": 4.2,
+   "range": null,
+   "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/spf-q4-2026",
+   "settles": "US Bureau of Labor Statistics",
+   "note": "4.2 also for the first quarter, 4.3 for the last quarter of 2027"
+  },
+  {
+   "who": "metr",
+   "said": "2026-11-20",
+   "for": "2027-07-31",
+   "claim": "Length of task that the best model finishes half of the time, hours, if the line simply goes on",
+   "p": null,
+   "value": 200,
+   "range": null,
+   "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+   "settles": "METR, time horizon table",
+   "note": "METR calls this a naive extension; the newest models stand near 40 hours, with a range from 12 to over 1,000. 200 hours is the upper end of what its tasks can measure"
+  },
+  {
+   "who": "metaculus",
+   "said": "2026-11-20",
+   "for": "2027-08-31",
+   "claim": "Weakly general AI has been reached (middle date of the community)",
+   "p": 0.5,
+   "value": null,
+   "range": null,
+   "url": "https://forecastingresearch.org/research/recursive-self-improvement",
+   "settles": "Metaculus, by the rules of the question",
+   "note": "1,800 forecasters, as read by the Forecasting Research Institute; general AI: June 2030. Second reading: added."
+  },
+  {
+   "who": "kokotajlo",
+   "said": "2026-11-10",
+   "for": "2027-09-30",
+   "claim": "AI can do all office work better than top experts (his middle date)",
+   "p": 0.5,
+   "value": null,
+   "range": null,
+   "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the",
+   "settles": "judgement of the authors; no outside test",
+   "note": "Holds only if nobody slows down. Second reading: four of his co-authors, not three, have April or September 2028 (two each); a fifth says early 2028. On a podcast posted on 1 December he still gives his August numbers: even chance of full automation of AI research by the end of 2028."
+  },
+  {
+   "who": "superforecasters",
+   "said": "2026-11-23",
+   "for": "2027-10-31",
+   "claim": "The House of Representatives votes to impeach Donald Trump",
+   "p": 0.2,
+   "value": null,
+   "range": null,
+   "url": "https://goodjudgment.substack.com/p/superforecasting-the-week-ahead-23",
+   "settles": "US House of Representatives",
+   "note": "'Before next November'; the market gives 0.495 already by 30 September"
+  },
+  {
+   "who": "futuresearch",
+   "said": "2026-11-26",
+   "for": "2027-11-16",
+   "claim": "OpenAI has gone public (middle date)",
+   "p": 0.5,
+   "value": null,
+   "range": null,
+   "url": "https://futuresearch.ai/anthropic-openai-ipo-dates-valuations/",
+   "settles": "first trade of the share",
+   "note": "One in ten by April 2027, nine in ten by April 2029; worth on the first day $1,550bn (670 to 4,250). Second reading: added."
+  },
+  {
+   "who": "kalshi",
+   "said": "2026-12-28",
+   "for": "2027-11-30",
+   "claim": "US consumer prices in November 2027 are more than 3.0 % above those of a year before",
+   "p": 0.235,
+   "value": null,
+   "range": null,
+   "url": "https://api.elections.kalshi.com/trade-api/v2/markets/KXCPIYOY-27NOV-T3.0",
+   "settles": "US Bureau of Labor Statistics, 10 December 2027",
+   "note": "Middle between bid 0.19 and offer 0.28. Little money in it: read as rough"
+  },
+  {
+   "who": "ai-firms-plans",
+   "said": "2026-12-02",
+   "for": "2027-12-31",
+   "claim": "OpenAI's income in 2027, $bn (its own plan)",
+   "p": null,
+   "value": 105,
+   "range": null,
+   "url": "https://thenextweb.com/news/openai-cash-burn-45-billion-2026-the-information",
+   "settles": "OpenAI, prospectus or yearly results",
+   "note": "Reported, about 35 in 2026; the firm expects to use $40bn of cash in 2027. Second reading: its pace stood near 50 at the end of November, nearly 20 % under its own outlook for the quarter (Wall Street Journal, 3 December, told by TechCrunch; reported)."
+  },
+  {
+   "who": "ai-futures",
+   "said": "2026-11-10",
+   "for": "2027-12-31",
+   "claim": "AI can do all office work better than top experts",
+   "p": null,
+   "value": null,
+   "range": [
+    0.35,
+    0.65
+   ],
+   "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the",
+   "settles": "judgement of the authors; no outside test",
+   "note": "The range is that of the single authors' probabilities"
+  },
+  {
+   "who": "ai-futures",
+   "said": "2026-11-10",
+   "for": "2027-12-31",
+   "claim": "AI does AI research so well that a firm would rather have it alone than the best human researchers of the world without AI",
+   "p": 0.65,
+   "value": null,
+   "range": null,
+   "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the",
+   "settles": "judgement of the authors; no outside test",
+   "note": "Result of drawing the present line on, middle date July 2027; all authors say 'likely in 2027' if nobody slows down"
+  },
+  {
+   "who": "banks",
+   "said": "2026-12-17",
+   "for": "2027-12-31",
+   "claim": "Anthropic's income in 2027, $bn (average of the analysts)",
+   "p": null,
+   "value": 133,
+   "range": null,
+   "url": "https://www.tikr.com/blog/2027-will-feel-like-10-times-this-year-says-anthropic-co-founder-jack-clark-heres-what-its-revenue-forecasts-assume",
+   "settles": "Anthropic, yearly results by February 2028",
+   "note": "53.9 expected for 2026; Mizuho 137. The middle of the market on Polymarket lies near 150 (worked out from its steps)"
+  },
+  {
+   "who": "banks",
+   "said": "2026-09-25",
+   "for": "2027-12-31",
+   "claim": "Investment of the five largest US cloud firms in 2027, $bn",
+   "p": null,
+   "value": 1200,
+   "range": [
+    1100,
+    1200
+   ],
+   "url": "https://www.pymnts.com/big-tech/2026/goldman-sachs-projects-big-tech-ai-infrastructure-spending-to-hit-1-2-trillion-in-2027/",
+   "settles": "quarterly results of Amazon, Alphabet, Microsoft, Meta and Oracle",
+   "note": "Goldman Sachs 1,200, all analysts together 1,100; about 800 in 2026. Second reading: address put right. Moody's expects over 1,000 for five cloud firms and CoreWeave."
+  },
+  {
+   "who": "banks",
+   "said": "2026-12-08",
+   "for": "2027-12-31",
+   "claim": "Investment of the four largest cloud firms in 2027, $bn",
+   "p": null,
+   "value": 1100,
+   "range": null,
+   "url": "https://cryptobriefing.com/stifel-hyperscaler-capex-1-1-trillion-2027/",
+   "settles": "quarterly results of Amazon, Alphabet, Microsoft and Meta",
+   "note": "Stifel"
+  },
+  {
+   "who": "banks",
+   "said": "2026-12-22",
+   "for": "2027-12-31",
+   "claim": "S&P 500 at the end of 2027, points (average of 22 strategists)",
+   "p": null,
+   "value": 8250,
+   "range": null,
+   "url": "https://www.thestar.com.my/business/business-news/2026/12/22/stock-watchers-see-rocky-path-to-eventual-gains",
+   "settles": "S&P 500, closing level of 31 December 2027",
+   "note": "13 % above the level of that day. Another count (Reuters, 1 December) had 8,591, from 8,200 to 9,000; since then several banks have lowered their targets"
+  },
+  {
+   "who": "bnef",
+   "said": "2026-12-01",
+   "for": "2027-12-31",
+   "claim": "Average price of a lithium-ion battery pack in 2027, $ per kWh",
+   "p": null,
+   "value": 112,
+   "range": null,
+   "url": "https://www.energyconnects.com/news/renewables/2026/december/battery-prices-post-rare-annual-rise-as-storage-demand-booms/",
+   "settles": "BloombergNEF, survey of December 2027",
+   "note": "117 in 2026; its forecast for one year ahead misses by 12.6 on average"
+  },
+  {
+   "who": "bnef",
+   "said": "2026-12-14",
+   "for": "2027-12-31",
+   "claim": "New solar power in the world in 2027, GW",
+   "p": null,
+   "value": 582,
+   "range": null,
+   "url": "https://taiyangnews.info/markets/rystad-energy-662-gw-solar-159-gw-storage-in-2027",
+   "settles": "BloombergNEF, early 2028",
+   "note": "Told by TaiyangNews; 618 in its forecast of October. Others: Rystad 462, SolarPower Europe 689. About 556 in 2026. Second reading: the page is of 14 December and does not give BloombergNEF's own day; the file had 30 November."
+  },
+  {
+   "who": "brooks",
+   "said": "2026-01-01",
+   "for": "2027-12-31",
+   "claim": "Driverless taxis without a safety driver run in fewer than 50 of the 100 largest US cities",
+   "p": null,
+   "value": null,
+   "range": null,
+   "url": "https://rodneybrooks.com/predictions-scorecard-2026-january-01/",
+   "settles": "count of cities served by Waymo, Tesla and others",
+   "note": "First said in 2018"
+  },
+  {
+   "who": "brooks",
+   "said": "2026-01-01",
+   "for": "2027-12-31",
+   "claim": "Electric cars (battery only) stay below 12 % of the new cars sold in the US in 2027",
+   "p": null,
+   "value": null,
+   "range": null,
+   "url": "https://rodneybrooks.com/predictions-scorecard-2026-january-01/",
+   "settles": "Cox Automotive or US registrations",
+   "note": "Under 8.5 % in 2025. In 2018 he had said 30 % not before 2027, which people then called too gloomy"
+  },
+  {
+   "who": "deepwater",
+   "said": "2026-12-23",
+   "for": "2027-12-31",
+   "claim": "Cities with Tesla taxis that run without a safety driver",
+   "p": null,
+   "value": 20,
+   "range": null,
+   "url": "https://stocktwits.com/news-articles/markets/equity/2027-predictions-gene-munster-mag9-nvda-spacex-tesla-apple-openai/cNdk0avRa7g",
+   "settles": "Tesla",
+   "note": "8 now"
+  },
+  {
+   "who": "deepwater",
+   "said": "2026-12-23",
+   "for": "2027-12-31",
+   "claim": "Growth of Apple's sales of Mac computers in 2027, per cent: more than",
+   "p": null,
+   "value": 13,
+   "range": null,
+   "url": "https://stocktwits.com/news-articles/markets/equity/2027-predictions-gene-munster-mag9-nvda-spacex-tesla-apple-openai/cNdk0avRa7g",
+   "settles": "Apple, quarterly results",
+   "note": "Other analysts 9"
+  },
+  {
+   "who": "deepwater",
+   "said": "2026-12-23",
+   "for": "2027-12-31",
+   "claim": "Growth of Nvidia's income in 2027, per cent: more than",
+   "p": null,
+   "value": 75,
+   "range": null,
+   "url": "https://stocktwits.com/news-articles/markets/equity/2027-predictions-gene-munster-mag9-nvda-spacex-tesla-apple-openai/cNdk0avRa7g",
+   "settles": "Nvidia, quarterly results"
+  },
+  {
+   "who": "deepwater",
+   "said": "2026-12-23",
+   "for": "2027-12-31",
+   "claim": "Tesla and SpaceX become one firm in 2027",
+   "p": null,
+   "value": null,
+   "range": null,
+   "url": "https://stocktwits.com/news-articles/markets/equity/2027-predictions-gene-munster-mag9-nvda-spacex-tesla-apple-openai/cNdk0avRa7g",
+   "settles": "announcement of either firm"
+  },
+  {
+   "who": "deloitte",
+   "said": "2026-12-03",
+   "for": "2027-12-31",
+   "claim": "Spending on security products with AI grows in 2027, per cent",
+   "p": null,
+   "value": 47.5,
+   "range": [
+    45,
+    50
+   ],
+   "url": "https://www.deloitte.com/us/en/about/press-room/deloitte-2027-technology-media-and-telecommunications-predictions-ai-growth-reshapes-the-economics-of-competition.html",
+   "settles": "Deloitte or market researchers",
+   "note": "Middle worked out here"
+  },
+  {
+   "who": "deloitte",
+   "said": "2026-12-03",
+   "for": "2027-12-31",
+   "claim": "The shortage of memory chips gets worse in 2027",
+   "p": null,
+   "value": null,
+   "range": null,
+   "url": "https://www.deloitte.com/us/en/about/press-room/deloitte-2027-technology-media-and-telecommunications-predictions-ai-growth-reshapes-the-economics-of-competition.html",
+   "settles": "contract prices for memory (TrendForce)",
+   "note": "Relief only in 2028 and 2029"
+  },
+  {
+   "who": "deloitte",
+   "said": "2026-12-03",
+   "for": "2027-12-31",
+   "claim": "Worth of takeovers of business software firms in 2027, $bn",
+   "p": null,
+   "value": 425,
+   "range": [
+    400,
+    450
+   ],
+   "url": "https://www.deloitte.com/us/en/about/press-room/deloitte-2027-technology-media-and-telecommunications-predictions-ai-growth-reshapes-the-economics-of-competition.html",
+   "settles": "Deloitte or deal data bases",
+   "note": "900 to 1,000 deals; the middle is worked out here"
+  },
+  {
+   "who": "ecb",
+   "said": "2026-12-17",
+   "for": "2027-12-31",
+   "claim": "Consumer prices in the euro area in 2027, per cent, average of the year",
+   "p": null,
+   "value": 3.1,
+   "range": null,
+   "url": "https://www.ecb.europa.eu/press/projections/html/ecb.projections202612_eurosystemstaff~871a29237f.en.html",
+   "settles": "Eurostat, January 2028",
+   "note": "3.1 in 2026; 0.6 points more than it had said in September. Second reading: added."
+  },
+  {
+   "who": "ecb",
+   "said": "2026-12-17",
+   "for": "2027-12-31",
+   "claim": "Growth of the economy of the euro area in 2027, per cent",
+   "p": null,
+   "value": 1.4,
+   "range": null,
+   "url": "https://www.ecb.europa.eu/press/projections/html/ecb.projections202612_eurosystemstaff~871a29237f.en.html",
+   "settles": "Eurostat, early 2028",
+   "note": "1.1 in 2026; 1.2 for 2027 without the special effects of Irish accounts. Second reading: added."
+  },
+  {
+   "who": "ecb",
+   "said": "2026-12-17",
+   "for": "2027-12-31",
+   "claim": "Output per worker in the euro area in 2027, growth in per cent",
+   "p": null,
+   "value": 0.9,
+   "range": null,
+   "url": "https://www.ecb.europa.eu/press/projections/html/ecb.projections202612_eurosystemstaff~871a29237f.en.html",
+   "settles": "Eurostat, early 2028",
+   "note": "0.6 in 2026; 0.8 for 2027 without the special effects of Irish accounts. Second reading: added."
+  },
+  {
+   "who": "eia",
+   "said": "2026-12-08",
+   "for": "2027-12-31",
+   "claim": "Average price of Brent oil in 2027, $ a barrel",
+   "p": null,
+   "value": 85,
+   "range": null,
+   "url": "https://www.hydrocarbonengineering.com/refining/10122026/eia-sees-global-oil-stocks-increasing-amidst-shifting-dynamics-for-global-oil-trade/",
+   "settles": "US Energy Information Administration",
+   "note": "96 in 2026; a year ago it had said 55 for 2026"
+  },
+  {
+   "who": "eia",
+   "said": "2026-12-08",
+   "for": "2027-12-31",
+   "claim": "Average price of petrol in the US in 2027, $ a gallon",
+   "p": null,
+   "value": 3.52,
+   "range": null,
+   "url": "https://www.hydrocarbonengineering.com/refining/10122026/eia-sees-global-oil-stocks-increasing-amidst-shifting-dynamics-for-global-oil-trade/",
+   "settles": "US Energy Information Administration",
+   "note": "3.84 in 2026"
+  },
+  {
+   "who": "eia",
+   "said": "2026-12-08",
+   "for": "2027-12-31",
+   "claim": "Growth of world oil use in 2027, million barrels a day",
+   "p": null,
+   "value": 1.9,
+   "range": null,
+   "url": "https://www.hydrocarbonengineering.com/refining/10122026/eia-sees-global-oil-stocks-increasing-amidst-shifting-dynamics-for-global-oil-trade/",
+   "settles": "US Energy Information Administration",
+   "note": "After a fall of 2.3 in 2026"
+  },
+  {
+   "who": "fed",
+   "said": "2026-12-09",
+   "for": "2027-12-31",
+   "claim": "Growth of the US economy, last quarter of 2027 on last quarter of 2026, per cent",
+   "p": null,
+   "value": 2.5,
+   "range": [
+    2.2,
+    2.5
+   ],
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+   "settles": "US Bureau of Economic Analysis",
+   "note": "Range without the outer three on each side; 2.9 for 2026"
+  },
+  {
+   "who": "fed",
+   "said": "2026-12-09",
+   "for": "2027-12-31",
+   "claim": "The Fed's rate at the end of 2027, middle of its band, per cent",
+   "p": null,
+   "value": 4.6,
+   "range": [
+    4.6,
+    4.9
+   ],
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+   "settles": "Federal Reserve",
+   "note": "Range without the outer three on each side; all 18 members lie between 3.6 and 4.9. 4.125 now"
+  },
+  {
+   "who": "fed",
+   "said": "2026-12-09",
+   "for": "2027-12-31",
+   "claim": "US core prices as the Fed counts them (PCE without food and energy), last quarter of 2027 on last quarter of 2026, per cent",
+   "p": null,
+   "value": 2.7,
+   "range": [
+    2.6,
+    2.9
+   ],
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+   "settles": "US Bureau of Economic Analysis",
+   "note": "3.3 for 2026; 2.5 was its number for 2027 in September. Range without the outer three on each side. Second reading: added."
+  },
+  {
+   "who": "fed",
+   "said": "2026-12-09",
+   "for": "2027-12-31",
+   "claim": "US prices as the Fed counts them (PCE), last quarter of 2027 on last quarter of 2026, per cent",
+   "p": null,
+   "value": 2.4,
+   "range": [
+    2.2,
+    2.6
+   ],
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+   "settles": "US Bureau of Economic Analysis",
+   "note": "3.7 for 2026; a year ago it had said 2.4 for 2026 as well"
+  },
+  {
+   "who": "fed",
+   "said": "2026-12-09",
+   "for": "2027-12-31",
+   "claim": "US unemployment in the last quarter of 2027, per cent",
+   "p": null,
+   "value": 4.2,
+   "range": [
+    4.1,
+    4.4
+   ],
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+   "settles": "US Bureau of Labor Statistics",
+   "note": "Middle of the members and the range without the outer three on each side"
+  },
+  {
+   "who": "forrester",
+   "said": "2026-10-21",
+   "for": "2027-12-31",
+   "claim": "AI's share of what firms spend on technology in 2027, per cent",
+   "p": null,
+   "value": 20,
+   "range": null,
+   "url": "https://www.forrester.com/press-newsroom/forresters-2027-technology-and-security-predictions-ai-will-account-for-20-of-all-business-technology-spend/",
+   "settles": "Forrester, budget survey"
+  },
+  {
+   "who": "forrester",
+   "said": "2026-10-21",
+   "for": "2027-12-31",
+   "claim": "World spending on technology in 2027, $bn",
+   "p": null,
+   "value": 6100,
+   "range": null,
+   "url": "https://www.forrester.com/press-newsroom/forresters-2027-technology-and-security-predictions-ai-will-account-for-20-of-all-business-technology-spend/",
+   "settles": "Forrester"
+  },
+  {
+   "who": "fri-panels",
+   "said": "2026-11-19",
+   "for": "2027-12-31",
+   "claim": "Best closed model on Epoch's index of ability, points",
+   "p": null,
+   "value": 191,
+   "range": [
+    190,
+    192
+   ],
+   "url": "https://leap.forecastingresearch.org/reports/wave13",
+   "settles": "Epoch AI, Epoch Capabilities Index",
+   "note": "Medians of the groups; the best model open to the public stands at about 175 in late December 2026. Asked when it stood at 167. Second reading: for the end of 2026 the groups had said 172 to 175. Opus 5.6 stands at 174.7; an OpenAI model by invitation only has 177.25. Four language models asked by the same institute say 196.5 for the end of 2027."
+  },
+  {
+   "who": "fri-panels",
+   "said": "2026-11-19",
+   "for": "2027-12-31",
+   "claim": "Best open-weight model on Epoch's index of ability, points",
+   "p": null,
+   "value": 179.5,
+   "range": [
+    178,
+    181
+   ],
+   "url": "https://leap.forecastingresearch.org/reports/wave13",
+   "settles": "Epoch AI, Epoch Capabilities Index",
+   "note": "Medians of the groups lie between 178 and 181; the middle is worked out here. Second reading: for the end of 2026 the groups had said 162 to 167."
+  },
+  {
+   "who": "fri-panels",
+   "said": "2026-01-12",
+   "for": "2027-12-31",
+   "claim": "Power of all very large data centres in the world, GW",
+   "p": null,
+   "value": 61,
+   "range": [
+    60,
+    62
+   ],
+   "url": "https://forecastingresearch.org/research/ai-progress-accuracy-update",
+   "settles": "Synergy Research or the institute's source",
+   "note": "Experts 62, superforecasters 60; the middle is worked out here. Second reading: asked in wave 4 of the panel, published on 12 January 2026, not in September (https://leap.forecastingresearch.org/reports/wave4). The survey had shown a wrong upper bound, 139 instead of 108 GW, which probably pulled the answers up; the institute now sets 61 from language models beside it."
+  },
+  {
+   "who": "fri-panels",
+   "said": "2025-11-10",
+   "for": "2027-12-31",
+   "claim": "Share of US electricity used for training and running AI in 2027, per cent",
+   "p": null,
+   "value": 3.5,
+   "range": [
+    3,
+    4
+   ],
+   "url": "https://forecastingresearch.org/research/ai-progress-accuracy-update",
+   "settles": "US energy offices, Lawrence Berkeley Laboratory",
+   "note": "Experts 4, superforecasters 3; asked in late summer 2025"
+  },
+  {
+   "who": "fri-panels",
+   "said": "2025-11-10",
+   "for": "2027-12-31",
+   "claim": "Share of US rides ordered by app that driverless cars do in 2027, per cent",
+   "p": null,
+   "value": 7.3,
+   "range": [
+    2,
+    7.3
+   ],
+   "url": "https://forecastingresearch.org/research/ai-progress-accuracy-update",
+   "settles": "Forecasting Research Institute, from trip counts",
+   "note": "Experts 7.3, superforecasters 2; the institute now expects about 2.5. Asked in summer 2025"
+  },
+  {
+   "who": "fri-panels",
+   "said": "2026-02-23",
+   "for": "2027-12-31",
+   "claim": "The US and China sign an agreement on the military use of AI",
+   "p": 0.05,
+   "value": null,
+   "range": null,
+   "url": "https://leap.forecastingresearch.org/reports/wave5",
+   "settles": "text of the agreement",
+   "note": "Experts and superforecasters alike; the questions were published in January 2026"
+  },
+  {
+   "who": "futuresearch",
+   "said": "2026-10-16",
+   "for": "2027-12-31",
+   "claim": "Anthropic's yearly pace of income in December 2027, $bn",
+   "p": null,
+   "value": 155,
+   "range": null,
+   "url": "https://futuresearch.ai/app/p/a/forecast-arr-with-percentile-distribution",
+   "settles": "Anthropic, reports",
+   "note": "81 on 31 October 2026. Older than the firm's prospectus and lower than what the markets say now. Second reading: older too than futuresearch's own pages of 26 November; no newer number of theirs for December 2027 found."
+  },
+  {
+   "who": "futuresearch",
+   "said": "2026-10-16",
+   "for": "2027-12-31",
+   "claim": "OpenAI's yearly pace of income in December 2027, $bn",
+   "p": null,
+   "value": 116,
+   "range": null,
+   "url": "https://futuresearch.ai/app/p/a/forecast-arr-with-percentile-distribution",
+   "settles": "OpenAI, prospectus or press reports",
+   "note": "About 50 in autumn 2026. Second reading: older than futuresearch's own page of 26 November, which has 89 for the middle of 2027 and 205 for the end of 2028. About 50 also at the end of November (reported)."
+  },
+  {
+   "who": "huang",
+   "said": "2026-05-20",
+   "for": "2027-12-31",
+   "claim": "Investment of the very large cloud firms in AI alone in 2027, $bn: more than",
+   "p": null,
+   "value": 1000,
+   "range": null,
+   "url": "https://www.pymnts.com/big-tech/2026/goldman-sachs-projects-big-tech-ai-infrastructure-spending-to-hit-1-2-trillion-in-2027/",
+   "settles": "quarterly results of the cloud firms",
+   "note": "Said on the call after the results of the first quarter, told by PYMNTS. Second reading: address put right."
+  },
+  {
+   "who": "huang",
+   "said": "2026-03-16",
+   "for": "2027-12-31",
+   "claim": "Nvidia's sales of AI hardware from 2025 to 2027 together, $bn: at least",
+   "p": null,
+   "value": 1000,
+   "range": null,
+   "url": "https://www.tomshardware.com/pc-components/gpus/jensen-huang-expects-nvidia-to-sell-usd1-trillion-of-ai-hardware-through-2027-ai-buildout-intensifies-as-agentic-ai-takes-hold",
+   "settles": "Nvidia, results",
+   "note": "Second reading: overtaken by his own firm: about 424 for the year to January 2027 and 75 % more in the next make over 1,100 for two years alone (worked out; all income, not AI hardware only)."
+  },
+  {
+   "who": "imf",
+   "said": "2026-10-13",
+   "for": "2027-12-31",
+   "claim": "Consumer prices in the world in 2027, per cent",
+   "p": null,
+   "value": 4.1,
+   "range": null,
+   "url": "https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026",
+   "settles": "IMF, World Economic Outlook of April 2028",
+   "note": "4.7 for 2026"
+  },
+  {
+   "who": "imf",
+   "said": "2026-10-13",
+   "for": "2027-12-31",
+   "claim": "Growth of the world economy in 2027, per cent",
+   "p": null,
+   "value": 3.4,
+   "range": null,
+   "url": "https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026",
+   "settles": "IMF, World Economic Outlook of April 2028",
+   "note": "3.1 for 2026. Its growth forecasts were half a point too high on average"
+  },
+  {
+   "who": "kalshi",
+   "said": "2026-12-28",
+   "for": "2027-12-31",
+   "claim": "OpenAI announces that it has reached general intelligence (AGI)",
+   "p": 0.37,
+   "value": null,
+   "range": null,
+   "url": "https://api.elections.kalshi.com/trade-api/v2/markets/OAIAGI-27",
+   "settles": "OpenAI's own announcement",
+   "note": "By the end of 2026 0.006, by the end of 2029 about 0.63"
+  },
+  {
+   "who": "kalshi",
+   "said": "2026-12-28",
+   "for": "2027-12-31",
+   "claim": "OpenAI or Anthropic announces that it has reached AI that improves itself",
+   "p": 0.71,
+   "value": null,
+   "range": null,
+   "url": "https://api.elections.kalshi.com/trade-api/v2/markets/KXRSIANNOUNCE-29-28JAN01",
+   "settles": "the firms' own announcements",
+   "note": "Middle between bid 0.69 and offer 0.73; by the end of 2028 0.82. Little money in it (3,364 contracts): read as rough. Asks for the announcement, not for the thing. Second reading: added."
+  },
+  {
+   "who": "kalshi",
+   "said": "2026-12-28",
+   "for": "2027-12-31",
+   "claim": "The US economy shrinks two quarters running between the last quarter of 2026 and the last of 2027",
+   "p": 0.275,
+   "value": null,
+   "range": null,
+   "url": "https://api.elections.kalshi.com/trade-api/v2/markets/KXRECSSNBER-27",
+   "settles": "US Bureau of Economic Analysis",
+   "note": "$1.4m traded; Polymarket 0.295 on a wider question"
+  },
+  {
+   "who": "line-goes-on",
+   "said": "2026-12-10",
+   "for": "2027-12-31",
+   "claim": "Yearly pace of income of OpenAI and Anthropic together in December 2027, $bn, at 10 % growth a month",
+   "p": null,
+   "value": 500,
+   "range": [
+    500,
+    1000
+   ],
+   "url": "https://epochai.substack.com/p/what-happens-if-ai-revenue-growth",
+   "settles": "reports of both firms",
+   "note": "131 in October 2026. 700 to 1,000 if another sudden wave of use comes. Guest post at Epoch AI; its author has no score"
+  },
+  {
+   "who": "machines",
+   "said": "2026-12-25",
+   "for": "2027-12-31",
+   "claim": "Best public model on Epoch's index of ability, points",
+   "p": null,
+   "value": 196.5,
+   "range": [
+    186.4,
+    210.0
+   ],
+   "url": "https://rsi.forecastingresearch.org/",
+   "settles": "Epoch AI, Epoch Capabilities Index, read on 31 March 2028",
+   "note": "Four language models, asked every week by the Forecasting Research Institute; its panel says 191, Sentinel 202. Range is one in ten to nine in ten. Second reading: added."
+  },
+  {
+   "who": "machines",
+   "said": "2026-12-25",
+   "for": "2027-12-31",
+   "claim": "Share of the leading firm's AI research that AI does wholly alone, per cent",
+   "p": null,
+   "value": 19,
+   "range": [
+    4,
+    53
+   ],
+   "url": "https://rsi.forecastingresearch.org/",
+   "settles": "an outside study, if one is made; otherwise judgement",
+   "note": "0 % at Anthropic in late November 2026. Four language models, as above. Second reading: added."
+  },
+  {
+   "who": "machines",
+   "said": "2026-12-25",
+   "for": "2027-12-31",
+   "claim": "Within some span of twelve months that ends by then, the best public model gains 30 points or more on Epoch's index of ability (a fast year)",
+   "p": 0.303,
+   "value": null,
+   "range": null,
+   "url": "https://rsi.forecastingresearch.org/",
+   "settles": "Epoch AI, Epoch Capabilities Index",
+   "note": "Four language models, asked every week by the Forecasting Research Institute. Second reading: it stood under the institute's panel, and 26 % was the value of 4 December, not of October (then 11 %). 35.8 % on 20 November, 30.5 % on 18 December. A simple trend model gives 12 %. The most gained so far within twelve months is 23 points, not 21."
+  },
+  {
+   "who": "manifold",
+   "said": "2026-12-28",
+   "for": "2027-12-31",
+   "claim": "General intelligence (AGI) before 2028",
+   "p": 0.317,
+   "value": null,
+   "range": null,
+   "url": "https://manifold.markets/RemNi/will-we-get-agi-before-2028-ff560f9e9346",
+   "settles": "the person who asked decides",
+   "note": "367 traders, play money"
+  },
+  {
+   "who": "manifold",
+   "said": "2026-12-28",
+   "for": "2027-12-31",
+   "claim": "Technology firms lay off more than 250,000 people in 2027",
+   "p": 0.536,
+   "value": null,
+   "range": null,
+   "url": "https://manifold.markets/Xiphias/will-there-be-250k-tech-layoffs-in",
+   "settles": "Layoffs.fyi",
+   "note": "15 traders, play money. Second reading: the count named by the market is Layoffs.fyi: 122,606 in 2025, about 129,500 from January to September 2026."
+  },
+  {
+   "who": "manifold",
+   "said": "2026-12-28",
+   "for": "2027-12-31",
+   "claim": "The Ban Superintelligence Act becomes US law",
+   "p": 0.086,
+   "value": null,
+   "range": null,
+   "url": "https://manifold.markets/Jarizu/will-the-ban-superintelligence-act",
+   "settles": "US Congress",
+   "note": "48 traders, play money"
+  },
+  {
+   "who": "manifold",
+   "said": "2026-12-28",
+   "for": "2027-12-31",
+   "claim": "Two of the five best models on Epoch's index are open",
+   "p": 0.115,
+   "value": null,
+   "range": null,
+   "url": "https://manifold.markets/Gen/2-of-the-top-5-ais-are-open-source",
+   "settles": "Epoch AI, Epoch Capabilities Index",
+   "note": "18 traders, play money"
+  },
+  {
+   "who": "marcus",
+   "said": "2024-12-30",
+   "for": "2027-12-31",
+   "claim": "AI does fewer than 8 of 10 named tasks, among them a book worthy of a great prize, a film script of that rank and a discovery worthy of a Nobel Prize",
+   "p": null,
+   "value": null,
+   "range": null,
+   "url": "https://garymarcus.substack.com/p/where-will-ai-be-at-the-end-of-2027",
+   "settles": "judges on whom both men must agree; not yet named",
+   "note": "Brundage pays ten times as much if he loses. Marcus says that the odds are not his own belief. State of the bet today not found. Second reading: it said 'a panel named in the bet'; the text only says that both must agree on the judges. In December 2025 Marcus held that no system had solved more than four of the ten."
+  },
+  {
+   "who": "marcus",
+   "said": "2025-12-20",
+   "for": "2027-12-31",
+   "claim": "No general intelligence (AGI) by the end of 2027",
+   "p": null,
+   "value": null,
+   "range": null,
+   "url": "https://garymarcus.substack.com/p/six-or-seven-predictions-for-ai-2026",
+   "settles": "judgement; he names no number",
+   "note": "His nine statements for 2027 (20 December 2026) stand behind a paywall"
+  },
+  {
+   "who": "metaculus",
+   "said": "2026-11-20",
+   "for": "2027-12-31",
+   "claim": "A paper written by AI is accepted at one of the three large AI conferences (NeurIPS, ICML, ICLR)",
+   "p": 0.88,
+   "value": null,
+   "range": null,
+   "url": "https://forecastingresearch.org/research/recursive-self-improvement",
+   "settles": "Metaculus, by the rules of the question",
+   "note": "137 forecasters, as read by the Forecasting Research Institute. Second reading: added."
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-12-31",
+   "claim": "Anthropic's income in 2027 is above $100bn",
+   "p": 0.915,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/will-anthropic-ant-2027-revenue-be-above",
+   "settles": "Anthropic's results, if published by 30 April 2028; otherwise it counts as No",
+   "note": "$841,000 traded in all steps"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-12-31",
+   "claim": "Anthropic's income in 2027 is above $140bn",
+   "p": 0.605,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/will-anthropic-ant-2027-revenue-be-above",
+   "settles": "Anthropic's results, if published by 30 April 2028; otherwise it counts as No",
+   "note": "Above 120 0.815, above 160 0.415"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-12-31",
+   "claim": "Anthropic's income in 2027 is above $180bn",
+   "p": 0.285,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/will-anthropic-ant-2027-revenue-be-above",
+   "settles": "Anthropic's results, if published by 30 April 2028; otherwise it counts as No",
+   "note": "Above 220 0.125"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-12-31",
+   "claim": "Apple is the most valuable firm in the world",
+   "p": 0.52,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/largest-company-end-of-december-2027",
+   "settles": "closing prices of 31 December 2027",
+   "note": "Nvidia 0.17, Alphabet 0.165, Anthropic 0.0635. Little money in it: read as rough ($101,000)"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-12-31",
+   "claim": "China blocks foreign trade ships or aircraft from Taiwan for a day or longer",
+   "p": 0.135,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/will-china-blockade-taiwan-by-in-2026",
+   "settles": "wide reports under the market's rules",
+   "note": "0.075 by 30 June. Second reading: 0.185 a few hours later."
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-12-31",
+   "claim": "China invades Taiwan",
+   "p": 0.085,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/will-china-invade-taiwan-by-december-31-2027",
+   "settles": "wide reports under the market's rules",
+   "note": "$4.8m traded. The superforecasters give 2 % for the longer time to mid-2028"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-12-31",
+   "claim": "CoreWeave, or a firm or site that it runs or backs, cannot pay its debts",
+   "p": 0.185,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/which-ai-companies-default-before-2028",
+   "settles": "bankruptcy, a missed payment of $10m or more, or a forced change of its debts",
+   "note": "OpenAI 0.095, Anthropic 0.065; $4.6m traded in all names"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-12-31",
+   "claim": "One of the three large agencies lowers its long-term credit mark for Oracle",
+   "p": 0.675,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/which-ai-companies-get-a-credit-downgrade-before-2028",
+   "settles": "S&P, Moody's or Fitch",
+   "note": "CoreWeave 0.48, Meta 0.375; $595,000 traded in all names"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-12-31",
+   "claim": "Russia and Ukraine keep a ceasefire for ten days or more",
+   "p": 0.335,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/russia-x-ukraine-ceasefire-by",
+   "settles": "wide reports under the market's rules"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-12-31",
+   "claim": "Russian bombs, missiles or attack drones hit a country of the European Union",
+   "p": 0.37,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/russia-military-action-against-eu-country-byptptpt",
+   "settles": "wide reports under the market's rules",
+   "note": "Strikes by the forces of Belarus or others do not count; $3.7m traded in all dates. Second reading: 0.405 a few hours later."
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-12-31",
+   "claim": "Tesla and SpaceX announce that they become one firm",
+   "p": 0.52,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/tesla-and-spacex-merger-officially-announced-by-june-30",
+   "settles": "announcement of either firm"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-12-31",
+   "claim": "The Fed raises its rate exactly twice in 2027",
+   "p": 0.495,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/how-many-fed-rate-hikes-in-2027",
+   "settles": "Federal Reserve",
+   "note": "Not at all 0.042, once 0.215, three times 0.195. Second reading: 0.455 a few hours later."
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-12-31",
+   "claim": "The House of Representatives impeaches Donald Trump",
+   "p": 0.625,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/will-trump-be-impeached-by-december-31-2026",
+   "settles": "US House of Representatives",
+   "note": "0.495 by 30 September. Three times the number of the superforecasters"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-12-31",
+   "claim": "The US government shuts down for lack of a budget",
+   "p": 0.6,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/government-shutdown-by",
+   "settles": "US Office of Management and Budget",
+   "note": "Little money in it: read as rough ($22,000)"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-12-31",
+   "claim": "The conjecture on twin primes is proved or disproved, by man or machine",
+   "p": 0.55,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/which-math-problems-will-be-solved-by-end-of-2027",
+   "settles": "a named journal, a learned society or two named newspapers accept the proof",
+   "note": "Little money in it: read as rough ($7,000)"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-12-31",
+   "claim": "The question P versus NP is solved, by man or machine",
+   "p": 0.465,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/which-math-problems-will-be-solved-by-end-of-2027",
+   "settles": "a named journal, a learned society or two named newspapers accept the proof",
+   "note": "Little money in it: read as rough ($27,000). Second reading: for any one more of the great prize questions, solved with the help of AI, the experts of the Forecasting Research Institute say 80 % by the end of 2030 and 20 % by the end of 2026, the superforecasters 85 and 10 % (https://leap.forecastingresearch.org/reports/wave13)."
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-12-31",
+   "claim": "The question of the Yang-Mills mass gap is solved, by man or machine",
+   "p": 0.75,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/which-math-problems-will-be-solved-by-end-of-2027",
+   "settles": "a named journal, a learned society or two named newspapers accept the proof",
+   "note": "Little money in it: read as rough ($14,000). Second reading: for any one more of the great prize questions, solved with the help of AI, the experts of the Forecasting Research Institute say 80 % by the end of 2030 and 20 % by the end of 2026, the superforecasters 85 and 10 % (https://leap.forecastingresearch.org/reports/wave13)."
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-12-31",
+   "claim": "The test number RSA-2048 is factored in public",
+   "p": 0.145,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/will-rsa-2048-be-factored-by",
+   "settles": "factors published"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-12-31",
+   "claim": "The upper edge of the Fed's rate reaches 5.0 % at some time in 2027",
+   "p": 0.24,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/what-will-fed-rate-hit-in-2027",
+   "settles": "Federal Reserve",
+   "note": "4.75 % 0.715; a fall to 4.0 % 0.275"
+  },
+  {
+   "who": "polymarket",
+   "said": "2026-12-28",
+   "for": "2027-12-31",
+   "claim": "US crude oil passes its record of $147.27 a barrel",
+   "p": 0.195,
+   "value": null,
+   "range": null,
+   "url": "https://polymarket.com/event/crude-oil-all-time-high-by",
+   "settles": "CME, daily high of the front month"
+  },
+  {
+   "who": "sentinel",
+   "said": "2026-10-26",
+   "for": "2027-12-31",
+   "claim": "A bank with US state insurance fails or is taken over, mainly because of a cyber attack",
+   "p": 0.2,
+   "value": null,
+   "range": [
+    0.1,
+    0.35
+   ],
+   "url": "https://blog.sentinel-team.org/p/critical-cyber-vulnerabilities-sparked",
+   "settles": "US deposit insurance office (FDIC)"
+  },
+  {
+   "who": "sentinel",
+   "said": "2026-10-26",
+   "for": "2027-12-31",
+   "claim": "A cyber attack cuts the power of more than 50,000 customers in the US, the EU or Britain",
+   "p": 0.082,
+   "value": null,
+   "range": [
+    0.05,
+    0.12
+   ],
+   "url": "https://blog.sentinel-team.org/p/critical-cyber-vulnerabilities-sparked",
+   "settles": "reports of grid operators"
+  },
+  {
+   "who": "sentinel",
+   "said": "2026-11-23",
+   "for": "2027-12-31",
+   "claim": "A treaty on guard rails for AI is signed that includes the US and China",
+   "p": 0.18,
+   "value": null,
+   "range": [
+    0.06,
+    0.35
+   ],
+   "url": "https://blog.sentinel-team.org/p/riemann-hypothesis-solved-by-ai-jensen",
+   "settles": "text of the treaty"
+  },
+  {
+   "who": "sentinel",
+   "said": "2026-12-21",
+   "for": "2027-12-31",
+   "claim": "An attack caused by Russia kills at least 100 people in a NATO country",
+   "p": 0.15,
+   "value": null,
+   "range": [
+    0.03,
+    0.5
+   ],
+   "url": "https://blog.sentinel-team.org/p/trump-says-ball-in-chinas-court-on",
+   "settles": "wide reports",
+   "note": "Second reading: added."
+  },
+  {
+   "who": "sentinel",
+   "said": "2026-11-30",
+   "for": "2027-12-31",
+   "claim": "Anthropic's yearly pace of income reaches $1,000bn",
+   "p": 0.071,
+   "value": null,
+   "range": [
+    0.02,
+    0.2
+   ],
+   "url": "https://blog.sentinel-team.org/p/microsoft-and-meta-issue-ai-safety",
+   "settles": "Anthropic, reports",
+   "note": "Aschenbrenner's fund had said it could happen"
+  },
+  {
+   "who": "sentinel",
+   "said": "2026-12-21",
+   "for": "2027-12-31",
+   "claim": "At least 100 Russian soldiers enter Poland or a Baltic state as enemies",
+   "p": 0.14,
+   "value": null,
+   "range": [
+    0.04,
+    0.42
+   ],
+   "url": "https://blog.sentinel-team.org/p/trump-says-ball-in-chinas-court-on",
+   "settles": "wide reports"
+  },
+  {
+   "who": "sentinel",
+   "said": "2026-11-16",
+   "for": "2027-12-31",
+   "claim": "Best public model on Epoch's index of ability, points",
+   "p": null,
+   "value": 202,
+   "range": [
+    185,
+    223
+   ],
+   "url": "https://blog.sentinel-team.org/p/jensen-huang-resigns-as-nvidia-ceo",
+   "settles": "Epoch AI, Epoch Capabilities Index",
+   "note": "Range is one in ten to nine in ten; ten points above the panel of the Forecasting Research Institute"
+  },
+  {
+   "who": "sentinel",
+   "said": "2026-11-23",
+   "for": "2027-12-31",
+   "claim": "Fewer than 55 % of US adults have a job",
+   "p": 0.19,
+   "value": null,
+   "range": [
+    0.15,
+    0.3
+   ],
+   "url": "https://blog.sentinel-team.org/p/riemann-hypothesis-solved-by-ai-jensen",
+   "settles": "US Bureau of Labor Statistics, employment-population ratio",
+   "note": "59.6 % now; it was last below 55 % in spring 2020"
+  },
+  {
+   "who": "sentinel",
+   "said": "2026-10-26",
+   "for": "2027-12-31",
+   "claim": "One attack helped by AI causes a loss of more than $1bn",
+   "p": 0.69,
+   "value": null,
+   "range": [
+    0.35,
+    0.85
+   ],
+   "url": "https://blog.sentinel-team.org/p/critical-cyber-vulnerabilities-sparked",
+   "settles": "reports of the victims, insurers, police"
+  },
+  {
+   "who": "sentinel",
+   "said": "2026-11-19",
+   "for": "2027-12-31",
+   "claim": "One cyber attack causes a loss of more than $20bn",
+   "p": 0.28,
+   "value": null,
+   "range": [
+    0.08,
+    0.51
+   ],
+   "url": "https://blog.sentinel-team.org/p/consider-cyberarmageddon",
+   "settles": "reports of the victims, insurers, police",
+   "note": "The same group had said 53 % on 2 November"
+  },
+  {
+   "who": "sentinel",
+   "said": "2026-10-19",
+   "for": "2027-12-31",
+   "claim": "The NASDAQ falls by more than 25 % within three months, at any time from October 2026 on",
+   "p": 0.4,
+   "value": null,
+   "range": [
+    0.25,
+    0.6
+   ],
+   "url": "https://blog.sentinel-team.org/p/chrome-escape-found-trump-rules-out",
+   "settles": "NASDAQ, closing levels"
+  },
+  {
+   "who": "sentinel",
+   "said": "2026-12-07",
+   "for": "2027-12-31",
+   "claim": "The US and China agree to slow or halt the race to superintelligence",
+   "p": 0.24,
+   "value": null,
+   "range": [
+    0.12,
+    0.3
+   ],
+   "url": "https://blog.sentinel-team.org/p/cryptography-warnings-from-nsa-and",
+   "settles": "statements of both governments"
+  },
+  {
+   "who": "sentinel",
+   "said": "2026-11-09",
+   "for": "2027-12-31",
+   "claim": "The US government orders a halt of leading AI development for six months or more",
+   "p": 0.11,
+   "value": null,
+   "range": [
+    0.02,
+    0.25
+   ],
+   "url": "https://blog.sentinel-team.org/p/anthropic-warns-of-imminent-dramatically",
+   "settles": "text of the order"
+  },
+  {
+   "who": "sentinel",
+   "said": "2026-11-30",
+   "for": "2027-12-31",
+   "claim": "Two of seven large powers (US, China, India, Japan, Russia, Britain, France) fight, with at least ten dead",
+   "p": 0.13,
+   "value": null,
+   "range": [
+    0.1,
+    0.17
+   ],
+   "url": "https://blog.sentinel-team.org/p/microsoft-and-meta-issue-ai-safety",
+   "settles": "wide reports",
+   "note": "One member puts most of it on China and India"
+  },
+  {
+   "who": "sentinel",
+   "said": "2026-10-19",
+   "for": "2027-12-31",
+   "claim": "Worth of Anthropic at the end of 2027, $bn",
+   "p": null,
+   "value": 2700,
+   "range": [
+    1500,
+    5000
+   ],
+   "url": "https://blog.sentinel-team.org/p/chrome-escape-found-trump-rules-out",
+   "settles": "Nasdaq",
+   "note": "Said a month before the listing; the range is that of the members' middle values"
+  },
+  {
+   "who": "spf",
+   "said": "2026-11-16",
+   "for": "2027-12-31",
+   "claim": "US consumer prices, last quarter of 2027 on last quarter of 2026, per cent",
+   "p": null,
+   "value": 2.4,
+   "range": null,
+   "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/spf-q4-2026",
+   "settles": "US Bureau of Labor Statistics",
+   "note": "Core prices as the Fed counts them 2.5"
+  },
+  {
+   "who": "superforecasters",
+   "said": "2026-12-14",
+   "for": "2027-12-31",
+   "claim": "Missouri bans new data centres in the whole state for a time",
+   "p": 0.09,
+   "value": null,
+   "range": null,
+   "url": "https://goodjudgment.substack.com/p/superforecasting-the-week-ahead-14-9ca",
+   "settles": "state law",
+   "note": "Indiana 8 %, Oklahoma 5 %, Louisiana 0 %"
+  },
+  {
+   "who": "superforecasters",
+   "said": "2026-12-07",
+   "for": "2027-12-31",
+   "claim": "The Fed's rate at the end of 2027, middle of its band, per cent",
+   "p": null,
+   "value": 4.0,
+   "range": null,
+   "url": "https://goodjudgment.substack.com/p/superforecasting-the-week-ahead-7",
+   "settles": "Federal Reserve",
+   "note": "Below the 4.125 of today although they see a rise by March as more likely than not: so cuts later in the year. The Fed itself says 4.6"
+  },
+  {
+   "who": "tunguz",
+   "said": "2026-12-01",
+   "for": "2027-12-31",
+   "claim": "A phone runs, without a network, a model of the class of Claude Fable 5.2",
+   "p": null,
+   "value": null,
+   "range": null,
+   "url": "https://tomtunguz.com/2027-predictions/",
+   "settles": "Stanford's measure of ability per watt, tests of phone models"
+  },
+  {
+   "who": "tunguz",
+   "said": "2026-12-01",
+   "for": "2027-12-31",
+   "claim": "Advertising in AI answers as a share of search advertising in the last quarter of 2027, per cent",
+   "p": null,
+   "value": 10,
+   "range": null,
+   "url": "https://tomtunguz.com/2027-predictions/",
+   "settles": "Alphabet, OpenAI and other results",
+   "note": "About $25bn a year"
+  },
+  {
+   "who": "tunguz",
+   "said": "2026-12-01",
+   "for": "2027-12-31",
+   "claim": "Google ends 2027 as the leading AI laboratory",
+   "p": null,
+   "value": null,
+   "range": null,
+   "url": "https://tomtunguz.com/2027-predictions/",
+   "settles": "Artificial Analysis and OpenRouter tables"
+  },
+  {
+   "who": "tunguz",
+   "said": "2026-12-01",
+   "for": "2027-12-31",
+   "claim": "New building permits for US data centres in 2027",
+   "p": null,
+   "value": 0,
+   "range": null,
+   "url": "https://tomtunguz.com/2027-predictions/",
+   "settles": "state and local permit records",
+   "note": "Bold: the superforecasters give a ban for a whole state 9 % at most in the four states asked"
+  },
+  {
+   "who": "tunguz",
+   "said": "2026-12-01",
+   "for": "2027-12-31",
+   "claim": "Nvidia's share of the money spent on new AI chips, per cent",
+   "p": null,
+   "value": 50,
+   "range": null,
+   "url": "https://tomtunguz.com/2027-predictions/",
+   "settles": "analysts' estimates; no audited table",
+   "note": "70 to 75 in 2026, by estimates"
+  },
+  {
+   "who": "tunguz",
+   "said": "2026-12-01",
+   "for": "2027-12-31",
+   "claim": "Rents of graphics chips double from their average of 2026",
+   "p": null,
+   "value": null,
+   "range": null,
+   "url": "https://tomtunguz.com/2027-predictions/",
+   "settles": "Silicon Data or Ornn index",
+   "note": "B200 at $8.08 an hour in September 2026. The market sees no doubling: above $14 in June has a price of 0.085"
+  },
+  {
+   "who": "tunguz",
+   "said": "2026-12-01",
+   "for": "2027-12-31",
+   "claim": "Share of online shopping by value that software agents do, per cent",
+   "p": null,
+   "value": 30,
+   "range": null,
+   "url": "https://tomtunguz.com/2027-predictions/",
+   "settles": "Adobe, Forter or payment firms",
+   "note": "1.3 % of orders on Black Friday 2026: very bold"
+  },
+  {
+   "who": "tunguz",
+   "said": "2026-12-01",
+   "for": "2027-12-31",
+   "claim": "The best open model from the US stands above the best open one from China",
+   "p": null,
+   "value": null,
+   "range": null,
+   "url": "https://tomtunguz.com/2027-predictions/",
+   "settles": "Artificial Analysis, Intelligence Index",
+   "note": "Chinese laboratories hold 8 of the 10 highest places among open models today"
+  },
+  {
+   "who": "tunguz",
+   "said": "2026-12-01",
+   "for": "2027-12-31",
+   "claim": "Worth of takeovers of US firms backed by venture money in 2027, $bn: more than",
+   "p": null,
+   "value": 400,
+   "range": null,
+   "url": "https://tomtunguz.com/2027-predictions/",
+   "settles": "PitchBook-NVCA Venture Monitor",
+   "note": "465 in the first three quarters of 2026"
+  },
+  {
+   "who": "nvidia-outlook",
+   "said": "2026-11-17",
+   "for": "2028-01-31",
+   "claim": "Growth of Nvidia's income in its year to January 2028, per cent",
+   "p": null,
+   "value": 75,
+   "range": null,
+   "url": "https://www.itiger.com/news/1137495589",
+   "settles": "Nvidia, results in early 2028",
+   "note": "'About 75 %', raised from 70 %; ends a month after 2027"
+  },
+  {
+   "who": "superforecasters",
+   "said": "2026-11-17",
+   "for": "2028-06-30",
+   "claim": "Chinese troops stand on Taiwan",
+   "p": 0.02,
+   "value": null,
+   "range": null,
+   "url": "https://goodjudgment.substack.com/p/superforecasting-the-week-ahead-17-68a",
+   "settles": "wide reports",
+   "note": "Ends half a year after 2027, kept because the market gives four times as much for less time"
+  }
+ ],
+ "not_found": [
+  "Metaculus: most forecasts of its community on 2027; they are hidden without a login. Two stand under 'says' as the Forecasting Research Institute read them on 20 November 2026.",
+  "Good Judgment: the full list for 2027 and the number on Cuba of 28 December 2026 (paywall).",
+  "Gary Marcus: his nine statements for 2027 of 20 December 2026 (paywall); state of his bet with Miles Brundage today.",
+  "The Economist: the list for 2027 (paywall).",
+  "Peter Zeihan: any count of his statements, after three tries.",
+  "Demis Hassabis: any settled statement; the nearest falls due between late 2028 and late 2029.",
+  "George Friedman and Stratfor: the report card on their yearly forecasts.",
+  "Tony Seba and Ramez Naam: a count of the whole list by somebody else; new statements on 2027.",
+  "Samotsvety: a newer score than that for 2021 and an own list for 2027.",
+  "Ajeya Cotra: a number for 2027. Her texts of 6 November and 18 December 2026 give none, because she may have seen confidential information.",
+  "Nate Silver: a statement on January to June 2027.",
+  "The International Energy Agency: its number for new solar power in 2027 (its site refuses scripts).",
+  "Kalshi: its own report on how right it was; the page did not open.",
+  "The bet of Brynjolfsson and Gordon: the report that Gordon expects to lose (the digest of Kelly Services showed no text). The state of the bet now rests on the numbers of the US statistics office itself.",
+  "Median miss of the bank strategists (13.8 points, told by the New York Times after Bespoke): not found at its source, left out.",
+  "Yearly graded lists of Vox, Matthew Yglesias and the ECFR: their front pages, opened on 28 December 2026, show neither a list for 2027 nor a graded one; the search budget was used up for the second reading too.",
+  "Statements by those with a score on wages and output per hour in the US, and on robots, in the first half of 2027. For the euro area the numbers of the ECB now stand under 'says'.",
+  "Second reading: pages that refused and were not tried another way: Nationwide, Goldman Sachs, Al Habtoor Research Centre, OECD (so its outlook of December 2026 is missing).",
+  "Second reading: not confirmed: the New York Times' 35 and 33 % on Musk, BloombergNEF's 698 GW of March 2025, Reuters' 8,591 for the S&P 500, and Polymarket's prices that stand as a side note at Kalshi's questions on the Fed and on a recession."
+ ]
+}

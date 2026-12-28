@@ -95,7 +95,8 @@ namespace Why.Laws
         /// <summary>When those words come, which the picture above has to say, and the law they lead to.</summary>
         void Under()
         {
-            float from = slide < 1 ? 0 : runsAt + 0.3f * runsFor;
+            // the verdict waits until what came is drawn to its end
+            float from = slide < 1 ? 0 : runsAt + runsFor + 0.2f;
             for (int i = 0; i < below.Length; i++)
                 if (below[i] != null) below[i].From = from + (i == 0 ? 0 : i == 1 ? 0.3f : 0.5f);
             Lead(Run);

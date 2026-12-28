@@ -376,8 +376,8 @@ namespace Why.Laws
                 else if (seenWell)
                 {
                     oneTime += dt;
-                    // ten seconds after its end it runs again
-                    if (oneTime > End + 10) oneTime = ReplayFrom;
+                    // ten seconds after its end it runs again, but not while somebody reads what is unfolded over it
+                    if (oneTime > End + 10 && !unfolded) oneTime = ReplayFrom;
                 }
             }
 

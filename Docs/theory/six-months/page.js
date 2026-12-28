@@ -234,7 +234,7 @@ function piles() {
   s += `<text class="strong" x="3" y="${H - 10}">no</text><text x="${W / 2}" y="${H - 10}" text-anchor="middle">as likely as not</text><text class="strong" x="${W - 3}" y="${H - 10}" text-anchor="end">yes</text>`;
   $('piles').innerHTML = `<svg height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="59 questions in ten piles from no to yes">${s}</svg>`;
 }
-const stop = s => /[.?!]$/.test(s) ? s : s + '.';
+const stop = s => /[.?!]$/.test(s) ? s : s + '.', cap = s => s.charAt(0).toUpperCase() + s.slice(1), less = s => s.replace(/(^|[\s(])-(?=\d)/g, '$1−');
 function questions() {
   piles();
   document.querySelectorAll('#askGroups button').forEach(b => b.setAttribute('aria-pressed', pile < 0 && b.dataset.g === askGroup));
@@ -258,10 +258,11 @@ $('records').innerHTML = records.map(([k, name]) => `<button data-r="${k}">${nam
 $('records').onclick = e => { const b = e.target.closest('button'); if (b) { record = b.dataset.r; voice = ''; speakers(); } };
 $('voices').onclick = e => { if (e.target.closest('a')) return; const b = e.target.closest('.row'); if (b) { voice = voice === b.dataset.id ? '' : b.dataset.id; speakers(); } };
 function speakers() {
+  const sameDay = v => new Set(v.says.map(s => s.said)).size === 1;
   document.querySelectorAll('#records button').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === record));
   $('voices').innerHTML = VOICES.filter(v => v.grade === record).map(v => `<button class="row" data-id="${v.id}" aria-expanded="${v.id === voice}" aria-pressed="${v.id === voice}"><b>${esc(v.name)}</b><span>${esc(v.line)}</span><small>${v.says.length ? `${v.says.length} said for 2027` : ''}</small></button>` + (v.id === voice ? `<div class="open"><p>${esc(v.why)}</p>
 <ul>${v.counts.map(c => `<li>${link(c.url, c.by)}${c.home ? ' (counted at home)' : ''}: ${esc(c.what)}. <b>${esc(c.result)}</b>${c.against ? ` against ${esc(c.against)}` : ''} (${esc(c.measure)}).</li>`).join('')}</ul>
-${v.says.length ? `<p class="head">What they say for the first half of 2027</p><ul>${v.says.map(s => `<li>${link(s.url, s.text)}: <b>${esc(s.number || 'yes')}</b>, by ${day(s.for)}, said on ${day(s.said)}</li>`).join('')}</ul>` : ''}</div>` : '')).join('');
+${v.says.length ? `<p class="head">What they say for the first half of 2027${sameDay(v) ? `, on ${day(v.says[0].said)}` : ''}</p><ul>${v.says.map(s => `<li>${link(s.url, s.text)}: <b>${esc(s.number || 'yes')}</b>, by ${day(s.for)}${sameDay(v) ? '' : `, said on ${day(s.said)}`}</li>`).join('')}</ul>` : ''}</div>` : '')).join('');
 }
 
 // ------------------------------------------------------------------ what is praised, and what holds
@@ -293,7 +294,7 @@ function ideas() {
   const some = IDEAS.filter(i => sought ? `${i.name} ${i.who} ${i.claim}`.toLowerCase().includes(sought) : (!grade || i.grade === grade) && (!about || i.about === about));
   const named = Object.fromEntries([...grades.map(g => [g[0], g[1].toLowerCase()]), ...abouts.map(a => [a[0], a[1]])]);
   $('ideas').innerHTML = some.map(i => `<button class="row" data-id="${i.id}" aria-expanded="${i.id === idea}" aria-pressed="${i.id === idea}"><span><b>${esc(i.name)}</b><br><small>${named[i.about]}, ${named[i.grade]}</small></span><span>${esc(i.claim)}</span><span class="votes" role="img" aria-label="${i.tests.filter(t => t.for > 0).length} tests for it, ${i.tests.filter(t => t.for < 0).length} against">${[...i.tests].sort((a, b) => b.for - a.for).map(t => `<i class="${t.for > 0 ? '' : t.for < 0 ? 'no' : 'half'}"></i>`).join('')}</span></button>` + (i.id === idea ? `<div class="open">
-<p>${link(i.url, i.who)}, ${esc(i.year)}. ${esc(i.against)}</p><ul>${i.tests.map(t => `<li>${t.for > 0 ? 'For' : t.for < 0 ? 'Against' : 'Neither'}: ${link(t.url, `${t.who}, ${t.year}`)}. ${esc(stop(t.result))}${t.cases ? ` <span class="small">(${esc(t.cases)})</span>` : ''}</li>`).join('')}</ul>
+<p>${link(i.url, i.who)}, ${esc(i.year)}. ${esc(i.against)}</p><ul>${i.tests.map(t => `<li>${t.for > 0 ? 'For' : t.for < 0 ? 'Against' : 'Neither'}: ${link(t.url, `${cap(t.who)}, ${t.year}`)}. ${esc(cap(less(stop(t.result))))}${t.cases ? ` <span class="small">(${esc(t.cases)})</span>` : ''}</li>`).join('')}</ul>
 ${[['What to do', i.do], ['When it holds', i.when], ['Now', i.now], ['Watch', i.watch]].filter(x => x[1]).map(x => `<p><b>${x[0]}.</b> ${esc(stop(x[1]))}</p>`).join('')}</div>` : '')).join('') || '<p>No idea with these words. Try a shorter word.</p>';
 }
 

@@ -24,6 +24,11 @@ def clean(s):
     return re.sub(r"\s+", " ", str(s or "")).strip().replace("`", "").replace(" — ", ": ").replace("—", ": ").replace("’", "'")
 
 
+def tester(s):
+    """Who tested it. A count of ours is said to be ours; where it is described stands in ideas.json."""
+    return re.sub(r"^own (?=count|check|look)", "our own ", re.sub(r" \(method: see own_test\)", "", clean(s)))
+
+
 def number(s):
     """What a forecaster says, as a reader reads it: "64 of 100", "29.5 (22 to 40)"."""
     many = lambda v: (f"{v:,.4g}" if abs(v) < 1000 else f"{v:,.0f}") if isinstance(v, (int, float)) else str(v)
@@ -52,7 +57,7 @@ def ideas():
         name = words.SHORT.get(r["id"], clean(r["name"]))
         if len(name) > 40:
             sys.exit(f"{r['id']}: a shorter name for the picture, please, in words.SHORT ({len(name)}: {name})")
-        tests = [{"who": clean(t.get("who")), "year": t.get("year"), "cases": clean(t.get("cases")), "result": clean(t["result"]), "for": {True: 1, False: -1}.get(t.get("for"), 0), "url": t["url"]} for t in r["tests"]]
+        tests = [{"who": tester(t.get("who")), "year": t.get("year"), "cases": clean(t.get("cases")), "result": clean(t["result"]), "for": {True: 1, False: -1}.get(t.get("for"), 0), "url": t["url"]} for t in r["tests"]]
         out.append({"id": r["id"], "about": r["about"], "name": name, "who": clean(r["who"]), "year": r["year"], "grade": r["grade"], "claim": clean(r["claim"]),
                     "tests": sorted(tests, key=lambda t: str(t["year"])), "against": clean(r.get("against")), "do": clean(r.get("practice")), "when": clean(r.get("holds_when")), "now": clean(r.get("now")),
                     "watch": clean(r.get("sign")), "url": r["url"], "first": r["id"] in words.FIRST, "change": change.get(r["id"], 0)})

@@ -25,8 +25,8 @@
   "p": 0.57,
   "where": "Polymarket",
   "url": "https://polymarket.com/event/openai-ipo-by",
-  "settles": "OpenAI listed by 30 June 2027; the wording was not shown to the reader",
-  "traded": "3.4 million dollars"
+  "settles": "Its stock is sold to the public for the first time on an exchange by 30 June 2027; the rule was read in full",
+  "traded": "3.4 million dollars on the whole question, 107,000 on this step: thin"
  },
  "gdp-q1": {
   "p": 0.555,
@@ -46,7 +46,7 @@
   "p": 0.18,
   "where": "Polymarket",
   "url": "https://polymarket.com/event/russia-x-ukraine-ceasefire-by",
-  "settles": "A ceasefire by 30 June 2027; the wording was not shown to the reader",
+  "settles": "A publicly announced, mutual, general halt to the fighting starts by 30 June 2027 and holds for ten days; the rule was read in full",
   "traded": "6.7 million dollars"
  },
  "hormuz": {
@@ -60,13 +60,13 @@
   "p": 0.06,
   "where": "Polymarket",
   "url": "https://polymarket.com/event/will-china-invade-taiwan-by-june-30-2027",
-  "settles": "By 30 June 2027; the wording was not shown to the reader",
+  "settles": "China begins a military offensive to take control of any inhabited part of Taiwan by 30 June 2027; the rule was read in full",
   "traded": "0.74 million dollars"
  },
  "fed-june": {
   "p": 0.775,
   "where": "Kalshi",
-  "url": "https://polymarket.com/event/fed-decision-in-june-2027",
+  "url": "https://api.elections.kalshi.com/trade-api/v2/markets",
   "settles": "Upper bound above 4.50 per cent after the meeting of 9 June 2027; the rate moves in steps of a quarter, so this is 4.75 or more",
   "traded": "Kalshi's figure, read beside Polymarket's question on the same meeting (0.18 million dollars); 0.385 for 5.00 or more"
  },

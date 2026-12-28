@@ -18,6 +18,7 @@ import zipfile
 HERE = pathlib.Path(__file__).resolve().parent
 FROM = pathlib.Path(os.environ.get("NOW28", pathlib.Path.home() / ".cache/why2-laws/now28"))
 SHUT = {"bitcoin": "P4", "sox-close": "P2"}                # no open history: two facts here
+CLOSE = {"ust10": ("P4", "2026-12-24", 5.04, 20)}                       # a price said to stay where it is today ends with its last close, like the others (id: pack, day, close, source)
 GONE = {"nvda-share": "P2", "sp500-close": "P2", "dxy": "P4", "brent": "P4", "usgas": "P4", "copper": "P4", "gold": "P4", "food_world": "P4", "gas_eu": "P4", "lng_asia": "P4", "lithium": "P4"}
 WORLD = "https://www.worldbank.org/en/research/commodity-markets"
 # column in the World Bank's sheet of prices: (id, name, unit, factor from the unit of the newest close to that of the sheet)
@@ -101,6 +102,10 @@ def main():
         end = last(x)
         before = min(x["points"], key=lambda p: abs((int(p["d"][:4]) - int(end["d"][:4]) + 1) * 12 + int(p["d"][5:7]) - int(end["d"][5:7])))
         x["points"], x["closed"] = [before, end], "no open history: two single facts are kept here, the rest can be read at the address"
+    for i, (n, d, v, src) in CLOSE.items():
+        x = line(n, i)
+        x["points"] = [p for p in x["points"] if p["d"] != d] + [{"d": d, "known": d, "v": v, "basis": "reported", "src": src}]
+        x["name"] += ", average of the month; the newest value is a close"
     for n, pack in packs.items():
         pack["lines"] = [x for x in pack["lines"] if GONE.get(x["id"]) != n]
     (FROM / "closed.json").write_text(json.dumps(at_home), encoding="utf-8")

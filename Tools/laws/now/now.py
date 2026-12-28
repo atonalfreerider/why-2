@@ -24,6 +24,7 @@ EVERY = {"day": 1 / 365, "week": 1 / 52, "two weeks": 1 / 26, "month": 1 / 12, "
 MOST = 5.0
 TAME = 0.35                                                # ranges: on scales of ratios a usual step counts the less the larger it is (PLAN.md, change 20)
 OLD = 270                                                  # a line whose newest point is older than this serves the test only
+STALE = 45                                                 # and a price that is older than this: it is said to stay where it is today, and nobody knows where that is
 AT_HOME = pathlib.Path.home() / ".cache/why2-laws/now28/closed.json"     # whole histories that may not be copied here (collect.py); without them such a line is not worked out anew
 FULL = 97.0                                                # a test with a ceiling that is as full as this gets no forecast: there is nothing left to foretell
 
@@ -62,9 +63,10 @@ def out(z, scale):
 class Line:
     """points: (time, value on its scale, when known), in order of time; best: +1 the highest so far counts, -1 the lowest, 0 each value for itself."""
 
-    def __init__(self, id, name, kind, scale, freq, points, best=0, unit="", until=None, rests="", closed=False, total=False, least=None):
+    def __init__(self, id, name, kind, scale, freq, points, best=0, unit="", until=None, rests="", closed=False, total=False, least=None, looked=None):
         self.id, self.name, self.kind, self.scale, self.best, self.unit = id, name, kind, scale, best, unit
         self.until = day(until) if until else None         # the day on which this way of counting ended: no truth after it
+        self.looked = day(looked) if looked else None      # a list of records: the last day on which somebody looked whether they were broken
         self.rests = rests                                 # why it serves the test at past clocks but gets no forecast from today
         self.closed = closed                               # only two single facts of it may be shown
         self.total = total                                 # a running total: it never falls
@@ -74,8 +76,10 @@ class Line:
         least = min((p["v"] for p in points if p["v"] > 0), default=1) / 2 if scale == "log" else None
         for p in points:
             d = day(p["d"])
-            known = day(p["known"]) if p.get("known") else d + datetime.timedelta(days=LAG.get(self.freq, 0))
-            rows.append((d, into(p["v"] if least is None else max(p["v"], least), scale), max(known, d)))    # nothing at all counts as half of the least there ever was
+            seen = day(p["known"]) if p.get("known") else d + datetime.timedelta(days=LAG.get(self.freq, 0))
+            if d <= TODAY:                                 # what stands in our files today is known today, whatever the usual delay says
+                seen = min(seen, TODAY)
+            rows.append((d, into(p["v"] if least is None else max(p["v"], least), scale), max(seen, d)))     # nothing at all counts as half of the least there ever was
         rows.sort(key=lambda r: (r[0], r[1]))
         self.rows = rows
 
@@ -116,6 +120,10 @@ def silent(x):
         return x.rests or f"counted another way since {x.until}"
     if (TODAY - x.rows[-1][0]).days > OLD:
         return f"nobody has counted since {x.rows[-1][0]}"
+    if x.kind == "price" and (TODAY - x.rows[-1][0]).days > STALE:
+        return f"no price is known since {x.rows[-1][0]}"
+    if step(x, TODAY) is None:
+        return "too young: its usual step cannot be measured yet"
     return "the test is full" if x.best > 0 and x.scale == "share" and out(x.seen(TODAY)[-1][1], x.scale) >= FULL else ""
 
 
@@ -151,12 +159,17 @@ def usual(r):
     return statistics.median(s) if len(p) >= 4 and s and p[-1][0] - p[0][0] >= 1.0 else None
 
 
+def begins(line, clock):
+    """From when a line is carried on: from its newest count; a record stands until it is broken, so from the day itself, or the last day somebody looked."""
+    return line.seen(clock)[-1][0] if not line.best else at(min(clock, line.looked) if line.looked else clock)
+
+
 def say(law, line, clock, target):
     """What a law says for the target day, on the line's scale, from what stood there on the day of the clock."""
     r = line.seen(clock)
     if len(r) < 2:
         return None
-    start = at(clock) if line.best else r[-1][0]
+    start = begins(line, clock)
     z0, h = r[-1][1], at(target) - start
     p = pace(r, start, line.best)
     if law == "stays":
@@ -211,12 +224,13 @@ def cases(lines):
                     continue
                 target = min(target, newest)
             truth, s = x.truth(target), step(x, clock)
-            s = s and s * math.sqrt((at(target) - at(clock)) / 0.5)
+            root = math.sqrt((at(target) - at(clock)) / 0.5)
+            s = s and s * root
             said = {law: say(law, x, clock, target) for law in LAWS}
             if truth is None or s is None or any(v is None for v in said.values()):
                 continue
             old = at(CLOCKS[0][0]) - at(x.rows[0][0]) >= 1.0 and len([1 for d, _, k in x.rows if k <= CLOCKS[0][0]]) >= 4
-            rows.append({"line": x.id, "kind": x.kind, "clock": clock, "truth": truth, "step": s, "unit": unit(s, x.scale), "said": said, "old": old})
+            rows.append({"line": x.id, "kind": x.kind, "clock": clock, "truth": truth, "step": s, "unit": unit(s, x.scale), "root": root, "said": said, "old": old})
     return rows
 
 
@@ -247,11 +261,11 @@ def speaks(kind, rows, leave=None):
     return best
 
 
-def width(line_id, kind, law, rows, now_, clock=None):
+def width(line_id, kind, law, rows, now_, clock=None, root=1.0):
     """How far this law misses for this line, on its own scale: its own misses as they were, and three more like those of its kind, for which now_ is the
-    line's unit today. clock: only what was known before it."""
+    line's unit today. A miss over a shorter time counts as less by the root of the time (root: the same for what is asked). clock: only what was known before it."""
     r = [x for x in rows if x["kind"] == kind and (clock is None or x["clock"] < clock)]
-    own = [x["said"][law] - x["truth"] for x in r if x["line"] == line_id]
+    own = [(x["said"][law] - x["truth"]) / x["root"] * root for x in r if x["line"] == line_id]
     other = [(x["said"][law] - x["truth"]) / x["unit"] for x in r if x["line"] != line_id]
     if len({x["line"] for x in r if x["line"] != line_id}) < 4:       # too few of its kind: those of all lines, as in speaks()
         other = [(x["said"][law] - x["truth"]) / x["unit"] for x in rows if x["line"] != line_id and (clock is None or x["clock"] < clock)]
@@ -274,14 +288,13 @@ def quantiles(rows):
 def forecast(line, rows, q50, q80, clock=TODAY, target=TARGET, law=None):
     law = law or speaks(line.kind, rows, line.id)
     z, s = say(law, line, clock, target), step(line, clock)
-    if z is None or s is None:
+    if s is None:                                          # too young: no range can be made (silent() says so)
+        return None
+    if z is None:                                          # less than five months of it: nobody can name a pace
         law, z = "stays", say("stays", line, clock, target)
-        if z is None:
-            return None
-        s = s or mean(x["step"] for x in rows if x["kind"] == line.kind)
     w = width(line.id, line.kind, law, rows, unit(s, line.scale))
     if clock == TODAY and target < TARGET:                 # a nearer day is known better, by the root of the time since the newest count (a record: since today)
-        start = at(clock) if line.best else line.seen(clock)[-1][0]
+        start = begins(line, clock)
         w *= math.sqrt(max(at(target) - start, 1 / 365) / (at(TARGET) - start))
     low = lambda q: z - q * w
     high = lambda q: z + q * w
@@ -317,8 +330,11 @@ def known(x, p):
 
 
 def remade(how, x):
-    """A monthly line without its seasons: the sum of twelve months, or per cent on a year before."""
+    """A monthly line without its seasons: the sum of twelve months, or per cent on a year before. China counts January and February as one."""
     pts = sorted(x["points"], key=lambda p: day(p["d"]))
+    if how == "sum12-china":
+        pts = [q for p in pts for q in ([{**p, "d": f"{day(p['d']).year}-01-31", "v": p["v"] / 2, "known": str(known(x, p))}, {**p, "v": p["v"] / 2}] if day(p["d"]).month == 2 else [p])]
+        how = "sum12"
     out_ = []
     for i, p in enumerate(pts):
         d = day(p["d"])
@@ -368,7 +384,7 @@ def load():
         if x.get("closed") and i not in home:
             continue
         if len(x["points"]) >= 2:
-            lines.append(Line(i, x["name"], k["kind"], k["scale"], x["freq"], bridged(k, x["points"]), k.get("best", 0), x["unit"], k.get("until"), k.get("rests", ""), bool(x.get("closed")), bool(k.get("total")), k.get("least")))
+            lines.append(Line(i, x["name"], k["kind"], k["scale"], x["freq"], bridged(k, x["points"]), k.get("best", 0), x["unit"], k.get("until"), k.get("rests", ""), bool(x.get("closed")), bool(k.get("total")), k.get("least"), k.get("looked")))
     return lines
 
 
@@ -398,7 +414,7 @@ def report(lines, show=True):
     early = [x for x in rows if x["clock"] < last]
     if early and len({x["clock"] for x in early}) > 1:
         e80 = quantiles(early)[1]
-        held = [abs(x["said"][law] - x["truth"]) <= e80 * width(x["line"], x["kind"], law, early, x["unit"]) for x in rows if x["clock"] == last for law in [speaks(x["kind"], early, x["line"])]]
+        held = [abs(x["said"][law] - x["truth"]) <= e80 * width(x["line"], x["kind"], law, early, x["unit"], root=x["root"]) for x in rows if x["clock"] == last for law in [speaks(x["kind"], early, x["line"])]]
         tell(f"N3 was judged by the first way of making ranges (first-run.txt): 81 of 100, stands. The ranges of today, made on 30 June 2026, held {100 * mean(held):.0f} of 100 ({len(held)} lines)")
     tell(f"ranges: {q50:.2f} and {q80:.2f} widths hold 50 and 80 of 100 ({n} cases)\n")
     return rows, q50, q80

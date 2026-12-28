@@ -1,11 +1,11 @@
 {
  "fortnight": {
-  "p": 0.32,
+  "p": 0.36,
   "writer": 0.78,
   "model": "jev-1.14.0"
  },
  "week-surely": {
-  "p": 0.34,
+  "p": 0.35,
   "writer": 0.5,
   "model": "jev-1.14.0"
  },
@@ -15,7 +15,7 @@
   "model": "jev-1.14.0"
  },
  "last-exam": {
-  "p": 0.32,
+  "p": 0.27,
   "writer": 0.42,
   "model": "jev-1.14.0"
  },
@@ -25,47 +25,47 @@
   "model": "jev-1.14.0"
  },
  "new-games": {
-  "p": 0.36,
+  "p": 0.39,
   "writer": 0.66,
   "model": "jev-1.14.0"
  },
  "run-27": {
-  "p": 0.13,
+  "p": 0.17,
   "writer": 0.5,
   "model": "jev-1.14.0"
  },
  "china-six": {
-  "p": 0.14,
+  "p": 0.15,
   "writer": 0.27,
   "model": "jev-1.14.0"
  },
  "gpt-7": {
-  "p": 0.21,
+  "p": 0.15,
   "writer": 0.45,
   "model": "jev-1.14.0"
  },
  "claude-6": {
-  "p": 0.36,
+  "p": 0.35,
   "writer": 0.68,
   "model": "jev-1.14.0"
  },
  "google-10": {
-  "p": 0.31,
+  "p": 0.42,
   "writer": 0.6,
   "model": "jev-1.14.0"
  },
  "chatgpt-1500": {
-  "p": 0.35,
+  "p": 0.34,
   "writer": 0.17,
   "model": "jev-1.14.0"
  },
  "firms-28": {
-  "p": 0.41,
+  "p": 0.46,
   "writer": 0.42,
   "model": "jev-1.14.0"
  },
  "large-firms-55": {
-  "p": 0.3,
+  "p": 0.27,
   "writer": 0.22,
   "model": "jev-1.14.0"
  },
@@ -75,32 +75,32 @@
   "model": "jev-1.14.0"
  },
  "rent-march": {
-  "p": 0.55,
+  "p": 0.58,
   "writer": 0.58,
   "model": "jev-1.14.0"
  },
  "rent-june": {
-  "p": 0.63,
+  "p": 0.61,
   "writer": 0.52,
   "model": "jev-1.14.0"
  },
  "anthropic-150": {
-  "p": 0.07,
+  "p": 0.05,
   "writer": 0.36,
   "model": "jev-1.14.0"
  },
  "openai-75": {
-  "p": 0.12,
+  "p": 0.1,
   "writer": 0.5,
   "model": "jev-1.14.0"
  },
  "openai-listed": {
-  "p": 0.21,
+  "p": 0.23,
   "writer": 0.5,
   "model": "jev-1.14.0"
  },
  "nvidia-140": {
-  "p": 0.28,
+  "p": 0.31,
   "writer": 0.6,
   "model": "jev-1.14.0"
  },
@@ -110,12 +110,12 @@
   "model": "jev-1.14.0"
  },
  "builders-less": {
-  "p": 0.2,
+  "p": 0.22,
   "writer": 0.07,
   "model": "jev-1.14.0"
  },
  "tsmc-600": {
-  "p": 0.58,
+  "p": 0.54,
   "writer": 0.64,
   "model": "jev-1.14.0"
  },
@@ -125,52 +125,52 @@
   "model": "jev-1.14.0"
  },
  "ai-venture": {
-  "p": 0.34,
+  "p": 0.37,
   "writer": 0.45,
   "model": "jev-1.14.0"
  },
  "turbines": {
-  "p": 0.33,
+  "p": 0.32,
   "writer": 0.55,
   "model": "jev-1.14.0"
  },
  "more-power": {
-  "p": 0.21,
+  "p": 0.23,
   "writer": 0.52,
   "model": "jev-1.14.0"
  },
  "dearer-power": {
-  "p": 0.33,
+  "p": 0.34,
   "writer": 0.2,
   "model": "jev-1.14.0"
  },
  "oil-80": {
-  "p": 0.33,
+  "p": 0.32,
   "writer": 0.45,
   "model": "jev-1.14.0"
  },
  "china-cars": {
-  "p": 0.6,
+  "p": 0.39,
   "writer": 0.57,
   "model": "jev-1.14.0"
  },
  "jobless-45": {
-  "p": 0.36,
+  "p": 0.34,
   "writer": 0.07,
   "model": "jev-1.14.0"
  },
  "young-85": {
-  "p": 0.3,
+  "p": 0.31,
   "writer": 0.1,
   "model": "jev-1.14.0"
  },
  "call-centres": {
-  "p": 0.21,
+  "p": 0.3,
   "writer": 0.25,
   "model": "jev-1.14.0"
  },
  "programmers": {
-  "p": 0.38,
+  "p": 0.41,
   "writer": 0.45,
   "model": "jev-1.14.0"
  },
@@ -185,112 +185,112 @@
   "model": "jev-1.14.0"
  },
  "output": {
-  "p": 0.42,
+  "p": 0.44,
   "writer": 0.42,
   "model": "jev-1.14.0"
  },
  "fiverr": {
-  "p": 0.63,
+  "p": 0.61,
   "writer": 0.85,
   "model": "jev-1.14.0"
  },
  "upwork": {
-  "p": 0.26,
+  "p": 0.28,
   "writer": 0.82,
   "model": "jev-1.14.0"
  },
  "founders": {
-  "p": 0.44,
+  "p": 0.41,
   "writer": 0.25,
   "model": "jev-1.14.0"
  },
  "waymo-1500": {
-  "p": 0.21,
+  "p": 0.28,
   "writer": 0.38,
   "model": "jev-1.14.0"
  },
  "lorries-million": {
-  "p": 0.17,
+  "p": 0.18,
   "writer": 0.45,
   "model": "jev-1.14.0"
  },
  "lorries-200": {
-  "p": 0.17,
+  "p": 0.3,
   "writer": 0.3,
   "model": "jev-1.14.0"
  },
  "tesla-owners": {
-  "p": 0.11,
+  "p": 0.13,
   "writer": 0.1,
   "model": "jev-1.14.0"
  },
  "fed-475": {
-  "p": 0.24,
+  "p": 0.2,
   "writer": 0.72,
   "model": "jev-1.14.0"
  },
  "bond-5": {
-  "p": 0.29,
+  "p": 0.32,
   "writer": 0.47,
   "model": "jev-1.14.0"
  },
  "prices-35": {
-  "p": 0.44,
+  "p": 0.43,
   "writer": 0.12,
   "model": "jev-1.14.0"
  },
  "growth-2": {
-  "p": 0.42,
+  "p": 0.4,
   "writer": 0.53,
   "model": "jev-1.14.0"
  },
  "tariff-8": {
-  "p": 0.23,
+  "p": 0.17,
   "writer": 0.15,
   "model": "jev-1.14.0"
  },
  "le-pen": {
-  "p": 0.25,
+  "p": 0.27,
   "writer": 0.47,
   "model": "jev-1.14.0"
  },
  "ceasefire": {
-  "p": 0.21,
+  "p": 0.12,
   "writer": 0.15,
   "model": "jev-1.14.0"
  },
  "hormuz": {
-  "p": 0.14,
+  "p": 0.12,
   "writer": 0.14,
   "model": "jev-1.14.0"
  },
  "taiwan": {
-  "p": 0.11,
+  "p": 0.1,
   "writer": 0.015,
   "model": "jev-1.14.0"
  },
  "leaders": {
-  "p": 0.29,
+  "p": 0.24,
   "writer": 0.2,
   "model": "jev-1.14.0"
  },
  "one-ai-law": {
-  "p": 0.18,
+  "p": 0.17,
   "writer": 0.04,
   "model": "jev-1.14.0"
  },
  "shares-fall": {
-  "p": 0.53,
+  "p": 0.65,
   "writer": 0.17,
   "model": "jev-1.14.0"
  },
  "bitcoin-50": {
-  "p": 0.48,
+  "p": 0.49,
   "writer": 0.47,
   "model": "jev-1.14.0"
  },
  "gold-4000": {
-  "p": 0.45,
+  "p": 0.48,
   "writer": 0.2,
   "model": "jev-1.14.0"
  }

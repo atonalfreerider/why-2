@@ -69,9 +69,10 @@ namespace Why.Frontier
         static readonly CameraPose?[] left = new CameraPose?[3];
         static readonly Pick[] with = new Pick[3];
 
-        // how far the present has the stage to itself, and the last place the camera rested in while it had
+        // how far the present has the stage to itself, and the last place the camera rested in while it had, and in which mode
         static float entered, stage;
         static CameraPose seen;
+        static Mode seenIn;
         static bool rested;
 
         // seconds until the camera rises, after the wheel has taken one out of a mode; since when no hand has moved the camera; whether the
@@ -179,14 +180,16 @@ namespace Why.Frontier
 
         /// <summary>
         /// Another view takes the screen: this mode keeps the place it is left in, for as long as the same thing is picked; or it opens in
-        /// its first view again, if that was the place of something told before the tree.
+        /// its first view again, if that was the place of something told before the tree. Left while the camera was still on its way here,
+        /// it has no place of its own yet: what was seen last then belongs to the mode one came from.
         /// </summary>
         internal static void Leave(bool keep)
         {
-            if (!rested || now == Mode.Where) return;
+            bool own = rested && seenIn == now;
+            rested = false;
+            if (!own || now == Mode.Where) return;
             left[(int)now] = keep ? seen : (CameraPose?)null;
             with[(int)now] = FrontierState.Picked;
-            rested = false;
         }
 
         /// <summary>
@@ -215,7 +218,7 @@ namespace Why.Frontier
             entered = Mathf.MoveTowards(entered, FrontierRoot.Here ? 1 : 0, GraphTime.Delta / 1.4f);
             stage = Mathf.SmoothStep(0, 1, entered);
             GraphRoot root = GraphRoot.Instance;
-            if (FrontierRoot.Here && root != null && !root.Rig.Flying) (seen, rested) = (root.Rig.Pose, true);
+            if (FrontierRoot.Here && root != null && !root.Rig.Flying) (seen, seenIn, rested) = (root.Rig.Pose, now, true);
             Out(root);
             for (int i = 0; i < 3; i++)
             {

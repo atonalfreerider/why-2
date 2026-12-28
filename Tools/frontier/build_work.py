@@ -73,13 +73,13 @@ FIRST = {k: o for o, ks in dict(craft="craft-seller hairdresser sole-trader us-f
                                 **{"made-once": "author musician app-maker", "content": "video-maker-100k", "rented-home": "landlord", "capital": "share-saver", "founder-share": "giant-founder"}).items() for k in ks.split()}
 SHIFTS = "cashier pharmacist surgeon hospital-nurse home-carer airline-pilot waiter fast-food-worker phone-assembler call-centre-agent garment-worker store-manager".split()
 FARMS = "us-farmer cocoa-farmer farmer-india".split()
-OWN = {"giant-founder": "Their slice of the firm", "franchise-owner": "The restaurant", "mobile-money-agent": "The stall"}
+OWN = {"giant-founder": "Their share of the firm", "franchise-owner": "The restaurant", "mobile-money-agent": "The stall"}
 # sources said again without guessing whether somebody is a man or a woman
 SOURCES = {"giant-founder": "Amazon annual report 2025; Revenue Memo on the share report of November 2026"}
 # of a hundred parts of the firm, how many somebody owns; the same number stands in the title and in build_companies.py
 PARTS = {"giant-founder": 8}
 # the outputs as they are called beside their light
-NAMES = {"hours": "Work", "craft": "A craft", "made-once": "Made once, sold often", "capital": "Savings", "money-lent": "Savings lent", "business": "A firm", "founder-share": "A slice of a young firm",
+NAMES = {"hours": "Work", "craft": "A craft", "made-once": "Made once, sold often", "capital": "Savings", "money-lent": "Savings lent", "business": "A firm", "founder-share": "A share of a young firm",
          "teaching": "Teaching", "kin-care": "A child", "content": "Posts", "good-name": "A good name", "votes-and-time": "A vote, an evening", "own-learning": "Learning", "rented-home": "A rented home"}
 
 

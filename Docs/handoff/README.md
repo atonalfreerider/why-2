@@ -71,7 +71,7 @@ Say it in any session, as it comes. That session writes it into `Docs/handoff/or
 
 > Track 2. Read Docs/handoff/README.md and Docs/handoff/2-coding.md, then take the first line of the table in part 5 that nobody works on.
 
-> Track 3. Read Docs/handoff/README.md and Docs/handoff/3-video.md, then write V1.
+> Track 3 (rests: no video and no audio is recorded, the owner, 27 and 28 December 2026). Read Docs/handoff/README.md and Docs/handoff/3-video.md, then write V1.
 
 > Track 4. Read Docs/handoff/README.md and Docs/handoff/4-research.md, then do R3, then R1.
 

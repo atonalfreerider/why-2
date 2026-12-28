@@ -1,6 +1,6 @@
 # S20: The first picture
 
-*Order of 22 December 2026, for a coder. One package, one worktree, a few small commits.*
+*Order of 22 December 2026, for a coder. Done on 27 December 2026 together with [S23](S23-a-thousand-times.md): fourteen names stand at first glance.*
 
 Three people who had never seen the app looked at six silent films without captions. All three, each alone, stumbled over the same place: the view "Everything" (`overview`), the first picture anybody sees. "Everything at once, and the labels lie on top of each other." They are right. More than thirty names stand there at rest; our rule is fourteen at first glance (lesson 1 in `1-theory.md` part 6).
 

@@ -44,7 +44,7 @@ Four reasons, my reading (≈); each can be seen in a clock:
 
 What the 39 clocks teach. The first point was fixed as a question before the scores; the others I saw afterwards, so they are guesses for the next round. (The first was tried again on thousands of lines and held: part 7.)
 
-**It matters where the numbers of a law come from.** Best laws whose numbers were measured somewhere else beat the simple guess in 67 of 100 clocks; laws fitted to the curve itself in 27 of 100. This holds in all three tiers and does not hang on any single clock. The warming of the Earth is the clearest case: set in 1980, a line through thirty years was 0.6 °C too low forty years on; the law that knew from physics what the gas does was 0.1 °C too low.
+**It matters where the numbers of a law come from.** Best laws whose numbers were measured somewhere else beat the simple guess in 67 of 100 clocks; laws fitted to the curve itself in 27 of 100. This holds in all three tiers and does not hang on any single clock. The warming of the Earth is the clearest case: set in 1980, a line through thirty years was 0.7 °C too low forty years on; the law that knew from physics what the gas does was 0.2 °C too low.
 
 **A good fit to the past tells little.** The growth curve that fits the whole past of the seas best foretells it worst. Twice the ceiling law fitted the bacteria better than the law without a ceiling; both times they went past the ceiling.
 
@@ -58,7 +58,7 @@ What the 39 clocks teach. The first point was fixed as a question before the sco
 
 **A great leap is mostly followed by a walk.** The fastest fifth of American firms grew by 37 in 100, then 18, then 9. Of a country's own lead in growth about a tenth lasted twenty years. But what a firm *keeps* of a dollar is its own: the best fifth kept 26 cents, and 21 five years later. I had expected rivals to take it back.
 
-**Rules that are known beforehand beat experience, where rules hold.** The calendar of elections took a further 7 in 100 off the miss for leaders, 13 in democracies and nothing elsewhere.
+**Rules that are known beforehand beat experience, where rules hold.** The calendar of elections took a further 7 in 100 off the miss for leaders, 13 in democracies and nothing elsewhere. (Told two more things, who hangs on a parliament and who may not stand again, it takes off 9 and 17; that was done after the first score had been seen, so it proves nothing by itself.)
 
 **Reading adds nothing yet.** Given the past record, the page and the numbers, the machine's word on growth, on who lasts, on states and on leaders was no better than the count alone.
 
@@ -107,7 +107,7 @@ The message of 27 December named laws and ideas. What became of each when it was
 | Molecules that copy themselves, amino acids from space or from vents | *waits: see the [book](../../Tools/laws/README.md)* |
 | Growth of cells, sourness, holding steady | 8 in 100, 0.2 units, 4 in 100 |
 | Shared walls | the counting is exact, and four small animals that huddle do save as much heat as it says (37 of 100 said, 36 measured). In cells nobody has measured it |
-| Sexes, choosing mates | even numbers of sons and daughters: within 1 point. Taste that runs away: nobody could test it |
+| Sexes, choosing mates | even numbers of sons and daughters: about 1 point off. Taste that runs away: nobody could test it |
 | Hunters and hunted | in a long experiment the hunters peak a quarter round after the hunted (90 degrees said, 93 measured). On the island it helped little |
 | Nerve cells in one place, eyes | short wires explain why (8 in 100). An eye in under 364,000 generations is worked out, never watched; the pace it assumes is about the usual one in the wild |
 | A fossil as a perfect print of its world (Dawkins) | a print, not a perfect one: from leaves one reads the warmth within about two degrees |
@@ -126,7 +126,7 @@ The message of 27 December named laws and ideas. What became of each when it was
 
 **Two questions fell.** One cannot see the right law in the line itself: looking at it did 3 in 100 worse than one plain law for everything. And I could not name the right law surely enough from the kind of thing (the best in 5 kinds of 13, near the best in 8, where 9 were asked).
 
-**One table goes against part 2.** On these lines not the mind but *life* is the hardest: herds, catches and measles are foretold no better than by "as before" (0.99), while first names, incomes, firms and techniques gain 16 in 100. Trends of people last a few years; herds have hardly any. So part 2 should be read as it was counted: the *laws of the book* miss more the nearer they come to us. It does not say that people are harder to foretell than wolves.
+**One table goes against part 2.** On these lines not the mind but *life* is the hardest: herds, catches and measles are foretold no better than by "as before" (0.99), while first names, incomes, firms and techniques gain 20 in 100. Trends of people last a few years; herds have hardly any. So part 2 should be read as it was counted: the *laws of the book* miss more the nearer they come to us. It does not say that people are harder to foretell than wolves.
 
 ## 8. What is weak here
 
@@ -152,6 +152,6 @@ The recipe was tried on past clocks first, and most of what I hoped to add fell 
 - **Heads of state.** Rules of the office and the usual share of its kind: of 29 leaders about 24 are still there at the end of 2027, 19 at the end of 2028, 10 or 11 at the end of 2030.
 - **States.** Growth is drawn back to the usual: India 4.1 a year to 2031, where the International Monetary Fund says 6.8 for 2031.
 - **Firms.** Large ones stay large: about eight of today's ten are among the ten at the end of 2031. How much one sells is wide open: NVIDIA between 252 and 748 billion dollars three years on.
-- **The machine that reads** gave its word beside every yes-or-no question. In 26 of 338 it is 25 points or more away from the count. From the end of 2027 on we see who was nearer.
+- **The machine that reads** gave its word beside every yes-or-no question. In 27 of 338 it is 25 points or more away from the count. From the end of 2027 on we see who was nearer.
 
-**One person** is the same recipe once more. What became of others who went [each of sixteen ways](../../Tools/laws/ways/README.md) is the class; one's own counts move it, slowly at first; [the engine](../../Tools/personal/README.md) lives five years a few thousand times. Two things I did not expect. Of twelve narrow places looked at for one person none is kept for anybody by law or custom: what one can hold is a seat beside it, for a time. And whether a place is narrow can be asked for cheaply, though not surely: if ten in a hundred say yes instead of five, four or more of forty do so in 58 of 100 tries, at the usual place in 14 (plain counting of chances). How well the engine foretells a life nobody has tested; it is held to counts, not to lives followed.
+**One person** is the same recipe once more. What became of others who went [each of sixteen ways](../../Tools/laws/ways/README.md) is the class; one's own counts move it, slowly at first; [the engine](../../Tools/personal/README.md) lives five years a few thousand times. Two things I did not expect. Of twelve narrow places looked at for one person none is shown to be kept for anybody by law or custom: what one can hold is a seat beside it, for a time. And whether a place is narrow can be asked for cheaply, though not surely: if ten in a hundred say yes instead of five, four or more of forty do so in 58 of 100 tries, at the usual place in 14 (plain counting of chances). How well the engine foretells a life nobody has tested; it is held to counts, not to lives followed.

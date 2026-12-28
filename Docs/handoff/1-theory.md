@@ -70,7 +70,7 @@ Tested means: against what really happened, by a rule fixed before the scores. T
 | The rule of the stop tells *whether* something falls: right in 18 of 21 real stops | counted, but it hangs on where one says that harm begins |
 | A law whose numbers were measured somewhere else beats the best simple guess in 67 of 100 clocks, one fitted to the curve in 27 ([RESULT.md](../../Tools/laws/clock/RESULT.md), Q1) | proven on 39 clocks that I chose, in all three tiers |
 | What the others of its kind did teaches more than a thing's own past: a miss of 0.86 against 0.97, 3,893 lines, 13 of 13 kinds (Q4) | proven, on lines that nobody chose |
-| The calendar of elections and the rules of the office tell who is still there: 83 of 100 of the next best count in democracies | counted, 11,279 cases since 1980; nothing gained elsewhere |
+| The calendar of elections and the rules of the office tell who is still there: 83 of 100 of the next best count in democracies | counted, 11,279 cases since 1980; nothing gained elsewhere. So it stands since the calendar was told two more things, after its first score had been seen; at the first trial it was 87 |
 
 | Fell | What the past said |
 | --- | --- |
@@ -226,7 +226,7 @@ by copying. They meet, give and take by memory, trust those who are like them, s
 
 - Question: can one set of rules bring forth, at once, facts that we have already counted? Fit to the first five, then look at the others:
   strangers cooperate in 38 to 49 of 100 meetings, 53 when they will likely meet again, 17 when not · the richest hundredth owns 42 of 100 · of small firms 55 of 100 are gone after ten years, of giants 7 · of the ten largest
-  about five are left after ten years · of the poorest fifth 55 to 58 of 100 stay there for ten years, of the richest 61 to 66 · after a blow the next answer is a blow 69 times in 100, after a kindness 50 ·
+  about five are left after ten years · of the poorest fifth 55 of 100 are still there ten years later, of the richest 61 (American taxpayers, 1996 to 2005; our own model of the decade says 58 and 66) · after a blow the next answer is a blow 69 times in 100, after a kindness 50 ·
   the lead of the largest shrinks by 2.2% a year.
 - Then the questions nobody can ask of data: how much of a rise is temper, how much is place, how much is luck? What do tribes add?
 - On the screen it could be a tenth play beside the nine laws: equals at the start, a tree of power at the end, grown before one's eyes. It would also tie the clock's blue tier to the Tree.
@@ -287,7 +287,7 @@ The full notes: [design/why.md](design/why.md) (the law of the Tree and the five
 Three helpers who knew nothing of the project saw six films without captions, first as a carpenter, a retired history teacher and a student of design. The sheets are made by `Tools/look/strangers.py`. What it taught, beyond the single faults (orders S14 to S17):
 
 1. **A form carries when it is a thing people know, doing what that thing does.** Read at once by all three: a cup of scales with a treasure in it and two thin climbers that do not get over the rim; a tree with roots; slabs with a small walker; a cable that frays. Not read: petals at the wrist, blades as sizes, rings in the air, a spray from the head.
-   So one meaning gets one form everywhere. The moat is a wall of scales, on the Tree and on an arm.
+   So one meaning gets one form everywhere. The moat is a set of flat rings, one for each year, on the Tree and on an arm.
 2. **What is not drawn is read as not there.** 5 of 100 dollars of 2015 were drawn, 54 of 1900, and all three saw an economy that shrank. Whoever leaves something out draws the rest as dark.
 3. **The brightest thing is taken for the most important.** Gold on the unlikely roads told the opposite of the numbers.
 4. **A number that changes needs a cause that is seen.** All three asked what the nurse had *done*.
@@ -308,7 +308,7 @@ What did change is *what* gets lost: in the first round the forms themselves, no
 12. **One film, one question.** The helpers' film changed its subject twice and the thread was gone. It is two films now, and the sizes of space no longer end in the history of life.
 13. **Never change the measure in the middle.** From America in 2015 to the whole world today the Tree grows thick again, and "the eye believes the tree, whatever the words say". The film of the years stays in America. The app itself still changes land at "Today".
 14. **Nothing that is there for one moment.** The chart of all work and the Tree full of small cups were each seen once, briefly, and only cost the thread. Both are cut out of the films.
-15. **The first picture is the fullest one.** "Everything" shows more than thirty names; our own rule says fourteen. Order S20 is written and open.
+15. **The first picture is the fullest one.** "Everything" shows more than thirty names; our own rule says fourteen. Order S20 was built with S23: fourteen names.
 
 Test every new picture like this before the owner sees it. It takes two minutes; captions off, three strangers, "say so if a form tells you nothing".
 
@@ -365,7 +365,7 @@ with the accounts of others, and a wrong conclusion about the chain; all mended,
 
 **Done in the second session (22 December 2026):** why things change ([THEORY-3.md](../theory/THEORY-3.md), 122 findings each opened twice, 50 objections worked in); 200 lines of public data fetched and checked; the forecast one year ahead on 46 years, locked first, then built anew by one reader and attacked by another; 2027; a small world of who climbs; the language of facets for all forms ([forms.md](forms.md)) with ten orders built by helpers; silent films.
 
-**Done in the third session (27 December 2026):** 255 equations from before the Big Bang to this year, each with a function that runs and a number that somebody measured ([book of laws](../../Tools/laws/README.md)); the clock set back 39 times and tried on 3,893 lines ([clock](../../Tools/laws/clock/RESULT.md)); a reading model tried on 1,281 hidden cases ([reads](../../Tools/laws/reads/RESULT.md)); 522 forecasts of leaders, firms, chiefs and the richest, locked ([today](../../Tools/laws/today/README.md)); what became of others who went each of sixteen ways ([ways](../../Tools/laws/ways/README.md)) and an engine for one person's next sixty months ([personal](../../Tools/personal/README.md)); people as heads only, the Tree more abstract, blades of space a thousand times apart; the open lists of the second session worked off, and every finished part read by somebody who had not built it; orders S20 to S29 and R20 to R27.
+**Done in the third session (27 December 2026):** 255 equations from before the Big Bang to this year, each with a function that runs, and all but four with a number that somebody measured ([book of laws](../../Tools/laws/README.md)); the clock set back 39 times and tried on 3,893 lines ([clock](../../Tools/laws/clock/RESULT.md)); a reading model tried on 1,281 hidden cases ([reads](../../Tools/laws/reads/RESULT.md)); 522 forecasts of leaders, firms, chiefs and the richest, locked ([today](../../Tools/laws/today/README.md)); what became of others who went each of sixteen ways ([ways](../../Tools/laws/ways/README.md)) and an engine for one person's next sixty months ([personal](../../Tools/personal/README.md)); people as heads only, the Tree more abstract, blades of space a thousand times apart; the open lists of the second session worked off, and every finished part read by somebody who had not built it; orders S20 to S29 and R20 to R27.
 
 **Next session, in this order:**
 

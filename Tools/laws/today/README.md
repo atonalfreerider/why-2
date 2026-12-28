@@ -11,7 +11,7 @@ What the tested laws say, on 27 December 2026, about 29 states, 44 large firms a
 | How many people in 2031? | the UN's reckoning by age | for the whole world it lost against the last pace |
 | A democracy in 2030? | how often states of its class, and with or without a change in the last ten years, were one five years later | 29 of 100 of "all alike"; the class alone does nearly as well (30) |
 | A new war between states to 2031? | the plain share, 2 of 100 | nothing beat it |
-| Sales in one and in three years | what the 300 firms did that looked most like it | 93 and 91 of 100 of "it stays"; ranges held 77 of 100 |
+| Sales in one and in three years | what the 300 yearly books of other firms that looked most like it went on to do | 93 and 91 of 100 of "it stays"; ranges held 77 of 100 |
 | What it keeps of a dollar in three years | the change those 300 made | 90 of 100 of "it stays", nearly all of it from firms that lose money; ranges held 72 |
 | Among the ten most valuable firms? | values take random steps | 78 of 100 of the plain share for one year, 71 for five |
 | Is the chief of the firm still there? | one year: the plain share. Three years: by age | 96 of 100 of the plain share |
@@ -27,7 +27,7 @@ A reading model that knows the names gives its word to every yes-or-no question 
 - **Large firms.** NVIDIA's sales: 405 billion dollars in the next four quarters, and 252 to 748 three years on. That width is what others in its place have shown, not a weakness of the count.
 - **Chiefs.** Of 44 chiefs about 38 are there at the end of 2027 and 27 at the end of 2029.
 - **Wars.** Two in 100 for each state in five years, about one in two that at least one of the 29 enters one, if they were independent, which they are not.
-- **Where the reading model disagrees.** In 26 of 338 questions by 25 points or more. It gives the President of the United States 29 in 100 to be in office on 31 December 2028, though the term runs to 20 January 2029: there the calendar knows better. It gives Russia 43 in 100 for a new war by 2031, the law 2: there I would listen to the reader. The date will tell.
+- **Where the reading model disagrees.** In 27 of 338 questions by 25 points or more. It gives the President of the United States 29 in 100 to be in office on 31 December 2028, though the term runs to 20 January 2029: there the calendar knows better. It gives Russia 43 in 100 for a new war by 2031, the law 2: there I would listen to the reader. The date will tell.
 
 ## Files
 

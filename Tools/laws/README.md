@@ -1,6 +1,6 @@
 # The book of laws
 
-*Track 1, 27 December 2026. 255 equations, from what was fixed before time began to the machines of this year, each with a function that runs, one number it says and the number that somebody measured.*
+*Track 1, 27 December 2026. 255 equations, from what was fixed before time began to the machines of this year, each with a function that runs, and all but four with one number it says and the number that somebody measured.*
 
 ```bash
 python3 Tools/laws/check.py                 # works every check out anew (about six seconds)

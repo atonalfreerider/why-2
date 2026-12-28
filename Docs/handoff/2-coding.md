@@ -92,7 +92,7 @@ Measured on 27 December 2026 on the owner's computer with nothing else running, 
 - **Nothing on the screen may change** when you make something faster: the same list before and after, compared picture by picture.
 
 ### The headset
-Never tried on a device since the redesign. `Tools/build-quest.sh` makes the APK; the owner has to put on the headset. Until then only `-xr -xrmenu` on the desktop shows its menu (list `hands.txt`). All 84 shaders carry the macros for two eyes; five that worked out their light in the pixel stage without asking which eye they draw for were mended on 27 December (read, not seen on a device). `FrCheck.shader` has none and needs none: it draws into the picture of a check, never for an eye.
+Never tried on a device since the redesign. `Tools/build-quest.sh` makes the APK; the owner has to put on the headset. Until then only `-xr -xrmenu` on the desktop shows its menu (list `hands.txt`). 83 of the 84 shaders carry the macros for two eyes; five that worked out their light in the pixel stage without asking which eye they draw for were mended on 27 December (read, not seen on a device). `FrCheck.shader` has none and needs none: it draws into the picture of a check, never for an eye.
 The pictures of the Tree, the rules and the heads were tuned for a flat screen.
 
 ## 6. Loose ends
@@ -100,7 +100,7 @@ The pictures of the Tree, the rules and the heads were tuned for a flat screen.
 From the builders' own notes, not checked again. Take one when you are in the file anyway.
 
 - Warnings in the build, all harmless: a slow whole-number modulus in `WhyChain.hlsl:56, 69` (seen in `ChCut`, `ChFateWood`, `ChMoatStem`), `ChLawLight.shader:92`, `ChWood.shader:88, 298`; `PnRiver.shader:102`; in C# unused or old names in `LandStyle.cs:317`, `HillCloseUpLayer.cs:63, 70`, `HillWaveLayer.cs:790, 903`, `LandLegend.cs:44`, `Economy/UI/PersonPanel.cs:288`, `PlayerPanel.cs:150`, `PersonMade.cs:88`.
-- `MoatCup.cs` shares one `MaterialPropertyBlock`. `ChSap.hlsl` keeps functions for an older shape.
+- `ChSap.hlsl` keeps functions for an older shape.
 - Bold words are drawn thicker, not cut anew, and stand too far apart without `<cspace=-0.04em>`: a new bold sentence needs it, a single number does not.
 - British spelling holds in the newer data; the older economy scene's data still have American words.
 - The hairdresser's "At work" lands on shops. A card's "more" ("What nobody writes down", `ChainWords.Plain`) was never looked at.

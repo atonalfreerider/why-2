@@ -941,7 +941,8 @@ namespace Why.Frontier
             string first = ChainWords.Titled(ChainWords.Call(Main));
             if (Middle.Count < 2) return $"{first} {(ChainWords.Many(Main) ? "stand" : "stands")} still. ";
             string next = ChainWords.Call(Middle[1]);
-            if (Main.kind != "company" && more > 1) return $"Its {ChainWords.Call(Main)}, {next} and {more} others are missing. ";
+            if (Main.kind != "company" && more > 1)
+                return $"Its {(shock.Part(Main.Index) < 0.95f ? "part of " : "")}{ChainWords.Call(Main)}, {next} and {more} others {(shock.Part(Main.Index) < 0.95f ? "is" : "are")} missing. ";
             return more > 1 ? $"{first}, {next} and {more} others stand still. " : $"{first} and {next} stand still. ";
         }
 

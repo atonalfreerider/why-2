@@ -34,6 +34,9 @@ namespace Why.Frontier
         /// <summary>The same where there is little room.</summary>
         internal static string Brief { get; private set; } = "";
 
+        /// <summary>Only where it was counted, where there is room for nothing else.</summary>
+        internal static string From { get; private set; } = "";
+
         internal static string Leaf { get; private set; }
 
         /// <summary>Raised to a new number when any of it changed.</summary>
@@ -81,7 +84,8 @@ namespace Why.Frontier
             Leaf = b == null ? a.Usd <= 0 ? "Nobody has counted its money: the crown stands for today." : $"One plate is {Worth(a.Each)}{(a.Other == null ? ChainFate.Sells(a.Fate) ? " of sales a year" : " that stays there in a year" : a.Person ? " of pay a year" : " a year, by what it buys there")}" :
                 a.Usd <= 0 || b.Usd <= 0 ? "Not all of their money was counted: the crowns stand for today." :
                 a.Each == b.Each ? $"One plate is {Worth(a.Each)} a year" : $"One plate is {Worth(a.Each)} a year at the left, {Worth(b.Each)} at the right";
-            Brief = (b == null ? Like(a).Replace(" a year, ", " a year,\n") : "") + "Counted from " + Counted(a, false) + (b == null || Kin(a) == Kin(b) ? "" : " and " + Counted(b, false)) + ".";
+            From = "Counted from " + Counted(a, false) + (b == null || Kin(a) == Kin(b) ? "" : " and " + Counted(b, false)) + ".";
+            Brief = (b == null ? Like(a).Replace(" a year, ", " a year,\n") : "") + From;
             Source = b == null ? Like(a) + "Counted from " + Counted(a, true) + "." : (Moats ? "Of firms of every size \u2248 15 of 100 behind a deep moat are gone or bought in ten years, \u2248 29 without one.\n" : "") + Brief;
             Sentence = years == 0 ? Today : b == null ? One(a) + Laws.ComingUnder.Line(a.Node, Name(a), years) : Say(Rule, "Whose plates are surer?");
             played = -1;
@@ -169,7 +173,7 @@ namespace Why.Frontier
         static string Like(ChainFateStage.Thing t)
         {
             ChainField.Like like = t.Fate.like;
-            if (like == null) return t.Other != null ? "" : $"Counted for {(t.Node.kind == "good" ? "all trades that make goods" : "all trades")} together. For {ChainWords.Call(t.Node)} alone nobody has.\n";
+            if (like == null) return t.Other != null ? "" : $"Counted for {(t.Node.kind == "good" ? "all trades that make goods" : "all trades")}, not for {ChainWords.Call(t.Node)} alone.\n";
             StringBuilder s = new StringBuilder("Like it: firms that sold ");
             int aside = like.size.IndexOf(" a year", StringComparison.Ordinal);
             s.Append(aside > 0 ? like.size.Substring(0, aside) : like.size).Append(" a year, ");

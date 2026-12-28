@@ -351,10 +351,12 @@ namespace Why.Frontier
                 bool on = blow.Time >= 0 && ChainRoot.Shown > 0.002f;
                 any |= on;
                 // what came with it is gone long before the last of its leaves is back
-                bool seen = on && blow.Kind != 3 && blow.Over < 2.6f && blow.Force > 0;
+                // what moved another land breaks no ground under a past tree, which is America's
+                bool abroad = !net.Today && blow.Push != null && ChainShiftWords.Abroad(blow.Push);
+                bool seen = on && !abroad && blow.Kind != 3 && blow.Over < 2.6f && blow.Force > 0;
                 if (drawn[s].enabled != seen) drawn[s].enabled = seen;
                 when[s] = new Vector4(on ? blow.Time : -1, blow.Over, blow.Force, blow.Kind);
-                breaks[s] = blow.Kind == 1 ? Break(blow) : new Vector4(blow.Kind == 2 ? blow.Side : 0, blow.High, blow.Out, 0);
+                breaks[s] = abroad ? Vector4.zero : blow.Kind == 1 ? Break(blow) : new Vector4(blow.Kind == 2 ? blow.Side : 0, blow.High, blow.Out, 0);
                 swift[s] = blow.Swift;
                 lasts[s] = blow.Lasts;
                 ends[s] = blow.Ended;

@@ -120,6 +120,9 @@ namespace Why.Frontier
         /// <summary>Px kept clear over and under a name, a little more than the label system itself asks for, and at its ends: two in a row are not one.</summary>
         const float Air = 4.3f, Ends = 9;
 
+        /// <summary>So near to its middle a small crown is pointed at, px: the button keeps off that.</summary>
+        const float Reached = 14;
+
         /// <summary>So far a name glides to another place, px.</summary>
         const float Leap = 70;
 
@@ -163,6 +166,9 @@ namespace Why.Frontier
 
         LabelSystem labels;
         int laid = -1, asked = -1, moved = -1, rounds;
+
+        /// <summary>The room the button of the picked one takes under its name, as last told (ChainReasons.StopRoom).</summary>
+        Vector3 room;
         float shown, stood, look, turned, late, keep, unit = 1, strong = 1, strongest = 1;
         bool full, stopped, anew, driven;
 
@@ -285,14 +291,14 @@ namespace Why.Frontier
             bool lit = ChainState.Main != null || ChainState.Land >= 0, stops = ChainState.Shock != null;
             // while what belongs to a pick still grows they stay as they are; and what has been laid anew stands nowhere yet: until it does they are gone
             anew = laid != ChainRoot.Version;
-            bool said = !ChainForm.Now.Busy && (anew || asked != ChainNames.Version || full != lit || stopped != stops);
+            bool said = !ChainForm.Now.Busy && (anew || asked != ChainNames.Version || full != lit || stopped != stops || room != UI.ChainReasons.StopRoom);
             if (said)
             {
                 for (int i = 0; i < names.Length && anew; i++) names[i].Place = -1;
                 rounds = 0;
                 laid = ChainRoot.Version;
                 asked = ChainNames.Version;
-                (full, stopped) = (lit, stops);
+                (full, stopped, room) = (lit, stops, UI.ChainReasons.StopRoom);
                 Write();
                 look = 0;
             }
@@ -715,15 +721,60 @@ namespace Why.Frontier
             round = all.ToArray();
         }
 
+        /// <summary>Where the letters stand in the room of a name and its button: at its top, and in the middle over the button.</summary>
+        static Vector2 Letters(Vector2 whole, int side, float spare, float below) => whole + new Vector2(0.5f * side * spare, 0.5f * below);
+
+        /// <summary>The button under the letters would lie on an oval of the screen.</summary>
+        static bool Lies(Rect whole, Vector3 button, Vector2 at, Vector2 half)
+        {
+            float x = Mathf.Max(0, Mathf.Abs(at.x - whole.center.x) - 0.5f * button.x) / half.x,
+                y = Mathf.Max(0, Mathf.Max(whole.yMin - at.y, at.y - whole.yMin - button.y)) / half.y;
+            return x * x + y * y < 1;
+        }
+
+        /// <summary>
+        /// What it costs that the button would lie on the picked crown: on its leaves, where a click has to reach the crown (a small one
+        /// is pointed at within some px of its middle, ChainLayer), or on the rings of its moat.
+        /// </summary>
+        float OnCrown(Name n, Rect whole, Vector3 button, (Vector2 at, Vector2 half) rings)
+        {
+            if (Lies(whole, button, n.Middle, Vector2.Max(n.Half, Reached * unit * Vector2.one))) return 3;
+            return rings.half.x > 0 && Lies(whole, button, rings.at, rings.half) ? 2.5f : 0;
+        }
+
+        /// <summary>The oval the rings of its moat take on the screen; none: nothing.</summary>
+        (Vector2 at, Vector2 half) Rings(Name n)
+        {
+            if (!(ChainMoatLayer.FormOf(net.Nodes[n.Of]) is MoatRings.Shape f)) return default;
+            Vector3 s = On(f.Middle);
+            float outer = MoatRings.Outer(f) * s.z;
+            return (s, new Vector2(outer, outer * Mathf.Max(0.3f, f.Rise)));
+        }
+
+        /// <summary>The room of the button under this name: only the picked one has one.</summary>
+        Vector3 Button(Name n) => n.Spec == PickedName ? UI.ChainReasons.StopRoom : default;
+
+        /// <summary>Where the letters of a name stand at its place beside its thing, from the middle of the leaves; with the button under them.</summary>
+        Vector2 Stands(Name n, int place, int rows)
+        {
+            float size = n.Spec.SizePx * unit, w = n.Em[rows] * size;
+            Vector3 button = Button(n);
+            return Letters(Spot(n, place, n.High[rows] * size + button.y), Places[place].side, Mathf.Max(w, button.x) - w, button.y);
+        }
+
         /// <summary>
         /// The best place for a name: over its crown, beside it; where all that is lit must be told, a little way off. False: there is
-        /// no clear place, and it is better left out.
+        /// no clear place, and it is better left out. The name of the picked one and the button under it look for one place together:
+        /// were the button a thing the name keeps clear of, the two would chase each other round the crown.
         /// </summary>
         bool Find(Name n, bool always, bool lit)
         {
             // from far out a line would be longer than what it leads to
             bool off = lit || always || n.Rank > First && distance < 1.2f * ChainRoot.Far;
             float size = n.Spec.SizePx * unit, best = float.PositiveInfinity, most = !off ? Poor : always ? 9 : n.Rank > Story ? lit ? 9 : 4 : lit ? 2.4f : 2.2f;
+            Vector3 button = Button(n);
+            float below = button.y;
+            (Vector2 at, Vector2 half) rings = below > 0 ? Rings(n) : default;
             int place = -1, rows = 0;
             Rect found = default;
             Vector2 at = default;
@@ -732,16 +783,17 @@ namespace Why.Frontier
             {
                 int j = k < 0 ? n.Place : k % Places.Length, r = k < 0 ? n.Rows : k / Places.Length;
                 if (n.Says[r] == null || k >= 0 && j == n.Place && r == n.Rows) continue;
-                float cost = Places[j].cost + r * Second - (k < 0 ? keep : 0), w = n.Em[r] * size, h = n.High[r] * size;
+                float cost = Places[j].cost + r * Second - (k < 0 ? keep : 0), w = n.Em[r] * size, h = n.High[r] * size + below, broad = Mathf.Max(w, button.x);
                 // the wood of a root goes up from it
                 if (n.Root && Places[j].up > 0) cost += 0.25f;
                 else if (n.Root && j == Under) cost -= 0.25f;
                 if (cost >= best) continue;
                 Vector2 spot = Spot(n, j, h);
-                Rect q = At(n.Middle + spot, Places[j].side, w, h);
-                if ((cost += (lit ? 6 : 9) * Covered(q)) >= best || !Room(Wider(q))) continue;
+                Rect q = At(n.Middle + spot, Places[j].side, broad, h);
+                if ((cost += (lit ? 6 : 9) * Covered(q)) >= best || q.yMin < button.z || !Room(Wider(q))) continue;
                 if ((cost += Near(n, q, lit)) >= best || (cost += Crossed(q)) >= best) continue;
-                (best, place, rows, found, at) = (cost, j, r, q, spot);
+                if (below > 0 && (cost += OnCrown(n, q, button, rings)) >= best) continue;
+                (best, place, rows, found, at) = (cost, j, r, q, Letters(spot, Places[j].side, broad - w, below));
             }
 
             // no clear place beside its thing: a dark one a little way off, and a line; the very first names and those that are lit stay beside it if that is worse
@@ -750,11 +802,11 @@ namespace Why.Frontier
             for (int r = 0; r < 2 && best > clear && off; r++)
             {
                 if (n.Says[r] == null) continue;
-                float w = n.Em[r] * size, h = n.High[r] * size, least = 0.35f + r * Second, reach = Mathf.Max(n.Half.x, n.Half.y), far = 80 * unit;
+                float w = n.Em[r] * size, h = n.High[r] * size + below, broad = Mathf.Max(w, button.x), least = 0.35f + r * Second, reach = Mathf.Max(n.Half.x, n.Half.y), far = 80 * unit;
                 // the place it has comes first
                 for (int k = n.Place == Away && r == n.Rows ? -1 : 0; k < round.Length; k++)
                 {
-                    Vector2 to = k < 0 ? n.Goal : round[k] * unit;
+                    Vector2 to = k < 0 ? n.Goal - Letters(default, n.Goal.x < 0 ? -1 : 1, broad - w, below) : round[k] * unit;
                     // they lie in order: all that follow cost more
                     if (k >= 0 && least + (to.magnitude - reach) / far >= Mathf.Min(best, most)) break;
                     if (Mathf.Abs(to.x) < n.Half.x + 12 * unit && Mathf.Abs(to.y) < n.Half.y + h) continue;
@@ -762,11 +814,12 @@ namespace Why.Frontier
                     // and at another height one would think that it stands there
                     float cost = least + ((to - shore).magnitude + 0.25f * Mathf.Abs(to.y)) / far - (k < 0 ? keep : 0);
                     if (cost >= best || cost >= most) continue;
-                    Rect q = At(from, to.x < 0 ? -1 : 1, w, h);
-                    if ((cost += 6 * Covered(q)) >= best || !Room(Wider(q))) continue;
+                    Rect q = At(from, to.x < 0 ? -1 : 1, broad, h);
+                    if ((cost += 6 * Covered(q)) >= best || q.yMin < button.z || !Room(Wider(q))) continue;
                     if ((cost += Crossed(q) + 0.9f * Along(from, end)) >= best) continue;
                     if ((cost += Astray(n.Of, q, lit)) >= best || (cost += Struck(n.Of, from, end, lit)) >= best) continue;
-                    (best, place, rows, found, at) = (cost, Away, r, q, to);
+                    if (below > 0 && (cost += OnCrown(n, q, button, rings)) >= best) continue;
+                    (best, place, rows, found, at) = (cost, Away, r, q, Letters(to, to.x < 0 ? -1 : 1, broad - w, below));
                 }
             }
 
@@ -931,7 +984,7 @@ namespace Why.Frontier
                 if (n.Want)
                 {
                     if (!Measure(n)) continue;
-                    Vector2 goal = n.Place == Away ? n.Goal : n.Goal = Spot(n, n.Place, n.High[n.Rows] * n.Spec.SizePx * unit);
+                    Vector2 goal = n.Place == Away ? n.Goal : n.Goal = Stands(n, n.Place, n.Rows);
                     if ((n.At - goal).sqrMagnitude > 0.04f)
                     {
                         n.At = Vector2.Lerp(n.At, goal, glide);

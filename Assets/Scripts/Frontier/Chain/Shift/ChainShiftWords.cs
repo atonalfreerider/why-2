@@ -56,7 +56,7 @@ namespace Why.Frontier
             ("10% to 21% of a fast growing output", "China's sales abroad: from 10% to 21% of its output"), ("one firm of over 1,000,000 people became eight", "One firm became eight"), ("over $35 to below $10 a barrel", "From over $35 to under $10 a barrel"),
             ("$20bn of damage", "$20 billion of damage"), ("sales abroad rose from 21% to 33% of its output", "China's sales abroad: from 21% to 33% of its output"), ("0 to 1.31 billion a year", "1.3 billion sold in 2015"),
             ("4% to 24% of US gas", "From 4% to 24% of America's gas"), ("$0 to $7.9bn a year by 2015", "Amazon alone: from $0 to $7.9 billion a year"), ("a third to almost nothing", "From a third of Japan's electricity to almost none"),
-            ("7% to 38% of the corn, 2001 to 2018", "By 2018, three years after: 38% of the corn"), ("64% of the land in drought, $30bn lost", "$30 billion lost"), ("$957bn in one year", "$957 billion spent in one year"),
+            ("7% to 38% of the corn, 2001 to 2018", "38% of the corn by 2018, three years later"), ("64% of the land in drought, $30bn lost", "$30 billion lost"), ("$957bn in one year", "$957 billion spent in one year"),
             ("$3.24 to $40.34 for the same heat", "From $3 to $40 for the same gas"), ("2.5% to 27% to 11%", "America's average tariff: from 2.5% to 11%"), ("21.6m to 5.1m barrels a day", "From 21.6 to 5.1 million barrels a day"),
             ("$0.74 to $0.12 a watt", "From 74 to 12 cents a watt")
         };
@@ -175,7 +175,20 @@ namespace Why.Frontier
         /// <summary>What had many leaves before, and is not in the tree of the later year because nobody has counted it there.</summary>
         internal static string Uncounted(int year)
         {
-            string all = And(ChainShift.Uncounted);
+            // each word once, and not the word the sentence over it has just named (two things may go by one)
+            HashSet<string> named = new HashSet<string>(StringComparer.Ordinal);
+            foreach (ChainNet.Node[] of in new[] { ChainShift.Outcome.Up, ChainShift.Outcome.Down })
+            {
+                foreach (ChainNet.Node n in of) named.Add(ChainWords.Call(ChainShift.Known(n)));
+            }
+
+            List<ChainNet.Node> left = new List<ChainNet.Node>();
+            foreach (ChainNet.Node n in ChainShift.Uncounted)
+            {
+                if (named.Add(ChainWords.Call(ChainShift.Known(n)))) left.Add(n);
+            }
+
+            string all = And(left);
             return all == null ? "" : $"Not counted in {year}: {all}.";
         }
 
@@ -194,8 +207,10 @@ namespace Why.Frontier
             }
 
             if (names.Count > 3) names.RemoveRange(3, names.Count - 3);
-            string whose = !ChainState.Net.Today && Abroad(p) ? " are Japan's and" : "";
-            return names.Count == 0 ? "" : $"Those it moved{whose} do not stand in this tree: {string.Join(", ", names)}.";
+            if (names.Count == 0) return "";
+            // a past tree may have a coal and a gas of its own: it must be said whose these were
+            if (!ChainState.Net.Today && Abroad(p)) return $"It moved Japan's {And(names)}.\nThis tree is America's.";
+            return $"Those it moved do not stand in this tree: {string.Join(", ", names)}.";
         }
 
         static readonly List<ChainNet.Node> whom = new List<ChainNet.Node>();
@@ -212,6 +227,11 @@ namespace Why.Frontier
             if (of.Count == 0) return null;
             List<string> names = new List<string>();
             foreach (ChainNet.Node n in of) names.Add(ChainWords.Call(ChainShift.Known(n)));
+            return And(names);
+        }
+
+        static string And(List<string> names)
+        {
             // "games, phones and PCs"
             int pair = names.FindIndex(n => n.Contains(" and "));
             if (pair < 0) return names.Count > 1 ? string.Join(", ", names.GetRange(0, names.Count - 1)) + " and " + names[names.Count - 1] : names[0];

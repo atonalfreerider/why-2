@@ -639,7 +639,7 @@ namespace Why.Frontier
             Keyboard kb = Keyboard.current;
             bool free = FrontierMode.Now == Mode.Why && FrontierState.Picked == null && Unlit && ChainRing.Staged == null && !FrontierWalk.Running && !FrontierState.Placing;
             strayed = free && !rig.Flying && (strayed || rig.UserActive);
-            if (free && let && strayed && kb != null && kb.escapeKey.wasPressedThisFrame && !HudKit.TypingInField()) rig.FlyTo(ChainRoot.Opening(), 1.4f);
+            if (free && let && strayed && kb != null && kb.escapeKey.wasPressedThisFrame && !HudKit.TypingInField() && !HudViews.HasEscape) rig.FlyTo(ChainRoot.Opening(), 1.4f);
             let = free;
         }
 

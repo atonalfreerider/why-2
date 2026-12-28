@@ -31,9 +31,10 @@ Nothing that was listed is open.
 - The state's band comes in from the screen edge (seen at 16:9; read for wider).
 - AI money's losers keep the file's order and read "Holds back" (seen).
 - Nobody had looked at this state: pictures have now been looked at, desktop and phone.
-- A push abroad moves and names nothing on a past tree of America, and the quiet line says those it moved are Japan's (seen).
+- A push abroad moves and names nothing on a past tree of America and breaks no ground there; the quiet lines say what it moved of Japan's and that this tree is America's (seen).
+- After a step "Not counted" names each thing once, and nothing the sentence above has named (seen: the step to 1929 says nothing of it now).
 - After Play the first step comes within half a second; Play at the last year begins again at the first (first half seen in a film, second read).
-- Corn's line now says "By 2018, three years after" (seen).
+- Corn's line now says "38% of the corn by 2018, three years later" (seen).
 
 ## Could not be decided
 - Which pushes a skip over several years tells: the ranking has changed, but only the first push of 1900 to today was caught (the assembly line, over the world's tree).

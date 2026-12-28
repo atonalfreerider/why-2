@@ -5,7 +5,7 @@ made by build_hegemony.py: run that first), with the high ground where the light
 
 Where the lands lie is taken from the land.json that is there: a layout is not found twice alike, and every file with places in it hangs on this one.
 Only --layout looks for new places; after it, make those files again (build.py, build_rivers.py, build_companies.py, build_sky.py, build_future.py,
-build_power.py).
+build_power.py). After new shares of power it is needed: a run whose lands would grow into each other in their old places stops and says so.
 
 What the ground stores is not a height but a rank: t = -log10(share of the land's people who own more). t = 1: one in ten owns more; t = 2: one in a
 hundred. The app turns the rank into money with the land's own wealth curve for the year shown, so the same ground rises and sinks with time.
@@ -32,6 +32,7 @@ N = 512                    # texels a side of a tile
 WEST = .25             # world units: the map as large as its people reaches further east than the others. So far west it is laid, to lie in the same picture
 LAND_PER_MILLION = np.pi * .030 ** 2   # square world units for a million people where the map is as large as its people, and all lands together: the people of 2025
 MARGIN = .16               # world units of sea kept round a land in its tile (the shore's glow, the water's depth)
+TOUCH = .01                # so deep two coasts may reach into each other in the places of land.json: a new layout leaves no more
 LATER = [2030, 2040, 2050]             # years after the last measured one
 
 
@@ -596,14 +597,35 @@ def write(tiles, pos, power):
     json.dump(meta, open(os.path.join(OUT, "land.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 
+def reached(tiles, pos, power):
+    """The two lands that reach deepest into each other in any measure and step: (how deep in world units, measure, step, tile, tile)."""
+    shore = Shore(tiles)
+    area = np.array([q["area"] for q in tiles])
+    deepest = (0., None, None, None, None)
+    for m, P in pos.items():
+        for k in range(len(P)):
+            g = np.sqrt(np.array([power.areas(m, k)[q["id"]] for q in tiles]) / area)
+            for i in range(len(tiles)):
+                for j in range(len(tiles)):
+                    if i == j or np.hypot(*(P[k][i] - P[k][j])) > shore.reach[i] * g[i] + shore.reach[j] * g[j]: continue
+                    d = float(shore.inside(i, j, P[k], g)[0].max())
+                    if d > deepest[0]: deepest = (d, m, k, tiles[i]["id"], tiles[j]["id"])
+    return deepest
+
+
 def placed(tiles, power):
-    """Where the lands lie, as land.json has it, for every measure and step."""
+    """Where the lands lie, as land.json has it, for every measure and step. Stops where they no longer fit there."""
     d = json.load(open(os.path.join(OUT, "land.json"), encoding="utf-8"))
     ids, order = [t["id"] for t in d["tiles"]], [q["id"] for q in tiles]
     if sorted(ids) != sorted(order) or d["years"] != power.years + LATER or sorted(m["id"] for m in d["maps"]) != sorted(power.measures):
         sys.exit("land.json has other tiles, years or measures than the data now: run land.py --layout for new places")
     of = [ids.index(t) for t in order]
-    return {m["id"]: np.array(m["at"])[of].transpose(1, 0, 2) + (WEST if m["id"] == "people" else 0, 0) for m in d["maps"]}
+    pos = {m["id"]: np.array(m["at"])[of].transpose(1, 0, 2) + (WEST if m["id"] == "people" else 0, 0) for m in d["maps"]}
+    deep, measure, k, a, b = reached(tiles, pos, power)
+    if deep > TOUCH:
+        sys.exit(f"the lands have other sizes than the places of land.json were found for: {a} reaches {deep:.3f} into {b} "
+                 f"({measure}, {int(d['years'][k])}): run land.py --layout for new places")
+    return pos
 
 
 def keep(tiles, pos, path):
@@ -619,20 +641,11 @@ if __name__ == "__main__":
     power = Power()
     # where the lands lay when the map was as large as its people: that map stays, as "people"
     was = json.load(open(os.path.join(HERE, "layout-people.json"), encoding="utf-8"))["at"]
-    if "--layout" in sys.argv and os.path.exists(CACHE):         # same shapes and ranks, new places
-        tiles, _ = cached(CACHE)
-        r = np.load(os.path.join(HERE, "land-ranks.npz"))
-        for q in tiles: q["t"], q["top"] = r[q["id"]], float(r[q["id"]].max())
-        pos = layout(tiles, power, was)
-        keep(tiles, pos, CACHE)
-        write(tiles, pos, power)
-        print(round(time.time() - t0, 1), "s")
-        sys.exit()
     if "--fields" in sys.argv:         # same shapes and places, new ranks
         tiles = cached(CACHE)[0]
         fields(tiles)
         pos = placed(tiles, power)
-    else:                              # new shapes and ranks; new places only where there are no shapes of an earlier run to lay out (--layout)
+    else:                              # new shapes and ranks, never the cached ones: they may be of other tiles or sizes; new places with --layout
         tiles = build(power)
         pos = layout(tiles, power, was) if "--layout" in sys.argv else placed(tiles, power)
         keep(tiles, pos, CACHE)

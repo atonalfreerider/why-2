@@ -16,16 +16,13 @@ namespace Why.Matter
 
         const string Next = "Each blade is a thousand\ntimes wider than the next.";
 
-        /// <summary>What the two bright lines in every gap say, where the camera is near enough to tell them from the others.</summary>
-        const string Between = "The two bright lines between";
-
         /// <summary>The sentence of a view on a wide screen or a tall one, the size of the blade near whose tip it stands, and on which side of that it is looked for first
         /// (degrees from the right, against the clock).</summary>
         static readonly (string view, bool tall, double size, float side, string words)[] Readings =
         {
             ("overview", false, 6, 180, Next), ("overview", true, 3, 90, Next),
-            ("cosmos", false, 9, 60, "Each blade is a thousand times wider than the next.\n" + Between + " them: ten times, a hundred times."),
-            ("cosmos", true, SpaceLaw.GreatestSize, 90, Next + "\n" + Between + ":\nten times, a hundred times.")
+            ("cosmos", false, 9, 60, "Each blade is a thousand times wider than the next.\nThe two bright lines between them: ten times, a hundred times."),
+            ("cosmos", true, SpaceLaw.GreatestSize, 90, Next)
         };
 
         const float ReadingPx = 17;

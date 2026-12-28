@@ -420,12 +420,12 @@ namespace Why.Laws
 
         static readonly int KeptId = Shader.PropertyToID("_WhySpaceKept"), KeptById = Shader.PropertyToID("_WhySpaceKeptBy");
 
-        /// <summary>How far round them the blades of space come back (canvas units).</summary>
-        const float Dusk = 76;
+        /// <summary>How far over them and beside them the blades of space come back (canvas units).</summary>
+        const float DuskOver = 150, DuskBeside = 190;
 
         Vector4 keptRoom, keptBy;
 
-        /// <summary>No blade of space runs behind the small rules: they stand on black.</summary>
+        /// <summary>No blade of space runs behind the small rules: they stand on black. Beside them the blades hang on down, for they have no end.</summary>
         void Darken(Camera cam)
         {
             Vector4 room = keptRoom, by = default;
@@ -438,12 +438,10 @@ namespace Why.Laws
                     if (r.width > 0) all = Rect.MinMaxRect(Mathf.Min(all.xMin, r.xMin), Mathf.Min(all.yMin, r.yMin), Mathf.Max(all.xMax, r.xMax), Mathf.Max(all.yMax, r.yMax));
                 }
 
-                // and from there to the edges of the screen and to the present: no loose end of a blade hangs beside them
                 Vector2 size = UiFactory.CanvasSize;
-                Vector3 now = cam.WorldToScreenPoint(GraphWarp.ToWorld(DeepTime.NowArc, 0, 0));
-                all = Rect.MinMaxRect(Mathf.Min(0, all.xMin), Mathf.Min(0, all.yMin), now.z > 0 ? Mathf.Clamp(now.x / UiFactory.CanvasScale, all.xMax, size.x) : all.xMax, all.yMax);
+                all = Rect.MinMaxRect(Mathf.Min(0, all.xMin), Mathf.Min(0, all.yMin), all.xMax, all.yMax);
                 room = new Vector4(all.center.x / size.x, all.center.y / size.y, 0.5f * all.width / size.x, 0.5f * all.height / size.y);
-                by = new Vector4(Dusk / size.y, alpha, 0, 0);
+                by = new Vector4(DuskBeside / size.y, DuskOver / size.y, alpha, 0);
             }
 
             if (room == keptRoom && by == keptBy) return;

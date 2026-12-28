@@ -54,8 +54,8 @@ Shader "Why/SpaceBlade"
     #define WHY_BLADES 16
     float _WhySpaceOpen[WHY_BLADES];
 
-    // the room the small rules have before the blades (RootsLayer): its middle and half its size in shares of the screen; there no blade shows, and over so much
-    // of the screen's height they come back; how much of all that
+    // the room the small rules have before the blades (RootsLayer): its middle and half its size in shares of the screen; there no blade shows; and how far
+    // beside and over it they come back (shares of the screen's height), how much of all that
     float4 _WhySpaceKept, _WhySpaceKeptBy;
 
     struct Attributes
@@ -182,8 +182,8 @@ Shader "Why/SpaceBlade"
     // none of a blade shows in the room the small rules have before it (RootsLayer)
     float Kept(float4 posCS)
     {
-        float2 off = max(abs(GetNormalizedScreenSpaceUV(posCS) - _WhySpaceKept.xy) - _WhySpaceKept.zw, 0.0) * float2(_ScreenParams.x / _ScreenParams.y, 1.0);
-        return lerp(1.0, smoothstep(0.0, max(_WhySpaceKeptBy.x, 1e-4), length(off)), _WhySpaceKeptBy.y);
+        float2 off = max(abs(GetNormalizedScreenSpaceUV(posCS) - _WhySpaceKept.xy) - _WhySpaceKept.zw, 0.0) * float2(_ScreenParams.x / _ScreenParams.y, 1.0) / max(_WhySpaceKeptBy.xy, 1e-4);
+        return lerp(1.0, smoothstep(0.0, 1.0, length(off)), _WhySpaceKeptBy.z);
     }
 
     // the share of its light a blade keeps so deep under its rim (BladeForm.Light)

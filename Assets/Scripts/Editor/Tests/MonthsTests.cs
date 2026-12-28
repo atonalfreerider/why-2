@@ -82,6 +82,7 @@ namespace Why.Tests
             StringAssert.StartsWith("1 \u00D7 10<sup>", MonthsNumbers.Digits(9.9999998e26, 4), "not ten times the power below");
             StringAssert.Contains(">27<", MonthsNumbers.Digits(9.9999998e26, 4));
             StringAssert.DoesNotContain("^", MonthsNumbers.Raised("A training run of more than 10^27 calculations is known."));
+            Assert.AreEqual("The best mark on <nobr>ARC-AGI-3</nobr> is 95 per cent or more.", MonthsNumbers.Raised("The best mark on ARC-AGI-3 is 95 per cent or more."));
         }
 
         [Test]

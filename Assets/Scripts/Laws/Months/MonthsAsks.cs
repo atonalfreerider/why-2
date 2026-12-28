@@ -162,7 +162,27 @@ namespace Why.Laws
                 bool first = true;
                 foreach (Plate q in plates) first &= Column(q.Data.said) != Column(p.Data.said) || q.At.y >= p.At.y;
                 Vector2 end = first ? p.At - new Vector2(0, 0.5f * p.Size.y + 2) : p.At + new Vector2(middle < p.At.x ? -half - 3 : half + 3, -0.1f * p.Size.y);
-                Hair(new Vector2(middle, foot + 8), end, 0.42f, ClockMesh.OnlyWith(p.Index), 0.7f, 8);
+                Vector2 from = new Vector2(middle, foot + 8);
+                if (!first)
+                {
+                    // where the next stack stands in the way it comes down in the gap before it
+                    int side = middle < p.At.x ? -1 : 1, next = Column(p.Data.said) + side;
+                    float gap = askLeft + (side > 0 ? next : next + 1) * (askRight - askLeft) / 10, high = float.PositiveInfinity;
+                    foreach (Plate q in plates)
+                    {
+                        if (Column(q.Data.said) == next) high = Mathf.Min(high, q.At.y - 0.5f * q.Size.y - 14);
+                    }
+
+                    if (side * (middle - gap) > 0 && high < end.y && Mathf.LerpUnclamped(from.y, end.y, (gap - from.x) / (end.x - from.x)) > high)
+                    {
+                        Vector2 knee = new Vector2(gap, high), low = new Vector2(gap, end.y);
+                        Hair(from, knee, 0.42f, ClockMesh.OnlyWith(p.Index), 0.7f, 8);
+                        Hair(knee, low, 0.42f, ClockMesh.OnlyWith(p.Index), 0.7f, 8);
+                        from = low;
+                    }
+                }
+
+                Hair(from, end, 0.42f, ClockMesh.OnlyWith(p.Index), 0.7f, 8);
             }
         }
 

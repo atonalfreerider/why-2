@@ -69,8 +69,12 @@ namespace Why.Laws
         /// <summary>Ten to a power, its power raised.</summary>
         static string Ten(string power) => "10<sup><size=135%>" + power + "</size></sup>";
 
-        /// <summary>The words of a question with its powers of ten raised: the file writes 10^27.</summary>
-        public static string Raised(string text) => text.IndexOf("10^", StringComparison.Ordinal) < 0 ? text : Regex.Replace(text, @"10\^(\d+)", m => Ten(m.Groups[1].Value));
+        /// <summary>The words of a question as they are shown: powers of ten raised, for the file writes 10^27, and a name with its number, ARC-AGI-3, never on two lines.</summary>
+        public static string Raised(string text)
+        {
+            if (text.IndexOf("10^", StringComparison.Ordinal) >= 0) text = Regex.Replace(text, @"10\^(\d+)", m => Ten(m.Groups[1].Value));
+            return text.IndexOf('-') < 0 ? text : Regex.Replace(text, @"\b[A-Z][\w-]*-\d+\b", "<nobr>$0</nobr>");
+        }
 
         /// <summary>
         /// How finely a forecast is written: as many digits as tell its lowest from its highest. An end that is where the line stands today is

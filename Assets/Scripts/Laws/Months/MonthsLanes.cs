@@ -36,7 +36,7 @@ namespace Why.Laws
             // upright the roads end where the longest range of the sheet needs the room
             int longest = 0;
             for (int i = 0; tall && i < many; i++) longest = Mathf.Max(longest, MonthsNumbers.Letters(Reach(all[from + i].Data)));
-            float left = tall ? 14 : 24 + Mathf.Clamp(0.172f * canvas.x, 300, 380), words = canvas.x - (tall ? Mathf.Clamp(6.7f * longest + 12, 112, 150) : Mathf.Clamp(0.19f * canvas.x, 330, 390));
+            float left = tall ? 14 : 24 + Mathf.Clamp(0.172f * canvas.x, 300, 380), words = canvas.x - (tall ? Mathf.Clamp(6.7f * longest + 12, 112, 168) : Mathf.Clamp(0.19f * canvas.x, 330, 390));
             float right = words - (tall ? 10 : 34), now = Mathf.Lerp(left, right, tall ? 0.70f : 0.72f), start = Book.today - 2, thick = tall ? 3.2f : 6.6f;
             Grain grain = tall ? new Grain { Along = 7, Inner = 14, Outer = 16, Long = 7.5f, Thick = 2.3f } : new Grain { Along = 11, Inner = 24, Outer = 26, Long = 15, Thick = 4.6f };
             float letters = tall ? 14 : 16.5f, small = tall ? 14 : 15;

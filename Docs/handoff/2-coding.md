@@ -105,7 +105,6 @@ From the builders' own notes, not checked again. Take one when you are in the fi
 - Bold words are drawn thicker, not cut anew, and stand too far apart without `<cspace=-0.04em>`: a new bold sentence needs it, a single number does not.
 - British spelling holds in the newer data; the older economy scene's data still have American words.
 - The hairdresser's "At work" lands on shops. A card's "more" ("What nobody writes down", `ChainWords.Plain`) was never looked at.
-- Ships' lanes cross the edge of the land on Vulkan (`FrWall.shader`, `Mark`).
 - Flights from the map to the Tree and to a person take six seconds and more. "Show me how" stands close to the golden ring on the phone.
 - "Turkey to Central Asia" is called "Rest of Europe" in 1985 and 1990; on the phone the map's headline lies over the clock's blue strands.
 - Search ranks by the beginning of a word, not by importance. A click on Australia from the clock does not open the present. Seven cities share a place on the map.

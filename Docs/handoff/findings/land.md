@@ -1,5 +1,5 @@
 # The map whose lands are as large as their power: what is still open
-State: checked and mended on 27 December 2026 (order S28). "Seen": in a picture of the running app. "Read": in the code or data.
+State: checked and mended on 27 December 2026 (order S28, and what a second reader found). "Seen": in a picture of the running app. "Read": in the code or data.
 
 ## Open, worst first
 ### 1. On a phone the map is still a small strip (serious; seen)
@@ -7,6 +7,9 @@ The lands fill about 920 by 420 pixels of 1080 by 1920. The numbers the finding 
 
 ### 2. In 1990 Japan still looks larger than the Soviet Union (small; seen)
 The numbers say 12 and 14 of 100. The numbers the finding gave (pitch 58, distance 10.6) are in use already (FrontierView.cs); Japan stands in front and is tall, and still reads as larger. **Do:** nothing short of a steeper view of all lands, which changes the first picture of the map.
+
+### 3. On a phone "Britain" stands on the water against the east coast of the United States (small; seen)
+In 2026 and 2045. Britain is too small there to carry its name, so the name goes onto the water (Assets/Scripts/Frontier/FrontierLandNames.cs, `Afloat`), and the nearest free water reads as America's coast. Older than S28. **Do:** decide whether an upright screen leaves such a name out or draws a line from it to its land; both change how the map is named.
 
 ## Repaired since
 - 2050 is a loose field with no walls, under All and the levers (seen).
@@ -22,7 +25,7 @@ The numbers say 12 and 14 of 100. The numbers the finding gave (pitch 58, distan
 - Not a fault: the hint covers a name only because the pointer rests on the name.
 - No "0.0 to 0.0", no companies in lever views; "1980" and "2050" can be pressed; the 1991 line ends by 1994 (seen or read).
 - World view: America's ground no longer looks like a crowd of lights (seen).
-- No names on foreign lands in the views tried (seen; not all years and levers).
+- No names on foreign lands in the views tried, wide (seen; not all years and levers). Upright see point 3.
 - "How it is ruled" is offered only near today (read; 1985 cards seen without it).
 - "Rest of Europe" and "Today's EU" before the 1990s, with cards naming Switzerland, Norway and Moscow's alliance; picking the Soviet Union lights its islands (seen, read).
 - Sea roads are kept afloat and go by the Cape only from late 2023 (read).
@@ -41,6 +44,12 @@ The numbers say 12 and 14 of 100. The numbers the finding gave (pitch 58, distan
 - Upright, the clock's strands under the map's sentence are shaded (seen).
 - "Rest of Europe" in 1985 and 1990 is meant: Central Asia was Soviet then, and the card says who is counted (seen; not a fault).
 - Cities that share a place: of 119, only Rio de Janeiro lost its name, climbing to São Paulo's mountain; it now has its own (seen). Seven were not found.
+- Upright, under an open card the map is no longer dimmed by the deep shade of the corner (seen).
+- Upright, the map that moved up for a card comes down when the card is closed, unless the viewer has moved it since (seen).
+- A picked land stays stepped aside when "Where" is pressed again or its view is chosen again, and Escape brings the map back to where it was (seen).
+- Upright, the walk's stop on powers no longer covers the ruler's "$1 trillion", and it names China beside the European Union, both at 14 (seen).
+- Every company is tied by its thread also from nearer, from a distance of 3.4, and so is a picked one seen from afar (seen).
+- Not a fault: in a later year the soldiers' sentence over open sea names the nearest land, as the headline does (read, seen).
 
 ## Could not be decided
 - Whether the year rests at the end of 1991, and top and foot years agree while running: needs a moving year.

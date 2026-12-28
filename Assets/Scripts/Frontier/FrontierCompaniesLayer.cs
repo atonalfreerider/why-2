@@ -31,8 +31,8 @@ namespace Why.Frontier
         /// </summary>
         const float OpenFromPx = 100f, OpenPx = 160f, AsidePx = 84f;
 
-        /// <summary>From this camera distance on the bodies are seen with all lands at once, and are tied down to their own.</summary>
-        const float ThreadsFrom = 4.5f;
+        /// <summary>From this camera distance on a body floats over other lands than its own, and is tied down to it.</summary>
+        const float ThreadsFrom = 3.4f;
 
         /// <summary>How much of its light the land keeps behind an opened body.</summary>
         const float LandBehind = 0.09f;   // in linear light: seen, about a third, so that the lands' gold does not outshine the body's own
@@ -523,7 +523,7 @@ namespace Why.Frontier
             lifeTexture.Apply(false);
             crown = Mathf.MoveTowards(crown, picked != null ? 1 : 0, dt * 2);
             float threads = Mathf.Max(FrontierRoot.True, Mathf.InverseLerp(5f, 3.4f, d) * Mathf.Lerp(0.35f, 1, Mathf.InverseLerp(0.3f, 1f, d)));
-            if (picked == null) threads = Mathf.Max(threads, Mathf.InverseLerp(ThreadsFrom, 7f, d));
+            threads = Mathf.Max(threads, Mathf.InverseLerp(ThreadsFrom, 5f, d)); // which body has one is chosen above, also while one is picked
             Shader.SetGlobalVector(LookId, new Vector4(picked?.Index ?? -1, crown, threads, Mathf.InverseLerp(4.5f, 7.5f, d)));
 
             bool large = today > 0.01f;

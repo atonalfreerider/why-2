@@ -1,5 +1,5 @@
 # The map: colours, people and money: what is still open
-State: checked and mended on 27 December 2026 (order S28). "Seen": in a picture of the running app. "Read": in the code or data.
+State: checked and mended on 27 December 2026 (order S28, and what a second reader found). "Seen": in a picture of the running app. "Read": in the code or data.
 
 ## Open, worst first
 ### 1. In the first look India still shows a little more red than the table (small; seen)
@@ -24,7 +24,7 @@ A count of clearly coloured pixels (red/green/blue) gives India 48/42/10 against
 - Colours as light now come from one place in the frontier code and its shader include; the second gold named is no longer in the map (read).
 - The people asked to find the shares are now spread evenly, not by chance (read).
 - Before about 2005 a person lives from a group of work, not a 2025 job such as software (read).
-- A press on a person's head meets that person: heads are tested as FrPeople.shader draws them, the nearest to the eye first (seen: the old code met the neighbour behind).
+- A press on a person's head meets that person: heads are tested as FrPeople.shader draws them, the nearest to the eye first, also on a ridge before far ground or the sky, and only heads that are drawn (seen and counted in Delhi: the old code met the neighbour behind, or one who had no light).
 - Behind an opened company the lands keep about a third of their light, so their gold no longer outshines its own (seen for Coca-Cola and Walmart).
 - The streams above the map are steel and the sea is nearer to grey; the shore glow was grey already (seen).
 - A test compares the person's ground with the map's (`ThePersonStandsOnTheMapsGround`; run).

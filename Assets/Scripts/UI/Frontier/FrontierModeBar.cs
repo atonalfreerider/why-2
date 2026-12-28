@@ -38,7 +38,11 @@ namespace Why.UI
                 words[i] = new FrontierWord(bar, Modes[i].word, Modes[i].word, WordSize, FrontierUi.Quiet, () =>
                 {
                     if (FrontierMode.Now != mode) FrontierMode.Now = mode;
-                    else GraphRoot.Instance.Focus(FrontierRoot.View, 1.8f); // pressed again: from the start
+                    else
+                    {
+                        FrontierPlaces.Take(); // a flight like any other: what a card moved aside is no longer to be taken back
+                        GraphRoot.Instance.Focus(FrontierRoot.View, 1.8f); // pressed again: from the start
+                    }
                 }) { Reach = 6 };
             }
 

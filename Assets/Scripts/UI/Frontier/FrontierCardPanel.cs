@@ -531,6 +531,7 @@ namespace Why.UI
                 builtWidth = 0;
                 if (!open) card = null;
                 if (aside != 0 && FrontierState.Picked == null) Aside(rig, scale, 0);
+                if (down != null && FrontierState.Picked == null) Down(rig);
                 return;
             }
 
@@ -587,6 +588,7 @@ namespace Why.UI
                 flights = FrontierPlaces.Flights;
                 framed = false;
                 aside = 0;
+                down = null;
             }
 
             // what the card itself covers is brought out from under it, once, when nothing else moves the camera or the land; for
@@ -617,7 +619,12 @@ namespace Why.UI
                 Vector3 over = FrontierRoot.ToFrontier(pose.Target);
                 over.z = Mathf.Clamp(over.z, -5.5f, 5.5f);
                 pose.Target = FrontierRoot.ToWorld(over);
-                FrontierRoot.Fly(rig, pose, 0.9f);
+                CameraPose before = rig.Pose, after = FrontierRoot.Fly(rig, pose, 0.9f);
+                if (portrait && FrontierMode.Now == Mode.Where)
+                {
+                    if (down == null || !Still(before, up)) down = before;
+                    up = after;
+                }
             }
 
             edge.enabled = thread.enabled = ends.enabled = ring.enabled = tie > 0;
@@ -697,6 +704,23 @@ namespace Why.UI
         bool Stays(CameraRig rig) => (rig.Pose.Target - asideAt.Target).magnitude < 0.35f * rig.Pose.Distance && Mathf.Abs(Mathf.Log(rig.Pose.Distance / asideAt.Distance)) < 0.3f;
 
         CameraPose asideAt;
+
+        /// <summary>On a phone the map is drawn up over a card: where it stood before, and where that flight ends. Null: it was not.</summary>
+        CameraPose? down;
+
+        CameraPose up;
+
+        /// <summary>The card is gone: the map comes down to where it stood, unless the viewer has moved it since.</summary>
+        void Down(CameraRig rig)
+        {
+            if (FrontierMode.Now != Mode.Where || rig.Flying) return; // from another way to see one comes back to the lifted map first
+            if (flights == FrontierPlaces.Flights && Still(rig.Pose, up)) FrontierRoot.Return(rig, down.Value, 0.9f);
+            down = null;
+        }
+
+        static bool Still(in CameraPose a, in CameraPose b) =>
+            (a.Target - b.Target).magnitude < 0.05f * b.Distance && Mathf.Abs(Mathf.Log(a.Distance / b.Distance)) < 0.05f
+            && Mathf.Abs(Mathf.DeltaAngle(a.Yaw, b.Yaw)) < 2 && Mathf.Abs(a.Pitch - b.Pitch) < 2;
 
         static void Stretch(Image line, Vector2 from, float length, float thick, Quaternion turn, float alpha)
         {

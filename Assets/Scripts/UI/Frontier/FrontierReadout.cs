@@ -333,7 +333,8 @@ namespace Why.UI
             footFade.Show(!(portrait && (cardOpen || FrontierState.Placing || ChainScene.Now == Scene.Push || FrontierMode.Now == Mode.Next && NextState.Away)));
             footFade.Tick(dt);
             shade.enabled = !(FrontierMode.Now == Mode.Next && NextState.Away); // nothing lies under the words there, and the top lane runs through the corner
-            float deep = FrontierMode.Now == Mode.Where ? MapShade : PortraitShade;
+            // under a card or the panel for placing the map is drawn up into the upper half: the deep shade would lie on it
+            float deep = FrontierMode.Now == Mode.Where && !cardOpen && !FrontierState.Placing ? MapShade : PortraitShade;
             Vector2 cover = shade.rectTransform.sizeDelta;
             if (portrait && cover.y != deep) shade.rectTransform.sizeDelta = new Vector2(cover.x, deep);
             back.Tick(dt);

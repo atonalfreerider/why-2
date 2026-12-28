@@ -34,6 +34,32 @@ namespace Why.Frontier
         readonly MeshFilter[] nearFilters = new MeshFilter[FarLevel];
         readonly Mesh[] squares = new Mesh[4];
 
+        /// <summary>Of each close lattice where it lies now (its middle cell) and half its side, as the shader is told.</summary>
+        readonly Vector4[] origins = new Vector4[FarLevel];
+
+        static FrontierPeopleLayer instance;
+
+        /// <summary>
+        /// Whether the person of a cell has a light now. Each has one in one lattice only, the coarsest that holds them; a fine
+        /// lattice lies round the focus alone, so far from it only one in four, in sixteen and so on are drawn.
+        /// </summary>
+        public static bool Shows(int x, int y)
+        {
+            if (instance == null) return true;
+            int level = 0;
+            for (; level < FarLevel; level++)
+            {
+                Child(x >> (level + 1), y >> (level + 1), level + 1, out int cx, out int cy);
+                if (cx != x >> level || cy != y >> level) break;
+            }
+
+            if (level == FarLevel) return true;
+            if (!instance.nearRenderers[level].enabled) return false;
+            Vector4 o = instance.origins[level];
+            // at the rim a lattice fades out (FrPeople.shader): what is all but gone there cannot be met
+            return Mathf.Max(Mathf.Abs((x >> level) - o.x + 0.5f), Mathf.Abs((y >> level) - o.y + 0.5f)) < 0.96f * o.z;
+        }
+
         public override void Prepare(GraphContext ctx)
         {
             land = ctx.Shared<FrontierLand>(FrontierLand.SharedKey);
@@ -87,6 +113,7 @@ namespace Why.Frontier
         public override void Upload(GraphContext ctx)
         {
             if (land == null || !FrontierRoot.Ready) return;
+            instance = this;
             transform.SetParent(FrontierRoot.Transform, false);
             Shader shader = Shader.Find("Why/FrPeople");
             Bounds everywhere = new Bounds(new Vector3(0.4f, 0.6f, 0.1f), new Vector3(16, 6, 9));
@@ -171,7 +198,8 @@ namespace Why.Frontier
                 while (n < squares.Length - 1 && NearHalves[n] * apart * wide < reach) n++;
                 if (Application.isMobilePlatform) n = Mathf.Min(n, 1);
                 if (nearFilters[k].sharedMesh != squares[n]) nearFilters[k].sharedMesh = squares[n];
-                near[k].SetVector(OriginId, new Vector4(Mathf.Floor(focus.x / side), Mathf.Floor(focus.y / side), NearHalves[n], 0));
+                origins[k] = new Vector4(Mathf.Floor(focus.x / side), Mathf.Floor(focus.y / side), NearHalves[n], 0);
+                near[k].SetVector(OriginId, origins[k]);
                 near[k].SetFloat(FocusId, tile);
             }
         }

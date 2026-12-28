@@ -99,6 +99,8 @@ namespace Why.UI
             {
                 asked = false;
                 search.Write(word);
+                // closed again: upright the sheet that came with it goes too
+                if (word == null && sheet) HudViews.Close();
             }
             else if (asked && !shown && portrait && !quiet)
             {

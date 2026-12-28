@@ -593,10 +593,6 @@ namespace Why.UI
                 FrontierState.Picked = FrontierPlaces.City(e.City);
                 FrontierPlaces.GoCity(e.City);
             }
-            else if (e.Pick.Clicked != null)
-            {
-                e.Pick.Clicked();
-            }
             else
             {
                 // one is a person of today: from a past year of the Tree one goes to today, and comes back
@@ -607,7 +603,8 @@ namespace Why.UI
                     FrontierState.Year = FrontierState.Today;
                 }
 
-                FrontierPlaces.Meet(e.Pick);
+                if (e.Pick.Clicked != null) e.Pick.Clicked();
+                else FrontierPlaces.Meet(e.Pick);
             }
         }
     }

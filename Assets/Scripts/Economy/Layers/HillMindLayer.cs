@@ -100,8 +100,6 @@ namespace Why.Economy.Layers
             Words = new Color(.93f, .95f, .98f), Grey = new Color(.56f, .62f, .70f), RoseWords = new Color(1f, .47f, .62f), IceWords = new Color(.55f, .80f, 1f),
             GoldWords = new Color(1f, .77f, .34f);
 
-        static readonly Color ShardRose = new Color(.30f, .016f, .06f), ShardIce = new Color(.035f, .22f, .55f);
-
         // ------------------------------------------------------------------ what is drawn
 
         /// <summary>The numbers on screen: ten shares of the motive (wants first), the fear share, the year's shares of
@@ -149,7 +147,7 @@ namespace Why.Economy.Layers
         readonly Cut cut = new Cut();
         readonly TextMeshPro[] item = new TextMeshPro[10];
         TextMeshPro title, small, sentence, wantHead, fearHead, saves, spends, borrows, owns, owes, unit;
-        readonly int[] shards = new int[HeadShapes.Shards];
+        int[] shards;
         readonly float[] flash = new float[HeadShapes.Shards];
         Transform[] texts;
 
@@ -327,15 +325,7 @@ namespace Why.Economy.Layers
             head = new Head(content.transform, HeadShapes.Anyone, PeoplesData.Blue, 3300, "Mind head") { Run = .7f };
 
             // the shards behind belong to fear, those ahead to the wants
-            Vector3[] middles = HeadShapes.Middles;
-            var far = new float[HeadShapes.Shards];
-            for (int i = 0; i < HeadShapes.Shards; i++)
-            {
-                shards[i] = i;
-                far[i] = middles[i].z + .12f * middles[i].y;
-            }
-
-            Array.Sort(far, shards);
+            shards = Drives.ShardsBackFirst();
 
             Mesh bowlMesh = Unit(c => c.Bowl(Rose), "Bowl");
             cut.Fill = .42f;
@@ -491,7 +481,7 @@ namespace Why.Economy.Layers
 
         void PaintShard(int rank)
         {
-            Color c = rank < iceShown ? ShardIce : ShardRose;
+            Color c = rank < iceShown ? Drives.ShardIce : Drives.ShardRose;
             float f = flash[rank];
             if (f > 0) c = Color.Lerp(c, rank < iceShown ? new Color(.55f, .85f, 1f) : new Color(1f, .45f, .55f), f);
             head.Paint(shards[rank], c, 1);

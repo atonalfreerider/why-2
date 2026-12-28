@@ -185,7 +185,7 @@ namespace Why.Economy
             {
                 case "atom":
                     return Make(id, "One person, up close", who + ": the wants that pull their spending, the fears that push it, and where their income comes from.",
-                        KeyCode.None, (ready ? PersonFocus.Mind : place + Vector3.up * 8.5f) + Vector3.down * 3.2f, 150, 12, 30);
+                        KeyCode.None, ready ? PersonFocus.Mind : place + Vector3.up * PersonFocus.HeadHigh * .6f, 150, 12, 24);
                 case "dilemma":
                     return Make(id, "Cooperate or cheat?", name + ": each round both sides choose, blue to cooperate, red to cheat.",
                         KeyCode.None, (ready ? PersonFocus.Arena : place + new Vector3(-12, 5.5f, -5)) + Vector3.up * 2.4f, 155, 24, 27);

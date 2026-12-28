@@ -77,6 +77,18 @@ namespace Why.Economy.Draw
             if (At.localScale != all) At.localScale = all;
         }
 
+        /// <summary>Stands the stage before the camera as it is now, over the whole screen at a depth: a point of the layout
+        /// is the screen's pixel divided by <paramref name="pixel"/>, from the top left.</summary>
+        public void Over(Camera cam, float depth, float pixel)
+        {
+            float unit = 2 * depth * Mathf.Tan(cam.fieldOfView * .5f * Mathf.Deg2Rad) / Screen.height;
+            Transform eye = cam.transform;
+            At.SetPositionAndRotation(eye.position + eye.forward * depth + eye.rotation * new Vector3(-.5f * Screen.width * unit, .5f * Screen.height * unit, 0), eye.rotation);
+            float s = unit * pixel;
+            var all = new Vector3(s, s, s);
+            if (At.localScale != all) At.localScale = all;
+        }
+
         /// <summary>Words of so many of the layout's pixels, drawn after all forms; turn them to the camera each frame.</summary>
         public TextMeshPro Label(string name, float pixels, Color colour, TextAlignmentOptions align = TextAlignmentOptions.Center)
         {

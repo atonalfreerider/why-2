@@ -159,7 +159,8 @@ namespace Why
             foreach (Entry e in entries)
             {
                 e.Here = e.Views != null && Array.IndexOf(e.Views, view) >= 0 && !(ScreenLayout.IsPortrait ? e.Wide : e.Tall) && (tour || !e.InTour);
-                e.Barred = e.Views != null || (e.Not != null && Array.IndexOf(e.Not, view) >= 0) || (e.Only != null && e.Only != view);
+                // (the present has names of its own: close to a thing there one is close to nothing of the clock)
+                e.Barred = view == GraphRoot.Frontier || e.Views != null || (e.Not != null && Array.IndexOf(e.Not, view) >= 0) || (e.Only != null && e.Only != view);
             }
         }
 

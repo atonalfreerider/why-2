@@ -14,3 +14,6 @@ From track 1, 22 December 2026 · for track 2 · open (the owner said yes on 22 
 **Check.** One settled and one open question, wide and upright; a stranger is asked "Were they right?" and can answer.
 
 ## Answer
+
+Built on 28 December. **What we said** is the last word under "What next": the wall of all 628 locked forecasts, misses-first line at the top, the next to be read by name, and a card with the question, our range, the simple guess, the model, what came and who will tell; the data come through `Tools/frontier/predict/register/export.py` (`--check`).
+Left: nothing is due before spring 2027, so the read side has been seen only with made-up truths (`export.py --try`); nobody has yet been asked "Were they right?"; "Ways to see" has no tile for it and the guided walk no stop.

@@ -277,7 +277,7 @@ namespace Why.Laws
             if (quiet && !wasQuiet && Open) LawDesk.Show(null);
             wasQuiet = quiet;
             fade.Tick(GraphTime.Delta);
-            escape.Stand(Open && !HudKit.TypingInField());
+            escape.Stand(Open && !HudKit.TypingInField() && !Hud.SheetUp);
             if (!Open) return;
             if (escape.Pressed)
             {

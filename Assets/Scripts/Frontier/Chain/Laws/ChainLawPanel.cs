@@ -273,7 +273,7 @@ namespace Why.Frontier
         {
             bool playing = Playing;
             if (shut) open = shut = false;
-            Shield(playing && open && FrontierHud.Shown && !root.TourActive);
+            Shield(playing && open && FrontierHud.Shown && !root.TourActive && !Hud.SheetUp);
             if (playing != was)
             {
                 was = playing;

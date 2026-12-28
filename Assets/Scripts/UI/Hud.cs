@@ -97,6 +97,7 @@ namespace Why.UI
 
         static string said;
         static int sheetFrame = -9;
+        readonly EscapeShield escape = new EscapeShield();
 
         /// <summary>A sentence that stands under the view's name in place of its own, while a part of the view is looked at more closely
         /// (null: the view's own).</summary>
@@ -172,6 +173,7 @@ namespace Why.UI
 
         void OnDestroy()
         {
+            escape.Drop();
             if (root != null) root.FocusChanged -= OnFocusChanged;
         }
 
@@ -543,7 +545,17 @@ namespace Why.UI
 
         void HandleKeys(bool tour)
         {
-            if (help.Open || views != null && views.Open) sheetFrame = Time.frameCount;
+            bool sheet = help.Open || views != null && views.Open;
+            if (sheet) sheetFrame = Time.frameCount;
+            // Escape is the open sheet's, and nothing that lies under it hears the key (in the tour it is the director's)
+            escape.Stand(sheet && !tour);
+            if (escape.Pressed)
+            {
+                help.Show(false);
+                views?.Show(false);
+                return;
+            }
+
             Keyboard kb = Keyboard.current;
             if (kb == null || HudKit.TypingInField()) return;
 

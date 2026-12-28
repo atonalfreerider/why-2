@@ -422,14 +422,8 @@ namespace Why.UI
         /// <summary>Its keys. True: it took one.</summary>
         public bool Keys(Keyboard kb)
         {
-            if (kb.cKey.wasPressedThisFrame)
-            {
-                Toggle();
-                return true;
-            }
-
-            if (!Open || !kb.escapeKey.wasPressedThisFrame) return false;
-            Show(false);
+            if (!kb.cKey.wasPressedThisFrame) return false;
+            Toggle();
             return true;
         }
 

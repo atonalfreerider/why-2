@@ -246,7 +246,7 @@ namespace Why.Laws
             columnFade.Tick(dt);
             People(any && placed && open && !card, card);
 
-            escape.Stand(open && any && placed && !card && !HudKit.TypingInField());
+            escape.Stand(open && any && placed && !card && !HudKit.TypingInField() && !Hud.SheetUp);
             if (escape.Pressed)
             {
                 Show(false);

@@ -444,9 +444,13 @@ namespace Why.UI
         /// <summary>Tells the tour's panel placement where the legend block ends (canvas units above the bottom edge): the
         /// legend and, while they show (the space readout while it holds its slot), the readouts above it; bottom-left cards
         /// and the portrait sheet dock above it.</summary>
-        void ReportTop() => Director.PanelPlacement.LegendTop = beside ? bottomTarget + Height : bottomTarget + Height +
-            (SpaceHeld ? Between + space.sizeDelta.y : 0) +
-            (readoutFade != null && readoutFade.Shown ? Between + readout.sizeDelta.y : 0);
+        void ReportTop()
+        {
+            bool read = readoutFade != null && readoutFade.Shown;
+            Director.PanelPlacement.LegendTop = beside ? bottomTarget + Height : bottomTarget + Height +
+                (SpaceHeld ? Between + space.sizeDelta.y : 0) + (read ? Between + readout.sizeDelta.y : 0);
+            Director.PanelPlacement.LegendRight = left + Width + (beside && read ? HudKit.Gap + readout.sizeDelta.x : 0);
+        }
 
         /// <summary>Room between blocks that stand over each other: none for the universe's, which have no frames but the same rims.</summary>
         float Between => tierNames != null ? 0 : HudKit.Gap;

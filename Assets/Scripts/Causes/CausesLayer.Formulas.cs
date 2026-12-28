@@ -10,7 +10,8 @@ namespace Why.Causes
     /// <summary>
     /// The law at work on an arc of the chain, as its formula: where an arc at rest is long and deep enough and the book knows
     /// what carries it (<see cref="LawBook.Between"/>), the formula hangs at its lowest point, about as high as two lines of
-    /// small text, in the colour of the law's tier, on a dark ground of its own shape. Never over a date, a name or a sentence;
+    /// small text, in the colour of the law's tier, on a dark ground of its own shape. Where there is no room under or over a wide,
+    /// flat arc, it sits on it like the height on a contour line, and the arc runs behind it. Never over a date, a name or a sentence;
     /// three in a view at most, the clearest arcs first. It comes and goes with its arc; the pointer on it says the law's name,
     /// a click opens its card.
     /// </summary>
@@ -30,6 +31,12 @@ namespace Why.Causes
         /// </summary>
         const float NameRoom = 18f, FarthestFromArc = 26f;
 
+        /// <summary>
+        /// The same for one that sits on its arc, which says well enough whose it is; how far the arc may rise or fall behind it, as a
+        /// share of its height; and how far it stays from the end of the key's line (canvas units).
+        /// </summary>
+        const float NameRoomOn = 8f, FlatOn = 0.3f, KeyRoomOn = 60f;
+
         /// <summary>Where along its arc a formula is tried: at the middle, where it is lowest, first.</summary>
         static readonly float[] Along = { 0.5f, 0.4f, 0.6f, 0.3f, 0.7f };
 
@@ -48,6 +55,9 @@ namespace Why.Causes
 
             /// <summary>Half its size on screen, and where its middle stands from the arc's lowest point (px).</summary>
             public Vector2 Half, Off;
+
+            /// <summary>It sits on its arc.</summary>
+            public bool On;
 
             /// <summary>What its mesh was last made of: it is uploaded again only when that changes.</summary>
             public (Vector3 low, Vector2 half, Vector2 off, Color ink) Drawn;
@@ -213,7 +223,8 @@ namespace Why.Causes
                 if (f.Law == null || i >= most) continue;
                 // where it stands if that is still free, else another place on its arc; a little give, so that it does not come and
                 // go at the edge of the rules
-                f.Want = Fits(f.Arc, 0.9f) && (Free(cam, Padded(f.Rect(f.Arc.LowAt)), f) || Place(cam, f.Arc, f.Law, f, out f.Half, out f.Off));
+                f.Want = Fits(f.Arc, 0.9f) && (Free(cam, Padded(f.Rect(f.Arc.LowAt)), f, f.On ? f.Arc : null) ||
+                    Place(cam, f.Arc, f.Law, f, out f.Half, out f.Off, out f.On));
             }
 
             int standing = 0;
@@ -229,16 +240,18 @@ namespace Why.Causes
                 if (free == null) return;
                 Arc best = null;
                 Vector2 bestHalf = default, bestOff = default;
+                bool bestOn = false;
                 float score = 0;
                 foreach (Arc arc in route)
                 {
                     float s = arc.Length * arc.Drop;
                     if (s <= score || arc.Want <= 0 || arc.Alpha < 0.3f || !Fits(arc, 1)) continue;
                     Law law = LawOf(arc);
-                    if (law == null || Hung(law) || !Place(cam, arc, law, null, out Vector2 half, out Vector2 off)) continue;
+                    if (law == null || Hung(law) || !Place(cam, arc, law, null, out Vector2 half, out Vector2 off, out bool on)) continue;
                     best = arc;
                     bestHalf = half;
                     bestOff = off;
+                    bestOn = on;
                     score = s;
                 }
 
@@ -247,6 +260,7 @@ namespace Why.Causes
                 free.Law = LawOf(best);
                 free.Half = bestHalf;
                 free.Off = bestOff;
+                free.On = bestOn;
                 free.Want = true;
                 free.Fade = 0;
                 free.Drawn = default;
@@ -283,10 +297,11 @@ namespace Why.Causes
 
         /// <summary>
         /// The size of a law's formula and a free place for it by its arc: hung under it, at the lowest point if that is free, else
-        /// further along; else over it. Never on it. False where nowhere is free: then it is left out.
+        /// further along; else over it; else on it, where the arc runs flat behind it. False where nowhere is free: then it is left out.
         /// </summary>
-        bool Place(Camera cam, Arc arc, Law law, Formula self, out Vector2 half, out Vector2 off)
+        bool Place(Camera cam, Arc arc, Law law, Formula self, out Vector2 half, out Vector2 off, out bool onIt)
         {
+            onIt = false;
             float px = ScreenLayout.LabelScale;
             LawFormula f = law.formula;
             float s = Mathf.Clamp(FormulaHeight / Mathf.Max(f.h, 1), LeastEm / LawFormula.Letter, MostEm / LawFormula.Letter);
@@ -316,20 +331,33 @@ namespace Why.Causes
                 }
             }
 
+            foreach (float t in Along)
+            {
+                Vector2 on = way[Mathf.RoundToInt(t * (way.Count - 1))];
+                bool flat = true;
+                for (int i = 0; i < way.Count && flat; i++) flat = Mathf.Abs(way[i].x - on.x) > all.x || Mathf.Abs(way[i].y - on.y) <= FlatOn * 2 * half.y;
+                if (!flat || !Free(cam, new Rect(on - all, 2 * all), self, arc)) continue;
+                off = on - arc.LowAt;
+                onIt = true;
+                return true;
+            }
+
             return false;
         }
 
-        /// <summary>Nothing that says something stands there, and no arc runs through.</summary>
-        bool Free(Camera cam, Rect r, Formula self)
+        /// <summary>Nothing that says something stands there, and no arc runs through but the one it sits on, if it does.</summary>
+        bool Free(Camera cam, Rect r, Formula self, Arc behind = null)
         {
             float ui = ScreenLayout.UiScale, w = cam.pixelWidth, h = cam.pixelHeight, canvas = UiFactory.CanvasScale;
             if (r.xMin < 8 * ui || r.xMax > w - 8 * ui || r.yMax > h - 8 * ui) return false;
             // over the bar of views, and over the whole line of the key: what stands in it reads as part of it
-            float foot = Mathf.Max(Mathf.Min(LensFoot, 98f), Director.PanelPlacement.LegendTop + 6);
+            // (one that sits on its arc is read with the arc: it only keeps away from the end of that line)
+            float foot = Mathf.Min(LensFoot, 98f);
+            if (behind == null || r.xMin < (Director.PanelPlacement.LegendRight + KeyRoomOn) * canvas) foot = Mathf.Max(foot, Director.PanelPlacement.LegendTop + 6);
             if (r.yMin < foot * canvas) return false;
             // the title at the top left, and the buttons at the top right
             if (r.yMax > h - 110 * canvas && (r.xMin < 640 * canvas || r.xMax > w - 390 * canvas)) return false;
-            float room = NameRoom * ScreenLayout.LabelScale;
+            float room = (behind == null ? NameRoom : NameRoomOn) * ScreenLayout.LabelScale;
             Rect wide = Rect.MinMaxRect(r.xMin - room, r.yMin - room, r.xMax + room, r.yMax + room);
             if (root.Labels.Meets(wide)) return false;
             if (CausePanel.Current != null && CausePanel.Current.Covers(r)) return false;
@@ -342,7 +370,7 @@ namespace Why.Causes
 
             foreach (Arc arc in arcs)
             {
-                if (arc.Want <= 0 && arc.Alpha <= 0.05f) continue;
+                if (arc == behind || arc.Want <= 0 && arc.Alpha <= 0.05f) continue;
                 for (int i = 1; i < arc.Way.Count; i++)
                 {
                     if (Crosses(r, arc.Way[i - 1], arc.Way[i])) return false;

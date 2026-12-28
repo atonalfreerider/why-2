@@ -51,6 +51,9 @@ namespace Why.Director
         /// </summary>
         public static float LegendTop { get; set; }
 
+        /// <summary>Where that block ends on the right, canvas units from the left edge.</summary>
+        public static float LegendRight { get; set; }
+
         /// <summary>
         /// Landscape: where left-side panels begin, canvas units from the left edge, while something holds the screen's left
         /// edge for the stop on screen (the tour's picture cards, <see cref="UI.TourPictures"/>, which set it); 0, or anything

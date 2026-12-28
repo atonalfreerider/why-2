@@ -48,15 +48,18 @@ namespace Why.Matter
         /// <summary>The path's glow where it plunges, and how much brighter the light is that rises from an impact into life.</summary>
         const float PlungeIntensity = 1.5f, HeadFlow = 3.2f;
 
+        const float FadeSpeed = 1.2f;
+
         /// <summary>The path's hue: matter's red.</summary>
         static readonly Color PathColor = new Color(1f, 0.06f, 0.035f);
 
-        /// <summary>How much of each body's path a view shows (views not named: none), and how large the body itself (px at 1080p).</summary>
+        /// <summary>The views a body falls in, how much of the line of its fall each shows (none where it would lie among many lines or under a name: there one sees the
+        /// stone fall), and how large the body itself is (px at 1080p).</summary>
         static readonly Dictionary<string, (string view, float share, float px)[]> Shares = new Dictionary<string, (string, float, float)[]>
         {
-            ["theia"] = new[] { ("earth", 0.5f, 10.5f) },   // about half the Earth's width, beside the first Earth of that view
+            ["theia"] = new[] { ("earth", 0f, 10.5f) },   // about half the Earth's width, beside the first Earth of that view
             ["late_heavy_bombardment"] = new[] { ("earth", 0.35f, 7f) },
-            ["chicxulub"] = new[] { ("life", 0.6f, 6f), ("complex_life", 0.6f, 8f), ("mammals", 0.8f, 10f), ("kpg", 1f, 17f) }
+            ["chicxulub"] = new[] { ("life", 0f, 6f), ("complex_life", 0f, 8f), ("mammals", 0f, 10f), ("kpg", 1f, 17f) }
         };
 
         /// <summary>The paths' names in plain words, and those that ride along with their body.</summary>
@@ -118,6 +121,9 @@ namespace Why.Matter
             public MeshRenderer Renderer, RiseRenderer;
             public IdRange Ids;
             public float Target, Shown = -1, Radius, Flash;
+
+            /// <summary>How much of the bodies themselves is there.</summary>
+            public float There;
             public Anchor Anchor;
             public readonly List<Rock> Rocks = new List<Rock>();
 
@@ -141,9 +147,10 @@ namespace Why.Matter
             /// <summary>Its way as this frame has it: where it begins, where it bends to, where it strikes (along the path, outward).</summary>
             public Vector2 From, Bend, To;
 
-            /// <summary>Where it is just now in the world, and whether it is there at all.</summary>
+            /// <summary>Where it is just now in the world, whether it is there at all, and how free its place is (0: it passes before a name or behind an icon, and is not seen).</summary>
             public Vector3 At;
             public bool Flies;
+            public float Free = 1;
 
             /// <summary>How much of its way lies behind it (0..1).</summary>
             public float Share;
@@ -282,21 +289,102 @@ namespace Why.Matter
             return GraphWarp.OnPath(p.x, p.y, GraphStyle.MatterY, warp);
         }
 
+        static ImpactorLayer current;
+
+        void OnDestroy()
+        {
+            if (current == this) current = null;
+        }
+
+        /// <summary>So many pieces show the way of a fall to those who keep off it.</summary>
+        const int WayPieces = 16;
+
+        /// <summary>So high over its body the name of a world that falls reaches (px at 1080p).</summary>
+        const float NameOver = 22;
+
+        /// <summary>The ways of the worlds that come to us in a view, as its own camera sees them (pixels from the bottom left): for those who place something there.</summary>
+        public static void Falls(string view, in WarpState warp, in CameraPose pose, float wide, float high, List<Vector2[]> into)
+        {
+            if (current == null) return;
+            SpaceLaw law = SpaceLaw.For(view, warp);
+            foreach (Paths p in current.paths)
+            {
+                if (p.Rides == null || !Shares.TryGetValue(p.Id, out (string view, float share, float px)[] shares) || !Array.Exists(shares, s => s.view == view)) continue;
+                Rock rock = new Rock { Size = p.Rocks[0].Size, Strikes = p.Rocks[0].Strikes };
+                LayOut(rock, law);
+                Vector2[] way = new Vector2[WayPieces + 1];
+                for (int i = 0; i < way.Length; i++) way[i] = SpaceChain.Project(On(rock, i / (float)WayPieces, warp), pose, wide, high);
+                into.Add(way);
+                // (and its name rides over it)
+                Vector2 over = new Vector2(0, NameOver * LabelSystem.UiScale);
+                into.Add(Array.ConvertAll(way, at => at + over));
+            }
+        }
+
+        /// <summary>The way of a world that falls and has its name with it runs over a part of the screen as it is now (pixels from the bottom left).</summary>
+        public static bool FallsOver(Rect r)
+        {
+            if (current == null) return false;
+            Camera cam = GraphRoot.Instance.Rig.Cam;
+            Vector2 half = 0.5f * r.size + 3 * LabelSystem.UiScale * Vector2.one;
+            foreach (Paths p in current.paths)
+            {
+                if (p.Rides == null || p.Radius <= 0) continue;
+                Vector2 before = default;
+                for (int i = 0; i <= WayPieces; i++)
+                {
+                    Vector2 at = cam.WorldToScreenPoint(On(p.Rocks[0], i / (float)WayPieces, GraphWarp.Current));
+                    if (i > 0 && SpaceChain.Runs(before, at, r.center, half)) return true;
+                    before = at;
+                }
+            }
+
+            return false;
+        }
+
         /// <summary>The name of a body that comes slowly is gone this far on its way: what it strikes has names and lines of its own.</summary>
         const float NameLeaves = 0.72f;
 
         /// <summary>A name rides along with its body, and is gone with it or before it.</summary>
         bool Ride(Paths p, float alpha)
         {
-            bool hidden = p.Rocks.Count == 0 || p.Target <= 0 || p.Radius <= 0 || alpha < 0.5f || !p.Rocks[0].Flies || !p.Falls && p.Rocks[0].Share > NameLeaves || !names.There, moved = hidden != p.Rides.Hidden;
+            bool hidden = p.Rocks.Count == 0 || p.Radius <= 0 || alpha < 0.5f || !p.Rocks[0].Flies || !p.Falls && p.Rocks[0].Share > NameLeaves || !names.There || OnIcon(p.Rides, p.Rocks[0].At),
+                moved = hidden != p.Rides.Hidden;
             p.Rides.Hidden = hidden;
             if (hidden) return moved;
             p.Rides.Data = p.Rocks[0].At;
             return true;
         }
 
+        /// <summary>The breadth of a letter of a name, in its size, about.</summary>
+        const float LetterEm = 0.52f;
+
+        /// <summary>A name that rides would run into an icon.</summary>
+        static bool OnIcon(LabelSpec name, Vector3 at)
+        {
+            Vector2 p = GraphRoot.Instance.Rig.Cam.WorldToScreenPoint(at);
+            float px = LabelSystem.UiScale;
+            p += name.PixelOffset * px;
+            return MatterBodiesLayer.Covers(new Rect(p.x, p.y - 0.6f * name.SizePx * px, name.Text.Length * LetterEm * name.SizePx * px, 1.2f * name.SizePx * px), true);
+        }
+
+        /// <summary>The room round a stone that no name and no icon may have (px at 1080p), and how fast it goes out over one.</summary>
+        const float StoneRoom = 7, StoneFades = 4;
+
+        /// <summary>A stone goes out before it passes over a name or an icon.</summary>
+        static void Clear(Rock rock, float radius)
+        {
+            CameraRig rig = GraphRoot.Instance.Rig;
+            Vector3 p = rig.Cam.WorldToScreenPoint(rock.At);
+            float r = radius * rig.PixelsPerUnit(rock.At) + StoneRoom * LabelSystem.UiScale;
+            Rect place = new Rect(p.x - r, p.y - r, 2 * r, 2 * r);
+            bool free = !rock.Flies || !MatterBodiesLayer.Covers(place, true) && !GraphRoot.Instance.Labels.Meets(place);
+            rock.Free = Mathf.MoveTowards(rock.Free, free ? 1 : 0, GraphTime.Delta * StoneFades);
+        }
+
         public override void Upload(GraphContext ctx)
         {
+            current = this;
             names.ShadeWith(AddMesh, "NamesOfImpactors", GraphMaterials.QueueMatter + 2, MatterBodies.NameShade);
 
             // the impact that changed life: one line from the impact up to the life event it caused
@@ -387,7 +475,7 @@ namespace Why.Matter
             }
 
             if (!rock.Flies) return;
-            alpha *= Mathf.Clamp01(share / 0.05f);
+            alpha *= Mathf.Clamp01(share / 0.05f) * rock.Free;
             const float ahead = 0.004f;
             bool last = share > 1 - ahead;
             Vector3 place = rock.At = On(rock, share, GraphWarp.Current), near = On(rock, last ? share - ahead : share + ahead, GraphWarp.Current), way = last ? place - near : near - place;
@@ -458,10 +546,16 @@ namespace Why.Matter
             {
                 if (p.Material == null) continue;
                 float target = Highlighter.HasHighlight && Highlighter.IsHighlighted(p.Ids) ? 1f : p.Target;
-                float next = p.Shown < 0 ? target : Mathf.MoveTowards(p.Shown, target, GraphTime.Delta * 1.2f);
-                float alpha = Mathf.Clamp01(next / Mathf.Max(p.Target, 0.01f));
-                foreach (Rock rock in p.Rocks) Fly(rock, p.Radius, p.Flash, alpha);
-                if (p.Rides != null) rides |= Ride(p, alpha);
+                float next = p.Shown < 0 ? target : Mathf.MoveTowards(p.Shown, target, GraphTime.Delta * FadeSpeed);
+                p.There = Mathf.MoveTowards(p.There, p.Radius > 0 ? 1 : 0, GraphTime.Delta * 2 * FadeSpeed);
+                foreach (Rock rock in p.Rocks)
+                {
+                    // (many stones rain down without a line; the one world that comes has its name with it, and its way ends at the Earth)
+                    if (p.Rocks.Count > 1 && p.Radius > 0) Clear(rock, p.Radius);
+                    Fly(rock, p.Radius, p.Flash, p.There);
+                }
+
+                if (p.Rides != null) rides |= Ride(p, p.There);
                 if (next == p.Shown) continue;
                 p.Shown = next;
                 if (p.Renderer != null) p.Renderer.enabled = next > 0;

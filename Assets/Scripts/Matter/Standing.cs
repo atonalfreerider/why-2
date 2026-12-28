@@ -83,8 +83,12 @@ namespace Why
 
         public Vector3 Place => GraphWarp.ToWorld(Data.x, Data.y, Data.z) + Shift;
 
+        /// <summary>Where it is going to stand, and how large (world units): what keeps off it need not wait until it is there.</summary>
+        public Vector3 Goal => GraphWarp.ToWorld(nextData.x, nextData.y, nextData.z) + nextShift;
+        public float GoalRadius => nextRadius;
+
         /// <summary>A narrow screen has less room beside each.</summary>
-        public static float Narrow => Mathf.Clamp(ScreenLayout.Aspect / 1.2f, 0.62f, 1);
+        public static float Narrow => Mathf.Clamp(ScreenLayout.Aspect / 1.6f, 0.62f, 1);
 
         /// <summary>The way a pose looks.</summary>
         public static Quaternion Look(in CameraPose pose) => Quaternion.Euler(pose.Pitch, pose.Yaw, 0);

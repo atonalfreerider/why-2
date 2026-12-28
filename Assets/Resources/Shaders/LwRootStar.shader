@@ -51,7 +51,7 @@ Shader "Why/LwRootStar"
             {
                 float4 positionCS : SV_POSITION;
                 float2 uv : TEXCOORD0;
-                float2 at : TEXCOORD1;      // where on the screen
+                float3 at : TEXCOORD1;      // where on the screen
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 

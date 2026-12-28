@@ -5,8 +5,8 @@ using UnityEngine.Rendering;
 namespace Why.Frontier
 {
     /// <summary>
-    /// The coast as a sign. The land one points at has its whole coast lit softly, the one that is picked keeps it lit under every lens, and
-    /// from afar the others step back a little. One thin line holds a land against another year: today, round the picked land, its coast of
+    /// The coast as a sign. While the sea rests a thin waterline lies round every land. The land one points at has its whole coast lit softly, the one that is
+    /// picked keeps it lit under every lens, and from afar the others step back a little. One thin line holds a land against another year: today, round the picked land, its coast of
     /// 1980; in another year today's coast of the largest lands. Names that stand on the water have a line to their land.
     /// </summary>
     public sealed class FrontierCoastLayer : GraphLayer
@@ -16,6 +16,9 @@ namespace Why.Frontier
 
         /// <summary>Light and half width (pixels at 1080p) of a coast that is pointed at, that is picked, of another year's and of a line to a name.</summary>
         const float PointedLight = 0.4f, PickedLight = 0.64f, Wide = 0.7f, ThenLight = 0.5f, LineLight = 0.45f;
+
+        /// <summary>Light of the line round every land where the sea rests, as long as people are the question.</summary>
+        const float Waterline = 0.2f;
 
         /// <summary>Light of the glow round a coast that is picked.</summary>
         const float Glow = 0.15f;
@@ -144,12 +147,12 @@ namespace Why.Frontier
             // a coast that nobody knows yet is no line: there the field says how far it may lie from today's
             float sure = later && !world && FrontierRoot.Measure != Measure.People ? 0 : 1, then = away || world ? FrontierState.Today : land.FirstYear;
             for (int m = 0; m < mix.Length; m++) mix[m] = FrontierRoot.Shown((Measure)m);
-            float fifth = Stood(then);
+            float fifth = Stood(then), rests = FrontierState.Lens == Lens.People ? Waterline * (1 - Mathf.Clamp01(3 * FrontierRoot.Sea)) * FrontierRoot.Presence * Mathf.InverseLerp(ThenFrom, ThenWhole, d) : 0;
             bool any = false, anyThen = false;
             for (int t = 0; t < land.Tiles.Count; t++)
             {
                 int z = land.Tiles[t].Zone;
-                float known = later && !world ? 1 - 0.75f * FrontierFieldLayer.Open : 1, light = (z == picked ? PickedLight : z == pointed ? PointedLight : 0) * Mathf.Lerp(0.4f, 1, far) * known;
+                float known = later && !world ? 1 - 0.75f * FrontierFieldLayer.Open : 1, light = Mathf.Max(rests * sure, (z == picked ? PickedLight : z == pointed ? PointedLight : 0) * Mathf.Lerp(0.4f, 1, far)) * known;
                 rim[t] = new Vector4(Mathf.MoveTowards(rim[t].x, light, 4 * dt), Wide, land.Grow(t), Mathf.MoveTowards(rim[t].w, z == picked ? Glow * far * known : 0, 1.2f * dt));
                 any |= rim[t].x > 0.002f;
 

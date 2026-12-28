@@ -156,6 +156,8 @@ namespace Why.Frontier
             float d = FrontierRoot.Distance, show = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(GoneAt, WholeAt, d)) * light;
             // a raised sea asks something else, and would lift the streams over the land they lead to
             show *= 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(1.3f, 2.6f, FrontierRoot.Sea)) * (1 - FrontierRoot.True);
+            // a tall screen has no room for the peoples they come from: they go with those
+            if (ScreenLayout.IsPortrait) show *= 1 - FrontierRoot.Back;
             bool on = show > 0.01f && FrontierRoot.Presence > 0;
             if (view.enabled != on) view.enabled = on;
             if (!on) return;

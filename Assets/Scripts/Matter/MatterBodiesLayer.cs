@@ -1,9 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Threading.Tasks;
+using System.Threading;
 using UnityEngine;
+using Why.Causes;
 using Why.Director;
+using Why.Laws;
+using Why.Life;
 using Debug = UnityEngine.Debug;
 
 namespace Why.Matter
@@ -12,8 +15,8 @@ namespace Why.Matter
     /// What our own matter once was: everything there is, the galaxy, the cloud that fell in, the Sun, the Earth, a village, one of us. Each floats as an icon at
     /// mid distance over the fan of the blades, above the blade of its own size or close to it (<see cref="SpaceChain"/> finds the places), and from each a thin
     /// line leads to the inner curve, to the moment our own matter was that (<see cref="SpaceLeads"/>). The size drawn is for the eye; the size written under the
-    /// name and the moment the line leads to are measured. On the curve itself, small and at their true times, lie the cloud the Sun came from, the disc, the Sun
-    /// and the first Earth.
+    /// name and the moment the line leads to are measured. On the curve itself, small and at their true times, lie the cloud the Sun came from, the disc with the
+    /// Sun in its middle, and the first Earth: there one sees what our own matter became.
     /// </summary>
     public sealed class MatterBodiesLayer : GraphLayer
     {
@@ -73,8 +76,8 @@ namespace Why.Matter
             new Spot("overview", Look.Village, 27, 38),
             new Spot("overview", Look.You, 27, 10),
             new Spot("overview", Look.Moon, 6, 14),
-            new Spot("overview", Look.FirstCloud, 13, 32, -6),
-            new Spot("overview", Look.FirstSun, 5, 20),
+            new Spot("overview", Look.FirstDisc, 19, 38, -6),
+            new Spot("overview", Look.FirstSun, 7, 20),
 
             new Spot("cosmos", Look.Sky, 62, 42),
             new Spot("cosmos", Look.Web, 62, 40, -6),
@@ -83,9 +86,9 @@ namespace Why.Matter
             new Spot("cosmos", Look.Rocky, 48, 33),
             new Spot("cosmos", Look.Sun, 36, 20),
             new Spot("cosmos", Look.YoungEarth, 34, 22, 16),
-            new Spot("cosmos", Look.FirstCloud, 22, 32, -6),
-            new Spot("cosmos", Look.FirstSun, 8, 20),
-            new Spot("cosmos", Look.FirstEarth, 6, 22, 16),
+            new Spot("cosmos", Look.FirstDisc, 32, 36, -6),
+            new Spot("cosmos", Look.FirstSun, 11, 20),
+            new Spot("cosmos", Look.FirstEarth, 8, 22, 16),
 
             new Spot("stars", Look.Nebula, 80, 32, -6),
             new Spot("stars", Look.Planets, 62, 33),
@@ -94,9 +97,9 @@ namespace Why.Matter
             new Spot("stars", Look.YoungEarth, 50, 22, 16),
             new Spot("stars", Look.Moon, 13, 14),
             new Spot("stars", Look.FirstCloud, 46, 28, -6),
-            new Spot("stars", Look.FirstDisc, 30, 28),
-            new Spot("stars", Look.FirstSun, 15, 20),
-            new Spot("stars", Look.FirstEarth, 13, 22, 16),
+            new Spot("stars", Look.FirstDisc, 40, 28),
+            new Spot("stars", Look.FirstSun, 20, 20),
+            new Spot("stars", Look.FirstEarth, 20, 22, 16),
 
             new Spot("earth", Look.Rocky, 74, 33),
             new Spot("earth", Look.Sun, 62, 20),
@@ -107,34 +110,108 @@ namespace Why.Matter
             new Spot("earth", Look.FirstEarth, 20, 22, 16)
         };
 
-        /// <summary>The part of the screen a view's icons may stand in, in it what others have, where no icon stands, and the words no line runs through (shares, from
-        /// the bottom left).</summary>
-        static (Rect keep, Rect[] clear, Rect[] words) Room(string view, bool tall)
+        /// <summary>What a view leaves its icons of the screen as it is: worked out from where the view's own camera sees our line, its names and the river of people, and
+        /// from where the title, the key and the drawing of the rules stand.</summary>
+        SpaceChain.Room RoomOf(string view, in WarpState warp, in CameraPose pose)
         {
-            Rect Box(float x0, float y0, float x1, float y1) => Rect.MinMaxRect(x0, y0, x1, y1);
+            (int wide, int high) = Picture;
+            bool tall = ScreenLayout.IsPortrait;
+            float unit = UiFactory.CanvasScale, px = LabelSystem.UiScale;
+            SpaceChain.Room room = new SpaceChain.Room { Wide = wide, High = high, Ui = px };
+            WarpState w = warp;
+            CameraPose p = pose;
+            Vector2 See(float u, float y = GraphStyle.MatterY) => SpaceChain.Project(GraphWarp.ToWorld(u, y, 0, w), p, wide, high);
+
+            // the title and the buttons
+            room.Clear.Add(tall ? new Rect(0, high - TallTitle * unit, wide, TallTitle * unit) : new Rect(0, high - Title.y * unit, Title.x * unit, Title.y * unit));
+            if (!tall) room.Clear.Add(Rect.MinMaxRect(wide - Buttons.x * unit, high - Buttons.y * unit, wide, high));
             if (view == "overview")
-                // (the rules and their strand to the Big Bang have the lower left)
-                return tall
-                    ? (Box(0.03f, 0.30f, 0.97f, 0.88f), new[] { Box(0.24f, 0.3f, 0.65f, 0.6f), Box(0.12f, 0.3f, 0.3f, 0.41f) }, new[] { Box(0.28f, 0.48f, 0.39f, 0.5f) })
-                    : (Box(0.06f, 0.36f, 0.94f, 0.92f), new[] { Box(0.36f, 0.36f, 0.58f, 0.72f), Box(0.28f, 0.36f, 0.42f, 0.5f) },
-                        new[] { Box(0.365f, 0.58f, 0.402f, 0.605f) });
-            if (view == "cosmos")
-                // (on a tall screen the line of time and its dates run down the lower left)
-                return tall
-                    ? (Box(0.01f, 0.185f, 0.99f, 0.88f), new[] { Box(0, 0.15f, 0.27f, 0.46f), Box(0.19f, 0.745f, 0.36f, 0.77f), Box(0.5f, 0.24f, 1, 0.32f) }, new[] { Box(0.19f, 0.745f, 0.35f, 0.77f) })
-                    : (Box(0.02f, 0.14f, 0.98f, 0.91f), new[] { Box(0, 0.57f, 0.19f, 0.80f), Box(0.1f, 0.775f, 0.32f, 0.835f), Box(0, 0.84f, 0.30f, 1) },
-                        new[] { Box(0.565f, 0.275f, 0.64f, 0.295f) });
-            // (the moments of our line are named to the right of it on a tall screen)
-            if (tall)
-                return view == "stars"
-                    ? (Box(0.01f, 0.20f, 0.99f, 0.88f), new[] { Box(0.19f, 0.64f, 0.36f, 0.71f) }, new[] { Box(0.21f, 0.685f, 0.36f, 0.705f), Box(0.2f, 0.645f, 0.36f, 0.67f) })
-                    : (Box(0.01f, 0.20f, 0.99f, 0.88f), new[] { Box(0.15f, 0.65f, 0.27f, 0.69f) }, new[] { Box(0.15f, 0.66f, 0.27f, 0.68f) });
-            // (in Early Earth the collision is named beside the line's beginning, where no icon may stand)
-            Rect title = Box(0, 0.84f, 0.30f, 1), buttons = Box(0.76f, 0.91f, 1, 1);
-            return view == "earth"
-                ? (Box(0.02f, 0.14f, 0.98f, 0.91f), new[] { title, buttons, Box(0.18f, 0.55f, 0.37f, 0.72f) }, new[] { Box(0.23f, 0.61f, 0.35f, 0.632f), Box(0.255f, 0.68f, 0.35f, 0.7f) })
-                : (Box(0.02f, 0.14f, 0.98f, 0.91f), new[] { title, buttons }, Array.Empty<Rect>());
+            {
+                room.Keep = tall ? room.Part(0.03f, 0.30f, 0.97f, 0.9f) : room.Part(0.03f, 0.36f, 0.96f, 0.95f);
+                // the clock's face is empty but for its few names, and the river of people has the right side
+                Vector2[] face = new Vector2[48];
+                for (int i = 0; i < face.Length; i++) face[i] = See(Mathf.Lerp(1, DeepTime.NowArc, i / (face.Length - 1f)));
+                room.Areas.Add(face);
+                Vector2 bang = See(1);
+                room.Words.Add(new Rect(bang.x + (MatterLayer.BesideTheBang.x - 4) * px, bang.y + (MatterLayer.BesideTheBang.y - 12) * px, 84 * px, 24 * px));
+                Vector3 foot = GraphWarp.ToWorld(GraphWarp.BasePath.HandoffArc, 0, 0, warp), outward = GraphWarp.NormalAt(GraphWarp.BasePath.HandoffArc, warp),
+                    down = (GraphWarp.ToWorld(DeepTime.NowArc, 0, 0, warp) - foot).normalized;
+                Vector2[] river = new Vector2[River.Length];
+                for (int i = 0; i < river.Length; i++) river[i] = SpaceChain.Project(foot + down * River[i].x + outward * River[i].y, p, wide, high);
+                room.Areas.Add(river);
+            }
+            else
+            {
+                room.Keep = tall ? room.Part(0.01f, view == "cosmos" ? 0.185f : 0.2f, 0.99f, 0.91f) : room.Part(0.02f, 0.14f, 0.98f, 0.93f);
+                if (view == "cosmos" && !tall)
+                {
+                    // the ladder of the first moments beside the Big Bang
+                    Vector2 bang = See(1);
+                    room.Clear.Add(Rect.MinMaxRect(bang.x - Ladder.x * px, bang.y + 22 * px, bang.x - 6 * px, bang.y + Ladder.y * px));
+                }
+
+                // on a tall screen the names of our line's moments stand to the right of it, where the icons are, off what lies on it
+                List<Rect> names = new List<Rect>();
+                if (CausesLayer.Current != null) CausesLayer.Current.NamesIn(warp, pose, wide, high, r => OnLineCovers(r, view, w, p, wide, high), names);
+                foreach (Rect name in names) room.Words.Add(new Rect(name.x - Aside * px, name.y - Aside * px, name.width + 2 * Aside * px, name.height + 2 * Aside * px));
+                if (view == "earth" && LifeNames.Begins is Vector3 begins)
+                {
+                    Vector2 at = SpaceChain.Project(GraphWarp.ToWorld(begins.x, begins.y, begins.z, warp), p, wide, high) + (Vector3)LifeNames.BesideTheBeginning * px;
+                    room.Words.Add(new Rect(at.x - 4 * px, at.y - 11 * px, 98 * px, 22 * px));
+                }
+            }
+
+            RootsLayer.Keeps(ViewPresets.Get(view), warp, pose, room.Clear, room.Ways);
+            ImpactorLayer.Falls(view, warp, pose, wide, high, room.Ways);
+            if (view == "overview") room.Clear.Add(CausePanel.StartRoom(warp, pose));
+            // how the blades are to be read
+            Rect sentence = SpaceNames.Room(view, SpaceLaw.For(view, warp), warp, pose, wide, high);
+            if (sentence.width > 0) room.Clear.Add(sentence);
+            return room;
         }
+
+        /// <summary>So far the icons and their lines keep off the names beside our line (px at 1080p): a little farther than <see cref="Covers"/> asks for, so that each name finds
+        /// free the place that was kept for it.</summary>
+        const float Aside = 6;
+
+        /// <summary>Whether something that lies on our own line in a view meets a part of its picture (pixels from the bottom left).</summary>
+        bool OnLineCovers(Rect r, string view, in WarpState warp, in CameraPose pose, float wide, float high)
+        {
+            float scale = Standing.Narrow * high / 1080f, px = LabelSystem.UiScale;
+            foreach (Body body in bodies)
+            {
+                Spot spot = OnLine(body.Look) ? Array.Find(Spots, s => s.View == view && s.Look == body.Look) : default;
+                if (spot.Px <= 0) continue;
+                Vector2 at = SpaceChain.Project(GraphWarp.ToWorld(LiesAt(body, view), GraphStyle.MatterY, 0, warp), pose, wide, high);
+                if (Meets(r, at, Oval(body.Look, spot, spot.Px * scale, px))) return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>The room of a body on the screen: half its breadth and half its height (pixels), with a little air.</summary>
+        static Vector2 Oval(Look look, Spot spot, float radius, float px)
+        {
+            radius = radius * Edge(look) + 4 * px;
+            return new Vector2(radius, Mathf.Max(Flat(look) ? radius * Mathf.Sin(spot.Above * Mathf.Deg2Rad) : radius, 8 * px));
+        }
+
+        /// <summary>Whether a box and an oval meet.</summary>
+        static bool Meets(Rect r, Vector2 middle, Vector2 half)
+        {
+            Vector2 off = new Vector2(Mathf.Max(r.xMin - middle.x, 0, middle.x - r.xMax) / half.x, Mathf.Max(r.yMin - middle.y, 0, middle.y - r.yMax) / half.y);
+            return off.sqrMagnitude < 1;
+        }
+
+        /// <summary>What the title and its two lines take of the screen (canvas units), what the buttons beside it take, and how far down the head of a tall screen reaches.</summary>
+        static readonly Vector2 Title = new Vector2(560, 104), Buttons = new Vector2(370, 64);
+        const float TallTitle = 104;
+
+        /// <summary>The ladder of the first moments: how far it reaches to the left of the Big Bang and over it (px at 1080p).</summary>
+        static readonly Vector2 Ladder = new Vector2(268, 226);
+
+        /// <summary>The outline of the river of people in "Everything": how far down the branch from where that begins, and how far out (world units).</summary>
+        static readonly Vector2[] River = { new Vector2(-1, 0), new Vector2(-1.05f, 2.2f), new Vector2(2.15f, 3.45f), new Vector2(5.3f, 3.9f), new Vector2(7.4f, 5.9f), new Vector2(8, 0) };
 
         /// <summary>Lies on our own line, at its own time, instead of floating over the fan.</summary>
         static bool OnLine(Look look) => look is Look.FirstCloud or Look.FirstDisc or Look.FirstSun or Look.FirstEarth;
@@ -150,14 +227,26 @@ namespace Why.Matter
                 case Look.Rocky or Look.FirstDisc: return EpochYa(epochs, "solar_system_forms", 4.568e9);
                 case Look.Village: return EpochYa(epochs, "holocene", 11_700);
                 case Look.You: return SpaceLaw.PeopleYa;
-                case Look.FirstEarth: return FirstEarthYa;
+                case Look.FirstEarth: return EpochYa(epochs, "earth_accretion", SpaceLaw.EarthYa);
                 case Look.Sky: return MatterLayout.AgeYears;
                 default: return band != null ? band.Item.StartYa : SpaceLaw.EarthYa;
             }
         }
 
-        /// <summary>The first Earth stands where Theia is about to strike it, a little before the Moon came of that.</summary>
-        const double FirstEarthYa = 4.508e9;
+        /// <summary>At which moment (years ago) a view shows our own matter as that: there a body on our own line lies, and the line of an icon ends. When it was that, or began to be
+        /// (<see cref="WasYa"/>); but where the whole curve is in the picture the first Sun stands in the middle of its disc, and in Early Earth both Earths belong where
+        /// Theia strikes.</summary>
+        static double MomentYa(Look look, string view, Func<Look, double> was) => look switch
+        {
+            Look.FirstSun when view is "overview" or "cosmos" => was(Look.FirstDisc),
+            Look.FirstEarth or Look.YoungEarth when view == "earth" => StruckYa,
+            _ => was(look)
+        };
+
+        float LiesAt(Body body, string view) => DeepTime.Arc(MomentYa(body.Look, view, look => (bodies.Find(b => b.Look == look) ?? body).BornYa));
+
+        /// <summary>In Early Earth the first Earth stands where Theia is about to strike it, a little before the Moon came of that.</summary>
+        public const double StruckYa = 4.508e9;
 
         /// <summary>Which icons a view shows, by the key of the thing, and at which arc the line of each ends.</summary>
         public static IEnumerable<(string view, string thing, float u)> Ends(MatterFile file)
@@ -166,8 +255,8 @@ namespace Why.Matter
             foreach (Spot spot in Spots)
             {
                 if (OnLine(spot.Look) || spot.Look == Look.Moon) continue;
-                string item = ItemOf(spot.Look);
-                yield return (spot.View, BladeOf(spot.Look) ?? BetweenOf(spot.Look), DeepTime.Arc(WasYa(spot.Look, item != null ? layout.Find(item) : null, file.Epochs)));
+                double ya = MomentYa(spot.Look, spot.View, look => WasYa(look, ItemOf(look) is string item ? layout.Find(item) : null, file.Epochs));
+                yield return (spot.View, BladeOf(spot.Look) ?? BetweenOf(spot.Look), DeepTime.Arc(ya));
             }
         }
 
@@ -178,16 +267,13 @@ namespace Why.Matter
             return otherwise;
         }
 
-        /// <summary>How near the pointer has to come to the line of an icon (px at 1080p).</summary>
-        const float LeadPx = 7;
+        /// <summary>How near the pointer has to come to the line of an icon, and the least radius a body on our own line answers with (px at 1080p).</summary>
+        const float LeadPx = 7, LeastPx = 9;
 
-        /// <summary>The icon a look falls on first, if any, or else the one whose line runs under the pointer: what it is, and where to come to it: its place and its
-        /// radius (world units), the Earth's for the Moon, which does not wait.</summary>
-        public static bool Under(CameraRig rig, Vector2 pointer, out SpaceShell thing, out Vector3 at, out float radius)
+        /// <summary>The icon a look falls on first, if any, or else the one whose line runs under the pointer.</summary>
+        public static bool Under(CameraRig rig, Vector2 pointer, out SpaceShell thing)
         {
             thing = null;
-            at = default;
-            radius = 0;
             if (current == null || rig == null || rig.Cam == null) return false;
             Camera cam = rig.Cam;
             Ray look = cam.ScreenPointToRay(pointer);
@@ -201,8 +287,10 @@ namespace Why.Matter
                 Vector3 across = flat ? body.Turn * Vector3.up : look.direction;
                 float lean = Vector3.Dot(look.direction, across);
                 if (Mathf.Abs(lean) < 1e-3f) continue;
-                float far = Vector3.Dot(middle - look.origin, across) / lean;
-                if (far <= 0 || far >= nearest || (look.GetPoint(far) - middle).sqrMagnitude > body.Drawn * body.Drawn) continue;
+                float far = Vector3.Dot(middle - look.origin, across) / lean, reach = Mathf.Max(body.Drawn, (OnLine(body.Look) ? LeastPx * LabelSystem.UiScale : 0) / Mathf.Max(rig.PixelsPerUnit(middle), 1e-3f));
+                // (of those that lie in one another on our own line the smallest is meant)
+                bool inside = found != null && OnLine(body.Look) && OnLine(found.Look), before = inside ? body.Drawn < found.Drawn : far < nearest;
+                if (far <= 0 || !before || (look.GetPoint(far) - middle).sqrMagnitude > reach * reach) continue;
                 nearest = far;
                 found = body;
             }
@@ -222,33 +310,110 @@ namespace Why.Matter
                 }
             }
 
-            if (found == null) return false;
-            thing = found.Shell;
-            Body seat = found.Look == Look.Moon && current.earth != null ? current.earth : found;
-            at = seat.Place.position;
-            radius = seat.Drawn;
-            return true;
+            thing = found?.Shell;
+            return found != null;
         }
 
-        /// <summary>The thing whose name a label is, or null; <paramref name="says"/> is false where the HUD has a card of its own for that label.</summary>
-        public static SpaceShell Named(LabelSpec label, out bool says)
+        /// <summary>The thing whose name a label is, or null.</summary>
+        public static SpaceShell Named(LabelSpec label)
         {
-            says = true;
             if (current == null || label == null) return null;
             foreach (Body body in current.bodies)
-            {
-                if (body.Name != label) continue;
-                says = label.AnchorKey == null;
-                return body.Shell;
-            }
+                if (body.Name == label) return body.Shell;
 
             return null;
         }
+
+        /// <summary>The icon of a thing in the open view, or null; for the Moon, which does not wait, the Earth it goes round.</summary>
+        static Body IconOf(SpaceShell thing)
+        {
+            if (current == null) return null;
+            foreach (Body body in current.bodies)
+                if (body.Shell == thing && body.Now.HasValue && !OnLine(body.Look)) return body.Look == Look.Moon ? current.earth : body;
+
+            return null;
+        }
+
+        /// <summary>What the icon of a thing and its name take of the screen (pixels from the lower left); nothing where the view has none.</summary>
+        public static Rect OnScreen(CameraRig rig, SpaceShell thing)
+        {
+            Body body = IconOf(thing);
+            if (body == null) return default;
+            Vector3 at = rig.Cam.WorldToScreenPoint(body.Place.position);
+            float r = body.Drawn * Edge(body.Look) * rig.PixelsPerUnit(body.Place.position);
+            Rect icon = new Rect(at.x - r, at.y - r, 2 * r, 2 * r), name = body.Name != null ? GraphRoot.Instance.Labels.Where(body.Name) : default;
+            return name.width <= 0 ? icon : Rect.MinMaxRect(Mathf.Min(icon.xMin, name.xMin), Mathf.Min(icon.yMin, name.yMin), Mathf.Max(icon.xMax, name.xMax), Mathf.Max(icon.yMax, name.yMax));
+        }
+
+        /// <summary>What belongs in the picture when one comes nearer to a thing: its icon with the room of its name, and the place on our line that it leads to. Returns
+        /// the icon's radius; 0 where the view has none.</summary>
+        public static float Around(SpaceShell thing, List<Vector3> into)
+        {
+            Body body = IconOf(thing);
+            if (body == null) return 0;
+            Transform eye = GraphRoot.Instance.Rig.Cam.transform;
+            Vector3 at = body.Place.position;
+            float r = 1.6f * body.Drawn;
+            into.Add(at + eye.right * r);
+            into.Add(at - eye.right * r);
+            into.Add(at + eye.up * r);
+            into.Add(at - eye.up * r);
+            into.Add(body.End);
+            return body.Drawn;
+        }
+
+        /// <summary>Whether something that lies on our own line in the open view has any of a place of the screen (pixels from the bottom left).</summary>
+        public static bool LiesOn(Rect r)
+        {
+            CameraRig rig = GraphRoot.Instance != null ? GraphRoot.Instance.Rig : null;
+            if (current == null || rig == null) return false;
+            foreach (Body body in current.bodies)
+            {
+                if (!body.Now.HasValue || !OnLine(body.Look)) continue;
+                Vector3 place = GraphWarp.ToWorld(body.Was, GraphStyle.MatterY, 0), at = rig.Cam.WorldToScreenPoint(place);
+                if (at.z > 0 && Meets(r, at, Oval(body.Look, body.Now.Value, body.ToRadius * rig.PixelsPerUnit(place), LabelSystem.UiScale))) return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>Whether an icon of the open view, the way of its moon or the line that leads from it has any of a place of the screen (pixels from the bottom left):
+        /// asked by what looks for room beside our own line. Icons count where they are going to stand. For what flies by, only the icons that float over the fan.</summary>
+        public static bool Covers(Rect r, bool floating = false)
+        {
+            Camera cam = GraphRoot.Instance != null && GraphRoot.Instance.Rig != null ? GraphRoot.Instance.Rig.Cam : null;
+            if (current == null || cam == null) return false;
+            float px = LabelSystem.UiScale;
+            foreach (Body body in current.bodies)
+            {
+                if (!body.Now.HasValue || body.Look == Look.Moon || !body.Leads && (floating || body.Alpha <= 0)) continue;
+                Vector3 place = body.Leads ? SpaceChain.At(SpaceLaw.Now, body.To.Size, body.To.S, body.To.High) : GraphWarp.ToWorld(body.Was, GraphStyle.MatterY, 0);
+                Vector3 at = cam.WorldToScreenPoint(place);
+                if (at.z <= 0) continue;
+                Vector2 oval = Oval(body.Look, body.Now.Value, body.ToRadius * GraphRoot.Instance.Rig.PixelsPerUnit(place), px);
+                if (Meets(r, at, oval)) return true;
+                if (body == current.earth && current.moon?.Now != null)
+                {
+                    float moon = oval.x * current.moon.Now.Value.Px / body.Now.Value.Px;
+                    if (Meets(r, at, new Vector2(MoonWay * oval.x + moon, 0.35f * oval.x + moon))) return true;
+                }
+
+                if (!body.Leads || floating) continue;
+                Vector3 end = cam.WorldToScreenPoint(GraphWarp.ToWorld(body.Was, GraphStyle.MatterY, 0));
+                if (end.z > 0 && SpaceChain.Runs(at, end, r.center, 0.5f * r.size + 3 * px * Vector2.one)) return true;
+            }
+
+            return !floating && ImpactorLayer.FallsOver(r);
+        }
+
+        /// <summary>Grows whenever the icons of a view got their places.</summary>
+        public static int Version { get; private set; }
 
         static MatterBodiesLayer current;
 
         void OnDestroy()
         {
+            places?.Stop();
             if (current != this) return;
             current = null;
             leads.Destroy();
@@ -368,7 +533,9 @@ namespace Why.Matter
             public double Size;
             public MatterBand Band;
 
-            /// <summary>The arc at which our own matter was that: there its line ends, and there one on our line lies. Whether it has a line at all.</summary>
+            /// <summary>When our own matter was that, or began to be (years ago), and the arc at which the open view shows it as that: there its line ends, and there one
+            /// on our line lies. Whether it has a line at all.</summary>
+            public double BornYa;
             public float Was;
             public bool Leads;
 
@@ -393,8 +560,8 @@ namespace Why.Matter
             public readonly Dictionary<string, LabelSpec> Names = new Dictionary<string, LabelSpec>();
             public LabelSpec Name;
 
-            /// <summary>What its name says, there where the body stands: a click on the name comes to it. And the thing's own anchor, on our line.</summary>
-            public Anchor Here, Thing;
+            /// <summary>The thing's own anchor, on our line.</summary>
+            public Anchor Thing;
 
             /// <summary>The view's spot (null: not in this view) and its radius in world units there.</summary>
             public Spot? Now;
@@ -418,8 +585,8 @@ namespace Why.Matter
         readonly List<Body> bodies = new List<Body>();
         readonly SpaceLeads leads = new SpaceLeads();
 
-        /// <summary>Where the icons of a view float, by look, for a screen.</summary>
-        readonly Dictionary<(string, int, int), Task<SpaceChain.Place[]>> chains = new Dictionary<(string, int, int), Task<SpaceChain.Place[]>>();
+        /// <summary>Where the icons of each view float, by look.</summary>
+        SpacePlaces places;
         string lastView;
         bool travels;
         float fromDistance;
@@ -455,7 +622,7 @@ namespace Why.Matter
                     Facets = new FacetMesh()
                 };
                 body.Id = band != null ? band.Id : shell.Id;
-                body.Was = DeepTime.Arc(WasYa(look, band, file.Epochs));
+                body.BornYa = WasYa(look, band, file.Epochs);
                 float id = body.Id;
                 switch (look)
                 {
@@ -489,10 +656,8 @@ namespace Why.Matter
                     LabelSpec label = new LabelSpec
                     {
                         Text = look == Look.Moon ? shell.Name : SpaceNames.Lines(shell.Name, shell.Width), Fixed = true, Priority = 60, SizePx = NamePx, Color = ViewNames.Bright,
-                        AnchorKey = band != null ? KeyOf(body) : null, Ids = IdRange.Single(body.Id), Hidden = true, Tier = GlanceTier.Sizes,
-                        Glance = (byte)(look == Look.Sky ? 4 : look == Look.Galaxy ? 5 : look == Look.Sun ? 6 : look == Look.Village ? 7 : 0)
+                        Ids = IdRange.Single(body.Id), Hidden = true, Tier = GlanceTier.Sizes, Glance = FirstGlance.Rank(shell.Name), OnClick = () => SpacePointer.Pick(shell)
                     };
-                    if (label.AnchorKey == null) label.OnClick = () => Come(body);
                     names.Watch(ctx, label);
                     body.Names[spot.View] = label;
                 }
@@ -515,15 +680,6 @@ namespace Why.Matter
             _ => Look.YoungEarth
         };
 
-        /// <summary>The camera comes to an icon.</summary>
-        static void Come(Body body)
-        {
-            CameraRig rig = GraphRoot.Instance != null ? GraphRoot.Instance.Rig : null;
-            if (rig != null && body.Now.HasValue) SpacePointer.Come(rig, body.Place.position, body.Drawn);
-        }
-
-        static string KeyOf(Body body) => ThingOf(body) + "@" + body.Look;
-
         /// <summary>The anchor of the item it is: the Moon stands by the Earth's shell but is a thing of its own.</summary>
         static string ThingOf(Body body) => "matter:" + ItemOf(body.Look);
 
@@ -531,17 +687,7 @@ namespace Why.Matter
         {
             foreach (Body body in bodies)
             {
-                if (body.Names.Count > 0 && body.Band != null && Anchors.TryGet(ThingOf(body), out Anchor thing))
-                {
-                    if (body.Look != Look.Moon) body.Thing = thing;
-                    body.Here = new Anchor
-                    {
-                        Key = KeyOf(body), Label = thing.Label, Blurb = thing.Blurb, Level = thing.Level, YearsAgo = thing.YearsAgo, EndYearsAgo = thing.EndYearsAgo,
-                        Y = thing.Y, Ids = thing.Ids, Tier = thing.Tier, Fixed = Vector3.zero
-                    };
-                    Anchors.Register(body.Here);
-                }
-
+                if (body.Names.Count > 0 && body.Band != null && body.Look != Look.Moon && Anchors.TryGet(ThingOf(body), out Anchor thing)) body.Thing = thing;
                 body.Material = FacetMesh.Material(Queue(body.Look, true));
                 if (body.Material == null) return;
                 Dress(body);
@@ -563,9 +709,8 @@ namespace Why.Matter
             names.ShadeWith(AddMesh, "NamesOfBodies", GraphMaterials.QueueMatter + 2, MatterBodies.NameShade);
             leads.Build(AddMesh);
             current = this;
+            places = new SpacePlaces(Views, Search);
             FastFlight.Reset();
-            (int wide, int high) = Picture;
-            foreach (string view in Views) Find(view, wide, high);
         }
 
         /// <summary>How each body takes the light and moves.</summary>
@@ -645,7 +790,6 @@ namespace Why.Matter
             WarpState warp = preset.Warp();
             CameraPose pose = preset.Pose();
             look = Standing.Look(pose);
-            Vector3 ahead = look * Vector3.forward;
             string view = ViewNames.Like(preset);
             bool tour = GraphRoot.Instance != null && GraphRoot.Instance.TourActive;
             if (tour && director == null)
@@ -656,7 +800,6 @@ namespace Why.Matter
             earth = null;
 
             Camera cam = GraphRoot.Instance != null && GraphRoot.Instance.Rig != null ? GraphRoot.Instance.Rig.Cam : null;
-            (int wide, int high) = Picture;
             // a flight to another view: the old icons go out where they stand, the new ones grow as the camera arrives
             CameraRig flight = GraphRoot.Instance != null ? GraphRoot.Instance.Rig : null;
             travels = lastView != null && view != lastView && preset.Id != "lens" && cam != null && !Xr.XrSession.Active && flight != null && flight.Flying;
@@ -673,14 +816,21 @@ namespace Why.Matter
             }
 
             lastView = view;
-            foreach (string other in Views) Find(other, wide, high); // (another screen than before)
-            SpaceChain.Place[] chain = Find(view, wide, high)?.Result;
+            Lay(view, preset, warp, pose, tour);
+            earth ??= before; // a view without an Earth: the old one carries the Moon while both go out
+        }
 
+        /// <summary>Gives every body of a view its place: over the fan as it was found (none yet: it comes when it is), or on our own line.</summary>
+        void Lay(string view, ViewPreset preset, in WarpState warp, in CameraPose pose, bool tour)
+        {
+            Vector3 ahead = look * Vector3.forward;
+            SpaceChain.Place[] chain = places.Of(view);
             foreach (Body body in bodies)
                 if (body.Thing != null) body.Thing.Fixed = null;
             foreach (Body body in bodies)
             {
                 body.Now = null;
+                body.Was = LiesAt(body, view);
                 if (body.Name != null) body.Name.Hidden = true;
                 body.Names.TryGetValue(view, out body.Name);
                 foreach (Spot spot in Spots)
@@ -701,7 +851,8 @@ namespace Why.Matter
                     float depth = pose.Distance + Vector3.Dot(at - pose.Target, ahead);
                     body.ToRadius = spot.Px * Standing.Narrow * depth * 2 * Mathf.Tan(CameraRig.FieldOfView * 0.5f * Mathf.Deg2Rad) / 1080f;
                     if (body.Look is Look.Earth or Look.YoungEarth) earth = body;
-                    if (tour && body.Thing != null) body.Thing.Fixed = at; // what the tour speaks of is seen there, not on our line where it was born
+                    // what the tour speaks of is seen at its icon there; the Sun and the Earth are our own line, and the whole graph is about that
+                    if (tour && body.Thing != null && view != "overview" && body.Look is not (Look.Sun or Look.Earth or Look.YoungEarth)) body.Thing.Fixed = at;
                     break;
                 }
             }
@@ -719,14 +870,24 @@ namespace Why.Matter
             }
 
             if (moon?.Now != null && earth != null) moon.ToRadius = earth.ToRadius * moon.Now.Value.Px / earth.Now.Value.Px;
-            earth ??= before; // a view without an Earth: the old one carries the Moon while both go out
+            Version++;
+        }
+
+        /// <summary>The places of the open view have just been found: its icons light up there, or glide there from where they were.</summary>
+        void Found()
+        {
+            ViewPreset preset = GraphRoot.Instance.CurrentPreset;
+            Body before = earth;
+            earth = null;
+            Lay(ViewNames.Like(preset), preset, preset.Warp(), preset.Pose(), GraphRoot.Instance.TourActive);
+            earth ??= before;
         }
 
         /// <summary>The breadth of a letter of a name, about (px at 1080p).</summary>
         const float LetterPx = 8.5f;
 
         /// <summary>The views in which icons float.</summary>
-        static readonly string[] Views = { "overview", "cosmos", "stars", "earth" };
+        public static readonly string[] Views = { "overview", "cosmos", "stars", "earth" };
 
         /// <summary>The breadth and height of the picture (pixels).</summary>
         static (int wide, int high) Picture
@@ -738,39 +899,42 @@ namespace Why.Matter
             }
         }
 
-        /// <summary>Where the icons of a view float: found once for each view and screen, on a worker thread.</summary>
-        Task<SpaceChain.Place[]> Find(string view, int wide, int high)
+        /// <summary>What the search for the places of a view's icons needs, gathered on the main thread; the search itself runs on another.</summary>
+        Func<CancellationToken, SpaceChain.Place[]> Search(string view)
         {
-            if (chains.TryGetValue((view, wide, high), out Task<SpaceChain.Place[]> found)) return found;
-            if (Array.IndexOf(Views, view) < 0) return null;
             ViewPreset own = ViewPresets.Get(view);
-            float scale = Standing.Narrow * high / 1080f;
+            float scale = Standing.Narrow * Picture.high / 1080f, letter = 0.5f * LetterPx * LabelSystem.UiScale;
             List<SpaceChain.Body> all = new List<SpaceChain.Body>();
             List<Look> looks = new List<Look>();
+            Spot rides = Array.Find(Spots, s => s.View == view && s.Look == Look.Moon);
             foreach (Body body in bodies)
                 foreach (Spot spot in Spots)
                 {
                     if (spot.View != view || spot.Look != body.Look || !body.Leads) continue;
-                    // the Moon rides round its Earth and wants the room too
-                    float room = body.Look is Look.Earth or Look.YoungEarth ? 1.45f : Edge(body.Look), across = spot.Px * scale;
+                    float across = spot.Px * scale;
+                    bool mooned = rides.Px > 0 && body.Look is Look.Earth or Look.YoungEarth;
                     all.Add(new SpaceChain.Body
                     {
-                        Size = body.Size, ToU = body.Was, Radius = across * room, Name = body.Names.ContainsKey(view) ? 0.5f * body.Shell.Name.Length * LetterPx * LabelSystem.UiScale : 0,
-                        Height = across * Edge(body.Look) * (Flat(body.Look) ? Mathf.Sin(spot.Above * Mathf.Deg2Rad) : 1)
+                        Size = body.Size, ToU = LiesAt(body, view), Radius = across * Edge(body.Look), Height = across * Edge(body.Look) * (Flat(body.Look) ? Mathf.Sin(spot.Above * Mathf.Deg2Rad) : 1),
+                        Name = body.Names.ContainsKey(view) && (view != "overview" || FirstGlance.Rank(body.Shell.Name) > 0) ? body.Shell.Name.Length * letter : 0,
+                        Ride = mooned ? MoonWay * across : 0, Moon = mooned ? rides.Px * scale : 0,
+                        Needed = body.Look is Look.Sky or Look.Galaxy or Look.Sun or Look.Earth or Look.YoungEarth
                     });
                     looks.Add(body.Look);
                 }
 
             WarpState warp = own.Warp();
             CameraPose pose = own.Pose();
-            (Rect keep, Rect[] clear, Rect[] words) = Room(view, high > wide);
-            return chains[(view, wide, high)] = Task.Run(() =>
+            SpaceChain.Room room = RoomOf(view, warp, pose);
+            SpaceLaw law = SpaceLaw.For(view, warp);
+            SpaceChain.Dump(view, all, looks.ConvertAll(l => l.ToString()).ToArray(), law, warp, pose, room); // TEMP
+            return stop =>
             {
-                SpaceChain.Place[] places = new SpaceChain.Place[all.Count], byLook = new SpaceChain.Place[Enum.GetValues(typeof(Look)).Length];
-                SpaceChain.Solve(all, SpaceLaw.For(view, warp), warp, pose, wide, high, keep, clear, words, places);
-                for (int i = 0; i < places.Length; i++) byLook[(int)looks[i]] = places[i];
+                SpaceChain.Place[] found = new SpaceChain.Place[all.Count], byLook = new SpaceChain.Place[Enum.GetValues(typeof(Look)).Length];
+                SpaceChain.Solve(all, law, warp, pose, room, found, stop);
+                for (int i = 0; i < found.Length; i++) byLook[(int)looks[i]] = found[i];
                 return byLook;
-            });
+            };
         }
 
         /// <summary>While the graph grows (Genesis) an icon comes to be when its time has come and its blade is there, and rides out on that to its place; what lies on
@@ -798,6 +962,8 @@ namespace Why.Matter
             if (layout == null || rig == null || bodies.Count == 0 || bodies[0].Renderer == null) return;
             SpaceLaw.Tick();
             if (watch.Again() is ViewPreset view) OnFocus(view);
+            (int wide, int high) = Picture;
+            if (places.Tick(new Vector3(wide, high, LabelSystem.UiScale), lastView, GraphTime.Delta) is string found && found == lastView) Found();
             float dt = GraphTime.Delta, k = 1 - Mathf.Exp(-Ease * dt);
             Vector3 eye = Standing.Eye(rig, look), head = look * Vector3.up;
             bool moved = false, grows = GraphReveal.On;
@@ -987,7 +1153,6 @@ namespace Why.Matter
                     way = (Vector2)(rig.Cam.WorldToScreenPoint(moon.Place.position) - rig.Cam.WorldToScreenPoint(earth.Place.position)) / LabelSystem.UiScale;
                 }
 
-                if (body.Here != null) body.Here.Fixed = (body == moon ? earth : body).Place.position;
                 float r = body.Drawn * rig.PixelsPerUnit(body.Place.position) / LabelSystem.UiScale;
                 // before every body, at the same place on the screen: no disc beside it hides a letter
                 Vector3 data = Vector3.LerpUnclamped(rig.Cam.transform.position, (body == moon ? earth : body).Place.position, Forward);
@@ -1009,7 +1174,7 @@ namespace Why.Matter
                     _ => new Vector2(0, -high - 22)
                 }, body == moon ? 0 : 1.5f);
                 // a name of the first picture must stand: where its place is cut by the edge or taken, it slides to a side, or goes over
-                if (body.Name.Glance > 0 && side is 0 or 3)
+                if (FirstGlance.Held && body.Name.Glance > 0 && side is 0 or 3)
                 {
                     Vector2[] others = body.Name.Fallbacks ??= new Vector2[3];
                     others[0] = new Vector2(0.5f * body.Name.Width, -high - 22);

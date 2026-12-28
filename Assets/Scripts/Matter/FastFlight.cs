@@ -50,6 +50,8 @@ namespace Why.Matter
             flying = rig.Flying;
             view = now;
             bool hurried = flying && fast && rig.FlightShare < Arrived;
+            // a part that silenced for itself, and let go on the way, leaves the rest of the flight to this one
+            if (Now && hurried && LabelSystem.Silenced == null) LabelSystem.Silenced = Silent;
             if (hurried == Now) return;
             Now = hurried;
             // written only while there is something to silence: a part that silences for itself is not overruled in every frame

@@ -42,6 +42,8 @@ namespace Why
         public float SizePx = 13;         // on-screen text height (a role label's is clamped to 12-22 px, LabelSystem.RolePx by default)
         public Color Color = GraphStyle.Text;
         public Vector2 PixelOffset;       // screen-space offset from the point
+        public float Beside;              // a name keeps its letters so far (px at 1080p) from the line that runs round the clock through its point, on the outer side of that (less than 0: on the inner), whatever way it runs on the screen: each layout sets PixelOffset by it; 0: PixelOffset as it is given
+        public float LineHalf;            // half the breadth of that line about the path itself (world units), which such a name keeps off as well
         public TextAlignmentOptions Align = TextAlignmentOptions.Left;
         public string AnchorKey;          // tooltip/blurb source, optional
         public IdRange Ids = IdRange.Empty; // label brightens when these ids are highlighted
@@ -1177,6 +1179,7 @@ namespace Why
                     continue;
                 }
 
+                if (s.Beside != 0) s.PixelOffset = BesideLine(s, sp, map, warp);
                 if (!role && Beyond(s, sp, w, h)) continue;
                 if (Place(s, role, world, sp, fade, w, h, xr, eye))
                 {
@@ -1195,6 +1198,23 @@ namespace Why
                 LabelSpec with = placed[i].Spec.With;
                 if (with != null && !Stands(with)) placed.RemoveAt(i);
             }
+        }
+
+        /// <summary>Where a name keeps off the line that runs round the clock through its point (<see cref="LabelSpec.Beside"/>): out along the line's normal on the
+        /// screen, as far as the nearest corner of its letters asks, and slid along so that it stays by its point: to the right or the left of that where the line stands,
+        /// where the line lies over the middle, or with the end that is aligned (px at 1080p).</summary>
+        static Vector2 BesideLine(LabelSpec s, Vector3 sp, in ScreenMap map, in WarpState warp)
+        {
+            const float step = 0.0015f, outward = 0.05f;
+            Vector2 along = map.Point(GraphWarp.ToWorld(s.Data.x + step, s.Data.y, s.Data.z)) - map.Point(GraphWarp.ToWorld(s.Data.x - step, s.Data.y, s.Data.z)),
+                away = map.Point(s.World + GraphWarp.NormalAt(s.Data.x, warp) * outward) - sp, normal = new Vector2(-along.y, along.x).normalized;
+            if (normal == Vector2.zero) normal = Vector2.up;
+            float half = 0.5f * s.Width, end = s.Align == TextAlignmentOptions.Left ? 1 : s.Align == TextAlignmentOptions.Right ? -1 : 0, line = 0;
+            if (s.LineHalf > 0) line = Mathf.Max(0, s.LineHalf - Mathf.Abs(s.Data.z) * warp.RhoScale) / outward * Mathf.Abs(Vector2.Dot(normal, away)) / UiScale;
+            if (Vector2.Dot(normal, away) * s.Beside < 0) normal = -normal;
+            float slide = Mathf.Clamp(end + 3 * normal.x, -1, 1) * half;
+            float off = Mathf.Abs(s.Beside) + line + Mathf.Abs(normal.x) * half + Mathf.Abs(normal.y) * (CapEm + 0.5f * LineEm * (s.Lines - 1)) * s.SizePx - slide * normal.x;
+            return normal * off + new Vector2(slide - end * half, 0);
         }
 
         bool Stands(LabelSpec s)
@@ -2167,6 +2187,15 @@ namespace Why
             }
 
             return !UnderHud(room);
+        }
+
+        /// <summary>Main thread: what a label takes of the screen (pixels, as the camera projects); nothing where the last layout did not place it.</summary>
+        public Rect Where(LabelSpec spec)
+        {
+            for (int j = 0; j < placed.Count; j++)
+                if (placed[j].Spec == spec) return placed[j].Rect;
+
+            return default;
         }
 
         /// <summary>

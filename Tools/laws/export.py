@@ -709,7 +709,8 @@ def build():
         laws=laws,
         views=shown.VIEWS,
         times=shown.TIMES,
-        steps=steps)
+        steps=steps,
+        causes=[s for s in steps if s in links.OF_THE_CAUSE])
 
 
 def main():

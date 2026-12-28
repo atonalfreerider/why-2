@@ -81,7 +81,7 @@ namespace Why.Laws
             route[routeLength++] = world;
         }
 
-        /// <summary>A piece of a branch from one place of the sheet to the next: where an equation stands across it, the branch is broken off.</summary>
+        /// <summary>A piece of a branch from one place of the sheet to the next: where an equation or a question stands across it, the branch is broken off.</summary>
         void Piece(RootsSheet s, Vector2 a, Vector2 b)
         {
             for (float t = 0; t < 1;)
@@ -92,14 +92,24 @@ namespace Why.Laws
                     if (i.Twig != null || !i.Written) continue;
                     Rect box = i.Box;
                     if (i.Name.width > 0) box.yMin = Mathf.Min(box.yMin, i.Name.yMin);
-                    if (!Across(box, a, b, out float from, out float to) || to <= t + 1e-4f || from >= first) continue;
-                    (first, last) = (Mathf.Max(from, t), to);
+                    Break(box);
+                }
+
+                foreach ((Rect box, int _, string kind) in s.Asked)
+                {
+                    if (kind == null) Break(box);
                 }
 
                 if (first > t) Step(World(s, Vector2.Lerp(a, b, first)));
                 if (first >= 1) return;
                 Step(World(s, Vector2.Lerp(a, b, last)), true);
                 t = last;
+
+                void Break(Rect box)
+                {
+                    if (!Across(box, a, b, out float from, out float to) || to <= t + 1e-4f || from >= first) return;
+                    (first, last) = (Mathf.Max(from, t), to);
+                }
             }
         }
 
@@ -234,8 +244,8 @@ namespace Why.Laws
             return Vector3.Lerp(route[i - 1], route[i], step > 1e-6f ? (gone - routeAt[i - 1]) / step : 0);
         }
 
-        /// <summary>A light at a place, a trace from one place to the next, or a glow between two.</summary>
-        void Quad(ref int q, Vector3 a, Vector3 b, float size_, Color c, bool trace, bool glow = false)
+        /// <summary>A light at a place, or a trace from one place to the next.</summary>
+        void Quad(ref int q, Vector3 a, Vector3 b, float size_, Color c, bool trace)
         {
             if (q >= Quads) return;
             int v = q++ * 4;
@@ -245,7 +255,7 @@ namespace Why.Laws
                 at[v + i] = trace && i >= 2 ? b : a;
                 // a trace looks from each end along itself
                 next[v + i] = trace ? (i >= 2 ? b + (b - a) : b) : a;
-                corner[v + i] = new Vector4(x, trace && !glow ? 0 : y, size_, glow ? 2 : trace ? 1 : 0);
+                corner[v + i] = new Vector4(x, trace ? 0 : y, size_, trace ? 1 : 0);
                 hue[v + i] = c;
             }
         }
@@ -281,8 +291,8 @@ namespace Why.Laws
                 running = -3;
                 sinceShown += dt;
                 shown = s?.Of(open.id);
-                // round the small E8 stand the kinds: the light comes from the kind the law is of
-                if (s != null && shown == null && stand != Stand.Rules && open.forms.Length > 0) shown = s.Of(RootsData.KindKey + open.forms[0]);
+                // round the small E8, and in the tour, stand the kinds: the light comes from the kind the law is of
+                if (s != null && shown == null && open.forms.Length > 0) shown = s.Of(RootsData.KindKey + open.forms[0]);
                 // what fell never ruled: its equation stands out, and no light runs from it
                 if (open.Grade != LawGrade.Fell)
                 {
@@ -311,6 +321,12 @@ namespace Why.Laws
             }
             else if (s != null && here)
             {
+                if (called != null && look >= 0 && s == near[look])
+                {
+                    (goal, goalOn, running, arrived) = (s.Of(RootsData.KindKey + called), s, 0, 0);
+                    called = null;
+                }
+
                 running += dt;
                 if (goal == null || goalOn != s)
                 {
@@ -359,9 +375,6 @@ namespace Why.Laws
                 RootItem first = shown ?? over;
                 bool light_ = goal != null && goalOn == s;
                 s.Lit = new Vector4(first?.Number ?? 0, first != null ? 1 : 0, light_ ? goal.Number : over != null ? over.Number : 0, light_ ? arrived : over != null ? 1 : 0);
-                if (light_ && arrived > 0) Glow(ref q, rig.Cam, s, goal, arrived);
-                if (over != null && over.Written) Glow(ref q, rig.Cam, s, over, 1);
-                if (shown != null && shown != over && shown.Written) Glow(ref q, rig.Cam, s, shown, 1);
             }
 
             if (q == 0)
@@ -376,16 +389,6 @@ namespace Why.Laws
             light.SetUVs(0, corner);
             light.SetColors(hue);
             if (!lightR.enabled) lightR.enabled = true;
-        }
-
-        /// <summary>A soft light behind an equation, as broad as it is.</summary>
-        void Glow(ref int q, Camera cam, RootsSheet s, RootItem i, float k)
-        {
-            float wide = i.Box.width * 0.5f + i.Box.height * 0.6f;
-            Vector3 a = World(s, i.Box.center - new Vector2(wide, 0)), b = World(s, i.Box.center + new Vector2(wide, 0));
-            // (the larger it is on the screen, the fainter: a breath of light, never a plate)
-            float high = i.Box.height * place.Radius / s.Layout.star[2], faint = Mathf.Clamp(30 * LabelSystem.UiScale / Mathf.Max(1, high * pixels), 0.35f, 1);
-            Quad(ref q, a, b, high * 1.1f, new Color(1, 1, 1, 0.075f * faint * k), true, true);
         }
 
         bool Next(RootsSheet s)

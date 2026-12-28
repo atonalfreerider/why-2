@@ -8,8 +8,8 @@ namespace Why.Tests
 {
     /// <summary>
     /// The drawing of the rules (<see cref="RootsData"/>): its middle is E8, 240 points each joined to its 56 nearest and the same again after a turn
-    /// by a thirtieth; every law of the book has its place in it, and in the near look at its question its equation; and the view's camera counts
-    /// from the same Big Bang as the layouts.
+    /// by a thirtieth; every law of the book is written in it or counted where its kind says how many more there are, and has its equation in the near look
+    /// at its question; and the view's camera counts from the same Big Bang as the layouts.
     /// </summary>
     public sealed class RulesDrawingTests
     {
@@ -66,10 +66,15 @@ namespace Why.Tests
             foreach (string shape in new[] { "wide", "tall" })
             {
                 RootsData.Layout whole = d.Of("rules-" + shape);
-                foreach (LawForm f in book.forms) Assert.IsTrue(whole.eqs.ContainsKey(RootsData.KindKey + f.id), $"{f.id} has no equation, {shape}");
+                foreach (LawForm f in book.forms)
+                {
+                    Assert.IsTrue(whole.eqs.ContainsKey(RootsData.KindKey + f.id), $"{f.id} has no equation, {shape}");
+                    int left = Array.FindAll(book.laws, l => l.forms[0] == f.id && !whole.eqs.ContainsKey(l.id)).Length;
+                    Assert.AreEqual(left, whole.more.TryGetValue(f.id, out float[] more) ? (int)more[5] : 0, $"laws of {f.id} that are not written, {shape}");
+                }
+
                 foreach (Law l in book.laws)
                 {
-                    Assert.IsTrue(whole.eqs.ContainsKey(l.id) || whole.twigs.ContainsKey(l.id), $"{l.id} has no place, {shape}");
                     RootsData.Layout near = d.Of($"near-{shape}-{d.questions[d.QuestionOf(l.forms[0])].id}");
                     Assert.IsTrue(near.eqs.ContainsKey(l.id) && near.names.ContainsKey(l.id), $"{l.id} is not written in its near look, {shape}");
                 }

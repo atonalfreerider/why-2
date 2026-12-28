@@ -127,8 +127,8 @@ namespace Why.Frontier
         const float BackFrom = 9f, BackTo = 4.5f, BackMost = 0.93f;
 
         // in the present's own view it stands back from the first: its shells and bands would shine through the words before them.
-        // Seen from the south-west they lie at the left, under the ruler's words: there they stand back further
-        const float BackLeast = 0.5f, BackLeastTall = 0.8f;
+        // Seen from the south-west, on a tall screen, they would lie at the left right under the ruler: there nothing of it is left
+        const float BackLeast = 0.5f, BackLeastTall = 1f;
 
         // behind the tree of causes nothing of it is left: the tree draws its own sign of where all this comes from
         const float BackWhy = 1f;

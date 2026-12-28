@@ -101,14 +101,20 @@ namespace Why
                 PeoplesData.Mark m = data.marks[i];
                 if (m.on != "trunk") continue;
                 Vector3 at = At(m.at, data.TrunkHeight(m.at), 0);
-                LabelSpec name = things.Add(m, at, (m.id == "hearth" ? 0.44f : 0.36f) * ThingSize, PeoplesData.Green, PeoplesData.MarkIdBase + i);
-                // the flame stands higher than the stone: its name over the tips of it
+                // (made by a mind: blue)
+                LabelSpec name = things.Add(m, at, (m.id == "hearth" ? 0.44f : 0.36f) * ThingSize, PeoplesData.Blue, PeoplesData.MarkIdBase + i);
+                // the flame stands higher than the stone: its name over the tips of it; the stone's beside it, clear of the face before it
                 if (m.id == "hearth") name.PixelOffset += new Vector2(0, 14);
+                else
+                {
+                    name.PixelOffset = new Vector2(12, -3);
+                    name.Align = TextAlignmentOptions.Left;
+                }
+
                 labels.Add(name);
                 stones.Add((at, name, m.id == "hearth" ? 1.2f : 0.6f));
                 // where heads stand close, it goes under our line, clear of them
-                tallPlaces.Add((name, m.id == "hearth" ? new Vector2(27, -74) : new Vector2(14, -60), m.id == "hearth" ? TextAlignmentOptions.Left : TextAlignmentOptions.Center,
-                    name.PixelOffset, name.Align));
+                tallPlaces.Add((name, m.id == "hearth" ? new Vector2(27, -74) : new Vector2(34, -57), TextAlignmentOptions.Left, name.PixelOffset, name.Align));
             }
 
             foreach (LabelSpec l in labels) ctx.Labels.Add(l);
@@ -160,11 +166,12 @@ namespace Why
                 name.Fixed = volume.Fixed = true;
                 Sign(name, s, id, labels);
                 Sign(volume, s, id, labels);
-                // over its crown the splinters run: the name stands clear above them
-                if (s.id == "habilis") name.PixelOffset = new Vector2(0, 42);
-                // on a tall screen the last two stand side by side at the frame's edge, and lines end over the first of Homo
-                float right = ours ? 34 : s.id == "neanderthal" ? 22 : s.id == "floresiensis" ? 30 : s.id == "habilis" ? 10 : 0;
-                if (right > 0) tallPlaces.Add((name, new Vector2(right, 15), TextAlignmentOptions.Right, name.PixelOffset, name.Align));
+                // over its crown the splinters run: the name stands above them, to the left of where they rise; beside another one two of them end
+                if (s.id == "habilis") name.PixelOffset = new Vector2(-30, 42);
+                if (s.id == "erectus") name.PixelOffset = new Vector2(14, 15);
+                // on a tall screen the last two stand side by side at the frame's edge, and lines rise over the first of Homo
+                float right = ours ? 34 : s.id == "neanderthal" ? 22 : s.id == "floresiensis" ? 30 : s.id == "habilis" ? -25 : 0;
+                if (right != 0) tallPlaces.Add((name, new Vector2(right, 15), TextAlignmentOptions.Right, name.PixelOffset, name.Align));
                 // over their crowns the splinters run: the name stands clear above them
                 if (s.id == "erectus") tallPlaces.Add((name, new Vector2(26, 42), TextAlignmentOptions.Right, name.PixelOffset, name.Align));
                 // on a tall screen two heads stand earlier on their lines: there they would hide the hand axe and the hearth, or be hidden
@@ -184,8 +191,9 @@ namespace Why
                 }
                 else if (s.label == "above")
                 {
-                    name.Align = TextAlignmentOptions.Center;
-                    name.PixelOffset = new Vector2(6, 16);
+                    // (away from the face before it)
+                    name.Align = TextAlignmentOptions.Left;
+                    name.PixelOffset = new Vector2(-4, 16);
                 }
 
                 Sign(name, s, id, s.small > 0 ? closeLabels : lineNames);
@@ -486,13 +494,24 @@ namespace Why
             }
         }
 
-        /// <summary>Whether a line runs through letters.</summary>
+        /// <summary>Whether a line runs through letters or close by them, or ends at them with its ember.</summary>
         bool Struck(Rect letters)
         {
+            float line = LineAirPx * LabelSystem.UiScale, ember = EmberAirPx * LabelSystem.UiScale;
+            Rect near = Around(letters, line), at = Around(letters, ember);
             for (int i = 1; i < wayScreen.Length; i++)
-                if (way[i].joined && Meet(wayScreen[i - 1], wayScreen[i], letters)) return true;
+            {
+                if (way[i].joined && Meet(wayScreen[i - 1], wayScreen[i], near)) return true;
+                if (way[i].joined && (i + 1 == wayScreen.Length || !way[i + 1].joined) && at.Contains(wayScreen[i])) return true;
+            }
+
             return false;
+
+            static Rect Around(Rect r, float by) => new Rect(r.x - by, r.y - by, r.width + 2 * by, r.height + 2 * by);
         }
+
+        /// <summary>So far letters keep from a line, and from the ember at the end of one (px at 1080p).</summary>
+        const float LineAirPx = 2, EmberAirPx = 9;
 
         /// <summary>Whether a straight piece of line runs through a box: their extents overlap, and the box has corners on both sides of it.</summary>
         static bool Meet(Vector2 a, Vector2 b, Rect r)

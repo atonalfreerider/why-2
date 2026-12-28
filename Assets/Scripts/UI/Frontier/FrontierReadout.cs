@@ -92,11 +92,11 @@ namespace Why.UI
             }
         };
 
-        /// <summary>The tutorial, all of it: the three things there are to know, then what to do. The key to the lights stands at the foot.</summary>
-        static readonly string First = "Land is " + Clear("power") + ". Lights are " + Clear("people") + ".\nHeight is " + Clear("money") + ". " + Now("Drag the sea.");
+        /// <summary>The tutorial, all of it: the three things there are to know. What to do stands at the ring of the ruler, the key to the lights at the foot.</summary>
+        static readonly string First = "Land is " + Clear("power") + ". Lights are " + Clear("people") + ".\nHeight is " + Clear("money") + ".";
 
         /// <summary>What stands there once the first words have been read: who is gold.</summary>
-        static readonly string Colors = Gold + " owns most, or is watched by millions.\n" + Now("Drag the sea.");
+        static readonly string Colors = Gold + " owns most,\nor is watched by millions.";
 
         /// <summary>The same two on a phone while a card lies over the ruler and its ring: no hand is asked for what cannot be seen.</summary>
         static readonly string FirstUnder = First.Substring(0, First.IndexOf("<b>", System.StringComparison.Ordinal) - 1),
@@ -189,6 +189,9 @@ namespace Why.UI
         float footTall, lifted;
         readonly UiFade pathFade, placesFade, footFade;
 
+        /// <summary>On a tall screen the top of it, from edge to edge down to the last word: with a card open the farther lands lie there, and their names would stand among the ways to see.</summary>
+        readonly RectTransform lintel;
+
         /// <summary>How near the viewer has come.</summary>
         public Reach Reach { get; private set; }
 
@@ -261,6 +264,7 @@ namespace Why.UI
             placesFade = new UiFade(places.gameObject, 1, 4, true);
             footFade = new UiFade(foot.gameObject, 1, 5, false);
             LabelSystem.KeepClear(head);
+            LabelSystem.KeepClear(lintel = UiFactory.Rect(parent, "Lintel"));
             LabelSystem.KeepClear(foot);
             LabelSystem.KeepClear(light.rectTransform);
         }
@@ -332,6 +336,8 @@ namespace Why.UI
                 Look();
             }
 
+            bool whole = portrait && FrontierMode.Now == Mode.Where;
+            if (lintel.gameObject.activeSelf != whole) lintel.gameObject.SetActive(whole);
             Light();
             Key(dt);
             placesFade.Show(!FrontierWalk.Running && FrontierMode.Now == Mode.Where && !portrait && Reach <= Reach.Land && placesFit);
@@ -522,7 +528,9 @@ namespace Why.UI
             // and an unseen line that only holds the path away from another part's words is none of them
             int unseen = said == null ? -1 : said.IndexOf("<alpha=#00>", System.StringComparison.Ordinal), line = unseen < 0 ? -1 : said.LastIndexOf('\n', unseen);
             float seen = unseen < 0 ? s.y : line > 0 ? HudKit.Measure(sentence.Text, said.Substring(0, line), s.x).y : 0;
-            head.sizeDelta = new Vector2(Mathf.Max(width, x + 60), !portrait ? y : crumbs[0].Rect.gameObject.activeSelf && pathFits ? y - 28 : 25 + seen);
+            bool row = pathFits && (crumbs[0].Rect.gameObject.activeSelf || crowd.text.Length > 0);
+            head.sizeDelta = new Vector2(Mathf.Max(width, x + 60), !portrait ? y : row ? y - 28 : 25 + seen);
+            HudKit.PlaceTopLeft(lintel, 0, 0, new Vector2(across + 2 * head.anchoredPosition.x, head.sizeDelta.y - head.anchoredPosition.y));
         }
 
         // ------------------------------------------------------------------ the path
@@ -612,6 +620,7 @@ namespace Why.UI
             int key = counted ? FrontierState.YearOf(FrontierState.Year) : 0;
             if (key == crowdKey) return;
             crowdKey = key;
+            laid &= counted == crowd.text.Length > 0; // the words end lower with it
             crowd.text = counted ? Crowd(land, z, FrontierState.Year) : "";
         }
 

@@ -62,7 +62,7 @@ namespace Why.Matter
             ["quark_epoch"] = new[] { "cosmos" }, ["hadron_epoch"] = new[] { "cosmos" }, ["bbn"] = new[] { "cosmos" },
             ["matter_radiation_equality"] = new[] { "cosmos" }, ["recombination"] = new[] { "cosmos" }, ["first_stars"] = new[] { "cosmos" },
             ["cosmic_noon"] = new[] { "cosmos" }, ["dark_energy"] = new[] { "cosmos" }, ["solar_nebula_collapse"] = new[] { "stars" },
-            ["solar_system_forms"] = new[] { "stars" }, ["earth_accretion"] = new[] { "stars" }, ["moon_impact"] = new[] { "earth" },
+            ["solar_system_forms"] = new[] { "stars" }, ["earth_accretion"] = new[] { "stars" },
             ["first_oceans"] = new[] { "earth" }, ["oldest_rocks"] = new[] { "earth" }, ["ice_ages"] = new[] { "hominins" },
             ["holocene"] = new[] { "prehistory" }
         };
@@ -74,16 +74,19 @@ namespace Why.Matter
         /// nearly the same.</summary>
         static readonly HashSet<string> TooMany = new HashSet<string>
         {
-            "cosmic_noon", "dark_energy", "solar_nebula_collapse", "solar_system_forms", "earth_accretion", "moon_impact", "first_oceans"
+            "cosmic_noon", "dark_energy", "solar_nebula_collapse", "solar_system_forms", "earth_accretion", "first_oceans"
         };
 
         static readonly HashSet<string> UnderTheAxis = new HashSet<string> { "ice_ages", "holocene", "oldest_rocks" };
 
-        /// <summary>Names to the left of their moment, where the lines of our own bodies run to the right of it (<see cref="SpaceLeads"/>): so far from it (px).</summary>
-        static readonly Dictionary<string, Vector2> ToTheLeft = new Dictionary<string, Vector2>
+        /// <summary>Names that end so far from their moment (px): to the left of it, where the lines of our own bodies run to the right (<see cref="SpaceLeads"/>), or under our line, which these reach from above.</summary>
+        static readonly Dictionary<string, Vector2> EndsAt = new Dictionary<string, Vector2>
         {
-            ["first_stars"] = new Vector2(-17, 39), ["dark_energy"] = new Vector2(-6, 17)
+            ["first_stars"] = new Vector2(-17, 39), ["dark_energy"] = new Vector2(62, -54)
         };
+
+        /// <summary>What a blade of space names already, in plainer words (<see cref="SpaceShells"/>): no second name on our line.</summary>
+        static readonly HashSet<string> SaidBySpace = new HashSet<string> { "laniakea" };
 
         /// <summary>What the green layer names as well, and the views in which it does.</summary>
         static readonly Dictionary<string, string[]> SaidByLife = new Dictionary<string, string[]>
@@ -286,11 +289,12 @@ namespace Why.Matter
                 YearsAgo = item.StartYa, EndYearsAgo = Math.Max(0, item.EndYa), Y = GraphStyle.MatterY, Ids = ids, Tier = tier
             };
             Anchors.Register(a);
-            names.Fine(ctx, new LabelSpec
+            if (SaidBySpace.Contains(item.Id)) return;
+            names.Bare(names.Fine(ctx, new LabelSpec
             {
                 Text = a.Label, Data = new Vector3(Mathf.Max(a.U, GraphStyle.HandoffFadeStartArc), GraphStyle.MatterY, 0), Priority = priority, SizePx = tier == 1 ? 15 : 14, Color = tier == 1 ? GraphStyle.Text : Quiet,
-                Align = TextAlignmentOptions.Left, PixelOffset = new Vector2(6, 8), AnchorKey = a.Key, HandoffFade = true, Ids = nameIds
-            }, MatterBodiesLayer.StandsIn(item.Id));
+                Align = TextAlignmentOptions.Left, PixelOffset = new Vector2(6, 8), AnchorKey = a.Key, HandoffFade = true, Ids = nameIds, Plate = Axis.TimeAxisLayer.Behind
+            }, MatterBodiesLayer.StandsIn(item.Id)));
         }
 
         /// <summary>Text a step back from the names, still easy to read over the fan.</summary>
@@ -320,22 +324,22 @@ namespace Why.Matter
                 {
                     names.Own(ctx, new LabelSpec
                     {
+                        // (to the right of its point and under it: there the clock's face is empty; the lines of the greatest things come from the left)
                         Text = name, Data = new Vector3(mark.U, GraphStyle.MatterY, 0), Priority = 58, SizePx = EpochPx + 1, Color = GraphStyle.Text,
-                        // to the left of its point: the quarter of the clock to its right is kept empty (FirstGlance.Kept)
-                        Align = TextAlignmentOptions.Right, PixelOffset = new Vector2(-4, -24), AnchorKey = a.Key, Ids = a.Ids, Glance = 1
+                        Align = TextAlignmentOptions.Left, PixelOffset = BesideTheBang, AnchorKey = a.Key, Ids = a.Ids, Glance = FirstGlance.Rank(name)
                     }, "overview");
                 }
 
                 // the first moments stand in a ladder beside the Big Bang; every later one over its tick on the axis, or under it
                 // in the views where life's and our own line run close above
-                bool under = UnderTheAxis.Contains(e.Id), left = ToTheLeft.TryGetValue(e.Id, out Vector2 toTheLeft);
+                bool under = UnderTheAxis.Contains(e.Id), left = EndsAt.TryGetValue(e.Id, out Vector2 endsAt);
                 LabelSpec Label() => new LabelSpec
                 {
                     Text = name, Data = new Vector3(mark.U, GraphStyle.MatterY, ladder || under ? EpochRho : TickOuter),
                     Priority = first ? 58 : tier == 1 ? 34 : tier == 2 ? 26 : 20, SizePx = first ? EpochPx + 2 : under ? 14 : EpochPx,
                     Color = first ? GraphStyle.Text : Quiet, Align = ladder || under || left ? TextAlignmentOptions.Right : TextAlignmentOptions.Left,
-                    PixelOffset = ladder ? new Vector2(-10, mark.LabelOffsetY + LadderFoot) : under ? new Vector2(-6, 0) : left ? toTheLeft : e.Id == "moon_impact" ? BesideTheEarth : new Vector2(-2, 17),
-                    AnchorKey = a.Key, Ids = a.Ids
+                    PixelOffset = ladder ? new Vector2(-10, mark.LabelOffsetY + LadderFoot) : endsAt, Beside = ladder || left ? 0 : under ? -6 : 8,
+                    LineHalf = SpaceThread.HalfBreadth(mark.U), AnchorKey = a.Key, Ids = a.Ids
                 };
                 bool shown = EpochViews.TryGetValue(e.Id, out string[] views);
                 LabelSpec label = shown ? names.Own(ctx, Label(), views) : null;
@@ -346,16 +350,20 @@ namespace Why.Matter
                     label ??= names.Fine(ctx, Label(), null, "cosmos");
                     names.Bare(label);
                 }
-                else if (!SaidByLife.TryGetValue(e.Id, out string[] life)) names.Fine(ctx, Label(), views);
-                else names.Fine(ctx, Label(), life);
+                else
+                {
+                    LabelSpec near = Label();
+                    near.Plate = Axis.TimeAxisLayer.Behind;
+                    names.Bare(names.Fine(ctx, near, SaidByLife.TryGetValue(e.Id, out string[] life) ? life : views));
+                }
             }
         }
 
         /// <summary>The ladder begins this far over the axis (px), clear of the axis's own first mark.</summary>
         const float LadderFoot = 42;
 
-        /// <summary>The strike's name stands beside the young Earth that was struck, not over it (px).</summary>
-        static readonly Vector2 BesideTheEarth = new Vector2(40, -12);
+        /// <summary>The Big Bang's name in "Everything" (px).</summary>
+        public static readonly Vector2 BesideTheBang = new Vector2(13, -21);
 
         /// <summary>Time after the Big Bang for a label, e.g. "10^-36 s", "3 min", "380,000 years".</summary>
         static string SinceBigBang(double years)

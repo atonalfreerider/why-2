@@ -55,12 +55,6 @@ namespace Why
         /// <summary>Narrow views stretch heights this much: the tall frame has room for them.</summary>
         const float NarrowHeight = 1.5f;
 
-        /// <summary>
-        /// Turned views: the inner edge of the frame's narrowest (nearest) row stays this many world units inside
-        /// the base path, room for the time axis and its labels; the rest of the width shows relevance.
-        /// </summary>
-        const float PortraitInnerMargin = 0.4f;
-
         public string Id;
         public string Title;
         public string Subtitle;
@@ -136,6 +130,12 @@ namespace Why
         /// </summary>
         public Vector2 PortraitRho;
 
+        /// <summary>
+        /// Turned views: the inner edge of the frame's narrowest (nearest) row stays this many world units inside
+        /// the base path, room for the time axis and its labels; the rest of the width shows relevance.
+        /// </summary>
+        public float PortraitMargin = 0.4f;
+
         /// <summary>Pitch on a portrait screen for polar presets (0 = <see cref="Pitch"/>).</summary>
         public float PortraitPitch;
 
@@ -153,6 +153,10 @@ namespace Why
         /// </summary>
         public Vector3? FixedTarget;
 
+        /// <summary>The stretch of time a <see cref="PortraitFraming.Turn"/> view shows on a portrait screen between its title and its foot, in years ago (0: all that the
+        /// landscape view shows): shorter where what matters lies close together.</summary>
+        public double PortraitOld, PortraitNew;
+
         /// <summary>The same place on a portrait screen, where something at the side needs room (null: <see cref="FixedTarget"/>).</summary>
         public Vector3? PortraitTarget;
         /// <summary>A fixed target seen from another side on a portrait screen (NaN: as on a wide one; its tilt is <see cref="PortraitPitch"/>).</summary>
@@ -169,6 +173,12 @@ namespace Why
         /// decades before its subject (the present moment's lay in 1971). The window and its lens stay as they are.
         /// </summary>
         public double TargetYear = double.NaN;
+
+        /// <summary>The names that stand while this view is at rest and nobody has come nearer (<see cref="FirstGlance"/>), in the order in which they get their places, and how
+        /// many of them, from the first, stand on every screen (null: the view keeps all its names).</summary>
+        public string[] FirstNames;
+
+        public int FirstAlways;
 
         /// <summary>A warp worked out by its owner instead of the window's own (null: the window's).</summary>
         public WarpState? Unrolled;
@@ -302,30 +312,53 @@ namespace Why
         {
             pose.Yaw -= 90;
             pose.Pitch = Mathf.Clamp(Pitch, TurnMinPitch, TurnMaxPitch);
-            float nearEnd = FitAlongView(ref pose, LandscapeExtent(), 0);
+            float extent = LandscapeExtent(), middle = 0;
+            if (PortraitOld > 0)
+            {
+                WarpState w = Warp();
+                float old = GraphWarp.UnrolledS(DeepTime.Arc(PortraitOld), w), young = GraphWarp.UnrolledS(DeepTime.Arc(PortraitNew), w);
+                extent = young - old;
+                middle = -0.5f * (old + young);
+            }
+
+            float nearEnd = FitAlongView(ref pose, extent, middle);
 
             float cos = Mathf.Cos(pose.Pitch * Mathf.Deg2Rad);
             float halfWidthNear = (pose.Distance + nearEnd * cos) * TanHalfFov * PortraitAspect;
-            float outward = Mathf.Max(0, halfWidthNear - PortraitInnerMargin - TargetRho * RhoScale);
+            float outward = Mathf.Max(0, halfWidthNear - PortraitMargin - TargetRho * RhoScale);
             pose.Target += Quaternion.Euler(0, pose.Yaw, 0) * Vector3.right * outward;
         }
 
         /// <summary>
+        /// The pose of a whole view with what it shows between two heights (normalized device y, x the lower) fitted between two others: moved along the view and
+        /// farther off or nearer, not turned.
+        /// </summary>
+        public static CameraPose Refit(CameraPose pose, Vector2 shown, Vector2 into)
+        {
+            float sin = Mathf.Sin(pose.Pitch * Mathf.Deg2Rad), cos = Mathf.Cos(pose.Pitch * Mathf.Deg2Rad), t = TanHalfFov;
+            float near = Ahead(shown.x), far = Ahead(shown.y);
+            FitAlongView(ref pose, far - near, 0.5f * (far + near), into.x, into.y);
+            return pose;
+
+            float Ahead(float y) => y * t * pose.Distance / (sin - y * t * cos);
+        }
+
+        /// <summary>
         /// Fits a stretch of the target's height plane that runs along the view (extent world units, its middle
-        /// middleAhead units in front of the target) between PortraitBottom and PortraitTop: sets the distance
+        /// middleAhead units in front of the target) between two heights of the screen (normalized device y): sets the distance
         /// and moves the target along the view. Returns where the stretch's near end lies relative to the new
         /// target (world units in front of it; negative, toward the camera).
         /// </summary>
-        static float FitAlongView(ref CameraPose pose, float extent, float middleAhead)
+        static float FitAlongView(ref CameraPose pose, float extent, float middleAhead, float bottom = PortraitBottom, float top = PortraitTop)
         {
             float t = TanHalfFov;
             float sin = Mathf.Sin(pose.Pitch * Mathf.Deg2Rad), cos = Mathf.Cos(pose.Pitch * Mathf.Deg2Rad);
 
             // a point r world units further along the view than the target projects to
             // y = r sin / ((D + r cos) t); solve for the distance D and the target that put the ends of the
-            // extent at PortraitBottom and PortraitTop
-            float kTop = PortraitTop / (sin - PortraitTop * t * cos);
-            float kBottom = PortraitBottom / (sin - PortraitBottom * t * cos);
+            // extent at the bottom and the top
+            float kTop = top / (sin - top * t * cos);
+            float kBottom = bottom / (sin - bottom * t * cos);
             float distance = extent / (t * (kTop - kBottom));
             float targetToFarEnd = kTop * t * distance;
             Vector3 ahead = Quaternion.Euler(0, pose.Yaw, 0) * Vector3.forward;
@@ -401,7 +434,13 @@ namespace Why
                 {
                     Id = "overview", Title = "Everything", Subtitle = "From the Big Bang to this moment",
                     Key = KeyCode.Alpha1, Polar = true, Pitch = 43, Distance = 24f, TargetY = GraphStyle.LifeY, StrataEmphasis = 0.6f,
-                    PortraitWidth = 13.5f, PortraitPitch = 62
+                    PortraitWidth = 13.5f, PortraitPitch = 62,
+                    FirstNames = new[]
+                    {
+                        "Big Bang", "The present", "Everything we can see", "Milky Way", "The Sun", "Earth", "Life begins", "You", "The rules",
+                        "Each blade is a thousand times wider than the next.", "United States", "European Union", "China"
+                    },
+                    FirstAlways = 10
                 },
                 new ViewPreset
                 {
@@ -420,7 +459,8 @@ namespace Why
                     // from the galaxy at the top through the cloud that fell in to the Sun and the Earth over the axis
                     Id = "stars", Title = "Stars", Subtitle = "Galaxy, solar nebula, Sun",
                     YaOld = 4.70e9, YaNew = 4.38e9, LogOffset = 1e7, Length = 10, RhoScale = 0.42f,
-                    TargetRho = 4.1f, TargetY = GraphStyle.MatterY, Pitch = 50, Distance = 8, ScreenYawOffset = -38, ScreenPitch = 38, ScreenDistance = 9.2f
+                    TargetRho = 4.1f, TargetY = GraphStyle.MatterY, Pitch = 50, Distance = 8, ScreenYawOffset = -38, ScreenPitch = 38, ScreenDistance = 9.2f,
+                    PortraitMargin = 0.65f // (our own thread is broad here)
                 },
                 new ViewPreset
                 {
@@ -428,7 +468,8 @@ namespace Why
                     Id = "earth", Title = "Early Earth", Subtitle = "4.6 to 3.5 billion years ago",
                     YaOld = 4.62e9, YaNew = 3.6e9, LogOffset = 1e7, Length = 10, RhoScale = 0.7f,
                     TargetRho = 2.05f, TargetY = GraphStyle.MatterY, Pitch = 55, Distance = 7,
-                    ScreenYawOffset = -40, ScreenPitch = 39, ScreenDistance = 8, ScreenTargetRho = 1.85f
+                    ScreenYawOffset = -40, ScreenPitch = 39, ScreenDistance = 8, ScreenTargetRho = 1.85f,
+                    PortraitOld = 4.62e9, PortraitNew = 3.95e9, PortraitMargin = 0.65f
                 },
                 new ViewPreset
                 {

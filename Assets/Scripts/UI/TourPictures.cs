@@ -23,8 +23,8 @@ namespace Why.UI
     /// next stop shows too stays on screen and glides to its new place. In landscape they stand in a column at the left edge,
     /// below the place of the view's title (which steps aside for the tour, and comes back there) and above the HUD's legend
     /// block (the key and the readouts over it, <see cref="PanelPlacement.LegendTop"/>); the narration card's left slots stand
-    /// right of the column meanwhile (<see cref="PanelPlacement.LeftInset"/>). In portrait they stand in a row under the title's
-    /// place, or under the narration sheet when it docks at the top; while the narration card moves between slots they keep
+    /// right of the column meanwhile (<see cref="PanelPlacement.LeftInset"/>). In portrait they stand in a row at the top edge (the
+    /// title is away), or under the narration sheet when it docks there; while the narration card moves between slots they keep
     /// clear of where it stood, so a picture two stops share does not move up into its place and back. They keep clear of the
     /// point the narration's arrow points at (with room for its caption) and of the arrow itself, from the narration card to
     /// the point: when the room is short they get smaller, and then fewer places show; when not even one place keeps clear of
@@ -37,7 +37,7 @@ namespace Why.UI
     /// characters the cards' font and its fallbacks lack (TMP draws each as a box) is warned about once as the index loads.
     /// Cards animate on <see cref="GraphTime"/> (so a recording shows what a viewer sees), the graph's labels keep out from
     /// under them, and an image is unloaded as soon as its card has faded out. The smoke test captures each stop with its cards
-    /// settled (<see cref="Settle"/>) and checks them there (the "tour-pictures" check: on screen, clear of the title's place,
+    /// settled (<see cref="Settle"/>) and checks them there (the "tour-pictures" check: on screen, not above their place, clear of
     /// the HUD's blocks, the narration card, its arrow and each other; a stop whose pictures show in turn is noted, its frame
     /// showing the first turn). Not in a headset: the canvas is not one the headset keeps.
     /// </para>
@@ -69,8 +69,8 @@ namespace Why.UI
         /// </summary>
         const float ColumnWidth = 320f, ColumnMinWidth = 200f;
 
-        /// <summary>Portrait: a card's widest (one or two in the row) and narrowest (three, on the 500-unit canvas).</summary>
-        const float RowCardWidth = 250f, RowCardMinWidth = 120f;
+        /// <summary>Portrait: a card's widest and narrowest (three, on the 500-unit canvas): the pictures stand in the dark over what the stop speaks of.</summary>
+        const float RowCardWidth = 160f, RowCardMinWidth = 110f;
 
         /// <summary>Cards shrink in steps of this much while they do not fit.</summary>
         const float WidthStep = 10f;
@@ -83,6 +83,9 @@ namespace Why.UI
 
         /// <summary>Below the title's place, and above the legend block (as the narration card stands above it).</summary>
         const float TitleGap = HudKit.Gap, LegendGap = 14f;
+
+        /// <summary>How far down from the top edge the pictures begin: under the title's place, in portrait at the edge itself.</summary>
+        static float TopOf(bool portrait, float title) => portrait ? PanelPlacement.PortraitTopMargin : title + TitleGap;
 
         /// <summary>The caption's and credit's type (the portrait canvas draws them 2.16 times larger on a phone frame).</summary>
         const float CaptionSize = 13f, CreditSize = 10f, PortraitCaptionSize = 11.5f, PortraitCreditSize = 9f;
@@ -619,7 +622,7 @@ namespace Why.UI
         }
 
         /// <summary>
-        /// The room the last layout had, for the warnings: the stretch between the title's place and the legend block, the
+        /// The room the last layout had, for the warnings: the stretch between their top (<see cref="TopOf"/>) and the legend block, the
         /// tallest part of it that the stop's cards (as many as it names, up to <see cref="MaxCards"/>, at their narrowest) find
         /// clear of the narration card and the arrow's point, and the height they need.
         /// </summary>
@@ -628,14 +631,14 @@ namespace Why.UI
             int wanted = Mathf.Min(entries.Count, MaxCards);
             if (wanted == 0) return "it has no pictures to show";
             float x = laidPortrait ? HudKit.PortraitMargin : HudKit.Margin;
-            float top = laidTitle + TitleGap, bottom = laidCanvas.y - laidLegend - LegendGap;
+            float top = TopOf(laidPortrait, laidTitle), bottom = laidCanvas.y - laidLegend - LegendGap;
             float narrowest = laidPortrait ? RowCardMinWidth : ColumnMinWidth;
             float across = laidPortrait ? wanted * narrowest + (wanted - 1) * CardGap : narrowest;
             Gaps(x, across, top, bottom, laidHasCard, Down(laidCard, laidCanvas.y), laidHasTarget, Down(laidTarget, laidCanvas.y), true, gaps);
             float clear = 0;
             foreach ((float start, float end) in gaps) clear = Mathf.Max(clear, end - start);
             string row = laidPortrait ? $", in a row {laidCanvas.x - 2 * x:0} wide (they need {across:0})" : "";
-            return $"the room between the title's place and the legend block is {Mathf.Max(0, bottom - top):0} units tall, {clear:0} of " +
+            return $"the room from {top:0} down to the legend block is {Mathf.Max(0, bottom - top):0} units tall, {clear:0} of " +
                    $"them in one stretch clear of the narration card{(laidHasTarget ? ", the arrow and its point" : "")}, and {wanted} cards " +
                    $"need {BlockHeight(wanted, narrowest, laidPortrait):0} at their narrowest{row}";
         }
@@ -650,7 +653,7 @@ namespace Why.UI
 
         /// <summary>
         /// Where the stop's cards go: as many places as fit (one per picture, at most <see cref="MaxCards"/>), as wide as they
-        /// can be, in the topmost place that holds them between the title's place and the legend block, clear of the narration
+        /// can be, in the topmost place that holds them between their top and the legend block, clear of the narration
         /// card, of the arrow from it and of the band around the point the arrow points at. More places at a smaller width come
         /// before fewer at a larger one, down to one; with fewer places than pictures, each place is as tall as the tallest of
         /// them (they show in turn). When not even one place keeps clear of the band, one card stands, clear of the narration
@@ -664,7 +667,7 @@ namespace Why.UI
             if (most == 0) return default;
 
             float x = portrait ? HudKit.PortraitMargin : HudKit.Margin;
-            float top = title + TitleGap;
+            float top = TopOf(portrait, title);
             float bottom = size.y - legendTop - LegendGap;
             float row = size.x - 2 * x;
             float narrowest = portrait ? RowCardMinWidth : ColumnMinWidth;
@@ -1170,7 +1173,7 @@ namespace Why.UI
 
         /// <summary>
         /// The smoke check after each capture: at a stop with pictures, every card settled (faded fully in and standing where
-        /// the layout puts it, or gone) and, on screen, inside the screen, below the title's place, clear of the HUD's legend and
+        /// the layout puts it, or gone) and, on screen, inside the screen, not above their place, clear of the HUD's legend and
         /// readouts, of the narration card and of each other. A stop that shows fewer of its pictures than it names (up to
         /// <see cref="MaxCards"/>) is reported as a warning, not a failure.
         /// </summary>
@@ -1206,12 +1209,12 @@ namespace Why.UI
                 if (c.Target > 0 && Box(c.Rect, scale, size, out Rect box)) shown.Add((c.Id, box));
             }
 
-            float title = hud != null ? hud.TitleBottom : 0;
+            float top = TopOf(laidPortrait, laidTitle);
             foreach ((string id, Rect box) in shown)
             {
                 if (box.xMin < -0.5f || box.yMin < -0.5f || box.xMax > size.x + 0.5f || box.yMax > size.y + 0.5f)
                     problems.Add($"stop '{stop}': picture '{id}' runs off the screen ({Describe(box)})");
-                if (box.yMin < title - 0.5f) problems.Add($"stop '{stop}': picture '{id}' stands in the view title's place (above {title:0})");
+                if (box.yMin < top - 0.5f) problems.Add($"stop '{stop}': picture '{id}' stands above the pictures' place (above {top:0})");
             }
 
             List<(string what, Rect box)> blocks = new List<(string, Rect)>();

@@ -3,13 +3,14 @@ using System.Collections.Generic;
 using System.Globalization;
 using TMPro;
 using UnityEngine;
+using Why.Laws;
 
 namespace Why.Matter
 {
     /// <summary>
     /// The powers of ten at the blades of space, as the numbers on an axis: at the tip of each how many metres things are across there, and in one gap what lies
     /// between two blades: ten times, ten times, ten times. When the camera has come to rest, a number whose place is taken, or not in the picture, slides inward
-    /// along its rim to the first one that is free; one that finds none is left out.
+    /// along its rim to the first one that is free, off the names, the icons and the drawing of the rules; one that finds none is left out.
     /// </summary>
     public sealed class SpaceTens
     {
@@ -45,6 +46,8 @@ namespace Why.Matter
         readonly ViewNames names = new ViewNames();
         readonly List<Mark> tips = new List<Mark>(), steps = new List<Mark>();
         readonly List<Rect> taken = new List<Rect>();
+        readonly List<Vector2[]> ways = new List<Vector2[]>();
+        ViewPreset view;
         static readonly Predicate<LabelSpec> Ours = spec => spec.Mark;
         double[] gaps = Array.Empty<double>();
         double gap;
@@ -75,8 +78,8 @@ namespace Why.Matter
         public void OnFocus(ViewPreset preset)
         {
             names.OnFocus(preset);
-            string view = ViewNames.Like(preset);
-            int i = Array.FindIndex(Views, v => v.view == view);
+            view = ViewPresets.Get(ViewNames.Like(preset));
+            int i = Array.FindIndex(Views, v => v.view == view.Id);
             here = i >= 0;
             gaps = here ? Views[i].gaps : Array.Empty<double>();
             looks = 0;
@@ -147,7 +150,10 @@ namespace Why.Matter
         /// <summary>Finds each number its place, from the largest blade to the smallest, and then a gap with room for the three steps.</summary>
         void Look(GraphContext ctx, CameraRig rig, SpaceSight sight, SpaceLaw law)
         {
+            // the small drawing of the rules with its equations, and the strand from it to the Big Bang
             taken.Clear();
+            ways.Clear();
+            RootsLayer.Keeps(view, GraphWarp.Current, rig.Pose, taken, ways);
             for (int i = tips.Count - 1; i >= 0; i--)
             {
                 Mark m = tips[i];
@@ -193,14 +199,23 @@ namespace Why.Matter
             Rect room = box = ctx.Labels.Room(mark.Label, at);
             if (at.z <= 0 || !sight.Runs(rig.Cam.transform.position, size, share * (float)law.Ends)) return false;
             if (room.xMin < Edge * unit || room.xMax > rig.Cam.pixelWidth - Edge * unit || room.yMin < Foot * unit || room.yMax > rig.Cam.pixelHeight - Head * unit) return false;
-            if (taken.Exists(t => t.Overlaps(room)) || !ctx.Labels.HasRoom(room, Ours)) return false;
+            if (taken.Exists(t => t.Overlaps(room)) || ways.Exists(w => On(w, room)) || !ctx.Labels.HasRoom(room, Ours)) return false;
             for (int k = 0; k < 5; k++)
             {
                 Vector2 corner = k == 4 ? room.center : new Vector2(k % 2 == 0 ? room.xMin : room.xMax, k < 2 ? room.yMin : room.yMax);
-                if (MatterBodiesLayer.Under(rig, corner, out SpaceShell _, out Vector3 _, out float _)) return false;
+                if (MatterBodiesLayer.Under(rig, corner, out SpaceShell _)) return false;
             }
 
             return true;
+        }
+
+        /// <summary>Whether a line on the screen runs through a room.</summary>
+        static bool On(Vector2[] line, Rect room)
+        {
+            for (int i = 1; i < line.Length; i++)
+                if (SpaceChain.Runs(line[i - 1], line[i], room.center, 0.5f * room.size)) return true;
+
+            return false;
         }
     }
 }

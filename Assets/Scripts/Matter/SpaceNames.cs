@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Why.Matter
 {
     /// <summary>
-    /// How the blades of space are to be read: one line beside the greatest of them, until the camera leaves the view's own pose. What a single blade
+    /// How the blades of space are to be read: one sentence on the black beyond their tips, until the camera leaves the view's own pose. What a single blade
     /// stands for is said by the card at the pointer (<see cref="SpacePointer"/>), its name by the icon that floats over it (<see cref="MatterBodiesLayer"/>).
     /// </summary>
     public sealed class SpaceNames
@@ -14,59 +14,123 @@ namespace Why.Matter
         /// <summary>A name with how wide the thing is under it.</summary>
         public static string Lines(string name, string width) => name + "\n<size=78%><color=#C4A49E>" + width + "</color></size>";
 
-        const string HowToRead = "Each blade is a thousand times wider than the next.\nWhat is far runs with us at first, then falls behind.";
+        const string Next = "Each blade is a thousand\ntimes wider than the next.";
 
-        /// <summary>The same on a tall screen: shorter lines.</summary>
-        const string HowToReadNarrow = "Each blade is a thousand\ntimes wider than the next.\nWhat is far runs with us\nat first, then falls behind.";
+        /// <summary>What the two bright lines in every gap say, where the camera is near enough to tell them from the others.</summary>
+        const string Between = "The two bright lines between";
 
-        /// <summary>Where that line stands: beside the blade of which size, so many e-folds from its root, in pixels at 1080p.</summary>
-        static readonly (bool tall, bool left, double size, float at, Vector2 off)[] Readings =
+        /// <summary>The sentence of a view on a wide screen or a tall one, the size of the blade near whose tip it stands, and on which side of that it is looked for first
+        /// (degrees from the right, against the clock).</summary>
+        static readonly (string view, bool tall, double size, float side, string words)[] Readings =
         {
-            (false, true, SpaceLaw.GreatestSize, 2.2f, new Vector2(-30, 122)), (true, false, 3, 1.9f, new Vector2(0, 0))
+            ("overview", false, 6, 180, Next), ("overview", true, 3, 90, Next),
+            ("cosmos", false, 9, 60, "Each blade is a thousand times wider than the next.\n" + Between + " them: ten times, a hundred times."),
+            ("cosmos", true, SpaceLaw.GreatestSize, 90, Next + "\n" + Between + ":\nten times, a hundred times.")
         };
 
         const float ReadingPx = 17;
 
-        static readonly Color Soft = new Color(0.86f, 0.80f, 0.79f);
+        static readonly Color Light = new Color(0.96f, 0.93f, 0.92f);
+
+        /// <summary>The breadth of a letter and the height of a line of it, about, and how far it keeps from the blades (px at 1080p).</summary>
+        const float Letter = 8.4f, Line = 20, Apart = 20;
+
+        /// <summary>So far down from its rim a blade counts as what a sentence keeps off (world units): there two thirds of its light are gone.</summary>
+        const float Deep = 6;
+
+        /// <summary>What the title and the buttons take at the top of a wide screen and of a tall one, and how near the edge it may stand (canvas units).</summary>
+        const float HeadWide = 116, HeadTall = 108, Edge = 28;
 
         readonly ViewNames names = new ViewNames();
-        readonly List<(LabelSpec label, double size, float at)> readings = new List<(LabelSpec, double, float)>();
-        int law = -1;
+        readonly List<(LabelSpec label, string view, bool tall)> readings = new List<(LabelSpec, string, bool)>();
 
         public void Prepare(GraphContext ctx)
         {
-            foreach ((bool tall, bool left, double size, float at, Vector2 off) in Readings)
+            foreach ((string view, bool tall, double _, float _, string words) in Readings)
             {
                 LabelSpec label = names.Own(ctx, new LabelSpec
                 {
-                    Text = tall ? HowToReadNarrow : HowToRead, Fixed = true, Priority = 62, SizePx = ReadingPx, Color = Soft,
-                    Align = left ? TextAlignmentOptions.Right : TextAlignmentOptions.Left, PixelOffset = off, Ids = SpaceShells.Ids
-                }, "cosmos");
+                    Text = words, Fixed = true, Priority = 62, SizePx = ReadingPx, Color = Light, Align = TextAlignmentOptions.Left, Ids = SpaceShells.Ids, Glance = FirstGlance.Rank(words)
+                }, view);
                 if (tall) names.Tall(label);
                 else names.Wide(label);
                 names.Bare(label);
                 names.Still(label);
-                readings.Add((label, size, at));
+                readings.Add((label, view, tall));
             }
         }
 
         public void ShadeWith(Func<string, Mesh, Material, MeshRenderer> add) => names.ShadeWith(add, "NamesOfShells", GraphMaterials.QueueMatter + 2, MatterBodies.NameShade);
 
+        /// <summary>Sets the sentence of a view on its place there.</summary>
         public void OnFocus(ViewPreset preset)
         {
             names.OnFocus(preset);
-            law = -1;
+            string view = ViewNames.Like(preset);
+            foreach ((LabelSpec label, string of, bool tall) in readings)
+            {
+                if (of != view || tall != ScreenLayout.IsPortrait) continue;
+                WarpState warp = preset.Warp();
+                CameraPose pose = preset.Pose();
+                float wide = ScreenLayout.Width, high = ScreenLayout.Height, unit = 2 * pose.Distance * Mathf.Tan(CameraRig.FieldOfView * 0.5f * Mathf.Deg2Rad) / high;
+                Rect room = Room(view, SpaceLaw.For(view, warp), warp, pose, wide, high);
+                label.Data = pose.Target + Quaternion.Euler(pose.Pitch, pose.Yaw, 0) * new Vector3(room.xMin - 0.5f * wide, room.center.y - 0.5f * high) * unit;
+                names.Moved(GraphRoot.Instance.Context);
+            }
         }
 
-        /// <summary>The line keeps to its blade while that moves.</summary>
-        public void Tick(GraphContext ctx, CameraRig rig)
+        public void Tick(GraphContext ctx, CameraRig rig) => names.Tick(ctx, rig);
+
+        /// <summary>The room its sentence has in a view (pixels from the bottom left): the free place nearest to the tip of its blade; empty where a view has none.</summary>
+        public static Rect Room(string view, SpaceLaw law, in WarpState warp, in CameraPose pose, float wide, float high)
         {
-            names.Tick(ctx, rig);
-            if (law == SpaceLaw.Version) return;
-            law = SpaceLaw.Version;
-            SpaceLaw space = SpaceLaw.Now;
-            foreach ((LabelSpec label, double size, float at) in readings)
-                label.Data = GraphWarp.OnPath(space.Along(size, at), space.Outward(at), GraphStyle.MatterY);
+            bool tall = ScreenLayout.IsPortrait;
+            (string view, bool tall, double size, float side, string words) reading = Array.Find(Readings, r => r.view == view && r.tall == tall);
+            if (reading.words == null) return default;
+            float px = LabelSystem.UiScale, unit = UiFactory.CanvasScale;
+            string[] lines = reading.words.Split('\n');
+            int longest = 0;
+            foreach (string line in lines) longest = Mathf.Max(longest, line.Length);
+            Vector2 half = new Vector2(longest * Letter, lines.Length * Line) * (0.5f * px);
+
+            // every blade as the view's camera sees it: its rim, and as far down as it is bright
+            List<(Vector2 a, Vector2 b)> fan = new List<(Vector2, Vector2)>();
+            const int Pieces = 20;
+            for (double size = 0; size <= SpaceLaw.GreatestSize; size += SpaceShells.Step)
+            {
+                Vector3 rim = default, foot = default;
+                for (int i = 0; i <= Pieces; i++)
+                {
+                    double s = law.Ends * i / Pieces, along = law.Along(size, s), outward = law.Outward(s);
+                    Vector3 r = SpaceChain.Project(GraphWarp.OnPath(along, outward, GraphStyle.MatterY, warp), pose, wide, high),
+                        f = SpaceChain.Project(GraphWarp.OnPath(along, outward, GraphStyle.MatterY - Deep, warp), pose, wide, high);
+                    if (i > 0 && r.z > 0 && rim.z > 0) fan.Add((rim, r));
+                    if (i > 0 && f.z > 0 && foot.z > 0) fan.Add((foot, f));
+                    if (r.z > 0 && f.z > 0) fan.Add((r, f));
+                    rim = r;
+                    foot = f;
+                }
+            }
+
+            Vector2 tip = SpaceChain.Project(GraphWarp.OnPath(law.Along(reading.size, law.Ends), law.Outward(law.Ends), GraphStyle.MatterY, warp), pose, wide, high);
+            Rect keep = Rect.MinMaxRect(Edge * unit + half.x, 0.3f * high, wide - Edge * unit - half.x, high - (tall ? HeadTall : HeadWide) * unit - half.y);
+            tip = new Vector2(Mathf.Clamp(tip.x, 0, wide), Mathf.Clamp(tip.y, 0, high));
+            for (float far = 0; far < 0.6f * Mathf.Max(wide, high); far += 10 * px)
+                for (int k = 0; k <= 24; k++)
+                {
+                    float turn = (reading.side + (k % 2 == 0 ? k : -k - 1) * 7.5f) * Mathf.Deg2Rad;
+                    Vector2 way = new Vector2(Mathf.Cos(turn), Mathf.Sin(turn)), at = tip + way * far + new Vector2(way.x * half.x, way.y * half.y);
+                    if (keep.Contains(at) && Free(at)) return new Rect(at - half, 2 * half);
+                }
+
+            return default;
+
+            bool Free(Vector2 at)
+            {
+                foreach ((Vector2 a, Vector2 b) in fan)
+                    if (SpaceChain.Runs(a, b, at, half + Apart * px * Vector2.one)) return false;
+                return true;
+            }
         }
     }
 }

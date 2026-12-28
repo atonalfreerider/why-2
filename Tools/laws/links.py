@@ -139,6 +139,10 @@ def ask(second=False, third=False):
     written(str(OUT))
 
 
+# Steps whose law speaks of the cause itself and not of what came of it (how a star's heart falls in, not how the Sun formed): in the app such a formula hangs at the cause.
+OF_THE_CAUSE = {"heavy_elements > solar_system", "moon > life", "ice_ages > sapiens", "plague > printing"}
+
+
 def standing(rounds=("second", "third")):
     """step -> law, for the steps whose law stands (first choice, else second, else third)."""
     out = {}

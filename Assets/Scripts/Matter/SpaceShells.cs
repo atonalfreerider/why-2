@@ -22,9 +22,6 @@ namespace Why.Matter
         /// <summary>Its highlight id: that of the body as large as it, else its own.</summary>
         public int Id;
 
-        /// <summary>What the card at the pointer calls it.</summary>
-        public string Heading => Name;
-
         /// <summary>A blade's width as it is written under its name: the size of the mark, in round words. Null for a thing that
         /// stands between two blades, whose width is its own.</summary>
         public string Round;
@@ -64,7 +61,7 @@ namespace Why.Matter
             ("sun", "sun", 9, "The Sun", "1 million km", "1.4 million km from side to side: a hundred and nine Earths."),
             ("country", null, 6, "A large country", "1,000 km", "A day on the road."),
             ("village", null, 3, "A village", "1 km", "A quarter of an hour on foot."),
-            ("you", null, 0, "As wide as you", "1 metre", "The smallest blade, and the last to leave our line.")
+            ("you", null, 0, "A human", "about 1 metre", "The smallest blade, and the last to leave our line.")
         };
 
         /// <summary>What the pointer says of the Moon, which has no blade of its own.</summary>

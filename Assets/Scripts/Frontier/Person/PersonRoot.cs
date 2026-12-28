@@ -808,7 +808,7 @@ namespace Why.Frontier
             Quaternion round = Quaternion.Euler(0, swung, 0), looks = round * Quaternion.Euler(0, facing, 0);
             // at Power a tall screen has the words at the head right where its top would be: it stands lower there. Where the heading is three
             // lines and the way to them stands under it, the golden ring begins under both
-            float low = !Upright || PersonState.Self == null ? 0 : door == Lens.People && PersonState.Beside == null ? 0.8f : door != Lens.Power ? 0 : PersonState.Beside != null ? 0.9f * Mathf.InverseLerp(1400, 1280, High) : PersonState.Self.Owns ? 0.8f : 0;
+            float low = !Upright || PersonState.Self == null ? 0 : door == Lens.People && PersonState.Beside == null ? 0.8f : door == Lens.People ? 0.7f * Mathf.InverseLerp(1400, 1280, High) : door != Lens.Power ? 0 : PersonState.Beside != null ? 0.9f * Mathf.InverseLerp(1400, 1280, High) : PersonState.Self.Owns ? 0.8f : 0;
             lowered = drawn <= 0 ? low : Mathf.Lerp(lowered, low, 1 - Mathf.Exp(-3 * dt));
             // behind two it stands in the middle, over both
             if (PersonState.Self != null && PersonState.Beside != null)

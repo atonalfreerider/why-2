@@ -4022,7 +4022,7 @@
    "ofSeller": 0.3,
    "ofBuyer": 0.0055,
    "need": 0.9,
-   "others": "several makers in Japan, the United States, Taiwan, China",
+   "others": "several makers in Japan, America, Taiwan, China",
    "months": 24,
    "stock": 12,
    "judged": [
@@ -4499,7 +4499,7 @@
    "ofSeller": null,
    "ofBuyer": null,
    "need": 0.5,
-   "others": "mines in the United States and Australia, still small",
+   "others": "mines in America and Australia, still small",
    "months": 36,
    "stock": 6,
    "judged": [
@@ -4547,7 +4547,7 @@
    "ofSeller": null,
    "ofBuyer": null,
    "need": 1.0,
-   "others": "smelters in Norway, Brazil and the United States",
+   "others": "smelters in Norway, Brazil and America",
    "months": 12,
    "stock": 6,
    "judged": [
@@ -5230,7 +5230,7 @@
    "ofSeller": null,
    "ofBuyer": null,
    "need": 1.0,
-   "others": "a few mills in China, Japan, Korea, Germany, the United States",
+   "others": "a few mills in China, Japan, Korea, Germany, America",
    "months": 24,
    "stock": 3,
    "judged": [
@@ -5857,7 +5857,7 @@
    "ofSeller": 1.0,
    "ofBuyer": 1e-05,
    "need": 0.005,
-   "others": "Alibaba's Qwen, Moonshot, and models from the United States",
+   "others": "Alibaba's Qwen, Moonshot, and models from America",
    "months": 3,
    "stock": 6,
    "judged": [
@@ -5882,7 +5882,7 @@
    "ofSeller": 1.0,
    "ofBuyer": 3e-06,
    "need": 0.002,
-   "others": "free models from China and the United States",
+   "others": "free models from China and America",
    "months": 6,
    "stock": 6,
    "judged": [

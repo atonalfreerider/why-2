@@ -122,7 +122,7 @@ namespace Why.Laws
             panelNote.fontSize = tall ? 13 : 15;
             panelSources.fontSize = tall ? 13 : 14;
             panelMore.text = one.more;
-            panelMine.text = one.expected != null ? "I had named: " + one.expected.name + ", " + one.sure.ToString(plain) + " in 100 sure." : "";
+            panelMine.text = one.expected != null ? "Named before the clock ran: " + one.expected.name + ", " + one.sure.ToString(plain) + " in 100 sure." : "";
             panelNote.text = one.note;
             StringBuilder sources = new StringBuilder("Sources:");
             foreach (ClockSource s in one.sources) sources.Append('\n').Append(s.source).Append(": ").Append(s.what);

@@ -1981,7 +1981,7 @@
    "how": "Riyals 1,671bn and 738.5bn at 3.751 per dollar. Saudi Arabia pumped 11.4m of the world's 100.6m barrels a day in 2025. Part: 11.408m of 100.59m barrels a day.",
    "inside": "oil",
    "part": 0.113,
-   "others": "the USA, Canada, Brazil, Guyana",
+   "others": "America, Canada, Brazil, Guyana",
    "months": 36,
    "why": "Few others can pump much more at short notice.",
    "judged": [
@@ -4359,7 +4359,7 @@
    "ofSeller": null,
    "ofBuyer": null,
    "need": 0.09,
-   "others": "China, the USA and others sold more in 2026",
+   "others": "China, America and others sold more in 2026",
    "months": 12,
    "stock": 1,
    "judged": [
@@ -4548,7 +4548,7 @@
    "ofSeller": null,
    "ofBuyer": null,
    "need": 0.9,
-   "others": "Europe, the USA and others could rebuild plants",
+   "others": "Europe, America and others could rebuild plants",
    "months": 60,
    "stock": 6,
    "judged": [
@@ -4571,7 +4571,7 @@
    "ofSeller": null,
    "ofBuyer": null,
    "need": 0.9,
-   "others": "plants in India, Europe and the USA",
+   "others": "plants in India, Europe and America",
    "months": 48,
    "stock": 3,
    "judged": [
@@ -5198,7 +5198,7 @@
    "ofSeller": null,
    "ofBuyer": null,
    "need": 0.5,
-   "others": "Japan, the USA, Estonia; motors without magnets",
+   "others": "Japan, America, Estonia; motors without magnets",
    "months": 36,
    "stock": 2,
    "judged": [
@@ -5697,7 +5697,7 @@
    "ofSeller": null,
    "ofBuyer": 0.027,
    "need": 0.027,
-   "others": "the USA and Australia ship more",
+   "others": "America and Australia ship more",
    "months": 36,
    "stock": 1,
    "judged": [
@@ -6115,7 +6115,7 @@
    "ofSeller": null,
    "ofBuyer": null,
    "need": 0.9,
-   "others": "small plants in the USA, Japan and Estonia",
+   "others": "small plants in America, Japan and Estonia",
    "months": 60,
    "stock": 6,
    "judged": [

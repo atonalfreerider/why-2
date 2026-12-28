@@ -39,6 +39,10 @@ namespace Why.UI
         Image hit, whole, passed, playImage, ground;
         readonly Image[] cross = new Image[2], marks = new Image[5];
         readonly FrontierWord[] words = new FrontierWord[5];
+
+        /// <summary>Where the word of each mark stands along the track (canvas units), and whether there is room for it beside the others.</summary>
+        readonly Vector2[] spans = new Vector2[5];
+        readonly bool[] roomy = new bool[5];
         FrontierWord play, close;
         RectTransform end;
         FrontierWord[] tries = Array.Empty<FrontierWord>();
@@ -229,6 +233,7 @@ namespace Why.UI
                 float month = MonthOf(i), at = width * month / Whole;
                 marks[i].gameObject.SetActive(month >= 0);
                 words[i].Show(month > 0);
+                roomy[i] = false;
                 if (month < 0) continue;
                 marks[i].rectTransform.Place(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(at, 0), new Vector2(6, 6));
                 if (month == 0) continue;
@@ -238,13 +243,13 @@ namespace Why.UI
                 float w = words[i].Fit(), first = i > 1 ? width * MonthOf(1) / Whole + 0.5f * w + 8 : 0;
                 if (i == marks.Length - 1) last = 0.5f * w;
                 bool room = at + 0.5f * w < free && (i == 1 || at - 0.5f * w > first);
-                words[i].Show(room);
-                if (!room) continue;
-                free = at - 0.5f * w - 8;
+                words[i].Show(roomy[i] = room);
                 // upright the cross stands close behind the track: the last word ends before it
                 float left = portrait ? Mathf.Min(at - 0.5f * w - 6, width + 8 - w) : at - 0.5f * w - 6;
                 HudKit.PlaceTopLeft(words[i].Rect, x + left, y + 2, words[i].Rect.sizeDelta);
                 words[i].Reach = portrait ? 6 : 0;
+                spans[i] = new Vector2(left + 6, left + 6 + w);
+                if (room) free = at - 0.5f * w - 8;
             }
 
             // a word where there is room for one, else a cross
@@ -376,6 +381,8 @@ namespace Why.UI
             for (int i = 0; i < marks.Length; i++)
             {
                 bool beyond = MonthOf(i) > ends + 0.01f;
+                // the word of the month that is reached is there in any case: one that it would touch gives way to it
+                words[i].Show(MonthOf(i) > 0 && (i == near || roomy[i] && !(MonthOf(near) > 0 && spans[i].x < spans[near].y + 8 && spans[near].x < spans[i].y + 8)));
                 words[i].Rest = i == near ? FrontierUi.Bright : beyond ? Faint : FrontierUi.Quiet;
                 words[i].Tick(dt);
                 marks[i].color = beyond && i != near ? Faint : FrontierUi.Bright;

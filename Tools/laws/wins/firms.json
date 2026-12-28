@@ -1,0 +1,1008 @@
+{
+ "cases": 24539,
+ "firms": 4367,
+ "gone": 0.27262724642405967,
+ "traits": {
+  "margin": {
+   "named": -1,
+   "win": {
+    "gap": -0.0920945395273024,
+    "low": -0.11475328288534065,
+    "high": -0.06832174393274977,
+    "clocks_right": 8,
+    "clocks": 9,
+    "holds": true,
+    "against": false,
+    "n": 24539
+   },
+   "win_fast": {
+    "gap": 0.013798342860401491,
+    "low": -0.03620196809057485,
+    "high": 0.06745623727933946,
+    "clocks_right": 3,
+    "clocks": 9,
+    "holds": false,
+    "against": false,
+    "n": 5547
+   },
+   "win_other": {
+    "gap": -0.13518205824376092,
+    "low": -0.1625102753489238,
+    "high": -0.10687326110348722,
+    "clocks_right": 8,
+    "clocks": 9,
+    "holds": true,
+    "against": false,
+    "n": 18992
+   },
+   "keep": {
+    "named": 1,
+    "gap": 5.523668613900108,
+    "low": 0.9500774734056069,
+    "high": 12.875511853669117,
+    "clocks_right": 9,
+    "clocks": 9,
+    "holds": true,
+    "against": false,
+    "n": 17758
+   }
+  },
+  "gross": {
+   "named": 1,
+   "win": {
+    "gap": 0.08150943396226415,
+    "low": 0.05148499193565593,
+    "high": 0.1113823546582599,
+    "clocks_right": 9,
+    "clocks": 9,
+    "holds": true,
+    "against": false,
+    "n": 13253
+   },
+   "win_fast": {
+    "gap": -0.14898831747561125,
+    "low": -0.24540582947342196,
+    "high": -0.059272400512033835,
+    "clocks_right": 0,
+    "clocks": 4,
+    "holds": false,
+    "against": true,
+    "n": 4046
+   },
+   "win_other": {
+    "gap": 0.0637469586374696,
+    "low": 0.022678333006838674,
+    "high": 0.10529470424354666,
+    "clocks_right": 8,
+    "clocks": 9,
+    "holds": true,
+    "against": false,
+    "n": 9207
+   }
+  },
+  "research": {
+   "named": 1,
+   "win": {
+    "gap": 0.130718954248366,
+    "low": 0.09782245852162343,
+    "high": 0.16250138529279115,
+    "clocks_right": 9,
+    "clocks": 9,
+    "holds": true,
+    "against": false,
+    "n": 9937
+   },
+   "win_fast": {
+    "gap": NaN,
+    "low": NaN,
+    "high": NaN,
+    "clocks_right": 0,
+    "clocks": 0,
+    "holds": false,
+    "against": false,
+    "n": 5547
+   },
+   "win_other": {
+    "gap": NaN,
+    "low": NaN,
+    "high": NaN,
+    "clocks_right": 0,
+    "clocks": 0,
+    "holds": false,
+    "against": false,
+    "n": 4390
+   }
+  },
+  "growing": {
+   "named": 0,
+   "win": {
+    "gap": 0.04360325826545278,
+    "low": 0.022100844296321885,
+    "high": 0.06548653748424714,
+    "clocks_right": 8,
+    "clocks": 9,
+    "holds": true,
+    "against": false,
+    "n": 20870
+   },
+   "win_fast": {
+    "gap": -0.0056264164530955285,
+    "low": -0.05738206859158093,
+    "high": 0.04137602312816514,
+    "clocks_right": 4,
+    "clocks": 9,
+    "holds": false,
+    "against": false,
+    "n": 4457
+   },
+   "win_other": {
+    "gap": 0.039148687861575104,
+    "low": 0.014018713205677005,
+    "high": 0.06320991140821154,
+    "clocks_right": 7,
+    "clocks": 9,
+    "holds": true,
+    "against": false,
+    "n": 16413
+   },
+   "grow": {
+    "named": 1,
+    "gap": 0.300016854426162,
+    "low": 0.25056358675461626,
+    "high": 0.3502243478202656,
+    "clocks_right": 9,
+    "clocks": 9,
+    "holds": true,
+    "against": false,
+    "n": 15301
+   }
+  },
+  "building": {
+   "named": -1,
+   "win": {
+    "gap": 0.015549715286903187,
+    "low": -0.002715983727191437,
+    "high": 0.033420951431623824,
+    "clocks_right": 4,
+    "clocks": 9,
+    "holds": false,
+    "against": false,
+    "n": 22834
+   },
+   "win_fast": {
+    "gap": -0.02515707285333768,
+    "low": -0.061624200462314316,
+    "high": 0.010374811009131376,
+    "clocks_right": 6,
+    "clocks": 9,
+    "holds": false,
+    "against": false,
+    "n": 4921
+   },
+   "win_other": {
+    "gap": 0.022686730972804908,
+    "low": 0.0024793601704433594,
+    "high": 0.04256692810487566,
+    "clocks_right": 3,
+    "clocks": 9,
+    "holds": false,
+    "against": false,
+    "n": 17913
+   }
+  },
+  "cash": {
+   "named": 1,
+   "win": {
+    "gap": 0.06302977613562269,
+    "low": 0.04205090481951733,
+    "high": 0.08464811542983101,
+    "clocks_right": 9,
+    "clocks": 9,
+    "holds": true,
+    "against": false,
+    "n": 23014
+   },
+   "win_fast": {
+    "gap": 0.0745226579259437,
+    "low": -0.0038403730167835214,
+    "high": 0.1487185478008008,
+    "clocks_right": 0,
+    "clocks": 1,
+    "holds": false,
+    "against": false,
+    "n": 5190
+   },
+   "win_other": {
+    "gap": 0.0411423524335941,
+    "low": 0.016850481899997948,
+    "high": 0.0675819467494081,
+    "clocks_right": 9,
+    "clocks": 9,
+    "holds": true,
+    "against": false,
+    "n": 17824
+   }
+  },
+  "debt": {
+   "named": -1,
+   "win": {
+    "gap": -0.039073148568832344,
+    "low": -0.06059292530254647,
+    "high": -0.016869160770985717,
+    "clocks_right": 8,
+    "clocks": 9,
+    "holds": true,
+    "against": false,
+    "n": 22012
+   },
+   "win_fast": {
+    "gap": 0.03481769741032453,
+    "low": -0.010190560409785167,
+    "high": 0.07775617976570537,
+    "clocks_right": 3,
+    "clocks": 9,
+    "holds": false,
+    "against": false,
+    "n": 5150
+   },
+   "win_other": {
+    "gap": -0.04261259750293506,
+    "low": -0.06829421528392204,
+    "high": -0.016723514105080935,
+    "clocks_right": 6,
+    "clocks": 9,
+    "holds": false,
+    "against": false,
+    "n": 16862
+   }
+  },
+  "size": {
+   "named": 0,
+   "win": {
+    "gap": -0.0488997555012225,
+    "low": -0.06812285462259075,
+    "high": -0.028373510307673416,
+    "clocks_right": 0,
+    "clocks": 9,
+    "holds": false,
+    "against": true,
+    "n": 24539
+   },
+   "win_fast": {
+    "gap": 0.17284328739152632,
+    "low": 0.10134274477301378,
+    "high": 0.24576685447117635,
+    "clocks_right": 9,
+    "clocks": 9,
+    "holds": true,
+    "against": false,
+    "n": 5547
+   },
+   "win_other": {
+    "gap": -0.06417965895777797,
+    "low": -0.08525128624355024,
+    "high": -0.04195594441299271,
+    "clocks_right": 0,
+    "clocks": 9,
+    "holds": false,
+    "against": true,
+    "n": 18992
+   },
+   "gone": {
+    "named": -1,
+    "gap": -0.21128769356153218,
+    "low": -0.23629849808104417,
+    "high": -0.18536332790419083,
+    "clocks_right": 9,
+    "clocks": 9,
+    "holds": true,
+    "against": false,
+    "n": 24539
+   },
+   "grow": {
+    "named": -1,
+    "gap": -0.15914854709181253,
+    "low": -0.21946987088414335,
+    "high": -0.10698752278982426,
+    "clocks_right": 8,
+    "clocks": 9,
+    "holds": true,
+    "against": false,
+    "n": 17758
+   }
+  },
+  "steady": {
+   "named": 1,
+   "win": {
+    "gap": -0.10355673844664895,
+    "low": -0.1237452473293381,
+    "high": -0.08179437915584457,
+    "clocks_right": 0,
+    "clocks": 9,
+    "holds": false,
+    "against": true,
+    "n": 20661
+   },
+   "win_fast": {
+    "gap": -0.03757786370160776,
+    "low": -0.09336012231917037,
+    "high": 0.014485518356980306,
+    "clocks_right": 3,
+    "clocks": 9,
+    "holds": false,
+    "against": false,
+    "n": 4412
+   },
+   "win_other": {
+    "gap": -0.10706170935738754,
+    "low": -0.1281617028993389,
+    "high": -0.08369864401320515,
+    "clocks_right": 0,
+    "clocks": 9,
+    "holds": false,
+    "against": true,
+    "n": 16249
+   }
+  },
+  "light": {
+   "named": 1,
+   "win": {
+    "gap": -0.18009678098043339,
+    "low": -0.20149679944429855,
+    "high": -0.1595824780113965,
+    "clocks_right": 0,
+    "clocks": 9,
+    "holds": false,
+    "against": true,
+    "n": 23764
+   },
+   "win_fast": {
+    "gap": -0.1401530690468199,
+    "low": -0.19933704153929058,
+    "high": -0.08019793532548354,
+    "clocks_right": 1,
+    "clocks": 9,
+    "holds": false,
+    "against": true,
+    "n": 5256
+   },
+   "win_other": {
+    "gap": -0.17793977282924667,
+    "low": -0.20041545827040189,
+    "high": -0.1563525605102045,
+    "clocks_right": 0,
+    "clocks": 9,
+    "holds": false,
+    "against": true,
+    "n": 18508
+   }
+  },
+  "real": {
+   "named": 1,
+   "win": {
+    "gap": 0.10642727036169661,
+    "low": 0.08629812136162014,
+    "high": 0.12514666748712636,
+    "clocks_right": 9,
+    "clocks": 9,
+    "holds": true,
+    "against": false,
+    "n": 19214
+   },
+   "win_fast": {
+    "gap": 0.09418398938522779,
+    "low": 0.054400435231300746,
+    "high": 0.1339976887096302,
+    "clocks_right": 8,
+    "clocks": 9,
+    "holds": true,
+    "against": false,
+    "n": 4298
+   },
+   "win_other": {
+    "gap": 0.09848476054323241,
+    "low": 0.07558478308075543,
+    "high": 0.12072863586400688,
+    "clocks_right": 9,
+    "clocks": 9,
+    "holds": true,
+    "against": false,
+    "n": 14916
+   }
+  }
+ },
+ "recipe": {
+  "all": {
+   "best_tenth": 0.2324561403508772,
+   "of_all": 0.1986641472953377,
+   "worst_tenth": 0.23201754385964912,
+   "by_clock": {
+    "2012": 0.1828358208955224,
+    "2013": 0.19230769230769232,
+    "2014": 0.20155038759689922,
+    "2015": 0.24609375,
+    "2016": 0.24603174603174602,
+    "2017": 0.2151394422310757,
+    "2018": 0.24081632653061225,
+    "2019": 0.3029045643153527,
+    "2020": 0.27309236947791166
+   },
+   "n": 2280
+  },
+  "fast": {
+   "best_tenth": 0.30812854442344045,
+   "of_all": 0.26599198014130226,
+   "worst_tenth": 0.31758034026465026,
+   "by_clock": {
+    "2012": 0.2413793103448276,
+    "2013": 0.25862068965517243,
+    "2014": 0.3898305084745763,
+    "2015": 0.3559322033898305,
+    "2016": 0.26785714285714285,
+    "2017": 0.25,
+    "2018": 0.25,
+    "2019": 0.3050847457627119,
+    "2020": 0.4264705882352941
+   },
+   "n": 529
+  },
+  "other": {
+   "best_tenth": 0.18906605922551253,
+   "of_all": 0.17853881278538813,
+   "worst_tenth": 0.24088838268792712,
+   "by_clock": {
+    "2012": 0.15165876777251186,
+    "2013": 0.1330049261083744,
+    "2014": 0.16,
+    "2015": 0.17258883248730963,
+    "2016": 0.25888324873096447,
+    "2017": 0.17435897435897435,
+    "2018": 0.24338624338624337,
+    "2019": 0.21311475409836064,
+    "2020": 0.20441988950276244
+   },
+   "n": 1756
+  }
+ },
+ "W1": false,
+ "W2": true,
+ "again": {
+  "winners_2012": 586,
+  "seen_2017": 551,
+  "win_again": 0.24319419237749546
+ },
+ "W3": false,
+ "streaks": {
+  "margin": {
+   "who": [],
+   "firms": 1181,
+   "seen": 182,
+   "luck": 101.595,
+   "stay_in_best_fifth": 0.8124118476727785
+  },
+  "growth": {
+   "who": [
+    1093557,
+    1108524,
+    1159036,
+    1318605,
+    1326801,
+    1373715,
+    1464790,
+    1539838
+   ],
+   "firms": 1415,
+   "seen": 8,
+   "luck": 0.305,
+   "stay_in_best_fifth": 0.3371478873239437
+  }
+ },
+ "W4": false,
+ "after": {
+  "margin": {
+   "winners": -0.0920945395273024,
+   "losers": 0.10146699266503671,
+   "gone": -0.1731866340668297,
+   "net": {
+    "gap": -0.19356153219233904,
+    "low": -0.22995313320432162,
+    "high": -0.1551384917707963,
+    "clocks_right": 0,
+    "clocks": 9,
+    "holds": false,
+    "against": true,
+    "n": 24539
+   },
+   "net_equal_margin": {
+    "gap": -0.004473363155754371,
+    "low": -0.02845608774274541,
+    "high": 0.01858395181644143,
+    "clocks_right": 4,
+    "clocks": 9,
+    "holds": false,
+    "against": false,
+    "n": 24539
+   },
+   "net_fast": {
+    "gap": -0.03380919188877249,
+    "low": -0.125978476519425,
+    "high": 0.05149672467409936,
+    "clocks_right": 4,
+    "clocks": 9,
+    "holds": false,
+    "against": false,
+    "n": 5547
+   },
+   "net_other": {
+    "gap": -0.30587669381733423,
+    "low": -0.3468012951932075,
+    "high": -0.2672492223756069,
+    "clocks_right": 0,
+    "clocks": 9,
+    "holds": false,
+    "against": true,
+    "n": 18992
+   }
+  },
+  "gross": {
+   "winners": 0.08150943396226415,
+   "losers": 0.12641509433962267,
+   "gone": 0.05660377358490565,
+   "net": {
+    "gap": -0.04490566037735849,
+    "low": -0.09012064235613619,
+    "high": -0.002504659499403286,
+    "clocks_right": 3,
+    "clocks": 9,
+    "holds": false,
+    "against": false,
+    "n": 13253
+   },
+   "net_equal_margin": {
+    "gap": -0.028291210863824974,
+    "low": -0.07299489263343724,
+    "high": 0.015060668675565735,
+    "clocks_right": 4,
+    "clocks": 9,
+    "holds": false,
+    "against": false,
+    "n": 13253
+   },
+   "net_fast": {
+    "gap": -0.1966548235577502,
+    "low": -0.36254260542366556,
+    "high": -0.03660757907059951,
+    "clocks_right": 0,
+    "clocks": 4,
+    "holds": false,
+    "against": true,
+    "n": 4046
+   },
+   "net_other": {
+    "gap": -0.07928178253837996,
+    "low": -0.1413633043310664,
+    "high": -0.01480904148866665,
+    "clocks_right": 1,
+    "clocks": 9,
+    "holds": false,
+    "against": true,
+    "n": 9207
+   }
+  },
+  "research": {
+   "winners": 0.130718954248366,
+   "losers": 0.0744092508798391,
+   "gone": 0.13725490196078433,
+   "net": {
+    "gap": 0.0563097033685269,
+    "low": 0.003678717715923287,
+    "high": 0.10981585701993676,
+    "clocks_right": 7,
+    "clocks": 9,
+    "holds": true,
+    "against": false,
+    "n": 9937
+   },
+   "net_equal_margin": {
+    "gap": -0.046804227478610974,
+    "low": -0.10002247421436726,
+    "high": 0.0022908842917694606,
+    "clocks_right": 3,
+    "clocks": 9,
+    "holds": false,
+    "against": false,
+    "n": 9937
+   },
+   "net_fast": {
+    "gap": NaN,
+    "low": NaN,
+    "high": NaN,
+    "clocks_right": 0,
+    "clocks": 0,
+    "holds": false,
+    "against": false,
+    "n": 5547
+   },
+   "net_other": {
+    "gap": NaN,
+    "low": NaN,
+    "high": NaN,
+    "clocks_right": 0,
+    "clocks": 0,
+    "holds": false,
+    "against": false,
+    "n": 4390
+   }
+  },
+  "growing": {
+   "winners": 0.04360325826545278,
+   "losers": 0.08936272160996644,
+   "gone": -0.038572113080977466,
+   "net": {
+    "gap": -0.045759463344513654,
+    "low": -0.0793621061470271,
+    "high": -0.016200511978220346,
+    "clocks_right": 2,
+    "clocks": 9,
+    "holds": false,
+    "against": false,
+    "n": 20870
+   },
+   "net_equal_margin": {
+    "gap": -0.003829583532790809,
+    "low": -0.03814675791260264,
+    "high": 0.02700026978409845,
+    "clocks_right": 5,
+    "clocks": 9,
+    "holds": false,
+    "against": false,
+    "n": 20870
+   },
+   "net_fast": {
+    "gap": -0.09982165928875522,
+    "low": -0.16684136960712725,
+    "high": -0.030112178464282803,
+    "clocks_right": 2,
+    "clocks": 9,
+    "holds": false,
+    "against": true,
+    "n": 4457
+   },
+   "net_other": {
+    "gap": -0.04151208739695224,
+    "low": -0.07691478353444496,
+    "high": -0.005991579873534756,
+    "clocks_right": 4,
+    "clocks": 9,
+    "holds": false,
+    "against": false,
+    "n": 16413
+   }
+  },
+  "building": {
+   "winners": 0.015549715286903187,
+   "losers": 0.10271572492334646,
+   "gone": -0.1182654402102497,
+   "net": {
+    "gap": -0.08716600963644328,
+    "low": -0.11364051589315659,
+    "high": -0.06116635528181886,
+    "clocks_right": 1,
+    "clocks": 9,
+    "holds": false,
+    "against": true,
+    "n": 22834
+   },
+   "net_equal_margin": {
+    "gap": 0.009638554216867469,
+    "low": -0.014995618719751429,
+    "high": 0.033941253029476204,
+    "clocks_right": 7,
+    "clocks": 9,
+    "holds": false,
+    "against": false,
+    "n": 22834
+   },
+   "net_fast": {
+    "gap": -0.15580712063601798,
+    "low": -0.20976791739058964,
+    "high": -0.10189403298607676,
+    "clocks_right": 0,
+    "clocks": 9,
+    "holds": false,
+    "against": true,
+    "n": 4921
+   },
+   "net_other": {
+    "gap": -0.059011974438217346,
+    "low": -0.08757557252531044,
+    "high": -0.028159423806844393,
+    "clocks_right": 2,
+    "clocks": 9,
+    "holds": false,
+    "against": true,
+    "n": 17913
+   }
+  },
+  "cash": {
+   "winners": 0.06302977613562269,
+   "losers": 0.09041512714627256,
+   "gone": -0.015431427950445553,
+   "net": {
+    "gap": -0.027385351010649858,
+    "low": -0.06005719716486287,
+    "high": 0.0033668377208297875,
+    "clocks_right": 3,
+    "clocks": 9,
+    "holds": false,
+    "against": false,
+    "n": 23014
+   },
+   "net_equal_margin": {
+    "gap": -0.08452846588439808,
+    "low": -0.11523111607785304,
+    "high": -0.05465478143336504,
+    "clocks_right": 1,
+    "clocks": 9,
+    "holds": false,
+    "against": true,
+    "n": 23014
+   },
+   "net_fast": {
+    "gap": 0.11869262235013525,
+    "low": -0.01620660435645945,
+    "high": 0.25560317774579244,
+    "clocks_right": 0,
+    "clocks": 1,
+    "holds": false,
+    "against": false,
+    "n": 5190
+   },
+   "net_other": {
+    "gap": -0.03961397881849189,
+    "low": -0.0800503824461092,
+    "high": 0.0006496333013256108,
+    "clocks_right": 2,
+    "clocks": 9,
+    "holds": false,
+    "against": false,
+    "n": 17824
+   }
+  },
+  "debt": {
+   "winners": -0.039073148568832344,
+   "losers": -0.11313039527487505,
+   "gone": 0.13107678328032712,
+   "net": {
+    "gap": 0.07405724670604272,
+    "low": 0.040535901495728395,
+    "high": 0.10738804227425382,
+    "clocks_right": 8,
+    "clocks": 9,
+    "holds": true,
+    "against": false,
+    "n": 22012
+   },
+   "net_equal_margin": {
+    "gap": 0.06703022040445353,
+    "low": 0.0324332582050744,
+    "high": 0.10099112718704038,
+    "clocks_right": 8,
+    "clocks": 9,
+    "holds": true,
+    "against": false,
+    "n": 22012
+   },
+   "net_fast": {
+    "gap": 0.10739566989275709,
+    "low": 0.04363157406763896,
+    "high": 0.17042293295613578,
+    "clocks_right": 7,
+    "clocks": 9,
+    "holds": true,
+    "against": false,
+    "n": 5150
+   },
+   "net_other": {
+    "gap": 0.061614385572269253,
+    "low": 0.023031363646747842,
+    "high": 0.09835055268525213,
+    "clocks_right": 6,
+    "clocks": 9,
+    "holds": false,
+    "against": false,
+    "n": 16862
+   }
+  },
+  "size": {
+   "winners": -0.0488997555012225,
+   "losers": -0.09352078239608802,
+   "gone": -0.21128769356153218,
+   "net": {
+    "gap": 0.04462102689486552,
+    "low": 0.011030699299895074,
+    "high": 0.07714358316570559,
+    "clocks_right": 7,
+    "clocks": 9,
+    "holds": true,
+    "against": false,
+    "n": 24539
+   },
+   "net_equal_margin": {
+    "gap": 0.162057747051647,
+    "low": 0.13112932065011487,
+    "high": 0.192526056659746,
+    "clocks_right": 9,
+    "clocks": 9,
+    "holds": true,
+    "against": false,
+    "n": 24539
+   },
+   "net_fast": {
+    "gap": 0.3368691509273439,
+    "low": 0.23674975387717828,
+    "high": 0.4354251517100709,
+    "clocks_right": 9,
+    "clocks": 9,
+    "holds": true,
+    "against": false,
+    "n": 5547
+   },
+   "net_other": {
+    "gap": -0.006217176979490275,
+    "low": -0.04131836776921622,
+    "high": 0.027182436922865316,
+    "clocks_right": 6,
+    "clocks": 9,
+    "holds": false,
+    "against": false,
+    "n": 18992
+   }
+  },
+  "steady": {
+   "winners": -0.10355673844664896,
+   "losers": -0.009920154851197682,
+   "gone": -0.09073312363900315,
+   "net": {
+    "gap": -0.09363658359545124,
+    "low": -0.12441534355091337,
+    "high": -0.06192209032944038,
+    "clocks_right": 0,
+    "clocks": 9,
+    "holds": false,
+    "against": true,
+    "n": 20661
+   },
+   "net_equal_margin": {
+    "gap": 0.0004830917874396137,
+    "low": -0.02856755887685718,
+    "high": 0.03209278486742987,
+    "clocks_right": 5,
+    "clocks": 9,
+    "holds": false,
+    "against": false,
+    "n": 20661
+   },
+   "net_fast": {
+    "gap": -0.0018446915326873065,
+    "low": -0.07864657794628915,
+    "high": 0.08306427872532793,
+    "clocks_right": 4,
+    "clocks": 9,
+    "holds": false,
+    "against": false,
+    "n": 4412
+   },
+   "net_other": {
+    "gap": -0.1100104850411896,
+    "low": -0.14508433180040062,
+    "high": -0.07724893991880874,
+    "clocks_right": 0,
+    "clocks": 9,
+    "holds": false,
+    "against": true,
+    "n": 16249
+   }
+  },
+  "light": {
+   "winners": -0.18009678098043339,
+   "losers": -0.03471491689459291,
+   "gone": -0.03976435935198819,
+   "net": {
+    "gap": -0.14538186408584053,
+    "low": -0.1758532744213224,
+    "high": -0.11445673466605144,
+    "clocks_right": 0,
+    "clocks": 9,
+    "holds": false,
+    "against": true,
+    "n": 23764
+   },
+   "net_equal_margin": {
+    "gap": -0.11742424242424243,
+    "low": -0.14440373395879536,
+    "high": -0.08993856068277527,
+    "clocks_right": 0,
+    "clocks": 9,
+    "holds": false,
+    "against": true,
+    "n": 23764
+   },
+   "net_fast": {
+    "gap": -0.11892478732352929,
+    "low": -0.21396059211451213,
+    "high": -0.014648164994846329,
+    "clocks_right": 1,
+    "clocks": 9,
+    "holds": false,
+    "against": true,
+    "n": 5256
+   },
+   "net_other": {
+    "gap": -0.1563122324317024,
+    "low": -0.18467357453931704,
+    "high": -0.12822884331785955,
+    "clocks_right": 0,
+    "clocks": 9,
+    "holds": false,
+    "against": true,
+    "n": 18508
+   }
+  },
+  "real": {
+   "winners": 0.1064272703616966,
+   "losers": -0.056206088992974246,
+   "gone": 0.1340098881082488,
+   "net": {
+    "gap": 0.16263335935467083,
+    "low": 0.1301124236002863,
+    "high": 0.19216357745906407,
+    "clocks_right": 9,
+    "clocks": 9,
+    "holds": true,
+    "against": false,
+    "n": 19214
+   },
+   "net_equal_margin": {
+    "gap": 0.06555671175858481,
+    "low": 0.035560575544032746,
+    "high": 0.09372868847340435,
+    "clocks_right": 7,
+    "clocks": 9,
+    "holds": true,
+    "against": false,
+    "n": 19214
+   },
+   "net_fast": {
+    "gap": 0.1938241325238229,
+    "low": 0.12693115095775784,
+    "high": 0.26087374227802135,
+    "clocks_right": 9,
+    "clocks": 9,
+    "holds": true,
+    "against": false,
+    "n": 4298
+   },
+   "net_other": {
+    "gap": 0.15525237641536666,
+    "low": 0.12053969239761052,
+    "high": 0.18969006797030938,
+    "clocks_right": 9,
+    "clocks": 9,
+    "holds": true,
+    "against": false,
+    "n": 14916
+   }
+  },
+  "long_growers": [
+   "DEXCOM, INC.",
+   "Salesforce, Inc.",
+   "HALOZYME THERAPEUTICS, INC.",
+   "Tesla, Inc.",
+   "Meta Platforms, Inc.",
+   "SERVICENOW, INC.",
+   "BRC Group Holdings, Inc.",
+   "Diamondback Energy, Inc."
+  ]
+ }
+}

@@ -75,3 +75,9 @@ That a trait *makes* a winner. Only that it stood there before. Whoever has cash
 Misses first, in every report.
 
 ## Changes
+
+All on 28 December 2026.
+
+1. **How high is the bar?** Tried on made-up firms and countries, where I know what does nothing: of 60 looks at such firms' traits 6 passed as "holds", of 72 at countries' traits 11. So one in ten and one in seven of the idle ones pass. Among the traits below one or two "holds" are to be expected from luck alone.
+2. **Firms, after the first run (a quarter to nine).** Best fifth by `gain` rewards whoever swings widely. So I looked, without a verdict, at the other end too: the share of *losers*, the worst fifth of those still there. What brings more winners and more losers is daring, not skill.
+3. **States, before the run.** The recipe needs five of its seven figures. `voters` is yes or no: those that had it are set against those that had not. `law` and `research` are known from 1996 on and are tried from 2000 on. `working` uses the shares as they were counted ten years later; nearly all of those people were born already.

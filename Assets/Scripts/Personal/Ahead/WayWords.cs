@@ -35,7 +35,7 @@ namespace Why.Personal
         Rect headBox;
         bool wordsDirty = true;
         Vector2 dateBox, countBox;
-        float aside;
+        float aside, lifted;
 
         void BuildWords()
         {
@@ -261,10 +261,10 @@ namespace Why.Personal
                 Tag tag = tags[w];
                 float x = Mathf.Min(tag.Place.x, size.x - tag.Rect.sizeDelta.x - 14);
                 tag.Rect.anchoredPosition = new Vector2(Mathf.Round(x), Mathf.Round(tag.Place.y));
-                bool lead = Mathf.Abs(tag.Place.y - tag.End.y) > 7;
-                tag.Lead.gameObject.SetActive(true);
-                // from the road's end to the name; level where the name stands level with it
-                LifeBits.Line(tag.Lead, tag.End + new Vector2(2, 0), new Vector2(x - 4, lead ? tag.Place.y : tag.End.y), 1.5f);
+                // a line from the road's end only where the name was pushed away from it: beside a level name it reads as a dash
+                bool lead = Mathf.Abs(tag.Place.y - tag.End.y) > 7 || x - tag.End.x > 40;
+                tag.Lead.gameObject.SetActive(lead);
+                if (lead) LifeBits.Line(tag.Lead, tag.End + new Vector2(2, 0), new Vector2(x - 4, tag.Place.y), 1.5f);
             }
 
             Tag first = tags[order[0]];
@@ -392,6 +392,14 @@ namespace Why.Personal
                 if (left < float.MaxValue) p.x = Mathf.Min(p.x, left - half - 14);
             }
 
+            // upright the roads climb just beside the brow: the words stand over those that would run through them
+            if (map.Upright)
+            {
+                float roof = RoofUnder(cam, p, half, tall);
+                lifted = Mathf.Lerp(lifted, roof - p.y, 1 - Mathf.Exp(-9 * GraphTime.Delta));
+                p.y = Mathf.Min(p.y + lifted, highestUp);
+            }
+
             // left of a name at a far end that stands as high
             for (int w = 0; !map.Upright && w < tags.Length; w++)
             {
@@ -434,6 +442,34 @@ namespace Why.Personal
                 RectTransform r = heights[i].rectTransform;
                 heights[i].alpha = alpha > 0 && over.Overlaps(new Rect(r.anchoredPosition, r.sizeDelta)) ? 0 : 1;
             }
+        }
+
+        /// <summary>The lowest height at or over <paramref name="p"/> where words so broad and tall clear the roads and the lines' names.</summary>
+        float RoofUnder(Camera cam, Vector2 p, float half, float tall)
+        {
+            float roof = p.y, end = book.dates.Length - 1;
+            for (float day = 0; day <= end; day += 0.25f)
+            {
+                for (int w = 0; w < book.ways.Length; w++)
+                {
+                    Vector3 middle = RoadAt(w, day), side = Edge(w, day);
+                    Vector2 a = LifeBits.OnCanvas(cam, canvas, middle + side), b = LifeBits.OnCanvas(cam, canvas, middle - side);
+                    float high = Mathf.Max(a.y, b.y) + 8;
+                    if (Mathf.Max(a.x, b.x) < p.x - half || Mathf.Min(a.x, b.x) > p.x + half || high < roof || Mathf.Min(a.y, b.y) > roof + tall) continue;
+                    roof = high;
+                }
+            }
+
+            // from the lowest line up: a name they move off may lift them onto the next
+            for (int i = 0; i < heights.Length; i++)
+            {
+                RectTransform r = heights[i].rectTransform;
+                Vector2 from = r.anchoredPosition, box = r.sizeDelta;
+                if (from.x + box.x < p.x - half || from.x > p.x + half || from.y + box.y + 6 < roof || from.y > roof + tall) continue;
+                roof = from.y + box.y + 6;
+            }
+
+            return roof;
         }
 
         void ShowCard()

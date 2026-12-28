@@ -53,7 +53,9 @@ namespace Why.Personal
             ? "One plate for each chapter, as long as it lasted, farther right where you were better off."
             : "One plate for each chapter, as long as it lasted, higher where you were better off.";
 
-        public string Small => Ready ? "The heights are judged, not counted." : "";
+        public string Small => !Ready ? "" : ScreenLayout.IsPortrait
+            ? "How far right is judged, not counted."
+            : "The heights are judged, not counted.";
 
         public string[] Dates => null;
 

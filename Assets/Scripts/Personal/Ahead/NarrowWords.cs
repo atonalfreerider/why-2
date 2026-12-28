@@ -384,7 +384,12 @@ namespace Why.Personal
             }
 
             headBox = HeadBox(cam, scale);
-            if (held.gameObject.activeSelf) held.rectTransform.anchoredPosition = HeldAt(cam, scale, held.rectTransform.sizeDelta);
+            if (held.gameObject.activeSelf)
+            {
+                // while the camera moves it goes along; where it has no place it keeps the last until the camera rests
+                Vector2? at = HeldAt(cam, scale, held.rectTransform.sizeDelta);
+                if (at.HasValue) held.rectTransform.anchoredPosition = at.Value;
+            }
         }
 
         /// <summary>The middle, the top and the bottom of the blades that others hold.</summary>
@@ -426,13 +431,23 @@ namespace Why.Personal
 
         static readonly Vector3[] HeadPoints = { new Vector3(-4.6f, 0, 0), new Vector3(4.8f, 0, 0), new Vector3(0, 3.6f, 0), new Vector3(0, -9.5f, 0), new Vector3(0, -4, -4), new Vector3(4, -7, 0) };
 
-        /// <summary>"held by others" stands over the blades it speaks of; looked at from behind, their tops come before the head, and it goes under them.</summary>
-        Vector2 HeldAt(Camera cam, float scale, Vector2 of)
+        /// <summary>
+        /// "held by others" stands over the blades it speaks of, beside the head where that is in the way; looked at from behind, their tops come
+        /// before the head, and it goes under them. Null where it could only stand by something else: it is left to the pointer then.
+        /// </summary>
+        Vector2? HeldAt(Camera cam, float scale, Vector2 of)
         {
             Vector4 b = Behind(cam, scale);
+            // come so close that their tops are off the screen
+            if (float.IsNaN(b.x) || b.y > size.y) return null;
             Vector2 at = new Vector2(b.x - of.x / 2, Mathf.Min(b.y + 8, size.y - of.y - 8));
-            if (new Rect(at, of).Overlaps(headBox)) at.y = Mathf.Max(b.z - of.y - 8, 8);
-            return at;
+            if (new Rect(at, of).Overlaps(headBox))
+            {
+                if (cam.transform.forward.z < 0) at.y = Mathf.Max(b.z - of.y - 8, 8);
+                else at.x = b.x < headBox.center.x ? headBox.xMin - of.x - 14 : headBox.xMax + 14;
+            }
+
+            return new Rect(at, of).Overlaps(headBox) ? (Vector2?)null : at;
         }
 
         /// <summary>Places every word anew.</summary>
@@ -640,19 +655,12 @@ namespace Why.Personal
 
         void LayHeld(Camera cam, float scale)
         {
-            bool any = !float.IsNaN(Behind(cam, scale).x);
-            held.gameObject.SetActive(any);
-            if (!any) return;
-            Vector2 size_ = held.GetPreferredValues("held by others"), at = HeldAt(cam, scale, size_);
-            // come close, the only place left for the words may be on the head, where they would stand by nothing
-            if (new Rect(at, size_).Overlaps(headBox))
-            {
-                held.gameObject.SetActive(false);
-                return;
-            }
-
-            held.rectTransform.Place(Vector2.zero, Vector2.zero, at, size_);
-            taken.Add(new Rect(at, size_));
+            Vector2 size_ = held.GetPreferredValues("held by others");
+            Vector2? at = HeldAt(cam, scale, size_);
+            held.gameObject.SetActive(at.HasValue);
+            if (!at.HasValue) return;
+            held.rectTransform.Place(Vector2.zero, Vector2.zero, at.Value, size_);
+            taken.Add(new Rect(at.Value, size_));
         }
 
         void LayWho(Camera cam, float scale, int i)
@@ -689,9 +697,10 @@ namespace Why.Personal
                         }
 
                         if (cost >= least || !Free(r) || Crossed(r, root) || !Nearest(r.center, i, pass == 0 ? 30 : 10)) continue;
-                        if (Crossed(r, jet))
+                        // the plates of a stream are far broader than the line it runs on
+                        if (Crossed(r, jet, 14))
                         {
-                            if (pass == 0) continue;
+                            if (pass == 0 || card.Shows) continue;
                             cost += 45;
                         }
 
@@ -734,9 +743,9 @@ namespace Why.Personal
         }
 
         /// <summary>Whether a root, or a jet, runs through a rectangle: a word on a bright thing is hard to read.</summary>
-        bool Crossed(Rect r, Vector2[,] ways)
+        bool Crossed(Rect r, Vector2[,] ways, float aside = 5)
         {
-            Rect wide = new Rect(r.x - 5, r.y - 3, r.width + 10, r.height + 6);
+            Rect wide = new Rect(r.x - aside, r.y - 3, r.width + 2 * aside, r.height + 6);
             for (int i = 0; i < shape.Count; i++)
             {
                 if (!shape.Reach[i]) continue;

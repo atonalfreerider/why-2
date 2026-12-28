@@ -9,7 +9,7 @@ namespace Why.Frontier
     /// A root from a firm down to the land it is at home in. While a firm is picked, the lands of "Where", as large as their power, rise as a slab
     /// of dark stone under the ground line, and a chain of narrow steel plates goes from the crown down through the ground to the one land that is
     /// lit, in steel: it says where a thing stands, not what it works on, so it is no root of the Tree's colours. While a whole land stands still,
-    /// the chains of its firms break at the ground. What is made in every land has no land: one reads "all over the world" instead. Its words are
+    /// the chains of its firms break at the ground. What is made in many lands has none here: the card says so. Its words are
     /// <c>ChainLandWords</c>; the camera makes room for it (<see cref="ChainView"/>).
     /// </summary>
     public sealed class ChainLandLayer : GraphLayer
@@ -72,8 +72,6 @@ namespace Why.Frontier
 
         internal bool Stopped { get; private set; }
 
-        /// <summary>What is picked is made everywhere: no slab.</summary>
-        internal bool Everywhere { get; private set; }
 
         /// <summary>How much of it is there, 0 to 1.</summary>
         internal float There => there;
@@ -86,11 +84,19 @@ namespace Why.Frontier
 
         internal float LandHalf { get; private set; }
 
-        /// <summary>Where the slab ends to either side and below its middle, world.</summary>
-        internal Vector3 Below { get; private set; }
+        /// <summary>That middle, and the ends of the slab's near side, where it looks broadest, chain space, when all has come to rest.</summary>
+        internal (Vector3 land, Vector3 left, Vector3 right) Ends
+        {
+            get
+            {
+                int main = middle != null && Zone >= 0 ? TileOf(Zone) : -1;
+                Vector2 at = main < 0 ? new Vector2(plate.x, plate.y) : new Vector2(tiles[main].x, tiles[main].y) + middle[main] * tiles[main].z;
+                // a land at the edge hangs a little over it
+                float front = plate.y - plate.w, reach = main < 0 ? 0 : half[main].x * tiles[main].z;
+                return (Then(at, Thick * Raised), Then(new Vector2(Mathf.Min(plate.x - plate.z, at.x - reach), front), Thick), Then(new Vector2(Mathf.Max(plate.x + plate.z, at.x + reach), front), Thick));
+            }
+        }
 
-        /// <summary>A place under the ground for the words of what has no land, chain space.</summary>
-        internal Vector3 Under { get; private set; }
 
         Pick door;
 
@@ -105,14 +111,13 @@ namespace Why.Frontier
             placed = false;
             there = 0;
             Zone = -1;
-            Everywhere = false;
             hangs.Clear();
             laid = (-1, -1, 0, 0, 0, false, default, 0);
             if (net == null || land == null || !(ChainForm.Now is ChainTree)) return;
             shore = ctx.Shared<Shoreline>(Shoreline.SharedKey);
             transform.SetParent(ChainRoot.Transform, false);
             // a click on the lit land goes there, as its name does
-            door = new Pick { Kind = "hand", Data = this, Stand = () => Land, Reach = () => LandHalf, Clicked = Go };
+            door = new Pick { Kind = "hand", Data = this, Stand = () => Land, Reach = () => LandHalf * ChainRoot.Transform.lossyScale.x, Clicked = Go };
             FrontierPicks.Add(this, door, 14, 0, float.PositiveInfinity, () => Zone >= 0 && there > 0.9f && !Stopped, Mode.Why);
         }
 
@@ -120,17 +125,9 @@ namespace Why.Frontier
         internal void Go()
         {
             if (Zone < 0) return;
-            int zone = Zone;
+            (int zone, ChainNet.Node from) = (Zone, Stopped ? null : ChainState.Picked);
             FrontierMode.Now = Mode.Where;
             FrontierPlaces.Meet(FrontierPlaces.Land(zone));
-        }
-
-        // ---- what it is for
-
-        /// <summary>A picked firm has a land under it, where the lands know the year.</summary>
-        internal static bool Takes(ChainNet.Node n)
-        {
-            ChainNet net = ChainState.Net;
             From = from;
         }
 
@@ -144,6 +141,14 @@ namespace Why.Frontier
             From = null;
             FrontierMode.Now = Mode.Why;
             FrontierState.Picked = ChainLayer.PickOf(to);
+        }
+
+        // ---- what it is for
+
+        /// <summary>A picked firm has a land under it, where the lands know the year.</summary>
+        internal static bool Takes(ChainNet.Node n)
+        {
+            ChainNet net = ChainState.Net;
             return net != null && n != null && n.kind == "company" && n.Zone >= 0 && ChainState.Shock == null && FrontierRoot.Land != null &&
                    net.Moments[net.Now].year >= FrontierRoot.Land.FirstYear && ChainForm.Now is ChainTree;
         }
@@ -204,6 +209,7 @@ namespace Why.Frontier
         /// <summary>
         /// The camera looks from there: the ground higher by as much as the slab needs, and from a little further off where the top would be lost.
         /// top: as high as the highest of the places may come. In a stop the line about all that is lost may lie on the slab, which makes do with less.
+        /// Where there is no room even so, the view stays as it was.
         /// </summary>
         internal static CameraPose Room(CameraPose pose, IReadOnlyList<Vector3> places, float top, bool stop = false)
         {
@@ -275,6 +281,52 @@ namespace Why.Frontier
         /// <summary>A place of the map in chain space, with the slab where it is now.</summary>
         Vector3 On(Vector2 map, float height) => origin + east * map.x + north * map.y + up * height;
 
+        /// <summary>The same where it will come to rest.</summary>
+        Vector3 Then(Vector2 map, float height) => toOrigin + toEast * map.x + toNorth * map.y + toUp * height;
+
+        /// <summary>Points of the chains that hang on the land, chain space, so many of each from the crown down: no name of the Tree stands on them.</summary>
+        internal static void Chains(List<Vector3> into)
+        {
+            into.Clear();
+            if (Now == null || Now.Zone < 0 || Now.there <= 0 || Now.TileOf(Now.Zone) < 0) return;
+            for (int i = 0; i < Now.hangs.Count; i++)
+            {
+                ChainForm.Body b = ChainForm.Now.Of(Now.net.Nodes[Now.hangs[i]]);
+                Vector3 from = b.At - new Vector3(0, 0.75f * b.Tall, 0), to = Now.Foot(i, true);
+                (Vector3 one, Vector3 two) = Bent(from, to);
+                for (int k = 0; k < Steps; k++)
+                {
+                    float t = (k + 0.5f) / Steps, s = 1 - t;
+                    into.Add(s * s * s * from + 3 * s * s * t * one + 3 * s * t * t * two + t * t * t * to);
+                }
+            }
+        }
+
+        /// <summary>The corners of the slab when it has come to rest, chain space.</summary>
+        internal void Corners(List<Vector3> into)
+        {
+            into.Clear();
+            for (int c = 0; c < 8; c++) into.Add(Then(new Vector2(plate.x + ((c & 1) == 0 ? -plate.z : plate.z), plate.y + ((c & 2) == 0 ? -plate.w : plate.w)), (c & 4) == 0 ? -Deep : Thick));
+        }
+
+        internal const int Steps = 40;
+
+        /// <summary>Where a chain ends on the land it belongs to: one in its middle, several side by side. Now, or when the slab has come to rest.</summary>
+        Vector3 Foot(int i, bool then)
+        {
+            int tile = TileOf(Zone);
+            Vector2 spread = hangs.Count > 1 ? new Vector2((i - 0.5f * (hangs.Count - 1)) / (hangs.Count - 1) * half[tile].x, 0.3f * half[tile].y * (i % 2 == 0 ? 1 : -1)) : Vector2.zero;
+            Vector2 at = new Vector2(tiles[tile].x, tiles[tile].y) + (middle[tile] + spread) * tiles[tile].z;
+            return then ? Then(at, Thick * Raised) : On(at, Thick * Raised);
+        }
+
+        /// <summary>How a chain hangs between a crown and the land: the two points that bend it.</summary>
+        static (Vector3 one, Vector3 two) Bent(Vector3 from, Vector3 to)
+        {
+            float drop = Mathf.Max(0.4f, from.y - to.y);
+            return (from + new Vector3(0.1f * (to.x - from.x), -0.42f * drop, 0.9f), to + new Vector3(0, 0.55f * drop, -0.15f));
+        }
+
         /// <summary>The largest tile of a zone, which its name and its chains go to.</summary>
         int TileOf(int zone)
         {
@@ -295,6 +347,7 @@ namespace Why.Frontier
 
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
+            if (FrontierMode.Now != Mode.Where) From = null;
             if (net == null || shore == null || ChainForm.Now == null || ChainGpu.Now == null) return;
             bool here = ChainRoot.Shown > 0.97f && FrontierMode.Now == Mode.Why && !ChainScene.Before && !Passage.HoldsTree;
             ChainNet.Node picked = ChainState.Picked;
@@ -307,15 +360,6 @@ namespace Why.Frontier
             }
             else if (here && Takes(picked)) zone = picked.Zone;
 
-            Everywhere = here && ChainState.Shock == null && picked != null && picked.kind != "company" && picked.Zone < 0;
-            if (Everywhere && !ChainForm.Now.Busy)
-            {
-                CameraPose pose = rig.Goal;
-                float line = ChainRoot.OnScreen(Vector3.zero, pose).y - 0.04f;
-                Vector3 ray = Quaternion.Euler(pose.Pitch, pose.Yaw, 0) * new Vector3(0, line * 2 * Mathf.Tan(CameraRig.FieldOfView * Mathf.Deg2Rad * 0.5f), 1), eye = ChainRoot.EyeOf(pose);
-                Under = eye + ray * (-eye.z / Mathf.Max(0.1f, ray.z));
-            }
-
             if (zone >= 0)
             {
                 // the view the camera was last sent to, not where a viewer has turned it since: the slab stays where it is in the world
@@ -325,16 +369,18 @@ namespace Why.Frontier
                 waits = ChainForm.Now.Busy || !stop && ChainView.Due;
                 if (!laid.Equals(now) && !waits && (stop || !ChainView.Near))
                 {
+                    laid = now;
                     float line = ChainRoot.OnScreen(Vector3.zero, pose).y;
                     placed = Fits(line, stop);
                     if (placed)
                     {
-                        laid = now;
+                        // the coasts are cut when they are first asked for: the words need the middle of the land
+                        if (!slab) Build();
                         Lay(pose, line, Year, stop);
+                        Laid++;
                         Hang(zone, stop);
                         // out of sight it goes there at once
                         if (there <= 0.05f) (origin, east, north, up) = (toOrigin, toEast, toNorth, toUp);
-                        placed = true;
                     }
                 }
 
@@ -355,7 +401,6 @@ namespace Why.Frontier
                 return;
             }
 
-            if (!slab) Build();
             float glide = 1 - Mathf.Exp(-9 * GraphTime.Delta);
             origin = Vector3.Lerp(origin, toOrigin, glide);
             east = Vector3.Lerp(east, toEast, glide);
@@ -367,21 +412,18 @@ namespace Why.Frontier
 
             int main = TileOf(Zone);
             if (main >= 0)
-            if (FrontierMode.Now != Mode.Where) From = null;
             {
                 Vector2 m = new Vector2(tiles[main].x, tiles[main].y) + middle[main] * tiles[main].z;
                 Land = ChainRoot.ToWorld(On(m, Thick * Raised));
-                LandHalf = Mathf.Min(half[main].x, 1.4f) * tiles[main].z * east.magnitude * ChainRoot.Transform.lossyScale.x;
+                LandHalf = Mathf.Min(half[main].x, 1.4f) * tiles[main].z * toEast.magnitude;
             }
 
-            Below = ChainRoot.ToWorld(On(new Vector2(plate.x, plate.y - plate.w), 0));
             Draw(eased);
         }
 
         /// <summary>Who hangs on the land: the picked firm, or of the firms that stand still with their land the largest that have their name on the Tree.</summary>
         void Hang(int zone, bool stop)
         {
-                        Laid++;
             List<int> were = new List<int>(hangs);
             hangs.Clear();
             if (!stop) hangs.Add(ChainState.Picked.Index);
@@ -429,18 +471,14 @@ namespace Why.Frontier
             {
                 look[i] = Vector4.zero;
                 if (i >= hangs.Count || Zone < 0) continue;
-                int node = hangs[i], tile = TileOf(Zone);
-                if (tile < 0) continue;
+                int node = hangs[i];
+                if (TileOf(Zone) < 0) continue;
                 // it grows down from the crown when the land is there
                 grown[i] = Mathf.MoveTowards(grown[i], there > 0.3f ? 1 : 0, GraphTime.Delta / Rises);
                 Vector3 from = gpu.At[node] - new Vector3(0, 0.75f * gpu.Tall[node], 0);
-                Vector2 spread = hangs.Count > 1 ? new Vector2((i - 0.5f * (hangs.Count - 1)) / (hangs.Count - 1) * half[tile].x, 0.3f * half[tile].y * (i % 2 == 0 ? 1 : -1)) : Vector2.zero;
-                Vector3 to = On(new Vector2(tiles[tile].x, tiles[tile].y) + (middle[tile] + spread) * tiles[tile].z, Thick * Raised);
-                float drop = Mathf.Max(0.4f, from.y - to.y);
-                p0[i] = from;
-                p1[i] = from + new Vector3(0.1f * (to.x - from.x), -0.42f * drop, 0.9f);
-                p2[i] = to + new Vector3(0, 0.55f * drop, -0.15f);
-                p3[i] = to;
+                Vector3 to = Foot(i, false);
+                (Vector3 one, Vector3 two) = Bent(from, to);
+                (p0[i], p1[i], p2[i], p3[i]) = (from, one, two, to);
                 look[i] = new Vector4(Mathf.SmoothStep(0, 1, grown[i]), Stopped ? 0.85f : 1, Stopped ? 0.015f : 0, grounds);
             }
 

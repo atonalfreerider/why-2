@@ -313,7 +313,7 @@ namespace Why.UI
             Hairlines.Clear();
             StopRoom = default;
             Title = null;
-            Edge = 0;
+            Edge = SheetTop = 0;
             canvas = UiFactory.CreateCanvas("Why is it here", SortingOrder, transform);
             canvasRect = (RectTransform)canvas.transform;
             content = UiFactory.Rect(canvasRect, "Content").Fill();
@@ -1057,9 +1057,6 @@ namespace Why.UI
         }
 
         /// <summary>
-        /// The two lines at the height of the picked one; on a narrow screen each in two short ones. They stand at the left edge only if
-        /// nothing that lights up stands or falls there, seen from where the camera goes.
-        /// <summary>
         /// On a screen held upright: how far down from its top the words about a thing will reach, with the rows that others write under
         /// them, in heights of the screen. The camera asks before they are written.
         /// </summary>
@@ -1086,6 +1083,9 @@ namespace Why.UI
         /// <summary>How wide the words about the picked thing may be on a screen held upright: in a year of the past its figure stands at the right.</summary>
         static float TallWide(Vector2 size) => size.x - 2 * HudKit.PortraitMargin - (ChainState.Net.Today ? 0 : 150);
 
+        /// <summary>
+        /// The two lines at the height of the picked one; on a narrow screen each in two short ones. They stand at the left edge only if
+        /// nothing that lights up stands or falls there, seen from where the camera goes.
         /// </summary>
         void LayLevel(Vector2 size, CameraPose pose)
         {
@@ -1127,7 +1127,11 @@ namespace Why.UI
             HudKit.PlaceTopLeft(view, 0, 6, new Vector2(size.x, foot - top - 6));
             HudKit.PlaceTopLeft(inner, HudKit.PortraitMargin, edge - top, inner.sizeDelta);
             sheetTop = size.y - top;
+            SheetTop = sheetTop * canvas.scaleFactor;
         }
+
+        /// <summary>On a screen held upright: how high the card's edge stands over the foot of the screen, px; 0: there is no card.</summary>
+        internal static float SheetTop { get; private set; }
 
         // ------------------------------------------------------------------ a frame
 
@@ -1159,7 +1163,8 @@ namespace Why.UI
             PointerLine(dt);
             if (fade.Alpha <= 0 && !fade.Shown)
             {
-                Edge = 0;
+                Edge = SheetTop = 0;
+                sheetAt = -1;
                 kept.Clear();
                 passing.Clear();
                 Hairlines.Clear();

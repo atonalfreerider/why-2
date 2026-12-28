@@ -359,6 +359,8 @@ namespace Why.Frontier
         {
             Camera cam = rig.Cam;
             ahead = then;
+            // the land has come under the ground: the places are sought once more
+            if (ChainLandLayer.Now != null && slabbed != ChainLandLayer.Now.Laid) (slabbed, rounds) = (ChainLandLayer.Now.Laid, 0);
             (screenWide, screenHigh) = (cam.pixelWidth, cam.pixelHeight);
             Matrix4x4 view = cam.worldToCameraMatrix;
             distance = ChainRoot.Distance;
@@ -496,6 +498,26 @@ namespace Why.Frontier
                 taken.AddRange(others);
             }
 
+            // the slab under the ground and the words that say whose land it is belong to the picked crown: names give way to them
+            if (ChainLandLayer.Now != null && ChainLandLayer.Now.Zone >= 0)
+            {
+                ChainLandLayer.Now.Corners(chains);
+                Vector2 low = new Vector2(float.PositiveInfinity, float.PositiveInfinity), high = -low;
+                foreach (Vector3 p in chains) (low, high) = (Vector2.Min(low, On(p)), Vector2.Max(high, On(p)));
+                taken.Add(Rect.MinMaxRect(low.x, low.y, high.x, high.y));
+                // and so does the chain that hangs down to it, but for its first links at the crown
+                ChainLandLayer.Chains(chains);
+                for (int k = 0; k + Piece < chains.Count; k += Piece)
+                {
+                    if (k % ChainLandLayer.Steps == 0) continue;
+                    Vector2 a = On(chains[k]), b = On(chains[k + Piece]);
+                    float r = 5 * unit;
+                    taken.Add(Rect.MinMaxRect(Mathf.Min(a.x, b.x) - r, Mathf.Min(a.y, b.y), Mathf.Max(a.x, b.x) + r, Mathf.Max(a.y, b.y)));
+                }
+
+                if (UI.ChainLandWords.Takes(ahead, out Rect home)) taken.Add(home);
+            }
+
             // on a tall screen the golden ring and all beside it is taken: no name of a firm lies across its rim
             if (!lit && ChainRoot.Upright && FrontierState.Lens != Lens.Attention)
             {
@@ -556,6 +578,12 @@ namespace Why.Frontier
 
         /// <summary>All that shines and has some breadth: the middle of its leaves on the screen, half their breadth and height.</summary>
         readonly List<(int of, Vector2 at, Vector2 half)> bodies = new List<(int, Vector2, Vector2)>();
+
+        /// <summary>So many steps of a chain make one piece that names keep off.</summary>
+        const int Piece = 4;
+
+        readonly List<Vector3> chains = new List<Vector3>();
+        int slabbed;
 
         /// <summary>
         /// Paints coarsely where wood and leaves shine: a name finds the dark without asking the screen.
@@ -644,6 +672,7 @@ namespace Why.Frontier
                 Fill(a.x - r, a.y - r, a.x + r, a.y + r, lit ? 0.12f : 0.8f);
                 Fill(b.x - r, b.y - r, b.x + r, b.y + r, lit ? 0.12f : 0.8f);
             }
+
 
             // and the green line on the ground
             for (float x = -6.6f; x < 6.6f; x += 0.06f)

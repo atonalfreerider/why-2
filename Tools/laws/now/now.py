@@ -299,8 +299,8 @@ def leaps(rows, q50, q80):
     return found
 
 
-def forecast(line, rows, q50, q80, clock=TODAY, target=TARGET, law=None, whole=False):
-    """whole: the law as it stands, also where it foretells a jump larger than the range around it."""
+def forecast(line, rows, q50, q80, clock=TODAY, target=TARGET, law=None, whole=False, halve=False):
+    """whole: the law as it stands, also where it foretells a jump larger than the range around it. halve: half the jump, also where it is smaller."""
     law = law or speaks(line.kind, rows, line.id)
     z, s, z0 = say(law, line, clock, target), step(line, clock), line.seen(clock)[-1][1]
     if s is None:                                          # too young: no range can be made (silent() says so)
@@ -308,7 +308,8 @@ def forecast(line, rows, q50, q80, clock=TODAY, target=TARGET, law=None, whole=F
     if z is None:                                          # less than five months of it: nobody can name a pace
         law, z = "stays", say("stays", line, clock, target)
     w = width(line.id, line.kind, law, rows, unit(s, line.scale))
-    leap = not whole and abs(say(law, line, clock, TARGET if clock == TODAY else target) - z0) > q80 * w      # seen for the half-year, the same for a nearer day
+    border = abs(say(law, line, clock, TARGET if clock == TODAY else target) - z0) / (q80 * w)      # seen for the half-year, the same for a nearer day
+    leap = halve or not whole and border > 1
     if clock == TODAY and target < TARGET:                 # a nearer day is known better, by the root of the time since the newest count (a record: since today)
         start = begins(line, clock)
         w *= math.sqrt(max(at(target) - start, 1 / 365) / (at(TARGET) - start))
@@ -326,7 +327,7 @@ def forecast(line, rows, q50, q80, clock=TODAY, target=TARGET, law=None, whole=F
     if line.least is not None:
         lo80, lo50 = max(lo80, line.least), max(lo50, line.least)
     v = lambda a: out(a, line.scale)
-    return {"law": law, "leap": leap, "sides": (below, above), "now": v(z0), "middle": v(z), "half": sorted((v(lo50), v(hi50))), "eighty": sorted((v(lo80), v(hi80))), "width": w, "z": z, "q": (q50, q80), "cases": len([x for x in rows if x["kind"] == line.kind])}
+    return {"law": law, "leap": leap, "border": border, "sides": (below, above), "now": v(z0), "middle": v(z), "half": sorted((v(lo50), v(hi50))), "eighty": sorted((v(lo80), v(hi80))), "width": w, "z": z, "q": (q50, q80), "cases": len([x for x in rows if x["kind"] == line.kind])}
 
 
 def beyond(line, f, mark):
@@ -439,7 +440,7 @@ def report(lines, show=True):
     if big := leaps(rows, q50, q80):
         part = sorted(b["share"] for b in big)
         pick = lambda q: part[min(len(part) - 1, max(0, math.ceil(q * len(part)) - 1))]
-        tell(f"jumps larger than the range around them: {len(big)} cases of {len({b['line'] for b in big})} lines; of such a jump came {pick(.1):.2f} {pick(.25):.2f} {pick(.5):.2f} {pick(.75):.2f} {pick(.9):.2f} (10, 25, 50, 75, 90 of 100)\n"
+        tell(f"jumps larger than the range around them: {len(big)} cases of {len({b['line'] for b in big})} lines; of such a jump came {pick(.1):.2f} {pick(.25):.2f} {statistics.median(part):.2f} {pick(.75):.2f} {pick(.9):.2f} (10, 25, 50, 75, 90 of 100)\n"
              f"   the law as it stands ended short of its near edge in {100 * mean(b['short'] for b in big):.0f} of 100, with half the jump in {100 * mean(b['short_now'] for b in big):.0f}; beyond the far edge {100 * mean(b['past'] for b in big):.0f}\n")
     return rows, q50, q80
 

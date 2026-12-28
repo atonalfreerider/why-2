@@ -28,6 +28,7 @@ import json
 import math
 import pathlib
 import random
+import statistics
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -35,7 +36,7 @@ import now                                                 # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parent
 FILE, LOCK, TRUTH = HERE / "forecasts-2027-06.json", HERE / "LOCK", HERE / "truth.json"
-LOCKED = ["PLAN.md", "now.py", "kinds.json", "beside.json", "questions.py", "own.py", "others.json", "reader.json", "first-run.txt", "settle.py", "forecasts-2027-06.json"]
+LOCKED = ["PLAN.md", "now.py", "kinds.json", "beside.json", "questions.py", "own.py", "others.json", "reader.json", "first-run.txt", "jumps.py", "settle.py", "forecasts-2027-06.json"]
 HAIR = 0.001                                               # the edges are printed with four figures: so much of the value is forgiven
 END = datetime.date(2027, 6, 30)
 
@@ -87,9 +88,12 @@ def count(book, truth):
         if leapt:
             scales = json.loads((HERE / "kinds.json").read_text(encoding="utf-8"))
             on = lambda i, v: now.into(v, scales[i]["scale"])
-            share = sorted((on(i, c) - on(i, x["now"])) / (on(i, x["whole"]) - on(i, x["now"])) for i, x, c in leapt)
-            out["jumps larger than their range (change 31)"] = {"lines": len(leapt), "held 80": round(mean(inside(x["eighty"], c) for _, x, c in leapt), 3), "share of the jump that came, in the middle": round(share[len(share) // 2], 2),
-                                                                "half the jump was nearer than the whole": sum(abs(on(i, x["middle"]) - on(i, c)) < abs(on(i, x["whole"]) - on(i, c)) for i, x, c in leapt)}
+            share = [(on(i, c) - on(i, x["now"])) / (on(i, x["whole"]) - on(i, x["now"])) for i, x, c in leapt]
+            under = [(i, x, c) for i, x, c in lines if "halved" in x]
+            nearer = lambda i, a, b, c: abs(on(i, a) - on(i, c)) < abs(on(i, b) - on(i, c))
+            out["jumps larger than their range (change 31)"] = {"lines": len(leapt), "held 80": round(mean(inside(x["eighty"], c) for _, x, c in leapt), 3), "share of the jump that came, in the middle": round(statistics.median(share), 2),
+                                                                "half the jump was nearer than the whole": sum(nearer(i, x["middle"], x["whole"], c) for i, x, c in leapt),
+                                                                "just under the border, where we said the whole jump": {"lines": len(under), "half would have been nearer": sum(nearer(i, x["halved"], x["middle"], c) for i, x, c in under)}}
         fast = [(x, c) for _, x, c in lines if x["kind"] in ("ability", "score", "use")]
         if fast:
             out["N5 share of machines and their use that ended under our middle"] = mean(c < x["middle"] for x, c in fast)
@@ -98,11 +102,14 @@ def count(book, truth):
         if named:
             scales = json.loads((HERE / "kinds.json").read_text(encoding="utf-8"))
             off = lambda i, v, c: abs(now.into(v, scales[i]["scale"]) - now.into(c, scales[i]["scale"]))
-            out["ability and what gets cheaper: how often the usual pace was nearer than the fading one"] = [sum(off(i, x["usual"], c) < off(i, x["middle"], c) for i, x, c in named), len(named)]
+            out["ability and what gets cheaper: how often the usual pace was nearer than the fading one"] = [sum(off(i, x["usual"], c) < off(i, x.get("whole", x["middle"]), c) for i, x, c in named), len(named)]
+            out["   the same, against what we said (half of a large jump)"] = [sum(off(i, x["usual"], c) < off(i, x["middle"], c) for i, x, c in named), len(named)]
         out["worst"] = sorted(((round(far(x, c) / (abs(x["eighty"][1] - x["eighty"][0]) / 2 or 1), 1), i) for i, x, c in lines), reverse=True)[:5]
     if asked:
         who = {"together": "said", "our own number": "ours", "the market": "market", "forecasters": "others", "Jev": "reader", "the writer of the questions": "writer"}
         out["squared miss"] = {w: (round(mean((q[k] - c) ** 2 for q, c in asked if q.get(k) is not None), 4), sum(q.get(k) is not None for q, _ in asked)) for w, k in who.items()}
+        if other := [(q, c) for q, c in asked if "whole" in q]:
+            out["questions on a jump larger than its range: squared miss"] = {"as we said": round(mean((q["said"] - c) ** 2 for q, c in other), 4), "by the whole jump": round(mean((q["whole"] - c) ** 2 for q, c in other), 4), "of": len(other)}
         both = [(q, c) for q, c in asked if q.get("ours") is not None and (q.get("market") is not None or q.get("others") is not None)]
         if both:
             out["N4 where others spoke too (few: it says little)"] = {"together": round(mean((q["said"] - c) ** 2 for q, c in both), 4), "ours alone": round(mean((q["ours"] - c) ** 2 for q, c in both), 4), "of": len(both)}
@@ -143,6 +150,9 @@ def main():
         jumps = r["jumps larger than their range (change 31)"]
         assert abs(jumps["share of the jump that came, in the middle"] - 0.5) < 0.25, jumps
         r.pop("open")
+        full = count(book, {i: {"came": x.get("whole", x["middle"])} for i, x in book["lines"].items()})      # had the laws that speak come true in full
+        assert next(v for k, v in full.items() if k.startswith("ability and what gets cheaper"))[0] == 0, "then the usual pace was never nearer"
+        assert full["jumps larger than their range (change 31)"]["share of the jump that came, in the middle"] == 1
         assert r["squared miss"]["together"][0] <= mean(q["said"] * (1 - q["said"]) for q in book["questions"]) + 0.06
         print("made-up truths:", json.dumps(r, indent=1))
         return

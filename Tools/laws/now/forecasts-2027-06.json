@@ -405,7 +405,8 @@
    "where": "Google, Q3 2026 results remarks, October 2026",
    "url": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/",
    "next": "Q4 2026 results, about early February 2027.",
-   "changed": "None."
+   "changed": "None.",
+   "halved": 48.17
   },
   "tokens-openrouter": {
    "name": "Tokens a week through OpenRouter",
@@ -580,7 +581,8 @@
    "where": "SEC XBRL data: Alphabet",
    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001652044/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json",
    "next": "about early February 2027",
-   "changed": "Leases NOT in."
+   "changed": "Leases NOT in.",
+   "halved": 64.16
   },
   "capex-amzn": {
    "name": "Amazon purchases of property and equipment",
@@ -725,7 +727,8 @@
    "where": "Broadcom financial releases",
    "url": "https://www.broadcom.com/company/news/financial-releases/62226",
    "next": "about early March 2027",
-   "changed": "FY2024 third quarter is from the call as reported; fourth is derived from the full year (12.2)."
+   "changed": "FY2024 third quarter is from the call as reported; fourth is derived from the full year (12.2).",
+   "halved": 30.94
   },
   "tsmc-monthly": {
    "name": "TSMC revenue by month",
@@ -873,7 +876,8 @@
    "where": "Investing.com: Amazon Q3 2026 call transcript",
    "url": "https://www.investing.com/news/transcripts/earnings-call-transcript-amazon-q3-2026-misses-eps-as-shares-fall-after-hours-93CH-4985489",
    "next": "about early February 2027",
-   "changed": "Some points from the call, some from the 10-Q."
+   "changed": "Some points from the call, some from the 10-Q.",
+   "halved": 787.9
   },
   "google-rpo": {
    "name": "Alphabet work ordered, not yet done",
@@ -897,7 +901,8 @@
    "where": "SEC XBRL data: Alphabet remaining performance obligations",
    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001652044/us-gaap/RevenueRemainingPerformanceObligation.json",
    "next": "about early February 2027",
-   "changed": "A good part is one customer: Anthropic alone names at least 121 bn owed to Google Cloud (September 2026)."
+   "changed": "A good part is one customer: Anthropic alone names at least 121 bn owed to Google Cloud (September 2026).",
+   "halved": 825.1
   },
   "oracle-rpo": {
    "name": "Oracle work ordered, not yet done",
@@ -1067,7 +1072,8 @@
    "where": "SEC XBRL data: Microsoft",
    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json",
    "next": "about 2027-01-27",
-   "changed": ""
+   "changed": "",
+   "halved": 251.0
   },
   "users-chatgpt-weekly": {
    "name": "ChatGPT weekly users",
@@ -1814,7 +1820,8 @@
    "where": "BLS Current Employment Statistics, CES6054110001",
    "url": "https://data.bls.gov/timeseries/CES6054110001",
    "next": "2027-01-08",
-   "changed": "Annual benchmark revision comes with the January 2027 report."
+   "changed": "Annual benchmark revision comes with the January 2027 report.",
+   "halved": 1259.0
   },
   "jobs_accounting": {
    "name": "Jobs in accounting, tax, bookkeeping and payroll services",
@@ -2103,7 +2110,8 @@
    "where": "Fiverr results release filed to the SEC (q326)",
    "url": "https://www.sec.gov/Archives/edgar/data/1762301/000117891326004897/exhibit_99-1.htm",
    "next": "Q4 2026, about February 2027",
-   "changed": "From the end of 2023 on the count is of the marketplace only. For 2023-12 to 2024-09 the releases first gave 4,077, 4,000, 3,888 and 3,773 and a year later 4,027, 3,954, 3,846 and 3,733: a step of about 1.2%."
+   "changed": "From the end of 2023 on the count is of the marketplace only. For 2023-12 to 2024-09 the releases first gave 4,077, 4,000, 3,888 and 3,773 and a year later 4,027, 3,954, 3,846 and 3,733: a step of about 1.2%.",
+   "halved": 2243.0
   },
   "waymo_weekly": {
    "name": "Waymo: paid rides a week",
@@ -3000,7 +3008,8 @@
    "where": "SEC XBRL data: cash from operations and purchases of property, Amazon; same tables for Microsoft (789019), Alphabet (1652044), Meta (1326801)",
    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001018724/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
    "next": "results of the four, about 27 January to 4 February 2027",
-   "changed": "As the row above. Above 100 the rest must come from savings, debt or partners."
+   "changed": "As the row above. Above 100 the rest must come from savings, debt or partners.",
+   "halved": 138.4
   },
   "debt-big4": {
    "name": "Long-term debt of Microsoft, Alphabet, Amazon, Meta",
@@ -3024,7 +3033,8 @@
    "where": "SEC XBRL data: long-term debt, Amazon; same tables for Microsoft (789019), Alphabet (1652044), Meta (1326801)",
    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001018724/us-gaap/LongTermDebtNoncurrent.json",
    "next": "results of the four, about 27 January to 4 February 2027",
-   "changed": "My own sum of filed figures. Leases NOT in (Microsoft's finance leases alone went from 46 to 71 in fifteen months). Year ends only before 2025, because Alphabet's quarters are not tagged."
+   "changed": "My own sum of filed figures. Leases NOT in (Microsoft's finance leases alone went from 46 to 71 in fifteen months). Year ends only before 2025, because Alphabet's quarters are not tagged.",
+   "halved": 575.9
   },
   "debt-orcl": {
    "name": "Oracle: notes and loans",
@@ -3120,7 +3130,8 @@
    "where": "SEC XBRL data: CoreWeave debt",
    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001769628/us-gaap/DebtInstrumentCarryingAmount.json",
    "next": "Q4 2026 results, about end of February 2027",
-   "changed": ""
+   "changed": "",
+   "halved": 67.57
   },
   "ai-dc-power": {
    "name": "Power of the large AI data centres now running",
@@ -3619,7 +3630,8 @@
    "who": [],
    "reader": 0.35,
    "writer": 0.78,
-   "from": "metr-50-nov"
+   "from": "metr-50-nov",
+   "whole": 0.817
   },
   {
    "id": "week-surely",
@@ -3635,7 +3647,8 @@
    "who": [],
    "reader": 0.34,
    "writer": 0.5,
-   "from": "metr-80-nov"
+   "from": "metr-80-nov",
+   "whole": 0.876
   },
   {
    "id": "paid-projects",
@@ -3651,7 +3664,8 @@
    "who": [],
    "reader": 0.32,
    "writer": 0.66,
-   "from": "rli"
+   "from": "rli",
+   "whole": 0.768
   },
   {
    "id": "last-exam",
@@ -3683,7 +3697,8 @@
    "who": [],
    "reader": 0.36,
    "writer": 0.45,
-   "from": "osworld-2"
+   "from": "osworld-2",
+   "whole": 0.404
   },
   {
    "id": "new-games",
@@ -3699,7 +3714,8 @@
    "who": [],
    "reader": 0.4,
    "writer": 0.66,
-   "from": "arc-agi-3"
+   "from": "arc-agi-3",
+   "whole": 0.941
   },
   {
    "id": "run-27",
@@ -3779,7 +3795,8 @@
    "who": [],
    "reader": 0.44,
    "writer": 0.6,
-   "from": "tokens-google"
+   "from": "tokens-google",
+   "whole": 0.677
   },
   {
    "id": "chatgpt-1500",
@@ -3891,7 +3908,8 @@
    "who": [],
    "reader": 0.06,
    "writer": 0.36,
-   "from": "rev-anthropic"
+   "from": "rev-anthropic",
+   "whole": 0.829
   },
   {
    "id": "openai-75",
@@ -3963,7 +3981,8 @@
    "who": [],
    "reader": 0.44,
    "writer": 0.42,
-   "from": "capex-four"
+   "from": "capex-four",
+   "halved": 0.442
   },
   {
    "id": "builders-less",
@@ -3979,7 +3998,8 @@
    "who": [],
    "reader": 0.24,
    "writer": 0.07,
-   "from": "capex-four"
+   "from": "capex-four",
+   "halved": 0.1
   },
   {
    "id": "tsmc-600",
@@ -4251,7 +4271,8 @@
    "who": [],
    "reader": 0.56,
    "writer": 0.85,
-   "from": "fiverr_buyers"
+   "from": "fiverr_buyers",
+   "halved": 0.387
   },
   {
    "id": "upwork",

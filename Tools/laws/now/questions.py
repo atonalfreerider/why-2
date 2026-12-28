@@ -26,6 +26,7 @@ END = "2027-06-30"
 SAID = ("What was so on the day counts, also if it is said later: the figure for that day, or what lies on the straight line (in logarithms) between the last figure for a day before it "
         "and the first for a day after it, as said by 31 October 2027. Without one after it the last before it counts. The firm, its listed parent or a filing must say it; a newspaper that names the firm's own figure is enough.")
 FIRST = "As first published."
+NEAR = 0.9                                                 # a jump of nine tenths of the range around it or more is so near the border of change 31 that the other number is kept beside it
 Q = []
 
 
@@ -179,11 +180,11 @@ class Chances:
             sys.exit(f"{x.id}: nobody has counted {d}")
         return now.out(z, x.scale) * (1 + up / 100)
 
-    def line(self, q):
+    def line(self, q, **how):
         if q["line"] not in self.lines:                    # two histories may not be copied into the repository
             sys.exit(f"{q['id']}: the history of {q['line']} stays on the computer that made the forecasts (closed.json, see collect.py)")
         x = self.lines[q["line"]]
-        f = now.forecast(x, self.rows, self.q50, self.q80, target=now.day(q["by"]))
+        f = now.forecast(x, self.rows, self.q50, self.q80, target=now.day(q["by"]), **how)
         if f is None:
             sys.exit(f"{q['id']}: its line {x.id} is too young for a range")
         m = self.mark(x, q["over"] if "over" in q else q["under"])
@@ -254,6 +255,12 @@ def main():
         row |= {"said": r(said), "ours": r(ours), "market": r(money), "others": r(back(sum(into(o["p"]) for o in others) / len(others))) if others else None,
                 "who": [{k: o[k] for k in ("who", "p", "said", "url", "how")} for o in others], "reader": r(judged.get("p")), "writer": r(judged.get("writer")),
                 "from": q.get("line") or q.get("promise") or q.get("own") or (f"{q['share'][0]} of {q['share'][1]} {q['share'][2]}" if "share" in q else None)}
+        if "line" in q:                                    # the chance had we not halved a large jump, or had we halved one just under the border (PLAN.md, change 34)
+            f = c.line(q)[1]
+            if f["leap"]:
+                row["whole"] = r(together(c.line(q, whole=True)[0], money, others))
+            elif f["border"] >= NEAR:
+                row["halved"] = r(together(c.line(q, halve=True)[0], money, others))
         done.append(row)
     if "--write" in sys.argv:
         if (HERE / "LOCK").exists():
@@ -264,6 +271,8 @@ def main():
                 lines[x.id] = {"name": x.name, "unit": x.unit, "kind": x.kind, "scale": {"log": "in logarithms", "share": "in the logarithm of done to not done", "plain": "plain"}[x.scale], "law": f["law"], "of": str(x.rows[-1][0]), "now": r4(f["now"]), "middle": r4(f["middle"]), "half": [r4(v) for v in f["half"]], "eighty": [r4(v) for v in f["eighty"]], **about[x.id]}
                 if f["leap"]:                              # half of a large jump is the middle (PLAN.md, change 31): July 2027 looks at the whole jump too
                     lines[x.id]["whole"] = r4(now.forecast(x, c.rows, c.q50, c.q80, whole=True)["middle"])
+                elif f["border"] >= NEAR:                  # just under the border: what half of it would have been
+                    lines[x.id]["halved"] = r4(now.forecast(x, c.rows, c.q50, c.q80, halve=True)["middle"])
                 if x.kind in ("ability", "cheaper"):       # the law I had named and that lost its word (change 21): the same
                     lines[x.id]["usual"] = r4(now.forecast(x, c.rows, c.q50, c.q80, law="usual", whole=True)["middle"])
         book = {"made": "2026-12-28", "for": END, "lines": lines, "questions": done}

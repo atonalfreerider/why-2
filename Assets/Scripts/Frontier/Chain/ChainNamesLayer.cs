@@ -268,6 +268,9 @@ namespace Why.Frontier
 
         // ---- when they look for a place
 
+        /// <summary>Something stood before the tree when it was last looked.</summary>
+        bool before;
+
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
             if (names == null || ChainForm.Now == null || ChainGpu.Now == null) return;
@@ -308,6 +311,14 @@ namespace Why.Frontier
             // they look for places while something moves and a little longer
             unit = LabelSystem.UiScale;
             bool moves = said || comes || moved != rig.Version || ChainRoot.Shown < 1 || ChainRoot.Turned != turned || stops;
+            // something has come to stand before the tree, or has gone, though nothing of the tree or the eye moved
+            if (before != ChainScene.Before)
+            {
+                before = ChainScene.Before;
+                moves = true;
+                look = 0;
+            }
+
             (moved, turned, shown) = (rig.Version, ChainRoot.Turned, ChainRoot.Shown);
             bool stands = stood >= Stand;
             stood = shown > 0.97f ? stood + Mathf.Min(dt, 0.05f) : 0;

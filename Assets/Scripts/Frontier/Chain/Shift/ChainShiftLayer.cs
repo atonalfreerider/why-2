@@ -191,7 +191,7 @@ namespace Why.Frontier
         /// </summary>
         void Names(GraphContext ctx, Camera cam)
         {
-            ChainField.Push push = ChainRoot.Shown > 0.85f ? ChainShift.Now : null;
+            ChainField.Push push = ChainRoot.Shown > 0.85f && !ChainRoot.Aside ? ChainShift.Now : null;
             bool changed = false;
             gone -= GraphTime.Delta;
             looked += GraphTime.Delta;

@@ -13,8 +13,8 @@ namespace Why.Frontier
     /// <summary>
     /// Step back, and the years stand beside each other (<see cref="Scene.Years"/>): every year's Tree in one straight row on one ground
     /// line, 1900 at the left, today at the right and nothing beyond it, as far apart as the years are. The Tree one was looking at draws
-    /// together and goes to its place, and the others come in; a click on one turns to its year, and it grows back into the Tree. A plate
-    /// is the same share of its year's work in every one of them, and under each year stands how much of that work is drawn. A wheel out
+    /// together and goes to its place, and the others come in; a click on one turns to its year, and it grows back into the Tree. The larger
+    /// a crown, the more of its year's work stayed there; behind each Tree stands what is not drawn, dark, and under its year how much. A wheel out
     /// beyond the whole Tree leads here, and the word "All years" at the year bar; a wheel in, Escape or a click in the dark lead back.
     /// Built when first asked for (<see cref="ChainYearsForm"/>, Why/ChYears).
     /// </summary>
@@ -31,13 +31,13 @@ namespace Why.Frontier
         /// <summary>So much farther than the first view the wheel has to go; and so many notches farther from the row it goes to the clock.</summary>
         const float Beyond = 1.3f;
 
-        const int FarNotches = 3, LitNodes = 192;
+        const int FarNotches = 3;
 
         /// <summary>Under the pointer in the row: nameless, only so that the pointer shows that a click leads somewhere.</summary>
         static readonly Pick There = new Pick { Kind = "year", Name = "" };
 
         static readonly int TreeId = Shader.PropertyToID("_YrTree"), RowId = Shader.PropertyToID("_YrRow"), GroundId = Shader.PropertyToID("_YrGround"),
-            LitId = Shader.PropertyToID("_YrLit"), PointingId = Shader.PropertyToID("_YrPointing"), SrcId = Shader.PropertyToID("_YrSrc"),
+            LitId = Shader.PropertyToID("_YrLit"), SrcId = Shader.PropertyToID("_YrSrc"),
             DstId = Shader.PropertyToID("_YrDst"), WriteId = Shader.PropertyToID("_YrWrite"), FloorId = Shader.PropertyToID("_YrFloor");
 
         static ChainYearsLayer now;
@@ -68,7 +68,10 @@ namespace Why.Frontier
         MeshRenderer plates, strands;
 
         LabelSpec[] years, tops;
-        LabelSpec card;
+        LabelSpec card, earlier, later;
+
+        /// <summary>The lens one came from: given back when one leaves without going to a year.</summary>
+        Lens lensBefore = Lens.People;
         readonly List<LabelSpec> specs = new List<LabelSpec>();
 
         /// <summary>How far the row stands, 0: the Tree alone.</summary>
@@ -85,12 +88,11 @@ namespace Why.Frontier
         Vector2 unit, origin;
 
         readonly Vector4[] trees = new Vector4[8];
-        readonly float[] lit = new float[LitNodes];
 
         // the pointer
         int overTree = -1, overNode = -1, cardOf = int.MinValue;
-        Vector2 pressed, pulled;
-        bool down, dragged;
+        Vector2 pulled;
+        bool down;
         float scrolled, outs;
         bool toClock;
 
@@ -129,8 +131,8 @@ namespace Why.Frontier
 
         /// <summary>The one line of the heading: what is compared.</summary>
         string Says() => !Open ? null
-            : ChainRoot.Upright ? "A plate is one share of its year\u2019s work.\nUnited States to 2015. Today: the world."
-            : "A plate is the same share of its year\u2019s work in every Tree.\n1900 to 2015: America. Today: the world.";
+            : ChainRoot.Upright ? "A larger crown is a larger share\nof its year\u2019s work.\nDark: all other work.\nUnited States to 2015. Today: the world."
+            : "A larger crown is a larger share of its\nyear\u2019s work. Dark: all other work.\n1900 to 2015: America. Today: the world.";
 
         // ---- in and out
 
@@ -141,6 +143,7 @@ namespace Why.Frontier
         {
             if (!Can() || Open) return;
             if (FrontierState.Picked != null) FrontierState.Picked = null;
+            lensBefore = FrontierState.Lens;
             if (FrontierState.Lens != Lens.People) FrontierState.Lens = Lens.People;
             ChainScene.Begin(Scene.Years);
             outs = 0;
@@ -153,7 +156,9 @@ namespace Why.Frontier
         void Scened(Scene was, Scene is_)
         {
             if (was != Scene.Years) return;
-            down = dragged = false;
+            down = false;
+            if (is_ == Scene.None && FrontierMode.Now == Mode.Why && FrontierState.Picked == null && FrontierState.Lens == Lens.People) FrontierState.Lens = lensBefore;
+            lensBefore = Lens.People;
             // whoever stepped back comes forward again, unless something else takes them along
             if (FrontierMode.Now == Mode.Why && ChainState.Main == null && ChainState.Land < 0 && FrontierRoot.Here) GraphRoot.Instance.Rig.FlyTo(ChainRoot.Opening(), 1.2f);
         }
@@ -199,6 +204,9 @@ namespace Why.Frontier
             faint.SetFloat(SrcId, (float)BlendMode.One);
             faint.SetFloat(DstId, (float)BlendMode.One);
             faint.SetFloat(WriteId, 0);
+            solid.SetFloat(LitId, -1);
+            faint.SetFloat(LitId, -1);
+            overNode = -1;
 
             // the ground: green on red, one line under all of them
             for (int k = 0; k < 2; k++)
@@ -337,6 +345,12 @@ namespace Why.Frontier
                 years[i].OnClick = tops[i].OnClick = () => Go(m);
             }
 
+            // upright the row runs on beyond the screen: a word at its edge says so, and pulls it
+            earlier = Word(17, 400, GraphStyle.Text);
+            later = Word(17, 399, GraphStyle.Text);
+            earlier.OnClick = () => Pull(1);
+            later.OnClick = () => Pull(-1);
+
             card = Word(15, 900, Color.white);
             card.Plate = new Color(0.02f, 0.02f, 0.03f, 0.92f);
             card.Align = TextAlignmentOptions.Left;
@@ -363,10 +377,13 @@ namespace Why.Frontier
             {
                 ChainYearsForm.Tree tree = form.Trees[m];
                 // upright the years stand close: the words go under one another
-                string drawn = $"\u2248 {tree.Drawn.ToString("0", CultureInfo.InvariantCulture)} of 100{(ChainRoot.Upright ? "\n" : " ")}drawn";
-                labels.SetText(years[m], (m == n - 1 ? "Today" : Year(m)) + "\n<size=78%><color=#8B93A6>" + drawn + "</color></size>");
+                string missing = $"\u2248 {(100 - tree.Drawn).ToString("0", CultureInfo.InvariantCulture)} of 100\nnot drawn";
+                labels.SetText(years[m], (m == n - 1 ? "Today" : Year(m)) + "\n" + missing);
                 labels.SetText(tops[m], ChainWords.TopOf(net.Moments[m]));
             }
+
+            labels.SetText(earlier, "\u2039 " + Year(0));
+            labels.SetText(later, "Today \u203A");
 
             worded = form;
         }
@@ -385,9 +402,12 @@ namespace Why.Frontier
             labels.MarkDirty();
         }
 
-        /// <summary>Money as few words: "$9", "$4.60", "40 cents".</summary>
-        static string Of(double each) =>
-            each >= 0.995 ? "$" + each.ToString(each >= 9.95 || Math.Abs(each - Math.Round(each)) < 0.05 ? "0" : "0.00", CultureInfo.InvariantCulture)
+        /// <summary>Money as few words: "$9", "$4.60", "40 cents". What is judged is not told finer than whole dollars or tens of cents.</summary>
+        static string Of(double each, bool judged) =>
+            judged && each >= 0.995 ? "$" + each.ToString("0", CultureInfo.InvariantCulture)
+            : judged && each >= 0.095 ? (10 * Math.Round(10 * each)).ToString("0", CultureInfo.InvariantCulture) + " cents"
+            : judged && each >= 0.01 ? "a few cents"
+            : each >= 0.995 ? "$" + each.ToString(each >= 9.95 || Math.Abs(each - Math.Round(each)) < 0.05 ? "0" : "0.00", CultureInfo.InvariantCulture)
             : each >= 0.01 ? Math.Round(100 * each).ToString("0", CultureInfo.InvariantCulture) + (Math.Round(100 * each) == 1 ? " cent" : " cents")
             : "under a cent";
 
@@ -395,15 +415,18 @@ namespace Why.Frontier
         string Told(int m, int node)
         {
             bool today = m == net.Moments.Count - 1;
-            string year = today ? "Today" : Year(m), go = "<color=#8B93A6>Click to go to " + (today ? "today" : year) + "</color>";
+            string click = SystemInfo.deviceType == DeviceType.Handheld || ChainShiftHand.Touches ? "Tap" : "Click";
+            string year = today ? "Today" : Year(m), go = "<color=#8B93A6>" + click + " to go to " + (today ? "today" : year) + "</color>";
             ChainNet.Node a = node < 0 ? null : net.Moments[m].Facts[node];
             if (a == null) return year + "\n" + go;
-            double stays = a.stays >= 0 ? a.stays : 0.4 * a.usd, each = 100 * Math.Max(0, stays) / net.Moments[m].gdp;
+            // all that stays with it, also what is counted at the things inside it
+            double stays = a.stays >= 0 ? a.stays + a.apart : 0.4 * a.usd, each = 100 * Math.Max(0, stays) / net.Moments[m].gdp;
             string lines = $"{ChainWords.Title(a)}, {(today ? "today" : year)}";
             if (a.usd > 0)
             {
-                string about = a.stays >= 0 ? "" : "\u2248 ";
-                lines += today ? $"\nOf each $100 made in a year, {about}{Of(each)} stays here" : $"\nOf each $100 made then, {about}{Of(each)} stayed here";
+                bool judged = a.stays < 0 || a.staysBasis != "measured" && a.staysBasis != "derived";
+                string about = judged ? "\u2248 " : "";
+                lines += today ? $"\nOf each $100 made in a year, {about}{Of(each, judged)} stays here" : $"\nOf each $100 made then, {about}{Of(each, judged)} stayed here";
             }
 
             return lines + "\n" + go;
@@ -447,6 +470,8 @@ namespace Why.Frontier
         void Go(int m)
         {
             if (!Open) return;
+            // the year asked for is seen as one sees it: by its people
+            lensBefore = Lens.People;
             FrontierState.Year = m == net.Moments.Count - 1 ? FrontierState.Today : net.Moments[m].year;
             ChainScene.End(Scene.Years);
         }
@@ -462,39 +487,54 @@ namespace Why.Frontier
             Show();
         }
 
-        /// <summary>While the row stands: the wheel, a pull, a click.</summary>
+        /// <summary>Upright, a word at the edge pulls the row by one screen's third.</summary>
+        void Pull(int way)
+        {
+            if (!Open || form == null) return;
+            pan = Pan(pan + way * 0.31f * aspect / unit.x);
+            Place();
+        }
+
+        /// <summary>Into a year: to the tree that lies under the pointer, else back to the one that was left.</summary>
+        void Into(int tree)
+        {
+            if (tree >= 0) Go(tree);
+            else ChainScene.End(Scene.Years);
+        }
+
+        /// <summary>While the row stands: the wheel or the plus key, a pull, a click or a tap.</summary>
         void Hands(GraphContext ctx, CameraRig rig, float wheel)
         {
-            Mouse mouse = Mouse.current;
             int tree = -1, node = -1;
-            if (mouse != null && !CameraRig.InputLocked && u >= 1 && form != null && plates)
+            if (!CameraRig.InputLocked && u >= 1 && form != null && plates)
             {
-                Vector2 px = mouse.position.ReadValue();
+                Vector2 px = ChainShiftHand.At;
                 Vector2 at = new Vector2((px.x - 0.5f * Screen.width) / Screen.height, px.y / Screen.height - 0.5f);
                 bool overUi = HudKit.PointerOverUi(), label = GraphRoot.Instance.Labels.Hovered is LabelSpec hovered && hovered.OnClick != null;
                 if (!overUi) (tree, node) = Under(at);
-                if (wheel > 0 && !overUi) ChainScene.End(Scene.Years);
+                Keyboard kb = Keyboard.current;
+                bool plus = kb != null && !HudKit.TypingInField() && (kb.equalsKey.wasPressedThisFrame || kb.numpadPlusKey.wasPressedThisFrame);
+                if (wheel > 0 && !overUi || plus) Into(tree);
                 else if (wheel < 0 && !overUi)
                 {
                     outs -= wheel;
                     if (outs >= FarNotches)
                     {
+                        lensBefore = Lens.People;
                         ChainScene.End(Scene.Years);
                         toClock = true;
                     }
                 }
 
-                if (mouse.leftButton.wasPressedThisFrame)
+                if (ChainShiftHand.Down)
                 {
                     down = !overUi && !label;
-                    dragged = false;
-                    pressed = pulled = px;
+                    pulled = px;
                 }
 
-                if (down && mouse.leftButton.isPressed)
+                if (down && ChainShiftHand.Held)
                 {
-                    dragged |= (px - pressed).magnitude > 8 * LabelSystem.UiScale;
-                    if (dragged && ChainRoot.Upright)
+                    if (ChainShiftHand.Dragged && ChainRoot.Upright)
                     {
                         pan = Pan(pan + (px.x - pulled.x) / Screen.height / unit.x);
                         Place();
@@ -503,17 +543,14 @@ namespace Why.Frontier
                     pulled = px;
                 }
 
-                if (down && mouse.leftButton.wasReleasedThisFrame)
+                if (down && ChainShiftHand.Up)
                 {
                     down = false;
-                    if (!dragged && Open)
-                    {
-                        if (tree >= 0) Go(tree);
-                        else ChainScene.End(Scene.Years);
-                    }
+                    if (!ChainShiftHand.Dragged && Open) Into(tree);
                 }
 
-                if (dragged && down) tree = node = -1;
+                // a finger that pulls, or has let go, points at nothing
+                if (ChainShiftHand.Dragged && down || ChainShiftHand.Touches && !ChainShiftHand.Held) tree = node = -1;
             }
 
             Point(tree, node);
@@ -524,18 +561,14 @@ namespace Why.Frontier
         {
             if (node != overNode)
             {
-                if (overNode >= 0 && overNode < LitNodes) lit[overNode] = 0;
-                if (node >= 0 && node < LitNodes) lit[node] = 1;
-                solid.SetFloatArray(LitId, lit);
-                faint.SetFloatArray(LitId, lit);
-                solid.SetFloat(PointingId, node >= 0 ? 1 : 0);
-                faint.SetFloat(PointingId, node >= 0 ? 1 : 0);
+                solid.SetFloat(LitId, node);
+                faint.SetFloat(LitId, node);
             }
 
             overTree = tree;
             overNode = node;
             FrontierPicks.Hovered = tree < 0 ? null : There;
-            if (tree < 0 || Mouse.current == null)
+            if (tree < 0)
             {
                 if (!card.Hidden)
                 {
@@ -554,13 +587,12 @@ namespace Why.Frontier
                 labels.SetText(card, Told(tree, node));
             }
 
-            Vector2 px = Mouse.current.position.ReadValue();
+            Vector2 px = ChainShiftHand.At;
             bool right = px.x > 0.62f * Screen.width;
             card.Align = right ? TextAlignmentOptions.Right : TextAlignmentOptions.Left;
             Camera cam = GraphRoot.Instance.Rig.Cam;
             Ray ray = cam.ScreenPointToRay(px);
             Vector3 world = ray.GetPoint(Vector3.Distance(cam.transform.position, ChainRoot.ToWorld(new Vector3(0, ground, 0))));
-            float s = LabelSystem.UiScale;
             Vector2 offset = new Vector2(right ? -16 : 16, px.y > 0.7f * Screen.height ? -46 : 40);
             if (card.Hidden || (card.Data - world).sqrMagnitude > 1e-7f || card.PixelOffset != offset)
             {
@@ -642,7 +674,8 @@ namespace Why.Frontier
         void Place()
         {
             if (form == null || across == null) return;
-            float e = Mathf.SmoothStep(0, 1, u), far = 1.3f * ScreenLayout.Aspect / unit.x;
+            // nothing moves before the row's own tree has taken the Tree's place: else one sees both
+            float e = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(LiveGone, 1, u)), far = 1.3f * ScreenLayout.Aspect / unit.x;
             int n = form.Trees.Length;
             for (int m = 0; m < n; m++)
             {
@@ -674,9 +707,14 @@ namespace Why.Frontier
                 float x = trees[m].x, on = ChainRoot.OnScreen(new Vector3(x, ground, 0), first).x;
                 bool seen = words && Mathf.Abs(on) < 0.5f * ScreenLayout.Aspect - 0.02f;
                 // the years stand in one line under the deepest root, the names each over its own tree
-                Stand(years[m], new Vector3(x, High(deep), 0), new Vector2(0, -28), seen);
+                Stand(years[m], new Vector3(x, High(deep), 0), new Vector2(0, -44), seen);
                 Stand(tops[m], new Vector3(x, High(tree.Top), 0), new Vector2(0, 26), seen && tops[m].Text.Length > 0);
             }
+
+            // beyond the edge there are more years: a word there says so
+            float side = 0.5f * ScreenLayout.Aspect - 0.06f;
+            Stand(earlier, new Vector3((-side - origin.x) / unit.x, ground, 0), new Vector2(0, 16), words && ChainRoot.Upright && ChainRoot.OnScreen(new Vector3(trees[0].x, ground, 0), first).x < -side);
+            Stand(later, new Vector3((side - origin.x) / unit.x, ground, 0), new Vector2(0, 16), words && ChainRoot.Upright && ChainRoot.OnScreen(new Vector3(trees[n - 1].x, ground, 0), first).x > side);
         }
 
         void Rest()
@@ -688,11 +726,10 @@ namespace Why.Frontier
             ChainRoot.Dim(0);
             overTree = overNode = -1;
             cardOf = int.MinValue;
-            Array.Clear(lit, 0, lit.Length);
             if (solid)
             {
-                solid.SetFloat(PointingId, 0);
-                faint.SetFloat(PointingId, 0);
+                solid.SetFloat(LitId, -1);
+                faint.SetFloat(LitId, -1);
             }
         }
 

@@ -6,6 +6,15 @@
    "id": "farming-wave",
    "name": "How fast farming spreads",
    "title": "Wave of advance of early farmers",
+   "words": [
+    "agriculture",
+    "Neolithic revolution",
+    "first farmers",
+    "Bantu expansion",
+    "migration",
+    "settlers",
+    "diffusion"
+   ],
    "who": "Fisher and Skellam; Ammerman and Cavalli-Sforza 1971; Fort",
    "forms": [
     "spread",
@@ -86,6 +95,16 @@
    "id": "malthus",
    "name": "More mouths, less for each",
    "title": "Malthusian trap",
+   "words": [
+    "wages",
+    "overpopulation",
+    "population growth",
+    "Black Death",
+    "plague",
+    "famine",
+    "standard of living",
+    "carrying capacity"
+   ],
    "who": "Malthus 1798; Clark 2007",
    "forms": [
     "limit",
@@ -185,6 +204,14 @@
    "id": "people-make-ideas",
    "name": "More people, more new ideas",
    "title": "Population and technological change",
+   "words": [
+    "innovation",
+    "inventions",
+    "population growth",
+    "progress",
+    "knowledge",
+    "birth rates"
+   ],
    "who": "Kuznets; Simon; Kremer 1993",
    "forms": [
     "growth"
@@ -264,6 +291,14 @@
    "id": "doomsday-growth",
    "name": "The day numbers were to be endless",
    "title": "Hyperbolic growth of world population",
+   "words": [
+    "population explosion",
+    "overpopulation",
+    "singularity",
+    "end of the world",
+    "runaway growth",
+    "doomsday"
+   ],
    "who": "von Foerster, Mora and Amiot 1960",
    "forms": [
     "growth"
@@ -349,6 +384,16 @@
    "id": "city-scaling",
    "name": "Twice the city, more than twice made",
    "title": "Urban and settlement scaling",
+   "words": [
+    "cities",
+    "towns",
+    "urbanisation",
+    "superlinear",
+    "infrastructure",
+    "density",
+    "productivity",
+    "urban scaling"
+   ],
    "who": "Bettencourt and others 2007; Ortman and others 2015",
    "forms": [
     "scaling"
@@ -431,6 +476,14 @@
    "id": "city-ranks",
    "name": "The second city is about half",
    "title": "Zipf's law for cities",
+   "words": [
+    "largest cities",
+    "rank-size rule",
+    "power laws",
+    "megacities",
+    "towns",
+    "Pareto"
+   ],
    "who": "Auerbach 1913; Zipf 1949; Gabaix 1999",
    "forms": [
     "scaling",
@@ -507,6 +560,16 @@
    "id": "chain-of-command",
    "name": "Ranks grow slowly with heads",
    "title": "Hierarchy depth and span of control",
+   "words": [
+    "organisations",
+    "government",
+    "army",
+    "bureaucracy",
+    "bosses",
+    "military ranks",
+    "management",
+    "chain of command"
+   ],
    "who": "Simon 1957; Hamilton and others 2007",
    "forms": [
     "network",
@@ -585,6 +648,15 @@
    "id": "empire-lifetime",
    "name": "How long empires last",
    "title": "Exponential lifetimes of empires",
+   "words": [
+    "states",
+    "kingdoms",
+    "dynasties",
+    "dynasty",
+    "fall of Rome",
+    "collapse",
+    "decline"
+   ],
    "who": "Taagepera 1978; Arbesman 2011",
    "forms": [
     "chance"
@@ -670,6 +742,16 @@
    "id": "empire-cycles",
    "name": "Calm and turmoil come in waves",
    "title": "Structural-demographic cycles",
+   "words": [
+    "revolutions",
+    "civil wars",
+    "political violence",
+    "cliodynamics",
+    "elite overproduction",
+    "unrest",
+    "states",
+    "collapse"
+   ],
    "who": "Goldstone 1991; Turchin and Nefedov 2009; Turchin 2012",
    "forms": [
     "chase"
@@ -761,6 +843,16 @@
    "id": "lanchester",
    "name": "Numbers in a fight",
    "title": "Lanchester's square law",
+   "words": [
+    "war",
+    "battles",
+    "army",
+    "armies",
+    "soldiers",
+    "casualties",
+    "troops",
+    "firepower"
+   ],
    "who": "Lanchester 1916; Osipov 1915",
    "forms": [
     "chase"
@@ -864,6 +956,14 @@
    "id": "war-sizes",
    "name": "Huge wars are rare, never ruled out",
    "title": "Richardson's law of war sizes",
+   "words": [
+    "battle deaths",
+    "power laws",
+    "fat tails",
+    "casualties",
+    "peace",
+    "world wars"
+   ],
    "who": "Richardson 1948 and 1960; Clauset 2018",
    "forms": [
     "chance",
@@ -940,6 +1040,15 @@
    "id": "arms-race",
    "name": "Two sides arm against each other",
    "title": "Richardson's arms race equations",
+   "words": [
+    "cold war",
+    "defence spending",
+    "deterrence",
+    "rivals",
+    "military budget",
+    "security dilemma",
+    "India and Pakistan"
+   ],
    "who": "Richardson 1919 and 1960",
    "forms": [
     "chase",
@@ -1051,6 +1160,16 @@
    "id": "moral-equilibrium",
    "name": "When keeping one's word pays",
    "title": "Cooperation in repeated games",
+   "words": [
+    "moral code",
+    "morality",
+    "game theory",
+    "prisoner's dilemma",
+    "Nash equilibrium",
+    "trust",
+    "tit for tat",
+    "cheating"
+   ],
    "who": "Trivers 1971; Friedman 1971; Dal Bó and Fréchette 2011",
    "forms": [
     "game"
@@ -1140,6 +1259,16 @@
    "id": "inequality-frontier",
    "name": "How unequal a poor land can be",
    "title": "Inequality possibility frontier",
+   "words": [
+    "Gini",
+    "income inequality",
+    "exploitation",
+    "elites",
+    "poverty",
+    "rich and poor",
+    "Aztecs",
+    "subsistence"
+   ],
    "who": "Milanovic, Lindert and Williamson 2011",
    "forms": [
     "limit"
@@ -1207,6 +1336,16 @@
    "id": "one-complexity",
    "name": "Societies grow on many sides at once",
    "title": "A single dimension of social complexity",
+   "words": [
+    "civilisations",
+    "states",
+    "government",
+    "writing",
+    "Seshat",
+    "social evolution",
+    "chiefdoms",
+    "society"
+   ],
    "who": "Murdock and Provost 1973; Turchin and others 2018",
    "forms": [
     "scaling",
@@ -1279,6 +1418,16 @@
    "id": "one-for-all",
    "name": "One rule for all, or one for each pair",
    "title": "Pairwise deals against one common standard",
+   "words": [
+    "common currency",
+    "common language",
+    "world money",
+    "reserve currency",
+    "lingua franca",
+    "treaties",
+    "treaty",
+    "barter"
+   ],
    "who": "Jevons 1875 (the count of pairs); Krugman 1979 (one common money)",
    "forms": [
     "network",
@@ -1385,6 +1534,16 @@
    "id": "what-is-copied",
    "name": "What is copied survives",
    "title": "Survival of a text through many copies",
+   "words": [
+    "lost books",
+    "manuscripts",
+    "backups",
+    "libraries",
+    "library",
+    "archives",
+    "printing",
+    "medieval tales"
+   ],
    "who": "Plain chance; for old books Weitzman 1987, Cisne 2005, Kestemont and others 2022",
    "forms": [
     "chance",
@@ -1476,6 +1635,15 @@
    "id": "every-knob",
    "name": "Every knob must pay for itself",
    "title": "Akaike's criterion and the shortest description",
+   "words": [
+    "overfitting",
+    "model selection",
+    "Occam's razor",
+    "parameters",
+    "prediction",
+    "curve fitting",
+    "AIC"
+   ],
    "who": "Akaike 1969 and 1973; Rissanen 1978",
    "forms": [
     "information",
@@ -1597,6 +1765,16 @@
    "id": "watch-enough",
    "name": "How many to watch to be sure",
    "title": "The square root law of averages",
+   "words": [
+    "sample size",
+    "statistics",
+    "opinion polls",
+    "clinical trials",
+    "margin of error",
+    "experiments",
+    "standard error",
+    "law of large numbers"
+   ],
    "who": "de Moivre 1733; Neyman and Pearson 1933",
    "forms": [
     "chance",

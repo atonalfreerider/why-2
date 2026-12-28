@@ -6,6 +6,15 @@
    "id": "people-by-age",
    "name": "Who will be how old",
    "title": "The cohort-component method",
+   "words": [
+    "demography",
+    "population forecast",
+    "ageing",
+    "pensions",
+    "life expectancy",
+    "prediction",
+    "old people"
+   ],
    "who": "Cannan 1895; Leslie 1945",
    "forms": [
     "growth"
@@ -88,6 +97,15 @@
    "id": "earnings-by-school",
    "name": "What school adds to pay",
    "title": "Mincer's earnings equation",
+   "words": [
+    "wages",
+    "education",
+    "university",
+    "salary",
+    "degrees",
+    "human capital",
+    "income"
+   ],
    "who": "Mincer 1974",
    "forms": [
     "growth"
@@ -169,6 +187,15 @@
    "id": "career-steps",
    "name": "How far pay wanders",
    "title": "Lasting and passing shocks to earnings",
+   "words": [
+    "wages",
+    "salary",
+    "careers",
+    "income risk",
+    "job loss",
+    "promotion",
+    "volatility"
+   ],
    "who": "Friedman 1957; MaCurdy 1982",
    "forms": [
     "chance"
@@ -241,6 +268,15 @@
    "id": "ladder-of-income",
    "name": "How fast a family's rank fades",
    "title": "Intergenerational persistence",
+   "words": [
+    "social mobility",
+    "American dream",
+    "rich and poor",
+    "inheritance",
+    "rags to riches",
+    "class",
+    "born poor"
+   ],
    "who": "Galton 1886; Becker and Tomes 1979",
    "forms": [
     "balance",
@@ -312,6 +348,15 @@
    "id": "success-by-luck",
    "name": "When the best work comes",
    "title": "The random impact rule",
+   "words": [
+    "creativity",
+    "genius",
+    "careers",
+    "masterpieces",
+    "scientists",
+    "artists",
+    "hot streak"
+   ],
    "who": "Simonton; Sinatra and others 2016",
    "forms": [
     "chance"
@@ -377,6 +422,15 @@
    "id": "weak-ties",
    "name": "Work comes through acquaintances",
    "title": "The strength of weak ties",
+   "words": [
+    "finding a job",
+    "networking",
+    "contacts",
+    "friends of friends",
+    "job hunting",
+    "social networks",
+    "LinkedIn"
+   ],
    "who": "Granovetter 1973",
    "forms": [
     "network"
@@ -449,6 +503,15 @@
    "id": "brokers",
    "name": "Who bridges gets ahead",
    "title": "Structural holes",
+   "words": [
+    "networking",
+    "go-between",
+    "middlemen",
+    "organisations",
+    "silos",
+    "connections",
+    "social capital"
+   ],
    "who": "Burt 1992, 2004",
    "forms": [
     "network"
@@ -524,6 +587,16 @@
    "id": "follower-growth",
    "name": "Those with many get more",
    "title": "Preferential attachment",
+   "words": [
+    "rich get richer",
+    "Matthew effect",
+    "social media",
+    "influencers",
+    "popularity",
+    "scale-free networks",
+    "fame",
+    "followers"
+   ],
    "who": "Simon 1955; Price 1976; Barabási, Albert 1999",
    "forms": [
     "growth",
@@ -602,6 +675,16 @@
    "id": "firm-survival",
    "name": "How long a young firm lasts",
    "title": "Survival of new establishments",
+   "words": [
+    "start-ups",
+    "small business",
+    "bankruptcy",
+    "companies",
+    "company",
+    "founders",
+    "failure rate",
+    "startups"
+   ],
    "who": "Gibrat tradition; BLS series",
    "forms": [
     "selection",
@@ -673,6 +756,15 @@
    "id": "sales-fade",
    "name": "Fast growth does not last",
    "title": "Persistence of growth rates",
+   "words": [
+    "revenue",
+    "growth stocks",
+    "companies",
+    "company",
+    "winning streak",
+    "regression to the mean",
+    "turnover"
+   ],
    "who": "Chan, Karceski, Lakonishok 2003",
    "forms": [
     "balance",
@@ -739,6 +831,14 @@
    "id": "margin-fade",
    "name": "High profits drift back",
    "title": "Mean reversion of profitability",
+   "words": [
+    "competition",
+    "moats",
+    "monopoly",
+    "profit margins",
+    "competitive advantage",
+    "barriers to entry"
+   ],
    "who": "Stigler 1963; Fama and French 2000",
    "forms": [
     "balance",
@@ -815,6 +915,14 @@
    "id": "leader-survival",
    "name": "How long leaders last",
    "title": "Survival of leaders in office",
+   "words": [
+    "government",
+    "presidents",
+    "prime ministers",
+    "dictators",
+    "heads of state",
+    "politicians"
+   ],
    "who": "Archigos; Goemans and others 2009",
    "forms": [
     "chance"
@@ -896,6 +1004,16 @@
    "id": "incumbent-vote",
    "name": "Governing costs votes",
    "title": "The cost of ruling",
+   "words": [
+    "elections",
+    "government",
+    "democracy",
+    "incumbents",
+    "voting",
+    "political parties",
+    "political party",
+    "midterms"
+   ],
    "who": "Nannestad and Paldam 1999",
    "forms": [
     "balance",
@@ -972,6 +1090,14 @@
    "id": "democracy-survival",
    "name": "Richer democracies die less often",
    "title": "Income and the survival of democracy",
+   "words": [
+    "dictatorships",
+    "regime change",
+    "government",
+    "autocracy",
+    "states",
+    "poverty"
+   ],
    "who": "Lipset 1959; Przeworski, Limongi",
    "forms": [
     "balance"
@@ -1050,6 +1176,13 @@
    "id": "war-onset",
    "name": "Where civil wars start",
    "title": "Fearon and Laitin's model of onset",
+   "words": [
+    "rebellion",
+    "insurgency",
+    "failed states",
+    "conflict",
+    "unrest"
+   ],
    "who": "Fearon and Laitin 2003",
    "forms": [
     "network",
@@ -1121,6 +1254,14 @@
    "id": "coup-risk",
    "name": "How often coups are tried",
    "title": "The base rate of coup attempts",
+   "words": [
+    "coup d'état",
+    "putsch",
+    "military takeover",
+    "junta",
+    "government",
+    "states"
+   ],
    "who": "Powell and Thyne 2011",
    "forms": [
     "chance"
@@ -1184,6 +1325,15 @@
    "id": "growth-fade",
    "name": "Fast growth fades",
    "title": "Regression to the mean in growth",
+   "words": [
+    "economic growth",
+    "GDP",
+    "China",
+    "catch-up",
+    "emerging markets",
+    "prediction",
+    "middle-income trap"
+   ],
    "who": "Pritchett and Summers 2014",
    "forms": [
     "balance"
@@ -1256,6 +1406,15 @@
    "id": "power-shares",
    "name": "Whose share of world output grows",
    "title": "Shares from faded growth",
+   "words": [
+    "great powers",
+    "superpowers",
+    "states",
+    "China",
+    "hegemony",
+    "GDP",
+    "balance of power"
+   ],
    "who": "from Pritchett and Summers 2014",
    "forms": [
     "growth",
@@ -1328,6 +1487,14 @@
    "id": "crowd-forecast",
    "name": "Averaging several forecasts",
    "title": "Combination of forecasts",
+   "words": [
+    "wisdom of crowds",
+    "experts",
+    "prediction markets",
+    "consensus",
+    "superforecasters",
+    "forecasting"
+   ],
    "who": "Galton 1907; Bates and Granger 1969",
    "forms": [
     "information",

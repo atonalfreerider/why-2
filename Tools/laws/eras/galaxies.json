@@ -6,6 +6,15 @@
    "id": "jeans-mass",
    "name": "The smallest cloud that can fall in",
    "title": "Jeans's criterion for collapse",
+   "words": [
+    "Jeans mass",
+    "gravitational collapse",
+    "gravity",
+    "gas clouds",
+    "nebulae",
+    "star formation",
+    "first stars"
+   ],
    "who": "James Jeans 1902",
    "forms": [
     "pull",
@@ -91,6 +100,14 @@
    "id": "free-fall",
    "name": "How fast a cloud can fall together",
    "title": "The free-fall time",
+   "words": [
+    "gravitational collapse",
+    "gas clouds",
+    "nebulae",
+    "star formation",
+    "birth of stars",
+    "density"
+   ],
    "who": "Follows from Newton's gravity of 1687",
    "forms": [
     "pull"
@@ -167,6 +184,14 @@
    "id": "halo-numbers",
    "name": "How many dark clumps of each size form",
    "title": "Halo mass function of Press-Schechter and Sheth-Tormen",
+   "words": [
+    "dark matter haloes",
+    "how many galaxies",
+    "galaxy clusters",
+    "clusters of galaxies",
+    "cosmic web",
+    "gravity"
+   ],
    "who": "Press and Schechter 1974; Sheth and Tormen 1999",
    "forms": [
     "disorder",
@@ -267,6 +292,15 @@
    "id": "virial",
    "name": "Weighing a swarm by its speeds",
    "title": "The virial theorem",
+   "words": [
+    "galaxy clusters",
+    "clusters of galaxies",
+    "star clusters",
+    "dark matter",
+    "missing mass",
+    "gravity",
+    "kinetic energy"
+   ],
    "who": "Clausius 1870; Zwicky 1933 for the Coma cluster",
    "forms": [
     "balance",
@@ -342,6 +376,14 @@
    "id": "gas-cooling",
    "name": "Why galaxies stop growing",
    "title": "The cooling criterion for galaxy formation",
+   "words": [
+    "size of galaxies",
+    "growth of galaxies",
+    "galaxy clusters",
+    "hot gas",
+    "dark matter haloes",
+    "heavy elements"
+   ],
    "who": "Rees and Ostriker 1977; Silk 1977; White and Rees 1978",
    "forms": [
     "limit"
@@ -447,6 +489,15 @@
    "id": "rotation-curve",
    "name": "How fast a galaxy turns",
    "title": "Rotation curves and the baryonic Tully-Fisher rule",
+   "words": [
+    "dark matter",
+    "missing mass",
+    "Andromeda",
+    "Milky Way",
+    "spiral galaxies",
+    "MOND",
+    "modified gravity"
+   ],
    "who": "Rubin and Ford 1970; Tully and Fisher 1977; McGaugh and others 2000",
    "forms": [
     "pull",
@@ -546,6 +597,14 @@
    "id": "star-formation-law",
    "name": "How fast gas turns into stars",
    "title": "The Kennicutt-Schmidt law",
+   "words": [
+    "star formation",
+    "birth of stars",
+    "starburst galaxies",
+    "galaxy discs",
+    "gas clouds",
+    "interstellar gas"
+   ],
    "who": "Maarten Schmidt 1959; Robert Kennicutt 1998",
    "forms": [
     "scaling"
@@ -624,6 +683,15 @@
    "id": "cosmic-star-history",
    "name": "When the universe made its stars",
    "title": "Cosmic star-formation history",
+   "words": [
+    "star formation rate",
+    "birth of stars",
+    "cosmic noon",
+    "first galaxies",
+    "galaxy evolution",
+    "James Webb telescope",
+    "JWST"
+   ],
    "who": "Lilly and Madau and others 1996; Madau and Dickinson 2014",
    "forms": [
     "limit",
@@ -700,6 +768,14 @@
    "id": "black-hole-sigma",
    "name": "How big a galaxy's black hole is",
    "title": "The M-sigma relation",
+   "words": [
+    "supermassive black holes",
+    "quasars",
+    "Sagittarius A*",
+    "centre of the Milky Way",
+    "galaxies",
+    "galaxy bulge"
+   ],
    "who": "Ferrarese and Merritt 2000; Gebhardt and others 2000",
    "forms": [
     "scaling"
@@ -776,6 +852,14 @@
    "id": "galaxy-merger",
    "name": "When we may meet Andromeda",
    "title": "The timing argument and the fate of the Local Group",
+   "words": [
+    "galaxy collision",
+    "colliding galaxies",
+    "merging galaxies",
+    "Milky Way",
+    "Milkomeda",
+    "future of our galaxy"
+   ],
    "who": "Kahn and Woltjer 1959; van der Marel 2012; Sawala 2025",
    "forms": [
     "pull",

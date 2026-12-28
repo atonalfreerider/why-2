@@ -22,10 +22,12 @@ def parent_and_child():
     return likeness(h2=0.40, share=0.5)
 
 
-@curve("heritable-temper")
-def by_kinship():
+@curve("heritable-temper", turn=dict(name="part of the differences that goes with genes", unit="of 100", values=(20, 30, 40, 50, 60), start=40,
+                                     tell=lambda h: ("children on the same side of the average as their mother (by luck 50)",
+                                                     100 * same_kind(likeness(h / 100), lines=1), "of 100")))
+def by_kinship(h=40):
     return dict(x="share of genes passed down in common", xunit="of 1", y="how alike in temper", yunit="correlation",
-                line=[(s, likeness(share=s)) for s in linspace(0.0, 1.0, 21)],
+                line=[(s, likeness(h / 100, s)) for s in linspace(0.0, 1.0, 21)],
                 points=[(0.5, 0.20)], source="Mõttus and others 2025: parents and children, each also rated by someone who knows them")
 
 
@@ -70,10 +72,12 @@ def four_letters_again():
     return 100 * same_kind(0.835, lines=4)
 
 
-@curve("four-tempers")
-def kept():
-    return dict(x="how well one line comes out again", xunit="correlation", y="same kind of four letters again", yunit="of 100",
-                line=[(r, 100 * same_kind(r, lines=4)) for r in linspace(0.3, 0.99, 30)],
+@curve("four-tempers", turn=dict(name="lines cut in two to make the kinds", unit="", values=(1, 2, 3, 4, 5), start=4,
+                                 tell=lambda n: ("people given the same kind again some weeks later",
+                                                 100 * same_kind(0.835, lines=n), "of 100")))
+def kept(n=4):
+    return dict(x="how well one line comes out again", xunit="correlation", y="same kind again", yunit="of 100",
+                line=[(r, 100 * same_kind(r, lines=n)) for r in linspace(0.3, 0.99, 30)],
                 points=[(0.835, 47)], source="Howes and Carskadon 1979, five weeks apart, as quoted in a 2026 paper")
 
 
@@ -138,15 +142,17 @@ def lab_markets():
 
 @curve("matching-market")
 def who_asks():
-    def place(n, trials=60):
-        rng, total = random.Random(7), 0
+    def places(n, trials=60):
+        rng, asking, asked = random.Random(7), 0, 0
         for _ in range(trials):
             ask, answer = _market(n, rng)
             partner = deferred_acceptance(ask, answer)
-            total += sum(ask[i].index(j) + 1 for i, j in enumerate(partner)) / n
-        return total / trials
-    return dict(x="people on each side", xunit="people", y="place of the partner on the asker's list", yunit="place",
-                line=[(n, place(n)) for n in range(5, 101, 5)])
+            asking += sum(ask[i].index(j) + 1 for i, j in enumerate(partner)) / n
+            asked += sum(answer[j][i] + 1 for i, j in enumerate(partner)) / n
+        return asking / trials, asked / trials
+    rows = [(n, *places(n)) for n in range(5, 101, 5)]
+    return dict(x="people on each side", xunit="people", y="place of the partner on one's own list (1 the best)", yunit="place", logy=True,
+                names=("those who ask", "those who are asked"), line=[(n, a) for n, a, _ in rows], second=[(n, b) for n, _, b in rows])
 
 
 # ---------------------------------------------------------------- value by age
@@ -213,10 +219,11 @@ def step_between_circles():
     return circle(2) / circle(1)
 
 
-@curve("circles-of-friends")
-def circles():
+@curve("circles-of-friends", turn=dict(name="each circle, against the one inside it", unit="times as large", values=(2, 2.5, 3, 3.5, 4), start=3,
+                                       tell=lambda s: ("people in the outermost of the four circles", round(circle(3, step=s)), "")))
+def circles(s=3):
     return dict(x="circle, counted from the closest", xunit="circle", y="people inside it", yunit="people", logy=True,
-                line=[(k, circle(k)) for k in linspace(0, 3, 25)],
+                line=[(k, circle(k, step=s)) for k in linspace(0, 3, 25)],
                 points=[(0, 4.1), (1, 11.0), (2, 29.8), (3, 128.9)],
                 source="Mac Carron, Kaski and Dunbar 2016: a year of phone calls, people with 100 or more contacts")
 
@@ -251,10 +258,12 @@ def asch_again():
     return 100 * follows(1.0)
 
 
-@curve("tribal-copying")
-def s_shape():
+@curve("tribal-copying", turn=dict(name="how hard the many pull (1: just their share)", unit="", values=(1, 1.5, 2, 3, 5), start=2,
+                                   tell=lambda a: ("answers that follow when a third of the others say it",
+                                                   100 * follows(1 / 3, a=a), "of 100")))
+def s_shape(a=2):
     return dict(x="share of the others who give an answer", xunit="of 1", y="chance that one gives it too", yunit="of 1",
-                line=[(p, follows(p, social=0.364)) for p in linspace(0.0, 1.0, 41)])
+                line=[(p, follows(p, social=0.364, a=a)) for p in linspace(0.0, 1.0, 41)])
 
 
 # ---------------------------------------------------------------- numbers and skill
@@ -334,10 +343,12 @@ def a_week_without():
     return 100 * empty(0.5, hunters=1, days=7)
 
 
-@curve("food-sharing")
-def more_hunters():
+@curve("food-sharing", turn=dict(name="days on which one hunter brings something home", unit="of 100", values=(10, 20, 30, 50, 70), start=50,
+                                 tell=lambda p: ("hunters who must share for at most one empty day in 100",
+                                                 ceil(log(0.01) / log(1 - p / 100)), "")))
+def more_hunters(p=50):
     return dict(x="hunters who share", xunit="people", y="days with nothing at all", yunit="of 100", logy=True,
-                line=[(n, 100 * empty(0.5, hunters=n)) for n in linspace(1, 10, 25)])
+                line=[(n, 100 * empty(p / 100, hunters=n)) for n in linspace(1, 10, 25)])
 
 
 # ---------------------------------------------------------------- out of Africa
@@ -403,9 +414,11 @@ def irregular_verbs():
     return still_there(145, 800, rate)
 
 
-@curve("word-lifetime")
-def verbs():
-    rate = log(177 / 145) / 400
+@curve("word-lifetime", turn=dict(name="how often the verbs are used, against these 177", unit="times as often", values=(0.1, 0.3, 1, 10, 100), start=1,
+                                  tell=lambda f: ("time until half of such verbs are regular",
+                                                  log(2) / (log(177 / 145) / 400 / sqrt(f)), "years")))
+def verbs(f=1):
+    rate = log(177 / 145) / 400 / sqrt(f)                             # half-life grows with the root of how often it is used
     return dict(x="year", xunit="", y="Old English irregular verbs still irregular", yunit="verbs",
                 line=[(y, still_there(177, y - 800, rate)) for y in linspace(800, 2500, 35)],
                 points=[(800, 177), (1200, 145), (2000, 98)], source="Lieberman and others 2007")

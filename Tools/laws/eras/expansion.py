@@ -1,5 +1,6 @@
 """Space grows."""
 from core import *
+from functools import lru_cache
 
 H100 = 100e3 / Mpc                                   # 100 km/s/Mpc in 1/s
 RHO100 = 3 * H100**2 / (8 * pi * G)                  # the closing density for h = 1, kg/m^3
@@ -35,9 +36,11 @@ def age_today():
     return age_at(0.0) / 1e9
 
 
-@curve("friedmann")
-def size_over_time():
-    pts = [(age_at(1 / a - 1) / 1e9, a) for a in linspace(0.02, 1.8, 40)]
+@curve("friedmann", turn=dict(name="share of matter in all there is", unit="in 100", values=(5, 15, 31.53, 60, 100), start=31.53,
+                              tell=lambda share: ("it all began", age_at(0.0, H_P, share / 100) / 1e9, "billion years ago")))
+def size_over_time(share=31.53):
+    """Space is flat and grows today as fast as ours; what is not matter is the constant push. 5 would be atoms alone, without dark matter."""
+    pts = [(age_at(1 / a - 1, H_P, share / 100) / 1e9, a) for a in linspace(0.02, 1.8, 40)]
     return dict(x="time after the start", xunit="thousand million years", y="size of space, today = 1", yunit="times", logx=False,
                 logy=False, line=pts)
 
@@ -95,10 +98,12 @@ def rate_foretold():
     return 100 * h_from_first_light()
 
 
-@curve("hubble-lemaitre")
-def farther_faster():
+@curve("hubble-lemaitre", turn=dict(name="how fast space grows today", unit="km a second for each Mpc", values=(50, 60, 67, 73.5, 80, 100), start=73.5,
+                                    tell=lambda H0: ("age of it all, had space always grown at this pace",
+                                                     Mpc / recession_speed(1, H0) / 1e3 / Gyr, "billion years")))
+def farther_faster(H0=73.5):
     return dict(x="distance", xunit="Mpc (3.26 million light-years)", y="speed away from us", yunit="km/s", logx=False, logy=False,
-                line=[(d, recession_speed(d)) for d in linspace(1, 500, 20)])
+                line=[(d, recession_speed(d, H0)) for d in linspace(1, 500, 20)])
 
 
 # ---------------------------------------------------------------- acceleration
@@ -114,17 +119,25 @@ def braking_today():
     return deceleration(0.0)
 
 
-@curve("acceleration")
-def from_slowing_to_speeding():
+def turning_point(Om=OM_P):
+    """Years after the start at which the braking ends: the push of the constant kind counts twice against matter, as 2 (1 - Om) = Om (1 + z)^3."""
+    return age_at((2 * (1 - Om) / Om)**(1 / 3) - 1, H_P, Om)
+
+
+@curve("acceleration", turn=dict(name="share of matter in all there is", unit="in 100", values=(5, 20, 31.53, 50, 70), start=31.53,
+                                 tell=lambda share: ("space begins to speed up", turning_point(share / 100) / 1e9, "billion years after the start")))
+def from_slowing_to_speeding(share=31.53):
+    stretches = logspace(9, 1, 30) if share == 31.53 else logspace(20, 0.6, 45)      # the others run on, to where our line ends
     return dict(x="time after the start", xunit="thousand million years", y="braking of space (below 0: speeding up)", yunit="q",
-                logx=False, logy=False, line=[(age_at(s - 1) / 1e9, deceleration(s - 1)) for s in logspace(9, 1, 30)])
+                logx=False, logy=False, line=[(age_at(s - 1, H_P, share / 100) / 1e9, deceleration(s - 1, share / 100)) for s in stretches])
 
 
 # ---------------------------------------------------------------- how far light has come
 @law("light-horizon")
-def comoving_distance(z, h=H_P, Om=OM_P):
-    """Metres, in today's measure, that light has covered since it left a source seen at stretch z."""
-    return c * integrate(lambda u: exp(u) / hubble_rate(exp(u) - 1, h, Om), 0, log(1 + z), 6000)
+def comoving_distance(z, h=H_P, Om=OM_P, size=1.0, steps=6000):
+    """Metres, in today's measure, that light has covered since it left a source seen at stretch z. size: seen from the time when space
+    had this size (today 1), and in the measure of that time."""
+    return size * c * integrate(lambda u: exp(u) / hubble_rate(exp(u) - 1, h, Om), -log(size), log(1 + z) - log(size), steps)
 
 
 @check("light-horizon")
@@ -133,11 +146,26 @@ def distance_to_lyman_alpha():
     return comoving_distance(2.33) / Mpc / 147.09
 
 
-@curve("light-horizon")
-def farther_than_the_age():
-    return dict(x="stretch of space since the light left (z)", xunit="times", y="distance of its source today",
+NOW = age_at() / 1e9                                 # billion years, by the same shares
+
+
+@lru_cache(maxsize=None)
+def size_at(age):
+    """Size of space (today 1) so many billion years after the start."""
+    return 1.0 if age == NOW else exp(solve(lambda s: age_at(exp(-s) - 1) / 1e9 - age, log(0.05), log(5), 40))
+
+
+def edge_of_sight(age):
+    """Billion light-years to the farthest thing whose light has arrived by then."""
+    return comoving_distance(3e8, size=size_at(age), steps=1500) / ly / 1e9
+
+
+@curve("light-horizon", turn=dict(name="when one looks", unit="billion years after the start", values=(3, 6, 10, NOW, 17, 20), start=NOW,
+                                  tell=lambda age: ("the farthest thing in sight is then", edge_of_sight(age), "billion light-years away")))
+def farther_than_the_age(age=NOW):
+    return dict(x="stretch of space since the light left (z)", xunit="times", y="distance of its source when the light arrives",
                 yunit="thousand million light-years", logx=True, logy=False,
-                line=[(z, comoving_distance(z) / ly / 1e9) for z in logspace(0.05, 3e8, 45)])
+                line=[(z, comoving_distance(z, size=size_at(age), steps=6000 if age == NOW else 1500) / ly / 1e9) for z in logspace(0.05, 3e8, 45)])
 
 
 # ---------------------------------------------------------------- growth of structure
@@ -208,11 +236,12 @@ def event_horizon(h=H_P, Om=OM_P, far=200.0):
     return total + c / (far * rate_far)
 
 
-@curve("event-horizon")
-def shrinking_reach():
+@curve("event-horizon", turn=dict(name="how fast space grows today", unit="km a second for each Mpc", values=(50, 60, 67.36, 75, 85, 100), start=67.36,
+                                  tell=lambda H0: ("light sent today never reaches what is now farther than", event_horizon(H0 / 100) / ly / 1e9, "billion light-years")))
+def shrinking_reach(H0=67.36):
     def reach(a):
-        return integrate(lambda u: c * exp(-u) / hubble_rate(exp(-u) / a - 1, H_P, OM_P), 0, log(300), 2000) / a \
-            + c / (300 * a * hubble_rate(1 / (300 * a) - 1))
+        return integrate(lambda u: c * exp(-u) / hubble_rate(exp(-u) / a - 1, H0 / 100, OM_P), 0, log(300), 2000) / a \
+            + c / (300 * a * hubble_rate(1 / (300 * a) - 1, H0 / 100))
     return dict(x="size of space, today = 1", xunit="times", y="farthest place (today's measure) a signal sent then can reach",
                 yunit="thousand million light-years", logx=True, logy=False,
                 line=[(a, reach(a) / ly / 1e9) for a in logspace(0.05, 20, 40)])

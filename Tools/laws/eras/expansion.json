@@ -3,6 +3,16 @@
  "id": "friedmann",
  "name": "How fast space grows, and how old",
  "title": "The Friedmann equation",
+ "words": [
+  "expansion of space",
+  "expansion of the universe",
+  "age of the universe",
+  "Big Bang",
+  "dark energy",
+  "dark matter",
+  "cosmology",
+  "future of the universe"
+ ],
  "who": "Friedmann 1922; Lemaître 1927",
  "forms": [
   "pull",
@@ -117,6 +127,14 @@
  "id": "redshift-temperature",
  "name": "How warm space was then",
  "title": "The temperature of the background radiation with redshift",
+ "words": [
+  "cosmic microwave background",
+  "CMB",
+  "oldest light",
+  "cooling of the universe",
+  "temperature of space",
+  "early universe"
+ ],
  "who": "Tolman 1934; Gamow, Alpher and Herman 1948",
  "forms": [
   "scaling",
@@ -193,6 +211,16 @@
  "id": "hubble-lemaitre",
  "name": "The further, the faster away",
  "title": "The Hubble-Lemaître law",
+ "words": [
+  "expansion of space",
+  "expansion of the universe",
+  "expanding universe",
+  "Hubble constant",
+  "Hubble tension",
+  "redshift",
+  "galaxies",
+  "galaxy distances"
+ ],
  "who": "Lemaître 1927; Hubble 1929",
  "forms": [
   "growth"
@@ -281,6 +309,15 @@
  "id": "acceleration",
  "name": "When the growth began to speed up",
  "title": "The acceleration equation",
+ "words": [
+  "dark energy",
+  "accelerating universe",
+  "cosmological constant",
+  "expansion of space",
+  "supernovae",
+  "Big Rip",
+  "fate of the universe"
+ ],
  "who": "Friedmann 1922; Riess, Schmidt, Perlmutter 1998",
  "forms": [
   "pull",
@@ -381,6 +418,15 @@
  "id": "light-horizon",
  "name": "How far we can see",
  "title": "Comoving distance and the particle horizon",
+ "words": [
+  "past light cone",
+  "observable universe",
+  "visible universe",
+  "edge of the universe",
+  "size of the universe",
+  "farthest galaxies",
+  "light-years"
+ ],
  "who": "Rindler 1956",
  "forms": [
   "least"
@@ -474,6 +520,14 @@
  "id": "structure-growth",
  "name": "How the lumps grew",
  "title": "The linear growth of density ripples",
+ "words": [
+  "cosmic web",
+  "large-scale structure",
+  "galaxy clusters",
+  "first galaxies",
+  "dark matter",
+  "gravity"
+ ],
  "who": "Jeans 1902; Lifshitz 1946; Peebles",
  "forms": [
   "growth",
@@ -571,6 +625,14 @@
  "id": "event-horizon",
  "name": "What we will never reach",
  "title": "The cosmic event horizon",
+ "words": [
+  "future light cone",
+  "future cone",
+  "unreachable galaxies",
+  "dark energy",
+  "end of the universe",
+  "expansion of space"
+ ],
  "who": "Rindler 1956",
  "forms": [
   "growth"
@@ -651,6 +713,14 @@
  "id": "time-stretch",
  "name": "Far-off clocks run slow",
  "title": "Cosmological time dilation",
+ "words": [
+  "redshift",
+  "supernovae",
+  "exploding stars",
+  "slow motion",
+  "tired light",
+  "expansion of space"
+ ],
  "who": "Wilson 1939; Goldhaber and others 2001",
  "forms": [
   "scaling",
@@ -730,6 +800,14 @@
  "id": "sky-dipole",
  "name": "The sky should be a little lopsided",
  "title": "The Ellis-Baldwin test of the same-everywhere rule",
+ "words": [
+  "cosmological principle",
+  "dipole",
+  "quasars",
+  "radio galaxies",
+  "our motion through space",
+  "cosmic microwave background"
+ ],
  "who": "Ellis and Baldwin 1984",
  "forms": [
   "symmetry"

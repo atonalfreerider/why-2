@@ -6,6 +6,15 @@
    "id": "hardy-weinberg",
    "name": "Genes mixed blindly keep their shares",
    "title": "The Hardy-Weinberg proportions",
+   "words": [
+    "population genetics",
+    "alleles",
+    "genotypes",
+    "carriers",
+    "recessive",
+    "random mating",
+    "inheritance"
+   ],
    "who": "Hardy 1908; Weinberg 1908",
    "forms": [
     "chance",
@@ -68,6 +77,16 @@
    "id": "selection-step",
    "name": "A better type spreads by compounding",
    "title": "One step of selection (discrete replicator step)",
+   "words": [
+    "natural selection",
+    "survival of the fittest",
+    "fitness",
+    "evolution",
+    "peppered moths",
+    "variants",
+    "replicator equation",
+    "Darwin"
+   ],
    "who": "Fisher 1922; Haldane 1924",
    "forms": [
     "selection",
@@ -159,6 +178,15 @@
    "id": "breeders-equation",
    "name": "What the chosen parents pass on",
    "title": "The breeder's equation",
+   "words": [
+    "heritability",
+    "breeding",
+    "artificial selection",
+    "inherited traits",
+    "dog breeds",
+    "livestock",
+    "Darwin's finches"
+   ],
    "who": "Lush 1937; Lande 1979",
    "forms": [
     "selection"
@@ -232,6 +260,14 @@
    "id": "price-equation",
    "name": "The bookkeeping of any change",
    "title": "The Price equation",
+   "words": [
+    "covariance",
+    "evolution",
+    "natural selection",
+    "group selection",
+    "multilevel selection",
+    "fitness"
+   ],
    "who": "Price 1970, 1972",
    "forms": [
     "balance",
@@ -310,6 +346,14 @@
    "id": "fixation",
    "name": "The odds that a new gene wins",
    "title": "Probability of fixation",
+   "words": [
+    "mutations",
+    "lucky mutation",
+    "alleles",
+    "neutral theory",
+    "genetic drift",
+    "population size"
+   ],
    "who": "Haldane 1927; Kimura 1962",
    "forms": [
     "chance",
@@ -394,6 +438,14 @@
    "id": "molecular-clock",
    "name": "Genes tick like a slow clock",
    "title": "The neutral molecular clock",
+   "words": [
+    "mutation rate",
+    "common ancestor",
+    "tree of life",
+    "ancient DNA",
+    "phylogeny",
+    "divergence time"
+   ],
    "who": "Zuckerkandl and Pauling 1962; Kimura 1968",
    "forms": [
     "chance"
@@ -466,6 +518,16 @@
    "id": "drift-coalescent",
    "name": "Chance wears away variety",
    "title": "Genetic drift and the coalescent",
+   "words": [
+    "genetic diversity",
+    "inbreeding",
+    "bottleneck",
+    "founder effect",
+    "heterozygosity",
+    "effective population size",
+    "endangered species",
+    "common ancestor"
+   ],
    "who": "Wright 1931; Kingman 1982",
    "forms": [
     "chance",
@@ -541,6 +603,15 @@
    "id": "mutation-balance",
    "name": "Bad genes keep coming back",
    "title": "Mutation-selection balance",
+   "words": [
+    "hereditary disease",
+    "genetic disease",
+    "harmful mutations",
+    "recessive",
+    "lethal genes",
+    "genetic load",
+    "mutation rate"
+   ],
    "who": "Haldane 1927, 1937; Crow",
    "forms": [
     "balance",
@@ -625,6 +696,16 @@
    "id": "sex-cost-red-queen",
    "name": "Why sex must pay for itself",
    "title": "The twofold cost of sex and the Red Queen",
+   "words": [
+    "sexual diversity",
+    "sexual reproduction",
+    "asexual",
+    "clones",
+    "cloning",
+    "parasites",
+    "males",
+    "genetic mixing"
+   ],
    "who": "Maynard Smith 1971; Van Valen 1973; Hamilton 1980",
    "forms": [
     "game",
@@ -699,6 +780,14 @@
    "id": "sex-ratio",
    "name": "Why sons and daughters come even",
    "title": "Fisher's principle of the sex ratio",
+   "words": [
+    "boys and girls",
+    "males and females",
+    "birth ratio",
+    "parental investment",
+    "local mate competition",
+    "wasps"
+   ],
    "who": "Darwin 1871; Fisher 1930; Hamilton 1967",
    "forms": [
     "game",
@@ -788,6 +877,15 @@
    "id": "runaway-choice",
    "name": "Choosing what others choose",
    "title": "Fisherian runaway selection",
+   "words": [
+    "sexual selection",
+    "peacocks",
+    "ornaments",
+    "mate choice",
+    "female choice",
+    "beauty",
+    "attraction"
+   ],
    "who": "Fisher 1915, 1930; Lande 1981; Kirkpatrick 1982",
    "forms": [
     "chase",
@@ -861,6 +959,16 @@
    "id": "costly-signal",
    "name": "Why honest signals can be trusted",
    "title": "Costly signalling (handicap and after)",
+   "words": [
+    "sexual selection",
+    "peacock's tail",
+    "handicap principle",
+    "signaling",
+    "bluff",
+    "showing off",
+    "status symbols",
+    "mate choice"
+   ],
    "who": "Zahavi 1975; Grafen 1990",
    "forms": [
     "game",
@@ -935,6 +1043,15 @@
    "id": "bateman",
    "name": "Who gains more from more mates",
    "title": "Bateman's principle (the Bateman gradient)",
+   "words": [
+    "sexual selection",
+    "males and females",
+    "mating",
+    "promiscuity",
+    "competition for mates",
+    "reproductive success",
+    "parental investment"
+   ],
    "who": "Bateman 1948; Arnold 1994",
    "forms": [
     "selection"
@@ -1019,6 +1136,13 @@
    "id": "fitness-power-law",
    "name": "Improvement slows but does not stop",
    "title": "Power law of fitness gain",
+   "words": [
+    "adaptation",
+    "bacteria",
+    "E. coli",
+    "long-term evolution experiment",
+    "diminishing returns"
+   ],
    "who": "Wiser, Ribeck and Lenski 2013",
    "forms": [
     "growth",
@@ -1096,6 +1220,16 @@
    "id": "diversity-recovery",
    "name": "Life grows back into empty room",
    "title": "Recovery after a mass extinction (Gompertz)",
+   "words": [
+    "dinosaurs",
+    "asteroid",
+    "extinctions",
+    "mammals",
+    "fossil record",
+    "biodiversity",
+    "adaptive radiation",
+    "body size"
+   ],
    "who": "Smith and others 2010",
    "forms": [
     "growth",
@@ -1182,6 +1316,15 @@
    "id": "fossil-mirror",
    "name": "A body is a print of its world",
    "title": "Reading the environment from bodies",
+   "words": [
+    "fossils",
+    "leaves",
+    "ancient climate",
+    "palaeontology",
+    "paleontology",
+    "genetic book of the dead",
+    "adaptation"
+   ],
    "who": "Wolfe 1979; Dawkins 2024",
    "forms": [
     "information"
@@ -1257,6 +1400,16 @@
    "id": "predicted-forms",
    "name": "Foretelling creatures not yet seen",
    "title": "Predicted forms (Darwin's moth, Tiktaalik)",
+   "words": [
+    "fossils",
+    "missing link",
+    "transitional forms",
+    "coevolution",
+    "orchids",
+    "pollinators",
+    "hawkmoth",
+    "prediction"
+   ],
    "who": "Darwin 1862; Wallace 1867; Daeschler, Shubin and Jenkins 2006",
    "forms": [
     "balance"

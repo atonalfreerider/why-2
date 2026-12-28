@@ -16,10 +16,15 @@ def oil_2026():
     return 100 * (price_ratio(shut_in / world) - 1)
 
 
-@curve("supply-demand")
-def oil_curve():
+@curve("supply-demand", turn=dict(name="what other suppliers add when the price rises by 10%", unit="per cent", values=(0.3, 0.5, 1, 2, 4), start=1,
+                                  tell=lambda more: ("rise of the price when a tenth of the oil is lost",
+                                                     100 * (price_ratio(0.1, es=more / 10) - 1), "per cent")))
+def oil_curve(more=1):
+    lost = linspace(0, 12, 40)
     return dict(x="share of world crude lost", xunit="%", y="rise of the price", yunit="%",
-                line=[(s, 100 * (price_ratio(s / 100) - 1)) for s in linspace(0, 12, 40)],
+                names=("supply and demand give way", "only demand gives way"),
+                line=[(s, 100 * (price_ratio(s / 100, es=more / 10) - 1)) for s in lost],
+                second=[(s, 100 * (price_ratio(s / 100, es=0) - 1)) for s in lost],
                 points=[(8.25, 45.6)], source="EIA Short-Term Energy Outlook, December 2026; FRED, Brent monthly")
 
 
@@ -38,12 +43,14 @@ def later_kicks():
     return 100 * mix()
 
 
-@curve("nash")
-def keeper_share():
-    a, b, c_, d = 0.699, 0.929, 0.950, 0.583
-    line = [(q, 100 * max(q / 100 * a + (1 - q / 100) * b, q / 100 * c_ + (1 - q / 100) * d)) for q in linspace(0, 100, 101)]
-    return dict(x="how often the keeper dives to the kicker's natural side", xunit="of 100 kicks",
-                y="chance to score if the kicker answers as well as he can", yunit="%", line=line)
+@curve("nash", turn=dict(name="goals on the kicker's natural side when it is guessed", unit="of 100", values=(50, 60, 69.9, 80, 90), start=69.9,
+                         tell=lambda a: ("kicks he should send to his natural side", 100 * mix(a=a / 100), "of 100")))
+def keeper_share(a=69.9):
+    a, b, c_, d = round(a / 100, 3), 0.929, 0.950, 0.583
+    both = [(q, 100 * (q / 100 * a + (1 - q / 100) * b), 100 * (q / 100 * c_ + (1 - q / 100) * d)) for q in linspace(0, 100, 101)]
+    return dict(x="how often the keeper dives to the kicker's natural side", xunit="of 100 kicks", y="chance to score", yunit="%",
+                names=("kicked to the better side", "kicked to the other side"),
+                line=[(q, max(own, other)) for q, own, other in both], second=[(q, min(own, other)) for q, own, other in both])
 
 
 # Akerlof
@@ -63,10 +70,13 @@ def lab_lemons():
     return 100 * lemons()
 
 
-@curve("hidden-knowledge")
-def lemons_curve():
+@curve("hidden-knowledge", turn=dict(name="what the worst one is worth to a buyer (the best: 100 to its seller)", unit="",
+                                     values=(0, 10, 20, 30, 50), start=0,
+                                     tell=lambda worst: ("goods sold where quality is worth a third more to buyers",
+                                                         100 * lemons(3 * worst / 100), "per cent")))
+def lemons_curve(worst=0):
     return dict(x="what a buyer gets for each unit the seller's own use is worth", xunit="times", y="share of goods sold", yunit="%",
-                line=[(r, 100 * lemons(0, 3 * r, 3)) for r in linspace(1, 3, 81)],
+                line=[(r, 100 * lemons(3 * worst / 100, 3 * r, 3)) for r in linspace(1, 3, 81)],
                 points=[(4 / 3, 31)], source="Kirstein and Kirstein 2007, repeated treatment")
 
 
@@ -142,10 +152,12 @@ def duopoly():
     return cournot_total(2)
 
 
-@curve("few-sellers")
-def sellers_curve():
-    return dict(x="number of sellers", xunit="", y="total brought to market", yunit="units",
-                line=[(n, cournot_total(n)) for n in linspace(1, 8, 36)],
+@curve("few-sellers", turn=dict(name="cost of making one (nobody pays above 100)", unit="", values=(1, 10, 20, 40, 60), start=1,
+                                tell=lambda cost: ("the price with two sellers", 100 - cournot_total(2, c_=cost), "")))
+def sellers_curve(cost=1):
+    return dict(x="number of sellers", xunit="", y="amount and price", yunit="of 100", names=("brought to market", "price"),
+                line=[(n, cournot_total(n, c_=cost)) for n in linspace(1, 8, 36)],
+                second=[(n, 100 - cournot_total(n, c_=cost)) for n in linspace(1, 8, 36)],
                 points=[(2, 59.36), (3, 73.47), (4, 77.26), (5, 86.21)], source="Huck, Normann and Oechssler, rounds 1 to 25")
 
 
@@ -162,15 +174,20 @@ def since_1947():
     return 100 * growth_per_hour()
 
 
-@curve("production-growth")
-def output_per_hour():
+KNOW_HOW = 100 * (1.81 ** (1 / 40) - 1)                                # per cent a year, Solow 1957
+
+
+@curve("production-growth", turn=dict(name="growth of know-how", unit="per cent a year", values=(0.5, 1, KNOW_HOW, 2, 2.5), start=KNOW_HOW,
+                                      tell=lambda g: ("time in which output per hour doubles",
+                                                      log(2) / log(1 + growth_per_hour(g / 100)), "years")))
+def output_per_hour(g=KNOW_HOW):
     pts, level, last = [(1947, 1.0)], 1.0, 1947
     for end, rate in ((1973, 2.7), (1980, 1.4), (1990, 1.6), (2001, 2.1), (2007, 2.8), (2019, 1.5), (2026, 2.3)):
         level *= (1 + rate / 100) ** (end - last)
         last = end
         pts.append((end, level))
     return dict(x="year", xunit="", y="output per hour, 1947 = 1", yunit="times", logy=True,
-                line=[(t, (1 + growth_per_hour()) ** (t - 1947)) for t in linspace(1947, 2026, 80)],
+                line=[(t, (1 + growth_per_hour(g / 100)) ** (t - 1947)) for t in linspace(1947, 2026, 80)],
                 points=pts, source="US Bureau of Labor Statistics, average rates between business-cycle peaks, chained")
 
 
@@ -187,10 +204,12 @@ def solar_2025():
     return unit_cost(3100, 46, 2.05)
 
 
-@curve("learning-curve")
-def solar_curve():
+@curve("learning-curve", turn=dict(name="saved each time the total ever made doubles", unit="per cent", values=(10, 15, 20, 30, 40), start=20,
+                                   tell=lambda saved: ("price of a watt after 3,100 GW (it was 0.09)",
+                                                       unit_cost(3100, 46, 2.05, saved / 100), "euros")))
+def solar_curve(saved=20):
     return dict(x="solar modules ever made", xunit="GW", y="price of a watt", yunit="euros of 2025", logx=True, logy=True,
-                line=[(x, unit_cost(x, 46, 2.05)) for x in logspace(0.01, 4000, 50)],
+                line=[(x, unit_cost(x, 46, 2.05, saved / 100)) for x in logspace(0.01, 4000, 50)],
                 points=[(0.0065, 31), (46, 2.05), (260, 0.65), (820, 0.23), (3100, 0.09)],
                 source="Fraunhofer ISE, Photovoltaics Report, read off the chart")
 
@@ -208,10 +227,11 @@ def colour_tv_1968():
     return bass_sales(1968 - 1963)
 
 
-@curve("adoption-curve")
-def tv_curve():
+@curve("adoption-curve", turn=dict(name="how strongly owners draw in others (q)", unit="", values=(0.3, 0.5, 0.67, 0.8, 1), start=0.67,
+                                   tell=lambda q: ("time until sales are highest", log(q / 0.018) / (0.018 + q), "years")))
+def tv_curve(q=0.67):
     return dict(x="year", xunit="", y="colour sets sold", yunit="million a year",
-                line=[(t, bass_sales(t - 1963)) for t in linspace(1963, 1972, 46)],
+                line=[(t, bass_sales(t - 1963, q=q)) for t in linspace(1963, 1972, 46)],
                 points=[(1963, 0.7), (1964, 1.35), (1965, 2.5), (1967, 5.22), (1968, 5.83), (1969, 5.52), (1970, 4.82), (1971, 6.18)],
                 source="Bass 1969 (1963 to 1965); Television Digest, February 1969 (1967, 1968) and January 1972 (1969 to 1971)")
 
@@ -228,15 +248,17 @@ def us_2019_2026():
     return 100 * (price_rise(23297.5 / 15279.5, 24663.36 / 20985.448) - 1)
 
 
-@curve("money-prices")
-def price_path():
+@curve("money-prices", turn=dict(name="new money, against what was really added", unit="times as much", values=(0.5, 0.75, 1, 1.5, 2), start=1,
+                                 tell=lambda f: ("rise of prices from late 2019 to late 2026",
+                                                 100 * (price_rise(1 - f + f * 23297.5 / 15279.5, 24663.36 / 20985.448) - 1), "per cent")))
+def price_path(f=1):
     # year, M2 (billion dollars), real GDP (billion chained dollars): FRED quarterly means / months around the point
     rows = [(2019.9, 15279.5, 20985.448), (2022.1, 21706.0, 21945.682), (2026.7, 23297.5, 24663.36)]
     line = []
     for (t0, m0, y0), (t1, m1, y1) in zip(rows, rows[1:]):
         for t in linspace(t0, t1, 10):
             w = (t - t0) / (t1 - t0)
-            line.append((t, 100 * (price_rise((m0 + w * (m1 - m0)) / rows[0][1], (y0 + w * (y1 - y0)) / rows[0][2]) - 1)))
+            line.append((t, 100 * (price_rise(1 - f + f * (m0 + w * (m1 - m0)) / rows[0][1], (y0 + w * (y1 - y0)) / rows[0][2]) - 1)))
     return dict(x="year", xunit="", y="prices above late 2019", yunit="%", line=line,
                 points=[(2019.9, 0.0), (2022.1, 10.3), (2026.7, 29.7)], source="FRED: CPIAUCSL; the line from M2SL and GDPC1")
 
@@ -253,11 +275,20 @@ def personal_care():
     return price_factor(32.86 / 12.71)
 
 
-@curve("cost-disease")
-def cost_curve():
-    """Price after 29 years against the yearly gain of output per hour in the service, pay rising as it did."""
+PAY = 100 * ((32.86 / 12.71) ** (1 / 29) - 1)                           # per cent a year, as pay rose
+
+
+def _pay(w):
+    """How many times pay rises in 29 years at w per cent a year; at PAY just as it did."""
+    return 32.86 / 12.71 * ((1 + w / 100) / (1 + PAY / 100)) ** 29
+
+
+@curve("cost-disease", turn=dict(name="how fast pay rises elsewhere", unit="per cent a year", values=(1, 2, PAY, 4, 5), start=PAY,
+                                 tell=lambda w: ("a haircut of 20 dollars, 29 years on", 20 * price_factor(_pay(w)), "dollars")))
+def cost_curve(w=PAY):
+    """Price after 29 years against the yearly gain of output per hour in the service, pay rising by w per cent a year."""
     return dict(x="yearly gain of output per hour in the service", xunit="%", y="price after 29 years", yunit="times",
-                line=[(g, price_factor(32.86 / 12.71, (1 + g / 100) ** 29)) for g in linspace(0, 3, 31)])
+                line=[(g, price_factor(_pay(w), (1 + g / 100) ** 29)) for g in linspace(0, 3, 31)])
 
 
 # Zipf for firms
@@ -293,10 +324,11 @@ def top_tenth_of_one():
     return top_share(0.001)
 
 
-@curve("wealth-tail")
-def tail_curve():
+@curve("wealth-tail", turn=dict(name="how fast fortunes thin out (Pareto's power)", unit="", values=(1.3, 1.4, 1.49, 1.7, 2), start=1.49,
+                                tell=lambda a: ("share of the richest one in 1,000", top_share(0.001, alpha_=a), "per cent of all wealth")))
+def tail_curve(a=1.49):
     return dict(x="richest part of households", xunit="%", y="share of all wealth", yunit="%", logx=True, logy=True,
-                line=[(q, top_share(q / 100)) for q in logspace(0.01, 10, 40)],
+                line=[(q, top_share(q / 100, alpha_=a)) for q in logspace(0.01, 10, 40)],
                 points=[(0.1, 12.9), (1.0, 29.0)], source="Federal Reserve distributional financial accounts, third quarter 2026")
 
 
@@ -331,10 +363,11 @@ def halving_years():
     return solve(lambda t: research_productivity(t) - 0.5, 0, 200)
 
 
-@curve("ideas-harder")
-def ideas_curve():
+@curve("ideas-harder", turn=dict(name="how fast ideas get harder to find", unit="per cent a year", values=(2, 3.5, 5.3, 7, 10), start=5.3,
+                                 tell=lambda k: ("time in which research must double for steady growth", 100 * log(2) / k, "years")))
+def ideas_curve(k=5.3):
     return dict(x="year", xunit="", y="what one unit of research effort buys, 1950 = 1", yunit="times", logy=True,
-                line=[(t, research_productivity(t - 1950)) for t in linspace(1950, 2030, 41)])
+                line=[(t, research_productivity(t - 1950, k / 100)) for t in linspace(1950, 2030, 41)])
 
 
 # gravity
@@ -350,10 +383,12 @@ def suez():
     return 100 * (1 - trade_flow(1, 1, 1.0001) / trade_flow(1, 1, 1)) / 0.01
 
 
-@curve("gravity-trade")
-def distance_curve():
+@curve("gravity-trade", turn=dict(name="how strongly distance counts (its power)", unit="", values=(0.5, 0.75, 1, 1.25, 1.5), start=1,
+                                  tell=lambda e: ("trade with a like country twice as far away",       # not a longer way between the same two
+                                                  100 * trade_flow(1, 1, 2, exponent=e), "for each 100 with the nearer one")))
+def distance_curve(e=1):
     return dict(x="distance, compared with before", xunit="times", y="trade, compared with before", yunit="times", logx=True, logy=True,
-                line=[(d, trade_flow(1, 1, d)) for d in logspace(0.25, 4, 30)])
+                line=[(d, trade_flow(1, 1, d, exponent=e)) for d in logspace(0.25, 4, 30)])
 
 
 # compounding
@@ -370,10 +405,12 @@ def fund_2022():
     return 100 * leveraged_year(-0.3238, 0.3243)
 
 
-@curve("compounding-luck")
-def swing_curve():
-    return dict(x="size of the index's swings in the year", xunit="%", y="result of the three-times fund when the index loses 32%", yunit="%",
-                line=[(s, 100 * leveraged_year(-0.3238, s / 100)) for s in linspace(0, 60, 31)],
+@curve("compounding-luck", turn=dict(name="how many times the index's daily move the fund makes", unit="", values=(2, 2.5, 3, 4, 5), start=3,
+                                     tell=lambda f: ("100 dollars in it, after a year of 32% swings that led nowhere",
+                                                     100 * (1 + leveraged_year(0, 0.3243, f)), "dollars")))
+def swing_curve(f=3):
+    return dict(x="size of the index's swings in the year", xunit="%", y="result of the fund when the index loses 32%", yunit="%",
+                line=[(s, 100 * leveraged_year(-0.3238, s / 100, f)) for s in linspace(0, 60, 31)],
                 points=[(32.43, -79.1)], source="Nasdaq, December 2022; Chartrow, TQQQ returns")
 
 
@@ -396,11 +433,13 @@ def japan_2011():
     return loss_of_whole(gone, theta=0) / gone
 
 
-@curve("choke-point")
-def stop_curve():
+@curve("choke-point", turn=dict(name="how easily something else stands in (0: never)", unit="", values=(0, 0.05, 0.1, 0.2, 0.5), start=0.1,
+                                tell=lambda theta: ("world output lost when a quarter of the oil is gone",
+                                                    100 * loss_of_whole(0.25, 0.025, theta), "per cent")))
+def stop_curve(theta=0.1):
     """World output when oil is lost: oil about 2.5% of all spending, hard to replace (theta 0.1)."""
     return dict(x="share of the oil that is gone", xunit="%", y="share of world output lost", yunit="%",
-                line=[(x, 100 * loss_of_whole(x / 100, share=0.025, theta=0.1)) for x in linspace(0, 50, 51)])
+                line=[(x, 100 * loss_of_whole(x / 100, share=0.025, theta=theta)) for x in linspace(0, 50, 51)])
 
 
 # stars
@@ -436,10 +475,12 @@ def four_years():
     return 100 * stays_top_half(4)
 
 
-@curve("random-walk-prices")
-def persistence_curve():
-    return dict(x="years running in the top half", xunit="years", y="funds still there", yunit="%", logy=True,
-                line=[(n, 100 * stays_top_half(n)) for n in linspace(1, 5, 17)],
+@curve("random-walk-prices", turn=dict(name="size of the top group", unit="of 100 funds", values=(10, 25, 33, 50, 75), start=50,
+                                       tell=lambda top: ("of 10,000 funds, those in it four years running by luck alone",
+                                                         round(10000 * (top / 100) ** 4), "")))
+def persistence_curve(top=50):
+    return dict(x="years running in the top group (counted: top half)", xunit="years", y="funds still there", yunit="%", logy=True,
+                line=[(n, 100 * (top / 100) ** n) for n in linspace(1, 5, 17)],
                 points=[(1, 58.7), (2, 6.9), (3, 5.1), (4, 4.5)], source="S&P US Persistence Scorecard 2025, as quoted by Genuine Impact")
 
 
@@ -472,10 +513,12 @@ def from_2015():
     return debt_path(74.3, 10)
 
 
-@curve("debt-spiral")
-def debt_curve():
+@curve("debt-spiral", turn=dict(name="deficit, interest included", unit="per cent of output", values=(0, 2.4, 4, 6, 8), start=2.4,
+                                tell=lambda deficit: ("debt in 2025, reckoned from 2015 (98 came)",
+                                                      debt_path(74.3, 10, deficit=deficit), "per cent of output")))
+def debt_curve(deficit=2.4):
     return dict(x="year", xunit="", y="US federal debt held by the public", yunit="% of output",
-                line=[(2015 + n, debt_path(74.3, n)) for n in range(0, 16)],
+                line=[(2015 + n, debt_path(74.3, n, deficit=deficit)) for n in range(0, 16)],
                 points=[(2015, 74.3), (2025, 98.1)], source="FRED, FYGFGDQ188S, fourth quarters")
 
 

@@ -1,5 +1,6 @@
 {"era": "many-cells", "left_out": {}, "laws": [
  {"id": "shared-walls", "name": "Shared walls", "title": "Cells that stick together need less wall", "who": "old geometry, applied here to cells",
+  "words": ["multicellularity", "resource intensity", "cell walls", "cell membranes", "saving energy", "huddling", "biofilms", "colony"],
   "forms": ["scaling", "least"], "grade": "model",
   "why_grade": "The counting is exact. The saving of energy is worked out: no measurement of it in cells was found. In experiments yeast stayed stuck together when sinking fast, so size, was rewarded, not thrift. The check is on huddling voles, not cells.",
   "tex": "\\frac{A_{shared}}{A_{alone}} = \\frac{n+1}{2n}", "line": "walls shared / walls alone = (n+1) / 2n",
@@ -20,6 +21,7 @@
               {"what": "clumps grown large enough to see", "source": "Bozdag and others 2023, Nature 617:747", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10425966"}]},
 
  {"id": "cell-packing", "name": "Six neighbours", "title": "Dividing sheets of cells settle to a fixed mix of sides", "who": "six on average follows from Euler; the mix: Gibson, Patel, Nagpal, Perrimon 2006",
+  "words": ["hexagons", "cell division", "epithelium", "skin cells", "tissue", "tiling", "polygons"],
   "forms": ["chance", "network"], "grade": "model",
   "why_grade": "Worked out from how cells split, with nothing fitted: 46 six-sided of 100, as counted in the fly wing and in Hydra. A frog's skin had 43, and tissues whose cells slide or divide in one direction differ.",
   "tex": "p = p\\,T, \\quad i \\to 5 + \\mathrm{Bin}(i-4, \\frac{1}{2})", "line": "p = p T;  i sides → 5 + Bin(i−4, ½)",
@@ -37,6 +39,7 @@
   "sources": [{"what": "the model and the counts", "source": "Gibson and others 2006", "url": "https://www.marcottelab.org/users/CH391L/Handouts/FlyCellMarkovChains.pdf"}]},
 
  {"id": "kleiber", "name": "Big bodies burn slower", "title": "Kleiber: resting power as mass to the three quarters", "who": "Kleiber 1932",
+  "words": ["metabolism", "metabolic rate", "calories", "body size", "allometry", "elephants", "resource intensity"],
   "forms": ["scaling", "network"], "grade": "rule",
   "why_grade": "Holds from mouse to cow within a few tenths; the power is argued, some finding two thirds. The elephant measured by 1938 burns half as much again as the line says, but it was not measured under the same conditions as the others.",
   "tex": "B = B_0\\, M^{3/4}", "line": "B = 70 kcal/day × (M / kg)^(3/4)",
@@ -55,6 +58,7 @@
               {"what": "the case for two thirds", "source": "White and Seymour 2005, J. Exp. Biol. 208:1611", "url": "https://pdodds.w3.uvm.edu/research/papers/others/2005/white2005a.pdf"}]},
 
  {"id": "division-of-labour", "name": "Split the jobs", "title": "Specialists win when focus pays more than in step", "who": "Michod and others 2006, on germ and body; the thought is older",
+  "words": ["division of labour", "division of labor", "specialisation", "specialization", "roles", "germ cells", "soma", "multicellularity"],
   "forms": ["game", "selection"], "grade": "model",
   "why_grade": "It says when to split, not by how much, and the returns are seldom measured. In a bacterial film two specialists together grew more than the all-rounder, but best at about 3 to 7, not half and half, perhaps because the jobs do not cost the same.",
   "tex": "\\frac{W_{spec}}{W_{all}} = 4^{a-1}", "line": "specialists / all-rounders = 4^(a−1)",
@@ -73,6 +77,7 @@
               {"what": "cell numbers in Volvox", "source": "Shelton, Desnitskiy, Michod 2012, Evol. Ecol. Res. 14:707, five species", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4244606"}]},
 
  {"id": "clone-cooperation", "name": "One family, one body", "title": "In a body grown from one cell, helping pays", "who": "Hamilton 1964",
+  "words": ["multicellularity", "clones", "kinship", "cooperation", "altruism", "cheaters", "slime mould", "slime mold"],
   "forms": ["game", "selection"], "grade": "rule",
   "why_grade": "Among the kinds of life compared, those that cannot live as single cells all form by cells staying together after dividing. In a slime mould one cheating mutant can spread only among strangers, and no cheat like it was found in 3,316 wild spores.",
   "tex": "r\\,b > c", "line": "r b > c,  and in a clone r = 1",
@@ -91,6 +96,7 @@
               {"what": "bodies that cannot live apart, only where cells stay together", "source": "Fisher, Cornwallis, West 2013, Curr. Biol. 23:1120", "url": "https://charliecornwallis.github.io/Group/wp-content/uploads/2015/04/Fisher2013Current-BiologyGroup-Formation-Relatedness-and-the-Evolution-of-Multicellularity.pdf"}]},
 
  {"id": "multistage-cancer", "name": "Several locks to break", "title": "Armitage and Doll: cancer needs several changes", "who": "Nordling 1953; Armitage and Doll 1954",
+  "words": ["tumours", "tumors", "cancer risk", "driver mutations", "oncogenes", "carcinogens"],
   "forms": ["chance"], "grade": "model",
   "why_grade": "The steep rise with age fits many cancers from about 25 to 74. The seven steps read from it are more than the four or so driving changes counted in genomes; clones that multiply on the way, which this plain form leaves out, lower the number needed.",
   "tex": "I(t) \\approx \\frac{\\mu_1 \\mu_2 \\cdots \\mu_k\\, t^{k-1}}{(k-1)!}", "line": "I(t) ∝ t^(k−1)",
@@ -110,6 +116,7 @@
               {"what": "drivers counted", "source": "Martincorena and others 2017", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5720395"}]},
 
  {"id": "gompertz-ageing", "name": "Death doubles", "title": "Gompertz: the risk of dying grows by a fixed factor", "who": "Gompertz 1825",
+  "words": ["ageing", "aging", "mortality", "death rate", "life expectancy", "lifespan", "old age", "life insurance"],
   "forms": ["growth"], "grade": "rule",
   "why_grade": "Adult death rates climb by a near-steady factor each year, but the climb is not quite straight: in the US table for 2024 the rates at 50 and 70 give little over half the rate measured at 90. From 70 and 80 it comes within a sixth.",
   "tex": "\\mu(x) = a\\, e^{b x}", "line": "μ(x) = a e^(b x)",
@@ -128,6 +135,7 @@
               {"what": "the plateau past 105", "source": "Barbi and others 2018, Science 360:1459", "url": "https://www.demogr.mpg.de/en/publications_databases_6118/publications_1904/journal_articles/the_plateau_of_human_mortality_demography_of_longevity_pioneers_6823"}]},
 
  {"id": "square-cube", "name": "Why giants break", "title": "Strength grows with area, weight with volume", "who": "Galileo 1638",
+  "words": ["square-cube law", "body size", "muscle strength", "bones", "giant animals", "weightlifting", "scaling"],
   "forms": ["scaling"], "grade": "rule",
   "why_grade": "Exact for bodies of one shape and stuff. Weightlifters' records of 2018 rise more slowly, as weight to the power 0.55, likely because heavier lifters are built differently. Records of the 1950s gave 0.67.",
   "tex": "F \\propto M^{2/3}", "line": "strength ∝ mass^(2/3)",
@@ -146,6 +154,7 @@
               {"what": "Lietzke's 0.67 of 1956, as told", "source": "blog on weightlifting and the two-thirds law", "url": "https://blitiri.blogspot.com/2015/07/weightlifting-and-23-power-law.html"}]},
 
  {"id": "oxygen-size", "name": "No air in the middle", "title": "How big a lump of cells can breathe by seeping", "who": "Warburg 1923; Krogh; Hill 1928",
+  "words": ["oxygen", "diffusion limit", "breathing", "lungs", "gills", "blood vessels", "hypoxia", "tumours"],
   "forms": ["spread", "limit"], "grade": "rule",
   "why_grade": "Seeping with steady use is sound physics, and two ways of measuring one cell line agree within 2 in 100, closer than the errors allow one to expect. But the measured size is itself read from the dead middle with the same equation.",
   "tex": "r_{max} = \\sqrt{\\frac{6\\,D\\,p_0}{Q}}", "line": "r = √(6 D p₀ / Q)",
@@ -164,6 +173,7 @@
               {"what": "oxygen holds yeast clumps small", "source": "Bozdag and others 2023", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10425966"}]},
 
  {"id": "turing-pattern", "name": "Stripes make themselves", "title": "Turing: two substances that spread make a pattern", "who": "Turing 1952; on fish skin, Kondo and Asai 1995",
+  "words": ["reaction-diffusion", "morphogenesis", "zebras", "leopard spots", "animal coats", "embryo", "activator and inhibitor", "patterns in nature"],
   "forms": ["spread", "chase"], "grade": "model",
   "why_grade": "It foretold that angelfish stripes would move and new ones slip in as the fish grows, and they do. In few tissues are the two substances known, and spacings are mostly fitted, not foretold.",
   "tex": "\\partial_t u = f(u,v) + D_u \\nabla^2 u, \\quad \\partial_t v = g(u,v) + D_v \\nabla^2 v", "line": "∂u/∂t = f + Du ∇²u,  ∂v/∂t = g + Dv ∇²v",

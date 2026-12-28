@@ -20,10 +20,12 @@ def class0_disks():
     return disk_radius(6e-4 * J_PC, 0.3 * Msun) / AU
 
 
-@curve("disk-spin")
-def disks():
+@curve("disk-spin", turn=dict(name="mass of the star", unit="Suns", values=(0.1, 0.3, 0.7, 1.5, 3), start=0.3,
+                              tell=lambda M: ("at the spin usual near young stars its disk reaches out to",
+                                              disk_radius(6e-4 * J_PC, M * Msun) / AU, "times the Earth-Sun distance")))
+def disks(M=0.3):
     return dict(x="spin of the infalling gas", xunit="0.0001 km/s pc", y="radius of the disk", yunit="AU", logx=True, logy=True,
-                line=[(s, disk_radius(s * 1e-4 * J_PC, 0.3 * Msun) / AU) for s in logspace(2, 200, 40)],
+                line=[(s, disk_radius(s * 1e-4 * J_PC, M * Msun) / AU) for s in logspace(2, 200, 40)],
                 points=[(6.0, 44.9)], source="j: Gaudel et al. 2020 (CALYPSO); radius: Tobin et al. 2020 (VANDAM Orion, class 0)")
 
 
@@ -63,9 +65,11 @@ def ten_times_better_start():
     return horizon(e_time, 1.0, 0.01) - horizon(e_time, 1.0, 0.1)
 
 
-@curve("chaos-horizon")
-def weather():
-    e_time = 1.43 / log(2)
+@curve("chaos-horizon", turn=dict(name="time in which a small miss doubles", unit="days", values=(0.5, 1, 1.43, 2, 2.5), start=1.43,
+                                  tell=lambda double: ("a ten times better start lengthens the forecast by",
+                                                       horizon(double / log(2), 1.0, 0.01) - horizon(double / log(2), 1.0, 0.1), "days")))
+def weather(double=1.43):
+    e_time = double / log(2)
     return dict(x="first miss as a share of the allowed miss", xunit="", y="days until the forecast is no use", yunit="days", logx=True,
                 line=[(f, horizon(e_time, 1.0, f)) for f in logspace(0.001, 0.5, 40)])
 
@@ -82,10 +86,13 @@ def v883_ori():
     return snow_line(200 * Lsun) / AU                # V883 Ori in outburst, about 200 Suns (as quoted by Tobin et al. 2023)
 
 
-@curve("snow-line")
-def lines():
-    return dict(x="brightness of the star", xunit="Suns", y="water freezes beyond", yunit="AU", logx=True, logy=True,
-                line=[(l, snow_line(l * Lsun) / AU) for l in logspace(0.1, 1000, 40)],
+@curve("snow-line", turn=dict(name="warmth at which the stuff freezes (water: 170)", unit="kelvin", values=(70, 90, 170, 700, 1400), start=170,
+                              tell=lambda T: ("round our Sun the stuff is frozen beyond", snow_line(Lsun, T) / AU, "times the Earth-Sun distance")))
+def lines(T=170):
+    """In the thin gas of a disk carbon dioxide freezes at about 70 kelvin, ammonia at 90, water at 170; iron turns to sulphide near 700,
+    and rock sets near 1400."""
+    return dict(x="brightness of the star", xunit="Suns", y="frozen beyond", yunit="AU", logx=True, logy=True,
+                line=[(l, snow_line(l * Lsun, T) / AU) for l in logspace(0.1, 1000, 40)],
                 points=[(200.0, 80.0)], source="Tobin et al. 2023, Nature 615, 227 (V883 Ori)")
 
 
@@ -150,9 +157,21 @@ def meteorites():
     return lead_age(_slope(PATTERSON)[0]) / Gyr
 
 
-@curve("radioactive-clock")
-def isochron():
+def slope_at(age):
+    """The slope after so many years: lead-207 made against lead-206 made."""
+    return (exp(L235 * age) - 1) / (exp(L238 * age) - 1) / U_RATIO
+
+
+SHARED = meteorites()                               # billion years: the age of the five
+
+
+@curve("radioactive-clock", turn=dict(name="age of the stones", unit="billion years", values=(1, 2, 3, 4, SHARED), start=SHARED,
+                                      tell=lambda age: ("of their uranium-235 there is left", 100 * exp(-L235 * age * Gyr), "in 100")))
+def isochron(age=SHARED):
+    """Stones that all began with the lead still found in an iron meteorite (9.46): the older they are, the steeper their line."""
     s, mx, my = _slope(PATTERSON)
+    if age != SHARED:
+        s, mx, my = slope_at(age * Gyr), 9.46, my + s * (9.46 - mx)
     return dict(x="lead-206 to lead-204", xunit="", y="lead-207 to lead-204", yunit="",
                 line=[(x, my + s * (x - mx)) for x in linspace(8, 52, 30)],
                 points=PATTERSON, source="C. Patterson 1956, Geochim. Cosmochim. Acta 10, 230, table 1")
@@ -185,10 +204,13 @@ def devonian_corals():
     return days_in_year(385 * Myr)
 
 
-@curve("moon-tides")
-def distance():
+@curve("moon-tides", turn=dict(name="how fast the Moon creeps away today", unit="cm a year", values=(1, 1.3, 2, 3.83, 5), start=3.83,
+                               tell=lambda cm: ("by this rule it was at the Earth itself", A_MOON / (6.5 * cm / 100) / 1e9, "billion years ago")))
+def distance(cm=3.83):
+    """With 1.3 the sum comes out at the true age of the two: the tides must have rubbed less for most of the time."""
+    rate = V_MOON * (cm / 3.83)
     return dict(x="years ago", xunit="million years", y="distance of the Moon", yunit="thousand km",
-                line=[(t, moon_distance(t * Myr) / 1e6) for t in linspace(0, 1500, 60)],
+                line=[(t, moon_distance(t * Myr, rate) / 1e6) for t in linspace(0, min(2460, 1500 * (3.83 / cm)), 60)],
                 points=[(0, 384.4), (1400, 340.9), (2460, 321.8)],
                 source="Meyers & Malinverno 2018 (1.4 billion); Lantink et al. 2022 (2.46 billion)")
 
@@ -205,10 +227,13 @@ def trappist_1b():
     return bare_temperature(2566.0, 0.1192 * Rsun, 0.011513 * AU, 0.0, 2 / 3)
 
 
-@curve("planet-temperature")
-def planets():
+@curve("planet-temperature", turn=dict(name="light the ground throws back", unit="in 100", values=(0, 30, 50, 65, 80), start=0,
+                                       tell=lambda back: ("a bare Earth would have", bare_temperature(Tsun, Rsun, AU, back / 100) - 273.15, "°C")))
+def planets(back=0):
+    """Bare rock such as Mercury or the Moon throws back about 10, the Earth with its clouds 30, under ice all over it would be some 65,
+    Saturn's moon Enceladus 80."""
     return dict(x="distance from the Sun", xunit="AU", y="warmth without air", yunit="K", logx=True,
-                line=[(r, bare_temperature(Tsun, Rsun, r * AU)) for r in logspace(0.3, 2.0, 40)],
+                line=[(r, bare_temperature(Tsun, Rsun, r * AU, back / 100)) for r in logspace(0.3, 2.0, 40)],
                 points=[(0.387, 440.0), (0.723, 737.0), (1.0, 288.0), (1.524, 208.0)],
                 source="NASA planetary fact sheet: measured mean temperatures of Mercury, Venus, Earth, Mars (air included)")
 
@@ -225,10 +250,12 @@ def since_1850():
     return warming(425.6)                            # carbon dioxide in 2025
 
 
-@curve("greenhouse")
-def doubling():
+@curve("greenhouse", turn=dict(name="warming for each doubling", unit="degrees", values=(2, 2.5, 3, 4, 5), start=3,
+                               tell=lambda S: ("carbon dioxide that in the end means 2 degrees above 1850", 285.5 * 2**(2 / S), "parts in a million")))
+def doubling(S=3):
+    """2 is what Manabe and Wetherald found in 1967; 2.5 to 4 is what is thought likely today, and more than 5 is thought very unlikely."""
     return dict(x="carbon dioxide", xunit="ppm", y="warming above 1850", yunit="K",
-                line=[(c, warming(c)) for c in linspace(285.5, 850, 40)],
+                line=[(c, warming(c, S)) for c in linspace(285.5, 850, 40)],
                 points=[(425.6, 1.37)], source="Forster et al. 2026, Indicators of Global Climate Change 2025 (human-induced warming)")
 
 
@@ -244,10 +271,18 @@ def kappa_ceti():
     return sun_brightness(0.6 * Gyr, 1.04)           # kappa1 Ceti: 0.6 +- 0.2 billion years, 1.04 Suns (Ribas et al. 2010)
 
 
-@curve("young-sun")
-def brightening():
-    return dict(x="age of the Sun", xunit="billion years", y="brightness", yunit="today's Suns",
-                line=[(t, sun_brightness(t * Gyr)) for t in linspace(0.2, 6.0, 40)],
+def age_at_brightness(b):
+    """Seconds after its birth at which the Sun gives b times today's light: the law the other way round."""
+    return 4.57 * Gyr * (1 - (1 / b - 1) / 0.4)
+
+
+@curve("young-sun", turn=dict(name="distance from the Sun", unit="times the Earth's", values=(0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.2), start=1,
+                              tell=lambda far: ("oceans there begin to go when the Sun is about",
+                                                age_at_brightness(1.1 * far**2) / Gyr, "billion years old")))
+def brightening(far=1):
+    """The oceans begin to go at about 1.1 times the sunlight we have today (Kasting 1988; Leconte and others 2013)."""
+    return dict(x="age of the Sun", xunit="billion years", y="sunlight that arrives", yunit="times ours today",
+                line=[(t, sun_brightness(t * Gyr) / far**2) for t in linspace(0.2, 6.0, 40)],
                 points=[(0.6, 0.851), (4.57, 1.0)], source="Ribas et al. 2010 (kappa1 Ceti, a little heavier than the Sun); the Sun today")
 
 
@@ -265,10 +300,17 @@ def activation_energy():
     return R * T**2 * slope / 1000                   # kJ/mol
 
 
-@curve("rock-thermostat")
-def thermostat():
-    return dict(x="mean warmth of the ground", xunit="K", y="rock weathering", yunit="today = 1", logy=True,
-                line=[(T, weathering(T)) for T in linspace(270, 305, 36)])
+def balance_warmth(p):
+    """The warmth (K) at which rocks take up as much as today, which is what the volcanoes give off, with p times today's CO2."""
+    return 285.0 - 13.7 * 0.3 * log(p)
+
+
+@curve("rock-thermostat", turn=dict(name="carbon dioxide in the air", unit="times today's", values=(0.5, 1, 2, 5, 10, 20), start=1,
+                                    tell=lambda p: ("rocks keep pace with the volcanoes at", balance_warmth(p) - 273.15, "°C")))
+def thermostat(p=1.0):
+    warmths = linspace(270, 305, 36)
+    return dict(x="mean warmth of the ground", xunit="K", y="carbon dioxide on its way", yunit="today = 1", logy=True,
+                names=("into rocks", "out of volcanoes"), line=[(T, weathering(T, p)) for T in warmths], second=[(T, 1.0) for T in warmths])
 
 
 # --- air-escape -----------------------------------------------------------------------------------------------------------------
@@ -288,10 +330,16 @@ def earth_hydrogen():
     return flux / 1e4 / 1e6                          # million atoms per cm^2 and s
 
 
-@curve("air-escape")
-def by_warmth():
+def hydrogen_lost(T, weight=1):
+    """Million atoms per cm^2 and s from a planet of the Earth's make and `weight` times its mass, with as much hydrogen at the top of its air."""
+    return jeans_flux(7e10, T, 1.00794 * u, weight * Mearth, Rearth * weight**(1 / 3) + 500e3) / 1e10
+
+
+@curve("air-escape", turn=dict(name="mass of the planet", unit="Earths", values=(0.6, 0.8, 1, 1.5, 2), start=1,
+                               tell=lambda weight: ("at 1,000 kelvin each square centimetre of its sky loses", hydrogen_lost(1000.0, weight), "million atoms a second")))
+def by_warmth(weight=1):
     return dict(x="warmth at the top of the air", xunit="K", y="hydrogen that flies off", yunit="million atoms per cm2 per s", logy=True,
-                line=[(T, jeans_flux(7e10, T, 1.00794 * u, Mearth, Rearth + 500e3) / 1e10) for T in linspace(600, 1800, 40)])
+                line=[(T, hydrogen_lost(T, weight)) for T in linspace(600, 1800, 40)])
 
 
 # --- impact-rate ----------------------------------------------------------------------------------------------------------------
@@ -327,10 +375,12 @@ def kelvins_earth():
     return kelvin_age(7000 / 1.8, gradient, 1.2e-6) / Myr
 
 
-@curve("earth-cooling")
-def kelvins_range():
+@curve("earth-cooling", turn=dict(name="how much hotter the Earth began", unit="degrees", values=(1000, 2000, 3000, 7000 / 1.8, 6000), start=7000 / 1.8,
+                                  tell=lambda T0: ("age of the Earth by this sum", kelvin_age(T0, (1 / 1.8) / (50 * 0.3048), 1.2e-6) / Myr, "million years")))
+def kelvins_range(T0=7000 / 1.8):
+    """Kelvin took 7,000 degrees Fahrenheit in 1862; none of these comes near the 4,540 million years it is."""
     return dict(x="rise of warmth with depth", xunit="K per km", y="age of the Earth", yunit="million years", logx=True, logy=True,
-                line=[(g, kelvin_age(7000 / 1.8, g / 1000, 1.2e-6) / Myr) for g in logspace(5, 120, 40)])
+                line=[(g, kelvin_age(T0, g / 1000, 1.2e-6) / Myr) for g in logspace(5, 120, 40)])
 
 
 # --- sea-floor ------------------------------------------------------------------------------------------------------------------
@@ -345,10 +395,11 @@ def sinking_rate():
     return (sea_depth(49 * Myr) - sea_depth(0)) / sqrt(49)
 
 
-@curve("sea-floor")
-def floor():
+@curve("sea-floor", turn=dict(name="how far new floor sinks in its first million years", unit="metres", values=(150, 250, 320, 350, 430), start=350,
+                              tell=lambda rate: ("floor 50 million years old lies under", sea_depth(50 * Myr, rate=rate), "metres of water")))
+def floor(rate=350.0):
     return dict(x="age of the sea floor", xunit="million years", y="depth of the sea", yunit="m",
-                line=[(t, sea_depth(t * Myr)) for t in linspace(0, 70, 36)])
+                line=[(t, sea_depth(t * Myr, rate=rate)) for t in linspace(0, 70, 36)])
 
 
 # --- orbit-ice-ages -------------------------------------------------------------------------------------------------------------
@@ -370,10 +421,17 @@ def tilt_cycle():
     return beat_period(P_AXIS, S3) / 1000
 
 
-@curve("orbit-ice-ages")
-def beats():
+WOBBLE = ARCSEC_ROUND / P_AXIS / 1000               # thousand years for one round of the axis today
+
+
+@curve("orbit-ice-ages", turn=dict(name="one round of the wobbling axis", unit="thousand years", values=(12, 15, 20, WOBBLE, 30), start=WOBBLE,
+                                   tell=lambda round_: ("the tilt then swings once in",
+                                                        beat_period(ARCSEC_ROUND / round_ / 1000, S3) / 1000, "thousand years")))
+def beats(round_=WOBBLE):
+    """A nearer Moon made the axis wobble faster: about 15 thousand years a round 1.4 billion years ago, 12 thousand 2.5 billion years ago."""
+    p = P_AXIS if round_ == WOBBLE else ARCSEC_ROUND / round_ / 1000
     return dict(x="slow swing of the orbit", xunit="arcsec per year", y="length of the climate cycle", yunit="thousand years",
-                line=[(f, beat_period(P_AXIS, f) / 1000) for f in linspace(-22, 20, 43)],
+                line=[(f, beat_period(p, f) / 1000) for f in linspace(-22, 20, 43)],
                 points=[(S3, 42.0), (G5, 23.0)], source="Hays, Imbrie, Shackleton 1976: cycles found in two sea cores")
 
 
@@ -389,10 +447,17 @@ def heavier_rain():
     return 100 * (vapour_gain(288.15) - 1)           # per cent per degree at 15 degrees C
 
 
-@curve("warm-air-water")
-def capacity():
-    return dict(x="warming", xunit="K", y="water the air can hold", yunit="today = 1",
-                line=[(d, vapour_gain(288.15, d)) for d in linspace(0, 8, 33)])
+def gain_from(celsius, dT=1.0):
+    """The same from a warmth in degrees C; the heat that turns water into vapour falls by 2,370 J per kg and degree. Below freezing: over water
+    that is still liquid, as weather stations count it."""
+    return vapour_gain(celsius + 273.15, dT, 2.47e6 - 2370 * (celsius - 15))
+
+
+@curve("warm-air-water", turn=dict(name="warmth of the air before", unit="°C", values=(-20, -10, 0, 15, 30), start=15,
+                                   tell=lambda celsius: ("each degree lets it hold more water by", 100 * (gain_from(celsius) - 1), "in 100")))
+def capacity(celsius=15):
+    return dict(x="warming", xunit="K", y="water the air can hold", yunit="before = 1",
+                line=[(d, gain_from(celsius, d)) for d in linspace(0, 8, 33)])
 
 
 # --- plate-motion ---------------------------------------------------------------------------------------------------------------
@@ -456,10 +521,13 @@ def toronto_winters():
     return stronger_at_300(0.109)
 
 
-@curve("light-through")
-def thinner_ozone():
+@curve("light-through", turn=dict(name="ozone overhead, as one layer of pure gas", unit="mm", values=(1, 2, 3, 3.6, 4.5), start=3.6,
+                                  tell=lambda mm: ("of ultraviolet light (300 nm) from straight above it lets through",
+                                                   100 * light_through(O3_300, 100 * mm * DOBSON), "in 100")))
+def thinner_ozone(mm=3.6):
+    """1 is the ozone hole over the South Pole, 3 the mean of the world, 4.5 a thick layer in a northern spring."""
     return dict(x="ozone lost over Toronto in winter", xunit="per cent", y="sunlight at 300 nm", yunit="times as strong",
-                line=[(p, stronger_at_300(p / 100)) for p in linspace(0, 15, 31)],
+                line=[(p, stronger_at_300(p / 100, 100 * mm)) for p in linspace(0, 15, 31)],
                 points=[(10.9, 1.9)], source="WMO Scientific Assessment of Ozone Depletion 1994, chapter 9 (winter 1992-93)")
 
 
@@ -479,8 +547,9 @@ def state_prisons():
     return store(551875, 2.7)
 
 
-@curve("stock-and-flow")
-def by_stay():
+@curve("stock-and-flow", turn=dict(name="people sent in each year", unit="thousand", values=(200, 350, 551.875, 700, 900), start=551.875,
+                                   tell=lambda sent: ("people held, when the mean stay is 2.7 years", store(1000 * sent, 2.7), "")))
+def by_stay(sent=551.875):
     return dict(x="mean stay", xunit="years", y="people in state prisons at rest", yunit="millions",
-                line=[(t, store(551875, t) / 1e6) for t in linspace(0.1, 4.0, 40)],
+                line=[(t, store(1000 * sent, t) / 1e6) for t in linspace(0.1, 4.0, 40)],
                 points=[(2.7, 1.2505)], source="BJS: Prisoners in 2018 (yearend 2018); Time Served in State Prison, 2018 (mean stay)")

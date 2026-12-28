@@ -78,18 +78,20 @@ def speed_ratio_from_bending():
     return solve(lambda n: quickest_crossing(n, 1.0, 1.0, 1.0, across) - x_seen, 1.0001, 3.0, 60)
 
 
-@curve("least-action")
-def bending_in_water():
+@curve("least-action", turn=dict(name="how many times slower light is below", unit="", values=(1.1, 1.2, 1.334, 1.5, 1.8, 2.4), start=1.334,
+                                 tell=lambda n: ("widest angle at which light from below gets out", degrees(asin(1 / n)), "degrees from straight up")))
+def bending_in_water(slower=1.334):
+    """1.33 is water, 1.5 glass, 2.4 diamond."""
     def refracted(deg):
         i = radians(deg)
-        v_air, v_water = 1.334, 1.0
+        v_air, v_water = slower, 1.0
         def out_angle(across):
             x = quickest_crossing(v_air, v_water, 1.0, 1.0, across)
             return atan(x) - i
         across = solve(out_angle, 1e-9, 500.0, 80)
         x = quickest_crossing(v_air, v_water, 1.0, 1.0, across)
         return degrees(atan(across - x))
-    return dict(x="angle in air", xunit="degrees", y="angle in water", yunit="degrees",
+    return dict(x="angle in air", xunit="degrees", y="angle below the surface", yunit="degrees",
                 line=[(d, refracted(d)) for d in linspace(0.5, 85, 40)])
 
 
@@ -111,15 +113,29 @@ def perihelion_advance(a, e, M_gm=GMSUN):
     return 6 * pi * M_gm / (c ** 2 * a * (1 - e * e))
 
 
+def time_to_meet(P, e, m1, m2):
+    """Seconds until two such stars run into each other: the waves make their path smaller and rounder (Peters 1964, eq. 5.14)."""
+    G1, G2 = m1 * GMSUN, m2 * GMSUN
+    a = ((G1 + G2) * (P / (2 * pi)) ** 2) ** (1 / 3)
+    c0 = a * (1 - e * e) / e ** (12 / 19) * (1 + 121 / 304 * e * e) ** (-870 / 2299)
+    rounder = integrate(lambda x: x ** (29 / 19) * (1 + 121 / 304 * x * x) ** (1181 / 2299) / (1 - x * x) ** 1.5, 0.0, e, 400)
+    return 12 / 19 * c0 ** 4 * rounder / (64 / 5 * G1 * G2 * (G1 + G2) / c ** 5)
+
+
 @check("einstein-field")
 def double_pulsar():
     # Pb, e and the masses from Kramer et al. 2021; the masses come from two other effects, not from the shrinking
     return period_change(0.1022515592973 * day, 0.087777023, 1.338185, 1.248868) / 1e-12
 
 
-@curve("einstein-field")
-def falling_behind():
-    P, e = 0.1022515592973 * day, 0.087777023
+PULSAR_HOURS = 0.1022515592973 * 24
+
+
+@curve("einstein-field", turn=dict(name="time for one round", unit="hours", values=(1.5, 2, PULSAR_HOURS, 3, 4, 5), start=PULSAR_HOURS,
+                                   tell=lambda P: ("time until the two stars meet",
+                                                   time_to_meet(P * 3600, 0.087777023, 1.338185, 1.248868) / Myr, "million years")))
+def falling_behind(hours=PULSAR_HOURS):
+    P, e = hours * 3600, 0.087777023
     rate = period_change(P, e, 1.338185, 1.248868)
     return dict(x="years of watching", xunit="years", y="the near point comes early by", yunit="seconds",
                 line=[(t, -0.5 * rate / P * (t * year) ** 2) for t in linspace(0, 20, 41)])
@@ -241,12 +257,15 @@ def heavy_hydrogen():
     return (zero_h - zero_d) / wn
 
 
-@curve("uncertainty")
-def cannot_lie_still():
+@curve("uncertainty", turn=dict(name="weight of each atom, on the same spring", unit="times hydrogen's", values=(1, 2, 3, 5, 10), start=1,
+                                tell=lambda m: ("energy the two keep even at absolute zero",
+                                                least_spring_energy(m * mp / 2, 2 * pi * c * 4401.213 * 100 / sqrt(m)) / eV, "electronvolts")))
+def cannot_lie_still(weight=1):
+    """The spring, made by the electrons, is the same for light (1), heavy (2) and superheavy (3) hydrogen."""
     mu, omega = mp / 2, 2 * pi * c * 4401.213 * 100
     best = sqrt(hbar / (2 * mu * omega))
     return dict(x="how sharply the place is fixed (spread)", xunit="picometres", y="energy of the two atoms", yunit="eV",
-                line=[(x * best / 1e-12, (hbar ** 2 / (8 * mu * (x * best) ** 2) + mu * omega ** 2 * (x * best) ** 2 / 2) / eV)
+                line=[(x * best / 1e-12, (hbar ** 2 / (8 * weight * mu * (x * best) ** 2) + mu * omega ** 2 * (x * best) ** 2 / 2) / eV)
                       for x in linspace(0.4, 2.5, 40)])
 
 
@@ -299,10 +318,13 @@ def w_boson():
     return w_mass() * 1000
 
 
-@curve("standard-model")
-def w_against_top():
+@curve("standard-model", turn=dict(name="mass of the Higgs boson", unit="billion electronvolts", values=(30, 60, 125.1, 250, 500, 1000), start=125.1,
+                                   tell=lambda mH: ("the W boson's mass then misses the measured one by",
+                                                    abs(w_mass(mH=mH) * 1000 - 80362.5) / 7.7, "times the error of measuring")))
+def w_against_top(mH=125.1):
+    """The fit is good for a Higgs boson of 10 to 1,000 GeV (Awramik et al. 2004); the W boson of the check: 80,362.5 +- 7.7 MeV."""
     return dict(x="mass of the top quark", xunit="GeV", y="mass of the W boson", yunit="MeV",
-                line=[(m, w_mass(mt=m) * 1000) for m in linspace(155, 190, 36)],
+                line=[(m, w_mass(mt=m, mH=mH) * 1000) for m in linspace(155, 190, 36)],
                 points=[(172.60, 80362.5), (172.60, 80433.5)], source="PDG 2026: world average, and CDF 2022 which is left out of it")
 
 
@@ -323,10 +345,11 @@ def neon_at_boiling():
     return gas_entropy(20.180, 27.2) - pull
 
 
-@curve("entropy")
-def neon_gas():
+@curve("entropy", turn=dict(name="room for the gas", unit="times the room at 1 atmosphere", values=(1, 2, 5, 10, 30), start=1,
+                            tell=lambda room: ("looks needed to find ten of its atoms all in the old room", room ** 10, "")))
+def neon_gas(room=1):
     return dict(x="temperature", xunit="K", y="entropy of one mole of neon", yunit="J/(mol K)",
-                line=[(T, gas_entropy(20.180, T)) for T in linspace(25, 320, 40)],
+                line=[(T, gas_entropy(20.180, T, 101325.0 / room)) for T in linspace(25, 320, 40)],
                 points=[(27.2, 96.40)], source="calorimetry, as summed in M. S. Suzuki's lecture notes (from Kittel)")
 
 
@@ -356,9 +379,15 @@ FIRAS = [(2.27, 200.723), (2.72, 249.508), (3.18, 293.024), (3.63, 327.770), (4.
          (21.33, 4.523)]                      # waves per cm, MJy/sr: COBE/FIRAS monopole spectrum (Fixsen et al. 1996)
 
 
-@curve("planck-radiation")
-def oldest_light():
-    T = 2.725
+def particles_of_light(T):
+    """Particles of light per m^3 in a space filled with the glow of temperature T: 4 pi B / c, each of energy h nu, over all colours."""
+    warm = kB * T / h
+    return integrate(lambda nu: 4 * pi * black_body(nu, T) / (c * h * nu), 1e-6 * warm, 40 * warm)
+
+
+@curve("planck-radiation", turn=dict(name="warmth of the oldest light", unit="kelvin", values=(2, 2.4, 2.725, 3, 3.3), start=2.725,
+                                     tell=lambda T: ("particles of light in each cubic centimetre", particles_of_light(T) / 1e6, "")))
+def oldest_light(T=2.725):
     return dict(x="frequency of the oldest light", xunit="GHz", y="brightness", yunit="MJy/sr",
                 line=[(f / 1e9, black_body(f, T) / 1e-20) for f in linspace(30e9, 660e9, 60)],
                 points=[(k * 100 * c / 1e9, v) for k, v in FIRAS], source="COBE/FIRAS monopole spectrum, NASA LAMBDA")
@@ -486,10 +515,12 @@ def pion_radius():
     return haramein_radius(139.57039)
 
 
-@curve("holofractal")
-def radius_by_mass():
+@curve("holofractal", turn=dict(name="radius counted in quantum lengths", unit="", values=(0.5, 1, 2, 4, 8), start=4,
+                                tell=lambda n: ("radius of the pion (0.66 is measured)", haramein_radius(139.57039) * n / 4, "femtometres")))
+def radius_by_mass(lengths=4):
+    """The rule says 4; no one number fits all three: the pion asks for 0.47, the kaon for 1.4, the proton for 4."""
     return dict(x="mass of the particle", xunit="MeV", y="charge radius", yunit="femtometres", logx=True, logy=True,
-                line=[(m, haramein_radius(m)) for m in logspace(100, 1500, 40)],
+                line=[(m, haramein_radius(m) * lengths / 4) for m in logspace(100, 1500, 40)],
                 points=[(139.57, 0.659), (493.677, 0.560), (938.272, 0.84075)], source="PDG 2026 (pion, kaon); CODATA 2022 (proton)")
 
 
@@ -539,7 +570,11 @@ def photon_pairs():
     return best_chsh()
 
 
-@curve("bell-test")
-def chsh_by_angle():
+@curve("bell-test", turn=dict(name="pairs that arrive undisturbed", unit="in 100", values=(50, 60, 71, 80, 90, 100), start=100,
+                              tell=lambda kept: ("largest S (hidden answers reach 2)", kept / 100 * best_chsh(), "")))
+def chsh_by_angle(kept=100):
+    """The pairs that were disturbed answer at random and add nothing to S."""
+    angles = linspace(0, 90, 46)
     return dict(x="angle between the settings", xunit="degrees", y="S (no hidden answers can pass 2)", yunit="pure number",
-                line=[(d, chsh(radians(d))) for d in linspace(0, 90, 46)])
+                names=("linked pairs", "hidden answers at most"), second=[(d, 2.0) for d in angles],
+                line=[(d, kept / 100 * chsh(radians(d))) for d in angles])

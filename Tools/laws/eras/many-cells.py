@@ -17,6 +17,11 @@ def ball_walls_share(N):
     return (6 * N + outside) / 2 / (6 * N)
 
 
+def ball_outside_share(N):
+    """The part of that wall which faces the world: the outside of the same ball, as a share of the walls of the cells alone."""
+    return (36 * pi) ** (1 / 3) * N ** (2 / 3) / (6 * N)
+
+
 def bare_surface_share(N):
     """Outside surface of N equal bodies run together into one ball, as a share of N lone balls."""
     return N ** (-1 / 3)
@@ -30,8 +35,9 @@ def four_huddled():
 
 @curve("shared-walls")
 def saved():
-    return dict(x="cells in the body", xunit="count", y="wall needed, as a share of the same cells alone", yunit="of 1", logx=True,
-                line=[(N, ball_walls_share(N)) for N in logspace(1, 1e6, 61)])
+    return dict(x="cells in the body", xunit="count", y="wall, as a share of the same cells alone", yunit="of 1", logx=True,
+                names=("wall needed", "wall facing outside"),
+                line=[(N, ball_walls_share(N)) for N in logspace(1, 1e6, 61)], second=[(N, ball_outside_share(N)) for N in logspace(1, 1e6, 61)])
 
 
 # --- packing ------------------------------------------------------------------------------------------------------------
@@ -91,10 +97,11 @@ USED = [(0.021, 3.6), (0.282, 28.1), (0.410, 35.1), (2.98, 167), (1.52, 83), (2.
 LEFT_OUT = [(0.0035, 2.9), (0.0105, 3.7), (0.400, 33.2), (0.391, 28.6), (150, 2678), (200, 3817), (3672, 49000), (170, 6768)]
 
 
-@curve("kleiber")
-def mouse_to_elephant():
+@curve("kleiber", turn=dict(name="power to which the weight is raised", unit="", values=(0.6, 0.67, 0.75, 0.8, 0.85), start=0.75,
+                            tell=lambda b: ("a cow of 600 kilograms burns at rest", resting_power(600, b=b), "kcal a day")))
+def mouse_to_elephant(b=0.75):
     return dict(x="body mass", xunit="kg", y="resting heat", yunit="kcal per day", logx=True, logy=True,
-                line=[(m, resting_power(m)) for m in logspace(0.003, 5000, 60)],
+                line=[(m, resting_power(m, b=b)) for m in logspace(0.003, 5000, 60)],
                 points=sorted(USED + LEFT_OUT), source="Kleiber 1947, table 2")
 
 
@@ -103,11 +110,12 @@ def mouse_to_elephant():
 # to one job gets x^a of it done, and (1-x)^a of the other. a above 1 means returns that rise with focus ("convex").
 
 @law("division-of-labour")
-def specialists_over_generalists(a):
-    """Output of a body of half one specialist and half the other, over a body of cells that each do both."""
-    half_and_half = 0.5 * 0.5
+def specialists_over_generalists(a, share=0.5):
+    """Output of a body in which this share of the cells is one specialist and the rest the other, over a body of cells that each do
+    both: share (1 - share) 4^a, which is the 4^(a-1) of the book for half and half."""
+    split = share * (1 - share)
     all_both = 0.5 ** a * 0.5 ** a
-    return half_and_half / all_both
+    return split / all_both
 
 
 @check("division-of-labour")
@@ -119,10 +127,12 @@ def best_share():
     return solve(slope, 0.01, 0.99, 60)
 
 
-@curve("division-of-labour")
-def when_it_pays():
+# twice the effort gets 2^a times as much done, and share (1 - share) 4^a passes 1 where 2^a is 1 / root of share (1 - share)
+@curve("division-of-labour", turn=dict(name="cells set to the first of the two jobs", unit="of 100", values=(5, 10, 20, 30, 50), start=50,
+                                       tell=lambda part: ("specialists win where twice the effort on a job gets more done than", 1 / sqrt(part / 100 * (1 - part / 100)), "times as much")))
+def when_it_pays(part=50):
     return dict(x="how much focus pays (exponent a)", xunit="exponent", y="specialists over generalists", yunit="times",
-                line=[(a, specialists_over_generalists(a)) for a in linspace(0.5, 2.0, 31)])
+                line=[(a, specialists_over_generalists(a, part / 100)) for a in linspace(0.5, 2.0, 31)])
 
 
 # --- clone --------------------------------------------------------------------------------------------------------------
@@ -164,10 +174,11 @@ def stages():
     return solve(lambda k: log(cancer_rate(70, k) / cancer_rate(35, k)) / log(2) - measured_power, 2.0, 20.0, 60)
 
 
-@curve("multistage-cancer")
-def age_curve():
+@curve("multistage-cancer", turn=dict(name="changes a cell needs", unit="", values=(3, 4, 5, 6, 7, 8), start=7,
+                                      tell=lambda k: ("cancer at 70 against that at 35", cancer_rate(70, k) / cancer_rate(35, k), "times as often")))
+def age_curve(k=7):
     return dict(x="age", xunit="years", y="cancer deaths, as a multiple of those at 50", yunit="times", logx=True, logy=True,
-                line=[(a, cancer_rate(a, 7) / cancer_rate(50, 7)) for a in logspace(25, 74, 30)])
+                line=[(a, cancer_rate(a, k) / cancer_rate(50, k)) for a in logspace(25, 74, 30)])
 
 
 # --- Gompertz -----------------------------------------------------------------------------------------------------------
@@ -194,11 +205,19 @@ def at_ninety():
     return 1 - exp(-death_rate(90, *fit_gompertz(50, 70)))
 
 
-@curve("gompertz-ageing")
-def life_table():
+def still_alive(times, since=30, to=80):
+    """Of 100 alive at `since`, those still alive at `to` when the risk is so many times that of US women at every age: e to the
+    minus of the risk added up, a/b (e^(b to) - e^(b since))."""
+    a, b = fit_gompertz(50, 70)
+    return 100 * exp(-times * a / b * (exp(b * to) - exp(b * since)))
+
+
+@curve("gompertz-ageing", turn=dict(name="risk at every age", unit="times that of US women", values=(0.5, 0.7, 1, 1.5, 2, 3), start=1,
+                                    tell=lambda times: ("of 100 people of 30, alive at 80 if the risks stay as they are", still_alive(times), "")))
+def life_table(times=1):
     a, b = fit_gompertz(50, 70)
     return dict(x="age", xunit="years", y="chance of dying within the year", yunit="of 1", logy=True,
-                line=[(x, 1 - exp(-death_rate(x, a, b))) for x in linspace(30, 99, 70)],
+                line=[(x, 1 - exp(-death_rate(x, times * a, b))) for x in linspace(30, 99, 70)],
                 points=sorted(US_2024.items()), source="US life table for women, 2024 (NVSR 75-05)")
 
 
@@ -241,10 +260,11 @@ def spheroid_depth():
     return deepest_reach(2e-9, 100.0, 27.92) * 1e6
 
 
-@curve("oxygen-size")
-def reach():
+@curve("oxygen-size", turn=dict(name="oxygen at the surface (air has 160)", unit="mmHg", values=(10, 40, 100, 160, 700), start=100,
+                                tell=lambda p0: ("radius of the largest ball of cancer cells alive to its middle", deepest_reach(2e-9, p0, 27.92) * 1e6, "micrometres")))
+def reach(p0=100.0):
     return dict(x="oxygen used", xunit="mmHg per second", y="depth oxygen reaches", yunit="µm", logx=True, logy=True,
-                line=[(q, deepest_reach(2e-9, 100.0, q) * 1e6) for q in logspace(1, 100, 30)])
+                line=[(q, deepest_reach(2e-9, p0, q) * 1e6) for q in logspace(1, 100, 30)])
 
 
 # --- Turing -------------------------------------------------------------------------------------------------------------
@@ -269,8 +289,22 @@ def angelfish():
     return next_new_stripes(4.0)
 
 
-@curve("turing-pattern")
-def ripples():
+def stripe_width(Dv):
+    """Width of the ripple that grows fastest, and so about the distance between stripes, when the blocker spreads Dv times as fast."""
+    lo, hi = 4.0, 60.0                              # one top between these: thirds
+    for _ in range(80):
+        a, b = lo + (hi - lo) / 3, hi - (hi - lo) / 3
+        if growth_of_wave(2 * pi / a, Dv=Dv) < growth_of_wave(2 * pi / b, Dv=Dv):
+            lo = a
+        else:
+            hi = b
+    return (lo + hi) / 2
+
+
+# below about 4.5 times as fast no ripple grows at all in this example
+@curve("turing-pattern", turn=dict(name="how fast the blocker spreads", unit="times as fast as the helper", values=(6, 10, 20, 40, 80), start=20,
+                                   tell=lambda Dv: ("a skin 200 units long gets about", round(200 / stripe_width(Dv)), "stripes")))
+def ripples(Dv=20.0):
     # an example with round numbers: only ripples near one width grow
     return dict(x="width of the ripple", xunit="units of length", y="how fast it grows", yunit="per unit of time", logx=True,
-                line=[(w, growth_of_wave(2 * pi / w)) for w in logspace(4, 60, 60)])
+                line=[(w, growth_of_wave(2 * pi / w, Dv=Dv)) for w in logspace(4, 60, 60)])

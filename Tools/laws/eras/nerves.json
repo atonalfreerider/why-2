@@ -6,6 +6,16 @@
    "id": "nerve-speed",
    "name": "How fast a nerve pulse runs",
    "title": "The Hodgkin and Huxley equations of the nerve pulse",
+   "words": [
+    "action potential",
+    "neurons",
+    "axons",
+    "ion channels",
+    "nerve signal",
+    "nervous system",
+    "squid",
+    "spikes"
+   ],
    "who": "Hodgkin and Huxley 1952",
    "forms": [
     "spread"
@@ -110,6 +120,15 @@
    "id": "speed-diameter",
    "name": "Thicker fibres are faster",
    "title": "Conduction speed against fibre diameter",
+   "words": [
+    "nerves",
+    "myelin",
+    "axons",
+    "reflexes",
+    "reaction time",
+    "white matter",
+    "nerve conduction"
+   ],
    "who": "Hursh 1939; Rushton 1951",
    "forms": [
     "scaling"
@@ -183,6 +202,16 @@
    "id": "short-wires",
    "name": "Nerve cells huddle to save wire",
    "title": "The principle of least wiring",
+   "words": [
+    "cephalization",
+    "cephalisation",
+    "heads",
+    "neurons",
+    "brains",
+    "ganglia",
+    "wiring economy",
+    "connectome"
+   ],
    "who": "Cajal about 1900; Cherniak 1994; Chklovskii 2002",
    "forms": [
     "least",
@@ -267,6 +296,15 @@
    "id": "brain-allometry",
    "name": "Big bodies, bigger brains, but less so",
    "title": "Brain and body allometry",
+   "words": [
+    "brain size",
+    "cephalization",
+    "encephalization",
+    "intelligence",
+    "dolphins",
+    "elephants",
+    "body weight"
+   ],
    "who": "Snell 1892; Jerison 1973",
    "forms": [
     "scaling"
@@ -350,6 +388,14 @@
    "id": "neuron-count",
    "name": "Counting a brain's nerve cells",
    "title": "Neuronal scaling rule of primate brains",
+   "words": [
+    "number of neurons",
+    "cortex",
+    "human brain",
+    "apes",
+    "monkeys",
+    "brain cells"
+   ],
    "who": "Herculano-Houzel and others 2007",
    "forms": [
     "scaling"
@@ -432,6 +478,14 @@
    "id": "brain-energy",
    "name": "What a thinking cell costs",
    "title": "Fixed energy budget per neuron",
+   "words": [
+    "neurons",
+    "brain cells",
+    "glucose",
+    "sugar",
+    "calories",
+    "metabolism"
+   ],
    "who": "Herculano-Houzel 2011",
    "forms": [
     "scaling"
@@ -506,6 +560,15 @@
    "id": "eye-steps",
    "name": "How quickly an eye can be made",
    "title": "Nilsson and Pelger's estimate for the camera eye",
+   "words": [
+    "light-sensitive",
+    "eyes",
+    "evolution of the eye",
+    "vision",
+    "sensory organs",
+    "photoreceptors",
+    "natural selection"
+   ],
    "who": "Nilsson and Pelger 1994",
    "forms": [
     "selection",
@@ -595,6 +658,16 @@
    "id": "eye-sharpness",
    "name": "How fine an eye can see",
    "title": "Diffraction and sampling limits of eyes",
+   "words": [
+    "visual acuity",
+    "vision",
+    "sensory organs",
+    "eagles",
+    "retina",
+    "resolution",
+    "pupil",
+    "cones"
+   ],
    "who": "Helmholtz; Snyder and others 1977",
    "forms": [
     "information"
@@ -677,6 +750,16 @@
    "id": "photon-noise",
    "name": "Light comes in grains",
    "title": "The de Vries and Rose square-root law",
+   "words": [
+    "light-sensitive",
+    "night vision",
+    "seeing in the dark",
+    "dim light",
+    "photons",
+    "rods",
+    "shot noise",
+    "sensory organs"
+   ],
    "who": "Hecht, Shlaer and Pirenne 1942; de Vries 1943; Rose 1948",
    "forms": [
     "chance",
@@ -751,6 +834,16 @@
    "id": "weber-fechner",
    "name": "Noticing goes by ratios",
    "title": "Weber's law and Fechner's logarithm",
+   "words": [
+    "perception",
+    "senses",
+    "sensory organs",
+    "just noticeable difference",
+    "loudness",
+    "hearing",
+    "psychophysics",
+    "stimulus"
+   ],
    "who": "Weber 1834; Fechner 1860",
    "forms": [
     "scaling",
@@ -824,6 +917,15 @@
    "id": "signal-detection",
    "name": "When to flee",
    "title": "Signal detection theory",
+   "words": [
+    "perception",
+    "fight or flight",
+    "false alarms",
+    "danger",
+    "fear",
+    "vigilance",
+    "radar"
+   ],
    "who": "Peterson, Birdsall and Fox 1954; Green and Swets 1966",
    "forms": [
     "information"
@@ -907,6 +1009,15 @@
    "id": "cue-combination",
    "name": "Two senses are better than one",
    "title": "Optimal cue combination",
+   "words": [
+    "perception",
+    "sensory organs",
+    "multisensory",
+    "Bayesian brain",
+    "sense of balance",
+    "touch",
+    "sensor fusion"
+   ],
    "who": "Gauss; Ernst and Banks 2002",
    "forms": [
     "information",
@@ -980,6 +1091,16 @@
    "id": "reward-learning",
    "name": "Learning from surprise",
    "title": "Rescorla and Wagner's rule; reward prediction error",
+   "words": [
+    "dopamine",
+    "conditioning",
+    "Pavlov",
+    "habits",
+    "reinforcement learning",
+    "expectation",
+    "behaviour",
+    "behavior"
+   ],
    "who": "Bush and Mosteller 1951; Rescorla and Wagner 1972",
    "forms": [
     "balance"
@@ -1063,6 +1184,13 @@
    "id": "choice-time",
    "name": "More choices, slower answers",
    "title": "Hick and Hyman's law",
+   "words": [
+    "reaction time",
+    "response time",
+    "decision time",
+    "too many options",
+    "menu design"
+   ],
    "who": "Hick 1952; Hyman 1953",
    "forms": [
     "information"
@@ -1143,6 +1271,15 @@
    "id": "pursuit",
    "name": "How a hunter heads off its prey",
    "title": "Proportional navigation",
+   "words": [
+    "predators",
+    "falcons",
+    "hawks",
+    "hunting",
+    "chase",
+    "interception",
+    "missiles"
+   ],
    "who": "missile guidance 1940s; Brighton and others 2017",
    "forms": [
     "chase"
@@ -1211,6 +1348,14 @@
    "id": "forgetting",
    "name": "How memories fade",
    "title": "Ebbinghaus's forgetting curve",
+   "words": [
+    "memory",
+    "learning",
+    "remembering",
+    "spaced repetition",
+    "studying",
+    "recall"
+   ],
    "who": "Ebbinghaus 1885; repeated by Murre and Dros 2015",
    "forms": [
     "information"

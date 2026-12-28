@@ -1,5 +1,6 @@
 """The first minutes: why atoms hold."""
 from core import *
+from functools import lru_cache
 import numpy as np
 
 HBARC = hbar * c / MeV / fm          # MeV fm, 197.327
@@ -19,10 +20,16 @@ def exponent_departure():
     return (power - 2) / 1e-16
 
 
-@curve("coulomb")
-def push_of_two_protons():
-    return dict(x="distance", xunit="m", y="push between two protons", yunit="N", logx=True, logy=True,
-                line=[(r, coulomb_force(qe, qe, r)) for r in logspace(1e-15, 1e-9, 40)])
+@curve("coulomb", turn=dict(name="protons in each of the two nuclei", unit="", values=(1, 2, 8, 26, 92), start=1,
+                            tell=lambda Z: ("their push a ten-billionth of a millimetre apart, as a weight",
+                                            1000 * coulomb_force(Z * qe, Z * qe, 1e-13) / g0, "grams")))
+def push_of_two_nuclei(Z=1):
+    """Hydrogen, helium, oxygen, iron, uranium. A line begins where two such nuclei touch: each is 1.2 fm times the cube root of its weight wide
+    from its middle, and closer than that they are no two charges any more."""
+    weight = {1: 1, 2: 4, 8: 16, 26: 56, 92: 238}[Z]
+    touch = 1e-15 if Z == 1 else 2 * 1.2e-15 * weight**(1 / 3)
+    return dict(x="distance", xunit="m", y="push between two nuclei", yunit="N", logx=True, logy=True,
+                line=[(r, coulomb_force(Z * qe, Z * qe, r)) for r in logspace(touch, 1e-9, 40)])
 
 
 # ---------------------------------------------------------------- strong coupling
@@ -54,21 +61,22 @@ MC, MB = 1.27, 4.18                  # charm and bottom quark masses, GeV (PDG, 
 
 
 @law("strong-coupling")
-def alpha_s(Q, a0=0.320, Q0=1.77686, nf0=3):
+def alpha_s(Q, a0=0.320, Q0=1.77686, nf0=3, more=0):
     """alpha_s at energy Q (GeV), from its value a0 at Q0 (GeV; default the tau mass, Pich and Rodriguez-Sanchez 2016,
     fixed-order fit to ALEPH tau decays). nf0: for how many kinds of quark a0 is given. Tau decays give it for 3, though the
     tau is heavier than the charm quark, so the way up starts by going down to MC with 3 kinds. Valid above about 1 GeV.
-    Steps at MC and MB with the two-loop 11/72; the top quark (173 GeV) is left out."""
+    Steps at MC and MB with the two-loop 11/72; the top quark (173 GeV) is left out. more: further kinds of light quark, which
+    nobody has found; with 17 or more kinds in all the force would no longer weaken."""
     want = 3 if Q < MC else 4 if Q < MB else 5
     edge = {3: MC, 4: MB}                             # where the count goes from the key to one more
     a, q, nf = a0, Q0, nf0
     while nf != want:
         up = want > nf
         e = edge[nf if up else nf - 1]
-        a = _run(a, q, e, nf)
+        a = _run(a, q, e, nf + more)
         a *= 1 - (11 / 72) * (a / pi)**2 if up else 1 + (11 / 72) * (a / pi)**2
         q, nf = e, nf + 1 if up else nf - 1
-    return _run(a, q, Q, nf)
+    return _run(a, q, Q, nf + more)
 
 
 @check("strong-coupling")
@@ -76,10 +84,12 @@ def at_the_z():
     return alpha_s(91.1876)
 
 
-@curve("strong-coupling")
-def running():
+@curve("strong-coupling", turn=dict(name="further kinds of light quark, beyond those we know", unit="", values=(0, 1, 2, 3, 4, 5, 6), start=0,
+                                    tell=lambda more: ("strength at the energy of the Z particle", alpha_s(91.1876, more=more), "")))
+def running(more=0):
+    """Six more, eleven in all, is as far as the series goes: with eight more its later terms together are as large as the first."""
     return dict(x="energy of the collision", xunit="GeV", y="strength of the strong force", yunit="(a pure number)", logx=True,
-                logy=False, line=[(q, alpha_s(q)) for q in logspace(1.4, 2000, 40)],
+                logy=False, line=[(q, alpha_s(q, more=more)) for q in logspace(1.4, 2000, 40)],
                 points=[(1.77686, 0.320), (91.1876, 0.1183)],
                 source="tau decays (counting 3 kinds of quark, the line 4): Pich and Rodriguez-Sanchez 2016 (arXiv:1605.06830); Z recoil: ATLAS (arXiv:2309.12986)")
 
@@ -151,11 +161,13 @@ def pion_from_range():
     return carrier_mass(force_range(134.977))
 
 
-@curve("residual-strong-force")
-def short_reach():
+@curve("residual-strong-force", turn=dict(name="mass of the particle that carries the pull", unit="million electronvolts",
+                                          values=(30, 60, 134.977, 250, 400), start=134.977,
+                                          tell=lambda m: ("how far the pull reaches", force_range(m), "femtometres")))
+def short_reach(m=134.977):
     """What is left of the pion-carried pull, against a force of endless reach like the electric one."""
     return dict(x="distance", xunit="fm", y="share of an unscreened pull that is left", yunit="share", logx=False, logy=True,
-                line=[(r, yukawa(r) / (-1.0 / r)) for r in linspace(0.5, 10, 40)])
+                line=[(r, yukawa(r, m) / (-1.0 / r)) for r in linspace(0.5, 10, 40)])
 
 
 # ---------------------------------------------------------------- nuclear binding
@@ -177,31 +189,36 @@ def oganesson_decay():
     return binding_energy(116, 290) + B_ALPHA - binding_energy(118, 294)
 
 
-@curve("nuclear-binding")
-def per_nucleon():
-    def best(A):
-        return max(binding_energy(Z, A) / A for Z in range(1, A))
+def best_held(A, push=1):
+    """MeV for each of A particles in the nucleus that holds best; push: the push between protons, against the one we know."""
+    return max(binding_energy(Z, A, aC=0.711 * push) / A for Z in range(1, A))
 
+
+@curve("nuclear-binding", turn=dict(name="electric push between protons", unit="times ours", values=(0.7, 0.85, 1, 1.2, 1.5), start=1,
+                                    tell=lambda push: ("size of the tightest nucleus (62 is measured)",
+                                                       max(range(12, 251), key=lambda A: best_held(A, push)), "protons and neutrons")))
+def per_nucleon(push=1):
     # measured: from atomic masses (NIST) B = Z m(H) + N m(n) - M
     mH, mn_u, uMeV = 1.00782503223, 1.00866491595, 931.49410242
     atoms = [(2, 4, 4.00260325413), (3, 7, 7.0160034366), (6, 12, 12.0), (8, 16, 15.99491461957), (26, 56, 55.93493633),
              (28, 62, 61.92834537), (36, 84, 83.9114977282), (50, 120, 119.90220163), (82, 208, 207.9766525), (92, 238, 238.0507884)]
     pts = [(A, (Z * mH + (A - Z) * mn_u - M) * uMeV / A) for Z, A, M in atoms]
     return dict(x="protons and neutrons in the nucleus", xunit="count", y="binding for each", yunit="MeV", logx=False, logy=False,
-                line=[(A, best(A)) for A in range(12, 251, 6)], points=pts,
+                line=[(A, best_held(A, push)) for A in range(12, 251, 6)], points=pts,
                 source="atomic masses: NIST Atomic Weights and Isotopic Compositions")
 
 
 # ---------------------------------------------------------------- size of atoms
 @law("atom-size")
-def atom_radius(Z_eff=1.0):
-    """Metres: the distance at which the cost of being confined, hbar^2/(2 m r^2), and the pull Z e^2/(4 pi eps0 r) balance best."""
-    return 4 * pi * eps0 * hbar**2 / (me * qe**2 * Z_eff)
+def atom_radius(Z_eff=1.0, m=1.0):
+    """Metres: the distance at which the cost of being confined, hbar^2/(2 m r^2), and the pull Z e^2/(4 pi eps0 r) balance best.
+    m: mass of the electron, against ours; an electron and its antiparticle round each other count as 0.5."""
+    return 4 * pi * eps0 * hbar**2 / (m * me * qe**2 * Z_eff)
 
 
-def energy_at(r, Z=1.0):
+def energy_at(r, Z=1.0, m=1.0):
     """Joules of one electron held within r of a charge Z: the uncertainty price plus the electric gain."""
-    return hbar**2 / (2 * me * r**2) - Z * qe**2 / (4 * pi * eps0 * r)
+    return hbar**2 / (2 * m * me * r**2) - Z * qe**2 / (4 * pi * eps0 * r)
 
 
 @check("atom-size")
@@ -216,11 +233,12 @@ def helium_both_electrons():
     return -total(Z_eff)
 
 
-@curve("atom-size")
-def why_no_fall():
+@curve("atom-size", turn=dict(name="mass of the electron", unit="times ours", values=(0.3, 0.5, 0.7, 1, 1.3), start=1,
+                              tell=lambda m: ("distance at which the electron settles", atom_radius(m=m) / 1e-12, "picometres")))
+def why_no_fall(m=1):
     a0 = atom_radius()
     return dict(x="distance of the electron from the proton", xunit="pm", y="energy", yunit="eV", logx=True, logy=False,
-                line=[(r, energy_at(r * 1e-12) / eV) for r in logspace(0.5 * a0 * 1e12, 20 * a0 * 1e12, 40)])
+                line=[(r, energy_at(r * 1e-12, m=m) / eV) for r in logspace(0.5 * a0 * 1e12, 20 * a0 * 1e12, 40)])
 
 
 # ---------------------------------------------------------------- time and warmth
@@ -295,6 +313,7 @@ def _sv_dd(T9):
     return a + b
 
 
+@lru_cache(maxsize=None)
 def nucleosynthesis(eta=6.104e-10, tau_n=878.4, n_nu=3.044, n=700):
     """Follows neutrons, protons, deuterium and helium from kT = 10 MeV to 0.01 MeV. eta: nucleons per photon (from the
     CMB), tau_n: neutron lifetime (s), n_nu: kinds of neutrino. Gives the helium mass fraction and the history
@@ -346,12 +365,15 @@ def helium_worked_through():
     return nucleosynthesis()[0]
 
 
-@curve("helium-fraction")
-def first_minutes():
-    hist = nucleosynthesis()[1]
-    pts = [(t, x) for t, _, x, _ in hist if 0.1 <= t <= 1000]
-    return dict(x="time after the start", xunit="s", y="share of nucleons that are free neutrons", yunit="share", logx=True,
-                logy=False, line=pts[::max(1, len(pts) // 60)])
+@curve("helium-fraction", turn=dict(name="life of a free neutron", unit="seconds", values=(300, 600, 878.4, 1500, 3000), start=878.4,
+                                    tell=lambda life: ("helium in the first gas, by weight", 100 * nucleosynthesis(tau_n=life)[0], "in 100")))
+def first_minutes(life=878.4):
+    """A longer life means slower change both ways: more neutrons are left when the change stops, and fewer die before they are bound."""
+    hist = nucleosynthesis(tau_n=life)[1]
+    pts = [(t, x, bound) for t, _, x, bound in hist if 0.1 <= t <= 1000]
+    pts = pts[::max(1, len(pts) // 60)]
+    return dict(x="time after the start", xunit="s", y="share of all protons and neutrons", yunit="share", logx=True,
+                logy=False, names=("free neutrons", "bound in helium"), line=[(t, x) for t, x, _ in pts], second=[(t, bound) for t, _, bound in pts])
 
 
 # ---------------------------------------------------------------- left over: deuterium and lithium
@@ -412,11 +434,20 @@ def equality_from_galaxies():
     return z_equality(0.2977 * 0.6851**2 - 0.06 / 93.14)
 
 
-@curve("matter-radiation")
-def who_weighs_more():
+def years_to_equality(omega_m_h2):
+    """Age at which matter and radiation weighed the same: the Friedmann equation with these two alone, worked out on paper."""
+    a = omega_radiation_h2() / omega_m_h2
+    return 2 / (3 * 100e3 / Mpc * sqrt(omega_m_h2)) * a**1.5 * (2 - sqrt(2)) / year
+
+
+@curve("matter-radiation", turn=dict(name="matter in the universe", unit="times ours", values=(0.16, 0.4, 1, 3, 10), start=1,
+                                     tell=lambda much: ("light outweighs matter for the first", years_to_equality(0.1424 * much), "years")))
+def who_weighs_more(much=1):
+    """0.16 would be a universe of atoms alone, without dark matter."""
     orad = omega_radiation_h2()
-    return dict(x="stretch of space since then (1 + z)", xunit="times", y="matter over radiation", yunit="times", logx=True,
-                logy=True, line=[(s, 0.1424 / orad / s) for s in logspace(10, 1e6, 30)])
+    stretches = logspace(10, 1e6, 30)
+    return dict(x="stretch of space since then (1 + z)", xunit="times", y="what it weighs, light = 1", yunit="", logx=True, logy=True,
+                names=("matter", "light"), line=[(s, 0.1424 * much / orad / s) for s in stretches], second=[(s, 1.0) for s in stretches])
 
 
 # ---------------------------------------------------------------- recombination
@@ -442,19 +473,20 @@ def saha_ionised(z, T0=2.7255, wb=0.02237):
     return 2 / (1 + sqrt(1 + 4 / S))                   # the same root, written so that it does not lose digits
 
 
-def peebles(z0=1600, z1=200, dz=1.0, fudge=1.0):
+@lru_cache(maxsize=None)
+def peebles(z0=1600, z1=200, dz=1.0, fudge=1.0, wb=0.02237):
     """Peebles (1968): hydrogen as ground state, second level and free. Lists of z and ionised share, from z0 down to z1.
     fudge = 1 is Peebles' own; RECFAST uses 1.14 to copy a many-level calculation."""
-    zs, xs = [z0], [saha_ionised(z0)]
+    zs, xs = [z0], [saha_ionised(z0, wb=wb)]
     x, z = xs[0], z0
     while z > z1 + 1e-9:
         z -= dz
-        s = saha_ionised(z)
+        s = saha_ionised(z, wb=wb)
         if s > 0.99:
             x = s
         else:
             T = 2.7255 * (1 + z)
-            n = hydrogen_density(z)
+            n = hydrogen_density(z, wb)
             t4 = T / 1e4
             al = fudge * 1e-19 * 4.309 * t4**-0.6166 / (1 + 0.6703 * t4**0.5300)      # Pequignot and others 1991
             be = al * (2 * pi * me * kB * T / h**2)**1.5 * exp(-H_ION / 4 / (kB * T))
@@ -487,10 +519,21 @@ def last_scattering():
     return float(np.interp(1.0, tau, z))
 
 
-@curve("recombination")
-def fog_clears():
-    zs, xs = peebles()
-    return dict(x="stretch of space since then (z)", xunit="times", y="share of hydrogen still ionised (Peebles)", yunit="share",
+def atoms_for_each_electron(much):
+    """Hydrogen atoms for each electron still free at z = 200, six million years after the start; later few more of them meet."""
+    x = peebles(wb=0.02237 * much)[1][-1]
+    return (1 - x) / x
+
+
+@curve("recombination", turn=dict(name="ordinary matter", unit="times ours", values=(0.1, 0.3, 1, 3, 6), start=1,
+                                  tell=lambda much: ("hydrogen atoms for each electron still free after six million years",
+                                                     atoms_for_each_electron(much), "")))
+def fog_clears(much=1):
+    """The line is Peebles', the second one Saha's, drawn as far down as the first goes. At 6 times nearly all the matter there is would be atoms."""
+    zs, xs = peebles(wb=0.02237 * much)
+    balance = [(z, saha_ionised(z, wb=0.02237 * much)) for z in zs[::25]]
+    return dict(x="stretch of space since then (z)", xunit="times", y="share of hydrogen still ionised", yunit="share",
+                names=("as it went", "had balance held"), second=[(z, x) for z, x in balance if x >= xs[-1]],
                 logx=False, logy=True, line=[(z, x) for z, x in zip(zs[::25], xs[::25])])
 
 
@@ -522,9 +565,24 @@ def galaxies_at_0934():
     return bump_angle(0.934)
 
 
-@curve("sound-horizon")
-def ripple_against_distance():
-    rd = sound_horizon(1059.94)
+def _age(z):
+    """Thousand years after the start at stretch z: dt = d(ln a) / H."""
+    return integrate(lambda lna: 1 / _hubble(exp(-lna) - 1), -log(1e9), -log(1 + z), 400) / year / 1000
+
+
+LET_GO = _age(1059.94)
+
+
+@lru_cache(maxsize=None)
+def _stretch_at(age):
+    return 1059.94 if age == LET_GO else exp(solve(lambda s: _age(exp(s)) - age, log(300), log(5000)))
+
+
+@curve("sound-horizon", turn=dict(name="age at which the gas let go of the light", unit="thousand years", values=(100, 200, LET_GO, 700, 1200), start=LET_GO,
+                                  tell=lambda age: ("galaxies sit a bit more often this far apart",
+                                                    sound_horizon(_stretch_at(age)) * Mpc / ly / 1e6, "million light-years")))
+def ripple_against_distance(age=LET_GO):
+    rd = sound_horizon(_stretch_at(age))
     return dict(x="stretch of space since then (z)", xunit="times", y="distance in ripple lengths (D_M / r_d)", yunit="times",
                 logx=False, logy=False, line=[(z, _distance(z) / rd) for z in linspace(0.1, 2.5, 25)],
                 points=[(0.51, 13.588), (0.706, 17.351), (0.934, 21.576), (1.321, 27.601), (1.484, 30.512), (2.33, 38.988)],

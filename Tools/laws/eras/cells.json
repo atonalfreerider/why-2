@@ -1,5 +1,6 @@
 {"era": "cells", "left_out": {}, "laws": [
  {"id": "cell-doubling", "name": "One makes two", "title": "Cells that all divide double their number each round", "who": "the counting is old; in living cultures, 19th century",
+  "words": ["cell growth", "cell division", "exponential growth", "population growth", "doubling time", "mitosis", "bacteria", "germs"],
   "forms": ["growth"], "grade": "rule",
   "why_grade": "Exact while every cell divides. In a fruit fly egg 13 rounds should give 8,192 nuclei; about 6,000 are counted at the surface, because some stay inside or are thrown out and divide no more.",
   "tex": "N = N_0\\, 2^{t/T}", "line": "N = N₀ 2^(t/T)",
@@ -18,6 +19,7 @@
               {"what": "uneven division times and faster doubling", "source": "Hashimoto and others 2016, PNAS 113:3251", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4812751"}]},
 
  {"id": "monod", "name": "Food sets the pace", "title": "Monod's curve: growth against the food there is", "who": "Monod 1942, 1949",
+  "words": ["bacterial growth", "cell growth", "microbes", "nutrients", "sugar", "glucose", "half-saturation", "chemostat"],
   "forms": ["limit"], "grade": "model",
   "why_grade": "The bending shape fits many single cultures. But its half-way level is no constant of a species: for E. coli on sugar it runs from thousands to tens of µg/L. The check, Monod's own number carried to adapted cells, misses a hundredfold.",
   "tex": "\\mu = \\mu_{max}\\,\\frac{S}{K_s + S}", "line": "μ = μmax S / (Ks + S)",
@@ -35,6 +37,7 @@
   "sources": [{"what": "Monod's constants and how far they vary", "source": "Kovárová-Kovar and Egli 1998, Microbiol. Mol. Biol. Rev. 62:646", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC98929"}]},
 
  {"id": "logistic-yeast", "name": "Growth meets a wall", "title": "The logistic curve: yeast in a flask", "who": "Verhulst 1838; Pearl and Reed 1920; yeast counted by Carlson 1913",
+  "words": ["logistic growth", "population growth", "carrying capacity", "S-curve", "sigmoid", "saturation", "limits to growth", "overpopulation"],
   "forms": ["limit", "growth"], "grade": "rule",
   "why_grade": "Told from hours 0 to 9 of one yeast flask, hour 18 comes within a tenth; from hours 0 to 7, 29 in 100 too high. Before the curve bends it is wildly off: hours 0 to 4 give a ceiling under a third of the truth, hours 0 to 5 one over ten times too high.",
   "tex": "N(t) = \\frac{K}{1 + e^{-r(t - t_0)}}", "line": "N = K / (1 + e^(−r(t−t₀)))",
@@ -54,6 +57,7 @@
               {"what": "hour 18", "source": "BataEco, population ecology", "url": "https://bataeco.com/population-ecology/"}]},
 
  {"id": "michaelis-menten", "name": "An enzyme fills up", "title": "Michaelis and Menten: how fast an enzyme works", "who": "Michaelis and Menten 1913; Briggs and Haldane 1925",
+  "words": ["enzymes", "enzyme kinetics", "catalysts", "catalysis", "reaction rate", "substrate", "saturation"],
   "forms": ["limit"], "grade": "rule",
   "why_grade": "Holds for a great many enzymes, and single molecules give the same curve on average as a test tube. Enzymes with several sites that help each other follow other curves.",
   "tex": "v = \\frac{k_{cat}\\,S}{K_M + S}", "line": "v = kcat S / (KM + S)",
@@ -71,6 +75,7 @@
   "sources": [{"what": "single molecules against the bulk", "source": "English and others 2006", "url": "https://bpb-us-e1.wpmucdn.com/sites.harvard.edu/dist/f/80/files/2022/05/MM-natureCB.pdf"}]},
 
  {"id": "ph-buffer", "name": "What holds the sourness", "title": "Henderson-Hasselbalch: the pH of a buffer", "who": "Henderson 1908; Hasselbalch 1917",
+  "words": ["acids and bases", "acidity", "alkaline", "pKa", "protons", "blood", "weak acid", "buffers"],
   "forms": ["balance", "disorder"], "grade": "rule",
   "why_grade": "It is the law of mass action and exact with activities. Written with amounts, as usual, it misses the NIST phosphate standard by 0.33 of a pH unit; with a correction for the charges in the water it comes to 6.88 against 6.86.",
   "tex": "pH = pK_a + \\log_{10}\\frac{[A^-]}{[HA]}", "line": "pH = pKa + log₁₀([A⁻]/[HA])",
@@ -89,6 +94,7 @@
               {"what": "the measured buffer", "source": "NIST SRM 186g", "url": "https://tsapps.nist.gov/srmext/certificates/186g.pdf"}]},
 
  {"id": "ph-growth", "name": "Too sour, too bitter", "title": "Rosso's curve: growth between a lowest and a highest pH", "who": "Rosso and others 1995",
+  "words": ["acids", "acidity", "alkaline", "bacteria", "E. coli", "food safety", "spoilage", "cardinal pH"],
   "forms": ["limit", "balance"], "grade": "model",
   "why_grade": "A drawn shape with three measured pH values, not derived from the cell. The values differ between strains, acids and labs; set on one strain of E. coli it ends 0.2 below the highest pH usually given for the species and 0.4 below the lowest.",
   "tex": "\\mu = \\mu_{opt}\\,\\frac{(pH - a)(pH - b)}{(pH - a)(pH - b) - (pH - o)^2}", "line": "μ = μopt (pH−a)(pH−b) / [(pH−a)(pH−b) − (pH−o)²]",
@@ -107,6 +113,7 @@
               {"what": "the curve", "source": "Rosso and others 1995, Appl. Environ. Microbiol. 61:610", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1388350"}]},
 
  {"id": "homeostasis", "name": "Add up the error", "title": "A cell that returns exactly: feedback that sums its error", "who": "Barkai and Leibler 1997; Yi, Huang, Simon and Doyle 2000",
+  "words": ["homeostasis", "integral feedback", "negative feedback", "adaptation", "set point", "self-regulation", "chemotaxis", "control theory"],
   "forms": ["balance", "information"], "grade": "rule",
   "why_grade": "Foretold for swimming bacteria and then tested: the tumbling rate came back to its old value while one part was varied about a hundredfold and others were changed too. It fails for very strong signals.",
   "tex": "\\frac{du}{dt} = k\\,(y_0 - y), \\quad y = u - s", "line": "du/dt = k (y₀ − y),  y = u − s",
@@ -126,6 +133,7 @@
               {"what": "where it fails", "source": "Meir and others 2010", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2965943"}]},
 
  {"id": "diffusion-time", "name": "Why a cell is small", "title": "Wandering takes the square of the distance", "who": "Einstein 1905; Smoluchowski 1906",
+  "words": ["diffusion", "Brownian motion", "random walk", "cell size", "viscosity", "molecules in water", "Stokes-Einstein"],
   "forms": ["chance", "spread"], "grade": "law",
   "why_grade": "Tested on beads and molecules since Perrin. The check, a drifting cell without flagella, comes out a sixth low: a rod should drift slower still than a ball, so the size or warmth taken for those cells is off.",
   "tex": "\\langle x^2 \\rangle = 2 n D t, \\quad D = \\frac{k_B T}{6 \\pi \\eta r}", "line": "x² = 2 n D t,  D = kT / (6π η r)",
@@ -144,6 +152,7 @@
               {"what": "temperature of the measurements", "source": "Wilson and others 2011, Phys. Rev. Lett. 106:018101", "url": "https://arxiv.org/pdf/1004.4764"}]},
 
  {"id": "surface-volume", "name": "Skin against filling", "title": "Surface over volume falls as a thing grows", "who": "Galileo 1638 for the geometry; used for cells since the 19th century",
+  "words": ["surface to volume ratio", "surface area", "cell size", "cell growth", "membrane", "scaling"],
   "forms": ["scaling"], "grade": "model",
   "why_grade": "The geometry is exact. The forecast drawn from it, that a cell's power grows as volume to the two thirds, misses: across single cells the resting power rises as volume to about 0.88, perhaps because larger cells add membrane inside.",
   "tex": "\\frac{S}{V} = \\frac{3}{r}", "line": "S / V = 3 / r",
@@ -162,6 +171,7 @@
               {"what": "other exponents by group", "source": "DeLong and others 2010, PNAS 107:12941", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2919978"}]},
 
  {"id": "nernst", "name": "A cell is a battery", "title": "Nernst: the voltage that holds an ion where it is", "who": "Nernst 1888",
+  "words": ["charge of the ion", "ions", "membrane potential", "resting potential", "potassium", "sodium", "ion channels", "concentration gradient"],
   "forms": ["balance", "disorder"], "grade": "law",
   "why_grade": "Thermodynamics of one ion at rest, met within a few millivolts where a membrane lets through nearly one kind of ion only. Real membranes often let through several, and then the voltage lies between.",
   "tex": "E = \\frac{R T}{z F} \\ln \\frac{c_{out}}{c_{in}}", "line": "E = (RT / zF) ln(cout / cin)",
@@ -181,6 +191,7 @@
               {"what": "glia that follow the Nernst line over 2 to 110 mM", "source": "Orkand, Orkand, Tang 1981, J. Exp. Biol. 95:49", "url": "https://journals.biologists.com/jeb/article/95/1/49/22950/"}]},
 
  {"id": "growth-law", "name": "Fast growth needs ribosomes", "title": "A bacterium's share of RNA rises in step with its growth", "who": "Schaechter, Maaløe, Kjeldgaard 1958; Scott and others 2010",
+  "words": ["cell growth", "bacteria", "protein synthesis", "proteome", "E. coli"],
   "forms": ["growth", "balance"], "grade": "rule",
   "why_grade": "A straight line over moderate and fast growth in several strains and labs. In very slow growth it bends: the check at 0.09 an hour finds half again as much RNA as the line says, ribosomes standing by.",
   "tex": "\\frac{R}{P} = r_0 + \\frac{\\lambda}{\\kappa_t}", "line": "R/P = r₀ + λ / κt",
@@ -199,6 +210,7 @@
               {"what": "the slow-growth measurement", "source": "Li and others 2018", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6278830"}]},
 
  {"id": "luria-delbruck", "name": "Change comes before need", "title": "Mutations arise before they are of use", "who": "Luria and Delbrück 1943; Lea and Coulson 1949",
+  "words": ["fluctuation test", "antibiotic resistance", "drug resistance", "random mutation", "bacteria", "virus", "phage", "superbugs"],
   "forms": ["chance", "selection"], "grade": "rule",
   "why_grade": "The bacteria that resist a virus come in bursts, as they should if the change happened before the virus came. Counts with few survivors fit; the long tail of large counts fits less well.",
   "tex": "p_0 = e^{-m}, \\quad p_n = \\frac{m}{n} \\sum_{j=0}^{n-1} \\frac{p_j}{n-j+1}", "line": "p₀ = e^(−m),  pₙ = (m/n) Σ pⱼ / (n−j+1)",
@@ -216,6 +228,7 @@
   "sources": [{"what": "the experiment", "source": "Luria and Delbrück 1943", "url": "https://sites.math.rutgers.edu/~jcg219/courses/spring2019/math338/resources/papers/original_luria_delbruck.pdf"}]},
 
  {"id": "endosymbiosis-energy", "name": "Power for each gene", "title": "Did mitochondria pay for complex cells?", "who": "Lane and Martin 2010; disputed by Lynch and Marinov, and others",
+  "words": ["endosymbiosis", "mitochondrion", "eukaryotes", "prokaryotes", "complex life", "energy per gene", "genome size"],
   "forms": ["scaling"], "grade": "model",
   "why_grade": "The claim of a huge gain compares a small bacterium with a much larger complex cell. At equal size a later study finds the gain from mitochondria to be threefold at most. The dispute is open.",
   "tex": "\\epsilon = \\frac{P_g\\, M}{N}", "line": "ε = Pg M / N",

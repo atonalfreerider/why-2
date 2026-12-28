@@ -36,10 +36,22 @@ def bantu():
     return front_speed()
 
 
-@curve("farming-wave")
-def farming_speeds():
+FRONT = {}                     # speeds worked out already, so that turning a number does not search for the same ones again
+
+
+def _speed(a, far=1):
+    """The front when everybody settles `far` times as far as counted: a front `far` times as fast, for time stays as it is."""
+    if a not in FRONT:
+        FRONT[a] = front_speed(a)
+    return far * FRONT[a]
+
+
+@curve("farming-wave", turn=dict(name="how far children settle from their parents", unit="times as far as counted",
+                                 values=(0.6, 0.8, 1, 1.25, 1.5), start=1,
+                                 tell=lambda far: ("time for farming to cross 3,000 km", 3000 / _speed(0.028, far), "years")))
+def farming_speeds(far=1):
     return dict(x="growth of the farming people", xunit="% a year", y="speed of the front", yunit="km a year",
-                line=[(100 * a, front_speed(a)) for a in linspace(0.005, 0.05, 20)],
+                line=[(100 * a, _speed(a, far)) for a in linspace(0.005, 0.05, 20)],
                 points=[(2.8, 1.885), (2.8, 0.93)],
                 source="Isern and Fort 2019, PLOS ONE: southern and eastern Bantu routes, midpoints of their ranges")
 
@@ -62,13 +74,14 @@ def after_the_plague():
     return wage_ratio(4.81, 1.90)
 
 
-@curve("malthus")
-def wages_and_people():
+@curve("malthus", turn=dict(name="part of all income that is not pay for work", unit="of 100", values=(20, 30, 45.1, 60, 70), start=45.1,
+                            tell=lambda s: ("the wage once half of the people have died", wage_ratio(2, 1, s / 100), "times the old")))
+def wages_and_people(s=45.1):
     # (people, real wage) of England by decade from Clark's tables, both divided by the values of the 1340s
     seen = [(5.32, 41.9), (5.61, 36.6), (4.39, 47.1), (3.54, 61.8), (2.81, 82.3), (2.64, 81.6), (2.28, 96.6), (2.56, 84.3),
             (3.24, 59.1), (4.40, 49.5)]
     return dict(x="people, 1340s = 1", xunit="times", y="real wage, 1340s = 1", yunit="times",
-                line=[(n, wage_ratio(1.0, n)) for n in linspace(0.45, 1.4, 40)],
+                line=[(n, wage_ratio(1.0, n, s / 100)) for n in linspace(0.45, 1.4, 40)],
                 points=[(round(n / 4.39, 3), round(w / 47.1, 3)) for n, w in seen],
                 guess=True, source="Clark 2009, macroeconomic aggregates for England, tables 7, 28 (1300-1600; his people before 1540 lean on wages)")
 
@@ -136,10 +149,11 @@ def mexico_houses():
     return log(output(2000) / output(1000)) / log(2)
 
 
-@curve("city-scaling")
-def output_by_size():
-    return dict(x="people", xunit="", y="made, against a town of 1,000", yunit="times", logx=True, logy=True,
-                line=[(n, output(n) / output(1000)) for n in logspace(100, 1e7, 30)])
+@curve("city-scaling", turn=dict(name="how steeply it grows with people (the power)", unit="", values=(3 / 4, 5 / 6, 1, 7 / 6, 4 / 3), start=7 / 6,
+                                 tell=lambda b: ("made or built for each head, in a town ten times as large", output(10, b) / 10, "times as much")))
+def output_by_size(b=7 / 6):
+    return dict(x="people", xunit="", y="made or built, against a town of 1,000", yunit="times", logx=True, logy=True,
+                line=[(n, output(n, b) / output(1000, b)) for n in logspace(100, 1e7, 30)])
 
 
 # ---------------------------------------------------------------------------------------------- city-ranks
@@ -154,10 +168,11 @@ def zipf_exponent():
     return log(10) / log(city_size(1, 1e7) / city_size(10, 1e7))
 
 
-@curve("city-ranks")
-def rank_and_size():
+@curve("city-ranks", turn=dict(name="how even the cities are (1: Zipf's rule)", unit="", values=(0.8, 0.9, 1, 1.1, 1.25), start=1,
+                               tell=lambda a: ("the tenth city, if the largest has ten million", city_size(10, 1e7, a), "people")))
+def rank_and_size(a=1):
     return dict(x="rank of the city", xunit="", y="size, largest = 1", yunit="share", logx=True, logy=True,
-                line=[(r, city_size(r, 1.0)) for r in logspace(1, 1000, 30)])
+                line=[(r, city_size(r, 1.0, a)) for r in logspace(1, 1000, 30)])
 
 
 # ---------------------------------------------------------------------------------------------- chain-of-command
@@ -176,11 +191,12 @@ def field_army():
     return levels(1e5)
 
 
-@curve("chain-of-command")
-def ranks_and_heads():
+@curve("chain-of-command", turn=dict(name="how many units each boss leads", unit="", values=(2, 3, 3.77, 5, 10), start=3.77,
+                                     tell=lambda s: ("levels above one person in a body of a million", levels(1e6, s), "")))
+def ranks_and_heads(span=3.77):
     seen = [(10, 1), (40, 2), (175, 3), (700, 4), (1500, 5), (4500, 6), (15000, 7), (30000, 8), (100000, 9)]
     return dict(x="people in the unit", xunit="", y="levels above one of them", yunit="levels", logx=True,
-                line=[(n, levels(n)) for n in logspace(5, 1e6, 30)], points=seen,
+                line=[(n, levels(n, span)) for n in logspace(5, 1e6, 30)], points=seen,
                 source="US Army unit sizes, late 20th century (VA table, unit_size)")
 
 
@@ -199,10 +215,12 @@ def mean_life():
     return integrate(still_standing, 0, 6000, 4000)
 
 
-@curve("empire-lifetime")
-def survivors():
+@curve("empire-lifetime", turn=dict(name="mean lifetime of an empire", unit="years", values=(150, 180, 220, 300, 400), start=220,
+                                    tell=lambda mean: ("still standing after 500 years",
+                                                       100 * still_standing(500, mean), "of 100 empires")))
+def survivors(mean=220):
     return dict(x="age of the empire", xunit="years", y="still standing", yunit="share",
-                line=[(t, still_standing(t)) for t in linspace(0, 1000, 41)],
+                line=[(t, still_standing(t, mean)) for t in linspace(0, 1000, 41)],
                 points=[(210, 0.5)], source="Ciliberti 2025, Cliodynamics: median of 168 empires")
 
 
@@ -246,10 +264,11 @@ def ant_power():
     return log(strength(200) / strength(100)) / log(2)
 
 
-@curve("lanchester")
-def square_against_linear():
+@curve("lanchester", turn=dict(name="each enemy, against each of one's own", unit="times as deadly", values=(0.25, 0.5, 1, 2, 4), start=1,
+                               tell=lambda r: ("an even match for 1,000 of one's own", 1000 / sqrt(r), "enemies")))
+def square_against_linear(r=1):
     return dict(x="enemy at the start (own side 1000)", xunit="", y="own side left", yunit="",
-                line=[(n, left_over(1000, n)) for n in linspace(0, 1000, 51)])
+                line=[(n, left_over(1000, n, r)) for n in linspace(0, min(1000, 1000 / sqrt(r)), 51)])
 
 
 # ---------------------------------------------------------------------------------------------- war-sizes
@@ -268,10 +287,11 @@ def density_power():
     return 1 - log(share_at_least(1e7) / share_at_least(1e6)) / log(10)
 
 
-@curve("war-sizes")
-def war_tail():
+@curve("war-sizes", turn=dict(name="how fast large wars thin out (the power)", unit="", values=(1.4, 1.46, 1.53, 1.6, 1.67), start=1.53,
+                              tell=lambda a: ("wars of 7,000 dead or more that reach ten million", 100 * share_at_least(1e7, a), "of 100")))
+def war_tail(a=1.53):
     return dict(x="battle deaths", xunit="", y="share of wars at least so large", yunit="share", logx=True, logy=True,
-                line=[(d, share_at_least(d)) for d in logspace(7061, 1e8, 30)])
+                line=[(d, share_at_least(d, a)) for d in logspace(7061, 1e8, 30)])
 
 
 # ---------------------------------------------------------------------------------------------- arms-race
@@ -302,8 +322,9 @@ def india_2025():
 
 @curve("arms-race")
 def forecast_and_spending():
-    return dict(x="year", xunit="", y="India's arms spending", yunit="billion US$",
-                line=[(2015 + n, arms(INDIA[20], PAKISTAN[20], n)[0]) for n in range(0, 11)],
+    both = [(2015 + n, *arms(INDIA[20], PAKISTAN[20], n)) for n in range(0, 11)]
+    return dict(x="year", xunit="", y="arms spending (counted: India's)", yunit="billion US$", logy=True, names=("India", "Pakistan"),
+                line=[(t, x) for t, x, _ in both], second=[(t, y) for t, _, y in both],
                 points=[(1995 + i, v) for i, v in enumerate(INDIA)], source="World Bank (SIPRI), MS.MIL.XPND.CD")
 
 
@@ -323,11 +344,13 @@ def when_it_cannot_pay():
     return 0.0 if delta < patience_needed(50, 32, 25) else 100.0
 
 
-@curve("moral-equilibrium")
-def threshold_by_reward():
-    return dict(x="gain when both keep their word (cheat 50, both cheat 25)", xunit="points",
+@curve("moral-equilibrium", turn=dict(name="gain from cheating one who trusts", unit="points", values=(50, 55, 60, 70, 80), start=50,
+                                      tell=lambda T: ("chance of meeting again that is needed where both gain 40",
+                                                      100 * patience_needed(T, 40, 25), "of 100")))
+def threshold_by_reward(T=50):
+    return dict(x="gain when both keep their word (25 when both cheat)", xunit="points",
                 y="chance of meeting again that is needed", yunit="share",
-                line=[(r, patience_needed(50, r, 25)) for r in linspace(26, 49, 24)])
+                line=[(r, patience_needed(T, r, 25)) for r in linspace(26, 49, 24)])
 
 
 # ---------------------------------------------------------------------------------------------- inequality-frontier
@@ -346,15 +369,16 @@ def aztec():
     return gini(690 / 300)                           # mean income 690 against need 300 (1990 dollars), Alfani and Carballo
 
 
-@curve("inequality-frontier")
-def frontier():
+@curve("inequality-frontier", turn=dict(name="part the rulers take of all that can be taken", unit="of 100", values=(20, 40, 60, 80, 100), start=100,
+                                        tell=lambda part: ("Gini of the Aztecs (50 was found)", gini(690 / 300, part / 100), "")))
+def frontier(part=100):
     # all 28 old societies of table 2 in its order (Gini2, or Gini1 where there is only that), then the Aztecs
     seen = [(2.1, 39.4), (1.8, 41.1), (2.1, 36.7), (3.3, 46.1), (3.8, 56.0), (4.7, 45.0), (6.8, 61.1), (1.8, 48.9), (2.5, 52.5),
             (5.9, 45.9), (3.8, 55.9), (2.5, 63.5), (6.7, 51.5), (1.8, 33.5), (6.0, 57.0), (2.2, 28.4), (4.3, 63.7), (2.4, 43.3),
             (2.2, 42.2), (2.2, 39.7), (1.8, 24.5), (2.3, 57.1), (3.1, 39.5), (1.5, 33.2), (3.0, 32.1), (1.9, 46.2), (2.6, 48.5),
             (2.1, 49.7), (2.3, 50.4)]
-    return dict(x="mean income, in times what one needs to live", xunit="times", y="largest possible Gini", yunit="of 100",
-                line=[(a, gini(a, 1.0)) for a in linspace(1.05, 7.0, 40)], points=seen,
+    return dict(x="mean income, in times what one needs to live", xunit="times", y="Gini (0 all alike, 100 one has all)", yunit="of 100",
+                line=[(a, gini(a, part / 100)) for a in linspace(1.05, 7.0, 40)], points=seen,
                 guess=True, source="Milanovic, Lindert, Williamson 2011, table 2 (measured Ginis); Aztecs: Alfani and Carballo 2023")
 
 
@@ -397,11 +421,13 @@ def trades_through_one_money():
     return 100.0 if pairwise_against_common(n) > 1 else 100.0 * 2 / n
 
 
-@curve("one-for-all")
-def pairs_and_treaties():
-    return dict(x="parties", xunit="", y="separate arrangements if each pair makes its own", yunit="arrangements",
-                logx=True, logy=True,
-                line=[(n, n * (n - 1) / 2) for n in logspace(3, 1000, 30)],
+@curve("one-for-all", turn=dict(name="what it costs a party to join the one rule", unit="deals", values=(0.5, 1, 2, 5, 20), start=1,
+                                tell=lambda j: ("parties from which the one rule saves work", floor(1 + 2 * j) + 1, "")))
+def pairs_and_treaties(j=1):
+    n_from_to = logspace(3, 1000, 30)
+    return dict(x="parties", xunit="", y="work to arrange it all", yunit="deals", logx=True, logy=True,
+                names=("a deal for each pair", "one rule for all"),
+                line=[(n, n * (n - 1) / 2) for n in n_from_to], second=[(n, j * n) for n in n_from_to],
                 points=[(193, 2500)],
                 source="Investment treaties between two states in force about 2008, more than 2,500 (Dolzer and Schreuer 2008, "
                        "as given by Wikipedia, Bilateral investment treaty); 193 states of the United Nations")
@@ -446,10 +472,12 @@ def tales_still_there():
     return 100 * tales_left(0.07, 3648 / 799, "logseries")
 
 
-@curve("what-is-copied")
-def tales_by_copies():
+@curve("what-is-copied", turn=dict(name="manuscripts that last", unit="of 100", values=(2, 4, 7, 12, 20), start=7,
+                                   tell=lambda s: ("tales of the six languages still there",
+                                                   100 * tales_left(s / 100, 3648 / 799, "logseries"), "of 100")))
+def tales_by_copies(s=7):
     return dict(x="manuscripts left for each tale that is left", xunit="manuscripts", y="tales still there", yunit="of 100",
-                line=[(c, 100 * tales_left(0.07, c, "logseries")) for c in linspace(1.2, 10, 30)],
+                line=[(c, 100 * tales_left(s / 100, c, "logseries")) for c in linspace(1.2, 10, 30)],
                 points=[(round(docs / works, 3), round(100 * left, 1)) for works, docs, left in SIX.values()], guess=True,
                 source="Kestemont and others 2022, Science, table 1: Dutch, English, French, German, Icelandic, Irish")
 
@@ -479,12 +507,14 @@ def rivers_between():
     return new_miss_over_old(6, 20)
 
 
-@curve("every-knob")
-def knobs_and_misses():
+@curve("every-knob", turn=dict(name="years that set the knobs", unit="", values=(20, 25, 30, 50, 100), start=20,
+                               tell=lambda n: ("extra miss of a rule with five knobs on new years",
+                                               100 * (new_miss_over_old(5, n) - 1), "per cent")))
+def knobs_and_misses(n=20):
     # squared miss on the 20 years kept away over that on the 20 years used, 576 rivers, 1 to 8 numbers (clock/knobs.json)
     seen = [1.084, 1.163, 1.276, 1.403, 1.537, 1.702, 1.949, 2.308]
-    return dict(x="numbers set by 20 years", xunit="", y="miss on years kept away, against years used", yunit="times",
-                line=[(k, new_miss_over_old(k, 20)) for k in linspace(1, 10, 37)],
+    return dict(x="knobs (numbers set by those years)", xunit="", y="miss on years kept away, against years used", yunit="times",
+                line=[(k, new_miss_over_old(k, n)) for k in linspace(1, 10, 37)],
                 points=[(k + 1, sqrt(v)) for k, v in enumerate(seen)],
                 source="US Geological Survey, yearly mean flow of 576 undisturbed rivers; our sums")
 
@@ -524,9 +554,11 @@ def share_in_twelve_dice():
     return 100 * doubt(sqrt(1 / 3 * 2 / 3), 12)
 
 
-@curve("watch-enough")
-def more_dice_less_doubt():
+@curve("watch-enough", turn=dict(name="a hit comes once in so many", unit="cases", values=(3, 5, 10, 20, 50), start=3,
+                                 tell=lambda few: ("cases to watch until the typical miss is a tenth of the true share",
+                                                   (few - 1) / 0.1 ** 2, "")))
+def more_dice_less_doubt(few=3):
     seen = 100 * sqrt(sum(f * (k / 12 - 1 / 3) ** 2 for k, f in enumerate(THROWS)) / sum(THROWS))
-    return dict(x="dice in one throw", xunit="", y="how far their share of fives and sixes typically lies from the fair one", yunit="of 100",
-                line=[(n, 100 * doubt(sqrt(2) / 3, n)) for n in range(1, 41)],
+    return dict(x="cases watched (dice in one throw)", xunit="", y="how far their share of hits typically lies from the true one", yunit="of 100",
+                line=[(n, 100 * doubt(sqrt(few - 1) / few, n)) for n in range(1, 41)],
                 points=[(12, round(seen, 2))], source="Weldon 1894, printed by Pearson 1900, 26,306 throws; table in M. Friendly's tutorial")

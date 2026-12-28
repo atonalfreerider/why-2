@@ -59,11 +59,12 @@ def americans_65_in_2020():
     return n / 1e6
 
 
-@curve("people-by-age")
-def cohort():
+@curve("people-by-age", turn=dict(name="age of the group now (45 means 45 to 49)", unit="years", values=(25, 35, 45, 55, 65), start=45,
+                                  tell=lambda age: ("still alive 20 years later", people_later(100, age, 20), "of 100")))
+def cohort(age=45):
     years = linspace(0, 35, 36)
-    return dict(x="years later", xunit="years", y="still alive of 100 aged 45 to 49", yunit="people",
-                line=[(t, people_later(100, 45, t)) for t in years])
+    return dict(x="years later", xunit="years", y="still alive of 100", yunit="people",
+                line=[(t, people_later(100, age, t)) for t in years])
 
 
 # ---------------------------------------------------------------------------------------------- earnings by school
@@ -90,11 +91,17 @@ def bachelor_over_high_school():
     return school_premium(4)
 
 
-@curve("earnings-by-school")
-def path():
+def usual_pay(school, worked):
+    """Yearly pay in dollars of 1959, by years of school and years of work since."""
     m = MINCER
-    return dict(x="years of work", xunit="years", y="yearly pay after 12 years of school (1959 dollars)", yunit="dollars",
-                line=[(t, exp(m["a"] + m["school"] * 12 + m["x1"] * t - m["x2"] * t * t)) for t in linspace(0, 45, 46)])
+    return exp(m["a"] + m["school"] * school + m["x1"] * worked - m["x2"] * worked * worked)
+
+
+@curve("earnings-by-school", turn=dict(name="years of school", unit="", values=(8, 10, 12, 14, 16), start=12,
+                                       tell=lambda school: ("usual pay after 20 years of work", usual_pay(school, 20), "dollars of 1959 a year")))
+def path(school=12):
+    return dict(x="years of work", xunit="years", y="yearly pay (1959 dollars)", yunit="dollars",
+                line=[(t, usual_pay(school, t)) for t in linspace(0, 45, 46)])
 
 
 # ---------------------------------------------------------------------------------------------- career steps
@@ -159,10 +166,12 @@ def three_generations():
     return 0.356 * 0.303
 
 
-@curve("ladder-of-income")
-def generations():
-    return dict(x="generations", xunit="generations", y="chance: lowest fifth to highest fifth, United States", yunit="percent",
-                line=[(n, 100 * chance_bottom_to_top(RANK_SLOPE["United States"], n)) for n in linspace(1, 5, 33)],
+@curve("ladder-of-income", turn=dict(name="part of the parents' lead that a child keeps", unit="of 100", values=(18, 25, 34.1, 42, 50), start=34.1,
+                                     tell=lambda kept: ("children of the lowest fifth who reach the highest",
+                                                        100 * chance_bottom_to_top(kept / 100), "of 100")))
+def generations(kept=34.1):
+    return dict(x="generations", xunit="generations", y="chance: lowest fifth to highest fifth (counted: United States)", yunit="percent",
+                line=[(n, 100 * chance_bottom_to_top(kept / 100, n)) for n in linspace(1, 5, 33)],
                 points=[(1, 7.5)], source="Chetty, Hendren, Kline, Saez, QJE 2014")
 
 
@@ -190,10 +199,12 @@ def software_careers():
     return mean_place_of_best(HARMONIC_WORKS)
 
 
-@curve("success-by-luck")
-def ahead():
-    return dict(x="works done, out of 40", xunit="works", y="chance the best is still to come", yunit="percent",
-                line=[(n, 100 * chance_best_still_ahead(n, 40 - n)) for n in range(0, 41)])
+@curve("success-by-luck", turn=dict(name="works in the whole career", unit="", values=(15, 25, 40, 60, 80), start=40,
+                                    tell=lambda works: ("after ten works, chance that the best is still to come",
+                                                        100 * chance_best_still_ahead(10, works - 10), "of 100")))
+def ahead(works=40):
+    return dict(x="works done", xunit="works", y="chance the best is still to come", yunit="percent",
+                line=[(n, 100 * chance_best_still_ahead(n, works - n)) for n in range(0, min(works, 40) + 1)])
 
 
 # ---------------------------------------------------------------------------------------------- weak ties
@@ -280,10 +291,11 @@ def attachment_exponent():
     return log(rate(2000.0) / rate(1000.0)) / log(2)
 
 
-@curve("follower-growth")
-def two_exponents():
-    return dict(x="years", xunit="years", y="followers, starting at 1000 and gaining 200 a year at the start, exponent 0.8", yunit="followers",
-                line=[(t, followers_later(1000, 200, t, 0.8)) for t in linspace(0, 10, 41)])
+@curve("follower-growth", turn=dict(name="pull of size (1: twice as many, twice as fast)", unit="", values=(0.6, 0.7, 0.8, 0.9, 1), start=0.8,
+                                    tell=lambda power: ("followers after ten years, if the pull goes on", followers_later(1000, 200, 10, power), "")))
+def two_exponents(power=0.8):
+    return dict(x="years", xunit="years", y="followers, starting at 1000 and gaining 200 a year at the start", yunit="followers",
+                line=[(t, followers_later(1000, 200, t, power)) for t in linspace(0, 10, 41)])
 
 
 # ---------------------------------------------------------------------------------------------- firm survival
@@ -311,10 +323,11 @@ def cohort_2021():
     return 100 * chance_firm_survives(0, 5)
 
 
-@curve("firm-survival")
-def survival():
-    return dict(x="age", xunit="years", y="still open", yunit="percent",
-                line=[(t, 100 * alive(t)) for t in linspace(0, 30, 61)],
+@curve("firm-survival", turn=dict(name="age of the firm now, in years", unit="", values=(0, 1, 3, 10, 20), start=0,
+                                  tell=lambda age: ("still open five years from now", 100 * chance_firm_survives(age, 5), "of 100")))
+def survival(age=0):
+    return dict(x="years from now", xunit="years", y="still open", yunit="percent",
+                line=[(t, 100 * chance_firm_survives(age, t)) for t in linspace(0, 30, 61)],
                 points=[(1, 79.6), (5, 49.6), (10, 33.6)], source="BLS Business Employment Dynamics, establishments of March 1994 (used to fit)")
 
 
@@ -345,10 +358,13 @@ def five_years_running():
     return 100 * chance_above_middle_every_year(5)
 
 
-@curve("sales-fade")
-def runs():
+@curve("sales-fade", turn=dict(name="firms above the middle still there a year on", unit="of 100",
+                               values=(50, 100 * SALES_Q, 65, 70, 75), start=100 * SALES_Q,
+                               tell=lambda stay: ("above the middle five years running",
+                                                  100 * chance_above_middle_every_year(5, stay / 100), "of 100 firms")))
+def runs(stay=100 * SALES_Q):
     return dict(x="years running", xunit="years", y="firms still above the middle every year", yunit="percent", logy=True,
-                line=[(t, 100 * chance_above_middle_every_year(t)) for t in linspace(1, 10, 37)],
+                line=[(t, 100 * chance_above_middle_every_year(t, stay / 100)) for t in linspace(1, 10, 37)],
                 points=[(1, 50.0), (2, 31.8), (3, 20.6), (5, 10.1), (8, 4.1), (10, 2.3)],
                 source="our count in SEC accounts (XBRL frames), firms with sales over 10 million dollars, 2011-2025")
 
@@ -374,10 +390,12 @@ def closed_after_one_year():
     return 100 * (1 - gap_left(1))
 
 
-@curve("margin-fade")
-def fade():
+@curve("margin-fade", turn=dict(name="part of the gap that closes in a year", unit="per cent", values=(10, 18, 25, 38, 55), start=38,
+                                tell=lambda speed: ("time until half of a lead in profit is gone",
+                                                    log(0.5) / log(gap_left(1, speed / 100)), "years")))
+def fade(speed=38):
     return dict(x="years later", xunit="years", y="share of the gap still open", yunit="percent",
-                line=[(t, 100 * gap_left(t)) for t in linspace(0, 10, 41)],
+                line=[(t, 100 * gap_left(t, speed / 100)) for t in linspace(0, 10, 41)],
                 points=[(1, 81.9), (3, 70.8), (5, 65.2), (10, 52.5)], source="our count in SEC accounts (XBRL frames), 2011-2025")
 
 
@@ -410,10 +428,12 @@ def g20_of_2019():
     return sum(chance_leader_stays(a, ahead_years) for a in served) / len(served)
 
 
-@curve("leader-survival")
-def staying():
-    return dict(x="years after taking office", xunit="years", y="still in office", yunit="percent",
-                line=[(t, 100 * chance_leader_stays(0, t)) for t in linspace(0, 20, 81)],
+@curve("leader-survival", turn=dict(name="years in office already", unit="", values=(0, 2, 5, 10, 20), start=0,
+                                    tell=lambda served: ("still in office five years from now",
+                                                         100 * chance_leader_stays(served, 5), "of 100 leaders")))
+def staying(served=0):
+    return dict(x="years from now", xunit="years", y="still in office", yunit="percent",
+                line=[(t, 100 * chance_leader_stays(served, t)) for t in linspace(0, 20, 81)],
                 points=[(1.996, 50.0)], source="Archigos, median time in office (used to fit)")
 
 
@@ -442,10 +462,12 @@ def us_house_2026():
     return vote_next(50.15)
 
 
-@curve("incumbent-vote")
-def loss_odds():
+@curve("incumbent-vote", turn=dict(name="what a term in power costs, on average", unit="points", values=(0, 1.25, COST_OF_RULING, 4, 6), start=COST_OF_RULING,
+                                   tell=lambda cost: ("chance that a government with 55% now gets half or more next time",
+                                                      100 * chance_government_keeps(55, 50, loss=cost), "of 100")))
+def loss_odds(cost=COST_OF_RULING):
     return dict(x="share of the vote now", xunit="percent", y="chance of 50 % or more next time", yunit="percent",
-                line=[(s, 100 * chance_government_keeps(s, 50)) for s in linspace(35, 65, 41)])
+                line=[(s, 100 * chance_government_keeps(s, 50, loss=cost)) for s in linspace(35, 65, 41)])
 
 
 # ---------------------------------------------------------------------------------------------- democracy survival
@@ -483,10 +505,18 @@ def ratio_per_log_of_income():
     return death_rate(5000 * exp(1)) / death_rate(5000)
 
 
-@curve("democracy-survival")
-def risk():
-    return dict(x="income per head, 1985 PPP dollars", xunit="dollars", y="chance of breakdown in a year", yunit="percent",
-                logx=True, logy=True, line=[(y, 100 * death_rate(y)) for y in logspace(600, 20000, 40)],
+def _dies_within(income_1985, years):
+    """Chance of a breakdown within so many years, if the income and with it the yearly chance stay as they are."""
+    rate = death_rate(income_1985)
+    return rate if years == 1 else 1 - (1 - rate) ** years
+
+
+@curve("democracy-survival", turn=dict(name="years ahead", unit="", values=(1, 3, 5, 10, 20), start=1,
+                                       tell=lambda years: ("chance of breakdown by then, at 2,000 dollars of 1985 a head",
+                                                           100 * _dies_within(2000, years), "of 100")))
+def risk(years=1):
+    return dict(x="income per head, 1985 PPP dollars", xunit="dollars", y="chance of breakdown in the years ahead (counted: in one)", yunit="percent",
+                logx=True, logy=True, line=[(y, 100 * _dies_within(y, years)) for y in logspace(600, 20000, 40)],
                 points=[(700, 8.45), (1732, 3.62), (4262, 1.66)], source="Przeworski and Limongi, 1950-1990 (used to fit)")
 
 
@@ -520,11 +550,12 @@ def onsets_2000_to_2009():
     return 122 / 6610 * 161 * 10
 
 
-@curve("war-onset")
-def by_income():
-    return dict(x="income per head, thousands of 1985 dollars", xunit="thousand dollars",
-                y="chance of a start within 10 years, 10 million people", yunit="percent",
-                line=[(y, 100 * chance_civil_war_starts(y, 10e6, 10)) for y in linspace(0.3, 20, 50)])
+@curve("war-onset", turn=dict(name="people in the country", unit="million", values=(1, 3, 10, 30, 100, 300), start=10,
+                              tell=lambda people: ("chance of a civil war within ten years, at 1,000 dollars of 1985 a head",
+                                                   100 * chance_civil_war_starts(1, people * 1e6, 10), "of 100")))
+def by_income(people=10):
+    return dict(x="income per head, thousands of 1985 dollars", xunit="thousand dollars", y="chance of a start within 10 years", yunit="percent",
+                line=[(y, 100 * chance_civil_war_starts(y, people * 1e6, 10)) for y in linspace(0.3, 20, 50)])
 
 
 # ---------------------------------------------------------------------------------------------- coup risk
@@ -560,6 +591,15 @@ def per_decade():
 
 # ---------------------------------------------------------------------------------------------- growth fade
 
+def lead_kept(years, keep):
+    """Part of a lead in growth that is there on average over the next `years`: keep in the first ten, keep squared in the
+    second ten, and so on, each decade counted for as many years as fall into it."""
+    if years <= 10:
+        return keep
+    whole = int(years // 10)
+    return (10 * sum(keep ** n for n in range(1, whole + 1)) + (years - 10 * whole) * keep ** (whole + 1)) / years
+
+
 @law("growth-fade")
 def growth_next(growth_last_decade, years, world=0.02, keep=0.3):
     """Expected yearly growth of output per head over the next `years`, from that of the last ten.
@@ -569,7 +609,7 @@ def growth_next(growth_last_decade, years, world=0.02, keep=0.3):
     """
     if years <= 0:
         return growth_last_decade
-    return world + keep ** max(years / 10, 1.0) * (growth_last_decade - world)
+    return world + lead_kept(years, keep) * (growth_last_decade - world)
 
 
 @check("growth-fade")
@@ -579,10 +619,12 @@ def slope_of_last_two_decades():
     return (growth_next(0.05, 10, w, 0.205) - growth_next(0.03, 10, w, 0.205)) / 0.02
 
 
-@curve("growth-fade")
-def back_to_the_middle():
+@curve("growth-fade", turn=dict(name="part of a lead in growth that lasts ten years", unit="of 100", values=(10, 20, 30, 40, 50), start=30,
+                                tell=lambda keep: ("next ten years of a country that grew by 8% a year",
+                                                   100 * growth_next(0.08, 10, keep=keep / 100), "per cent a year")))
+def back_to_the_middle(keep=30):
     return dict(x="growth over the last ten years", xunit="percent a year", y="expected over the next ten", yunit="percent a year",
-                line=[(g, 100 * growth_next(g / 100, 10)) for g in linspace(-3, 10, 27)])
+                line=[(g, 100 * growth_next(g / 100, 10, keep=keep / 100)) for g in linspace(-3, 10, 27)])
 
 
 # ---------------------------------------------------------------------------------------------- power shares
@@ -596,7 +638,7 @@ def shares_later(shares, growth, years, world=None, keep=0.3):
     """
     if world is None:
         world = sum(s * g for s, g in zip(shares, growth)) / sum(shares)
-    k = keep ** max(years / 10, 1.0)
+    k = lead_kept(years, keep)
     grown = [s * (1 + world + k * (g - world)) ** years for s, g in zip(shares, growth)]
     total = sum(grown)
     return [x / total for x in grown]
@@ -639,7 +681,8 @@ def gain_of_four():
     return 100 * (1 - error_left(4))
 
 
-@curve("crowd-forecast")
-def floor():
+@curve("crowd-forecast", turn=dict(name="how alike two forecasters err (1: the same)", unit="", values=(0.3, 0.5, RHO, 0.8, 0.9), start=RHO,
+                                   tell=lambda rho: ("error taken off by averaging four", 100 * (1 - error_left(4, rho)), "per cent")))
+def floor(rho=RHO):
     return dict(x="forecasts averaged", xunit="number", y="error left, against one forecaster", yunit="percent", logx=True,
-                line=[(k, 100 * error_left(k)) for k in logspace(1, 100, 40)])
+                line=[(k, 100 * error_left(k, rho)) for k in logspace(1, 100, 40)])

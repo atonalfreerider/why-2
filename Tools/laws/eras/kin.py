@@ -28,10 +28,11 @@ def cases_that_fit():
     return float(fit)
 
 
-@curve("hamilton")
-def how_much_good():
-    return dict(x="kinship between helper and helped", xunit="r", y="young the helped must gain for each young lost", yunit="b/c", logy=True,
-                line=[(r, 1 / r) for r in linspace(0.03, 1.0, 40)])   # no points: nothing of it was measured
+@curve("hamilton", turn=dict(name="young the helper gives up", unit="", values=(0.5, 1, 2, 3, 5), start=1,
+                             tell=lambda lost: ("a cousin who is helped must gain more than", lost / 0.125, "young")))
+def how_much_good(lost=1):
+    return dict(x="kinship between helper and helped", xunit="r", y="extra young the helped must have", yunit="", logy=True,
+                line=[(r, lost / r) for r in linspace(0.03, 1.0, 40)])   # no points: nothing of it was measured
 
 
 # --- haplodiploid ---------------------------------------------------------------------------------------------------------------
@@ -116,11 +117,11 @@ def power_of_size():
     return log(number_of_young(100.0, 10.0) / number_of_young(100.0, 1.0)) / log(10.0)
 
 
-@curve("size-number")
-def survivors():
-    least = 1.0
-    return dict(x="size of each young", xunit="times the least that can live", y="young that survive", yunit="per 100 units of store",
-                line=[(m, number_of_young(100.0, m) * (1 - (least / m) ** 2)) for m in linspace(1.0, 8.0, 50)])
+@curve("size-number", turn=dict(name="least size that can live", unit="units of store", values=(1, 1.25, 1.5, 2, 3), start=1,
+                                tell=lambda least: ("for the most survivors a mother makes out of 100 units", round(number_of_young(100.0, best_size(least, c=2))), "young")))
+def survivors(least=1.0):
+    return dict(x="size of each young", xunit="units of store", y="young that survive", yunit="per 100 units of store",
+                line=[(m, number_of_young(100.0, m) * (1 - (least / m) ** 2)) for m in linspace(least, 8.0, 50)])
 
 
 # --- parent-offspring -----------------------------------------------------------------------------------------------------------
@@ -183,10 +184,12 @@ def lab_players():
     return 100 * share_of_hawks(12.0, 18.0)
 
 
-@curve("hawk-dove")
-def hawks_against_cost():
-    return dict(x="cost of a lost fight", xunit="times the prize", y="share that fights", yunit="per 100",
-                line=[(k, 100 * share_of_hawks(1.0, k)) for k in linspace(0.5, 8, 60)],
+# two who meet both fight in p x p of all meetings
+@curve("hawk-dove", turn=dict(name="worth of the prize", unit="times the plain one", values=(0.5, 1, 1.5, 2, 3), start=1,
+                              tell=lambda prize: ("meetings that end in a real fight, where losing costs four plain prizes", 100 * share_of_hawks(prize, 4.0) ** 2, "in 100")))
+def hawks_against_cost(prize=1.0):
+    return dict(x="cost of a lost fight", xunit="times the plain prize", y="share that fights", yunit="per 100",
+                line=[(k, 100 * share_of_hawks(prize, k)) for k in linspace(0.5, 8, 60)],
                 points=[(1.5, 69.06)], source="Oprea, Henwood and Friedman 2011")
 
 
@@ -232,10 +235,11 @@ def refusals_when_it_cannot_pay():
     return 100.0 if 0.5 < patience_needed(50, 32, 25) else 0.0
 
 
-@curve("reciprocity")
-def reward_and_patience():
-    return dict(x="pay when both help", xunit="points (cheat 50, neither 25)", y="least chance of another round", yunit="",
-                line=[(x, patience_needed(50, x, 25)) for x in linspace(27, 49, 40)])
+@curve("reciprocity", turn=dict(name="pay for cheating a helper", unit="points", values=(50, 52, 55, 60, 65), start=50,
+                                tell=lambda cheat: ("chance of another round needed, if both get 45 for helping", 100 * patience_needed(cheat, 45, 25), "in 100")))
+def reward_and_patience(cheat=50):
+    return dict(x="pay when both help", xunit="points (25 when neither does)", y="least chance of another round", yunit="",
+                line=[(x, patience_needed(cheat, x, 25)) for x in linspace(27, 49, 40)])
 
 
 # --- safety-in-numbers ----------------------------------------------------------------------------------------------------------

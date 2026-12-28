@@ -168,6 +168,13 @@ def metas(project):
 
 def display(stop=False):
     """A desktop without a screen, so that windows of a test never open where somebody works. Gives back what the app needs to find it."""
+    os.makedirs(CACHE, exist_ok=True)
+    with open(os.path.join(CACHE, "display.lock"), "w") as place:     # two that start at the same moment must not both open one
+        fcntl.flock(place, fcntl.LOCK_EX)
+        return desktop(stop)
+
+
+def desktop(stop):
     pid_file, env_file = os.path.join(RUN, "pid"), os.path.join(RUN, "env")
 
     def alive():

@@ -109,8 +109,10 @@ namespace Why
                 if (m.id == "hearth") name.PixelOffset += new Vector2(0, 14);
                 labels.Add(name);
                 stones.Add((at, name, m.id == "hearth" ? 1.2f : 0.6f));
+                // the axe's name stands to its right, clear of the head beside it
+                if (m.id != "hearth") (name.PixelOffset, name.Align) = (new Vector2(12, -26), TextAlignmentOptions.Left);
                 // where heads stand close, it goes under our line, clear of them
-                tallPlaces.Add((name, m.id == "hearth" ? new Vector2(27, -74) : new Vector2(14, -60), m.id == "hearth" ? TextAlignmentOptions.Left : TextAlignmentOptions.Center,
+                tallPlaces.Add((name, m.id == "hearth" ? new Vector2(27, -74) : new Vector2(38, -60), m.id == "hearth" ? TextAlignmentOptions.Left : TextAlignmentOptions.Center,
                     name.PixelOffset, name.Align));
             }
 
@@ -161,11 +163,12 @@ namespace Why
                 LabelSpec name = Text(s.name, at, new Vector2(0, 15), TextAlignmentOptions.Center, ours ? 18.5f : 16.5f, 9, ours ? OurText : GreenText),
                     volume = Text(Litres(s, ours), at, new Vector2(-6, -2), TextAlignmentOptions.Right, 14.5f, 8, GraphStyle.TextDim);
                 name.Fixed = volume.Fixed = true;
+                volume.With = name; // a size does not stand alone, without whose it is
                 Sign(name, s, id, labels);
                 Sign(volume, s, id, labels);
                 // on a tall screen the last two stand side by side at the frame's edge, and lines end over the first of Homo
-                float right = ours ? 34 : s.id == "neanderthal" ? 22 : s.id == "floresiensis" ? 30 : s.id == "habilis" ? 10 : 0;
-                if (right > 0) tallPlaces.Add((name, new Vector2(right, 15), TextAlignmentOptions.Right, name.PixelOffset, name.Align));
+                float right = ours ? 34 : s.id == "neanderthal" ? 22 : s.id == "floresiensis" ? 30 : s.id == "habilis" ? -30 : 0;
+                if (right != 0) tallPlaces.Add((name, new Vector2(right, 15), TextAlignmentOptions.Right, name.PixelOffset, name.Align));
                 // over their crowns the splinters run: the name stands clear above them
                 if (s.id == "erectus") tallPlaces.Add((name, new Vector2(26, 42), TextAlignmentOptions.Right, name.PixelOffset, name.Align));
                 // on a tall screen two heads stand earlier on their lines: there they would hide the hand axe and the hearth, or be hidden

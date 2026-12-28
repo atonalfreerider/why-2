@@ -418,6 +418,8 @@ namespace Why.Frontier
                 float more = Mathf.Max(0, canvasRect.rect.height - PhoneHigh);
                 slot.Bottom += more;
                 slot.Base += more;
+                // the amounts stand left of the thread: it stands far enough in that the widest is 24 px from the edge
+                slot.Line = Mathf.Max(slot.Line, HudKit.PortraitMargin + HudKit.Measure(tens, "$100 million").x + 13);
             }
 
             slot.Bottom = Mathf.Min(slot.Bottom, floor - Asked);
@@ -868,7 +870,11 @@ namespace Why.Frontier
             PlaceWords(dt);
             PlaceSwitch(dt);
             float close = 1 - Mathf.InverseLerp(2, 6, d);
-            scrim.color = Alpha(scrim.color, Mathf.Lerp(0.5f, 0.82f, close));
+            // among the heads the amounts would stand on bright faces: the dark comes deeper and reaches farther, as behind the foot
+            among = Mathf.MoveTowards(among, FrontierRoot.HeadsStand ? 1 : 0, 3 * dt);
+            scrim.color = Alpha(scrim.color, Mathf.Lerp(Mathf.Lerp(0.5f, 0.82f, close), 0.98f, among));
+            float reach = (slot.Line + (tall ? 30 : 200)) * (1 + 0.6f * among);
+            if (Mathf.Abs(scrim.rectTransform.sizeDelta.x - reach) > 0.5f) scrim.rectTransform.sizeDelta = new Vector2(reach, scrim.rectTransform.sizeDelta.y);
             float sum = At(0) + 1.7f * At(3) + 0.61f * At(6) + 0.37f * At(9) + 3.1f * At(FrontierRoot.Sea) + 977 * FrontierRoot.True + 0.9f * ringY + 0.53f * Ceiling + (you != null ? 555 : 0);
             foreach (Mark m in marks) sum += m.Alpha * (m.Y + (m.Major ? 1300 : 900));
             foreach (Word w in words) sum += w.Alpha > 0 && !float.IsNaN(w.Y) ? w.Alpha * (w.Y + 700) : 0;
@@ -876,6 +882,9 @@ namespace Why.Frontier
             drawn = sum;
             ink.SetVerticesDirty();
         }
+
+        /// <summary>How far the dark behind the scale has come for the heads, 0 to 1.</summary>
+        float among;
 
         /// <summary>What the thread was last drawn from, as one number.</summary>
         float drawn = float.NaN;
@@ -932,7 +941,7 @@ namespace Why.Frontier
                 Put(m.Text, slot.Line - 13, m.Y, true);
                 // what lies under the water steps back
                 float dry = (m.Steps < sea - 0.02f ? 0.55f : 1) * Mathf.Max(FrontierRoot.True, Mathf.Clamp01((Mathf.Abs(m.Y - ringY) - 7) / 9));
-                Fade(m.Text, m.Alpha * Edge(m.Y) * dry * (m.Major ? 0.95f : 0.55f));
+                Fade(m.Text, m.Alpha * Edge(m.Y) * dry * (m.Major ? 0.95f : Mathf.Lerp(0.55f, 0.9f, among)));
             }
         }
 

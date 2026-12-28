@@ -1763,7 +1763,7 @@ namespace Why.Frontier
 
         // ---------------------------------------------------------------- what they end in
 
-        /// <summary>The first plates of a crown as corners and middle, in lengths of a side: triangles that lie edge to edge, one hexagon round the other, each filled from its far side to its near one.</summary>
+        /// <summary>The first plates of a crown as corners and middle, in lengths of a side: triangles that lie edge to edge, one hexagon round the other, each laid once round.</summary>
         static readonly List<(Vector2 a, Vector2 b, Vector2 c, Vector2 middle)> Lattice = Triangles(6);
 
         static List<(Vector2 a, Vector2 b, Vector2 c, Vector2 middle)> Triangles(int far)
@@ -1780,9 +1780,9 @@ namespace Why.Frontier
                 }
             }
 
-            // the nearest first, and among those as near from both sides at once: any number of them is one compact piece, and never a star
+            // a spiral that begins there: any number of them is one piece with the shortest edge that many can have (counted up to 36), and never a star
             int Ring(Vector2 p) => Mathf.CeilToInt(Mathf.Max(Mathf.Abs(p.y), Mathf.Max(Mathf.Abs(0.8660254f * p.x + 0.5f * p.y), Mathf.Abs(0.8660254f * p.x - 0.5f * p.y))) / 0.8660254f - 0.01f);
-            int Turn(Vector2 p) => 2 * Mathf.RoundToInt(100 * Mathf.Abs(Mathf.Atan2(p.x, p.y))) + (p.x > 0 ? 1 : 0);
+            float Turn(Vector2 p) => Mathf.Repeat(Mathf.Atan2(p.y, p.x) - 0.235f, 2 * Mathf.PI);
             all.RemoveAll(t => Ring(t.middle) > far);
             all.Sort((p, q) => Ring(p.middle) != Ring(q.middle) ? Ring(p.middle).CompareTo(Ring(q.middle)) : Turn(p.middle).CompareTo(Turn(q.middle)));
             return all;

@@ -356,7 +356,7 @@ namespace Why.Frontier
             px *= scale;
             // all of it in the middle of what is free, from the front of the outermost ring to the end of the words over the crown
             // on a short upright one a little higher still, where no gold falls in from above
-            float low = (Span.x - 0.5f) * high / scale, most = (Span.y - 0.5f) * high / scale, up = tall && m.Any ? 0.12f * high / scale + (Squat ? Mathf.Max(0, 84 - Gap(Pours(n))) : 0) : low;
+            float low = (Span.x - 0.5f) * high / scale, most = (Span.y - 0.5f) * high / scale, up = tall && m.Any ? 0.12f * high / scale + (Squat ? Mathf.Max(0, 100 - Gap(Pours(n))) : 0) : low;
             for (int k = 0; k < 5 && !(tall && m.Any); k++)
             {
                 (float from, float to) = Ends(up, m.Any ? outer : 120, over + Room(m, Pours(n)), scale);

@@ -43,7 +43,7 @@ namespace Why.Economy
             Add("companies", "Companies live and die", "Each line is a company's life on its industry's ridge, rising with its market value; × marks a failure, ○ a takeover.", KeyCode.Alpha0, new Vector3(95, 16, axis - 78), 104, 14, 235);
             Add("social", "Attention above capital", "The most-followed Americans (followers across platforms, 2025) float above the economy, placed by who follows whom on Instagram.", KeyCode.None, new Vector3(95, 70, crest - 10), 150, 18, 175);
             Add("roots", "Industries depend on each other", "Lines under the hills join each industry to the ones it buys from; the wider the line, the more money a year.", KeyCode.None, new Vector3(100, 10, crest - 16), 150, 34, 190);
-            Add("betrayal", "One betrayal", "One group cheats a partner that trusted it. Play the rounds: lines turn rose where others strike back and blue again where they forgive.", KeyCode.None, new Vector3(90, 20, crest - 14), 150, 46, 150);
+            Add("betrayal", "One betrayal", "One group cheats a partner that trusted it. Play the rounds: roads turn rose where others strike back and blue again where they forgive.", KeyCode.None, new Vector3(90, 20, crest - 14), 150, 46, 150);
             // Aimed high enough that today's crest, outlined over 1972's (HillWaveLayer), stays below the title: its tech end,
             // highest and furthest up the hillside, stands about 150 px down at 1920x1080, right of the What if? chip (aimed 10
             // units lower, it stood behind the title). From 190 units the comparison's labels keep the size they were made for.
@@ -288,7 +288,7 @@ namespace Why.Economy
         /// year's area scale (HillPresentLayer).</summary>
         public static ViewKey Key(string id) => id == HillSweepLayer.View && HillSweepLayer.On ? HillSweepLayer.Key :
             id == HillPresentLayer.View ? HillPresentLayer.Key : id == HillAdvantageLayer.View ? HillAdvantageLayer.Key : id == HillHistoryLayer.View ? HillHistoryLayer.Key :
-            id == HillPoliticsLayer.View ? HillPoliticsLayer.Key : id != null && Keys.TryGetValue(id, out ViewKey k) ? k : null;
+            id == HillPoliticsLayer.View ? HillPoliticsLayer.Key : id == "society" || id == "betrayal" ? Encounters() : id != null && Keys.TryGetValue(id, out ViewKey k) ? k : null;
 
         /// <summary>The first year the attention cloud is drawn on the wave: Instagram's, whose follows place its stars (the
         /// cloud's own gate, HillSocialLayer's PlatformYear, is set from it).</summary>
@@ -298,8 +298,17 @@ namespace Why.Economy
         /// in an earlier year of the slider or the replay, where the legend's key leaves the cloud's swatch out.</summary>
         public static bool AttentionDrawn => (HillLandscapeLayer.Current?.Year ?? EconomyState.Year) >= AttentionFirstYear;
 
-        static readonly ViewKey Encounters = new ViewKey(new (string, Color)[] { ("Cooperate", EconomyStyle.Wages), ("Cheat", EconomyStyle.Desire) },
-            "Each line joins two groups of households that keep meeting; its color runs from rose (they cheat each other) to blue (they cooperate). The panel replays the rounds.");
+        /// <summary>The key of the encounters' two views, worded again only when the share its roads carry changes.</summary>
+        static ViewKey Encounters()
+        {
+            var ties = HillLandscapeLayer.Ties;
+            if (encounters == null || ties != encountersOf)
+                encounters = new ViewKey(new (string, Color)[] { ("Cooperate", EconomyStyle.Wages), ("Cheat", EconomyStyle.Desire) },
+                    "Roads join groups on two hills that keep meeting: the wider, the more often; rose where they cheat, blue where they cooperate. " +
+                    "The " + (encountersOf = ties).roads + " widest, " + ties.of100 + " of 100 meetings.");
+            return encounters;
+        }
+        static ViewKey encounters; static (int roads, int of100) encountersOf;
 
         static readonly Dictionary<string, ViewKey> Keys = new Dictionary<string, ViewKey>
         {
@@ -315,8 +324,6 @@ namespace Why.Economy
                 "Each river carries household money to the industries that sell what it buys; the wider, the more money a year; the moving dots are the money on its way. Which purchases are driven by fear was judged item by item by an AI model."),
             ["mind"] = new ViewKey(new (string, Color)[] { ("Wants", EconomyStyle.Desire), ("Fears", EconomyStyle.Fear), ("Saved", EconomyStyle.Capital) },
                 "Bowls and blades are as large as their share of the motive. Money comes in at the nape."),
-            ["society"] = Encounters,
-            ["betrayal"] = Encounters,
             ["foundation"] = new ViewKey(new (string, Color)[] { ("Taxes", EconomyStyle.Government), ("Pensions and health", EconomyStyle.Fear), ("Schools, police, roads", EconomyStyle.Wages), ("Interest on the debt", EconomyStyle.Capital) },
                 "The deeper the block, the more the federal government spends. Grey lines up: rules; gold lines down: industries shaping those rules (judged by an AI model)."),
             ["companies"] = new ViewKey(new (string, Color)[] { ("Sells a need", EconomyStyle.Capital), ("Sells a want", EconomyStyle.Desire), ("Sells safety from a fear", EconomyStyle.Fear) },

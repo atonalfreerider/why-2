@@ -327,29 +327,84 @@ namespace Why.Economy.Layers
             capitalPlate = GraphMaterials.Raw(GraphMaterials.Surface(Color.white, 1, 3251)); capitalPlate.SetFloat("_EdgeSoft", 0);
             AddMesh("Capital plate", mesh, capitalPlate).transform.SetParent(capital.transform, false);
         }
-        /// <summary>The ties between the groups of the hills, those between the same two hills as one road.</summary>
-        CutPiece ties; readonly Bands tieRoads=new Bands(); readonly Cut tieCut=new Cut{Fill=.22f};
+        /// <summary>The ties between the groups of the hills, those between the same two hills as one road; where one group
+        /// betrays another, those two have a road of their own, wider and higher than the rest, with a white stone at each
+        /// end, and the others are muted so that it is found at a glance.</summary>
+        CutPiece ties; readonly Bands tieRoads=new Bands(), cheatRoad=new Bands(); readonly Cut tieCut=new Cut();
+        /// <summary>How much of all the meetings between hills the roads carry, of 100, and in how many roads.</summary>
+        public static (int roads,int of100) Ties { get; private set; }
+        readonly List<HillLabel> cheatNames=new List<HillLabel>(2); Vector3 cheats,cheated; int cheatFrom=-1,cheatTo=-1; int namedCheat=-1;
         void Social()
         {
             var season = userSeason ?? (LandView.ShowBetrayal ? LandService.Betrayal(false) ?? snapshot.Society : snapshot.Society);
             Shown=season;
             if (season == null) return;
             int round = Mathf.Clamp(LandView.Round,0,season.Rounds);
-            tieRoads.Clear();
+            var cheat=season.Incident;
+            tieRoads.Clear();cheatRoad.Clear();
             for (int e=0;e<season.PairA.Length;e++)
             {
                 int a=season.PairA[e],b=season.PairB[e];
+                float c=(season.CoopAB[round][e]+season.CoopBA[round][e])*.5f;
+                if (cheat is Incident pair && (a==pair.From&&b==pair.To || a==pair.To&&b==pair.From))
+                {
+                    // rose as long as either of the two cheats
+                    float least=Mathf.Min(season.CoopAB[round][e],season.CoopBA[round][e]);
+                    cheatRoad.Add(0,0,Current.People[pair.From],Current.People[pair.To],1,Color.Lerp(Rose,Blue,least*least));
+                    continue;
+                }
                 if (EconomyState.SelectedPlayer >= 0 && a != EconomyState.SelectedPlayer && b != EconomyState.SelectedPlayer) continue;
                 if (season.Exposure[round][e] < .08f) continue;
-                float c=(season.CoopAB[round][e]+season.CoopBA[round][e])*.5f;
                 int from=Current.IndustryOf[a],to=Current.IndustryOf[b];if(from==to)continue;if(from>to){int swap=a;a=b;b=swap;}
-                tieRoads.Add(Bands.Pair(from,to,false),0,Current.People[a],Current.People[b],season.Exposure[round][e],Color.Lerp(Rose,Blue,c));
+                Color colour=Color.Lerp(Rose,Blue,c);
+                if(cheat.HasValue){colour.r*=.25f;colour.g*=.25f;colour.b*=.25f;}
+                tieRoads.Add(Bands.Pair(from,to,false),0,Current.People[a],Current.People[b],season.Exposure[round][e],colour);
             }
             var look=Bands.Look.Usual;look.Most=24;look.Widest=3.2f;look.Points=false;look.Rise=2;look.Arch=.16f;
-            tieCut.Clear();tieRoads.Fill(tieCut,Current,look);
-            if(ties==null)ties=new CutPiece(content.transform,"Ties");
+            look.Light=cheat.HasValue?.15f:.5f;
+            tieCut.Clear();tieCut.Fill=cheat.HasValue?.2f:.4f;tieRoads.Fill(tieCut,Current,look);
+            Ties=(tieRoads.Count,Mathf.RoundToInt(100*tieRoads.Drawn));
+            cheatFrom=cheat?.From??-1;cheatTo=cheat?.To??-1;
+            if(cheat.HasValue)
+            {
+                look.Widest=5;look.Rise=24;look.Arch=.3f;look.Light=1;
+                tieCut.Fill=.85f;cheatRoad.Fill(tieCut,Current,look);
+                cheats=Current.People[cheatFrom]+Vector3.up*3;cheated=Current.People[cheatTo]+Vector3.up*3;
+                Color white=HillPresets.White;
+                tieCut.Stone(cheats,3.2f,white);tieCut.Stone(cheated,3.2f,white);
+            }
+            if(ties==null)ties=new CutPiece(content.transform,"Ties",null,Cut.Ground());
             tieCut.Into(ties.Mesh,2000);
             roundVersion=LandView.RoundVersion;
+        }
+        /// <summary>The two of a betrayal by name, at their stones; set only when the pair or the view changes.</summary>
+        void NameCheat(bool show,CameraRig rig)
+        {
+            show&=cheatFrom>=0;
+            int of=show?cheatFrom*4096+cheatTo:-1;
+            if(of==namedCheat)return;
+            namedCheat=of;
+            if(!show){HillLabels.Clear(cheatNames);return;}
+            cheatNames.Clear();
+            // the two stand close: their names go to either side, so that neither covers the road between them
+            var view=rig.Cam;
+            bool first=view.WorldToScreenPoint(frame.World(cheats)).x<=view.WorldToScreenPoint(frame.World(cheated)).x;
+            cheatNames.Add(Named("Cheats its partner",cheatFrom,cheats,first?-1:1,1));
+            cheatNames.Add(Named("Trusted it",cheatTo,cheated,first?1:-1,0));
+            HillLabels.Set(cheatNames,cheatNames);
+            HillLabel Named(string what,int player,Vector3 at,int side,int rank)
+            {
+                Player p=snapshot.Players.Players[player];
+                var data=LandService.Model.Data;
+                int party=SocialSeason.Majority(p);
+                string who=data.GroupsFile.Groups[(int)p.Group].Name+(party==0?", Democrats":party==1?", Republicans":"")+(p.Anchor>=0?"\n"+data.Industries[p.Anchor].Name:"");
+                return new HillLabel
+                {
+                    Text="<b>"+what+"</b>\n"+who,At=at,Role=LabelRole.Name,Rank=3000+rank,OnTop=true,Part="hills.ties",
+                    Plate=EconomyStyle.Roles.Encoded(EconomyStyle.Roles.InkBacking),PixelOffset=new Vector2(side*190,0),
+                    Fallbacks=new[]{new Vector2(side*190,56),new Vector2(side*190,-56),new Vector2(0,side*70)},
+                };
+            }
         }
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
@@ -392,6 +447,7 @@ namespace Why.Economy.Layers
             }
             Pick(rig.Cam,mind);
             NameHills(view);
+            NameCheat(social,rig);
         }
         void Pick(Camera camera,bool mind)
         {
@@ -515,7 +571,7 @@ namespace Why.Economy.Layers
             if(capitalPlate)Destroy(capitalPlate);
             foreach(var mesh in meshes)if(mesh)Destroy(mesh);
             if(content)Destroy(content);
-            meshes.Clear();renderers.Clear();labels.Clear();crowns.Clear();bySize.Clear();HillLabels.Clear(this);namedIn=null;nearHill=extraHill=-1;capital=null;capitalText=null;capitalPlate=null;
+            meshes.Clear();renderers.Clear();labels.Clear();crowns.Clear();bySize.Clear();HillLabels.Clear(this);namedIn=null;nearHill=extraHill=-1;HillLabels.Clear(cheatNames);namedCheat=cheatFrom=cheatTo=-1;capital=null;capitalText=null;capitalPlate=null;
         }
         void OnDestroy(){LandService.Changed-=Rebuild;Clear();Current=null;Shown=null;HoverIndustry=HoverPlayer=-1;HoverOwner=null;}
     }

@@ -240,9 +240,10 @@ namespace Why.Economy.Layers
                 // captions give for their data. In the supply chains' view the crest's line and a crown ran through it, with no
                 // plate there (the view is not one of the wave's), and the chip carries the year.
                 if (e.text == crestName && (view == HillRegimeLayer.View || view == "ladder" || view == "rivers" || view == "capture" || view == "social" || view == "roots")) show = false;
-                // the layers view names its layers and industries and nothing besides, the class view its groups: the year chip
-                // carries the year there
-                if ((view == "landscape" && (e.text == crestName || wakeName != null && e.text == wakeName.Text)) || view == "people" && e.text == crestName) show = false;
+                // the layers view names its layers and industries and nothing besides, the views of the groups their own: the year
+                // chip carries the year there
+                if ((view == "landscape" && (e.text == crestName || wakeName != null && e.text == wakeName.Text)) ||
+                    (view == "people" || view == "society" || view == "betrayal") && e.text == crestName) show = false;
                 e.text.gameObject.SetActive(show);
                 if (show) e.text.transform.rotation = rig.Cam.transform.rotation;
             }

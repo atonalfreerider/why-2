@@ -38,14 +38,16 @@ Half an hour, in this order. **New since 22 December** is marked with a star. Th
 
 ### Known, no need to report
 
-- *Clock:* zoomed into Rome the key speaks of matter; some streams carry a name from a later time; nothing says which side of a stream is women and which is men; six portraits are cut at the head; the tour describes a few things that cannot be seen; in "Early Earth" on a wide screen the village stands across the line of life; at a stop between two sizes three times "× 10" stands beside "5,000 times wider".
-- *Famous lives* follow a typical curve for the age, not that person's own story.
-- *Map:* past years show the gates of today; a press on a person sometimes picks the neighbour. Upright, as on a phone, the map is small and picking a land loses the panel.
-- *Tree:* upright, the wood behind is a thicket; some steel collars beside the open rings are left over; upright, words overlap under "What may come?".
-- *A person:* the near hand's small slabs lie loose; on a phone the child stands far off, and the founder's cake hides some of those who work.
-- *What next:* on the way from "Next year" to another tab the edge glides a little to the left instead of standing still; in tests of the past the steepest roads run under the search box.
-- *Headset:* not tried on a device since the redesign.
-- *Voice:* none for the present yet. The tour's words are the recorded ones and no longer fit in five places.
+- *Clock:* six portraits are cut at the head (they need a download, see the decisions). In three places of the tour the recorded words describe what cannot be seen; new ones wait for the voice. "Life", "Civilizations" and "Everything" show no formulas yet.
+- *Famous lives* follow a typical curve for the age, not that person's own story; the card says so.
+- *Map:* upright, as on a phone, it is a small strip. In 1990 Japan looks larger than the Soviet Union, though its number is smaller. India shows a little more red than its number says.
+- *A person:* a child reads as a small adult; the slabs of the road are large.
+- *The older economy scene:* its people are heads now, but the ladder, the bedrock, "Where do you stand?" and the overview are still drawn in many lines.
+- *Very small phones* (540 x 960): a few words lie over roots and rings.
+- *Not tried:* a real phone, a finger, a headset. Upright was a window on the desktop.
+- *Voice:* none for the present, none for the new stop "The rules".
+
+What is open part by part, worst first: [findings/](findings/).
 
 ### What helps most to hear
 
@@ -67,7 +69,7 @@ Say it in any session, as it comes. That session writes it into `Docs/handoff/or
 
 > Track 1. Read Docs/handoff/README.md and Docs/handoff/1-theory.md, then start with part 8.
 
-> Track 2, package A. Read Docs/handoff/README.md and Docs/handoff/2-coding.md, then do the package.
+> Track 2. Read Docs/handoff/README.md and Docs/handoff/2-coding.md, then take the first line of the table in part 5 that nobody works on.
 
 > Track 3. Read Docs/handoff/README.md and Docs/handoff/3-video.md, then write V1.
 
@@ -80,7 +82,7 @@ claude --model opus --effort xhigh
 ```
 
 ```bash
-claude --worktree package-a --model sonnet --effort medium
+claude --worktree phone --model sonnet --effort high
 ```
 
 Small jobs need no session of their own: track 1 can hand them to a helper on the smaller model and gets the answer back. On the owner's computer three are set up for that, `coder`, `scriptwriter` and `researcher` (files in `.claude/agents/`, not in Git): "let the researcher do R3".

@@ -453,7 +453,7 @@ namespace Why.Frontier
         static readonly Look[] tall =
         {
             new Look(0, 0.36f, -0.06f, 3.40f, 11, -128), new Look(0, 0.60f, 0.10f, 2.75f, 12, -124), new Look(0, 0.66f, 0.08f, 2.05f, 9, -136),
-            new Look(0, 0.25f, -0.05f, 4.6f, 24, -126), new Look(1.0f, 2.55f, -0.37f, 13.2f, -5, -1.1f), new Look(0, 0.40f, 1.20f, 6.4f, 26, -130), new Look(0, 0.55f, 0.15f, 7.0f, 14, -130)
+            new Look(0, 0.25f, -0.05f, 4.6f, 24, -126), new Look(1.0f, 2.55f, -0.37f, 13.2f, -5, -1.1f), new Look(-0.2f, 0.40f, 1.45f, 7.4f, 26, -130), new Look(0, 0.55f, 0.15f, 7.0f, 14, -130)
         };
 
         /// <summary>A screen longer than those these views were made for shows more above and below, not less at the sides.</summary>

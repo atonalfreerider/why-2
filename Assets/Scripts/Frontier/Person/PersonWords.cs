@@ -1019,16 +1019,38 @@ namespace Why.Frontier
         }
 
         /// <summary>
-        /// On a screen held upright the three lines end close to each other and close to the edge: twenty years are written over the end of their
-        /// line, ten under theirs, and five under theirs and to the left of the ten.
+        /// On a screen held upright the three lines end close to each other and close to the edge: each year is written under the near end of
+        /// its line, to the right of the year before it, and the first of them to the right of the way down.
         /// </summary>
         Vector3 Year(int i, Vector3 ends)
         {
             Vector2 p = PersonRoot.Seen(ends);
-            float wide = Broad(YearText[1], 14 * larger), last = PersonRoot.Width - 24 - wide / 2, x = Mathf.Min(p.x, last);
+            float wide = Broad(YearText[i], 14 * larger), x = Mathf.Min(p.x, PersonRoot.Width - 24 - wide / 2), y = p.y + 13;
+            // the two that are written one after the other keep a letter's room between them
+            x = Mathf.Max(x, (i == 0 ? Down(y + 16) : yearEnd) + 16 + wide / 2);
             if (i == 2 && PersonCast.Now != null && PersonCast.Now.Child > 0.5f) x = Mathf.Min(x, PersonRoot.Seen(PersonCast.Now.Small).x - 26 - wide / 2);
-            if (i == 0) x = Mathf.Min(p.x - 26, Mathf.Min(PersonRoot.Seen(new Vector3(ends.x, ends.y, 0.16f + PersonLaw.Ahead(10))).x, last) - wide - 16);
-            return PersonRoot.Spot(x, p.y + (i == 2 ? -16 : 13));
+            yearEnd = x + wide / 2;
+            return PersonRoot.Spot(x, y);
+        }
+
+        float yearEnd;
+
+        /// <summary>How far to the right the way down reaches at this height of the picture; far to the left where it does not come by there.</summary>
+        static float Down(float y)
+        {
+            PersonFieldLayer field = PersonFieldLayer.Now;
+            float right = -1e4f;
+            for (int k = 1; k <= 24 && field != null; k++)
+            {
+                if (!field.Road(PersonRoads.Sinks, k / 24f * PersonRoads.Far, out Vector3 at, out float half)) break;
+                for (int side = -1; side <= 1; side += 2)
+                {
+                    Vector2 edge = PersonRoot.Seen(at + new Vector3(side * half, 0, 0));
+                    if (Mathf.Abs(edge.y - y) < 30) right = Mathf.Max(right, edge.x);
+                }
+            }
+
+            return right;
         }
 
         // ---------------------------------------------------------------- what lies behind words

@@ -644,7 +644,9 @@ namespace Why.Frontier
 
                 if (!here) continue;
                 bool tall = PersonRoot.Upright;
-                TextAlignmentOptions align = tall ? TextAlignmentOptions.Center : TextAlignmentOptions.Left;
+                // upright too the two ways that end side by side have their words beside their ends; the others stand over or under theirs
+                bool beside = !tall || i < 2;
+                TextAlignmentOptions align = beside ? TextAlignmentOptions.Left : TextAlignmentOptions.Center;
                 if (s.Align != align)
                 {
                     s.Align = align;
@@ -657,11 +659,11 @@ namespace Why.Frontier
                 bool walked = f.Trail > 0.5f && (i == 3 ? f.Road == PersonRoads.Steep : f.Comes == i) || f.Point > 0.5f && (i == 3 && f.Pointed == PersonRoads.Steep || i == 0 && f.Pointed == PersonRoads.Up);
                 s.Color = walked ? Bright : Faint;
                 Vector3 stands = f.Origin + at;
-                if (tall) stands = PersonRoot.Within(stands, 165, 0.5f);
+                if (tall) stands = beside ? PersonRoot.Within(stands, 135) : PersonRoot.Within(stands, 165, 0.5f);
                 Vector3 world = PersonRoot.Stage.TransformPoint(stands);
                 // at the far end of their road, beside the last plate
                 // (over the broad road they clear the walker who stands at its end)
-                Vector2 off = tall ? new Vector2(0, i == 0 ? 30 : i == 1 ? 88 : i == 2 ? -34 : 24) : i == 0 ? new Vector2(14, 4) : i == 1 ? new Vector2(34, 8) : i == 2 ? new Vector2(16, -6) : new Vector2(14, 4);
+                Vector2 off = tall ? i == 0 ? new Vector2(12, 14) : i == 1 ? new Vector2(12, -6) : new Vector2(0, i == 2 ? -34 : 24) : i == 0 ? new Vector2(14, 4) : i == 1 ? new Vector2(34, 8) : i == 2 ? new Vector2(16, -6) : new Vector2(14, 4);
                 if ((s.Data - world).sqrMagnitude > 1e-12f || s.PixelOffset != off)
                 {
                     s.Data = world;

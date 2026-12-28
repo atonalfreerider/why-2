@@ -17,7 +17,7 @@ modeled, not measured; the graph is an education tool about cause and effect, no
 * `items` are the bands of the red layer. `rank` orders them radially (0 = innermost = Earth). Bands with
   `inPath` form our lineage, nested through `parent`: universe -> Laniakea Supercluster -> Virgo
   Supercluster -> Local Group -> Milky Way -> solar nebula -> Sun -> Earth.
-* `sizeM` (diameter, metres) says on which shell of space a body stands, and with `massKg` its density: its matter minus
+* `sizeM` (diameter, metres) says at which size of space a body stands, and with `massKg` its density: its matter minus
   what formed out of it, over its volume minus theirs, from about 3x10^30 atoms/m^3 for Earth to 2x10^5 between the
   stars and ~0.3 between the galaxies. The bodies' cards quote it.
 * `bound: false` marks structures gravity does not hold together (superclusters, the universe). In the picture gravity
@@ -26,12 +26,14 @@ modeled, not measured; the graph is an education tool about cause and effect, no
 * Where a size stands at a time is the law of space (`Scripts/Matter/SpaceLaw.cs`). Our own line always has the size of
   our own place: everything we can see at the first light (380,000 years after the Big Bang), the Earth (1.27x10^7 m
   across) when it forms 4.54 billion years ago, a person when people begin 2.8 million years ago, evenly along the clock
-  between them. The shell of a size leaves the line when the line has that size and then swings outward exponentially.
+  between them. The blade of a size leaves the line when the line has that size, runs with it at first, then turns over
+  and bends outward and back, exponentially.
 * What gravity does not hold also grows by the measured scale factor: a flat Lambda-CDM universe (Omega_Lambda 0.69,
   1/H0 = 14.4 Gyr). It leaves out radiation, which still counted at the first light: by it space has grown 1,275 times
   since, measured are about 1,090 (0.07 powers of ten apart). The texts say 1,100.
 * **Measured:** the sizes, masses and dates in this file and the scale factor. **Chosen for the picture:** how fast it
-  closes in on us between those moments, how far a shell swings, the sizes our line has at the ends of the views Cosmos,
+  closes in on us between those moments, how far a blade runs with us and how far it bends back, the sizes our line has at
+  the ends of the views Cosmos,
   Stars and Early Earth (`SpaceLaw.Of`), and how large the bodies are drawn (`MatterBodiesLayer.Spots`).
 * `epochs` are cosmic and geologic markers (Big Bang ... Chicxulub impact).
 * Sources: Planck 2018; Tully et al. 2014 (*The Laniakea supercluster of galaxies*, Nature);

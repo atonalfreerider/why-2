@@ -29,6 +29,7 @@ futures person=none node=nvidia fate=10 bare=1 wait=9
 @1024x576
 z1 view=frontier bare=1 wait=1
 months mode=next tab=months bare=1 wait=7
+wins mode=next tab=wins bare=1 wait=7
 next mode=next tab=year bare=1 wait=6
 stays tab=stays date=3 bare=1 wait=6
 clocks tab=clocks ran=1 bare=1 wait=9

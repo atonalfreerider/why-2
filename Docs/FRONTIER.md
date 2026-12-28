@@ -439,11 +439,13 @@ The Tree has words of its own: `mode=why` or `next`, `node=nvidia` (`none` lets 
 `stop=electricity month=3` (or a land, `TWN`), `fate=10` (years ahead, for the node that is picked), `person=hospital-nurse`, `door=future`,
 `year=1900`. Only one of them has the stage at a time.
 
-"What next" has a word for each picture beside the rivers, `tab=months`, `year`, `stays`, `clocks`, `said` or `none`, and `group=` for a river by its own name. On them:
+"What next" has a word for each picture beside the rivers, `tab=months`, `wins`, `year`, `stays`, `clocks`, `said` or `none`, and `group=` for a river by its own name. On them:
 "Old clocks" takes `clock=lynx` (one clock; `none` goes back to the map of all), `run=2` (its third old year), `ran=.6` (how far the years have run; 1
 is the end), `point=lynx` (the pointer rests on it) and `unfold=1` (the reason and the sources). "Who stays" takes `stays=firms` (or `states`, `richest`),
 `date=3` (the third date after today), `head=fra` (its card) and `solo=fra,.6` (one head alone, as solid as 60 in 100). "Six months" takes `months=machines` (a group;
-`at-a-glance`, `yes-or-no`), `sheet=2` (its second twelve lanes), `trend=metr-50-nov` (one line, large) and `question=le-pen` (its card; `none` closes either). The coming years of a firm or a
+`at-a-glance`, `yes-or-no`), `sheet=2` (its second twelve lanes), `trend=metr-50-nov` (one line, large) and `question=le-pen` (its card; `none` closes either). "What holds" takes `wins=firms` (a page;
+`at-a-glance`, `states`, `persons`, `change`, `record`), `winsheet=2` (the next rows, or in times of change the next of every kind), `idea=habit-of-buyers` and
+`voice=metaculus` (a card by the id of the file; `none` closes it) and `winscroll=.5` (how far down the card is read). The coming years of a firm or a
 state open with `coming=nvidia` or `coming=CHN`; `side=2` turns to their second side, `about=1` says how they were found.
 
 The rules under the Big Bang take `root=stays` (`cheapest`, `likely`, `grows`, `reaches`: near one of the five questions), `rule=light-cone` (the pointer

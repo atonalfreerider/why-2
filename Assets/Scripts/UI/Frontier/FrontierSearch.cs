@@ -521,9 +521,9 @@ namespace Why.UI
             }
 
             nothing.gameObject.SetActive(count == 0);
-            // a law's name and whose it is, or a line of the next six months, are longer than a place's: the list grows for them on a wide screen
+            // a law's name and whose it is, a line of the next six months, or an idea of what holds, are longer than a place's: the list grows for them on a wide screen
             bool grows = false;
-            for (int i = 0; i < count; i++) grows |= found[i].Pick?.Data is Why.Laws.Law || found[i].Pick?.Kind == Why.Laws.MonthsLayer.Kind;
+            for (int i = 0; i < count; i++) grows |= found[i].Pick?.Data is Why.Laws.Law || found[i].Pick?.Kind == Why.Laws.MonthsLayer.Kind || Why.Laws.WinsLayer.Its(found[i].Pick);
             if (beside) Widen(grows ? 440 : Width);
             Size();
         }

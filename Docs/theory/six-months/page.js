@@ -106,6 +106,22 @@ const loose = (l, many, X, Y, w, h, seed = 0) => Array.from({ length: many }, (_
 // ------------------------------------------------------------------ the fourteen, through a head
 
 const head = `<path d="M17 13L31 3L47 9L31 22Z"/><path d="M47 9L56 25L41 31L31 22Z" opacity=".78"/><path d="M17 13L8 29L20 37L31 22Z" opacity=".9"/><path d="M20 37L31 22L41 31L38 45L26 47Z"/><path d="M56 25L55 42L38 45L41 31Z" opacity=".62"/><path d="M8 29L5 41L11 45L13 57L26 47L20 37Z" opacity=".84"/><path d="M13 57L17 63L28 62L38 45L26 47Z" opacity=".7"/><path d="M55 42L49 55L50 72L30 74L28 62L38 45Z" opacity=".5"/>`;
+/** The counted road as two paths, solid and thin. Where most of a year lies between two counts, only the two counts are solid. P: [year of the count, x, y]. */
+function counted(P, record) {
+  const f = (...n) => n.map(v => v.toFixed(1)).join(' ');
+  let solid = `M${f(P[0][1], P[0][2])}`, thin = '';
+  for (let k = 1; k < P.length; k++) {
+    const [t0, x0, y0] = P[k - 1], [t, x, y] = P[k];
+    if (record) solid += `H${f(x)}V${f(y)}`;
+    else if (t - t0 <= 0.8) solid += `L${f(x, y)}`;
+    else {
+      const long = Math.hypot(x - x0, y - y0), m = Math.min(9, long * 0.2) / long, a = f(x0 + (x - x0) * m, y0 + (y - y0) * m), b = f(x - (x - x0) * m, y - (y - y0) * m);
+      solid += `L${a}M${b}L${f(x, y)}`, thin += `M${a}L${b}`;
+    }
+  }
+  return [solid, thin];
+}
+
 const fourteen = LINES.filter(l => l.glance).sort((a, b) => b.middle / b.now - a.middle / a.now);
 function glance() {
   const W = $('glance').clientWidth, small = W < 900, H = small ? 380 : 520, left = small ? 6 : 86, right = small ? 6 : 408, from = 2024.94;
@@ -115,10 +131,10 @@ function glance() {
   fourteen.forEach((l, n) => {
     const all = l.points.map(p => [p[0], Math.log10(p[1] / l.now)]), k = all.findIndex(p => p[0] >= from), at = all.slice(k), last = at[at.length - 1];
     // a line that began earlier comes in at the edge, on the way between its two counts
-    if (k > 0) { const [a, b] = [all[k - 1], all[k]]; at.unshift([from, a[1] + (from - a[0]) / (b[0] - a[0]) * (b[1] - a[1])]); }
-    const road = `M${at.map(p => `${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join('L')}`, paint = tint(l.made);
-    s += `<g class="road" data-id="${l.id}"><path d="${road}" fill="none" stroke="transparent" stroke-width="14"/><path d="${road}" fill="none" stroke="${paint}" stroke-width="${small ? 3.4 : 5}" stroke-dasharray="26 3"/>
-<path d="M${X(last[0])} ${Y(last[1])}H${mid}" fill="none" stroke="${paint}" stroke-width="2" stroke-dasharray="6 4"/><path fill="${paint}" d="${loose(l, small ? 26 : 44, X, v => Y(v - Math.log10(l.now)), small ? 5 : 8, small ? 1.6 : 2.3, n)}"/></g>`;
+    if (k > 0) { const [a, b] = [all[k - 1], all[k]]; at.unshift([from, a[1] + (from - a[0]) / (b[0] - a[0]) * (b[1] - a[1]), a[0]]); }
+    const [road, thin] = counted(at.map(p => [p[2] ?? p[0], X(p[0]), Y(p[1])])), paint = tint(l.made);
+    s += `<g class="road" data-id="${l.id}"><path d="${road}${thin}" fill="none" stroke="transparent" stroke-width="14"/><path d="${road}" fill="none" stroke="${paint}" stroke-width="${small ? 3.4 : 5}" stroke-dasharray="26 3"/>
+<path d="${thin}M${X(last[0])} ${Y(last[1])}H${mid}" fill="none" stroke="${paint}" stroke-width="2" stroke-dasharray="6 4"/><path fill="${paint}" d="${loose(l, small ? 26 : 44, X, v => Y(v - Math.log10(l.now)), small ? 5 : 8, small ? 1.6 : 2.3, n)}"/></g>`;
   });
   const big = small ? 1.25 : 1.9;
   s += `<g transform="translate(${mid + 31 * big} ${Y(0) - 34 * big}) scale(${-big} ${big})"><path d="M17 13L31 3L47 9L56 25L55 42L49 55L50 72L30 74L28 62L17 63L13 57L11 45L5 41L8 29Z" fill="var(--bg)"/><g fill="var(--mind)">${head}</g></g>`;
@@ -146,8 +162,8 @@ $('lines').onclick = e => { const b = e.target.closest('.row'); if (b) show(b.da
 function spark(l, W, H) {
   const from = Math.max(2024.9, l.points[0][0]), past = l.points.filter(p => p[0] >= from - 0.02), all = [...past.map(p => deep(l, p[1])), deep(l, l.eighty[0]), deep(l, l.eighty[1])];
   const low = Math.min(...all), high = Math.max(...all), X = t => 2 + (t - 2024.9) / (end - 2024.9) * (W - 6), Y = v => H - 5 - (v - low) / (high - low || 1) * (H - 10);
-  const at = past.map((p, k) => `${k ? (l.record ? `H${X(p[0]).toFixed(1)}V` : `L${X(p[0]).toFixed(1)} `) : `M${X(p[0]).toFixed(1)} `}${Y(deep(l, p[1])).toFixed(1)}`).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${at}" fill="none" stroke="${tint(l.made)}" stroke-width="2.4"/><path d="M${X(today)} 2V${H - 2}" stroke="var(--hush)"/><path fill="${tint(l.made)}" d="${loose(l, 18, X, Y, 3, 1.1)}"/></svg>`;
+  const [at, thin] = counted(past.map(p => [p[0], X(p[0]), Y(deep(l, p[1]))]), l.record);
+  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${at}" fill="none" stroke="${tint(l.made)}" stroke-width="2.4"/><path d="${thin}" fill="none" stroke="${tint(l.made)}" stroke-width="1.3" stroke-dasharray="4 3"/><path d="M${X(today)} 2V${H - 2}" stroke="var(--hush)"/><path fill="${tint(l.made)}" d="${loose(l, 18, X, Y, 3, 1.1)}"/></svg>`;
 }
 
 /** Shows one line above the list of its group. */
@@ -185,22 +201,23 @@ function marks(l, low, high) {
   return out;
 }
 function plot(l) {
-  const box = $('plot'), W = box.clientWidth, small = W < 560, H = small ? 300 : 390, left = small ? 76 : 92, from = Math.max(2023.6, l.points[0][0]), past = l.points.filter(p => p[0] >= from);
+  const box = $('plot'), W = box.clientWidth, small = W < 560, H = small ? 300 : 390, from = Math.max(2023.6, l.points[0][0]), past = l.points.filter(p => p[0] >= from);
   const hollow = (l.past || []).filter(p => p[1] >= from), all = [...past.map(p => p[1]), l.now, ...l.eighty, ...hollow.map(p => p[2])].map(v => deep(l, v));
   let low = Math.min(...all), high = Math.max(...all);
   const room = (high - low || 1) * 0.08;
   low -= room, high += room;
   if (l.scale === 'share') low = Math.max(0, low), high = Math.min(103, high);
-  const X = t => left + (t - from) / (end - from) * (W - left - 14), Y = v => 16 + (high - v) / (high - low) * (H - 54), paint = tint(l.made), back = v => tens(l) ? 10 ** v : v;
-  let s = marks(l, low, high).map(v => `<line x1="${left}" x2="${W - 14}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${left - 8}" y="${Y(v) + 4}" text-anchor="end">${esc(told(l, back(v)))}</text>`).join('');
-  const at = past.map((p, k) => `${k ? (l.record ? `H${X(p[0]).toFixed(1)}V` : `L${X(p[0]).toFixed(1)} `) : `M${X(p[0]).toFixed(1)} `}${Y(deep(l, p[1])).toFixed(1)}`).join('');
-  s += `<path d="${at}" fill="none" stroke="${paint}" stroke-width="4.5"/><path d="M${X(past[past.length - 1][0])} ${Y(deep(l, l.now))}H${X(today)}" stroke="${paint}" stroke-width="2.4" stroke-dasharray="7 5" fill="none"/>`;
+  const paint = tint(l.made), back = v => tens(l) ? 10 ** v : v, scale = marks(l, low, high), left = Math.max(small ? 60 : 92, 16 + 7.6 * Math.max(...scale.map(v => told(l, back(v)).length)));
+  const X = t => left + (t - from) / (end - from) * (W - left - 14), Y = v => 16 + (high - v) / (high - low) * (H - 54);
+  let s = scale.map(v => `<line x1="${left}" x2="${W - 14}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${left - 8}" y="${Y(v) + 4}" text-anchor="end">${esc(told(l, back(v)))}</text>`).join('');
+  const [at, thin] = counted(past.map(p => [p[0], X(p[0]), Y(deep(l, p[1]))]), l.record);
+  s += `<path d="${at}" fill="none" stroke="${paint}" stroke-width="4.5"/><path d="${thin}M${X(past[past.length - 1][0])} ${Y(deep(l, l.now))}H${X(today)}" stroke="${paint}" stroke-width="2.4" stroke-dasharray="7 5" fill="none"/>`;
   for (const p of hollow) { const x = X(p[1]), y = Y(deep(l, p[2])); s += `<path d="M${x} ${y - 6}L${x + 6} ${y}L${x} ${y + 6}L${x - 6} ${y}Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/>`; }
   s += `<path fill="${paint}" d="${loose(l, 90, X, Y, small ? 5 : 8, small ? 1.7 : 2.4)}"/><path d="M${X(today)} 8V${H - 38}" stroke="var(--ink)" stroke-width="2.4"/>`;
   s += `<path d="M${X(end) - 26} ${Y(deep(l, l.middle))}H${X(end) + 6}" stroke="var(--ink)" stroke-width="3"/>`;
   for (let y = Math.ceil(from); y < 2027; y++) if (X(today) - X(y) > 60 && X(y) - left > 8) s += `<text x="${X(y)}" y="${H - 12}" text-anchor="middle">${y}</text>`;
   s += `<text class="strong" x="${X(today)}" y="${H - 12}" text-anchor="middle">today</text><text x="${W - 4}" y="${H - 12}" text-anchor="end">${X(end) - X(today) > 92 ? 'June 2027' : X(end) - X(today) > 60 ? 'June' : ''}</text>`;
-  box.innerHTML = `<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`${l.name}: ${nowIs(l)} now, ${coarse(l, l.middle)} by 30 June 2027 in the middle, ${range(l)}`)}">${s}</svg><p class="small">Solid: counted. Loose: thrown from our range. The short bar: the middle.${hollow.length ? ' Hollow: where our rule would have pointed, three to six months before.' : ''}</p>`;
+  box.innerHTML = `<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`${l.name}: ${nowIs(l)} now, ${coarse(l, l.middle)} by 30 June 2027 in the middle, ${range(l)}`)}">${s}</svg><p class="small">Solid: counted. Loose: thrown from our range. The short bar: the middle.${thin ? ' Thin: not counted in between.' : ''}${hollow.length ? ' Hollow: where our rule would have pointed, three to six months before.' : ''}</p>`;
   const svg = box.firstChild;
   svg.onpointermove = e => {
     const x = e.clientX - svg.getBoundingClientRect().left, near = past.reduce((m, p) => Math.abs(X(p[0]) - x) < Math.abs(X(m[0]) - x) ? p : m, past[0]);

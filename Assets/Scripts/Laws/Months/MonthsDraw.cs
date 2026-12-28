@@ -41,11 +41,15 @@ namespace Why.Laws
         /// <summary>The seconds a picture takes to come: the counted from left to right, then what may come out of today.</summary>
         const float RoadComes = 0.5f, AheadComes = 0.45f;
 
+        /// <summary>From this many years between two counts on, what lies between them is not drawn as if it had been counted.</summary>
+        const float LongUncounted = 0.8f;
+
         static ClockMesh.Style Solid(Road r, float bright = 1) => ClockMesh.Style.Of(r.Tier, bright * (r.Tier == ClockMesh.White ? 0.66f : r.Tier == ClockMesh.Mind ? 1.18f : 1.1f));
 
         /// <summary>
         /// The counted road from a year to today: a plate for each step of the count, with a small gap between them; steps too short to be
         /// seen lie together in one plate. After the last count thin plates lead on to today: nothing was counted there, it stands as it stood.
+        /// Thin plates lead also from one count to the next where most of a year lies between them; the two counts themselves stay solid.
         /// </summary>
         /// <param name="aside">How far the road is moved up or down at a year, or null.</param>
         /// <param name="slim">How much of its breadth the road keeps at a year, or null: all.</param>
@@ -65,8 +69,11 @@ namespace Why.Laws
 
             Vector2 a = At(first, MonthsBook.At(r.Data, first));
             r.Way.Add(a);
+            float before = p[0][0];
             foreach (float[] c in p)
             {
+                float since = c[0] - before;
+                before = c[0];
                 if (c[0] <= first) continue;
                 Vector2 b = At(c[0], c[1]);
                 if (steps)
@@ -81,7 +88,8 @@ namespace Why.Laws
                 }
 
                 if ((b - a).magnitude < shortest && c[0] < last) continue;
-                Piece(a, b);
+                if (since > LongUncounted) Over(a, b, c[0] - since >= first);
+                else Piece(a, b);
                 r.Way.Add(b);
                 a = b;
             }
@@ -104,6 +112,29 @@ namespace Why.Laws
                 }
 
                 r.Way.Add(end);
+            }
+
+            // from one count to the next over a long time without any: both ends solid, thin plates between them
+            void Over(Vector2 from, Vector2 to, bool counted)
+            {
+                Vector2 way = to - from;
+                float long_ = way.magnitude, mark = Mathf.Min(2.4f * thick, 0.2f * long_);
+                way /= long_;
+                if (counted) Piece(from, from + way * mark);
+                Piece(to - way * mark, to);
+                from += way * (counted ? mark : 0);
+                to -= way * mark;
+                int n = Mathf.Max(1, Mathf.RoundToInt((to - from).magnitude / (2.7f * thick)));
+                ClockMesh.Style thin = s;
+                thin.Bright *= 0.80f;
+                for (int i = 0; i < n; i++)
+                {
+                    Vector2 q = Vector2.Lerp(from, to, i / (float)n), e = Vector2.Lerp(from, to, (i + 1f) / n);
+                    if (q.y < y.Top || e.y < y.Top || q.y > y.Foot || e.y > y.Foot) continue;
+                    thin.At = 0.05f + RoadComes * Mathf.InverseLerp(left, right, q.x);
+                    thin.From = new Vector2(-10, 0);
+                    mesh.Plank(q + way * (0.5f * gap), e - way * (0.7f * gap), 0.46f * thick * (slim?.Invoke(Mathf.Lerp(start, today, Mathf.InverseLerp(left, right, q.x))) ?? 1), thin);
+                }
             }
 
             void Piece(Vector2 from, Vector2 to, float part = 1)

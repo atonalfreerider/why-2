@@ -19,7 +19,7 @@ namespace Why.Economy
     /// households, <c>person=12</c> a simulated person, <c>fear=.3</c> and <c>reason=.3</c> change the picked group's
     /// scenario. <c>turn=20 tilt=10 closer=.5</c> move the camera from the view's pose. <c>mouse=x,y</c> and
     /// <c>press=x,y</c> (shares of the screen), <c>wait=</c>, <c>film=12,.5</c> (so many pictures, that far apart),
-    /// <c>cue=1:group=next</c> (at that second of the film), <c>cost=0</c> (no measuring of the frame).
+    /// <c>cue=1:group=next</c> (at that second of the film), <c>cost=0</c> (no measuring of the frame), <c>bare=1</c> (no words).
     /// </summary>
     [GraphScenes(GraphScene.Economy)]
     public sealed class EconomyShots : GraphModule
@@ -53,6 +53,9 @@ namespace Why.Economy
                     return true;
                 case "person":
                     EconomyState.SetPerson(v == "none" ? -1 : (int)N(v));
+                    return true;
+                case "bare":
+                    FrontierShots.Bare(root, N(v) > 0);
                     return true;
                 case "fear":
                 case "reason":

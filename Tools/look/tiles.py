@@ -4,9 +4,9 @@
     python3 Tools/look/tiles.py --player ... --only stays,clocks            these alone
     python3 Tools/look/tiles.py --player ... --try DIR                      into DIR, to look at them first
 
-The lists are lists/tiles.txt and, for the scene "Your life", lists/tiles-life.txt: that one shows the made-up person, since a run
-that takes pictures never opens anybody's own file. "economy", the first drawing, keeps the picture it has. A new picture needs
-a new build before it is seen.
+The lists are lists/tiles.txt, lists/tiles-economy.txt for the first drawing and lists/tiles-life.txt for the scene "Your life": that
+one shows the made-up person, since a run that takes pictures never opens anybody's own file. A new picture needs a new build before
+it is seen.
 """
 import argparse
 import concurrent.futures
@@ -40,8 +40,10 @@ def main():
     with tempfile.TemporaryDirectory(prefix="tiles-", dir=pathlib.Path.home() / ".cache") as tmp:
         tmp = pathlib.Path(tmp)
         shots, runs = {}, []
-        if not only or only - {"life-story"}:
+        if not only or only - {"life-story", "economy"}:
             runs.append(("tiles.txt", args.player, tmp / "why"))
+        if not only or "economy" in only:
+            runs.append(("tiles-economy.txt", args.player, tmp / "economy", "--scene", "economy"))
         if not only or "life-story" in only:
             runs.append(("tiles-life.txt", args.player, tmp / "life", "--scene", "personal"))
         with concurrent.futures.ThreadPoolExecutor() as pool:  # both lists at the same time
@@ -55,7 +57,7 @@ def main():
             picture.resize(SIZE, Image.LANCZOS).save(to / (name + ".jpg"), quality=90, optimize=True)
             made.append(name)
     print(len(made), "pictures in", to, ":", ", ".join(made))
-    asked = {l.split()[0] for f in ("tiles.txt", "tiles-life.txt") for l in (HERE / "lists" / f).read_text().splitlines() if l.strip() and l[0] not in "@#z"}
+    asked = {l.split()[0] for f in ("tiles.txt", "tiles-economy.txt", "tiles-life.txt") for l in (HERE / "lists" / f).read_text().splitlines() if l.strip() and l[0] not in "@#z"}
     missing = sorted((only or asked) - set(made))
     if missing:
         print("NOT TAKEN:", ", ".join(missing))

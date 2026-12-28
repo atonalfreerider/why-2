@@ -68,7 +68,7 @@ namespace Why.Frontier
         public static bool Bared { get; private set; }
 
         /// <summary>Everything written on the screen goes, or comes back.</summary>
-        static void Bare(GraphRoot root, bool bare)
+        internal static void Bare(GraphRoot root, bool bare)
         {
             Bared = bare;
             foreach (Canvas c in UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include))

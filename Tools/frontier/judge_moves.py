@@ -69,9 +69,11 @@ def main():
     todo = [e for e in events if e["id"] not in done]
     if todo and not jev.available(): sys.exit("no Jev credential")
     failed = []
-    for key, out in jev.ask_each(ask, todo, 8, lambda e: e["id"], failed): done[key] = out
-    for j in done.values(): j["move"], j["inKind"] = decide(j)
-    json.dump(done, open(OUT, "w", encoding="utf-8"), indent=0, ensure_ascii=False)
+    def save():
+        for j in done.values(): j["move"], j["inKind"] = decide(j)
+        jev.save(OUT, done, indent=0, ensure_ascii=False)
+    for key, out in jev.ask_each(ask, todo, 8, lambda e: e["id"], failed): done[key] = out; save()
+    save()
     jev.stop_if_failed(failed, len(todo), OUT)
     print(f"{len(done)} moves judged ({len(todo)} new)")
     for e in events:

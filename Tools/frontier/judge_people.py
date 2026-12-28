@@ -59,7 +59,7 @@ def main():
     failed = []
     for got in jev.ask_each(ask, parts, 6, lambda part: f"{len(part)} people from {part[0][1]['handle']} on", failed):
         done.update(got)
-        json.dump(done, open(OUT, "w", encoding="utf-8"), indent=0, ensure_ascii=False)
+        jev.save(OUT, done, indent=0, ensure_ascii=False)
     jev.stop_if_failed(failed, len(parts), OUT)
     print(f"{len(done)} people judged ({len(todo)} new)")
 

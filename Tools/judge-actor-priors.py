@@ -357,6 +357,7 @@ def main():
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1)
         f.write("\n")
+    jev.written(OUT)
     print(f"Wrote {OUT} ({len(channels_out)} channels, {len(fame_out)} fame tiers, {len(archetypes_out)} archetypes, {total_tokens} tokens, model={out['model']})")
 
 

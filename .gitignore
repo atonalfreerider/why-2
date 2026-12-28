@@ -113,9 +113,6 @@ Tools/politics/.cache/
 # Companies roster pipeline cache (Wikipedia summaries, CompaniesMarketCap pages, Jev answers: Tools/companies/)
 Tools/companies/.cache/
 
-# Answers of a judging run that stopped (Tools/jev.py, ask_whole): the next run asks only for the rest
-Tools/.jev-kept/
-
 # Python bytecode caches (tools run with plain python3)
 __pycache__/
 *.pyc

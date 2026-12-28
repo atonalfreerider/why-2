@@ -112,8 +112,9 @@ def call_jev(state, questions):
         try:
             with urllib.request.urlopen(request, timeout=90) as response:
                 result = json.load(response)
-            if result.get("answers"):
+            if not jev.unanswered(result, questions):
                 return result
+            print(f"{state['company']['name']}: not every question answered", file=sys.stderr)
         except urllib.error.HTTPError as e:  # never print headers, the key or the raw server error
             print(f"{state['company']['name']}: HTTP {e.code}", file=sys.stderr)
         except (urllib.error.URLError, TimeoutError) as e:
@@ -175,6 +176,7 @@ def main():
     }
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)
+    jev.written(out_path)
     print(f"wrote {out_path}: {len(rows)} companies, model {model}, {tokens} tokens")
     if disagree:
         print("hill choices that differ from the authored industry:")

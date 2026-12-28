@@ -51,8 +51,9 @@ def main():
     todo = [i for i in PURPOSES.items() if i[0] not in done]
     if todo and not jev.available(): sys.exit("no Jev credential")
     failed = []
-    for key, out in jev.ask_each(ask, todo, 6, lambda i: i[0], failed): done[key] = out
-    json.dump(done, open(OUT, "w", encoding="utf-8"), indent=0, ensure_ascii=False)
+    def save(): jev.save(OUT, done, indent=0, ensure_ascii=False)
+    for key, out in jev.ask_each(ask, todo, 6, lambda i: i[0], failed): done[key] = out; save()
+    save()
     jev.stop_if_failed(failed, len(todo), OUT)
     print(f"{len(done)} purposes judged ({len(todo)} new)")
     for k in sorted(done, key=lambda k: -done[k]["desire"]):

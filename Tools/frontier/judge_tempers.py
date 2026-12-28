@@ -74,8 +74,8 @@ def main():
 
     with ThreadPoolExecutor(8) as pool:
         for r in pool.map(run, jobs):
-            if r: done[r[0]] = r[1]
-    json.dump(dict(sorted(done.items())), open(OUT, "w", encoding="utf-8"), indent=0)
+            if r: done[r[0]] = r[1]; jev.save(OUT, dict(sorted(done.items())), indent=0)
+    jev.save(OUT, dict(sorted(done.items())), indent=0)
     print(len(done), "judged,", len(failed), "failed", failed[:3])
 
 

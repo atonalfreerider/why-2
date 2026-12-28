@@ -156,8 +156,9 @@ def main():
             if "by" in a: v["by"] = a["by"].get("choice") or a["by"].get("answer")
             return k, v
         failed = []
-        for k, v in jev.ask_each(one, todo, 8, lambda t: t[0], failed): done[k] = v
-        json.dump({k: done[k] for k in sorted(done) if k in seen}, open(OUT, "w", encoding="utf-8"), indent=0, ensure_ascii=False)
+        def save(): jev.save(OUT, {k: done[k] for k in sorted(done) if k in seen}, indent=0, ensure_ascii=False)
+        for k, v in jev.ask_each(one, todo, 8, lambda t: t[0], failed): done[k] = v; save()
+        save()
         jev.stop_if_failed(failed, len(todo), OUT)
     print(len(done), "judged in all")
 

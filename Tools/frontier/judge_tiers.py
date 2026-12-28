@@ -109,8 +109,10 @@ def main():
             k, actor = item
             a = jev.call({"actor": {f: v for f, v in actor.items() if v}}, {t: {"type": "score", "instructions": q, "criteria": c} for t, (q, c) in TIERS.items()})["answers"]
             return k, {t: round(float(a[t]["score"]), 4) for t in TIERS}
-        for k, v in jev.ask_each(one, todo.items(), 8, lambda t: t[0], failed): done[k] = v
-    json.dump(done, open(OUT, "w", encoding="utf-8"), indent=0, ensure_ascii=False, sort_keys=True)
+        for k, v in jev.ask_each(one, todo.items(), 8, lambda t: t[0], failed):
+            done[k] = v
+            jev.save(OUT, done, indent=0, ensure_ascii=False, sort_keys=True)
+    jev.save(OUT, done, indent=0, ensure_ascii=False, sort_keys=True)
     jev.stop_if_failed(failed, len(todo), OUT)
     print(len(todo), "judged now,", len(done), "in all")
 

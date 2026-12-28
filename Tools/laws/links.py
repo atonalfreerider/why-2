@@ -72,7 +72,7 @@ def steps():
 
 
 def ask(second=False):
-    from jev import ask_whole, available, call_jev
+    from jev import ask_whole, available, call_jev, written
     if not available():
         sys.exit("No credential for Jev on this machine.")
     L, S = laws(), steps()
@@ -116,10 +116,12 @@ def ask(second=False):
                 c = SECOND[x["step"]]
                 x["second"] = dict(law=c, whole=got[x["step"]][c][0], part=got[x["step"]][c][1], others={i: p for i, p in got[x["step"]].items() if i != c})
         OUT.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        written(str(OUT))
         return
     out = [dict(step=s["key"], law=CHOSEN.get(s["key"]), whole=got[s["key"]].get(CHOSEN.get(s["key"]), [None] * 2)[0], part=got[s["key"]].get(CHOSEN.get(s["key"]), [None] * 2)[1], others={i: p for i, p in got[s["key"]].items() if i != CHOSEN.get(s["key"])}) for s in S]
     OUT.write_text(json.dumps(dict(note="law: chosen by hand; whole: Jev's probability that the law describes how the cause led to the effect; part: that what it describes was at work in the step (27 December 2026); others: the same two for three laws drawn by chance, asked in the same breath", least=LEAST, steps=out),
                               ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    written(str(OUT))
 
 
 def standing():

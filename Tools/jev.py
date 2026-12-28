@@ -8,14 +8,15 @@ REQUEST.json holds {"state": ..., "questions": {...}} (see Tools/jev-smoke.json)
 
 The key comes from $TYPESAFE_API_KEY (a direct key, "apikey_..." -> api.typesafe.ai), $AI_GATEWAY_API_KEY
 (Vercel AI Gateway), or the first line of ~/Desktop/jev-key.txt (routed by its prefix). It is never printed.
-Other tools import call_jev() from here, and ask_each() to ask many things: one request that fails must not
-throw away the answers to the others, which are paid for.
+Other tools import call_jev() from here, and ask_each() or ask_whole() to ask many things: one request that fails, or a
+run that is stopped, must not throw away the answers to the others, which are paid for.
 """
 import hashlib
 import http.client
 import json
 import os
 import sys
+import threading
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -59,14 +60,20 @@ def validate(request):
             raise ValueError(f"Question '{name}' needs criteria.")
 
 
+def unanswered(result, questions):
+    """The names of the questions that `result` holds no answer to."""
+    answers = result.get("answers") or {}
+    return [name for name in questions if not answers.get(name)]
+
+
 def call_jev(state, questions, timeout=90):
     """Returns the response's answers dict. Raises RuntimeError without leaking the key or the state."""
     return call(state, questions, timeout)["answers"]
 
 
 def call(state, questions, timeout=90):
-    """Returns the whole response (answers, model, usage). Raises RuntimeError, for a network fault or a timeout as for a
-    refusal, without leaking the key or the state."""
+    """Returns the whole response (answers, model, usage), with an answer to every question. Raises RuntimeError, for a
+    network fault or a timeout as for a refusal, without leaking the key or the state."""
     validate({"state": state, "questions": questions})
     key, direct = _key()
     if key is None:
@@ -82,8 +89,9 @@ def call(state, questions, timeout=90):
         raise RuntimeError(f"Jev request failed (HTTP {e.code}). Check the key, balance and provider availability.") from None
     except (OSError, http.client.HTTPException, ValueError) as e:   # URLError, TimeoutError, a cut line, a body not JSON
         raise RuntimeError(f"Jev request failed ({type(e).__name__}).") from None
-    if "answers" not in result:
-        raise RuntimeError("Jev returned no answers.")
+    missing = unanswered(result, questions)
+    if missing:
+        raise RuntimeError(f"Jev returned no answer to {len(missing)} of {len(questions)} questions.")
     return result
 
 
@@ -103,6 +111,14 @@ def ask_each(ask, jobs, workers, name, failed):
                 yield answer
 
 
+def save(path, data, **how):
+    """Writes `data` as JSON beside `path` and then puts it in its place, so that a run stopped at any moment leaves a whole
+    file there. `how` goes to json.dump."""
+    with open(path + ".new", "w", encoding="utf-8") as f:
+        json.dump(data, f, **how)
+    os.replace(path + ".new", path)
+
+
 def stop_if_failed(failed, asked, path):
     """To be called once the answers are written: ends the run and names what was not answered."""
     if not failed:
@@ -113,35 +129,56 @@ def stop_if_failed(failed, asked, path):
              "run again to ask only for what is missing.\n  " + "\n  ".join(failed[:20]) + more)
 
 
+_USED = {}      # kept file -> the requests of this run, for written()
+
+
+def _kept(out):
+    """The kept file for `out`, and what waits in it."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".jev-kept", os.path.basename(out))
+    if not os.path.exists(path):
+        return path, {}
+    with open(path, encoding="utf-8") as f:
+        return path, json.load(f)
+
+
 def ask_whole(ask, jobs, workers, name, mark, out):
     """For a file that is written whole or not at all (`out`): returns the answer to every job, in their order, or ends
-    the run. The answers of a run that ended so wait in Tools/.jev-kept/, each under its request (mark(job) is what was
-    sent), and the next run asks only for the others. ask(job) returns None or raises where it got no answer."""
-    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".jev-kept", os.path.basename(out))
-    kept = {}
-    if os.path.exists(path):
-        with open(path, encoding="utf-8") as f:
-            kept = json.load(f)
+    the run. Each answer waits in Tools/.jev-kept/ under its request (mark(job) is what was sent) from the moment it comes
+    until written(out), and a run asks only for what does not wait there. ask(job) returns None or raises where it got no
+    answer."""
+    path, kept = _kept(out)
     keys = [hashlib.sha256(json.dumps(mark(j), sort_keys=True).encode("utf-8")).hexdigest() for j in jobs]
     todo = [(k, j) for k, j in zip(keys, jobs) if k not in kept]
+    _USED[path] = keys
+    lock = threading.Lock()
 
     def one(t):
         answer = ask(t[1])
         if answer is None:
             raise RuntimeError("no answer")
-        return t[0], answer
+        with lock:                      # here, not in the order of the jobs: a slow one holds no other answer back
+            kept[t[0]] = answer
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            save(path, kept)
+        return t[0]
 
     failed = []
-    for k, answer in ask_each(one, todo, workers, lambda t: name(t[1]), failed):
-        kept[k] = answer
-    if failed:
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump(kept, f)
-        stop_if_failed(failed, len(todo), path)
-    if os.path.exists(path):
-        os.remove(path)
+    for _ in ask_each(one, todo, workers, lambda t: name(t[1]), failed):
+        pass
+    stop_if_failed(failed, len(todo), path)
     return [kept[k] for k in keys]
+
+
+def written(out):
+    """To be called once `out` is written: forgets the answers that this run used. What another run kept for other
+    questions of the same file stays."""
+    path, kept = _kept(out)
+    for key in _USED.pop(path, ()):
+        kept.pop(key, None)
+    if kept:
+        save(path, kept)
+    elif os.path.exists(path):
+        os.remove(path)
 
 
 def main():

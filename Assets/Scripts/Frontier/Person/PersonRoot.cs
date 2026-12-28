@@ -506,7 +506,14 @@ namespace Why.Frontier
                     l = of[6];
                     l.At.x = 0.5f * (b - a);
                     l.Distance = Upright ? Mathf.Max(l.Distance, 2.32f * apart + 2.4f) : Mathf.Max(l.Distance, 1.14f * apart);
-                                    }
+                    if (Upright && !PersonState.Self.Owns && !PersonState.Beside.Owns)
+                    {
+                        // the narrow picture looks at the middle between them, where they stand, and a little toward the nearer one, who is drawn
+                        // larger: both rings are whole
+                        l.At.z = -0.7f;
+                        l.At += Quaternion.Euler(0, l.Yaw, 0) * new Vector3(-0.2f, 0, 0);
+                    }
+                }
             }
             else
             {

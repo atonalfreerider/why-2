@@ -1031,7 +1031,7 @@ namespace Why.Frontier
             Side(wear, tall && owns ? TextAlignmentOptions.Left : TextAlignmentOptions.Right);
             Put(wear, wears, wearText, wears ? PersonRoot.Spot(under, top + stayHigh + 14 + wearHigh / 2) : default, Vector2.zero);
             Side(compare, !alone ? TextAlignmentOptions.Center : tall && owns ? TextAlignmentOptions.Left : TextAlignmentOptions.Right);
-            Put(compare, alone ? alike : words && calm && door != Lens.Future, compareText, alone ? PersonRoot.Spot(under, top + stayHigh + 14 + (wears ? wearHigh + 14 : 0) + compareHigh / 2) : new Vector3(tall ? 0 : PersonRoot.Between, -0.42f, -0.75f), Vector2.zero);
+            Put(compare, alone ? alike : words && calm && door != Lens.Future, compareText, alone ? PersonRoot.Spot(under, top + stayHigh + 14 + (wears ? wearHigh + 14 : 0) + compareHigh / 2) : new Vector3(tall ? 0 : PersonRoot.Between, tall ? -0.64f : -0.42f, -0.75f), Vector2.zero);
             Outputs(s, field, first && later, ahead && later, tall, bankAt);
             // of two only the one who stands nearer has a year written, the one their words speak of
             PersonCast.One near = !alone && calm && words && door == Lens.Future && cast?.Two[1].Self != null && cast.Two[1].There > 0.6f ? cast.Two[1] : null;
@@ -1300,7 +1300,10 @@ namespace Why.Frontier
                 float wide = Broad(ahead ? twoMay[1 - i] : twoText[1 - i], 18 * larger);
                 Vector2 mine = PersonRoot.Seen(over), theirs = PersonRoot.Seen(PersonRoot.Within(other.Body.Top + new Vector3(0, 0.12f, 0), wide, 0.5f));
                 float least = theirs.x + (broad + wide) / 2 + 12;
-                if (mine.x > theirs.x && mine.x < least) stands = PersonRoot.Spot(Mathf.Min(least, PersonRoot.Width - broad / 2 - 12), mine.y);
+                float x = mine.x > theirs.x && mine.x < least ? Mathf.Min(least, PersonRoot.Width - broad / 2 - 12) : mine.x;
+                // the nearer one stands lower, where the other's river runs: the words of both begin at one height
+                float y = !ahead && other.Self != null && !other.Self.Owns && !o.Self.Owns ? Mathf.Min(mine.y, theirs.y) : mine.y;
+                if (x != mine.x || y != mine.y) stands = PersonRoot.Spot(x, y);
             }
 
             Vector2 off = new Vector2(0, up);

@@ -75,8 +75,8 @@ namespace Why.Economy.Layers
                 ("The state", Roles.Encoded(Steel)), ("Companies and owners (gold)", Roles.Encoded(Roles.Owners)),
                 ("Households and pay", Roles.Encoded(Roles.People)), ("Spending", Roles.Encoded(Roles.Commerce)),
             },
-            "Darker, with ≈: estimated or recalled. Sizes are shares of each year's GDP at 2025's scale; a company takes a quarter " +
-            "of an industry's volume per dollar (value held, not a year's flow). Industries of the majors: Jev's judgment.");
+            "Darker, with ≈: estimated or recalled. Sizes are shares of each year's GDP. A dollar of company value fills a quarter " +
+            "of the stone a dollar of output does. Majors: Jev's judgment.");
 
         // ------------------------------------------------------------------ the frame
 
@@ -1197,6 +1197,8 @@ namespace Why.Economy.Layers
         {
             var cut = lookCut;
             cut.Clear();
+            cut.Fill = .85f;   // what is looked at is white all through
+            cut.Quiet = .7f;
             string id = Hovered ?? Selected;
             Vector3 at = default;
             float r = 0;

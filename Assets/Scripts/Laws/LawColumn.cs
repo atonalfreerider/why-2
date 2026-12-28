@@ -516,7 +516,8 @@ namespace Why.Laws
             // a phone shows less: the first few
             int most = SystemInfo.deviceType == DeviceType.Handheld ? Mathf.Min(n, 4) : n;
             // upright, the key to the colours stands over the bar of views: the line stays over both
-            float low = !portrait ? 100f : Mathf.Max(176f, Director.PanelPlacement.LegendTop + 10);
+            // in the Tree's picture words come at the right foot, some a little later than this line: it stands over their place from the start
+            float low = !portrait ? present && FrontierMode.Now == Mode.Why && PersonState.Self == null ? Mathf.Max(100, ChainShiftPanel.FootTop + 8) : 100 : Mathf.Max(176f, Director.PanelPlacement.LegendTop + 10);
             bool next = present && (key == "next" || key == "next-year") && PersonState.Self == null;
             bool leftFirst = present && (next || key == "stays" || key == "person");
 

@@ -57,7 +57,13 @@ namespace Why.Frontier
             public ChainNet.Link Limb;
             public float On;
             public Vector2 Ring;
+
+            /// <summary>Where its thing is, as the tree is measured; and the middle and half of what is seen of it from there, label pixels.</summary>
+            public Vector3 Thing;
+            public Vector2 Middle, Crown;
         }
+
+        ChainHairs hairs;
 
         readonly List<Name> names = new List<Name>();
         readonly List<LabelSpec> specs = new List<LabelSpec>();
@@ -87,6 +93,7 @@ namespace Why.Frontier
             shades = AddMesh("Shades", Corners(), Paint("CH_SHADE", 3900, false));
             shades.sharedMaterial.SetFloat("_Dst", (float)BlendMode.OneMinusSrcAlpha);
             shades.enabled = false;
+            hairs = new ChainHairs((mesh, paint) => AddMesh("Hairlines", mesh, paint));
             Array.Clear(shade, 0, Shades);
             Shows(false);
             ChainState.ShockChanged += Changed;
@@ -346,6 +353,8 @@ namespace Why.Frontier
             names.Clear();
             specs.Clear();
             context.Labels.Clear(this);
+            hairs.Clear();
+            hairs.Show();
             if (told == null) hush.Back();
         }
 
@@ -479,10 +488,12 @@ namespace Why.Frontier
                     changed = true;
                 }
 
-                Vector3 world = ChainRoot.ToWorld(name.Limb != null ? ChainClampsLayer.On(name.Limb.Index, name.On) : gpu.At[i]);
+                name.Thing = name.Limb != null ? ChainClampsLayer.On(name.Limb.Index, name.On) : gpu.At[i];
+                Vector3 world = ChainRoot.ToWorld(name.Thing);
                 float leaf = ChainSpots.Out * gpu.Leaf[i];
                 Vector2 one = new Vector2(gpu.Reach[i] + leaf, gpu.Tall[i] + leaf) * pixels / Mathf.Max(0.2f, ChainRoot.Distance) / scale, middle = Vector2.Scale(one, name.Shape.center), crown = Vector2.Scale(one, 0.5f * name.Shape.size);
                 if (name.Limb != null) (middle, crown) = (Vector2.zero, name.Ring);
+                (name.Middle, name.Crown) = (middle, crown);
                 Vector2 offset = middle + name.Spots[0].From(crown, name.Half);
                 if ((world - name.Spec.Data).sqrMagnitude < 1e-8f && (offset - name.Spec.PixelOffset).sqrMagnitude < 0.5f && !name.Spec.Hidden) continue;
                 name.Spec.Data = world;
@@ -512,6 +523,30 @@ namespace Why.Frontier
             }
 
             if (changed) context.Labels.MarkDirty();
+        }
+
+        /// <summary>
+        /// The crowns stand so close that a name can seem to be another's: where one stands off its own dotted rim, a thin line says
+        /// whose it is. After <see cref="Shade"/>, which looks where the names stand.
+        /// </summary>
+        void Tie(Camera cam)
+        {
+            const float Close = 12;
+            float unit = LabelSystem.UiScale;
+            hairs.Clear();
+            foreach (Name name in names)
+            {
+                if (name.Spec.Hidden) continue;
+                Vector3 p = cam.WorldToScreenPoint(name.Spec.Data);
+                foreach ((LabelSpec of, Rect letters, float _) in standing)
+                {
+                    if (of != name.Spec || p.z <= 0) continue;
+                    hairs.Tie(name.Thing, new Rect(letters.position - (Vector2)p, letters.size), name.Middle * unit, name.Crown * unit, Close * unit, 1);
+                    break;
+                }
+            }
+
+            hairs.Show();
         }
 
         /// <summary>A soft shade under each name where the label system has put it: one can read it where leaves hang or fall behind it.</summary>
@@ -606,7 +641,11 @@ namespace Why.Frontier
 
             if (ChainRoot.Shown > Stands) Write();
             else Hush();
-            if (specs.Count > 0 || shades.enabled) Shade(rig.Cam);
+            if (specs.Count > 0 || shades.enabled)
+            {
+                Shade(rig.Cam);
+                Tie(rig.Cam);
+            }
             if (grip <= 0.002f) return;
             Cuts();
             outlines.sharedMaterial.SetFloat(LightId, grip);
@@ -636,6 +675,8 @@ namespace Why.Frontier
             {
                 if (r) Destroy(r.GetComponent<MeshFilter>().sharedMesh);
             }
+
+            hairs?.Destroy();
         }
     }
 

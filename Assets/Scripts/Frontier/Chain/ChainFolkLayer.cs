@@ -29,7 +29,16 @@ namespace Why.Frontier
         const string Line = "Somebody does every piece of this work.\n<b><cspace=-0.04em><color=#FFFFFF>Where would you stand?</color></cspace></b>";
 
         /// <summary>Somebody asked who does the work: at the first glance, which has the same question, the tree is there as a whole.</summary>
-        public static bool Asked { get; private set; }
+        public static bool Asked { get; internal set; }
+
+        /// <summary>Nothing is picked, stopped or on the stage: asked for, the people come forward.</summary>
+        static bool Alone => ChainState.Main == null && ChainState.Land < 0 && ChainState.Shock == null && ChainScene.Now == Scene.None;
+
+        /// <summary>
+        /// The Tree as one comes to it shows what stays, in plates of money, and answers none of the five words: none is lit until somebody
+        /// asks, nor on a page or a push, which show the plates though the people were asked for. A person has words of their own.
+        /// </summary>
+        public static bool Unasked => !(Asked && (Alone || FrontierWalk.Running)) && FrontierState.Lens == Lens.People && ChainRoot.Shown > 0.5f && !(PersonState.Self != null && PersonRoot.Stage != null && PersonRoot.Stage.gameObject.activeSelf && !PersonRoot.Leaving);
 
         /// <summary>How far the people have come forward, 0 to 1.</summary>
         public static float Forward { get; private set; }
@@ -164,8 +173,7 @@ namespace Why.Frontier
 
             // beside a person the crowns keep one look, whatever was asked there or before: the lights of people at work belong to the Tree alone
             if (PersonState.Self != null && PersonRoot.Stage != null && PersonRoot.Stage.gameObject.activeSelf && !PersonRoot.Leaving) Asked = false;
-            bool alone = ChainState.Main == null && ChainState.Land < 0 && ChainState.Shock == null && ChainScene.Now == Scene.None && !FrontierWalk.Running;
-            Forward = Mathf.MoveTowards(Forward, Asked && alone && FrontierState.Lens == Lens.People ? 1 : 0, 1.2f * GraphTime.Delta);
+            Forward = Mathf.MoveTowards(Forward, Asked && Alone && !FrontierWalk.Running && FrontierState.Lens == Lens.People ? 1 : 0, 1.2f * GraphTime.Delta);
             Shader.SetGlobalVector(FolkId, new Vector4((float)Each, Mathf.SmoothStep(0, 1, Forward), 0, 0));
             figures = Stand(rig, figures ? 11 : 14);
         }

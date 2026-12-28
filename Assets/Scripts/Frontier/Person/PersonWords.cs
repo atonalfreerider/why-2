@@ -93,8 +93,8 @@ namespace Why.Frontier
         /// <summary>What a night brings: whoever has little is not told a rounded nothing.</summary>
         static string Nightly(double dollars) => dollars < 0.15 ? "a few cents" : dollars < 0.95 ? "less than a dollar" : "\u2248" + Dollars(dollars);
 
-        /// <summary>How deep a moat is, in the words of the whole app: "deep moat, ≈ 5 years" is how long a newcomer would need. Nobody measured it.</summary>
-        internal static string Moat(string word, float years) => word == "deep" ? "deep moat, " + Span(years) : word == "shallow" ? "shallow moat, " + Span(years) : "no moat";
+        /// <summary>How deep a moat is, in the words of the whole app: "≈ deep moat, ≈ 5 years" is how long a newcomer would need. Nobody measured it.</summary>
+        internal static string Moat(string word, float years) => word == "deep" ? "\u2248\u00A0deep moat, " + Span(years) : word == "shallow" ? "\u2248\u00A0shallow moat, " + Span(years) : "\u2248\u00A0no moat";
 
         /// <summary>What keeps others from this place: by name, and how deep it is, in lines of so many letters.</summary>
         static string MoatOf(PersonSelf s, int most)
@@ -104,7 +104,11 @@ namespace Why.Frontier
             // what the rings round their neck are, in the words of the crowns on the Tree; the reason stands before it, not as its end
             // past the rings that are drawn a ring is no longer a year: nothing is said of them
             string rows = s.MoatIs == "none" || Mathf.RoundToInt(s.MoatYears) > PersonMoat.MostYears ? "" : "\n<alpha=#B0>" + Wrapped("each ring is a year that a rival with enough money would need", most);
-            return $"<alpha=#FF>{Moat(s.MoatIs, s.MoatYears)}{Soft}\n{Wrapped(says, most)}{rows}";
+            // on the Tree farming as a whole has none, and this farm has one: without why, the two would seem to say different things
+            string trade = "";
+            if (s.MoatIs != "none" && s.Work.at == "farmers" && ChainField.Now?.OfFirm(s.Work.at) is ChainField.Moat whole && !whole.Any && !string.IsNullOrEmpty(whole.says))
+                trade = "\n<alpha=#B0>" + Wrapped("the whole trade has \u2248\u00A0no moat: " + whole.says, most);
+            return $"<alpha=#FF>{Moat(s.MoatIs, s.MoatYears)}{Soft}\n{Wrapped(says, most)}{rows}{trade}";
         }
 
         /// <summary>Years that were judged, as the whole app says them: whole ones from two on.</summary>
@@ -529,6 +533,9 @@ namespace Why.Frontier
             // of the owner of a share only what it pays: at the foot the long block would lie on the roots
             shortText = s.Asleep && !s.Owns ? null : s.Work.Parts > 0 ? Big(sum) + $"\n<size=86%>{Moat(s.MoatIs, s.MoatYears)}"
                 : s.Owns ? null : Wrapped(NameOf(s), 20) + "\n" + Big(Stays(s)) + $"\n{sum}\n<size=86%>{Moat(s.MoatIs, s.MoatYears)}";
+            // on a tall screen this card is read first: that farming as a whole has no moat is said here, not only two steps further on
+            if (tall && shortText != null && s.MoatIs != "none" && s.Work.at == "farmers" && s.Work.Moat.says.Contains("land") && ChainField.Now?.OfFirm(s.Work.at) is ChainField.Moat trade && !trade.Any)
+                shortText += "\nthe trade has \u2248\u00A0no moat,\ngood land has";
             shortWide = shortText != null ? Broad(shortText, 17 * size) : 0;
             shortHigh = shortText != null ? High(shortText, 17 * size) : 0;
             int n = PersonLaw.Stay(s.Share);

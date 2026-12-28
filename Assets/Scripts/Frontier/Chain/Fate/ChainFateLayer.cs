@@ -63,6 +63,7 @@ namespace Why.Frontier
         Task<Corner[]> making;
         MeshRenderer beyond;
         ChainFateNames names;
+        ChainHairs hairs;
         float on, wrote = -1;
 
         public override void Prepare(GraphContext ctx) => net = ctx.Shared<ChainNet>(ChainNet.SharedKey);
@@ -81,7 +82,8 @@ namespace Why.Frontier
             transform.SetParent(ChainRoot.Transform, false);
             fates = new ChainField.Fate[net.Nodes.Count];
             for (int i = 0; i < fates.Length; i++) fates[i] = field.FateOf(net.Nodes[i]);
-            names = new ChainFateNames(net, fates, ctx, this);
+            hairs = new ChainHairs((mesh, paint) => AddMesh("FateHairlines", mesh, paint));
+            names = new ChainFateNames(net, fates, ctx, this, hairs);
             FrontierShots.Setting("fate", v =>
             {
                 FrontierState.Lens = Lens.Future;

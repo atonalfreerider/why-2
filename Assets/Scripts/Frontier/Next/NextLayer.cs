@@ -1165,7 +1165,8 @@ namespace Why.Frontier
                 {
                     labels.SetText(scale, gpu.MeasureWord);
                     Size(scale, YearSize);
-                    scale.Data = NextStage.ToWorld(gpu.Measure + new Vector3(0, 0.5f * gpu.MeasureHigh, 0));
+                    // the lowest road comes down beside the middle of the measure: the word stands at its foot
+                    scale.Data = NextStage.ToWorld(gpu.Measure);
                     scale.PixelOffset = new Vector2(9, 0);
                     scale.Hidden = false;
                 }

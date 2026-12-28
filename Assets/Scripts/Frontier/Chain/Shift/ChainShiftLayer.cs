@@ -21,8 +21,14 @@ namespace Why.Frontier
         /// <summary>Those it lifts and those it sinks who are called by name, at most, and where it does not stay; and round so many names the light keeps away.</summary>
         const int Told = 3, ToldPassing = 2, Named = 7;
 
-        /// <summary>Where a name can stand: over its crown, to the right of it, to the left, under it, higher.</summary>
-        const int Sides = 5;
+        /// <summary>
+        /// Where a name can stand: over its crown, to the right of it, to the left, under it, higher; and on a tall screen, where crowns stand
+        /// close, over it but leaning to the left or the right, further up, or up past a neighbour.
+        /// </summary>
+        const int Sides = 10, SidesWide = 5;
+
+        /// <summary>A crown smaller than this, in units of the interface squared, matters little if a name hides it.</summary>
+        const float Speck = 100;
 
         static bool Small => SystemInfo.deviceType == DeviceType.Handheld;
 
@@ -66,7 +72,9 @@ namespace Why.Frontier
         readonly List<int[]> sides = new List<int[]>();
         readonly List<(ChainNet.Node node, Rect box)> crowns = new List<(ChainNet.Node, Rect)>();
         readonly List<Rect> taken = new List<Rect>();
+        readonly List<(ChainNet.Node node, Rect oval)> rings = new List<(ChainNet.Node, Rect)>();
         readonly float[] costs = new float[Sides];
+        ChainHairs hairs;
         Vector3 seenFrom;
         float gone, looked;
         readonly List<LabelSpec> labels = new List<LabelSpec>();
@@ -134,6 +142,7 @@ namespace Why.Frontier
             table.SetPixelData(leaves, 0);
             table.Apply(false, false);
             Shader.SetGlobalTexture(LeafId, table);
+            hairs = new ChainHairs((lines, paint) => AddMesh("Hairlines", lines, paint));
             ChainShift.Reset(net);
             Words();
         }
@@ -239,13 +248,19 @@ namespace Why.Frontier
                     }
                 }
 
-                foreach (LabelSpec _ in labels) sides.Add(new[] { 0, 1, 2, 3, 4 });
+                foreach (LabelSpec _ in labels) sides.Add(new[] { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 });
                 looked = 10;
                 ctx.Labels.Replace(this, labels);
                 changed = true;
             }
 
-            if (labels.Count == 0 && !changed) return;
+            hairs.Clear();
+            if (labels.Count == 0 && !changed)
+            {
+                hairs.Show();
+                return;
+            }
+
             // how wide a name is, is known once the labels have taken it
             bool known = labels.Count > 0 && labels[labels.Count - 1].Width > 0;
             if (known && looked > 0.4f && (looked >= 10 || (cam.transform.position - seenFrom).sqrMagnitude > 1e-6f)) Look(cam);
@@ -268,13 +283,19 @@ namespace Why.Frontier
                     changed = true;
                 }
 
-                if (k >= named.Length) continue;
                 foreach ((LabelSpec spec, Vector2 offset) in stand)
                 {
-                    if (spec == s) (named[k], beside[k]) = (new Vector4(at.x, at.y, at.z, 0.5f * s.Width * LabelSystem.UiScale), offset);
+                    if (spec != s) continue;
+                    float unit = LabelSystem.UiScale;
+                    if (k < named.Length) (named[k], beside[k]) = (new Vector4(at.x, at.y, at.z, 0.5f * s.Width * unit), offset);
+                    // on a tall screen a name that does not stand right over its crown has a thin line to it
+                    Vector2 letters = new Vector2(s.Width, 16) * unit;
+                    if (ChainRoot.Upright && (offset - new Vector2(0, 12)).sqrMagnitude > 4)
+                        hairs.Tie(at, new Rect(offset * unit - 0.5f * letters, letters), new Vector2(0, -0.5f * crown.height) * unit, 0.5f * unit * crown.size, 3 * unit, 1);
                 }
             }
 
+            hairs.Show();
             if (changed && labels.Count > 0) ctx.Labels.MarkDirty();
             Shader.SetGlobalVectorArray(NameId, named);
             Shader.SetGlobalVectorArray(BesideId, beside);
@@ -292,7 +313,8 @@ namespace Why.Frontier
         /// <summary>How far from the top of its crown the middle of a name is on one of its sides.</summary>
         static Vector2 Beside(LabelSpec s, Rect crown, int side)
         {
-            float wide = 0.5f * (crown.width + s.Width) + 7, high = 0.5f * crown.height;
+            float wide = 0.5f * (crown.width + s.Width) + 7, high = 0.5f * crown.height, lean = 0.5f * (s.Width - crown.width);
+            if (side >= SidesWide) return side == 5 ? new Vector2(-lean, 12) : side == 6 ? new Vector2(lean, 12) : side == 7 ? new Vector2(0, 48) : new Vector2((side == 8 ? -1 : 1) * (lean + 8), 34);
             return side == 0 ? new Vector2(0, 12) : side == 1 ? new Vector2(wide, -high) : side == 2 ? new Vector2(-wide, -high) : side == 3 ? new Vector2(0, -crown.height - 12) : new Vector2(0, 28);
         }
 
@@ -311,6 +333,18 @@ namespace Why.Frontier
                 if (ChainShift.Stands(n) || of.Contains(n)) crowns.Add((n, Crown(cam, n)));
             }
 
+            // on a tall screen the crowns stand so close that a name beside its own lies on the rings of the next: it says whose it is over
+            // its crown or to the left of it
+            bool tall = ChainRoot.Upright;
+            rings.Clear();
+            for (int i = 0; tall && i < net.Nodes.Count; i++)
+            {
+                if (ChainMoatLayer.Seen(i) is not MoatRings.Shape r) continue;
+                Vector3 middle = cam.WorldToScreenPoint(ChainRoot.ToWorld(r.Middle)) / LabelSystem.UiScale;
+                float wide = Mathf.Abs(cam.WorldToScreenPoint(ChainRoot.ToWorld(r.Middle + new Vector3(MoatRings.Outer(r), 0, 0))).x / LabelSystem.UiScale - middle.x), high = wide * Mathf.Max(0.3f, r.Rise);
+                rings.Add((net.Nodes[i], new Rect(middle.x - wide, middle.y - high, 2 * wide, 2 * high)));
+            }
+
             static float Shared(Rect a, Rect b) => Mathf.Max(0, Mathf.Min(a.xMax, b.xMax) - Mathf.Max(a.xMin, b.xMin)) * Mathf.Max(0, Mathf.Min(a.yMax, b.yMax) - Mathf.Max(a.yMin, b.yMin));
 
             for (int k = 0; k < labels.Count; k++)
@@ -325,10 +359,23 @@ namespace Why.Frontier
 
                 for (int i = 0; i < Sides; i++)
                 {
+                    if (!tall && i >= SidesWide)
+                    {
+                        costs[i] = float.MaxValue;
+                        continue;
+                    }
+
                     Rect box = At(i, 0);
                     // while the tree is turned a name stays on its side until another is clearly better
-                    float cost = (i == 0 ? 0 : i < 3 ? 0.16f : 0.30f) - (!anew && i == sides[k][0] ? 0.25f : 0);
-                    foreach ((ChainNet.Node node, Rect crown) in crowns) cost += node == of[k] ? 0 : Shared(box, crown) / (box.width * box.height);
+                    float cost = (i == 0 ? 0 : tall ? i >= SidesWide ? i < 7 ? 0.45f : i == 7 ? 0.35f : 0.4f : i == 2 ? 0.2f : i == 4 ? 0.3f : 0.6f : i < 3 ? 0.16f : 0.30f) - (!anew && i == sides[k][0] ? 0.25f : 0);
+                    // on a tall screen any other crown under a name counts as much as rings do, and one that the name half hides much more: it would read as that one's
+                    foreach ((ChainNet.Node node, Rect crown) in crowns)
+                    {
+                        if (node == of[k]) continue;
+                        float shared = Shared(box, crown), area = crown.width * crown.height;
+                        cost += (tall ? 3 : 1) * shared / (box.width * box.height) + (tall && area >= Speck && shared > 0.5f * area ? 2 : 0);
+                    }
+                    foreach ((ChainNet.Node node, Rect oval) in rings) cost += node == of[k] ? 0 : 3 * Shared(box, oval) / (box.width * box.height);
                     foreach (Rect other in taken) cost += Shared(At(i, Round), other) > 0 ? 3 : 0;
                     costs[i] = cost;
                 }

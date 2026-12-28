@@ -69,8 +69,8 @@ namespace Why.Frontier
             public bool IsDeep => word == "deep";
             public bool Any => word != "none" && word != null;
 
-            /// <summary>"deep moat", "shallow moat", "no moat".</summary>
-            public string Name => word == "deep" ? "deep moat" : word == "shallow" ? "shallow moat" : "no moat";
+            /// <summary>"≈ deep moat", "≈ shallow moat", "≈ no moat": how deep one is, is judged, so it never stands without its sign.</summary>
+            public string Name => word == "deep" ? "\u2248\u00A0deep moat" : word == "shallow" ? "\u2248\u00A0shallow moat" : "\u2248\u00A0no moat";
 
             /// <summary>What it keeps of a dollar in the newest year in which that is known, and that year; null and 0 where it is not.</summary>
             public float? Keeps => margin.Length > 0 ? margin[margin.Length - 1][1] : (float?)null;
@@ -225,7 +225,7 @@ namespace Why.Frontier
         /// <summary>What protects a thing today, or null where nobody looked it up (and in years before today, for which it was not).</summary>
         public Moat Of(ChainNet.Node n) => n == null || ChainState.Net == null || !ChainState.Net.Today || n.Index >= byNode.Length ? null : byNode[n.Index];
 
-        /// <summary>The same of a firm of the map, by its id there: not all of them stand in the chain.</summary>
+        /// <summary>The same of a firm of the map or a trade, by its id, whatever year the Tree shows: not all of them stand in the chain.</summary>
         public Moat OfFirm(string id) => id != null && moats.TryGetValue(id, out Moat m) ? m : null;
 
         /// <summary>The same by a kind of work: "nurse", "surgeon" (web.json).</summary>

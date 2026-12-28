@@ -405,7 +405,8 @@ namespace Why.Frontier
             shaped = ScreenLayout.Version;
             float u = UiFactory.CanvasScale, text = LabelSystem.UiScale, w = Mathf.Max(1, ScreenLayout.Width), h = Mathf.Max(1, ScreenLayout.Height);
             Room r = new Room { Wide = w, High = h, Unit = u, Tiers = 3, Only = -1 };
-            r.Name = NameSize * text;
+            // held upright the names of the rows are as large as the other small words of the screen
+            r.Name = upright ? FrontierUi.Small * u : NameSize * text;
             float right;
             if (upright)
             {
@@ -1582,7 +1583,11 @@ namespace Why.Frontier
                 Line l = lines[i];
                 Road r = road15[i];
                 LabelSpec label = names[i];
-                if (words) labels.SetText(label, landed ? r.Result : r.Guess);
+                if (words)
+                {
+                    label.SizePx = room.Name / LabelSystem.UiScale;
+                    labels.SetText(label, landed ? r.Result : r.Guess);
+                }
                 bool wrong = landed && r.Gate.Came && !r.Gate.Inside, me = i == beamAt && speaking || picked == l;
                 label.Color = me || wrong ? Color.white : picked != null ? new Color(0.60f, 0.63f, 0.69f) : new Color(0.67f, 0.70f, 0.77f);
                 label.Priority = 220 + (me ? 100 : 0) + (wrong ? 40 : 0) - i;

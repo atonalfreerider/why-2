@@ -63,10 +63,10 @@ namespace Why.Frontier
             return y < 1 ? "months" : y == 1 ? "\u2248 a year" : y < 2 ? "\u2248 1\u00BD years" : $"\u2248 {y:0} years";
         }
 
-        /// <summary>"deep moat, ≈ 11 years"; "no moat".</summary>
+        /// <summary>"≈ deep moat, ≈ 11 years"; "≈ no moat".</summary>
         public static string Depth(ChainField.Moat m) => m == null ? null : m.Any ? m.Name + ", " + Years(m) : m.Name;
 
-        /// <summary>The whole of it in one line, or null where nobody looked it up: "deep moat, ≈ 11 years: the only ones printing the finest chips in great numbers".</summary>
+        /// <summary>The whole of it in one line, or null where nobody looked it up: "≈ deep moat, ≈ 11 years: the only ones printing the finest chips in great numbers".</summary>
         public static string Line(ChainNet.Node n) => Line(ChainField.Now?.Of(n));
 
         static string Line(ChainField.Moat m) => m == null ? null : Depth(m) + (string.IsNullOrEmpty(m.says) ? "" : ": " + m.says);
@@ -81,8 +81,15 @@ namespace Why.Frontier
             return m;
         }
 
-        /// <summary>The whole of it as a sentence: "Deep moat, ≈ 11 years: the only ones printing the finest chips in great numbers."; empty where nothing is known.</summary>
-        public static string Sentence(ChainField.Moat m) => Line(m) is string s ? char.ToUpperInvariant(s[0]) + s.Substring(1) + "." : "";
+        /// <summary>The whole of it as a sentence: "≈ Deep moat, ≈ 11 years: the only ones printing the finest chips in great numbers."; empty where nothing is known.</summary>
+        public static string Sentence(ChainField.Moat m) => Line(m) is string s ? Capital(s) + "." : "";
+
+        /// <summary>A capital for the first letter, which stands behind the sign for judged.</summary>
+        internal static string Capital(string s)
+        {
+            int i = s[0] == '\u2248' ? 2 : 0;
+            return s.Substring(0, i) + char.ToUpperInvariant(s[i]) + s.Substring(i + 1);
+        }
 
         /// <summary>What it is made of, the strongest first: "too costly to leave, others do not know how"; null where nothing is known.</summary>
         public static string Kinds(ChainNet.Node n)
@@ -204,10 +211,11 @@ namespace Why.Frontier
             }
 
             if (top.Count < 2) return;
+            // a count of judged depths is judged too
             string all = Number(top.Count);
             bool some = deep > 0 && deep < top.Count;
-            first = some ? $"Of the {all} at the top, {Number(deep)} {(deep == 1 ? "has" : "have")} a deep moat." : deep == 0 ? $"None of the {all} at the top has a deep moat." : $"All {all} at the top have a deep moat.";
-            if (feed > 1) first += $" Of the {Number(feed)} that feed them, {(hold == feed ? "all" : Number(hold))}{(some ? "." : " do.")}";
+            first = some ? $"Of the {all} at the top, \u2248\u00A0{Number(deep)} {(deep == 1 ? "has" : "have")} a deep moat." : deep == 0 ? $"\u2248\u00A0None of the {all} at the top has a deep moat." : $"\u2248\u00A0All {all} at the top have a deep moat.";
+            if (feed > 1) first += $" Of the {Number(feed)} that feed them, \u2248\u00A0{(hold == feed ? "all" : Number(hold))}{(some ? "." : " do.")}";
         }
 
         static readonly string[] Numbers = { "none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve" };

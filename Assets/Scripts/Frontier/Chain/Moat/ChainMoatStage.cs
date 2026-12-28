@@ -117,6 +117,8 @@ namespace Why.Frontier
 
         ChainNet net;
         ChainNet.Node node, next;
+        Lens asked;
+        bool folk;
         ChainField.Moat moat;
         MoatRings.Shape ring;
         MoatRings rings;
@@ -312,6 +314,8 @@ namespace Why.Frontier
                 return;
             }
 
+            // the question one had: one step back brings it again
+            if (next == null) (asked, folk) = (FrontierState.Lens, ChainFolkLayer.Asked);
             next = n;
             steer = 1.5f;
             sent = null;
@@ -319,7 +323,7 @@ namespace Why.Frontier
             arrived = false;
             if (!ChainLentNames.Has(this)) ChainLentNames.Take(this, new List<(int, string)>());
             FrontierPicks.Only = this;
-            // it is an answer to that question, and the tree one comes back to shows all others to it
+            // it is an answer to that question
             FrontierState.Lens = Lens.Power;
         }
 
@@ -334,7 +338,14 @@ namespace Why.Frontier
             }
 
             if (ReferenceEquals(FrontierPicks.Only, this)) FrontierPicks.Only = null;
-            if (to != Scene.None || FrontierMode.Now != Mode.Why || !FrontierRoot.Here) return;
+            if (to != Scene.None) return;
+            // unless another one was asked in the meantime
+            if (FrontierState.Lens == Lens.Power)
+            {
+                FrontierState.Lens = asked;
+                ChainFolkLayer.Asked = folk;
+            }
+            if (FrontierMode.Now != Mode.Why || !FrontierRoot.Here) return;
             if (ChainState.Picked != null) ChainView.Closer(false);
             else GraphRoot.Instance.Rig.FlyTo(ChainRoot.Opening(), 1.2f);
         }
@@ -682,7 +693,9 @@ namespace Why.Frontier
             else if (tall)
             {
                 // there is no room beside the rings: they stand in a row under them and under the words
+                // an odd row would have its middle one on the stem: that one steps to the left of it
                 float x = (k - 0.5f * (named - 1)) * (named > 3 ? 235 : 300), drop = 0.62f * MoatRings.Outer(ring) / unit + 488 + 26 * (k % 2);
+                if (named % 2 == 1 && k == named / 2) x = -140;
                 r.Angle = -0.5f * Mathf.PI + x / 900;
                 r.Rest = ring.Middle + new Vector3(x * unit, -drop * unit / 0.866f, 0);
                 r.Root = r.Rest + new Vector3(0.1f * x * unit, -520 * unit, 0);
@@ -719,6 +732,23 @@ namespace Why.Frontier
 
         /// <summary>No crown of one who tries is broader than this on each side of its stem, in pixels.</summary>
         const float Broadest = 56;
+
+        /// <summary>Where the middle of words so broad stands that are left of the rings: at their height no panel lies under them.</summary>
+        internal float Beside(float x, float half, float low, float high)
+        {
+            const int Round = 64;
+            const float Air = 8;
+            if (x >= See(ring.Middle).x) return x;
+            float far = MoatRings.Outer(ring), clear = x;
+            for (int i = 0; i < Round; i++)
+            {
+                float turn = 2 * Mathf.PI * i / Round, on = far * Mathf.Sin(turn);
+                Vector2 p = See(ring.Middle + new Vector3(far * Mathf.Cos(turn), ring.Rise * on, on));
+                if (p.y >= low && p.y <= high) clear = Mathf.Min(clear, p.x - half - Air);
+            }
+
+            return clear;
+        }
 
         /// <summary>The far edge of the crown of one who tries: its name stands over that.</summary>
         internal Vector3 Crest(Rival r)

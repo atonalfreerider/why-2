@@ -44,6 +44,15 @@ namespace Why.Economy.Layers
         /// so the view's frame and the dark panel are as they were. Exports' room above the strip's axis and imports' below
         /// share it (<see cref="Trade"/>).</summary>
         const float StripTop = Floor - 7.5f, StripBottom = StripTop - 9.8f;
+        /// <summary>Upright the chart is drawn taller (<see cref="tall"/>, its floor at <see cref="floor"/>) to fill the room
+        /// between the heading and the key, or the tour's card (<see cref="room"/>, screen pixels from the top), with only its
+        /// title, the lines' names and the years, in larger letters. Wide: tall 1, the floor <see cref="Floor"/>.</summary>
+        float tall = 1, floor = Floor;
+        Vector2 room, builtRoom;
+        bool Upright => builtRoom.y > builtRoom.x;
+        float TradeTop => floor - (Floor - StripTop) * tall;
+        float TradeBottom => floor - (Floor - StripBottom) * tall;
+        Why.Economy.UI.HudBlocks hud;
         /// <summary>
         /// The strip's packets: path units a second every one travels (about 25 pixels a second at the view's pose) and how
         /// many a second each lane carries. One rate for every lane, under the four a second that strobe at 30 frames a second:
@@ -95,7 +104,9 @@ namespace Why.Economy.Layers
         {
             if (HillLandscapeLayer.Current == null || LandService.Current == null) return;
             if (HillLandscapeLayer.Current.Source != LandService.Current) return;
-            if (snapshot != LandService.Current || land != HillLandscapeLayer.Current)
+            if (LandView.PresetId == "money") room = Room();
+            else if (!ScreenLayout.IsPortrait) room = default;
+            if (snapshot != LandService.Current || land != HillLandscapeLayer.Current || (room - builtRoom).sqrMagnitude > 16)
             {
                 // on its own view the chart is rebuilt at once, so its last year and the subtitle's (LandService.ShownYear)
                 // change together; elsewhere it waits its turn
@@ -122,6 +133,37 @@ namespace Why.Economy.Layers
             foreach (var r in tradeOwed) EconomyEmphasis.Apply(r, Part.Fill);
         }
 
+        /// <summary>The upright chart's room (screen pixels from the top): from under the heading to the key, in the tour from
+        /// the screen's head to the card; none on a wide screen. Unchanged while the card is on its way.</summary>
+        Vector2 Room()
+        {
+            if (!ScreenLayout.IsPortrait) return default;
+            var director = Why.Director.DirectorMode.Current;
+            if (director != null && director.TourRunning)
+                return director.TryGetCardRect(out Rect card) ? new Vector2(30f * Screen.width / 1080, (1 - card.yMax / UiFactory.CanvasSize.y) * Screen.height) : room;
+            hud ??= new Why.Economy.UI.HudBlocks(GraphRoot.Instance);
+            float key = hud.KeyHead;
+            return new Vector2(Mathf.Max(hud.HeadingFoot, Why.Economy.UI.HudBlocks.Chip.y), Screen.height - (key > 0 ? key : .3f * Screen.height));
+        }
+
+        /// <summary>Sets the upright chart's height and floor so that it fills its room as the view's camera sees it.</summary>
+        void Stand()
+        {
+            tall = 1; floor = Floor;
+            if (!Upright) return;
+            // the view's upright pose holds this many land units across, so this many screen pixels show one
+            float unit = Screen.width / HillPresets.MoneyAcross;
+            // up to the highest rate drawn, the strip below and the names and title above
+            float high = 17 * PerPercent + Floor - StripBottom, words = 23;
+            tall = Mathf.Clamp(((builtRoom.y - builtRoom.x - 24) / unit - words) / high, 1, 2.2f);
+            float middle = (builtRoom.x + builtRoom.y) * .5f;
+            // during the tour the camera stands the whole picture higher, clear of the card (DirectorMode)
+            var director = Why.Director.DirectorMode.Current;
+            if (director != null && director.TourRunning) middle += .2f * Screen.height;
+            float above = 17 * PerPercent * tall + words, below = (Floor - StripBottom) * tall;
+            floor = HillPresets.MoneyAim + (Screen.height * .5f - middle) / unit - (above - below) * .5f;
+        }
+
         static List<(int year, float value)> Series(JObject root, string key)
         {
             var list = new List<(int, float)>();
@@ -140,29 +182,42 @@ namespace Why.Economy.Layers
             var b = new LineMeshBuilder(); var fill = new SurfaceMeshBuilder();
             // the trade strip's hatched gap, and its packets: two lanes each side of its axis, two points each
             var marks = new MarkMeshes(PosePxPerUnit); var packets = new PacketMeshBuilder(8);
-            float Y(float percent) => Floor + percent * PerPercent;
+            builtRoom = room; Stand();
+            float Y(float percent) => floor + percent * PerPercent * tall;
             // the scale: a rule every 5 percent along the whole wake, and the years every decade
             float z0 = HillLandscape.Z(1947), z1 = HillLandscape.Z(last);
             for (int pct = 0; pct <= 20; pct += 5)
             {
                 b.AddSegment(new Vector3(x, Y(pct), z0), new Vector3(x, Y(pct), z1), WithAlpha(Steel, pct == 0 ? .5f : .18f), pct == 0 ? 1.4f : .8f, 0, EconomyEmphasis.Id(Part.Chart), 1);
-                Label(pct + "%", new Vector3(x, Y(pct), z0 - 4), .45f, WithAlpha(Steel, .8f));
+                if (!Upright) Label(pct + "%", new Vector3(x, Y(pct), z0 - 4), .45f, WithAlpha(Steel, .8f));
             }
-            for (int y = 1950; y <= last; y += 10) Label(y.ToString(LandFacts.Ci), new Vector3(x, Floor - 2.6f, HillLandscape.Z(y)), .48f, Ice);
+            for (int y = 1950; y <= last; y += 10) Label(y.ToString(LandFacts.Ci), new Vector3(x, floor - 2.6f * tall, HillLandscape.Z(y)), Upright ? 1.4f : .48f, Ice);
             Trade(b, fill, marks, packets, x, z0, z1, last);
             Curve(b, root, "fedFunds", x, Y, Gold, 3.2f, last, "the federal funds rate (the central bank's lever)");
             Curve(b, root, "mortgage30", x, Y, Rose, 2.2f, last, "30-year mortgage (what households pay)");
             Curve(b, root, "treasury10", x, Y, Ice, 2.2f, last, "10-year Treasury (what the state pays its lenders)");
             Curve(b, root, "tariffRate", x, Y, Steel, 3, last, "tariffs: customs duties / goods imports");
-            Moments(b, root, x, Y, last);
-            Label(string.Join("\n", legend), new Vector3(x, Y(19), z0 + 4), .5f, White, TextAlignmentOptions.Left);
+            float head;
+            if (Upright)
+            {
+                // the four names stand above the highest rate, the title above them
+                Label(string.Join("\n", legend), new Vector3(x, Y(17) + 9, z0 + 2), 1.4f, White, TextAlignmentOptions.Left);
+                head = Y(17) + 21;
+                Label("<b>THE PRICE OF MONEY, AND TRADE</b>", new Vector3(x, head, (z0 + z1) * .5f), 1.8f, White);
+            }
+            else
+            {
+                Moments(b, root, x, Y, last);
+                Label(string.Join("\n", legend), new Vector3(x, Y(19), z0 + 4), .5f, White, TextAlignmentOptions.Left);
+                // the second line ends short of the tour card the money stop docks at the right top (about 1345 px across at 1080p)
+                head = Y(23);
+                Label("<b>THE PRICE OF MONEY, AND TRADE</b>\nthe state's two levers on the market: what borrowing costs, and the tax on imported goods",
+                    new Vector3(x, head, (z0 + z1) * .5f), .7f, White);
+            }
             legend.Clear();
-            // the second line ends short of the tour card the money stop docks at the right top (about 1345 px across at 1080p)
-            Label("<b>THE PRICE OF MONEY, AND TRADE</b>\nthe state's two levers on the market: what borrowing costs, and the tax on imported goods",
-                new Vector3(x, Y(23), (z0 + z1) * .5f), .7f, White);
             // The dark panel just behind the chart (the camera looks at it from beyond, +x): the wave behind reads as faint
             // ground, and no crest, halo or lifeline stands among the series.
-            Backing(x - .8f, z0 - 10, HillLandscape.Z(last + .5f) + 26, StripBottom - 3, Y(23) + 5);
+            Backing(x - .8f, z0 - 10, HillLandscape.Z(last + .5f) + 26, TradeBottom - 3, head + 5);
             Surface(fill); Owed(marks); Lines(b); Packets(packets);
         }
 
@@ -185,7 +240,7 @@ namespace Why.Economy.Layers
             // the scale from the most each side reaches in the whole table, not only up to the year shown, so it holds through
             // the replay: exports' room above the axis and imports' below share the strip's band
             float up = Mathf.Ceil(t.MaxExports + .25f), down = Mathf.Ceil(t.MaxImports + .25f);
-            float perShare = (StripTop - StripBottom) / (up + down), axis = StripBottom + down * perShare;
+            float perShare = (TradeTop - TradeBottom) / (up + down), axis = TradeBottom + down * perShare;
             float S(float share) => axis + share * perShare;
             float id = EconomyEmphasis.Id(Part.Chart), fillId = EconomyEmphasis.Id(Part.Fill);
             Color ink = Roles.Encoded(Roles.Commerce);
@@ -197,10 +252,13 @@ namespace Why.Economy.Layers
             {
                 if (share > up || -share > down) continue;
                 b.AddSegment(new Vector3(x, S(share), z0), new Vector3(x, S(share), zEnd), WithAlpha(Roles.Commerce, .15f), .8f, 0, id, 1);
-                Label(share > 0 ? "10% of GDP" : "10%", new Vector3(x, S(share), z0 - 4), .42f, WithAlpha(ink, .85f));
+                if (!Upright) Label(share > 0 ? "10% of GDP" : "10%", new Vector3(x, S(share), z0 - 4), .42f, WithAlpha(ink, .85f));
             }
-            Label("exports", new Vector3(x, axis + .8f, z0 - 4), .42f, WithAlpha(ink, .95f));
-            Label("imports", new Vector3(x, axis - .8f, z0 - 4), .42f, WithAlpha(ink, .95f));
+            if (!Upright)
+            {
+                Label("exports", new Vector3(x, axis + .8f, z0 - 4), .42f, WithAlpha(ink, .95f));
+                Label("imports", new Vector3(x, axis - .8f, z0 - 4), .42f, WithAlpha(ink, .95f));
+            }
 
             // Year by year: the core, both gaps (each zero high in the years the other side is the larger, so it closes to a
             // point where the balance changes sign) and the two outer edges. A year the tables lack ends a run; the next
@@ -253,6 +311,7 @@ namespace Why.Economy.Layers
             packets.AddLane(imported, PacketKind.Goods, goods, PacketRate, PacketSpeed, GoodsPx, id, offsetPx: PassPx, seed: .25f);
             packets.AddLane(imported, PacketKind.Money, money, PacketRate, PacketSpeed, MoneyPx, id, offsetPx: PassPx, seed: .75f, backward: true);
 
+            if (Upright) return;
             // Its numbers, left-aligned past the goods' side of the column: exports just above the axis's height and imports
             // just below, then the gap, the current account and what the moving marks are. With 2025 shown each line ends short
             // of the screen's right edge at 1080p: at most about 17.5 of the label's ems, 175 of the 195 pixels left there.

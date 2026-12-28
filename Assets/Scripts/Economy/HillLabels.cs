@@ -90,6 +90,9 @@ namespace Why.Economy
 
         public bool Undimmed;
 
+        /// <summary>The least room between its plate and the screen's sides (<see cref="LabelSpec.Edge"/>, px at 1080p).</summary>
+        public float Edge;
+
         /// <summary>Drawn over the scene's depth (<see cref="LabelSpec.OnTop"/>): for a view whose marks write depth.</summary>
         public bool OnTop;
 
@@ -295,6 +298,7 @@ namespace Why.Economy
                 Icon = l.Icon,
                 Undimmed = l.Undimmed,
                 OnTop = l.OnTop,
+                Edge = l.Edge,
                 Part = l.Part,
                 OnClick = l.OnClick,
                 Candidates = true

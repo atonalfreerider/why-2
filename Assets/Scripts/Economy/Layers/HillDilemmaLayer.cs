@@ -84,7 +84,7 @@ namespace Why.Economy.Layers
         // upright the groups stand under the five; the tour's arrow comes up to the bridge from the card below
         static readonly Layout Tall = new Layout
         {
-            Size = P(1080, 2160), Bounds = Rect.MinMaxRect(20, 400, 1060, 1305), Beside = true,
+            Size = P(1080, 2160), Bounds = Rect.MinMaxRect(20, 400, 1060, 1329), Beside = true,
             Head = new[]
             {
                 At(180, 940, 130, 112, -8, -60, 188, 988, 98),
@@ -95,9 +95,9 @@ namespace Why.Economy.Layers
                 At(540, 930, 192, 180, 4, -110, 540, 998, 630),
             },
             Round = P(540, 414), Slip = P(540, 446), Answer = P(540, 474),
-            Pays = P(540, 1086), Gain = P(540, 1111), Unit = P(540, 1136), // clear of the lowest two rows of moves
-            GroupHead = P(540, 1172), GroupRound = P(540, 1198), Classes = P(540, 1221), AcrossWords = P(540, 1249), Across = P(540, 1276),
-            Mine = P(225, 1268), MineWords = P(250, 1342), Theirs = P(855, 1268), TheirsWords = P(830, 1342), RingWide = 92
+            Pays = P(540, 1110), Gain = P(540, 1135), Unit = P(540, 1160), // clear of the lowest two rows of moves
+            GroupHead = P(540, 1196), GroupRound = P(540, 1222), Classes = P(540, 1245), AcrossWords = P(540, 1273), Across = P(540, 1300),
+            Mine = P(225, 1292), MineWords = P(250, 1366), Theirs = P(855, 1292), TheirsWords = P(830, 1366), RingWide = 92
         };
 
         // ------------------------------------------------------------------ colours (linear)
@@ -377,9 +377,9 @@ namespace Why.Economy.Layers
             theirs.transform.localPosition = V(first + new Vector2(-6, 19));
         }
 
-        /// <summary>Upright, the words beside a head (the boss's) have no room for one line before the next head: their rule
-        /// and points stand in two.</summary>
-        bool Broken(Seat at) => layout.Beside && at.Align == TextAlignmentOptions.Left;
+        /// <summary>Upright, no seat's words have room for their rule and points in one line before the next seat's: they
+        /// stand in two.</summary>
+        bool Broken(Seat at) => layout.Beside;
 
         /// <summary>Where a pair's last moves begin, under the name's lines.</summary>
         Vector2 StripAt(Seat at) =>

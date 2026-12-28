@@ -393,7 +393,9 @@ namespace Why.Economy.Layers
             {
                 Text = "<b>" + year + "</b> · " + title, At = top, Role = LabelRole.Name, Part = "moments.names",
                 Color = Roles.Encoded(Color.Lerp(HillPoliticsLayer.KindColor(m.Kind), Roles.InkText, .45f)), Plate = Roles.Encoded(Roles.InkBacking),
-                PixelOffset = new Vector2(0, 16), Fallbacks = new[] { new Vector2(0, 38), new Vector2(0, 60) }, OnTop = true,
+                // a plate at the screen's side steps in, so that no name begins at the very edge
+                PixelOffset = new Vector2(0, 16), Fallbacks = new[] { new Vector2(0, 38), new Vector2(0, 60), new Vector2(60, 16), new Vector2(-60, 16), new Vector2(120, 38), new Vector2(-120, 38) },
+                Edge = 20, OnTop = true,
             };
         }
 

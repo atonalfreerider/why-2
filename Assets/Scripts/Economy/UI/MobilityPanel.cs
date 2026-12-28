@@ -23,6 +23,10 @@ namespace Why.Economy.UI
         TextMeshProUGUI likeLabel, allLabel;
         int shownState = -1;
 
+        /// <summary>Upright, what the ladder's form must keep to (screen pixels from the top left): x the heading's foot, y and
+        /// z the foot and the right edge of the "What if?" button, w the head of this panel. Zero on a wide screen.</summary>
+        public static Vector4 Room { get; private set; }
+
         public override void Init(GraphRoot graphRoot)
         {
             root = graphRoot;
@@ -49,9 +53,12 @@ namespace Why.Economy.UI
             if (ScreenLayout.IsPortrait)
             {
                 hud ??= new HudBlocks(root);
-                panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, 0); panel.anchoredPosition = new Vector2(0, hud.AboveKey(canvasRect, UiFactory.CanvasSize));
+                float bottom = hud.AboveKey(canvasRect, UiFactory.CanvasSize);
+                panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, 0); panel.anchoredPosition = new Vector2(0, bottom);
+                Vector2 chip = HudBlocks.Chip;
+                Room = new Vector4(hud.HeadingFoot, chip.y, chip.x, (UiFactory.CanvasSize.y - bottom - Height) * UiFactory.CanvasScale);
             }
-            else { panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(1, 0); panel.anchoredPosition = new Vector2(-18, 100); }
+            else { panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(1, 0); panel.anchoredPosition = new Vector2(-18, 100); Room = default; }
             panel.sizeDelta = new Vector2(Width, Height);
             int state = HillMobilityLayer.AllAdults ? 1 : 0;
             if (state == shownState) return;

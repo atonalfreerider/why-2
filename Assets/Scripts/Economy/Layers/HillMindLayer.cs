@@ -55,7 +55,7 @@ namespace Why.Economy.Layers
 
         static readonly Layout Wide = new Layout
         {
-            Size = P(1920, 1080), Title = P(960, 174), Small = P(960, 211), TitleWide = 1000, SentenceWide = 1100,
+            Size = P(1920, 1080), Title = P(960, 174), Small = P(960, 211), TitleWide = 940, SentenceWide = 1100,
             FearHead = P(250, 250), WantHead = P(1690, 250),
             Head = P(950, 795), HeadHigh = 500, Bowl = 1.35f, Blade = 1.3f, Words = 1,
             // food, company, law, shelter, sex

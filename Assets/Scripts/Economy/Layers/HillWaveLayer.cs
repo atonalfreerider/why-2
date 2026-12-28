@@ -154,6 +154,8 @@ namespace Why.Economy.Layers
         /// clear of (<see cref="ClearBedrock"/>), and the boxes placed so far in a frame.</summary>
         readonly List<Placed> companyNames = new List<Placed>();
         Placed crestPlate, wakeName, bedrockName, rawName;
+        /// <summary>The words of what is saved and owed, at the foot of the rivers (<see cref="Future"/>).</summary>
+        Placed savingWord;
         /// <summary>The tiers' names on the crest's face, raw materials to tech: raised with the bedrock's over the crest line in
         /// the views of the wave, services' and tech's not in the companies view, where they stand among the crowns
         /// (<see cref="Raise"/>).</summary>
@@ -325,6 +327,15 @@ namespace Why.Economy.Layers
                 // 1972's words stay readable from the farther eye of an upright screen
                 foreach (var c in compared) Legible(rig, c.word.Text, c.size, 14);
                 foreach (var d in decades) Legible(rig, d.Text, .3f, 15);
+                // upright the sums at the rivers' foot stand in letters of 24 pixels of a screen 1080 wide, inside its side; under
+                // the tour's card, which covers that foot, they keep their own size so as not to show through it
+                if (savingWord != null && view == "rivers" && ScreenLayout.IsPortrait)
+                {
+                    savingWord.Text.transform.localPosition = savingWord.At;
+                    float least = GraphRoot.Instance.TourActive ? 0 : 24f * rig.Cam.pixelWidth / Mathf.Max(1, rig.Cam.pixelHeight);
+                    Legible(rig, savingWord.Text, .4f, least);
+                    Inside(rig, savingWord, 20f * rig.Cam.pixelWidth / 1080f);
+                }
             }
             // a flight between poses (the tour's, a view's) leaves the names where they stand until it lands, so none hops on
             // the way as overlaps open and close; in a headset they move once the eye has (XrSway). A new wave or view places
@@ -1193,9 +1204,11 @@ namespace Why.Economy.Layers
             savingRoad = OverTheEdge("Saving", new Vector3(middle + 9, high, land.CrestZ - 4), new Vector3(middle + 9, high * .55f, land.CrestZ + 34), EconomyStyle.Capital);
             debtRoad = OverTheEdge("Debt", new Vector3(middle - 9, high * .55f, land.CrestZ + 34), new Vector3(middle - 9, high, land.CrestZ - 4), White);
             // no arrows in the text: it faces the camera, which looks back at the crest from the future
-            labels.Add((Label("<color=#FFC456><b>SAVING</b> · " + LandFacts.Money(saved) + " a year, sent into the future</color>\n<b>DEBT</b> · " +
-                LandFacts.Money(owed) + " owed, drawn from future income\n<size=80%>simulated households, without the top 1%</size>",
-                new Vector3(middle, high * .55f - 4, land.CrestZ + 44), .4f, White, plate: true), Rivers, false));
+            var at = new Vector3(middle, high * .55f - 4, land.CrestZ + 44);
+            var sums = Label("<color=#FFC456><b>SAVING</b> · " + LandFacts.Money(saved) + " a year, sent into the future</color>\n<b>DEBT</b> · " +
+                LandFacts.Money(owed) + " owed, drawn from future income\n<size=80%>simulated households, without the top 1%</size>", at, .4f, White, plate: true);
+            labels.Add((sums, Rivers, false));
+            savingWord = new Placed { Text = sums, At = at, Margin = PlateMargin };
         }
 
         /// <summary>One road of money across the crest, arched, its last plate a point: which way it goes.</summary>
@@ -1316,7 +1329,7 @@ namespace Why.Economy.Layers
             foreach (var o in owned) if (o) Destroy(o);
             if (content) Destroy(content);
             owned.Clear(); renderers.Clear(); labels.Clear(); samples.Clear(); paths.Clear(); towered.Clear(); content = null; roads = chosenRoad = savingRoad = debtRoad = null; focusLabel = null; raisedText = null;
-            companyNames.Clear(); decades.Clear(); tierNames.Clear(); tierPlaces.Clear(); compared.Clear(); crestName = null; cardPlate = null; crestPlate = wakeName = bedrockName = rawName = arrowName = card = null; stackedView = null;
+            companyNames.Clear(); decades.Clear(); tierNames.Clear(); tierPlaces.Clear(); compared.Clear(); crestName = null; cardPlate = null; crestPlate = wakeName = bedrockName = rawName = arrowName = card = savingWord = null; stackedView = null;
             cardOverArrow = false;
         }
 
@@ -1326,7 +1339,7 @@ namespace Why.Economy.Layers
             DropRetired();
             retired = content; retiredOwned.AddRange(owned);
             owned.Clear(); renderers.Clear(); labels.Clear(); samples.Clear(); paths.Clear(); towered.Clear(); content = null; roads = chosenRoad = savingRoad = debtRoad = null; focusLabel = null; raisedText = null;
-            companyNames.Clear(); decades.Clear(); tierNames.Clear(); tierPlaces.Clear(); compared.Clear(); crestName = null; cardPlate = null; crestPlate = wakeName = bedrockName = rawName = arrowName = card = null; stackedView = null;
+            companyNames.Clear(); decades.Clear(); tierNames.Clear(); tierPlaces.Clear(); compared.Clear(); crestName = null; cardPlate = null; crestPlate = wakeName = bedrockName = rawName = arrowName = card = savingWord = null; stackedView = null;
             cardOverArrow = false;
         }
 

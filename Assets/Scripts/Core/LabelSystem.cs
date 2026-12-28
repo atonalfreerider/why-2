@@ -55,6 +55,7 @@ namespace Why
         public float FixedRange;          // Fixed labels hide while the camera target is farther than this (world units; 0 = never)
         public Color Plate;               // a plate drawn behind the text and icon (alpha 0 = none), for labels over bright marks
         public Vector2[] Fallbacks;       // further screen-space offsets, tried in order when PixelOffset's place is taken or off screen
+        public float Edge;                // the least room between its plate and the screen's left and right edge (px at 1080p)
         public bool Undimmed;             // keeps its brightness while the tour highlights something else (a note in a mass's bloom)
         public LabelRole Role;            // a role label (spec 3.5): sized, placed and drawn as S04 asks (see LabelRole); None keeps the old ways
         public string Part;               // emphasis key ("capture.owners"): alpha from LabelSystem.PartAlpha, hidden below 0.3
@@ -277,9 +278,13 @@ namespace Why
         readonly struct Box
         {
             public readonly float Left, Width, Height, Margin, X0, X1, Half;
+            /// <summary>The least room at either side of the screen for the text (<see cref="LabelSpec.Edge"/> and the plate's
+            /// margin; 0: the text may touch the edge).</summary>
+            readonly float side;
 
-            Box(float left, float width, float height, float margin, float x0, float x1, float half)
+            Box(float left, float width, float height, float margin, float x0, float x1, float half, float side = 0)
             {
+                this.side = side;
                 Left = left;
                 Width = width;
                 Height = height;
@@ -306,7 +311,8 @@ namespace Why
                     : -margin;
                 float slack = BlockSlackPx * UiScale;
                 float half = Mathf.Max(0, size * scale * Mathf.Max(capEm, 0.5f * s.IconEm * IconGlyphFraction) - slack);
-                return new Box(left, lw, lh, margin, left + margin + slack, left + lw - margin - slack, half);
+                return new Box(left, lw, lh, margin, left + margin + slack, left + lw - margin - slack, half,
+                    s.Edge > 0 ? s.Edge * scale + margin : 0);
             }
 
             /// <summary>
@@ -314,7 +320,7 @@ namespace Why
             /// only spaces labels apart).
             /// </summary>
             public bool OnScreen(float x, float y, float w, float h) =>
-                !(x + Left + Margin < 0 || x + Left + Width - Margin > w || y - Height * 0.5f < 0 || y + Height * 0.5f > h);
+                !(x + Left + Margin < side || x + Left + Width - Margin > w - side || y - Height * 0.5f < 0 || y + Height * 0.5f > h);
 
             public Rect Line(float x, float y) => new Rect(x + Left, y - Height * 0.5f, Width, Height);
 

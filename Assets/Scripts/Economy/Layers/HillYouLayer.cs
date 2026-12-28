@@ -56,6 +56,9 @@ namespace Why.Economy.Layers
         LandSnapshot snapshot; HillLandscape land; YouModel model; GameObject content;
         Head viewer; CutPiece feet;
         int version = -1, mobilityYear = -1;
+        /// <summary>The room the words were set for (<see cref="UI.YouPanel.Room"/>): upright, as much larger and fewer.</summary>
+        Vector2 room;
+        bool Upright => room.y > room.x;
         bool checkedModel;
         float clock;
 
@@ -73,10 +76,10 @@ namespace Why.Economy.Layers
                 model = YouModel.Build(LandService.Model.Lives, snapshot.Year); version = -1; checkedModel = false;
             }
             int mobility = HillMobilityLayer.Shown?.Year ?? -1;
-            if (version != YouState.Version || mobility != mobilityYear)
+            if (version != YouState.Version || mobility != mobilityYear || room != UI.YouPanel.Room)
             {
                 if (!HillRebuilds.Take()) return;
-                version = YouState.Version; mobilityYear = mobility; Build();
+                version = YouState.Version; mobilityYear = mobility; room = UI.YouPanel.Room; Build();
             }
             if (content == null) return;
             bool on = LandView.PresetId == "you";
@@ -158,6 +161,14 @@ namespace Why.Economy.Layers
             feet = new CutPiece(content.transform, "Cushion");
             owned.Add(feet.Mesh);
             cut.Into(feet.Mesh, 600);
+            // upright in two short lines; the panel's reading has the rest
+            if (Upright)
+            {
+                Label("<b>YOU</b> · " + Ordinal(r.IncomeRank) + " percentile of income\ngold ring: cushion " + r.Cushion.ToString("0.0", LandFacts.Ci) + " years",
+                      at + Vector3.down * 4, .25f, White);
+                return;
+            }
+
             string years = r.YearsToIndependence == 0 ? "already there" : double.IsNaN(r.YearsToIndependence) ? "not within a century" : "about " + r.YearsToIndependence.ToString("0", LandFacts.Ci) + " years away";
             // under the head: above, it lay over the ends of the roads that leave the brow; beside it, under the tour's card
             Label("<b>YOU</b> · " + Ordinal(r.IncomeRank) + " percentile of household income · " + Ordinal(r.WealthRank) + " of net worth" +
@@ -210,7 +221,8 @@ namespace Why.Economy.Layers
                 }
 
                 if (k < 3)
-                    Label(PersonLife.Money(spend[j]) + " a year → " + data.Industries[j].Name + " · " + LandFacts.Percent(f) + " sold by fear" + (capture.Judged ? " (Jev)" : ""),
+                    Label(Upright ? PersonLife.Money(spend[j]) + " a year →\n" + data.Industries[j].Name
+                            : PersonLife.Money(spend[j]) + " a year → " + data.Industries[j].Name + " · " + LandFacts.Percent(f) + " sold by fear" + (capture.Judged ? " (Jev)" : ""),
                         // past the road's point, on the side it runs to: the words lie on no road
                         end + (end - start).normalized * .8f, .22f, Color.Lerp(Color.Lerp(Rose, Ice, f), White, .4f),
                         Vector3.Dot(end - start, look * Vector3.right) >= 0 ? 1 : -1);
@@ -239,8 +251,9 @@ namespace Why.Economy.Layers
             // over the gold stream's head, but never down in the YOU block: near the top of the ladder little goes uphill, the
             // head sinks, and the label printed across the block's lines
             // (how each dollar splits stands in the panel)
-            Label("<color=#FFC04A>↑ " + LandFacts.Percent(up) + "</color> of all wages and owners' income in the simulated population" +
-                  "\ngoes to households ranked above you; your spending is assumed to pay as everyone's does",
+            Label("<color=#FFC04A>↑ " + LandFacts.Percent(up) + "</color>" + (Upright ? " of simulated income\ngoes to people above you"
+                      : " of all wages and owners' income in the simulated population" +
+                        "\ngoes to households ranked above you; your spending is assumed to pay as everyone's does"),
                   new Vector3(top.x, Mathf.Max(top.y + 1.6f, at.y + 8), top.z), .22f, Color.Lerp(Gold, White, .4f));
             Label("<color=#6FB6FF>↓ " + LandFacts.Percent(down) + " downhill</color>", low + Vector3.up * 1.2f, .22f, Color.Lerp(Blue, White, .4f));
         }
@@ -256,6 +269,8 @@ namespace Why.Economy.Layers
             if (r.OddsLines == 0) return;
             var cut = new Cut { Fill = .45f };
             const float Away = 7.5f;
+            // upright the heading is set before the steps, so that they give way to it where the room is short
+            if (Upright) Label("<b>TEN YEARS LATER</b>\n" + r.OddsLines + " simulated · ± 95% range", at + right * Away + Vector3.up * 16, .23f, White);
             // the roads leave from the brow, the own fifth level with it
             Vector3 chest = Brow(), ruler = chest + right * Away;
             // the fifths reached, counted from the viewer's own; the steps close up when they span all five fifths
@@ -268,8 +283,10 @@ namespace Why.Economy.Layers
                 Vector3 x = right * half, y = Vector3.up * thick;
                 cut.Quad(at_ - x - y, at_ + x - y, at_ + x + y, at_ - x + y, tone.linear);
             }
-            for (int q = 0; q < Mobility.Quintiles; q++)
+            for (int k = 0; k < Mobility.Quintiles; k++)
             {
+                // upright the steps' words are set from the top down, so that one that must give way keeps the order
+                int q = Upright ? Mobility.Quintiles - 1 - k : k;
                 int dq = q - r.Quintile; if (dq < low || dq > high) continue;
                 double share = r.Reached[q]; Vector3 to = ruler + Vector3.up * (step * dq);
                 // a fifth between those reached that nobody ended in keeps a faint tick, unlabelled
@@ -290,7 +307,8 @@ namespace Why.Economy.Layers
                 // under half a percent (a line or two of hundreds) would print "0% ±0": a few did end there, so "<1%", and
                 // no range, which whole percents cannot give for so few lines
                 string odds = share < .005 ? "<1%" : LandFacts.Percent(share) + " ±" + (100 * r.Margin(share)).ToString("0", LandFacts.Ci);
-                Label("<b>" + odds + "</b> " + where, to + right * .9f, .22f, White, 1);
+                if (Upright) odds += "</b>\n<b>" + (dq == 0 ? "stayed" : (dq > 0 ? "up " : "down ") + (Math.Abs(dq) == 1 ? "a fifth" : Math.Abs(dq) + " fifths"));
+                Label("<b>" + odds + "</b> " + (Upright ? "" : where), to + right * .9f, .22f, White, 1);
             }
             // the ruler: a fifth per step, the viewer's own fifth level with the chest
             strand.Clear();
@@ -300,7 +318,7 @@ namespace Why.Economy.Layers
             // in short lines, so the heading ends before the panel on the right
             string who = r.OddsAllAges ? "adults of every age in your fifth ten years ago\ntoo few were " + Mobility.AgeBandNames[r.AgeBand] + " · "
                 : "adults in your fifth aged " + Mobility.AgeBandNames[r.AgeBand] + " ten years ago\n";
-            Label("<b>TEN YEARS LATER</b>\n<size=92%>" + who + r.OddsLines + " simulated · ± a 95% range</size>",
+            if (!Upright) Label("<b>TEN YEARS LATER</b>\n<size=92%>" + who + r.OddsLines + " simulated · ± a 95% range</size>",
                   ruler + Vector3.up * (step * high + 2.1f), .23f, White);
             Piece(cut, Part.Futures);
         }
@@ -336,6 +354,13 @@ namespace Why.Economy.Layers
             var go = new GameObject("You label"); go.transform.SetParent(content.transform, false); go.transform.localPosition = at;
             var t = go.AddComponent<TextMeshPro>(); t.text = text; t.fontSize = 24; t.alignment = TextAlignmentOptions.Center;
             t.color = color; t.textWrappingMode = TextWrappingModes.NoWrap; t.rectTransform.sizeDelta = new Vector2(60, 6);
+            // upright the letters are 24 pixels of a screen 1080 wide at the figure's depth (the headings a little more)
+            if (Upright)
+            {
+                var pose = HillPresets.You().Pose();
+                size *= 24f * Screen.width / 1080f * 2 * pose.Distance * Mathf.Tan(CameraRig.FieldOfView * .5f * Mathf.Deg2Rad) / (2.4f * .22f * Screen.height);
+            }
+
             go.transform.localScale = Vector3.one * size;
             plates.Raise(t); plates.AttachPlate(t, AddMesh);
             labels.Add((t, side));
@@ -352,7 +377,11 @@ namespace Why.Economy.Layers
             var placed = new List<(float x, float y, float halfX, float halfY)>();
             // the panel stands over the right of a wide screen: no word reaches under it
             float tall = Mathf.Tan(CameraRig.FieldOfView * .5f * Mathf.Deg2Rad);
-            float right = ScreenLayout.IsPortrait ? float.PositiveInfinity : tall * ScreenLayout.Aspect * .55f;
+            float right = Upright ? tall * ScreenLayout.Aspect * .99f : tall * ScreenLayout.Aspect * .55f;
+            // the heights the words may have: upright the room between the heading and the panel, wide clear of the title above
+            // and of the key and the bar below
+            float highest = Upright ? tall * (1 - 2 * room.x / Screen.height) : tall * .68f;
+            float lowest = Upright ? tall * (1 - 2 * room.y / Screen.height) : -tall * .6f;
             Vector3 head = YouFocus.Place + Vector3.up * (HeadHigh * .5f) - eye; float far = Mathf.Max(1, Vector3.Dot(head, ahead));
             Vector2 face = new Vector2(Vector3.Dot(head, across), Vector3.Dot(head, up)) / far, broad = new Vector2(HeadHigh * .35f, HeadHigh * .55f) / far;
             foreach (var (t, side) in labels)
@@ -360,13 +389,12 @@ namespace Why.Economy.Layers
                 Vector3 at = t.transform.localPosition, v = at - eye; float depth = Mathf.Max(1, Vector3.Dot(v, ahead));
                 Vector3 half = WorldLabelPlates.PlateSize(t) * (t.transform.localScale.x * .5f / depth);
                 float stands = Vector3.Dot(v, across) / depth, x = Mathf.Min(stands + side * half.x, right - half.x);
-                // nor under the title above or the key and the bar below
-                float aimed = Vector3.Dot(v, up) / depth, start = Mathf.Clamp(aimed, -tall * .6f, ScreenLayout.IsPortrait ? tall * (1 - .72f * ScreenLayout.Aspect) - half.y : tall * .68f);
+                float aimed = Vector3.Dot(v, up) / depth, start = Mathf.Clamp(aimed, lowest + (Upright ? half.y : 0), highest - (Upright ? half.y : 0));
                 // a word that would lie over the head steps aside at its own height (up or down it met the roads)
                 if (Mathf.Abs(x - face.x) < half.x + broad.x && Mathf.Abs(start - face.y) < half.y + broad.y)
                     x = face.x + (side != 0 ? side : stands < face.x ? -1 : 1) * (half.x + broad.x);
                 // upright no word runs out at the left of the screen
-                if (ScreenLayout.IsPortrait) x = Mathf.Max(x, half.x - tall * ScreenLayout.Aspect * .99f);
+                if (Upright) x = Mathf.Max(x, half.x - tall * ScreenLayout.Aspect * .99f);
                 float Free(float way)
                 {
                     float y = start;
@@ -380,6 +408,8 @@ namespace Why.Economy.Layers
                     return y;
                 }
                 float higher = Free(1), lower = Free(-1), to = higher - start <= start - lower ? higher : lower;
+                if (Upright && to + half.y > highest) to = lower;
+                else if (Upright && to - half.y < lowest) to = higher;
                 placed.Add((x, to, half.x, half.y));
                 at += across * ((x - stands) * depth) + up * ((to - aimed) * depth);
                 t.transform.localPosition = Vector3.Lerp(eye, at, Near);

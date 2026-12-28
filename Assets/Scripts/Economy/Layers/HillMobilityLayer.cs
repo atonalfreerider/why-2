@@ -55,6 +55,7 @@ namespace Why.Economy.Layers
         public static bool AllAdults;
         bool builtAll, builtUpright;
         float builtTall, builtCard;
+        Vector4 builtRoom;
 
         /// <summary>Upright the ladder has a form of its own, laid out in the pixels of a 1080 x 2160 screen: what one of them
         /// covers at the ladder from this view's distance (270, field of view 45), and the height the middle of that screen
@@ -100,7 +101,7 @@ namespace Why.Economy.Layers
             // (the card is the mobility stop's own: at other stops the sheet is not seen and is not set anew)
             float card = !ScreenLayout.IsPortrait ? 0 : LandView.PresetId == "mobility" ? CardTop() : builtCard;
             if (snapshot != LandService.Current || land != HillLandscapeLayer.Current || all != builtAll || ScreenLayout.IsPortrait != builtUpright ||
-                builtUpright && (Mathf.Abs(Tall() - builtTall) > 1 || Mathf.Abs(card - builtCard) > 4))
+                builtUpright && (Mathf.Abs(Tall() - builtTall) > 1 || Mathf.Abs(card - builtCard) > 4 || (UI.MobilityPanel.Room - builtRoom).sqrMagnitude > 16))
             {
                 if (!HillRebuilds.Take()) return;
                 Build();
@@ -150,6 +151,7 @@ namespace Why.Economy.Layers
             Clear();
             snapshot = LandService.Current; land = HillLandscapeLayer.Current; builtAll = Counting(); builtUpright = ScreenLayout.IsPortrait; builtTall = Tall();
             builtCard = builtUpright && LandView.PresetId == "mobility" ? CardTop() : 0;
+            builtRoom = UI.MobilityPanel.Room;
             var model = same ? Shown : Mobility.Build(LandService.Model.Lives, snapshot.Players, snapshot.Year);
             Shown = model;
             if (model == null || model.Lines == 0) return;
@@ -319,9 +321,9 @@ namespace Why.Economy.Layers
 
         // ------------------------------------------------------------------ the ladder upright
 
-        /// <summary>A place of the upright form, by the pixel of a 1080 x 2160 screen where it shows.
-        /// The form stands between the title and the panel over the key, in the tour between the top and the card: where
-        /// that room is short (a screen shorter than 1080 x 2160) the whole of it shrinks to it (<see cref="fit"/>).</summary>
+        /// <summary>A place of the upright form, by the pixel of a screen 1080 across where it shows.
+        /// The form stands between the heading and the panel over the key, in the tour between the top and the card: where
+        /// that room is short the whole of it shrinks to it (<see cref="fit"/>).</summary>
         Vector3 Spot(float zc, float x, float y, float near = 0) =>
             new Vector3(LadderX - near, UprightY + (builtTall * .5f - (ceiling + (y - 350) * fit)) * Px, zc + (x - 540) * fit * Px);
         float fit = 1, ceiling = 306;
@@ -338,14 +340,28 @@ namespace Why.Economy.Layers
         /// <summary>The line of a rung's words, in the screen's pixels: the top fifth first; its stack stands 62 px under it.</summary>
         static float LineAt(int q) => 470 + (Mobility.Quintiles - 1 - q) * 132;
 
+        /// <summary>Sets the form's head and size: its rows run from 350 to 1490 and its sides 460 from the middle.</summary>
+        void Stand()
+        {
+            const float High = 1140, HalfWide = 460;
+            if (builtCard > 0) { ceiling = 30; fit = Mathf.Min(1, (builtCard - 20 - ceiling) / High); return; }
+            float k = 1080f / Mathf.Max(1, Screen.width);
+            // until the panel has told where it stands: where it stands on a screen 1080 x 1920
+            float head = builtRoom.w > 0 ? builtRoom.x * k + 10 : 360, floor = builtRoom.w > 0 ? builtRoom.w * k - 16 : builtTall - 780;
+            float under = Mathf.Max(head, builtRoom.y * k + 10);
+            // beside the "What if?" button where the form is narrow enough to pass it, else under it: whichever leaves it larger
+            float passing = Mathf.Min((540 - builtRoom.z * k - 8) / HalfWide, (floor - head) / High), below = Mathf.Min(1, (floor - under) / High);
+            ceiling = passing > below ? head : under;
+            fit = Mathf.Max(passing, below);
+        }
+
         /// <summary>The same ladder for a tall screen, with fewer words at more than twice the size: the streams over the whole
         /// width, one line for each rung, what came with the climbs and the falls beneath. What presses on each rung and what
         /// the records say of it show while the rung is pointed at (<see cref="PointAtRung"/>); the two figures of the records
         /// the wide form sets beside its outer rungs stand in those rungs' lines.</summary>
         void Upright(Mobility m)
         {
-            ceiling = builtCard > 0 ? 30 : 306;
-            fit = Mathf.Min(1, ((builtCard > 0 ? builtCard - 20 : builtTall - 735) - ceiling) / 1115);
+            Stand();
             float zc = Middle(m.From, m.Year), z0 = zc - 450 * fit * Px, z1 = zc + 450 * fit * Px;
             const int Q = Mobility.Quintiles;
             LadderCenter = new Vector3(LadderX, UprightY, zc); LadderSpan = z1 - z0;

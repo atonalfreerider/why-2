@@ -60,7 +60,7 @@ namespace Why.Economy
             float first = HillLandscape.Z(1950);
             int shown = LandService.ShownYear > 0 ? LandService.ShownYear : EconomyState.Year;
             Add("money", "The price of money, and trade", "Yearly rates up to " + shown + ": the central bank's rate, what homebuyers and the government pay to borrow, and the tax on imports.",
-                KeyCode.None, new Vector3(HillMoneyLayer.ChartX, 26, (first + axis) * .5f), 270, 6, 128);
+                KeyCode.None, new Vector3(HillMoneyLayer.ChartX, MoneyAim, (first + axis) * .5f), 270, 6, 128);
             // Other governments (HillRegimeLayer): the crest's cross-section from the future, its bedrock redrawn by the regime;
             // aimed toward the valley so the whole section stands left of the panel (from the future, +x runs to the left).
             Add(HillRegimeLayer.View, "What if: the US economy on another government", "The same US hills standing on the government of Sweden, China, Saudi Arabia or the Soviet Union: a thought experiment.",
@@ -171,7 +171,7 @@ namespace Why.Economy
         {
             var f = EconomyStage.Land();
             var preset = new ViewPreset { Id = id, Title = title, Subtitle = subtitle, Key = key, FixedTarget = f.World(target), FixedYaw = f.Yaw + yaw,
-                Pitch = pitch, Distance = distance, PortraitWidth = id == "foundation" ? 275 : id == "companies" || id == "social" ? 215 : id == "y1972" ? 245 : id == "mind" ? 12 : id == "atom" || id == "dilemma" ? 24 : id == "you" ? 44 : id == "mobility" ? HillMobilityLayer.UprightWidth : id == "strategy" ? 270 : id == HillRegimeLayer.View ? 305 : id == HillPoliticsLayer.View ? 330 : id == HillPresentLayer.View || id == HillAdvantageLayer.View ? 600 : id == "landscape" ? 275 : 165,
+                Pitch = pitch, Distance = distance, PortraitWidth = id == "foundation" ? 275 : id == "companies" || id == "social" ? 215 : id == "y1972" ? 245 : id == "mind" ? 12 : id == "atom" || id == "dilemma" ? 24 : id == "you" ? 44 : id == "mobility" ? HillMobilityLayer.UprightWidth : id == "strategy" ? 270 : id == HillRegimeLayer.View ? 305 : id == HillPoliticsLayer.View ? 330 : id == HillPresentLayer.View || id == HillAdvantageLayer.View ? 600 : id == "landscape" ? 275 : id == "money" ? MoneyAcross : 165,
                 YaOld = DeepTime.NowYear - EconomyStyle.FirstYear, YaNew = 0, LogOffset = EconomyStyle.WindowLogOffset, Length = EconomyStyle.WindowLength,
                 RhoScale = EconomyStyle.RhoScale, YScale = EconomyStyle.YScale };
             // upright there is no panel beside the land: it stands in the middle, and above the panel folded at the foot
@@ -234,14 +234,33 @@ namespace Why.Economy
         /// <summary>The viewer's own place (keyless "you" view), posed on where <see cref="YouFocus"/> last placed them:
         /// from the future, in front of the crest and a little to the valley side, so the ruler of possible futures stands
         /// beside the viewer on screen and the road of lives (which ends at the crest) stays out of the way.</summary>
+        /// <summary>The height the money view looks at, and the land units its upright frame holds across
+        /// (<see cref="HillMoneyLayer"/> stands its chart by them).</summary>
+        public const float MoneyAim = 26, MoneyAcross = 165;
+
+        /// <summary>How high the "you" picture with its words stands on a screen 1080 wide at the view's own distance.</summary>
+        const float YouPictureHigh = 640;
+
         public static ViewPreset You()
         {
             Vector3 place = YouFocus.Ready ? YouFocus.Place : new Vector3(60, 14, HillLandscape.Z(EconomyState.Year) - 6);
             Vector3 target = place + new Vector3(-5, 4, 2);
             ViewPreset you = Make("you", "Where do you stand?", "Enter your household's age, income, savings and work in the panel to see your place among simulated Americans and where your spending goes.",
                 KeyCode.None, target, 166, 19, 46);
-            // upright the panel takes the lower part: the head stands higher
-            you.PortraitTarget = EconomyStage.Land().World(target + Vector3.down * 15);
+            // upright the head stands in the middle of the room between the heading and the panel, the view so far back that
+            // the head and what stands over and under it fit the room's height
+            Vector2 room = UI.YouPanel.Room;
+            if (room.y > room.x && Screen.height > 0)
+            {
+                float tan = Mathf.Tan(CameraRig.FieldOfView * .5f * Mathf.Deg2Rad), aspect = ScreenLayout.Aspect;
+                float farther = Mathf.Max(1, YouPictureHigh * Screen.width / 1080f / (room.y - room.x));
+                you.PortraitWidth *= farther;
+                float distance = Mathf.Max(you.Distance, you.PortraitWidth / (2 * tan * aspect));
+                float aim = 1 - (room.x + room.y) / Screen.height;   // the room's middle, in normalized device coordinates
+                Quaternion turn = Quaternion.Euler(you.Pitch, 166, 0);
+                Vector3 head = place + Vector3.up * 3, right = turn * Vector3.right, up = turn * Vector3.up;
+                you.PortraitTarget = EconomyStage.Land().World(head + right * Vector3.Dot(target - head, right) - up * (aim * distance * tan));
+            }
             return you;
         }
 

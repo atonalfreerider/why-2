@@ -18,6 +18,7 @@ STATIC Why.Economy.Emphasis.EconomyEmphasis.rows
 STATIC Why.Economy.Emphasis.EconomyEmphasis.target
 STATIC Why.Economy.HillPresets.subtitle1972
 STATIC Why.Economy.HillPresets.subtitleData
+STATIC Why.Economy.HillPresets.subtitleYear
 STATIC Why.Economy.Land.Coalitions.matrix
 STATIC Why.Economy.Land.HillLandscape.zOfYear
 STATIC Why.Economy.Land.LandLayout.arranged
@@ -38,6 +39,7 @@ STATIC Why.Economy.Land.LandService.wantedSettings
 STATIC Why.Economy.Land.LandService.wantedYear
 STATIC Why.Economy.Land.LandService.yearTask
 STATIC Why.Economy.Land.LandView.<LabelsVersion>k__BackingField
+STATIC Why.Economy.Land.LandView.<PresetId>k__BackingField
 STATIC Why.Economy.Land.LandView.<Reveal>k__BackingField
 STATIC Why.Economy.Land.LandView.eased
 STATIC Why.Economy.Land.LandView.spec

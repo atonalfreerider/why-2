@@ -359,6 +359,10 @@ namespace Why.Economy.Layers
                 if (lift) t.position += rig.Cam.transform.up * (Mathf.Max(0, crest.yMax - box.yMin) / ppu);
             }
             cardLifted = lift;
+            if (ScreenLayout.IsPortrait) Inside(rig, card);
+            // the same place on screen, nearer the eye than the companies' names (StackNames): they would show through the card
+            t.position = Vector3.Lerp(rig.Cam.transform.position, t.position, .45f);
+            t.localScale *= .45f;
         }
 
         /// <summary>
@@ -1071,7 +1075,7 @@ namespace Why.Economy.Layers
                     "\n" + LandService.Model.Data.Industries[l.Industry].Name + " · " + l.Sells +
                     "\npeak " + LandFacts.Money(peak) + " in " + peakYear + " (2025 $, approximate" + (l.Private ? ", private valuation" : "") + ")";
                 // four judgments, each of the firm's sales on its own (0 to 100%), not shares of them: they need not add up to 100%
-                if (l.Judged) text += "\nhow it sells, each judged on its own by Jev: manufactured want " + LandFacts.Percent(l.Manufactured) + " · fear " + LandFacts.Percent(l.FearSold) +
+                if (l.Judged) text += "\nhow it sells, each judged on its own by Jev:" + (ScreenLayout.IsPortrait ? "\n" : " ") + "manufactured want " + LandFacts.Percent(l.Manufactured) + " · fear " + LandFacts.Percent(l.FearSold) +
                     " · captive " + LandFacts.Percent(l.Captive) + " · habit " + LandFacts.Percent(l.Habit);
                 cardAt = at + Vector3.up * 3.2f;
             }

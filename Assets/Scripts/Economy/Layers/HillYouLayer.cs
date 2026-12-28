@@ -156,12 +156,12 @@ namespace Why.Economy.Layers
             owned.Add(feet.Mesh);
             cut.Into(feet.Mesh, 600);
             string years = r.YearsToIndependence == 0 ? "already there" : double.IsNaN(r.YearsToIndependence) ? "not within a century" : "about " + r.YearsToIndependence.ToString("0", LandFacts.Ci) + " years away";
-            // beside the head and level with it: above, it lay over the ends of the roads that leave the brow
+            // under the head: above, it lay over the ends of the roads that leave the brow; beside it, under the tour's card
             Label("<b>YOU</b> · " + Ordinal(r.IncomeRank) + " percentile of household income · " + Ordinal(r.WealthRank) + " of net worth" +
                   "\n<size=90%>" + Rung(r.IncomeRank, onHill, owner) + " · cushion: " + r.Cushion.ToString("0.0", LandFacts.Ci) + " years of spending, home included" +
                   "\nthe gold ring under your head: one turn is ten years" +
                   "\nindependence: " + PersonLife.Money(r.Independence) + ", " + years + "</size>",
-                  at - right * 3.6f + Vector3.up * 1.4f, .25f, White, -1);
+                  at + Vector3.down * 6, .25f, White);
         }
 
         /// <summary>The viewer's brow, where what leaves their mind begins.</summary>

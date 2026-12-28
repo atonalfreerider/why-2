@@ -89,7 +89,7 @@ business would.
 | **What may come** | The future is a field of loose plates. A plate is as solid as its chance, counted from what became of 5,900 firms. The card of a firm or a state shows **its coming years**: what was forecast for it on 27 December 2026 and locked. |
 | **The golden ring** | Those who own and steer it all. One person in a hundred owns 42 of every 100 dollars; the gold rises to them and rains back. |
 | **One person** | A nurse, a programmer, a cashier, you: a head that a river of money runs through. What stays makes the mind shine, what protects them lies round the neck as rings, what made them are five roots, and the years ahead are roads that leave the brow, as broad as they are likely. |
-| **The years** | 1900, 1929, 1955, 1980, 2000, 2015, today. In 1900 the longest chain of work had five steps and stood on farmers; today it has eleven. |
+| **The years** | 1900, 1929, 1955, 1980, 2000, 2015, today. In 1900 the longest chain of work had some 5 to 8 steps and stood on farmers; today it has some 10 to 14. |
 
 ![The map: land is power, lights are people](Docs/images/frontier.jpg)
 
@@ -110,7 +110,7 @@ Two more pictures stand in the same row:
   How long a task can a machine do alone? Several laws say what will come, each a road of loose planks; then comes what came. Under each stands why that
   one was nearest. What it taught: a law whose numbers were measured somewhere else beats the best simple guess in 67 of 100 clocks, one fitted to the
   curve in 27; what others of its kind did teaches more than a thing's own past, in 13 of 13 kinds ([RESULT.md](Tools/laws/clock/RESULT.md)).
-* **Who stays.** The leaders of 29 states, the chiefs of 44 large firms and the ten richest, today and at the end of 2027, 2028 and 2030. A head is as solid as
+* **Who stays.** The leaders of 29 states (today, at the end of 2027, 2028 and 2030), the chiefs of 44 large firms (2027 and 2029) and the ten richest (spring 2027 and 2031). A head is as solid as
   its chance: of 100 like it so many stayed. 522 such forecasts were locked on 27 December 2026 and will be counted ([today](Tools/laws/today/README.md)).
 
 ![Who will still be in office at the end of 2028?](Docs/images/stays.jpg)
@@ -194,9 +194,9 @@ In the present (0 or Tab), which opens in the Tree:
 
 The whole model has a spoken, guided walkthrough in John's own voice (an ElevenLabs clone, "JohnV4"), top to
 bottom: it opens with why the graph exists - understand cause and effect and you can build a working model of the
-universe from the Big Bang to this moment - walks the three levels across 67 stops (the one about the rules is written, not spoken), and at its end leads into the
-present, where a walk of fifteen stops goes on in writing. The older economy scene has a tour of its own (T there), 20 stops: the wave,
-its foundation, the price of money, other foundations, layers, companies and what they spend, golden circles, attention,
+universe from the Big Bang to this moment - walks the three levels across 67 stops (63 of them spoken), and at its end leads into the
+present, where a walk of fifteen stops goes on in writing. The older economy scene has a tour of its own (T there), 21 stops: the wave,
+its foundation, the price of money, other foundations, layers, companies, what they spend and who gets ahead, golden circles, attention,
 rivers of desire and fear, what moves people up or down, one person's mind, tit for tat, the ladder, where you stand.
 Its six newest stops (`hills_money`,
 `hills_regimes`, `hills_strategy`, `hills_attention`, `hills_mobility`, `hills_you`) are written and checked but not yet

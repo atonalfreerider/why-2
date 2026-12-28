@@ -210,7 +210,7 @@ namespace Why.Frontier
             new Stop
             {
                 Mode = Mode.Why, Lens = Lens.Power, Go = FrontierMode.Open, There = () => Years("tsmc") != null && Years("openai") != null,
-                Says = () => Say($"TSMC\u2019s moat is deep: rivals would need {Years("tsmc")} years.", $"OpenAI\u2019s is shallow: {Years("openai")}.")
+                Says = () => Say($"By our reckoning TSMC\u2019s moat is deep: {Years("tsmc")} years for a rival.", $"OpenAI\u2019s is shallow: {Years("openai")}.")
             },
             new Stop
             {
@@ -240,7 +240,7 @@ namespace Why.Frontier
             new Stop
             {
                 Mode = Mode.Why, Lens = Lens.People, Year = 1900, Go = FrontierMode.Open, There = () => ChainState.Net != null && ChainState.Net.Moments.Count > 1,
-                Says = () => Say("In 1900 the top was shops: on horses, on grain, on farmers.", "The longest chain of work was about half as long.")
+                Says = () => Say("In 1900 the top was shops: on horses, on grain, on farmers.", "The longest chain of work was shorter: some 5 to 8 steps. Today some 10 to 14.")
             },
             new Stop
             {

@@ -33,11 +33,11 @@ it is not in this folder any more, and the app has changed much since.
 1. Everything we make grows on one tree. Each crown stands on what it needs.
 2. Most machines that think run on NVIDIA's chips. Those come from one firm in Taiwan.
 3. Money falls from buyer to seller. What stays beyond the usual is gold. Eight firms hold 70 of 100 dollars of it.
-4. TSMC's moat is deep: rivals would need ≈ 11 years. OpenAI's is shallow: ≈ 2.
+4. By our reckoning TSMC's moat is deep: ≈ 11 years for a rival. OpenAI's is shallow: ≈ 2.
 5. A few laws hold in every trade. One of them: gold draws rivals.
 6. The field never stands still. Machines push from above, the ground moves from below.
 7. The golden ring: those who own it all and steer it. One in a hundred owns 42 of every 100 dollars.
-8. In 1900 the top was shops: on horses, on grain, on farmers. The longest chain of work was about half as long.
+8. In 1900 the top was shops: on horses, on grain, on farmers. The longest chain of work was shorter: some 5 to 8 steps. Today some 10 to 14.
 9. The same world as a map. Land is power. Every light is people.
 10. Between states a blow mostly brings a blow: 69 times in 100. After a kindness, 50.
 11. Money runs through every mind. What runs past, and who else could do it, decide what stays.

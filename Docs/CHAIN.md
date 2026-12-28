@@ -50,12 +50,11 @@ of the same thing stand level. Where two kinds of work need each other, the weak
 a step by hand, and which firm stands on top follows from the links. A machine counts only where so much of it was new that half of the year's work
 would have stopped without it.
 
-**The chain has about doubled, but not steadily.** Read by that one rule, the longest chain of work had 5 steps in 1900, 7 in 1929, 6 in 1955, 9 in
-1980, 9 in 2000, 10 in 2015 and 11 today. In 1900 it was shops, horses and carts, grain, farmers, farmland. Today it is machines that think, clouds,
-servers, their chips, the works that make chips, the machines in those works, ordinary chips, silicon plates, silicon, power, coal. The leap came with
-the chip, before 1980; the internet of 2000 added no step. Each count hangs on a few judged needs: with any single one of them on the other side of
-half, 1900 has 4 to 6 steps, 1955 has 5 to 8, 1980 has 7 to 11 and 2015 has 8 to 11. So the climb from 1900 to 2015 is sure, the order of neighbours is
-not.
+**The chain has grown longer; by how much each time, nobody can say.** In 1900 the longest chain of work had some 5 to 8 steps, today it has some 10 to
+14. In 1900 it was shops, horses and carts, grain, farmers, farmland. Today it is machines that think, clouds, servers, their chips, the works that make
+chips, the machines in those works, ordinary chips, silicon plates, silicon, power, coal. Each count hangs on a few judged needs: the ranges are what comes
+out when these are shaken by as much as two judges differ. So the climb from 1900 to today is sure, and no order of the years between them is. The older
+years are the United States, today is the whole world.
 
 **What was the peak becomes the floor, if others work with it.** Railways, steel, power, oil, chemicals, large computers and telephones all lie beneath
 a later peak; cars, radio sets and television never do. And the floor keeps less of each dollar than the peak did: electric power kept 27 cents after

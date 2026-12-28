@@ -470,8 +470,9 @@ namespace Why.Frontier
                 ways.Add((places.On(at[k]), 1.6f * Mathf.Abs(aside) + 1.5f * (k / Aside)));
             }
 
-            int rows = ChainRoot.Upright ? 2 : 1;
-            under = at[places.Best(ways, sum.SizePx * new Vector2(0.245f * sum.Text.Length / rows + 0.5f, 0.1f + 0.6f * rows))];
+            int rows = 0, letters = 0;
+            foreach (string row in sum.Text.Split('\n')) (rows, letters) = (rows + 1, Mathf.Max(letters, row.Length));
+            under = at[places.Best(ways, sum.SizePx * new Vector2(0.24f * letters + 0.1f, 0.1f + 0.6f * rows))];
         }
 
         static readonly Color Low = new Color(1, 1, 1, Strong), Middle = new Color(0.90f, 0.92f, 0.96f, Strong), Whole = new Color(0.72f, 0.75f, 0.81f, Strong);

@@ -14,7 +14,7 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 LAWS = ("stays", "goes-on", "half", "fades", "usual", "level")
-NAMED = {"ability": "usual", "score": "goes-on", "cheaper": "usual", "money": "fades", "use": "fades", "price": "stays", "rate": "stays", "count": "level"}
+NAMED = {"ability": "usual", "score": "goes-on", "cheaper": "usual", "money": "fades", "use": "fades", "price": "stays", "rate": "stays", "count": "level", "jobs": "fades"}
 CLOCKS = [(datetime.date(y, m, d), datetime.date(y2, m2, d2)) for y, m, d, y2, m2, d2 in (
     (2023, 12, 31, 2024, 6, 30), (2024, 6, 30, 2024, 12, 31), (2024, 12, 31, 2025, 6, 30), (2025, 6, 30, 2025, 12, 31), (2025, 12, 31, 2026, 6, 30), (2026, 6, 30, 2026, 12, 28))]
 TODAY, TARGET = datetime.date(2026, 12, 28), datetime.date(2027, 6, 30)

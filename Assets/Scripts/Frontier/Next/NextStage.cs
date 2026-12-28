@@ -103,6 +103,7 @@ namespace Why.Frontier
             Shown = Come = Gone = 0;
             arriving = arrived = false;
             swing = -1;
+            stoodIn = null;
             FrontierMode.Opening[(int)Mode.Next] = Opening;
             Shape();
         }
@@ -120,6 +121,12 @@ namespace Why.Frontier
 
         /// <summary>The picture the swing set out to: it ends where that one is seen from.</summary>
         static NextPicture swingFor;
+
+        /// <summary>The picture that stood on the stage when it last had the screen.</summary>
+        static NextPicture? stoodIn;
+
+        /// <summary>The first arrival is under way: it sets the pose in every frame, so the camera is not "flying" and yet not at rest.</summary>
+        internal static bool Swinging => swing >= 0;
 
         /// <summary>A passage leads there: no swing past the first view is added to it.</summary>
         internal static void NoSwing()
@@ -148,6 +155,13 @@ namespace Why.Frontier
                 arrived = true;
             }
             else if (swing >= 0 && (rig.UserActive || rig.Flying)) swing = -1;
+            // another picture was chosen on the way: from here straight to where that one is seen from, for the goal would jump under the swing
+            else if (swing >= 0 && swingFor != NextState.Picture)
+            {
+                swing = -1;
+                rig.FlyTo(View(), 1.1f);
+            }
+
             arriving = false;
             if (swing < 0) return;
             swing = Mathf.Min(1, swing + GraphTime.Delta / SwingSeconds);
@@ -172,6 +186,9 @@ namespace Why.Frontier
         /// </summary>
         internal static void Look(CameraRig rig, CameraPose to)
         {
+            // the stage opens again with the picture that stood there last: whoever opened it has sent the camera to the place it was left in
+            if (rig.Flying && Shown < 0.5f && stoodIn == NextState.Picture) return;
+            stoodIn = null;
             if (swing >= 0 && swingFor == NextState.Picture || Same(rig.Goal, to)) return;
             rig.FlyTo(to, Passage.Still ? 0 : 1.1f);
         }
@@ -237,6 +254,7 @@ namespace Why.Frontier
         {
             float shown = FrontierMode.Shown(Mode.Next);
             Shown = FrontierRoot.Open * shown;
+            if (Shown > 0.5f && FrontierMode.Now == Mode.Next) stoodIn = NextState.Picture;
             // it streams in from the west and runs out to the east: whichever way the mode is turning
             if (FrontierMode.Now == Mode.Next)
             {

@@ -222,7 +222,7 @@ namespace Why.Laws
                 }
 
                 placed = false;
-                due = GraphTime.Now + (FrontierHud.Shown && FrontierMode.Now == Mode.Next && PersonState.Self == null ? SettleNext : Settle);
+                due = GraphTime.Now + (FrontierHud.Shown && FrontierMode.Now != Mode.Where && PersonState.Self == null ? SettleNext : Settle);
             }
 
             // where it must mind what stands there, and the picture has moved enough: looked at again once it has had time to stand

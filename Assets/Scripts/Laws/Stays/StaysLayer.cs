@@ -147,7 +147,7 @@ namespace Why.Laws
         TodayBook book;
         float goal, waited, run = -1, carded, carding, since, cardTop, topped, extra;
         float runFrom, runTo;
-        bool auto, dragged, wasOpen, everOpen, dirty = true;
+        bool auto, dragged, wasOpen, dirty = true;
 
         /// <summary>Whether the walk through the present led here when the camera was last sent.</summary>
         bool walked;
@@ -463,8 +463,7 @@ namespace Why.Laws
             {
                 wasOpen = true;
                 since = 0;
-                if (here) rig.FlyTo(Pose(), still ? 0 : everOpen ? 1.1f : 0.8f);
-                everOpen = true;
+                if (here) NextStage.Look(rig, Pose());
                 screen = called = -1;
                 dirty = true;
             }

@@ -89,6 +89,7 @@ namespace Why.Frontier
         /// <summary>What belongs to the picked thing grows round it; when nothing is picked, or something stops, it takes its place in the whole again.</summary>
         void Regrow()
         {
+            grownUpright = ChainRoot.Upright;
             growing = null;
             ChainNet.Node of = ChainState.Main;
             if (of == null || ChainState.Chain.Count == 0)
@@ -122,6 +123,8 @@ namespace Why.Frontier
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
             if (net == null || Whole == null) return;
+            // the screen was turned: what is picked grows round itself again, for the new shape
+            if (grownUpright != ChainRoot.Upright) Regrow();
             ring = Mathf.Lerp(ring, High(), 1 - Mathf.Exp(-GraphTime.Delta / 0.5f));
             if (growing == null || !growing.IsCompleted) return;
             Task<ChainTreeLaw> done = growing;
@@ -251,6 +254,7 @@ namespace Why.Frontier
         public override Vector3 Crown => new Vector3(0, ring > 0 ? ring : High(), 0);
 
         float ring;
+        bool grownUpright;
 
         static float High()
         {

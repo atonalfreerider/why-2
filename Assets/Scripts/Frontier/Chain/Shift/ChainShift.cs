@@ -883,7 +883,10 @@ namespace Why.Frontier
 
             Buds.Clear();
             Release();
+            // whoever holds one goes on holding it: it goes through the tree anew
+            ChainField.Push held = Why == Pushing.Held ? now?.Push : null;
             Hush();
+            Show(held, Pushing.Held);
         }
 
         static bool upright;

@@ -362,7 +362,7 @@ namespace Why.Frontier
         bool shownLabels;
 
         Room room;
-        float widest, carded = -1, cardTo;
+        float widest, carded = -1, cardTo, extra;
         int shaped = -1;
         bool upright, walked;
         Transform picture;
@@ -412,7 +412,8 @@ namespace Why.Frontier
                 // on a phone the names stand over their roads, one line each, and a card takes the lower half: then only its tier is shown.
                 // Above them the two lines under the heading, each of which may take two here
                 r.Top = h - (286 + 28 * carded) * u;
-                r.Foot = 104 * u;
+                // the row of pictures may take two lines there
+                r.Foot = (104 + NextBar.RowExtra) * u;
                 if (carded > 0.5f)
                 {
                     r.Foot = 0.53f * h;
@@ -1399,6 +1400,8 @@ namespace Why.Frontier
         void Show(bool on)
         {
             roadsR.enabled = rayR.enabled = head.Shown = on;
+            // a passage to a river left the head hidden; one that leads here hides it anew in this same frame
+            if (on) head.Off = false;
             if (on || !shownLabels) return;
             shownLabels = false;
             foreach (LabelSpec l in specs) l.Hidden = true;
@@ -1431,7 +1434,8 @@ namespace Why.Frontier
             }
 
             // the shape of the screen changed, or a card comes or goes
-            bool anew = shaped != ScreenLayout.Version;
+            bool anew = shaped != ScreenLayout.Version || extra != NextBar.RowExtra;
+            extra = NextBar.RowExtra;
             if (walked != FrontierWalk.Running)
             {
                 walked = FrontierWalk.Running;

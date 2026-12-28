@@ -416,7 +416,14 @@ namespace Why
             if (orientationVersion == ScreenLayout.OrientationVersion) return;
             orientationVersion = ScreenLayout.OrientationVersion;
             reframePending = true;
+            // seen before any layer has sent the camera to the new shape
+            Leaves = Rig.Flying && CurrentPreset != null && CurrentPreset.Id != Frontier && Mathf.Abs(Rig.Goal.Distance - sent.Distance) < 1e-3f && (Rig.Goal.Target - sent.Target).sqrMagnitude < 1e-4f;
         }
+
+        CameraPose sent;
+
+        /// <summary>The window was turned while the camera is on its way to another view than the present: it goes on to it.</summary>
+        public bool Leaves { get; private set; }
 
         /// <summary>
         /// Re-applies the current preset for the new screen shape (presets frame differently in portrait) without
@@ -424,12 +431,14 @@ namespace Why
         /// </summary>
         void Reframe()
         {
+            // the places the ways of seeing were left in belong to the old shape
+            for (int i = 0; i < 3; i++) Why.Frontier.FrontierMode.Forget((Why.Frontier.Mode)i);
             if (CurrentPreset != null)
             {
                 GraphWarp.AnimateTo(CurrentPreset.Warp(), ReframeSeconds);
                 // under the Tree and "What next" their stages have sent the camera to the new shape in this frame's Update already (an arm
                 // that is picked has its own pose, above the card): nothing is sent after it
-                bool present = Why.Frontier.FrontierRoot.Ready && Why.Frontier.FrontierRoot.Here;
+                bool present = Why.Frontier.FrontierRoot.Ready && Why.Frontier.FrontierRoot.Here && !Leaves;
                 if (!present) Rig.FlyTo(CurrentPreset.Pose(), ReframeSeconds);
                 else if (Why.Frontier.FrontierMode.Now == Why.Frontier.Mode.Where) Rig.FlyTo((ViewPresets.Get(Frontier) ?? CurrentPreset).Pose(), ReframeSeconds);
                 foreach (GraphLayer layer in layers.Except(broken)) layer.OnFocus(CurrentPreset);
@@ -543,6 +552,7 @@ namespace Why
             GraphWarp.AnimateTo(preset.Warp(), seconds);
             Rig.Leaving = false;
             Rig.FlyTo(preset.Pose(), seconds);
+            sent = Rig.Goal;
             foreach (GraphLayer layer in layers.Except(broken)) layer.OnFocus(preset);
             FocusChanged?.Invoke(preset);
         }

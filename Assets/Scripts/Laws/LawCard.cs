@@ -24,6 +24,9 @@ namespace Why.Laws
         /// <summary>As wide as the card of a turning point; its foot over the bar of views; what the buttons at the top take.</summary>
         const float Wide = 380f, Pad = 16f, LandscapeFoot = 102f, TopRoom = 70f, PortraitFoot = 108f, PresentPortraitFoot = 140f;
 
+        /// <summary>So much of a wide screen it takes at the right, its margin with it: what must not stand under it keeps left of this.</summary>
+        internal const float SideRoom = Wide + HudKit.Margin;
+
         /// <summary>The formula: at most so high, and drawn at most at this share of its picture, so that a short one is not a poster.</summary>
         const float FormulaHigh = 84f, FormulaScale = 0.5f, FormulaPad = 10f;
 

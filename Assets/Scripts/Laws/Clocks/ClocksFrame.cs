@@ -34,6 +34,7 @@ namespace Why.Laws
 
         ClockCase framed;
         int framedRun = -1, framedShape = -1;
+        float backWide, backAside = -1;
         float lineLeft, lineWide, dragFrom = float.NaN, foldUnder = -1, foldAcross = -1, foldDrawn;
         int dragRun;
         bool dragged;
@@ -168,8 +169,8 @@ namespace Why.Laws
             next_.Place(size.x - (tall ? 14 : 36) - w, y);
 
             back.Text.text = "‹ All " + n.ToString(plain) + " clocks";
-            // under the buttons of the bar; on a phone at the right, beside the way back to the clock
-            back.Place(size.x - (tall ? 14 : 24) - back.Fit(), tall ? 103 : 100);
+            backWide = back.Fit();
+            PlaceBack(size);
 
             int runs = one.runs?.Length ?? 0;
             bool many = runs > 1;
@@ -244,6 +245,17 @@ namespace Why.Laws
             }
         }
 
+        /// <summary>
+        /// The way back to all clocks: under the buttons of the bar, and left of a law's card while one stands there; on a phone at the right, beside
+        /// the way back to the clock.
+        /// </summary>
+        void PlaceBack(Vector2 size)
+        {
+            bool tall = ScreenLayout.IsPortrait;
+            backAside = Aside;
+            back.Place(size.x - (tall ? 14 : 24) - backWide - (tall ? 0 : LawCard.SideRoom * (1 - backAside) / (1 - Beside)), tall ? 103 : 100);
+        }
+
         /// <summary>A moment as short as the line of clocks needs it: a town where each run is a town.</summary>
         string Short(ClockRun r) => one.id == "weather" ? r.line : r.clock;
 
@@ -309,6 +321,8 @@ namespace Why.Laws
             if (framed != one || framedRun != run || framedShape != ScreenLayout.Version) Frame();
             float a = Mathf.InverseLerp(0.75f, 1, zoom);
             if (frameGroup.alpha != a) frameGroup.alpha = a;
+
+            if (backAside != Aside) PlaceBack(UiFactory.CanvasSize);
 
             // "More" stands under the why, once that is there
             float said = Mathf.Clamp01((time - underFrom) / 0.45f);

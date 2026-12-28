@@ -171,7 +171,7 @@ namespace Why.Life
             new Name("kpg", On.Clade, "insects", 42, "Insects", 16, "butterfly", 38, 1),
             new Name("kpg", On.Clade, "ray_finned_fish", 49, "Fish", 16, "fish", 38, 1),
             new Name("kpg", On.Clade, "birds", 44, "Birds", 18, "swallow", 42, 1),
-            new Name("kpg", On.Clade, "placentals", 51, "Mammals", 18, "shrew", 42, 1)
+            new Name("kpg", On.Clade, "placentals", 51, "Mammals", 18, "shrew", 42, 1, narrow: Narrow.Right)
         };
 
         readonly List<Stand> stands = new List<Stand>();
@@ -264,6 +264,7 @@ namespace Why.Life
             }
 
             float u = DeepTime.Arc(name.Mya * 1e6), rho = 0;
+            Vector2? upright = null; // where a tall screen has its name, if not there
             LabelSpec label = new LabelSpec
             {
                 Text = name.Text, Priority = 62, SizePx = name.Px, Color = ViewNames.Bright, Align = TextAlignmentOptions.Center,
@@ -321,6 +322,13 @@ namespace Why.Life
                         label.Align = TextAlignmentOptions.Right;
                         label.PixelOffset = new Vector2(-8, 0.9f * name.Px + 4);
                     }
+                    else if (name.View == "life") label.PixelOffset = new Vector2(10, 0.9f * name.Px + 28); // (its embers fly high over the rim)
+                    else if (name.View == "complex_life")
+                    {
+                        // (higher still; where time runs up the screen they fly past its end)
+                        upright = label.PixelOffset;
+                        label.PixelOffset = new Vector2(0, 0.9f * name.Px + 44);
+                    }
 
                     label.Priority = 66;
                     label.Ids = IdRange.Single(anchor.Ids.Min);
@@ -331,14 +339,14 @@ namespace Why.Life
             bool named = !string.IsNullOrEmpty(name.Text);
             if (named) names.Own(ctx, label, name.View);
             if (named && name.Narrow is Narrow.Unnamed or Narrow.Out) names.Wide(label);
-            if (named && label.Beside > 0)
+            if (named && (label.Beside > 0 || upright.HasValue))
             {
                 // the clock's ring, and the figures close beside our line, leave a tall screen little room there: in two rows
                 names.Wide(label);
                 names.Tall(names.Own(ctx, new LabelSpec
                 {
-                    Text = name.Text.Replace(' ', '\n'), Priority = label.Priority, SizePx = label.SizePx, Color = label.Color, Align = label.Align, AnchorKey = key, Ids = label.Ids,
-                    HandoffFade = true, Data = label.Data, Beside = 1.6f * label.Beside
+                    Text = label.Beside > 0 ? name.Text.Replace(' ', '\n') : name.Text, Priority = label.Priority, SizePx = label.SizePx, Color = label.Color, Align = label.Align, AnchorKey = key, Ids = label.Ids,
+                    HandoffFade = true, Data = label.Data, Beside = 1.6f * label.Beside, PixelOffset = upright ?? default
                 }, name.View));
             }
 
@@ -468,7 +476,8 @@ namespace Why.Life
                     Priority = (c.tier == 1 ? 40 : c.tier == 2 ? 20 : 8) + (ancestral ? 30 : 0),
                     SizePx = c.tier == 1 ? CladePx : FinePx,
                     Color = ancestral ? ViewNames.Bright : Quiet,
-                    PixelOffset = new Vector2(6, 13), Beside = ancestral ? OffOurs : 0, Align = TextAlignmentOptions.Left,
+                    // (just before the first tetrapods the embers of a dying come down to our line)
+                    PixelOffset = new Vector2(6, 13), Beside = ancestral ? OffOurs : 0, Along = c.id == "tetrapods" ? 20 : 0, Align = TextAlignmentOptions.Left,
                     AnchorKey = anchor.Key,
                     HandoffFade = c.id != "hominidae",
                     Ids = IdRange.Single(anchor.Ids.Min)
@@ -490,8 +499,8 @@ namespace Why.Life
         static readonly Dictionary<string, string[]> AncestorsIn = new Dictionary<string, string[]>
         {
             // the stations of our line, small, each where its branch begins (life_clades.json)
-            ["eukaryotes"] = new[] { "life" }, ["animals"] = new[] { "life", "complex_life" }, ["vertebrates"] = new[] { "life", "complex_life" },
-            ["tetrapods"] = new[] { "life", "complex_life" }, ["anthropoids"] = new[] { "mammals" },
+            ["eukaryotes"] = new[] { "life" }, ["animals"] = new[] { "life", "complex_life" }, ["vertebrates"] = new[] { "complex_life" },
+            ["tetrapods"] = new[] { "complex_life" }, ["anthropoids"] = new[] { "mammals" },
             ["hominidae"] = new[] { "life", "complex_life", "mammals" }
         };
 

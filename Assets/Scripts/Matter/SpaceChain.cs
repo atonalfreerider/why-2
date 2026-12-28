@@ -15,13 +15,13 @@ namespace Why.Matter
     {
         /// <summary>
         /// An icon to be placed: its size (log10 of the metres across), the moment on our line its own line leads to, the radius of the room it wants on the screen
-        /// (pixels), half its height there, half the breadth of its name (0: it has none in this view), and how far to both sides the moon rides that goes round it, with
-        /// the radius of that (0: it has none). One that is <see cref="Needed"/> always gets a place.
+        /// (pixels), half its height there, half the breadth of its name (0: it has none in this view) and of the longer of that and the size under it, and how far to both
+        /// sides the moon rides that goes round it, with the radius of that (0: it has none). One that is <see cref="Needed"/> always gets a place.
         /// </summary>
         public struct Body
         {
             public double Size;
-            public float ToU, Radius, Height, Name, Ride, Moon;
+            public float ToU, Radius, Height, Name, Said, Ride, Moon;
             public bool Needed;
         }
 
@@ -70,6 +70,9 @@ namespace Why.Matter
         /// words; a line that crosses our own. An icon the picture can do without stays away when more than so much speaks against its best place.</summary>
         const float OnAnother = 70, OverOurs = 34, TooMuch = 45;
 
+        /// <summary>And two that stand the wrong way round, the larger over the smaller blade: the fan is a scale.</summary>
+        const float Swapped = 30;
+
         /// <summary>A name this near (px at 1080p) to an icon that is not its own reads as that one's.</summary>
         const float Mistaken = 44;
 
@@ -80,6 +83,9 @@ namespace Why.Matter
         {
             public Place Place;
             public Vector2 At, Name;
+
+            /// <summary>The place on its line just before the end: there two lines that lead to one moment meet, and do not cross.</summary>
+            public Vector2 Last;
             public float Cost;
         }
 
@@ -212,12 +218,11 @@ namespace Why.Matter
 
             float Pair(int a, in Try here, int b, in Try there)
             {
-                // the larger ones stand nearer the beginning
-                float cost = (bodies[a].Size - bodies[b].Size) * (here.Place.Size - there.Place.Size) < 0 ? 7 : 0, ra = bodies[a].Radius, rb = bodies[b].Radius;
+                float cost = (bodies[a].Size - bodies[b].Size) * (here.Place.Size - there.Place.Size) < 0 ? Swapped : 0, ra = bodies[a].Radius, rb = bodies[b].Radius;
                 float wants = ra + rb + 26 * px, airy = ra + rb + 80 * px, apart = (here.At - there.At).magnitude;
                 if (apart < airy) cost += 6 * (1 - apart / airy);
                 if (apart < wants) cost += 30 + 40 * (1 - apart / wants);
-                if (Cross(here.At, ends[a], there.At, ends[b])) cost += 22;
+                if (Cross(here.At, here.Last, there.At, there.Last)) cost += 22;
                 if (Through(bodies[a], here.At, there.At, ends[b], 12 * px)) cost += OnAnother;
                 if (Through(bodies[b], there.At, here.At, ends[a], 12 * px)) cost += OnAnother;
                 if (bodies[a].Name > 0) cost += Covers(a, here, b, there);
@@ -295,7 +300,7 @@ namespace Why.Matter
 
                 if (body.Name <= 0)
                 {
-                    all.Add(new Try { Place = place, At = at, Cost = cost });
+                    all.Add(new Try { Place = place, At = at, Last = last, Cost = cost });
                     continue;
                 }
 
@@ -313,50 +318,17 @@ namespace Why.Matter
                     if (On(line, name, half + new Vector2(8, 12) * px)) said += 34;
                     foreach (Vector2[] way in room.Ways)
                         if (On(way, name, half + new Vector2(8, 6) * px)) said += 60;
-                    if (name.x < half.x + 8 * px || name.x > wide - half.x - 8 * px || name.y < 0.14f * high || name.y + half.y > keep.yMax + 0.015f * high) said += 40;
+                    // (of two lines the longer; a name at a side of its icon begins or ends there)
+                    float left = side == 1 ? half.x : side == 2 ? 2 * body.Said - half.x : body.Said, right = 2 * body.Said - left;
+                    if (name.x < left + 8 * px || name.x > wide - right - 8 * px || name.y < 0.14f * high || name.y + half.y > keep.yMax + 0.015f * high) said += 40;
                     place.Side = side;
-                    all.Add(new Try { Place = place, At = at, Name = name, Cost = said });
+                    all.Add(new Try { Place = place, At = at, Last = last, Name = name, Cost = said });
                 }
             }
 
             all.Sort((x, y) => x.Cost.CompareTo(y.Cost));
             if (all.Count > Tries) all.RemoveRange(Tries, all.Count - Tries);
             return all.ToArray();
-        }
-
-        public static void Dump(string view, IReadOnlyList<Body> bodies, string[] called, SpaceLaw law, in WarpState warp, in CameraPose pose, Room room) // TEMP
-        {
-            System.Text.StringBuilder t = new System.Text.StringBuilder();
-            string N(float v) => v.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
-            string P(Vector2 v) => "[" + N(v.x) + "," + N(v.y) + "]";
-            string R(Rect r) => "[" + N(r.xMin) + "," + N(r.yMin) + "," + N(r.xMax) + "," + N(r.yMax) + "]";
-            t.Append("{\"view\":\"" + view + "\",\"wide\":" + N(room.Wide) + ",\"high\":" + N(room.High) + ",\"ui\":" + N(room.Ui) + ",\"keep\":" + R(room.Keep));
-            t.Append(",\"clear\":[" + string.Join(",", room.Clear.ConvertAll(r => R(r))) + "],\"words\":[" + string.Join(",", room.Words.ConvertAll(r => R(r))) + "]");
-            t.Append(",\"strand\":[" + (room.Ways.Count == 0 ? "" : string.Join(",", System.Array.ConvertAll(room.Ways[0], r => P(r)))) + "],\"areas\":[" + string.Join(",", room.Areas.ConvertAll(a => "[" + string.Join(",", System.Array.ConvertAll(a, q => P(q))) + "]")) + "]");
-            t.Append(",\"line\":[" + string.Join(",", Line(law, warp, pose, room.Wide, room.High).ConvertAll(r => P(r))) + "],\"bodies\":[");
-            double depth = law.Outward(law.Ends - SeenShort);
-            float up = (float)(Above * law.Depth);
-            for (int b = 0; b < bodies.Count; b++)
-            {
-                Body body = bodies[b];
-                Vector2 end = Project(GraphWarp.ToWorld(body.ToU, GraphStyle.MatterY, 0, warp), pose, room.Wide, room.High);
-                t.Append((b > 0 ? "," : "") + "{\"called\":\"" + called[b] + "\",\"size\":" + N((float)body.Size) + ",\"radius\":" + N(body.Radius) + ",\"height\":" + N(body.Height) + ",\"name\":" + N(body.Name) + ",\"ride\":" + N(body.Ride) +
-                         ",\"moon\":" + N(body.Moon) + ",\"needed\":" + (body.Needed ? "1" : "0") + ",\"end\":" + P(end) + ",\"at\":[");
-                bool first = true;
-                for (int i = 0; i <= 16; i++)
-                for (int k = 0; k < 33; k++)
-                {
-                    double share = 0.15 + 0.8 * i / 16.0, s = law.After(share * depth), aside = 8 * (2.0 * k / 32 - 1);
-                    Vector3 at = Project(GraphWarp.OnPath(law.Along(body.Size + aside, s), law.Outward(s), GraphStyle.MatterY + up, warp), pose, room.Wide, room.High);
-                    t.Append((first ? "" : ",") + "[" + N((float)share) + "," + N((float)aside) + "," + N(at.x) + "," + N(at.y) + "," + N(at.z) + "]");
-                    first = false;
-                }
-
-                t.Append("]}");
-            }
-
-            t.Append("]}");
-            System.IO.File.WriteAllText("/home/john/.cache/why2-forms/scratch/fin32/dump/" + view + "-" + room.Wide + "x" + room.High + ".json", t.ToString());
         }
 
         static bool Over(Rect c, Vector2 name, Vector2 half) => name.x + half.x > c.xMin && name.x - half.x < c.xMax && name.y + half.y > c.yMin && name.y - half.y < c.yMax;

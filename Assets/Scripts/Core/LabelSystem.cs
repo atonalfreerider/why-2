@@ -44,6 +44,7 @@ namespace Why
         public Vector2 PixelOffset;       // screen-space offset from the point
         public float Beside;              // a name keeps its letters so far (px at 1080p) from the line that runs round the clock through its point, on the outer side of that (less than 0: on the inner), whatever way it runs on the screen: each layout sets PixelOffset by it; 0: PixelOffset as it is given
         public float LineHalf;            // half the breadth of that line about the path itself (world units), which such a name keeps off as well
+        public float Along;               // so far (px at 1080p) such a name stands further along that line, to the right on the screen (less than 0: to the left)
         public TextAlignmentOptions Align = TextAlignmentOptions.Left;
         public string AnchorKey;          // tooltip/blurb source, optional
         public IdRange Ids = IdRange.Empty; // label brightens when these ids are highlighted
@@ -88,6 +89,19 @@ namespace Why
         internal Vector3 DataSeen, World;
         internal bool HandoffSeen;
         internal float Fade;
+    }
+
+    /// <summary>
+    /// Something of the picture no name lies on, though it is neither a name nor a panel: a line, from one end to the other, or a thing (then both ends are its
+    /// middle), and how far it reaches to the sides and up and down (px from the bottom left). Its own name may touch it.
+    /// </summary>
+    public struct Obstacle
+    {
+        public Vector2 From, To, Half;
+        public LabelSpec Of;
+
+        /// <summary>A name in its way moves aside, as from the ring of the tour (<see cref="LabelSystem.MoveAside"/>), before it is dropped.</summary>
+        public bool MovesAside;
     }
 
     /// <summary>
@@ -448,6 +462,11 @@ namespace Why
         /// (screen px), or null. Asked where no name is under the pointer.</summary>
         public readonly List<Func<Vector2, LabelSpec>> Things = new List<Func<Vector2, LabelSpec>>();
 
+        /// <summary>Who has something on the screen no name may lie on: each adds what it has there now, asked before every layout.</summary>
+        public readonly List<Action<List<Obstacle>>> Obstacles = new List<Action<List<Obstacle>>>();
+
+        readonly List<Obstacle> obstacles = new List<Obstacle>(32);
+
         /// <summary>
         /// The emphasis of a part (spec 3.1) for labels bound to one (<see cref="LabelSpec.Part"/>): its alpha, 0 to 1, read on
         /// the main thread every frame. The label's alpha follows it, it is hidden below <see cref="PartHiddenBelow"/>, and a
@@ -472,6 +491,9 @@ namespace Why
 
         /// <summary>Every label the system holds (added for good, or in a group), after the last flush.</summary>
         public int Count => specs.Count;
+
+        /// <summary>How often the names were laid out: it stands still while none of them comes, goes or moves.</summary>
+        public int Layouts { get; private set; }
 
         public void Init(CameraRig cameraRig) => rig = cameraRig;
 
@@ -1089,6 +1111,7 @@ namespace Why
             if (changed)
             {
                 Layout();
+                Layouts++;
                 lastCam = rig.Version;
                 lastWarp = GraphWarp.Version;
                 lastHighlightHash = hiHash;
@@ -1144,6 +1167,8 @@ namespace Why
             placed.Clear();
             takenCount = 0;
             leaders.Clear();
+            obstacles.Clear();
+            foreach (Action<List<Obstacle>> has in Obstacles) has(obstacles);
             roleCulled = roleHidden = 0;
             WarpState warp = GraphWarp.Current;
             int version = GraphWarp.Version;
@@ -1244,7 +1269,7 @@ namespace Why
             if (Vector2.Dot(normal, away) * s.Beside < 0) normal = -normal;
             float slide = Mathf.Clamp(end + 3 * normal.x, -1, 1) * half;
             float off = Mathf.Abs(s.Beside) + line + Mathf.Abs(normal.x) * half + Mathf.Abs(normal.y) * (CapEm + 0.5f * LineEm * (s.Lines - 1)) * s.SizePx - slide * normal.x;
-            return normal * off + new Vector2(slide - end * half, 0);
+            return normal * off + new Vector2(slide - end * half, 0) + (along.x < 0 ? -s.Along : s.Along) * along.normalized;
         }
 
         bool Stands(LabelSpec s)
@@ -1357,7 +1382,7 @@ namespace Why
             line = est.Line(x, y);
             letters = est.Letters(x, y);
             if (Taken(new Rect(line.x - Padding, line.y - Padding, line.width + Padding * 2, line.height + Padding * 2))) return NoRoom;
-            int fit = Fits(role, est, x, y, w, h, letters);
+            int fit = Fits(s, role, est, x, y, w, h, letters);
             if (fit == Free || role) return fit;
             if (truState == 0)
             {
@@ -1373,18 +1398,28 @@ namespace Why
 
             if (truState != 1) return fit;
             letters = tru.Letters(x, y);
-            return Fits(false, tru, x, y, w, h, letters);
+            return Fits(s, false, tru, x, y, w, h, letters);
         }
 
         /// <summary>
         /// The text and icon wholly on screen and the letters clear of the keep-out blocks (and, for a role label, of a
-        /// headset's panels and the HUD's blocks); <see cref="Aside"/> when only a block that moves labels aside is in the way.
+        /// headset's panels and the HUD's blocks) and of what else no name lies on; <see cref="Aside"/> when only something
+        /// that moves labels aside is in the way.
         /// </summary>
-        int Fits(bool role, in Box b, float x, float y, float w, float h, Rect letters)
+        int Fits(LabelSpec s, bool role, in Box b, float x, float y, float w, float h, Rect letters)
         {
             if (!b.OnScreen(x, y, w, h) || Under(blockRects, letters)) return NoRoom;
             if (role && (Under(worldRects, letters) || Under(hudRects, letters))) return NoRoom;
-            return Under(asideRects, letters) ? Aside : Free;
+            int fit = Under(asideRects, letters) ? Aside : Free;
+            for (int i = 0; i < obstacles.Count; i++)
+            {
+                Obstacle o = obstacles[i];
+                if (o.Of == s || !SegmentMeets(o.From, o.To, new Rect(letters.position - o.Half, letters.size + 2 * o.Half))) continue;
+                if (!o.MovesAside) return NoRoom;
+                fit = Aside;
+            }
+
+            return fit;
         }
 
         /// <summary>A role label's boxes at <paramref name="size"/> times <paramref name="unit"/> px per em, from its measured text (all its lines).</summary>

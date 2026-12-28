@@ -183,8 +183,9 @@ namespace Why.UI
 
             // the graph's labels keep out from under the key and the readouts (a label there showed through the panel)
             LabelSystem.KeepClear(why ? HudSoft.Words(legend, HudKit.Pad, HudKit.Pad) : legend);
-            LabelSystem.KeepClear(why ? HudSoft.Words(readout, HudKit.Pad, ReadoutPad) : readout);
-            LabelSystem.KeepClear(why ? HudSoft.Words(space, HudKit.Pad, ReadoutPad) : space);
+            // (over a readout, on a tall screen, names of moments come down to it: off the rim of its plate too, which would dim them)
+            LabelSystem.KeepClear(why ? HudSoft.Words(readout, HudKit.Pad, ReadoutPad - HudSoft.SpillY) : readout);
+            LabelSystem.KeepClear(why ? HudSoft.Words(space, HudKit.Pad, ReadoutPad - HudSoft.SpillY) : space);
         }
 
         /// <summary>The words stand on the picture itself, over a soft plate.</summary>

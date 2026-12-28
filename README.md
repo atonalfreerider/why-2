@@ -19,7 +19,7 @@ say what may come next: every forecast can be turned back and tested on what rea
 **The rules.** There was no before. In its place stands, under the Big Bang, one white drawing: E8, 240 points in eight dimensions, each joined to its 56
 nearest. Out of it grow five branches, one for each question (*What stays the same? What is the best way? What is likely? What
 grows? What reaches what?*), along them the equations of fifteen kinds, and on their twigs those of **255 laws**, from the light cone
-to the odds that a firm is still there in ten years. Every one has its formula and a function that runs, and all but four a number
+to the odds that a firm is still there in ten years, as many as there is room for ("+18 more ›" leads to the rest). Every one has its formula and a function that runs, and all but four a number
 somebody measured, so that the card says how far off the law is ("It says 33,000. Measured 49,000. 33 in 100 too low."). The whiter an
 equation, the better it is proven; the ten that failed are the darkest. Nobody knows whether nature is built on E8: here it stands for all rules. Where the chain of causes runs along the clock, the formula of the law that brought a turning point about stands beside it, and in
 every view one quiet line says how many rules are at work there. On 162 of the cards one number can be turned (the mass of a star, the price of a
@@ -37,8 +37,9 @@ back before the Big Bang. Every blade is a folded wall that hangs from its rim a
 after a hundred units nothing of it is seen. The grid between two blades counts the way from one to the next: two thinner lines, at ten
 and at a hundred times, and at the tips the powers of ten. The inner line itself is our own matter, one thread of cut plates from the Big Bang to the cloud, the Sun, the
 Earth and us. The things we came out of float over the blades, and from each a thin grey line leads to the moment on the thread when
-our own matter was that. Point at a blade, a name, an icon or its line and it says how wide it is; click it and the camera flies there;
-the probe (G) reads real numbers anywhere. The blades dissolve before the human branch.
+our own matter was that. Point at a blade, a name, an icon or its line and it says how wide it is; click it and the camera flies there
+(on a phone the first tap opens its card, and "Go there" flies);
+the probe (G) reads real numbers anywhere over the blades. The blades dissolve before the human branch.
 
 **Green - life.** The TimeTree of Life (1610 families) drawn as an expanding set of roots. Branches are
 ordered by food chain with the top predator on the inside track, so the innermost root is the one that
@@ -146,7 +147,7 @@ Tree) and [DATA.md](Docs/DATA.md); how the forms were chosen, with the ones that
 | | |
 | --- | --- |
 | ![Space as the wheel of a compressor](Docs/images/cosmos.jpg) | ![The tree of life](Docs/images/life.jpg) |
-| **Space.** Ten blades, each a thousand times wider than the next, from everything we can see down to you, with the powers of ten at their tips; over them the bodies we came out of. | **Life.** The roots of the tree of life, our direct ancestors glowing on the inside track. |
+| **Space.** Ten blades, each a thousand times wider than the next, from everything we can see down to you, with the powers of ten at their tips; a grey line leads from each icon to the moment our own matter was that. | **Life.** The roots of the tree of life, our direct ancestors glowing on the inside track. |
 | ![The forebears](Docs/images/hominins.jpg) | ![A law and its card](Docs/images/law-card.jpg) |
 | **The forebears.** One branch of apes stands up, picks up stones, and becomes us; the mind in each head has its true size. | **A law and its card.** The formula, what it says, what was measured, how far off it is, and which laws in the other tiers have the same shape. |
 | ![Civilizations](Docs/images/civilizations.jpg) | ![Human footprint](Docs/images/footprint.jpg) |

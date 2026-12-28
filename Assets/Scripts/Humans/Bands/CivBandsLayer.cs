@@ -149,7 +149,7 @@ namespace Why.Humans.Bands
             {
                 labelledFor = view;
                 labelledTall = tall;
-                labels.PlaceWest(tall);
+                labels.PlaceWest(tall, view);
                 Show(labels.Axis, named);
                 Show(labels.Edge, named && !tall);
                 Show(labels.TallEdge, named && tall);
@@ -157,7 +157,7 @@ namespace Why.Humans.Bands
                 Show(labels.Measure, StreamViews.Measured(view));
                 // the first measure also says whom it leaves out, which the view of all civilizations has to say; on a tall screen
                 // that view has no room for it between the time axis and the streams, so it stands over them
-                labels.PlaceMeasure(tall && view == "civilizations");
+                labels.PlaceMeasure(tall, view);
                 if (view == "civilizations" && labels.Measure.Count > 0) labels.Measure[0].Hidden = false;
                 ctx.Labels?.MarkDirty();
             }

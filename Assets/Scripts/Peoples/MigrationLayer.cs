@@ -162,7 +162,10 @@ namespace Why
                 int on = fan.Find(m.on);
                 if (on < 0) continue;
                 Vector3 at = Place(on, m.at);
-                var w = new Word(things.Add(m, data.ShapeOf(m.id), at, 0.20f, PeoplesData.Blue, PeoplesData.MarkIdBase + i, true));
+                LabelSpec name = things.Add(m, data.ShapeOf(m.id), at, 0.20f, PeoplesData.Blue, PeoplesData.MarkIdBase + i, true);
+                // (a lane rises close to the left of the hand)
+                if (m.id == "painted_hand") name.PixelOffset += new Vector2(9, 0);
+                var w = new Word(name);
                 // time runs beside them there: between its dates; the other side is the Neanderthals'
                 if (m.id == "burial") w.OnTall(at, new Vector2(-24, 10), TextAlignmentOptions.Right);
                 else if (m.on == "africa") w.OnTall(at, new Vector2(-16, -7), TextAlignmentOptions.Right);

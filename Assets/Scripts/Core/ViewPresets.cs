@@ -464,7 +464,7 @@ namespace Why
                 },
                 new ViewPreset
                 {
-                    // the young Earth in the middle, the Sun's strand above it, the axis with the first life below
+                    // the young Earth in the middle, the Sun's icon above it, its grey line to our own thread, the axis with the first life below
                     Id = "earth", Title = "Early Earth", Subtitle = "4.6 to 3.5 billion years ago",
                     YaOld = 4.62e9, YaNew = 3.6e9, LogOffset = 1e7, Length = 10, RhoScale = 0.7f,
                     TargetRho = 2.05f, TargetY = GraphStyle.MatterY, Pitch = 55, Distance = 7,

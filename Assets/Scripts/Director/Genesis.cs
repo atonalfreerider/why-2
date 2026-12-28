@@ -8,7 +8,7 @@ namespace Why.Director
 {
     /// <summary>
     /// The opening of the causality graph, on screens and in a headset: darkness, a point of light at the Big Bang (6 o'clock on the
-    /// clock of deep time), and out of the point space opens inside space - shell after shell peels off our line and swings outward,
+    /// clock of deep time), and out of the point space opens inside space - blade after blade leaves our line, runs with it, turns over and falls back,
     /// by the same law as ever after (<see cref="Matter.SpaceLaw"/>), so what was all there is soon stands far behind. The camera
     /// rides where the newest shell opens and rises as fast as they grow; life roots, civilizations stream down the human branch to
     /// the present, and it comes to rest over the whole graph (<see cref="GraphReveal"/> drives the growth in the shaders).

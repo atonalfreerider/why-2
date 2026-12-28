@@ -63,6 +63,14 @@ namespace Why.Director
             TipDirection = arrive.sqrMagnitude > 1e-8f ? arrive.normalized : Vector2.right;
         }
 
+        /// <summary>A place on the arrow's way, from the panel (0) to the target (1): a cubic Bezier that leaves the panel along its edge normal and arrives along
+        /// the tip direction.</summary>
+        public Vector2 On(float t)
+        {
+            float d = (to - from).magnitude, s = 1 - t;
+            return s * s * s * from + 3 * s * s * t * (from + fromDir * (d * 0.4f)) + 3 * s * t * t * (to - TipDirection * (d * 0.3f)) + t * t * t * to;
+        }
+
         /// <summary>No arrow this frame (markers may still show).</summary>
         public void ClearArrow(float markerAlpha)
         {
@@ -122,17 +130,13 @@ namespace Why.Director
             float d = (to - from).magnitude;
             if (d < MinCurveLength + (clamped ? 0 : RingRadius + TipGap)) return;
 
-            // cubic Bezier: leave the panel along its edge normal, arrive along the tip direction
-            Vector2 p0 = from, p1 = from + fromDir * (d * 0.4f), p3 = to;
-            Vector2 p2 = to - TipDirection * (d * 0.3f);
             int n = Mathf.Clamp(Mathf.CeilToInt(d / 7f), 16, 120);
             curve.Clear();
             lengths.Clear();
             float total = 0;
             for (int i = 0; i <= n; i++)
             {
-                float t = i / (float)n, s = 1 - t;
-                Vector2 q = s * s * s * p0 + 3 * s * s * t * p1 + 3 * s * t * t * p2 + t * t * t * p3;
+                Vector2 q = On(i / (float)n);
                 if (i > 0) total += (q - curve[i - 1]).magnitude;
                 curve.Add(q);
                 lengths.Add(total);

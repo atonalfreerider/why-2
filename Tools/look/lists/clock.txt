@@ -1,18 +1,40 @@
 q1 view=overview arrive=0 wait=4 say=1
-q2 view=cosmos wait=4 say=1
-q3 view=earth wait=4 say=1
-q4 view=life wait=4 say=1
-q5 view=hominins wait=4 say=1
-q6 view=prehistory wait=4 say=1
-q7 view=civilizations wait=4 say=1
-q8 view=modern wait=4 say=1
-q9 view=smv wait=4 say=1
-q10 view=present wait=4 say=1
-q11 view=footprint wait=4 say=1
+q2 view=rules wait=4 say=1
+q3 view=cosmos wait=4 say=1
+q4 view=stars wait=4 say=1
+q5 view=earth wait=4 say=1
+q6 view=life wait=4 say=1
+q7 view=complex_life wait=4 say=1
+q8 view=permian_triassic wait=4 say=1
+q9 view=mammals wait=4 say=1
+q10 view=kpg wait=4 say=1
+q11 view=hominins wait=4 say=1
+q12 view=prehistory wait=4 say=1
+q13 view=civilizations wait=4 say=1
+q14 view=footprint wait=4 say=1
+q15 view=modern wait=4 say=1
+q16 view=smv wait=4 say=1
+q17 view=present wait=4 say=1
 
 @1080x2160
 u1 view=overview arrive=0 wait=4 say=1
-u2 view=cosmos wait=4 say=1
-u3 view=life wait=4 say=1
-u4 view=civilizations wait=4 say=1
-u5 view=smv wait=4 say=1
+u2 view=rules wait=4 say=1
+u3 view=cosmos wait=4 say=1
+u4 view=stars wait=4 say=1
+u5 view=earth wait=4 say=1
+u6 view=life wait=4 say=1
+u7 view=complex_life wait=4 say=1
+u8 view=permian_triassic wait=4 say=1
+u9 view=mammals wait=4 say=1
+u10 view=kpg wait=4 say=1
+u11 view=hominins wait=4 say=1
+u12 view=prehistory wait=4 say=1
+u13 view=civilizations wait=4 say=1
+u14 view=footprint wait=4 say=1
+u15 view=modern wait=4 say=1
+u16 view=smv wait=4 say=1
+u17 view=present wait=4 say=1
+
+p1 view=hominins arrive=0 wait=4 press=.944,.287 then=2
+p2 view=prehistory wait=3
+p3 view=overview wait=3

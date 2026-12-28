@@ -43,6 +43,10 @@ namespace Why.UI
         /// <summary>Where the word of each mark stands along the track (canvas units), and whether there is room for it beside the others.</summary>
         readonly Vector2[] spans = new Vector2[5];
         readonly bool[] roomy = new bool[5];
+
+        /// <summary>The month under the knob while it is at no mark, and which one is written there.</summary>
+        FrontierWord hand;
+        int told = -1;
         FrontierWord play, close;
         RectTransform end;
         FrontierWord[] tries = Array.Empty<FrontierWord>();
@@ -88,6 +92,8 @@ namespace Why.UI
                 words[i].Rect.gameObject.AddComponent<FrontierDrag>().Moved = Drag;
             }
 
+            hand = new FrontierWord(months, "Now", " ", FrontierUi.Small, FrontierUi.Bright, () => { });
+            hand.Rect.gameObject.AddComponent<FrontierDrag>().Moved = Drag;
             knob = FrontierUi.Picture(track, "Knob", FrontierMark.Disc, FrontierUi.Bright, 16).rectTransform;
             Button again = HudKit.Button(months, "End", "Let it run again", FrontierUi.Small + 1, ChainState.LetGo);
             end = (RectTransform)again.transform;
@@ -347,7 +353,8 @@ namespace Why.UI
             offersFade.Show(asks);
             offersFade.Tick(dt);
             // the row on the tree and the line on the map are never there together
-            bool away = ChainState.Net != null && Held && !ChainState.Returning && FrontierHud.Shown && FrontierMode.Now != Mode.Why && !FrontierWalk.Running && !GraphRoot.Instance.TourActive;
+            // (what stopped the tree changes nothing in what is foretold: there the line would only lie over other words)
+            bool away = ChainState.Net != null && Held && !ChainState.Returning && FrontierHud.Shown && FrontierMode.Now == Mode.Where && !FrontierWalk.Running && !GraphRoot.Instance.TourActive;
             stillFade.Show(away);
             stillFade.Tick(dt);
             if (!asks) ChainOffer.Pointed = null;
@@ -376,14 +383,36 @@ namespace Why.UI
                 if (MonthOf(i) >= 0 && month >= MonthOf(i) - 0.01f) near = i;
             }
 
+            // between two marks the month itself stands under the knob, as the heading counts it
+            int whole = Mathf.FloorToInt(month + 0.01f);
+            bool between = whole >= 1 && month < Whole && Mathf.Abs(whole - MonthOf(near)) > 0.5f;
+            Vector2 span = default;
+            if (between)
+            {
+                if (whole != told)
+                {
+                    told = whole;
+                    hand.Text.text = Named(whole);
+                }
+
+                hand.Text.fontSize = words[1].Text.fontSize;
+                float w = hand.Fit(), left = Mathf.Min(x - 0.5f * w - 6, ScreenLayout.IsPortrait ? width + 8 - w : float.MaxValue);
+                HudKit.PlaceTopLeft(hand.Rect, 72 + left, 14, hand.Rect.sizeDelta);
+                span = new Vector2(left + 6, left + 6 + w);
+            }
+
+            hand.Show(between);
+            hand.Tick(dt);
+
             // where nothing changes any more it stops by itself: the marks beyond are only for whoever drags on
             float ends = ChainState.Story.Ends;
             for (int i = 0; i < marks.Length; i++)
             {
                 bool beyond = MonthOf(i) > ends + 0.01f;
                 // the word of the month that is reached is there in any case: one that it would touch gives way to it
-                words[i].Show(MonthOf(i) > 0 && (i == near || roomy[i] && !(MonthOf(near) > 0 && spans[i].x < spans[near].y + 8 && spans[near].x < spans[i].y + 8)));
-                words[i].Rest = i == near ? FrontierUi.Bright : beyond ? Faint : FrontierUi.Quiet;
+                if (!between) span = MonthOf(near) > 0 ? spans[near] : new Vector2(-1000, -1000);
+                words[i].Show(MonthOf(i) > 0 && (!between && i == near || roomy[i] && !(spans[i].x < span.y + 8 && span.x < spans[i].y + 8)));
+                words[i].Rest = !between && i == near ? FrontierUi.Bright : beyond ? Faint : FrontierUi.Quiet;
                 words[i].Tick(dt);
                 marks[i].color = beyond && i != near ? Faint : FrontierUi.Bright;
             }

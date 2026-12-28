@@ -317,7 +317,7 @@ ${[['What to do', i.do], ['When it holds', i.when], ['Now', i.now], ['Watch', i.
 
 // ------------------------------------------------------------------ in times of change
 
-$('practice').innerHTML = abouts.map(a => `<div><h3>${a[1]}</h3>${IDEAS.filter(i => i.about === a[0] && i.change).sort((x, y) => x.change - y.change).slice(0, 6).map(i => `<div><p>${esc(i.do.replace(/^One would (\w)/, (m, c) => c.toUpperCase()))}</p><button data-id="${i.id}">${esc(i.name)}, ${grades.find(g => g[0] === i.grade)[1].toLowerCase()}</button></div>`).join('')}</div>`).join('');
+$('practice').innerHTML = abouts.map(a => `<div><h3>${a[1]}</h3>${IDEAS.filter(i => i.about === a[0] && i.change).sort((x, y) => x.change - y.change).slice(0, 6).map(i => `<div><p>${esc(i.do)}</p><button data-id="${i.id}">${esc(i.name)}, ${grades.find(g => g[0] === i.grade)[1].toLowerCase()}</button></div>`).join('')}</div>`).join('');
 $('practice').onclick = e => {
   const b = e.target.closest('button');
   if (!b) return;

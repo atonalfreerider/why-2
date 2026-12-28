@@ -24,6 +24,15 @@ def clean(s):
     return re.sub(r"\s+", " ", str(s or "")).strip().replace("`", "").replace(" — ", ": ").replace("—", ": ").replace("’", "'")
 
 
+def deed(s):
+    """What one would do by it, begun with the deed: "One would take more school ..." is "Take more school ..."."""
+    s = clean(s)
+    if not s.startswith("One would "):
+        return s
+    s = re.sub(r"^One would (not )?(\w)", lambda m: "Do not " + m[2] if m[1] else m[2].upper(), s)
+    return s.replace(", and would ", ", and ")
+
+
 def tester(s):
     """Who tested it. A count of ours is said to be ours; where it is described stands in ideas.json."""
     return re.sub(r"^own (?=count|check|look)", "our own ", re.sub(r" \(method: see own_test\)", "", clean(s)))
@@ -59,7 +68,7 @@ def ideas():
             sys.exit(f"{r['id']}: a shorter name for the picture, please, in words.SHORT ({len(name)}: {name})")
         tests = [{"who": tester(t.get("who")), "year": t.get("year"), "cases": clean(t.get("cases")), "result": clean(t["result"]), "for": {True: 1, False: -1}.get(t.get("for"), 0), "url": t["url"]} for t in r["tests"]]
         out.append({"id": r["id"], "about": r["about"], "name": name, "who": clean(r["who"]), "year": r["year"], "grade": r["grade"], "claim": clean(r["claim"]),
-                    "tests": sorted(tests, key=lambda t: str(t["year"])), "against": clean(r.get("against")), "do": clean(r.get("practice")), "when": clean(r.get("holds_when")), "now": clean(r.get("now")),
+                    "tests": sorted(tests, key=lambda t: str(t["year"])), "against": clean(r.get("against")), "do": deed(r.get("practice")), "when": clean(r.get("holds_when")), "now": clean(r.get("now")),
                     "watch": clean(r.get("sign")), "url": r["url"], "first": r["id"] in words.FIRST, "change": change.get(r["id"], 0)})
     return out
 

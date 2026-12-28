@@ -13,11 +13,13 @@ Shader "Why/SpaceBlade"
         _Alpha ("Light of the whole; the blades stay as solid", Range(0, 1)) = 1
         _Quiet ("Behind another story: 1 = dark facets", Range(0, 1)) = 0
         _Rim ("Draws the lit edges and the lines between the blades, not the blades", Float) = 0
+        _Part ("Of the blades: 0 all, 1 what stands whole and hides what is behind it, 2 what is about to go, and hides nothing", Float) = 0
         _Lip ("Breadth of the lip outside the rim (a share of how far out)", Float) = 0.05
         _Deep ("Down a blade: units in which its light falls off, by which power; where it goes out, where it is gone (units)", Vector) = (1.3, 0.6, 45, 110)
-        _Lines ("Down a fold: by which power of the wall's light its own falls off. A line between two blades: px to the next (at 1080p) from which on it shows, at which it is whole", Vector) = (0.5, 4, 9, 0)
-        _Between ("How strong the lines between two blades are: at ten and a hundred times; at two, three ... nine times; across, from line to line", Vector) = (0.65, 0.2, 0.24, 0)
-        _Cells ("E-folds a panel is long, -, line (px), panels run out so far", Vector) = (0.25, 0, 0.8, 0)
+        _Lines ("Down a fold: by which power of the wall's light its own falls off. A fine line between two blades: px to the next (at 1080p) from which on it shows, at which it is whole; one of ten: from which on it shows", Vector) = (0.5, 9, 18, 3)
+        _Between ("How strong the lines between two blades are: at ten and a hundred times; at two, three ... nine times; across, from line to line. Powers of ten from a blade to the next", Vector) = (0.65, 0.2, 0.24, 3)
+        _Marks ("Across a wall at every so many units of its depth: they show from so far off, are whole from so far off (units)", Vector) = (25, 45, 0, 0)
+        _Cells ("E-folds a panel is long, -, -, panels run out so far", Vector) = (0.25, 0, 0, 0)
         _Gain ("Light of the faces, of the edges, how much facets differ, light of the lip", Vector) = (1.7, 1.3, 1, 1.3)
         _Run ("A light goes out along each blade as the one on our line passes its root: where that one is (units of the path), e-folds a unit of its way, strength, tail (e-folds)", Vector) = (0, 0.4, 0, 0.55)
         _Hover ("The blade under the pointer: its size, how much it is lit", Vector) = (-99, 0, 0, 0)
@@ -37,10 +39,12 @@ Shader "Why/SpaceBlade"
         float _Alpha;
         float _Quiet;
         float _Rim;
+        float _Part;
         float _Lip;
         float4 _Deep;
         float4 _Lines;
         float4 _Between;
+        float4 _Marks;
         float4 _Cells;
         float4 _Gain;
         float4 _Run;
@@ -78,17 +82,19 @@ Shader "Why/SpaceBlade"
         float4 b : TEXCOORD1;      // side (px), half width (px); while the graph grows: units behind the edge of the growing blade, how much later by depth
         nointerpolation float4 c : TEXCOORD2;   // its size, the facet's own number, how far the running light is past it, its row
         float3 at : TEXCOORD3;     // in the world
-        float3 corner : TEXCOORD4; // share of each corner of the facet
         UNITY_VERTEX_OUTPUT_STEREO
     };
 
     float Px() { return max(1.0, min(_ScreenParams.x, _ScreenParams.y) / 1080.0); }
 
-    float2 Screen(float3 w)
-    {
-        float4 c = TransformWorldToHClip(w);
-        return c.xy / max(c.w, 1e-3) * 0.5 * _ScreenParams.xy;
-    }
+    // nearer to the plane of the eye than this (world units) a point has no place on the screen
+    #define WHY_BEFORE_EYE 0.02
+
+    // below this share a wall hides nothing behind it
+    #define WHY_WHOLE 0.35
+
+    float2 Screen(float4 c) { return c.xy / max(c.w, 1e-3) * 0.5 * _ScreenParams.xy; }
+    float2 Screen(float3 w) { return Screen(TransformWorldToHClip(w)); }
 
     // where a corner of a blade stands in the world. along: panels from the root; deep: units under the rim. s: e-folds from the root
     float3 Corner(float size, float along, float deep, float open, out float s, out float path)
@@ -113,39 +119,59 @@ Shader "Why/SpaceBlade"
         float3 w = Corner(size, v.pos.y - 1.0 + run, v.pos.z, open, s, path);
         if (open <= 0.001) { o.posCS = float4(0, 0, -10, 1); return o; }
 
-        // while the graph grows a blade ends in an edge: its rim runs ahead, the wall under it follows, and the farther out the later
+        // the other end of a line, and what it lies on: 0 a blade, above 0 between two of them, below 0 across from one size to the next
+        float kind = _Rim > 0.5 ? v.other.w : 0.0, back = v.p.w > 0.5 ? -1.0 : 1.0;
+        float4 c = TransformWorldToHClip(w), c2 = c;
+        if (_Rim > 0.5)
+        {
+            // an end behind the eye is drawn forward along the line to just before it
+            float s2, path2;
+            float3 w2 = Corner(size - min(kind, 0.0) * back, v.other.x - 1.0 + run, v.other.y, open, s2, path2);
+            c2 = TransformWorldToHClip(w2);
+            if (max(c.w, c2.w) < WHY_BEFORE_EYE) { o.posCS = float4(0, 0, -10, 1); return o; }
+            if (c.w < WHY_BEFORE_EYE)
+            {
+                float on = (WHY_BEFORE_EYE - c.w) / (c2.w - c.w);
+                c = lerp(c, c2, on);
+                w = lerp(w, w2, on);
+                s = lerp(s, s2, on);
+                path = lerp(path, path2, on);
+            }
+            else if (c2.w < WHY_BEFORE_EYE) c2 = lerp(c2, c, (WHY_BEFORE_EYE - c2.w) / (c.w - c2.w));
+        }
+
+        // while the graph grows a blade ends in an edge: its rim runs ahead, the wall under it follows, and the farther out the later; what lies between two
+        // blades comes with the smaller, the later one of them
         if (_WhyReveal.w > 0.5)
         {
-            float age = _WhyReveal.x - (WhySpaceStart(size) + _WhyWarpA.x);
+            float age = _WhyReveal.x - (WhySpaceStart(kind == 0.0 ? size : rank * _Between.w) + _WhyWarpA.x);
             o.b.z = age - WHY_SPACE_LATE * s;
             o.b.w = min(_Blade.x, _Blade.y * max(age, 0.0));
         }
 
-        float4 c = TransformWorldToHClip(w);
-        if (c.w < 1e-3) { o.posCS = float4(0, 0, -10, 1); return o; }
         float glow = 1.0, others = 1.0;
         WhyHighlight(v.p.y, glow, others);
         glow = clamp(glow, 1.0, 12.0);
-        float pointed = abs(size - _Hover.x) < 0.01 ? _Hover.y : 0.0;
+        float pointed = kind == 0.0 && abs(size - _Hover.x) < 0.01 ? _Hover.y : 0.0;
 
         o.a = float4(s, path, others * (1.0 + 0.08 * (glow - 1.0) + 0.7 * pointed), 0);
         if (_Rim > 0.5)
         {
             // a piece of an edge from one corner to the next, straight, with square ends that meet
-            float s2, l2, back = v.p.w > 0.5 ? -1.0 : 1.0, kind = v.other.w;
             float strong = kind == 0.0 ? v.other.z : kind < 0.0 ? _Between.z : kind > 0.99 ? _Between.x : _Between.y, thick = strong;
-            float3 w2 = Corner(size - min(kind, 0.0) * back, v.other.x - 1.0 + run, v.other.y, open, s2, l2);
-            float2 here = Screen(w), way = (Screen(w2) - here) * back;
+            float2 here = Screen(c), way = (Screen(c2) - here) * back;
             float l = length(way);
             way = l > 1e-4 ? way / l : float2(1, 0);
             if (kind != 0.0)
             {
-                // a line between two blades stands where it has room beside the next one
-                float s3, l3;
-                float room = abs(dot(Screen(Corner(size + max(kind, 0.0), v.pos.y - 1.0 + run + (kind < 0.0 ? 1.0 : 0.0), 0.0, open, s3, l3)) - here, float2(-way.y, way.x))) / Px();
-                strong *= smoothstep(_Lines.y, _Lines.z, room);
-                if (strong < 0.004) { o.posCS = float4(0, 0, -10, 1); return o; }
+                // a line between two blades stands where it has room beside the next one: those of ten nearly always, so that one counts three steps from blade to blade
+                float s3, path3;
+                float room = abs(dot(Screen(Corner(size + max(kind, 0.0), v.pos.y - 1.0 + run + (kind < 0.0 ? 1.0 : 0.0), 0.0, open, s3, path3)) - here, float2(-way.y, way.x))) / Px();
+                strong *= kind > 0.99 ? smoothstep(_Lines.w, _Lines.y + 1.0, room) : smoothstep(_Lines.y, _Lines.z, room);
             }
+            else if (v.pos.z > 5.0 && v.pos.z == v.other.y) strong *= smoothstep(_Marks.x, _Marks.y, distance(w, _WorldSpaceCameraPos)); // close by they would be stray dashes
+
+            if (strong < 0.004) { o.posCS = float4(0, 0, -10, 1); return o; }
 
             float half2 = (0.55 + 0.6 * thick + 0.6 * pointed) * Px();
             float reach = half2 + 1.5;
@@ -158,10 +184,6 @@ Shader "Why/SpaceBlade"
             #endif
             o.b.xy = float2(v.p.z * reach, half2);
             o.a.w = strong;
-        }
-        else
-        {
-            o.corner = v.p.z < 0.5 ? float3(1, 0, 0) : v.p.z < 1.5 ? float3(0, 1, 0) : float3(0, 0, 1);
         }
 
         // the light that goes out along a blade goes from facet to facet: one takes it for all its corners (the first vertex speaks for the triangle)
@@ -228,7 +250,8 @@ Shader "Why/SpaceBlade"
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 float deep = max(-i.at.y, 0.0), there = There(i, deep) * Kept(i.posCS), stands = clamp(i.a.z, 0.0, 6.0), px1 = Px();
-                clip(there - 0.002);   // as dark as this no eye sees an edge
+                // (as dark as 0.002 no eye sees an edge)
+                clip(_Rim > 0.5 || _Part < 0.5 ? there - 0.002 : _Part < 1.5 ? there - WHY_WHOLE : min(there - 0.002, WHY_WHOLE - there));
 
                 float whole = 1.0, lead = 0.0;
                 if (_WhyReveal.w > 0.5)
@@ -248,7 +271,8 @@ Shader "Why/SpaceBlade"
                     float line2 = exp(-d * d * 1.6) * there * whole;
                     float strong = i.a.w * smoothstep(0.0, 0.12, i.a.x) * pow(fall, _Lines.x);
                     float edge = line2 * strong * stands * _Gain.y * calm * (1.0 - 0.4 * _Quiet);
-                    float3 glowing = max(WhyFacetLight(_Color.rgb, 0.0, edge, lit) - 0.006, 0.0);
+                    // (the light that runs out along the blades takes the finer lines along less than their rims)
+                    float3 glowing = max(WhyFacetLight(_Color.rgb, 0.0, edge, lit * i.a.w * i.a.w) - 0.006, 0.0);
                     return half4(glowing * _Alpha + lead * line2 * _Color.rgb, 0);
                 }
 
@@ -258,7 +282,7 @@ Shader "Why/SpaceBlade"
                 float tone = WhyFacetTone(n, i.at, _WorldSpaceCameraPos, own, _Gain.z);
                 tone = (tone + 0.07) * _Gain.x * (i.c.w < 0.5 ? _Gain.w : 1.0);
                 float3 rgb = WhyFacetLight(_Color.rgb, tone * calm * stands, lead * stands, lit * 0.7) * fall;
-                float solid = whole * smoothstep(0.0, 0.35, there) * smoothstep(0.0, 0.2, _Alpha);
+                float solid = whole * smoothstep(0.0, WHY_WHOLE, there) * smoothstep(0.0, 0.2, _Alpha);
                 return half4(rgb * there * whole * _Alpha + _Ground.rgb * solid, solid);
             }
             ENDHLSL
@@ -281,7 +305,7 @@ Shader "Why/SpaceBlade"
 
             float4 frag(Varyings i) : SV_Target
             {
-                float deep = max(-i.at.y, 0.0), there = There(i, deep) * Light(deep);
+                float deep = max(-i.at.y, 0.0), there = There(i, deep) * Light(deep) * Kept(i.posCS);
                 clip(there - 0.2);
                 return float4(i.c.x, Room(i.a.x), i.c.w, there);
             }

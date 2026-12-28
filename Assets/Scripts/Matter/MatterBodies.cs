@@ -61,21 +61,28 @@ namespace Why.Matter
             Turning(b, Lift(at + along * length * 0.62f), Lift(at - along * length * 0.38f + side * width * 0.5f), Lift(at - along * length * 0.38f - side * width * 0.5f), rate, face);
         }
 
-        /// <summary>The dark a flat body lies on: two rings of facets, the outer one half as solid, so that what is behind it goes out
-        /// in two steps.</summary>
+        /// <summary>How the dark round a thing runs out, ring after ring (shares of its reach; of how solid it is): no step is large enough to look like an edge.</summary>
+        static readonly float[] RunsOut = { 0, 0.76f, 0.84f, 0.92f, 1.00f, 1.08f, 1.16f }, Solid = { 1, 0.82f, 0.62f, 0.42f, 0.24f, 0.09f };
+
+        /// <summary>The dark a flat body lies on: a round of facets that runs out in rings, so that what is behind it comes back softly.</summary>
         static void Ground(FacetMesh b, System.Random rnd, float radius, float solid)
         {
             const int sides = 34;
-            const float low = -0.05f;
-            float inner = radius * 0.87f;
-            for (int k = 0; k < sides; k++)
-            {
-                float a = k * 2 * Mathf.PI / sides, c = (k + 1) * 2 * Mathf.PI / sides, m = (a + c) / 2;
-                FacetMesh.Face core = Look(rnd, Black, -1, solid), rim = Look(rnd, Black, -1, solid * 0.45f);
-                b.Shard(Vector3.up * low, Flat(inner, a, low), Flat(inner, c, low), core, 0);
-                b.Shard(Flat(inner, a, low), Flat(radius, m, low), Flat(inner, c, low), rim, 0);
-                b.Shard(Flat(inner, c, low), Flat(radius, m, low), Flat(radius, m + 2 * Mathf.PI / sides, low), rim, 0);
-            }
+            const float low = -0.05f, side = 2 * Mathf.PI / sides;
+            for (int ring = 0; ring < Solid.Length; ring++)
+                for (int k = 0; k < sides; k++)
+                {
+                    // each ring is turned by half a side against the one before
+                    float from = radius * RunsOut[ring], to = radius * RunsOut[ring + 1], a = (k + 0.5f * (ring % 2)) * side, m = a + 0.5f * side;
+                    if (ring == 0)
+                    {
+                        b.Shard(Vector3.up * low, Flat(to, m, low), Flat(to, m + side, low), Look(rnd, Black, -1, solid), 0);
+                        continue;
+                    }
+
+                    b.Shard(Flat(from, a, low), Flat(to, m, low), Flat(from, a + side, low), Look(rnd, Black, -1, solid * Solid[ring]), 0);
+                    b.Shard(Flat(from, a + side, low), Flat(to, m, low), Flat(to, m + side, low), Look(rnd, Black, -1, solid * Solid[ring]), 0);
+                }
         }
 
         /// <summary>How tightly the arms of our galaxy wind, and the turns a second they make.</summary>
@@ -159,14 +166,21 @@ namespace Why.Matter
             b.Id = id;
             // where its lumps lie (turn, how far out, how broad)
             (float turn, float far, float broad)[] lumps = { (0, 0, 0.34f), (0.5f, 0.55f, 0.24f), (1.7f, 0.68f, 0.19f), (2.7f, 0.46f, 0.23f), (3.9f, 0.70f, 0.20f), (5.0f, 0.56f, 0.25f), (5.8f, 0.86f, 0.12f) };
-            foreach ((float turn, float far, float broad) in lumps) // the dark of each, one lying over another
+            foreach ((float turn, float far, float broad) in lumps) // the dark of each, one lying over another; it runs out as that of a round body does
             {
                 Vector3 centre = Flat(far, turn, -0.05f);
                 const int sides = 11;
                 float[] edge = new float[sides];
-                for (int k = 0; k < sides; k++) edge[k] = broad * Next(rnd, 1.0f, 1.55f);
-                for (int k = 0; k < sides; k++)
-                    b.Shard(centre, centre + Flat(edge[k], k * 2 * Mathf.PI / sides, 0), centre + Flat(edge[(k + 1) % sides], (k + 1) * 2 * Mathf.PI / sides, 0), Look(rnd, Black, -1, 0.72f), 0);
+                for (int k = 0; k < sides; k++) edge[k] = broad * Next(rnd, 1.0f, 1.45f);
+                Vector3 On(int k, float share) => centre + Flat(edge[k % sides] * share, k * 2 * Mathf.PI / sides, 0);
+                float[] rings = { 0, 0.55f, 0.72f, 0.88f, 1.04f, 1.2f }, dark = { 0.70f, 0.52f, 0.34f, 0.18f, 0.07f };
+                for (int ring = 0; ring < dark.Length; ring++)
+                    for (int k = 0; k < sides; k++)
+                    {
+                        float from = rings[ring], to = rings[ring + 1];
+                        b.Shard(On(k, from), On(k, to), On(k + 1, to), Look(rnd, Black, -1, dark[ring]), 0);
+                        if (ring > 0) b.Shard(On(k, from), On(k + 1, to), On(k + 1, from), Look(rnd, Black, -1, dark[ring]), 0);
+                    }
             }
 
             foreach ((float turn, float far, float broad) in lumps)

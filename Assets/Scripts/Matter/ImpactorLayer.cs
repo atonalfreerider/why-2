@@ -251,7 +251,7 @@ namespace Why.Matter
                     if (!NamedIn.Contains(imp.Id)) drawn.Formed = names.Fine(ctx, Label(24));
                     else
                     {
-                        drawn.Rides = Label(50);
+                        drawn.Rides = Label(40);
                         drawn.Rides.Hidden = true;
                         names.Watch(ctx, drawn.Rides);
                     }

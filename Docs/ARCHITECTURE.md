@@ -78,18 +78,19 @@ years ago and the handoff. Labels opt in with `LabelSpec.HandoffFade`.
   the scene is one of Unity's metres), while the mesh goes on to 200, so nobody sees a wall end (`BladeForm` in
   `Matter/SpaceShells.cs`: the same numbers for the mesh, the shader and the code). Between two rims lie the lines of
   the sizes between them as on logarithmic paper: two clear ones at ten and at a hundred times, finer ones at two to
-  nine times where the next one is far enough away on screen, and others across. The walls are opaque and hide one
-  another; `Why/SpaceDepth` then sets the depth back, so that bodies, strands and names lie over the blades they stand
-  on. `Why/SpaceThread` is our own matter along our own line, `Why/SpaceLead` the thin line from an icon to its moment
-  there, `Why/SpaceFlash` the point of light the opening begins with. The powers of ten at the tips and the three times
-  ten in one gap are names like all others (`Matter/SpaceTens.cs`, `LabelSpec.Mark`): they ask the label system for room
-  before they take it, and stay away where something else stands.
+  nine times where the next one is far enough away on screen, and others across. The walls are drawn twice: first what
+  stands whole and hides what is behind it, then what is about to go, which hides nothing (`_Part`). `Why/SpaceDepth`
+  then sets the depth back, so that bodies, strands and names lie over the blades they stand on. `Why/SpaceThread` is our own matter along our own line, `Why/SpaceLead` the thin line from an icon to its moment
+  there, `Why/SpaceFlash` the point of light the opening begins with. The powers of ten at the rims and the three times
+  ten in one gap are names like all others (`Matter/SpaceTens.cs`, `LabelSpec.Mark`), but they look for their places
+  together: the cheapest row over all blades (steps in from the tip, bends, icons of another size beside it), else over
+  every second or third, among the places the label system and the icons leave free.
 * The law of space is written twice, in `Matter/SpaceLaw.cs` and in `WhySpace.hlsl`:
   with `s` from the root of a blade to its tip, in e-folds, `along(s) = start + a (1 - exp(-s / c)) - b s` and
   `outward(s) = depth (exp(s) - 1)`. `start` is where our own line had the size of the blade; it runs with the line at
   first, then turns over and bends back, ever farther out. No two blades cross. The smoke check `space-law` draws the
   shader's answers and compares them with the code's in every view; `space-sight` compares the blade read out at a point
-  of the screen (`Matter/SpaceSight.cs`) with the one drawn there; `scale-of-space` wants a reading in the three views of
+  of the screen (`Matter/SpaceSight.cs`), its room and its light with what is drawn there; `scale-of-space` wants a reading in the three views of
   cosmic time; `space-tens` lists the blades whose number found no room and fails if a name pushed one out that had a place.
 * `Why/Packets` - the things that move along paths (money, goods, capital, people, promises: `PacketKind`) as small
   marks marching from each lane's source to its sink (`PacketMeshBuilder`). Lanes are expanded on screen as `Why/Line`'s

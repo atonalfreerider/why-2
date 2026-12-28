@@ -101,14 +101,16 @@ namespace Why.Matter
             new VertexAttributeDescriptor(VertexAttribute.TexCoord1, VertexAttributeFormat.Float32, 4)
         };
 
-        static readonly int ProbeId = Shader.PropertyToID("_Probe"), BranchId = Shader.PropertyToID("_WhySpaceBranch"), FadeId = Shader.PropertyToID("_WhySpaceFade"), QuietId = Shader.PropertyToID("_Quiet"),
+        static readonly int ProbeId = Shader.PropertyToID("_Probe"), BranchId = Shader.PropertyToID("_WhySpaceBranch"), RibbonId = Shader.PropertyToID("_WhySpaceRibbon"), FadeId = Shader.PropertyToID("_WhySpaceFade"), QuietId = Shader.PropertyToID("_Quiet"),
             CellsId = Shader.PropertyToID("_Cells"), RunId = Shader.PropertyToID("_Run"), HoverId = Shader.PropertyToID("_Hover"),
             OpenId = Shader.PropertyToID("_WhySpaceOpen");
 
         Vertex[] shellVertices, rimVertices;
         int[] shellIndices, rimIndices;
-        Material shells, rims;
-        MeshRenderer shellRenderer, rimRenderer, depthRenderer;
+        /// <summary>The walls where they stand whole, and where they are about to go: there they hide nothing behind them (_Part of Why/SpaceBlade); their lit edges.</summary>
+        Material shells, faint, rims;
+        Material[] mine;
+        MeshRenderer shellRenderer, faintRenderer, rimRenderer, depthRenderer;
         MatterScale scale;
         MatterLayout layout;
         List<SpaceShell> all;
@@ -172,7 +174,7 @@ namespace Why.Matter
             });
             ctx.Share(ScaleKey, scale);
             names.Prepare(ctx);
-            tens.Prepare(ctx);
+            tens.Prepare(ctx, all);
             Debug.Log($"[Why] ExpansionGridLayer.Prepare {sw.ElapsedMilliseconds} ms: {all.Count} blades, {shellVertices.Length} + {rimVertices.Length} vertices");
         }
 
@@ -308,13 +310,17 @@ namespace Why.Matter
             }
 
             // the ground of all: the blades hide one another and are hidden by the lands, and everything else is laid over them
-            shells = Tune(new Material(shader) { renderQueue = Queue }, false);
-            rims = Tune(new Material(shader) { renderQueue = Queue + 1 }, true);
-            shellRenderer = AddMesh("SpaceShells", ToMesh("SpaceShells", shellVertices, shellIndices), shells);
+            shells = Tune(new Material(shader) { renderQueue = Queue }, 1, false);
+            faint = Tune(new Material(shader) { renderQueue = Queue + 1 }, 2, false);
+            rims = Tune(new Material(shader) { renderQueue = Queue + 2 }, 0, true);
+            mine = new[] { shells, faint, rims };
+            Mesh walls = ToMesh("SpaceShells", shellVertices, shellIndices);
+            shellRenderer = AddMesh("SpaceShells", walls, shells);
+            faintRenderer = AddMesh("SpaceShellsFaint", walls, faint);
             rimRenderer = AddMesh("SpaceRims", ToMesh("SpaceRims", rimVertices, rimIndices), rims);
             Vertex[] screen = { new Vertex { Pos = new Vector3(-1, -1) }, new Vertex { Pos = new Vector3(3, -1) }, new Vertex { Pos = new Vector3(-1, 3) } };
             Shader depth = Shader.Find(DepthShaderName);
-            if (depth != null) depthRenderer = AddMesh("SpaceDepth", ToMesh("SpaceDepth", screen, new[] { 0, 1, 2 }), new Material(depth) { renderQueue = Queue + 2 });
+            if (depth != null) depthRenderer = AddMesh("SpaceDepth", ToMesh("SpaceDepth", screen, new[] { 0, 1, 2 }), new Material(depth) { renderQueue = Queue + 3 });
             names.ShadeWith(AddMesh);
             pointer.Build(transform);
             shellVertices = rimVertices = null;
@@ -335,19 +341,20 @@ namespace Why.Matter
             });
         }
 
-        static Material Tune(Material m, bool rim)
+        static Material Tune(Material m, int part, bool rim)
         {
             m.SetColor("_Ground", GraphStyle.Background);
             m.SetFloat("_Rim", rim ? 1 : 0);
-            m.SetFloat("_ZWrite", rim ? 0 : 1);
+            m.SetFloat("_Part", part);
+            m.SetFloat("_ZWrite", part == 1 ? 1 : 0);
             m.SetFloat("_Lip", BladeForm.Lip);
             m.SetVector("_Deep", new Vector4(BladeForm.Falls, BladeForm.Slowly, BladeForm.GoesOut, BladeForm.Gone));
-            m.SetVector(CellsId, new Vector4(BladeForm.FacetLong, 0, LinePx, 0));
+            Vector4 between = m.GetVector("_Between");
+            between.w = SpaceShells.Step;
+            m.SetVector("_Between", between);
+            m.SetVector(CellsId, new Vector4(BladeForm.FacetLong, 0, 0, 0));
             return m;
         }
-
-        /// <summary>Half the width of a facet's run (px at 1080p), as the lines' widths are counted.</summary>
-        const float LinePx = 0.8f;
 
         public override void OnFocus(ViewPreset preset)
         {
@@ -423,23 +430,21 @@ namespace Why.Matter
             if (Mathf.Abs(light - shown) > 1e-3f || (light <= 0 && shown > 0))
             {
                 shown = light;
-                GraphMaterials.SetAlpha(shells, light);
-                GraphMaterials.SetAlpha(rims, light);
+                foreach (Material m in mine) GraphMaterials.SetAlpha(m, light);
             }
 
             float calm = 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(QuietAt, FullAt, emphasis));
             if (calm != quiet)
             {
                 quiet = calm;
-                shells.SetFloat(QuietId, calm);
-                rims.SetFloat(QuietId, calm);
+                foreach (Material m in mine) m.SetFloat(QuietId, calm);
                 readLaw = -1;
             }
 
             bool drawn = shown > 0 && !left;
             if (shellRenderer.enabled != drawn)
             {
-                shellRenderer.enabled = rimRenderer.enabled = drawn;
+                shellRenderer.enabled = faintRenderer.enabled = rimRenderer.enabled = drawn;
                 if (depthRenderer != null) depthRenderer.enabled = drawn;
             }
 
@@ -458,8 +463,7 @@ namespace Why.Matter
             Run(warp);
             bool answers = Readable && drawn && calm <= 0 && root != null && !root.TourActive;
             Vector4 hover = pointer.Tick(rig, sight, all, answers);
-            shells.SetVector(HoverId, hover);
-            rims.SetVector(HoverId, hover);
+            foreach (Material m in mine) m.SetVector(HoverId, hover);
         }
 
         /// <summary>Where the human branch leaves the red tier now, and which way it runs: the blades dissolve before it.</summary>
@@ -467,6 +471,7 @@ namespace Why.Matter
         {
             Vector3 end = GraphWarp.ToWorld(MatterLayout.EndArc, GraphStyle.MatterY, 0), outward = GraphWarp.NormalAt(MatterLayout.EndArc, GraphWarp.Current);
             Shader.SetGlobalVector(BranchId, new Vector4(end.x, end.z, outward.z, -outward.x));
+            Shader.SetGlobalVector(RibbonId, SpaceSight.Ribbon(GraphWarp.Current));
             Shader.SetGlobalVector(FadeId, new Vector4(SpaceSight.Fade.x, SpaceSight.Fade.y, SpaceSight.Dims, SpaceSight.ComesOut));
         }
 
@@ -484,10 +489,9 @@ namespace Why.Matter
             }
 
             runOut %= FacetsRound;
-            Vector4 cells = new Vector4(BladeForm.FacetLong, 0, LinePx, (float)runOut);
+            Vector4 cells = new Vector4(BladeForm.FacetLong, 0, 0, (float)runOut);
             if (sight != null) sight.Run = (float)(runOut % 1);
-            shells.SetVector(CellsId, cells);
-            rims.SetVector(CellsId, cells);
+            foreach (Material m in mine) m.SetVector(CellsId, cells);
         }
 
         /// <summary>A light goes out along each blade as the one on our line, from the Big Bang on (or from where the lens begins), passes the place where it leaves us.</summary>
@@ -508,8 +512,7 @@ namespace Why.Matter
 
             if (GraphReveal.On) strength = 0;
             Vector4 run = new Vector4((float)at, RunsFaster * (float)SpaceLaw.Now.Keeps, strength * Mathf.Lerp(1, QuietRun, quiet), RunTail);
-            shells.SetVector(RunId, run);
-            rims.SetVector(RunId, run);
+            foreach (Material m in mine) m.SetVector(RunId, run);
         }
 
         // ------------------------------------------------------------------ the scale of space
@@ -687,7 +690,7 @@ namespace Why.Matter
         IEnumerable<string> SameSight(ViewPreset view)
         {
             GraphRoot root = GraphRoot.Instance;
-            if (Current == null || view == null || Array.IndexOf(CheckedViews, view.Id) < 0 || GraphWarp.Animating || root == null || root.TourActive || Xr.XrSession.Active || !shellRenderer.enabled) yield break;
+            if (Current == null || view == null || Array.IndexOf(OwnViews, view.Id) < 0 || GraphWarp.Animating || root == null || root.TourActive || Xr.XrSession.Active || !shellRenderer.enabled) yield break;
             int pass = shells.FindPass("WhySpaceSeen");
             if (pass < 0)
             {
@@ -718,8 +721,8 @@ namespace Why.Matter
                     if (read.GetPixel(x, y).r > -90) drawn.Add(new Vector2(x, y));
             const int across = 5, down = 4, on = 20;
             int seen = 0, other = 0;
-            double worst = 0;
-            string wrong = null, off = null;
+            double worst = 0, darkest = 0;
+            string wrong = null, off = null, dark = null;
             int points = across * down + Math.Min(on, drawn.Count);
             for (int i = 0; i < points; i++)
             {
@@ -732,11 +735,19 @@ namespace Why.Matter
                 if (there == here && (!there || Math.Abs(size - c.r) < 0.01))
                 {
                     // on the edge between two facets of a blade the two may fall on either side as well: the nearest of what is drawn within two pixels counts
-                    double apart = there && c.b > 0 ? double.MaxValue : 0;
-                    for (int k = 0; k < 9 && apart > 0; k++)
+                    double apart = there && c.b > 0 ? double.MaxValue : 0, darker = there ? double.MaxValue : 0;
+                    for (int k = 0; k < 9 && (apart > 0 || darker > 0); k++)
                     {
                         Color d = read.GetPixel(Mathf.Clamp((int)at.x + 2 * (k % 3 - 1), 0, wide - 1), Mathf.Clamp((int)at.y + 2 * (k / 3 - 1), 0, high - 1));
-                        if (Math.Abs(d.r - size) < 0.01) apart = Math.Min(apart, Math.Abs(Math.Log(Math.Max(hit.FacetPx, 1e-3f) / Math.Max(d.g, 1e-3f), 2)));
+                        if (Math.Abs(d.r - size) >= 0.01) continue;
+                        apart = Math.Min(apart, Math.Abs(Math.Log(Math.Max(hit.FacetPx, 1e-3f) / Math.Max(d.g, 1e-3f), 2)));
+                        darker = Math.Min(darker, Math.Abs(d.a - hit.There));
+                    }
+
+                    if (darker > darkest)
+                    {
+                        darkest = darker;
+                        dark = $"at {at.x:0},{at.y:0} of the blade of 10^{size:0.0} m {c.a:0.00} is drawn and {hit.There:0.00} read";
                     }
 
                     if (apart <= worst) continue;
@@ -760,10 +771,11 @@ namespace Why.Matter
             }
 
             Destroy(read);
-            Debug.Log($"[Why] {SightCheck} {view.Id}: {seen} of {points} points show a blade, {other} read wrongly ({wrong}), facets off by 2^{worst:0.00} at most ({off})");
+            Debug.Log($"[Why] {SightCheck} {view.Id}: {seen} of {points} points show a blade, {other} read wrongly ({wrong}), facets off by 2^{worst:0.00} at most ({off}), their light by {darkest:0.000} ({dark})");
             if (drawn.Count < on) yield return $"the {view.Id} view shows too little of a blade: {drawn.Count} points of a grid of 40 px";
             if (other > 0) yield return $"in the {view.Id} view {other} of {points} points read another blade than is drawn: {wrong}";
             if (worst > 0.25) yield return $"in the {view.Id} view the room of a facet is read off by 2^{worst:0.00}: {off}";
+            if (darkest > 0.05) yield return $"in the {view.Id} view the light of a blade is not read as it is drawn: {dark}";
         }
 
         void OnDestroy()

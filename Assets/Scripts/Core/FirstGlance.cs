@@ -117,7 +117,8 @@ namespace Why
             return false;
         }
 
-        static bool OnLand(CameraRig rig, Ray ray)
+        /// <summary>Whether a look meets the map of the present, where that is before the eye.</summary>
+        internal static bool OnLand(CameraRig rig, Ray ray)
         {
             if (!Frontier.FrontierRoot.Ready || Frontier.FrontierRoot.Presence < 0.5f) return false;
             Vector3? hit = rig.Ground?.Invoke(ray);

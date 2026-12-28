@@ -449,6 +449,16 @@ namespace Why.Laws
             Shader.SetGlobalVector(KeptById, keptBy = by);
         }
 
+        /// <summary>How much of the blades shows at a point of the screen (pixels from the lower left) beside that room: 1 far from it (Kept in Why/SpaceBlade).</summary>
+        public static float Open(Vector2 screen)
+        {
+            if (current == null || current.keptBy.z <= 0) return 1;
+            Vector4 room = current.keptRoom, by = current.keptBy;
+            Vector2 off = new Vector2(Mathf.Max(Mathf.Abs(screen.x / Screen.width - room.x) - room.z, 0) * Screen.width / Screen.height / Mathf.Max(by.x, 1e-4f),
+                Mathf.Max(Mathf.Abs(screen.y / Screen.height - room.y) - room.w, 0) / Mathf.Max(by.y, 1e-4f));
+            return Mathf.Lerp(1, Mathf.SmoothStep(0, 1, off.magnitude), by.z);
+        }
+
         /// <summary>How far under E8 its name reaches (canvas units).</summary>
         const float NameUnder = 34;
 

@@ -6,7 +6,8 @@ using UnityEngine;
 namespace Why.Matter
 {
     /// <summary>
-    /// How the blades of space are to be read: one sentence on the black beyond their tips, until the camera leaves the view's own pose. What a single blade
+    /// How the blades of space are to be read: one sentence on the black beyond their tips, or where a tall screen has no black left on the lowest wall, until the
+    /// camera leaves the view's own pose. What a single blade
     /// stands for is said by the card at the pointer (<see cref="SpacePointer"/>), its name by the icon that floats over it (<see cref="MatterBodiesLayer"/>).
     /// </summary>
     public sealed class SpaceNames
@@ -16,14 +17,20 @@ namespace Why.Matter
 
         const string Next = "Each blade is a thousand\ntimes wider than the next.";
 
+        const string Lines3 = "Each blade is a thousand times wider than the next.\nThe two bright lines between them: ten times, a hundred times.";
+
         /// <summary>The sentence of a view on a wide screen or a tall one, the size of the blade near whose tip it stands, and on which side of that it is looked for first
-        /// (degrees from the right, against the clock).</summary>
-        static readonly (string view, bool tall, double size, float side, string words)[] Readings =
+        /// (degrees from the right, against the clock); or where on the walls its middle lies (shares of the screen from the lower left).</summary>
+        static readonly (string view, bool tall, double size, float side, string words, Vector2 on)[] Readings =
         {
-            ("overview", false, 6, 180, Next), ("overview", true, 3, 90, Next),
-            ("cosmos", false, 9, 60, "Each blade is a thousand times wider than the next.\nThe two bright lines between them: ten times, a hundred times."),
-            ("cosmos", true, SpaceLaw.GreatestSize, 90, Next)
+            ("overview", false, 6, 180, Next, default), ("overview", true, 3, 90, Next, default),
+            ("cosmos", false, 9, 60, Lines3, default), ("cosmos", true, 0, 0, Next, new Vector2(0.72f, 0.30f)),
+            ("stars", false, 3, 60, Lines3, default), ("stars", true, 0, 0, Next, new Vector2(0.72f, 0.36f)),
+            ("earth", false, 3, 60, Lines3, default), ("earth", true, 0, 0, Next, new Vector2(0.72f, 0.36f))
         };
+
+        /// <summary>What lies under it on a wall, as under the numbers there.</summary>
+        static readonly Color Under = new Color(0.02f, 0.012f, 0.014f, 0.6f);
 
         const float ReadingPx = 17;
 
@@ -43,11 +50,12 @@ namespace Why.Matter
 
         public void Prepare(GraphContext ctx)
         {
-            foreach ((string view, bool tall, double _, float _, string words) in Readings)
+            foreach ((string view, bool tall, double _, float _, string words, Vector2 on) in Readings)
             {
                 LabelSpec label = names.Own(ctx, new LabelSpec
                 {
-                    Text = words, Fixed = true, Priority = 62, SizePx = ReadingPx, Color = Light, Align = TextAlignmentOptions.Left, Ids = SpaceShells.Ids, Glance = FirstGlance.Rank(words)
+                    Text = words, Fixed = true, Priority = 62, SizePx = ReadingPx, Color = Light, Align = TextAlignmentOptions.Left, Ids = SpaceShells.Ids, Glance = FirstGlance.Rank(words),
+                    Plate = on != default ? Under : default
                 }, view);
                 if (tall) names.Tall(label);
                 else names.Wide(label);
@@ -71,6 +79,7 @@ namespace Why.Matter
                 CameraPose pose = preset.Pose();
                 float wide = ScreenLayout.Width, high = ScreenLayout.Height, unit = 2 * pose.Distance * Mathf.Tan(CameraRig.FieldOfView * 0.5f * Mathf.Deg2Rad) / high;
                 Rect room = Room(view, SpaceLaw.For(view, warp), warp, pose, wide, high);
+                if (room.width <= 0) room.x = -wide; // where nothing is free it stands beside the picture
                 label.Data = pose.Target + Quaternion.Euler(pose.Pitch, pose.Yaw, 0) * new Vector3(room.xMin - 0.5f * wide, room.center.y - 0.5f * high) * unit;
                 names.Moved(GraphRoot.Instance.Context);
             }
@@ -82,13 +91,14 @@ namespace Why.Matter
         public static Rect Room(string view, SpaceLaw law, in WarpState warp, in CameraPose pose, float wide, float high)
         {
             bool tall = ScreenLayout.IsPortrait;
-            (string view, bool tall, double size, float side, string words) reading = Array.Find(Readings, r => r.view == view && r.tall == tall);
+            (string view, bool tall, double size, float side, string words, Vector2 on) reading = Array.Find(Readings, r => r.view == view && r.tall == tall);
             if (reading.words == null) return default;
             float px = LabelSystem.UiScale, unit = UiFactory.CanvasScale;
             string[] lines = reading.words.Split('\n');
             int longest = 0;
             foreach (string line in lines) longest = Mathf.Max(longest, line.Length);
             Vector2 half = new Vector2(longest * Letter, lines.Length * Line) * (0.5f * px);
+            if (reading.on != default) return new Rect(Vector2.Scale(reading.on, new Vector2(wide, high)) - half, 2 * half);
 
             // every blade as the view's camera sees it: its rim, and as far down as it is bright
             List<(Vector2 a, Vector2 b)> fan = new List<(Vector2, Vector2)>();

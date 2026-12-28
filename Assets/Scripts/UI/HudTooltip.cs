@@ -76,11 +76,12 @@ namespace Why.UI
             Show(key, label, metaText, anchor.Blurb);
         }
 
-        /// <summary>Show free text (e.g. a view preset's title and subtitle) under a key.</summary>
-        public void Show(object key, string heading, string metaText, string bodyText)
+        /// <summary>Show free text (e.g. a view preset's title and subtitle) under a key; <paramref name="powers"/>: its second line is the app's own and may raise a number.</summary>
+        public void Show(object key, string heading, string metaText, string bodyText, bool powers = false)
         {
             if (IsShowing(key)) return;
             source = key;
+            meta.richText = powers;
             fade.Show(true); // activates the panel before its text is measured
             title.text = heading ?? "";
             meta.text = metaText ?? "";

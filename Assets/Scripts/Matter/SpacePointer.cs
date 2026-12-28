@@ -83,10 +83,14 @@ namespace Why.Matter
                 Vector2 at = PointerInput.Position;
                 bool ui = HudKit.PointerOverUi();
                 LabelSpec label = ui ? null : GraphRoot.Instance.Labels.Hovered;
+                // a number is its blade; what stands between two blades (x10) is only written on them
+                SpaceShell numbered = Numbered(label, shells);
+                if (label != null && label.Mark && numbered == null) label = null;
                 Click(rig, at, ui || label != null);
-                named = MatterBodiesLayer.Named(label);
-                // (an equation before a blade or an icon has the pointer)
-                bool answers = !ui && label == null && !dragged && rig.Cam.pixelRect.Contains(at) && !RootsLayer.Pointed && !CausesLayer.OnFormula;
+                named = numbered ?? MatterBodiesLayer.Named(label);
+                // (an equation before a blade or an icon has the pointer, and so has the map of the present)
+                bool answers = !ui && label == null && !dragged && rig.Cam.pixelRect.Contains(at) && !RootsLayer.Pointed && !CausesLayer.OnFormula &&
+                               !FirstGlance.OnLand(rig, rig.Cam.ScreenPointToRay(at));
                 SpaceShell thing = null;
                 bool onBody = answers && MatterBodiesLayer.Under(rig, at, out thing);
                 if (onBody) over = thing;
@@ -119,7 +123,7 @@ namespace Why.Matter
         {
             if (card == null) return;
             if (shell == null || card.Held && held == null || held == null && !rests && !card.IsShowing(shell)) card.Hide();
-            else if (!card.IsShowing(shell)) card.Show(shell, shell.Name, shell.Wide, shell.Says);
+            else if (!card.IsShowing(shell)) card.Show(shell, shell.Name, Wide(shell), shell.Says, true);
             if (held != null && !card.Held) card.Hold("Go there \u203a", () => Go(GraphRoot.Instance.Rig, held), () => held = null);
             Rect thing = shell == null || rig == null || rig.Cam == null ? default : MatterBodiesLayer.OnScreen(rig, shell);
             if (held != null && thing.width <= 0)
@@ -130,6 +134,19 @@ namespace Why.Matter
 
             float scale = Mathf.Max(UiFactory.CanvasScale, 1e-4f);
             card.Tick(last / scale, UiFactory.CanvasSize, dt, new Rect(thing.position / scale, thing.size / scale));
+        }
+
+        /// <summary>How wide it is, and of a blade also the number that stands at its rim.</summary>
+        static string Wide(SpaceShell shell) => shell.Wide + (shell.Round != null && shell.Size > 0.5 ? " \u00b7 " + SpaceTens.Power(shell.Size, true) : "");
+
+        /// <summary>The blade whose number a name on the screen is, or null.</summary>
+        static SpaceShell Numbered(LabelSpec label, IReadOnlyList<SpaceShell> shells)
+        {
+            if (SpaceTens.Named(label) is not { } size) return null;
+            foreach (SpaceShell shell in shells)
+                if (System.Math.Abs(shell.Size - size) < 0.01) return shell;
+
+            return null;
         }
 
         /// <summary>A click (not a drag, not on a name, not over the UI) goes to what it is on; where there is nothing it lets go of what a tap held.</summary>
@@ -152,7 +169,7 @@ namespace Why.Matter
             else held = null;
         }
 
-        /// <summary>A click on the name of an icon is one on the icon.</summary>
+        /// <summary>A click on the name of an icon is one on the icon, one on a number at a rim is one on that blade.</summary>
         public static void Pick(SpaceShell shell) => current?.Meet(shell);
 
         void Meet(SpaceShell shell)
@@ -161,7 +178,7 @@ namespace Why.Matter
             if (ScreenLayout.IsPortrait && held != shell)
             {
                 held = shell;
-                heldAt = hit.World;
+                heldAt = shell == over ? hit.World : SpaceTens.At(shell) ?? hit.World;
                 return;
             }
 

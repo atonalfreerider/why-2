@@ -34,6 +34,14 @@ namespace Why.Matter
         /// <summary>The fade before the human branch: world units, more a unit further out.</summary>
         public static readonly Vector2 Fade = new Vector2(0.35f, 0.6f);
 
+        /// <summary>How much of the light goes out where a blade hangs behind the human branch, and how far beyond the edges of that the dusk reaches (world units).</summary>
+        public const float Dusk = 0.95f, DuskEnds = 1.1f;
+
+        /// <summary>How long the human branch is and how far out its streams reach (world units), with the dusk behind them.</summary>
+        public static Vector4 Ribbon(in WarpState warp) => new Vector4(
+            Vector3.Distance(GraphWarp.ToWorld(DeepTime.NowArc, GraphStyle.MatterY, 0), GraphWarp.ToWorld(MatterLayout.EndArc, GraphStyle.MatterY, 0)),
+            Humans.HumanWorld.WidthNow * warp.RhoScale, Dusk, DuskEnds);
+
         /// <summary>While the graph grows the farther out on a blade, the later: units of the path an e-fold (WHY_SPACE_LATE).</summary>
         public const float Late = 1.6f;
 
@@ -64,6 +72,8 @@ namespace Why.Matter
         double bend, junction;
         float back, fadeHalf, fadeSoft, fadeAmount;
         Vector2 pivot, tangent, normal, branch, branchOut;
+        Vector4 ribbon;
+        Ray gaze;
 
         /// <summary>How far the facets have run on from where they would rest, in facets (the shader's frac of _Cells.w).</summary>
         public float Run;
@@ -78,8 +88,8 @@ namespace Why.Matter
             corners = new Corner[sizes.Length * Rows * Row];
         }
 
-        /// <summary>Takes over the path as this frame has it, in the shaders' own numbers (<see cref="GraphWarp.Push"/>).</summary>
-        void Refresh()
+        /// <summary>Takes over the path as this frame has it, in the shaders' own numbers (<see cref="GraphWarp.Push"/>); before <see cref="Runs"/> once for all of a look.</summary>
+        public void Refresh()
         {
             back = Shader.GetGlobalFloat(BackId);
             Vector4 c = Shader.GetGlobalVector(WarpC), j = Shader.GetGlobalVector(JunctionId);
@@ -94,6 +104,7 @@ namespace Why.Matter
             Vector3 end = GraphWarp.ToWorld(MatterLayout.EndArc, GraphStyle.MatterY, 0), outward = GraphWarp.NormalAt(MatterLayout.EndArc, GraphWarp.Current);
             branch = new Vector2(end.x, end.z);
             branchOut = new Vector2(outward.x, outward.z);
+            ribbon = Ribbon(GraphWarp.Current);
         }
 
         /// <summary>Back from a place to the path: how far along it (units from the focus), and how far beside it, outward.</summary>
@@ -134,8 +145,10 @@ namespace Why.Matter
             hit = default;
             if (cam == null) return false;
             LayOut(cam);
-            Vector3 eye = cam.transform.position;
-            float nearest = float.MaxValue;
+            Vector3 eye = cam.transform.position, ahead = cam.transform.forward;
+            // (nothing of a blade shows behind the small rules)
+            float nearest = float.MaxValue, open1 = Laws.RootsLayer.Open(screen);
+            gaze = cam.ScreenPointToRay(screen);
             bool found = false;
             for (int k = 0; k < sizes.Length; k++)
             {
@@ -160,7 +173,7 @@ namespace Why.Matter
 
             bool Triangle(in Corner a, in Corner b, in Corner c, int blade, ref Hit best)
             {
-                if (a.At.z <= 0 || b.At.z <= 0 || c.At.z <= 0) return false;
+                if (a.At.z < Before || b.At.z < Before || c.At.z < Before) return Beside(a, b, c, blade, ref best);
                 float x1 = b.At.x - a.At.x, y1 = b.At.y - a.At.y, x2 = c.At.x - a.At.x, y2 = c.At.y - a.At.y, x = screen.x - a.At.x, y = screen.y - a.At.y, area = x1 * y2 - y1 * x2;
                 if (Mathf.Abs(area) < 1e-4f) return false;
                 float v = (x * y2 - y * x2) / area, w = (x1 * y - y1 * x) / area;
@@ -170,7 +183,7 @@ namespace Why.Matter
                 if (deep >= nearest) return false;
                 float ma = (1 - v - w) * near0 * deep, mb = v / b.At.z * deep, mc = w / c.At.z * deep, s = ma * a.S + mb * b.S + mc * c.S, path = ma * a.Along + mb * b.Along + mc * c.Along;
                 Vector3 world = ma * a.World + mb * b.World + mc * c.World;
-                float there = There(eye, world, path, s);
+                float there = There(eye, world, path, s) * open1;
                 if (there < Least) return false;
                 nearest = deep;
                 // how fast the e-folds change from pixel to pixel right here, as the shader sees it
@@ -185,6 +198,47 @@ namespace Why.Matter
                 best.FacetPx = BladeForm.FacetLong / Mathf.Max(rises.magnitude, 1e-6f);
                 return true;
             }
+
+            // a facet that reaches past the eye has no place on the screen for all its corners: the look itself is followed to it
+            bool Beside(in Corner a, in Corner b, in Corner c, int blade, ref Hit best)
+            {
+                if (a.At.z < Before && b.At.z < Before && c.At.z < Before || !Meets(gaze, a, b, c, out Vector3 world, out float v, out float w) || v < 0 || w < 0 || v + w > 1) return false;
+                float deep = Vector3.Dot(world - eye, ahead), s = Mixed(a.S, b.S, c.S, v, w), path = Mixed(a.Along, b.Along, c.Along, v, w);
+                if (deep >= nearest) return false;
+                float there = There(eye, world, path, s) * open1;
+                if (there < Least) return false;
+                nearest = deep;
+                float slope = 0;
+                for (int k = 0; k < 2; k++)
+                    if (Meets(cam.ScreenPointToRay(screen + (k == 0 ? Vector2.right : Vector2.up)), a, b, c, out _, out float v1, out float w1))
+                        slope += (Mixed(a.S, b.S, c.S, v1, w1) - s) * (Mixed(a.S, b.S, c.S, v1, w1) - s);
+                best.Shell = blade;
+                best.S = s;
+                best.Path = path;
+                best.World = world;
+                best.Outward = Mixed(a.Outward, b.Outward, c.Outward, v, w);
+                best.There = there;
+                best.FacetPx = BladeForm.FacetLong / Mathf.Max(Mathf.Sqrt(slope), 1e-6f);
+                return true;
+            }
+        }
+
+        /// <summary>A corner nearer to the plane of the eye than this has no place on the screen (world units).</summary>
+        const float Before = 0.05f;
+
+        static float Mixed(float a, float b, float c, float v, float w) => a + v * (b - a) + w * (c - a);
+
+        /// <summary>Where a look meets the plane of a facet, and by how much of its two sides from the first corner.</summary>
+        static bool Meets(Ray look, in Corner a, in Corner b, in Corner c, out Vector3 at, out float v, out float w)
+        {
+            Vector3 ab = b.World - a.World, ac = c.World - a.World, n = Vector3.Cross(ab, ac);
+            float lean = Vector3.Dot(n, look.direction), area = n.sqrMagnitude, far = Mathf.Abs(lean) < 1e-9f ? -1 : Vector3.Dot(n, a.World - look.origin) / lean;
+            at = look.GetPoint(far);
+            v = w = 0;
+            if (far <= 0 || area < 1e-12f) return false;
+            v = Vector3.Dot(Vector3.Cross(at - a.World, ac), n) / area;
+            w = Vector3.Dot(Vector3.Cross(ab, at - a.World), n) / area;
+            return true;
         }
 
         /// <summary>Lays all corners out as this frame has them (ExpansionGridLayer.Build).</summary>
@@ -240,19 +294,29 @@ namespace Why.Matter
         /// far off along our line.</summary>
         public bool Runs(Vector3 eye, double size, float s)
         {
-            Refresh();
             double along = SpaceLaw.Now.Along(size, s);
             return BeforeBranch(eye, World(along, SpaceLaw.Now.Outward(s), 0)) * (1 - fadeAmount * Soft(0, 1, (Mathf.Abs((float)along) - fadeHalf) / fadeSoft)) > 0.5f;
         }
 
+        /// <summary>How much the human branch leaves of a blade (WhySpaceBefore in WhySpace.hlsl): it ends before that by its own place, so upright however deep it hangs; and
+        /// what hangs behind the branch, as the eye sees it, goes out as far as that is long and broad.</summary>
         float BeforeBranch(Vector3 eye, Vector3 at)
         {
-            Vector2 seen = new Vector2(at.x, at.z), from = new Vector2(eye.x, eye.z);
-            if (at.y < 0 && eye.y > 1e-3f) seen = from + (seen - from) * (eye.y / (eye.y - at.y));
-            Vector2 off = seen - branch;
-            float outward = Vector2.Dot(off, branchOut), before = -Vector2.Dot(off, new Vector2(branchOut.y, -branchOut.x));
-            float run = Mathf.Clamp01(-before / 2), to = -1.3f * run;
-            return Mathf.Lerp(1, Soft(0, Fade.x + Fade.y * Mathf.Max(outward, 0), before), Soft(to - 0.3f - 0.7f * run, to, outward));
+            Vector2 own = ByBranch(new Vector2(at.x, at.z));
+            float run = Mathf.Clamp01(-own.x / 2), to = -1.3f * run;
+            float left = Mathf.Lerp(1, Soft(0, Fade.x + Fade.y * Mathf.Max(own.y, 0), own.x), Soft(to - 0.3f - 0.7f * run, to, own.y));
+            if (at.y >= 0 || eye.y <= 1e-3f) return left;
+            Vector2 from = new Vector2(eye.x, eye.z), seen = ByBranch(from + (new Vector2(at.x, at.z) - from) * (eye.y / (eye.y - at.y)));
+            float broad = ribbon.y * Mathf.Lerp(0.5f, 1, -seen.x / ribbon.x);
+            Vector2 past = new Vector2(Mathf.Max(seen.x, -ribbon.x - seen.x, 0), Mathf.Max(-seen.y, 0.4f * (seen.y - broad), 0));
+            return left * (1 - ribbon.z * (1 - Soft(0, ribbon.w, past.magnitude)));
+        }
+
+        /// <summary>How far a place of the plane lies before the beginning of the human branch, and how far outward beside it.</summary>
+        Vector2 ByBranch(Vector2 at)
+        {
+            Vector2 off = at - branch;
+            return new Vector2(-Vector2.Dot(off, new Vector2(branchOut.y, -branchOut.x)), Vector2.Dot(off, branchOut));
         }
 
         /// <summary>Pixels a pixel at 1080p.</summary>

@@ -392,7 +392,7 @@ namespace Why
 
         CameraRig rig;
         int lastCam = -1, lastWarp = -1, lastHighlightHash, frame;
-        bool dirty = true, dataLabelsHidden;
+        bool dirty = true, dataLabelsHidden, unsorted;
 
         /// <summary>The TextMeshPro that measures texts (never drawn), and the role labels' halo material, made when first needed.</summary>
         TextMeshPro measure;
@@ -724,6 +724,23 @@ namespace Why
             dirty = true;
         }
 
+        /// <summary>Main thread: gives a label that was already added another height on the screen (px at 1080p).</summary>
+        public void Resize(LabelSpec spec, float sizePx)
+        {
+            if (spec.SizePx == sizePx) return;
+            spec.SizePx = sizePx;
+            spec.Width = spec.WidthEm * sizePx;
+            dirty = true;
+        }
+
+        /// <summary>Main thread: gives a label that was already added another priority.</summary>
+        public void Prefer(LabelSpec spec, float priority)
+        {
+            if (spec.Priority == priority) return;
+            spec.Priority = priority;
+            unsorted = true;
+        }
+
         void FlushPending()
         {
             lock (gate)
@@ -1051,6 +1068,13 @@ namespace Why
         {
             if (rig == null) return;
             FlushPending();
+            if (unsorted)
+            {
+                Sort();
+                dirty = true;
+                unsorted = false;
+            }
+
             frame++;
 
             bool partsChanged = UpdateParts();
@@ -1192,11 +1216,17 @@ namespace Why
                 }
             }
 
-            // both or neither: a word whose other half found no room does not stand alone
-            for (int i = placed.Count - 1; i >= 0; i--)
+            // both or neither: a word whose other half found no room does not stand alone (of three that hang together one takes both others along)
+            for (bool again = true; again;)
             {
-                LabelSpec with = placed[i].Spec.With;
-                if (with != null && !Stands(with)) placed.RemoveAt(i);
+                again = false;
+                for (int i = placed.Count - 1; i >= 0; i--)
+                {
+                    LabelSpec with = placed[i].Spec.With;
+                    if (with == null || Stands(with)) continue;
+                    placed.RemoveAt(i);
+                    again = true;
+                }
             }
         }
 

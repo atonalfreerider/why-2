@@ -406,6 +406,21 @@ namespace Why.Matter
             return !floating && ImpactorLayer.FallsOver(r);
         }
 
+        /// <summary>Whether the icon of a thing of another size stands in a place of the screen: a number there would be read as its size.</summary>
+        public static bool AnotherBeside(Rect r, double size)
+        {
+            CameraRig rig = GraphRoot.Instance != null ? GraphRoot.Instance.Rig : null;
+            if (current == null || rig == null || rig.Cam == null) return false;
+            foreach (Body body in current.bodies)
+            {
+                if (!body.Now.HasValue || !body.Leads || body.Shell == null || Math.Abs(body.Shell.Size - size) < 0.5) continue;
+                Vector3 place = SpaceChain.At(SpaceLaw.Now, body.To.Size, body.To.S, body.To.High), at = rig.Cam.WorldToScreenPoint(place);
+                if (at.z > 0 && Meets(r, at, Oval(body.Look, body.Now.Value, body.ToRadius * rig.PixelsPerUnit(place), LabelSystem.UiScale))) return true;
+            }
+
+            return false;
+        }
+
         /// <summary>Grows whenever the icons of a view got their places.</summary>
         public static int Version { get; private set; }
 
@@ -1130,6 +1145,8 @@ namespace Why.Matter
             Vector3 middle = new Vector3(0, 0.5f * (shape.Top + shape.Foot), 0.5f * (shape.Front + shape.Back));
             head.Root.SetPositionAndRotation(at - facing * middle * size, facing);
             head.Root.localScale = Vector3.one * size;
+            // the dusk stays behind it from wherever one looks
+            body.Place.localRotation = Quaternion.Inverse(body.Frame.rotation) * Quaternion.LookRotation(at - eye.position, eye.up);
             head.Alpha = alpha;
             head.Bright = 1.15f;
             head.Tick();

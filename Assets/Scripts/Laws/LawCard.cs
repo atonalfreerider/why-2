@@ -349,6 +349,16 @@ namespace Why.Laws
 
         // ------------------------------------------------------------------ the card
 
+        /// <summary>
+        /// Where a sheet from below ends on an upright screen: over the bar of views, and on the clock over the key to the colours, which
+        /// stands over that bar and is never cut across.
+        /// </summary>
+        internal static float SheetFoot(float keyTop)
+        {
+            HudKit.SafeInsets(UiFactory.CanvasScale, out float safe, out _);
+            return FrontierHud.Shown ? safe + PresentPortraitFoot : Mathf.Max(safe + PortraitFoot, keyTop + 8);
+        }
+
         /// <summary>Writes the card anew for what is shown and the screen as it is.</summary>
         void Fill(bool fromTop)
         {
@@ -366,10 +376,8 @@ namespace Why.Laws
             into = content;
             bodyHigh = Write(law);
 
-            HudKit.SafeInsets(UiFactory.CanvasScale, out float safe, out float safeTop);
-            float foot = !portrait ? LandscapeFoot : safe + (FrontierHud.Shown ? PresentPortraitFoot : PortraitFoot);
-            // on an upright screen the key to the colours stands over the bar: the clock's card ends above it, never across it
-            if (portrait && !FrontierHud.Shown) foot = Mathf.Max(foot, keyTop + 8);
+            HudKit.SafeInsets(UiFactory.CanvasScale, out _, out float safeTop);
+            float foot = portrait ? SheetFoot(keyTop) : LandscapeFoot;
             float most = portrait ? Mathf.Min(0.66f * screen.y, screen.y - foot - safeTop - 40) : screen.y - foot - TopRoom;
             // over a firm's picture the card takes the whole side: what stands there is covered, never cut in half
             bool side = !portrait && FrontierHud.Shown && FrontierMode.Now == Mode.Why && FrontierState.Picked != null;

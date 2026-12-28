@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Why.Frontier;
 using Why.UI;
 
@@ -11,8 +12,8 @@ namespace Why.Laws
     /// <summary>
     /// The picture "What we said", the last word in the row under "What next" (order C; package D of S31): a wall of every
     /// forecast this project has locked. Each is one cut plate over the month in which it can be read, the plates of a month
-    /// stacked. What has not been read is loose and drifts by a hair; what has is solid with a white rim and stands left of the
-    /// curtain of today, whole where we were nearer than the simple guess and split where not. Upright the years lie in rows,
+    /// stacked. What has not been read is loose, hollow, and drifts by a hair; what has is solid with a white rim
+    /// and stands left of the curtain of today, split only where the simple guess was nearer. Upright the years lie in rows,
     /// one below the other. The words are <see cref="SaidBar"/>'s, the card's rail is <see cref="SaidRail"/>'s.
     /// </summary>
     [GraphScenes(GraphScene.Why)]
@@ -28,6 +29,9 @@ namespace Why.Laws
 
         /// <summary>So long after the wall stands, untouched, the next to be read shows its card by itself, once.</summary>
         const float Offers = 6f;
+
+        /// <summary>A group with no more plates than this is cut larger, each plate with its name.</summary>
+        const int Few = 14;
 
         /// <summary>The picture faces the viewer; so high is the screen in units of the stage.</summary>
         const float StageHigh = 6.6f;
@@ -56,7 +60,7 @@ namespace Why.Laws
             public Pick Pick;
         }
 
-        /// <summary>A word that belongs to a place of the wall: a year, today, a span of years with nothing to read.</summary>
+        /// <summary>A word that belongs to a place of the wall: a year, today, a span of years with nothing to read, the name of a plate.</summary>
         internal struct Mark
         {
             public string Text;
@@ -109,7 +113,9 @@ namespace Why.Laws
         Mesh cut;
         MeshRenderer wall;
         Material look;
-        float time, since, carded, cardTop, extra, shownWas = -1, timeWas = -1;
+        float time, since, idle, carded, cardTop, extra, shownWas = -1, timeWas = -1;
+        Vector2 mouseWas, restsAt;
+        bool slid;
         int screen = -1, hot = -2;
         float wasCarded = -1, wasTop = -1;
 
@@ -167,9 +173,16 @@ namespace Why.Laws
             });
         }
 
+        /// <summary>The two lines over the wall, for the group shown.</summary>
+        void Say()
+        {
+            SaidBook.Group g = Book.groups[Chosen];
+            sentence = "<b><cspace=-0.04em><color=#FFFFFF>" + g.count + "</color></cspace></b>\n" + g.state;
+        }
+
         void Take(SaidBook book)
         {
-            sentence = "<b><cspace=-0.04em><color=#FFFFFF>" + book.count + "</color></cspace></b>\n" + book.state;
+            Say();
             FrontierPicks.Clear(this);
             items = new Item[book.plates.Length];
             for (int i = 0; i < items.Length; i++)
@@ -178,13 +191,14 @@ namespace Why.Laws
                 Item it = new Item { Data = p, Index = i };
                 it.Pick = new Pick
                 {
-                    Kind = Kind, Id = "said:" + p.id, Name = p.name + " \u00B7 " + (p.came == null ? "read " + p.read : p.nearer == true ? "we were nearer" : "we were not nearer"),
+                    Kind = Kind, Id = "said:" + p.id, Name = p.name,
                     Data = it, Stand = () => World(it.At), Reach = () => 0.75f * Mathf.Min(it.Size.x, it.Size.y + 2) * Unit,
                     // no line is drawn from the card: it would lie across other plates, and the plate itself stands out
                     AtName = () => (Behind(), Behind())
                 };
                 items[i] = it;
-                FrontierPicks.Add(this, it.Pick, 6, 0, float.PositiveInfinity, () => Open && it.Stands && NextStage.Alone, Mode.Next);
+                // while the wall slides under a resting pointer, and until the pointer moves again, nothing is pointed at
+                FrontierPicks.Add(this, it.Pick, 6, 0, float.PositiveInfinity, () => Open && it.Stands && !slid && NextStage.Alone, Mode.Next);
             }
 
             // bottom to top within a month: states, mind, life, matter; else as the files have them
@@ -240,6 +254,7 @@ namespace Why.Laws
         {
             if (k < 0 || k >= Book.groups.Length || k == Chosen) return;
             Chosen = k;
+            Say();
             offered = true;
             if (FrontierState.Picked?.Data is Item it && !In(it)) FrontierState.Picked = null;
             glide = true;
@@ -297,7 +312,7 @@ namespace Why.Laws
             {
                 if (wall == null) Make();
                 wasOpen = true;
-                since = time = 0;
+                since = time = idle = 0;
                 if (here) NextStage.Look(rig, Pose());
                 dirty = true;
                 glide = false;
@@ -310,9 +325,17 @@ namespace Why.Laws
             if (Appear > 0) time = still ? 100 : time + dt;
 
             Item picked = FrontierState.Picked?.Data as Item;
+            Mouse mouse = Mouse.current;
+            Vector2 pointer = mouse != null ? mouse.position.ReadValue() : Vector2.zero;
+            bool touched = (pointer - mouseWas).sqrMagnitude > 1 || mouse != null && (mouse.leftButton.isPressed || mouse.scroll.ReadValue().sqrMagnitude > 0)
+                           || Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame;
+            mouseWas = pointer;
+            idle = touched ? 0 : idle + dt;
             Offer(here && picked == null && arrived);
 
             float to = picked != null ? 1 : 0;
+            if (carded != to && !still) (slid, restsAt) = (true, pointer);
+            else if (slid && (pointer - restsAt).sqrMagnitude > 16) slid = false;
             carded = still ? to : Mathf.MoveTowards(carded, to, dt / 0.45f);
             bool tall = ScreenLayout.IsPortrait;
             // upright the card comes up from below and grows when more is asked of it
@@ -338,14 +361,14 @@ namespace Why.Laws
         {
             if (offered) return;
             if (!may || FrontierWalk.Running || GraphRoot.Instance.TourActive || FrontierPicks.Hovered != null || Pointed != null || Next.Count == 0 || !NextStage.Alone) return;
-            if (since < Offers) return;
+            if (idle < Offers) return;
             offered = true;
             FrontierState.Picked = Next[0].Pick;
         }
 
         void Draw(Item picked)
         {
-            int on = Pointed != null ? Pointed.Index : FrontierPicks.Hovered?.Data is Item h ? h.Index : picked != null ? picked.Index : -1;
+            int on = Pointed != null ? Pointed.Index : !slid && FrontierPicks.Hovered?.Data is Item h ? h.Index : picked != null ? picked.Index : -1;
             float shown = Appear * Mathf.Clamp01(NextStage.Shown * NextStage.Shown);
             bool seen = shown > 0.002f;
             if (wall.enabled != seen) wall.enabled = seen;
@@ -377,6 +400,8 @@ namespace Why.Laws
             if (wall != null) wall.enabled = false;
             // the next time it opens on all of them
             Chosen = 0;
+            slid = false;
+            Say();
             foreach (Item it in items) it.Stands = false;
         }
 
@@ -404,12 +429,12 @@ namespace Why.Laws
 
             foreach (Item it in items) it.Stands = false;
             float e = carded * carded * (3 - 2 * carded);
+            Upcoming(tall);
             if (tall) Rows(page, e);
             else Wall(page, e);
 
             float t = time;
             Item picked = FrontierState.Picked?.Data as Item;
-            Upcoming(tall);
             foreach (Item it in order)
             {
                 if (!it.Stands || it == picked) continue;
@@ -437,7 +462,7 @@ namespace Why.Laws
             mesh.Write(cut);
         }
 
-        /// <summary>One plate. What is still to come is loose; what has been read is solid with a white rim, split where we were not nearer.</summary>
+        /// <summary>One plate. What is still to come is loose and hollow; what has been read is solid with a white rim, split where the simple guess was nearer.</summary>
         void Plate(Item it, Vector2 off, float at, float lasts, float light, bool asked = false)
         {
             SaidBook.Plate p = it.Data;
@@ -455,14 +480,21 @@ namespace Why.Laws
                 size = new Vector2(Mathf.Max(16, 1.7f * size.x), Mathf.Max(13, 1.7f * size.y));
                 s.Near = 10;
             }
-            if (read && p.nearer != true)
+            if (read && p.nearer == false)
             {
                 Split(c, size, s);
                 return;
             }
 
-            if (size.y >= 8) mesh.Plate(c, size.x, size.y, s);
-            else Slice(c, size, s);
+            if (size.y >= 8)
+            {
+                if (read) mesh.Plate(c, size.x, size.y, s);
+                else mesh.Frame(c, size.x, size.y, Mathf.Max(1.3f, 0.15f * size.y), s);
+                return;
+            }
+
+            if (!read) s.Bright *= 0.65f;
+            Slice(c, size, s);
         }
 
         /// <summary>A plate cracked through: two pieces, the right one slipped down.</summary>
@@ -526,8 +558,12 @@ namespace Why.Laws
                 if (In(it)) count[it.Data.month]++;
             }
 
+            int shown = 0;
+            foreach (int c in count) shown += c;
+            bool few = shown <= Few;
+
             // the largest plates with which every year's stacks still fit into the year, and the lowest stacks that go with them
-            float side = 20;
+            float side = few ? 32 : 20;
             int rows;
             while (true)
             {
@@ -562,7 +598,7 @@ namespace Why.Laws
                 }
             }
 
-            int k = 0, at = int.MinValue;
+            int k = 0, at = int.MinValue, first = Next.Count > 0 ? Next[0].Data.month : -1, others = 0;
             foreach (Item it in order)
             {
                 if (!In(it)) continue;
@@ -573,11 +609,21 @@ namespace Why.Laws
                     k = 0;
                 }
 
-                it.At = new Vector2(left[m] + (k % cols[m] + 0.5f) * side, ground - 8 - (k / cols[m] + 0.5f) * side);
+                int column = k % cols[m], level = k / cols[m];
+                k++;
+                if (m == first)
+                {
+                    // the named ones stand in the first column, from the ground up in the order of their names
+                    int high = (count[m] + cols[m] - 1) / cols[m], named = Next.IndexOf(it), place = named >= 0 ? named : Next.Count + others++;
+                    (column, level) = (place / high, place % high);
+                }
+
+                it.At = new Vector2(left[m] + (column + 0.5f) * side, ground - 8 - (level + 0.5f) * side);
                 it.Size = new Vector2(side - Mathf.Max(1.3f, 0.14f * side), side - Mathf.Max(1.5f, 0.18f * side));
                 it.Stands = true;
-                k++;
             }
+
+            if (few) Name(page);
 
             float now = Edge(Book.asof + 1);
             ClockMesh.Style line = ClockMesh.Style.Of(ClockMesh.Steel, 1);
@@ -598,8 +644,48 @@ namespace Why.Laws
             ListAt = ListStands ? new Vector2(now - 20, ground + 6) : new Vector2(page.x - HudKit.Margin, 208);
         }
 
-        static string Years(int from, int to) =>
-            (2027 + from).ToString(CultureInfo.InvariantCulture) + (to > from ? "\u2013" + ((2027 + to) % 100).ToString("00", CultureInfo.InvariantCulture) : "");
+        string Years(int from, int to) =>
+            (Book.first + from).ToString(CultureInfo.InvariantCulture) + (to > from ? "\u2013" + ((Book.first + to) % 100).ToString("00", CultureInfo.InvariantCulture) : "");
+
+        /// <summary>
+        /// Where there are few plates each has its name over its stack. A name begins at its plate and runs to the right, and goes
+        /// higher than every name whose hairline it would otherwise lie on: so no hairline crosses a word.
+        /// </summary>
+        void Name(Vector2 page)
+        {
+            const float Letter = 7.6f, High = 24;
+            row.Clear();
+            foreach (Item it in order)
+            {
+                if (it.Stands) row.Add(it);
+            }
+
+            // from the right: what a name may lie on is known by then; of one column the lowest plate first
+            row.Sort((a, b) => a.At.x != b.At.x ? b.At.x.CompareTo(a.At.x) : b.At.y.CompareTo(a.At.y));
+            List<(float x, float y)> placed = new List<(float, float)>();
+            ClockMesh.Style hair = ClockMesh.Style.Of(ClockMesh.Steel, 0.8f);
+            foreach (Item it in row)
+            {
+                // the top of its stack
+                float top = it.At.y;
+                foreach (Item other in row)
+                {
+                    if (other.Data.month == it.Data.month) top = Mathf.Min(top, other.At.y);
+                }
+
+                // just right of the hairline, so that one over the same column runs past it
+                float wide = Letter * it.Data.name.Length, x = Mathf.Min(it.At.x + 4, page.x - 12 - wide);
+                float low = top - 0.5f * it.Size.y - 18, y = low;
+                foreach ((float left, float at) in placed)
+                {
+                    if (left < x + wide + 10) y = Mathf.Min(y, at - High);
+                }
+
+                placed.Add((x, y));
+                if (y < low) mesh.Plank(new Vector2(it.At.x, top - 0.5f * it.Size.y - 2), new Vector2(it.At.x, y + 10), 1.6f, hair);
+                Marks.Add(new Mark { Text = it.Data.name, At = new Vector2(x, y), Left = true });
+            }
+        }
 
         static bool Fits(int[] count, int rows, float side, float year, float apart)
         {
@@ -635,6 +721,14 @@ namespace Why.Laws
                 if (In(it)) count[it.Data.month / 12]++;
             }
 
+            int shown = 0;
+            foreach (int c in count) shown += c;
+            if (shown <= Few)
+            {
+                List(top, room);
+                return;
+            }
+
             // rows: a year with something in it, or a run of years with nothing
             List<(int from, int to)> lines = new List<(int, int)>();
             for (int y = 0; y < years; y++)
@@ -643,17 +737,24 @@ namespace Why.Laws
                 else lines.Add((y, y));
             }
 
-            float pitch = 17, high;
+            // no plate under this pitch and no row lower than its year's word; where the card leaves too little room for all, the
+            // years farthest from the one asked about step out
+            const float Smallest = 11, Word = 18;
+            int about = (FrontierState.Picked?.Data as Item)?.Data.month / 12 ?? 0;
+            float head = Book.asof >= 0 ? 14 : 0, pitch = 17, high;
             while (true)
             {
                 int cols = Mathf.FloorToInt(wide / pitch);
                 high = 0;
-                foreach ((int from, int _) in lines) high += Mathf.Max(1, (count[from] + cols - 1) / cols) * pitch;
-                if (high + 7 * (lines.Count - 1) <= room - (Book.asof >= 0 ? 14 : 0) || pitch <= 5) break;
-                pitch -= 0.5f;
+                foreach ((int from, int _) in lines) high += Mathf.Max(Word, Mathf.Max(1, (count[from] + cols - 1) / cols) * pitch);
+                if (high + 4 * (lines.Count - 1) <= room - head) break;
+                if (pitch > Smallest) pitch -= 0.5f;
+                else if (lines.Count <= 1) break;
+                else if (about - lines[0].from > lines[lines.Count - 1].from - about) lines.RemoveAt(0);
+                else lines.RemoveAt(lines.Count - 1);
             }
 
-            float gap = lines.Count > 1 ? Mathf.Clamp((room - high - (Book.asof >= 0 ? 14 : 0)) / (lines.Count - 1), 7, 22) : 0;
+            float gap = lines.Count > 1 ? Mathf.Clamp((room - high - head) / (lines.Count - 1), 4, 22) : 0;
             float at = top;
             int per = Mathf.FloorToInt(wide / pitch);
             float size = pitch - Mathf.Max(1.4f, 0.18f * pitch);
@@ -687,7 +788,7 @@ namespace Why.Laws
                 }
 
                 Marks.Add(new Mark { Text = Years(from, to), At = new Vector2(14, at + 0.5f * tall * pitch), Left = true });
-                if (row.Count == 0) Marks.Add(new Mark { Text = "nothing to read", At = new Vector2(Left + 8, at + 0.5f * pitch), Left = true, Quiet = true });
+                if (row.Count == 0) Marks.Add(new Mark { Text = "nothing to read", At = new Vector2(Left + 24, at + 0.5f * pitch), Left = true, Quiet = true });
                 // the curtain of today: over the first row while nothing is read, else behind the last that is
                 if (!drawn && Book.asof < 0)
                 {
@@ -704,8 +805,38 @@ namespace Why.Laws
                     drawn = true;
                 }
 
-                at += tall * pitch + gap;
+                at += Mathf.Max(Word, tall * pitch) + gap;
             }
+        }
+
+        /// <summary>Upright, where there are few plates: one under the other, each with its year before it and its name beside it.</summary>
+        void List(float top, float room)
+        {
+            const float Left = 62;
+            int plates = 0;
+            foreach (Item it in order)
+            {
+                if (In(it)) plates++;
+            }
+
+            float High = Mathf.Clamp(room / Mathf.Max(1, plates), 19, 30);
+            float at = top;
+            int year = -1;
+            foreach (Item it in order)
+            {
+                if (!In(it)) continue;
+                int y = it.Data.month / 12;
+                if (y != year) Marks.Add(new Mark { Text = Years(y, y), At = new Vector2(14, at + 0.5f * High), Left = true });
+                year = y;
+                it.At = new Vector2(Left + 9, at + 0.5f * High);
+                it.Size = new Vector2(18, 18);
+                it.Stands = true;
+                Marks.Add(new Mark { Text = it.Data.name, At = new Vector2(Left + 26, at + 0.5f * High), Left = true });
+                at += High;
+            }
+
+            Curtain(new Vector2(Left - 2, top - 13), new Vector2(UiFactory.CanvasSize.x - 14, top - 13));
+            Marks.Add(new Mark { Text = "today", At = new Vector2(14, top - 13), Left = true });
         }
 
         /// <summary>The next to be read, and as few words for each as say which it is: what they all say stands once over them.</summary>
@@ -716,12 +847,25 @@ namespace Why.Laws
             int most = tall ? NamedUpright : MostNamed;
             foreach (Item it in order)
             {
-                if (it.Stands && it.Data.came == null && (Next.Count == 0 || it.Data.month == Next[0].Data.month)) Next.Add(it);
+                if (In(it) && it.Data.came == null && (Next.Count == 0 || it.Data.month == Next[0].Data.month)) Next.Add(it);
             }
 
             // within one month as the files have them: the largest first
             Next.Sort((a, b) => a.Index.CompareTo(b.Index));
             if (Next.Count > most) Next.RemoveRange(most, Next.Count - most);
+            // where every plate wears its name there is no list
+            int shown = 0;
+            foreach (Item it in order)
+            {
+                if (In(it)) shown++;
+            }
+
+            if (shown <= Few)
+            {
+                NextHead = "";
+                return;
+            }
+
             NextHead = Next.Count == 0 ? "" : "Next to be read, " + Next[0].Data.read;
             string tail = Next.Count > 1 ? Next[0].Data.name : "";
             foreach (Item it in Next) tail = Tail(tail, it.Data.name);

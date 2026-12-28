@@ -134,6 +134,19 @@ namespace Why.Laws
             Quad(left, d, right, d, e, 0, f, 0, false, true, true, true, s);
         }
 
+        /// <summary>The frame of a plate with nothing in it: four narrow faces that drift as one.</summary>
+        public void Frame(Vector2 c, float w, float h, float thick, Style s)
+        {
+            float x = 0.5f * w, y = 0.5f * h, t = thick;
+            piece = Chance();
+            Bar(-x, -y, x, -y + t);
+            Bar(-x, y - t, x, y);
+            Bar(-x, -y + t, -x + t, y - t);
+            Bar(x - t, -y + t, x, y - t);
+            void Bar(float l, float top, float r, float foot) =>
+                Quad(c + new Vector2(l, top), 0, c + new Vector2(r, top), 0, c + new Vector2(r, foot), 0, c + new Vector2(l, foot), 0, false, false, false, false, s);
+        }
+
         /// <summary>A cut plank from a to b: a ridge along it, a lit face above and a dark one below, both ends cut slantwise.</summary>
         public void Plank(Vector2 a, Vector2 b, float thick, Style s)
         {

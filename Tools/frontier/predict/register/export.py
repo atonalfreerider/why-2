@@ -25,6 +25,7 @@ import settle                                                                   
 
 OUT = ROOT / "Assets/Resources/Data/frontier/said.json"
 TODAY = ROOT / "Assets/Resources/Data/laws/today.json"                                       # for how often such ranges held in the past
+CHAIN = ROOT / "Assets/Resources/Data/frontier/chain.json"                                   # what each firm works on, for its colour
 EDITION = "2026-12"
 MONTHS = "January February March April May June July August September October November December".split()
 STEEL, MATTER, LIFE, MIND = 3, 0, 1, 2
@@ -100,6 +101,28 @@ HOMES = dict(landline="Homes with a landline", mobile_only="Homes with only mobi
 FIRMS = {"nvidia": "NVIDIA", "spacex": "SpaceX", "anthropic": "Anthropic", "tsmc": "TSMC", "meta": "Meta", "openai": "OpenAI", "coreweave": "CoreWeave", "mistral": "Mistral", "intel": "Intel",
          "microsoft": "Microsoft", "visa": "Visa", "asml": "ASML", "google": "Google", "airbus": "Airbus", "arm": "Arm", "catl": "CATL", "samsung": "Samsung", "amazon": "Amazon",
          "eli-lilly": "Eli Lilly", "sk-hynix": "SK hynix"}
+# a firm that stands on no Tree has the colour of its trade there
+TRADES = {"alphabet": "google", "lilly": "eli-lilly", "abbvie": "medicines", "jnj": "medicines", "roche": "medicines", "berkshire": "insurers", "icbc": "banks", "jpmorgan": "banks",
+          "mastercard": "cards", "chevron": "oil", "exxon": "oil", "cisco": "electronics", "coca_cola": "food-makers", "pg": "food-makers", "costco": "supermarkets",
+          "palantir": "code", "palo-alto-networks": "code", "spacex": "telecoms", "tencent": "social-media", "tesla": "carmakers"}
+_WORKS = {}
+
+
+def firm_tier(i):
+    """The colour of a firm, as on the Tree: of the tier most of its work is in (chain.json, by its own place there, else by its trade)."""
+    if not _WORKS:
+        _WORKS.update({n["id"]: n["works"] for n in json.loads(CHAIN.read_text(encoding="utf-8"))["nodes"]})
+    w = _WORKS.get(i) or _WORKS.get(TRADES.get(i, ""))
+    if w is None:
+        raise SystemExit(f"{i}: no colour for this firm (chain.json has neither it nor its trade)")
+    return max((MATTER, LIFE, MIND), key=lambda t: w[t])
+
+
+# after a quarter has ended its report is out within two months
+UNTIL_REPORT = 2
+REPORTED = ("sales-next", "sales-third", "keeps-third")
+
+
 # the pushes: word, group, colour
 PUSHES = {"plug-cars": ("New cars with a plug", "technology", MATTER), "slimming": ("Americans on slimming drugs", "people", LIFE), "tariff": ("America\u2019s customs duty", "states", STEEL),
           "oil-price": ("Price of oil", "matter", MATTER), "hormuz": ("Oil through Hormuz", "matter", MATTER), "arms": ("World spending on arms", "states", STEEL),
@@ -130,15 +153,15 @@ def register_name(q):
         return (f"Power of {LANDS[p[2]]}, {year}" if p[1] == "power" else f"Output share of {LANDS[p[2]]}, {year}"), "states", STEEL
     if family == "ten":
         word = "Ten largest that stay" if p[1] == "stay" else "A young firm among the ten" if p[1] == "newcomer" else f"{FIRMS[p[1]]} among the ten"
-        return f"{word}, {year}", "firms", MIND
+        return f"{word}, {year}", "firms", MIND if p[1] in ("stay", "newcomer") else firm_tier(p[1])
     if family == "gone":
-        return (f"Firms gone, {year}" if p[1] == "count" else f"{FIRMS[p[1]]} gone or bought, {year}"), "firms", MIND
+        return (f"Firms gone, {year}", "firms", MIND) if p[1] == "count" else (f"{FIRMS[p[1]]} gone or bought, {year}", "firms", firm_tier(p[1]))
     if family == "kept":
-        return f"What {FIRMS[p[1]]} keeps, {year}", "firms", MIND
+        return f"What {FIRMS[p[1]]} keeps, {year}", "firms", firm_tier(p[1])
     if family == "sales":
-        return f"{FIRMS[p[1]]}\u2019s sales, {p[2]}", "firms", MIND
+        return f"{FIRMS[p[1]]}\u2019s sales, {p[2]}", "firms", firm_tier(p[1])
     if family == "hold":
-        return (f"Leads lost by half, {year}" if p[1] == "count" else f"{FIRMS[p[1]]}\u2019s lead lost, {year}"), "firms", MIND
+        return (f"Leads lost by half, {year}", "firms", MIND) if p[1] == "count" else (f"{FIRMS[p[1]]}\u2019s lead lost, {year}", "firms", firm_tier(p[1]))
     if family == "recession":
         return f"A recession in America, {year}", "states", STEEL
     if family == "shares":
@@ -160,6 +183,13 @@ def rail(values, lo=None, hi=None, mid=None, q1=None, q3=None, simple=None, came
     a, b = a - pad, b + pad
     at = lambda v: None if v is None else round((v - a) / (b - a), 4)
     return dict(left="", right="", lo=at(lo), hi=at(hi), mid=at(mid), q1=at(q1), q3=at(q3), simple=at(simple), came=at(came))
+
+
+def verdict(ours, simple):
+    """(were we nearer, were we farther off) from the two misses; None where neither was: the two said the same, or missed by as much."""
+    if abs(ours - simple) <= 1e-9:
+        return None, False
+    return ours < simple, ours > simple
 
 
 def register_plates(came):
@@ -193,12 +223,10 @@ def register_plates(came):
             bar = rail([x[0], x[4], s[2], c], lo=x[0], hi=x[4], mid=x[2], q1=x[1], q3=x[3], simple=s[2], came=c)
             bar["left"], bar["right"] = num(x[0]), num(x[4])
             was = None if c is None else f"{num(c)}{unit}."
-        nearer = None
+        nearer, farther = None, False
         if c is not None:
             r = rows[q["id"]]
-            nearer, farther = r["ours"] < r["simple"], r["ours"] > r["simple"]
-        else:
-            farther = False
+            nearer, farther = verdict(r["ours"], r["simple"])
         out.append(dict(id=q["id"], edition=0, group=group, tier=tier, month=at, read=read, locked=day(d["locked"]), name=name, ask=q["text"], ours=ours,
                         judged="No rule of ours speaks here: this is judged." if judged else "", simple=simple,
                         model="" if model is None else model + interested, closes=day(q["closes"]), who=who(q["settles"]), note="",
@@ -226,11 +254,11 @@ def today_name(x):
         return f"{x['person']} at {name}, {what[6:]}", "people", MIND
     y = str(x["settle"]["when"])[:4]
     if what.startswith("sales-"):
-        return f"{name}\u2019s sales, {y}", "firms", MIND
+        return f"{name}\u2019s sales, {y}", "firms", firm_tier(i)
     if what == "keeps-third":
-        return f"What {name} keeps, {y}", "firms", MIND
+        return f"What {name} keeps, {y}", "firms", firm_tier(i)
     if what.startswith("ten-"):
-        return f"{name} among the ten, {what[4:]}", "firms", MIND
+        return f"{name} among the ten, {what[4:]}", "firms", firm_tier(i)
     raise SystemExit(f"{x['id']}: no words for this forecast")
 
 
@@ -261,11 +289,15 @@ def today_plates(truth):
         if "chance" in x:
             chances.setdefault(settle.group(x), []).append(x["chance"])
     share = {g: sum(v) / len(v) for g, v in chances.items()}                                  # the plain guess of settle.py: everybody gets the mean chance of the group
+    of_ours = {g: len(v) for g, v in chances.items()}
     out = []
     for x in book["forecasts"]:
         name, group, tier = today_name(x)
-        at, read = when(x["settle"]["when"])
         what = x["id"].rsplit(".", 1)[1]
+        at, read = when(x["settle"]["when"])
+        if what in REPORTED:
+            at += UNTIL_REPORT
+            read = f"{MONTHS[at % 12]} {2027 + at // 12}"
         t = truth.get(x["id"])
         c = None if not t or t.get("came") is None else float(t["came"])
         judged = x["id"].split(".")[0].upper() in LOST
@@ -276,14 +308,14 @@ def today_plates(truth):
         if "chance" in x:
             ours = f"{sign}{of100(x['chance'])} in 100"
             plain = share[settle.group(x)]
-            simple = f"{of100(plain)} in 100, the same for all such cases"
+            many = of_ours[settle.group(x)]
+            simple = f"{of100(plain)} in 100, the mean of our own {many} answers" if many > 1 else f"{of100(plain)} in 100, our own answer: there is only one such question"
             r = x.get("reader")
-            model = "" if r is None else f"A reading model said \u2248 {of100(r)} in 100. It has no weight."
+            model = "" if r is None else f"A reading model said \u2248 {of100(r)} in 100. It is not counted."
             bar = rail([], mid=x["chance"], simple=plain, came=c, chance=True)
             if c is not None:
                 was = "It happened." if c else "It did not happen."
-                mine, its = (x["chance"] - c) ** 2, (plain - c) ** 2
-                nearer, farther = mine < its - 1e-9, mine > its + 1e-9
+                nearer, farther = verdict((x["chance"] - c) ** 2, (plain - c) ** 2)
         else:
             places = 1 if what == "growth-2031" or what == "people-2031" and x["high"] - x["low"] < 3 and x["high"] < 100 else 0
             unit = dict([("people-2031", " million people"), ("growth-2031", " in 100 a year"), ("sales-next", " billion dollars"), ("sales-third", " billion dollars"),
@@ -300,29 +332,41 @@ def today_plates(truth):
             if c is not None:
                 was = f"{n(c)}{unit}."
                 times = settle.group(x).split("-")[0] in ("people", "sales")
-                mine, its = far(x["middle"], c, times), far(x["now"], c, times)
-                nearer, farther = mine < its - 1e-12, mine > its + 1e-12
+                nearer, farther = verdict(far(x["middle"], c, times), far(x["now"], c, times))
         out.append(dict(id=x["id"], edition=1, group=group, tier=tier, month=at, read=read, locked=day(book["made"]), name=name, ask=plain_words(x["asks"]), ours=ours,
                         judged="This number is judged, not counted." if judged else "", simple=simple, model=model, closes=plain_words(str(x["settle"]["when"])),
                         who=who(x["settle"]["where"]), note=note, came=was, nearer=nearer, farther=farther, rail=bar))
     return out
 
 
+def stand(plates, total):
+    """The two lines over the wall for a set of plates: how many there are, and how they stand. total: of all, where only a group is shown."""
+    read = [p for p in plates if p["came"] is not None]
+    if total is None:
+        made = " and ".join(str(int(d.split()[0])) for d in sorted({p["locked"] for p in plates}, key=lambda d: int(d.split()[0])))
+        # the days and their month stay on one line
+        count = f"{len(plates)} forecasts, made on {made.replace(' and ', ' and' + chr(160))}{chr(160)}December."
+    else:
+        count = f"{len(plates)} of the {total} forecasts."
+    if not read:
+        state = f"None is due yet. The first: {min(plates, key=lambda p: (p['month'], p['edition']))['read']}."
+    else:
+        state = f"Ours farther off than the simple guess in {sum(p['farther'] for p in read)} of {len(read)}."
+    return count, state
+
+
 def build(came, truth, asof):
     plates = register_plates(came) + today_plates(truth)
-    first = min(plates, key=lambda p: (p["month"], p["edition"]))
-    read = [p for p in plates if p["came"] is not None]
-    n = [sum(p["edition"] == e for p in plates) for e in (0, 1)]
-    count = f"{n[0]} + {n[1]} forecasts."
-    if not read:
-        state = f"None is due yet. The first: {first['read']}."
-    else:
-        off = sum(p["farther"] for p in read)
-        state = f"Ours farther off than the simple guess in {off} of {len(read)}."
+    groups = []
+    for i, w in GROUPS:
+        count, state = stand(plates if i == "all" else [p for p in plates if p["group"] == i], None if i == "all" else len(plates))
+        groups.append(dict(id=i, word=w, count=count, state=state))
+    about = "Every plate is one question, answered and locked in December 2026. It turns solid when the truth is in."
+    if any(p["came"] is not None for p in plates):
+        about += " Cracked: the simple guess was nearer."
     for p in plates:
         del p["farther"]
-    return dict(count=count, state=state, about="Every plate is one question, answered and locked in December 2026. It turns solid when the truth is in.",
-                asof=asof, groups=[dict(id=i, word=w) for i, w in GROUPS], plates=plates)
+    return dict(about=about, first=2027, asof=asof, groups=groups, plates=plates)
 
 
 def came_so_far():

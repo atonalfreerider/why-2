@@ -107,7 +107,7 @@ namespace Why.Laws
                 else
                 {
                     float s = 2 * share - 1;
-                    u = Mathf.Clamp01(ours + 0.045f * s);
+                    u = Mathf.Clamp01(ours + 0.012f * s);
                 }
 
                 // loose: a little up and down, each tilted its own way
@@ -158,7 +158,7 @@ namespace Why.Laws
                 h += size.y + 6;
             }
 
-            string verdict = p.came == null ? "" : p.nearer == true ? "We were nearer than the simple guess." : "We were not nearer than the simple guess.";
+            string verdict = p.came == null ? "" : p.nearer == null ? "Neither was nearer than the other." : p.nearer == true ? "We were nearer than the simple guess." : "We were not nearer than the simple guess.";
             h += Line(nearer, verdict, h);
             float Line(TextMeshProUGUI t, string text, float at)
             {

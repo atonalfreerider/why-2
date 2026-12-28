@@ -155,6 +155,8 @@ namespace Why.Frontier
             high = h;
             bool tall = h > w;
             float x0 = tall ? 0.13f : 0.12f, x1 = tall ? 0.90f : 0.895f, y0 = tall ? 0.27f : 0.215f, y1 = tall ? 0.80f : 0.865f;
+            // on a tall screen the words under the chart stay over the legend, however short the screen is
+            if (tall) y0 = Mathf.Max(y0, 0.035f + 330 * Unit / h);
             foreach (Spot s in spots)
             {
                 s.At = s.Home = new Vector2(w * Mathf.Lerp(x0, x1, s.Work.rare / 4), h * Mathf.LerpUnclamped(y0, y1, ((float)Math.Log10(s.Work.flows) - 2.9f) / 10.6f));
@@ -187,6 +189,15 @@ namespace Why.Frontier
             List<Rect> taken = new List<Rect>();
             foreach (Spot s in spots) taken.Add(new Rect(s.At.x - s.Size - 3, s.At.y - s.Size * (s.Ring ? 0.5f : 1) - 3, 2 * s.Size + 6, 2 * s.Size * (s.Ring ? 0.5f : 1) + 6));
             taken.Add(tall ? new Rect(0, h * 0.82f, w, h * 0.18f) : new Rect(0, h * 0.86f, w * 0.30f, h * 0.14f));
+            for (int i = 0; i < 5; i++) edgeAt[i] = new Vector2(w * Mathf.Lerp(x0, x1, i / 4f), h * (y0 - (tall ? 0.035f : 0.045f)));
+            for (int i = 0; i < 4; i++) edgeAt[5 + i] = new Vector2(24 * Unit, h * Mathf.LerpUnclamped(y0, y1, (3 * i + 0.1f) / 10.6f));
+            // on a tall screen the lowest sum stands among the lowest lights: the name of a small one gives way to it
+            if (tall)
+            {
+                float em = 15 * PersonRoot.Larger * Unit;
+                taken.Add(new Rect(edgeAt[5].x - 4, edgeAt[5].y - 0.62f * em, edge[5].Text.Length * 0.55f * em + 8, 1.24f * em));
+            }
+
             int named = 0;
             foreach (Spot s in spots)
             {
@@ -208,9 +219,6 @@ namespace Why.Frontier
                     named++;
                 }
             }
-
-            for (int i = 0; i < 5; i++) edgeAt[i] = new Vector2(w * Mathf.Lerp(x0, x1, i / 4f), h * (y0 - (tall ? 0.035f : 0.045f)));
-            for (int i = 0; i < 4; i++) edgeAt[5 + i] = new Vector2(24 * Unit, h * Mathf.LerpUnclamped(y0, y1, (3 * i + 0.1f) / 10.6f));
         }
 
         // ---------------------------------------------------------------- every frame

@@ -1209,7 +1209,8 @@ namespace Why.Frontier
         {
             LabelSpec l = two[0].Stay;
             // upright the money fills the picture from the neck down: the answer stands where Power has it, at the upper right
-            bool up = tall && FrontierState.Lens == Lens.Money && !s.Owns && PersonState.Beside == null && PersonRoot.Aside <= 0.5f;
+            // and asleep "Nothing stays here" stands there too: at the foot it lay on the roots
+            bool up = tall && (FrontierState.Lens == Lens.Money || asleep) && !s.Owns && PersonState.Beside == null && PersonRoot.Aside <= 0.5f;
             Side(l, up || power && !(tall && s.Owns) ? TextAlignmentOptions.Right : TextAlignmentOptions.Left);
             // on a tall screen whoever owns a share stands in the middle of the foot, and near to them fills it: left of them, or up under what runs past
             bool sliced = tall && s.Work.Parts > 0 && PersonState.Beside == null && PersonRoot.Aside <= 0.5f;

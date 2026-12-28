@@ -103,7 +103,7 @@ namespace Why.Frontier
         };
 
         /// <summary>On a screen held upright they rest higher and further out, over the dark, not in the river.</summary>
-        static readonly Vector3[] tallHomes = { new Vector3(-0.52f, 0.50f, 0), new Vector3(-0.20f, 0.76f, 0), new Vector3(0.24f, 0.90f, 0), new Vector3(-0.62f, 0.22f, 0) };
+        static readonly Vector3[] tallHomes = { new Vector3(-0.52f, 0.72f, 0), new Vector3(-0.20f, 0.76f, 0), new Vector3(0.24f, 0.90f, 0), new Vector3(-0.62f, 0.45f, 0) };
 
         // ---- the meshes: facets that write depth, and light (threads and soft shines) that is added
 
@@ -1533,7 +1533,9 @@ namespace Why.Frontier
                 float need = half + deep + 8;
                 if (followed.y - need < top) beside = true;
                 else if (followed.y - need > top + 50) beside = false;
-                aside = beside ? new Vector2(-(half + 0.5f * wide + 6), 0) : new Vector2(0, -(half + 0.5f * deep + 8));
+                // to the left of it; where the picture ends there, to the right: never back over it
+                float side = followed.x - (half + wide + 6) < 16 ? 1 : -1;
+                aside = beside ? new Vector2(side * (half + 0.5f * wide + 6), 0) : new Vector2(0, -(half + 0.5f * deep + 8));
             }
             else if (kind_ == Bargain)
             {

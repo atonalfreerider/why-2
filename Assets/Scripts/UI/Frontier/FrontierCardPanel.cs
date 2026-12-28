@@ -589,7 +589,7 @@ namespace Why.UI
 
             // what the card itself covers is brought out from under it, once, when nothing else moves the camera or the land; for
             // something far behind the place one looks at that would be a journey
-            bool still = !rig.Flying && Mathf.Abs(FrontierRoot.Year - FrontierRoot.WantYear) < 0.01f;
+            bool still = !rig.Flying && !NextStage.Swinging && Mathf.Abs(FrontierRoot.Year - FrontierRoot.WantYear) < 0.01f;
             if (land && open && !framed && sincePick > 0.9f && still && !PointerInput.Pressed && seen)
             {
                 // where it would lie if the world stood in its place

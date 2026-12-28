@@ -150,7 +150,7 @@ Shader "Why/FrStars"
                 #endif
                 o.posCS = cs;
                 // the followed have the colour of their number, never so dark that their speck is lost, and no brighter than keeps it gold
-                float3 base = _Follow > 0.5 ? max(FrSeen(v.at.w), float3(0.22, 0.23, 0.26)) : _Color.rgb;
+                float3 base = _Follow > 0.5 ? FrSeen(max(v.at.w, 7.1)) : _Color.rgb;   // 7.1: a grey that still shows
                 if (_Follow > 0.5) power = min(power, 1.1);
                 // so dim the grading takes gold for orange: elsewhere a halo is paler than its specks
                 o.color = float4(lerp(base, 1, kind == 1 && _Follow <= 0.5 ? 0.3 : 0) * power, alpha * (1 - FrHaze(p)));

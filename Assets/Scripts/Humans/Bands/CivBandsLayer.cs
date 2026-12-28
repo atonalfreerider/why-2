@@ -14,7 +14,7 @@ namespace Why.Humans.Bands
     ///
     /// Homo sapiens rises out of the life layer's inner track 300,000 years ago (the level jump) as one prehistoric stream that
     /// opens into the first civilizations. Our path follows the inner edge of the layer from that jump to the present moment.
-    /// Wars scar the streams that fought them.
+    /// Wars scar the streams that fought them: marks for their years, and a bite out of the men's side for those who did not come back.
     ///
     /// Geometry comes from the shared <see cref="HumanWorld"/> model (built at Order 20), so the lives of the other human layers
     /// fit exactly inside these bands. In the views about the streams (<see cref="StreamViews.Named"/>) their names, the axis
@@ -44,6 +44,8 @@ namespace Why.Humans.Bands
         const float WarsFromPx = 330f, WarsFullPx = 520f, WarAlpha = 0.6f;
         const float FadeSpeed = 1.5f;
 
+        static readonly int Body = Shader.PropertyToID("_Body"), Glow = Shader.PropertyToID("_Glow");
+
         /// <summary>Highlight id of war <paramref name="warIndex"/> (index into HumanWorld.Wars).</summary>
         public static int WarId(int warIndex) => WarIdBase + warIndex;
 
@@ -68,7 +70,7 @@ namespace Why.Humans.Bands
 
         BandGeometry geometry;
         LineMeshBuilder axis;
-        Part streams, path, lifePath, links, wars, axisLine;
+        Part streams, gaps, path, lifePath, links, wars, axisLine;
         StreamNames names;
         IdRange warIds;
         BandAnnotations.ViewLabels labels = new BandAnnotations.ViewLabels();
@@ -86,7 +88,7 @@ namespace Why.Humans.Bands
             }
 
             BandGeometry g = new BandGeometry(world);
-            g.Build();
+            g.Build(ctx.Text(HumanWorld.DemographyPath));
             ctx.Share(StreamsKey, g.Streams);
             BandAnnotations.ReadNames(ctx.Text(HumanWorld.CivPath));
             labels = BandAnnotations.Register(ctx, world, g);
@@ -108,6 +110,11 @@ namespace Why.Humans.Bands
             if (geometry == null) return;
             streams = Add("Streams", geometry.Fill.ToMesh("Streams"),
                 new Material(Shader.Find("Why/Stream")) { renderQueue = GraphMaterials.QueueHumans });
+            // space shows through where the men are missing
+            Material space = new Material(Shader.Find("Why/Stream")) { renderQueue = GraphMaterials.QueueHumans + 1 };
+            space.SetColor(Body, new Color(0.003f, 0.004f, 0.012f, 1f));
+            space.SetVector(Glow, new Vector4(14f, 0f, 0f, 0f));
+            gaps = Add("MissingMen", geometry.Gaps.ToMesh("MissingMen"), space);
             path = Add("OurPath", geometry.Path.ToMesh("OurPath"), Line(GraphStyle.Humans, 1f, 1f));
 
             // the lower half of the level jump still belongs to the life lineage it rises out of
@@ -155,6 +162,7 @@ namespace Why.Humans.Bands
 
             float step = GraphTime.Delta * FadeSpeed, presence = StreamViews.Presence(view);
             streams.Move(presence, step);
+            gaps.Move(presence, step);
             path.Move(presence, step);
             lifePath.Move(1f, step);
             links.Move(named ? LinkAlpha : 0f, step);

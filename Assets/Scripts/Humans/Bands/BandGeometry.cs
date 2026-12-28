@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Why.Humans.Lives;
 
 namespace Why.Humans.Bands
 {
@@ -37,7 +38,8 @@ namespace Why.Humans.Bands
     /// <item><see cref="Path"/> - our path along the inner edge of the layer, and <see cref="LifePath"/> the green half of the
     /// level jump;</item>
     /// <item><see cref="Links"/> - lineage links from a parent stream to a child that is not its neighbor;</item>
-    /// <item><see cref="WarMarks"/> - where a war began and ended in each stream that fought it.</item>
+    /// <item><see cref="WarMarks"/> - where a war began and ended in each stream that fought it;</item>
+    /// <item><see cref="Gaps"/> - the men it took: a bite out of the stream's outer edge, the men's side.</item>
     /// </list>
     /// All geometry follows <see cref="HumanWorld.TryBand"/> exactly, so other human layers can draw lives inside the same bands.
     /// </summary>
@@ -89,7 +91,13 @@ namespace Why.Humans.Bands
         const float WarIntensityMax = 1.5f;
         const float WarIntensityPerDecade = 0.3f;
 
+        // the men a war took: a bite as deep as their share of all men, open for as long as they are missed
+        const float GapY = 0.001f;
+        const float GapLeast = 0.004f;        // a smaller share of the men closes the bite
+        const double GapStepMin = 0.5, GapStepGrowth = 0.0025, GapStepOffset = 200;
+
         public readonly SurfaceMeshBuilder Fill = new SurfaceMeshBuilder();
+        public readonly SurfaceMeshBuilder Gaps = new SurfaceMeshBuilder();
         public readonly LineMeshBuilder Path = new LineMeshBuilder(4_096);
         public readonly LineMeshBuilder LifePath = new LineMeshBuilder(64);
         public readonly LineMeshBuilder Links = new LineMeshBuilder(2_048);
@@ -122,7 +130,8 @@ namespace Why.Humans.Bands
         }
 
         /// <summary>Builds everything. Worker thread.</summary>
-        public void Build()
+        /// <param name="demography">demography.json, for how many men each war took in each stream</param>
+        public void Build(string demography)
         {
             BuildHumanity();
             for (int i = 0; i < world.Civs.Count; i++)
@@ -135,6 +144,7 @@ namespace Why.Humans.Bands
             BuildHistoryPath();
             BuildLinks();
             BuildWars();
+            BuildGaps(demography);
         }
 
         // ------------------------------------------------------------------ prehistory and the level jump
@@ -454,6 +464,72 @@ namespace Why.Humans.Bands
         }
 
         static float Frac(float x) => x - Mathf.Floor(x);
+
+        /// <summary>
+        /// The men a war took out of a stream, to scale: a bite out of its outer edge, which is the men's side, as deep as their share
+        /// of all men there (<see cref="CivWars.MaleFactor"/>). It opens as the war goes on and closes as those who fought it grow old.
+        /// The lives themselves run no farther out than its rim (<see cref="CivEnvelope"/>).
+        /// </summary>
+        void BuildGaps(string demography)
+        {
+            Dictionary<string, Dictionary<string, double>> byCiv = CivWars.ParseOverrides(demography);
+            colors.Clear();
+            colors.Add(Tint(1));
+            foreach (Civ c in world.Civs)
+            {
+                if (c == world.Humanity || c.Samples.Count == 0) continue;
+                CivWars wars = CivWars.For(world, c, byCiv);
+                if (wars.Wars.Count == 0) continue;
+                knots.Clear();
+                foreach (WarExposure w in wars.Wars)
+                {
+                    knots.Add(w.Start);
+                    knots.Add(w.End);
+                }
+
+                knots.Sort();
+                (double start, double end) = world.Span(c);
+                end = Math.Min(end, now);
+                inner.Clear();
+                outer.Clear();
+                int next = 0;
+                for (double year = Math.Max(start, knots[0]); year <= end;)
+                {
+                    float missing = 1f - wars.MaleFactor(year);
+                    bool there = world.TryBand(c, year, out float lo, out float hi);
+                    if (missing <= GapLeast && inner.Count == 1 || !there) EndGap(c);
+                    if (there)
+                    {
+                        float u = DeepTime.Arc(now - year);
+                        outer.Add(new Vector3(u, GraphStyle.HumansY + GapY, hi));
+                        inner.Add(new Vector3(u, GraphStyle.HumansY + GapY, hi - missing * 0.5f * (hi - lo)));
+                        // the moment it has closed ends it (and may be the one the next begins from)
+                        if (missing <= GapLeast && inner.Count > 1)
+                        {
+                            Vector3 rim = inner[inner.Count - 1], edge = outer[outer.Count - 1];
+                            EndGap(c);
+                            inner.Add(rim);
+                            outer.Add(edge);
+                        }
+                    }
+
+                    while (next < knots.Count && knots[next] <= year) next++;
+                    double then = year + Math.Max(GapStepMin, GapStepGrowth * (now - year + GapStepOffset));
+                    then = next < knots.Count ? Math.Min(then, knots[next]) : then;
+                    if (year < end && then > end) then = end;
+                    year = then;
+                }
+
+                EndGap(c);
+            }
+        }
+
+        void EndGap(Civ c)
+        {
+            if (inner.Count > 1) Gaps.AddBand(inner, outer, colors, GraphIds.Civ(c.Index));
+            inner.Clear();
+            outer.Clear();
+        }
 
         static Color32 Tint(float alpha) => new Color32(255, 255, 255, (byte)Mathf.Clamp(alpha * 255f, 0, 255));
     }

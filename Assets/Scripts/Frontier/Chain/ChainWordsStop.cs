@@ -776,7 +776,7 @@ namespace Why.Frontier
                 bool small = at > 0 && most < 0.1 * told;
                 told = Math.Max(told, most);
                 bool once = from <= Same / 2;
-                string too = at > 0 ? " too" : once ? " at once" : "", before = at > 0 ? "It climbs. " : once && !One ? Stand() : "", after = "";
+                string too = at > 0 ? " too" : once ? " at once" : "", before = at > 0 ? "The harm climbs. " : once && !One ? Stand() : "", after = "";
                 if (at == 0 && next < all.Count && Stocks(all[next]))
                     after = once ? " The others have a stock." : !Else(now, until) ? " The others still live on stock." : "";
                 if (!small)
@@ -790,14 +790,23 @@ namespace Why.Frontier
                 if (asked || last > 26 || until - last < 2 * Asks && next < all.Count) continue;
                 asked = true;
                 float asks = Mathf.Max(Early, last + Asks), rest = last + Mathf.Max(1.2f, 0.4f * last);
-                if (next == all.Count && !Further(last) && rest < asks - 1) Add(rest, "It climbs no further.");
+                if (next == all.Count && !Further(last) && rest < asks - 1) Add(rest, "The harm climbs no further.");
                 Add(asks, Instead());
             }
 
             StandsStill(saidLast, saidBy);
-            if (last > 28) return;
             double worst = 0, end = shock.LostAfter(ChainShock.Months);
-            for (int m = 0; m <= ChainShock.Months; m++) worst = Math.Max(worst, shock.LostAfter(m));
+            int eases = 0;
+            for (int m = 0; m <= ChainShock.Months; m++)
+            {
+                double lost = shock.LostAfter(m);
+                if (lost > worst) (worst, eases) = (lost, 0);
+                else if (eases == 0 && lost < Eased * worst) eases = m;
+            }
+
+            // what one sees rise again is said when it begins, if the last word of all does not say it just then
+            if (eases > 0 && eases < 30) Insert(new Scened { From = eases, Line = "Slowly some of it comes back." });
+            if (last > 28) return;
             ChainNet.Node low = all[0];
             foreach (ChainNet.Node n in all) low = Down(n, ChainShock.Months) > Down(low, ChainShock.Months) ? n : low;
             bool back = all.TrueForAll(n => shock.LeftAfter(n.Index, ChainShock.Months) > 0.97f);
@@ -817,9 +826,18 @@ namespace Why.Frontier
             float month = Mathf.Floor(said) + 1;
             while (month <= ChainShock.Months && !of.TrueForAll(n => shock.MadeAfter(n.Index, month) < Still)) month++;
             if (month > ChainShock.Months) return;
-            int at = scenes.FindIndex(o => o.From > month);
             (string names, bool many) = ChainWords.Both(of);
-            scenes.Insert(at < 0 ? scenes.Count : at, new Scened { From = month, Line = $"{names} almost {(many ? "stand" : "stands")} still.", Of = of, Before = "", Too = "", After = "" });
+            Insert(new Scened { From = month, Line = $"{names} almost {(many ? "stand" : "stands")} still.", Of = of, Before = "", Too = "", After = "" });
+        }
+
+        /// <summary>Of what was lost at the worst there is only so much left when one says that some of it comes back.</summary>
+        const float Eased = 0.9f;
+
+        /// <summary>Among the sentences that are there, at its time.</summary>
+        void Insert(Scened one)
+        {
+            int at = scenes.FindIndex(o => o.From > one.From);
+            scenes.Insert(at < 0 ? scenes.Count : at, one);
         }
 
         /// <summary>How many leaves of it are down.</summary>

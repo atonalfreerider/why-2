@@ -119,10 +119,12 @@ namespace Why.Frontier
         {
             ChainNet.Node top = null;
             int place = int.MaxValue;
-            foreach (ChainNet.Node n in ChainState.Net.Nodes)
+            // that year's own facts: what the net's nodes say is of the year shown
+            for (int i = 0; i < m.Facts.Length; i++)
             {
-                if (!n.Here || n.level < m.Top - 0.5f) continue;
-                int at = Array.IndexOf(m.peaks, n.Index);
+                ChainNet.Node n = m.Facts[i];
+                if (n == null || n.level < m.Top - 0.5f) continue;
+                int at = Array.IndexOf(m.peaks, i);
                 if (at < 0) at = m.peaks.Length;
                 if (top != null && (at > place || at == place && n.usd <= top.usd)) continue;
                 top = n;

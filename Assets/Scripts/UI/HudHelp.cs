@@ -215,12 +215,12 @@ namespace Why.UI
                     Row("P", "show / hide the Life Intelligence & Narrate drawer"),
                     Row("4", "this earlier drawing; 1 – 3 the pictures: ways ahead, narrow places, how you came here"),
                     Row("Narrate tab", "paste unpunctuated transcripts to map live into 3D or load any local JSON profile"),
-                    Row("CLI analyzer", "python3 Tools/personal/analyze.py --input <folder> for full Jev + Calendar + IG analysis"),
+                    Row("CLI analyzer", "From a folder of your own: python3 Tools/personal/analyze.py --input <folder>. Nothing leaves this computer unless you add --ask-jev."),
                 }),
                 Section("Privacy & details", new[]
                 {
                     Row("100% offline", "private profiles live in ~/.why-personal/profile.json (gitignored, never committed)"),
-                    Row("Jev", "TypeSafe AI judgments rank candidate economic rivers, decisions, and fame-vs-happiness"),
+                    Row("Jev", "only where your file holds its answers; the app itself asks nothing"),
                     Row("H   ?", "this help"),
                     Row("F3", "frame rate and build stats"),
                 }),
@@ -246,7 +246,7 @@ namespace Why.UI
                     Row("Double-click a dot", "the simulated people in that group; click one to follow them"),
                     Row("Click a line on the road", "look inside one simulated person (in views 1 and 2 it also opens that year)"),
                     Row("N", "the next notable person (owner, striver, the indebted ...); the person views follow them; with a group open, its next member"),
-                    Row("F", "find any individual actor (simulated Americans or Instagram social cloud) and read their Jev-calibrated causal behavior & mobility prediction"),
+                    Row("F", "find any individual actor (simulated Americans or Instagram social cloud) and read their Jev-calibrated causal behaviour & mobility prediction"),
                     Row("What if? ►", "change one group's reason, fear or the pressure from sellers, and step the years; Reset undoes it"),
                     Row("Explore the hill ►", "the tiers and their industries, down to one company, one group and one person"),
                     Row("Other states", "the tabs choose the government the US hills stand on"),

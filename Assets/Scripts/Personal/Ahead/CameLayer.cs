@@ -12,7 +12,8 @@ namespace Why.Personal
     /// <summary>
     /// "How you came here": the solid road behind the one head. One plate for each chapter of the life, whole and closed, as long as it lasted
     /// and as high as it was judged to be well off; only a thin cut parts two chapters, and the last one ends at the nape, so that past and ways
-    /// ahead are one road through one mind. While the ways ahead are open its last plates stand dark behind the head; opened itself they light
+    /// ahead are one road through one mind. A chapter whose level is not told keeps the height of the next one towards today, in steel.
+    /// While the ways ahead are open its last plates stand dark behind the head; opened itself they light
     /// up, and on an upright screen they swing down below it. Words of a picture list: <c>chapter=N</c> (from 1, the oldest) or <c>none</c>.
     /// </summary>
     [GraphScenes(GraphScene.Personal)]
@@ -23,6 +24,8 @@ namespace Why.Personal
         sealed class Chapter
         {
             public PersonalProfile.LifeChapter Of;
+            /// <summary>How high its plate stands, 0 to 1: its own level, or that of the next one towards today.</summary>
+            public float High;
             public Vector3 A, B, DownA, DownB, ShownA, ShownB;
             public TextMeshProUGUI Title, Years;
             public RectTransform Lead;
@@ -33,6 +36,7 @@ namespace Why.Personal
         public override int Order => 46;
 
         readonly List<Chapter> chapters = new List<Chapter>();
+        PersonalProfile of;
         Material material;
         PlateMesh plates;
         MeshRenderer drawn;
@@ -49,13 +53,18 @@ namespace Why.Personal
 
         public string Heading => "How you came here";
 
-        public string Sentence => !Ready ? "" : ScreenLayout.IsPortrait
-            ? "One plate for each chapter, as long as it lasted, farther right where you were better off."
-            : "One plate for each chapter, as long as it lasted, higher where you were better off.";
+        /// <summary>Somewhere it is told how well off they were; without that the road is level and no word says that height means anything.</summary>
+        static bool Levels => LifeDesk.Past.Timeline.Exists(c => c.EconomicLevel.HasValue);
 
-        public string Small => !Ready ? "" : ScreenLayout.IsPortrait
-            ? "How far right is judged, not counted."
-            : "The heights are judged, not counted.";
+        public string Sentence => !Ready ? "" : !Levels ? "One plate for each chapter, as long as it lasted."
+            : ScreenLayout.IsPortrait
+                ? "One plate for each chapter, as long as it lasted, farther right where you were better off."
+                : "One plate for each chapter, as long as it lasted, higher where you were better off.";
+
+        public string Small => !Ready ? "" : !Levels ? "How well off you were then is not told."
+            : ScreenLayout.IsPortrait
+                ? "How far right is judged, not counted."
+                : "The heights are judged, not counted.";
 
         public string[] Dates => null;
 
@@ -141,8 +150,9 @@ namespace Why.Personal
         void Build()
         {
             built = true;
-            var past = new List<PersonalProfile.LifeChapter>(LifeDesk.Past.Timeline);
-            past.Sort((a, b) => a.Year != b.Year ? a.Year.CompareTo(b.Year) : a.EndYear.CompareTo(b.EndYear));
+            of = LifeDesk.Past;
+            var past = new List<PersonalProfile.LifeChapter>(of.Timeline);
+            past.Sort((a, b) => a.Year != b.Year ? a.Year.CompareTo(b.Year) : a.Last().CompareTo(b.Last()));
             canvas = UiFactory.CreateCanvas("Came words", 38, transform);
             arrived = canvas.gameObject.AddComponent<CanvasGroup>();
             foreach (PersonalProfile.LifeChapter c in past)
@@ -165,13 +175,37 @@ namespace Why.Personal
             plates = new PlateMesh(chapters.Count, "came");
             drawn = LifeBits.Stand(transform, "came", plates.Mesh, material);
             drawn.enabled = false;
+            // from today backwards: what is not told keeps the height of what came after it; with nothing told the road lies level
+            float high = 0.5f;
+            for (int i = chapters.Count - 1; i >= 0; i--)
+            {
+                if (chapters[i].Of.EconomicLevel is float level)
+                {
+                    high = level;
+                    break;
+                }
+            }
+            for (int i = chapters.Count - 1; i >= 0; i--) chapters[i].High = high = chapters[i].Of.EconomicLevel ?? high;
             Arrange();
         }
 
-        static int Years(PersonalProfile.LifeChapter c) => Mathf.Max(1, c.EndYear - c.Year + 1);
+        /// <summary>Takes the road away, to be built anew for another life (pictures of one of which little is told).</summary>
+        void Drop()
+        {
+            if (canvas != null) Destroy(canvas.gameObject);
+            if (drawn != null) Destroy(drawn.gameObject);
+            OnDestroy();
+            chapters.Clear();
+            canvas = null;
+            card = null;
+            built = false;
+            hover = picked = -1;
+        }
 
-        static string Span(PersonalProfile.LifeChapter c) => c.EndYear > c.Year
-            ? c.Year.ToString(CultureInfo.InvariantCulture) + " to " + c.EndYear.ToString(CultureInfo.InvariantCulture)
+        static int Years(PersonalProfile.LifeChapter c) => Mathf.Max(1, c.Last() - c.Year + 1);
+
+        static string Span(PersonalProfile.LifeChapter c) => c.Last() > c.Year
+            ? c.Year.ToString(CultureInfo.InvariantCulture) + " to " + c.Last().ToString(CultureInfo.InvariantCulture)
             : c.Year.ToString(CultureInfo.InvariantCulture);
 
         void Arrange()
@@ -197,20 +231,20 @@ namespace Why.Personal
                     years -= of;
                 }
             }
-            float last = chapters[chapters.Count - 1].Of.EconomicLevel;
+            float last = chapters[chapters.Count - 1].High;
             float x = nape.x, y = -12;
             for (int i = chapters.Count - 1; i >= 0; i--)
             {
                 Chapter c = chapters[i];
                 float length = small[i] ? least : rest * Years(c.Of) / years;
-                float high = Mathf.Clamp(nape.y + (c.Of.EconomicLevel - last) * Rise, LifeDesk.Ground + 0.4f, 9);
+                float high = Mathf.Clamp(nape.y + (c.High - last) * Rise, LifeDesk.Ground + 0.4f, 9);
                 c.B = new Vector3(x, high, 0);
                 x -= length;
                 c.A = new Vector3(x + Cut, high, 0);
                 if (i == chapters.Count - 1) c.B = nape;
 
                 // on an upright screen the past goes down below the head; better off stands farther to the right
-                float tall = length * 50 / Long, across = -12.5f + Mathf.Clamp01(c.Of.EconomicLevel) * 11;
+                float tall = length * 50 / Long, across = -12.5f + Mathf.Clamp01(c.High) * 11;
                 // the latest leaves the nape itself, as it does lying down
                 c.DownB = i == chapters.Count - 1 ? nape : new Vector3(across, y, 0);
                 y -= tall;
@@ -230,6 +264,7 @@ namespace Why.Personal
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
             LifePicture picture = LifeDesk.Picture;
+            if (built && of != LifeDesk.Past) Drop();
             bool here = Ready && (picture == LifePicture.Came || picture == LifePicture.Ways);
             float dt = GraphTime.Delta;
             if (built && !open && canvas.gameObject.activeSelf)
@@ -323,7 +358,8 @@ namespace Why.Personal
                 a = Vector3.LerpUnclamped(nape, a, out_);
                 b = Vector3.LerpUnclamped(nape, b, out_);
                 // turned to the eye a plate takes less of the light than one seen from above
-                Color colour = new Color(0.10f, 0.30f, 1f, c.Glow * Mathf.Lerp(1, 1.5f, swing));
+                Color colour = c.Of.EconomicLevel.HasValue ? new Color(0.10f, 0.30f, 1f) : new Color(0.30f, 0.36f, 0.46f);
+                colour.a = c.Glow * Mathf.Lerp(1, 1.5f, swing);
                 Vector3 along = (b - a).normalized;
                 // flat to the eye where it goes down, a road seen from a little above where it goes along
                 Vector3 broad = Vector3.Slerp(side, Vector3.right, swing);
@@ -535,9 +571,10 @@ namespace Why.Personal
             canvas.gameObject.SetActive(true);
             float extra = LifeBits.Extra;
             card.Clear();
-            card.Add(c.Title, LifeCard.TitleSize, Color.white, 0);
+            card.Add(c.Title.Length > 0 ? c.Title : Span(c), LifeCard.TitleSize, Color.white, 0);
             card.Add(string.IsNullOrEmpty(c.Location) ? Span(c) : Span(c) + " · " + c.Location, FrontierUi.Small + 1 + extra, LifeBits.Steel, 6);
             card.Add(c.Summary, LifeCard.TextSize + extra, FrontierUi.Plain, 10);
+            if (c.EconomicLevel == null) card.Add("How high you stood then: not told.", LifeCard.TextSize + extra, LifeBits.Steel, 10);
             if (c.CausalEffects.Count > 0) card.Add("What it brought", FrontierUi.Small + 1 + extra, LifeBits.Steel, 14);
             for (int k = 0; k < c.CausalEffects.Count && k < 4; k++) card.Add(c.CausalEffects[k], LifeCard.TextSize + extra, FrontierUi.Plain, k == 0 ? 4 : 6);
             card.Show();

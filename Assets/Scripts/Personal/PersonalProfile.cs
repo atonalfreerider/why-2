@@ -6,7 +6,6 @@ using System.Text.RegularExpressions;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
-using Why.Economy.Model;
 
 namespace Why.Personal
 {
@@ -21,8 +20,12 @@ namespace Why.Personal
     /// <item><c>&lt;ProjectRoot&gt;/LocalPersonal/profile.json</c> or <c>&lt;AppDir&gt;/LocalPersonal/profile.json</c> (gitignored)</item>
     /// <item>Fallback: fictional tracked <c>Assets/Resources/Data/personal/sample-profile.json</c></item>
     /// </list>
-    /// Any individual can generate their own offline JSON via <c>python3 Tools/personal/analyze.py --input &lt;folder&gt;</c>
-    /// or narrate/edit their story directly inside the scene's Narrate tab and save locally.
+    /// From a folder of your own: <c>python3 Tools/personal/analyze.py --input &lt;folder&gt;</c>. Nothing leaves this computer unless you
+    /// add <c>--ask-jev</c>. Or tell your story in the scene's Narrate tab and save it here.
+    /// </para>
+    /// <para>
+    /// What a file does not say stays null, a word empty: no number, date or judgement is filled in for anybody, the app says "not told".
+    /// A chapter needs its year; one without is left out.
     /// </para>
     /// </summary>
     public sealed class PersonalProfile
@@ -52,102 +55,116 @@ namespace Why.Personal
 
         public sealed class IdentityInfo
         {
-            public string DisplayName = "Personal Profile";
-            public int BirthYear = 1990, BirthMonth = 1, BirthDay = 1, Age = 36;
-            public string Location = "United States", HomeRegion = "us", Bio = "", HealthNotes = "";
+            public string DisplayName = "";
+            public int? BirthYear, BirthMonth, BirthDay, Age;
+            public string Location = "", HomeRegion = "", Bio = "", HealthNotes = "";
             public readonly List<string> Skills = new List<string>();
             public readonly List<string> NetworkAnchors = new List<string>();
         }
 
         public sealed class FinancialInfo
         {
-            public int Year = 2026;
-            public double AnnualIncome, NetWorth, LiquidAssets, Debt, MonthlyTargetBurn = 4500, MonthlySocialBudget = 1000;
-            public string LivingSituation = "", PrimaryIndustry = "software";
+            public int? Year;
+            public double? AnnualIncome, NetWorth, LiquidAssets, Debt, MonthlyTargetBurn, MonthlySocialBudget;
+            public string LivingSituation = "", PrimaryIndustry = "";
             public readonly List<string> SecondaryIndustries = new List<string>();
-            public float IncomePercentile = .45f, WealthPercentile = .35f, FinancialAutonomy = .25f, RunwayMonths = 3f;
+            public float? IncomePercentile, WealthPercentile, FinancialAutonomy, RunwayMonths;
         }
 
         public sealed class CloudBridge
         {
             public string Handle, Name;
-            public int Degree, SharedNetworkCount, CloudIndex = -1;
-            public double CloudFollowers;
+            public int? Degree, SharedNetworkCount;
+            public int CloudIndex = -1;
+            public double? CloudFollowers;
             public bool Mutual;
         }
 
         public sealed class SocialTie
         {
             public string Handle, Name;
-            public double Followers;
-            public float TieStrength;
+            public double? Followers;
+            public float? TieStrength;
             public bool Verified;
-            public int Dms;
+            public int? Dms;
         }
 
         public sealed class FameInfo
         {
-            public string Handle = "", FameTierId = "private";
-            public double Followers;
-            public int Following, Mutuals, SecondDegreeReach, Communities, DmThreads, InteractionEvents, CloudOverlapCount;
-            public float FamePercentileInCloud;
+            public string Handle = "", FameTierId = "";
+            public double? Followers;
+            public int? Following, Mutuals, SecondDegreeReach, Communities, DmThreads, InteractionEvents, CloudOverlapCount;
+            public float? FamePercentileInCloud;
             public readonly List<CloudBridge> CloudBridges = new List<CloudBridge>();
             public readonly List<SocialTie> TopTies = new List<SocialTie>();
         }
 
         public sealed class MotivesInfo
         {
-            public float FearShare = .45f, DesireShare = .55f, Reason = .75f, Agency = .55f, Cooperation = .70f, AutonomyDesire = .85f;
+            public float? FearShare, DesireShare, Reason, Agency, Cooperation, AutonomyDesire;
             public string CoreTension = "";
             public readonly List<string> DominantFears = new List<string>();
             public readonly List<string> DominantDesires = new List<string>();
+
+            public bool Told => FearShare.HasValue || DesireShare.HasValue || Reason.HasValue || Agency.HasValue || Cooperation.HasValue ||
+                                AutonomyDesire.HasValue || CoreTension.Length > 0 || DominantFears.Count > 0 || DominantDesires.Count > 0;
         }
 
         public sealed class LifeChapter
         {
-            public int Year, EndYear;
-            public string Title = "", Category = "milestone", IndustryId = "software", Location = "", Summary = "";
-            public float EconomicLevel = .45f, Happiness = .55f, Agency = .50f, FameSignal = .15f;
+            public int Year;
+            public int? EndYear;
+            public string Title = "", Category = "", IndustryId = "", Location = "", Summary = "";
+            public float? EconomicLevel, Happiness, Agency, FameSignal;
             public readonly List<string> CausalEffects = new List<string>();
-            public string JevCausalRole = "pivot";
-            public float JevRoleConfidence, JevEconomicLeverage = 2f, JevFulfillment = 2f;
+            public string JevCausalRole = "";
+            public float? JevRoleConfidence, JevEconomicLeverage, JevFulfillment;
+
+            /// <summary>The last year of it, as far as is told. A method, so that no saved file holds it.</summary>
+            public int Last() => EndYear ?? Year;
         }
 
         public sealed class CalendarYear
         {
-            public int Year, EventCount;
-            public float TravelIntensity;
+            public int Year;
+            public int? EventCount;
+            public float? TravelIntensity;
             public readonly List<string> TopThemes = new List<string>();
             public readonly List<string> TopLocations = new List<string>();
         }
 
         public sealed class EconomicRiver
         {
-            public string Id = "", Name = "", IndustryId = "software", ChannelId = "operating_business", Stage = "", Why = "";
-            public double MonthlyPotentialLow, MonthlyPotentialHigh, CapitalRequired;
-            public int TimeToCashMonths = 3;
-            public float AutonomyFit = .75f;
-            public string JevVerdict = "build_as_option";
-            public float JevConfidence, JevCashViability = 2f, JevParetoUpside = 2f, JevAutonomyFit = 2f, JevCompositeScore = 2f;
+            public string Id = "", Name = "", IndustryId = "", ChannelId = "", Stage = "", Why = "";
+            public double? MonthlyPotentialLow, MonthlyPotentialHigh, CapitalRequired;
+            public int? TimeToCashMonths;
+            public float? AutonomyFit;
+            public string JevVerdict = "";
+            public float? JevConfidence, JevCashViability, JevParetoUpside, JevAutonomyFit, JevCompositeScore;
+
+            /// <summary>The file holds something Jev said of it.</summary>
+            public bool Judged() => JevVerdict.Length > 0 || JevCashViability.HasValue || JevParetoUpside.HasValue || JevAutonomyFit.HasValue || JevCompositeScore.HasValue;
         }
 
         public sealed class StrategicDecision
         {
-            public int Rank = 1;
+            public int? Rank;
             public string Horizon = "", Title = "", Action = "", RiverSiphoned = "", ExpectedMonthlyImpact = "", Tradeoff = "", AvoidPitfall = "";
-            public float ValueCaptureGain, HappinessGain, AutonomyGain, JevPriorityScore = 2.5f, JevPriorityConfidence, JevHappinessAlignment = 2.5f;
+            public float? ValueCaptureGain, HappinessGain, AutonomyGain, JevPriorityScore, JevPriorityConfidence, JevHappinessAlignment;
+
+            public bool Judged() => JevPriorityScore.HasValue || JevHappinessAlignment.HasValue;
         }
 
         public sealed class ScenarioPath
         {
-            public string Id = "", Name = "", ColorRole = "gold", Summary = "", KeyDriver = "";
-            public float Probability = .33f, EndEconomicLevel = .6f, EndHappiness = .7f, EndFame = .4f;
+            public string Id = "", Name = "", ColorRole = "", Summary = "", KeyDriver = "";
+            public float? Probability, EndEconomicLevel, EndHappiness, EndFame;
         }
 
         public sealed class StrategicIntelligence
         {
-            public string Archetype = "aspiring_striver", FameVsHappinessNote = "", MacroSummary = "";
-            public float ValueCaptureScore = 60, HappinessScore = 65, ProsperityScore = 62, AutonomyScore = 55;
+            public string Archetype = "", FameVsHappinessNote = "", MacroSummary = "";
+            public float? ValueCaptureScore, HappinessScore, ProsperityScore, AutonomyScore;
             public readonly List<StrategicDecision> Decisions = new List<StrategicDecision>();
             public readonly List<ScenarioPath> Scenarios = new List<ScenarioPath>();
         }
@@ -156,7 +173,22 @@ namespace Why.Personal
         {
             public bool Used;
             public string Model = "", JudgedAt = "";
-            public int Tokens;
+            public int? Tokens;
+        }
+
+        /// <summary>
+        /// This life with a name, a birth year and its chapters as a transcript alone would give them, and nothing else: for pictures of
+        /// what is said where little is told. Only of the made-up person; an own file is given back as it is.
+        /// </summary>
+        public PersonalProfile Bare()
+        {
+            if (!IsSample) return this;
+            var p = new PersonalProfile { IsSample = true, SourcePath = SourcePath };
+            p.Identity.DisplayName = Identity.DisplayName;
+            p.Identity.BirthYear = Identity.BirthYear;
+            foreach (LifeChapter c in Timeline)
+                p.Timeline.Add(new LifeChapter { Year = c.Year, EndYear = c.EndYear, Title = c.Title, Category = c.Category, Summary = c.Summary });
+            return p;
         }
 
         // ------------------------------------------------------------------ Offline resolution & IO
@@ -278,117 +310,119 @@ namespace Why.Personal
             JObject root = JObject.Parse(json);
             var p = new PersonalProfile
             {
-                SchemaVersion = Str(root["schemaVersion"], SchemaVersionCurrent),
-                GeneratedAt = Str(root["generatedAt"], ""),
+                SchemaVersion = (string)root["schemaVersion"] ?? SchemaVersionCurrent,
+                GeneratedAt = Str(root["generatedAt"]),
                 IsSample = (bool?)root["isSample"] ?? false,
-                PrivacyNote = Str(root["privacyNote"], ""),
+                PrivacyNote = Str(root["privacyNote"]),
             };
 
             if (root["identity"] is JObject id)
             {
-                p.Identity.DisplayName = Str(id["displayName"], "Personal Profile");
-                p.Identity.BirthYear = Int(id["birthYear"], 1990);
-                p.Identity.BirthMonth = Int(id["birthMonth"], 1);
-                p.Identity.BirthDay = Int(id["birthDay"], 1);
-                p.Identity.Age = Int(id["age"], Math.Max(18, 2026 - p.Identity.BirthYear));
-                p.Identity.Location = Str(id["location"], "United States");
-                p.Identity.HomeRegion = Str(id["homeRegion"], "us");
-                p.Identity.Bio = Str(id["bio"], "");
-                p.Identity.HealthNotes = Str(id["healthNotes"], "");
+                p.Identity.DisplayName = Str(id["displayName"]);
+                p.Identity.BirthYear = Int(id["birthYear"]);
+                p.Identity.BirthMonth = Int(id["birthMonth"]);
+                p.Identity.BirthDay = Int(id["birthDay"]);
+                p.Identity.Age = Int(id["age"]);
+                p.Identity.Location = Str(id["location"]);
+                p.Identity.HomeRegion = Str(id["homeRegion"]);
+                p.Identity.Bio = Str(id["bio"]);
+                p.Identity.HealthNotes = Str(id["healthNotes"]);
                 ReadStrings(id["skills"], p.Identity.Skills);
                 ReadStrings(id["networkAnchors"], p.Identity.NetworkAnchors);
             }
 
             if (root["financialState"] is JObject fin)
             {
-                p.Financial.Year = Int(fin["year"], 2026);
-                p.Financial.AnnualIncome = Dbl(fin["annualIncome"], 0);
-                p.Financial.NetWorth = Dbl(fin["netWorth"], 0);
-                p.Financial.LiquidAssets = Dbl(fin["liquidAssets"], 0);
-                p.Financial.Debt = Dbl(fin["debt"], 0);
-                p.Financial.MonthlyTargetBurn = Dbl(fin["monthlyTargetBurn"], 4500);
-                p.Financial.MonthlySocialBudget = Dbl(fin["monthlySocialBudget"], 1000);
-                p.Financial.LivingSituation = Str(fin["livingSituation"], "");
-                p.Financial.PrimaryIndustry = Str(fin["primaryIndustry"], "software");
+                p.Financial.Year = Int(fin["year"]);
+                p.Financial.AnnualIncome = Dbl(fin["annualIncome"]);
+                p.Financial.NetWorth = Dbl(fin["netWorth"]);
+                p.Financial.LiquidAssets = Dbl(fin["liquidAssets"]);
+                p.Financial.Debt = Dbl(fin["debt"]);
+                p.Financial.MonthlyTargetBurn = Dbl(fin["monthlyTargetBurn"]);
+                p.Financial.MonthlySocialBudget = Dbl(fin["monthlySocialBudget"]);
+                p.Financial.LivingSituation = Str(fin["livingSituation"]);
+                p.Financial.PrimaryIndustry = Str(fin["primaryIndustry"]);
                 ReadStrings(fin["secondaryIndustries"], p.Financial.SecondaryIndustries);
-                p.Financial.IncomePercentile = Flt(fin["incomePercentile"], .45f);
-                p.Financial.WealthPercentile = Flt(fin["wealthPercentile"], .35f);
-                p.Financial.FinancialAutonomy = Flt(fin["financialAutonomy"], .25f);
-                p.Financial.RunwayMonths = Flt(fin["runwayMonths"], 1f);
+                p.Financial.IncomePercentile = Flt(fin["incomePercentile"]);
+                p.Financial.WealthPercentile = Flt(fin["wealthPercentile"]);
+                p.Financial.FinancialAutonomy = Flt(fin["financialAutonomy"]);
+                p.Financial.RunwayMonths = Flt(fin["runwayMonths"]);
             }
 
             if (root["fameProfile"] is JObject fam)
             {
-                p.Fame.Handle = Str(fam["handle"], "");
-                p.Fame.FameTierId = Str(fam["fameTierId"], "private");
-                p.Fame.Followers = Dbl(fam["followers"], 0);
-                p.Fame.Following = Int(fam["following"], 0);
-                p.Fame.Mutuals = Int(fam["mutuals"], 0);
-                p.Fame.SecondDegreeReach = Int(fam["secondDegreeReach"], 0);
-                p.Fame.Communities = Int(fam["communities"], 0);
-                p.Fame.DmThreads = Int(fam["dmThreads"], 0);
-                p.Fame.InteractionEvents = Int(fam["interactionEvents"], 0);
-                p.Fame.CloudOverlapCount = Int(fam["cloudOverlapCount"], 0);
-                p.Fame.FamePercentileInCloud = Flt(fam["famePercentileInCloud"], 0f);
+                p.Fame.Handle = Str(fam["handle"]);
+                p.Fame.FameTierId = Str(fam["fameTierId"]);
+                p.Fame.Followers = Dbl(fam["followers"]);
+                p.Fame.Following = Int(fam["following"]);
+                p.Fame.Mutuals = Int(fam["mutuals"]);
+                p.Fame.SecondDegreeReach = Int(fam["secondDegreeReach"]);
+                p.Fame.Communities = Int(fam["communities"]);
+                p.Fame.DmThreads = Int(fam["dmThreads"]);
+                p.Fame.InteractionEvents = Int(fam["interactionEvents"]);
+                p.Fame.CloudOverlapCount = Int(fam["cloudOverlapCount"]);
+                p.Fame.FamePercentileInCloud = Flt(fam["famePercentileInCloud"]);
                 foreach (JToken b in fam["cloudBridges"] as JArray ?? new JArray())
                 {
                     p.Fame.CloudBridges.Add(new CloudBridge
                     {
-                        Handle = Str(b["handle"], ""),
-                        Name = Str(b["name"], ""),
-                        Degree = Int(b["degree"], 2),
-                        CloudFollowers = Dbl(b["cloudFollowers"], 0),
-                        SharedNetworkCount = Int(b["sharedNetworkCount"], 1),
+                        Handle = Str(b["handle"]),
+                        Name = Str(b["name"]),
+                        Degree = Int(b["degree"]),
+                        CloudFollowers = Dbl(b["cloudFollowers"]),
+                        SharedNetworkCount = Int(b["sharedNetworkCount"]),
                         Mutual = (bool?)b["mutual"] ?? false,
-                        CloudIndex = Int(b["cloudIndex"], -1),
+                        CloudIndex = Int(b["cloudIndex"]) ?? -1,
                     });
                 }
                 foreach (JToken t in fam["topTies"] as JArray ?? new JArray())
                 {
                     p.Fame.TopTies.Add(new SocialTie
                     {
-                        Handle = Str(t["handle"], ""),
-                        Name = Str(t["name"], ""),
-                        Followers = Dbl(t["followers"], 0),
-                        TieStrength = Flt(t["tieStrength"], 0f),
+                        Handle = Str(t["handle"]),
+                        Name = Str(t["name"]),
+                        Followers = Dbl(t["followers"]),
+                        TieStrength = Flt(t["tieStrength"]),
                         Verified = (bool?)t["verified"] ?? false,
-                        Dms = Int(t["dms"], 0),
+                        Dms = Int(t["dms"]),
                     });
                 }
             }
 
             if (root["motives"] is JObject mot)
             {
-                p.Motives.FearShare = Flt(mot["fearShare"], .45f);
-                p.Motives.DesireShare = Flt(mot["desireShare"], .55f);
-                p.Motives.Reason = Flt(mot["reason"], .75f);
-                p.Motives.Agency = Flt(mot["agency"], .55f);
-                p.Motives.Cooperation = Flt(mot["cooperation"], .70f);
-                p.Motives.AutonomyDesire = Flt(mot["autonomyDesire"], .85f);
-                p.Motives.CoreTension = Str(mot["coreTension"], "");
+                p.Motives.FearShare = Flt(mot["fearShare"]);
+                p.Motives.DesireShare = Flt(mot["desireShare"]);
+                p.Motives.Reason = Flt(mot["reason"]);
+                p.Motives.Agency = Flt(mot["agency"]);
+                p.Motives.Cooperation = Flt(mot["cooperation"]);
+                p.Motives.AutonomyDesire = Flt(mot["autonomyDesire"]);
+                p.Motives.CoreTension = Str(mot["coreTension"]);
                 ReadStrings(mot["dominantFears"], p.Motives.DominantFears);
                 ReadStrings(mot["dominantDesires"], p.Motives.DominantDesires);
             }
 
             foreach (JToken ch in root["timeline"] as JArray ?? new JArray())
             {
+                int? year = Int(ch["year"]);
+                if (year == null) continue;
                 var c = new LifeChapter
                 {
-                    Year = Int(ch["year"], 2015),
-                    EndYear = Int(ch["endYear"], Int(ch["year"], 2015)),
-                    Title = Str(ch["title"], "Chapter"),
-                    Category = Str(ch["category"], "milestone"),
-                    IndustryId = Str(ch["industryId"], "software"),
-                    Location = Str(ch["location"], ""),
-                    Summary = Str(ch["summary"], ""),
-                    EconomicLevel = Flt(ch["economicLevel"], .45f),
-                    Happiness = Flt(ch["happiness"], .55f),
-                    Agency = Flt(ch["agency"], .50f),
-                    FameSignal = Flt(ch["fameSignal"], .15f),
-                    JevCausalRole = Str(ch["jevCausalRole"], "pivot"),
-                    JevRoleConfidence = Flt(ch["jevRoleConfidence"], 0f),
-                    JevEconomicLeverage = Flt(ch["jevEconomicLeverage"], 2f),
-                    JevFulfillment = Flt(ch["jevFulfillment"], 2f),
+                    Year = year.Value,
+                    EndYear = Int(ch["endYear"]),
+                    Title = Str(ch["title"]),
+                    Category = Str(ch["category"]),
+                    IndustryId = Str(ch["industryId"]),
+                    Location = Str(ch["location"]),
+                    Summary = Str(ch["summary"]),
+                    EconomicLevel = Flt(ch["economicLevel"]),
+                    Happiness = Flt(ch["happiness"]),
+                    Agency = Flt(ch["agency"]),
+                    FameSignal = Flt(ch["fameSignal"]),
+                    JevCausalRole = Str(ch["jevCausalRole"]),
+                    JevRoleConfidence = Flt(ch["jevRoleConfidence"]),
+                    JevEconomicLeverage = Flt(ch["jevEconomicLeverage"]),
+                    JevFulfillment = Flt(ch["jevFulfillment"]),
                 };
                 ReadStrings(ch["causalEffects"], c.CausalEffects);
                 p.Timeline.Add(c);
@@ -397,11 +431,13 @@ namespace Why.Personal
 
             foreach (JToken cal in root["calendarActivity"] as JArray ?? new JArray())
             {
+                int? year = Int(cal["year"]);
+                if (year == null) continue;
                 var cy = new CalendarYear
                 {
-                    Year = Int(cal["year"], 2020),
-                    EventCount = Int(cal["eventCount"], 0),
-                    TravelIntensity = Flt(cal["travelIntensity"], 0f),
+                    Year = year.Value,
+                    EventCount = Int(cal["eventCount"]),
+                    TravelIntensity = Flt(cal["travelIntensity"]),
                 };
                 ReadStrings(cal["topThemes"], cy.TopThemes);
                 ReadStrings(cal["topLocations"], cy.TopLocations);
@@ -413,74 +449,68 @@ namespace Why.Personal
             {
                 p.Rivers.Add(new EconomicRiver
                 {
-                    Id = Str(rv["id"], ""),
-                    Name = Str(rv["name"], ""),
-                    IndustryId = Str(rv["industryId"], "software"),
-                    ChannelId = Str(rv["channelId"], "operating_business"),
-                    Stage = Str(rv["stage"], ""),
-                    Why = Str(rv["why"], ""),
-                    MonthlyPotentialLow = Dbl(rv["monthlyPotentialLow"], 0),
-                    MonthlyPotentialHigh = Dbl(rv["monthlyPotentialHigh"], 0),
-                    CapitalRequired = Dbl(rv["capitalRequired"], 0),
-                    TimeToCashMonths = Int(rv["timeToCashMonths"], 3),
-                    AutonomyFit = Flt(rv["autonomyFit"], .7f),
-                    JevVerdict = Str(rv["jevVerdict"], "build_as_option"),
-                    JevConfidence = Flt(rv["jevConfidence"], 0f),
-                    JevCashViability = Flt(rv["jevCashViability"], 2f),
-                    JevParetoUpside = Flt(rv["jevParetoUpside"], 2f),
-                    JevAutonomyFit = Flt(rv["jevAutonomyFit"], 2f),
-                    JevCompositeScore = Flt(rv["jevCompositeScore"], 2f),
+                    Id = Str(rv["id"]),
+                    Name = Str(rv["name"]),
+                    IndustryId = Str(rv["industryId"]),
+                    ChannelId = Str(rv["channelId"]),
+                    Stage = Str(rv["stage"]),
+                    Why = Str(rv["why"]),
+                    MonthlyPotentialLow = Dbl(rv["monthlyPotentialLow"]),
+                    MonthlyPotentialHigh = Dbl(rv["monthlyPotentialHigh"]),
+                    CapitalRequired = Dbl(rv["capitalRequired"]),
+                    TimeToCashMonths = Int(rv["timeToCashMonths"]),
+                    AutonomyFit = Flt(rv["autonomyFit"]),
+                    JevVerdict = Str(rv["jevVerdict"]),
+                    JevConfidence = Flt(rv["jevConfidence"]),
+                    JevCashViability = Flt(rv["jevCashViability"]),
+                    JevParetoUpside = Flt(rv["jevParetoUpside"]),
+                    JevAutonomyFit = Flt(rv["jevAutonomyFit"]),
+                    JevCompositeScore = Flt(rv["jevCompositeScore"]),
                 });
             }
 
             if (root["strategicIntelligence2026_2027"] is JObject intel)
             {
-                p.Intelligence.Archetype = Str(intel["archetype"], "aspiring_striver");
-                p.Intelligence.ValueCaptureScore = Flt(intel["valueCaptureScore"], 60f);
-                p.Intelligence.HappinessScore = Flt(intel["happinessScore"], 65f);
-                p.Intelligence.ProsperityScore = Flt(intel["prosperityScore"], 62f);
-                p.Intelligence.AutonomyScore = Flt(intel["autonomyScore"], 55f);
-                p.Intelligence.FameVsHappinessNote = Str(intel["fameVsHappinessNote"], "");
-                if (intel["macroContext"] is JObject mc)
-                {
-                    p.Intelligence.MacroSummary =
-                        $"Late-Nov 2026 Frontier · US GDP ${Dbl(mc["usNominalGdpSaarBillions"], 33010) / 1000.0:0.00}T SAAR " +
-                        $"(Q3 real +{Flt(mc["q3RealGdpGrowthPct"], 4.3f):0.0}%) · Fed {Str(mc["fedFundsTargetRange"], "3.75%-4.00%")} · " +
-                        $"30-yr Mortgage {Flt(mc["mortgage30YrPct"], 7.28f):0.00}% · Tariffs {Flt(mc["effectiveTariffPct"], 8.83f):0.0}%";
-                }
+                p.Intelligence.Archetype = Str(intel["archetype"]);
+                p.Intelligence.ValueCaptureScore = Flt(intel["valueCaptureScore"]);
+                p.Intelligence.HappinessScore = Flt(intel["happinessScore"]);
+                p.Intelligence.ProsperityScore = Flt(intel["prosperityScore"]);
+                p.Intelligence.AutonomyScore = Flt(intel["autonomyScore"]);
+                p.Intelligence.FameVsHappinessNote = Str(intel["fameVsHappinessNote"]);
+                if (intel["macroContext"] is JObject mc) p.Intelligence.MacroSummary = Macro(mc);
                 foreach (JToken dc in intel["decisions"] as JArray ?? new JArray())
                 {
                     p.Intelligence.Decisions.Add(new StrategicDecision
                     {
-                        Rank = Int(dc["rank"], p.Intelligence.Decisions.Count + 1),
-                        Horizon = Str(dc["horizon"], ""),
-                        Title = Str(dc["title"], ""),
-                        Action = Str(dc["action"], ""),
-                        RiverSiphoned = Str(dc["riverSiphoned"], ""),
-                        ExpectedMonthlyImpact = Str(dc["expectedMonthlyImpact"], ""),
-                        Tradeoff = Str(dc["tradeoff"], ""),
-                        AvoidPitfall = Str(dc["avoidPitfall"], ""),
-                        ValueCaptureGain = Flt(dc["valueCaptureGain"], .5f),
-                        HappinessGain = Flt(dc["happinessGain"], .5f),
-                        AutonomyGain = Flt(dc["autonomyGain"], .5f),
-                        JevPriorityScore = Flt(dc["jevPriorityScore"], 2.5f),
-                        JevPriorityConfidence = Flt(dc["jevPriorityConfidence"], 0f),
-                        JevHappinessAlignment = Flt(dc["jevHappinessAlignment"], 2.5f),
+                        Rank = Int(dc["rank"]),
+                        Horizon = Str(dc["horizon"]),
+                        Title = Str(dc["title"]),
+                        Action = Str(dc["action"]),
+                        RiverSiphoned = Str(dc["riverSiphoned"]),
+                        ExpectedMonthlyImpact = Str(dc["expectedMonthlyImpact"]),
+                        Tradeoff = Str(dc["tradeoff"]),
+                        AvoidPitfall = Str(dc["avoidPitfall"]),
+                        ValueCaptureGain = Flt(dc["valueCaptureGain"]),
+                        HappinessGain = Flt(dc["happinessGain"]),
+                        AutonomyGain = Flt(dc["autonomyGain"]),
+                        JevPriorityScore = Flt(dc["jevPriorityScore"]),
+                        JevPriorityConfidence = Flt(dc["jevPriorityConfidence"]),
+                        JevHappinessAlignment = Flt(dc["jevHappinessAlignment"]),
                     });
                 }
                 foreach (JToken sc in intel["scenarioPaths"] as JArray ?? new JArray())
                 {
                     p.Intelligence.Scenarios.Add(new ScenarioPath
                     {
-                        Id = Str(sc["id"], ""),
-                        Name = Str(sc["name"], ""),
-                        ColorRole = Str(sc["colorRole"], "gold"),
-                        Summary = Str(sc["summary"], ""),
-                        KeyDriver = Str(sc["keyDriver"], ""),
-                        Probability = Flt(sc["probability"], .33f),
-                        EndEconomicLevel = Flt(sc["endEconomicLevel"], .6f),
-                        EndHappiness = Flt(sc["endHappiness"], .7f),
-                        EndFame = Flt(sc["endFame"], .4f),
+                        Id = Str(sc["id"]),
+                        Name = Str(sc["name"]),
+                        ColorRole = Str(sc["colorRole"]),
+                        Summary = Str(sc["summary"]),
+                        KeyDriver = Str(sc["keyDriver"]),
+                        Probability = Flt(sc["probability"]),
+                        EndEconomicLevel = Flt(sc["endEconomicLevel"]),
+                        EndHappiness = Flt(sc["endHappiness"]),
+                        EndFame = Flt(sc["endFame"]),
                     });
                 }
             }
@@ -488,21 +518,37 @@ namespace Why.Personal
             if (root["jevMeta"] is JObject jm)
             {
                 p.Jev.Used = (bool?)jm["used"] ?? false;
-                p.Jev.Model = Str(jm["model"], "");
-                p.Jev.Tokens = Int(jm["tokens"], 0);
-                p.Jev.JudgedAt = Str(jm["judgedAt"], "");
+                p.Jev.Model = Str(jm["model"]);
+                p.Jev.Tokens = Int(jm["tokens"]);
+                p.Jev.JudgedAt = Str(jm["judgedAt"]);
             }
 
             return p;
         }
 
-        /// <summary>Builds a live standardized profile directly from user-narrated text &amp; core sliders inside the scene (offline).</summary>
-        public static PersonalProfile BuildFromNarrative(string displayName, int birthYear, double annualIncome, double netWorth,
-            double monthlyTargetBurn, double followers, string rawNarrative)
+        /// <summary>The line on the economy of the file's own day, of the parts the file holds.</summary>
+        static string Macro(JObject mc)
+        {
+            var parts = new List<string>();
+            double? gdp = Dbl(mc["usNominalGdpSaarBillions"]);
+            float? growth = Flt(mc["q3RealGdpGrowthPct"]), mortgage = Flt(mc["mortgage30YrPct"]), tariff = Flt(mc["effectiveTariffPct"]);
+            string fed = Str(mc["fedFundsTargetRange"]);
+            if (gdp.HasValue) parts.Add($"US GDP ${gdp.Value / 1000.0:0.00}T SAAR" + (growth.HasValue ? $" (Q3 real +{growth.Value:0.0}%)" : ""));
+            if (fed.Length > 0) parts.Add("Fed " + fed);
+            if (mortgage.HasValue) parts.Add($"30-yr Mortgage {mortgage.Value:0.00}%");
+            if (tariff.HasValue) parts.Add($"Tariffs {tariff.Value:0.0}%");
+            return parts.Count == 0 ? "" : "Late-Nov 2026 Frontier · " + string.Join(" · ", parts);
+        }
+
+        /// <summary>
+        /// A profile from what was typed in the scene, and nothing more: name, birth year, income, worth, monthly cost, followers, and one
+        /// chapter for each year the story names, under the first words about it. An empty box stays not told; nothing is worked out here.
+        /// </summary>
+        public static PersonalProfile BuildFromNarrative(string displayName, int? birthYear, double? annualIncome, double? netWorth,
+            double? monthlyTargetBurn, double? followers, string rawNarrative)
         {
             string cleaned = Regex.Replace(rawNarrative ?? "", @"\s+", " ").Trim();
             cleaned = Regex.Replace(cleaned, @"([.?])\s+([a-z])", ", $2");
-            int age = Math.Max(18, 2026 - birthYear);
 
             var p = new PersonalProfile
             {
@@ -511,121 +557,59 @@ namespace Why.Personal
                 SourcePath = "",
                 PrivacyNote = "Created locally in-scene. Save offline to ~/.why-personal/profile.json (never committed to Git)."
             };
-            p.Identity.DisplayName = string.IsNullOrWhiteSpace(displayName) ? "My Life Story" : displayName.Trim();
-            p.Identity.BirthYear = Math.Clamp(birthYear, 1935, 2008);
-            p.Identity.Age = age;
-            p.Identity.Location = "User-narrated";
+            p.Identity.DisplayName = (displayName ?? "").Trim();
+            if (birthYear >= 1935 && birthYear <= 2008) p.Identity.BirthYear = birthYear;
             p.Identity.Bio = cleaned.Length > 340 ? cleaned.Substring(0, 340) + "..." : cleaned;
-
-            p.Financial.AnnualIncome = Math.Max(0, annualIncome);
+            p.Financial.AnnualIncome = annualIncome;
             p.Financial.NetWorth = netWorth;
-            p.Financial.MonthlyTargetBurn = Math.Max(1000, monthlyTargetBurn);
-            p.Financial.IncomePercentile = Mathf.Clamp01((float)(Math.Log10(1 + Math.Max(0, annualIncome) / 10000.0) / 2.2));
-            p.Financial.WealthPercentile = Mathf.Clamp01((float)(Math.Log10(1 + Math.Max(0, netWorth) / 10000.0) / 3.0));
-            p.Financial.RunwayMonths = (float)(Math.Max(0, netWorth) / Math.Max(1000, monthlyTargetBurn));
-            p.Financial.FinancialAutonomy = Mathf.Clamp01(p.Financial.RunwayMonths / 36f);
+            p.Financial.MonthlyTargetBurn = monthlyTargetBurn;
+            p.Fame.Followers = followers;
 
-            p.Fame.Followers = Math.Max(0, followers);
-            p.Fame.FameTierId = followers >= 20_000_000 ? "global_icon"
-                : followers >= 500_000 ? "major_figure"
-                : followers >= 25_000 ? "niche_creator"
-                : followers >= 1_000 ? "domain_specialist" : "private";
-            p.Fame.FamePercentileInCloud = Mathf.Clamp01((float)(Math.Log10(1 + followers) / 9.0));
+            // where the words about each year begin: at its own clause ("... and in 2019 i ..."), else at a whole word at most 45 letters
+            // before it, but never before the year or the sentence that came before
+            MatchCollection years = Regex.Matches(cleaned, @"\b(19[5-9]\d|20[0-2]\d)\b");
+            var starts = new int[years.Count];
+            for (int i = 0; i < years.Count; i++)
+            {
+                int at = years[i].Index, from = i > 0 ? years[i - 1].Index + years[i - 1].Length : 0;
+                Match lead = Regex.Match(cleaned.Substring(from, at - from),
+                    @"(?:^\s*|[.!?,;]\s*|\b(?:and|then|but|so)\s+)((?:(?:in|since|by|around)\s+)?)$", RegexOptions.IgnoreCase);
+                if (lead.Success)
+                {
+                    starts[i] = from + lead.Groups[1].Index;
+                    continue;
+                }
 
-            // Extract dated chapters from the narrative (tolerant of unpunctuated speech)
-            var matches = Regex.Matches(cleaned, @"\b(19[5-9]\d|20[0-2]\d)\b");
+                int start = Math.Max(from, at - 45);
+                if (start > 0 && cleaned[start - 1] != ' ') start = cleaned.IndexOf(' ', start) + 1;
+                int stop = cleaned.LastIndexOfAny(new[] { '.', '!', '?' }, at);
+                starts[i] = stop >= start ? stop + 1 : start;
+            }
+
             var seenYears = new HashSet<int>();
-            foreach (Match m in matches)
+            for (int i = 0; i < years.Count; i++)
             {
-                int yr = int.Parse(m.Value, Ci);
+                int yr = int.Parse(years[i].Value, Ci);
                 if (yr < p.Identity.BirthYear + 12 || yr > 2026 || !seenYears.Add(yr)) continue;
-                int start = Math.Max(0, m.Index - 45);
-                int len = Math.Min(cleaned.Length - start, 180);
-                string snippet = cleaned.Substring(start, len).Trim();
-                bool setback = Regex.IsMatch(snippet, @"lost|fail|debt|quit|killed|ran out|pain|bankrupt", RegexOptions.IgnoreCase);
-                bool breakthrough = Regex.IsMatch(snippet, @"raised|sold|deal|launch|built|award|graduat|happy|freedom|startup|ai", RegexOptions.IgnoreCase);
-                p.Timeline.Add(new LifeChapter
-                {
-                    Year = yr,
-                    EndYear = yr,
-                    Title = (breakthrough ? "Breakthrough" : setback ? "Setback / Pivot" : "Chapter") + " (" + yr + ")",
-                    Category = breakthrough ? "venture" : setback ? "setback" : "milestone",
-                    EconomicLevel = Mathf.Clamp01(p.Financial.IncomePercentile + (breakthrough ? .12f : setback ? -.12f : 0f)),
-                    Happiness = breakthrough ? .78f : setback ? .35f : .58f,
-                    Agency = breakthrough ? .74f : setback ? .38f : .55f,
-                    FameSignal = Mathf.Clamp01(p.Fame.FamePercentileInCloud),
-                    Summary = snippet,
-                    JevCausalRole = breakthrough ? "breakthrough" : setback ? "trap_or_drag" : "pivot",
-                });
+                // its own words end where those of another year begin
+                int next = i + 1;
+                while (next < years.Count && years[next].Value == years[i].Value) next++;
+                int end = next < years.Count ? starts[next] : cleaned.Length;
+                string own = Regex.Replace(cleaned.Substring(starts[i], end - starts[i]).Trim(), @"[\s,;]*\b(?:and|then|but|so)$", "", RegexOptions.IgnoreCase);
+                string snippet = Words(own.TrimEnd(' ', ',', ';'), 180);
+                p.Timeline.Add(new LifeChapter { Year = yr, EndYear = yr, Title = Words(snippet, 44), Category = "milestone", Summary = snippet });
             }
-            if (p.Timeline.Count == 0)
-            {
-                p.Timeline.Add(new LifeChapter
-                {
-                    Year = 2026, EndYear = 2026, Title = "Present Frontier (2026)", Category = "milestone",
-                    EconomicLevel = p.Financial.IncomePercentile, Happiness = .60f, Agency = .55f,
-                    Summary = string.IsNullOrEmpty(cleaned) ? "Enter years like 2016, 2020, 2026 in your story to plot milestones." : cleaned
-                });
-            }
+
             p.Timeline.Sort((a, b) => a.Year.CompareTo(b.Year));
-
-            // Generate baseline 2026-2027 intelligence from ActorPredictor Jev priors
-            ActorPredictor.Priors priors = ActorPredictor.LoadPriors();
-            var fameTier = priors?.FameTier(p.Fame.FameTierId);
-            p.Intelligence.ValueCaptureScore = Mathf.Clamp(30 + 60 * p.Financial.IncomePercentile, 15, 95);
-            p.Intelligence.AutonomyScore = Mathf.Clamp(25 + 65 * p.Financial.FinancialAutonomy, 15, 95);
-            p.Intelligence.HappinessScore = Mathf.Clamp(35 + 35 * p.Financial.FinancialAutonomy + 30 * ((fameTier?.Happiness.Score ?? 2.3f) / 4f), 20, 95);
-            p.Intelligence.ProsperityScore = 0.5f * p.Intelligence.ValueCaptureScore + 0.5f * p.Intelligence.HappinessScore;
-            p.Intelligence.MacroSummary = "Late-Nov 2026 Frontier · US GDP $33.01T SAAR (+4.3% Q3) · Fed 3.75%-4.00% · 30-yr Mortgage 7.28%";
-            p.Intelligence.FameVsHappinessNote = fameTier != null
-                ? $"Visibility tier: {fameTier.Name} (Jev mobility {fameTier.MobilityBoost.Score:0.0}/4, happiness {fameTier.Happiness.Score:0.0}/4, autonomy {fameTier.Autonomy.Score:0.0}/4)."
-                : "Position inside a high-margin digital or AI economic river to build portable runway.";
-
-            p.Rivers.Add(new EconomicRiver
-            {
-                Id = "direct_ai_offer", Name = "High-Signal AI / Specialized Consulting River", IndustryId = "software",
-                ChannelId = "operating_business", Stage = "immediate", MonthlyPotentialLow = monthlyTargetBurn * 1.1,
-                MonthlyPotentialHigh = monthlyTargetBurn * 2.6, TimeToCashMonths = 2, AutonomyFit = .82f,
-                JevVerdict = "prioritize_now", JevCashViability = 3.2f, JevParetoUpside = 2.6f, JevAutonomyFit = 3.1f, JevCompositeScore = 2.95f,
-                Why = "Fastest path to portable cashflow above monthly burn in the late-2026 US AI productivity wave."
-            });
-            p.Rivers.Add(new EconomicRiver
-            {
-                Id = "scalable_ip", Name = "Scalable Digital Product / Software Equity River", IndustryId = "software",
-                ChannelId = "business_equity", Stage = "compounding", MonthlyPotentialLow = monthlyTargetBurn * 0.5,
-                MonthlyPotentialHigh = monthlyTargetBurn * 5.0, TimeToCashMonths = 9, AutonomyFit = .92f,
-                JevVerdict = "build_as_option", JevCashViability = 2.0f, JevParetoUpside = 3.4f, JevAutonomyFit = 3.5f, JevCompositeScore = 2.78f,
-                Why = "Converts cash surplus and domain expertise into non-linear Pareto upside without trading hours forever."
-            });
-            p.Rivers.Add(new EconomicRiver
-            {
-                Id = "organic_distribution", Name = "Domain-Specialist Organic Audience & Network", IndustryId = "internet",
-                ChannelId = "niche_audience", Stage = "leverage", MonthlyPotentialLow = monthlyTargetBurn * 0.3,
-                MonthlyPotentialHigh = monthlyTargetBurn * 1.8, TimeToCashMonths = 4, AutonomyFit = .88f,
-                JevVerdict = "build_as_option", JevCashViability = 2.1f, JevParetoUpside = 2.5f, JevAutonomyFit = 3.3f, JevCompositeScore = 2.48f,
-                Why = "Leverages the Jev peak-happiness visibility band (domain specialist) for warm inbound deal flow."
-            });
-
-            p.Intelligence.Decisions.Add(new StrategicDecision
-            {
-                Rank = 1, Horizon = "Now (Q4 2026)", Title = "Establish portable cashflow exceeding monthly target burn",
-                Action = $"Focus on 1-2 direct-revenue offers in AI, specialized consulting, or digital IP to cover ${monthlyTargetBurn:N0}/mo before scaling side projects.",
-                RiverSiphoned = "2026 US AI & digital value-capture wave",
-                ExpectedMonthlyImpact = $"${monthlyTargetBurn * 1.2:N0}+/mo",
-                JevPriorityScore = 3.7f, JevHappinessAlignment = 3.4f,
-            });
-            p.Intelligence.Decisions.Add(new StrategicDecision
-            {
-                Rank = 2, Horizon = "2027", Title = "Convert surplus cashflow into scalable equity & geographic autonomy",
-                Action = "Cap uncompensated side projects, automate delivery, and compound surplus above burn into scalable software IP or liquid index assets.",
-                RiverSiphoned = "Scalable digital equity & global cost-of-living arbitrage",
-                ExpectedMonthlyImpact = "2-5x Pareto equity optionality",
-                JevPriorityScore = 3.3f, JevHappinessAlignment = 3.5f,
-            });
-            p.Intelligence.Scenarios.Add(new ScenarioPath { Id = "climb", Name = "Focused River Siphoning (Recommended)", Probability = .50f, EndEconomicLevel = Mathf.Clamp01(p.Financial.IncomePercentile + .28f), EndHappiness = .86f, EndFame = Mathf.Clamp01(p.Fame.FamePercentileInCloud + .15f), ColorRole = "gold", Summary = "Focused monetization builds runway and autonomy." });
-            p.Intelligence.Scenarios.Add(new ScenarioPath { Id = "steady", Name = "Incremental Compounding", Probability = .30f, EndEconomicLevel = Mathf.Clamp01(p.Financial.IncomePercentile + .12f), EndHappiness = .70f, EndFame = p.Fame.FamePercentileInCloud, ColorRole = "cyan", Summary = "Gradual climb with lower variance." });
-            p.Intelligence.Scenarios.Add(new ScenarioPath { Id = "drift", Name = "Status Quo Drift", Probability = .20f, EndEconomicLevel = Math.Max(.1f, p.Financial.IncomePercentile - .05f), EndHappiness = .42f, EndFame = p.Fame.FamePercentileInCloud, ColorRole = "rose", Summary = "Unfocused execution leaves autonomy constrained." });
             return p;
+        }
+
+        /// <summary>The first words of a text, at most so many letters, cut at a word.</summary>
+        static string Words(string text, int most)
+        {
+            if (text.Length <= most) return text;
+            int cut = text.LastIndexOf(' ', most);
+            return text.Substring(0, cut > 0 ? cut : most).TrimEnd(',', ';', ':', '.', ' ');
         }
 
         /// <summary>Why this may not be saved there; null where it may.</summary>
@@ -647,15 +631,23 @@ namespace Why.Personal
 
         /// <summary>
         /// Saves a profile strictly to an offline local path (defaults to <c>~/.why-personal/profile.json</c> outside Git). A file that
-        /// lies there is kept beside it; where it may not be saved, it throws and says why.
+        /// lies there is kept beside it, as <paramref name="kept"/> says (null: none lay there); where it may not be saved, it throws and
+        /// says why. What is not told is not written.
         /// </summary>
-        public static string SaveOffline(PersonalProfile p, string path = null)
+        public static string SaveOffline(PersonalProfile p, string path = null) => SaveOffline(p, path, out _);
+
+        public static string SaveOffline(PersonalProfile p, string path, out string kept)
         {
+            kept = null;
             string dst = string.IsNullOrWhiteSpace(path) ? DefaultOfflinePath() : path.Trim();
             string why = Refused(p, dst);
             if (why != null) throw new InvalidOperationException(why);
             Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(dst)));
-            if (File.Exists(dst)) File.Copy(dst, dst + ".before-" + DateTime.Now.ToString("yyyyMMdd-HHmmss-fff", Ci), false);
+            if (File.Exists(dst))
+            {
+                kept = dst + ".before-" + DateTime.Now.ToString("yyyyMMdd-HHmmss-fff", Ci);
+                File.Copy(dst, kept, false);
+            }
             var root = new JObject
             {
                 ["schemaVersion"] = SchemaVersionCurrent,
@@ -727,15 +719,29 @@ namespace Why.Personal
                     ["scenarioPaths"] = JArray.FromObject(p.Intelligence.Scenarios, new JsonSerializer { ContractResolver = new Newtonsoft.Json.Serialization.CamelCasePropertyNamesContractResolver() }),
                 },
             };
+            Prune(root);
             File.WriteAllText(dst, root.ToString(Formatting.Indented) + "\n");
             p.SourcePath = dst;
             return dst;
         }
 
-        static string Str(JToken t, string def) => t != null && t.Type != JTokenType.Null ? (string)t : def;
-        static int Int(JToken t, int def) => t != null && t.Type != JTokenType.Null ? (int)t : def;
-        static float Flt(JToken t, float def) => t != null && t.Type != JTokenType.Null ? (float)t : def;
-        static double Dbl(JToken t, double def) => t != null && t.Type != JTokenType.Null ? (double)t : def;
+        /// <summary>Takes out what says nothing: nulls, empty words, empty lists and groups.</summary>
+        static void Prune(JToken token)
+        {
+            var parts = new List<JToken>(token.Children());
+            foreach (JToken part in parts)
+            {
+                JToken value = part is JProperty property ? property.Value : part;
+                Prune(value);
+                if (value.Type == JTokenType.Null || value.Type == JTokenType.String && ((string)value).Length == 0 ||
+                    value is JContainer all && all.Count == 0) part.Remove();
+            }
+        }
+
+        static string Str(JToken t) => t != null && t.Type != JTokenType.Null ? (string)t : "";
+        static int? Int(JToken t) => t != null && t.Type != JTokenType.Null ? (int?)t : null;
+        static float? Flt(JToken t) => t != null && t.Type != JTokenType.Null ? (float?)t : null;
+        static double? Dbl(JToken t) => t != null && t.Type != JTokenType.Null ? (double?)t : null;
         static void ReadStrings(JToken arr, List<string> dst)
         {
             if (arr is not JArray a) return;

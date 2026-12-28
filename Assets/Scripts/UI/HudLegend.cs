@@ -66,7 +66,7 @@ namespace Why.UI
         };
 
         const string PersonalGrammar =
-            "Left to right: deep-time spine → your life chapters → 2026 frontier → 2027+ Jev-ranked predictive branches.\nVertical altitude: economic quintile (floor) & logarithmic Instagram follower cloud (above).\nAll personal data stays 100% offline (~/.why-personal/profile.json), never committed to Git.";
+            "Left to right: deep-time spine → your life chapters → 2026 frontier → branches into 2027 and after.\nVertical altitude: economic quintile (floor) & logarithmic Instagram follower cloud (above).\nAll personal data stays 100% offline (~/.why-personal/profile.json), never committed to Git.";
 
         /// <summary>Space between swatches (tighter in the economy, which has more of them).</summary>
         const float EconomyItemGap = 13f;

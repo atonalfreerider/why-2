@@ -147,6 +147,14 @@ namespace Why.Personal
 
                 shown = (LifePicture)(-1);
             });
+            // for pictures of what is said where little is told: the made-up person with a name, a birth year and chapters without levels
+            FrontierShots.Setting("told", word =>
+            {
+                if (word != "bare" || !PersonalProfile.Pictured || !LifeDesk.Past.IsSample) return;
+                LifeDesk.Past = LifeDesk.Past.Bare();
+                PersonalCausalityLayer.Instance?.SetProfile(LifeDesk.Past);
+                shown = (LifePicture)(-1);
+            });
             FrontierShots.Setting("card", word =>
             {
                 if (!(LifeDesk.Now is ILifeCard c)) return;

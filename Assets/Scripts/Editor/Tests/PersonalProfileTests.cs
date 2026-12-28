@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Text.RegularExpressions;
 using NUnit.Framework;
 using UnityEngine;
 using Why.Personal;
@@ -26,41 +29,185 @@ namespace Why.Tests
             Assert.Greater(p.Intelligence.Scenarios.Count, 1, "Sample must contain branching future scenarios");
 
             // Sanity-check score bounds
-            Assert.GreaterOrEqual(p.Financial.IncomePercentile, 0f);
-            Assert.LessOrEqual(p.Financial.IncomePercentile, 1f);
-            Assert.GreaterOrEqual(p.Motives.FearShare + p.Motives.DesireShare, 0.9f);
-            Assert.LessOrEqual(p.Motives.FearShare + p.Motives.DesireShare, 1.1f);
+            Assert.GreaterOrEqual(p.Financial.IncomePercentile.Value, 0f);
+            Assert.LessOrEqual(p.Financial.IncomePercentile.Value, 1f);
+            Assert.GreaterOrEqual(p.Motives.FearShare.Value + p.Motives.DesireShare.Value, 0.9f);
+            Assert.LessOrEqual(p.Motives.FearShare.Value + p.Motives.DesireShare.Value, 1.1f);
             foreach (var r in p.Rivers)
             {
-                Assert.GreaterOrEqual(r.JevCompositeScore, 0f);
-                Assert.LessOrEqual(r.JevCompositeScore, 4f);
+                Assert.GreaterOrEqual(r.JevCompositeScore.Value, 0f);
+                Assert.LessOrEqual(r.JevCompositeScore.Value, 4f);
             }
         }
 
         [Test]
-        public void BuildFromUnpunctuatedNarrativeExtractsYearsAndProducesBranches()
+        public void TheMadeUpPersonReadsAsBefore()
+        {
+            PersonalProfile p = PersonalProfile.LoadActive(forceSample: true);
+            string overview = PersonalPanel.OverviewText(p), decisions = PersonalPanel.DecisionsText(p);
+            string ways = PersonalPanel.WaysText(p), story = PersonalPanel.StoryText(p);
+            StringAssert.Contains("</b> · age 35 · Austin, Texas", overview);
+            StringAssert.Contains("Value Capture <b>72/100</b> · Happiness <b>79/100</b> · Autonomy <b>74/100</b>", overview);
+            StringAssert.Contains("Income <b>68%ile</b> · NW <b>$140K</b> · Target Burn <b>$5,200/mo</b>", overview);
+            StringAssert.Contains("<b>14.2K</b> followers (domain specialist) · 95 mutuals · <b>4</b> global cloud bridges", overview);
+            StringAssert.Contains("(p=52%): Econ 84%, Happy 86%", overview);
+            StringAssert.DoesNotContain("not told", overview + decisions + ways + story);
+            StringAssert.Contains("Scored by Jev", decisions);
+            StringAssert.Contains("Jev Priority 3.8/4 · Happiness 3.4/4", decisions);
+            StringAssert.Contains("Scored by Jev", ways);
+            StringAssert.Contains("Jev composite <b>3.40/4</b> (Cash 3.7, Pareto 3.1, Auto 3.2)", ways);
+            StringAssert.Contains("Econ 22% · Happy 68% · Jev Leverage 3.1/4", story);
+        }
+
+        [Test]
+        public void ATypedStoryKeepsOnlyWhatWasTyped()
         {
             string rawTranscript =
                 "so i was born in 1991 and in 2013 i graduated college and moved to chicago for an engineering job " +
-                "then in 2019 i founded a small automation software consultancy and grew my savings " +
-                "and in 2024 i got really tired of client churn and started building an AI workflow tool " +
-                "now in 2026 i want to hit ten thousand a month in remote product revenue and live abroad";
+                "then in 2019 i founded a small automation software consultancy and lost my savings " +
+                "and in 2024 i got really tired of client churn and started building an AI workflow tool";
 
-            PersonalProfile p = PersonalProfile.BuildFromNarrative(
-                "Jordan Synthetic", 1991, 95000, 120000, 5000, 18500, rawTranscript);
+            PersonalProfile p = PersonalProfile.BuildFromNarrative("Jordan Synthetic", 1991, 95000, null, null, 18500, rawTranscript);
 
-            Assert.IsNotNull(p);
             Assert.AreEqual("Jordan Synthetic", p.Identity.DisplayName);
             Assert.AreEqual(1991, p.Identity.BirthYear);
-            Assert.AreEqual("domain_specialist", p.Fame.FameTierId);
-            Assert.GreaterOrEqual(p.Timeline.Count, 3, "Should extract 2013, 2019, 2024 chapters from unpunctuated prose");
-            Assert.GreaterOrEqual(p.Rivers.Count, 2);
-            Assert.GreaterOrEqual(p.Intelligence.Decisions.Count, 2);
-            Assert.AreEqual(3, p.Intelligence.Scenarios.Count);
+            Assert.AreEqual(95000, p.Financial.AnnualIncome);
+            Assert.AreEqual(18500, p.Fame.Followers);
+            Assert.IsNull(p.Identity.Age);
+            Assert.IsNull(p.Financial.NetWorth);
+            Assert.IsNull(p.Financial.MonthlyTargetBurn);
+            Assert.IsNull(p.Financial.IncomePercentile);
+            Assert.IsFalse(p.Motives.Told);
+            Assert.AreEqual("", p.Fame.FameTierId);
+            Assert.AreEqual(3, p.Timeline.Count, "one chapter for each year after childhood");
+            foreach (PersonalProfile.LifeChapter c in p.Timeline)
+            {
+                Assert.LessOrEqual(c.Title.Length, 44);
+                StringAssert.StartsWith(c.Title, c.Summary);
+                StringAssert.Contains(c.Summary, rawTranscript);
+                Assert.AreEqual("milestone", c.Category);
+                Assert.IsNull(c.EconomicLevel);
+                Assert.IsNull(c.Happiness);
+                Assert.AreEqual("", c.JevCausalRole);
+            }
+            // a year's words are its own: from its clause to the next year's
+            Assert.AreEqual("in 2013 i graduated college and moved to chicago for an engineering job", p.Timeline[0].Summary);
+            Assert.AreEqual("in 2019 i founded a small automation software consultancy and lost my savings", p.Timeline[1].Summary);
+            Assert.AreEqual("in 2024 i got really tired of client churn and started building an AI workflow tool", p.Timeline[2].Summary);
+            var written = PersonalProfile.BuildFromNarrative("", null, null, null, null, null,
+                "I moved to Boston in 2012. It was cold. Sara and I opened a shop in 2018.");
+            Assert.AreEqual("I moved to Boston in 2012. It was cold.", written.Timeline[0].Summary);
+            Assert.AreEqual("Sara and I opened a shop in 2018.", written.Timeline[1].Summary);
+            Assert.AreEqual(0, p.Rivers.Count + p.Intelligence.Decisions.Count + p.Intelligence.Scenarios.Count);
+            Assert.IsNull(p.Intelligence.HappinessScore);
+            Assert.AreEqual(PersonalPanel.NothingWorkedOut, PersonalPanel.WaysText(p));
+            Assert.AreEqual(PersonalPanel.NothingWorkedOut, PersonalPanel.DecisionsText(p));
+            StringAssert.DoesNotContain("Jev", Words(p));
+        }
 
-            float probSum = 0f;
-            foreach (var s in p.Intelligence.Scenarios) probSum += s.Probability;
-            Assert.AreEqual(1f, probSum, 0.05f, "Scenario probabilities should sum to ~1");
+        const string BareFile = @"{""identity"":{""displayName"":""Nobody Atall""},
+            ""timeline"":[{""year"":2015,""title"":""A first thing""},{""year"":2019,""title"":""A second thing""}]}";
+
+        /// <summary>All the words of the drawer's four tabs.</summary>
+        static string Words(PersonalProfile p) => PersonalPanel.OverviewText(p) + "\n" + PersonalPanel.DecisionsText(p) + "\n" +
+                                                   PersonalPanel.WaysText(p) + "\n" + PersonalPanel.StoryText(p);
+
+        static void AssertBare(PersonalProfile p)
+        {
+            Assert.IsNull(p.Identity.BirthYear);
+            Assert.IsNull(p.Identity.Age);
+            Assert.AreEqual("", p.Identity.Location + p.Identity.HomeRegion + p.Identity.Bio);
+            Assert.IsNull(p.Financial.AnnualIncome);
+            Assert.IsNull(p.Financial.MonthlyTargetBurn);
+            Assert.IsNull(p.Financial.IncomePercentile);
+            Assert.IsNull(p.Fame.Followers);
+            Assert.IsNull(p.Intelligence.ValueCaptureScore);
+            Assert.IsFalse(p.Motives.Told);
+            Assert.AreEqual(2, p.Timeline.Count);
+            foreach (PersonalProfile.LifeChapter c in p.Timeline)
+            {
+                Assert.IsNull(c.EndYear);
+                Assert.IsNull(c.EconomicLevel);
+                Assert.IsNull(c.Happiness);
+                Assert.IsNull(c.JevEconomicLeverage);
+                Assert.AreEqual("", c.JevCausalRole + c.Category + c.IndustryId);
+            }
+
+            string words = Words(p);
+            StringAssert.Contains("not told", words);
+            StringAssert.DoesNotContain("Jev", words);
+            // no number but the years the file holds
+            string plain = Regex.Replace(words, "<[^>]+>", "").Replace("2015", "").Replace("2019", "");
+            Assert.IsFalse(Regex.IsMatch(plain, @"\d"), plain);
+        }
+
+        [Test]
+        public void ABareFileShowsNoNumberAndSavingAddsNone()
+        {
+            PersonalProfile p = PersonalProfile.Parse(BareFile);
+            AssertBare(p);
+
+            string folder = Path.Combine(Path.GetTempPath(), "why-bare-" + System.Guid.NewGuid().ToString("N"));
+            string file = Path.Combine(folder, "profile.json");
+            try
+            {
+                PersonalProfile.SaveOffline(p, file, out string kept);
+                Assert.IsNull(kept);
+                string saved = File.ReadAllText(file);
+                StringAssert.DoesNotContain("null", saved);
+                StringAssert.DoesNotContain("\"\"", saved);
+                StringAssert.DoesNotContain("[]", saved);
+                StringAssert.DoesNotContain("{}", saved);
+                StringAssert.DoesNotContain("financialState", saved);
+                PersonalProfile again = PersonalProfile.TryLoadFile(file);
+                AssertBare(again);
+                Assert.AreEqual(Words(p), Words(again));
+
+                PersonalProfile.SaveOffline(again, file, out kept);
+                Assert.AreEqual(saved, File.ReadAllText(kept), "the file that lay there is kept beside it");
+            }
+            finally
+            {
+                if (Directory.Exists(folder)) Directory.Delete(folder, true);
+            }
+        }
+
+        [Test]
+        public void JevIsNamedOnlyBesideWhatTheFileHoldsInHisFields()
+        {
+            PersonalProfile p = PersonalProfile.Parse(@"{""projectsAndRivers"":[
+                {""name"":""Scored way"",""jevCompositeScore"":3.1},{""name"":""Other way"",""why"":""because""}],
+                ""jevMeta"":{""used"":true,""model"":""m""}}");
+            string[] parts = PersonalPanel.WaysText(p).Split(new[] { "\n\n" }, System.StringSplitOptions.RemoveEmptyEntries);
+            var named = new List<string>();
+            foreach (string part in parts)
+            {
+                if (part.Contains("Jev")) named.Add(part);
+            }
+
+            Assert.AreEqual(2, named.Count, "the line under the heading and the one row");
+            StringAssert.Contains("Scored by Jev", named[0]);
+            StringAssert.Contains("Scored way", named[1]);
+            StringAssert.Contains("Jev composite <b>3.10/4</b>", named[1]);
+            StringAssert.Contains("<b>Other way</b>\n<size=86%><color=#9AB0C8>because", PersonalPanel.WaysText(p));
+            StringAssert.DoesNotContain("Jev", PersonalPanel.OverviewText(p) + PersonalPanel.DecisionsText(p) + PersonalPanel.StoryText(p));
+        }
+
+        [Test]
+        public void TheBareMadeUpPersonHasANameABirthYearAndChaptersOnly()
+        {
+            PersonalProfile whole = PersonalProfile.LoadActive(forceSample: true), p = whole.Bare();
+            Assert.AreEqual(whole.Identity.DisplayName, p.Identity.DisplayName);
+            Assert.AreEqual(whole.Identity.BirthYear, p.Identity.BirthYear);
+            Assert.AreEqual(whole.Timeline.Count, p.Timeline.Count);
+            Assert.IsNull(p.Identity.Age);
+            Assert.IsNull(p.Financial.IncomePercentile);
+            Assert.IsNull(p.Fame.Followers);
+            foreach (PersonalProfile.LifeChapter c in p.Timeline) Assert.IsNull(c.EconomicLevel);
+            StringAssert.Contains("born 1991", PersonalPanel.OverviewText(p));
+            StringAssert.Contains("Money: not told.", PersonalPanel.OverviewText(p));
+            StringAssert.Contains("What you fear and want: not told.", PersonalPanel.OverviewText(p));
+            StringAssert.DoesNotContain("Jev", Words(p));
         }
 
         [Test]

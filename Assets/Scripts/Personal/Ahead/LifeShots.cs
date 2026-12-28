@@ -13,7 +13,8 @@ namespace Why.Personal
     /// <c>python3 Tools/look/look.py shots LIST --scene personal</c>. A line is a name and words, as in <see cref="FrontierShots"/>:
     /// <c>name view=narrow year=2 wait=2</c>. Here <c>view=ways|narrow|came|before</c>, <c>yaw= pitch= dist=</c> (from where the picture
     /// stands), <c>closer=.5</c>, <c>wait=</c>, <c>after=</c> (seconds of the pictures' own clock), <c>film=pictures,seconds between</c>,
-    /// <c>mouse= press= twice= scroll= key= type=</c> (<see cref="FrontierHands"/>), <c>then=</c>, <c>cost=0</c>, <c>bare=1</c>; every other word
+    /// <c>mouse= press= twice= scroll= key= type=</c> (<see cref="FrontierHands"/>), <c>then=</c>, <c>cost=0</c>, <c>bare=1</c> (no words on the
+    /// screen), <c>told=bare</c> (a life of which little is told); every other word
     /// belongs to a picture that told it (<see cref="FrontierShots.Setting"/>).
     /// </summary>
     [GraphScenes(GraphScene.Personal)]

@@ -427,6 +427,11 @@ The Tree has words of its own: `mode=why` or `next`, `node=nvidia` (`none` lets 
 `stop=electricity month=3` (or a land, `TWN`), `fate=10` (years ahead, for the node that is picked), `person=hospital-nurse`, `door=future`,
 `year=1900`. Only one of them has the stage at a time.
 
+"Your life" has words of its own (`look.py shots LIST --scene personal`, the made-up person only): `view=ways` (or `narrow`, `came`,
+`before`), `way=job`, `date=4`, `year=2`, `place=0`, `chapter=2`, `card=1`. `told=bare` shows the made-up person with a name, a birth year and
+the chapters without levels, and nothing else, to see what is said where little is told; it is made from the sample, never from an own
+file, and holds for the rest of its group of lines.
+
 ### Data
 
 `Tools/frontier/build_hegemony.py` turns the gathered shares of power into `hegemony.json` and tests the rule for the years ahead.

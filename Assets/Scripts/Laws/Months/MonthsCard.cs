@@ -1,0 +1,289 @@
+using System;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+using Why.Frontier;
+using Why.UI;
+
+namespace Why.Laws
+{
+    /// <summary>
+    /// What stands on the card of a line or of a question of "Six months", under its name: where it stands and what may come, or the chance,
+    /// with a rail in the manner of "What we said" (<see cref="SaidRail"/>); what hangs on what; and behind "more" the small print. Made once,
+    /// laid out for the one that is shown.
+    /// </summary>
+    internal sealed class MonthsCard : ICardPart
+    {
+        const int Grains = 40;
+        const float RailHigh = 34, Large = 20, Usual = 15.5f, Small = 14;
+
+        /// <summary>Its width on a wide screen's card.</summary>
+        public float Wide => 420;
+
+        MonthsBook book;
+        MonthsLayer.Road road;
+        MonthsLayer.Plate plate;
+
+        /// <summary>The small print is asked for.</summary>
+        bool more;
+
+        RectTransform box;
+        readonly List<TextMeshProUGUI> texts = new List<TextMeshProUGUI>();
+        readonly List<FrontierWord> links = new List<FrontierWord>();
+        readonly List<Image> stones = new List<Image>(), bars = new List<Image>();
+        int text, link, stone, bar;
+
+        public Card Line(MonthsBook of, MonthsLayer.Road r)
+        {
+            if (r != road) more = false;
+            (book, road, plate) = (of, r, null);
+            return new Card { Title = r.Data.name, Subtitle = r.Data.group + (of.trial ? " \u00B7 trial numbers" : ""), Text = r.Data.say, Accent = Ink(r.Tier), Whole = true, Part = this };
+        }
+
+        public Card Question(MonthsBook of, MonthsLayer.Plate p)
+        {
+            if (p != plate) more = false;
+            (book, road, plate) = (of, null, p);
+            return new Card { Title = p.Data.text, Subtitle = p.Data.group + (of.trial ? " \u00B7 trial numbers" : ""), Accent = Ink(p.Tier), Whole = true, Part = this };
+        }
+
+        /// <summary>The colour of what a thing is made of, as it can be read on the dark; money is grey.</summary>
+        static Color Ink(int tier) => tier == ClockMesh.White ? new Color(0.74f, 0.77f, 0.83f) : SaidRail.Ink(tier);
+
+        // ------------------------------------------------------------------ its pieces
+
+        TextMeshProUGUI Text(string says, float size, Color color, bool bold = false)
+        {
+            if (text == texts.Count) texts.Add(SaidRail.Words(box, "Text", size, color));
+            TextMeshProUGUI t = texts[text++];
+            t.gameObject.SetActive(true);
+            t.fontSize = size;
+            t.color = color;
+            t.fontStyle = bold ? FontStyles.Bold : FontStyles.Normal;
+            t.alignment = TextAlignmentOptions.TopLeft;
+            t.text = says;
+            return t;
+        }
+
+        /// <summary>A line or a few of text; returns how far down it reaches.</summary>
+        float Put(string says, float size, Color color, float y, float width, float x = 0, bool bold = false)
+        {
+            if (string.IsNullOrEmpty(says)) return y;
+            TextMeshProUGUI t = Text(says, size, color, bold);
+            Vector2 whole = FrontierUi.Balanced(t, width - x);
+            HudKit.PlaceTopLeft(t.rectTransform, x, y, whole);
+            return y + whole.y;
+        }
+
+        /// <summary>Words that lead on.</summary>
+        float Link(string says, float size, Color color, float y, float width, Action act, float x = 0)
+        {
+            if (link == links.Count)
+            {
+                FrontierWord made = new FrontierWord(box, "Link", "Link", size, color, null);
+                FrontierUi.Bare(made.Text);
+                links.Add(made);
+            }
+
+            FrontierWord w = links[link++];
+            w.Rect.gameObject.SetActive(true);
+            w.Text.textWrappingMode = TextWrappingModes.Normal;
+            w.Text.alignment = TextAlignmentOptions.TopLeft;
+            w.Text.fontSize = size;
+            w.Text.text = says;
+            w.Text.color = w.Rest = color;
+            w.Act = act;
+            w.Reach = 2;
+            Vector2 whole = FrontierUi.Balanced(w.Text, width - x);
+            HudKit.PlaceTopLeft(w.Rect, x, y, whole);
+            return y + whole.y;
+        }
+
+        /// <summary>A square on its corner, with its middle there.</summary>
+        void Stone(float x, float y, float size, Color color, float turn = 45, bool hollow = false)
+        {
+            if (stone == stones.Count) stones.Add(SaidRail.Diamond(box, "Stone", color));
+            Image i = stones[stone++];
+            i.gameObject.SetActive(true);
+            i.color = color;
+            RectTransform r = i.rectTransform;
+            r.anchorMin = r.anchorMax = new Vector2(0, 1);
+            r.pivot = new Vector2(0.5f, 0.5f);
+            r.anchoredPosition = new Vector2(x, -y);
+            r.sizeDelta = new Vector2(size, size);
+            r.localRotation = Quaternion.Euler(0, 0, turn);
+            if (hollow) Stone(x, y, size - 4.5f, new Color(0.075f, 0.075f, 0.082f));
+        }
+
+        void Bar(float x, float y, float wide, float high, Color color)
+        {
+            if (bar == bars.Count) bars.Add(SaidRail.Block(box, "Bar", color));
+            Image i = bars[bar++];
+            i.gameObject.SetActive(true);
+            i.color = color;
+            HudKit.PlaceTopLeft(i.rectTransform, x, y, new Vector2(wide, high));
+        }
+
+        static readonly Color RailColor = new Color(0.62f, 0.64f, 0.70f, 0.35f);
+
+        // ------------------------------------------------------------------ laid out
+
+        public float Build(RectTransform card, float x, float y, float width)
+        {
+            if (box == null) box = UiFactory.Rect(card, "Six months");
+            if (box.parent != card) box.SetParent(card, false);
+            box.gameObject.SetActive(true);
+            text = link = stone = bar = 0;
+            foreach (TextMeshProUGUI t in texts) t.gameObject.SetActive(false);
+            foreach (FrontierWord w in links) w.Rect.gameObject.SetActive(false);
+            foreach (Image i in stones) i.gameObject.SetActive(false);
+            foreach (Image i in bars) i.gameObject.SetActive(false);
+            float high = road != null ? OfLine(width) : plate != null ? OfQuestion(width) : 0;
+            HudKit.PlaceTopLeft(box, x, y, new Vector2(width, high));
+            return high;
+        }
+
+        float OfLine(float width)
+        {
+            MonthsBook.Line l = road.Data;
+            (string low, string high) = MonthsNumbers.Range(l);
+            float h = Put(MonthsNumbers.Now(l) + " now", Large, FrontierUi.Bright, 0, width) + 3;
+            string until = MonthsNumbers.Day(book.until);
+            h = Put(MonthsNumbers.Middle(l, false) + " by " + until.Substring(0, until.LastIndexOf(' ')), Large, FrontierUi.Bright, h, width) + 5;
+            h = Put("Eight times of ten between " + low + " and " + high + ".", Usual, FrontierUi.Plain, h, width) + 12;
+            h = Rail(l, low, high, h, width) + 14;
+            // on a phone the picture needs the room: the rest waits behind "more"
+            if (ScreenLayout.IsPortrait && !more) return More("more \u203A", h);
+            if (book.laws.TryGetValue(l.law, out string law)) h = Put(law, Usual, FrontierUi.Plain, h, width) + 12;
+            int asks = 0;
+            foreach (string id in l.asks)
+            {
+                MonthsLayer.Plate p = MonthsLayer.Now.PlateOf(id);
+                if (p == null || asks++ == 3) continue;
+                h = Link("<color=#FFFFFF>" + MonthsNumbers.Chance(p.Data.said) + "</color>  " + p.Data.text + " \u203A", Usual, FrontierUi.Plain, h, width, () => FrontierState.Picked = p.Pick) + 9;
+            }
+
+            if (!more) return More("more \u203A", h);
+            h = Put(l.full, Small, FrontierUi.Quiet, h + 2, width) + 6;
+            h = Put("Last counted on " + MonthsNumbers.Day(l.of) + ".", Small, FrontierUi.Quiet, h, width) + 6;
+            h = Source(l.source, l.url, h, width) + 4;
+            return More("less", h);
+        }
+
+        float OfQuestion(float width)
+        {
+            MonthsBook.Ask a = plate.Data;
+            float h = Put(MonthsNumbers.Chance(a.said), 32, FrontierUi.Bright, 0, width, 0, true) + 8;
+
+            // the rail from no to yes, with a mark for each voice
+            const float Inset = 9;
+            float run = width - 2 * Inset, mid = h + 0.5f * RailHigh;
+            Bar(Inset, mid - 1, run, 2, RailColor);
+            Bar(Inset - 1, mid - 7, 2, 14, RailColor);
+            Bar(Inset + run - 1, mid - 7, 2, 14, RailColor);
+            Color ours = new Color(0.95f, 0.96f, 1f), market = SaidRail.Ink(ClockMesh.Steel), others = SaidRail.Ink(ClockMesh.Mind);
+            List<(float p, string says, Color color, bool hollow)> voices = new List<(float, string, Color, bool)>();
+            if (a.reader.HasValue) voices.Add((a.reader.Value, "The machine that read everything", ours, true));
+            if (a.others.HasValue) voices.Add((a.others.Value, "Those with a counted record", others, false));
+            if (a.market.HasValue) voices.Add((a.market.Value, "The market", market, false));
+            if (a.ours.HasValue) voices.Add((a.ours.Value, "Ours", ours, false));
+            foreach ((float p, string _, Color color, bool hollow) in voices) Stone(Inset + p * run, mid, hollow ? 13 : 12, color, 45, hollow);
+            h += RailHigh;
+            float line = Put("no", Small, FrontierUi.Quiet, h, width);
+            TextMeshProUGUI yes = Text("yes", Small, FrontierUi.Quiet);
+            Vector2 wide = HudKit.Measure(yes, "yes");
+            HudKit.PlaceTopLeft(yes.rectTransform, width - wide.x, h, wide);
+            h = line + 9;
+            for (int i = voices.Count - 1; i >= 0; i--)
+            {
+                (float p, string says, Color color, bool hollow) = voices[i];
+                float to = Put(says + ": " + MonthsNumbers.Chance(p), Usual, FrontierUi.Plain, h, width, 22);
+                Stone(7, h + 10, hollow ? 11 : 10, color, 45, hollow);
+                h = to + 4;
+            }
+
+            h += 8;
+            bool small = ScreenLayout.IsPortrait && !more;
+            if (!small)
+            {
+                h = Put("Answered by " + MonthsNumbers.Day(a.by) + ".", Usual, FrontierUi.Plain, h, width) + 3;
+                h = Put("Who tells: " + a.settles + Stop(a.settles), Usual, FrontierUi.Plain, h, width) + 10;
+            }
+
+            MonthsLayer.Road of = a.from != null ? MonthsLayer.Now.RoadOf(a.from) : null;
+            if (of != null) h = Link("It hangs on: <color=#FFFFFF>" + of.Data.name + "</color> \u203A", Usual, FrontierUi.Plain, h, width, () => FrontierState.Picked = of.Pick) + 9;
+            if (!small && a.odd.Length == 0 && a.who.Length == 0) return h - 6;
+            if (!more) return More("more \u203A", h);
+            h = Put(a.odd, Small, FrontierUi.Quiet, h + 2, width) + 8;
+            foreach (MonthsBook.Voice v in a.who)
+                h = Source(v.who + ": " + MonthsNumbers.Chance(v.p) + (v.said.Length > 0 ? ". " + v.said : ""), v.url, h, width) + 6;
+            return More("less", h);
+        }
+
+        static string Stop(string s) => s.EndsWith(".", StringComparison.Ordinal) ? "" : ".";
+
+        /// <summary>Where it comes from; with a page behind it a click opens that.</summary>
+        float Source(string says, string url, float h, float width) => string.IsNullOrEmpty(says) ? h
+            : string.IsNullOrEmpty(url) ? Put(says, Small, FrontierUi.Quiet, h, width)
+            : Link(says + " \u203A", Small, FrontierUi.Quiet, h, width, () => Application.OpenURL(url));
+
+        float More(string says, float h) => Link(says, Small + 0.5f, FrontierUi.Quiet, h, 200, () =>
+        {
+            more = !more;
+            FrontierCards.AskAgain();
+        });
+
+        /// <summary>The range as loose grain, thicker where half of it lies, and today as a thin line.</summary>
+        float Rail(MonthsBook.Line l, string low, string high, float top, float width)
+        {
+            if (l.eighty.Length < 2 || l.half.Length < 2) return top;
+            const float Inset = 8;
+            float Of(float v) => MonthsLayer.Scale.Of(l.Tens, v);
+            float a = Of(l.eighty[0]), d = Of(l.eighty[1]), now = Of(l.now), from = Mathf.Min(a, now), to = Mathf.Max(d, now), run = width - 2 * Inset, mid = top + 0.5f * RailHigh;
+            if (to - from < 1e-6f) to = from + 1e-6f;
+            float At(float v) => Inset + (v - from) / (to - from) * run;
+            Bar(Inset, mid - 1, run, 2, RailColor);
+            Color ink = Ink(road.Tier);
+            float b = Of(l.half[0]), m = Of(l.middle), c = Of(l.half[1]);
+            for (int i = 0; i < Grains; i++)
+            {
+                float share = (i + 0.5f) / Grains, jump = Mathf.Repeat(i * 0.6180339f, 1) - 0.5f, turn = Mathf.Repeat(i * 0.4142135f, 1);
+                bool inner = share > 0.2f && share < 0.8f;
+                float v = share < 0.2f ? Mathf.Lerp(a, b, share / 0.2f) : share < 0.5f ? Mathf.Lerp(b, m, (share - 0.2f) / 0.3f) : share < 0.8f ? Mathf.Lerp(m, c, (share - 0.5f) / 0.3f) : Mathf.Lerp(c, d, (share - 0.8f) / 0.2f);
+                Color grain = Color.Lerp(ink, Color.white, 0.25f * turn);
+                if (!inner) grain.a = 0.7f;
+                Stone(At(v), mid + (inner ? 15 : 9) * jump, inner ? 5.8f : 3.8f, grain, 20 + 50 * turn);
+            }
+
+            Bar(At(now) - 1, mid - 15, 2, 30, Color.white);
+
+            // the ends of the range, and today where there is room between them
+            float h = top + RailHigh;
+            TextMeshProUGUI left = Text(low, Small, FrontierUi.Quiet), right = Text(high, Small, FrontierUi.Quiet), here = Text("now", Small, FrontierUi.Bright);
+            Vector2 la = HudKit.Measure(left, low), ra = HudKit.Measure(right, high), na = HudKit.Measure(here, "now");
+            float nx = Mathf.Clamp(At(now) - 0.5f * na.x, 0, width - na.x), lx = Mathf.Clamp(At(a) - 0.5f * la.x, 0, width - la.x), rx = Mathf.Clamp(At(d) - 0.5f * ra.x, 0, width - ra.x);
+            const float Room = 9;
+            // whichever would touch now steps away from it; one that finds no room is not said again
+            if (lx < nx + na.x + Room && nx < lx + la.x + Room) lx = lx > nx || nx - Room - la.x < 0 ? nx + na.x + Room : nx - Room - la.x;
+            if (rx < nx + na.x + Room && nx < rx + ra.x + Room) rx = rx < nx || nx + na.x + Room + ra.x > width ? nx - Room - ra.x : nx + na.x + Room;
+            bool both = lx + la.x + Room <= rx && lx + la.x <= width && rx >= 0;
+            HudKit.PlaceTopLeft(left.rectTransform, lx, h, la);
+            HudKit.PlaceTopLeft(right.rectTransform, rx, h, ra);
+            HudKit.PlaceTopLeft(here.rectTransform, nx, h, na);
+            left.gameObject.SetActive(both);
+            right.gameObject.SetActive(both);
+            return h + na.y;
+        }
+
+        public void Hide()
+        {
+            if (box != null) box.gameObject.SetActive(false);
+        }
+
+        public void Tick(float dt)
+        {
+            for (int i = 0; i < link; i++) links[i].Tick(dt);
+        }
+    }
+}

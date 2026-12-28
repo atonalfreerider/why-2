@@ -187,8 +187,8 @@ namespace Why.Frontier
             }
 
             FrontierState.Picked = pick;
-            // "Who stays" and "What we said" are pages: their camera stays where it is
-            if (twice && pick.Kind != Why.Laws.StaysLayer.Kind && pick.Kind != Why.Laws.SaidLayer.Kind) FrontierState.FlyTo(pick.World, Mathf.Max(rigClosest, FrontierRoot.Distance * (FrontierMode.Now == Mode.Where ? 0.3f : 0.45f)));
+            // "Who stays", "What we said" and "Six months" are pages: their camera stays where it is
+            if (twice && pick.Kind != Why.Laws.StaysLayer.Kind && pick.Kind != Why.Laws.SaidLayer.Kind && !Why.Laws.MonthsLayer.Its(pick)) FrontierState.FlyTo(pick.World, Mathf.Max(rigClosest, FrontierRoot.Distance * (FrontierMode.Now == Mode.Where ? 0.3f : 0.45f)));
         }
 
         const float rigClosest = 0.0022f;

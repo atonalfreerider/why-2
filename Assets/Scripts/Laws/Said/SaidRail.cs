@@ -34,7 +34,7 @@ namespace Why.Laws
 
         public void Show(SaidBook.Plate p) => plate = p;
 
-        static Image Block(Transform parent, string name, Color color)
+        internal static Image Block(Transform parent, string name, Color color)
         {
             Image image = UiFactory.Rect(parent, name).gameObject.AddComponent<Image>();
             image.color = color;
@@ -42,7 +42,7 @@ namespace Why.Laws
             return image;
         }
 
-        static TextMeshProUGUI Words(Transform parent, string name, float size, Color color)
+        internal static TextMeshProUGUI Words(Transform parent, string name, float size, Color color)
         {
             TextMeshProUGUI t = FrontierUi.Bare(HudKit.Line(parent, name, "", size, color, FontStyles.Normal, TextAlignmentOptions.TopLeft));
             t.textWrappingMode = TextWrappingModes.Normal;
@@ -50,7 +50,7 @@ namespace Why.Laws
         }
 
         /// <summary>A square stood on its corner: the stones of the rail.</summary>
-        static Image Diamond(Transform parent, string name, Color color)
+        internal static Image Diamond(Transform parent, string name, Color color)
         {
             Image image = Block(parent, name, color);
             image.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);

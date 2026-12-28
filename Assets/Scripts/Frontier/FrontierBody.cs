@@ -94,8 +94,8 @@ namespace Why.Frontier
         /// <summary>What becomes of a pose the hand has just made, so that nobody loses what they look at.</summary>
         CameraPose Keep(CameraPose was, CameraPose now)
         {
-            // "Who stays" and "What we said" are pages: a drag or the wheel does not take their forms over the words
-            if ((NextState.Picture == NextPicture.Stays || NextState.Picture == NextPicture.Said) && FrontierMode.Now == Mode.Next) return root.Rig.Home;
+            // "Who stays", "What we said" and "Six months" are pages: a drag or the wheel does not take their forms over the words
+            if ((NextState.Picture == NextPicture.Stays || NextState.Picture == NextPicture.Said || NextState.Picture == NextPicture.Months) && FrontierMode.Now == Mode.Next) return root.Rig.Home;
             bool own = Own;
             CameraPose home = own ? root.Rig.Home : FrontierMode.Opening[(int)FrontierMode.Now]?.Invoke() ?? root.Rig.Home;
             float high = Mathf.Tan(CameraRig.FieldOfView * Mathf.Deg2Rad * 0.5f), wide = high * Mathf.Max(0.3f, ScreenLayout.Aspect);

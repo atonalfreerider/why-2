@@ -73,7 +73,7 @@ namespace Why.Xr
             }
             else if (FrontierMode.Now == Mode.Next && NextState.Book != null)
             {
-                y = Cells(panel, y, pad, wide, ("Next year", NextState.OpenYear, () => NextState.Yearly));
+                y = Cells(panel, y, pad, wide, ("Six months", () => NextState.OpenPicture(NextPicture.Months), () => NextState.Picture == NextPicture.Months), ("Next year", NextState.OpenYear, () => NextState.Yearly));
                 List<NextBook.Group> rivers = NextState.Book.Row;
                 for (int i = 0; i < rivers.Count; i += 4)
                 {

@@ -533,6 +533,9 @@ namespace Why.Frontier
             // of the owner of a share only what it pays: at the foot the long block would lie on the roots
             shortText = s.Asleep && !s.Owns ? null : s.Work.Parts > 0 ? Big(sum) + $"\n<size=86%>{Moat(s.MoatIs, s.MoatYears)}"
                 : s.Owns ? null : Wrapped(NameOf(s), 20) + "\n" + Big(Stays(s)) + $"\n{sum}\n<size=86%>{Moat(s.MoatIs, s.MoatYears)}";
+            // on a tall screen this card is read first: that farming as a whole has no moat is said here, not only two steps further on
+            if (tall && shortText != null && s.MoatIs != "none" && s.Work.at == "farmers" && s.Work.Moat.says.Contains("land") && ChainField.Now?.OfFirm(s.Work.at) is ChainField.Moat trade && !trade.Any)
+                shortText += "\nthe trade has \u2248\u00A0no moat,\ngood land has";
             shortWide = shortText != null ? Broad(shortText, 17 * size) : 0;
             shortHigh = shortText != null ? High(shortText, 17 * size) : 0;
             int n = PersonLaw.Stay(s.Share);

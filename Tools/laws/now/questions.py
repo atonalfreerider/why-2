@@ -23,7 +23,7 @@ import now                                                 # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parent
 END = "2027-06-30"
-SAID = ("What was so on the day counts, also if it is said later: the figure for that day, or what lies on the straight line (on the line's own scale) between the last figure for a day before it "
+SAID = ("What was so on the day counts, also if it is said later: the figure for that day, or what lies on the straight line (in logarithms) between the last figure for a day before it "
         "and the first for a day after it, as said by 31 October 2027. Without one after it the last before it counts. The firm, its listed parent or a filing must say it; a newspaper that names the firm's own figure is enough.")
 FIRST = "As first published."
 Q = []
@@ -38,7 +38,7 @@ G = "What machines can do"
 ask("fortnight", G, "A machine finishes, half of the time, tasks that take a person two working weeks (80 hours).", "METR's pooled estimate at 50 per cent (November 2026)", odd="Or whatever METR puts in its place; the best model released by that day, also if it is measured by 31 August.", line="metr-50-nov", over=4800)
 ask("week-surely", G, "A machine finishes, four times in five, tasks that take a person one working week (40 hours).", "METR, the older set of tasks (Time Horizon 1.1), as fitted in November 2026", odd="The best model released by that day, also if it is measured by 31 August. On METR's newer and harder set the length is a quarter of this; it does not count here. If METR no longer prints the older one: struck out.", line="metr-80-nov", over=2400)
 ask("paid-projects", G, "Three quarters of the paid remote projects of the Remote Labor Index are done to an acceptable standard by a machine.", "The board of the Remote Labor Index", line="rli", over=74.95)
-ask("last-exam", G, "The best mark on Humanity's Last Exam is 80 per cent or more.", "Center for AI Safety, dashboard.safe.ai, text questions only, as printed there", odd="Epoch AI only if that page is gone.", line="hle", over=79.95)
+ask("last-exam", G, "The best mark on Humanity's Last Exam is 80 per cent or more.", "Center for AI Safety, dashboard.safe.ai, text questions only, as printed there", odd="The best model at whatever setting is printed there. Epoch AI only if that page is gone.", line="hle", over=79.95)
 ask("at-the-screen", G, "The best mark for work at a computer screen (OSWorld 2.1, strict) is 75 per cent or more.", "The board of OSWorld", odd="All 108 tasks scored; what a maker reports of its own model counts. A later version is put on 2.1 by a model that has both.", line="osworld-2", over=74.95)
 ask("new-games", G, "The best mark on ARC-AGI-3 is 95 per cent or more.", "ARC Prize's board, standard harness", line="arc-agi-3", over=94.95)
 ask("run-27", G, "A training run above 10^27 steps of reckoning is known.", "Epoch AI's list of models", odd="Epoch's own estimate counts, also when it is marked as uncertain.", line="compute-max", over=1e27)
@@ -49,12 +49,12 @@ ask("claude-6", G, "Anthropic has released a model called Claude 6 or higher.", 
 # ---- What it costs and who uses it
 G = "What it costs, who uses it"
 ask("google-10", G, "Google says that it works through 10,000 trillion pieces of words or more a month.", "Google's results, I/O in May 2027", odd=SAID, line="tokens-google", over=10000)
-ask("chatgpt-1500", G, "OpenAI says that ChatGPT has 1.5 billion users a week or more.", "OpenAI", odd=SAID, line="users-chatgpt-weekly", over=1500)
+ask("chatgpt-1500", G, "OpenAI says that ChatGPT has 1.5 billion users a week or more.", "OpenAI", odd=SAID + " A number for all of OpenAI's users counts if there is none for ChatGPT alone.", line="users-chatgpt-weekly", over=1500)
 ask("firms-28", G, "28 of 100 firms in the United States or more use AI.", "Census Bureau, Business Trends and Outlook Survey, last two weeks that end by 30 June", odd=FIRST, line="us_firms_ai_now", over=27.95)
-ask("large-firms-55", G, "55 of 100 American firms with 250 people or more use AI.", "Census Bureau, the same survey", odd=FIRST, line="us_large_firms_ai_now", over=54.95)
+ask("large-firms-55", G, "55 of 100 American firms with 250 people or more use AI.", "Census Bureau, the same survey", odd=FIRST + " One survey of two weeks settles it, though it may miss by about three points.", line="us_large_firms_ai_now", over=54.95)
 ask("daily-20", G, "One in five American employees uses AI every day at work.", "Gallup, the last survey published by 31 August 2027", odd=FIRST + " Gallup prints whole per cent.", line="gallup_daily", over=19.5)
 ask("rent-march", G, "An hour on an H100 chip costs more than 2.60 dollars on the average of March 2027.", "The index named in the market's rules (Ornn)", by="2027-03-31", market=["h100-mar"])
-ask("rent-june", G, "An hour on an H100 chip costs more than 3 dollars at the end of June.", "Silicon Data's index, last day of June", line="h100-rent-index", over=3)
+ask("rent-june", G, "An hour on an H100 chip costs more than 3 dollars at the end of June.", "Silicon Data's index of what smaller clouds charge (SDH100RT, 3.14 on 28 December 2026), last day of June", odd="Not its index of the giants' prices, which stands above 7.", line="h100-rent-index", over=3)
 
 # ---- Money
 G = "The money"
@@ -62,18 +62,18 @@ ask("anthropic-150", G, "Anthropic takes in at a pace of 150 billion dollars a y
 ask("openai-75", G, "OpenAI takes in at a pace of 75 billion dollars a year or more.", "OpenAI, or Epoch AI's collection of reports", odd=SAID + " Without the share of partners that sell for it.", line="rev-openai", over=75)
 ask("openai-listed", G, "Shares of OpenAI are traded on an exchange.", "The exchange", odd="The market's own rule goes before this: its stock is sold to the public for the first time on an exchange by that day. Whether a listing is announced by then stood at 70 in 100 on another market (Kalshi); that is a wider question and is left out.", promise="listing", market=["openai-poly"])
 ask("nvidia-140", G, "NVIDIA sells 140 billion dollars or more to data centres in the quarter that ends in April 2027.", "NVIDIA's results in May 2027", by="2027-04-25", odd=FIRST, line="nvda-dc", over=140)
-ask("builders-250", G, "Microsoft, Alphabet, Amazon and Meta spend 250 billion dollars or more on building in January to March 2027.", "Their results in April 2027, counted as in the line", by="2027-03-31", odd=FIRST + " Money paid for land, halls and machines, leases not in; Meta with what it pays on its leases, as it prints it.", line="capex-four", over=250)
+ask("builders-250", G, "Microsoft, Alphabet, Amazon and Meta spend 250 billion dollars or more on building in January to March 2027.", "Their results in April 2027, counted as in the line", by="2027-03-31", odd=FIRST + " Money paid for land, halls and machines, leases not in; Meta with what it pays on its leases, as it prints it; Amazon before what it gets back from sales.", line="capex-four", over=250)
 ask("builders-less", G, "The four spend less in January to March 2027 than in July to September 2026.", "The same", by="2027-03-31", odd=FIRST, line="capex-four", under="2026-09-30")
 ask("tsmc-600", G, "TSMC sells for 600 billion Taiwan dollars or more in May 2027.", "TSMC's monthly report of about 10 June", by="2027-05-31", odd=FIRST, line="tsmc-monthly", over=600)
 ask("memory-cheaper", G, "Memory chips get cheaper: contract prices fall in April to June 2027 against January to March.", "TrendForce, conventional DRAM", odd="The middle of the range TrendForce gives; what it says once the quarter is over goes before its forecast.", share=(2, 8, "times since 2023 that prices fell two quarters after one in which they rose"))
-ask("ai-venture", G, "Sixty of 100 venture dollars or more go into AI in April to June 2027.", "Crunchbase, first count", odd=FIRST + " If it prints no share: its sum for AI over its total.", line="vc-ai-share", over=60)
+ask("ai-venture", G, "Sixty of 100 venture dollars or more go into AI in April to June 2027.", "Crunchbase, first count", odd=FIRST + " Crunchbase prints whole per cent. If it prints no share: its sum for AI over its total.", line="vc-ai-share", over=59.5)
 ask("turbines", G, "GE Vernova has orders for 230 billion dollars or more in its books at the end of March 2027.", "GE Vernova's results in April 2027", by="2027-03-31", odd=FIRST, line="gev-backlog", over=230)
 
 # ---- Power and matter
 G = "Power and matter"
 ask("more-power", G, "The United States made at least 3 per cent more electricity in the twelve months to April 2027 than in the twelve before.", "EIA, Electric Power Monthly of June 2027", by="2027-04-30", odd="Both sums as printed in that report.", line="us-electricity-generation", over=(3, "2026-04-30"))
-ask("dearer-power", G, "American homes pay at least 5 per cent more for a unit of electricity in April 2027 than a year before.", "EIA, the same", by="2027-04-30", odd=FIRST, line="us-price-homes", over=5)
-ask("oil-80", G, "A barrel of Brent costs more than 80 dollars on the last trading day of June.", "ICE, front month at the close", line="brent", over=80, futures="brent-jun")
+ask("dearer-power", G, "American homes pay at least 5 per cent more for a unit of electricity in April 2027 than a year before.", "EIA, the same", by="2027-04-30", odd="Both months as printed in that report.", line="us-price-homes", over=5)
+ask("oil-80", G, "A barrel of Brent costs more than 80 dollars on the last trading day of June.", "ICE, the contract for August 2027 at the close", odd="Its last trading day is 30 June itself.", line="brent", over=80, futures="brent-jun")
 ask("china-cars", G, "Of the new vehicles that makers in China sell in May 2027, exports counted in, two of three run on batteries, at least in part.", "China Association of Automobile Manufacturers", by="2027-05-31", odd=FIRST, line="ev_share_cn", over=66.67)
 
 # ---- Work
@@ -83,9 +83,9 @@ ask("young-85", G, "Unemployment at the ages 20 to 24 is 8.5 per cent or more in
 ask("call-centres", G, "Fewer than 300,000 people work in American call centres in April 2027.", "BLS, report of 4 June", by="2027-04-30", odd="As first published, put on the level of the report for December 2026 by the last month that both have: every January report moves the level of all counts.", line="jobs_call_centres", under=300)
 ask("programmers", G, "Fewer people work in computer systems design in May 2027 than in November 2026.", "BLS, report of 4 June, both as printed then", by="2027-05-31", line="jobs_computer_services", under="2026-11-30")
 ask("cuts-ai", G, "American firms name AI for more than 20,000 job cuts in May 2027.", "Challenger, Gray and Christmas, report of early June", by="2027-05-31", odd=FIRST, line="cuts_ai_named", over=20000)
-ask("adverts", G, "There are more adverts for software makers than now by a tenth: the index stands at 90 or more.", "Indeed Hiring Lab, last day published by 30 June", odd=FIRST, line="adverts_software", over=90)
+ask("adverts", G, "There are more adverts for software makers than now by a tenth: the index stands at 90 or more.", "Indeed Hiring Lab, last day published by 30 June", odd=FIRST + " The 90 decides, also if older values are changed.", line="adverts_software", over=90)
 ask("output", G, "Output per hour in the United States was 2.5 per cent or more above a year before in January to March 2027.", "BLS, report of 3 June", by="2027-03-31", odd="The revised number of 3 June.", line="output_per_hour", over=2.45)
-ask("fiverr", G, "Fewer than 2.2 million people bought on Fiverr in the year to March 2027.", "Fiverr's results in May 2027", by="2027-03-31", odd=FIRST, line="fiverr_buyers", under=2200)
+ask("fiverr", G, "Fewer than 2.2 million people bought on Fiverr in the year to March 2027.", "Fiverr's results in May 2027, the table: fewer than 2,200 thousand", by="2027-03-31", odd=FIRST, line="fiverr_buyers", under=2200)
 ask("upwork", G, "Less money went through Upwork in January to March 2027 than in July to September 2026.", "Upwork's results in May 2027", by="2027-03-31", odd=FIRST, line="upwork_money", under="2026-09-30")
 ask("founders", G, "150,000 or more new firms that are likely to hire are applied for in May 2027.", "Census Bureau, report of 11 June, with the seasons taken out", by="2027-05-31", odd=FIRST, line="business_applications_employer", over=150000)
 
@@ -108,13 +108,13 @@ ask("ceasefire", G, "Russia and Ukraine have agreed a general ceasefire, and it 
 ask("hormuz", G, "On at least one day the week's average of ships through the Strait of Hormuz is above 60 a day.", "The market's own rules: IMF PortWatch, seven-day average", odd="Before 1 July. If PortWatch prints nothing, what the market decides; if it calls the question off, struck out.", market=["hormuz"])
 ask("taiwan", G, "China has begun an attack to take Taiwan or any part of it where people live.", "The market's own rules", odd="The beginning of the attack is enough.", market=["taiwan"])
 ask("leaders", G, "At least 27 of the 29 states in our register are led by whoever leads them today.", "Tools/laws/today, forecasts-2026-12.json; public record", odd="Whoever holds the real power counts, as named there.", own="leaders")
-ask("one-ai-law", G, "A federal law that sets the AI laws of the American states aside has been signed.", "congress.gov", odd="An order of the president does not count.", share=(0, 6, "half-years since the end of 2023 in which one was signed"))
+ask("one-ai-law", G, "A federal law that sets the AI laws of the American states aside has been signed.", "congress.gov", odd="It counts also if it sets aside only a part of them, such as those on the makers of large models. An order of the president does not count.", share=(0, 6, "half-years since the end of 2023 in which one was signed"))
 
 # ---- Prices
 G = "Prices"
 ask("shares-fall", G, "American shares close at least once a fifth below their highest close before.", "S&P 500, daily closes from 28 December 2026", odd="The highest close ever up to that day.", share=(11, 154, "half-years since 1950 in which such a fall was reached for the first time"), swing=("vix6m", 0.8))
 ask("bitcoin-50", G, "A bitcoin costs more than 50,000 dollars at the end of 30 June.", "Coinbase, midnight UTC", line="bitcoin", over=50000)
-ask("gold-4000", G, "An ounce of gold costs 4,000 dollars or more on the last trading day of June.", "COMEX, front month at the close", line="gold", over=4000)
+ask("gold-4000", G, "An ounce of gold costs 4,000 dollars or more on the last trading day of June.", "COMEX, the contract for August 2027 at the close", line="gold", over=4000)
 
 
 def places():
@@ -129,7 +129,7 @@ def places():
             out[x["id"]] = {"what": x.get("what", ""), "freq": kinds.get(x["id"], {}).get("freq", x["freq"]), "where": s.get("name", ""), "url": s.get("url", ""), "next": x.get("next", ""), "changed": x.get("break", "")}
     for i, k in kinds.items():
         if "of" in k:
-            out[i] = {**out[k["of"][0]], "what": "the sum of " + ", ".join(k["of"]) + ", each as its own line says", "freq": k["freq"], "changed": ""}
+            out[i] = {**out[k["of"][0]], "what": "The sum of: " + " | ".join(f"{o}: {out[o]['what']} ({out[o]['where']}, {out[o]['url']})" for o in k["of"]), "freq": k["freq"], "changed": ""}
         if "how" in k and i in out:
             out[i]["what"] += {"sum12": " Here: the sum of twelve months.", "sum12-china": " Here: the sum of twelve months; January and February, printed as one, are cut in half.", "yoy": " Here: per cent on the same month a year before."}.get(k["how"], "")
     for i, t in beside.items():
@@ -261,9 +261,11 @@ def main():
         lines, about, r4 = {}, places(), lambda v: float(f"{v:.4g}")
         for x in c.lines.values():
             if not now.silent(x) and (f := now.forecast(x, c.rows, c.q50, c.q80)):
-                lines[x.id] = {"name": x.name, "unit": x.unit, "kind": x.kind, "law": f["law"], "of": str(x.rows[-1][0]), "now": r4(f["now"]), "middle": r4(f["middle"]), "half": [r4(v) for v in f["half"]], "eighty": [r4(v) for v in f["eighty"]], **about[x.id]}
-                if x.kind in ("ability", "cheaper"):       # the law I had named and that lost its word (PLAN.md, change 21): July 2027 looks at both
-                    lines[x.id]["usual"] = r4(now.forecast(x, c.rows, c.q50, c.q80, law="usual")["middle"])
+                lines[x.id] = {"name": x.name, "unit": x.unit, "kind": x.kind, "scale": {"log": "in logarithms", "share": "in the logarithm of done to not done", "plain": "plain"}[x.scale], "law": f["law"], "of": str(x.rows[-1][0]), "now": r4(f["now"]), "middle": r4(f["middle"]), "half": [r4(v) for v in f["half"]], "eighty": [r4(v) for v in f["eighty"]], **about[x.id]}
+                if f["leap"]:                              # half of a large jump is the middle (PLAN.md, change 31): July 2027 looks at the whole jump too
+                    lines[x.id]["whole"] = r4(now.forecast(x, c.rows, c.q50, c.q80, whole=True)["middle"])
+                if x.kind in ("ability", "cheaper"):       # the law I had named and that lost its word (change 21): the same
+                    lines[x.id]["usual"] = r4(now.forecast(x, c.rows, c.q50, c.q80, law="usual", whole=True)["middle"])
         book = {"made": "2026-12-28", "for": END, "lines": lines, "questions": done}
         (HERE / "forecasts-2027-06.json").write_text(json.dumps(book, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"\nwritten: {len(lines)} lines, {len(done)} questions")

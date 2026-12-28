@@ -19,6 +19,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 FROM = pathlib.Path(os.environ.get("NOW28", pathlib.Path.home() / ".cache/why2-laws/now28"))
 SHUT = {"bitcoin": "P4", "sox-close": "P2"}                # no open history: two facts here
 CLOSE = {"ust10": ("P4", "2026-12-24", 5.04, 20)}                       # a price said to stay where it is today ends with its last close, like the others (id: pack, day, close, source)
+RELEASED = {"hle": ("Gemini 4 Carbon", "2026-11-10"), "hle-diamond": ("Gemini 4 Carbon", "2026-11-10")}      # a model counts from the day on which it was open to everybody, not to chosen users
 GONE = {"nvda-share": "P2", "sp500-close": "P2", "dxy": "P4", "brent": "P4", "usgas": "P4", "copper": "P4", "gold": "P4", "food_world": "P4", "gas_eu": "P4", "lng_asia": "P4", "lithium": "P4"}
 WORLD = "https://www.worldbank.org/en/research/commodity-markets"
 # column in the World Bank's sheet of prices: (id, name, unit, factor from the unit of the newest close to that of the sheet)
@@ -106,6 +107,10 @@ def main():
         x = line(n, i)
         x["points"] = [p for p in x["points"] if p["d"] != d] + [{"d": d, "known": d, "v": v, "basis": "reported", "src": src}]
         x["name"] += ", average of the month; the newest value is a close"
+    for i, (model, d) in RELEASED.items():
+        for p in line("P1", i)["points"]:
+            if p.get("of") == model:
+                p["d"] = d
     for n, pack in packs.items():
         pack["lines"] = [x for x in pack["lines"] if GONE.get(x["id"]) != n]
     (FROM / "closed.json").write_text(json.dumps(at_home), encoding="utf-8")

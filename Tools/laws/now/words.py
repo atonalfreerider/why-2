@@ -109,7 +109,7 @@ W = {
     "capex-msft-cash": ("Microsoft builds", "Building", "matter", "billion dollars a quarter", ""),
     "capex-meta": ("Meta builds", "Building", "matter", "billion dollars a quarter", ""),
     "capex-orcl": ("Oracle builds", "Building", "matter", "billion dollars a quarter", ""),
-    "solar_new_cn": ("New solar power in China", "Building", "matter", "gigawatts a month", ""),
+    "solar_new_cn": ("New solar power in China", "Building", "matter", "gigawatts a year", "New solar plants in China, twelve months together."),
     # work
     "unemp_all": ("Out of work in America", "Work", "mind", "of 100", "Of 100 Americans who work or look for work, how many have none."),
     "unemp_20_24": ("Out of work at 20 to 24", "Work", "mind", "of 100", ""),

@@ -218,7 +218,7 @@
  "mirrorcode": {"kind": "score", "scale": "share", "best": 1},
  "frontiermath-t13-v1": {"kind": "score", "scale": "share", "best": 1, "until": "2026-05-08"},
  "frontiermath-t4-v1": {"kind": "score", "scale": "share", "best": 1, "until": "2026-05-08"},
- "vending-bench-2": {"kind": "ability", "scale": "log", "best": 1},
+ "vending-bench-2": {"kind": "ability", "scale": "log", "best": 1, "looked": "2026-11-18"},
  "price-gpt52": {"kind": "cheaper", "scale": "log", "best": -1},
  "record-gap-any": {"left_out": "not a line but a row of events; it answers the questions on releases"},
  "openai-agent-days": {"kind": "use", "scale": "log"},

@@ -505,12 +505,11 @@ namespace Why.Frontier
                 Vector2 low = new Vector2(float.PositiveInfinity, float.PositiveInfinity), high = -low;
                 foreach (Vector3 p in chains) (low, high) = (Vector2.Min(low, On(p)), Vector2.Max(high, On(p)));
                 taken.Add(Rect.MinMaxRect(low.x, low.y, high.x, high.y));
-                // and so does the chain that hangs down to it, but for its first links at the crown
+                // and to the chain that hangs down to it, but for its first link at the crown
                 ChainLandLayer.Chains(chains);
                 for (int k = 0; k + Piece < chains.Count; k += Piece)
                 {
-                    if (k % ChainLandLayer.Steps == 0) continue;
-                    Vector2 a = On(chains[k]), b = On(chains[k + Piece]);
+                    Vector2 a = On(chains[k % ChainLandLayer.Steps == 0 ? k + 1 : k]), b = On(chains[k + Piece]);
                     float r = 5 * unit;
                     taken.Add(Rect.MinMaxRect(Mathf.Min(a.x, b.x) - r, Mathf.Min(a.y, b.y), Mathf.Max(a.x, b.x) + r, Mathf.Max(a.y, b.y)));
                 }

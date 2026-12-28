@@ -11,11 +11,11 @@ Shader "Why/SpaceBlade"
         _Alpha ("Light of the whole; the blades stay as solid", Range(0, 1)) = 1
         _Quiet ("Behind another story: 1 = dark facets", Range(0, 1)) = 0
         _Rim ("Draws the lit edges, not the blades", Float) = 0
-        _Form ("How deep a sail hangs at its root, in depths of the law; from which share of its length it narrows, what is left at its tip", Vector) = (0.6, 0.6, 0.03, 0)
+        _Form ("How deep a sail hangs at its root, in depths of the law; the share of the way back to the Big Bang its foot takes up at most", Vector) = (0.2, 0.9, 0, 0)
         _Sculpt ("How far the ridge stands out (a share of how deep the sail hangs), breadth of the lip (a share of how far out), the light a foot keeps", Vector) = (0.14, 0.05, 0.11, 0)
         _Cells ("E-folds a facet is long, -, line (px), facets run out so far", Vector) = (0.25, 0, 0.8, 0)
         _Gain ("Light of the faces, of the edges, how much facets differ, light of the lip", Vector) = (1.7, 1.3, 1, 1.3)
-        _Run ("The light that runs along time: how far it is (units of the path), its tail, its strength, the breadth of its head", Vector) = (0, 1.2, 0, 0.3)
+        _Run ("A light goes out along each blade as the one on our line passes its root: where that one is (units of the path), e-folds a unit of its way, strength, tail (e-folds)", Vector) = (0, 0.4, 0, 0.55)
         _Hover ("The blade under the pointer: its size, how much it is lit", Vector) = (-99, 0, 0, 0)
         _Blade ("While the graph grows: units a foot is later than its rim at most, share of its age, light of the edge", Vector) = (0.4, 0.05, 0.9, 0)
         [Enum(Off, 0, On, 1)] _ZWrite ("ZWrite", Float) = 1
@@ -86,10 +86,10 @@ Shader "Why/SpaceBlade"
         s = clamp(along * _Cells.x, 0.0, _WhySpace.w * open);
         float t = max(row, 0.0) / ROWS, q = s / _WhySpace.w;
         float2 on = WhySpaceOn(size, s);
-        float deep = (_WhySpace.z * _Form.x * smoothstep(0.0, 0.12, q) + _WhySpaceSail.w * on.y) * (1.0 - smoothstep(_Form.y, 1.0, q) * (1.0 - _Form.z)) * open;
+        float deep = (_WhySpace.z * _Form.x * smoothstep(0.0, 0.12, q) + _WhySpaceSail.w * on.y) * open;
         float lip = row < -0.5 ? _Sculpt.y * (on.y + 0.6 * _WhySpace.z * smoothstep(0.0, 0.1, q)) : 0.0;
-        // the foot lies ahead or behind by a length, wherever the path bends
-        path = on.x + WhySpaceLeans(size) * deep * t / (1.0 + on.y / _WhyBaseB.z);
+        // the foot lies ahead or behind by a length, wherever the path bends; but nothing reaches back before the Big Bang
+        path = on.x + max(WhySpaceLeans(size) * deep * t / (1.0 + on.y / _WhyBaseB.z), -_Form.y * max(on.x - _WhySpaceTurn.x, 0.0));
         float2 p = WhyOnPath(path, on.y + lip + (row > 0.5 && row < 1.5 ? _Sculpt.x * deep : 0.0));
         return float3(p.x, -deep * t - 0.35 * lip, p.y);
     }
@@ -152,11 +152,11 @@ Shader "Why/SpaceBlade"
             o.corner = v.p.z < 0.5 ? float3(1, 0, 0) : v.p.z < 1.5 ? float3(0, 1, 0) : float3(0, 0, 1);
         }
 
-        // the light that runs along time goes from facet to facet: one takes it for all its corners (the first vertex speaks for the triangle)
-        float past = _Run.x - path;
+        // the light that goes out along a blade goes from facet to facet: one takes it for all its corners (the first vertex speaks for the triangle)
+        float past = (_Run.x - WhySpaceStart(size)) * _Run.y - s;
         o.posCS = c;
         o.a = float4(s, row, there, 0);
-        o.c = float4(size, fmod(v.p.w - 2.0 * floor(_Cells.w) + 256.0, 128.0), _Run.z * (past > 0 ? exp(-past / _Run.y) : exp(-past * past / (_Run.w * _Run.w))), 0);
+        o.c = float4(size, fmod(v.p.w - 2.0 * floor(_Cells.w) + 256.0, 128.0), _Run.z * (past > 0 ? exp(-past / _Run.w) : exp(-past * past / 0.02)), 0);
         o.at = w;
         return o;
     }
@@ -218,7 +218,7 @@ Shader "Why/SpaceBlade"
                 {
                     float d = abs(i.b.y) / max(i.b.z, 0.5);
                     float line2 = exp(-d * d * 1.6) * there * whole;
-                    float strong = i.way.z * smoothstep(0.0, 0.9, i.a.x);
+                    float strong = i.way.z * smoothstep(0.0, 0.12, i.a.x);
                     float edge = line2 * strong * stands * _Gain.y * calm * (1.0 - 0.4 * _Quiet);
                     float3 glowing = max(WhyFacetLight(_Color.rgb, 0.0, edge, lit) - 0.006, 0.0);
                     return half4(glowing * _Alpha + lead * line2 * _Color.rgb, 0);

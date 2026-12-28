@@ -36,6 +36,9 @@ namespace Why.Matter
         /// <summary>The views that tell the story of space; in all others the blades are what stands behind another story.</summary>
         static readonly string[] OwnViews = { "overview", "cosmos", "stars", "earth" };
 
+        /// <summary>The views from where only a tip or a torn piece of a blade is seen, behind the animals or on the map: there are none.</summary>
+        static readonly string[] WithoutViews = { "complex_life", "permian_triassic", "mammals", "kpg", "frontier" };
+
         /// <summary>The blades of the running scene (null before they are built).</summary>
         public static ExpansionGridLayer Current { get; private set; }
 
@@ -63,10 +66,11 @@ namespace Why.Matter
         /// <summary>By so many facets their own tones repeat (Why/SpaceBlade), so the count may start again.</summary>
         const int FacetsRound = 64;
 
-        /// <summary>Seconds in which the light runs along time once, the length of its tail and of its head (shares of its way) and how much of its
-        /// time it takes to come and to go.</summary>
+        /// <summary>As the light on our own line passes the root of a blade, one goes out along that blade: with ours at first, so many times faster, then over the turn
+        /// and ever faster away from us; its tail (e-folds). Where no light runs on our line (a tour) it goes by a clock of its own: seconds of one round, and
+        /// how much of that it takes to come and to go.</summary>
+        const float RunsFaster = 2.4f, RunTail = 0.55f, RunComes = 0.06f, RunGoes = 0.16f;
         const double RunSeconds = FlowClock.WrapSeconds / 400;
-        const float RunTail = 0.09f, RunHead = 0.045f, RunComes = 0.06f, RunGoes = 0.16f;
 
         /// <summary>The peel: seconds before the first blade opens, between one blade and the next smaller, and in which one opens.</summary>
         const float PeelFrom = 0.4f, PeelEach = 0.2f, PeelSeconds = 0.9f;
@@ -118,7 +122,7 @@ namespace Why.Matter
         float emphasis = -1, shown = -1, quiet = -1, pace = 1;
         double runOut, runOutAt;
         int branchLaw = -1;
-        bool ours = true;
+        bool ours = true, without;
 
         // how far each blade has peeled off (0 to 1), and the clock of the peel
         readonly float[] open = new float[Most];
@@ -293,7 +297,7 @@ namespace Why.Matter
             m.SetColor("_Ground", GraphStyle.Background);
             m.SetFloat("_Rim", rim ? 1 : 0);
             m.SetFloat("_ZWrite", rim ? 0 : 1);
-            m.SetVector("_Form", new Vector4(BladeForm.RootDeep, BladeForm.Broadest, BladeForm.TipDeep, 0));
+            m.SetVector("_Form", new Vector4(BladeForm.RootDeep, BladeForm.FootStays, 0, 0));
             m.SetVector("_Sculpt", new Vector4(BladeForm.Ridge, BladeForm.Lip, BladeForm.FootLight, 0));
             m.SetVector(CellsId, new Vector4(BladeForm.FacetLong, 0, LinePx, 0));
             return m;
@@ -308,6 +312,7 @@ namespace Why.Matter
             names.OnFocus(preset);
             string like = preset == null ? null : ViewNames.Like(preset);
             ours = preset == null || Array.IndexOf(OwnViews, like) >= 0;
+            without = Array.IndexOf(WithoutViews, like) >= 0;
         }
 
         /// <summary>Moves the peel on: at the start the blades open one after the other from the largest, and then they stay; on the way from one
@@ -364,7 +369,7 @@ namespace Why.Matter
             SpaceLaw.Tick();
             float target = 1f;
             GraphRoot root = GraphRoot.Instance;
-            if (root != null && root.CurrentPreset != null) target = ours ? root.CurrentPreset.MatterEmphasis : Mathf.Min(root.CurrentPreset.MatterEmphasis, QuietAt);
+            if (root != null && root.CurrentPreset != null) target = ours ? root.CurrentPreset.MatterEmphasis : without ? 0 : Mathf.Min(root.CurrentPreset.MatterEmphasis, QuietAt);
             if (Highlighter.IsHighlighted(SpaceShells.Ids) || Highlighter.IsHighlighted(layout.AllIds)) target = 1f;
             emphasis = emphasis < 0 ? target : Mathf.MoveTowards(emphasis, target, GraphTime.Delta * EmphasisSpeed);
 
@@ -440,15 +445,24 @@ namespace Why.Matter
             rims.SetVector(CellsId, cells);
         }
 
-        /// <summary>The light runs along time, from the Big Bang (or where the lens begins) to the end of the red tier, and starts again.</summary>
+        /// <summary>A light goes out along each blade as the one on our line, from the Big Bang on (or from where the lens begins), passes the place where it leaves us.</summary>
         void Run(WarpState warp)
         {
-            double from = SpaceLaw.Now.PathAt(layout.BigBangArc), to = SpaceLaw.Now.PathAt(MatterLayout.EndArc), half = warp.FadeHalfLength + warp.FadeSoftness;
-            from = from + (Math.Max(from, -half) - from) * warp.FadeAmount;
-            to = to + (Math.Min(to, half) - to) * warp.FadeAmount;
-            float at = (float)(FlowClock.Seconds / RunSeconds % 1), way = (float)(to - from);
-            float strength = GraphReveal.On ? 0 : Mathf.SmoothStep(0, 1, at / RunComes) * Mathf.SmoothStep(0, 1, (1 - at) / RunGoes) * Mathf.Lerp(1, QuietRun, quiet);
-            Vector4 run = new Vector4((float)(from + (to - from) * at), Mathf.Max(RunTail * way, 1e-3f), strength, Mathf.Max(RunHead * way, 1e-3f));
+            double at;
+            float strength;
+            if (Causes.CausesLayer.Current != null && Causes.CausesLayer.Current.LightAt(out float arc, out strength)) at = SpaceLaw.Now.PathAt(arc);
+            else
+            {
+                double from = SpaceLaw.Now.PathAt(layout.BigBangArc), to = SpaceLaw.Now.PathAt(MatterLayout.EndArc), half = warp.FadeHalfLength + warp.FadeSoftness;
+                from = from + (Math.Max(from, -half) - from) * warp.FadeAmount;
+                to = to + (Math.Min(to, half) - to) * warp.FadeAmount;
+                float round = (float)(FlowClock.Seconds / RunSeconds % 1);
+                at = from + (to - from) * round;
+                strength = Mathf.SmoothStep(0, 1, round / RunComes) * Mathf.SmoothStep(0, 1, (1 - round) / RunGoes);
+            }
+
+            if (GraphReveal.On) strength = 0;
+            Vector4 run = new Vector4((float)at, RunsFaster * (float)SpaceLaw.Now.Keeps, strength * Mathf.Lerp(1, QuietRun, quiet), RunTail);
             shells.SetVector(RunId, run);
             rims.SetVector(RunId, run);
         }

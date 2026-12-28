@@ -456,32 +456,38 @@ def near(book, shape, question):
 
 
 def round_(shape):
-    """The small E8 of "Everything", its place counted from the lower left of the screen: the equations of the kinds round it (tall: seven, beside it)."""
+    """The small E8 of "Everything", its place counted from the lower left of the screen: the equations of the kinds round it. A squarish screen has the button and
+    the land nearer at its right, so that only four short ones stand there; a tall one has seven, all beside it."""
+    many = ["least", "symmetry", "growth", "scaling", "chance", "disorder", "pull"]
     if shape == "wide":
         x, y, r, letter, W, H, high = 262, 752, 108, 14.5, *WIDE, 152
-        left, right = ["least", "symmetry", "growth", "scaling", "chance", "disorder", "pull"], ["information", "network", "balance", "limit", "spread", "game", "selection", "chase"]
+        sides = (-1, many, -high, high), (1, ["information", "network", "balance", "limit", "spread", "game", "selection", "chase"], -high, high)
+    elif shape == "square":
+        x, y, r, letter, W, H, high = 236, 764, 88, 14.5, 1440, 1080, 150
+        sides = (-1, many, -high, high), (1, ["network", "balance", "limit", "information"], -92, 128)
     else:
-        x, y, r, letter, W, H, high = 56, 545, 44, 9.2, *TALL, 58
-        left, right = [], ["least", "symmetry", "scaling", "pull", "chance", "disorder", "information"]
+        x, y, r, letter, W, H, high = 60, 545, 44, 9.2, *TALL, 58
+        sides = (1, ["least", "symmetry", "scaling", "pull", "chance", "disorder", "information"], -high, high),
     s = Sheet(W, H, None, (x, y, r))
     k = letter / LETTER
-    for d, kinds in ((-1, left), (1, right)):
+    for d, kinds, top, foot in sides:
         tall = [SIZE["form:" + kind][1] * k for kind in kinds]
-        air, at = (2 * high - sum(tall)) / max(len(kinds) - 1, 1), y - high
+        air, at = (foot - top - sum(tall)) / max(len(kinds) - 1, 1), y + top
         for i, kind in enumerate(kinds):
             to = at + tall[i] / 2
             at += tall[i] + air
             t = (to - y) / high
             p = outer(s, 90 + t * 66 if d > 0 else 270 - t * 66)
             end = x + d * r * (1.28 + .2 * (1 - t * t))
-            s.line(curve(p, p + ((p[0] - x) * .22, (p[1] - y) * .22), (end - d * r * .2, to), (end, to), 12), (1.3, 1.0) if shape == "wide" else (.7, .6), (.75, .6), 0)
+            s.line(curve(p, p + ((p[0] - x) * .22, (p[1] - y) * .22), (end - d * r * .2, to), (end, to), 12), (.7, .6) if shape == "tall" else (1.3, 1.0), (.75, .6), 0)
             s.eq("form:" + kind, end + d * r * .05, to, k, .80, d)
     return s
 
 
 def layouts():
     book = laws()
-    out = {"rules-wide": rules_wide(book), "rules-tall": rules_tall(book), "tour-wide": tour_wide(book), "tour-tall": tour_tall(book), "round-wide": round_("wide"), "round-tall": round_("tall"),
+    out = {"rules-wide": rules_wide(book), "rules-tall": rules_tall(book), "tour-wide": tour_wide(book), "tour-tall": tour_tall(book), "round-wide": round_("wide"), "round-square": round_("square"),
+           "round-tall": round_("tall"),
            # "Cosmos": E8 alone, small under the Big Bang; an upright screen has no room for it there
            "round-cosmos": Sheet(*WIDE, None, (167, 701, 102))}
     for shape in NEAR:
@@ -496,12 +502,14 @@ def layouts():
 KEPT = {"rules-wide": [(0, 0, 600, 104), (1560, 0, 1920, 62), (0, 942, 400, 1080), (0, 988, 1920, 1080), (812, 140, 1920, 182)], "rules-tall": [(0, 0, 500, 98), (0, 726, 500, 889), (250, 112, 500, 132)],
         "tour-wide": [(0, 0, 600, 104), (0, 380, 572, 700), (1560, 0, 1920, 62), (0, 942, 400, 1080), (0, 988, 1920, 1080), (1180, 124, 1920, 160)], "tour-tall": [(0, 0, 500, 92), (0, 492, 500, 889), (250, 104, 500, 120)],
         "near-wide": [(0, 0, 600, 104), (1560, 0, 1920, 62), (0, 942, 400, 1080), (0, 988, 1920, 1080)], "near-tall": [(0, 0, 500, 98)],
-        "round-wide": [(0, 930, 400, 1080), (690, 640, 1920, 1080)], "round-cosmos": [], "round-tall": [(0, 604, 270, 889), (256, 440, 500, 604)]}
+        # (the key; the button "Why are you here?" left of the present; the land: as they stand on 16:10 and on 4:3, where they come nearest)
+        "round-wide": [(0, 930, 400, 1080), (539, 602, 1920, 640), (640, 640, 1920, 1080)], "round-square": [(0, 930, 400, 1080), (443, 596, 1440, 634), (560, 640, 1440, 1080)],
+        "round-cosmos": [], "round-tall": [(0, 604, 270, 889), (256, 440, 500, 604)]}
 
 
 def check(name, s):
     """Every fault of a layout in words: nothing written touches anything else written, a line, E8, what the screen keeps, or the edge."""
-    bad, wide = [], "-wide" in name
+    bad, wide = [], "tall" not in name
     air, least, rand = (1.5, 13.4, 15) if wide else (.8, 8.7, 6)
     boxes = {}
     for key, (x, y, k, _) in s.eqs.items():

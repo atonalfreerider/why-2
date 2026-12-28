@@ -58,6 +58,16 @@ namespace Why.Causes
         /// <summary>How far the light has gone from there toward the next (0..1); at the end of the chain, how much of its rest is over.</summary>
         public float LightAway => lightRest > 0 ? 1 - lightRest / RestSeconds : lightAt;
 
+        /// <summary>Where on the path the light on the chain is (arc) and how strong it still is: it fades while it rests at the end. False while none runs.</summary>
+        public bool LightAt(out float arc, out float strength)
+        {
+            arc = lightArc;
+            strength = lightRest > 0 ? lightRest / RestSeconds : 1;
+            return Shown > 0 && LightOn != null;
+        }
+
+        float lightArc;
+
         /// <summary>The links a walk has taken.</summary>
         public readonly HashSet<CauseLink> Walked = new HashSet<CauseLink>();
 
@@ -819,6 +829,7 @@ namespace Why.Causes
                 Stretch s = route[Mathf.Min(lightStretch, route.Count - 1)];
                 float eased = Mathf.Lerp(lightAt, Mathf.SmoothStep(0, 1, lightAt), 0.6f);
                 float head = s.Place + eased * s.Length + (lightRest > 0 ? (RestSeconds - lightRest) * 160f * scale : 0);
+                lightArc = Mathf.Lerp(s.From.Arc, s.To.Arc, eased);
                 if (lightRest <= 0 && lightAt >= 1) lightAt = 0;
                 material.SetVector(HeadId, new Vector4(head, 56f * scale, strength, 0));
             }

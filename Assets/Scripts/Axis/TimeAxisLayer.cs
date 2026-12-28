@@ -10,16 +10,15 @@ using Debug = UnityEngine.Debug;
 namespace Why.Axis
 {
     /// <summary>
-    /// The clock face and time axis. A thin neutral base line runs just inside the content along the whole
-    /// path: around the clock from the Big Bang (6 o'clock) to 3 o'clock, then down the straight human
-    /// branch to the present. Tick marks name "nice" moments at every scale (13.8 bn ... 1 CE ... 2000 ...
+    /// The time axis. A thin neutral base line runs just inside the content down the straight human branch to the
+    /// present; round the clock, from the Big Bang (6 o'clock) to 3 o'clock, our own matter is the line (Matter/SpaceThread.cs)
+    /// and no other runs beside it. Tick marks name "nice" moments at every scale (13.8 bn ... 1 CE ... 2000 ...
     /// 1 second ago) so the super-logarithmic clock and the near-linear branch stay legible; a glowing "Now"
     /// beacon rises through all three levels at the tip of the branch.
     ///
     /// Scaffolding only: no hue, low intensity, highlight id 0. Everything lives in data space, so the
-    /// same geometry reads as a clock face in polar views and as a ruler in unrolled ones. The base line is
-    /// dimmer around the clock, where the red matter lineage already traces the path right beside it, and
-    /// brightens along the branch, where life and matter have dissolved and it is the path's only floor.
+    /// same geometry reads as a clock face in polar views and as a ruler in unrolled ones. The base line comes
+    /// up along the branch, where life and matter have dissolved and it is the path's only floor.
     ///
     /// Level of detail is per tick and view dependent: a tick fades as a tick of equal or higher rank gets
     /// close on screen, which works for the polar clock and for any unrolled window alike. A tick's label
@@ -52,8 +51,7 @@ namespace Why.Axis
         const double RingLogOffset = 300;
         const double RingMaxLn = 0.005;
 
-        // base line opacity around the clock (beside the matter lineage) and along the human branch
-        const float RingAlphaClock = 0.3f;
+        // base line opacity along the human branch
         const float RingAlphaBranch = 0.55f;
 
         // level of detail: a tick fades in as its nearest equal-or-higher-rank neighbor moves from
@@ -73,6 +71,9 @@ namespace Why.Axis
         const float FallbackOverlapPx = 1;
 
         const float TickWidthWorld = 0.0006f;
+
+        /// <summary>How long the mark of a great moment is; every other is shorter.</summary>
+        const float LongestTick = 0.07f;
         const float BeaconIntensity = 2f;
         const float BeaconPulse = 0.2f;
 
@@ -101,10 +102,17 @@ namespace Why.Axis
 
         public override int Order => 1;
 
-        LineMeshBuilder lines, high;
-        MeshRenderer highView;
+        LineMeshBuilder lines, low, high;
+        MeshRenderer lowView, highView;
         DynamicLineMesh tickMesh;
-        Material material;
+        Material material, beacon;
+        LabelSpec now;
+
+        /// <summary>How much of the beacon there is: on the map, which looks down on the lands from above, none (it would lie over them as a loose stroke).</summary>
+        float beaconAlpha = 1;
+
+        /// <summary>The end of the whole path is seen from above, as on a clock: "Now" stands under it and not at the top of the beacon, which lies over an earlier year there.</summary>
+        bool nowBelow;
 
         TimeTick[] ticks;
         int[] tickSegment;       // tick -> segment in tickMesh
@@ -156,6 +164,7 @@ namespace Why.Axis
             Stopwatch sw = Stopwatch.StartNew();
 
             lines = new LineMeshBuilder(2048);
+            low = new LineMeshBuilder(32);
             high = new LineMeshBuilder(16);
             BuildRing();
             BuildBeacon(ctx);
@@ -167,11 +176,11 @@ namespace Why.Axis
 
         // --- base line and beacon (static) --------------------------------------------------
 
-        /// <summary>The base line from the Big Bang to now, handing over from the clock to the human branch.</summary>
+        /// <summary>The base line of the human branch down to now: it comes up as the clock hands over to that.</summary>
         void BuildRing()
         {
             List<LinePoint> pts = new List<LinePoint>(4096);
-            float u = 1f;
+            float u = GraphStyle.HandoffFadeStartArc;
             pts.Add(RingPoint(u));
             while (u > DeepTime.NowArc)
             {
@@ -187,7 +196,7 @@ namespace Why.Axis
 
         static LinePoint RingPoint(float u)
         {
-            float alpha = Mathf.Lerp(RingAlphaBranch, RingAlphaClock, GraphStyle.HandoffFade(u));
+            float alpha = RingAlphaBranch * (1 - GraphStyle.HandoffFade(u));
             return new LinePoint(new Vector3(u, AxisY, RingRho), Tint(GraphStyle.Axis, alpha), 1.1f, 0.0008f);
         }
 
@@ -210,13 +219,13 @@ namespace Why.Axis
                 if (ys[i] >= BeaconSplit) top.Add(p);
             }
 
-            lines.AddPolyline(pts, GraphIds.None, BeaconPulse);
+            low.AddPolyline(pts, GraphIds.None, BeaconPulse);
             high.AddPolyline(top, GraphIds.None, BeaconPulse);
 
             Color32 notch = Tint(Color.white, 0.8f);
             foreach (float y in new[] { GraphStyle.MatterY, GraphStyle.LifeY, GraphStyle.HumansY })
             {
-                lines.AddSegment(new Vector3(u, y, -0.012f), new Vector3(u, y, 0.012f), notch, 1.5f, 0, GraphIds.None,
+                low.AddSegment(new Vector3(u, y, -0.012f), new Vector3(u, y, 0.012f), notch, 1.5f, 0, GraphIds.None,
                     1.4f);
             }
 
@@ -235,7 +244,7 @@ namespace Why.Axis
             };
             Anchors.Register(anchor);
 
-            ctx.Labels.Add(new LabelSpec
+            ctx.Labels.Add(now = new LabelSpec
             {
                 Text = "Now",
                 Data = new Vector3(u, BeaconTop, 0),
@@ -316,11 +325,7 @@ namespace Why.Axis
                     // hover tooltip and click-to-focus through the core's dynamic "time:" anchors
                     AnchorKey = "time:" + t.YearsAgo.ToString("R", CultureInfo.InvariantCulture),
                     Fallbacks = new Vector2[1], // set with the offset in PlaceLabel
-                    Tier = GlanceTier.Line,
-                    // the first glance's one year: a date everybody can place. How old all is stands in the view's title, and "The present"
-                    // names the line's other end; their years come to whoever comes nearer ("The rules" and "You" have their places among
-                    // the fourteen, and the passing note needs one)
-                    Glance = (byte)(t.Text == "1000 BCE" ? 9 : 0)
+                    Tier = GlanceTier.Line
                 };
                 nudge[i] = t.YearsAgo >= DeepTime.AgeU;
                 ctx.Labels.Add(labels[i]);
@@ -341,7 +346,7 @@ namespace Why.Axis
                 case TickClass.Major:
                     return new TickStyle
                     {
-                        Length = 0.07f, WidthPx = 1.4f, Alpha = 0.85f, Intensity = 1.2f, Color = GraphStyle.Axis,
+                        Length = LongestTick, WidthPx = 1.4f, Alpha = 0.85f, Intensity = 1.2f, Color = GraphStyle.Axis,
                         LabelSize = 16f, LabelColor = GraphStyle.Text
                     };
                 case TickClass.Medium:
@@ -370,10 +375,18 @@ namespace Why.Axis
         {
             if (lines == null || tickMesh == null) return;
             material = GraphMaterials.Line(Color.white, 1f, GraphMaterials.QueueOverlay - 10, true, 0f, 1f);
+            beacon = GraphMaterials.Line(Color.white, 1f, GraphMaterials.QueueOverlay - 10, true, 0f, 1f);
             AddMesh("TimeAxis", lines.ToMesh("TimeAxis"), material);
-            highView = AddMesh("NowHigh", high.ToMesh("NowHigh"), material);
+            lowView = AddMesh("NowLow", low.ToMesh("NowLow"), beacon);
+            highView = AddMesh("NowHigh", high.ToMesh("NowHigh"), beacon);
             AddMesh("TimeTicks", tickMesh.CreateMesh("TimeTicks"), material);
-            lines = high = null;
+            lines = low = high = null;
+        }
+
+        void OnDestroy()
+        {
+            Destroy(material);
+            Destroy(beacon);
         }
 
         // --- per view ---------------------------------------------------------------------------------
@@ -382,14 +395,30 @@ namespace Why.Axis
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
             if (ticks == null || rig == null || rig.Cam == null) return;
-            if (material != null && SceneAlpha != appliedAlpha)
+            float up = Mathf.MoveTowards(beaconAlpha, Frontier.FrontierRoot.Here ? 0 : 1, GraphTime.Delta * 2.5f);
+            if (material != null && (SceneAlpha != appliedAlpha || up != beaconAlpha))
             {
+                if (SceneAlpha != appliedAlpha) GraphMaterials.SetAlpha(material, SceneAlpha);
                 appliedAlpha = SceneAlpha;
-                GraphMaterials.SetAlpha(material, appliedAlpha);
+                beaconAlpha = up;
+                GraphMaterials.SetAlpha(beacon, appliedAlpha * beaconAlpha);
             }
 
-            bool stretched = GraphWarp.Current.YScale > 4;
-            if (highView != null && highView.enabled == stretched) highView.enabled = !stretched;
+            if (lowView != null)
+            {
+                bool stands = beaconAlpha > 0, whole = stands && GraphWarp.Current.YScale <= 4;
+                if (lowView.enabled != stands) lowView.enabled = stands;
+                if (highView.enabled != whole) highView.enabled = whole;
+            }
+
+            bool below = GraphWarp.Target.Unroll < 0.5f;
+            if (below != nowBelow)
+            {
+                nowBelow = below;
+                now.Data = new Vector3(DeepTime.NowArc, below ? AxisY : BeaconTop, 0);
+                now.PixelOffset = new Vector2(0, below ? -20 : 13);
+                ctx.Labels.MarkDirty();
+            }
 
             // the layout of the frames before says which marks can be read
             if (settle >= 0 && settle-- == 0) Words(ctx, rig.Cam);
@@ -443,10 +472,7 @@ namespace Why.Axis
 
                 LabelSpec label = labels[i];
                 if (label == null) continue;
-                // the first glance's years stand however close their neighbours are: those are not named there
-                bool first = label.Glance > 0 && FirstGlance.Here;
-                if (first) label.Hidden = false;
-                else if (label.Hidden ? fade > LabelShowAbove : fade < LabelHideBelow) label.Hidden = !label.Hidden;
+                if (label.Hidden ? fade > LabelShowAbove : fade < LabelHideBelow) label.Hidden = !label.Hidden;
                 if (label.Hidden) continue;
                 PlaceLabel(i, label, cam);
                 if (screen[i].y + (label.PixelOffset.y - 0.6f * label.SizePx) * ui < keyTop)
@@ -455,7 +481,7 @@ namespace Why.Axis
                     continue;
                 }
 
-                if (!first && !nudge[i] && AtFoot(i, label, ui))
+                if (!nudge[i] && AtFoot(i, label, ui))
                 {
                     // the blades' feet run into the line without a mark (not the Big Bang's: there they all start, and as the camera
                     // came to rest its date was sometimes taken for standing at a foot and stayed away)
@@ -614,13 +640,14 @@ namespace Why.Axis
         /// </summary>
         void PlaceLabel(int i, LabelSpec label, Camera cam)
         {
+            // round the clock all dates stand in one row, as far in as the longest marks reach: a second row under a first would
+            // look like dates of something else
+            label.Data.z = TickRho - (GraphWarp.Target.Unroll < 0.5f ? LongestTick : Style(ticks[i].Class).Length);
             Vector3 d = label.Data;
             Vector3 end = cam.WorldToScreenPoint(GraphWarp.ToWorld(d));
             if (end.z <= 0) return;
 
             Vector2 dir = Direction(screen[i], end, new Vector2(0, -1));
-            // in the first picture 1000 BCE (its weight there is 9) stands right of the line: left of it is kept empty
-            if (label.Glance == 9 && FirstGlance.Here) dir.x = -dir.x;
             float halfW = LabelWidth(label) * 0.5f;
             float halfH = label.SizePx * 0.575f * (label.Text.IndexOf('\n') < 0 ? 1 : 2);
             // under or over its tick a mark stays centred on it with "years ago" after its date: only the date's own width

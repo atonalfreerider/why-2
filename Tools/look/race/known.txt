@@ -55,7 +55,8 @@ STATIC Why.Economy.Layers.HillLandscapeLayer.<OwnerEvidence>k__BackingField
 STATIC Why.Economy.Layers.HillSocialLayer.<People>k__BackingField
 STATIC Why.Economy.Layers.PersonFocus.<Arena>k__BackingField
 STATIC Why.Economy.Layers.PersonFocus.<LadderCenter>k__BackingField
-STATIC Why.Economy.Layers.PersonFocus.<LadderSpan>k__BackingField
+STATIC Why.Economy.Layers.PersonFocus.<LadderDistance>k__BackingField
+STATIC Why.Economy.Layers.PersonFocus.<LadderWidth>k__BackingField
 STATIC Why.Economy.Layers.PersonFocus.<Life>k__BackingField
 STATIC Why.Economy.Layers.PersonFocus.<Mind>k__BackingField
 STATIC Why.Economy.Layers.PersonFocus.<Place>k__BackingField

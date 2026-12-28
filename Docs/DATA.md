@@ -97,7 +97,9 @@ modeled, not measured; the graph is an education tool about cause and effect, no
   era life tables (survival by age, female advantage), sex ratio at birth, major wars with approximate
   male excess mortality ("the gender difference, especially with war"), and US generations.
 * `Data/figures.json` - famous historical figures `{ "id", "name", "born", "died", "gender", "civ",
-  "prominence", "tier", "role", "blurb" }` drawn as highlighted lifelines in their civilization.
+  "prominence", "tier", "role", "blurb" }` drawn as highlighted lifelines in their civilization. `"height"`: from when to
+  when the person was at the height, on what that rests, and whether it is an estimate or disputed; one page for each in
+  `Tools/frontier/research/orders/R7.json`, put here by `Tools/frontier/heights.py`.
 * `Data/smv/*.csv` - from the smv project: UN World Population Prospects single-age population of the
   United States by sex, 1950-2022 (thousands); US marriages and divorces per 1000 (Our World in Data /
   CDC NCHS); single-parent homes (US Census); number of sexual partners by age and sex (bedbible.com,

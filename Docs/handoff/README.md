@@ -39,7 +39,7 @@ Half an hour, in this order. **New since 22 December** is marked with a star. Th
 ### Known, no need to report
 
 - *Clock:* six portraits are cut at the head (they need a download, see the decisions). In three places of the tour the recorded words describe what cannot be seen; new ones wait for the voice. "Everything" shows no formulas on its arcs, which are too short there: its laws are the roots under the Big Bang.
-- *Famous lives* follow a typical curve for the age, not that person's own story; the card says so.
+- *Famous lives* stand highest in the person's own years of height (since 28 December, order [R7](orders/R7-when-they-were-at-their-height.md)); of the 240 rows 86 are estimates, and the card shows them with "≈".
 - *Map:* upright, as on a phone, it is a small strip. In 1990 Japan looks larger than the Soviet Union, though its number is smaller. India shows a little more red than its number says.
 - *A person:* the slabs of the road are large.
 - *The older economy scene:* its people are heads now, but the ladder, the bedrock, "Where do you stand?" and the overview are still drawn in many lines.

@@ -32,7 +32,7 @@ The spoken words of `mammals_radiate` and `calorie_flow` are unchanged; the new 
 - 9: "As wide as you", and "You" at the end of the path in Everything (seen wide and upright). "Now" was already hidden there.
 - 10: Civilizations says whose widths these are and that Africa, the Americas and Oceania are mostly left out (seen wide; upright the note finds no room).
 - 11: names are chosen anew when the window changes its size (read).
-- 13, now: "the model's curve for a woman or man of that age, not this person's own story", on the card and the height note (seen wide and upright).
+- 13, now: every famous life has its own years of height (order R7, `figures.json`, written by `Tools/frontier/heights.py`): an ordinary life until strangers know the person, highest in those years, and less than half of it left 25 years after. The card says "At the height: 1986 to 2011, at the top".
 - 14: horns answer with the amount in the pointed year, between the data's years drawn as the horn is (seen), the figures of the green layer with their cards (seen on the dinosaur); matter's bodies answered already.
 - 15: "Our ancestors", "Eukaryotes", "Animals", "Vertebrates", "Tetrapods" and "Monkeys and apes" on our own line; the whale stays (seen).
 - 16: the old Earth carries the Moon while both go out (read; a still picture does not show the jerk).

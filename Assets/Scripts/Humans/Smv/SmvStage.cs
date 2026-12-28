@@ -409,10 +409,10 @@ namespace Why.Humans.Smv
                 Text = text, Data = On(false, EraStart, at), Priority = 94, SizePx = NoteSize, Color = new Color(0.92f, 0.95f, 1f), Align = align,
                 PixelOffset = offset, AnchorKey = "smv:us"
             });
-            // every line here is a woman's or a man's by the data, and its height the model's curve for that: nobody's own story
-            heightNote = Height("Height: how much\nothers seek them out,\nby the model's curve for\na woman or man of that\nage, not a person's\nown story", 0.80f,
+            // every line here is a woman's or a man's by the data, and its height the model's curve for that; a famous life has its own years
+            heightNote = Height("Height: how much\nothers seek them out,\nby the model's curve for\na woman or man of that\nage. A famous life is\nhigh in its own years", 0.80f,
                 TextAlignmentOptions.Right, new Vector2(-16, 0));
-            tallHeightNote = Height("Height: how much others seek them out,\nby the model's curve for a woman or man\nof that age, not a person's own story", 1f,
+            tallHeightNote = Height("Height: how much others seek them out, by\nthe model's curve for a woman or man of that\nage. A famous life is high in its own years", 1f,
                 TextAlignmentOptions.Left, new Vector2(0, 36));
             CultureInfo c = CultureInfo.InvariantCulture;
             void Typical(SmvPerson p, int peak, string word)

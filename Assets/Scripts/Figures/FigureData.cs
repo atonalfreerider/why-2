@@ -13,6 +13,9 @@ namespace Why.Figures
         public double? died;
         public float prominence;
         public int tier = 3;
+
+        /// <summary>From when to when they were at the height; null where nobody has looked.</summary>
+        public Why.Humans.Lives.HeightYears height;
         public string[] influencedBy = Array.Empty<string>();
         public Dictionary<string, string> influenceNote = new Dictionary<string, string>();
 

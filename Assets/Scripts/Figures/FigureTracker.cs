@@ -476,9 +476,8 @@ namespace Why.Figures
             HudKit.PlaceTopLeft(cardSentence.rectTransform, Pad, y, new Vector2(inner, height));
             y += height + 8;
 
-            // the line's height is the model's, for everybody of that sex and age (FigureLines)
-            string who = f.gender == "f" ? "a woman" : f.gender == "m" ? "a man" : "a person";
-            cardHeight.text = $"Height: the model's curve for {who} of that age, not this person's own story";
+            // the line stands highest in the person's own years (FigureLines)
+            cardHeight.text = f.height == null ? "Nobody has looked up when this life was at its height" : "At the height: " + f.height.Words(f.died, DeepTime.NowYear);
             height = HudKit.Measure(cardHeight, cardHeight.text, inner).y;
             HudKit.PlaceTopLeft(cardHeight.rectTransform, Pad, y, new Vector2(inner, height));
             y += height + 12;

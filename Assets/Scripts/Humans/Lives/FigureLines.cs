@@ -38,10 +38,32 @@ namespace Why.Humans.Lives
     }
 
     /// <summary>
+    /// From when to when a famous person was at the height (Tools/frontier/research/orders/R7.json): the years in which they
+    /// ruled, taught, made or won most of what they are remembered for. rise: the first year in which strangers knew them.
+    /// </summary>
+    public sealed class HeightYears
+    {
+        public double rise, from, to;
+        public string on, basis;
+        public bool disputed;
+
+        /// <summary>"1861 to 1865, in power", "≈ 1353 to 1336 BCE, in power", "since 1995, the great works".</summary>
+        public string Words(double? died, double now)
+        {
+            string years = !died.HasValue && to >= Math.Floor(now) ? "since " + from.ToString("0", CultureInfo.InvariantCulture)
+                : Math.Abs(from - to) < 0.5 ? FigureLines.Years(from, null).Substring(5) : FigureLines.Years(from, to);
+            string what = on == "reign" ? "in power" : on == "office" ? "in office" : on == "works" ? "the great works" : on == "teaching" ? "the teaching"
+                : on == "voyages" ? "the great voyages" : on == "campaigns" ? "the great campaigns" : "at the top";
+            return (basis == "estimate" ? "≈ " : "") + years + ", " + what + (disputed ? " (disputed)" : "");
+        }
+    }
+
+    /// <summary>
     /// The famous lives (figures.json) inside their streams (worker thread). Each runs from birth to death, or to the present,
     /// on a lane of its own: women west of the stream's middle, men east of it, the most prominent nearest the middle, and no
-    /// two that lived at the same time on one lane. Its height is <see cref="SmvModel"/>'s curve with a base and wealth that
-    /// grow with prominence. Before its stream appears (Franklin before the United States, Murasaki Shikibu before Japan is a
+    /// two that lived at the same time on one lane. It begins as an ordinary life (<see cref="SmvModel"/>'s curve) and stands
+    /// highest in the person's own years of height (figures.json, <see cref="HeightYears"/>), the higher the more prominent it
+    /// is, woman or man. Before its stream appears (Franklin before the United States, Murasaki Shikibu before Japan is a
     /// stream of its own) a life runs in the stream's first parent.
     ///
     /// Registers "figure:&lt;id&gt;" anchors, a label "Name, role" at each birth, and records every drawn life in
@@ -58,12 +80,19 @@ namespace Why.Humans.Lives
         /// <summary>Figure ids of a civ end where its lifeline ids begin (<see cref="GraphIds"/>).</summary>
         const int MaxFiguresPerCiv = GraphIds.CivLifelineBase - GraphIds.CivFigureBase;
 
-        // status: base = min(10, 6 + 0.4 x prominence), wealth = prominence / 10
+        // at the height: min(10, 6 + 0.4 x prominence); before and after, what is left of it lies over an ordinary life
         const float BaseValue = 6f;
         const float BasePerProminence = 0.4f;
         const float MaxProminence = 10f;
         const float DefaultProminence = 5f;
         const int DefaultTier = 2;
+        const float OrdinaryValue = 5f, OrdinaryWealth = 0.3f;
+
+        /// <summary>How far the first year in which strangers knew them already lifts a life, and what is left long after the height.</summary>
+        const float RiseLift = 0.3f, AfterLift = 0.45f;
+
+        /// <summary>The years in which it goes down to that, and the least a height lasts to each side of a single year.</summary>
+        const double AfterYears = 25, LeastHeight = 2.5;
 
         /// <summary>The lanes on each side (shares of the envelope), and the years two lives on one lane stay apart.</summary>
         const int Lanes = 6;
@@ -115,6 +144,7 @@ namespace Why.Humans.Lives
             public double? born, died;
             public float? prominence;
             public int? tier;
+            public HeightYears height;
 
             [JsonIgnore] public Civ Civ;
             [JsonIgnore] public int Index;
@@ -186,7 +216,7 @@ namespace Why.Humans.Lives
 
             bool male = string.Equals(f.gender, "m", StringComparison.OrdinalIgnoreCase);
             float prominence = Mathf.Clamp(f.prominence ?? DefaultProminence, 1f, MaxProminence);
-            float baseValue = Mathf.Min(10f, BaseValue + BasePerProminence * prominence), wealth = prominence / MaxProminence;
+            float top = GraphStyle.HumansY + GraphStyle.SmvHeight * Mathf.Min(1f, (BaseValue + BasePerProminence * prominence) / 10f);
             float offset = (male ? 1f : -1f) * (FirstLane + LanePitch * Lane(f.Civ, male, born, end));
             int tier = Mathf.Clamp(f.tier ?? DefaultTier, 1, 3);
             FamousLife life = new FamousLife
@@ -208,7 +238,7 @@ namespace Why.Humans.Lives
                     double t = year + k * SmoothYears / SmoothLooks;
                     if (t < born || t > end) continue;
                     float age = (float)(t - born), w = SmoothLooks + 1 - Math.Abs(k);
-                    height += w * SmvModel.Height(SmvModel.Value(male, baseValue, age, false, 0, wealth), age);
+                    height += w * Mathf.Lerp(SmvModel.Height(SmvModel.Value(male, OrdinaryValue, age, false, 0, OrdinaryWealth), age), top, Lift(f.height, t));
                     weight += w;
                 }
 
@@ -248,6 +278,16 @@ namespace Why.Humans.Lives
             Lives.Add(life);
             Register(life, f, peak, addLabel);
             return true;
+        }
+
+        /// <summary>How much of the height a year holds: 0 before strangers knew the person, 1 in the years of height.</summary>
+        static float Lift(HeightYears h, double year)
+        {
+            if (h == null) return 0.6f; // nobody has looked: neither high nor low
+            double from = h.from - LeastHeight, to = h.to + LeastHeight;
+            if (year >= from && year <= to) return 1;
+            if (year > to) return Mathf.Lerp(1, AfterLift, Mathf.SmoothStep(0, 1, (float)((year - to) / AfterYears)));
+            return year < h.rise ? 0 : Mathf.Lerp(RiseLift, 1, (float)((year - h.rise) / Math.Max(from - h.rise, 0.5)));
         }
 
         /// <summary>

@@ -47,6 +47,12 @@ namespace Why.Economy.Layers
         /// the wave with the pool under the title block's corner, and 10 units move the name about 55 px right, clear of it.</summary>
         const float CapitalShift = 10;
         float lastClick=-10;int lastPlayer=-1;
+        /// <summary>The layers view names this many industries at first sight, the largest; the one whose summit the pointer
+        /// comes within <see cref="NearPx"/> of (px at 1080 lines) is named too.</summary>
+        const int NamedHills=8; const float NearPx=70;
+        const string NamedView="landscape";
+        readonly List<int> bySize=new List<int>(); readonly List<HillLabel> hillNames=new List<HillLabel>(NamedHills+1);
+        bool namesShown; int nearHill=-1, extraHill=-1;
         Vector2 pressed;
         SocialSeasonResult userSeason;
         int hoverTie=-1;
@@ -89,7 +95,7 @@ namespace Why.Economy.Layers
             if (next?.Players?.Players == null) return;
             Current = new HillLandscape(next);
             content = new GameObject("Hill landscape"); content.transform.SetParent(transform, false);
-            Terrain(); Owners(); Inhabitants(); Money();
+            Terrain(); Owners(); Inhabitants(); Money(); Sizes();
             // the ties (seen in the society views) are drawn by Tick in the next free frame (HillRebuilds): with them the
             // swap's frame was the longest of the landscape's; until then Shown is still the last season (readers check its year)
             roundVersion=-1;
@@ -119,6 +125,34 @@ namespace Why.Economy.Layers
             }
             Lines(roots,LandGroup.Roots,true);
         }
+        /// <summary>The industries above the bedrock, the largest first.</summary>
+        void Sizes()
+        {
+            foreach(var h in Current.Hills)if(h.Tier>0)bySize.Add(h.Industry);
+            bySize.Sort((a,b)=>snapshot.Land.Sectors[b].ValueAdded.CompareTo(snapshot.Land.Sectors[a].ValueAdded));
+        }
+        /// <summary>The names on the hills of the layers view, through the label system so that none lies on another; set only
+        /// when the view changes or the pointer comes to a hill that has no name yet (moving past named ones leaves them where
+        /// they stand).</summary>
+        void NameHills(bool show)
+        {
+            int named=Math.Min(NamedHills,bySize.Count), extra=show&&nearHill>=0&&bySize.IndexOf(nearHill)>=named?nearHill:-1;
+            if(show==namesShown&&extra==extraHill)return;
+            namesShown=show;extraHill=extra;
+            if(!show){HillLabels.Clear(this);return;}
+            hillNames.Clear();
+            for(int k=0;k<named;k++)hillNames.Add(HillName(bySize[k],k));
+            if(extra>=0)hillNames.Add(HillName(extra,-1));
+            HillLabels.Set(this,hillNames);
+        }
+        /// <summary>One industry's name over its summit; the pointed one (rank -1) goes before all others.</summary>
+        HillLabel HillName(int industry,int rank)=>new HillLabel
+        {
+            Text=LandService.Model.Data.Industries[industry].Name,At=Current.Hills[industry].Summit+Vector3.up*1.2f,
+            Role=LabelRole.Name,Rank=rank<0?2000:1000-rank,OnTop=true,
+            Plate=EconomyStyle.Roles.Encoded(EconomyStyle.Roles.InkBacking),PixelOffset=new Vector2(0,14),
+            Fallbacks=new[]{new Vector2(0,36),new Vector2(0,58),new Vector2(0,80)},
+        };
         /// <summary>Class is altitude: a legend of the rungs up the flank of the most populated hill.</summary>
         void Strata()
         {
@@ -348,7 +382,7 @@ namespace Why.Economy.Layers
             {
                 bool show=!mind && !social && (entry.group==LandGroup.Crown ? view=="capture"
                     : entry.group==LandGroup.Glyphs ? view=="people" : entry.group==LandGroup.CapitalFlows ? view=="rivers"
-                    : entry.text.text=="GOVERNMENT" || view=="landscape" || view=="capture");
+                    : view=="capture");
                 entry.text.gameObject.SetActive(show);
                 if (show) entry.text.transform.rotation=rig.Cam.transform.rotation;
             }
@@ -356,7 +390,7 @@ namespace Why.Economy.Layers
             // pool is the money's destination (capture, people), at about 11 px capitals from any distance.
             if (capital)
             {
-                bool show=!mind && !social && view!="section" && view!="rivers" && view!="roots" && view!="foundation" && !PersonFocus.IsView(view) && !EconomyViews.Focused(view);
+                bool show=!mind && !social && view!=NamedView && view!="section" && view!="rivers" && view!="roots" && view!="foundation" && !PersonFocus.IsView(view) && !EconomyViews.Focused(view);
                 capital.gameObject.SetActive(show);
                 if (show)
                 {
@@ -366,10 +400,11 @@ namespace Why.Economy.Layers
                 }
             }
             Pick(rig.Cam,mind);
+            NameHills(view==NamedView);
         }
         void Pick(Camera camera,bool mind)
         {
-            HoverIndustry=HoverPlayer=hoverTie=-1; HoverOwner=null;
+            HoverIndustry=HoverPlayer=hoverTie=nearHill=-1; HoverOwner=null;
             if(!PointerInput.Available||mind||UI.HillExplorer.Depth>=3||EventSystem.current&&EventSystem.current.IsPointerOverGameObject())return;
             Vector2 pointer=PointerInput.Position; float best=18*camera.pixelHeight/1080f;
             var moving=HillActivityLayer.Positions;
@@ -403,6 +438,16 @@ namespace Why.Economy.Layers
                         Vector3 screen=camera.WorldToScreenPoint(frame.World(point));float distance=Vector2.Distance(pointer,screen);
                         if(screen.z>0&&distance<closest){closest=distance;hoverTie=e;}
                     }
+                }
+            }
+            if(LandView.PresetId==NamedView)
+            {
+                float within=NearPx*camera.pixelHeight/1080f;
+                for(int i=0;i<bySize.Count;i++)
+                {
+                    Vector3 screen=camera.WorldToScreenPoint(frame.World(Current.Hills[bySize[i]].Summit));
+                    float d=Vector2.Distance(pointer,screen);
+                    if(screen.z>0&&d<within){within=d;nearHill=bySize[i];}
                 }
             }
             if(PointerInput.PressedThisFrame)pressed=pointer;
@@ -479,7 +524,7 @@ namespace Why.Economy.Layers
             if(capitalPlate)Destroy(capitalPlate);
             foreach(var mesh in meshes)if(mesh)Destroy(mesh);
             if(content)Destroy(content);
-            meshes.Clear();renderers.Clear();labels.Clear();crowns.Clear();capital=null;capitalText=null;capitalPlate=null;
+            meshes.Clear();renderers.Clear();labels.Clear();crowns.Clear();bySize.Clear();HillLabels.Clear(this);namesShown=false;nearHill=extraHill=-1;capital=null;capitalText=null;capitalPlate=null;
         }
         void OnDestroy(){LandService.Changed-=Rebuild;Clear();Current=null;Shown=null;HoverIndustry=HoverPlayer=-1;HoverOwner=null;}
     }

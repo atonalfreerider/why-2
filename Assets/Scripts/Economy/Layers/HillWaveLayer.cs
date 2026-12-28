@@ -218,9 +218,9 @@ namespace Why.Economy.Layers
             // pointer only finds the stored firms' lines, see Pick)
             if (view == "strategy" && f >= 0 && !towered.Contains(f)) f = -1;
             if (f != focused) { focused = f; DrawFocus(); }
-            bool companies = view == "companies" || view == "landscape" || view == "overview";
+            bool companies = view == "companies" || view == "overview";
             // the structure is named in the views of the whole wave and in 1972's, where the crest stands back in time
-            bool structure = companies || view == "foundation" || view == "y1972";
+            bool structure = companies || view == "landscape" || view == "foundation" || view == "y1972";
             foreach (var e in labels)
             {
                 // the money chart stands in front of the wave: none of the wave's labels may read as the chart's; the road's fan
@@ -240,6 +240,8 @@ namespace Why.Economy.Layers
                 // captions give for their data. In the supply chains' view the crest's line and a crown ran through it, with no
                 // plate there (the view is not one of the wave's), and the chip carries the year.
                 if (e.text == crestName && (view == HillRegimeLayer.View || view == "ladder" || view == "rivers" || view == "capture" || view == "social" || view == "roots")) show = false;
+                // the layers view names its layers and industries and nothing besides
+                if (view == "landscape" && (e.text == crestName || wakeName != null && e.text == wakeName.Text)) show = false;
                 e.text.gameObject.SetActive(show);
                 if (show) e.text.transform.rotation = rig.Cam.transform.rotation;
             }

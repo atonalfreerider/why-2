@@ -84,7 +84,7 @@ namespace Why.Economy.Emphasis
             Row("wave.fan",                 .14f,  .35f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
             Row("wave.future",              .12f,  .04f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
             Row("wave.saving",              .12f,  .04f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
-            Row("wave.arrow",               .85f,     0,  .85f,     0,     0,     0,     0,     0,     0,  .85f,     0,     0,     0,  .85f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
+            Row("wave.arrow",               .85f,     0,     0,     0,     0,     0,     0,     0,     0,  .85f,     0,     0,     0,  .85f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
             Row("wave.ghost",                  0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .6f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
             Row("wave.plate",                  1,     0,     1,     0,     1,     0,     0,     1,     1,     1,     0,     0,     1,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
 
@@ -248,12 +248,11 @@ namespace Why.Economy.Emphasis
             Row("present.flows",               0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0),
             Row("present.capital",             0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0),
 
-            // HillMomentsLayer (drawn in the landscape view only, at full alpha; its names show there only): the government's key
-            // moments as fences on the ridges of the industries Jev judged they touched, the walls (fill and pickets) and their
-            // rails. The other views of the wave tell other stories on the same ridges, where a hundred fences would be noise. Last,
-            // so the keys before keep their part ids
-            Row("moments.fences",              0,     0,   .5f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
-            Row("moments.rails",               0,     0,   .6f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
+            // HillMomentsLayer (drawn in the landscape view only): the government's key moments as solid plates across the ridges
+            // of the industries Jev judged they touched, and their names. The other views of the wave tell other stories on the
+            // same ridges. Last, so the keys before keep their part ids
+            Row("moments.plates",              0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
+            Row("moments.names",               0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
 
             // the solid ground of the hills (HillGround): how bright it stands, 0 where a view has none
             Row("wave.land",                   0,     0,     1,   .8f,  .85f,   .7f,     0,   .7f,   .9f,   .9f,  .75f,   .7f,   .7f,     1,   .6f,     0,   .8f,     0,     0,     0,     0,  .85f,  .65f,     1),

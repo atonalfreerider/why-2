@@ -531,9 +531,10 @@ namespace Why
                 },
                 new ViewPreset
                 {
-                    // under the Big Bang the rules that have held ever since, as roots (Laws/Roots); everything that came later is out of the picture
+                    // under the Big Bang the rules that have held ever since, one white E8 and its branches (Laws/Roots); all that came later, the
+                    // blades too, is out of the picture
                     Id = Laws.RootsFrame.View, Title = "The rules", Subtitle = "There was no before. In its place stand the rules that have held ever since.",
-                    YaOld = 13.8e9, YaNew = 12.4e9, Unrolled = Laws.RootsFrame.Warp(), FitWidth = true, StrataEmphasis = 0,
+                    YaOld = 13.8e9, YaNew = 12.4e9, Unrolled = Laws.RootsFrame.Warp(), FitWidth = true, StrataEmphasis = 0, MatterEmphasis = 0,
                     FixedTarget = Laws.RootsFrame.Target(false), PortraitTarget = Laws.RootsFrame.Target(true), FixedYaw = Laws.RootsFrame.Yaw,
                     Pitch = Laws.RootsFrame.Pitch, Distance = Laws.RootsFrame.Distance, PortraitWidth = Laws.RootsFrame.PortraitWidth
                 },

@@ -564,7 +564,7 @@ namespace Why.UI
         void FollowTier()
         {
             if (root.Rig.UserActive) wandered = true;
-            // "The rules" is no moment on the line: all three tiers hang there, however one turns the fan
+            // "The rules" is no moment on the line, and has words of its own there
             if (root.CurrentPreset != null && root.CurrentPreset.Id == Why.Laws.RootsFrame.View)
             {
                 legend.SetTier(-1);

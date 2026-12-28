@@ -26,7 +26,7 @@
 | **The Tree** | roots, trunk and branches cut like crystals, each long face in the colour of one tier; a crown is a thin shell of triangles that its forks hold up, one plate for each billion dollars that stayed | S22 |
 | **The work that is not drawn** | a dark wood behind the Tree: bare forks with a few dark plates | S22 |
 | **Space** | the wheel of a compressor: ten blades that peel off our own line, each **a thousand times wider** than the next; the bright spot on a blade is the whole of the next, three ribs between them, each ten times wider | [S23](orders/S23-a-thousand-times.md) |
-| **The laws** | roots under the Big Bang: five questions, fifteen figures, each plate a law. Laws and rules sit in place, models a little loose, guesses hover, the fallen lie dark on the ground | [S24](orders/S24-the-roots.md) |
+| **The laws** | one white E8 under the Big Bang, and out of it five branches, one for each question; on them nothing but equations, one for each kind and each law. The whiter, the better proven. No colour, no plate, no figure | [S32](orders/S32-one-white-root-and-blades-that-turn-back.md) |
 | **A law at work** | its formula on the arc from cause to effect, and one quiet line in every view: "5 rules at work here" | S24 |
 | **A clock set back** | what was known in cut planks up to a curtain of steel; behind it loose planks, one road for each law; what came grows on, solid, with white edges | S25 |
 | **The years ahead of one person** | roads of loose plates from the brow, as broad as they are likely; a splinter of the mind runs along them | S21 |

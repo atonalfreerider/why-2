@@ -1,5 +1,5 @@
-// The lights of the roots: a small cut light that rises from a figure through its limb into the Big Bang and runs along the path, the trace it leaves
-// while a law is shown, and the glow where that law began to rule. Added to what is there.
+// The lights of the rules: a small cut light that runs out of E8 to an equation, or from the equation of a law that is shown through E8 into the Big
+// Bang and along the path, the trace it leaves there, the glow where that law began to rule, and the glow behind an equation. Added to what is there.
 Shader "Why/LwRootLight"
 {
     SubShader

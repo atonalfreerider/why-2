@@ -1,11 +1,10 @@
 using System;
 using System.Collections.Generic;
 using TMPro;
-using Unity.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using Why.Axis;
 using Why.Frontier;
 using Why.UI;
@@ -13,11 +12,11 @@ using Why.UI;
 namespace Why.Laws
 {
     /// <summary>
-    /// The roots under the Big Bang (Data/laws/shapes.json and the book of laws): five limbs, one for each question the laws answer, each forking
-    /// into the kinds of law, each kind a figure whose plates are its laws. They stand small and quiet in "Everything", their upper parts in
-    /// "Cosmos", whole in the view "The rules" with five nearer looks, and nowhere else. A pointer on a plate tells its law; a click shows it on
-    /// the desk (<see cref="LawDesk"/>), and while a law is shown its light runs from its plate into the Big Bang and along our line to the moment
-    /// it began to rule.
+    /// The rules under the Big Bang (Data/laws/shapes.json and the book of laws): one white E8, one branch out of it for each question the laws
+    /// answer, along each branch the equations of its kinds, and on twigs the equations of its laws. It stands whole in the view "The rules", with a
+    /// near look at each question, small in "Everything" with the fifteen kinds round it, smaller still in "Cosmos", and nowhere else. A pointer on
+    /// an equation tells its law; a click shows it on the desk (<see cref="LawDesk"/>), and while a law is shown its light runs from its equation
+    /// through E8 into the Big Bang and along our line to the moment it began to rule.
     /// </summary>
     [GraphScenes(GraphScene.Why)]
     public sealed partial class RootsLayer : GraphLayer
@@ -28,153 +27,80 @@ namespace Why.Laws
 
         public override IEnumerable<string> RequiredTexts => new[] { RootsData.Path };
 
-        /// <summary>Where the roots stand: not at all, small under the clock, their upper parts, or whole.</summary>
+        /// <summary>Where the rules stand: not at all, small at the lower left, small under the Big Bang, or whole.</summary>
         enum Stand { None, Everything, Cosmos, Rules }
 
-        struct Lay
+        /// <summary>Where E8 stands: from the Big Bang to its middle, as the eye sees right and up, its radius, and one canvas unit, all in the world.</summary>
+        struct Place
         {
-            public float Alpha, Scale, Back, Lean, Drop, Sx, Sy, Light, Wide, FadeFrom, FadeTo, Side, Figures, Above;
+            public Vector2 At;
+            public float Radius, Unit;
 
-            /// <summary>Between these depths under the beginning the fan goes over to the side.</summary>
-            public float KneeFrom, KneeTo;
-
-            public static Lay Move(Lay a, Lay b, float k)
+            public static Place Move(Place a, Place b, float k) => new Place
             {
-                a.Alpha = Mathf.Lerp(a.Alpha, b.Alpha, k);
-                a.Scale = Mathf.Lerp(a.Scale, b.Scale, k);
-                a.Lean = Mathf.Lerp(a.Lean, b.Lean, k);
-                a.Sy = Mathf.Lerp(a.Sy, b.Sy, k);
-                a.Light = Mathf.Lerp(a.Light, b.Light, k);
-                a.Wide = Mathf.Lerp(a.Wide, b.Wide, k);
-                a.FadeFrom = Mathf.Lerp(a.FadeFrom, b.FadeFrom, k);
-                a.FadeTo = Mathf.Lerp(a.FadeTo, b.FadeTo, k);
-                a.Sx = Mathf.Lerp(a.Sx, b.Sx, k);
-                a.Back = Mathf.Lerp(a.Back, b.Back, k);
-                a.Drop = Mathf.Lerp(a.Drop, b.Drop, k);
-                a.Side = Mathf.Lerp(a.Side, b.Side, k);
-                a.Figures = Mathf.Lerp(a.Figures, b.Figures, k);
-                a.Above = Mathf.Lerp(a.Above, b.Above, k);
-                a.KneeFrom = Mathf.Lerp(a.KneeFrom, b.KneeFrom, k);
-                a.KneeTo = Mathf.Lerp(a.KneeTo, b.KneeTo, k);
-                return a;
-            }
+                At = Vector2.Lerp(a.At, b.At, k), Radius = Mathf.Exp(Mathf.Lerp(Mathf.Log(a.Radius), Mathf.Log(b.Radius), k)),
+                Unit = Mathf.Exp(Mathf.Lerp(Mathf.Log(a.Unit), Mathf.Log(b.Unit), k))
+            };
         }
 
-        const int Rows = 5, LimbMost = 32;
-
-        static readonly int PartsId = Shader.PropertyToID("_LwParts"), LayId = Shader.PropertyToID("_LwLay"), FadeId = Shader.PropertyToID("_LwFade"),
-            DropId = Shader.PropertyToID("_LwDrop"), LimbId = Shader.PropertyToID("_LwLimb"), GlintId = Shader.PropertyToID("_LwGlint"), WideId = Shader.PropertyToID("_LwWide"),
-            KneeId = Shader.PropertyToID("_LwKnee"), LimbToId = Shader.PropertyToID("_LwLimbTo"), LimbAtId = Shader.PropertyToID("_LwLimbAt");
-
         RootsData data;
-        RootsBuild build;
         LawBook book;
-        bool phone, built;
+        bool built;
 
         Transform stage;
-        MeshRenderer figuresR, limbsR;
-        Material figureM, limbM;
-        Texture2D parts;
-        readonly Vector4[] limbs = new Vector4[LimbMost];
+        Shader starShader;
+        RootsStar eight;
+        RootLetters letters;
+
+        /// <summary>The kinds round the small E8, the whole drawing, and one near look for each question: each is made when it is first seen, for the
+        /// shape the screen has.</summary>
+        RootsSheet round, whole;
+
+        RootsSheet[] near;
+        bool madeTall;
+        Vector2 roundBang;
+        Vector2[] strand;
 
         Stand stand;
-        Lay lay, aim;
-        Quaternion facing = Quaternion.identity, facingAim = Quaternion.identity;
+        Place place, aim, from;
+        float alpha;
 
-        /// <summary>How fully the view "The rules" stands: its names come with it.</summary>
-        float full;
+        /// <summary>The near look that is open: a question's number, -1 the whole. The one that is folding back into the whole, or -1.</summary>
+        int look = -1, folding = -1;
 
-        /// <summary>The near look that is open: a question's number, -1 the whole fan.</summary>
-        int look = -1;
+        /// <summary>A flight carries the drawing from one place to the next.</summary>
+        bool leading, fromRules;
 
-        /// <summary>How fully each figure is there: in a near look those of other questions go.</summary>
-        float[] near;
-
-        /// <summary>A near look sets its question's figures side by side, each as large as the others, with room under it for its name and formula:
-        /// how far each figure has gone to that place (0 to 1), by how much it goes, how large it becomes there, and where its words stand
-        /// from its middle.</summary>
-        float[] gone, goSize, swell;
-
-        Vector3[] goBy, shift, wordsAt;
-
-        /// <summary>Each figure's pieces at rest, from its middle: what a near look makes room for.</summary>
-        Rect[] rest;
-
-        readonly Vector4[] limbTo = new Vector4[LimbMost], limbAt = new Vector4[LimbMost];
-
-        /// <summary>The fan as it stood when the view changed: a flight leads from it to the new one.</summary>
-        Lay from;
-
-        bool leading, fromRules, refly;
-        int lookVersion, lookTurn;
-        /// <summary>Where the figures of a near look and their words are on the way to their places.</summary>
-        Vector3[] goByNow, wordsNow;
-        float[] goSizeNow;
-        /// <summary>The angle between the fan and the eye at take-off, and how far the flight under way had come in the frame before.</summary>
-        Quaternion turnedBy = Quaternion.identity;
-        float flownShare = 2;
-
-        /// <summary>What the pointer is over and can be clicked: a question's root (0 to 4), the whole small fan (5), or nothing (-1).</summary>
-        int hot = -1;
+        int lookVersion;
 
         RootsWords words;
         LabelSpec label;
         bool silencing;
 
-        /// <summary>The plate under the pointer, or the dashes of another universe (-1: none).</summary>
-        RootPart over;
+        /// <summary>What the pointer is over: an equation, E8, a question's branch or word (or, small, the whole).</summary>
+        RootItem over;
 
-        int overOther = -1;
+        bool overStar;
+        int hot = -1, wasHot = -1;
+        float dark;
         Law pointedByWord;
-        Vector2 pressAt;
+        Vector2 pressAt, askedAt;
         bool pressValid;
 
-        public override void Prepare(GraphContext ctx)
-        {
-            data = RootsData.Load(ctx.Text(RootsData.Path));
-            if (data != null) build = new RootsBuild(data, phone);
-        }
-
-        void Awake() => phone = SystemInfo.deviceType == DeviceType.Handheld;
+        public override void Prepare(GraphContext ctx) => data = RootsData.Load(ctx.Text(RootsData.Path));
 
         public override void Upload(GraphContext ctx)
         {
             book = LawDesk.Book;
             if (data == null || book == null) return;
-            Shader figure = Shader.Find("Why/LwRoot"), limb = Shader.Find("Why/LwRootLimb"), light = Shader.Find("Why/LwRootLight");
-            if (figure == null || limb == null || light == null) return;
-            figureM = new Material(figure);
-            limbM = new Material(limb);
-            parts = new Texture2D(RootsBuild.MostParts, Rows, TextureFormat.RGBAFloat, false, true) { name = "LwRootParts", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
-            figureM.SetTexture(PartsId, parts);
-
-            stage = new GameObject("Roots").transform;
+            Shader star = Shader.Find("Why/LwRootStar"), light = Shader.Find("Why/LwRootLight");
+            if (star == null || light == null || Shader.Find("Why/LwRootStroke") == null || Shader.Find("Why/LwRootSign") == null) return;
+            stage = new GameObject("Rules").transform;
             stage.SetParent(transform, false);
-            figuresR = Add("RootFigures", build.Figures.ToMesh("RootFigures", false), figureM);
-            limbsR = Add("RootLimbs", build.Limbs.ToMesh("RootLimbs", true), limbM);
+            near = new RootsSheet[data.questions.Length];
+            starShader = star;
             BuildLight(new Material(light));
-            BuildMotion();
-
-            int count = data.forms.Length;
-            near = new float[count];
-            for (int i = 0; i < near.Length; i++) near[i] = 1;
-            gone = new float[count];
-            goSize = new float[count];
-            swell = new float[count];
-            goBy = new Vector3[count];
-            shift = new Vector3[count];
-            wordsAt = new Vector3[count];
-            goByNow = new Vector3[count];
-            goSizeNow = new float[count];
-            wordsNow = new Vector3[count];
-            rest = new Rect[count];
-            for (int i = 0; i < count; i++)
-            {
-                goSize[i] = swell[i] = 1;
-                rest[i] = RestBox(i);
-            }
-
-            words = new RootsWords(transform, data, book);
+            words = new RootsWords(transform);
             label = new LabelSpec
             {
                 Text = "The rules", Priority = 45, SizePx = 16, Color = GraphStyle.Text, Fixed = true, Align = TextAlignmentOptions.Center,
@@ -189,21 +115,19 @@ namespace Why.Laws
             FrontierShots.Setting("root", SetRoot);
             FrontierShots.Setting("rule", SetRule);
             FrontierShots.Setting("shown", SetShown);
+            body = Body;
+            keep = Keep;
             built = true;
-        }
-
-        MeshRenderer Add(string name, Mesh mesh, Material material)
-        {
-            MeshRenderer r = AddMesh(name, mesh, material);
-            r.transform.SetParent(stage, false);
-            r.enabled = false;
-            return r;
         }
 
         void OnDestroy()
         {
             LawDesk.ShownChanged -= OnShown;
             if (silencing) LabelSystem.Silenced = null;
+            DropSheets();
+            eight?.Drop();
+            Shine(0);
+            DropLight();
             Hud.Say(null);
         }
 
@@ -223,7 +147,7 @@ namespace Why.Laws
 
         int wordLook, wordIn;
 
-        /// <summary>The pointer rests on a law's plate (none: on nothing).</summary>
+        /// <summary>The pointer rests on a law's equation (none: on nothing).</summary>
         void SetRule(string v)
         {
             pointedByWord = book.Of(v);
@@ -232,85 +156,178 @@ namespace Why.Laws
 
         void SetShown(string v) => LawDesk.Show(book.Of(v));
 
+        // ------------------------------------------------------------------ the sheets
+
+        /// <summary>Makes what the open view shows and has not been made yet; a turned screen makes all anew.</summary>
+        void MakeSheets(Vector2 bang)
+        {
+            bool tall = ScreenLayout.IsPortrait;
+            if (madeTall != tall)
+            {
+                DropSheets();
+                madeTall = tall;
+            }
+
+            if (letters == null) letters = new RootLetters(transform);
+            eight ??= new RootsStar(data, starShader, stage);
+
+            string shape = tall ? "tall" : "wide", name = stand == Stand.Cosmos ? "round-cosmos" : "round-" + shape;
+            if (stand == Stand.Cosmos || stand == Stand.Everything)
+            {
+                if (round != null && (round.Layout.name != name || (roundBang - bang).sqrMagnitude > 0.25f))
+                {
+                    round.Drop();
+                    round = null;
+                }
+
+                if (round == null)
+                {
+                    roundBang = bang;
+                    strand = Strand(data.Of(name).star[2], bang);
+                    round = new RootsSheet(data, data.Of(name), null, book, letters, stage, strand) { Grown = 1e6f, Rest = alpha < 0.02f ? 1 : 0 };
+                }
+            }
+
+            if (stand != Stand.Rules) return;
+            if (whole != null && whole.Layout.name != Whole)
+            {
+                whole.Drop();
+                whole = null;
+            }
+
+            if (whole == null) whole = new RootsSheet(data, data.Of(Whole), Kinds(shape), book, letters, stage, null);
+        }
+
+        /// <summary>The layout of the whole drawing: the tour, which speaks from a card, has one of its own beside that card.</summary>
+        static string Whole => (GraphRoot.Instance.TourActive ? "tour-" : "rules-") + (ScreenLayout.IsPortrait ? "tall" : "wide");
+
+        /// <summary>The kinds round the small E8, where the whole drawing takes its equations from; made for that alone where it was not seen.</summary>
+        RootsSheet Kinds(string shape)
+        {
+            if (round != null && round.Layout.name == "round-" + shape) return round;
+            round?.Drop();
+            return round = new RootsSheet(data, data.Of("round-" + shape), null, book, letters, stage, null) { Grown = 1e6f };
+        }
+
+        RootsSheet Near(int q)
+        {
+            RootsData.Layout layout = data.Of((madeTall ? "near-tall-" : "near-wide-") + data.questions[q].id);
+            return near[q] ??= new RootsSheet(data, layout, whole, book, letters, stage, null);
+        }
+
+        void DropSheets()
+        {
+            round?.Drop();
+            whole?.Drop();
+            round = whole = null;
+            for (int q = 0; near != null && q < near.Length; q++)
+            {
+                near[q]?.Drop();
+                near[q] = null;
+            }
+
+            over = null;
+            folding = -1;
+        }
+
+        /// <summary>The one white strand from the small E8 up into the Big Bang, both counted from the middle of E8.</summary>
+        Vector2[] Strand(float radius, Vector2 bang)
+        {
+            // from its topmost point, clear of the equations' lines, and into the Big Bang from below
+            Vector2 a = data.Points[data.Outer(Vector2.up)] * radius;
+            Vector2 b = a + new Vector2(bang.x * 0.12f, (bang.y - a.y) * 0.62f), c = bang - new Vector2(bang.x * 0.1f, (bang.y - a.y) * 0.7f);
+            Vector2[] p = new Vector2[33];
+            for (int i = 0; i < p.Length; i++)
+            {
+                float t = i / (p.Length - 1f), s = 1 - t;
+                p[i] = s * s * s * a + 3 * s * s * t * b + 3 * s * t * t * c + t * t * t * bang;
+            }
+
+            return p;
+        }
+
+        /// <summary>The sheet that stands: what the pointer and the lights go by; null while none does.</summary>
+        RootsSheet Standing()
+        {
+            if (stand == Stand.None || alpha < 0.5f) return null;
+            RootsSheet s = stand != Stand.Rules ? round : look >= 0 ? near[look] : whole;
+            return s != null && s.Show > 0.5f && s.Go >= 1 && s.Written > 0.5f && s.Grown > s.Reach && folding < 0 ? s : null;
+        }
+
         // ------------------------------------------------------------------ the views
 
         public override void OnFocus(ViewPreset preset)
         {
             if (!built || preset == null) return;
-            fitted = false;
+            GraphRoot root = GraphRoot.Instance;
             // the screen was turned or resized (the view is taken anew): the near look stays open and is laid out for the new shape
-            if (preset.Id == RootsFrame.View && look >= 0 && ScreenLayout.Version != lookVersion) refly = true;
-            else look = -1;
-            // the names of the picture that was are gone at once
-            words.Hush();
-            fromRules = stand == Stand.Rules;
-            from = lay;
+            int again = preset.Id == RootsFrame.View && look >= 0 && ScreenLayout.Version != lookVersion ? look : -1;
+            Stand was = stand;
+            bool nothing = alpha < 0.02f;
+            look = folding = -1;
+            if (whole != null) whole.Hide = -1;
+            fromRules = was == Stand.Rules;
+            from = place;
             leading = true;
+            tourSet = false;
+            hand = false;
             Aim(preset);
-            // a view taken without a flight: the fan stands as the view wants it at once
-            if (!GraphRoot.Instance.Rig.Flying)
+            // out of nothing it stands where it belongs at once, and only its light comes
+            if (nothing || !root.Rig.Flying) place = from = aim;
+            bool carried = root.Rig.Flying && !nothing;
+            if (stand == Stand.Rules && whole != null && was != Stand.Rules)
             {
-                float alpha = lay.Alpha;
-                lay = aim;
-                lay.Alpha = alpha;
-                facing = facingAim;
+                // the equations round the small E8 fly to the ends of their branches; from elsewhere all grows out of E8
+                bool kinds = carried && was == Stand.Everything && round != null;
+                (whole.Came, whole.Go, whole.Rest, whole.Show, whole.Grown, whole.Since, whole.Hide) = (kinds, kinds ? 0 : 1, 1, 1, 0, -1, -1);
+                if (kinds) round.Written = 0;
+            }
+            else if (was == Stand.Rules && stand == Stand.Everything && carried && whole != null)
+            {
+                (whole.Came, whole.Go, whole.Hide) = (true, 1, -1);
+                (round.Written, round.Rest) = (0, 0);
+            }
+
+            if (stand != Stand.Rules && stand != Stand.None && round.Rest <= 0 && !carried) round.Rest = 1;
+            if (again < 0 || stand != Stand.Rules) return;
+            if (near[again] == null || near[again].Grown <= 0) Look(again, 0);
+            else
+            {
+                (look, lookVersion) = (again, ScreenLayout.Version);
+                root.Rig.FlyTo(NearPose(preset.Pose()), 0);
             }
         }
 
         void Aim(ViewPreset preset)
         {
+            bool tall = ScreenLayout.IsPortrait;
             Stand to = preset.Id == "overview" ? Stand.Everything : preset.Id == "cosmos" ? Stand.Cosmos : preset.Id == RootsFrame.View ? Stand.Rules : Stand.None;
-            bool portrait = ScreenLayout.IsPortrait;
-            Lay next = lay;
-            switch (to)
-            {
-                case Stand.Everything:
-                    // the trunk goes straight down out of the Big Bang, clear of the lowest blade, and spreads to the left only below it, into the
-                    // free black; on a tall screen it hangs where it is, small
-                    next = portrait
-                        ? new Lay { Scale = 0.34f, Lean = -0.9f, Drop = 6.4f, Sx = 0.62f, Sy = 0.85f, KneeFrom = 0.3f, KneeTo = 1.8f }
-                        : new Lay { Scale = 0.50f, Lean = -13f, Drop = 3.5f, Sx = 0.68f, Sy = 1.35f, KneeFrom = 0.55f, KneeTo = 1.9f };
-                    next.Alpha = 1;
-                    next.Light = 0.66f;
-                    next.Wide = 1.3f;
-                    next.FadeFrom = 40;
-                    next.FadeTo = 50;
-                    next.Figures = 1;
-                    next.Back = 1.3f;
-                    break;
-                case Stand.Cosmos:
-                    // an upright or a squarish screen has no room for them left of the first blade: the time line names "The rules" there
-                    next = new Lay
-                    {
-                        Alpha = GraphRoot.Instance.Rig.Cam.aspect < 1.5f ? 0 : 1, Scale = 0.52f, Lean = -5.6f, Drop = 2.0f, Sx = 0.42f, Sy = 1.35f,
-                        Light = 0.62f, Wide = 1.1f, FadeFrom = 0.9f, FadeTo = 2.6f, Side = 0.5f, Back = 1.3f, KneeTo = 1.3f
-                    };
-                    break;
-                case Stand.Rules:
-                    next = new Lay { Alpha = 1, Scale = 1, Lean = 0, Sx = 1, Sy = RootsFrame.Stretch(portrait), Light = 1, Wide = 1, FadeFrom = 40, FadeTo = 50, Figures = 1, Above = 1, Back = 1, KneeTo = 1.3f };
-                    break;
-                default:
-                    next.Alpha = 0;
-                    break;
-            }
-
-            if (to != Stand.None)
-            {
-                CameraPose pose = preset.Pose();
-                facingAim = Quaternion.Euler(pose.Pitch, pose.Yaw, 0);
-            }
-
-            // coming out of nothing it stands where it belongs at once, and only its light comes
-            if (to != Stand.None && lay.Alpha < 0.02f)
-            {
-                float alpha = lay.Alpha;
-                lay = next;
-                lay.Alpha = alpha;
-                facing = facingAim;
-            }
-
+            // an upright or a squarish screen has no room for it left of the first blade: the time line names "The rules" there
+            if (to == Stand.Cosmos && GraphRoot.Instance.Rig.Cam.aspect < 1.5f) to = Stand.None;
             stand = to;
-            aim = next;
+            if (to == Stand.None) return;
+            Vector2 bang = default;
+            CameraPose pose = preset.Pose();
+            facing = Quaternion.Euler(pose.Pitch, pose.Yaw, 0);
+            if (to == Stand.Rules)
+            {
+                RootsData.Layout l = data.Of(Whole);
+                float u = RootsFrame.Unit(tall);
+                aim = new Place { At = l.Centre * u, Radius = l.star[2] * u, Unit = u };
+            }
+            else
+            {
+                // its place counts from the lower left of the screen; where the Big Bang stands there, the view's own camera says
+                RootsData.Layout l = data.Of(to == Stand.Cosmos ? "round-cosmos" : tall ? "round-tall" : "round-wide");
+                Vector3 eye = Quaternion.Inverse(facing) * (RootsFrame.BigBang(preset.Warp()) - pose.Target) + Vector3.forward * pose.Distance;
+                Vector2 screen = new Vector2(ScreenLayout.Width, ScreenLayout.Height) / UiFactory.CanvasScale;
+                float u = 2 * Mathf.Max(eye.z, 0.1f) * Mathf.Tan(CameraRig.FieldOfView * 0.5f * Mathf.Deg2Rad) / screen.y;
+                Vector2 star = new Vector2(l.star[0], l.star[1]), at = screen * 0.5f + (Vector2)eye / u;
+                bang = at - star;
+                aim = new Place { At = -bang * u, Radius = l.star[2] * u, Unit = u };
+            }
+
+            MakeSheets(bang);
         }
 
         // ------------------------------------------------------------------ each frame
@@ -318,147 +335,209 @@ namespace Why.Laws
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
             if (!built) return;
-            eye = rig.Cam;
             GraphRoot root = GraphRoot.Instance;
             // while a tour or the opening runs, nothing of this shows by itself; the tour's stop at "The rules" asks for it
             bool away = root.TourActive && stand != Stand.Rules || GraphReveal.On || GraphScene.Current != GraphScene.Why;
-            float dt = GraphTime.Delta, k = 1 - Mathf.Exp(-4.2f * dt);
-            Lay want = aim;
-            // in the present the roots have no place: the money's scale stands there
-            if (away || FrontierRoot.Here && !rig.Flying) want.Alpha = 0;
-            // leaving "The rules" the fan goes along for half the way, so that the flight does not pass through a black screen
-            else if (fromRules && stand == Stand.None && rig.Flying && rig.FlightShare < 0.5f) want.Alpha = from.Alpha;
-            // (that half is over for good: a flight that takes its place begins at no share again and must not light the fan anew)
-            if (!rig.Flying || rig.FlightShare >= 0.5f) fromRules = false;
-            if (leading && rig.Flying)
-            {
-                // the shape of the fan goes with the flight, not by a clock of its own
-                float alpha = lay.Alpha;
-                lay = Lay.Move(from, want, Smooth(rig.FlightShare));
-                lay.Alpha = Mathf.MoveTowards(alpha, want.Alpha, dt * (want.Alpha < alpha ? 2.4f : 0.8f));
-            }
-            else
-            {
-                // a flight that has arrived leaves nothing to creep after: what crept moved the names once more, after they had their places.
-                // (one that a hand broke off goes on softly from where it is)
-                if (leading && !rig.Flying && Same(rig.Pose, rig.Home))
-                {
-                    float alpha = lay.Alpha;
-                    lay = want;
-                    lay.Alpha = alpha;
-                }
+            float dt = GraphTime.Delta, share = rig.Flying ? rig.FlightShare : 1;
+            // in the present the rules have no place: the money's scale stands there
+            float want = away || stand == Stand.None || FrontierRoot.Here && !rig.Flying ? 0 : 1;
+            // leaving "The rules" they go along for half the way, so that the flight does not pass through a black screen
+            if (!away && fromRules && stand == Stand.None && rig.Flying && share < 0.5f) want = alpha;
+            if (!rig.Flying || share >= 0.5f) fromRules = false;
+            alpha = Mathf.MoveTowards(alpha, want, dt * (want < alpha ? 2.4f : 1.2f));
+            if (!rig.Flying) leading = false;
+            // (a flight that a hand broke off goes on softly from where it is)
+            place = leading ? Place.Move(from, aim, Smooth(share)) : (place.At - aim.At).sqrMagnitude < 1e-6f ? aim : Place.Move(place, aim, 1 - Mathf.Exp(-6 * dt));
 
-                leading = false;
-                lay = Lay.Move(lay, want, k);
-                lay.Alpha = Mathf.MoveTowards(lay.Alpha, want.Alpha, dt * 0.8f);
-            }
-
-            // in flight it faces the eye, never seen from its edge; its aim is the very direction at the end of the flight. A fan that was
-            // seen at an angle (turned by hand) comes round to the eye in the first half of the flight, not in one frame
-            if (rig.Flying && rig.FlightShare < flownShare)
-                turnedBy = lay.Alpha < 0.02f ? Quaternion.identity : facing * Quaternion.Inverse(rig.Cam.transform.rotation);
-            flownShare = rig.Flying ? rig.FlightShare : 2;
-            facing = rig.Flying ? Quaternion.Slerp(turnedBy, Quaternion.identity, Smooth(rig.FlightShare * 2)) * rig.Cam.transform.rotation
-                : Quaternion.Slerp(facing, facingAim, k);
-            full = Mathf.MoveTowards(full, stand == Stand.Rules && !away && !(rig.Flying && rig.FlightShare < 0.55f && look < 0) ? 1 : 0, dt * 2.5f);
-
-            bool visible = lay.Alpha > 0.004f;
-            if (figuresR.enabled != visible) figuresR.enabled = limbsR.enabled = visible;
-            Hud.Say(look >= 0 && stand == Stand.Rules && !away ? data.questions[look].text : null);
+            bool visible = alpha > 0.004f;
+            bool here = stand == Stand.Rules && !away;
+            Hud.Say(look >= 0 && here ? data.questions[look].text : null);
+            Steer(rig, here && !root.TourActive && !Xr.XrSession.Active);
+            Silence(ctx, here);
+            Shine(Mathf.MoveTowards(shine, here ? 1 : 0, dt * 1.6f));
             // closed, with no law shown: nothing works
-            if (!visible && stand == Stand.None && LawDesk.Shown == null && words.Still && wordIn == 0)
+            if (!visible && stand == Stand.None && LawDesk.Shown == null && words.Still && wordIn == 0 && !lightR.enabled && over == null)
             {
-                if (!lightR.enabled && over == null && !silencing && !turned) return;
+                eight?.Tick(rig.Cam, place.At, place.Radius, pixels, 0, 0, 0);
+                return;
             }
 
             if (wordIn > 0 && --wordIn == 0) Look(wordLook, 0);
-            // (a turned screen is left to OnFocus, which comes later in this frame and keeps the near look)
-            bool resized = ScreenLayout.Version != lookVersion && ScreenLayout.OrientationVersion == lookTurn;
-            // a law's card opens or closes: the near look makes room for it, or takes it back (the room changes with the screen's size
-            // too, which the line above has judged). One who has moved the view by hand keeps it, and the cells stay where they are
-            bool card = ScreenLayout.Version == lookVersion && Mathf.Abs(FreeRight() - lookFree) > 1 && Stands(rig);
-            if (look >= 0 && stand == Stand.Rules && (refly || resized || card) && !away)
-            {
-                refly = false;
-                Look(look, 0.6f);
-            }
-
             BesideTheTour(root, rig);
-            Silence(ctx, stand == Stand.Rules && !away);
-            Spread(dt);
-            Place(ctx, rig.Cam);
             Keys(root, rig);
-
-            if (visible)
-            {
-                for (int f = 0; f < near.Length; f++)
-                    near[f] = Mathf.MoveTowards(near[f], look < 0 || data.forms[f].question == look ? 1 : 0, dt * 2);
-                nearer = Mathf.MoveTowards(nearer, look < 0 ? 0 : 1, dt * 2);
-                Pointer(root, rig);
-                Move((float)(FlowClock.Seconds % 100000), dt);
-                WriteParts();
-            }
-            else if (over != null || overOther >= 0 || hot >= 0) Unpoint();
-
-            TickLight(rig, away);
-            words.Tick(this, rig, dt);
-            bool turns = stand == Stand.Rules && !away && !root.TourActive && !Xr.XrSession.Active;
-            if (turns) rig.Turns = new Vector2(-4, 40);
-            else if (turned) rig.Turns = null;
-            turned = turns;
+            Grow(rig, share, dt);
+            Put(ctx, rig.Cam, visible);
+            Pointer(root, rig, visible);
+            TickLight(rig, away, dt);
+            words.Tick(this, rig, here || visible);
         }
 
-        Camera eye;
-
-        /// <summary>How fully a near look stands.</summary>
-        float nearer;
-
-        /// <summary>The figures of an open question go side by side, the others go home; the limbs that end in them go with them.</summary>
-        void Spread(float dt)
+        /// <summary>Which sheet shows how much of itself, how far its root has grown and how far its equations have flown.</summary>
+        void Grow(CameraRig rig, float share, float dt)
         {
-            float glide = 1 - Mathf.Exp(-7 * dt);
-            for (int f = 0; f < gone.Length; f++)
+            float glide = Smooth(share);
+            if (round != null)
             {
-                // a figure that stands out already glides to a new place (a law's card opened or closed); one still at home takes it at once
-                bool home = gone[f] <= 0;
-                goByNow[f] = home || (goBy[f] - goByNow[f]).sqrMagnitude < 1e-4f ? goBy[f] : Vector3.Lerp(goByNow[f], goBy[f], glide);
-                goSizeNow[f] = home || Mathf.Abs(goSize[f] - goSizeNow[f]) < 5e-3f ? goSize[f] : Mathf.Lerp(goSizeNow[f], goSize[f], glide);
-                wordsNow[f] = home || (wordsAt[f] - wordsNow[f]).sqrMagnitude < 1e-4f ? wordsAt[f] : Vector3.Lerp(wordsNow[f], wordsAt[f], glide);
-                gone[f] = Mathf.MoveTowards(gone[f], look >= 0 && data.forms[f].question == look ? 1 : 0, dt / 1.1f);
-                float k = Smooth(gone[f]);
-                shift[f] = goByNow[f] * k;
-                swell[f] = Mathf.Lerp(1, goSizeNow[f], k);
-            }
-
-            for (int l = 0; l < build.LimbFigure.Length; l++)
-            {
-                int f = build.LimbFigure[l];
-                if (f < 0) continue;
-                Vector3 c = data.forms[f].At, to = Placed(c) + shift[f];
-                limbTo[l] = new Vector4(to.x, to.y, to.z, 0);
-                limbAt[l] = new Vector4(c.x, c.y, c.z, swell[f]);
-            }
-
-            limbM.SetVectorArray(LimbToId, limbTo);
-            limbM.SetVectorArray(LimbAtId, limbAt);
-        }
-
-        /// <summary>Whether figures are still on their way to or from a near look.</summary>
-        internal bool Spreading
-        {
-            get
-            {
-                for (int f = 0; f < gone.Length; f++)
+                if (stand == Stand.Rules)
                 {
-                    if (gone[f] != (look >= 0 && data.forms[f].question == look ? 1 : 0)) return true;
-                    if (gone[f] > 0 && (goByNow[f] != goBy[f] || goSizeNow[f] != goSize[f] || wordsNow[f] != wordsAt[f])) return true;
+                    // its equations fly on in the whole drawing, or go with the rest
+                    round.Written = whole.Came ? 0 : Mathf.MoveTowards(round.Written, 0, dt * 4);
+                    round.Rest = Mathf.MoveTowards(round.Rest, 0, dt * 4);
+                    if (round.Rest <= 0) round.Show = 0;
+                }
+                else if (stand != Stand.None)
+                {
+                    round.Show = 1;
+                    round.Written = whole != null && whole.Show > 0 && whole.Go > 0 ? 0 : 1;
+                    round.Rest = Mathf.MoveTowards(round.Rest, !leading || share > 0.6f ? 1 : 0, dt * 3);
+                }
+                else if (alpha <= 0) round.Show = 0;
+            }
+
+            if (whole != null)
+            {
+                if (stand == Stand.Rules)
+                {
+                    // the equations fly home from round the small E8
+                    whole.Go = share < 1 ? Mathf.Max(whole.Go, glide) : Mathf.MoveTowards(whole.Go, 1, dt * 2);
+                    whole.Show = Mathf.MoveTowards(whole.Show, look >= 0 ? 0 : folding >= 0 && share < 0.3f ? whole.Show : 1, dt * 2.6f);
+                    whole.Rest = Mathf.MoveTowards(whole.Rest, 1, dt * 3);
+                    if (look < 0 && share > 0.42f) Rise(whole, 1.9f, dt);
+                }
+                else if (stand == Stand.Everything && whole.Came && whole.Go > 0 && whole.Show > 0)
+                {
+                    whole.Go = share < 1 ? Mathf.Min(whole.Go, 1 - glide) : Mathf.MoveTowards(whole.Go, 0, dt * 2);
+                    whole.Rest = Mathf.MoveTowards(whole.Rest, 0, dt * 4);
+                    whole.Show = Mathf.MoveTowards(whole.Show, 1, dt * 3);
+                    if (whole.Go <= 0) whole.Show = 0;
+                }
+                else if (stand != Stand.None || alpha <= 0) whole.Show = 0;
+            }
+
+            for (int q = 0; q < near.Length; q++)
+            {
+                RootsSheet s = near[q];
+                if (s == null || s.Show <= 0 && q != look) continue;
+                if (q == look)
+                {
+                    s.Show = s.Came ? 1 : Mathf.MoveTowards(s.Show, 1, dt * 3);
+                    s.Go = share < 1 ? Mathf.Max(s.Go, glide) : Mathf.MoveTowards(s.Go, 1, dt * 2);
+                    s.Rest = Mathf.MoveTowards(s.Rest, 1, dt * 4);
+                    if (share > 0.35f) Rise(s, 1.7f, dt);
+                }
+                else if (q == folding)
+                {
+                    s.Go = share < 1 ? Mathf.Min(s.Go, 1 - glide) : Mathf.MoveTowards(s.Go, 0, dt * 2);
+                    s.Rest = Mathf.MoveTowards(s.Rest, 0, dt * 4);
+                    if (s.Go > 0) continue;
+                    s.Show = 0;
+                    folding = -1;
+                    whole.Hide = -1;
+                }
+                // (out of the rules altogether it goes with all the rest)
+                else if (stand != Stand.None) s.Show = Mathf.MoveTowards(s.Show, 0, dt * 4);
+                else if (alpha <= 0) s.Show = 0;
+            }
+        }
+
+        /// <summary>The root grows out of E8, quickly at first.</summary>
+        static void Rise(RootsSheet s, float takes, float dt)
+        {
+            s.Since = Mathf.Max(0, s.Since) + dt;
+            float t = Mathf.Clamp01(s.Since / takes);
+            s.Grown = t >= 1 ? 1e6f : (1 - (1 - t) * (1 - t)) * (s.Reach + 130);
+        }
+
+        /// <summary>How far E8 has turned, in steps from one point of a ring to the next; between two steps it is as it was.</summary>
+        float turned;
+
+        float pixels;
+        Vector3 labelAt;
+
+        /// <summary>The drawing follows the Big Bang through every warp and faces the eye.</summary>
+        void Put(GraphContext ctx, Camera cam, bool visible)
+        {
+            // (in a headset it stands still: only the view turns it)
+            stage.SetPositionAndRotation(RootsFrame.BigBang(GraphWarp.Current), Xr.XrSession.Active ? facing : cam.transform.rotation);
+            float deep = Mathf.Max(0.01f, stage.InverseTransformPoint(cam.transform.position).z * -1);
+            // pixels to a unit of the world, there
+            pixels = cam.pixelHeight / (2 * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad) * deep);
+            eight?.Tick(cam, place.At, place.Radius, pixels, -12 * Smooth(turned), visible ? alpha : 0, overStar ? 0.12f : 0);
+            int bright = hot >= 0 ? hot : wasHot;
+            float dim = Mathf.Lerp(1, 0.42f, dark);
+            Tick(round);
+            Tick(whole);
+            foreach (RootsSheet s in near) Tick(s);
+
+            void Tick(RootsSheet s)
+            {
+                if (s == null) return;
+                // every sheet hangs on E8, wherever that is just now
+                float size = place.Radius / s.Layout.star[2];
+                Vector2 at = place.At - s.Layout.Centre * size;
+                s.Tick(at, size, size * pixels, alpha, bright, dim);
+            }
+
+            bool named = (stand == Stand.Everything || stand == Stand.Cosmos) && alpha > 0.5f && !leading;
+            if (label.Hidden == named)
+            {
+                label.Hidden = !named;
+                ctx.Labels.MarkDirty();
+            }
+
+            for (int k = 0; k < 3; k++)
+            {
+                Rect r = named ? k == 0 ? new Rect(-0.8f, -0.8f, 1.6f, 1.6f) : round.Beside[k - 1] : default;
+                if (r.width > 0)
+                {
+                    Vector2 a = cam.WorldToScreenPoint(stage.TransformPoint(place.At + r.min * place.Radius)), b = cam.WorldToScreenPoint(stage.TransformPoint(place.At + r.max * place.Radius));
+                    r = Rect.MinMaxRect(a.x, a.y, b.x, b.y);
                 }
 
-                return false;
+                words.Keep(k, r);
             }
+
+            if (!named) return;
+            Vector3 under = stage.TransformPoint(place.At - new Vector2(0, place.Radius + (madeTall ? 11 : 24) * place.Unit));
+            if ((under - labelAt).sqrMagnitude < 1e-6f) return;
+            labelAt = label.Data = under;
+            ctx.Labels.MarkDirty();
         }
 
-        bool turned;
+        Quaternion facing = Quaternion.identity;
+
+        /// <summary>From a place of a sheet to the world.</summary>
+        Vector3 World(RootsSheet s, Vector2 p) => stage.TransformPoint(place.At + (p - s.Layout.Centre) * (place.Radius / s.Layout.star[2]));
+
+        /// <summary>From a place on the screen to the sheet.</summary>
+        bool OnSheet(RootsSheet s, Camera cam, Vector2 screen, out Vector2 p)
+        {
+            p = default;
+            Ray ray = cam.ScreenPointToRay(screen);
+            if (!new Plane(stage.forward, stage.position).Raycast(ray, out float t)) return false;
+            Vector2 at = stage.InverseTransformPoint(ray.GetPoint(t));
+            p = s.Layout.Centre + (at - place.At) * (s.Layout.star[2] / place.Radius);
+            return true;
+        }
+
+        static float Smooth(float t)
+        {
+            t = Mathf.Clamp01(t);
+            return t * t * t * (t * (t * 6 - 15) + 10);
+        }
+
+        /// <summary>How far the view of white letters on black is open: letters as white as the app's words would glow and blur into each other, so
+        /// only what is brighter than they are glows there.</summary>
+        float shine, glows;
+
+        void Shine(float to)
+        {
+            if (to == shine) return;
+            Bloom bloom = GraphRoot.Instance != null ? GraphRoot.Instance.Bloom : null;
+            if (shine == 0 && bloom != null) glows = bloom.threshold.value;
+            shine = to;
+            if (bloom != null) bloom.threshold.Override(Mathf.Lerp(glows, 2.6f, shine));
+        }
 
         static readonly Func<LabelSpec, bool> All = _ => true;
 
@@ -479,119 +558,12 @@ namespace Why.Laws
             }
         }
 
-        Vector3 labelAt;
-
-        /// <summary>The roots follow the Big Bang through every warp.</summary>
-        void Place(GraphContext ctx, Camera cam)
-        {
-            // small beside the clock it stands behind the graph's names, which are tested against depth: the same picture to the eye, only
-            // farther off
-            Vector3 from_ = cam.transform.position;
-            // (in a headset it stands on the Big Bang itself: farther off it would slide with every movement of the head)
-            float back = Xr.XrSession.Active ? 1 : Mathf.Max(1, lay.Back);
-            stage.SetPositionAndRotation(from_ + (RootsFrame.BigBang(GraphWarp.Current) - from_) * back, facing);
-            stage.localScale = Vector3.one * (lay.Scale * back);
-            Shader.SetGlobalVector(LayId, new Vector4(lay.Sx, lay.Sy, lay.Lean, lay.Side));
-            Shader.SetGlobalVector(FadeId, new Vector4(lay.Alpha, lay.FadeFrom, lay.FadeTo, lay.Light));
-            Shader.SetGlobalFloat(DropId, lay.Drop);
-            Shader.SetGlobalFloat(WideId, lay.Wide);
-            Shader.SetGlobalVector(KneeId, new Vector4(lay.KneeFrom, Mathf.Max(lay.KneeTo, lay.KneeFrom + 0.1f), 0, 0));
-
-            bool named = (stand == Stand.Everything || stand == Stand.Cosmos) && lay.Alpha > 0.5f;
-            if (label.Hidden == named)
-            {
-                label.Hidden = !named;
-                ctx.Labels.MarkDirty();
-            }
-
-            if (!named) return;
-            // under the fan; on a tall screen, where a button stands there, beside it
-            bool tall = ScreenLayout.IsPortrait;
-            Vector3 under = stand == Stand.Cosmos ? new Vector3(lay.Lean * 0.8f, -(3.4f * lay.Sy + lay.Drop), 0)
-                : tall ? new Vector3(lay.Lean - 6.3f * lay.Sx - 2.1f, -3.4f * lay.Sy - lay.Drop, 0)
-                : new Vector3(lay.Lean, -6.45f * lay.Sy - lay.Drop, 0);
-            Vector3 at = stage.TransformPoint(under);
-            if ((at - labelAt).sqrMagnitude < 1e-6f) return;
-            labelAt = label.Data = at;
-            ctx.Labels.MarkDirty();
-        }
-
-        /// <summary>A place of the fan in the world, where it stands under the shape of the screen (the shader's LwPlace).</summary>
-        internal Vector3 Placed(Vector3 c)
-        {
-            float s = Mathf.InverseLerp(lay.KneeFrom, Mathf.Max(lay.KneeTo, lay.KneeFrom + 0.1f), -c.y);
-            float d = Mathf.Clamp01(-c.y / 1.1f);
-            return new Vector3(c.x * lay.Sx + lay.Lean * s * s * (3 - 2 * s), c.y * lay.Sy - lay.Drop * d * d * (3 - 2 * d), c.z);
-        }
-
-        internal Vector3 World(Vector3 placed) => stage.TransformPoint(placed);
-
-        /// <summary>The middle of a figure in the fan's own units, and half its size.</summary>
-        internal Vector3 FigureAt(int f) => Placed(data.forms[f].At) + shift[f];
-
-        internal float FigureHalf(int f) => data.forms[f].size * swell[f];
-
-        /// <summary>Where the top middle of a figure's words stands in a near look, in the fan's units.</summary>
-        internal Vector3 WordsAt(int f) => FigureAt(f) + wordsNow[f];
-
-        internal int LimbCount => build.Lines.Length;
-
-        /// <summary>Whose root a limb is.</summary>
-        internal int QuestionOf(int l)
-        {
-            int f = build.LimbFigure[l];
-            return f >= 0 ? data.forms[f].question : Array.IndexOf(build.MainLimb, l);
-        }
-
-        internal int Points(int l) => build.Lines[l].Length;
-
-        /// <summary>A point of a limb as it stands, in the fan's units (the shader's place of it).</summary>
-        internal Vector3 LimbPoint(int l, int i)
-        {
-            Vector3 c = build.Lines[l][i], p = Placed(c);
-            float goes = build.Goes[l][i];
-            if (goes <= 0) return p;
-            int f = build.LimbFigure[l];
-            return Vector3.Lerp(p, FigureAt(f) + (c - data.forms[f].At) * swell[f], goes);
-        }
-
-        /// <summary>Half a limb's breadth this far out, in the fan's units.</summary>
-        internal float LimbThick(int l, float share) => Mathf.Lerp(build.Thick[l][0], build.Thick[l][1], share) * lay.Wide;
-
-        /// <summary>Where a main limb divides.</summary>
-        internal Vector3 Fork(int q) => LimbPoint(build.MainLimb[q], build.Lines[build.MainLimb[q]].Length - 2);
-
-        /// <summary>The place on the screen (pixels) that a figure's pieces take up, its fallen laws on the ground beneath with them or not.</summary>
-        internal Rect FigureBox(Camera cam, int f)
-        {
-            float unit = stage.localScale.x * cam.pixelHeight / (2 * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad));
-            Vector2 lo = Vector2.one * 1e9f, hi = -lo;
-            foreach (RootPart p in build.Parts)
-            {
-                // a fallen law lies on the ground under its figure: not part of its outline
-                if (p.Figure != f || p.Plate != null && p.Plate.grade == "fell" || p.Name == "runner" || p.Name == "glider") continue;
-                Vector3 s = cam.WorldToScreenPoint(World(Standing(p)));
-                if (s.z <= 0) continue;
-                Vector2 r = Vector2.one * p.Half * swell[f] * unit / s.z;
-                lo = Vector2.Min(lo, (Vector2)s - r);
-                hi = Vector2.Max(hi, (Vector2)s + r);
-            }
-
-            return hi.x < lo.x ? default : Rect.MinMaxRect(lo.x, lo.y, hi.x, hi.y);
-        }
-
-        internal float Full => full;
+        // ------------------------------------------------------------------ near looks
 
         internal int Looking => look;
 
-        internal Transform Fan => stage;
-
-        internal float Scale => stage.localScale.x;
-
-        // ------------------------------------------------------------------ near looks
-
-        /// <summary>Opens the near look at one question's figures, or the whole fan (-1).</summary>
-        internal void Look(int question, float seconds)
+        /// <summary>Opens the near look at one question, or the whole (-1); at one of its kinds where the page is longer than the screen.</summary>
+        internal void Look(int question, float seconds, string kind = null)
         {
             GraphRoot root = GraphRoot.Instance;
             if (root == null || !built) return;
@@ -601,187 +573,125 @@ namespace Why.Laws
                 if (question < 0) return;
             }
 
-            // (a flight taken up anew goes on from the shape the fan has, not from where the last one began)
-            from = lay;
-            look = question;
+            if (whole == null) return;
+            hand = false;
+            hot = wasHot = -1;
+            dark = 0;
             lookVersion = ScreenLayout.Version;
-            lookTurn = ScreenLayout.OrientationVersion;
-            lookPose = question < 0 ? root.CurrentPreset.Pose() : NearPose(question, root.CurrentPreset.Pose());
-            root.Rig.FlyTo(lookPose, seconds);
-        }
-
-        /// <summary>Whether the view still stands where the near look put it, or is on its way there.</summary>
-        bool Stands(CameraRig rig) => Same(rig.Flying ? rig.Home : rig.Pose, lookPose);
-
-        /// <summary>Whether two poses show the same picture.</summary>
-        static bool Same(CameraPose at, CameraPose to)
-        {
-            float near = 0.01f * to.Distance;
-            return (at.Target - to.Target).magnitude < near && Mathf.Abs(at.Distance - to.Distance) < near &&
-                Quaternion.Angle(Quaternion.Euler(at.Pitch, at.Yaw, 0), Quaternion.Euler(to.Pitch, to.Yaw, 0)) < 0.5f;
-        }
-
-        /// <summary>A figure's pieces at rest, the fallen on the ground with them, counted from its middle as they lean.</summary>
-        Rect RestBox(int f)
-        {
-            RootsData.Form form = data.forms[f];
-            Vector2 lo = Vector2.one * 1e9f, hi = -lo;
-            foreach (RootPart p in build.Parts)
+            if (question != look)
             {
-                if (p.Figure != f || p.Name == "runner" || p.Name == "glider") continue;
-                Vector3 r = RootsBuild.Leaning(form, p.Pivot) - form.At;
-                Vector2 half = Vector2.one * p.Half;
-                lo = Vector2.Min(lo, (Vector2)r - half);
-                hi = Vector2.Max(hi, (Vector2)r + half);
-            }
-
-            // room for what moves
-            float more = form.size * 0.08f;
-            return Rect.MinMaxRect(lo.x - more, lo.y - more, hi.x + more, hi.y + more);
-        }
-
-        /// <summary>
-        /// The camera close before the figures of one question. They are set side by side (on a tall screen one under another, or two and two),
-        /// each brought to the same size, with its name and formula right under it; their limbs come down to them from where the root divides.
-        /// </summary>
-        CameraPose NearPose(int q, CameraPose whole)
-        {
-            float scale = words.Scale;
-            float wide = eye.pixelWidth / scale, high = eye.pixelHeight / scale;
-            // the cells are laid out left of an open law's card, and the root divides over their middle
-            float free = lookFree = FreeRight();
-            // the same judge as for the whole fan: on a nearly square window both take the same shape
-            bool portrait = ScreenLayout.IsPortrait;
-            List<int> mine = new List<int>(4);
-            for (int f = 0; f < data.forms.Length; f++)
-            {
-                if (data.forms[f].question == q) mine.Add(f);
-            }
-
-            mine.Sort((a, b) => data.forms[a].At.x.CompareTo(data.forms[b].At.x));
-            // upright two stand aslant, the second lower and to the other side, so that its root passes beside the first; more stand two
-            // abreast, and the roots to the lower ones pass between
-            int n = mine.Count, across = portrait ? n >= 3 ? 2 : 1 : n, down = (n + across - 1) / across;
-            bool aslant = portrait && n == 2;
-            // the heading takes the top of the screen; the key and the time bar its foot
-            float top = portrait ? 170 : 104, foot = portrait ? 196 : 148, side = portrait ? 8 : 20;
-            float cellWide = (free - 2 * side) / across, cellHigh = (high - top - foot) / down;
-            float text = 0;
-            foreach (int f in mine) text = Mathf.Max(text, words.Block(f, portrait, cellWide - 20).y);
-            float room = Mathf.Max(80, Mathf.Min(Mathf.Min(aslant ? cellWide * 0.62f : cellWide - 30, cellHigh - text - 34), portrait ? 620 : 470));
-            // (every figure is brought to fit a square of two units; so many canvas units are one of the fan's)
-            float unit = room / 2;
-            float sy = RootsFrame.Stretch(portrait);
-            Vector3 fork = build.Lines[build.MainLimb[q]][build.Lines[build.MainLimb[q]].Length - 2];
-            Vector3 anchor = new Vector3(0, 0, -0.4f);
-            for (int row = 0; row < down; row++)
-            {
-                float highest = 0;
-                for (int i = row * across; i < Mathf.Min(n, (row + 1) * across); i++)
+                if (question >= 0)
                 {
-                    int f = mine[i];
-                    goSize[f] = 2 / Mathf.Max(rest[f].width, rest[f].height);
-                    highest = Mathf.Max(highest, rest[f].height * goSize[f] * unit);
+                    RootsSheet s = Near(question);
+                    bool stands = look < 0 && whole.Show > 0.5f && whole.Go >= 1;
+                    // (one that is folding back just now unfolds again from where it is)
+                    if (folding != question) (s.Came, s.Go, s.Show, s.Grown, s.Since, s.Rest) = (stands, stands ? 0 : 1, stands ? 1 : 0, 0, -1, 1);
+                    whole.Hide = stands || folding == question ? question : -1;
+                    folding = -1;
                 }
-
-                float cellTop = high - top - row * cellHigh;
-                float blockTop = cellTop - Mathf.Max(0, cellHigh - (highest + 16 + text)) * 0.5f;
-                // the root divides a little over the highest figure
-                if (row == 0) anchor = new Vector3(fork.x + (wide - free) * 0.5f / unit, fork.y * sy - 0.45f - (blockTop - high * 0.5f) / unit, anchor.z);
-                int inRow = Mathf.Min(n - row * across, across);
-                for (int i = 0; i < inRow; i++)
+                else
                 {
-                    int f = mine[row * across + i];
-                    float x = free * 0.5f + (i - (inRow - 1) * 0.5f) * cellWide;
-                    if (aslant) x += (row == 0 ? -0.5f : 0.5f) * Mathf.Max(0, free - 2 * side - room - 30);
-                    Vector2 cell = new Vector2(x, blockTop - highest * 0.5f);
-                    Vector3 middle = anchor + (Vector3)((cell - new Vector2(wide, high) * 0.5f) / unit);
-                    Vector3 origin = middle - (Vector3)(rest[f].center * goSize[f]);
-                    Vector3 at = data.forms[f].At;
-                    goBy[f] = origin - new Vector3(at.x, at.y * sy, at.z);
-                    wordsAt[f] = new Vector3(rest[f].center.x * goSize[f], rest[f].center.y * goSize[f] - (highest * 0.5f + 16) / unit, 0);
+                    folding = look;
+                    near[look].Came = true;
+                    whole.Hide = look;
+                    // the whole stood there before: it need not grow anew
+                    whole.Since = 0;
+                    whole.Grown = 1e6f;
+                    whole.Go = 1;
                 }
             }
 
-            float distance = high / (2 * Mathf.Tan(CameraRig.FieldOfView * 0.5f * Mathf.Deg2Rad) * unit);
-            whole.Target = RootsFrame.BigBang(RootsFrame.Warp()) + Quaternion.Euler(RootsFrame.Pitch, RootsFrame.Yaw, 0) * anchor;
-            whole.Distance = distance;
-            return whole;
-        }
-
-        // ------------------------------------------------------------------ room for a card
-
-        /// <summary>How far the near look was laid out to the right, and the pose it flew to.</summary>
-        float lookFree;
-        CameraPose lookPose;
-
-        /// <summary>Whether the fan was set beside the card of the tour's stop.</summary>
-        bool fitted;
-
-        /// <summary>How far to the right the fan's near look may use the screen (canvas units): up to the card of an open law, which
-        /// stands at the lower right of a wide screen.</summary>
-        internal float FreeRight()
-        {
-            float scale = words.Scale, wide = eye.pixelWidth / scale;
-            LawCard card = LawCard.Current;
-            if (ScreenLayout.IsPortrait || LawDesk.Shown == null || card == null || !card.Open) return wide;
-            float left = card.OnScreen.xMin / scale - 8;
-            return left > wide * 0.5f ? left : wide;
-        }
-
-        /// <summary>The tour's stop at "The rules" speaks from a card: at the left of a wide screen, where the fan moves into the room beside it,
-        /// and at the foot of a tall one, where the fan moves up into the room above it. A little smaller where it must.</summary>
-        void BesideTheTour(GraphRoot root, CameraRig rig)
-        {
-            if (stand != Stand.Rules || root.CurrentPreset == null || root.CurrentPreset.Id != RootsFrame.View) return;
-            Director.DirectorMode tour = Director.DirectorMode.Current;
-            if (!root.TourActive)
+            look = question;
+            from = place;
+            root.Rig.FlyTo(NearPose(root.CurrentPreset.Pose(), kind), seconds);
+            if (seconds > 0) return;
+            foreach (RootsSheet s in near)
             {
-                // the tour was left here: the whole stands in the middle again
-                if (!fitted) return;
-                fitted = false;
-                from = lay;
-                rig.FlyTo(root.CurrentPreset.Pose(), 0.8f);
+                if (s == null) continue;
+                s.Go = s == Mine ? 1 : 0;
+            }
+        }
+
+        RootsSheet Mine => look >= 0 ? near[look] : whole;
+
+        /// <summary>The camera before the near look that is open, or before the whole.</summary>
+        CameraPose NearPose(CameraPose all, string kind = null)
+        {
+            if (look < 0) return all;
+            RootsData.Layout l = near[look].Layout;
+            all.Distance *= l.zoom;
+            all.Target = RootsFrame.At(Middle(l, kind), madeTall);
+            return all;
+        }
+
+        /// <summary>The place in the middle of the screen when a near look opens: a page longer than the screen begins at its top, or at one of its
+        /// kinds.</summary>
+        Vector2 Middle(RootsData.Layout l, string kind)
+        {
+            Vector2 screen = Screen_ * l.zoom;
+            float high = Mathf.Max(0, l.size[1] - screen.y), top = l.corner[1];
+            float from_ = kind != null && l.eqs.TryGetValue(RootsData.KindKey + kind, out float[] at) ? Mathf.Clamp(top - at[1] - 130 * l.zoom, 0, high) : 0;
+            // (a screen higher than the page, or than the one it was made for, has it in its middle)
+            float spare = Mathf.Max(0, screen.y - l.size[1]) * 0.5f;
+            return new Vector2(l.corner[0] + l.size[0] * 0.5f, top + spare - from_ - screen.y * 0.5f);
+        }
+
+        /// <summary>The screen in canvas units of the layouts.</summary>
+        static Vector2 Screen_ => ScreenLayout.IsPortrait
+            ? new Vector2(RootsFrame.Tall.x, RootsFrame.Tall.x / Mathf.Clamp(ScreenLayout.Aspect, 0.4f, 1))
+            : new Vector2(RootsFrame.Wide.y * Mathf.Max(ScreenLayout.Aspect, 1), RootsFrame.Wide.y) * Mathf.Max(1, 16f / 9 / Mathf.Max(1, ScreenLayout.Aspect));
+
+        // ------------------------------------------------------------------ the hand
+
+        Func<Ray, Vector3?> body;
+        Func<CameraPose, CameraPose, CameraPose> keep;
+        bool steering, hand;
+
+        /// <summary>One flat drawing: a drag pulls it along, the wheel goes to what is under the cursor, nothing turns it.</summary>
+        void Steer(CameraRig rig, bool on)
+        {
+            if (on)
+            {
+                (rig.Body, rig.Keep, rig.BodyTurns, rig.Lowest, rig.BodyMinDistance) = (body, keep, false, -89, 1.2f);
+                steering = true;
                 return;
             }
 
-            if (fitted || look >= 0 || tour == null || tour.CurrentStepId != "rules" || !tour.TryGetCardRect(out Rect card)) return;
-            fitted = true;
-            CameraPose whole = root.CurrentPreset.Pose();
-            float scale = words.Scale, wide = eye.pixelWidth / scale, high = eye.pixelHeight / scale;
-            // canvas units for one of the fan's as the view is taken, and half the breadth of the whole fan
-            float unit = high / (2 * Mathf.Tan(CameraRig.FieldOfView * 0.5f * Mathf.Deg2Rad) * whole.Distance);
-            if (ScreenLayout.IsPortrait) AboveTheCard(ref whole, card.yMax, high, unit);
-            else
-            {
-                float half = 0;
-                foreach (RootsData.Form form in data.forms) half = Mathf.Max(half, Mathf.Abs(form.At.x) + form.size);
-                float left = card.xMax + 24, right = wide - 24, fits = Mathf.Min(unit, (right - left) / (2 * half));
-                whole.Distance *= unit / fits;
-                whole.Target -= Quaternion.Euler(whole.Pitch, whole.Yaw, 0) * Vector3.right * (((left + right) * 0.5f - wide * 0.5f) / fits);
-            }
-
-            from = lay;
-            rig.FlyTo(whole, Mathf.Max(1.2f, rig.Flying ? rig.FlightSeconds * (1 - rig.FlightShare) : 0));
+            if (!steering) return;
+            steering = false;
+            if (rig.Body == body) (rig.Body, rig.Keep, rig.Lowest, rig.BodyMinDistance) = (null, null, 5, 0.3f);
         }
 
-        /// <summary>The whole fan, from what can follow down to the lowest of its figures, between the top of the screen and a card's upper edge.</summary>
-        void AboveTheCard(ref CameraPose whole, float cardTop, float high, float unit)
-        {
-            float sy = RootsFrame.Stretch(true), top = 0, foot = 0;
-            foreach (RootPart p in build.Parts)
-            {
-                if (p.Figure < 0) top = Mathf.Max(top, p.Pivot.y * sy + p.Half);
-            }
+        Vector3? Body(Ray ray) => new Plane(stage.forward, stage.position).Raycast(ray, out float t) ? ray.GetPoint(t) : (Vector3?)null;
 
-            for (int f = 0; f < data.forms.Length; f++) foot = Mathf.Min(foot, data.forms[f].At.y * sy + rest[f].yMin);
-            float from_ = cardTop + 16, to = high - 80, fits = Mathf.Min(unit, (to - from_) / (top - foot));
-            Vector3 up = Quaternion.Euler(whole.Pitch, whole.Yaw, 0) * Vector3.up;
-            // how far above the Big Bang the middle of the picture stands, before and after
-            float was = Vector3.Dot(whole.Target - RootsFrame.BigBang(RootsFrame.Warp()), up);
-            float now = (top + foot) * 0.5f - ((from_ + to) * 0.5f - high * 0.5f) / fits;
-            whole.Distance *= unit / fits;
-            whole.Target += up * (now - was);
+        CameraPose Keep(CameraPose was, CameraPose now)
+        {
+            CameraRig rig = GraphRoot.Instance.Rig;
+            Transform eye = rig.Cam.transform;
+            // a drag that would turn the view pulls the drawing along instead
+            Vector2 way = new Vector2(Mathf.DeltaAngle(was.Yaw, now.Yaw), was.Pitch - now.Pitch) / Mathf.Max(rig.OrbitSensitivity, 1e-3f);
+            (now.Yaw, now.Pitch) = (was.Yaw, was.Pitch);
+            now.Target -= (eye.right * way.x + eye.up * way.y) * (2 * now.Distance * Mathf.Tan(rig.Cam.fieldOfView * 0.5f * Mathf.Deg2Rad) / Mathf.Max(Screen.height, 1));
+            now.Distance = Mathf.Min(now.Distance, GraphRoot.Instance.CurrentPreset.Pose().Distance);
+            // the middle of the screen stays on the sheet
+            RootsSheet sheet = Mine;
+            if (sheet == null) return now;
+            RootsData.Layout l = sheet.Layout;
+            Vector2 screen = Screen_ * (now.Distance / GraphRoot.Instance.CurrentPreset.Pose().Distance);
+            Vector3 at = Quaternion.Inverse(Quaternion.Euler(RootsFrame.Pitch, RootsFrame.Yaw, 0)) * (now.Target - RootsFrame.BigBang(RootsFrame.Warp())) / RootsFrame.Unit(madeTall);
+            float left = l.corner[0], right = left + l.size[0], top = l.corner[1], foot = top - l.size[1];
+            Vector2 held = new Vector2(Within(at.x, left, right, screen.x), Within(at.y, foot, top, screen.y));
+            now.Target = RootsFrame.At(held, madeTall);
+            hand = pulled = true;
+            return now;
+        }
+
+        /// <summary>The middle of the screen between two edges of a sheet: where the screen is larger, in the middle; else no farther than a third of
+        /// the screen past an edge.</summary>
+        static float Within(float x, float a, float b, float screen)
+        {
+            float room = Mathf.Max(0, (b - a - screen) * 0.5f) + screen * 0.33f, middle = (a + b) * 0.5f;
+            return Mathf.Clamp(x, middle - room, middle + room);
         }
 
         void Keys(GraphRoot root, CameraRig rig)
@@ -793,185 +703,240 @@ namespace Why.Laws
             int n = data.questions.Length;
             if (kb.rightArrowKey.wasPressedThisFrame) Look(look < 0 ? 0 : (look + 1) % n, 1.3f);
             else if (kb.leftArrowKey.wasPressedThisFrame) Look(look < 0 ? n - 1 : (look + n - 1) % n, 1.3f);
-            else if (kb.downArrowKey.wasPressedThisFrame && look >= 0) Look(-1, 1.3f);
+            else if (kb.downArrowKey.wasPressedThisFrame && (look >= 0 || hand)) Look(-1, 1.3f);
             else if (kb.escapeKey.wasPressedThisFrame)
             {
                 // a law's card closes first
                 if (LawDesk.Shown != null) LawDesk.Show(null);
-                else if (look >= 0) Look(-1, 1.3f);
+                else if (look >= 0 || hand) Look(-1, 1.3f);
             }
+        }
+
+        // ------------------------------------------------------------------ room for a card
+
+        bool tourSet, aside, pulled;
+        CameraPose asideFrom;
+
+        /// <summary>The card of a law that is shown must not lie on its equation: the drawing moves only as far as it must, and back when the card is
+        /// closed, unless a hand has moved it since.</summary>
+        void MakeRoom(CameraRig rig)
+        {
+            LawCard card = LawCard.Current;
+            bool open = stand == Stand.Rules && LawDesk.Shown != null && card != null && card.Open;
+            if (!open)
+            {
+                roomFor = null;
+                if (!aside) return;
+                aside = false;
+                if (!pulled && stand == Stand.Rules && !rig.Flying) rig.FlyTo(asideFrom, 0.7f);
+                return;
+            }
+
+            if (roomFor == LawDesk.Shown || rig.Flying) return;
+            RootsSheet s = Standing();
+            if (s == null) return;
+            roomFor = LawDesk.Shown;
+            RootItem i = s.Of(LawDesk.Shown.id);
+            if (i == null) return;
+            Rect box = OnScreen(s, i, rig.Cam), over_ = card.OnScreen;
+            float air = 24 * ScreenLayout.UiScale;
+            if (!box.Overlaps(new Rect(over_.x - air, over_.y - air, over_.width + 2 * air, over_.height + 2 * air))) return;
+            Vector2 way = ScreenLayout.IsPortrait ? new Vector2(0, over_.yMax + 3 * air - box.yMin) : new Vector2(over_.xMin - 3 * air - box.xMax, 0);
+            if (!aside) asideFrom = rig.Pose;
+            aside = true;
+            pulled = false;
+            CameraPose to = rig.Pose;
+            to.Target -= rig.Cam.transform.rotation * way / pixels;
+            rig.FlyTo(to, 0.7f);
+        }
+
+        Law roomFor;
+
+        Rect OnScreen(RootsSheet s, RootItem i, Camera cam)
+        {
+            Vector2 a = cam.WorldToScreenPoint(World(s, i.Box.min)), b = cam.WorldToScreenPoint(World(s, i.Box.max));
+            return Rect.MinMaxRect(a.x, a.y, b.x, b.y);
+        }
+
+        /// <summary>The tour's stop at "The rules" speaks from a card: the drawing stands in the room beside it, on a tall screen above it, a little
+        /// smaller where it must.</summary>
+        void BesideTheTour(GraphRoot root, CameraRig rig)
+        {
+            MakeRoom(rig);
+            if (stand != Stand.Rules || root.CurrentPreset == null || root.CurrentPreset.Id != RootsFrame.View) return;
+            Director.DirectorMode tour = Director.DirectorMode.Current;
+            if (!root.TourActive)
+            {
+                // the tour was left here: the whole stands in the middle again, with all it has room for
+                if (whole == null || whole.Layout.name == Whole) return;
+                tourSet = false;
+                (from, leading) = (place, true);
+                Aim(root.CurrentPreset);
+                (whole.Came, whole.Go, whole.Rest, whole.Show, whole.Grown, whole.Since) = (false, 1, 1, 1, 0, -1);
+                rig.FlyTo(root.CurrentPreset.Pose(), 0.8f);
+                return;
+            }
+
+            if (tourSet || look >= 0 || tour == null || tour.CurrentStepId != "rules" || !tour.TryGetCardRect(out Rect card)) return;
+            tourSet = true;
+            bool tall = ScreenLayout.IsPortrait;
+            CameraPose pose = root.CurrentPreset.Pose();
+            Vector2 screen = new Vector2(ScreenLayout.Width, ScreenLayout.Height) / UiFactory.CanvasScale;
+            Rect free = tall ? Rect.MinMaxRect(0, card.yMax + 8, screen.x, screen.y - 90) : Rect.MinMaxRect(card.xMax + 16, 100, screen.x - 8, screen.y - 100);
+            // the box of what is drawn, in the layout's units from the Big Bang
+            Rect drawn = Drawn(whole);
+            float now = screen.y / Screen_.y, fits = Mathf.Min(now, Mathf.Min(free.width / drawn.width, free.height / drawn.height));
+            pose.Distance *= now / fits;
+            pose.Target = RootsFrame.At(drawn.center - (free.center - screen * 0.5f) / fits, tall);
+            rig.FlyTo(pose, Mathf.Max(1.2f, rig.Flying ? rig.FlightSeconds * (1 - rig.FlightShare) : 0));
+        }
+
+        static Rect Drawn(RootsSheet s)
+        {
+            Vector3 star = new Vector3(s.Layout.star[0], s.Layout.star[1], s.Layout.star[2]);
+            Vector2 lo = (Vector2)star - Vector2.one * star.z, hi = (Vector2)star + Vector2.one * star.z;
+            foreach (RootItem i in s.Items)
+            {
+                lo = Vector2.Min(lo, i.Box.min);
+                hi = Vector2.Max(hi, i.Box.max);
+            }
+
+            return Rect.MinMaxRect(lo.x, lo.y, hi.x, hi.y);
         }
 
         // ------------------------------------------------------------------ the pointer
 
         void Unpoint()
         {
-            if (over != null) LawDesk.Unpoint(book.Of(over.Law));
+            if (over?.Law != null) LawDesk.Unpoint(over.Law);
             over = null;
-            overOther = -1;
-            SetHot(-1);
+            overStar = false;
+            Heat(-1);
         }
 
-        /// <summary>What the pointer is over and can be clicked lights up, and its name with it.</summary>
-        void SetHot(int to)
+        /// <summary>What the pointer is over and can be clicked stands out: the others go back a little.</summary>
+        void Heat(int to)
         {
             if (hot == to) return;
-            bool whole = hot == Whole || to == Whole;
+            if (hot >= 0) wasHot = hot;
             hot = to;
-            if (!whole) return;
-            label.Color = hot == Whole ? Color.white : GraphStyle.Text;
+            if (stand == Stand.Rules || label == null) return;
+            label.Color = hot >= 0 ? Color.white : GraphStyle.Text;
             GraphRoot.Instance.Labels.MarkDirty();
         }
 
-        internal const int Whole = 5;
+        internal RootItem Over => over;
 
-        internal int Hot => hot;
+        internal bool OverStar => overStar;
 
-        /// <summary>What a place on the screen is over: a plate (the nearest the eye), else the dashes of another universe.</summary>
-        void Under(Camera cam, Vector2 at, out RootPart plate, out int other, out int figure)
+        /// <summary>The equation at a place of a sheet: right on it or on its name, else the nearest within so much, or a bare twig.</summary>
+        static RootItem Under(RootsSheet s, Vector2 p, float reach)
         {
-            plate = null;
-            other = figure = -1;
-            float best = float.MaxValue, unit = stage.localScale.x * cam.pixelHeight / (2 * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad));
-            float least = 9 * LabelSystem.UiScale;
-            foreach (RootPart p in build.Parts)
+            RootItem best = null;
+            float least = reach;
+            foreach (RootItem i in s.Items)
             {
-                bool dash = p.Name.StartsWith("other", StringComparison.Ordinal);
-                if (p.Plate == null && !dash) continue;
-                // what the view does not draw takes no pointer: the small fan leaves out figures or the other universes
-                if ((p.Figure >= 0 ? lay.Figures : lay.Above) < 0.05f) continue;
-                if (look >= 0 && (p.Figure < 0 || data.forms[p.Figure].question != look)) continue;
-                Vector3 s = cam.WorldToScreenPoint(World(Standing(p)));
-                if (s.z <= 0) continue;
-                float large = p.Figure >= 0 ? swell[p.Figure] : 1;
-                float reach = Mathf.Max(p.Half * large * unit / s.z, dash ? least * 1.4f : least), away = ((Vector2)s - at).magnitude;
-                if (away > reach) continue;
-                // the nearest the middle of the pointer, the nearer to the eye where two are as near
-                float score = away / reach + s.z * 0.02f / Mathf.Max(lay.Scale, 0.1f);
-                if (score >= best) continue;
-                best = score;
-                plate = dash ? null : p;
-                other = dash ? p.Name[p.Name.Length - 1] - '0' : -1;
+                float d = i.Written ? Mathf.Min(Away(i.Box, p), i.Name.width > 0 ? Away(i.Name, p) : 1e9f) : Mathf.Max(reach * 0.35f, Vector2.Distance(p, i.At));
+                if (d >= least) continue;
+                least = d;
+                best = i;
             }
 
-            for (int f = 0; f < data.forms.Length; f++)
-            {
-                if (lay.Figures < 0.05f || look >= 0 && data.forms[f].question != look) continue;
-                Vector3 s = cam.WorldToScreenPoint(World(FigureAt(f)));
-                if (s.z > 0 && ((Vector2)s - at).magnitude < FigureHalf(f) * unit / s.z) figure = f;
-            }
+            return best;
         }
 
-        /// <summary>A place of the screen is on our own line, the lit path from the Big Bang on: the one universe of the five that is.</summary>
-        bool OnOurLine(Camera cam, Vector2 at)
+        static float Away(Rect r, Vector2 p) => new Vector2(Mathf.Max(0, Mathf.Max(r.xMin - p.x, p.x - r.xMax)), Mathf.Max(0, Mathf.Max(r.yMin - p.y, p.y - r.yMax))).magnitude;
+
+        void Pointer(GraphRoot root, CameraRig rig, bool visible)
         {
-            float reach = 9 * LabelSystem.UiScale;
-            Vector3 a = cam.WorldToScreenPoint(OurLine(0));
-            for (int i = 1; i <= 24; i++)
+            dark = Mathf.MoveTowards(dark, hot >= 0 && stand == Stand.Rules ? 1 : 0, GraphTime.Delta * 5);
+            RootsSheet s = visible && !root.TourActive ? Standing() : null;
+            bool small = stand != Stand.Rules;
+            RootItem at = null;
+            bool star = false;
+            int question = -1;
+            if (s != null && pointedByWord != null && !small) at = s.Of(pointedByWord.id);
+            if (s == null || !PointerInput.Available)
             {
-                Vector3 b = cam.WorldToScreenPoint(OurLine(i / 24f));
-                Vector2 way = b - a;
-                float along = Mathf.Clamp01(Vector2.Dot(at - (Vector2)a, way) / Mathf.Max(way.sqrMagnitude, 1e-4f));
-                if (a.z > 0 && b.z > 0 && ((Vector2)a + way * along - at).sqrMagnitude < reach * reach &&
-                    ((Vector2)cam.WorldToScreenPoint(stage.position) - at).sqrMagnitude > 16 * reach * reach) return true;
-                a = b;
-            }
-
-            return false;
-        }
-
-        /// <summary>Our line in the world, from the Big Bang (0) over the stretch of time the view unrolls (1).</summary>
-        internal Vector3 OurLine(float share) =>
-            GraphWarp.ToWorld(DeepTime.Arc(DeepTime.AgeU - share * (DeepTime.AgeU - 12.4e9)), TimeAxisLayer.AxisY, TimeAxisLayer.RingRho);
-
-        /// <summary>The number that stands for our own universe among the others.</summary>
-        internal int Ours => data.others.Length;
-
-        void Pointer(GraphRoot root, CameraRig rig)
-        {
-            bool none = stand == Stand.None || root.TourActive || lay.Alpha < 0.5f;
-            if (none || !PointerInput.Available)
-            {
-                // a word of a list of pictures rests on its plate with no pointer at all
-                RootPart rests = !none && stand == Stand.Rules ? PlateOf(pointedByWord) : null;
-                if (rests == null)
-                {
-                    if (over != null || overOther >= 0 || hot >= 0) Unpoint();
-                }
-                else over = rests;
-
+                if (at == null) Unpoint();
+                else over = at;
+                pressValid = false;
                 return;
             }
 
-            Vector2 at = PointerInput.Position;
-            bool released = PointerInput.ReleasedThisFrame;
+            Vector2 screen = PointerInput.Position;
+            bool released = PointerInput.ReleasedThisFrame, pressed = PointerInput.PressedThisFrame;
             // at a press and its release the interface is asked afresh: its own answer is from the last movement, and after a card was closed
             // by key it would still say that the card is under the pointer
-            bool ui = Hud.SheetUp || ((released || PointerInput.PressedThisFrame) && !PointerInput.IsXr ? OverUiNow(at) : HudKit.PointerOverUi());
-            bool small = stand != Stand.Rules;
-            RootPart plate = null;
-            int other = -1, figure = -1, question = -1;
-            if (!ui && !rig.Flying)
+            bool ui = Hud.SheetUp || ((released || pressed) && !PointerInput.IsXr ? OverUiNow(screen) : HudKit.PointerOverUi());
+            if (at == null && !ui && !rig.Flying && OnSheet(s, rig.Cam, screen, out Vector2 p))
             {
-                question = words.QuestionAt(at);
-                // (the small fan is asked where the pointer is only when something hangs on it: a click, or a move)
-                if (question < 0 && (!small || released || (at - hotAt).sqrMagnitude > 4)) Under(rig.Cam, at, out plate, out other, out figure);
-            }
-
-            // a word of a list of pictures rests on its plate
-            if (pointedByWord != null) plate = PlateOf(pointedByWord);
-
-            // small in "Everything" and "Cosmos", the whole is one thing that leads into its view
-            if (small)
-            {
-                plate = null;
-                if (ui || rig.Flying) SetHot(-1);
-                else if ((at - hotAt).sqrMagnitude > 4)
+                float reach = 9 * LabelSystem.UiScale * s.Layout.star[2] / (place.Radius * pixels);
+                at = Under(s, p, reach);
+                foreach ((Rect box, int q) in s.Asked)
                 {
-                    hotAt = at;
-                    SetHot(root.Labels.Hovered == label || root.Labels.Hovered == null && (figure >= 0 || other >= 0 || OnLimb(rig.Cam, at)) ? Whole : -1);
+                    if (Away(box, p) < reach) question = q;
+                }
+
+                if (at == null && question < 0)
+                {
+                    star = Vector2.Distance(p, s.Layout.Centre) < s.Layout.star[2] * 1.02f;
+                    if (!star && !small)
+                    {
+                        foreach ((Vector2[] line, int q) in s.Limbs)
+                        {
+                            if (q >= 0 && Near(line, p, reach)) question = q;
+                        }
+                    }
                 }
             }
-            else
-            {
-                if (!ui && !rig.Flying && look < 0 && plate == null && other < 0 && figure < 0 && question < 0 && OnOurLine(rig.Cam, at)) other = Ours;
-                SetHot(question >= 0 ? question : figure >= 0 && look < 0 ? data.forms[figure].question : -1);
-            }
 
-            Law was = over != null ? book.Of(over.Law) : null, now = plate != null ? book.Of(plate.Law) : null;
+            if (at?.Form != null && !small) question = at.Question;
+            if (small && root.Labels.Hovered != null && root.Labels.Hovered != label) (at, star) = (null, false);
+            Heat(small ? at != null || star || root.Labels.Hovered == label ? 0 : -1 : look < 0 ? question : -1);
+
+            Law was = over?.Law, now = at?.Law;
             if (was != now)
             {
                 if (was != null) LawDesk.Unpoint(was);
                 if (now != null) LawDesk.Point(now);
             }
 
-            over = plate;
-            overOther = small ? -1 : other;
+            over = at;
+            overStar = star;
 
-            if (PointerInput.PressedThisFrame)
+            if (pressed)
             {
-                pressAt = at;
+                pressAt = screen;
                 pressValid = !ui;
             }
 
             if (!released || !pressValid) return;
             pressValid = false;
-            if (rig.DraggedGround || (at - pressAt).sqrMagnitude > 36 * LabelSystem.UiScale * LabelSystem.UiScale) return;
+            if (rig.DraggedGround || (screen - pressAt).sqrMagnitude > 36 * LabelSystem.UiScale * LabelSystem.UiScale) return;
             if (small)
             {
                 // (the word "The rules" has its own click)
-                if (root.Labels.Hovered == null && (figure >= 0 || other >= 0 || OnLimb(rig.Cam, at))) OpenView();
+                if (root.Labels.Hovered == null && (at != null || star)) OpenView();
                 return;
             }
 
-            if (question >= 0) Look(question, 1.3f);
-            else if (over != null) LawDesk.Show(now);
-            else if (overOther >= 0) LawDesk.Show(book.Of(overOther == Ours ? "friedmann" : "universe-models"));
-            else if (figure >= 0 && look != data.forms[figure].question) Look(data.forms[figure].question, 1.3f);
+            if (at?.Law != null) LawDesk.Show(at.Law);
+            else if (look < 0 && question >= 0) Look(question, 1.3f, at?.Form?.id);
             else if (LawDesk.Shown != null) LawDesk.Show(null);
         }
 
-        Vector2 hotAt;
+        static bool Near(Vector2[] line, Vector2 p, float reach)
+        {
+            for (int i = 1; i < line.Length; i++)
+            {
+                Vector2 way = line[i] - line[i - 1];
+                float along = Mathf.Clamp01(Vector2.Dot(p - line[i - 1], way) / Mathf.Max(way.sqrMagnitude, 1e-4f));
+                if ((line[i - 1] + way * along - p).sqrMagnitude < reach * reach) return true;
+            }
+
+            return false;
+        }
 
         PointerEventData asked;
         readonly List<RaycastResult> hits = new List<RaycastResult>(8);
@@ -987,87 +952,37 @@ namespace Why.Laws
             return hits.Count > 0;
         }
 
-        /// <summary>A place of the screen is on one of the limbs.</summary>
-        bool OnLimb(Camera cam, Vector2 at)
+        /// <summary>Where the pointer's card stands by: the pointer, or for a word of a list the equation itself.</summary>
+        internal Vector2 CardAt(Camera cam)
         {
-            float reach = 10 * LabelSystem.UiScale;
-            for (int l = 0; l < build.Lines.Length; l++)
-            {
-                Vector3 a = cam.WorldToScreenPoint(World(LimbPoint(l, 0)));
-                for (int i = 1; i < build.Lines[l].Length; i++)
-                {
-                    Vector3 b = cam.WorldToScreenPoint(World(LimbPoint(l, i)));
-                    Vector2 way = b - a;
-                    float along = Mathf.Clamp01(Vector2.Dot(at - (Vector2)a, way) / Mathf.Max(way.sqrMagnitude, 1e-4f));
-                    // (where a limb has all but faded out it takes no pointer)
-                    if (Drawn(l, i) && a.z > 0 && b.z > 0 && ((Vector2)a + way * along - at).sqrMagnitude < reach * reach) return true;
-                    a = b;
-                }
-            }
-
-            return false;
+            RootsSheet s = pointedByWord != null && over != null ? Standing() : null;
+            return s != null ? (Vector2)cam.WorldToScreenPoint(World(s, new Vector2(over.Box.center.x, over.Box.yMin))) : PointerInput.Position;
         }
 
-        /// <summary>Whether a limb can still be seen there: it fades downward and, where only its upper part may show, sideways too
-        /// (LwShown in LwRoot.hlsl).</summary>
-        bool Drawn(int l, int i)
-        {
-            Vector3 c = build.Lines[l][i];
-            return Mathf.InverseLerp(lay.FadeFrom, lay.FadeTo, new Vector2(c.x * lay.Side, Mathf.Max(-c.y, 0)).magnitude) < 0.75f;
-        }
+        // ------------------------------------------------------------------ for others
 
         static RootsLayer current;
 
-        /// <summary>How far to the right a name must move (pixels) so that the wood of the small fan, in "Everything" and "Cosmos",
-        /// stays so far to its left; 0 where it does already.</summary>
+        /// <summary>How far to the right a name must move (pixels) so that the small E8, its equations and its strand, in "Everything" and
+        /// "Cosmos", stay so far to its left; 0 where they do already.</summary>
         public static float ClearOfWood(Camera cam, Rect name, float gap)
         {
             RootsLayer r = current;
-            // (during the tour the small fan is not drawn: there is no wood to keep off)
-            if (r == null || !r.built || r.aim.Alpha <= 0 || r.stand != Stand.Cosmos && r.stand != Stand.Everything || GraphRoot.Instance.TourActive) return 0;
-            float unit = r.stage.localScale.x * cam.pixelHeight / (2 * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad)), need = 0;
-            for (int l = 0; l < r.build.Lines.Length; l++)
+            // (during the tour nothing of it is drawn: there is nothing to keep off)
+            if (r == null || !r.built || r.round == null || r.strand == null || r.stand != Stand.Cosmos && r.stand != Stand.Everything || GraphRoot.Instance.TourActive) return 0;
+            float need = 0;
+            Vector2[] strand = r.strand;
+            for (int i = 1; i < strand.Length; i++)
             {
-                int n = r.build.Lines[l].Length;
-                Vector3 a = cam.WorldToScreenPoint(r.World(r.LimbPoint(l, 0)));
-                for (int i = 1; i < n; i++)
+                Vector2 a = cam.WorldToScreenPoint(r.World(r.round, strand[i - 1])), b = cam.WorldToScreenPoint(r.World(r.round, strand[i]));
+                for (int k = 0; k <= 2; k++)
                 {
-                    Vector3 b = cam.WorldToScreenPoint(r.World(r.LimbPoint(l, i)));
-                    if (r.Drawn(l, i) && a.z > 0 && b.z > 0)
-                    {
-                        float from = r.LimbThick(l, (i - 1f) / (n - 1)) * unit / a.z, to = r.LimbThick(l, i / (n - 1f)) * unit / b.z;
-                        for (int k = 0; k <= 4; k++)
-                        {
-                            Vector2 s = Vector2.Lerp(a, b, k / 4f);
-                            float half = Mathf.Lerp(from, to, k / 4f);
-                            if (s.y + half > name.yMin && s.y - half < name.yMax && s.x - half < name.xMax + need) need = Mathf.Max(need, s.x + half + gap - name.xMin);
-                        }
-                    }
-
-                    a = b;
+                    Vector2 s = Vector2.Lerp(a, b, k * 0.5f);
+                    if (s.y > name.yMin - 2 && s.y < name.yMax + 2 && s.x < name.xMax + need && s.x > name.xMin - name.width) need = Mathf.Max(need, s.x + 2 + gap - name.xMin);
                 }
             }
 
             return need;
-        }
-
-        internal RootPart Over => over;
-
-        internal int OverOther => overOther;
-
-        /// <summary>Where the pointer's card stands by: the pointer, or for a word of a list the plate itself.</summary>
-        internal Vector2 CardAt(Camera cam) => pointedByWord != null && over != null ? (Vector2)cam.WorldToScreenPoint(World(Standing(over))) : PointerInput.Position;
-
-        RootPart PlateOf(Law law)
-        {
-            if (law == null) return null;
-            // (close to a question only its own figures are in the picture: a law with no piece there has none to light)
-            foreach (RootPart p in build.Parts)
-            {
-                if (p.Law == law.id && (look < 0 || p.Figure >= 0 && data.forms[p.Figure].question == look)) return p;
-            }
-
-            return null;
         }
     }
 }

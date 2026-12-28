@@ -1,31 +1,41 @@
 #!/usr/bin/env python3
-"""The fifteen forms as figures, and the roots they hang from. Writes Assets/Resources/Data/laws/shapes.json.
+"""The rules as one white drawing: E8, and what branches off it. Writes Assets/Resources/Data/laws/shapes.json.
 
-    python3 Tools/laws/shapes.py
+    python3 Tools/laws/shapes.py                 works out the drawing and writes it
+    python3 Tools/laws/shapes.py --check         only checks what is written: E8 itself, and that nothing in a layout touches anything else
+    python3 Tools/laws/shapes.py --draw DIR      draws every layout as a picture, with the equations as they are typeset
 
-**Every plate of a figure is one law of the book**, in the order of time: red for matter, green for life, blue for mind. So a figure that
-is all red (the pull) ruled before there was life, and one without red (the game) came with it. How a plate sits says how well the law was
-tested: a law or a rule sits in its place; a model hangs a little loose; a conjecture hovers outside; what fell lies dark on the ground.
+**E8**: its 240 roots seen along the Coxeter plane, eight rings of thirty, and the 6,720 lines between nearest neighbours. Because the
+picture is the same after a thirtieth of a turn, eight rings (radius, turn) and 224 lines say all of it.
 
-What is not a law (a ball, a ceiling, the star of E8) is `body`: a mesh with one hue. Everything is in the figure's own space: about one
-unit from the middle, y up. The app only builds meshes from this file; the look comes from its own shader.
+**The layouts** are drawings on one flat sheet. A place on it is counted in canvas units of the screen it was made for (1920 x 1080 wide,
+500 x 889 tall), from the Big Bang: x to the right, y up. Every equation stands where its measured size (formulas.json) fits:
+
+- `rules`: E8 with the Big Bang at its topmost point; five main branches, one for each question; on each its kinds of law, and on their stems
+  the laws, the best proven first. Laws for which there is no room are bare twigs.
+- `near`: for each question a sheet of its own, on which every one of its laws has its equation and room for its name.
+- `round`: the small E8 of "Everything" with the equations of the kinds round it.
+
+A list of an equation is [x, y, scale, how white]: its middle, canvas units for each pixel of its picture, 0 to 1.
 """
+import argparse
 import json
 import math
 import os
+import re
 import sys
 
 import numpy as np
+from PIL import ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import plan  # noqa: E402
 
-OUT = os.path.join(HERE, "..", "..", "Assets", "Resources", "Data", "laws", "shapes.json")
-GOLDEN = math.pi * (3 - math.sqrt(5))
-TIERS = ("matter", "life", "mind")
+DATA = os.path.join(HERE, "..", "..", "Assets", "Resources", "Data", "laws")
+OUT = os.path.join(DATA, "shapes.json")
 
-# Five questions that every law answers; the fifteen forms hang on them as side roots.
+# Five questions that every law answers; the fifteen kinds of law hang on them.
 QUESTIONS = [
     ("stays", "What stays the same?", ["symmetry", "balance"]),
     ("cheapest", "What is the best way?", ["least", "game"]),
@@ -34,171 +44,35 @@ QUESTIONS = [
     ("reaches", "What reaches what?", ["pull", "spread", "network", "scaling"]),
 ]
 
+# how white an equation is: how well its law is proven
+WHITE = dict(law=.98, rule=.74, model=.52, conjecture=.36, fell=.27)
+ORDER = list(WHITE)
+
+
+# ------------------------------------------------------------------------------------------------ the book and the typeset equations
 
 def laws():
-    """For each form the laws that are of it, in the order of time: (id, tier, grade)."""
+    """Every law under the first of its kinds: kind -> [(id, grade, name)], the best proven first, then in the order of the book."""
     out = {f: [] for f in plan.FORMS}
-    for era, _, tier, _ in plan.ERAS:
+    for era, *_ in plan.ERAS:
         if era in plan.WAITING:
             continue
         for x in json.load(open(os.path.join(HERE, "eras", era + ".json"), encoding="utf-8"))["laws"]:
-            for f in x["forms"]:
-                out[f].append((x["id"], tier, x["grade"], x.get("needs") or []))
+            out[x["forms"][0]].append((x["id"], x["grade"], x["name"]))
+    for k in out:
+        out[k].sort(key=lambda x: ORDER.index(x[1]))
     return out
 
 
-def unit(v):
-    v = np.asarray(v, float)
-    return v / max(np.linalg.norm(v), 1e-12)
+TYPESET = json.load(open(os.path.join(DATA, "formulas.json"), encoding="utf-8"))
+SIZE = {k: (v["w"], v["h"]) for k, v in TYPESET["items"].items()}
+LETTER = TYPESET["letters"]
 
 
-def frame(n, along=None):
-    """Two directions across n; the first as near to `along` as can be."""
-    n = unit(n)
-    a = np.array(along if along is not None else (0, 1, 0) if abs(n[1]) < .9 else (1, 0, 0), float)
-    u = unit(a - n * (a @ n))
-    return u, np.cross(n, u), n
+# ------------------------------------------------------------------------------------------------ E8
 
-
-def turn(v, axis, angle):
-    a = unit(axis)
-    return v * math.cos(angle) + np.cross(a, v) * math.sin(angle) + a * (a @ v) * (1 - math.cos(angle))
-
-
-class Figure:
-    def __init__(self, form, members):
-        self.form, self.members, self.plates, self.bodies = form, members, [], []
-        self.rng = np.random.default_rng(sum(map(ord, form)))
-        self.fallen = 0
-
-    def plate(self, i, at, n, along, half, thick=.32, corners=4):
-        """Law number i as a cut stone: a flat outline, raised in the middle on both sides. half = (along, across)."""
-        law, tier, grade, _ = self.members[i]
-        at, (u, v, n) = np.asarray(at, float), frame(n, along)
-        a, b = half
-        if grade == "fell":
-            # on the ground under the figure, dark, in the order they came
-            k = self.fallen
-            self.fallen += 1
-            at = np.array([-.55 + .42 * k, -1.18, .55])
-            u, v, n = frame((.12, 1, .1), (1, 0, .4))
-        elif grade == "conjecture":                                                 # a gap one can see between it and its place
-            at = at + n * .44 + u * .10
-            ax = self.rng.normal(size=3)
-            u, v, n = (turn(x, ax, .6) for x in (u, v, n))
-        elif grade == "model":
-            ax = self.rng.normal(size=3)
-            at = at + n * .07
-            u, v, n = (turn(x, ax, .36) for x in (u, v, n))
-        t = thick * min(a, b)
-        if corners == 4:
-            rim = [at + u * a, at + v * b, at - u * a, at - v * b] if half[0] != half[1] else [at + u * a + v * b, at - u * a + v * b, at - u * a - v * b, at + u * a - v * b]
-        elif corners == 6:                                                          # a plank with cut ends
-            rim = [at + u * a, at + u * a * .72 + v * b, at - u * a * .72 + v * b, at - u * a, at - u * a * .72 - v * b, at + u * a * .72 - v * b]
-        else:
-            rim = [at + u * a * math.cos(2 * math.pi * k / corners) + v * b * math.sin(2 * math.pi * k / corners) for k in range(corners)]
-        m = len(rim)
-        V = rim + [at + n * t, at - n * t]
-        T = [[k, (k + 1) % m, m] for k in range(m)] + [[(k + 1) % m, k, m + 1] for k in range(m)]
-        self.plates.append(dict(law=law, tier=TIERS.index(tier), grade=grade, at=at, v=V, t=T))
-
-    def head(self, i, at, n, along, half):
-        """The same as an arrow's head: broad behind, pointed in front."""
-        self.plate(i, at, n, along, half, .55)
-        p = self.plates[-1]
-        if p["grade"] != "fell":
-            V, c = p["v"], (p["v"][4] + p["v"][5]) / 2
-            back = V[2] - c
-            V[1], V[3], V[2] = V[1] + back * .55, V[3] + back * .55, V[2] - back * .45
-
-    def body(self, name, hue, V, T, light=1.0, moves=None):
-        self.bodies.append(dict(name=name, hue=hue, light=light, moves=moves, v=V, t=T))
-
-
-def ball(at, r, fine=1):
-    """An icosahedron, cut finer."""
-    g = (1 + 5 ** .5) / 2
-    V = [unit(p) for p in [(-1, g, 0), (1, g, 0), (-1, -g, 0), (1, -g, 0), (0, -1, g), (0, 1, g), (0, -1, -g), (0, 1, -g), (g, 0, -1), (g, 0, 1), (-g, 0, -1), (-g, 0, 1)]]
-    T = [(0, 11, 5), (0, 5, 1), (0, 1, 7), (0, 7, 10), (0, 10, 11), (1, 5, 9), (5, 11, 4), (11, 10, 2), (10, 7, 6), (7, 1, 8), (3, 9, 4), (3, 4, 2), (3, 2, 6), (3, 6, 8), (3, 8, 9),
-         (4, 9, 5), (2, 4, 11), (6, 2, 10), (8, 6, 7), (9, 8, 1)]
-    for _ in range(fine):
-        new, seen = [], {}
-        for a, b, c in T:
-            m = []
-            for p, q in ((a, b), (b, c), (c, a)):
-                k = (min(p, q), max(p, q))
-                if k not in seen:
-                    seen[k] = len(V)
-                    V.append(unit(V[p] + V[q]))
-                m.append(seen[k])
-            new += [(a, m[0], m[2]), (b, m[1], m[0]), (c, m[2], m[1]), tuple(m)]
-        T = new
-    return [np.asarray(at, float) + r * p for p in V], [list(t) for t in T]
-
-
-def bar(a, b, w):
-    """A thin three-sided bar from a to b."""
-    a, b = np.asarray(a, float), np.asarray(b, float)
-    u, v, _ = frame(b - a)
-    ring = [u * math.cos(2 * math.pi * k / 3) * w + v * math.sin(2 * math.pi * k / 3) * w for k in range(3)]
-    V = [a + r for r in ring] + [b + r for r in ring]
-    return V, [[k, (k + 1) % 3, 3 + (k + 1) % 3] for k in range(3)] + [[k, 3 + (k + 1) % 3, 3 + k] for k in range(3)]
-
-
-def disc(at, r, m, thick=.06):
-    at = np.asarray(at, float)
-    ring = [at + (r * math.cos(2 * math.pi * t / m), 0, r * math.sin(2 * math.pi * t / m)) for t in range(m)]
-    return ring + [at + (0, thick * .4, 0), at - (0, thick, 0)], [[t, (t + 1) % m, m] for t in range(m)] + [[(t + 1) % m, t, m + 1] for t in range(m)]
-
-
-def cone(foot, top, r, m):
-    foot = np.asarray(foot, float)
-    ring = [foot + (r * math.cos(2 * math.pi * t / m), 0, r * math.sin(2 * math.pi * t / m)) for t in range(m)]
-    return ring + [np.asarray(top, float), foot], [[t, (t + 1) % m, m] for t in range(m)] + [[(t + 1) % m, t, m + 1] for t in range(m)]
-
-
-def join(parts):
-    V, T = [], []
-    for v, t in parts:
-        T += [[i + len(V) for i in x] for x in t]
-        V += list(v)
-    return V, T
-
-
-def slab(height, half, m, thick):
-    """A closed piece of ground: height(x, z) over a square, so thick."""
-    g = [-half + 2 * half * k / m for k in range(m + 1)]
-    V = [np.array([x, height(x, z) - d, z]) for d in (0, thick) for z in g for x in g]
-    at = lambda i, j, low: low * (m + 1) ** 2 + j * (m + 1) + i
-    T = []
-    for j in range(m):
-        for i in range(m):
-            for low in (0, 1):
-                a, b, c, d = at(i, j, low), at(i + 1, j, low), at(i + 1, j + 1, low), at(i, j + 1, low)
-                T += [[a, b, c], [a, c, d]] if low == 0 else [[a, c, b], [a, d, c]]
-    for k in range(m):
-        for a, b in ((at(k, 0, 0), at(k + 1, 0, 0)), (at(m, k, 0), at(m, k + 1, 0)), (at(k + 1, m, 0), at(k, m, 0)), (at(0, k + 1, 0), at(0, k, 0))):
-            T += [[a, b, b + (m + 1) ** 2], [a, b + (m + 1) ** 2, a + (m + 1) ** 2]]
-    return V, T
-
-
-def band(r, wide, thick, m, z=0.0, flat=True):
-    """A closed flat ring: lying in the ground plane (flat) or standing before the eye."""
-    V, T = [], []
-    for k in range(m):
-        a = 2 * math.pi * k / m
-        for rr, h in ((r - wide / 2, 0), (r + wide / 2, 0), (r, thick)):
-            c, s = rr * math.cos(a), rr * math.sin(a)
-            V.append(np.array([c, h + z, s]) if flat else np.array([c, s, h + z]))
-    for k in range(m):
-        i, j = 3 * k, 3 * ((k + 1) % m)
-        for p, q in ((0, 1), (1, 2), (2, 0)):
-            T += [[i + p, j + p, j + q], [i + p, j + q, i + q]]
-    return V, T
-
-
-def e8_star():
-    """The 240 roots of E8, seen along the plane in which they show 30-fold: eight rings of thirty (Coxeter plane)."""
+def e8():
+    """Eight rings (radius, turn in degrees of the point nearest the top) and 224 lines (ring, place, ring, place)."""
     R = []
     for i in range(8):
         for j in range(i + 1, 8):
@@ -224,326 +98,571 @@ def e8_star():
     q = q - p * (p @ q)
     q = q / np.linalg.norm(q)
     P = np.stack([R @ p, R @ q], -1)
-    radii = np.hypot(P[:, 0], P[:, 1])
-    assert len(R) == 240 and len(set(np.round(radii, 6))) == 8, "the star is wrong"
-    return P / radii.max()
+    P /= np.hypot(*P.T).max()
+    radius, angle = np.hypot(*P.T), np.degrees(np.arctan2(P[:, 0], P[:, 1]))          # from the top, clockwise
+    rings = sorted(set(np.round(radius, 6)))
+    ring = np.array([rings.index(x) for x in np.round(radius, 6)])
+    angle -= angle[ring == 7][0]                                                      # one of the outermost points is the topmost
+    first = [min(a % 12 if a % 12 < 11.9999 else 0 for a in angle[ring == k]) for k in range(8)]
+    place = np.array([round((a - first[r]) / 12) % 30 for a, r in zip(angle, ring)])
+    joined = {(ring[i], place[i], ring[j], place[j]) for i, j in np.argwhere(np.abs(R @ R.T - 1) < 1e-9)}
+    lines, seen = [], set()
+    for a, i, b, j in sorted(tuple(map(int, x)) for x in joined):
+        if (a, i, b, j) in seen:
+            continue
+        for t in range(30):
+            seen |= {(a, (i + t) % 30, b, (j + t) % 30), (b, (j + t) % 30, a, (i + t) % 30)}
+        lines.append((a, i, b, j))
+    return dict(rings=[[round(float(r), 5), round(float(t), 4)] for r, t in zip(rings, first)], lines=[x for line in lines for x in line])
 
 
-# ------------------------------------------------------------------------------------------------ the fifteen figures
-
-def symmetry(f, n):
-    star, V, T = e8_star(), [], []
-    rings = sorted(set(np.round(np.hypot(*star.T), 5)))
-    for x, y in star:
-        r = math.hypot(x, y)
-        d, s = np.array([x, y]) / r, np.array([-y, x]) / r
-        long, wide, k = .030 + .040 * r, .012 + .024 * r, rings.index(round(r, 5))
-        z = .10 * (1 - r) - .012 * (k % 2)
-        c = np.array([x, y]) * .66
-        quad = [c + d * long, c + s * wide, c - d * long * .7, c - s * wide]
-        b = len(V)
-        V += [np.array([*q, z]) for q in quad] + [np.array([*c, z + .030]), np.array([*c, z - .030])]
-        T += [[b, b + 1, b + 4], [b + 1, b + 2, b + 4], [b + 2, b + 3, b + 4], [b + 3, b, b + 4], [b + 1, b, b + 5], [b + 2, b + 1, b + 5], [b + 3, b + 2, b + 5], [b, b + 3, b + 5]]
-    f.body("star", "matter", V, T, light=1.1, moves="turn30")
-    for i in range(n):
-        a = math.pi / 2 - 2 * math.pi * i / n
-        d = np.array([math.cos(a), math.sin(a), 0])
-        f.plate(i, d * .90, (0, 0, 1), d, (.105, min(.95 * math.pi / n * .9, .10)), .5)
+def spread_out(star):
+    """The 240 points (ring by ring) and the 6,720 lines between them, as the app makes them from the short form."""
+    P = np.array([[r * math.sin(math.radians(t + 12 * k)), r * math.cos(math.radians(t + 12 * k))] for r, t in star["rings"] for k in range(30)])
+    L = np.array(star["lines"]).reshape(-1, 4)
+    E = np.array([(a * 30 + (i + t) % 30, b * 30 + (j + t) % 30) for a, i, b, j in L for t in range(30)])
+    return P, E
 
 
-def balance(f, n):
-    for i in range(n):
-        r, a = math.sqrt((i + .6) / n) * .98, i * GOLDEN
-        p = np.array([r * math.cos(a), .95 * r * r - .55, r * math.sin(a)])
-        h = .82 / math.sqrt(n)
-        f.plate(i, p, (-1.9 * r * math.cos(a), 1, -1.9 * r * math.sin(a)), (math.cos(a), 1.9 * r, math.sin(a)), (h, h), .22)
-    f.body("ball", "steel", *ball((0, -.32, 0), .15), light=1.3, moves="swing")
+# ------------------------------------------------------------------------------------------------ words
+
+FONT = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf", 100)      # the app's own letters
 
 
-def least(f, n):
-    def way(depth, m):
-        a = np.linspace(-1, 1, m + 1)
-        c = 1.0 / max(depth, .05)
-        y = np.cosh(a * 1.35) / math.cosh(1.35)
-        return np.stack([a * .95, .55 - (1 - y) / (1 - 1 / math.cosh(1.35)) * depth, np.zeros(m + 1)], -1), c
-    w, _ = way(.80, n)
-    for i in range(n):
-        p, q = w[i], w[i + 1]
-        f.plate(i, (p + q) / 2, (0, .25, 1), q - p, (np.linalg.norm(q - p) * .47, .115), .45, corners=6)
-    for k, (depth, z) in enumerate(((.12, -.10), (1.45, -.10))):
-        w, _ = way(depth, 11)
-        parts = []
-        for p, q in zip(w[:-1], w[1:]):
-            c, d = (p + q) / 2 + (0, 0, z), (q - p) * .30
-            s = np.array([0, .035, 0])
-            parts.append(([c + d, c + s, c - d, c - s, c + (0, 0, .02), c - (0, 0, .02)], [[0, 1, 4], [1, 2, 4], [2, 3, 4], [3, 0, 4], [1, 0, 5], [2, 1, 5], [3, 2, 5], [0, 3, 5]]))
-        f.body("other way", "dark", *join(parts), light=.8)
-    f.body("posts", "steel", *join([ball((x * .98, .57, 0), .085, 0) for x in (-1, 1)]), light=1.1)
+def length(text, size):
+    return FONT.getlength(re.sub("<[^>]*>", "", text)) * size / 100
 
 
-def game(f, n):
-    k = math.ceil(math.sqrt(n))
-    cells = sorted(((i - (k - 1) / 2, j - (k - 1) / 2) for i in range(k) for j in range(k)), key=lambda c: (max(abs(c[0]), abs(c[1])), math.atan2(c[1], c[0])))[:n]
-    s = 1.52 / k
-    for i, (a, b) in enumerate(cells):
-        x, z = a * s, b * s
-        f.plate(i, (x, .85 * (x * x - z * z) + .06, z), (-1.7 * x, 1, 1.7 * z), (1, 1.7 * x, 0), (s * .45 * math.sqrt(1 + (1.2 * x) ** 2), s * .45 * math.sqrt(1 + (1.2 * z) ** 2)), .22)
-    f.body("ground", "dark", *slab(lambda x, z: .85 * (x * x - z * z), .76, 6, .05), light=.75)
-    f.body("both", "steel", *join([ball((-.085, .23, 0), .085, 0), ball((.085, .23, 0), .085, 0)]), light=1.4)
+def broken(text, size, wide):
+    """How a name stands in so much room: (how many words are on the first of two lines, or 0 for one line; its width)."""
+    if length(text, size) <= wide:
+        return 0, length(text, size)
+    words = text.split(" ")
+    ways = [(max(length(" ".join(words[:i]), size), length(" ".join(words[i:]), size)), i) for i in range(1, len(words))]
+    w, i = min(ways)
+    return i, w
 
 
-def disorder(f, n):
-    floors, left = [], n
-    while left > 0:
-        c = max(1, math.ceil(left / 2)) if left > 1 else 1
-        floors.append(c)
-        left -= c
-    H = 1.55 / max(len(floors), 1)
-    i = 0
-    for k, c in enumerate(floors):
-        y, r = -.80 + k * H, 0 if c == 1 else .88 * math.sqrt(c / floors[0])
-        for j in range(c):
-            a = 2 * math.pi * j / c + .4 * k
-            p = np.array([r * math.cos(a), y, r * math.sin(a)])
-            f.plate(i, p, (.25 * math.cos(a), 1, .25 * math.sin(a)), (-math.sin(a), 0, math.cos(a)), (.17, .17), .50)
-            i += 1
-        f.body("floor", "dark", *disc((0, y - .11, 0), (r + .22) * 1.02, 18), light=.7)
+# ------------------------------------------------------------------------------------------------ a sheet
+
+class Sheet:
+    """One layout while it is worked out: places in canvas units from the top left of its screen, y down."""
+
+    def __init__(self, wide, high, bang, star):
+        self.wide, self.high, self.bang, self.star = wide, high, bang, star
+        self.unit, self.letter = 1.0, 14.0
+        self.eqs, self.names, self.twigs, self.lines, self.words, self.ways, self.of, self.far = {}, {}, {}, [], {}, [], {}, {}
+
+    def eq(self, key, x, y, k, white, side=0):
+        """An equation, its middle at y; x is its middle (side 0), its left (1) or its right end (-1)."""
+        self.eqs[key] = (x + side * SIZE[key][0] * k / 2, y, k, white)
+
+    def box(self, key):
+        x, y, k, _ = self.eqs[key]
+        w, h = SIZE[key]
+        return x - w * k / 2, y - h * k / 2, x + w * k / 2, y + h * k / 2
+
+    def line(self, points, thick, white, far):
+        """A line through the points; its thickness and light at both ends, and how far from E8 it begins along the root."""
+        points = np.asarray(points, float)
+        self.lines.append((points, thick, white, (far, far + run(points)[-1])))
+        return self.lines[-1]
 
 
-def chance(f, n):
-    rows = 1
-    while rows * (rows + 1) // 2 < n:
-        rows += 1
-    h, i = 1.80 / rows, 0
-    for r in range(rows):
-        for j in range(r + 1):
-            if i >= n:
-                break
-            loose = r / rows
-            wob = f.rng.normal(size=3) * .04 * loose
-            f.plate(i, np.array([(j - r / 2) * h * 1.12, .88 - r * h, 0]) + wob, (f.rng.normal() * .5 * loose, f.rng.normal() * .5 * loose, 1), (0, 1, 0), (h * .50, h * .50), .55, corners=3)
-            i += 1
-    p, way = 0, []
-    for r in range(rows + 1):
-        way.append(np.array([(p - r / 2) * h * 1.12, .88 + h * .52 - r * h, .15]))
-        p += (1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1)[r % 14]
-    f.body("one way down", "steel", *join([bar(a, b, .020) for a, b in zip(way[:-1], way[1:])] + [ball(way[-1], .075, 0)]), light=1.4)
+def run(points):
+    """How far along a line each of its points lies."""
+    return np.concatenate([[0], np.cumsum(np.hypot(*np.diff(points, axis=0).T))])
 
 
-def information(f, n):
-    f.body("inside", "dark", *ball((0, 0, 0), .66, 1), light=.6)
-    for i in range(n):
-        y = 1 - 2 * (i + .5) / n
-        a, r = i * GOLDEN, math.sqrt(1 - y * y)
-        d = np.array([r * math.cos(a), y, r * math.sin(a)])
-        out = sum(map(ord, f.members[i][0])) % 2                       # a yes stands far out, a no lies close to the ball
-        h = .66 * math.sqrt(4 * math.pi / n) * (.42 if out else .36)
-        f.plate(i, d * (.96 if out else .70), d, None, (h, h), .42 if out else .14)
+def curve(a, b, c, d, n=24):
+    t = np.linspace(0, 1, n + 1)[:, None]
+    a, b, c, d = (np.asarray(p, float) for p in (a, b, c, d))
+    return (1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t * t * c + t ** 3 * d
 
 
-def growth(f, n):
-    def go(i, p, d, length, side, wide):
-        if i >= n:
-            return
-        q = p + d * length
-        f.plate(i, (p + q) / 2, side, d, (length * .49, wide), .75, corners=6)
-        for k in (0, 1):
-            e = unit(turn(d, side, wide_of[min(gen(i), 5)] * (1 if k else -1)))
-            go(2 * i + 1 + k, q, e, length * .80, unit(turn(side, d, .62)), wide * .84)
-    gen = lambda i: int(math.log2(i + 1))
-    wide_of = [.62, .48, .42, .36, .32, .30]
-    go(0, np.array([0, -1.02, 0]), np.array([0, 1.0, 0]), .60, np.array([0, 0, 1.0]), .075)
-    order = [m[0] for m in f.members]
-    f.plates.sort(key=lambda x: order.index(x["law"]))                 # breadth first: the oldest laws are the trunk
+def bent(a, b, c, d, over=None):
+    """The same, first over other places: over is (two places that draw the line, the place it comes to) of the first piece."""
+    return curve(a, b, c, d) if over is None else np.concatenate([curve(a, *over)[:-1], curve(over[2], b, c, d)])
 
 
-def limit(f, n):
-    t = np.linspace(-1, 1, n + 1)
-    P = np.stack([t * .98, 1.30 / (1 + np.exp(-4.6 * t)) - .78, np.zeros(n + 1)], -1)
-    for i in range(n):
-        p, q = P[i], P[i + 1]
-        d = q - p
-        f.plate(i, (p + q) / 2, (-d[1], d[0], .55 * np.linalg.norm(d)), (0, 0, 1), (.30, np.linalg.norm(d) * .46), .30)
-    V = [np.array(p, float) for p in ((-1.02, .66, -.36), (1.02, .66, -.36), (1.02, .66, .36), (-1.02, .66, .36), (-.98, .76, -.30), (.98, .76, -.30), (.98, .76, .30), (-.98, .76, .30))]
-    f.body("ceiling", "steel", V, [[0, 1, 2], [0, 2, 3], [4, 6, 5], [4, 7, 6], [0, 5, 1], [0, 4, 5], [1, 6, 2], [1, 5, 6], [2, 7, 3], [2, 6, 7], [3, 4, 0], [3, 7, 4]], light=.8)
+TWIG = 4                                                                    # pieces of a twig
 
 
-def selection(f, n):
-    for i in range(n):                                                  # a stair that winds up a hill, one small step at a time
-        s = i / max(n - 1, 1)
-        r, a = .86 * (1 - s) ** .8 + .07, -.4 + 2 * math.pi * 2.35 * s ** .92
-        at = (r * math.cos(a), -.86 + 1.62 * s, r * math.sin(a))
-        f.plate(i, at, (0, 1, 0), (math.cos(a), 0, math.sin(a)), (.085 + .16 * r, .10 + .16 * r), .55)
-    f.body("hill", "dark", *cone((0, -1.0, 0), (0, .74, 0), .80, 9), light=.7)
-    f.body("top", "steel", *ball((0, 1.0, 0), .09, 0), light=1.5)
+def twig(x, y, tip, foot):
+    """From the stem at (x, y) out and down to the tip, as a side root leaves a root."""
+    return curve((x, y), (x + (tip - x) * .35, y + (foot - y) * .55), (x + (tip - x) * .6, foot), (tip, foot), TWIG)
 
 
-def chase(f, n):
-    """Two packs on one ring of ground: large heads that run after small ones, clockwise."""
-    packs = [[i for i in range(n) if i % 2 == k] for k in (0, 1)]                      # hunters, hunted
-    for k, pack in enumerate(packs):
-        for j, i in enumerate(pack):                                                    # in two files, the second half a length behind
-            deg = (215, 62)[k] - j * (21, 17)[k]
-            a, r = math.radians(deg), .78 + (.13, .10)[k] * (1 if j % 2 else -1)
-            out, ahead = np.array([math.cos(a), math.sin(a), 0]), np.array([math.sin(a), -math.cos(a), 0])
-            f.head(i, out * r + (0, 0, .10), (0, 0, 1), ahead, ((.27, .17), (.16, .095))[k])
-    f.body("ground", "dark", *band(.78, .09, .04, 36, -.12, flat=False), light=1.2)
+def hair(rng, x, y, i, m, long):
+    """A bare twig: one law more than there is room for. The root goes on in fine hairs that bend down and out, the last ones the darkest."""
+    d, share = (-1, 1)[i % 2], (i + .5) / m
+    out, down = d * long * (.2 + .8 * (1 - share) ** .7 * rng.uniform(.65, 1.0)), long * rng.uniform(.58, 1.04) * (1 - .35 * share)
+    return curve((x, y), (x + out * .15, y + down * .45), (x + out * .75, y + down * .55), (x + out, y + down), TWIG)
 
 
-def pull(f, n):
-    rings, i = [round(n * .41), round(n * .32)], 0
-    rings.append(n - sum(rings))
-    for (r, c) in zip((.90, .54, .285), rings):
-        for j in range(c):
-            a = 2 * math.pi * (j + r) / c
-            y, g = .66 - .30 / r, .30 / (r * r)
-            along, h = r * math.pi / c * .86, .165 * math.sqrt(1 + min(g, 1.6) ** 2) * (.55 + .5 * r)
-            f.plate(i, (r * math.cos(a), y, r * math.sin(a)), (-g * math.cos(a), 1, -g * math.sin(a)), (-math.sin(a), 0, math.cos(a)), (along, h), .30)
-            i += 1
-    f.body("weight", "matter", *ball((0, -.84, 0), .22), light=1.2)
+class Look:
+    """How a stem is set: letters are heights in canvas units, at least and at most for each grade."""
+    letters = ((14.5, 17), (13.5, 14.5), (13.5, 14), (13.5, 13.5), (13.5, 13.5))
+    head, thick, gap, reach, after = 27, (3.0, 1.1), 7, 18, 14
+    none = False        # no law is written, only its twig is there
+    own = 1             # laws of this many grades may take a row of their own
+    hairs = 26          # how long the longest hair is
+    tail = 3.4          # how fast the tail that carries the hairs grows with their number
+    named = 0           # the size of the names under the equations; 0: none
+
+    def __init__(self, **k):
+        self.__dict__.update(k)
 
 
-def spread(f, n):
-    """Thick in the middle, thin outside: heads that point outward, ring upon ring from one drop, as ripples do."""
-    rings, i = [max(1, round(n * .24)), round(n * .33)], 0
-    rings.append(n - sum(rings))
-    radii = (.34, .66, 1.0)
-    for k, (c, r) in enumerate(zip(rings, radii)):
-        y = (.04, -.02, -.08)[k]
-        for j in range(c):
-            a = 2 * math.pi * (j + .35 * k) / c + .2
-            d = np.array([math.cos(a), 0, math.sin(a)])
-            f.head(i, d * r + (0, y + .07, 0), (d[0] * .2, 1, d[2] * .2), d, ((.155, .125, .11)[k], (.115, .095, .085)[k]))
-            i += 1
-        f.body("ripple", "dark", *band(r, .11, (.09, .065, .045)[k], 30, y - .05), light=1.25 - .2 * k)
-    f.body("drop", "steel", *ball((0, .08, 0), .15, 1), light=1.5)
+def stem(s, look, kinds, book, xs, way, bottom, room):
+    """A stem down from the end of `way` (the root's line from E8 to here) through its kinds: at each its equation, under it the laws left and
+    right on twigs, the best proven first, each where the root has come least far. With two places in xs the root forks under the equation. A law
+    too long for a side has a row of its own, on the stem, if its grade is one of the first `own`. What finds no room is a bare twig.
+    Returns where the stem ends."""
+    top, far, mid = way[-1][1], run(np.asarray(way))[-1], sum(xs) / len(xs)
+    lay = {k: 0 if look.none else len(book[k]) for k in kinds}
+    lines_high = look.named * 1.1
+    if look.named:
+        s.letter = look.named
+
+    def large(law, grade, wide):
+        """The scale at which a law fits so wide a room, or 0."""
+        g = ORDER.index(grade)
+        k = min(look.letters[g][1] / LETTER, wide / SIZE[law][0])
+        return k if k >= look.letters[g][0] / LETTER else 0
+
+    def block(law, name, k, wide):
+        """How high an equation and the name under it are, and how the name is broken."""
+        cut = broken(name, look.named, wide)[0] if look.named else 0
+        return SIZE[law][1] * k + ((1 if cut == 0 else 2) * lines_high + 2 if look.named else 0), cut
+
+    def write(key, x, y, k, white, side, cut):
+        s.eq(key, x, y + SIZE[key][1] * k / 2, k, white, side)
+        if look.named:
+            s.names[key] = (x, y + SIZE[key][1] * k + 2, side, cut)
+
+    def go(draw):
+        rng = np.random.default_rng(len(kinds) + round(mid))
+        y, pieces = top + 5, []
+        for kind in kinds:
+            key = "form:" + kind
+            k = min(look.head / LETTER, (room[0] + room[1] - 8) / SIZE[key][0])
+            tall, cut = block(key, plan.FORMS[kind][0], k, room[0] + room[1] - 8)
+            if draw:
+                write(key, mid, y, k, 1.0, 0, cut)
+                s.of[key] = len(s.ways)
+                s.far[key] = far + y - top
+            under = y + tall + 6
+            begin, ways = under, [list(way) + [(mid, under)]]
+            if len(xs) > 1:                                                  # the root forks under the equation
+                begin = under + 34
+                forks = [curve((mid, under), (mid, under + 24), (x, under + 4), (x, begin), 16) for x in xs]
+                ways = [list(way) + [(mid, y)] + list(f) for f in forks]
+                if draw:
+                    for f in forks:
+                        s.line(f, (look.thick[0] * .9, look.thick[0] * .75), (.92, .9), far + under - top)
+            mine = [len(s.ways) + i for i in range(len(xs))]
+            if draw:
+                s.ways += ways
+            side = {(i, d): begin + look.gap * (2 if d < 0 else 2.8) for i in range(len(xs)) for d in (-1, 1)}
+            last, left, bare = [begin] * len(xs), lay[kind], []
+            for law, grade, name in book[kind]:
+                ks = {q: large(law, grade, room[(q[1] + 1) // 2] - look.reach) for q in side}
+                whole = large(law, grade, room[0] + room[1] - 8) if ORDER.index(grade) < look.own else 0
+                if left <= 0 or not (any(ks.values()) or whole):
+                    bare.append((law, grade))
+                    continue
+                left -= 1
+                if not any(ks.values()):                                     # a row of its own: the stem stops above it and goes on under it
+                    i = min(range(len(xs)), key=lambda i: max(side[i, -1], side[i, 1]))
+                    y0 = max(side[i, -1], side[i, 1]) + 3
+                    tall, cut = block(law, name, whole, room[0] + room[1] - 8)
+                    if draw:
+                        write(law, xs[i], y0, whole, WHITE[grade], 0, cut)
+                        s.of[law], s.far[law] = mine[i], far + y0 - top
+                    pieces.append((i, last[i], y0 - 4, True))
+                    last[i] = y0 + tall + 4
+                    side[i, -1], side[i, 1] = last[i] + 9, last[i] + 14
+                    continue
+                i, d = min((q for q in side if ks[q]), key=lambda q: (side[q], q[0]))
+                k = ks[i, d]
+                tall, cut = block(law, name, k, room[(d + 1) // 2] - look.reach)
+                y0, ym = side[i, d], side[i, d] + SIZE[law][1] * k / 2
+                if draw:
+                    write(law, xs[i] + d * look.reach, y0, k, WHITE[grade], d, cut)
+                    p = twig(xs[i], max(ym - 10, last[i]), xs[i] + d * (look.reach - 4), ym)
+                    s.twigs[law] = (p, (.75, .25 + .6 * WHITE[grade]))
+                    s.of[law], s.far[law] = mine[i], far + ym - top + look.reach
+                side[i, d] += tall + look.gap
+            ends = [max(side[i, -1], side[i, 1]) - look.gap if left < lay[kind] else begin for i in range(len(xs))]
+            m = len(bare)
+            long = 4 + look.tail * m ** .8 if m else 0
+            for i, (law, grade) in enumerate(bare):
+                at = ends[0] + 3 + long * (i + .5) / m
+                if draw:
+                    s.twigs[law] = (hair(rng, xs[0], at, i, m, look.hairs), (.40 * (1 - (i + .5) / m) + .14, .22 * (1 - (i + .5) / m) + .03))
+                    s.of[law], s.far[law] = mine[0], far + at - top
+            foot = max(ends) + (3 + long + (look.hairs * .3 if kind != kinds[-1] else 0) if m else 0)
+            on = kind != kinds[-1]                                           # it goes on into the next kind, or ends in its hairs
+            y = foot + look.after
+            for i in range(len(xs)):
+                pieces.append((i, last[i], y - 5 if on else ends[i] + long if m else max(last[i], ends[i] - 12), on))
+        if draw:
+            for i, a, b, on in pieces:
+                w = [look.thick[0] + (look.thick[1] - look.thick[0]) * (q - top) / max(foot - top, 1) for q in (a, b)]
+                s.line([(xs[i], a), (xs[i], (a + b) / 2), (xs[i], b)], w, (.92, .92 if on else .3), far + a - top)
+        return foot
+
+    while go(False) > bottom:
+        most = max(kinds, key=lambda k: lay[k] / (len(book[k]) + 6) ** .5)
+        if lay[most] <= 0:
+            break
+        can = sum(max(large(l, g, max(room) - look.reach), large(l, g, sum(room) - 8) * (ORDER.index(g) < look.own)) > 0 for l, g, _ in book[most])
+        lay[most] = min(lay[most], can) - 1
+    return go(True)
 
 
-def network(f, n):
-    ids = [m[0] for m in f.members]
-    links = {tuple(sorted((i, ids.index(o)))) for i, m in enumerate(f.members) for o in m[3] if o in ids}
-    P = []
-    for i in range(n):
-        y, a = 1 - 2 * (i + .5) / n, i * GOLDEN
-        r = math.sqrt(1 - y * y)
-        P.append(np.array([r * math.cos(a), y, r * math.sin(a)]) * (.86 if i % 3 else .55))
-    mid = ids.index("choke-point") if "choke-point" in ids else 0        # who stands between the others
-    P[mid] = np.zeros(3)
-    for i in range(n):
-        near = sorted((j for j in range(n) if j != i), key=lambda j: np.linalg.norm(P[i] - P[j]))
-        links |= {tuple(sorted((i, j))) for j in near[:2]}
-        if i != mid and i % 2 == 0:
-            links.add(tuple(sorted((i, mid))))
-    f.body("links", "steel", *join([bar(P[a], P[b], .013) for a, b in sorted(links)]), light=.9)
-    for i in range(n):
-        h = .20 if i == mid else .125
-        f.plate(i, P[i], (.2, .3, 1), None, (h, h), .9)
+def outer(s, degrees):
+    """The point of E8's outermost ring nearest an angle, counted from the top, clockwise."""
+    x, y, r = s.star
+    a = math.radians(round(degrees / 12) * 12)
+    return np.array([x + r * math.sin(a), y - r * math.cos(a)])
 
 
-def scaling(f, n):
-    top, turns = .80, 2.6
-    for i in range(n):
-        s = i / max(n - 1, 1)
-        a = 2 * math.pi * turns * s + .6
-        r = top * math.exp(-2.55 * (1 - s))
-        h = r * .245 * (1.0 if n > 30 else 1.3)
-        f.plate(i, (r * math.cos(a), r * math.sin(a), .55 * (1 - s) ** 1.4 - .15), (.15 * math.cos(a), .15 * math.sin(a), 1), (math.cos(a), math.sin(a), 0), (h, h), 1.0)
+def touches(a, b, air=0.0):
+    return a[0] - air < b[2] and b[0] - air < a[2] and a[1] - air < b[3] and b[1] - air < a[3]
 
 
-# ------------------------------------------------------------------------------------------------ the roots
+# ------------------------------------------------------------------------------------------------ the layouts
 
-# The fifteen figures hang in a fan under the Big Bang (0, 0, 0), x to the right, y up, z to the viewer: outside, inside, outside, inside, so that the limb of an
-# outer one passes between two inner ones and never through a figure.
-FAN = ["symmetry", "balance", "least", "game", "disorder", "information", "chance", "limit", "growth", "chase", "selection", "spread", "pull", "network", "scaling"]
-
-
-def place(form):
-    """(x, y, z, size)"""
-    k = FAN.index(form)
-    a = math.radians(-84 + 12.0 * k)
-    if k % 2 == 0:
-        return 6.35 * math.sin(a), -4.95 * math.cos(a) - .55, .0, .82
-    return 3.72 * math.sin(a), -2.75 * math.cos(a) - .52, .75, .60 * (1.3 if form == "chase" else 1)   # the chase is small for what it shows
+TEXT = {i: text for i, text, _ in QUESTIONS}
+KINDS = {i: kinds for i, _, kinds in QUESTIONS}
+WIDE, TALL = (1920, 1080), (500, 889)
+STAR = dict(wide=((812, 160), (812, 350, 190)), tall=((250, 122), (250, 204, 82)))      # the Big Bang, and E8 right under it
 
 
-def roots(have):
-    """Five main roots, each forking into its side roots. A limb is a line of points with a thickness; its shares are the laws that hang on it."""
-    out = []
+def root(s, look, book, question, degrees, columns, bends, bottom, room, word=None, size=16, **more):
+    """One question: a main branch from a point of E8 (degrees from the top) to its first column, a fork to each further one, and what hangs there.
+    columns: [(x, top, kinds)]; bends: for each column the two places that draw its line."""
+    main = None
+    for (x, top, kinds), (p, q) in zip(columns, bends):
+        if main is None:
+            main = line = bent(outer(s, degrees), p, q, (x, top), more.get("over"))
+            s.line(line, look.main, (1.0, .92), 0)
+        else:
+            at = more.get("fork", 15)
+            line = curve(main[at], p, q, (x, top))
+            s.line(line, (look.main[0] * .85, look.main[1]), (.95, .92), run(main)[at])
+            line = np.concatenate([main[:at], line])
+        stem(s, look, kinds, book, (x,), line, bottom.get(x, bottom[0]), room.get(x, room[0]))
+    if word:
+        s.words[question] = (TEXT[question], *word[:2], size, word[2], .6, more.get("cut", 0))
 
-    def line(a, b, m, sag, seed):
-        pts = []
-        for k in range(m + 1):
-            s = k / m
-            w = math.sin(math.pi * s)
-            pts.append(a + (b - a) * s + np.array([.07 * math.sin(7 * s + seed), -sag, .10 * math.cos(5 * s + seed)]) * w)
-        return pts
 
-    for q, (qid, text, forms) in enumerate(QUESTIONS):
-        spots = np.array([place(f)[:2] for f in forms], float)
-        a = np.mean([math.atan2(x, -y) for x, y in spots])
-        fork = np.array([1.70 * math.sin(a), -1.32 * math.cos(a) - .22, -.25])
-        out.append(dict(id=qid, text=text, share=[sum(have[f][t] for f in forms) for t in range(3)], points=line(np.zeros(3), fork, 4, -.05, q), thick=[.17, .105]))
-        for n, f in enumerate(forms):
-            x, y, z, size = place(f)
-            tip = np.array([x, y, z])
-            tip = tip - unit(tip - fork) * size * (1.02 if f in ("symmetry", "scaling", "information") else .86)
-            out.append(dict(id=f, of=qid, text="", share=have[f], points=line(fork, tip, 5, .04, q + 2 * n), thick=[.085, .034]))
+def rules_wide(book):
+    s = Sheet(*WIDE, *STAR["wide"])
+    look = Look(main=(4.4, 3.0))
+    B, R = {0: 978, 172: 936}, {0: (150, 150), 172: (146, 142), 470: (142, 138), 812: (150, 150)}
+    root(s, look, book, "stays", 312, [(172, 206, KINDS["stays"])], [((500, 118), (172, 118))], B, R, (190, 192, 0))
+    root(s, look, book, "likely", 288, [(470, 316, ["chance", "disorder", "information"])], [((545, 268), (470, 246))], B, R, (454, 298, 2))
+    root(s, look, book, "cheapest", 180, [(812, 602, KINDS["cheapest"])], [((812, 560), (812, 580))], B, R, (830, 578, 0))
+    root(s, look, book, "grows", 84, [(1146, 372, KINDS["grows"])], [((1075, 328), (1146, 300))], B, R, (1164, 348, 0))
+    root(s, look, book, "reaches", 60, [(1456, 286, ["pull", "network"]), (1748, 286, ["spread", "scaling"])], [((1090, 190), (1456, 192)), ((1500, 226), (1748, 206))], B, R, (1474, 266, 0))
+    s.words["bang"] = ("Big Bang", 786, 146, 18, 2, .95, 0)
+    return s
+
+
+def rules_tall(book):
+    s = Sheet(*TALL, *STAR["tall"])
+    look = Look(letters=((8.8, 9.6), (8.8, 9.0), (8.8, 8.8), (8.8, 8.8), (8.8, 8.8)), head=16, thick=(1.6, .7), gap=3.6, reach=9, after=5, own=2, hairs=13, tail=1.3, main=(2.3, 1.7))
+    B, R = {0: 716}, {0: (76, 76)}
+    root(s, look, book, "stays", 300, [(84, 172, KINDS["stays"])], [((130, 136), (84, 128))], {0: 432}, R, (92, 157, 0), 9.4, cut=2)
+    root(s, look, book, "likely", 216, [(84, 474, ["chance", "disorder", "information"])], [((169, 452), (84, 430))], B, R, (12, 452, 0), 9.4, over=((176, 306), (169, 330), (169, 396)))
+    root(s, look, book, "cheapest", 180, [(250, 318, KINDS["cheapest"])], [((250, 296), (250, 306))], {0: 512}, R, (258, 298, 0), 9.4, cut=3)
+    root(s, look, book, "grows", 72, [(416, 196, KINDS["grows"])], [((370, 168), (416, 156))], {0: 506}, R, (424, 184, 0), 9.4)
+    root(s, look, book, "reaches", 144, [(416, 566, ["spread", "scaling"]), (250, 566, ["pull", "network"])], [((332, 556), (416, 520)), ((332, 552), (250, 520))], B, R, (426, 540, 0), 9.4,
+         over=((322, 300), (332, 330), (332, 486)), fork=24, cut=2)
+    s.words["bang"] = ("Big Bang", 238, 113, 11.5, 2, .95, 0)
+    return s
+
+
+def tour_wide(book):
+    """The tour speaks from a card at the left: the drawing beside it, with fewer laws, as large as ever."""
+    s = Sheet(*WIDE, (1180, 142), (1180, 312, 170))
+    look = Look(main=(4.2, 2.8), head=25, letters=((13.5, 16), (13.5, 14), (13.5, 14), (13.5, 13.5), (13.5, 13.5)), hairs=22, tail=2.6)
+    B, R = {0: 958}, {0: (118, 118), 700: (112, 116), 1735: (138, 150), 1450: (134, 132)}
+    root(s, look, book, "stays", 300, [(700, 236, KINDS["stays"])], [((880, 130), (700, 150))], B, R, (716, 214, 0))
+    root(s, look, book, "likely", 240, [(934, 470, ["chance", "disorder", "information"])], [((985, 420), (934, 418))], B, R, (916, 446, 2))
+    root(s, look, book, "cheapest", 180, [(1180, 560, KINDS["cheapest"])], [((1180, 510), (1180, 530))], B, R, (1196, 534, 0))
+    root(s, look, book, "grows", 96, [(1450, 372, KINDS["grows"])], [((1410, 338), (1450, 330))], B, R, (1466, 350, 0))
+    root(s, look, book, "reaches", 60, [(1735, 270, KINDS["reaches"])], [((1440, 170), (1735, 178))], B, R, (1751, 250, 0))
+    s.words["bang"] = ("Big Bang", 1156, 128, 18, 2, .95, 0)
+    return s
+
+
+def tour_tall(book):
+    """The tour's card stands at the foot of a tall screen: the drawing above it, the kinds alone."""
+    s = Sheet(*TALL, (250, 112), (250, 164, 52))
+    look = Look(letters=((8.8, 9),) * 5, head=14, thick=(1.5, .7), gap=3, reach=9, after=5, own=0, hairs=8, tail=.7, main=(2.1, 1.6), none=True)
+    B, R = {0: 486}, {0: (76, 76)}
+    root(s, look, book, "stays", 300, [(84, 150, KINDS["stays"])], [((150, 110), (84, 116))], B, R, (95, 140, 0), 9, cut=2)
+    root(s, look, book, "likely", 216, [(84, 312, ["chance", "disorder", "information"])], [((168, 292), (84, 276))], B, R, (12, 292, 0), 9, over=((200, 222), (168, 226), (168, 256)))
+    root(s, look, book, "cheapest", 180, [(250, 246, KINDS["cheapest"])], [((250, 222), (250, 236))], B, R, (256, 228, 0), 9, cut=3)
+    root(s, look, book, "grows", 72, [(416, 150, KINDS["grows"])], [((350, 118), (416, 122))], B, R, (424, 138, 0), 9)
+    root(s, look, book, "reaches", 144, [(416, 396, ["spread", "scaling"]), (250, 396, ["pull", "network"])], [((333, 380), (416, 364)), ((333, 380), (250, 364))], B, R, (424, 372, 0), 9,
+         over=((312, 222), (333, 238), (333, 330)), fork=24, cut=2)
+    s.words["bang"] = ("Big Bang", 238, 104, 11.5, 2, .95, 0)
+    return s
+
+
+# the near looks: the middle of the sheet in the drawing of the rules, how much nearer the eye is, where the main branch leaves E8, the columns
+# (the places of its stems, the kinds, the room to either side of a stem), the largest letters and the air between two laws
+NEAR = dict(
+    wide=dict(stays=((70, 600), .55, 312, [((345,), ["symmetry"], 312), ((960, 1576), ["balance"], 304)], 18.5, 11),
+              cheapest=((812, 880), .55, 180, [((520,), ["least"], 330), ((1400,), ["game"], 330)], 19, 12),
+              likely=((640, 870), .55, 204, [((258, 726), ["chance"], 234), ((1194,), ["disorder"], 234), ((1662,), ["information"], 234)], 16.5, 9),
+              grows=((1010, 870), .55, 156, [((345,), ["growth"], 312), ((960,), ["limit"], 304), ((1576,), ["selection", "chase"], 304)], 15.5, 7),
+              reaches=((1570, 660), .55, 84, [((252,), ["pull"], 236), ((650,), ["spread"], 160), ((956,), ["network"], 146), ((1304, 1704), ["scaling"], 199)], 14.5, 6)),
+    tall=dict(stays=((120, 580), .6, 240), cheapest=((250, 580), .6, 180), likely=((170, 580), .6, 204), grows=((380, 580), .6, 120), reaches=((330, 580), .6, 156)))
+
+
+def near(book, shape, question):
+    """One question by itself: all its laws written, with room for a name under each."""
+    W, H = WIDE if shape == "wide" else TALL
+    (cx, cy), unit, degrees, *more = NEAR[shape][question]
+    (bx, by), (x, y, r) = STAR[shape]
+    at = lambda a, b: (W / 2 + (a - cx) / unit, H / 2 + (b - cy) / unit)
+    s = Sheet(W, H, at(bx, by), (*at(x, y), r / unit))
+    s.unit = unit
+    start = outer(s, degrees)
+    if shape == "tall":
+        look = Look(letters=((8.8, 11),) * 5, head=17, thick=(1.8, 1.0), gap=6, reach=11, after=10, own=5, named=9.2, main=(2.4, 1.8))
+        side = -1 if start[0] < W / 2 else 1
+        way = curve(start, start + ((start[0] - s.star[0]) * .5, (start[1] - s.star[1]) * .5), (W / 2 + side * 4, 40), (W / 2, 128))
+        s.line(way, look.main, (1.0, .92), 0)
+        s.high = stem(s, look, KINDS[question], book, (W / 2,), way, 1e9, (242, 242)) + 30
+        return s
+    columns, large, gap = more
+    look = Look(letters=((13.5, large),) * 5, head=min(1.8 * large, 30), thick=(3.0, 1.6), gap=gap, reach=17, after=18, own=5, named=14, main=(4.4, 3.4))
+    trunk = np.array([min(max(start[0], 700), 1500), 88.0])
+    way = curve(start, start + ((start[0] - s.star[0]) * .4, (start[1] - s.star[1]) * .4), trunk - (0, 90), trunk)
+    s.line(way, look.main, (1.0, .95), 0)
+    for xs, kinds, room in columns:
+        x = sum(xs) / len(xs)
+        fork = curve(trunk, trunk + (0, 30), (x, trunk[1] + 4), (x, 146))
+        s.line(fork, (3.8, 3.0), (.95, .92), run(way)[-1])
+        stem(s, look, kinds, book, xs, np.concatenate([way, fork[1:]]), 1e9, (room, room))
+    return s
+
+
+def round_(shape):
+    """The small E8 of "Everything", its place counted from the lower left of the screen: the equations of the kinds round it (tall: seven, beside it)."""
+    if shape == "wide":
+        x, y, r, letter, W, H, high = 262, 752, 108, 14.5, *WIDE, 152
+        left, right = ["least", "symmetry", "growth", "scaling", "chance", "disorder", "pull"], ["information", "network", "balance", "limit", "spread", "game", "selection", "chase"]
+    else:
+        x, y, r, letter, W, H, high = 56, 545, 44, 9.2, *TALL, 58
+        left, right = [], ["least", "symmetry", "scaling", "pull", "chance", "disorder", "information"]
+    s = Sheet(W, H, None, (x, y, r))
+    k = letter / LETTER
+    for d, kinds in ((-1, left), (1, right)):
+        tall = [SIZE["form:" + kind][1] * k for kind in kinds]
+        air, at = (2 * high - sum(tall)) / max(len(kinds) - 1, 1), y - high
+        for i, kind in enumerate(kinds):
+            to = at + tall[i] / 2
+            at += tall[i] + air
+            t = (to - y) / high
+            p = outer(s, 90 + t * 66 if d > 0 else 270 - t * 66)
+            end = x + d * r * (1.28 + .2 * (1 - t * t))
+            s.line(curve(p, p + ((p[0] - x) * .22, (p[1] - y) * .22), (end - d * r * .2, to), (end, to), 12), (1.3, 1.0) if shape == "wide" else (.7, .6), (.75, .6), 0)
+            s.eq("form:" + kind, end + d * r * .05, to, k, .80, d)
+    return s
+
+
+def layouts():
+    book = laws()
+    out = {"rules-wide": rules_wide(book), "rules-tall": rules_tall(book), "tour-wide": tour_wide(book), "tour-tall": tour_tall(book), "round-wide": round_("wide"), "round-tall": round_("tall"),
+           # "Cosmos": E8 alone, small under the Big Bang; an upright screen has no room for it there
+           "round-cosmos": Sheet(*WIDE, None, (167, 701, 102))}
+    for shape in NEAR:
+        for q in NEAR[shape]:
+            out[f"near-{shape}-{q}"] = near(book, shape, q)
     return out
 
 
-def others():
-    """Universes that could have been: how their size would have gone (a over a today), each a line that leaves the Big Bang on the far side of ours.
-    da/dt = H0 sqrt(m/a + k + L a^(-1 - 3w)), worked out in steps; the one that falls back runs home the way it came. In the last one the dark energy grows
-    as space does (w = -1.5): it pulls everything apart in a finite time, the "big rip" (Caldwell, Kamionkowski and Weinberg 2003)."""
-    out = []
-    for name, m, L, w in (("falls back together", 3.2, 0.0, -1), ("only just escapes", 1.0, 0.0, -1), ("empty, runs on for ever", .02, 0.0, -1), ("torn apart by its own space", .3, .7, -1.5)):
-        k = 1 - m - L
-        a, t, pts, way = 1e-3, 0.0, [], 1
-        while t < 3.2 and 0 < a < 3.2 and len(pts) < 4000:
-            v = m / a + k + L * a ** (-1 - 3 * w)
-            if v <= 1e-4 and way > 0:
-                way = -1
-            a += way * math.sqrt(max(v, 1e-4)) * .002
-            t += .002
-            pts.append((t, a))
-        flat = np.array([(1.55 * t, .62 * a) for t, a in pts])
-        run = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(flat, axis=0).T))])  # 26 points at the same distance from each other along the line
-        pick = [pts[int(np.searchsorted(run, d))] for d in np.linspace(0, run[-1], 26)]
-        out.append(dict(name=name, points=[[round(.25 + 1.55 * t, 3), round(.05 + .62 * a, 3), round(-.35 - .30 * len(out), 3)] for t, a in pick]))
+# ------------------------------------------------------------------------------------------------ checking
+
+# what the screen itself keeps: the title, the buttons, the key, the line of time; and our own line, which runs out of the Big Bang to the right
+KEPT = {"rules-wide": [(0, 0, 600, 104), (1560, 0, 1920, 62), (0, 942, 400, 1080), (0, 988, 1920, 1080), (812, 140, 1920, 182)], "rules-tall": [(0, 0, 500, 98), (0, 726, 500, 889), (250, 112, 500, 132)],
+        "tour-wide": [(0, 0, 600, 104), (0, 380, 572, 700), (1560, 0, 1920, 62), (0, 942, 400, 1080), (0, 988, 1920, 1080), (1180, 124, 1920, 160)], "tour-tall": [(0, 0, 500, 92), (0, 492, 500, 889), (250, 104, 500, 120)],
+        "near-wide": [(0, 0, 600, 104), (1560, 0, 1920, 62), (0, 942, 400, 1080), (0, 988, 1920, 1080)], "near-tall": [(0, 0, 500, 98)],
+        "round-wide": [(0, 930, 400, 1080), (690, 640, 1920, 1080)], "round-cosmos": [], "round-tall": [(0, 604, 270, 889), (256, 440, 500, 604)]}
+
+
+def check(name, s):
+    """Every fault of a layout in words: nothing written touches anything else written, a line, E8, what the screen keeps, or the edge."""
+    bad, wide = [], "-wide" in name
+    air, least, rand = (1.5, 13.4, 15) if wide else (.8, 8.7, 6)
+    boxes = {}
+    for key, (x, y, k, _) in s.eqs.items():
+        a, b, c, d = s.box(key)
+        rim = 4 * k                                                          # the empty edge of its picture
+        boxes[key] = (a + rim, b + rim, c - rim, d - rim)
+        if k * LETTER < least:
+            bad.append(f"{key} has letters of {k * LETTER:.1f}")
+    names = {i: n for kind in laws().values() for i, _, n in kind} | {"form:" + k: v[0] for k, v in plan.FORMS.items()}
+    for key, (x, y, side, cut) in s.names.items():
+        text = names[key].split(" ")
+        w = max(length(" ".join(p), s.letter) for p in ((text[:cut], text[cut:]) if cut else (text,)))
+        a = x - w / 2 if side == 0 else x - w if side < 0 else x
+        boxes["name:" + key] = (a, y, a + w, y + s.letter * 1.1 * (2 if cut else 1))
+    for key, (text, x, y, size, side, _, cut) in s.words.items():
+        text = text.split(" ")
+        w = max(length(" ".join(p), size) for p in ((text[:cut], text[cut:]) if cut else (text,)))
+        a = x - (0, w / 2, w)[side]
+        boxes["word:" + key] = (a, y - size * .5, a + w, y + size * (1.6 if cut else .5))
+    keys, kept = list(boxes), next(v for k, v in KEPT.items() if name.startswith(k))
+    for i, a in enumerate(keys):
+        A = boxes[a]
+        if A[0] < rand or A[2] > s.wide - rand or A[1] < 4 or A[3] > s.high - 4:
+            bad.append(f"{a} leaves the sheet")
+        bad += [f"{a} lies on what the screen keeps ({r})" for r in kept if touches(A, r)]
+        bad += [f"{a} touches {b}" for b in keys[i + 1:] if touches(A, boxes[b], air / 2)]
+        x, y, r = s.star
+        if math.hypot(max(A[0] - x, x - A[2], 0), max(A[1] - y, y - A[3], 0)) < r + 2:
+            bad.append(f"{a} touches E8")
+    lines = [(f"line {i}", p, max(w) / 2) for i, (p, w, _, _) in enumerate(s.lines)] + [("twig of " + k, p, .5) for k, (p, _) in s.twigs.items()]
+    for key, p, half in lines:
+        q = np.concatenate([p[:-1] + (p[1:] - p[:-1]) * i / 24 for i in range(24)] + [p[-1:]])
+        for b, B in boxes.items():
+            if ((q[:, 0] > B[0] - half) & (q[:, 0] < B[2] + half) & (q[:, 1] > B[1] - half) & (q[:, 1] < B[3] + half)).any():
+                bad.append(f"{key} crosses {b}")
+    return bad
+
+
+# ------------------------------------------------------------------------------------------------ drawing (to look at, not used by the app)
+
+def draw(s, star, path, scale=1.0):
+    import cairo
+    from PIL import Image
+    pages = [Image.open(os.path.join(DATA, f"formulas-{i}.png")).getchannel("A") for i in range(TYPESET["pictures"])]
+    im = cairo.ImageSurface(cairo.FORMAT_RGB24, round(s.wide * scale), round(s.high * scale))
+    c = cairo.Context(im)
+    c.scale(scale, scale)
+    c.select_font_face("Liberation Sans")
+
+    def trace(points, thick, white):
+        n = len(points) - 1
+        for i in range(n):
+            t = (i + .5) / n
+            c.move_to(*points[i])
+            c.line_to(*points[i + 1])
+            c.set_source_rgba(1, 1, 1, white[0] + (white[1] - white[0]) * t)
+            c.set_line_width(max(1 / scale, thick[0] + (thick[1] - thick[0]) * t))
+            c.stroke()
+
+    def say(text, x, y, size, side, white):
+        text = re.sub("<[^>]*>", "", text)
+        c.set_font_size(size)
+        c.move_to(x - (0, length(text, size) / 2, length(text, size))[side], y)
+        c.set_source_rgba(1, 1, 1, white)
+        c.show_text(text)
+
+    x, y, r = s.star
+    P, E = spread_out(star)
+    q = np.stack([x + P[:, 0] * r, y - P[:, 1] * r], -1)
+    for i, j in E:
+        g = (.55, .78, 1.0)[min(2, (i // 30 + j // 30) // 5)]
+        c.move_to(*q[i])
+        c.line_to(*q[j])
+        c.set_source_rgba(g, g, g, min(.35, .0005 * r * scale))
+        c.set_line_width(1 / scale)
+        c.stroke()
+    for p in q:
+        c.arc(*p, max(.8 / scale, r / 120), 0, 7)
+        c.set_source_rgba(1, 1, 1, .9)
+        c.fill()
+    for points, thick, white, _ in s.lines:
+        trace(points, thick, white)
+    for points, white in s.twigs.values():
+        trace(points, (1, 1) if s.wide > 1000 else (.5, .5), white)
+    for key, (x, y, k, white) in s.eqs.items():
+        v = TYPESET["items"][key]
+        g = pages[v["n"]].crop((v["x"], v["y"], v["x"] + v["w"], v["y"] + v["h"]))
+        w, h = max(1, round(v["w"] * k * scale)), max(1, round(v["h"] * k * scale))
+        four = np.repeat((np.asarray(g.resize((w, h), Image.LANCZOS)).astype(float) * white)[..., None], 4, -1).clip(0, 255).astype(np.uint8)
+        pic = cairo.ImageSurface.create_for_data(bytearray(four.tobytes()), cairo.FORMAT_ARGB32, w, h, w * 4)
+        c.save()
+        c.identity_matrix()
+        c.set_source_surface(pic, round(x * scale - w / 2), round(y * scale - h / 2))
+        c.paint()
+        c.restore()
+    names = {i: n for kind in laws().values() for i, _, n in kind} | {"form:" + k: v[0] for k, v in plan.FORMS.items()}
+    for key, (x, y, side, cut) in s.names.items():
+        text = names[key].split(" ")
+        for i, part in enumerate((text[:cut], text[cut:]) if cut else (text,)):
+            say(" ".join(part), x, y + s.letter * (.9 + 1.1 * i), s.letter, {-1: 2, 0: 1, 1: 0}[side], .85 if key.startswith("form:") else .6)
+    for text, x, y, size, side, white, cut in s.words.values():
+        text = text.split(" ")
+        for i, part in enumerate((text[:cut], text[cut:]) if cut else (text,)):
+            say(" ".join(part), x, y + size * (.35 + 1.1 * i), size, side, white)
+    im.write_to_png(path)
+
+
+# ------------------------------------------------------------------------------------------------ the file
+
+def written(name, s, book):
+    """A layout as the app reads it. Places count from the Big Bang (round E8 in "Everything": from the middle of E8), x right, y up, in the
+    canvas units of the drawing of the rules; a near look is that drawing, seen so much closer."""
+    u = s.unit
+    ox, oy = s.bang if s.bang is not None else s.star[:2]
+    at = lambda p: [round((float(p[0]) - ox) * u, 2), round((oy - float(p[1])) * u, 2)]
+    flat = lambda points: [c for p in points for c in at(p)]
+    r = lambda v, n=2: round(float(v), n)
+    eqs = {key: at((x, y)) + [r(k * u, 4), r(white), r(s.far.get(key, 0) * u, 1), s.of.get(key, -1)] for key, (x, y, k, white) in s.eqs.items()}
+    out = dict(name=name, size=[r(s.wide * u), r(s.high * u)], corner=at((0, 0)), zoom=u, star=at(s.star[:2]) + [r(s.star[2] * u)])
+    if name.startswith("round"):
+        out["star"] = [r(s.star[0]), r(s.high - s.star[1]), r(s.star[2])]            # its place, from the lower left of the screen
+    out["lines"] = [[r(f[0] * u, 1), r(f[1] * u, 1), r(th[0] * u), r(th[1] * u), r(w[0]), r(w[1])] + flat(p) for p, th, w, f in s.lines]
+    out["ways"] = [flat(w) for w in s.ways]
+    out["eqs"] = eqs
+    # a law that is not written has its place all the same: the end of its bare twig
+    out["twigs"] = {law: [r(w[0]), r(w[1]), r(s.far[law] * u, 1), s.of[law]] + [round(c, 1) for c in flat(p)] for law, (p, w) in s.twigs.items()}
+    out["names"] = {key: at((x, y)) + [r(s.letter * u), side, cut] for key, (x, y, side, cut) in s.names.items()}
+    out["words"] = {key: at((x, y)) + [r(size * u), 1 - side, cut, white] for key, (_, x, y, size, side, white, cut) in s.words.items()}
     return out
 
 
-FIGURES = dict(symmetry=symmetry, least=least, disorder=disorder, growth=growth, limit=limit, spread=spread, pull=pull, scaling=scaling, chase=chase, selection=selection, game=game,
-               network=network, balance=balance, information=information, chance=chance)
-
-
-def build():
-    book, forms = laws(), []
-    have = {f: [sum(t == k for _, t, _, _ in book[f]) for k in TIERS] for f in plan.FORMS}
-    for f, (name, line, says) in plan.FORMS.items():
-        fig = Figure(f, book[f])
-        FIGURES[f](fig, len(book[f]))
-        if f == "game":                                                 # turned so that both its ways show, the one that rises and the one that falls
-            c, s = math.cos(math.radians(24)), math.sin(math.radians(24))
-            spin = lambda V: [np.array([p[0] * c - p[2] * s, p[1], p[0] * s + p[2] * c]) for p in V]
-            for p in fig.plates:
-                p["at"], p["v"] = spin([p["at"]])[0], spin(p["v"])
-            for b in fig.bodies:
-                b["v"] = spin(b["v"])
-        assert len(fig.plates) == len(book[f]), f"{f}: {len(fig.plates)} plates for {len(book[f])} laws"
-        r = lambda V: [[round(float(c), 4) for c in p] for p in V]
-        q = next(i for i, x in enumerate(QUESTIONS) if f in x[2])
-        forms.append(dict(id=f, name=name, line=line, says=says, question=q, at=[round(c, 3) for c in place(f)[:3]], size=place(f)[3], share=have[f],
-                          plates=[dict(law=p["law"], tier=p["tier"], grade=p["grade"], at=r([p["at"]])[0], v=r(p["v"]), t=p["t"]) for p in fig.plates],
-                          bodies=[dict(name=b["name"], hue=b["hue"], light=b["light"], moves=b["moves"] or "", v=r(b["v"]), t=b["t"]) for b in fig.bodies]))
-    limbs = [dict(id=x["id"], of=x.get("of", ""), text=x.get("text", ""), share=x["share"], thick=x["thick"], points=[[round(float(c), 3) for c in p] for p in x["points"]]) for x in roots(have)]
-    return dict(note="Made by Tools/laws/shapes.py from the book of laws; do not edit. One plate is one law.", questions=[dict(id=i, text=t, forms=f) for i, t, f in QUESTIONS], forms=forms, roots=limbs, others=others(),
-                cone=dict(heights=[.66, .92, 1.19, 1.46], counts=[9, 11, 12, 13]))
+def file():
+    book = laws()
+    star = e8()
+    order = dict(kinds=list(plan.FORMS), laws=[i for k in plan.FORMS for i, _, _ in book[k]])
+    head = dict(note="Made by Tools/laws/shapes.py from the book of laws; do not edit.", e8=star, questions=[dict(id=i, text=t, kinds=k) for i, t, k in QUESTIONS], **order)
+    text = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":"))
+    return text(head)[:-1] + ',"layouts":[\n' + ",\n".join(text(written(n, s, book)) for n, s in layouts().items()) + "\n]}\n"
 
 
 if __name__ == "__main__":
-    d = build()
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump(d, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    print(sum(len(f["plates"]) for f in d["forms"]), "plates,", sum(len(p["t"]) for f in d["forms"] for p in f["plates"]) + sum(len(b["t"]) for f in d["forms"] for b in f["bodies"]), "triangles,",
-          round(os.path.getsize(OUT) / 1e6, 2), "MB")
+    ask = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ask.add_argument("--check", action="store_true", help="write nothing; say every fault, and whether the file is what this script makes")
+    ask.add_argument("--draw", metavar="DIR", help="also draw every layout, to look at")
+    ask.add_argument("--only", default="", help="only layouts with this in their name")
+    ask = ask.parse_args()
+    bad = 0
+    for name, s in layouts().items():
+        if ask.only not in name:
+            continue
+        faults = check(name, s)
+        bad += len(faults)
+        print(f"{name}: {sum(not k.startswith('form:') for k in s.eqs)} laws written, {len(s.twigs)} twigs, {round(s.high)} high", *(f"   {x}" for x in faults), sep="\n")
+        if ask.draw:
+            draw(s, e8(), os.path.join(ask.draw, name + ".png"), 1 if s.wide > 1000 else 2.16)
+    new = file()
+    if ask.check:
+        old = os.path.exists(OUT) and open(OUT, encoding="utf-8").read() == new
+        print("the file is up to date" if old else "the file is not what this script makes")
+        sys.exit(bool(bad) or not old)
+    if not bad:
+        open(OUT, "w", encoding="utf-8").write(new)
+        print(f"{round(len(new) / 1000)} kB")
+    sys.exit(bool(bad))

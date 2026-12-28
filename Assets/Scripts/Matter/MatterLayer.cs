@@ -739,7 +739,8 @@ namespace Why.Matter
             // our lineage dims less than the shells: it stays readable; the way the Sun's cloud came is not life's story
             float line = Mathf.Lerp(LineEmphasisFloor, 1f, emphasis);
             GraphMaterials.SetAlpha(lineMat, line);
-            GraphMaterials.SetAlpha(burstMat, line);
+            // (where matter has no say, in "The rules", our line begins at one point)
+            GraphMaterials.SetAlpha(burstMat, line * Mathf.Clamp01(emphasis * 10));
             GraphMaterials.SetAlpha(tickMat, line * told); // the marks of the epochs come with their names, after the opening
             float strand = Mathf.InverseLerp(StrandsFrom, 1f, emphasis);
             GraphMaterials.SetAlpha(strandMat, strand);

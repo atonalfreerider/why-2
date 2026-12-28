@@ -16,16 +16,16 @@ say what may come next: every forecast can be turned back and tested on what rea
 | **Radius** | Relevance to us. The inner track is our own lineage (universe, Milky Way, Sun, Earth, first cells ... great apes, civilizations); everything that split off along the way drifts outward and fades. |
 | **Glow** | Attention: our lineage, famous figures, and whatever the guide is pointing at. |
 
-**The rules.** There was no before. In its place hang, under the Big Bang, the roots of everything: five questions (*What stays
-the same? What is the best way? What is likely? What grows? What reaches what?*), fifteen figures, each a kind of equation, and
-each piece of a figure one of **255 laws**, from E8 and the light cone to the odds that a firm is still there in ten years. Every
-one has its formula and a function that runs, and all but four a number somebody measured, so that the card says how far off the law
-is ("It says 33,000. Measured 49,000. 33 in 100 too low."). Laws and rules sit in place, models a little loose, guesses hover, and
-the ten that failed lie dark on the ground. Where a cause leads to an effect, the formula of the law at work hangs on the arc between them, and in
+**The rules.** There was no before. In its place stands, under the Big Bang, one white drawing: E8, 240 points in eight dimensions, each joined to its 56
+nearest. Out of it grow five branches, one for each question (*What stays the same? What is the best way? What is likely? What
+grows? What reaches what?*), along them the equations of fifteen kinds, and on their twigs those of **255 laws**, from the light cone
+to the odds that a firm is still there in ten years. Every one has its formula and a function that runs, and all but four a number
+somebody measured, so that the card says how far off the law is ("It says 33,000. Measured 49,000. 33 in 100 too low."). The whiter an
+equation, the better it is proven; the ten that failed are the darkest. Nobody knows whether nature is built on E8: here it stands for all rules. Where a cause leads to an effect, the formula of the law at work hangs on the arc between them, and in
 every view one quiet line says how many rules are at work there. The book itself: [Tools/laws](Tools/laws/README.md); what it
 adds up to: [THEORY-4.md](Docs/theory/THEORY-4.md).
 
-![The rules: five questions, fifteen figures, 255 laws](Docs/images/rules.jpg)
+![The rules: E8, five questions, fifteen kinds of equation, 255 laws](Docs/images/rules.jpg)
 
 **Red - matter.** Space is the wheel of a compressor. Ten blades peel off our own line and sweep outward, and **each is a
 thousand times wider than the next**: everything we can see, our supercluster, the Milky Way, the stars around us, the cloud the

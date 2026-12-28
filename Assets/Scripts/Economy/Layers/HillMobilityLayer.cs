@@ -179,7 +179,7 @@ namespace Why.Economy.Layers
             {
                 if (cohortText[p] == null || chosen >= 0 && p != chosen) continue;
                 int way = Way(m.Drifts[p]); if (way < 0) continue;
-                roads.Add(land.IndustryOf[p], way, then[p], now[p], m.Drifts[p].Tracked, way == 0 ? Gold : Rose);
+                roads.Add(land.IndustryOf[p], way, then[p], now[p], m.Drifts[p].Tracked, (way == 0 ? Gold : Rose).linear);
             }
             var look = Bands.Look.Usual; look.Most = 60; look.Widest = 4; look.Narrowest = .6f; look.Rise = 2.4f; look.Arch = .1f;
             roadCut.Clear(); roads.Fill(roadCut, land, look);

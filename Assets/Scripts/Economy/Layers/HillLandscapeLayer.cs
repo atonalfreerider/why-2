@@ -141,7 +141,8 @@ namespace Why.Economy.Layers
             {
                 Vector3 back=Vector3.back*(buyer>seller?3:0);
                 Vector3 from=Port(Current.Hills[buyer].Summit+back),to=Port(Current.Hills[seller].Summit+back);
-                supplyRoads.Add(Bands.Pair(buyer,seller),0,from,to,value,HillPresets.Amber);
+                // the pieces take their colours as linear light: the palette's own would come out pale
+                supplyRoads.Add(Bands.Pair(buyer,seller),0,from,to,value,HillPresets.Amber.linear);
             }
             var look=Bands.Look.Usual;look.Most=SupplyMost;look.Widest=3.4f;look.Narrowest=.8f;look.Points=false;look.Rise=3;look.Arch=.22f;
             supplyCut.Clear();supplyRoads.Fill(supplyCut,Current,look);
@@ -379,14 +380,16 @@ namespace Why.Economy.Layers
                 {
                     // rose as long as either of the two cheats
                     float least=Mathf.Min(season.CoopAB[round][e],season.CoopBA[round][e]);
-                    cheatRoad.Add(0,0,Current.People[pair.From],Current.People[pair.To],1,Color.Lerp(Rose,Blue,least*least));
+                    cheatRoad.Add(0,0,Current.People[pair.From],Current.People[pair.To],1,Color.Lerp(Rose,Blue,least*least).linear);
                     continue;
                 }
                 if (EconomyState.SelectedPlayer >= 0 && a != EconomyState.SelectedPlayer && b != EconomyState.SelectedPlayer) continue;
                 if (season.Exposure[round][e] < .08f) continue;
                 int from=Current.IndustryOf[a],to=Current.IndustryOf[b];if(from==to)continue;if(from>to){int swap=a;a=b;b=swap;}
-                Color colour=Color.Lerp(Rose,Blue,c);
-                if(cheat.HasValue){colour.r*=.25f;colour.g*=.25f;colour.b*=.25f;}
+                Color colour=Color.Lerp(Rose,Blue,c).linear;
+                // beside a betrayal the roads that still cooperate step back, so that the cheated pair is found first and
+                // a road that turns rose is still seen
+                if(cheat.HasValue)colour*=Mathf.Lerp(.6f,.25f,Mathf.InverseLerp(.3f,.7f,c));
                 tieRoads.Add(Bands.Pair(from,to,false),0,Current.People[a],Current.People[b],season.Exposure[round][e],colour);
             }
             var look=Bands.Look.Usual;look.Most=24;look.Widest=3.2f;look.Points=false;look.Rise=2;look.Arch=.16f;
@@ -399,7 +402,7 @@ namespace Why.Economy.Layers
                 look.Widest=5;look.Rise=24;look.Arch=.3f;look.Light=1;
                 tieCut.Fill=.85f;cheatRoad.Fill(tieCut,Current,look);
                 cheats=Current.People[cheatFrom]+Vector3.up*3;cheated=Current.People[cheatTo]+Vector3.up*3;
-                Color white=HillPresets.White;
+                Color white=HillPresets.White.linear;
                 tieCut.Stone(cheats,3.2f,white);tieCut.Stone(cheated,3.2f,white);
             }
             if(ties==null)ties=new CutPiece(content.transform,"Ties",null,Cut.Ground());

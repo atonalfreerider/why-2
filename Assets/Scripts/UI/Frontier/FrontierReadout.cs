@@ -505,7 +505,11 @@ namespace Why.UI
             float px = 0;
             foreach (FrontierWord j in jumps) px = j.Place(px, 13) + 18;
             y += 14;
-            head.sizeDelta = new Vector2(Mathf.Max(width, x + 60), portrait ? y - 28 : y);
+            // no name of the picture goes under these words; where no path is shown they end with the sentence,
+            // and an unseen line that only holds the path away from another part's words is none of them
+            int unseen = said == null ? -1 : said.IndexOf("<alpha=#00>", System.StringComparison.Ordinal), line = unseen < 0 ? -1 : said.LastIndexOf('\n', unseen);
+            float seen = unseen < 0 ? s.y : line > 0 ? HudKit.Measure(sentence.Text, said.Substring(0, line), s.x).y : 0;
+            head.sizeDelta = new Vector2(Mathf.Max(width, x + 60), !portrait ? y : crumbs[0].Rect.gameObject.activeSelf && pathFits ? y - 28 : 25 + seen);
         }
 
         // ------------------------------------------------------------------ the path

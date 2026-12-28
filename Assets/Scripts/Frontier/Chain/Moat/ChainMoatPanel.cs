@@ -67,6 +67,7 @@ namespace Why.Frontier
             ring = FrontierUi.Picture(how.Rect, "Ring", FrontierMark.Ring, FrontierUi.Quiet, 22);
             ring.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(22, 22));
             back.Reach = over.Reach = under.Reach = 6;
+            LabelSystem.KeepClear(back.Rect);
             how.Reach = 10;
             // last: a word can only be measured once it has been there
             fade = new UiFade(all.gameObject, 0, 5, true);
@@ -113,7 +114,7 @@ namespace Why.Frontier
             ChainField.Moat m = ChainField.Now.Of(n);
             says = Says(n);
             tried.text = string.IsNullOrEmpty(m.tried) ? "" : m.tried + ".";
-            source.text = (m.Any ? "The years are judged, not measured. " : "") + (string.IsNullOrEmpty(m.source) ? "" : "Source: " + m.source + ".");
+            source.text = (m.Any ? "The years are judged from who tried and what became of it, not measured. The market does not price it so. " : "") + (string.IsNullOrEmpty(m.source) ? "" : "Source: " + m.source + ".");
             back.Text.text = "\u2039 Back to " + (n.Brief ?? n.name);
             buyer = Next(n, true);
             seller = Next(n, false);

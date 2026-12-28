@@ -60,7 +60,7 @@ namespace Why.Frontier
         static float CrownHalf => ChainRoot.Upright ? 100 : 140;
 
         /// <summary>A screen held upright that is not twice as high as it is wide: under the rings there is room for the words, but not for those who try as well.</summary>
-        static bool Squat => ChainRoot.Upright && Screen.height < 1.9f * Screen.width;
+        internal static bool Squat => ChainRoot.Upright && Screen.height < 1.9f * Screen.width;
 
         /// <summary>No plate is drawn larger than this: one who keeps little has a small crown, and it stays small beside its rivals.</summary>
         const float Largest = 40;

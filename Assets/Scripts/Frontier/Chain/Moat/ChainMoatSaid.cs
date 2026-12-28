@@ -37,6 +37,11 @@ namespace Why.Frontier
         ChainMoatStage stage;
         bool upright, shown, dirty;
 
+        /// <summary>A short screen held upright has room for one line over the rings: whose it is and how deep stand on it side by side.</summary>
+        bool single;
+
+        static bool Single(ChainField.Moat m) => m.Any && ChainMoatStage.Squat;
+
         /// <summary>What the words beside it cover, all together, and its name with the word under that (px from the lower left corner of the screen).</summary>
         public Rect Beside { get; private set; }
         public Rect Above => Rect.MinMaxRect(Mathf.Min(title.xMin, verdict.xMin), verdict.yMin, Mathf.Max(title.xMax, verdict.xMax), title.yMax);
@@ -227,8 +232,11 @@ namespace Why.Frontier
             letters = !upright ? Line + 2 : m.Any ? LineTall - 1 : 40;
             Set(wears, Broken(ChainMoatWords.Wears(m), letters), Small);
             Set(keeps, Broken(Keeps(stage.Node, m), letters), Small);
-            Set(whose, stage.Node.Said.Length < 25 ? stage.Node.Said : ChainWords.Title(stage.Node), Whose);
-            Set(depth, ChainMoatWords.Depth(m), Depth);
+            string name = stage.Node.Said.Length < 25 ? stage.Node.Said : ChainWords.Title(stage.Node), deep = ChainMoatWords.Depth(m);
+            single = Single(m);
+            // the longer the name the smaller, so that both stay within the margins
+            Set(whose, single ? $"{name}  <size={100 * Depth / Whose:0}%><color=#{UiFactory.Hex(depth.Color)}>{deep}</color></size>" : name, single && name.Length > 14 ? 0.82f * Whose : Whose);
+            Set(depth, single ? "" : deep, Depth);
             string all = stage.Named == 0 ? ChainMoatStage.Nobody(m) : null;
             Set(crowd, Broken(all, upright ? 14 : 22), Small);
             for (int k = 0; k < MostNames; k++)
@@ -242,7 +250,7 @@ namespace Why.Frontier
         public void Tick(GraphContext ctx, CameraRig rig, float scale)
         {
             if (stage == null || stage.Moat == null) return;
-            if (dirty || upright != ChainRoot.Upright) Write(ctx);
+            if (dirty || upright != ChainRoot.Upright || single != Single(stage.Moat)) Write(ctx);
             shown = true;
             bool on = stage.Open > 0.75f;
             ChainField.Moat m = stage.Moat;
@@ -278,11 +286,13 @@ namespace Why.Frontier
             }
 
             // ---- whose it is and how deep, over its crown and its rings; over the names of the many where there are many
-            float under = Mathf.Max((stage.Head + stage.Free) * z, m.Any ? 0 : heads + 12) + words + 0.62f * depth.SizePx, name = under + 0.62f * (depth.SizePx + whose.SizePx) + 18;
-            Put(ctx, depth, on, above, new Vector2(0, under));
+            float over = Mathf.Max((stage.Head + stage.Free) * z, m.Any ? 0 : heads + 12) + words, under = over + 0.62f * depth.SizePx,
+                name = single ? over + 0.62f * whose.SizePx - 14 : under + 0.62f * (depth.SizePx + whose.SizePx) + 18;
+            Put(ctx, depth, on && !single, above, new Vector2(0, under));
             Put(ctx, whose, on, above, new Vector2(0, name));
             verdict = new Rect(top.x - 0.5f * depth.Width, top.y + under - 0.62f * depth.SizePx, depth.Width, 1.24f * depth.SizePx);
             title = new Rect(top.x - 0.5f * whose.Width, top.y + name - 0.62f * whose.SizePx, whose.Width, 1.24f * whose.SizePx);
+            if (single) verdict = title;
 
             // ---- what is kept, what wears it, and each kind
             int all = MoatRings.Rings(ring.Years);

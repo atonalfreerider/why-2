@@ -80,10 +80,7 @@ namespace Why.Personal
             nothing.textWrappingMode = TextWrappingModes.Normal;
             how = LifeBits.Words(upper, "How", FrontierUi.Small, LifeBits.Steel, TextAlignmentOptions.Center);
             how.textWrappingMode = TextWrappingModes.Normal;
-            nothing.text = "Nothing is worked out yet for this file.";
-            how.text = "Tools/personal/README.md says how.";
             sample = LifeBits.Words(upper, "Sample", FrontierUi.Small, LifeBits.Steel, TextAlignmentOptions.BottomRight);
-            sample.text = LifeDesk.Past != null && LifeDesk.Past.IsSample ? LifeDesk.Past.Identity.DisplayName.Replace(" (Sample)", "") + " does not exist." : "";
 
             // the line of time: what is to come, loose; a small mark for every date
             RectTransform time = UiFactory.Rect(upper, "Time").Fill();
@@ -120,6 +117,9 @@ namespace Why.Personal
 
             underline = Bar(t, "Chosen", Color.white);
 
+            // the smoke test opens every view: an empty picture, or one that says two things, fails it
+            SmokeChecks.Register("life", _ => Problems());
+
             FrontierShots.Setting("date", word =>
             {
                 ILifeView view = LifeDesk.Now;
@@ -132,6 +132,19 @@ namespace Why.Personal
             {
                 if (word != "0") return;
                 LifeDesk.Ahead = null;
+                shown = (LifePicture)(-1);
+            });
+            // for pictures of what is said when an own file is there and cannot be read, or the earlier drawing was given another
+            FrontierShots.Setting("unread", word =>
+            {
+                if (word == "profile") LifeDesk.Past.Unreadable = true;
+                else if (word == "other") LifeDesk.Other = true;
+                else
+                {
+                    LifeDesk.Ahead = null;
+                    LifeDesk.AheadUnreadable = true;
+                }
+
                 shown = (LifePicture)(-1);
             });
             FrontierShots.Setting("card", word =>
@@ -355,7 +368,9 @@ namespace Why.Personal
             float wideHead = upright ? size.x : margin + Mathf.Max(h.x, s.x, sl.x) + 16;
             Taken.Add(new Rect(0, size.y - CardTop, wideHead, CardTop));
 
-            // where nothing is worked out: one sentence in place of the roads
+            // where nothing is worked out, or an own file is there that cannot be read: one sentence in place of the roads
+            nothing.text = LifeDesk.AheadUnreadable ? "Your ahead.json could not be read." : "Nothing is worked out yet for this file.";
+            how.text = "Tools/personal/README.md says how.";
             bool bare = !ready && LifeDesk.Ahead == null && (LifeDesk.Picture == LifePicture.Ways || LifeDesk.Picture == LifePicture.Narrow);
             nothing.enabled = how.enabled = bare;
             // beside the head of the ways, under the head of the narrow places, which stands in the middle
@@ -366,6 +381,7 @@ namespace Why.Personal
             LifeBits.Put(nothing, new Vector2(0.5f, 0), new Vector2(centre, ny), new Vector2(width, high));
             LifeBits.Put(how, new Vector2(0.5f, 1), new Vector2(centre, ny - 8), new Vector2(width, 40));
 
+            sample.text = Whose();
             Vector2 sm = HudKit.Measure(sample, sample.text);
             sample.alignment = upright ? TextAlignmentOptions.BottomRight : TextAlignmentOptions.BottomLeft;
             if (upright) LifeBits.Put(sample, new Vector2(1, 1), new Vector2(size.x - margin, size.y - head + 2), sm);
@@ -391,6 +407,30 @@ namespace Why.Personal
             knobAt = -1;
             written = -1;
             seenCamera = -1;
+        }
+
+        IEnumerable<string> Problems()
+        {
+            bool made = LifeDesk.Past != null && LifeDesk.Past.IsSample;
+            if (LifeDesk.Picture != LifePicture.Before && sample.text.Contains("does not exist") != made)
+                yield return made ? "the made-up person is not said to be made up" : "an own file is called made up";
+            if (!(LifeDesk.Now is ILifeChecked picture)) yield break;
+            foreach (string problem in picture.Problems()) yield return problem;
+        }
+
+        /// <summary>Whose life this is, small: said where it is nobody's, or not the one somebody would think.</summary>
+        static string Whose()
+        {
+            PersonalProfile past = LifeDesk.Past;
+            string text = "";
+            if (past != null && past.IsSample)
+            {
+                string name = past.Identity.DisplayName.Replace(" (Sample)", "");
+                text = past.Unreadable ? "Your profile.json could not be read.\n" + name + ", shown instead, does not exist." : name + " does not exist.";
+            }
+
+            if (LifeDesk.Other) text += (text.Length > 0 ? "\n" : "") + "Another file changes the earlier drawing only.";
+            return text;
         }
 
         /// <summary>The line of time: under the picture's own dates where it says where they stand.</summary>

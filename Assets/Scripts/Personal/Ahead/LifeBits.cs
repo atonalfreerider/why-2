@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -19,6 +20,12 @@ namespace Why.Personal
         /// the later chapter; -1 is down.
         /// </summary>
         void Step(int up);
+    }
+
+    /// <summary>A picture that can say what is wrong with it, for the smoke test.</summary>
+    public interface ILifeChecked
+    {
+        IEnumerable<string> Problems();
     }
 
     /// <summary>A picture whose own axis the line of time lies under: it says where on the screen (pixels) a date stands.</summary>

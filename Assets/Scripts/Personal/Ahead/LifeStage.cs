@@ -29,7 +29,8 @@ namespace Why.Personal
         public override void Prepare(GraphContext ctx)
         {
             LifeDesk.Past = PersonalProfile.LoadActive(pastPaths, ctx.Text(PersonalProfile.SampleResourcePath));
-            LifeDesk.Ahead = AheadBook.Load(aheadPaths, LifeDesk.Past.IsSample, ctx.Text(AheadBook.SamplePath));
+            LifeDesk.Ahead = AheadBook.Load(aheadPaths, LifeDesk.Past.IsSample, ctx.Text(AheadBook.SamplePath), out bool unreadable);
+            LifeDesk.AheadUnreadable = unreadable;
         }
 
         public override void Upload(GraphContext ctx)

@@ -14,13 +14,13 @@ namespace Why.Personal
     /// who lead there. It builds nothing before it is first opened and draws nothing while it is closed.
     /// </summary>
     [GraphScenes(GraphScene.Personal)]
-    public sealed class NarrowLayer : GraphLayer, ILifeView, ILifeCard
+    public sealed class NarrowLayer : GraphLayer, ILifeView, ILifeCard, ILifeChecked
     {
         /// <summary>Seconds it rests at the first year, runs to the last, rests there and comes back.</summary>
         const float Rest = 2, Run = 5, Back = 1;
 
         static readonly int PlaceId = Shader.PropertyToID("_NwPlace"), NowId = Shader.PropertyToID("_NwNow"), RingId = Shader.PropertyToID("_NwRing"),
-            ThereId = Shader.PropertyToID("_NwThere");
+            ThereId = Shader.PropertyToID("_NwThere"), FootId = Shader.PropertyToID("_NwFoot");
 
         AheadBook.Place[] places;
         NarrowShape shape;
@@ -69,7 +69,7 @@ namespace Why.Personal
         {
             aspect = screen;
             float half = Mathf.Tan(CameraRig.FieldOfView * 0.5f * Mathf.Deg2Rad);
-            if (screen >= 1.25f) return new CameraPose { Target = new Vector3(0, -12, 0), Yaw = 0, Pitch = 40, Distance = 75 * Mathf.Max(1, 1.62f / screen) };
+            if (screen >= 1.25f) return new CameraPose { Target = new Vector3(0, -13.5f, 0), Yaw = 0, Pitch = 40, Distance = 75 * Mathf.Max(1, 1.62f / screen) };
             // upright and narrow: the ring fills the width, looked down on more so that it also stands high
             return new CameraPose { Target = new Vector3(0, -17, 0), Yaw = 0, Pitch = 55, Distance = Mathf.Max(75, 26f / (half * screen)) };
         }
@@ -123,6 +123,11 @@ namespace Why.Personal
             int k = near.IndexOf(picked);
             k = k < 0 ? up > 0 ? near.Count - 1 : 0 : Mathf.Clamp(k - up, 0, near.Count - 1);
             Pick(near[k]);
+        }
+
+        public System.Collections.Generic.IEnumerable<string> Problems()
+        {
+            if (Ready && (built == null || !built.gameObject.activeSelf)) yield return "the narrow places are not drawn";
         }
 
         // ------------------------------------------------------------------ building
@@ -374,6 +379,15 @@ namespace Why.Personal
             Shader.SetGlobalVectorArray(PlaceId, told);
             Shader.SetGlobalVectorArray(NowId, now);
             Shader.SetGlobalVector(RingId, new Vector4(shape.Half, shape.Count, NarrowShape.Outer, NarrowShape.Inner));
+            // the frame's foot, the line of time and the four words, reaches across the whole screen
+            float foot = 0;
+            foreach (Rect r in LifeFrame.Taken)
+            {
+                if (r.xMin <= 0 && r.yMin <= 0) foot = Mathf.Max(foot, r.yMax);
+            }
+
+            float high = Mathf.Max(1, UiFactory.CanvasSize.y);
+            Shader.SetGlobalVector(FootId, foot > 0 ? new Vector4((foot + 4) / high, (foot + 72) / high, 0, 0) : Vector4.zero);
         }
 
         /// <summary>The streams run on, and where a plate arrives a shard of the mind lights up.</summary>

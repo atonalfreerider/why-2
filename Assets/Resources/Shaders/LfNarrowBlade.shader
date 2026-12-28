@@ -75,6 +75,8 @@ Shader "Why/LfNarrowBlade"
                 float3 n = WhyFacetNormal(i.at, _WorldSpaceCameraPos);
                 float tone = WhyFacetTone(n, i.at, _WorldSpaceCameraPos, i.face.z, 0.85);
                 float dim = now.x;
+                // the dark wall between two places: plain, no light of its own
+                if (i.face.y > 0.5) return half4(tier * (0.008 + 0.05 * tone) * dim + 0.002, 1);
 
                 float t = i.on.x, h = i.on.y;
                 // the face that looks into the throat takes more of the light than the back

@@ -7,15 +7,22 @@ namespace Why.Personal
     /// <summary>"Ways ahead" in the scene: the roads, the lines of height, the light that goes with the hundred, and the hundred themselves.</summary>
     public sealed partial class WayLayer
     {
-        /// <summary>Plates from the brow down to where the roads begin, on an upright screen.</summary>
-        const int Trunk = 7;
-
-        /// <summary>The broad side of a road is turned a little toward the eye (degrees), so that its breadth is seen.</summary>
-        const float Bank = 8;
-
         static readonly Color Gold = new Color(1, 0.68f, 0.22f), Mind = new Color(0.10f, 0.30f, 1f), Paying = new Color(0.22f, 0.50f, 1f);
 
+        static readonly Vector4 LineLight = new Vector4(0.42f, 0.55f, 0.85f, 0.17f), BeamLight = new Vector4(0.30f, 0.50f, 1f, 0.085f);
+
         float BeamLow => map.Upright ? map.Y(-60000) : -10.5f;
+
+        /// <summary>The lines of height and the light come and go with the roads.</summary>
+        void Dim()
+        {
+            float there = LifeBits.Smooth(reveal);
+            Vector4 line = LineLight, beam = BeamLight;
+            line.w *= there;
+            beam.w *= there;
+            lineMaterial.SetVector(LightId, line);
+            beamMaterial.SetVector(LightId, beam);
+        }
 
         float BeamHigh => highest + 1.8f;
 
@@ -38,13 +45,21 @@ namespace Why.Personal
         Vector3 RoadAt(int w, float day, float flat = WayMap.Flat) =>
             map.Back(new Vector3(map.X(day), map.Y(Middle(book.ways[w], day)), 0), depth[w] * map.Fan(day), flat);
 
+        /// <summary>From the middle of a way's road at a date to its edge.</summary>
+        Vector3 Edge(int w, float day)
+        {
+            Vector3 at = RoadAt(w, day);
+            float end = book.dates.Length - 1;
+            map.Lie(at, RoadAt(w, Mathf.Min(end, day + 0.25f)) - RoadAt(w, Mathf.Max(0, day - 0.25f)), out Vector3 side, out _);
+            return side * (map.Half(Share(book.ways[w], day)) * map.Grown(at));
+        }
+
         void LayRoads()
         {
+            Dim();
             int end = book.dates.Length - 1;
             // while the ways change places the depth is let be seen
             float flat = mix < 1 ? WayMap.Flat * (1 - 0.85f * Mathf.Sin(Mathf.PI * LifeBits.Smooth(mix))) : WayMap.Flat;
-            float cos = Mathf.Cos(Bank * Mathf.Deg2Rad), sin = Mathf.Sin(Bank * Mathf.Deg2Rad);
-            var side = new Vector3(0, sin, cos);
             float gap = 0.34f / (map.X(1) - map.X(0));
             for (int w = 0; w < book.ways.Length; w++)
             {
@@ -62,46 +77,17 @@ namespace Why.Personal
                     }
 
                     float d0 = k + gap, d1 = Mathf.Lerp(d0, k + 1 - gap, there);
-                    Vector3 a = RoadAt(w, d0, flat), b = RoadAt(w, d1, flat);
+                    Vector3 a = RoadAt(w, d0, flat), b = RoadAt(w, d1, flat), mid = (a + b) * 0.5f;
                     Color colour = Middle(way, k + 1) >= 1e6 ? Gold : Mind;
                     colour.a = much;
-                    Vector3 up = Vector3.Cross(side, (b - a).normalized).normalized;
-                    float thick = Mathf.Lerp(0.3f, 0.52f, Mathf.InverseLerp(0.2f, 1.4f, much));
-                    roads.Lay(plate, a, b, map.Half(Share(way, d0)) * there, map.Half(Share(way, d1)) * there, side, up, thick, 0.2f, colour,
+                    map.Lie(mid, b - a, out Vector3 side, out Vector3 up);
+                    float grown = map.Grown(mid);
+                    roads.Lay(plate, a, b, map.Half(Share(way, d0)) * grown * there, map.Half(Share(way, d1)) * grown * there, side, up, 0.32f, 0.16f, colour,
                         new Vector4(k, LifeBits.Chance(plate, 3), 0.03f + 0.11f * k / end, run));
                 }
             }
 
-            int first = book.ways.Length * end;
-            for (int i = 0; i < Trunk; i++)
-            {
-                if (!map.Upright)
-                {
-                    roads.Hide(first + i);
-                    continue;
-                }
-
-                // on an upright screen the ways begin below the head: from the brow a chain of plates leads down to them
-                Vector3 to = RoadAt(chosen, 0);
-                Vector3 a = TrunkAt(brow, to, (i + 0.04f) / Trunk), b = TrunkAt(brow, to, (i + 0.94f) / Trunk);
-                Color colour = Mind;
-                colour.a = 1.3f;
-                // one broad way, not a chain of sticks
-                float broad = Mathf.Lerp(0.5f, 1.25f, (i + 0.5f) / Trunk) * LifeBits.Smooth(reveal * 6 - 0.5f * i);
-                Vector3 way = (b - a).normalized, across = Vector3.Cross(way, Vector3.forward).normalized;
-                if (across.sqrMagnitude < 0.5f) across = Vector3.up;
-                roads.Lay(first + i, a, b, broad, broad, across, Vector3.back, 0.3f, 0.15f, colour, new Vector4(i * 0.4f - 3, LifeBits.Chance(i, 9), 0.05f, 0.8f));
-            }
-
             roads.Apply();
-        }
-
-        static Vector3 TrunkAt(Vector3 from, Vector3 to, float t)
-        {
-            // out of the brow forward and down before the face to where the roads begin
-            Vector3 a = from, b = from + new Vector3(5, -2, 0), c = new Vector3(to.x + 0.5f, to.y + 9, 0), d = to;
-            float u = 1 - t;
-            return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d;
         }
 
         void Lines()
@@ -110,7 +96,7 @@ namespace Why.Personal
             var v = new Vector3[n * 8];
             var soft = new Vector2[n * 8];
             var order = new int[n * 12];
-            float from = map.Upright ? map.X0 + 2 : 9, to = map.X1 + 1.5f;
+            float from = map.Upright ? -16 : 9, to = map.X1 + 1.5f;
             for (int i = 0, o = 0; i < n; i++)
             {
                 float y = map.Y(book.heights[i].money), wide = 0.075f;
@@ -241,7 +227,7 @@ namespace Why.Personal
                 // a hair's breadth of play, to the left alone: at the end the names begin to the right of the light
                 float x = map.X(day) + Mathf.Lerp((c2 - 0.15f) * 3.6f, (c2 - 1.1f) * 0.9f, setOut) + 0.14f * Mathf.Sin(time * (0.4f + 0.5f * c5) + 6.283f * c2);
                 // in front of their road, never inside it
-                float z = depth[chosen] * map.Fan(day) - map.Half(Share(way, day)) - 0.3f - 2.4f * c5;
+                float z = depth[chosen] * map.Fan(day) - 0.9f * map.Half(Share(way, day)) - 0.3f - 2.4f * c5;
                 Vector3 p = map.Back(new Vector3(x, y, 0), z);
 
                 // they leave the mind together: out through the brow and each to its place
@@ -256,7 +242,8 @@ namespace Why.Personal
                 float size = (0.78f + 0.2f * c3) * Mathf.Lerp(0.86f, 1, pays[i]) * Mathf.Min(1, out_ * 3) * (1 - away);
                 if (map.Upright) size *= 1.05f;
                 at[i] = new Vector4(p.x, p.y, p.z, size);
-                Color colour = money >= 1e6 ? Gold : Color.Lerp(Mind, Paying, pays[i]);
+                // gold is who owns a million, what it made included: as the card counts them
+                Color colour = life.Rich(Mathf.Clamp(Mathf.RoundToInt(date), 0, end)) ? Gold : Color.Lerp(Mind, Paying, pays[i]);
                 look[i] = new Vector4(colour.r, colour.g, colour.b, Mathf.Lerp(0.66f, 1, pays[i]));
                 high = Mathf.Max(high, y);
             }

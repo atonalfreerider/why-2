@@ -39,7 +39,7 @@ Shader "Why/LfNarrowFlood"
                 float4 positionCS : SV_POSITION;
                 float3 at : TEXCOORD0;
                 float3 bary : TEXCOORD1;
-                nointerpolation float3 face : TEXCOORD2;   // light of the whole, chance, how near the ring
+                nointerpolation float4 face : TEXCOORD2;   // light of the whole, chance, how near the ring, clear of the line of time
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -115,7 +115,7 @@ Shader "Why/LfNarrowFlood"
                 o.positionCS = TransformWorldToHClip(o.at);
                 if (there <= 0.02) o.positionCS = float4(0, 0, -10, 1);
                 o.bary = v.bary;
-                o.face = float3(now.x, LfChance(v.luck.x * 13.0 + v.luck.z), smoothstep(36.0, 24.0, radius));
+                o.face = float4(now.x, LfChance(v.luck.x * 13.0 + v.luck.z), smoothstep(36.0, 24.0, radius), LfAbove(TransformWorldToHClip(TransformObjectToWorld(centre))));
                 return o;
             }
 
@@ -126,7 +126,8 @@ Shader "Why/LfNarrowFlood"
                 float tone = WhyFacetTone(n, i.at, _WorldSpaceCameraPos, i.face.y, 0.8);
                 float edge = WhyFacetEdge(i.bary, float3(1, 1, 1), 0.9, 0);
                 float3 c = LF_MIND * (0.022 + 0.17 * tone + 0.05 * edge) * lerp(0.55, 1.15, i.face.z);
-                return half4(c * i.face.x + 0.002, 1);
+                clip(i.face.w - 0.02);
+                return half4(c * i.face.x * i.face.w + 0.002, 1);
             }
             ENDHLSL
         }

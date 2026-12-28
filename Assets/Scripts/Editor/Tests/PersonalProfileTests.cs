@@ -67,7 +67,7 @@ namespace Why.Tests
         public void PersonalPresetsHaveValidOverviewAndUniqueIds()
         {
             var presets = PersonalPresets.Build();
-            Assert.AreEqual(4, presets.Count);
+            Assert.AreEqual(7, presets.Count);
             Assert.AreEqual("overview", presets[0].Id);
             foreach (var pr in presets)
             {

@@ -16,14 +16,14 @@ namespace Why.Personal
     /// up, and on an upright screen they swing down below it. Words of a picture list: <c>chapter=N</c> (from 1, the oldest) or <c>none</c>.
     /// </summary>
     [GraphScenes(GraphScene.Personal)]
-    public sealed class CameLayer : GraphLayer, ILifeView, ILifeCard
+    public sealed class CameLayer : GraphLayer, ILifeView, ILifeCard, ILifeChecked
     {
         const float Long = 70, Least = 2.4f, Cut = 0.22f, Rise = 18, InWays = 0.13f;
 
         sealed class Chapter
         {
             public PersonalProfile.LifeChapter Of;
-            public Vector3 A, B, DownA, DownB;
+            public Vector3 A, B, DownA, DownB, ShownA, ShownB;
             public TextMeshProUGUI Title, Years;
             public RectTransform Lead;
             public Vector2 Mid;
@@ -41,7 +41,7 @@ namespace Why.Personal
         LifeCard card;
         bool built, open, upright;
         int hover = -1, picked = -1, layout = -1, seenCamera = -1;
-        float came, there, laidCame = -1, laidThere = -1;
+        float came, there, laidCame = -1, laidThere = -1, past = 1, fold, laidFold = -1;
         Vector3 nape;
         bool dirty = true;
 
@@ -49,7 +49,9 @@ namespace Why.Personal
 
         public string Heading => "How you came here";
 
-        public string Sentence => Ready ? "One plate for each chapter, as long as it lasted, higher where you were better off." : "";
+        public string Sentence => !Ready ? "" : ScreenLayout.IsPortrait
+            ? "One plate for each chapter, as long as it lasted, farther right where you were better off."
+            : "One plate for each chapter, as long as it lasted, higher where you were better off.";
 
         public string Small => Ready ? "The heights are judged, not counted." : "";
 
@@ -127,6 +129,11 @@ namespace Why.Personal
             });
         }
 
+        public IEnumerable<string> Problems()
+        {
+            if (Ready && (!built || !drawn.enabled)) yield return "the road that led here is not drawn";
+        }
+
         // ------------------------------------------------------------------ building
 
         void Build()
@@ -173,14 +180,27 @@ namespace Why.Personal
             nape = head?.Shape != null ? head.Root.TransformPoint(head.Shape.Nape) : new Vector3(-4.2f, -2.6f, 0);
             float sum = 0;
             foreach (Chapter c in chapters) sum += Years(c.Of);
-            // a short chapter keeps a plate that can be seen and pointed at
-            float least = Mathf.Min(Least, Long / chapters.Count), rest = Long - least * chapters.Count;
+            // a short chapter keeps a plate that can be seen and pointed at; every other is as long as its years
+            float least = Mathf.Min(Least, Long / chapters.Count), rest = Long, years = sum;
+            var small = new bool[chapters.Count];
+            for (bool more = true; more;)
+            {
+                more = false;
+                for (int i = 0; i < chapters.Count; i++)
+                {
+                    int of = Years(chapters[i].Of);
+                    if (small[i] || rest * of / years >= least) continue;
+                    small[i] = more = true;
+                    rest -= least;
+                    years -= of;
+                }
+            }
             float last = chapters[chapters.Count - 1].Of.EconomicLevel;
             float x = nape.x, y = -12;
             for (int i = chapters.Count - 1; i >= 0; i--)
             {
                 Chapter c = chapters[i];
-                float length = least + rest * Years(c.Of) / sum;
+                float length = small[i] ? least : rest * Years(c.Of) / years;
                 float high = Mathf.Clamp(nape.y + (c.Of.EconomicLevel - last) * Rise, LifeDesk.Ground + 0.4f, 9);
                 c.B = new Vector3(x, high, 0);
                 x -= length;
@@ -188,13 +208,17 @@ namespace Why.Personal
                 if (i == chapters.Count - 1) c.B = nape;
 
                 // on an upright screen the past goes down below the head; better off stands farther to the right
-                float tall = length * 50 / Long, across = -10.5f + Mathf.Clamp01(c.Of.EconomicLevel) * 7;
+                float tall = length * 50 / Long, across = -12.5f + Mathf.Clamp01(c.Of.EconomicLevel) * 11;
                 // the latest leaves the nape itself, as it does lying down
                 c.DownB = i == chapters.Count - 1 ? nape : new Vector3(across, y, 0);
                 y -= tall;
                 c.DownA = new Vector3(across, y + Cut * 1.6f, 0);
             }
 
+            // behind the head of the ways ahead it is drawn short, so that the last three chapters are seen to end before the screen does
+            float near = 0;
+            for (int i = chapters.Count - 1; i >= Mathf.Max(0, chapters.Count - 3); i--) near += (i == chapters.Count - 1 ? nape.x : chapters[i].B.x) - chapters[i].A.x + Cut;
+            past = Mathf.Min(1, (upright ? 6.5f : 11.5f) / Mathf.Max(1, near));
             laidCame = -1;
             dirty = true;
         }
@@ -240,6 +264,8 @@ namespace Why.Personal
 
             there = Mathf.MoveTowards(there, 1, dt / 0.8f);
             came = Mathf.MoveTowards(came, open ? 1 : 0, dt / 1.2f);
+            // upright, the road folds up above the sheet of the card
+            fold = Mathf.MoveTowards(fold, open && upright && card.Open ? 1 : 0, dt / 0.4f);
             if (open) Input(rig);
             Lay(dt);
             if (!open) return;
@@ -262,7 +288,7 @@ namespace Why.Personal
         /// <summary>The plates, anew only while one of them brightens, falls back or swings.</summary>
         void Lay(float dt)
         {
-            bool moved = came != laidCame || there != laidThere;
+            bool moved = came != laidCame || there != laidThere || fold != laidFold;
             for (int i = 0; i < chapters.Count; i++)
             {
                 Chapter c = chapters[i];
@@ -275,13 +301,23 @@ namespace Why.Personal
             if (!moved) return;
             laidCame = came;
             laidThere = there;
+            laidFold = fold;
+            float squeeze = fold > 0 ? Mathf.Lerp(1, Above(GraphRoot.Instance.Rig.Cam), LifeBits.Smooth(fold)) : 1;
+            float short_ = Mathf.Lerp(past, 1, LifeBits.Smooth(came));
             float out_ = LifeBits.Smooth(there);
             float swing = upright ? LifeBits.Smooth(came) : 0;
             var side = new Vector3(0, Mathf.Sin(8 * Mathf.Deg2Rad), Mathf.Cos(8 * Mathf.Deg2Rad));
             for (int i = 0; i < chapters.Count; i++)
             {
                 Chapter c = chapters[i];
-                Vector3 a = Vector3.Lerp(c.A, c.DownA, swing), b = Vector3.Lerp(c.B, c.DownB, swing);
+                Vector3 from = c.A, to = c.B, downA = c.DownA, downB = c.DownB;
+                from.x = nape.x + (from.x - Cut - nape.x) * short_ + Cut;
+                to.x = nape.x + (to.x - nape.x) * short_;
+                downA.y = nape.y + (downA.y - nape.y) * squeeze;
+                downB.y = nape.y + (downB.y - nape.y) * squeeze;
+                c.ShownA = downA;
+                c.ShownB = downB;
+                Vector3 a = Vector3.Lerp(from, downA, swing), b = Vector3.Lerp(to, downB, swing);
                 a = Vector3.LerpUnclamped(nape, a, out_);
                 b = Vector3.LerpUnclamped(nape, b, out_);
                 // turned to the eye a plate takes less of the light than one seen from above
@@ -301,6 +337,15 @@ namespace Why.Personal
             dirty = true;
         }
 
+        /// <summary>How much of its height the road that goes down may keep so that all of it stands above the card's sheet.</summary>
+        float Above(Camera cam)
+        {
+            float lowest = chapters[0].DownA.y;
+            float top = LifeBits.OnCanvas(cam, canvas, nape).y, foot = LifeBits.OnCanvas(cam, canvas, new Vector3(nape.x, lowest, 0)).y;
+            float room = LifeFrame.SheetFoot + card.Panel.sizeDelta.y + 14;
+            return foot >= room ? 1 : Mathf.Clamp((top - room) / Mathf.Max(1, top - foot), 0.12f, 1);
+        }
+
         void Place(Camera cam)
         {
             Vector2 size = ((RectTransform)canvas.transform).rect.size;
@@ -308,7 +353,7 @@ namespace Why.Personal
             for (int i = 0; i < chapters.Count; i++)
             {
                 Chapter c = chapters[i];
-                c.Mid = LifeBits.OnCanvas(cam, canvas, upright ? (c.DownA + c.DownB) * 0.5f : (c.A + c.B) * 0.5f);
+                c.Mid = LifeBits.OnCanvas(cam, canvas, upright ? (c.ShownA + c.ShownB) * 0.5f : (c.A + c.B) * 0.5f);
                 c.Title.alignment = upright ? TextAlignmentOptions.BottomLeft : TextAlignmentOptions.Bottom;
                 c.Years.alignment = upright ? TextAlignmentOptions.TopLeft : TextAlignmentOptions.Top;
                 c.Years.text = Span(c.Of);
@@ -341,11 +386,21 @@ namespace Why.Personal
                 c.Lead.gameObject.SetActive(false);
                 if (titled)
                 {
-                    float room = marked ? Mathf.Max(wide - 8, 260) : wide - 10;
-                    float high = Mathf.Min(HudKit.Measure(c.Title, c.Title.text, room).y, c.Title.fontSize * 2.5f);
+                    // a title breaks to the breadth of its plate, and is wider only where one word needs it
+                    float room = wide - 10;
+                    foreach (string word in c.Of.Title.Split(' ')) room = Mathf.Max(room, Mathf.Min(260, HudKit.Measure(c.Title, word).x + 8));
+                    float high = Mathf.Min(HudKit.Measure(c.Title, c.Title.text, room).y, c.Title.fontSize * 5);
                     float x = Mathf.Clamp(over.x, room * 0.5f + 8, size.x - room * 0.5f - 8);
-                    // a title wider than its plate stands higher, clear of its neighbours'
-                    float y = over.y + 4 + (marked && wide - 8 < room ? 46 : 0);
+                    float y = over.y + 4;
+                    // a title wider than its plate that reaches over a neighbour's stands clear above that one
+                    for (int j = i - 1; j <= i + 1; j += 2)
+                    {
+                        if (j < 0 || j >= chapters.Count || wide - 8 >= room) continue;
+                        Vector2 from = LifeBits.OnCanvas(cam, canvas, chapters[j].A), to = LifeBits.OnCanvas(cam, canvas, chapters[j].B);
+                        if (x - room * 0.5f + 4 > to.x || x + room * 0.5f - 4 < from.x) continue;
+                        y = Mathf.Max(y, LifeBits.OnCanvas(cam, canvas, (chapters[j].A + chapters[j].B) * 0.5f + new Vector3(0, 0.9f, 1.4f)).y + 4);
+                    }
+
                     LifeBits.Put(c.Title, new Vector2(0.5f, 0), new Vector2(x, y), new Vector2(room, high));
                 }
 
@@ -392,14 +447,15 @@ namespace Why.Personal
             float ceiling = LifeBits.OnCanvas(cam, canvas, chapters[chapters.Count - 1].DownB).y;
             Head head = LifeDesk.Head;
             if (head?.Shape?.Mesh != null) ceiling = LifeBits.OnCanvas(cam, canvas, head.Root.TransformPoint(0, head.Shape.Mesh.bounds.min.y, 0)).y - 8;
-            float high = Mathf.Min(58, (ceiling - 110) / chapters.Count);
+            float floor = card.Open ? LifeFrame.SheetFoot + card.Panel.sizeDelta.y + 4 : 110;
+            float high = Mathf.Min(58, (ceiling - floor) / chapters.Count);
             bool two = high >= 52;
             for (int i = chapters.Count - 1; i >= 0; i--)
             {
                 Chapter c = chapters[i];
                 float y = Mathf.Min(c.Mid.y, ceiling - high * 0.5f);
                 // never below the foot: those below come later and find their room
-                y = Mathf.Max(y, 110 + high * (i + 0.5f));
+                y = Mathf.Max(y, floor + high * (i + 0.5f));
                 ceiling = y - high * 0.5f;
                 float title = two ? 36 : 19;
                 c.Title.enabled = high >= 30 || i == hover || i == picked;
@@ -410,7 +466,7 @@ namespace Why.Personal
                 c.Title.alignment = TextAlignmentOptions.TopLeft;
                 LifeBits.Put(c.Title, new Vector2(0, 1), new Vector2(left, y + (two ? 8 : 1)), new Vector2(wide, title));
                 c.Lead.gameObject.SetActive(true);
-                Vector2 end = LifeBits.OnCanvas(cam, canvas, (c.DownA + c.DownB) * 0.5f + new Vector3(1.25f, 0, 0));
+                Vector2 end = LifeBits.OnCanvas(cam, canvas, (c.ShownA + c.ShownB) * 0.5f + new Vector3(1.25f, 0, 0));
                 LifeBits.Line(c.Lead, end + new Vector2(2, 0), new Vector2(left - 5, y + (two ? 8 : 1)), 1.5f);
             }
         }
@@ -457,7 +513,7 @@ namespace Why.Personal
             for (int i = 0; i < chapters.Count; i++)
             {
                 Chapter c = chapters[i];
-                Vector2 a = cam.WorldToScreenPoint(upright ? c.DownA : c.A), b = cam.WorldToScreenPoint(upright ? c.DownB : c.B), along = b - a;
+                Vector2 a = cam.WorldToScreenPoint(upright ? c.ShownA : c.A), b = cam.WorldToScreenPoint(upright ? c.ShownB : c.B), along = b - a;
                 float t = Mathf.Clamp01(Vector2.Dot(screen - a, along) / Mathf.Max(1, along.sqrMagnitude));
                 float far = (screen - a - along * t).magnitude;
                 if (far >= nearest) continue;

@@ -37,6 +37,9 @@ namespace Why.Personal
         public string SourcePath = "";
         public string PrivacyNote = "";
 
+        /// <summary>An own file was there and could not be read, and this is shown in its place.</summary>
+        public bool Unreadable;
+
         public IdentityInfo Identity = new IdentityInfo();
         public FinancialInfo Financial = new FinancialInfo();
         public FameInfo Fame = new FameInfo();
@@ -195,13 +198,17 @@ namespace Why.Personal
         /// <summary>The first own profile that can be read, or the made-up one (<paramref name="sample"/>, the text of its file). Any thread.</summary>
         public static PersonalProfile LoadActive(string[] paths, string sample)
         {
+            bool unreadable = false;
             foreach (string path in paths)
             {
-                PersonalProfile own = File.Exists(path) ? TryLoadFile(path) : null;
+                if (!File.Exists(path)) continue;
+                PersonalProfile own = TryLoadFile(path);
                 if (own != null) return own;
+                unreadable = true;
             }
 
             PersonalProfile p = Parse(sample) ?? new PersonalProfile();
+            p.Unreadable = unreadable;
             p.IsSample = true;
             p.SourcePath = "Resources/" + SampleResourcePath + " (fictional sample)";
             return p;
@@ -248,7 +255,13 @@ namespace Why.Personal
             {
                 string json = File.ReadAllText(path);
                 PersonalProfile p = Parse(json);
-                if (p != null) p.SourcePath = path;
+                if (p != null)
+                {
+                    p.SourcePath = path;
+                    // an own file is an own life, whatever it says of itself: its name goes into no log and it is never called made up
+                    p.IsSample = false;
+                }
+
                 return p;
             }
             catch (Exception e)
@@ -495,7 +508,7 @@ namespace Why.Personal
             {
                 GeneratedAt = DateTime.UtcNow.ToString("yyyy-MM-dd", Ci),
                 IsSample = false,
-                SourcePath = "In-scene live narrative (unsaved)",
+                SourcePath = "",
                 PrivacyNote = "Created locally in-scene. Save offline to ~/.why-personal/profile.json (never committed to Git)."
             };
             p.Identity.DisplayName = string.IsNullOrWhiteSpace(displayName) ? "My Life Story" : displayName.Trim();
@@ -615,11 +628,34 @@ namespace Why.Personal
             return p;
         }
 
-        /// <summary>Saves a profile strictly to an offline local path (defaults to <c>~/.why-personal/profile.json</c> outside Git).</summary>
+        /// <summary>Why this may not be saved there; null where it may.</summary>
+        static string Refused(PersonalProfile p, string dst)
+        {
+            if (Pictured) return "nothing is saved while pictures are taken.";
+            if (p.IsSample) return "the made-up person is not saved.";
+            if (!Path.IsPathRooted(dst)) return "give the whole path of the file.";
+            // never into a repository, but for the folder LocalPersonal, which Git leaves out
+            for (var folder = new DirectoryInfo(Path.GetDirectoryName(Path.GetFullPath(dst))); folder != null; folder = folder.Parent)
+            {
+                if (folder.Name == "LocalPersonal") return null;
+                string git = Path.Combine(folder.FullName, ".git");
+                if (Directory.Exists(git) || File.Exists(git)) return "that folder belongs to a Git repository.";
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// Saves a profile strictly to an offline local path (defaults to <c>~/.why-personal/profile.json</c> outside Git). A file that
+        /// lies there is kept beside it; where it may not be saved, it throws and says why.
+        /// </summary>
         public static string SaveOffline(PersonalProfile p, string path = null)
         {
-            string dst = string.IsNullOrWhiteSpace(path) ? DefaultOfflinePath() : path;
+            string dst = string.IsNullOrWhiteSpace(path) ? DefaultOfflinePath() : path.Trim();
+            string why = Refused(p, dst);
+            if (why != null) throw new InvalidOperationException(why);
             Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(dst)));
+            if (File.Exists(dst)) File.Copy(dst, dst + ".before-" + DateTime.Now.ToString("yyyyMMdd-HHmmss-fff", Ci), false);
             var root = new JObject
             {
                 ["schemaVersion"] = SchemaVersionCurrent,

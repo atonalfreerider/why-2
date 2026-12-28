@@ -66,6 +66,32 @@ namespace Why.Personal
                     }
                 }
 
+                // between two places within reach the ring is closed by a low dark wall: what gets through gets through a throat
+                int before = -1;
+                for (int p = 0; p < shape.Count; p++)
+                {
+                    if (!shape.Reach[p]) continue;
+                    if (before >= 0)
+                    {
+                        for (int column = 0; column < 2; column++)
+                        {
+                            Vector3 Edge(int k, float h) => Vector3.Lerp(shape.Blade(before, 1, 0, h, 1, 1), shape.Blade(p, -1, 0, h, 1, 1), k / 2f);
+                            Vector3 a = Edge(column, 0), b = Edge(column + 1, 0), c = Edge(column + 1, 0.6f), d = Edge(column, 0.6f);
+                            Vector3[] two = column == 0 ? new[] { a, b, c, a, c, d } : new[] { a, b, d, b, c, d };
+                            for (int i = 0; i < 6; i++)
+                            {
+                                list.Add(two[i]);
+                                about.Add(new Vector4(before, 1, 0.3f + 0.4f * column, 0));
+                                Vector3 corner = i % 3 == 0 ? a3 : i % 3 == 1 ? b3 : c3;
+                                bary.Add(new Vector4(corner.x, corner.y, corner.z, -1));
+                                turns.Add(new Vector4(0, 0, 0, 0.3f));
+                            }
+                        }
+                    }
+
+                    before = p;
+                }
+
                 points = list.ToArray();
                 Mesh = new Mesh { name = "Narrow blades", indexFormat = IndexFormat.UInt32 };
                 Mesh.MarkDynamic();

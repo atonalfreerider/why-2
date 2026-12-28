@@ -120,6 +120,8 @@ namespace Why.Personal
         public void SetProfile(PersonalProfile profile)
         {
             if (profile == null) return;
+            // the pictures round the head are not built anew: the frame says that they still show the first
+            LifeDesk.Other = profile.SourcePath != LifeDesk.Past?.SourcePath;
             ActiveProfile = profile;
             Rebuild();
             ProfileChanged?.Invoke(profile);
@@ -160,7 +162,8 @@ namespace Why.Personal
 
             foreach (TextMeshPro t in worldLabels) labelAlpha.Add(t.alpha);
             Fade();
-            Debug.Log($"[Why] PersonalCausalityLayer built: {(p.IsSample ? p.Identity.DisplayName : "an own file")} (sample={p.IsSample}, chapters={p.Timeline.Count}, rivers={p.Rivers.Count}, bridges={p.Fame.CloudBridges.Count})");
+            // never a name, not even where a file calls itself made up
+            Debug.Log($"[Why] PersonalCausalityLayer built: {(p.IsSample ? "the made-up person" : "an own file")} (sample={p.IsSample}, chapters={p.Timeline.Count}, rivers={p.Rivers.Count}, bridges={p.Fame.CloudBridges.Count})");
         }
 
         // ------------------------------------------------------------------ 1. Deep-Time 3-Tier Causal Spine

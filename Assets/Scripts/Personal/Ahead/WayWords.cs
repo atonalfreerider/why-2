@@ -8,17 +8,17 @@ using Why.UI;
 namespace Why.Personal
 {
     /// <summary>
-    /// The words of "Ways ahead": each way's name at the far end of its road with how many of a hundred pay their own way (on an upright screen
-    /// a list below the roads), the names of the lines of height, the date and the count over the light that goes with the hundred, and the card
-    /// of the chosen way. Placed anew only when the camera or the ways move.
+    /// The words of "Ways ahead": each way's name at the far end of its road with how many of a hundred live on their own there (on an upright
+    /// screen a list below the roads, tied to the road ends by numbers), the names of the lines of height, the date and the count over the
+    /// light that goes with the hundred, and the card of the chosen way. Placed anew only when the camera or the ways move.
     /// </summary>
     public sealed partial class WayLayer
     {
         sealed class Tag
         {
             public RectTransform Rect;
-            public TextMeshProUGUI Text, Share;
-            public RectTransform Lead, Mark;
+            public TextMeshProUGUI Text, Share, Number, End_;
+            public RectTransform Lead;
             public Vector2 End, Place;
             public float Height;
         }
@@ -27,10 +27,12 @@ namespace Why.Personal
         CanvasGroup arrived;
         Tag[] tags;
         TextMeshProUGUI[] heights;
-        TextMeshProUGUI dateWord, countWord;
+        TextMeshProUGUI dateWord, countWord, endWord;
+        RectTransform dateLead;
         LifeCard card;
         readonly List<int> order = new List<int>();
         int labelHover = -1, writtenDate = -1, writtenWay = -1, seenCamera = -1;
+        Rect headBox;
         bool wordsDirty = true;
         Vector2 dateBox, countBox;
         float aside;
@@ -49,6 +51,14 @@ namespace Why.Personal
 
             tags = new Tag[book.ways.Length];
             for (int w = 0; w < tags.Length; w++) tags[w] = MakeTag(root, w);
+            // what the counts at the far ends are counts of, and of which day
+            endWord = LifeBits.Words(root, "At the end", FrontierUi.Small, LifeBits.Steel, TextAlignmentOptions.BottomLeft);
+            string last = book.dates[book.dates.Length - 1];
+            endWord.text = "On their own at the " + char.ToLower(last[0], CultureInfo.InvariantCulture) + last.Substring(1);
+            dateLead = UiFactory.Rect(root, "Light line");
+            var thread = dateLead.gameObject.AddComponent<Image>();
+            thread.color = new Color(0.55f, 0.66f, 0.9f, 0.45f);
+            thread.raycastTarget = false;
             dateWord = LifeBits.Words(root, "Date", 19, Color.white, TextAlignmentOptions.Bottom);
             countWord = LifeBits.Words(root, "Count", 15, FrontierUi.Plain, TextAlignmentOptions.Bottom);
             card = new LifeCard(root, () => CloseCard());
@@ -83,16 +93,27 @@ namespace Why.Personal
             });
             tag.Text = FrontierUi.Bare(HudKit.Line(tag.Rect, "Name", book.ways[w].id, 15, FrontierUi.Plain));
             tag.Share = FrontierUi.Bare(HudKit.Line(tag.Rect, "Share", "", 14, FrontierUi.Quiet));
-            tag.Mark = UiFactory.Rect(tag.Rect, "Mark");
-            var mark = tag.Mark.gameObject.AddComponent<Image>();
-            mark.color = Color.white;
-            mark.raycastTarget = false;
+            tag.Number = FrontierUi.Bare(HudKit.Line(tag.Rect, "Number", "", 14, LifeBits.Steel));
+            tag.End_ = LifeBits.Words(root, "End", 14, LifeBits.Steel, TextAlignmentOptions.Left);
             return tag;
         }
 
         static string Short(AheadBook.Way way) => string.IsNullOrEmpty(way.@short) ? way.name : way.@short;
 
-        int ShareAtEnd(int w) => Mathf.RoundToInt(100 * book.ways[w].feet[book.dates.Length - 1]);
+        int ShareAtEnd(int w) => book.ways[w].Said(book.dates.Length - 1);
+
+        /// <summary>What the names at the far ends need to the right of the roads.</summary>
+        float NamesRoom()
+        {
+            float wide = 0;
+            for (int w = 0; w < tags.Length; w++)
+            {
+                tags[w].Text.fontSize = 18 + LifeBits.Extra;
+                wide = Mathf.Max(wide, HudKit.Measure(tags[w].Text, Short(book.ways[w])).x);
+            }
+
+            return wide + 22 + 14 + 12;
+        }
 
         /// <summary>What each tag says and how large: anew when another way is chosen or a hand points.</summary>
         void LayWords()
@@ -106,23 +127,23 @@ namespace Why.Personal
                 tag.Text.text = Short(book.ways[w]);
                 tag.Text.fontSize = (mine ? upright ? 17 : 18 : 15) + LifeBits.Extra;
                 tag.Text.color = mine || pointedAt ? Color.white : FrontierUi.Plain;
-                tag.Share.text = mine && !upright ? share + " pay their own way" : share;
+                tag.Share.text = share;
                 tag.Share.fontSize = (mine && !upright ? 15 : 14) + LifeBits.Extra;
                 tag.Share.color = mine ? Color.white : pointedAt ? FrontierUi.Plain : LifeBits.Steel;
                 Vector2 name = HudKit.Measure(tag.Text, tag.Text.text), count = HudKit.Measure(tag.Share, tag.Share.text);
-                tag.Mark.gameObject.SetActive(mine && upright);
+                tag.Number.gameObject.SetActive(upright);
+                tag.Number.fontSize = tag.End_.fontSize = 14 + LifeBits.Extra;
+                tag.Number.color = tag.End_.color = mine || pointedAt ? Color.white : LifeBits.Steel;
+                tag.End_.enabled = upright;
                 if (upright)
                 {
                     float wide = UiFactory.CanvasSize.x - 2 * HudKit.PortraitMargin - 8;
                     tag.Height = 25;
                     tag.Rect.pivot = new Vector2(0, 0.5f);
                     tag.Rect.sizeDelta = new Vector2(wide, tag.Height);
-                    HudKit.PlaceTopLeft(tag.Text.rectTransform, 10, (tag.Height - name.y) * 0.5f, name);
+                    HudKit.PlaceTopLeft(tag.Number.rectTransform, 0, (tag.Height - name.y) * 0.5f + 1, new Vector2(16, name.y));
+                    HudKit.PlaceTopLeft(tag.Text.rectTransform, 20, (tag.Height - name.y) * 0.5f, name);
                     HudKit.PlaceTopLeft(tag.Share.rectTransform, wide - count.x, (tag.Height - count.y) * 0.5f, count);
-                    tag.Mark.anchorMin = tag.Mark.anchorMax = new Vector2(0, 0.5f);
-                    tag.Mark.pivot = new Vector2(0, 0.5f);
-                    tag.Mark.anchoredPosition = new Vector2(0, 0);
-                    tag.Mark.sizeDelta = new Vector2(3, 17);
                 }
                 else
                 {
@@ -138,6 +159,7 @@ namespace Why.Personal
             dateWord.fontSize = (upright ? 16 : 19) + LifeBits.Extra;
             countWord.fontSize = (upright ? 14 : 15) + LifeBits.Extra;
             for (int i = 0; i < heights.Length; i++) heights[i].fontSize = FrontierUi.Small + LifeBits.Extra;
+            endWord.fontSize = FrontierUi.Small + LifeBits.Extra;
             wordsDirty = true;
         }
 
@@ -166,72 +188,60 @@ namespace Why.Personal
             wordsDirty = false;
         }
 
-        float LabelsLeft { get; set; }
-
         void PlaceWords(Camera cam)
         {
             Vector2 size = ((RectTransform)canvas.transform).rect.size;
-            float from = map.Upright ? map.X0 + 2 : 9;
-            for (int i = 0; i < heights.Length; i++)
-            {
-                float y = map.Y(book.heights[i].money);
-                Vector2 box = HudKit.Measure(heights[i], heights[i].text);
-                // at the left end of its line; where a road lies over that, a little farther along
-                Vector2 p = LifeBits.OnCanvas(cam, canvas, new Vector3(from, y, 0));
-                for (int k = 0; k < 24; k++)
-                {
-                    Vector2 here = LifeBits.OnCanvas(cam, canvas, new Vector3(from + 1.3f * k, y, 0));
-                    if (here.x + box.x > size.x - 10) break;
-                    if (!Free(cam, new Rect(here.x - 6, here.y - 5, box.x + 12, box.y + 10))) continue;
-                    p = here;
-                    break;
-                }
-
-                LifeBits.Put(heights[i], Vector2.zero, p + new Vector2(2, 1), box);
-                heights[i].enabled = p.y > 0 && p.y < size.y - 24;
-            }
-
             int end = book.dates.Length - 1;
+            headBox = HeadBox(cam);
+            PlaceHeights(cam, size);
+            Vector2 header = HudKit.Measure(endWord, endWord.text);
+            order.Clear();
+            for (int w = 0; w < tags.Length; w++) order.Add(w);
             if (map.Upright)
             {
-                // a list below the roads, the way with most kept first
-                order.Clear();
-                for (int w = 0; w < tags.Length; w++) order.Add(w);
+                // a list below the roads, the way with most kept first, and the same number at each road's end
                 order.Sort((a, b) => book.ways[b].money[end][2].CompareTo(book.ways[a].money[end][2]));
                 float y = LifeFrame.ListTop(size);
-                foreach (int w in order)
+                LifeBits.Put(endWord, new Vector2(1, 0), new Vector2(size.x - HudKit.PortraitMargin - 8, y + 1), header);
+                float above = size.y;
+                for (int r = 0; r < order.Count; r++)
                 {
+                    int w = order[r];
                     Tag tag = tags[w];
                     tag.Rect.anchoredPosition = new Vector2(HudKit.PortraitMargin, y - tag.Height * 0.5f);
                     y -= tag.Height + 1;
                     tag.Lead.gameObject.SetActive(false);
                     // the sheet of the card takes the list's place
                     tag.Rect.gameObject.SetActive(!card.Open);
+                    tag.Number.text = tag.End_.text = (r + 1).ToString(CultureInfo.InvariantCulture);
+                    Vector2 at = LifeBits.OnCanvas(cam, canvas, RoadAt(w, end));
+                    float high = Mathf.Min(at.y, above - 15);
+                    above = high;
+                    Vector2 box = HudKit.Measure(tag.End_, tag.End_.text);
+                    LifeBits.Put(tag.End_, new Vector2(0, 0.5f), new Vector2(Mathf.Min(at.x + 7, size.x - box.x - 3), high), box);
+                    tag.End_.enabled = !card.Open;
                 }
 
-                LabelsLeft = size.x;
+                endWord.enabled = !card.Open;
                 return;
             }
 
-            order.Clear();
             float widest = 0;
-            LabelsLeft = size.x;
             for (int w = 0; w < tags.Length; w++)
             {
                 Tag tag = tags[w];
                 tag.Rect.gameObject.SetActive(true);
                 tag.End = LifeBits.OnCanvas(cam, canvas, RoadAt(w, end));
-                Vector3 side = new Vector3(0, 0, 1);
-                Vector2 outer = LifeBits.OnCanvas(cam, canvas, RoadAt(w, end) + side * map.Half(book.ways[w].feet[end]));
-                tag.End.x = Mathf.Max(tag.End.x, outer.x);
+                Vector3 edge = Edge(w, end);
+                float side = Mathf.Max(LifeBits.OnCanvas(cam, canvas, RoadAt(w, end) + edge).x, LifeBits.OnCanvas(cam, canvas, RoadAt(w, end) - edge).x);
+                tag.End.x = Mathf.Max(tag.End.x, side);
                 tag.Place = new Vector2(tag.End.x + 22, tag.End.y);
                 widest = Mathf.Max(widest, tag.Rect.sizeDelta.x);
-                order.Add(w);
             }
 
             // never over each other: pushed apart from the top down, then back up from the foot
             order.Sort((a, b) => tags[b].Place.y.CompareTo(tags[a].Place.y));
-            float ceiling = size.y - 64, floor = 150;
+            float ceiling = size.y - 64 - header.y, floor = 150;
             foreach (int w in order)
             {
                 Tag tag = tags[w];
@@ -251,31 +261,91 @@ namespace Why.Personal
                 Tag tag = tags[w];
                 float x = Mathf.Min(tag.Place.x, size.x - tag.Rect.sizeDelta.x - 14);
                 tag.Rect.anchoredPosition = new Vector2(Mathf.Round(x), Mathf.Round(tag.Place.y));
-                LabelsLeft = Mathf.Min(LabelsLeft, x);
                 bool lead = Mathf.Abs(tag.Place.y - tag.End.y) > 7;
                 tag.Lead.gameObject.SetActive(true);
                 // from the road's end to the name; level where the name stands level with it
                 LifeBits.Line(tag.Lead, tag.End + new Vector2(2, 0), new Vector2(x - 4, lead ? tag.Place.y : tag.End.y), 1.5f);
             }
+
+            Tag first = tags[order[0]];
+            endWord.enabled = true;
+            LifeBits.Put(endWord, Vector2.zero,
+                new Vector2(Mathf.Min(first.Rect.anchoredPosition.x, size.x - header.x - 14), first.Place.y + first.Height * 0.5f + 8), header);
         }
 
-        /// <summary>No road lies over this part of the canvas.</summary>
-        bool Free(Camera cam, Rect part)
+        /// <summary>Where the one head lies on the screen.</summary>
+        Rect HeadBox(Camera cam)
         {
-            float end = book.dates.Length - 1;
-            for (int i = 0; map.Upright && i <= 40; i++)
+            Head head = LifeDesk.Head;
+            if (head?.Shape?.Mesh == null) return default;
+            Bounds b = head.Shape.Mesh.bounds;
+            Vector2 min = Vector2.positiveInfinity, max = Vector2.negativeInfinity;
+            for (int i = 0; i < 8; i++)
             {
-                Vector3 middle = TrunkAt(brow, RoadAt(chosen, 0), i / 40f), side = new Vector3(1.25f, 0, 0);
-                Vector2 a = LifeBits.OnCanvas(cam, canvas, middle - side), b = LifeBits.OnCanvas(cam, canvas, middle + side);
-                if (part.Contains(a) || part.Contains(b) || part.Contains((a + b) * 0.5f)) return false;
+                var corner = new Vector3((i & 1) == 0 ? b.min.x : b.max.x, (i & 2) == 0 ? b.min.y : b.max.y, (i & 4) == 0 ? b.min.z : b.max.z);
+                Vector2 p = LifeBits.OnCanvas(cam, canvas, head.Root.TransformPoint(corner));
+                min = Vector2.Min(min, p);
+                max = Vector2.Max(max, p);
             }
 
+            return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+        }
+
+        /// <summary>
+        /// The names of the lines of height: at the left end of each line, or the nearest place along it where no road, not the head and not the
+        /// cloud of the hundred as they set out lies; on an upright screen at the screen's left edge, or else at its right.
+        /// </summary>
+        void PlaceHeights(Camera cam, Vector2 size)
+        {
+            for (int i = 0; i < heights.Length; i++)
+            {
+                float y = map.Y(book.heights[i].money);
+                Vector2 box = HudKit.Measure(heights[i], heights[i].text);
+                Vector2 line = LifeBits.OnCanvas(cam, canvas, new Vector3(map.Upright ? map.X0 : 9, y, 0));
+                Vector2 p = line;
+                if (map.Upright)
+                {
+                    float left = HudKit.PortraitMargin, right = size.x - box.x - 10;
+                    var tries = new Vector2(left, line.y);
+                    for (int k = 0; k < 4; k++)
+                    {
+                        tries = new Vector2(k < 2 ? left : right, k % 2 == 0 ? line.y : line.y - box.y - 3);
+                        if (Free(cam, new Rect(tries.x - 4, tries.y - 2, box.x + 8, box.y + 4))) break;
+                    }
+
+                    p = tries;
+                }
+                else
+                {
+                    for (int k = 0; k < 24; k++)
+                    {
+                        Vector2 here = LifeBits.OnCanvas(cam, canvas, new Vector3(9 + 1.3f * k, y, 0));
+                        if (here.x + box.x > size.x - 10) break;
+                        if (!Free(cam, new Rect(here.x - 6, here.y - 5, box.x + 12, box.y + 10))) continue;
+                        p = here;
+                        break;
+                    }
+                }
+
+                LifeBits.Put(heights[i], Vector2.zero, p + new Vector2(2, 1), box);
+                heights[i].enabled = p.y > 0 && p.y < size.y - 24;
+            }
+        }
+
+        /// <summary>No road, not the head and not the hundred as they set out lie over this part of the canvas.</summary>
+        bool Free(Camera cam, Rect part)
+        {
+            if (part.Overlaps(headBox)) return false;
+            Vector2 low = LifeBits.OnCanvas(cam, canvas, new Vector3(map.X0 - 3.6f, map.Y(book.ways[chosen].money[0][2]) - 2.6f, 0));
+            Vector2 high = LifeBits.OnCanvas(cam, canvas, new Vector3(map.X(1), map.Y(book.ways[chosen].money[0][2]) + 2.6f, 0));
+            if (part.Overlaps(Rect.MinMaxRect(low.x, low.y, high.x, high.y))) return false;
+            float end = book.dates.Length - 1;
             for (int w = 0; w < book.ways.Length; w++)
             {
                 for (float day = 0; day <= end; day += 0.2f)
                 {
                     Vector3 middle = RoadAt(w, day);
-                    Vector3 side = new Vector3(0, 0, map.Half(Share(book.ways[w], day)));
+                    Vector3 side = Edge(w, day);
                     Vector2 a = LifeBits.OnCanvas(cam, canvas, middle - side), b = LifeBits.OnCanvas(cam, canvas, middle + side);
                     if (part.Contains(a) || part.Contains(b) || part.Contains((a + b) * 0.5f)) return false;
                 }
@@ -292,7 +362,7 @@ namespace Why.Personal
                 writtenDate = day;
                 writtenWay = chosen;
                 dateWord.text = book.dates[day];
-                countWord.text = Mathf.RoundToInt(100 * book.ways[chosen].feet[day]).ToString(CultureInfo.InvariantCulture) + " of 100 pay their own way";
+                countWord.text = book.ways[chosen].Said(day).ToString(CultureInfo.InvariantCulture) + " of 100 live on their own";
                 dateBox = HudKit.Measure(dateWord, dateWord.text);
                 countBox = HudKit.Measure(countWord, countWord.text);
             }
@@ -303,23 +373,40 @@ namespace Why.Personal
             dateWord.alpha = alpha;
             countWord.alpha = alpha;
             Vector2 size = ((RectTransform)canvas.transform).rect.size;
-            Vector2 p = LifeBits.OnCanvas(cam, canvas, new Vector3(Mathf.Max(LightX, map.X(map.Upright ? 0 : 1.6f)), BeamHigh, 0));
-            Vector2 a = dateBox, b = countBox;
-            float half = Mathf.Max(a.x, b.x) * 0.5f, highestUp = size.y - (map.Upright ? 150 : 70);
-            // where one of the hundred climbs to the top of the screen, the words stand aside to the left of them all
-            if (!map.Upright) p.x -= (half + 130) * LifeBits.Smooth((p.y - highestUp + 40) / 60);
-            // left of the names at the far ends, never off the screen
-            p.x = Mathf.Clamp(Mathf.Min(p.x, LabelsLeft - half - 14), half + 8, size.x - half - 8);
-            p.y = Mathf.Min(p.y, highestUp);
-            // on an upright screen they stand clear of the way that comes down from the head
-            for (int i = 0; map.Upright && i <= 40; i++)
+            // over their light
+            Vector2 top = LifeBits.OnCanvas(cam, canvas, new Vector3(LightX, BeamHigh, 0));
+            Vector2 p = top, a = dateBox, b = countBox;
+            float half = Mathf.Max(a.x, b.x) * 0.5f, highestUp = size.y - (map.Upright ? 150 : 70), tall = a.y + b.y - 2;
+            if (p.y > highestUp)
             {
-                Vector2 t = LifeBits.OnCanvas(cam, canvas, TrunkAt(brow, RoadAt(chosen, 0), i / 40f));
-                if (t.y > p.y - 24 && t.y < p.y + a.y + b.y + 24) p.x = Mathf.Max(p.x, t.x + half + 22);
+                // where one of the hundred climbs to the top of the screen, the words stand just beside those they would cover
+                p.y = highestUp;
+                float left = float.MaxValue;
+                for (int i = 0; i < Hundred; i++)
+                {
+                    if (at[i].w <= 0) continue;
+                    Vector2 q = LifeBits.OnCanvas(cam, canvas, new Vector3(at[i].x, at[i].y, at[i].z));
+                    if (q.y > p.y - 12 && q.y < p.y + tall + 12 && q.x > p.x - half - 12 && q.x < p.x + half + 60) left = Mathf.Min(left, q.x);
+                }
+
+                if (left < float.MaxValue) p.x = Mathf.Min(p.x, left - half - 14);
             }
 
+            // left of a name at a far end that stands as high
+            for (int w = 0; !map.Upright && w < tags.Length; w++)
+            {
+                Tag tag = tags[w];
+                float middle = tag.Rect.anchoredPosition.y;
+                if (p.y < middle + tag.Height * 0.5f + 4 && p.y + tall > middle - tag.Height * 0.5f - 4) p.x = Mathf.Min(p.x, tag.Rect.anchoredPosition.x - half - 14);
+            }
+
+            RectTransform over_ = endWord.rectTransform;
+            if (endWord.enabled && p.y < over_.anchoredPosition.y + over_.sizeDelta.y + 4 && p.y + tall > over_.anchoredPosition.y - 4)
+                p.x = Mathf.Min(p.x, over_.anchoredPosition.x - over_.pivot.x * over_.sizeDelta.x - half - 14);
+            p.x = Mathf.Clamp(p.x, half + 8, size.x - half - 8);
+
             // no line of height runs through them: they stand just over the one that would, or under it where there is no room
-            float tall = a.y + b.y - 2, wanted = 0;
+            float wanted = 0;
             for (int i = 0; i < heights.Length; i++)
             {
                 float up = map.Y(book.heights[i].money);
@@ -332,6 +419,11 @@ namespace Why.Personal
 
             aside = Mathf.Lerp(aside, wanted, 1 - Mathf.Exp(-9 * GraphTime.Delta));
             p.y += aside;
+
+            // where they could not stay over it, a thin line leads to the light
+            bool apart = alpha > 0 && Mathf.Abs(p.x - top.x) > half + 10;
+            if (dateLead.gameObject.activeSelf != apart) dateLead.gameObject.SetActive(apart);
+            if (apart) LifeBits.Line(dateLead, new Vector2(p.x + Mathf.Sign(top.x - p.x) * (half + 6), p.y + b.y - 1), new Vector2(top.x, p.y + b.y - 1), 1.5f);
 
             LifeBits.Put(countWord, new Vector2(0.5f, 0), p, b);
             LifeBits.Put(dateWord, new Vector2(0.5f, 0), p + new Vector2(0, b.y - 2), a);

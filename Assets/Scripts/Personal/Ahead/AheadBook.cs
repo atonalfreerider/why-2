@@ -22,21 +22,31 @@ namespace Why.Personal
             public string text = "";
         }
 
-        /// <summary>One of the hundred: its money at each date, and a sign for each, 1 where it pays its own way.</summary>
+        /// <summary>
+        /// One of the hundred: its money at each date, and a sign for each, 1 where it lives on its own (f) and where it owns a million, what
+        /// it made included (g).
+        /// </summary>
         public sealed class Life
         {
             public float[] m = Array.Empty<float>();
-            public string f = "";
+            public string f = "", g = "";
 
             public bool Feet(int date) => date < f.Length && f[date] == '1';
+
+            public bool Rich(int date) => date < g.Length ? g[date] == '1' : date < m.Length && m[date] >= 1e6f;
         }
 
         public sealed class Way
         {
             public string id = "", name = "", @short = "", what = "";
 
-            /// <summary>The share of all lives that pays its own way, at each date.</summary>
+            /// <summary>The share of all lives that lives on its own, at each date.</summary>
             public float[] feet = Array.Empty<float>();
+
+            /// <summary>The same as whole numbers of a hundred, rounded once: what every word and the card say.</summary>
+            public int[] said = Array.Empty<int>();
+
+            public int Said(int date) => date < said.Length ? said[date] : Mathf.RoundToInt(100 * feet[date]);
 
             /// <summary>At each date the money of the worst tenth, the lower quarter, the middle, the upper quarter, the best tenth.</summary>
             public float[][] money = Array.Empty<float[]>();
@@ -113,23 +123,32 @@ namespace Why.Personal
 
         /// <summary>
         /// The person's own book beside an own profile, the made-up one beside the made-up profile, for a made-up life never stands beside a
-        /// real one; null for an own profile without a book. Any thread.
+        /// real one; null for an own profile without a book. Where a file lies says whose it is, not what it says of itself. Any thread.
         /// </summary>
         /// <param name="sample">The text of the made-up person's file.</param>
-        public static AheadBook Load(string[] paths, bool madeUpPast, string sample)
+        /// <param name="unreadable">An own book was there and could not be read.</param>
+        public static AheadBook Load(string[] paths, bool madeUpPast, string sample, out bool unreadable)
         {
+            unreadable = false;
             foreach (string path in paths)
             {
-                if (PersonalProfile.Pictured || !File.Exists(path)) continue;
+                if (PersonalProfile.Pictured || madeUpPast || !File.Exists(path)) continue;
                 try
                 {
                     AheadBook own = Parse(File.ReadAllText(path));
-                    if (own != null && own.sample == madeUpPast) return own;
+                    if (own != null)
+                    {
+                        own.sample = false;
+                        return own;
+                    }
+
+                    unreadable = true;
                 }
                 catch (Exception e)
                 {
                     // neither the path nor what stands in the file goes into a log
                     Debug.LogWarning("[Why] an own ahead.json could not be read: " + e.GetType().Name);
+                    unreadable = true;
                 }
             }
 

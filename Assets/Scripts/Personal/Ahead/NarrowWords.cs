@@ -233,6 +233,12 @@ namespace Why.Personal
             {
                 Fade(names[i], dt, picked < 0 || picked == i ? 1 : 0.33f);
                 Fade(who[i], dt, picked < 0 ? 0.92f : picked == i ? 1 : 0.25f);
+                if (who[i] != null)
+                {
+                    Color w = hovered == i || picked == i ? Color.white : Color.Lerp(Pale, Color.white, 0.35f);
+                    if (who[i].Text.color != w) who[i].Text.color = w;
+                }
+
                 if (names[i] == null) continue;
                 Color c = hovered == i || picked == i ? Color.white : new Color(0.93f, 0.94f, 0.97f);
                 if (names[i].Text.color != c) names[i].Text.color = c;
@@ -260,8 +266,10 @@ namespace Why.Personal
                 if (of >= 0)
                 {
                     AheadBook.Place p = places[of];
-                    tip.Text.text = shape.Reach[of] ? (string.IsNullOrEmpty(p.who) ? p.name : p.who) : p.name;
-                    tip.Word.text = shape.Reach[of] ? p.how : p.how + "\n" + p.word;
+                    // where the name of those a root leads to already stands, only how one is tied to them is added
+                    bool stands = who[of] != null && who[of].On && !string.IsNullOrEmpty(p.how);
+                    tip.Text.text = stands ? p.how : shape.Reach[of] ? (string.IsNullOrEmpty(p.who) ? p.name : p.who) : p.name;
+                    tip.Word.text = stands ? "" : shape.Reach[of] ? p.how : p.how + "\n" + p.word;
                     Measure(tip, 0);
                     tipShade.rectTransform.Fill(-18, -12, -18, -12);
                 }
@@ -281,6 +289,9 @@ namespace Why.Personal
             }
 
             if (at.y < 12) at.y = PointerInput.Position.y / scale + 18;
+            // nor over the head: beside it, on the pointer's side
+            if (headBox.Overlaps(new Rect(at.x, at.y, tip.At.width, tip.At.height)))
+                at.x = PointerInput.Position.x / scale < headBox.center.x ? headBox.xMin - tip.At.width - 24 : headBox.xMax + 24;
             Put(tip, at);
         }
 
@@ -633,6 +644,13 @@ namespace Why.Personal
             held.gameObject.SetActive(any);
             if (!any) return;
             Vector2 size_ = held.GetPreferredValues("held by others"), at = HeldAt(cam, scale, size_);
+            // come close, the only place left for the words may be on the head, where they would stand by nothing
+            if (new Rect(at, size_).Overlaps(headBox))
+            {
+                held.gameObject.SetActive(false);
+                return;
+            }
+
             held.rectTransform.Place(Vector2.zero, Vector2.zero, at, size_);
             taken.Add(new Rect(at, size_));
         }
@@ -642,27 +660,46 @@ namespace Why.Personal
             Name n = who[i];
             Measure(n, 120 + 10 * LifeBits.Extra);
             float thick = NarrowMesh.Thick(places[i].tie), w = n.At.width, h = n.At.height;
-            // beside its own root, to the outside of it before the inside, and never nearer to another root: two of them must not be read for one
+            // beside its own root, on the outer side of it, far nearer to it than to any other and never on a stream: two must not be read for one
             int first = Mathf.Sin(shape.At[i]) < 0 ? -1 : 1;
             float least = float.PositiveInfinity;
             Vector2 best = Vector2.zero;
             int turn = first;
-            for (float u = 0.28f; u <= 0.86f; u += 0.04f)
+            // where a small screen has no such place, a stream may pass under it and another root may be less far off
+            for (int pass = 0; pass < 2 && float.IsPositiveInfinity(least); pass++)
             {
-                Vector2 on = Project(cam, scale, shape.Root(i, u, neck, thick));
-                for (int k = 0; k < 10; k++)
+                for (float u = 0.28f; u <= 0.86f; u += 0.04f)
                 {
-                    int to = k < 5 ? first : -first;
-                    float off = 9 + k % 5 * 12;
-                    Rect r = new Rect(to < 0 ? on.x - off - w : on.x + off, on.y - h / 2, w, h);
-                    float cost = off + Mathf.Abs(u - 0.52f) * 60 + (to == first ? 0 : 14);
-                    if (cost >= least || !Free(r) || Crossed(r, root) || !Nearest(r.center, i)) continue;
-                    // a plate of a jet may pass under it, where there is no other room
-                    if (Crossed(r, jet)) cost += 45;
-                    if (cost >= least) continue;
-                    least = cost;
-                    best = r.position;
-                    turn = to;
+                    Vector2 on = Project(cam, scale, shape.Root(i, u, neck, thick));
+                    for (int k = 0; k < 10; k++)
+                    {
+                        int to = k < 5 ? first : -first;
+                        float off = 9 + k % 5 * 12;
+                        Rect r = new Rect(to < 0 ? on.x - off - w : on.x + off, on.y - h / 2, w, h);
+                        float cost = off + Mathf.Abs(u - 0.52f) * 60 + (to == first ? 0 : 200);
+                        if (cost >= least) continue;
+                        // nor close by another such name, where the two would be read as one
+                        for (int j = 0; j < i; j++)
+                        {
+                            if (who[j] != null && who[j].On && Rect.MinMaxRect(who[j].At.xMin - 44, who[j].At.yMin - 26, who[j].At.xMax + 44, who[j].At.yMax + 26).Overlaps(r))
+                            {
+                                cost += 120;
+                                break;
+                            }
+                        }
+
+                        if (cost >= least || !Free(r) || Crossed(r, root) || !Nearest(r.center, i, pass == 0 ? 30 : 10)) continue;
+                        if (Crossed(r, jet))
+                        {
+                            if (pass == 0) continue;
+                            cost += 45;
+                        }
+
+                        if (cost >= least) continue;
+                        least = cost;
+                        best = r.position;
+                        turn = to;
+                    }
                 }
             }
 
@@ -678,12 +715,12 @@ namespace Why.Personal
         }
 
         /// <summary>Whether no other root lies closer to a point than the one of this place.</summary>
-        bool Nearest(Vector2 p, int place)
+        bool Nearest(Vector2 p, int place, float margin)
         {
             float own = From(p, place);
             for (int i = 0; i < shape.Count; i++)
             {
-                if (i != place && shape.Reach[i] && From(p, i) < own + 6) return false;
+                if (i != place && shape.Reach[i] && From(p, i) < own + margin) return false;
             }
 
             return true;

@@ -7,7 +7,7 @@ node Tools/personal/page.mjs Tools/personal/sample.json /tmp/alex.html     one f
 node Tools/personal/try.mjs [FILE.json]                                    the plans as numbers
 node Tools/personal/register.mjs FILE.json                                 one's own forecasts: what is due, how good they were
 node Tools/personal/ahead.mjs FILE.json ~/.why-personal/ahead.json          the same for the app's scene "Your life"
-node Tools/personal/test.mjs                                               21 tests
+node Tools/personal/test.mjs                                               22 tests
 ```
 
 **A file about a real person belongs into `LocalPersonal/`**, which git ignores, and is never sent to a model or a server. `sample.json` is about Alex Mercer, who does not exist.

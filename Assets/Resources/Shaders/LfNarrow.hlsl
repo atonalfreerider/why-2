@@ -8,6 +8,14 @@ float4 _NwPlace[LF_PLACES];   // the middle of its slot (radians from the camera
 float4 _NwNow[LF_PLACES];     // its share of light, how narrow, how much the pointer lights it, how far its jet has run (turns)
 float4 _NwRing;               // half a slot (radians), places, the outer radius, the inner
 float _NwThere;               // how far the inlet has risen (1) or sunk away (0) as the picture comes and goes
+float4 _NwFoot;               // where on the screen (0 the foot, 1 the top) the loose things are gone, and where they are whole
+
+// nothing loose lies under the line of time
+float LfAbove(float4 clip)
+{
+    float4 p = ComputeScreenPos(clip);
+    return _NwFoot.y > _NwFoot.x ? smoothstep(_NwFoot.x, _NwFoot.y, p.y / p.w) : 1.0;
+}
 
 #define LF_GROUND -11.0
 #define LF_MIND float3(0.044, 0.262, 1.0)

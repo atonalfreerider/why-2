@@ -15,7 +15,7 @@ namespace Why.Personal
     /// the up and down keys. Words of a picture list: <c>way=ID</c>, and the frame's <c>date= card=</c>.
     /// </summary>
     [GraphScenes(GraphScene.Personal)]
-    public sealed partial class WayLayer : GraphLayer, ILifeView, ILifeCard, ILifeLine
+    public sealed partial class WayLayer : GraphLayer, ILifeView, ILifeCard, ILifeLine, ILifeChecked
     {
         const float FlySeconds = 13, RestSeconds = 4, GoneSeconds = 0.8f, TurnGoneSeconds = 0.4f, EmergeSeconds = 1.6f, HoldSeconds = 30,
             ChooseSeconds = 1.2f, RevealSeconds = 1.1f;
@@ -58,7 +58,7 @@ namespace Why.Personal
 
         public string Heading => "Your next five years";
 
-        public string Sentence => Ready ? "The higher, the more is kept. The broader, the more of a hundred lives pay their own way." : "";
+        public string Sentence => Ready ? "The higher, the more is kept. The broader, the more of a hundred live on their own." : "";
 
         public string Small => "";
 
@@ -115,6 +115,7 @@ namespace Why.Personal
             if (!Ready) return;
             if (!built) Build();
             reveal = 0;
+            Dim();
             if (!Held) Launch();
             going = false;
             gone = 0;
@@ -192,10 +193,7 @@ namespace Why.Personal
             shardMaterial = new Material(Shader.Find("Why/LfWayShard"));
             lineMaterial = new Material(Shader.Find("Why/LfWayLine"));
             beamMaterial = new Material(Shader.Find("Why/LfWayLine"));
-            lineMaterial.SetVector(LightId, new Vector4(0.42f, 0.55f, 0.85f, 0.17f));
-            beamMaterial.SetVector(LightId, new Vector4(0.30f, 0.50f, 1f, 0.085f));
-            // the trunk on an upright screen takes plates of its own after the ways'
-            roads = new PlateMesh(n * (book.dates.Length - 1) + Trunk, "ways");
+            roads = new PlateMesh(n * (book.dates.Length - 1), "ways");
             roadsR = LifeBits.Stand(stage, "roads", roads.Mesh, plateMaterial);
             linesMesh = new Mesh { name = "heights" };
             beamMesh = new Mesh { name = "light" };
@@ -219,7 +217,7 @@ namespace Why.Personal
             aspect = (float)ScreenLayout.Width / Mathf.Max(1, ScreenLayout.Height);
             brow = Brow();
             mind = Vector3.zero;
-            map = new WayMap(book, aspect, brow, CanvasHigh(aspect));
+            map = new WayMap(book, aspect, brow, CanvasHigh(aspect), NamesRoom());
             Lines();
             Beam();
             LayRoads();
@@ -436,6 +434,30 @@ namespace Why.Personal
             if (rest < RestSeconds) return;
             going = true;
             gone = 0;
+        }
+
+        /// <summary>The roads and the hundred are there, and the words, the card and the hundred say one number.</summary>
+        public IEnumerable<string> Problems()
+        {
+            if (!Ready) yield break;
+            if (!built || !roadsR.enabled || !shardsR.enabled)
+            {
+                yield return "the ways are not drawn";
+                yield break;
+            }
+
+            int end = book.dates.Length - 1;
+            foreach (AheadBook.Way way in book.ways)
+            {
+                if (way.lines.Length > 0 && !way.lines[0].StartsWith(way.Said(end) + " of 100", StringComparison.Ordinal))
+                    yield return "the card of '" + way.id + "' does not say what its road end says";
+                for (int day = 0; way.lives.Length == Hundred && day <= end; day++)
+                {
+                    int bright = 0;
+                    foreach (AheadBook.Life life in way.lives) bright += life.Feet(day) ? 1 : 0;
+                    if (Mathf.Abs(bright - way.Said(day)) > 1) yield return $"of the hundred on '{way.id}' {bright} are bright at date {day}, and {way.Said(day)} are said";
+                }
+            }
         }
 
         // ------------------------------------------------------------------ input

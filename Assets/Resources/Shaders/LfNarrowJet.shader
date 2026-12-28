@@ -99,7 +99,9 @@ Shader "Why/LfNarrowJet"
                 o.at = TransformObjectToWorld(w);
                 o.positionCS = TransformWorldToHClip(o.at);
                 o.bary = v.bary;
-                o.face = float4(now.x * (1.0 + 0.6 * now.z) * lerp(0.45, 1.0, near), narrow, reach ? 1 : 0, s);
+                float above = LfAbove(TransformWorldToHClip(TransformObjectToWorld(at)));
+                if (above <= 0.02) o.positionCS = float4(0, 0, -10, 1);
+                o.face = float4(now.x * (1.0 + 0.6 * now.z) * lerp(0.45, 1.0, near) * above, narrow, reach ? 1 : 0, s);
                 return o;
             }
 

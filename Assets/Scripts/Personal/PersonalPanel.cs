@@ -1,5 +1,6 @@
 using System;
 using System.Globalization;
+using System.IO;
 using System.Text;
 using TMPro;
 using UnityEngine;
@@ -158,7 +159,8 @@ namespace Why.Personal
             if (p == null) return;
 
             badgeText.text = p.IsSample
-                ? "<color=#E6A23C>● FICTIONAL SAMPLE PROFILE</color>  <color=#8EA0B5>(no ~/.why-personal/profile.json found)</color>"
+                ? "<color=#E6A23C>● FICTIONAL SAMPLE PROFILE</color>  <color=#8EA0B5>(" +
+                  (p.Unreadable ? "your profile.json could not be read" : "no ~/.why-personal/profile.json found") + ")</color>"
                 : "<color=#38D98A>● OFFLINE PRIVATE PROFILE</color>  <color=#8EA0B5>(local only · gitignored · never in Git)</color>";
 
             if (activeTab == 0) bodyText.text = FormatOverview(p);
@@ -311,7 +313,9 @@ namespace Why.Personal
             Place((RectTransform)saveBtn.transform, 216, y, 206, 28);
             y += 36;
 
-            pathInput = LabeledInput(parent, "Load Local Profile JSON Path", 0, y, 422, PersonalProfile.DefaultOfflinePath());
+            // a picture of this tab must not show where somebody's home lies
+            pathInput = LabeledInput(parent, "Load Local Profile JSON Path", 0, y, 422,
+                PersonalProfile.Pictured ? "~/.why-personal/profile.json" : PersonalProfile.DefaultOfflinePath());
             y += 46;
 
             var loadPathBtn = UiFactory.Button(parent, "LoadPath", "Load Local JSON", 11, LoadFromCustomPath);
@@ -319,7 +323,7 @@ namespace Why.Personal
             var loadSampleBtn = UiFactory.Button(parent, "LoadSample", "Load Fictional Sample", 11, () =>
             {
                 PersonalCausalityLayer.Instance?.SetProfile(PersonalProfile.LoadActive(forceSample: true));
-                statusText.text = "Loaded fictional sample profile.";
+                statusText.text = "Loaded fictional sample profile." + Elsewhere();
             });
             Place((RectTransform)loadSampleBtn.transform, 216, y, 206, 26);
             y += 34;
@@ -338,7 +342,7 @@ namespace Why.Personal
             burnInput.text = Math.Round(p.Financial.MonthlyTargetBurn).ToString("0", Ci);
             followersInput.text = Math.Round(p.Fame.Followers).ToString("0", Ci);
             if (string.IsNullOrEmpty(narrativeInput.text)) narrativeInput.text = p.Identity.Bio;
-            if (!p.IsSample && !string.IsNullOrEmpty(p.SourcePath)) pathInput.text = p.SourcePath;
+            if (!p.IsSample && Path.IsPathRooted(p.SourcePath) && File.Exists(p.SourcePath)) pathInput.text = p.SourcePath;
         }
 
         void ApplyLiveNarrative()
@@ -352,7 +356,7 @@ namespace Why.Personal
 
             PersonalProfile p = PersonalProfile.BuildFromNarrative(nameInput.text, birth, inc, nw, burn > 0 ? burn : 4500, fol, narrativeInput.text);
             PersonalCausalityLayer.Instance?.SetProfile(p);
-            statusText.text = $"Mapped '{p.Identity.DisplayName}' ({p.Timeline.Count} chapters) into 3D!";
+            statusText.text = $"Mapped '{p.Identity.DisplayName}' ({p.Timeline.Count} chapters) into 3D!" + Elsewhere();
             SelectTab(0);
         }
 
@@ -362,14 +366,18 @@ namespace Why.Personal
             if (p == null) return;
             try
             {
-                string saved = PersonalProfile.SaveOffline(p, pathInput != null && !string.IsNullOrWhiteSpace(pathInput.text) ? pathInput.text : null);
-                statusText.text = "Saved offline (outside Git): " + saved;
+                // the field's made-up default of a picture run is no path
+                string saved = PersonalProfile.SaveOffline(p, pathInput != null && !PersonalProfile.Pictured ? pathInput.text : null);
+                statusText.text = "Saved: " + saved;
             }
             catch (Exception e)
             {
-                statusText.text = "Save failed: " + e.Message;
+                statusText.text = "Not saved: " + e.Message;
             }
         }
+
+        /// <summary>The three pictures round the head keep the life the scene started with; the drawer says so.</summary>
+        static string Elsewhere() => LifeDesk.Other ? " Only this earlier drawing changes." : "";
 
         void LoadFromCustomPath()
         {
@@ -381,7 +389,7 @@ namespace Why.Personal
                 return;
             }
             PersonalCausalityLayer.Instance?.SetProfile(loaded);
-            statusText.text = "Loaded offline profile: " + loaded.Identity.DisplayName;
+            statusText.text = "Loaded offline profile: " + loaded.Identity.DisplayName + "." + Elsewhere();
             SelectTab(0);
         }
 

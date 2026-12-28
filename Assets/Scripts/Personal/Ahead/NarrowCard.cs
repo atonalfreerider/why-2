@@ -151,7 +151,8 @@ namespace Why.Personal
             accent.color = reach ? new Color(0.30f, 0.56f, 1f) : new Color(0.55f, 0.66f, 0.85f);
             HudKit.PlaceTopLeft(accent.rectTransform, Pad, 0, new Vector2(34, 3));
             y += Put(title, place.name, Pad, y, inner - 26) + 2;
-            y += Put(word, place.word, Pad, y, inner) + 10;
+            // a place that others hold says who holds it
+            y += Put(word, reach || string.IsNullOrEmpty(place.how) ? place.word : place.word + " · " + place.how, Pad, y, inner) + 10;
             y += Put(text, place.text, Pad, y, inner);
             if (!string.IsNullOrEmpty(place.worth)) y += 10 + Put(worth, place.worth, Pad, y + 10, inner);
             else worth.gameObject.SetActive(false);

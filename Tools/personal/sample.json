@@ -245,7 +245,7 @@
         "tie": 0.25,
         "who": "firms nearby",
         "how": "asks and a result",
-        "worth": "If twice as many say yes there and pay twice, the middle life keeps about eight times as much after five years."
+        "worth": {"if": "twice as many say yes there and pay twice", "row": "both", "closes": "both, but it closes by three tenths a year", "closing": "it also closes by three tenths a year"}
       },
       {
         "name": "Answering for what machines made",

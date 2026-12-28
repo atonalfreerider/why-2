@@ -620,7 +620,9 @@ namespace Why.Frontier
 
             // of one that stands alone the rest of the Tree tells where it is
             float least = ChainState.Chain.Count == 0 ? 0.8f : Nearest;
-            return Fit(Part, Side(), least * ChainRoot.Far, Farthest * ChainRoot.Far);
+            CameraPose pose = Fit(Part, Side(), least * ChainRoot.Far, Farthest * ChainRoot.Far);
+            // under a firm lies its land (ChainLandLayer)
+            return ChainLandLayer.Takes(ChainState.Picked) ? ChainLandLayer.Room(pose, places, ChainRoot.Upright ? 0.28f : 0.425f) : pose;
         }
 
         /// <summary>One crown, as large as it can be without filling the screen.</summary>

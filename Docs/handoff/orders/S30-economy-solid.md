@@ -6,7 +6,7 @@ From track 1, 27 December 2026 · for track 2 · done, 28 December 2026
 
 **What.** One view, one thing. Every view of the hills is the same solid land with one subject on it.
 
-## What stands already (branch `forms-land`)
+## What stood already when this order was written
 
 - **The land** (`Economy/Draw/HillGround.cs`): one body of facets, a strip for every three years, every industry a ridge, every layer a terrace, cut off at the year shown. It hides what is behind it. Row `wave.land` of the table says how bright it is in a view.
 - **The table** (`Emphasis/EmphasisTable.cs`): in the hill views everything is 0 that is neither the ground nor the view's subject. This is the place to decide what a view shows.

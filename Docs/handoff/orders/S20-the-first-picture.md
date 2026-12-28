@@ -30,4 +30,4 @@ One place is left free for the note that passes by ("Oxygen fills the air"). It 
 
 ## Where it stands
 
-**Open.** Begun on 22 December 2026 and stopped the same evening, before anything was built or tested. The draft lies on the local branch `forms-space` and is in no build. Whoever takes it up may start from it or from nothing.
+**Done** on 27 December 2026 with order S23: `Core/FirstGlance.cs` lets at most fourteen names stand while the camera rests. The draft of 22 December was not needed and is gone.

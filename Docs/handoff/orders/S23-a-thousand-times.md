@@ -27,7 +27,7 @@ Today the steps are 180, 5,000, 3,000, 30, 6,000, 100, 5,000 times. From now on 
 
 ## B · The first picture has at most fourteen names
 
-That is order [S20](S20-the-first-picture.md). Do it now, with one change: with the new blades the sizes are *Everything we can see · Milky Way · The Sun · A village*. Your draft of 22 December lies on the branch `forms-space`; start from it or from nothing.
+That is order [S20](S20-the-first-picture.md). Do it now, with one change: with the new blades the sizes are *Everything we can see · Milky Way · The Sun · A village*.
 
 ## C · Room before the beginning
 

@@ -90,7 +90,7 @@ namespace Why.UI
                 Row("Right drag", "turn the view, higher or lower"),
                 Row("Shift + drag", "slide the view sideways, up or down (or the middle button)"),
                 Row("Scroll", "go to what is under the cursor, and back"),
-                Row("W A S D   Q E", "move"),
+                Row("W A S D   Q E", GraphScene.IsEconomy || GraphScene.IsPersonal ? "move" : "move; not in The rules or at the ring"),
                 Row("+   -", "zoom in / out"),
                 Row("Tab", GraphScene.IsEconomy || GraphScene.IsPersonal ? "back to the universe (or use the bottom bar)"
                     : "to the present, and back to where you were"),

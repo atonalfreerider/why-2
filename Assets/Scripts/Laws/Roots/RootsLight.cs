@@ -259,27 +259,43 @@ namespace Why.Laws
 
         // ------------------------------------------------------------------ Go there
 
-        bool CanGo(Law law) => law != null && built && GraphRoot.Instance != null && !GraphRoot.Instance.TourActive;
+        bool CanGo(Law law)
+        {
+            GraphRoot root = GraphRoot.Instance;
+            if (law == null || !built || root == null || root.TourActive) return false;
+            ViewPreset to = GoesTo(law, out int question), open = root.CurrentPreset;
+            // no button where it would lead to what is open already
+            return open == null || open.Id != to.Id || to.Id == RootsFrame.View && question != look;
+        }
 
-        /// <summary>A flight to the moment a law began to rule: to the view of time that holds it closest; for one that holds from the
-        /// beginning, to its root.</summary>
+        /// <summary>A flight to the moment a law began to rule.</summary>
         void Go(Law law)
         {
             GraphRoot root = GraphRoot.Instance;
             if (law == null || root == null) return;
-            double ago = law.YearsAgo;
+            ViewPreset to = GoesTo(law, out int question);
+            if (to.Id == RootsFrame.View) Look(question, 2.2f);
+            else root.Focus(to);
+        }
+
+        /// <summary>Where "Go there" leads: for a law that holds from the beginning to its root ("The rules", near that question), else to
+        /// the view of time that holds its first moment closest.</summary>
+        ViewPreset GoesTo(Law law, out int question)
+        {
+            question = -1;
             if (law.from.HasValue && law.from.Value < Beginning)
             {
-                int q = law.Forms.Count > 0 ? Array.FindIndex(data.questions, x => x.id == law.Forms[0].question) : -1;
-                Look(q, 2.2f);
-                return;
+                if (law.Forms.Count > 0) question = Array.FindIndex(data.questions, x => x.id == law.Forms[0].question);
+                return ViewPresets.Get(RootsFrame.View);
             }
 
+            double ago = law.YearsAgo;
             ViewPreset best = null;
             double span = double.MaxValue;
             foreach (ViewPreset p in ViewPresets.All)
             {
-                if (p.Polar || p.Id == RootsFrame.View || p.YaOld < ago * 1.02 || p.YaNew > ago * 0.98) continue;
+                // (no margin reaches back past the beginning of time: a view that starts there holds the first moments)
+                if (p.Polar || p.Id == RootsFrame.View || p.YaOld < Math.Min(ago * 1.02, DeepTime.AgeU) || p.YaNew > ago * 0.98) continue;
                 double width = Math.Log((p.YaOld + p.LogOffset) / (p.YaNew + p.LogOffset));
                 // the fewer years it spreads over, the closer it holds the moment
                 double wide = (p.YaOld - p.YaNew) * Math.Max(width, 0.1);
@@ -288,7 +304,9 @@ namespace Why.Laws
                 best = p;
             }
 
-            root.Focus(best ?? ViewPresets.Initial);
+            // from about one to four billion years ago no unrolled view holds the moment: "Life", which is rolled up, does
+            if (best == null && ago > 9e8 && ago < 4.3e9) best = ViewPresets.Get("life");
+            return best ?? ViewPresets.Initial;
         }
     }
 }

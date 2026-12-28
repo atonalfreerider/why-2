@@ -298,7 +298,7 @@ namespace Why.Frontier
             strand.Apply(false, false);
             float ring = RingRadius(Breadth), ahead = Self.Owns ? Mathf.Clamp(0.35f * Breadth, 1.0f, 1.5f) : Mathf.Clamp(2.0f + 0.3f * (Breadth - 2), 2.0f, 2.4f);
             Material m = material;
-            // past the round of somebody's slice it only runs by (-1): no ring, no cord, nothing into their head
+            // past the crown of somebody's firm it only runs by (-1): no ring, no cord, nothing into their head
             m.SetVector(RiverId, new Vector4(Breadth, Thick, ahead, Self.Work.Parts > 0 ? -1 : Self.Owns ? 1 : 0));
             m.SetVector(RingId, new Vector4(RingAhead, ring, Ring(Shift, Breadth).y - Shift.y, Rise));
             m.SetVector(FadeId, new Vector4(Gone, Whole, 22, Rest * Arrived));

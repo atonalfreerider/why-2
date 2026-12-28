@@ -334,6 +334,8 @@ namespace Why
             if (Turns is Vector2 tilts)
             {
                 TurnAbout(mouse, overUi, delta, tilts);
+                // + and - come nearer here as everywhere; moving sideways stays off
+                if (!overUi && !UI.HudKit.TypingInField()) ZoomKeys(kb);
                 return;
             }
 
@@ -400,11 +402,17 @@ namespace Why
                     UserActive = true;
                 }
 
-                if (kb.equalsKey.isPressed || kb.numpadPlusKey.isPressed) Zoom(Mathf.Exp(-1.5f * GraphTime.Delta));
-                if (kb.minusKey.isPressed || kb.numpadMinusKey.isPressed) Zoom(Mathf.Exp(1.5f * GraphTime.Delta));
+                ZoomKeys(kb);
             }
 
             if (UserActive && Keep != null) pose = Keep(before, pose);
+        }
+
+        void ZoomKeys(Keyboard kb)
+        {
+            if (kb == null) return;
+            if (kb.equalsKey.isPressed || kb.numpadPlusKey.isPressed) Zoom(Mathf.Exp(-1.5f * GraphTime.Delta));
+            if (kb.minusKey.isPressed || kb.numpadMinusKey.isPressed) Zoom(Mathf.Exp(1.5f * GraphTime.Delta));
         }
 
         /// <summary>A drag turns about what stands in the middle, the wheel comes nearer to it (<see cref="Turns"/>).</summary>

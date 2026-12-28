@@ -56,6 +56,9 @@ namespace Why.Laws
         /// <summary>"Go there" was pressed in this very moment; the flight it began is still under way; the view the card stands in.</summary>
         bool leads, flies;
         string view;
+
+        /// <summary>The card offers the way to its law's time: not where that time is what one looks at.</summary>
+        bool offered;
         float width;
 
         public override int Order => 62;
@@ -306,7 +309,8 @@ namespace Why.Laws
                 return;
             }
 
-            if (layoutVersion != ScreenLayout.Version || Mathf.Abs(Director.PanelPlacement.LegendTop - keyTop) > 1) Fill(false);
+            // (the button to a law's time goes once that time is what one looks at)
+            if (layoutVersion != ScreenLayout.Version || Mathf.Abs(Director.PanelPlacement.LegendTop - keyTop) > 1 || offered != (LawDesk.CanGo?.Invoke(law) == true)) Fill(false);
             if (FrontierState.Placing)
             {
                 LawDesk.Show(null);
@@ -515,7 +519,8 @@ namespace Why.Laws
             });
             y = Kin(l, y, inner);
             y = Rest(l, y, inner);
-            if (LawDesk.CanGo?.Invoke(l) == true)
+            offered = LawDesk.CanGo?.Invoke(l) == true;
+            if (offered)
             {
                 Button go = HudKit.Button(into, "Go", "Go there", 16, () =>
                 {

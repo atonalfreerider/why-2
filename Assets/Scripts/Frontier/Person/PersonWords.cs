@@ -247,13 +247,13 @@ namespace Why.Frontier
         static string First => PersonRoot.Upright ? Broadly : Lines[0];
 
         static readonly string Mine = Say("Each road is a way your life could go.", "The broader it is, the likelier."), Either = Say("Each road is a way a life could go.", "The broader it is, the likelier."), Night = Say("Asleep, the mind holds nothing.", "Only what they own goes on."), Dry = Say("What is owned catches by itself.", "It pays while they sleep."), Choose = Say("Up: more money runs past.", "To the right: harder to replace."), Whom = Say("Beside whom?", "To the right: harder to replace."),
-            Beside = Say("The same day, two rivers.", "What each mind holds, stays."), Slice = Say("One works with one mind.", "One owns a slice of what others do."),
+            Beside = Say("The same day, two rivers.", "What each mind holds, stays."), Slice = Say("One works with one mind.", "One owns a share of what others do."),
             Errands = Say("Helpers run the errands.", "A person still says yes."), ErrandsMine = Say("Helpers run your errands.", "You still say yes.");
 
         static string firm;
         static int firmOf = -1;
 
-        /// <summary>Of whoever owns a slice of a giant firm: how many of its parts in a hundred, from the data.</summary>
+        /// <summary>Of whoever owns a share of a giant firm: how many of its parts in a hundred, from the data.</summary>
         static string Firm(PersonSelf s)
         {
             int of = s.Work.Parts * 2 + (s.You ? 1 : 0);
@@ -294,7 +294,7 @@ namespace Why.Frontier
         static string LightIs()
         {
             if (PersonState.Choosing) return "The light is what stays in a year";
-            // at the first glance of a slice the picture is the round, and the line says how to read it
+            // at the first glance of a share the picture is the crown, and the line says how to read it
             PersonSelf one = PersonState.Self;
             if (one != null && one.Work.Parts > 0 && PersonState.Beside == null && FrontierState.Lens == Lens.People) return one.You ? "The crown is the firm. Gold is what you own of it." : "The crown is the firm. Gold is what they own of it.";
             switch (FrontierState.Lens)
@@ -519,14 +519,14 @@ namespace Why.Frontier
             float size = PersonRoot.Larger;
             whoText = Wrapped(NameOf(s), tall ? 17 : 28) + (s.Own != null ? Small + Wrapped(DoesWhat(s), tall ? 20 : 34) : "");
             string sum = $"\u2248{Dollars(s.Keeps)} a year";
-            sliceText = s.Work.Parts > 0 ? $"{(s.You ? "Your" : "Their")} slice" : null;
+            sliceText = s.Work.Parts > 0 ? $"{(s.You ? "Your" : "Their")} share" : null;
             stayText = s.Asleep && !s.Owns
                 ? Big(Stays(s)) + Small + (s.Does[net.Out("capital").Index] ? $"savings bring {Nightly(s.Saved * 0.067 / 365)} a night" : "until they wake")
                 : s.Work.Parts > 0 ? Big(sum) + "\n<size=86%>" + Wrapped(RunPast(s), tall ? 24 : 30) + "\n" + MoatOf(s, tall ? 24 : 30)
                 : Big(Stays(s)) + "\n" + sum + "\n<size=86%>" + MoatOf(s, tall ? 24 : 30);
             stayWide = Broad(stayText, 17 * size);
             stayHigh = High(stayText, 17 * size);
-            // of the owner of a slice only what it pays: at the foot the long block would lie on the roots
+            // of the owner of a share only what it pays: at the foot the long block would lie on the roots
             shortText = s.Asleep && !s.Owns ? null : s.Work.Parts > 0 ? Big(sum) + $"\n<size=86%>{Moat(s.MoatIs, s.MoatYears)}"
                 : s.Owns ? null : Wrapped(NameOf(s), 20) + "\n" + Big(Stays(s)) + $"\n{sum}\n<size=86%>{Moat(s.MoatIs, s.MoatYears)}";
             shortWide = shortText != null ? Broad(shortText, 17 * size) : 0;
@@ -824,7 +824,7 @@ namespace Why.Frontier
             // helpers fly where the name stands; the line under the heading has it too
             Who(s, cast, words && (first && !PersonAgents.Speaks || ahead && !owns) && !tall && !asleep && !far, high);
             Stay(s, words && (first || power || inside), first, power, far, tall, s.Asleep, bankAt, power ? PersonRoot.Spot(under, top + stayHigh / 2) : inside && !tall && cast != null ? Hand(cast, owns) : default);
-            // where it is said how much of the firm is theirs, the ring says it: beside its gold slice stands the count
+            // where it is said how much of the firm is theirs, the crown says it: beside its gold plates stands the count
             bool sliced = s.Work.Parts > 0;
             Put(thing, words && (first && !sliced || inside && sliced) && owns && !aside && cast?.Two[0].Self != null, sliced ? sliceText : s.You ? "What you own" : "What they own", cast?.Two[0].Self == null ? default : sliced ? PersonRoot.Upright ? Below(cast.Two[0].Ring, -cast.Two[0].RingRadius - 0.13f, 118) : Below(cast.Two[0].Ring, cast.Two[0].RingRadius + 0.04f, 118) : s.Asleep ? Below(cast.Two[0].Ring, -cast.Two[0].RingRadius - 0.14f, 118) : Below(cast.Two[0].Ring, cast.Two[0].RingRadius + 0.06f, 118), Vector2.zero);
             // what runs on stands where the river comes out behind the head
@@ -1072,7 +1072,7 @@ namespace Why.Frontier
         {
             LabelSpec l = two[0].Stay;
             Side(l, power && !(tall && s.Owns) ? TextAlignmentOptions.Right : TextAlignmentOptions.Left);
-            // on a tall screen whoever owns a slice stands in the middle of the foot, and near to them fills it: left of them, or up under what runs past
+            // on a tall screen whoever owns a share stands in the middle of the foot, and near to them fills it: left of them, or up under what runs past
             bool sliced = tall && s.Work.Parts > 0 && PersonState.Beside == null && PersonRoot.Aside <= 0.5f;
             Vector3 at = power ? column : sliced ? PersonRoot.Spot(24, FrontierState.Lens == Lens.Money ? 340 + pastHigh / 2 + 20 + stayHigh / 2 : Foot - stayHigh / 2) : tall ? PersonRoot.Aside > 0.5f ? PersonRoot.Spot(24, 612) : PersonRoot.Spot(s.Owns ? 304 : first ? Mathf.Min(PersonRoot.Seen(new Vector3(bankAt + 0.16f, 0, 0.05f)).x, PersonRoot.Width - stayWide - 20) : 84, Foot - stayHigh / 2)
                 : far && first ? PersonRoot.Spot(PersonRoot.Width - stayWide - 40, 330) : !first ? PersonRoot.Aside > 0.5f || far ? PersonRoot.Spot(24, 340 + pastHigh / 2 + 20 + stayHigh / 2) : column
@@ -1098,7 +1098,7 @@ namespace Why.Frontier
             {
                 string id = PersonState.Net.Outputs[i].id;
                 bool kin = id == "kin-care", does = s.Does[i], near = i == PersonHandles.Over || i == PersonState.Touched, shown = ahead && (near || field != null && field.Moves(i) || id == s.Work.First) || first && does && !kin && Lit(id, s);
-                // beside the round of a slice nothing they put out is named until one reaches for it, and no child stands there
+                // beside the crown nothing they put out is named until one reaches for it, and no child stands there
                 if (s.Work.Parts > 0 && !near && (first || kin)) shown = false;
                 // while helpers speak only the name one reaches for comes forward; a child's words stand beside the child and stay
                 if (PersonAgents.Speaks && !near && !(kin && does)) shown = false;

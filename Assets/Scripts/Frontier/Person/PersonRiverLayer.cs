@@ -146,20 +146,20 @@ namespace Why.Frontier
             p2.y = Mathf.Max(p2.y, Mathf.Min(head + over - 0.05f, p3.y));
         }
 
-        // past somebody who owns a slice of the firm: the middle of the round it runs behind, and how broad it is there
+        // past somebody who owns a share of the firm: the middle of the crown it runs behind, and how broad it is there
         static bool by;
         static Vector3 behind;
         static float narrow, looks;
 
-        /// <summary>Metres over which it goes off behind the round, the way it goes there (away from the eye, to the left and up), and is gone.</summary>
+        /// <summary>Metres over which it goes off behind the crown, the way it goes there (away from the eye, to the left and up), and is gone.</summary>
         const float Off = 1.2f;
 
-        /// <summary>Drawn together behind the round its strands lie on one another and would add up to white: there each gives so much light.</summary>
+        /// <summary>Drawn together behind the crown its strands lie on one another and would add up to white: there each gives so much light.</summary>
         const float Squeezed = 0.4f;
 
         static readonly Vector3 Away = new Vector3(-0.55f, 0.16f, 0.82f).normalized;
 
-        /// <summary>The river does not run into this head: it comes from the Tree, runs behind the round at this place and goes off behind it.</summary>
+        /// <summary>The river does not run into this head: it comes from the Tree, runs behind the crown at this place and goes off behind it.</summary>
         public static void By(bool on, Vector3 disc, float radius, float breadth)
         {
             by = on;
@@ -199,7 +199,7 @@ namespace Why.Frontier
                     light = Squeezed * (1 - Mathf.SmoothStep(0, 1, gone / Off));
                 }
 
-                // where one looks ahead the round is put away, and the river ends well before where it stood
+                // where one looks ahead the crown is put away, and the river ends well before where it stood
                 light *= 1 - looks;
                 return;
             }

@@ -416,8 +416,8 @@ namespace Why.Axis
                 if (first) label.Hidden = false;
                 else if (label.Hidden ? fade > LabelShowAbove : fade < LabelHideBelow) label.Hidden = !label.Hidden;
                 if (label.Hidden) continue;
-                PlaceLabel(i, label, cam);
-                if (!first && AtFoot(i, label, ui))
+                Vector2 atMark = PlaceLabel(i, label, cam);
+                if (!first && AtFoot(i, label, atMark, ui))
                 {
                     // the blades' feet run into the line without a mark
                     label.Hidden = true;
@@ -435,10 +435,10 @@ namespace Why.Axis
         }
 
         /// <summary>True where a mark's words would stand beside the foot of a blade.</summary>
-        bool AtFoot(int i, LabelSpec label, float ui)
+        bool AtFoot(int i, LabelSpec label, Vector2 atMark, float ui)
         {
             if (feet.Count == 0) return false;
-            Vector2 middle = (Vector2)screen[i] + label.PixelOffset * ui, half = new Vector2(0.5f * LabelWidth(label), 0.6f * label.SizePx) * ui;
+            Vector2 middle = (Vector2)screen[i] + atMark * ui, half = new Vector2(0.5f * LabelWidth(label), 0.6f * label.SizePx) * ui;
             foreach (Vector2 foot in feet)
             {
                 float x = Mathf.Max(0, Mathf.Abs(foot.x - middle.x) - half.x), y = Mathf.Max(0, Mathf.Abs(foot.y - middle.y) - half.y);
@@ -535,11 +535,11 @@ namespace Why.Axis
         /// at 12 o'clock and in unrolled views, above it at 6 o'clock, left of it along the human branch.
         /// Its fallback is the same place right against the tick (<see cref="FallbackOverlapPx"/>).
         /// </summary>
-        void PlaceLabel(int i, LabelSpec label, Camera cam)
+        Vector2 PlaceLabel(int i, LabelSpec label, Camera cam)
         {
             Vector3 d = label.Data;
             Vector3 end = cam.WorldToScreenPoint(GraphWarp.ToWorld(d));
-            if (end.z <= 0) return;
+            if (end.z <= 0) return label.PixelOffset;
 
             Vector2 dir = Direction(screen[i], end, new Vector2(0, -1));
             // in the first picture 1000 BCE (its weight there is 9) stands right of the line: left of it is kept empty
@@ -557,6 +557,20 @@ namespace Why.Axis
 
             label.PixelOffset = offset;
             label.Fallbacks[0] = offset - dir * (LabelGapPx + FallbackOverlapPx * Mathf.Abs(dir.y));
+            if (!nudge[i]) return offset;
+
+            // the roots, small beside the clock, grow out of the Big Bang: its date keeps off their wood
+            float ui = LabelSystem.UiScale;
+            Vector2 half = new Vector2(halfW, halfH) * ui;
+            float Off(Vector2 at) => Laws.RootsLayer.ClearOfWood(cam, new Rect((Vector2)screen[i] + at * ui - half, 2 * half), 8 * ui) / ui;
+            float off = Off(offset);
+            // (whether the mark stands at a blade's foot is asked of its own place, not of where the wood sends it)
+            if (off <= 0) return offset;
+            label.PixelOffset = offset + new Vector2(off, 0);
+            // a name on the arc beside it may want the same room: then the date stands a line higher up the wood
+            Vector2 high = offset + new Vector2(0, 2 * halfH);
+            label.Fallbacks[0] = high + new Vector2(Off(high), 0);
+            return offset;
         }
 
         /// <summary>Label width in reference pixels (the label system's own estimate once it has seen the label).</summary>

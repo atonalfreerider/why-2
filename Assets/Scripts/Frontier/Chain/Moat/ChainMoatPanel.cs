@@ -115,7 +115,8 @@ namespace Why.Frontier
             says = Says(n);
             tried.text = string.IsNullOrEmpty(m.tried) ? "" : m.tried + ".";
             source.text = (m.Any ? "The years are judged from who tried and what became of it, not measured. The market does not price it so. " : "") + (string.IsNullOrEmpty(m.source) ? "" : "Source: " + m.source + ".");
-            back.Text.text = "\u2039 Back to " + (n.Brief ?? n.name);
+            // a short name whole: "Doctors and nurses" are not "Doctors"
+            back.Text.text = "\u2039 Back to " + (n.Said.Length < 25 ? n.Said : n.Brief);
             buyer = Next(n, true);
             seller = Next(n, false);
         }

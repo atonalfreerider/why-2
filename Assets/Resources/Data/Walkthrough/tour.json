@@ -1034,7 +1034,7 @@
     {
       "id": "smv_scale",
       "title": "One line, many people",
-      "text": "No screen could draw hundreds of millions of Americans, so each line stands for N people - watch the count on screen change as you zoom. Higher-value lines run nearest the center line between the two halves, and married couples are drawn in toward it, side by side.",
+      "text": "No screen could draw hundreds of millions of Americans, so each line stands for many people - watch the count on screen change as you zoom. Higher-value lines run nearest the center line between the two halves, and married couples are drawn in toward it, side by side.",
       "focus": "smv",
       "anchor": "smv:us",
       "highlight": [

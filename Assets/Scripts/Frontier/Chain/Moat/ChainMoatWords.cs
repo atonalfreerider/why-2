@@ -26,8 +26,9 @@ namespace Why.Frontier
 
         public const string Anyone = "anyone can do it";
 
-        /// <summary>"too costly to leave"; of no kind: "anyone can do it".</summary>
-        public static string Kind(string kind) => kind != null && Known.TryGetValue(kind, out (string says, int ink) k) ? k.says : Anyone;
+        /// <summary>"too costly to leave"; of no kind: "anyone can do it". Whose it is matters for people, who have no users.</summary>
+        public static string Kind(string kind, string of = null) => kind == "learning" && of == "doctors-nurses" ? "they learn from every patient"
+            : kind != null && Known.TryGetValue(kind, out (string says, int ink) k) ? k.says : Anyone;
 
         /// <summary>The colour of a kind, light enough to read as type.</summary>
         public static Color Ink(string kind) => Types[kind != null && Known.TryGetValue(kind, out (string says, int ink) k) ? k.ink : 0];
@@ -97,8 +98,8 @@ namespace Why.Frontier
             ChainField.Moat m = ChainField.Now?.Of(n);
             if (m == null) return null;
             if (!m.Any || m.kinds.Length == 0) return Anyone;
-            string said = Kind(m.kinds[0]);
-            for (int i = 1; i < m.kinds.Length && i < 3; i++) said += ", " + Kind(m.kinds[i]);
+            string said = Kind(m.kinds[0], m.id);
+            for (int i = 1; i < m.kinds.Length && i < 3; i++) said += ", " + Kind(m.kinds[i], m.id);
             return said;
         }
 

@@ -18,7 +18,7 @@ CHANGES = [dict(what="S is 2.0 at clocks before 1967, 2.3 from 1967, 3.0 from 19
                 why="the sum as the plan words it, written out", seen_score=False)]
 NOTE = ("The early clocks see carbon dioxide from ice that was measured only decades later, and temperatures as NASA has adjusted them today; "
         "a forecaster of 1940 had neither. The gas from ice is a smoothed line and knows a little of the years after the clock; with the single ice points "
-        "up to the clock alone the blanket would miss 0.14 instead of 0.13 K. What it had wrong was the pace of the gas, not the warmth for each doubling.")
+        "up to the clock alone the air that holds the warmth would miss 0.14 °C instead of 0.13 °C. What it had wrong was the pace of the gas, not the warmth for each doubling.")
 
 HERE = pathlib.Path(__file__).resolve().parent
 

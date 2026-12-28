@@ -225,7 +225,7 @@ namespace Why.Frontier
             {
                 bool there = m.Any && k < m.kinds.Length;
                 kinds[k].Color = there ? ChainMoatWords.Ink(m.kinds[k]) : Color.white;
-                Set(kinds[k], there ? Broken(ChainMoatWords.Kind(m.kinds[k]), letters) : m.Any || k > 0 ? "" : ChainMoatWords.Anyone, Kinds);
+                Set(kinds[k], there ? Broken(ChainMoatWords.Kind(m.kinds[k], m.id), letters) : m.Any || k > 0 ? "" : ChainMoatWords.Anyone, Kinds);
             }
 
             if (!m.Any) kinds[0].Color = ChainMoatWords.Ink(null);

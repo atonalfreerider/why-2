@@ -59,7 +59,7 @@ namespace Why.UI
             });
 
             // over the universe's bright lines and names less would let them through the sheet's own words
-            panel = HudKit.FramedPanel(root, "Panel", GraphScene.IsEconomy || GraphScene.IsPersonal ? 0.94f : 1f, true);
+            panel = HudKit.FramedPanel(root, "Panel", GraphScene.IsEconomy ? 0.94f : 1f, true);
 
             title = HudKit.Line(panel, "Title", "Exploring the graph", HudKit.SizeTitle,
                 GraphStyle.Text, FontStyles.Bold);

@@ -306,7 +306,7 @@ namespace Why.Personal
                 Vector2 p = line;
                 if (map.Upright)
                 {
-                    float left = HudKit.PortraitMargin, right = size.x - box.x - 10;
+                    float left = HudKit.PortraitMargin, right = size.x - box.x - 12;
                     var tries = new Vector2(left, line.y);
                     for (int k = 0; k < 4; k++)
                     {
@@ -377,7 +377,9 @@ namespace Why.Personal
             // over their light
             Vector2 top = LifeBits.OnCanvas(cam, canvas, new Vector3(LightX, BeamHigh, 0));
             Vector2 p = top, a = dateBox, b = countBox;
-            float half = Mathf.Max(a.x, b.x) * 0.5f, highestUp = size.y - (map.Upright ? 150 : 70), tall = a.y + b.y - 2;
+            float half = Mathf.Max(a.x, b.x) * 0.5f, tall = a.y + b.y - 2;
+            // upright the heading and its sentences reach from side to side: the words stay a line under them
+            float highestUp = size.y - (map.Upright ? Mathf.Max(150, LifeFrame.CardTop + tall + 6) : 70);
             if (p.y > highestUp)
             {
                 // where one of the hundred climbs to the top of the screen, the words stand just beside those they would cover
@@ -412,7 +414,7 @@ namespace Why.Personal
             RectTransform over_ = endWord.rectTransform;
             if (endWord.enabled && p.y < over_.anchoredPosition.y + over_.sizeDelta.y + 4 && p.y + tall > over_.anchoredPosition.y - 4)
                 p.x = Mathf.Min(p.x, over_.anchoredPosition.x - over_.pivot.x * over_.sizeDelta.x - half - 14);
-            p.x = Mathf.Clamp(p.x, half + 8, size.x - half - 8);
+            p.x = Mathf.Clamp(p.x, half + (map.Upright ? 12 : 8), size.x - half - (map.Upright ? 12 : 8));
 
             // no line of height runs through them: they stand just over the one that would, or under it where there is no room
             float wanted = 0;
@@ -422,7 +424,7 @@ namespace Why.Personal
                 Vector2 from = LifeBits.OnCanvas(cam, canvas, new Vector3(map.X0, up, 0)), to = LifeBits.OnCanvas(cam, canvas, new Vector3(map.X1, up, 0));
                 float line = Mathf.LerpUnclamped(from.y, to.y, (p.x - from.x) / Mathf.Max(1, to.x - from.x));
                 if (line < p.y - 3 || line > p.y + tall + 3) continue;
-                wanted = (line + 5 + tall < size.y - (map.Upright ? 120 : 14) ? line + 5 : line - tall - 5) - p.y;
+                wanted = (line + 5 + tall < size.y - (map.Upright ? LifeFrame.CardTop : 14) ? line + 5 : line - tall - 5) - p.y;
                 break;
             }
 

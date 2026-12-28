@@ -57,9 +57,10 @@ function worthOf(file, set, told, lives) {
   const middle = name => { const row = about.rows.find(r => r.name === name); if (!row) throw new Error("no row of page.worth is called " + name); return walk(times(set, row.times ?? {}), plan, { lives }).money[59][2]; };
   const usual = walk(set, plan, { lives }).money[59][2], with_ = middle(told.row), shut = told.closes ? middle(told.closes) : null;
   const n = v => v / usual >= 1.5 ? String(Math.round(v / usual)) : (v / usual).toFixed(1);
-  const outcome = usual > 0 && with_ > 0 ? `keeps about ${n(with_)} times as much after five years` + (shut > 0 ? `, or ${n(shut)} times if ${told.closing}` : "")
-    : `has kept ${usd(with_)} after five years instead of ${usd(usual)}` + (shut !== null ? `, or ${usd(shut)} if ${told.closing}` : "");
-  return `On the way \u201c${plan.name}\u201d: if ${told.if}, the middle life ${outcome}.`;
+  const outcome = usual > 0 && with_ > 0 ? `keeps about ${n(with_)} times as much after five years` : `has kept ${usd(with_)} after five years instead of ${usd(usual)}`;
+  // two short sentences: what it does, and what is left of that where the place closes
+  const closed = shut === null ? "" : usual > 0 && with_ > 0 ? (shut > 0 ? ` If ${told.closing}: ${n(shut)} times.` : "") : ` If ${told.closing}: ${usd(shut)}.`;
+  return `On the way \u201c${plan.name}\u201d: if ${told.if}, the middle life ${outcome}.${closed}`;
 }
 
 export function ahead(file, { lives = 4000, shown = 100 } = {}) {

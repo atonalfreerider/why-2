@@ -162,9 +162,16 @@ namespace Why.Laws
             return -1;
         }
 
-        static void Show(Word w, float alpha)
+        float under;
+
+        /// <summary>The picture has been moved by hand. Upright a word then stands no farther than this from what it speaks of.</summary>
+        bool byHand;
+
+        const float ByItsLimb = 130;
+
+        void Show(Word w, float alpha)
         {
-            bool on = alpha > 0.01f && w.Stands;
+            bool on = alpha > 0.01f && w.Stands && w.Place.y >= under;
             if (w.At.gameObject.activeSelf != on) w.At.gameObject.SetActive(on);
             if (on && w.Group.alpha != alpha) w.Group.alpha = alpha;
         }
@@ -221,6 +228,7 @@ namespace Why.Laws
             int look = layer.Looking;
             float scale = Mathf.Max(canvas.scaleFactor, 1e-3f);
             Vector2Int screen = new Vector2Int(cam.pixelWidth, cam.pixelHeight);
+            byHand = !rig.Flying && !RootsLayer.Same(rig.Pose, rig.Home);
             // (a far corner of the fan tells whether the roots themselves are still on their way)
             Vector3 probe = layer.World(layer.Placed(new Vector3(-6, -5, 0)));
             // (the names of a near look keep left of a law's card: when it comes or goes they are placed anew, also in a view moved by hand)
@@ -250,6 +258,8 @@ namespace Why.Laws
             bool here = laid;
             whole = Mathf.MoveTowards(whole, look < 0 && here ? full : 0, dt * 3);
             close = Mathf.MoveTowards(close, look >= 0 && here ? full : 0, dt * 3);
+            // upright a law's card comes up from below: a word that would be cut by its edge is away
+            under = ScreenLayout.IsPortrait && LawCard.Current != null && LawCard.Current.Open ? LawCard.Current.OnScreen.yMax / scale : 0;
             Show(bang, whole);
             Show(follow, whole);
             Show(could, whole);
@@ -347,17 +357,21 @@ namespace Why.Laws
             room.Take(new Rect(middle - new Vector2(stone * 0.8f, stone * 1.15f), new Vector2(stone * 1.6f, stone * 2.3f)));
             // and the end of the red line that comes out of it on the left
             room.Take(new Rect(middle.x - 2.6f * stone, middle.y - 5, 2.6f * stone, 10));
-            Seek(bang, middle, 12, 260, screen);
+            // (a word speaks of a point: moved nearer by hand, where the point has left the picture the word is away)
+            var picture = new Rect(Vector2.zero, screen);
+            if (picture.Contains(middle)) Seek(bang, middle, 12, Mathf.Min(260, Farthest(screen)), screen);
 
             // what can follow: by the cone; the other universes: by the far ends of their lines
-            Seek(follow, On(cam, layer.World(layer.Placed(new Vector3(0.95f, 1.05f, 0))), scale), 12, 200, screen);
+            Vector2 ahead = On(cam, layer.World(layer.Placed(new Vector3(0.95f, 1.05f, 0))), scale);
+            if (picture.Contains(ahead)) Seek(follow, ahead, 12, Mathf.Min(200, Farthest(screen)), screen);
             Vector3 end = Vector3.zero;
             foreach (RootsData.Other o in data.others)
             {
                 if (o.Points.Length >= 4 && o.Points[o.Points.Length - 1].x > end.x) end = o.Points[o.Points.Length - 1];
             }
 
-            if (end.x > 0) Seek(could, On(cam, layer.World(layer.Placed(end)), scale), 12, 320, screen);
+            Vector2 far = end.x > 0 ? On(cam, layer.World(layer.Placed(end)), scale) : new Vector2(-1, -1);
+            if (picture.Contains(far)) Seek(could, far, 12, Mathf.Min(320, Farthest(screen)), screen);
 
             // whose root lies where: for the questions, which get their places next
             points.Clear();
@@ -398,14 +412,14 @@ namespace Why.Laws
             int all = questions.Length, q = step < all ? step : order[step - all];
             if (step >= all)
             {
-                if (hard[q] < float.MaxValue && Look(questions[q], Fork(layer, cam, scale, q), 0, screen.magnitude, q, screen, out Vector2 spot) < float.MaxValue) Set(questions[q], spot, Aside);
+                if (hard[q] < float.MaxValue && Look(questions[q], Fork(layer, cam, scale, q), 0, Farthest(screen), q, screen, out Vector2 spot) < float.MaxValue) Set(questions[q], spot, Aside);
                 return step == 2 * all - 1;
             }
 
             // a root that has left the picture has no name in it
             bool seen = false;
             for (int i = 0; i < points.Count && !seen; i++) seen = owners[i] == q && new Rect(Vector2.zero, screen).Contains(points[i]);
-            hard[q] = seen ? Look(questions[q], Fork(layer, cam, scale, q), 0, screen.magnitude, q, screen, out alone[q]) : float.MaxValue;
+            hard[q] = seen ? Look(questions[q], Fork(layer, cam, scale, q), 0, Farthest(screen), q, screen, out alone[q]) : float.MaxValue;
             if (step < all - 1) return false;
             bool clash = false;
             for (int a = 0; a < all; a++)
@@ -427,6 +441,8 @@ namespace Why.Laws
 
             return true;
         }
+
+        float Farthest(Vector2 screen) => byHand && ScreenLayout.IsPortrait ? ByItsLimb : screen.magnitude;
 
         /// <summary>The air a question keeps on each side.</summary>
         static readonly Vector2 Aside = new Vector2(8, 4);

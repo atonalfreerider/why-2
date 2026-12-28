@@ -614,7 +614,7 @@ namespace Why.Laws
         bool Stands(CameraRig rig) => Same(rig.Flying ? rig.Home : rig.Pose, lookPose);
 
         /// <summary>Whether two poses show the same picture.</summary>
-        static bool Same(CameraPose at, CameraPose to)
+        internal static bool Same(CameraPose at, CameraPose to)
         {
             float near = 0.01f * to.Distance;
             return (at.Target - to.Target).magnitude < near && Mathf.Abs(at.Distance - to.Distance) < near &&
@@ -810,6 +810,8 @@ namespace Why.Laws
                 // a law's card closes first
                 if (LawDesk.Shown != null) LawDesk.Show(null);
                 else if (look >= 0) Look(-1, 1.3f);
+                // the whole picture moved by hand: back to all of it
+                else if (!rig.Flying && !Same(rig.Pose, rig.Home)) root.Focus(RootsFrame.View, 1.3f);
             }
         }
 

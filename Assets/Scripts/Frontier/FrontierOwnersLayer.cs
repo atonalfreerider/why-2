@@ -150,7 +150,7 @@ namespace Why.Frontier
                 {
                     Text = $"{o.Name} {FrontierSky.Fortune}{FrontierLaw.Money(o.Billions * 1e9, 3)}</color>", Priority = lone ? 6 : 4, Rank = o.Billions, SizePx = lone ? 14 : 12.5f,
                     Color = FrontierSky.Rich, Plate = FrontierSky.Shade, OnClick = () => FrontierSky.Click(me.Pick)
-                }, o.Tile, o.U, o.V, o.Steps, o.Radius) { Who = o.Who };
+                }, o.Tile, o.U, o.V, o.Steps, o.Radius) { Who = o.Who, Zone = o.Zone };
                 FrontierLabels.Add(this, n.Spec, o.Tile, o.U, o.V, o.Steps, when: () => n.Shown);
             }
 
@@ -162,7 +162,7 @@ namespace Why.Frontier
                 FrontierSky.Name n = counts[l.Order] = new FrontierSky.Name(new LabelSpec
                 {
                     Text = $"{l.Count:N0} billionaires", Priority = 5, Rank = l.Count, SizePx = 13, Color = FrontierSky.Rich, Plate = FrontierSky.Shade, OnClick = () => FrontierSky.Click(me.Pick)
-                }, l.Tile, l.U, l.V, l.Steps, l.Spread, FrontierSky.Around);
+                }, l.Tile, l.U, l.V, l.Steps, l.Spread, FrontierSky.Around) { Zone = l.Zone };
                 FrontierLabels.Add(this, n.Spec, l.Tile, l.U, l.V, l.Steps, when: () => n.Shown);
             }
 
@@ -1129,6 +1129,9 @@ namespace Why.Frontier
 
             public const int Nobody = int.MinValue;
 
+            /// <summary>Whose land's people or counts it speaks of, or -1.</summary>
+            public int Zone = -1;
+
             public bool Shown { get; private set; }
 
             /// <summary>Where it stands now, among its places, and whether it stood there before this choice: such a name stays more easily.</summary>
@@ -1213,6 +1216,16 @@ namespace Why.Frontier
             static readonly float[] costs = new float[FrontierSky.Wide.Length];
             static readonly Vector2[] offsets = new Vector2[FrontierSky.Wide.Length];
 
+            /// <summary>So many places of a tile's side are thrown to find where each land lies on the screen.</summary>
+            const int Shore = 24;
+
+            /// <summary>On a tall screen: which land's ground lies in each cell (its number and one; 0: none), and the places thrown for it.</summary>
+            readonly byte[] ashore = new byte[Across * Down];
+
+            Vector3[] shores;
+            int shored = -1;
+            bool upright;
+
             readonly FrontierSky sky;
             readonly float[] shine = new float[Row * (Down + 1)];
 
@@ -1278,6 +1291,8 @@ namespace Why.Frontier
                 tied = pick != null && pick.Tile >= 0 && !float.IsNaN(pick.Steps) && Project(pick.Tile, pick.U, pick.V, pick.Steps, out tie, out _);
                 card = new Vector2(wide - CardSide, Mathf.Clamp(tie.y, high - CardFoot, high - CardTop));
                 Array.Clear(shine, 0, shine.Length);
+                upright = ScreenLayout.IsPortrait;
+                if (upright) Lands();
                 taken.Clear();
                 said.Clear();
                 great.Clear();
@@ -1381,6 +1396,66 @@ namespace Why.Frontier
                 int n = 0;
                 foreach ((_, _, Func<float> seen) in bodies) n += seen() > Faint ? 1 : 0;
                 return n;
+            }
+
+            /// <summary>Lays the lands on the map of the screen.</summary>
+            void Lands()
+            {
+                FrontierLand land = FrontierRoot.Land;
+                shores ??= new Vector3[land.Tiles.Count * Shore * Shore];
+                // the places move only when the lands themselves do
+                if (shored != FrontierRoot.Version)
+                {
+                    shored = FrontierRoot.Version;
+                    for (int i = 0; i < land.Tiles.Count; i++)
+                    {
+                        float half = land.Tiles[i].half * land.Grow(i);
+                        for (int k = 0; k < Shore * Shore; k++)
+                        {
+                            Vector2 m = half * new Vector2((k % Shore + 0.5f) / Shore * 2 - 1, (k / Shore + 0.5f) / Shore * 2 - 1);
+                            // (a place in the water is marked by a height no land has)
+                            shores[i * Shore * Shore + k] = land.Rank(i, m, false).y < 0 ? new Vector3(0, float.NaN, 0) : land.Point(i, m);
+                        }
+                    }
+                }
+
+                Array.Clear(ashore, 0, ashore.Length);
+                for (int i = 0; i < shores.Length; i++)
+                {
+                    Vector3 s = shores[i];
+                    if (float.IsNaN(s.y)) continue;
+                    Vector4 p = clip * new Vector4(s.x, s.y, s.z, 1);
+                    if (p.w <= 1e-4f) continue;
+                    int x = (int)((p.x / p.w * 0.5f + 0.5f) * wide / Cell), y = (int)((p.y / p.w * 0.5f + 0.5f) * high / Cell);
+                    if (x >= 0 && y >= 0 && x < Across && y < Down) ashore[y * Across + x] = (byte)(land.Tiles[i / (Shore * Shore)].Zone + 1);
+                }
+            }
+
+            /// <summary>Whether a place of the screen lies on another land than this one, or nearer to another than to it; with
+            /// <paramref name="on"/>, whether it lies anywhere but on this one.</summary>
+            bool Elsewhere(Vector2 at, int zone, bool on)
+            {
+                const int Far = 12, At = 1;
+                int cx = (int)(at.x / Cell), cy = (int)(at.y / Cell);
+                for (int r = 0; r <= (on ? At : Far); r++)
+                {
+                    bool other = false;
+                    for (int y = Mathf.Max(0, cy - r); y <= Mathf.Min(Down - 1, cy + r); y++)
+                    {
+                        // the ring alone: its two whole rows, and between them the two ends
+                        int step = y == cy - r || y == cy + r ? 1 : Mathf.Max(1, 2 * r);
+                        for (int x = cx - r; x <= cx + r; x += step)
+                        {
+                            if (x < 0 || x >= Across || ashore[y * Across + x] == 0) continue;
+                            if (ashore[y * Across + x] == zone + 1) return false;
+                            other = true;
+                        }
+                    }
+
+                    if (other) return true;
+                }
+
+                return on;
             }
 
             bool Project(int tile, float u, float v, float steps, out Vector2 at, out float unit)
@@ -1557,7 +1632,13 @@ namespace Why.Frontier
 
                     Rect b = new Rect(at.x + o.x, at.y + o.y - tall, n.Wide, 2 * tall);
                     if (n.Round != null && d.magnitude > 46 + n.Radius * unit) continue;   // it would belong to a neighbour
-                    if (b.xMin < Ruler || b.xMax > wide - 4 || b.yMin < Buttons || b.yMax > high - 4) continue;
+                    // (on a phone map words keep the page's margin)
+                    if (b.xMin < Ruler || b.xMax > wide - (upright ? Why.UI.HudKit.PortraitMargin : 4) || b.yMin < Buttons || b.yMax > high - 4) continue;
+                    // on a phone no name stands under the head of the page (whose height is in the canvas's units)
+                    if (upright && b.yMax * LabelSystem.UiScale > high * LabelSystem.UiScale - Why.UI.FrontierReadout.HeadFoot * UiFactory.CanvasScale) continue;
+                    // a phone names few lands: a number or a name over another land would be read as that land's
+                    // (a bare number stands on its own land or nowhere)
+                    if (upright && !must && n.Zone >= 0 && Elsewhere(b.center, n.Zone, n.Who == Name.Nobody)) continue;
                     float light = Shine(new Rect(b.x - 0.25f * room, b.y, b.width + 0.5f * room, b.height + room));
                     if (light > (n.Before ? 1.5f * dark : dark) && !must) continue;
                     bool clear = true;

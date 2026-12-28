@@ -361,7 +361,8 @@ namespace Why.Laws
         string INextView.Word => "Who stays";
         string INextView.Sentence => Kins[Chosen].Data.id == "richest" ? "Who will still be among the ten?" : "Who will still be in office?";
         // the words about the picture come with its heads, not over what was there before
-        string INextView.Score => Appear > 0 ? Kins[Chosen].Score : "";
+        // upright, while one person is read, the count's own words make way, so that the picked head can stand large
+        string INextView.Score => Appear > 0 && !(picked != null && ScreenLayout.IsPortrait) ? Kins[Chosen].Score : "";
 
         /// <summary>The years of the lands: the year the river was left at stays as it was.</summary>
         (int first, int last) INextView.Years => (FrontierState.First, FrontierState.Last);
@@ -794,7 +795,7 @@ namespace Why.Laws
             float e = carded;
             // between the path under the heading and the top of the card, with its name under it and room for the hairline to the card
             const float Under = 70;
-            float over = page.y - 268 - above, low = Mathf.Max(cardTop, bottom) + 4;
+            float over = page.y - Mathf.Lerp(268, 186, e) - above, low = Mathf.Max(cardTop, bottom) + 4;
             float large = Mathf.Clamp(over - low - Under, 48, 0.6f * page.x);
             float largeFoot = low + Under + 0.5f * Mathf.Max(0, over - low - Under - large);
             for (int i = 0; i < kin.Seats.Length; i++)

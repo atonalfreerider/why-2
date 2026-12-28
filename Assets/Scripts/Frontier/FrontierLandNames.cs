@@ -217,7 +217,10 @@ namespace Why.Frontier
         public Vector2 Heart(int tile) => best[tile * Shapes.Length];
 
         /// <summary>True while a name can be read: not from inside its land, and from very far only the largest.</summary>
-        public bool Reads(Word w, float d) => w.Seen > 0 && d > Mathf.Clamp(0.55f * land.Tiles[w.At.Tile].half, 0.24f, 0.75f) && d < (w.Rank < Few ? 40 : FromFar);
+        public bool Reads(Word w, float d) => w.Seen > 0 && d > Mathf.Clamp(0.55f * land.Tiles[w.At.Tile].half, 0.24f, 0.75f) && d < (w.Rank < Few || w.Zone == named ? 40 : FromFar);
+
+        /// <summary>The land that was picked or pointed at when the last frame placed the names.</summary>
+        int named = -1;
 
         // ---------------------------------------------------------------- every frame
 
@@ -225,6 +228,7 @@ namespace Why.Frontier
         /// <param name="asked">The land that is picked or pointed at has its name however small it is.</param>
         public bool Tick(CameraRig rig, float dt, int asked)
         {
+            named = asked;
             Sizes();
             bool jump = seen < 0 || Time.frameCount - seen > 3;
             seen = Time.frameCount;
@@ -434,6 +438,8 @@ namespace Why.Frontier
         {
             Vector2 p = Screen(rig, at), size = (w.Size(at.Stacked) + Vector2.one * Gap) * LabelSystem.UiScale;
             box = new Rect(p - 0.5f * size, size);
+            // on a phone no name stands under the head of the page
+            if (ScreenLayout.IsPortrait && box.yMax > rig.Cam.pixelHeight - Why.UI.FrontierReadout.HeadFoot * UiFactory.CanvasScale) return false;
             foreach (Word o in words) if (o != w && o.Stands && o.Rank < w.Rank && o.Box.Overlaps(box)) return false;
             if (at.Ashore && least <= 0) return true;
             Lay(rig, w, at, out Vector2 middle, out Vector2 right, out Vector2 ahead);

@@ -209,7 +209,7 @@ namespace Why.Frontier
                 {
                     Text = $"{s.Name} {FrontierSky.Watchers}{FrontierLaw.Short(s.Millions * 1e6, 3)}</color>", Priority = 4 + (s.Side >= 0 ? 1 : 0), Rank = s.Millions, SizePx = s.Millions > 400 ? 14 : 12.5f,
                     Color = FrontierLaw.Attention, Plate = FrontierSky.Shade, OnClick = () => FrontierSky.Click(me.Pick)
-                }, s.Tile, s.U, s.V, s.Steps, s.Radius) { Who = s.Index };
+                }, s.Tile, s.U, s.V, s.Steps, s.Radius) { Who = s.Index, Zone = s.Zone };
                 FrontierLabels.Add(this, n.Spec, s.Tile, s.U, s.V, s.Steps, when: () => n.Shown);
             }
 

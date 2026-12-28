@@ -309,6 +309,8 @@ namespace Why.Frontier
             {
                 now.End();
                 now.came = false;
+                // those pictures are seen straight on: the river goes back to its own first view
+                if (!NextState.Away && FrontierMode.Now == Mode.Next && FrontierRoot.Here) GraphRoot.Instance.Rig.FlyTo(NextStage.Opening(), Still ? 0 : 1.2f);
                 return;
             }
 

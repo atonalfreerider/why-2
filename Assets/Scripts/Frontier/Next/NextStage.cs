@@ -118,6 +118,9 @@ namespace Why.Frontier
         static float swing = -1, free;
         static CameraPose from;
 
+        /// <summary>The picture the swing set out to: it ends where that one is seen from.</summary>
+        static NextPicture swingFor;
+
         /// <summary>A passage leads there: no swing past the first view is added to it.</summary>
         internal static void NoSwing()
         {
@@ -141,6 +144,7 @@ namespace Why.Frontier
             {
                 from = rig.Pose;
                 swing = 0;
+                swingFor = NextState.Picture;
                 arrived = true;
             }
             else if (swing >= 0 && (rig.UserActive || rig.Flying)) swing = -1;
@@ -160,6 +164,34 @@ namespace Why.Frontier
 
         /// <summary>The first view of the tab that is open.</summary>
         static CameraPose View() => NextState.Away ? NextPictures.Now.Pose() : Opening();
+
+        /// <summary>
+        /// A picture that is no river has opened, and the camera goes to where it is seen from. It may still be on the way to the river's
+        /// first view or to another picture's (the sheet of views sends it off before it opens the picture): that way is changed. Any other
+        /// way is left alone, and so is the first swing where it ends here anyway. While the camera moves it never jumps: the jump would be
+        /// drawn once and undone in the next frame.
+        /// </summary>
+        internal static void Look(CameraRig rig, CameraPose to, float seconds)
+        {
+            if (swing >= 0 && swingFor == NextState.Picture) return;
+            if (rig.Flying && (Same(rig.Goal, to) || !Meant(rig.Goal))) return;
+            rig.FlyTo(to, rig.Flying || swing >= 0 ? 1.1f : seconds);
+        }
+
+        /// <summary>A flight ends at the first view of the river or of a picture.</summary>
+        static bool Meant(CameraPose goal)
+        {
+            if (Same(goal, Opening())) return true;
+            for (NextPicture p = NextPicture.Year; p <= NextPicture.Clocks; p++)
+            {
+                if (NextPictures.Ready(p) && Same(goal, NextPictures.Of(p).Pose())) return true;
+            }
+
+            return false;
+        }
+
+        static bool Same(CameraPose a, CameraPose b) =>
+            (a.Target - b.Target).sqrMagnitude < 1e-4f && Mathf.Abs(a.Distance - b.Distance) < 1e-2f && Mathf.Abs(Mathf.DeltaAngle(a.Yaw, b.Yaw)) < 0.1f && Mathf.Abs(a.Pitch - b.Pitch) < 0.1f;
 
         static void Limit(CameraRig rig, bool on)
         {

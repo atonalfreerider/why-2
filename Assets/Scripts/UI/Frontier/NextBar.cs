@@ -297,7 +297,9 @@ namespace Why.UI
         static void Choose(int i)
         {
             NextBook.Group g = NextState.Book.Row[i];
-            if (NextState.Stop == null && g.Ways.Contains(NextState.Chosen)) NextState.Turn();
+            // behind another picture the chosen river is not on the screen: it comes back counted as it was, and only a second press turns it
+            if (NextState.Away && g.Ways.Contains(NextState.Chosen)) NextState.Choose(NextState.Chosen);
+            else if (NextState.Stop == null && g.Ways.Contains(NextState.Chosen)) NextState.Turn();
             else NextState.Choose(g);
         }
 

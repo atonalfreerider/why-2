@@ -9,7 +9,9 @@ namespace Why.Frontier
     /// </summary>
     public sealed class PersonMoat
     {
-        const int MostYears = 24, Panels = 12;
+        internal const int MostYears = 24;
+
+        const int Panels = 12;
 
         /// <summary>Of a grown one, metres: how far from the middle of the neck the first ring begins, and how far the last may reach beyond it.</summary>
         const float Inner = 0.235f, Reach = 0.40f;

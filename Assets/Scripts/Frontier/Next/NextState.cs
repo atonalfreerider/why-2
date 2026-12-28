@@ -362,7 +362,7 @@ namespace Why.Frontier
                 End();
                 Lost = null;
                 float year = Tells(strand, FrontierState.Year);
-                if (Yearly || strand.Group != Chosen || year != FrontierState.Year) Choose(strand.Group, year);
+                if (Away || strand.Group != Chosen || year != FrontierState.Year) Choose(strand.Group, year);
             }
 
             Changed();

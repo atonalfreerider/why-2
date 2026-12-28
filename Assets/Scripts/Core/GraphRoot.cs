@@ -427,11 +427,23 @@ namespace Why
             if (CurrentPreset != null)
             {
                 GraphWarp.AnimateTo(CurrentPreset.Warp(), ReframeSeconds);
-                Rig.FlyTo(CurrentPreset.Pose(), ReframeSeconds);
+                Rig.FlyTo(Framed(), ReframeSeconds);
                 foreach (GraphLayer layer in layers.Except(broken)) layer.OnFocus(CurrentPreset);
             }
 
             OrientationChanged?.Invoke();
+        }
+
+        /// <summary>
+        /// From where the new shape is seen. In the present the way of seeing says so, not the preset that was asked for last: the Tree and
+        /// "What next" have first views of their own, and whoever came in with the wheel still has a view of the clock as their preset.
+        /// </summary>
+        CameraPose Framed()
+        {
+            if (!Why.Frontier.FrontierRoot.Here) return CurrentPreset.Pose();
+            Why.Frontier.Mode mode = Why.Frontier.FrontierMode.Now;
+            if (mode == Why.Frontier.Mode.Where) return (ViewPresets.Get(Frontier) ?? CurrentPreset).Pose();
+            return Why.Frontier.FrontierMode.Opening[(int)mode]?.Invoke() ?? CurrentPreset.Pose();
         }
 
         static bool KeyPressed(Keyboard kb, KeyCode code)

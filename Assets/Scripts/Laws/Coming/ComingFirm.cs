@@ -42,7 +42,8 @@ namespace Why.Laws
 
         protected override string Subject => Firm.id;
 
-        static string Figure(float v) => v.ToString(v < 10 ? "0.#" : "#,0", CultureInfo.InvariantCulture);
+        // a half goes to the even number, as in the sentences (money() in Tools/laws/today/export.py): a pile and its sentence say one number
+        static string Figure(float v) => System.Math.Round((double)v, v < 10 ? 1 : 0, System.MidpointRounding.ToEven).ToString(v < 10 ? "0.#" : "#,0", CultureInfo.InvariantCulture);
 
         protected override float Draw(float width)
         {

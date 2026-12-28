@@ -25,7 +25,7 @@ namespace Why.Laws
                 card.Row(Capital(dates[d].name), seat.Says[d], p.chance[d - 1], kin.Tier);
 
             string reads = p.reader.Length >= last
-                ? $"A reading model that knows the names says {UnityEngine.Mathf.RoundToInt(100 * p.reader[last - 1]).ToString(CultureInfo.InvariantCulture)} for {(dates[last].name.StartsWith("end of", System.StringComparison.Ordinal) ? "the " : "")}{dates[last].name}."
+                ? $"A reading model that knows the names says \u2248 {UnityEngine.Mathf.RoundToInt(100 * p.reader[last - 1]).ToString(CultureInfo.InvariantCulture)} in 100 for {(dates[last].name.StartsWith("end of", System.StringComparison.Ordinal) ? "the " : "")}{dates[last].name}."
                 : "";
             // what the reader is begins with what was just said of it: that sentence is not said twice
             string is_ = book.readerIs;

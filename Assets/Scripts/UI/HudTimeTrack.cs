@@ -83,7 +83,7 @@ namespace Why.UI
         static readonly Dictionary<string, (string name, double at, string when)> Known = new Dictionary<string, (string, double, string)>
         {
             { "overview", ("Everything", 0, "all 13.8 billion years") },
-            { Laws.RootsFrame.View, ("The rules", DeepTime.AgeU, null) },
+            { Laws.RootsFrame.View, ("The rules", DeepTime.AgeU, "since the first moment") },
             { "cosmos", ("Cosmos", 1.03e10, "the first ten billion years") },
             { "stars", ("Stars", 4.8e9, "4.6 billion years ago") },
             { "earth", ("Early Earth", 4.0e9, "4.5 billion years ago") },

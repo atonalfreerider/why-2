@@ -143,6 +143,7 @@ namespace Why.Laws
             if (fade == null) return;
             float dt = GraphTime.Delta;
             bool here = Here;
+            if (!here) dragging = false;
             fade.Speed = here ? 3 : 9;
             fade.Show(here && StaysLayer.Now.Appear > 0.5f);
             fade.Tick(dt);

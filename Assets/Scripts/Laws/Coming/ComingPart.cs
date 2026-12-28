@@ -73,6 +73,9 @@ namespace Why.Laws
 
             root.gameObject.SetActive(true);
             HudKit.PlaceTopLeft(root, left, y, new Vector2(width, height));
+            // turned the other way, it has other sides and other buttons: the card is written anew. This is seen here, for the old card is
+            // laid out on the turned screen before any Tick
+            if (drawn != null && Upright != ScreenLayout.IsPortrait) FrontierCards.AskAgain();
             Upright = ScreenLayout.IsPortrait;
             string key = Key + "|" + width + (Upright ? "|" + Side : "");
             if (key != drawn)
@@ -107,8 +110,6 @@ namespace Why.Laws
         public void Tick(float dt)
         {
             if (root == null) return;
-            // turned the other way, it has other sides and other buttons
-            if (Upright != ScreenLayout.IsPortrait) FrontierCards.AskAgain();
             clock += dt;
             grown = Mathf.MoveTowards(grown, 1, dt / Growing);
             Drift();

@@ -330,7 +330,7 @@ namespace Why.Laws
             if (!wasOpen)
             {
                 wasOpen = true;
-                if (here && !rig.Flying) rig.FlyTo(Pose(), everOpen ? 1.1f : 0);
+                if (here) NextStage.Look(rig, Pose(), everOpen ? 1.1f : 0);
                 everOpen = true;
                 laid = false;
             }

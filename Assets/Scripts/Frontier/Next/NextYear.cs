@@ -1427,8 +1427,7 @@ namespace Why.Frontier
             if (!wasOpen)
             {
                 wasOpen = true;
-                if (here && !rig.Flying && everOpen) rig.FlyTo(Pose(), 1.1f);
-                else if (here && !everOpen) rig.FlyTo(Pose(), 0);
+                if (here) NextStage.Look(rig, Pose(), everOpen ? 1.1f : 0);
                 everOpen = true;
             }
 

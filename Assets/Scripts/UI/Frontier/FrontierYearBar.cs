@@ -354,7 +354,7 @@ namespace Why.UI
     }
 
     /// <summary>Tells where the pointer goes while it is held on a piece of the interface.</summary>
-    internal sealed class FrontierDrag : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
+    internal sealed class FrontierDrag : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler, IEndDragHandler
     {
         public Action<Vector2, Camera> Moved;
         public Action Ended;
@@ -362,5 +362,9 @@ namespace Why.UI
         public void OnPointerDown(PointerEventData e) => Moved?.Invoke(e.position, e.pressEventCamera);
         public void OnDrag(PointerEventData e) => Moved?.Invoke(e.position, e.pressEventCamera);
         public void OnPointerUp(PointerEventData e) => Ended?.Invoke();
+
+        // a pull that began on a button lying here (a date's word) ends with no other message than this one: whoever listens to Ended
+        // must not mind hearing it twice
+        public void OnEndDrag(PointerEventData e) => Ended?.Invoke();
     }
 }

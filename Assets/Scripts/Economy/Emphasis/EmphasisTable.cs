@@ -44,25 +44,25 @@ namespace Why.Economy.Emphasis
             // focused view's structure stands in front of the road, a trace there (.12, the cut .2); the money chart's low pose
             // sees the road edge-on, where its thousands of faint lines added up to a bright bar across the rates (0). LandView
             // eases them for the road of lives (TimeAxisLayer, SmvLayer)
-            Row("land.road",                   1,   .3f,  .35f,  .35f,  .35f,  .35f,  .35f,  .35f,  .35f,     1,     1,  .35f,  .35f,  .35f,  .12f,     0,  .12f,  .12f,  .06f,  .05f,   .2f,   .4f,  .12f,     1),
-            Row("land.cut",                    1,     1,   .6f,   .6f,   .6f,   .6f,   .6f,   .6f,   .6f,     1,     1,   .6f,   .6f,   .6f,   .2f,   .2f,   .2f,   .2f,     0,     1,     1,     1,   .2f,     1),
-            Row("land.terraces",             .8f,     0,     1,  .32f,  .35f,   .4f,  .25f,   .2f,   .8f,   .8f,   .8f,  .35f,   .2f,     1,   .8f,   .8f,   .8f,   .8f,     0,   .8f,   .8f,   .8f,   .8f,   .8f),
-            Row("land.sectors",              .8f,     0,     1,     1,  .35f,  .25f,   .2f,  .12f,   .8f,   .8f,   .8f,  .45f,  .12f,     1,   .8f,   .8f,   .8f,   .8f,     0,   .8f,   .8f,   .8f,   .8f,   .8f),
-            Row("land.pools",                .5f,     0,  .35f,   .1f,   .1f,     1,   .2f,  .05f,   .5f,   .5f,   .5f,  .05f,  .05f,  .35f,   .5f,   .5f,   .5f,   .5f,     0,   .5f,   .5f,   .5f,   .5f,   .5f),
-            Row("land.roots",               .15f,     0,   .3f,  .05f,  .03f,  .03f,  .03f,  .02f,  .15f,  .15f,  .15f,     1,  .02f,   .3f,  .15f,  .15f,  .15f,  .15f,     0,  .15f,  .15f,  .15f,  .15f,  .15f),
-            Row("land.towers",               .8f,     0,  .45f,     1,  .35f,  .08f,   .1f,   .1f,   .8f,   .8f,   .8f,   .1f,   .1f,  .45f,   .8f,   .8f,   .8f,   .8f,     0,   .8f,   .8f,   .8f,   .8f,   .8f),
-            Row("land.crown",                .8f,     0,   .3f,     1,   .6f,   .1f,   .2f,   .1f,   .8f,   .8f,   .8f,  .05f,   .1f,   .3f,   .8f,   .8f,   .8f,   .8f,     0,   .8f,   .8f,   .8f,   .8f,   .8f),
-            Row("land.overlays",             .5f,     0,   .4f,     1,     0,     0,     0,     0,   .5f,   .5f,   .5f,     0,     0,   .4f,   .5f,   .5f,   .5f,   .5f,     0,   .5f,   .5f,   .5f,   .5f,   .5f),
-            Row("land.glyphs",               .7f,     0,  .35f,  .35f,     1,  .35f,     1,   .8f,   .7f,   .7f,   .7f,   .1f,   .8f,  .35f,   .7f,   .7f,   .7f,   .7f,     0,   .7f,   .7f,   .7f,   .7f,   .7f),
-            Row("land.dots",                 .3f,     0,   .2f,  .25f,     1,  .15f,     1,   .3f,   .3f,   .3f,   .3f,  .05f,   .3f,   .2f,   .3f,   .3f,   .3f,   .3f,     0,   .3f,   .3f,   .3f,   .3f,   .3f),
-            Row("land.mirages",             .15f,     0,  .05f,  .05f,   .3f,  .05f,     1,  .03f,  .15f,  .15f,  .15f,     0,  .03f,  .05f,  .15f,  .15f,  .15f,  .15f,     0,  .15f,  .15f,  .15f,  .15f,  .15f),
-            Row("land.income",               .1f,     0,  .05f,   .1f,     1,  .04f,  .05f,  .02f,   .1f,   .1f,   .1f,  .03f,  .02f,  .05f,   .1f,   .1f,   .1f,   .1f,     0,   .1f,   .1f,   .1f,   .1f,   .1f),
-            Row("land.capitalflows",        .15f,     0,  .05f,   .6f,   .4f,  .04f,  .05f,  .02f,  .15f,  .15f,  .15f,  .03f,  .02f,  .05f,  .15f,  .15f,  .15f,  .15f,     0,  .15f,  .15f,  .15f,  .15f,  .15f),
-            Row("land.rivers",               .4f,     0,  .15f,   .1f,  .15f,     1,   .5f,  .06f,   .4f,   .4f,   .4f,  .05f,  .06f,  .15f,   .4f,   .4f,   .4f,   .4f,     0,   .4f,   .4f,   .4f,   .4f,   .4f),
-            Row("land.glitter",              .2f,     0,  .05f,  .05f,  .05f,     1,   .8f,  .03f,   .2f,   .2f,   .2f,     0,  .03f,  .05f,   .2f,   .2f,   .2f,   .2f,     0,   .2f,   .2f,   .2f,   .2f,   .2f),
-            Row("land.taxes",                .2f,     0,   .1f,  .05f,  .15f,     1,   .1f,  .03f,   .2f,   .2f,   .2f,  .05f,  .03f,   .1f,   .2f,   .2f,   .2f,   .2f,     0,   .2f,   .2f,   .2f,   .2f,   .2f),
-            Row("land.ties",                   0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
-            Row("land.coalitions",             0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,   .6f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
+            Row("land.road",                   1,   .3f,     0,     0,     0,     0,  .35f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .06f,     0,     0,     0,     0,     1),
+            Row("land.cut",                    1,     1,     0,     0,     0,     0,   .6f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
+            Row("land.terraces",             .8f,     0,     0,     0,     0,     0,  .25f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .8f),
+            Row("land.sectors",              .8f,     0,     0,     0,     0,     0,   .2f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .8f),
+            Row("land.pools",                .5f,     0,     0,     0,     0,     0,   .2f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .5f),
+            Row("land.roots",               .15f,     0,     0,     0,     0,     0,  .03f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .15f),
+            Row("land.towers",               .8f,     0,     0,     0,     0,     0,   .1f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .8f),
+            Row("land.crown",                .8f,     0,     0,     0,     0,     0,   .2f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .8f),
+            Row("land.overlays",             .5f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .5f),
+            Row("land.glyphs",               .7f,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .7f),
+            Row("land.dots",                 .3f,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .3f),
+            Row("land.mirages",             .15f,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .15f),
+            Row("land.income",               .1f,     0,     0,     0,     0,     0,  .05f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .1f),
+            Row("land.capitalflows",        .15f,     0,     0,     0,     0,     0,  .05f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .15f),
+            Row("land.rivers",               .4f,     0,     0,     0,     0,     0,   .5f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .4f),
+            Row("land.glitter",              .2f,     0,     0,     0,     0,     0,   .8f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .2f),
+            Row("land.taxes",                .2f,     0,     0,     0,     0,     0,   .1f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .2f),
+            Row("land.ties",                   0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
+            Row("land.coalitions",             0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
 
             // HillWaveLayer.Emphasis (its content hidden in the mind view). Today's crest outlined over an earlier one (ghost)
             // belongs to 1972's view; the plates behind the names the lines cross to the views of the wave and the encounters'; the
@@ -74,16 +74,16 @@ namespace Why.Economy.Emphasis
             // the saving (gold) and the debts arriving from the future (most households' mix of motives, near white). The front
             // breaking forward (spray) is the wave's own image: full in its views, a trace where another story leads. The families'
             // view names the fan and steps it back so the family links read. State: WaveSelection
-            Row("wave.ribs",                .55f,   .3f,  .85f,  .22f,  .22f,  .22f,     0,  .08f,  .22f,  .55f,  .22f,  .22f,  .08f,  .22f,   .2f,   .1f,   .2f,   .2f,     0,  .14f,  .14f,   .5f,   .2f,  .22f),
-            Row("wave.ridges",               .7f,   .2f,     1,   .2f,   .2f,   .2f,     0,   .2f,   .2f,  .45f,   .2f,   .4f,   .2f,   .2f,  .28f,  .06f,  .28f,  .28f,     0,  .25f,  .25f,  .55f,  .28f,   .2f),
-            Row("wave.face",                 .8f,   .4f,     1,   .4f,   .4f,  .25f,     0,  .15f,     1,   .4f,   .4f,   .4f,  .15f,   .4f,  .14f,  .05f,  .14f,  .14f,   .2f,  .12f,  .12f,   .3f,  .14f,   .4f),
-            Row("wave.crest",                  1,     1,     1,     1,     1,   .3f,     0,   .3f,     1,     1,     1,     1,   .3f,     1,  .45f,  .06f,  .45f,  .45f,   .2f,  .22f,  .22f,   .6f,  .45f,     1),
-            Row("wave.spray",                .8f,   .5f,   .8f,  .12f,  .12f,  .12f,     0,  .12f,  .12f,   .8f,  .12f,  .12f,  .12f,   .5f,  .02f,     0,  .02f,  .02f,     0,  .04f,  .04f,  .04f,  .02f,  .12f),
-            Row("wave.lives",               .75f,   .1f,  .75f,   .3f,   .1f,   .1f,     0,   .1f,   .1f,     1,   .1f,  .25f,   .1f,   .1f,   .4f,     0,  .05f,  .05f,     0,  .04f,  .04f,  .04f,  .05f,   .1f),
+            Row("wave.ribs",                .55f,   .3f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .22f),
+            Row("wave.ridges",               .7f,   .2f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .2f),
+            Row("wave.face",                 .8f,   .4f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .2f,     0,     0,     0,     0,   .4f),
+            Row("wave.crest",                  1,     0,     1,   .8f,   .8f,   .5f,     0,   .5f,   .8f,     1,   .8f,   .5f,   .5f,     1,  .45f,     0,  .45f,     0,   .2f,     0,     0,   .8f,   .6f,     1),
+            Row("wave.spray",                .8f,   .5f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .12f),
+            Row("wave.lives",               .75f,   .1f,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .1f),
             Row("wave.focus",                  1,     1,     1,     1,     1,     1,     0,     1,     1,     1,     1,     1,     1,     1,     1,     0,     1,     1,     0,     1,     1,     1,     1,     1),
-            Row("wave.fan",                 .14f,  .35f,  .04f,  .04f,   .7f,  .04f,     0,  .04f,  .04f,  .04f,  .04f,  .04f,  .04f,  .04f,  .03f,     0,  .03f,  .03f,     0,  .04f,  .04f,  .04f,  .03f,  .04f),
-            Row("wave.future",              .12f,  .04f,  .04f,  .04f,  .35f,   .3f,     0,  .04f,  .04f,  .04f,  .04f,  .04f,  .04f,  .04f,  .03f,     0,  .03f,  .03f,     0,  .04f,  .04f,  .04f,  .03f,  .04f),
-            Row("wave.saving",              .12f,  .04f,  .04f,  .04f,  .35f,   .3f,     0,  .04f,  .04f,  .04f,  .04f,  .04f,  .04f,  .04f,  .03f,     0,  .03f,  .03f,     0,  .04f,  .04f,  .04f,  .03f,  .04f),
+            Row("wave.fan",                 .14f,  .35f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
+            Row("wave.future",              .12f,  .04f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
+            Row("wave.saving",              .12f,  .04f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
             Row("wave.arrow",               .85f,     0,  .85f,     0,     0,     0,     0,     0,     0,  .85f,     0,     0,     0,  .85f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
             Row("wave.ghost",                  0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .6f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
             Row("wave.plate",                  1,     0,     1,     0,     1,     0,     0,     1,     1,     1,     0,     0,     1,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
@@ -95,13 +95,13 @@ namespace Why.Economy.Emphasis
             // hills' names and the clouds faintly; the rest steps back. The owners' investment and their pool are a trace under the
             // rivers of desire and fear; in who keeps the money the pool stays (the owners' surplus rises into it) and the
             // investment falling back out of it does not
-            Row("hills.roots",             .055f, .055f, .055f, .055f, .055f, .055f, .035f, .055f, .055f, .055f, .055f,  .75f, .055f, .055f,  .03f,  .03f,  .03f,  .03f,     0,  .03f,  .03f,  .03f,  .03f, .055f),
-            Row("hills.rungs",                 0,     0,     0,     0,   .9f,     0, .035f,     0,     0,     0,     0,     0,     0,     0,  .03f,  .03f,  .03f,  .03f,     0,  .03f,  .03f,  .35f,  .03f,     0),
-            Row("hills.towers",             .12f,  .12f,  .12f,  .55f,  .12f,  .12f, .035f,  .12f,  .12f,  .12f,  .12f,  .12f,  .12f,  .12f,  .03f,  .03f,  .03f,  .03f,     0,  .03f,  .03f,  .03f,  .03f,  .12f),
-            Row("hills.crown",               .1f,   .1f,   .1f,     1,  .35f,   .1f, .035f,   .1f,   .1f,   .1f,   .1f,   .1f,   .1f,   .1f,  .08f,  .08f,  .08f,  .08f,     0,  .12f,  .12f,  .12f,  .08f,   .1f),
-            Row("hills.family",                1,     1,     1,     1,     1,     1, .035f,     1,     1,     1,     1,     1,     1,     1,  .03f,  .03f,  .03f,  .03f,     0,  .03f,  .03f,  .03f,  .03f,     1),
-            Row("hills.investment",            0,     0,     0,     0,     0,   .2f, .035f,     0,     0,     0,     0,     0,     0,     0,  .03f,  .03f,  .03f,  .03f,     0,  .03f,  .03f,  .03f,  .03f,     0),
-            Row("hills.pool",                  0,     0,     0,   .2f,     0,   .2f, .035f,     0,     0,     0,     0,     0,     0,     0,  .03f,  .03f,  .03f,  .03f,     0,  .03f,  .03f,  .03f,  .03f,     0),
+            Row("hills.roots",             .055f, .055f,     0,     0,     0,     0, .035f,     0,     0,     0,     0,  .75f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0, .055f),
+            Row("hills.rungs",                 0,     0,     0,     0,   .9f,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
+            Row("hills.towers",             .12f,  .12f,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .12f),
+            Row("hills.crown",               .1f,   .1f,     0,     0,  .35f,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .1f),
+            Row("hills.family",                1,     1,     0,     0,     1,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
+            Row("hills.investment",            0,     0,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
+            Row("hills.pool",                  0,     0,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
             Row("hills.mind",                  0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
             Row("hills.ties",                  0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
 
@@ -116,26 +116,26 @@ namespace Why.Economy.Emphasis
             // person's). trips and trunks are the rivers' water, baked into their lanes. The regimes view draws its own summits
             // (steel where the state owns them), so none of the firms' halos, beams, organizations and owner rings: under the
             // Soviet state their gold read as private ones. State: EvidenceOnly
-            Row("activity.markers",            1,     0,     1,     1,     1,     1,     0,     1,     1,     1,     1,     1,     1,     1,   .3f,   .3f,   .3f,   .3f,     0,  .25f,  .25f,  .25f,   .3f,     1),
-            Row("activity.halos",              1,     0,     1,     0,     1,     1,     0,     1,     1,     1,     1,     1,     1,     1,     1,     0,     0,  .25f,     0,  .15f,  .15f,  .15f,  .25f,     1),
-            Row("activity.halos.lit",          1,     0,     1,     1,     1,     1,     0,     1,     1,     1,     1,     1,     1,     1,     1,     0,     0,  .25f,     0,  .15f,  .15f,  .15f,  .25f,     1),
-            Row("activity.beams",           .22f,     0,  .22f,  .55f,  .22f,  .22f,     0,  .22f,  .22f,  .22f,  .22f,  .22f,  .22f,  .22f,  .22f,     0,     0,  .05f,     0,  .05f,  .05f,  .05f,  .05f,  .22f),
-            Row("activity.beams.near",      .95f,     0,  .95f,  .95f,  .95f,  .95f,     0,  .95f,  .95f,  .95f,  .95f,  .95f,  .95f,  .95f,  .95f,     0,     0,     0,     0,     0,     0,     0,     0,  .95f),
-            Row("activity.beams.chosen",    .95f,     0,  .95f,  .95f,  .95f,  .95f,     0,  .95f,  .95f,  .95f,  .95f,  .95f,  .95f,  .95f,  .95f,     0,     0,  .95f,     0,  .95f,  .95f,  .95f,  .95f,  .95f),
+            Row("activity.markers",            1,     0,     0,     0,     1,     0,     0,     1,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
+            Row("activity.halos",              1,     0,   .8f,     0,     0,     0,     0,     0,     0,     0,   .5f,     0,     0,   .8f,   .5f,     0,     0,     0,     0,     0,     0,     0,  .25f,     1),
+            Row("activity.halos.lit",          1,     0,     1,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     1,     1,     0,     0,     0,     0,     0,     0,     0,  .25f,     1),
+            Row("activity.beams",           .22f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .22f),
+            Row("activity.beams.near",      .95f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .95f),
+            Row("activity.beams.chosen",    .95f,     0,  .95f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .95f),
             Row("activity.orgs",               0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
-            Row("activity.orgs.near",        .9f,     0,   .9f,   .9f,   .9f,   .9f,     0,   .9f,   .9f,   .9f,   .9f,   .9f,   .9f,   .9f,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .9f),
-            Row("activity.orgs.related",     .3f,     0,   .3f,   .3f,   .3f,   .3f,     0,   .3f,   .3f,   .3f,   .3f,   .3f,   .3f,   .3f,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .3f),
-            Row("activity.orgs.chosen",      .9f,     0,   .9f,   .9f,   .9f,   .9f,     0,   .9f,   .9f,   .9f,   .9f,   .9f,   .9f,   .9f,   .9f,     0,     0,   .9f,     0,   .9f,   .9f,   .9f,   .9f,   .9f),
-            Row("activity.orgs.employer",      0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .9f,   .9f,   .9f,     0,     0),
-            Row("activity.supply",         .018f,     0, .018f, .018f, .018f, .018f,     0, .018f, .018f, .018f, .018f,  .35f, .018f, .018f, .018f, .018f, .018f, .018f,     0, .018f, .018f, .018f, .018f, .018f),
-            Row("activity.rivalry",         .07f,     0,  .07f,   .5f,  .07f,  .07f,     0,  .07f,  .07f,  .07f,  .07f,  .07f,  .07f,  .07f,  .07f,  .07f,  .07f,  .07f,     0,  .07f,  .07f,  .07f,  .07f,  .07f),
-            Row("activity.circles",         .75f,     0,  .75f,     1,  .75f,  .45f,     0,  .45f,  .45f,     1,  .45f,  .45f,  .45f,  .45f,     1,     0,     0,  .15f,     0,  .15f,  .15f,  .15f,  .15f,  .45f),
-            Row("activity.threads",         .08f,     0,  .08f,     0,   .3f,  .08f,     0,  .08f,  .08f,   .6f,  .08f,  .08f,  .08f,  .08f,   .6f,     0,     0,  .02f,     0,  .02f,  .02f,  .02f,  .02f,  .08f),
-            Row("activity.trips",          .035f,     0, .035f, .035f, .035f,   .5f,     0, .035f, .035f, .035f, .035f, .035f, .035f, .035f, .035f,     0, .035f, .035f,     0, .035f, .035f, .035f, .035f, .035f),
-            Row("activity.trunks",           .2f,     0,   .2f,   .2f,   .2f,   .8f,     0,   .2f,   .2f,   .2f,   .2f,   .2f,   .2f,   .2f,   .2f,     0,   .2f,   .2f,     0,   .2f,   .2f,   .2f,   .2f,   .2f),
-            Row("activity.rivers",             1,     0,     1,     1,     1,     1,     0,     1,     1,     1,     1,     1,     1,     1,     1,     0,     1,     1,     0,     1,     1,     1,     1,     1),
-            Row("activity.sparks",             1,     0,     1,     1,     1,     1,     0,     1,     1,     1,     1,     1,     1,     1,     1,     0,     1,     1,     0,     1,     1,     1,     1,     1),
-            Row("activity.focus",              1,     0,     1,     1,     1,     1,     0,     1,     1,     1,     1,     1,     1,     1,     1,     0,     1,     1,     0,     1,     1,     1,     1,     1),
+            Row("activity.orgs.near",        .9f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .9f),
+            Row("activity.orgs.related",     .3f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .3f),
+            Row("activity.orgs.chosen",      .9f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .9f),
+            Row("activity.orgs.employer",      0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
+            Row("activity.supply",         .018f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .35f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0, .018f),
+            Row("activity.rivalry",         .07f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .07f),
+            Row("activity.circles",         .75f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .45f),
+            Row("activity.threads",         .08f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .08f),
+            Row("activity.trips",          .035f,     0,     0,     0,     0,   .5f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0, .035f),
+            Row("activity.trunks",           .2f,     0,     0,     0,     0,   .8f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .2f),
+            Row("activity.rivers",             1,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
+            Row("activity.sparks",             1,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
+            Row("activity.focus",              1,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
 
             // HillCaptureLayer.Emphasis (its content hidden in the mind, section and money chart's views). Who keeps the money
             // draws every part of the dollar at its weight: wages (41¢ in 2025) as strong as the owners' climb (27¢), production
@@ -143,15 +143,15 @@ namespace Why.Economy.Emphasis
             // (brighter where the story is the money's destination); the regimes view draws its own summits (steel where the state
             // owns them); in the rivers view, whose story is desire and fear, where their money goes next steps back under them.
             // State: CaptureSelection, CaptureDetail
-            Row("capture.climb",             .8f,     0,   .8f,     1,   .8f,   .3f,     0,  .02f,  .08f,   .8f,   .8f,  .06f,  .02f,   .8f,  .03f,     0,  .02f,  .02f,     0,  .02f,  .02f,  .02f,  .03f,   .8f),
-            Row("capture.halo",                1,     0,     1,     1,     1,  .25f,     0,  .12f,   .3f,     1,     1,  .35f,  .12f,     1,  .45f,     0,  .02f,   .1f,     0,  .25f,  .25f,  .25f,  .35f,     1),
-            Row("capture.glow",              .8f,     0,   .8f,     1,   .8f,  .25f,     0,  .12f,   .3f,   .8f,   .8f,  .35f,  .12f,   .8f,  .45f,     0,  .02f,   .1f,     0,  .25f,  .25f,  .25f,  .35f,   .8f),
-            Row("capture.ascent",           .07f,     0,  .07f,   .4f,  .15f,  .12f,     0,  .02f,  .08f,  .07f,  .07f,  .06f,  .02f,  .07f,  .03f,     0,  .02f,  .02f,     0,  .02f,  .02f,  .02f,  .03f,  .07f),
-            Row("capture.wages",            .16f,     0,  .55f,     1,   .9f,  .25f,     0,  .02f,  .08f,  .16f,  .16f,  .06f,  .02f,  .16f,  .03f,     0,  .02f,  .02f,     0,  .02f,  .02f,  .02f,  .03f,  .16f),
-            Row("capture.taxes",             .1f,     0,  .35f,   .8f,   .1f,  .25f,     0,  .02f,     1,   .1f,   .1f,  .06f,  .02f,   .1f,  .03f,     0,  .02f,  .02f,     0,  .02f,  .02f,  .02f,  .03f,   .1f),
-            Row("capture.ledger",            .7f,     0,   .7f,     1,     1,   .2f,     0,  .02f,  .08f,   .7f,   .7f,  .06f,  .02f,   .7f,  .03f,     0,  .02f,  .02f,     0,  .02f,  .02f,  .02f,  .03f,   .7f),
-            Row("capture.roots",            .04f,     0,  .04f,  .35f,  .04f,   .1f,     0,  .02f,  .08f,  .04f,  .04f,     1,  .02f,  .04f,  .03f,     0,  .02f,  .02f,     0,  .02f,  .02f,  .02f,  .03f,  .04f),
-            Row("capture.selected",            1,     0,     1,     1,     1,     1,     0,  .02f,     1,     1,     1,  .06f,  .02f,     1,  .03f,     0,  .02f,  .02f,     0,  .02f,  .02f,  .02f,     1,     1),
+            Row("capture.climb",             .8f,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .8f),
+            Row("capture.halo",                1,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
+            Row("capture.glow",              .8f,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .8f),
+            Row("capture.ascent",           .07f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .07f),
+            Row("capture.wages",            .16f,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .16f),
+            Row("capture.taxes",             .1f,     0,     0,   .8f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .1f),
+            Row("capture.ledger",            .7f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .7f),
+            Row("capture.roots",            .04f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
+            Row("capture.selected",            1,     0,     1,     1,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     1),
 
             // HillFoundationLayer.Emphasis (its content hidden in the mind and section views). The benefits fan out to every
             // household: in the bedrock's own view a weave under the block, not its brightest mark. The regimes view draws the
@@ -160,33 +160,33 @@ namespace Why.Economy.Emphasis
             // regulation and capture strands run from the bedrock up into every hill: the bedrock's story and close up; elsewhere,
             // who keeps the money included, a trace, or two strands per industry curtain the whole crest face. State:
             // FoundationDetail
-            Row("foundation.block",         .55f,     0,  .55f,  .55f,  .55f,  .55f,     0,  .25f,   .8f,  .55f,  .55f,  .55f,  .25f,  .55f,   .3f,  .18f,  .05f,  .18f,     0,  .12f,  .12f,  .12f,  .18f,  .55f),
-            Row("foundation.strata",        .45f,     0,  .45f,   .7f,   .7f,   .7f,     0,  .02f,     1,   .7f,   .7f,   .7f,  .02f,   .7f,  .03f,  .02f,     0,  .02f,     0,  .02f,  .02f,  .02f,  .02f,   .7f),
-            Row("foundation.pillars",        .1f,     0,   .1f,   .2f,  .35f,  .35f,     0,  .02f,     1,   .1f,  .35f,  .35f,  .02f,  .35f,  .03f,  .02f,     0,  .02f,     0,  .12f,  .12f,  .12f,  .02f,  .35f),
-            Row("foundation.benefits",       .5f,     0,   .5f,   .5f,  .12f,   .5f,     0,  .02f,   .4f,   .5f,   .5f,   .5f,  .02f,   .5f,  .03f,  .02f,     0,  .02f,     0,  .02f,  .02f,  .02f,  .02f,   .5f),
-            Row("foundation.taxes",         .45f,     0,  .45f,  .45f,  .45f,  .45f,     0,  .02f,     1,  .45f,  .45f,  .45f,  .02f,  .45f,  .03f,  .02f,     0,  .02f,     0,  .02f,  .02f,  .02f,  .02f,  .45f),
-            Row("foundation.regulation",    .45f,     0,  .45f,  .03f,  .45f,  .45f,     0,  .02f,     1,  .45f,  .45f,  .45f,  .02f,  .45f,  .06f,  .02f,     0,  .02f,     0,  .02f,  .02f,  .02f,  .02f,  .45f),
-            Row("foundation.seats",            1,     0,     1,     1,     1,     1,     0,  .02f,     1,     1,     1,     1,  .02f,     1,   .6f,  .02f,     0,  .02f,     0,     0,     0,  .02f,  .02f,     1),
-            Row("foundation.selected",         1,     0,     1,     1,     1,     1,     0,  .02f,     1,     1,     1,     1,  .02f,     1,  .03f,  .02f,     0,  .02f,     0,  .02f,  .02f,  .02f,  .02f,     1),
+            Row("foundation.block",         .55f,     0,     0,     0,     0,     0,     0,     0,   .8f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .55f),
+            Row("foundation.strata",        .45f,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .7f),
+            Row("foundation.pillars",        .1f,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .35f),
+            Row("foundation.benefits",       .5f,     0,     0,     0,     0,     0,     0,     0,   .4f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .5f),
+            Row("foundation.taxes",         .45f,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .45f),
+            Row("foundation.regulation",    .45f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .45f),
+            Row("foundation.seats",            1,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
+            Row("foundation.selected",         1,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
 
             // HillSocialLayer.Emphasis (its content hidden in the views at 0 below, and before Instagram outside its own view):
             // outside its own view the cloud is context, named but no longer the brightest thing on screen. State: SocialDetail,
             // SocialEarly
-            Row("social.glow",               .4f,     0,   .4f,     0,   .4f,     0,     0,     0,     0,     0,     1,     0,     0,   .4f,   .4f,     0,     0,     0,     0,     0,     0,     0,     0,   .4f),
-            Row("social.stars",                1,     0,     1,     0,     1,     0,     0,     0,     0,     0,     1,     0,     0,     1,     1,     0,     0,     0,     0,     0,     0,     0,     0,     1),
-            Row("social.bright",             .7f,     0,   .7f,     0,   .7f,     0,     0,     0,     0,     0,     1,     0,     0,   .7f,   .7f,     0,     0,     0,     0,     0,     0,     0,     0,   .7f),
-            Row("social.ties",               .6f,     0,   .6f,     0,   .6f,     0,     0,     0,     0,     0,   .9f,     0,     0,   .6f,   .6f,     0,     0,     0,     0,     0,     0,     0,     0,   .6f),
-            Row("social.rings",              .6f,     0,   .6f,     0,   .6f,     0,     0,     0,     0,     0,     1,     0,     0,   .6f,   .6f,     0,     0,     0,     0,     0,     0,     0,     0,   .6f),
-            Row("social.anchors",              1,     0,     1,     0,     1,     0,     0,     0,     0,     0,     1,     0,     0,     1,     1,     0,     0,     0,     0,     0,     0,     0,     0,     1),
-            Row("social.threads",           .25f,     0,  .25f,     0,  .25f,     0,     0,     0,     0,     0,   .5f,     0,     0,  .25f,  .25f,     0,     0,     0,     0,     0,     0,     0,     0,  .25f),
-            Row("social.elite",              .3f,     0,   .3f,     0,   .3f,     0,     0,     0,     0,     0,   .9f,     0,     0,   .3f,   .3f,     0,     0,     0,     0,     0,     0,     0,     0,   .3f),
+            Row("social.glow",               .4f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .4f),
+            Row("social.stars",                1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
+            Row("social.bright",             .7f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .7f),
+            Row("social.ties",               .6f,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .5f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .6f),
+            Row("social.rings",              .6f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .6f),
+            Row("social.anchors",              1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
+            Row("social.threads",           .25f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .25f),
+            Row("social.elite",              .3f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .3f),
             Row("social.loop",                 0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
 
             // HillMobilityLayer.Emphasis (its content drawn in the mobility, people and you views only): the people view (class is
             // altitude) carries the cohorts' drift on the hills; the ladder is the mobility view's
-            Row("mobility.drift",              0,     0,     0,     0,   .9f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,  .25f,     0),
-            Row("mobility.ladder",             0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,  .12f,     0),
-            Row("mobility.ribbons",            0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .9f,     0,     0,     0,     0,  .12f,     0),
+            Row("mobility.drift",              0,     0,     0,     0,   .9f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
+            Row("mobility.ladder",             0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0),
+            Row("mobility.ribbons",            0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .9f,     0,     0,     0,     0,     0,     0),
 
             // HillPersonLayer's atom, pulls and ladder alphas (its content drawn where one of them is above 0)
             Row("person.atom",                 0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,  .22f,  .12f,     0,     0),
@@ -252,8 +252,11 @@ namespace Why.Economy.Emphasis
             // moments as fences on the ridges of the industries Jev judged they touched, the walls (fill and pickets) and their
             // rails. The other views of the wave tell other stories on the same ridges, where a hundred fences would be noise. Last,
             // so the keys before keep their part ids
-            Row("moments.fences",              0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
-            Row("moments.rails",               0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
+            Row("moments.fences",              0,     0,   .5f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
+            Row("moments.rails",               0,     0,   .6f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
+
+            // the solid ground of the hills (HillGround): how bright it stands, 0 where a view has none
+            Row("wave.land",                   0,     0,     1,   .8f,  .85f,   .7f,     0,   .7f,   .9f,   .9f,  .75f,   .7f,   .7f,     1,   .6f,     0,   .8f,     0,     0,     0,     0,  .85f,  .65f,     1),
             //                             ovrvw, sectn, lands, captr, peopl, rivrs,  mind, socty, found, comps, socal, roots, betry, y1972, strat, money, regms, mobil, prsnt,  atom, dilem, laddr,   you,     *
         };
 

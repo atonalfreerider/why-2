@@ -128,7 +128,9 @@ namespace Why.Economy.UI
             Canvas canvas = UiFactory.CreateCanvas("EconomyControls", SortingOrder, transform);
             canvasRect = (RectTransform)canvas.transform;
 
-            chip = HudKit.FramedPanel(canvasRect, "YearChip", 0.86f, true);
+            chip = HudSoft.Plate(canvasRect, "YearChip");
+            Image shield = chip.gameObject.AddComponent<Image>();
+            shield.color = Color.clear;
             yearText = HudKit.Line(chip, "Year", "2025", YearSize, GraphStyle.Text, FontStyles.Bold,
                 TextAlignmentOptions.MidlineLeft);
             prev = HudKit.Button(chip, "Prev", "‹", HudKit.SizeBody + 2, () => Step(-1));
@@ -151,8 +153,7 @@ namespace Why.Economy.UI
             knob.pixelsPerUnitMultiplier = 14f / (HandleSize * 0.5f);
             handle = knob.rectTransform;
 
-            // a darker panel than the corner blocks': two groups of small print over the bloomed hills
-            readout = HudKit.FramedPanel(canvasRect, "YearReadout", 0.85f);
+            readout = HudSoft.Plate(canvasRect, "YearReadout");
             readoutText = HudKit.Line(readout, "Text", "", HudKit.SizeSmall, GraphStyle.TextDim, FontStyles.Normal,
                 TextAlignmentOptions.MidlineLeft);
             readoutText.textWrappingMode = TextWrappingModes.Normal; // a portrait screen wraps it under the title

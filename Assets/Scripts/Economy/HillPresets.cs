@@ -256,14 +256,15 @@ namespace Why.Economy
         public static string ShortTitle(ViewPreset preset) =>
             preset == null ? "" : ShortTitles.TryGetValue(preset.Id, out string s) ? s : preset.Title;
 
-        /// <summary>The views grouped for the help sheet, each chapter in the order a first visit would take them.</summary>
+        /// <summary>The views grouped for the words at the foot (<see cref="Why.UI.HudPresetBar"/>) and the help sheet, each chapter in the
+        /// order a first visit would take them.</summary>
         public static readonly (string chapter, string[] ids)[] Chapters =
         {
-            ("The wave", new[] { "overview", "landscape", "foundation", "roots", "y1972", "section", HillRegimeLayer.View, HillPoliticsLayer.View, HillAdvantageLayer.View, HillPresentLayer.View }),
+            ("The wave", new[] { "overview", "landscape", "foundation", "roots", "y1972", "section" }),
+            ("The contest", new[] { HillPresentLayer.View, HillAdvantageLayer.View, HillHistoryLayer.View, HillPoliticsLayer.View, HillRegimeLayer.View }),
             ("Money", new[] { "capture", "rivers", "companies", "strategy", "money", "social" }),
-            ("People", new[] { "people", "mind", "mobility", "society", "betrayal" }),
+            ("People", new[] { "people", "mobility", "mind", "society", "betrayal" }),
             ("One life", new[] { "atom", "ladder", "dilemma", "you" }),
-            ("History", new[] { HillHistoryLayer.View }),
         };
 
         /// <summary>

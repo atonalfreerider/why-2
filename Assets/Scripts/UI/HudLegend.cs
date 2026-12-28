@@ -87,8 +87,6 @@ namespace Why.UI
         /// <summary>The legend's widest (the preset bar keeps clear of it, so it never moves with the view).</summary>
         public static float MaxWidth => MaxTextWidth + 2 * HudKit.Pad;
 
-        /// <summary>Fill of the legend's panel: dark enough to read over the bloomed hills.</summary>
-        const float Fill = 0.8f;
 
         /// <summary>How quickly the legend eases to a new height (per second, exponential).</summary>
         const float MoveRate = 9f;
@@ -147,7 +145,7 @@ namespace Why.UI
         {
             bool why = !GraphScene.IsEconomy && !GraphScene.IsPersonal;
             float small = why ? HudKit.SizeBody : HudKit.SizeSmall;
-            legend = Panel(parent, "Legend", why);
+            legend = Panel(parent, "Legend");
             legend.Place(Vector2.zero, Vector2.zero, new Vector2(HudKit.Margin, HudKit.Margin), Vector2.one);
             grammar = UiFactory.Text(legend, "Grammar", "", why ? small : small - 0.5f, Color.Lerp(GraphStyle.TextDim, GraphStyle.Text, why ? 0.6f : 0.4f));
             grammar.overflowMode = TextOverflowModes.Ellipsis;
@@ -170,13 +168,13 @@ namespace Why.UI
                 SetView(null);
             }
 
-            readout = Panel(parent, "LifelineReadout", why);
+            readout = Panel(parent, "LifelineReadout");
             readout.Place(Vector2.zero, Vector2.zero, Vector2.zero, readout.sizeDelta);
             readoutText = HudKit.Line(readout, "Text", "", small, GraphStyle.Text);
             readoutFade = new UiFade(readout.gameObject, 0, 4f, false);
 
             // the scale of space wraps to the key's width (a portrait screen is narrower than its one line)
-            space = Panel(parent, "SpaceReadout", why);
+            space = Panel(parent, "SpaceReadout");
             space.Place(Vector2.zero, Vector2.zero, Vector2.zero, space.sizeDelta);
             spaceText = UiFactory.Text(space, "Text", "", small, GraphStyle.Text);
             spaceFade = new UiFade(space.gameObject, 0, 4f, false);
@@ -189,9 +187,8 @@ namespace Why.UI
             LabelSystem.KeepClear(why ? HudSoft.Words(space, HudKit.Pad, ReadoutPad) : space);
         }
 
-        /// <summary>The universe's words stand on the picture itself, over a soft plate; the other scenes' in framed panels.</summary>
-        static RectTransform Panel(Transform parent, string name, bool soft) =>
-            soft ? HudSoft.Plate(parent, name) : HudKit.FramedPanel(parent, name, Fill);
+        /// <summary>The words stand on the picture itself, over a soft plate.</summary>
+        static RectTransform Panel(Transform parent, string name) => HudSoft.Plate(parent, name);
 
         /// <summary>Steps the key and the readouts aside, or brings them back (the frontier has its own).</summary>
         public void Show(bool show)

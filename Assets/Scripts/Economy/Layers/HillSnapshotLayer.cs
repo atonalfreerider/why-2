@@ -26,8 +26,9 @@ namespace Why.Economy.Layers
     public sealed class HillSnapshotLayer : GraphLayer
     {
         public override int Order => 60;
-        /// <summary>The views that show the snapshot (the others leave it unbuilt and hidden).</summary>
-        static readonly string[] ShownIn = { "landscape" };
+        /// <summary>The views that show the snapshot (the others leave it unbuilt and hidden): none since the ground is solid (<see cref="Why.Economy.Draw.HillGround"/>),
+        /// whose cut at the year shown is the same cross-section.</summary>
+        static readonly string[] ShownIn = Array.Empty<string>();
         enum Part { Contours, Ribs, Strips, Footprints, Engine, Face, Count }
         static readonly Color Steel = new Color(.46f, .58f, .72f), Ice = new Color(.62f, .84f, 1), White = new Color(1, .97f, .92f),
             EngineGlow = new Color(.80f, .95f, 1f);

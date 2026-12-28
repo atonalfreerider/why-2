@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using Why.Economy.Draw;
 using Why.Economy.Emphasis;
 using Why.Economy.Land;
 using Why.Economy.Model;
@@ -47,7 +48,6 @@ namespace Why.Economy.Layers
         const float CapitalShift = 10;
         float lastClick=-10;int lastPlayer=-1;
         Vector2 pressed;
-        MeshRenderer socialRenderer;
         SocialSeasonResult userSeason;
         int hoverTie=-1;
         LandFrame frame;
@@ -302,25 +302,28 @@ namespace Why.Economy.Layers
             capitalPlate = GraphMaterials.Raw(GraphMaterials.Surface(Color.white, 1, 3251)); capitalPlate.SetFloat("_EdgeSoft", 0);
             AddMesh("Capital plate", mesh, capitalPlate).transform.SetParent(capital.transform, false);
         }
+        /// <summary>The ties between the groups of the hills, those between the same two hills as one road.</summary>
+        CutPiece ties; readonly Bands tieRoads=new Bands(); readonly Cut tieCut=new Cut{Fill=.22f};
         void Social()
         {
-            if (socialRenderer)
-            { Mesh m=socialRenderer.GetComponent<MeshFilter>().sharedMesh; meshes.Remove(m); Destroy(m); Destroy(socialRenderer.sharedMaterial); Destroy(socialRenderer.gameObject); }
-            var lines = new LineMeshBuilder();
             var season = userSeason ?? (LandView.ShowBetrayal ? LandService.Betrayal(false) ?? snapshot.Society : snapshot.Society);
             Shown=season;
             if (season == null) return;
             int round = Mathf.Clamp(LandView.Round,0,season.Rounds);
+            tieRoads.Clear();
             for (int e=0;e<season.PairA.Length;e++)
             {
                 int a=season.PairA[e],b=season.PairB[e];
                 if (EconomyState.SelectedPlayer >= 0 && a != EconomyState.SelectedPlayer && b != EconomyState.SelectedPlayer) continue;
                 if (season.Exposure[round][e] < .08f) continue;
                 float c=(season.CoopAB[round][e]+season.CoopBA[round][e])*.5f;
-                Flow(lines,Id(LandGroup.Ties),Current.People[a]+Vector3.up*.4f,Current.People[b]+Vector3.up*.4f,
-                    WithAlpha(Color.Lerp(Rose,Blue,c),.4f),1.1f,.7f);
+                int from=Current.IndustryOf[a],to=Current.IndustryOf[b];if(from==to)continue;if(from>to){int swap=a;a=b;b=swap;}
+                tieRoads.Add(Bands.Pair(from,to,false),0,Current.People[a],Current.People[b],season.Exposure[round][e],Color.Lerp(Rose,Blue,c));
             }
-            socialRenderer=Lines(lines,LandGroup.Ties,true,false);
+            var look=Bands.Look.Usual;look.Most=24;look.Widest=3.2f;look.Points=false;look.Rise=2;look.Arch=.16f;
+            tieCut.Clear();tieRoads.Fill(tieCut,Current,look);
+            if(ties==null)ties=new CutPiece(content.transform,"Ties");
+            tieCut.Into(ties.Mesh,2000);
             roundVersion=LandView.RoundVersion;
         }
         public override void Tick(GraphContext ctx, CameraRig rig)
@@ -339,7 +342,7 @@ namespace Why.Economy.Layers
             }
             bool mind=LandView.PresetId=="mind", social=LandView.PresetId=="society"||LandView.PresetId=="betrayal";
             foreach (var entry in renderers) EconomyEmphasis.Apply(entry.renderer,Keys[(int)entry.group]);
-            EconomyEmphasis.Apply(socialRenderer,Keys[(int)LandGroup.Ties]);
+            ties?.Follow(Keys[(int)LandGroup.Ties]);
             string view=LandView.PresetId;
             foreach (var entry in labels)
             {
@@ -471,12 +474,12 @@ namespace Why.Economy.Layers
         void Clear()
         {
             foreach(var e in renderers)if(e.renderer)Destroy(e.renderer.sharedMaterial);
-            if(socialRenderer)Destroy(socialRenderer.sharedMaterial);
+            if(ties!=null)Destroy(ties.Mesh);ties=null;
             if(capitalText)Destroy(capitalText);
             if(capitalPlate)Destroy(capitalPlate);
             foreach(var mesh in meshes)if(mesh)Destroy(mesh);
             if(content)Destroy(content);
-            meshes.Clear();renderers.Clear();labels.Clear();crowns.Clear();socialRenderer=null;capital=null;capitalText=null;capitalPlate=null;
+            meshes.Clear();renderers.Clear();labels.Clear();crowns.Clear();capital=null;capitalText=null;capitalPlate=null;
         }
         void OnDestroy(){LandService.Changed-=Rebuild;Clear();Current=null;Shown=null;HoverIndustry=HoverPlayer=-1;HoverOwner=null;}
     }

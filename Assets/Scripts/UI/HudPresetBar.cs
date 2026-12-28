@@ -1,149 +1,175 @@
 using System;
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace Why.UI
 {
     /// <summary>
-    /// The bar of the economy and of the personal scene (the universe has the time track, <see cref="HudTimeTrack"/>): one
-    /// button per view preset, in the catalog's order, with the number key where the preset has one, and buttons to the other
-    /// scenes where the story puts them. Every caption is short and in full text color: a view without a key can only be
-    /// reached here or in the tour, so it must read as well as the numbered ones. The active preset is lit. Landscape shows
-    /// one row where it fits (else <see cref="Flow"/> rows); a portrait screen gets the same buttons in balanced, full-width
-    /// rows, since a recorded video cannot be scrolled.
+    /// The words at the foot of the economy and of the earlier drawing of "Your life" (the universe has the time track,
+    /// <see cref="HudTimeTrack"/>): no boxes, a few plain words. In the economy the lower line names five chapters and the ways
+    /// to the other scenes, the line over it the views of the chapter one is in; a chapter opens with the view last seen in it.
+    /// The word of what is on screen is white, all others are quiet until the pointer is over them. Where a line is too long for
+    /// the screen it breaks into rows; the block is always as tall as the chapter with the most rows needs, so that nothing
+    /// over it moves from one chapter to the next.
     /// </summary>
     public sealed class HudPresetBar
     {
-        /// <summary>Height of the bar in reference pixels (one row).</summary>
-        public const float Height = 36f;
-
-        const float ButtonHeight = 28f;
-        const float ButtonPadX = 11f;
-        const float Spacing = 3f;
-        const float Inset = 4f;
-        const float FontSize = HudKit.SizeSmall;
+        const float ChapterSize = 17f, ViewSize = 15f, RowHeight = 27f, Between = 26f, Inset = 8f;
 
         sealed class Entry
         {
-            /// <summary>The view, or null for the button to the other scene.</summary>
+            /// <summary>The view, or null for a chapter or the way to another scene.</summary>
             public ViewPreset Preset;
-            public RectTransform Rect;
-            public Image Background;
-            public TextMeshProUGUI Label;
-            public Color LabelColor;
 
-            /// <summary>Natural (single-row) width.</summary>
+            /// <summary>The scene it leads to, or null.</summary>
+            public string Scene;
+
+            /// <summary>The chapter it names, or for a view the one it is in; -1 for none.</summary>
+            public int Chapter = -1;
+
+            public FrontierWord Word;
             public float Width;
         }
 
-        readonly List<Entry> entries = new List<Entry>();
-        readonly int[] rowOf;
-        int rowCount;
+        readonly List<Entry> views = new List<Entry>(), foot = new List<Entry>();
+        readonly ViewPreset[] last;
+        readonly Image line;
+        readonly Action<ViewPreset> open;
+        float width;
+        int chapter = -1;
         string activeId;
 
         /// <summary>The bar's rect (anchored bottom-left, positioned by <see cref="Place"/>).</summary>
         public RectTransform Rect { get; }
 
-        /// <summary>Unscaled single-row width in reference pixels.</summary>
+        /// <summary>Width with every line unbroken, in reference pixels.</summary>
         public float Width { get; }
 
-        /// <summary>The preset whose button is under the pointer, if any.</summary>
-        public ViewPreset HoveredPreset { get; private set; }
+        /// <summary>The view whose word is under the pointer, if any.</summary>
+        public ViewPreset HoveredPreset
+        {
+            get
+            {
+                foreach (Entry e in views) if (e.Word.Hovered) return e.Preset;
+                return null;
+            }
+        }
 
-        /// <summary>True while the pointer is over a button to another scene.</summary>
+        /// <summary>True while the pointer is over the way to another scene.</summary>
         public bool SceneHovered => HoveredSceneTarget != null;
 
-        /// <summary>The target scene id under the pointer, if hovering a scene button.</summary>
-        public string HoveredSceneTarget { get; private set; }
+        /// <summary>The scene the word under the pointer leads to, if any.</summary>
+        public string HoveredSceneTarget
+        {
+            get
+            {
+                foreach (Entry e in foot) if (e.Scene != null && e.Word.Hovered) return e.Scene;
+                return null;
+            }
+        }
 
-        /// <summary>Rows of the last layout (1 for <see cref="SingleRow"/>).</summary>
-        public int Rows => rowCount;
+        /// <summary>Rows of the last layout, the chapters' line among them.</summary>
+        public int Rows { get; private set; }
 
         public HudPresetBar(Transform parent, Action<ViewPreset> onClick)
         {
-            Rect = HudKit.FramedPanel(parent, "PresetBar", 0.8f);
-            string keyColor = UiFactory.Hex(GraphStyle.TextDim);
+            open = onClick;
+            Rect = UiFactory.Rect(parent, "PresetBar");
+            Rect.Place(Vector2.zero, Vector2.zero, Vector2.zero, Vector2.one);
+            HudSoft.Under(Rect, "Plate").rectTransform.Fill(-18, -14, -18, -14);
             bool personal = GraphScene.IsPersonal;
-
-            float x = AddScene("←  Universe", GraphScene.Why, Inset);
-            if (personal) x = AddScene("←  Economy", GraphScene.Economy, x);
-            foreach (ViewPreset preset in ViewPresets.All)
+            Scene("‹  Universe", GraphScene.Why);
+            if (personal)
             {
-                ViewPreset p = preset;
-                // the pictures of "Your life" have their four words at the foot; this bar is the earlier drawing's own
-                if (personal && Personal.PersonalPresets.PictureOf(p) != Personal.LifePicture.Before) continue;
-                string key = HudKit.KeyName(p.Key);
-                string caption = personal ? p.Id == "before" ? "Overview" : Personal.PersonalPresets.ShortTitle(p) : Economy.HillPresets.ShortTitle(p);
-                string text = key != null ? "<color=#" + keyColor + ">" + key + "</color>  " + caption : caption;
-
-                Button button = HudKit.Button(Rect, "Preset " + p.Id, text, FontSize, () => onClick(p));
-                x = AddEntry(p, button, text, x);
-                HoverRelay relay = button.gameObject.AddComponent<HoverRelay>();
-                relay.Changed = over =>
+                Scene("‹  Economy", GraphScene.Economy);
+                foreach (ViewPreset p in ViewPresets.All)
                 {
-                    if (over) HoveredPreset = p;
-                    else if (HoveredPreset == p) HoveredPreset = null;
-                };
+                    // the pictures of "Your life" have their four words at the foot; these are the earlier drawing's own
+                    if (Personal.PersonalPresets.PictureOf(p) != Personal.LifePicture.Before) continue;
+                    View(foot, p, p.Id == "before" ? "Overview" : Personal.PersonalPresets.ShortTitle(p), -1, ViewSize);
+                }
+
+                last = Array.Empty<ViewPreset>();
+            }
+            else
+            {
+                (string chapter, string[] ids)[] chapters = Economy.HillPresets.Chapters;
+                last = new ViewPreset[chapters.Length];
+                var listed = new HashSet<string>();
+                for (int c = 0; c < chapters.Length; c++)
+                {
+                    int which = c;
+                    foot.Add(new Entry { Chapter = c, Word = new FrontierWord(Rect, "Chapter " + chapters[c].chapter, chapters[c].chapter, ChapterSize, FrontierUi.Quiet, () => open(last[which])) });
+                    foreach (string id in chapters[c].ids)
+                        foreach (ViewPreset p in ViewPresets.All)
+                            if (p.Id == id && listed.Add(id)) View(views, p, Economy.HillPresets.ShortTitle(p), c, ViewSize);
+                }
+
+                // a view no chapter names stands in the last one, so that none is out of reach
+                foreach (ViewPreset p in ViewPresets.All)
+                    if (listed.Add(p.Id)) View(views, p, Economy.HillPresets.ShortTitle(p), chapters.Length - 1, ViewSize);
+                foreach (Entry e in views)
+                    if (last[e.Chapter] == null) last[e.Chapter] = e.Preset;
+                chapter = 0;
+                Scene("Your life  ›", GraphScene.Personal);
             }
 
-            if (!personal) x = AddScene("Your Life  →", GraphScene.Personal, x);
+            line = UiFactory.Rect(Rect, "Chosen").gameObject.AddComponent<Image>();
+            line.color = Color.white;
+            line.raycastTarget = false;
+            foreach (List<Entry> list in new[] { views, foot })
+                foreach (Entry e in list)
+                {
+                    e.Word.Reach = 1;
+                    e.Width = e.Word.Fit();
+                }
 
-            rowOf = new int[entries.Count];
-            Width = x - Spacing + Inset;
-            Rect.Place(Vector2.zero, Vector2.zero, Vector2.zero, new Vector2(Width, Height));
+            Width = LineWidth(foot, -1);
+            for (int c = 0; c < last.Length; c++) Width = Mathf.Max(Width, LineWidth(views, c));
+            Width += 2 * Inset;
             SingleRow();
         }
 
-        /// <summary>Adds a button's entry at its natural width; returns where the next one starts.</summary>
-        float AddEntry(ViewPreset preset, Button button, string text, float x)
+        void Scene(string text, string scene) => foot.Add(new Entry
         {
-            TextMeshProUGUI label = button.GetComponentInChildren<TextMeshProUGUI>();
-            Entry entry = new Entry
-            {
-                Preset = preset,
-                Rect = (RectTransform)button.transform,
-                Background = (Image)button.targetGraphic,
-                Label = label,
-                LabelColor = GraphStyle.Text
-            };
-            label.color = entry.LabelColor;
+            Scene = scene, Word = new FrontierWord(Rect, "Scene " + scene, text, ViewSize, FrontierUi.Quiet, () => GraphRoot.OpenScene(scene))
+        });
 
-            // measured in bold so the caption still fits when the preset is active
-            label.fontStyle = FontStyles.Bold;
-            entry.Width = HudKit.Measure(label, text).x + 2 * ButtonPadX;
-            label.fontStyle = FontStyles.Normal;
-            entries.Add(entry);
-            return x + entry.Width + Spacing;
+        void View(List<Entry> into, ViewPreset p, string text, int of, float size) =>
+            into.Add(new Entry { Preset = p, Chapter = of, Word = new FrontierWord(Rect, "Preset " + p.Id, text, size, FrontierUi.Quiet, () => open(p)) });
+
+        /// <summary>The width of a line with nothing broken: the words of one chapter, or all of the list (-1).</summary>
+        static float LineWidth(List<Entry> list, int of)
+        {
+            float w = -Between;
+            foreach (Entry e in list)
+                if (of < 0 || e.Chapter == of) w += e.Width + Between;
+            return Mathf.Max(0, w);
         }
 
-        /// <summary>A button to another scene (Tab, too, leads back to the universe).</summary>
-        float AddScene(string text, string targetScene, float x)
-        {
-            Button button = HudKit.Button(Rect, "Scene " + targetScene, text, FontSize, () => GraphRoot.OpenScene(targetScene));
-            HoverRelay relay = button.gameObject.AddComponent<HoverRelay>();
-            relay.Changed = over =>
-            {
-                if (over) HoveredSceneTarget = targetScene;
-                else if (HoveredSceneTarget == targetScene) HoveredSceneTarget = null;
-            };
-            return AddEntry(null, button, text, x);
-        }
-
-        /// <summary>Light the button of the active preset (none for free-form lens views).</summary>
+        /// <summary>Lights the word of the active view and opens its chapter (none is lit for a view of no preset).</summary>
         public void SetActive(ViewPreset preset)
         {
-            string id = preset != null ? preset.Id : null;
+            string id = preset?.Id;
             if (id == activeId) return;
             activeId = id;
-            foreach (Entry e in entries)
-            {
-                bool active = e.Preset != null && e.Preset.Id == id;
-                e.Background.color = active ? UiFactory.ButtonActive : UiFactory.ButtonColor;
-                e.Label.color = active ? Color.white : e.LabelColor;
-                e.Label.fontStyle = active ? FontStyles.Bold : FontStyles.Normal;
-            }
+            foreach (Entry e in views)
+                if (e.Preset.Id == id)
+                {
+                    chapter = e.Chapter;
+                    last[e.Chapter] = e.Preset;
+                }
+
+            Lay();
+        }
+
+        /// <summary>The light on the word under the pointer.</summary>
+        public void Tick(float dt)
+        {
+            foreach (Entry e in foot) e.Word.Tick(dt);
+            foreach (Entry e in views)
+                if (e.Chapter == chapter) e.Word.Tick(dt);
         }
 
         /// <summary>Position the bar's bottom-left corner (canvas units) at a uniform scale.</summary>
@@ -153,107 +179,103 @@ namespace Why.UI
             Rect.localScale = new Vector3(scale, scale, 1);
         }
 
-        /// <summary>Landscape: every button at its natural width on one line (<see cref="Width"/> x <see cref="Height"/>).</summary>
+        /// <summary>Every line unbroken.</summary>
         public void SingleRow()
         {
-            float x = Inset;
-            for (int i = 0; i < entries.Count; i++)
-            {
-                PlaceButton(entries[i].Rect, x, Inset, entries[i].Width);
-                x += entries[i].Width + Spacing;
-                rowOf[i] = 0;
-            }
-
-            rowCount = 1;
-            Rect.sizeDelta = new Vector2(Width, Height);
+            width = Width;
+            Lay();
         }
 
-        /// <summary>
-        /// Portrait, and landscape where one row does not fit: breaks the buttons (in catalog order) into the fewest
-        /// balanced rows that fit maxWidth and widens every row to the full width, so the bar reads as one deliberate
-        /// block. Returns its height.
-        /// </summary>
+        /// <summary>Lines broken where they are wider than the given room; returns the block's height.</summary>
         public float Flow(float maxWidth)
         {
-            float inner = Mathf.Max(1f, maxWidth - 2 * Inset);
-            float total = -Spacing;
-            foreach (Entry e in entries) total += e.Width + Spacing;
+            width = maxWidth;
+            Lay();
+            return Rect.sizeDelta.y;
+        }
 
-            int rows = Mathf.Max(1, Mathf.CeilToInt(total / inner));
-            while (rows <= entries.Count && !BreakRows(rows, inner, total / rows)) rows++;
-            if (rows > entries.Count)
+        void Lay()
+        {
+            float inner = Mathf.Max(1, width - 2 * Inset);
+            int below = Break(foot, -1, inner, -1), over = 0;
+            for (int c = 0; c < last.Length; c++) over = Mathf.Max(over, Break(views, c, inner, -1));
+            Rows = below + over;
+            float height = Rows * RowHeight + 2 * Inset;
+            Rect.sizeDelta = new Vector2(width, height);
+            // the chapters at the very foot, the views right over them
+            Break(foot, -1, inner, over);
+            if (last.Length > 0) Break(views, chapter, inner, over - Break(views, chapter, inner, -1));
+            foreach (Entry e in views)
             {
-                // a caption wider than the screen: one button per row, clipped to the width
-                for (int i = 0; i < rowOf.Length; i++) rowOf[i] = i;
-                rowCount = entries.Count;
+                e.Word.Show(e.Chapter == chapter);
+                e.Word.Rest = e.Preset.Id == activeId ? Color.white : FrontierUi.Quiet;
             }
 
-            float top = Inset;
-            for (int start = 0, row = 0; row < rowCount; row++)
+            Entry chosen = null;
+            foreach (Entry e in foot)
             {
-                int end = start;
-                float natural = -Spacing;
-                while (end < entries.Count && rowOf[end] == row)
-                {
-                    natural += entries[end].Width + Spacing;
-                    end++;
-                }
-
-                float extra = end > start ? Mathf.Max(0, inner - natural) / (end - start) : 0;
-                float x = Inset;
-                for (int i = start; i < end; i++)
-                {
-                    float w = Mathf.Min(entries[i].Width + extra, inner);
-                    PlaceButton(entries[i].Rect, x, top, w);
-                    x += w + Spacing;
-                }
-
-                top += ButtonHeight + Spacing;
-                start = end;
+                bool now = last.Length > 0 ? e.Chapter == chapter && e.Chapter >= 0 : e.Preset != null && e.Preset.Id == activeId;
+                e.Word.Rest = now ? Color.white : FrontierUi.Quiet;
+                if (now) chosen = e;
             }
 
-            float height = 2 * Inset + rowCount * ButtonHeight + (rowCount - 1) * Spacing;
-            Rect.sizeDelta = new Vector2(maxWidth, height);
-            return height;
+            line.enabled = chosen != null;
+            if (chosen == null) return;
+            Vector2 at = chosen.Word.Rect.anchoredPosition;
+            float slack = (chosen.Word.Rect.sizeDelta.x - chosen.Width) * 0.5f;
+            HudKit.PlaceTopLeft(line.rectTransform, at.x + slack, -at.y + 24, new Vector2(chosen.Width, 2));
         }
 
         /// <summary>
-        /// Greedy line breaking toward a target row width: a button starts a new row when it would overflow, or
-        /// would end its row further past the target than the row already falls short of it (while rows are
-        /// left). Fills <see cref="rowOf"/>; false when the buttons do not fit in this many rows.
+        /// Breaks a list (one chapter of it, or all of it) into as few rows as the room allows, evenly filled and each centred;
+        /// from is the row the first one stands in, -1 to only count them. Returns how many there are.
         /// </summary>
-        bool BreakRows(int rows, float inner, float target)
+        int Break(List<Entry> list, int of, float inner, int from)
         {
-            int row = 0;
-            float x = 0;
-            for (int i = 0; i < entries.Count; i++)
+            float total = LineWidth(list, of);
+            int rows = Mathf.Max(1, Mathf.CeilToInt(total / inner));
+            while (!Fits(list, of, inner, total / rows, rows, -1) && rows < 12) rows++;
+            if (from >= 0) Fits(list, of, inner, total / rows, rows, from);
+            return rows;
+        }
+
+        bool Fits(List<Entry> list, int of, float inner, float even, int rows, int from)
+        {
+            int row = 0, start = -1;
+            float x = -Between;
+            for (int i = 0; i <= list.Count; i++)
             {
-                float w = entries[i].Width;
-                if (w > inner) return false;
-                if (x > 0)
+                bool end = i == list.Count;
+                if (!end && of >= 0 && list[i].Chapter != of) continue;
+                float next = end ? 0 : x + Between + list[i].Width;
+                // a row ends where it is full, or where the word would take it further over an even share than it is short of it now
+                if (start >= 0 && (end || next > inner || next - even > even - x && row < rows - 1))
                 {
-                    float next = x + Spacing + w;
-                    bool overflow = next > inner;
-                    bool pastTarget = next - target > target - x;
-                    if (overflow || (pastTarget && row < rows - 1))
-                    {
-                        row++;
-                        x = 0;
-                        if (row >= rows) return false;
-                    }
+                    if (from >= 0) Set(list, of, start, i, x, from + row);
+                    if (end) return true;
+                    if (++row >= rows) return false;
+                    x = -Between;
+                    start = -1;
+                    next = list[i].Width;
                 }
 
-                x = x > 0 ? x + Spacing + w : w;
-                rowOf[i] = row;
+                if (end) return true;
+                if (start < 0) start = i;
+                x = next;
             }
 
-            rowCount = row + 1;
             return true;
         }
 
-        static void PlaceButton(RectTransform rt, float x, float yFromTop, float width)
+        void Set(List<Entry> list, int of, int start, int end, float wide, int row)
         {
-            rt.Place(new Vector2(0, 1), new Vector2(0, 1), new Vector2(x, -yFromTop), new Vector2(width, ButtonHeight));
+            float x = (width - wide) * 0.5f, y = Inset + (row + 0.5f) * RowHeight;
+            for (int i = start; i < end; i++)
+            {
+                if (of >= 0 && list[i].Chapter != of) continue;
+                list[i].Word.Place(x, y);
+                x += list[i].Width + Between;
+            }
         }
     }
 }

@@ -2,8 +2,10 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using Why.Economy.Draw;
 using Why.Economy.Emphasis;
 using Why.Economy.Land;
 using Why.Economy.Model;
@@ -76,6 +78,9 @@ namespace Why.Economy.Layers
         /// <summary>Each part's emphasis key, by <see cref="Part"/>: its alpha in every view and state is the emphasis table's
         /// (EmphasisTable), and its meshes carry the key's highlight ids.</summary>
         static readonly int[] Keys = EconomyEmphasis.Keys("wave", "ribs", "ridges", "face", "crest", "spray", "lives", "focus", "fan", "future", "saving", "arrow", "ghost", "plate");
+        /// <summary>The solid ground (<see cref="HillGround"/>): the table's value is how bright it stands in a view, 0 for a view without it.</summary>
+        static readonly int Land = EconomyEmphasis.Keys("wave", "land")[0];
+        CutPiece ground;
         /// <summary>The highlight id a part's meshes are built with.</summary>
         static float Id(Part part) => EconomyEmphasis.Id(Keys[(int)part]);
         static readonly Color Steel = new Color(.46f, .58f, .72f), Ice = new Color(.62f, .84f, 1), White = new Color(1, .96f, .9f),
@@ -206,6 +211,7 @@ namespace Why.Economy.Layers
             bool hidden = view == "mind" || view == HillHistoryLayer.View || view == HillPoliticsLayer.View || view == HillSweepLayer.View && HillSweepLayer.On;
             content.SetActive(!hidden); if (hidden) { HoverCompany = -1; return; }
             foreach (var e in renderers) EconomyEmphasis.Apply(e.renderer, Keys[(int)e.part]);
+            ground?.Follow(Land);
             Pick(rig.Cam);
             int f = HoverCompany >= 0 ? HoverCompany : SelectedCompany;
             // the spending view tells the stored firms at their towers: a company clicked in another view is not lit there (the
@@ -330,10 +336,9 @@ namespace Why.Economy.Layers
             if (!raisedText) return;
             bool plated = Plated(view);
             if (crestName) Use(crestName, plated);
-            // raw materials' and manufacturing's names (the first two) in every view of the wave; services' and tech's in all but
-            // the companies view
-            for (int k = 0; k < tierNames.Count; k++) Use(tierNames[k], plated && (k < 2 || view != "companies"));
-            if (bedrockName != null) Use(bedrockName.Text, plated);
+            // the names on the cut face: the ground is solid, so they are always drawn over it
+            foreach (TextMeshPro name in tierNames) Use(name, true);
+            if (bedrockName != null) Use(bedrockName.Text, true);
             foreach (var n in companyNames) Use(n.Text, plated);
         }
 
@@ -382,7 +387,7 @@ namespace Why.Economy.Layers
             snapshot = LandService.Current; land = HillLandscapeLayer.Current; besideToday = BesideToday(land);
             CompanyLives.Provide(LandService.Model.Data, livesJson, judgmentsJson); lives = CompanyLives.Get();
             content = new GameObject("Economy wave"); content.transform.SetParent(transform, false); content.SetActive(false);
-            Wake(); Face(); Arrow();
+            Solid(); Wake(); Face(); Arrow();
             stage = 1;
         }
 
@@ -407,6 +412,17 @@ namespace Why.Economy.Layers
                 (land.CrestZ - land.TailZ).ToString("F0", LandFacts.Ci) + " units; crest width " + land.CrestWidth.ToString("F0", LandFacts.Ci) +
                 " (" + land.SliceWidth(land.FirstYear).ToString("F0", LandFacts.Ci) + " in " + land.FirstYear + "); companies " + (lives?.Lives.Length ?? 0) +
                 " (" + born + " born, " + ended + " ended in the window; " + (lives?.Reassigned ?? 0) + " on Jev's hill; judgments " + (lives?.Model ?? "absent") + ").");
+        }
+
+        /// <summary>The ground everything stands on, one cut body: the wake and the cut at the year shown.</summary>
+        void Solid()
+        {
+            var cut = new Cut { Fill = .1f, Quiet = .05f };
+            HillGround.Wake(land, cut);
+            HillGround.Face(land, cut);
+            ground = new CutPiece(content.transform, "Ground", null, Cut.Ground());
+            cut.Into(ground.Mesh, 2000);
+            owned.Add(ground.Mesh);
         }
 
         /// <summary>The wake: a rib per year (decades brighter and named), the industries' ridges along time and the
@@ -1000,7 +1016,7 @@ namespace Why.Economy.Layers
             t.color = color; t.textWrappingMode = TextWrappingModes.NoWrap; t.rectTransform.sizeDelta = new Vector2(60, 8);
             if (over)
             {
-                if (raisedText == null && t.fontSharedMaterial != null) { raisedText = new Material(t.fontSharedMaterial) { renderQueue = 3252 }; owned.Add(raisedText); }
+                if (raisedText == null && t.fontSharedMaterial != null) { raisedText = new Material(t.fontSharedMaterial) { renderQueue = 3252 }; raisedText.SetInt("unity_GUIZTestMode", (int)CompareFunction.Always); owned.Add(raisedText); }
                 if (raisedText != null) t.fontSharedMaterial = raisedText;
                 if (plate) Plate(t, plateAlpha);
                 go.transform.SetParent(content.transform, false);

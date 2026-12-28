@@ -194,7 +194,7 @@ function stays() {
   $('heads').innerHTML = [...list].sort((a, b) => last(b) - last(a)).map(h => `<button data-id="${esc(h.id)}" aria-pressed="${h.id === who}"><span style="opacity:${Math.max(0.07, chance(h))};display:block">${head(paint)}</span><b>${Math.round(chance(h) * 100)}</b>${esc(h.name)}<span>${esc(h.seat.replace(/^(Leader|Chief) of /, '').replace(' of the richest', ''))}</span></button>`).join('');
   const h = list.find(x => x.id === who), sum = list.reduce((a, x) => a + chance(x), 0);
   $('who').innerHTML = h
-    ? `<h3>${esc(h.name)}</h3><p>${esc([h.seat, h.office].filter(Boolean).join(', '))}. ${esc(h.since)} ${esc(h.why)}</p><p>${[...new Set(h.such)].map(esc).join(' ')}</p><p class="small">The reading model says ${h.reader.map((r, i) => `${Math.round(r * 100)} of 100 for ${esc(g.dates[i + 1].name)}`).join(', ')}. ${esc(TODAY.readerIs)}</p>`
+    ? `<h3>${esc(h.name)}</h3><p>${esc([h.seat, h.office].filter(Boolean).join(', '))}. ${esc(h.since)} ${esc(h.why)}</p><p>${[...new Set(h.such)].map(esc).join(' ')}</p><p class="small">The reading model says ${h.reader.map((r, i) => `≈ ${Math.round(r * 100)} of 100 for ${esc(g.dates[i + 1].name)}`).join(', ')}. ${esc(TODAY.readerIs)}</p>`
     : `<p>${date ? `About ${Math.round(sum)} of these ${list.length} are still there ${g.dates[date].name.startsWith('end') ? 'at the ' : 'in '}${esc(g.dates[date].name)}.` : `All ${list.length} as they are today.`} Press a head to see why.</p><p class="small">${esc(g.counted)} ${esc(g.tried)}</p>`;
 }
 
@@ -203,7 +203,7 @@ function table(id, names, rows) {
   $(id).tHead.innerHTML = `<tr>${names.map(n => `<th scope="col">${esc(n)}</th>`).join('')}</tr>`;
   $(id).tBodies[0].innerHTML = rows.map(r => `<tr>${r.map((x, k) => k ? cell(names[k], x) : `<td>${x}</td>`).join('')}</tr>`).join('');
 }
-const said = x => x ? `${of(x.chance)}<small>reader ${of(x.reader)}</small>` : '';
+const said = x => x ? `${of(x.chance)}<small>reader ≈ ${of(x.reader)}</small>` : '';
 const count = n => Math.round(n).toLocaleString('en-GB');
 table('states', ['State', 'Grew lately, a year', 'To 2031, a year', 'Millions of people in 2031', 'Ruled by its voters in 2030, of 100'], TODAY.states.map(s => [
   esc(s.name), `${dash(s.growth.now)}%`, `<b>${dash(s.growth.middle)}%</b><small>${dash(s.growth.low)} to ${dash(s.growth.high)}</small>`, `${count(s.people.middle)}<small>today ${count(s.people.now)}</small>`, said(s.voters)]));

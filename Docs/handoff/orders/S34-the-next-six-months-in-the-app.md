@@ -47,3 +47,5 @@ No new idea of colour, no arrows, no frames around words, no legend except one l
 **Not part of it:** films, voice, the words of the tour.
 
 ## Answer
+
+Built on 28 December 2026: **Six months** is the first word under "What next" and what opens when somebody presses it for the first time; `Assets/Scripts/Laws/Months/`, everything from `months.json`. Near the head the roads run side by side instead of on one another, and so do the ends of what stands still, so that each can be followed to its name; the stretch after the last count is laid in thin plates; upright only the four questions that matter are named. For lists: `tab=months`, `months=machines`, `sheet=2`, `trend=metr-50-nov`, `question=le-pen`.

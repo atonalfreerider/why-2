@@ -19,6 +19,9 @@ namespace Why.Laws
         /// <summary>Where the words of a question stand that the pointer is on: over its column (wide), under the heading (upright).</summary>
         readonly float[] over = new float[10];
 
+        /// <summary>Those whose words stand in the picture: they need no others beside the pointer.</summary>
+        readonly List<Plate> called = new List<Plate>();
+
         float askLeft, askRight, askTop;
 
         static int Column(float p) => Mathf.Clamp(Mathf.FloorToInt(p * 10 + 1e-4f), 0, 9);
@@ -26,6 +29,7 @@ namespace Why.Laws
         void Asks(Vector2 canvas, bool tall, float top, float foot)
         {
             List<Plate> named = Named(tall);
+            called.Clear();
             float e = tall ? 0 : carded * carded * (3 - 2 * carded);
             float left = tall ? 14 : 110, right = canvas.x - left - (card.Wide + 12) * e, column = (right - left) / 10, ground = foot - (tall ? 20 : 34);
             bool asked = FrontierState.Picked?.Data is Plate;
@@ -118,6 +122,7 @@ namespace Why.Laws
         {
             // with a card open the wall is narrower and the card tells of the one: no names
             if (named.Count == 0 || e > 0.5f) return;
+            called.AddRange(named);
             const float Wide = 206, Beside = 224;
             float[] at = new float[named.Count];
             for (int i = 0; i < at.Length; i++) at[i] = named[i].At.x - 0.5f * Wide;
@@ -128,12 +133,14 @@ namespace Why.Laws
                 float middle = at[i] + 0.5f * Wide, foot = top + 100;
                 Action open = () => FrontierState.Picked = p.Pick;
                 Word(p.Data.text, 15, FrontierUi.Bright, new Vector2(middle, foot), new Vector2(0.5f, 0), p.Index, 3, open, Wide);
+                // pointed at it has its chance over it
+                Word("<color=#" + UiFactory.Hex(FrontierUi.Quiet) + ">" + MonthsNumbers.Chance(p.Data.said) + "</color>\n" + p.Data.text, 15, FrontierUi.Bright, new Vector2(middle, foot), new Vector2(0.5f, 0), p.Index, 1, open, Wide);
                 // to the top of its plate where that lies free, else to the end that is on the way
                 float half = 0.5f * p.Size.x;
                 bool first = true;
                 foreach (Plate q in plates) first &= Column(q.Data.said) != Column(p.Data.said) || q.At.y >= p.At.y;
                 Vector2 end = first ? p.At - new Vector2(0, 0.5f * p.Size.y + 2) : p.At + new Vector2(middle < p.At.x ? -half - 3 : half + 3, -0.1f * p.Size.y);
-                Hair(new Vector2(middle, foot + 8), end, 0.42f, p.Index, 0.7f, 8);
+                Hair(new Vector2(middle, foot + 8), end, 0.42f, ClockMesh.OnlyWith(p.Index), 0.7f, 8);
             }
         }
 
@@ -141,12 +148,13 @@ namespace Why.Laws
         void NamesUpright(List<Plate> named, bool asked, float top)
         {
             if (asked) return;
+            called.AddRange(named);
             float at = top;
             foreach (Plate p in named)
             {
                 Action open = () => FrontierState.Picked = p.Pick;
-                Word(MonthsNumbers.Chance(p.Data.said), 14, FrontierUi.Bright, new Vector2(14, at), Hanging, p.Index, 3, open, 78);
-                Word(p.Data.text, 14, FrontierUi.Plain, new Vector2(98, at), Hanging, p.Index, 3, open, UiFactory.CanvasSize.x - 112);
+                Word(MonthsNumbers.Chance(p.Data.said), 14, FrontierUi.Bright, new Vector2(14, at), Hanging, p.Index, 4, open, 78);
+                Word(p.Data.text, 14, FrontierUi.Plain, new Vector2(98, at), Hanging, p.Index, 4, open, UiFactory.CanvasSize.x - 112);
                 at += p.Data.text.Length > 58 ? 42 : p.Data.said < 0.01f || p.Data.said > 0.99f ? 42 : 25;
             }
         }
@@ -155,19 +163,32 @@ namespace Why.Laws
         void Ask(int of)
         {
             Plate p = of >= 0 && of < plates.Length ? plates[of] : null;
-            if (p == null || !p.Stands || FrontierState.Picked?.Data == p)
+            if (p == null || !p.Stands || FrontierState.Picked?.Data == p || called.Contains(p))
             {
                 Tell(default);
                 return;
             }
 
             bool tall = ScreenLayout.IsPortrait;
-            const float Wide = 400;
+            const float Wide = 400, Beside = 270;
             string text = p.Data.text + "\n<color=#" + UiFactory.Hex(FrontierUi.Quiet) + ">" + MonthsNumbers.Chance(p.Data.said) + "</color>";
+            int c = Column(p.Data.said);
+            if (!tall && (c == 0 || c == 9))
+            {
+                // the stacks at both ends reach up to the names: there the words stand beside the plate, over the low stacks next to it
+                float low = Mathf.Min(over[c == 0 ? 1 : 8], over[c == 0 ? 2 : 7]) - 44, away = 0.5f * p.Size.x + 22;
+                Tell(new Say
+                {
+                    Text = text, Size = 17, Tone = FrontierUi.Bright, Id = -1, Wrap = Beside, At = new Vector2(p.At.x + (c == 0 ? away : -away), Mathf.Min(p.At.y, low)),
+                    Pivot = c == 0 ? FromLeft : FromRight, Align = c == 0 ? TMPro.TextAlignmentOptions.TopLeft : TMPro.TextAlignmentOptions.TopRight
+                });
+                return;
+            }
+
             Tell(new Say
             {
                 Text = text, Size = tall ? 14 : 17, Tone = FrontierUi.Bright, Id = -1, Wrap = tall ? UiFactory.CanvasSize.x - 28 : Wide,
-                At = tall ? new Vector2(14, askTop) : new Vector2(Mathf.Clamp(p.At.x, askLeft + 0.5f * Wide - 60, askRight - 0.5f * Wide + 60), over[Column(p.Data.said)]),
+                At = tall ? new Vector2(14, askTop) : new Vector2(Mathf.Clamp(p.At.x, askLeft + 0.5f * Wide - 60, askRight - 0.5f * Wide + 60), over[c]),
                 Pivot = tall ? Hanging : new Vector2(0.5f, 0), Align = tall ? TMPro.TextAlignmentOptions.TopLeft : TMPro.TextAlignmentOptions.Top
             });
         }

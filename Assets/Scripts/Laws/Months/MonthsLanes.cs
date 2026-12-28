@@ -31,7 +31,7 @@ namespace Why.Laws
 
             float ground = foot - (tall ? 20 : 26), lane = Mathf.Min((ground - 6 - top) / many, tall ? 92 : 100);
             ground = Mathf.Min(ground, top + many * lane + 6);
-            float left = tall ? 14 : 24 + Mathf.Clamp(0.172f * canvas.x, 300, 380), words = tall ? canvas.x - 112 : canvas.x - Mathf.Clamp(0.285f * canvas.x, 500, 600);
+            float left = tall ? 14 : 24 + Mathf.Clamp(0.172f * canvas.x, 300, 380), words = tall ? canvas.x - 112 : canvas.x - Mathf.Clamp(0.19f * canvas.x, 330, 390);
             float right = words - (tall ? 10 : 34), now = Mathf.Lerp(left, right, tall ? 0.70f : 0.72f), start = Book.today - 2, thick = tall ? 3.2f : 6.6f;
             Grain grain = tall ? new Grain { Along = 7, Inner = 14, Outer = 16, Long = 7.5f, Thick = 2.3f } : new Grain { Along = 11, Inner = 24, Outer = 26, Long = 15, Thick = 4.6f };
             float letters = tall ? 14 : 16.5f, small = tall ? 14 : 15;
@@ -45,10 +45,10 @@ namespace Why.Laws
                 string counts = MonthsNumbers.Now(l);
                 if (tall)
                 {
-                    // the name over the road, on two lines where it and the unit do not go on one
-                    bool two = l.name.Length + counts.Length > 70;
-                    Word(l.name + "  <color=#" + UiFactory.Hex(FrontierUi.Quiet) + ">" + counts + "</color>", letters, FrontierUi.Bright, new Vector2(left, high), Hanging, r.Index, 0, open, canvas.x - 28);
-                    begin = high + (two ? 38 : 21);
+                    // the name over the road, with as much of the unit as goes on one line
+                    counts = MonthsNumbers.Now(l, 73 - l.name.Length);
+                    Word(l.name + "  <color=#" + UiFactory.Hex(FrontierUi.Quiet) + ">" + counts + "</color>", letters, FrontierUi.Bright, new Vector2(left, high), Hanging, r.Index, 0, open);
+                    begin = high + 21;
                     end = high + lane - 4;
                 }
                 else
@@ -76,7 +76,7 @@ namespace Why.Laws
                 (string low, string far) = MonthsNumbers.Range(l);
                 string range = low + " to " + far;
                 float at = tall ? 0.5f * (begin + end) : middle;
-                Word(MonthsNumbers.Middle(l, !tall), letters, FrontierUi.Bright, new Vector2(words, at - (tall ? 8 : 10)), FromLeft, r.Index);
+                Word(tall ? MonthsNumbers.Middle(l, false) : MonthsNumbers.Middle(l, Mathf.FloorToInt((canvas.x - HudKit.Margin - words) / 8)), letters, FrontierUi.Bright, new Vector2(words, at - (tall ? 8 : 10)), FromLeft, r.Index);
                 Word(range, small, FrontierUi.Quiet, new Vector2(words, at + (tall ? 9 : 11)), FromLeft, r.Index);
                 Blade(now, begin, end, tall ? 2.6f : 5);
             }

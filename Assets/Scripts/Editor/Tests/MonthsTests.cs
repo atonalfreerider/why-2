@@ -55,6 +55,17 @@ namespace Why.Tests
         }
 
         [Test]
+        public void AUnitGivesWayWhereThereIsNoRoom()
+        {
+            MonthsBook.Line words = new MonthsBook.Line { unit = "trillion pieces of words a month", now = 3200, middle = 11600, eighty = new[] { 1430f, 94000f } };
+            Assert.AreEqual("12,000 trillion pieces of words a month", MonthsNumbers.Middle(words, 60));
+            Assert.AreEqual("12,000 trillion pieces of words", MonthsNumbers.Middle(words, 35));
+            Assert.AreEqual("12,000 trillion pieces", MonthsNumbers.Middle(words, 26));
+            Assert.AreEqual("12,000", MonthsNumbers.Middle(words, 3));
+            Assert.AreEqual("3,200 trillion", MonthsNumbers.Now(words, 16));
+        }
+
+        [Test]
         public void AChanceIsNeverQuiteNoneOrAll()
         {
             Assert.AreEqual("less than 1 of 100", MonthsNumbers.Chance(0));

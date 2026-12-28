@@ -9,7 +9,15 @@ namespace Why.Laws
     /// </summary>
     public static class MonthsNumbers
     {
-        static readonly CultureInfo Plain = CultureInfo.InvariantCulture;
+        static readonly CultureInfo Plain = Signed();
+
+        /// <summary>As everywhere, but with a true minus.</summary>
+        static CultureInfo Signed()
+        {
+            CultureInfo c = (CultureInfo)CultureInfo.InvariantCulture.Clone();
+            c.NumberFormat.NegativeSign = "\u2212";
+            return c;
+        }
 
         static readonly string[] Steps = { "thousand", "million", "billion", "trillion" };
 
@@ -84,6 +92,35 @@ namespace Why.Laws
             (float by, string word) = Unit(l);
             string number = Coarse(l, l.middle, by);
             return unit ? With(number, word) : number;
+        }
+
+        /// <summary>The middle with as much of its unit as finds room in so many letters.</summary>
+        public static string Middle(MonthsBook.Line l, int room)
+        {
+            string text = Middle(l), number = Middle(l, false);
+            while (text.Length > room && text.Length > number.Length) text = Shorter(text);
+            return text.Length < number.Length ? number : text;
+        }
+
+        /// <summary>Where it stands today with as much of its unit as finds room in so many letters.</summary>
+        public static string Now(MonthsBook.Line l, int room)
+        {
+            string text = Now(l), number = Count(l, l.now);
+            while (text.Length > room && text.Length > number.Length) text = Shorter(text);
+            return text.Length < number.Length ? number : text;
+        }
+
+        /// <summary>One word less at the end, and none of those that wait for another.</summary>
+        static string Shorter(string text)
+        {
+            do
+            {
+                int last = text.LastIndexOf(' ');
+                if (last < 0) return "";
+                text = text.Substring(0, last);
+            }
+            while (text.EndsWith(" a", StringComparison.Ordinal) || text.EndsWith(" of", StringComparison.Ordinal) || text.EndsWith(" for", StringComparison.Ordinal) || text.EndsWith(" in", StringComparison.Ordinal));
+            return text;
         }
 
         /// <summary>From where to where eight times of ten: the two numbers without their unit.</summary>

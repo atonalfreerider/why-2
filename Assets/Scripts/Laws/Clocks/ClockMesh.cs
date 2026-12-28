@@ -52,6 +52,9 @@ namespace Why.Laws
             public static Style Of(int tier, float bright = 1) => new Style { Tier = tier, Bright = bright, Dark = 1e6f, Id = -1, Lasts = 0.5f };
         }
 
+        /// <summary>The id of a piece that belongs to another and is gone while the pointer rests on a third.</summary>
+        public static int OnlyWith(int id) => -2 - id;
+
         readonly List<Vector3> at = new List<Vector3>(4096);
         readonly List<Vector4> corner = new List<Vector4>(4096), turns = new List<Vector4>(4096), more = new List<Vector4>(4096), from = new List<Vector4>(4096), other = new List<Vector4>(4096);
         readonly List<int> tris = new List<int>(6144);

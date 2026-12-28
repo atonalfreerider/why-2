@@ -52,7 +52,7 @@ namespace Why.Laws
                 float at = y.Y(v * MonthsNumbers.Unit(l).by);
                 if (before - at < 1.5f * word) continue;
                 before = at;
-                Hair(new Vector2(left, at), new Vector2(right, at), 0.16f, -1, 0, -40);
+                Hair(new Vector2(left, at), new Vector2(right, at), 0.16f, -1, 0, -6);
                 Word(MonthsNumbers.Digits(v, 4), word, FrontierUi.Quiet, new Vector2(left - (tall ? 6 : 14), at), FromRight);
             }
 
@@ -77,14 +77,14 @@ namespace Why.Laws
             foreach (float[] p in l.past)
             {
                 Vector2 said = new Vector2(X(p[1]), y.Y(p[2])), came = new Vector2(said.x, y.Y(p[3]));
-                Hair(said, came, 0.5f, -1, 0.8f, 9);
+                Hair(said, came, 0.5f, -1, 0.8f, 5);
                 for (int i = 0; i < 4; i++)
                 {
                     Vector2 u = Corner(i), v = Corner(i + 1);
-                    Hair(said + size * u, said + size * v, 1.35f, -1, 0.8f, 14, ClockMesh.White, tall ? 2.4f : 2.2f);
+                    Hair(said + size * u, said + size * v, 1.35f, -1, 0.8f, 6, ClockMesh.White, tall ? 2.4f : 2.2f);
                 }
 
-                marks.Add((said, "Pointed at on " + MonthsNumbers.Day(p[0]) + ": <b>" + MonthsNumbers.Count(l, p[2]) + "</b>\nCame: <b>" + MonthsNumbers.Count(l, p[3]) + "</b>"));
+                marks.Add((said, "On " + MonthsNumbers.Day(p[0]) + " it pointed at <b>" + MonthsNumbers.Count(l, p[2]) + "</b>\nWhat came: <b>" + MonthsNumbers.Count(l, p[3]) + "</b>"));
             }
 
             // the ground, each new year, today and the last day
@@ -187,12 +187,36 @@ namespace Why.Laws
 
             if (best == marked) return;
             marked = best;
-            bool tall = ScreenLayout.IsPortrait;
-            Tell(best < 0 ? default : new Say
+            if (best < 0)
             {
-                Text = marks[best].says, Size = tall ? 14 : 16, Tone = FrontierUi.Bright, Id = -1, At = marks[best].at + new Vector2(0, tall ? -12 : -20), Pivot = new Vector2(0.5f, 0),
-                Align = TMPro.TextAlignmentOptions.Top
+                Tell(default);
+                return;
+            }
+
+            // over the place, at the side to which the road falls away from it
+            bool tall = ScreenLayout.IsPortrait;
+            Vector2 at = marks[best].at;
+            float aside = tall ? 40 : 80, before = Height(at.x - aside), after = Height(at.x + aside), steep = tall ? 8 : 16;
+            float side = after < at.y - steep && before > after ? 1 : before < at.y - steep ? 0 : 0.5f;
+            // not over the edge of the picture
+            if (side > 0 && at.x < (tall ? 130 : 260)) side = 0;
+            Tell(new Say
+            {
+                Text = marks[best].says, Size = tall ? 14 : 16, Tone = FrontierUi.Bright, Id = -1, At = at + new Vector2((side - 0.5f) * (tall ? 12 : 24), tall ? -11 : -18), Pivot = new Vector2(side, 0),
+                Align = side > 0.9f ? TMPro.TextAlignmentOptions.TopRight : side < 0.1f ? TMPro.TextAlignmentOptions.TopLeft : TMPro.TextAlignmentOptions.Top
             });
+        }
+
+        /// <summary>How high the road of the line that stands alone lies at a place of the picture, from the top.</summary>
+        float Height(float x)
+        {
+            List<Vector2> way = one.Way;
+            for (int i = 0; i + 1 < way.Count; i++)
+            {
+                if (x <= way[i + 1].x) return Mathf.Lerp(way[i].y, way[i + 1].y, Mathf.InverseLerp(way[i].x, way[i + 1].x, x));
+            }
+
+            return way.Count > 0 ? way[way.Count - 1].y : 0;
         }
     }
 }

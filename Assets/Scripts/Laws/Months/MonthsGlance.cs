@@ -156,20 +156,24 @@ namespace Why.Laws
                     Vector2 second = new Vector2(names, rows[i] + 0.46f * row);
                     Word(name, letters, FrontierUi.Bright, new Vector2(names, rows[i]), FromLeft, r.Index, 0, open);
                     Word(more + factor + "  " + range, letters, FrontierUi.Quiet, second, FromLeft, r.Index, 2, open);
-                    Word(more + MonthsNumbers.Middle(r.Data, r.Data.unit.Length < 14), letters, FrontierUi.Bright, second, FromLeft, r.Index, 1, open);
+                    Word(more + MonthsNumbers.Middle(r.Data, more.Length > 0 ? 14 : 28), letters, FrontierUi.Bright, second, FromLeft, r.Index, 1, open);
                     continue;
                 }
 
                 string quiet = "  <color=#" + UiFactory.Hex(FrontierUi.Quiet) + ">" + factor + "  <size=88%>" + range + "</size></color>";
                 Word(r.Data.name + quiet, letters, FrontierUi.Bright, new Vector2(names, rows[i]), FromLeft, r.Index, 2, open);
-                Word(r.Data.name + "  <color=#FFFFFF>" + MonthsNumbers.Middle(r.Data) + "</color>", letters, FrontierUi.Bright, new Vector2(names, rows[i]), FromLeft, r.Index, 1, open);
+                Word(r.Data.name + "  <color=#FFFFFF>" + MonthsNumbers.Middle(r.Data, Mathf.FloorToInt((canvas.x - HudKit.Margin - names) / 8) - r.Data.name.Length - 2) + "</color>", letters, FrontierUi.Bright, new Vector2(names, rows[i]), FromLeft, r.Index, 1, open);
             }
 
             // today stands under the head, and what the one pointed at counts today
             float under = level + (HeadAt.y + 0.07f) / 0.294f * high;
             Word("today", tall ? 14 : 17, FrontierUi.Bright, new Vector2(middle, under + (tall ? 10 : 16)), Centred);
             foreach (Road r in shown)
-                Word(MonthsNumbers.Now(r.Data), tall ? 14 : 18, FrontierUi.Bright, new Vector2(middle, under + (tall ? 19 : 29)), Under, r.Index, 1, null, tall ? 150 : 300);
+            {
+                // upright it begins under "today", or it would lie over the roads that come up from below
+                if (tall) Word(MonthsNumbers.Now(r.Data), 14, FrontierUi.Bright, new Vector2(middle - 17, under + 19), Hanging, r.Index, 1, null, 132);
+                else Word(MonthsNumbers.Now(r.Data), 18, FrontierUi.Bright, new Vector2(middle, under + 29), Under, r.Index, 1, null, 300);
+            }
 
             Ground(left, back, front, right, ground, foot, tall, middle);
         }

@@ -267,6 +267,7 @@ namespace Why.Laws
         void Lights(MonthsLayer months, float dt)
         {
             int pointed = -1, hot = months.Hot;
+            bool tipped = months.Tip.Text != null;
             float comes = Mathf.Clamp01((months.Clock - 0.55f) / 0.4f) * Mathf.Clamp01(months.Shown);
             for (int i = 0; i < used; i++)
             {
@@ -278,7 +279,7 @@ namespace Why.Laws
                     w.Tick(dt);
                 }
 
-                bool there = say.When == 0 || say.When == 1 && hot == say.Id || say.When == 2 && hot != say.Id || say.When == 3 && hot < 0;
+                bool there = say.When == 0 || say.When == 1 && hot == say.Id || say.When == 2 && hot != say.Id || say.When == 3 && hot != say.Id && !tipped || say.When == 4 && !tipped;
                 Light(says[i], there ? comes * (hot >= 0 && say.Id >= 0 && say.Id != hot ? Mathf.Max(0.3f, months.Others) : 1) : 0, dt);
             }
 

@@ -188,7 +188,19 @@ namespace Why.Laws
             if (a.others.HasValue) voices.Add((a.others.Value, "Those with a counted record", others, false));
             if (a.market.HasValue) voices.Add((a.market.Value, "The market", market, false));
             if (a.ours.HasValue) voices.Add((a.ours.Value, "Ours", ours, false));
-            foreach ((float p, string _, Color color, bool hollow) in voices) Stone(Inset + p * run, mid, hollow ? 13 : 12, color, 45, hollow);
+            // of two that say as good as the same each stays to be seen: they step off the rail, one up and one down
+            float last = float.NegativeInfinity, off = 0;
+            List<(float p, string says, Color color, bool hollow)> row = new List<(float, string, Color, bool)>(voices);
+            row.Sort((a, b) => a.p.CompareTo(b.p));
+            for (int i = 0; i < row.Count; i++)
+            {
+                float at = Inset + row[i].p * run;
+                bool near = at - last < 13, next = i + 1 < row.Count && Inset + row[i + 1].p * run - at < 13;
+                off = near ? off < 0 ? 8 : off > 0 ? -8 : 8 : next ? -8 : 0;
+                last = at;
+                Stone(at, mid + off, row[i].hollow ? 13 : 12, row[i].color, 45, row[i].hollow);
+            }
+
             h += RailHigh;
             float line = Put("no", Small, FrontierUi.Quiet, h, width);
             TextMeshProUGUI yes = Text("yes", Small, FrontierUi.Quiet);

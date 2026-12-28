@@ -76,7 +76,7 @@ namespace Why.Laws
             /// <summary>What it belongs to: it steps back while the pointer is on another; -1 to nothing.</summary>
             public int Id;
 
-            /// <summary>1: it is there only while the pointer is on what it belongs to; 2: only while it is not; 3: only while the pointer is on nothing.</summary>
+            /// <summary>1: it is there only while the pointer is on what it belongs to; 2: only while it is not; 3: as 2, and no <see cref="Tip"/> stands; 4: while no tip stands.</summary>
             public int When;
 
             public Action Act;
@@ -289,6 +289,14 @@ namespace Why.Laws
         int INextView.Pace => 1;
         bool INextView.OwnLine => true;
 
+        /// <summary>The camera stands before the picture, or as good as: the first way there is a long swing that ends slowly.</summary>
+        static bool Faces(CameraRig rig)
+        {
+            if (rig.XrOrigin != null) return !rig.Flying;
+            CameraPose at = rig.Pose, to = Pose();
+            return Mathf.Abs(Mathf.DeltaAngle(at.Yaw, to.Yaw)) + Mathf.Abs(at.Pitch - to.Pitch) < 6 && Mathf.Abs(at.Distance / to.Distance - 1) < 0.1f && (at.Target - to.Target).magnitude < 0.08f * to.Distance;
+        }
+
         static CameraPose Pose() => new CameraPose { Target = NextStage.ToWorld(Middle), Yaw = 0, Pitch = 0, Distance = Distance };
 
         // ------------------------------------------------------------------ what one can do
@@ -423,8 +431,9 @@ namespace Why.Laws
 
             // the camera is there, and the words of what stood here before are gone, before the roads come
             since += dt;
-            bool arrived = still || since >= 0.6f && !rig.Flying;
-            Appear = still ? 1 : Mathf.MoveTowards(Appear, arrived || Appear > 0 ? 1 : 0, dt / 0.3f);
+            bool arrived = still || since >= 0.6f && (Faces(rig) || since > 5);
+            // left for another place it goes at once: nothing of a page may fly past over the lands
+            Appear = still ? here ? 1 : 0 : Mathf.MoveTowards(Appear, here && (arrived || Appear > 0) ? 1 : 0, dt / (here ? 0.3f : 0.2f));
 
             // another of its pictures: the one that is there goes, then the other comes
             bool other = want != page || road != one || Chosen != shownChosen && want != Page.One && want != Page.Asks || sheet != shownSheet;
@@ -436,9 +445,9 @@ namespace Why.Laws
                 carded = page == Page.Asks && FrontierState.Picked != null ? 1 : 0;
                 dirty = true;
             }
-            else shownChosen = Chosen;
+            else if (!other) shownChosen = Chosen;
 
-            if (Appear > 0) time = still ? 100 : time + dt;
+            time = Appear <= 0 ? 0 : still ? 100 : time + dt;
 
             // the questions step aside for the card; a line that stands alone has kept its place from the start
             Pick picked = Its(FrontierState.Picked) ? FrontierState.Picked : null;

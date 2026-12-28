@@ -552,6 +552,7 @@ namespace Why.Frontier
             float drift = Mathf.SmoothStep(0, 1, (idle - 6) / 8) * 2 * Mathf.Sin((idle - 6) * Mathf.PI * 2 / 40);
             l.Yaw += turn + drift;
             l.Pitch = Mathf.Clamp(l.Pitch + tilt, door == Lens.Attention ? -12 : 4, 44);
+            if (door == Lens.People && PersonState.Beside == null) l = Rooted(l);
             if (aside > 0)
             {
                 // while the viewer places themselves the panel takes the right edge, on a screen held upright the lower half: they stand in the middle of the rest
@@ -560,6 +561,51 @@ namespace Why.Frontier
             }
 
             return l;
+        }
+
+        /// <summary>
+        /// While what made them is asked for, the picture goes back and aside: all five ends of the roots are seen, above the words at the
+        /// foot, with room for a name at the left of each, and the head stays under the heading.
+        /// </summary>
+        static Look Rooted(Look l)
+        {
+            PersonThreads roots = PersonThreads.Now;
+            PersonCast cast = PersonCast.Now;
+            if (roots == null || roots.Asked <= 0 || cast?.Two[0].Self == null || !cast.Two[0].Self.Work.Person) return l;
+            Camera cam = GraphRoot.Instance.Rig.Cam;
+            float high = cam.pixelHeight / LabelSystem.UiScale, wide = Width, tan = Mathf.Tan(0.5f * cam.fieldOfView * Mathf.Deg2Rad);
+            // where the top of the head may come, how low the roots may end, and where the leftmost of them; units from the top and the left
+            float ceiling = Upright ? 500 : 240, floor = high + (Upright ? PersonWords.Foot - 10 : -150), left = Upright ? 134 : 150;
+            Look to = l;
+            // nearer and farther things move unequally: a few rounds settle it
+            for (int round = 0; round < 3; round++)
+            {
+                Quaternion turned = Quaternion.Euler(to.Pitch, to.Yaw, 0), back = Quaternion.Inverse(turned);
+                Vector3 eye = to.At - turned * Vector3.forward * to.Distance;
+                Vector2 See(Vector3 p)
+                {
+                    Vector3 v = back * (p - eye);
+                    float half = 0.5f * high / (Mathf.Max(0.1f, v.z) * tan);
+                    return new Vector2(0.5f * wide + v.x * half, 0.5f * high - v.y * half);
+                }
+
+                float top = See(cast.Two[0].Body.Top).y, foot = top, edge = wide;
+                for (int i = 0; i < PersonThreads.Causes; i++)
+                {
+                    Vector2 p = See(cast.Two[0].Head + roots.End[i]);
+                    foot = Mathf.Max(foot, p.y);
+                    edge = Mathf.Min(edge, p.x);
+                }
+
+                // everything draws together about the middle of the picture, then moves as far as it still must
+                float far = Mathf.Max(1, (foot - top) / (floor - ceiling));
+                float right = left - (0.5f * wide + (edge - 0.5f * wide) / far), up = 0.5f * high + (foot - 0.5f * high) / far - floor;
+                to.Distance *= far;
+                float metre = 2 * tan * to.Distance / high;
+                to.At -= turned * new Vector3(Mathf.Max(0, right) * metre, Mathf.Max(0, up) * metre, 0);
+            }
+
+            return Look.Mix(l, to, Mathf.SmoothStep(0, 1, roots.Asked));
         }
 
         static CameraPose PoseOf(Look l) => new CameraPose { Target = Stage.TransformPoint(l.At), Distance = l.Distance * Stage.lossyScale.x, Pitch = l.Pitch, Yaw = l.Yaw };

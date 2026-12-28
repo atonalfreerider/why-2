@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Text;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 using Why.UI;
 
 namespace Why.Frontier
@@ -291,9 +292,15 @@ namespace Why.Frontier
             return door != (int)Lens.Future ? Lines[door] : PersonState.Beside != null ? Either : s.You ? Mine : Lines[door];
         }
 
+        /// <summary>Whether the roots carry their names: the line at the edge then says how to read their thickness.</summary>
+        static bool rootsNamed;
+
+        Vector2 rootsHead;
+
         static string LightIs()
         {
             if (PersonState.Choosing) return "The light is what stays in a year";
+            if (rootsNamed) return "The thicker a root, the more it explains.";
             // at the first glance of a share the picture is the crown, and the line says how to read it
             PersonSelf one = PersonState.Self;
             if (one != null && one.Work.Parts > 0 && PersonState.Beside == null && FrontierState.Lens == Lens.People) return one.You ? "The crown is the firm. Gold is what you own of it." : "The crown is the firm. Gold is what they own of it.";
@@ -345,8 +352,10 @@ namespace Why.Frontier
             larger = 1;
             open = false;
             own = before = null;
+            rootsNamed = false;
             if (PersonRoot.Stage == null) return;
             labels = ctx.Labels;
+            Hairs();
             PersonNet net = PersonState.Net;
             for (int i = 0; i < 2; i++)
             {
@@ -364,7 +373,7 @@ namespace Why.Frontier
 
             child = Add(16, 5, TextAlignmentOptions.Left);
             causes = Add(15, 3, TextAlignmentOptions.Left, () => PersonThreads.Now?.Press());
-            for (int i = 0; i < rootNames.Length; i++) (rootNames[i] = Add(16, 3, TextAlignmentOptions.Right)).Color = Color.white;
+            for (int i = 0; i < rootNames.Length; i++) (rootNames[i] = Add(16, 7, TextAlignmentOptions.Right)).Color = Color.white;
             may = Add(16, 7, TextAlignmentOptions.Center, () => FrontierState.Lens = Lens.Future);
             wear = Add(15, 6, TextAlignmentOptions.Left);
             past = Add(18, 8, TextAlignmentOptions.Left);
@@ -397,6 +406,72 @@ namespace Why.Frontier
             all.Add(s);
             sizes.Add(size);
             return s;
+        }
+
+        // ---------------------------------------------------------------- the thin lines from a name to its root
+
+        Canvas hairs;
+        readonly Image[] hair = new Image[PersonThreads.Causes];
+
+        void Hairs()
+        {
+            if (hairs == null) hairs = UiFactory.CreateCanvas("Root names", 1, transform);
+            for (int i = 0; i < hair.Length; i++)
+            {
+                if (hair[i] != null) continue;
+                hair[i] = UiFactory.Rect(hairs.transform, "Hairline").gameObject.AddComponent<Image>();
+                hair[i].raycastTarget = false;
+                hair[i].enabled = false;
+            }
+        }
+
+        /// <summary>A line between two places of the picture, in units from the left and the top; light 0: none.</summary>
+        void Hair(int i, Vector2 from, Vector2 to, float light)
+        {
+            Image line = hair[i];
+            bool on = light > 0.02f;
+            if (line.enabled != on) line.enabled = on;
+            if (!on) return;
+            float scale = LabelSystem.UiScale / Mathf.Max(1e-4f, hairs.scaleFactor), high = GraphRoot.Instance.Rig.Cam.pixelHeight / LabelSystem.UiScale;
+            Vector2 a = new Vector2(from.x, high - from.y) * scale, d = new Vector2(to.x, high - to.y) * scale - a;
+            line.color = new Color(1, 1, 1, light);
+            line.rectTransform.Place(Vector2.zero, new Vector2(0, 0.5f), a, new Vector2(d.magnitude, 1.4f));
+            line.rectTransform.localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg);
+        }
+
+        /// <summary>
+        /// Each name of what made them stands at the far end of its own root, at its left, with a hairline to it. None is written unless all
+        /// five ends are on the picture, above the words at its foot: a name that had to step aside would stand at another root.
+        /// </summary>
+        void RootNames(PersonCast cast, bool on, bool tall)
+        {
+            PersonThreads roots = PersonThreads.Now;
+            float low = GraphRoot.Instance.Rig.Cam.pixelHeight / LabelSystem.UiScale + (tall ? Foot : -140), above = 0;
+            for (int i = 0; on && i < rootNames.Length; i++)
+            {
+                Vector2 end = PersonRoot.Seen(cast.Two[0].Head + roots.End[i]);
+                on = end.x > 60 && end.x < PersonRoot.Width && end.y < low + 20;
+            }
+
+            rootsNamed = on;
+            for (int i = 0; i < rootNames.Length; i++)
+            {
+                if (!on)
+                {
+                    Put(rootNames[i], false, null, default, Vector2.zero);
+                    Hair(i, default, default, 0);
+                    continue;
+                }
+
+                Vector2 end = PersonRoot.Seen(cast.Two[0].Head + roots.End[i]);
+                // one under the other, in the roots' order
+                Vector2 name = new Vector2(end.x - (tall ? 22 : 30), Mathf.Max(end.y - 8, above + (tall ? 30 : 26)));
+                above = name.y;
+                // on a wide screen "What made them" stands over its names, clear of the rings
+                if (i == 0) rootsHead = name + new Vector2(85, -34);
+                Put(rootNames[i], true, PersonThreads.Cause(i), PersonRoot.Spot(name.x, name.y), Vector2.zero);
+                Hair(i, name + new Vector2(5, 0), end + new Vector2(-2, 0), 0.5f * roots.Shows);
+            }
         }
 
         /// <summary>Somebody can be looked up by the name of their work.</summary>
@@ -765,6 +840,8 @@ namespace Why.Frontier
             {
                 if (!open) return;
                 open = false;
+                rootsNamed = false;
+                for (int i = 0; i < hair.Length; i++) Hair(i, default, default, 0);
                 foreach (LabelSpec l in all) l.Hidden = true;
                 labels.MarkDirty();
                 said = -1;
@@ -853,29 +930,11 @@ namespace Why.Frontier
             // upright their names and those of what made them share the same corner: while one asks for those, these step back
             bool there = words && first && kid && cast != null && cast.Child > 0.5f && !(tall && PersonThreads.Now != null && PersonThreads.Now.Asked > 0.3f);
             Put(child, there, s.You ? YourChild : TheirChild, beside, tall ? Vector2.zero : new Vector2(-4, 0));
-            // upright they come in at the left edge: their name stands over them there
-            Put(causes, words && first && s.Work.Person && !owns && !asleep && !aside && !(tall && PersonThreads.Now != null && PersonThreads.Now.Asked > 0.6f), tall ? s.You ? "What made\nyou" : "What made\nthem" : s.You ? CausesMine : Causes, tall ? PersonRoot.Spot(24, Foot - 16) : new Vector3(0, -0.20f, -1.45f), Vector2.zero);
             PersonThreads roots = PersonThreads.Now;
-            bool rooted = words && roots != null && roots.Asked > 0.6f && roots.Shows > 0.2f && cast != null;
-            float low = rooted ? GraphRoot.Instance.Rig.Cam.pixelHeight / LabelSystem.UiScale + (tall ? Foot : -150) : 0, above = 0;
-            for (int i = 0; i < rootNames.Length; i++)
-            {
-                Vector3 at = default;
-                if (rooted)
-                {
-                    // each name on its own root, toward its end; where that lies off the picture or under the words of the foot, further up
-                    float part = 1;
-                    Vector2 p;
-                    do p = PersonRoot.Seen(at = cast.Two[0].Head + Vector3.Lerp(PersonThreads.Into, roots.End[i], part));
-                    while ((p.y > low - 26 * (rootNames.Length - 1 - i) || p.x < 112) && (part -= 0.05f) > 0.35f);
-                    // one under the other, in the roots' order
-                    float y = Mathf.Max(p.y - 12, above + 26);
-                    above = y;
-                    at = PersonRoot.Spot(Mathf.Max(112, p.x - 6), y);
-                }
-
-                Put(rootNames[i], rooted, rooted ? PersonThreads.Cause(i) : null, at, Vector2.zero);
-            }
+            // under the other doors the roots are dim or gone, and their names go with them
+            RootNames(cast, words && roots != null && roots.Asked > 0.6f && roots.Shows > 0.2f && cast != null && alone && (door == Lens.People || door == Lens.Future), tall);
+            // upright they come in at the left edge: their name stands over them there
+            Put(causes, words && first && s.Work.Person && !owns && !asleep && !aside && !(tall && PersonThreads.Now != null && PersonThreads.Now.Asked > 0.6f), tall ? s.You ? "What made\nyou" : "What made\nthem" : s.You ? CausesMine : Causes, tall ? PersonRoot.Spot(24, Foot - 16) : rootsNamed ? PersonRoot.Spot(rootsHead.x, rootsHead.y) : new Vector3(0, -0.20f, -1.45f), Vector2.zero);
 
             Side(may, aside ? TextAlignmentOptions.Right : tall && !(first && !ahead) ? TextAlignmentOptions.Left : TextAlignmentOptions.Center);
             // where helpers speak, what is counted of the ten years ahead steps back, and so do the small names in the sky

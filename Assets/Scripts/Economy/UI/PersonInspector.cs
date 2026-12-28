@@ -345,8 +345,15 @@ namespace Why.Economy.UI
         {
             HudFrame f = hud.Measure(canvasRect, UiFactory.CanvasSize);
             UiBox above = EconomyControls.Occupied;
-            // inside a mind there is no land in view, and the head it speaks of fills the upper half
-            bool sheet = EconomyUiLayout.BottomSheets(f) || f.Portrait && GraphScene.IsEconomy && root.CurrentPreset?.Id == "mind";
+            // inside a mind and close to one person nobody looks at the land: the head stands in the upper half, the card at the foot
+            bool head = f.Portrait && GraphScene.IsEconomy && root.CurrentPreset?.Id is "mind" or "atom";
+            if (head)
+            {
+                f.Bowl = UiBox.Empty;
+                f.Shape = null;
+            }
+
+            bool sheet = head || EconomyUiLayout.BottomSheets(f);
             if (!contentDirty && f.Portrait == laidOutCompact && sheet == laidOutSheet && f.Near(laidOutFrame) && above.Near(laidOutAbove)) return;
             if (contentDirty) panel.Fill(facts, pop.Sim.PeoplePerLine);
             contentDirty = false;

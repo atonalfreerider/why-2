@@ -117,6 +117,11 @@ namespace Why.Personal
             AheadBook b = string.IsNullOrWhiteSpace(json) ? null : JsonConvert.DeserializeObject<AheadBook>(json, Told);
             if (b == null || b.ways.Length == 0 || b.dates.Length < 2) return null;
             Whole(b.dates, "date");
+            foreach (string date in b.dates)
+            {
+                if (string.IsNullOrWhiteSpace(date)) throw new InvalidDataException("a date has no name");
+            }
+
             Whole(b.heights, "height");
             Whole(b.ways, "way");
             Whole(b.narrow, "narrow place");

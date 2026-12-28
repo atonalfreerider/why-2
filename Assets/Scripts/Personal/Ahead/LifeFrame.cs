@@ -377,7 +377,8 @@ namespace Why.Personal
             Taken.Add(new Rect(0, size.y - CardTop, wideHead, CardTop));
 
             // where nothing is worked out, or an own file is there that cannot be read: one sentence in place of the roads
-            nothing.text = LifeDesk.AheadUnreadable ? "Your ahead.json could not be read." : "Nothing is worked out yet for this file.";
+            nothing.text = LifeDesk.AheadUnreadable ? "Your ahead.json could not be read."
+                : LifeDesk.Ahead != null && LifeDesk.Picture == LifePicture.Narrow ? "This file names no narrow places." : "Nothing is worked out yet for this file.";
             how.text = "Tools/personal/README.md says how.";
             bool bare = !ready && (LifeDesk.Picture == LifePicture.Ways || LifeDesk.Picture == LifePicture.Narrow);
             nothing.enabled = how.enabled = bare;

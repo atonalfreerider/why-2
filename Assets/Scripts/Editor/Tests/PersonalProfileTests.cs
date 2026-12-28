@@ -442,6 +442,7 @@ namespace Why.Tests
                          Book(more: ",\"narrow\":[{\"rows\":[null]}]"), Book(more: ",\"narrow\":[{\"rows\":[{\"k\":\"a\",\"v\":[null]}]}]")
                      })
                 Assert.Throws<InvalidDataException>(() => AheadBook.Parse(broken), broken);
+            Assert.Throws<InvalidDataException>(() => AheadBook.Parse(Book().Replace("\"Mid 2027\"", "\"\"")), "a date without a name");
             Assert.IsNull(AheadBook.Parse("{}"));
         }
 

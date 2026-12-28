@@ -33,7 +33,7 @@ namespace Why.Personal
         readonly int[] arrived = new int[16];
         bool isOpen, running, leaned, arriving;
         float at, goal, clock, calm = 1, aspect = 1.78f, there;
-        int picked = -1, hovered = -1;
+        int picked = -1, hovered = -1, layout = -1;
         Vector2 pressedAt;
         bool pressed;
 
@@ -232,6 +232,14 @@ namespace Why.Personal
                 return;
             }
 
+            rig.FlyTo(Leaning(place), 0.9f);
+            leaned = true;
+            LifeDesk.Head?.Glance(shape.ThroatAt(place), 4);
+        }
+
+        /// <summary>Where the camera stands while the card of a place is open.</summary>
+        CameraPose Leaning(int place)
+        {
             CameraPose pose = Pose(aspect);
             float a = shape.At[place];
             // a little round toward it, never behind the head
@@ -242,9 +250,18 @@ namespace Why.Personal
             if (aspect >= 1.25f) pose.Target -= right * (pose.Distance * 0.13f);
             else pose.Target += Vector3.down * (pose.Distance * 0.13f);
             pose.Distance *= aspect >= 1.25f ? 0.96f : 1.08f;
-            rig.FlyTo(pose, 0.9f);
-            leaned = true;
-            LifeDesk.Head?.Glance(shape.ThroatAt(place), 4);
+            return pose;
+        }
+
+        /// <summary>A window drawn narrower or wider: the view goes with it, unless somebody has turned it by hand.</summary>
+        void FollowWindow(CameraRig rig)
+        {
+            layout = ScreenLayout.Version;
+            float now = (float)ScreenLayout.Width / Mathf.Max(1, ScreenLayout.Height);
+            if (Mathf.Abs(now - aspect) < 0.005f) return;
+            bool home = LifeBits.Bound(rig, leaned && picked >= 0 ? Leaning(picked) : Pose(aspect));
+            aspect = now;
+            if (home) rig.FlyTo(leaned && picked >= 0 ? Leaning(picked) : Pose(aspect), 0.9f);
         }
 
         /// <summary>For a list of pictures: the camera close before one throat.</summary>
@@ -319,6 +336,7 @@ namespace Why.Personal
             }
             else at = Mathf.MoveTowards(at, goal, dt * Mathf.Max(1.6f, Mathf.Abs(goal - at) * 4));
 
+            if (layout != ScreenLayout.Version) FollowWindow(rig);
             Hands(rig);
 
             bool turned = false;

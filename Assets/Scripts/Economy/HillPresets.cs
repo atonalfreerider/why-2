@@ -184,8 +184,12 @@ namespace Why.Economy
             switch (id)
             {
                 case "atom":
-                    return Make(id, "One person, up close", who + ": the wants that pull their spending, the fears that push it, and where their income comes from.",
-                        KeyCode.None, ready ? PersonFocus.Mind : place + Vector3.up * PersonFocus.HeadHigh * .6f, 150, 12, 24);
+                    Vector3 mind = ready ? PersonFocus.Mind : place + Vector3.up * PersonFocus.HeadHigh * .6f;
+                    ViewPreset atom = Make(id, "One person, up close", who + ": the wants that pull their spending, the fears that push it, and where their income comes from.",
+                        KeyCode.None, mind, 150, 12, 24);
+                    // upright the card or the bar takes the lower third: the head stands higher
+                    atom.PortraitTarget = EconomyStage.Land().World(mind + Vector3.down * 5.5f);
+                    return atom;
                 case "dilemma":
                     return Make(id, "Cooperate or cheat?", name + ": each round both sides choose, blue to cooperate, red to cheat.",
                         KeyCode.None, (ready ? PersonFocus.Arena : place + new Vector3(-12, 5.5f, -5)) + Vector3.up * 2.4f, 155, 24, 27);

@@ -2042,7 +2042,7 @@ namespace Why.Economy.Layers
             {
                 var fl = drawnFlows;
                 string spending = fl != null && !double.IsNaN(fl.Amount[(int)Lane.Spending]) ? "spending " + Money(fl.Amount[(int)Lane.Spending]) + " in " + fl.FlowYear.ToString(Ci) : "spending not built";
-                return ("households", "Households", spending + " (BEA personal consumption)\na node, not a measure: its size is fixed");
+                return ("households", "Households", spending + " (BEA personal consumption)\na marker, not a measure: its size is fixed");
             }
 
             return (null, null, null);

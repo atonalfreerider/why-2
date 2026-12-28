@@ -325,14 +325,17 @@ namespace Why.Laws
                 Vector2 screen = new Vector2(ScreenLayout.Width, ScreenLayout.Height) / UiFactory.CanvasScale;
                 float u = 2 * Mathf.Max(eye.z, 0.1f) * Mathf.Tan(CameraRig.FieldOfView * 0.5f * Mathf.Deg2Rad) / screen.y;
                 Vector2 star = new Vector2(l.star[0], l.star[1]), at = screen * 0.5f + (Vector2)eye / u;
-                // (an upright picture stands in the middle of a taller or a lower screen: it goes along, but not down to the key)
-                if (tall) star.y = Mathf.Max(star.y + (screen.y - RootsFrame.Tall.y) * 0.5f, 210);
+                // (on an upright screen it hangs so far under the Big Bang, for it shares the room between that and the button "Why are you here?", which
+                // both move with the picture; but not down to the key)
+                if (tall) star.y = Mathf.Max(at.y - UnderBang, 210);
                 bang = at - star;
                 aim = new Place { At = -bang * u, Radius = l.star[2] * u, Unit = u };
             }
 
             MakeSheets(bang);
         }
+
+        const float UnderBang = 107;
 
         /// <summary>
         /// The small rules come out of nothing while the camera is not where the view has it (a tour was left halfway): they take their

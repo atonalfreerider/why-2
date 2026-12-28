@@ -1152,10 +1152,12 @@ namespace Why.Frontier
         void Stay(PersonSelf s, bool on, bool first, bool power, bool far, bool tall, bool asleep, float bankAt, Vector3 column)
         {
             LabelSpec l = two[0].Stay;
-            Side(l, power && !(tall && s.Owns) ? TextAlignmentOptions.Right : TextAlignmentOptions.Left);
+            // upright the money fills the picture from the neck down: the answer stands where Power has it, at the upper right
+            bool up = tall && FrontierState.Lens == Lens.Money && !s.Owns && PersonState.Beside == null && PersonRoot.Aside <= 0.5f;
+            Side(l, up || power && !(tall && s.Owns) ? TextAlignmentOptions.Right : TextAlignmentOptions.Left);
             // on a tall screen whoever owns a share stands in the middle of the foot, and near to them fills it: left of them, or up under what runs past
             bool sliced = tall && s.Work.Parts > 0 && PersonState.Beside == null && PersonRoot.Aside <= 0.5f;
-            Vector3 at = power ? column : sliced ? PersonRoot.Spot(24, FrontierState.Lens == Lens.Money ? 340 + pastHigh / 2 + 20 + stayHigh / 2 : Foot - stayHigh / 2) : tall ? PersonRoot.Aside > 0.5f ? PersonRoot.Spot(24, 612) : PersonRoot.Spot(s.Owns ? 304 : first ? Mathf.Min(PersonRoot.Seen(new Vector3(bankAt + 0.16f, 0, 0.05f)).x, PersonRoot.Width - stayWide - 20) : 84, Foot - stayHigh / 2)
+            Vector3 at = power ? column : up ? PersonRoot.Spot(PersonRoot.Width - 24, Head + 24 + stayHigh / 2) : sliced ? PersonRoot.Spot(24, FrontierState.Lens == Lens.Money ? 340 + pastHigh / 2 + 20 + stayHigh / 2 : Foot - stayHigh / 2) : tall ? PersonRoot.Aside > 0.5f ? PersonRoot.Spot(24, 612) : PersonRoot.Spot(s.Owns ? 304 : first ? Mathf.Min(PersonRoot.Seen(new Vector3(bankAt + 0.16f, 0, 0.05f)).x, PersonRoot.Width - stayWide - 20) : 84, Foot - stayHigh / 2)
                 : far && first ? PersonRoot.Spot(PersonRoot.Width - stayWide - 40, 330) : !first ? PersonRoot.Aside > 0.5f || far ? PersonRoot.Spot(24, 340 + pastHigh / 2 + 20 + stayHigh / 2) : column
                 : asleep && s.Owns ? new Vector3(bankAt * 0.45f + 0.55f, -0.90f, -0.35f) : PersonRoot.Within(new Vector3(0, 0.86f, 0.78f), stayWide);
             // upright, at the first glance: under the heading, at the right, where the sky is empty

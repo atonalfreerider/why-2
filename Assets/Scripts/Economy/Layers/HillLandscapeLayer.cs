@@ -360,7 +360,12 @@ namespace Why.Economy.Layers
         /// <summary>The ties between the groups of the hills, those between the same two hills as one road; where one group
         /// betrays another, those two have a road of their own, wider and higher than the rest, with a white stone at each
         /// end, and the others are muted so that it is found at a glance.</summary>
+        const int CheatRoad=-2;
+        /// <summary>The chosen meeting as the roads were last cut: its road stands pale, so that a click is seen.</summary>
+        int markedTie=-1;
         CutPiece ties; readonly Bands tieRoads=new Bands(), cheatRoad=new Bands(); readonly Cut tieCut=new Cut();
+        /// <summary>For each road of ties the meeting that weighs most in it: what a click on the road chooses.</summary>
+        readonly Dictionary<int,int> tieOf=new Dictionary<int,int>();
         /// <summary>How much of all the meetings between hills the roads carry, of 100, and in how many roads.</summary>
         public static (int roads,int of100) Ties { get; private set; }
         readonly List<HillLabel> cheatNames=new List<HillLabel>(2); Vector3 cheats,cheated; int cheatFrom=-1,cheatTo=-1; int namedCheat=-1;
@@ -371,7 +376,9 @@ namespace Why.Economy.Layers
             if (season == null) return;
             int round = Mathf.Clamp(LandView.Round,0,season.Rounds);
             var cheat=season.Incident;
-            tieRoads.Clear();cheatRoad.Clear();
+            tieRoads.Clear();cheatRoad.Clear();tieOf.Clear();
+            markedTie=EconomyState.SelectedTie;
+            int marked=markedTie>=0&&markedTie<season.PairA.Length?Bands.Pair(Current.IndustryOf[season.PairA[markedTie]],Current.IndustryOf[season.PairB[markedTie]],false):-1;
             for (int e=0;e<season.PairA.Length;e++)
             {
                 int a=season.PairA[e],b=season.PairB[e];
@@ -380,7 +387,8 @@ namespace Why.Economy.Layers
                 {
                     // rose as long as either of the two cheats
                     float least=Mathf.Min(season.CoopAB[round][e],season.CoopBA[round][e]);
-                    cheatRoad.Add(0,0,Current.People[pair.From],Current.People[pair.To],1,Color.Lerp(Rose,Blue,least*least).linear);
+                    cheatRoad.Add(CheatRoad,0,Current.People[pair.From],Current.People[pair.To],1,Color.Lerp(Rose,Blue,least*least).linear);
+                    tieOf[CheatRoad]=e;
                     continue;
                 }
                 if (EconomyState.SelectedPlayer >= 0 && a != EconomyState.SelectedPlayer && b != EconomyState.SelectedPlayer) continue;
@@ -389,8 +397,11 @@ namespace Why.Economy.Layers
                 Color colour=Color.Lerp(Rose,Blue,c).linear;
                 // beside a betrayal the roads that still cooperate step back, so that the cheated pair is found first and
                 // a road that turns rose is still seen
-                if(cheat.HasValue)colour*=Mathf.Lerp(.6f,.25f,Mathf.InverseLerp(.3f,.7f,c));
-                tieRoads.Add(Bands.Pair(from,to,false),0,Current.People[a],Current.People[b],season.Exposure[round][e],colour);
+                int road=Bands.Pair(from,to,false);
+                if(road==marked)colour=Color.Lerp(colour,HillPresets.White.linear,.55f);
+                else if(cheat.HasValue)colour*=Mathf.Lerp(.6f,.25f,Mathf.InverseLerp(.3f,.7f,c));
+                if(!tieOf.TryGetValue(road,out int most)||season.Exposure[round][e]>season.Exposure[round][most])tieOf[road]=e;
+                tieRoads.Add(road,0,Current.People[a],Current.People[b],season.Exposure[round][e],colour);
             }
             var look=Bands.Look.Usual;look.Most=24;look.Widest=3.2f;look.Points=false;look.Rise=2;look.Arch=.16f;
             look.Light=cheat.HasValue?.15f:.5f;
@@ -434,7 +445,8 @@ namespace Why.Economy.Layers
                 {
                     Text="<b>"+what+"</b>\n"+who,At=at,Role=LabelRole.Name,Rank=3000+rank,OnTop=true,Part="hills.ties",
                     Plate=EconomyStyle.Roles.Encoded(EconomyStyle.Roles.InkBacking),PixelOffset=new Vector2(side*190,0),
-                    Fallbacks=new[]{new Vector2(side*190,56),new Vector2(side*190,-56),new Vector2(0,side*70)},
+                    // the last three turn it inward, for a narrow screen whose edge the stone stands near
+                    Fallbacks=new[]{new Vector2(side*190,56),new Vector2(side*190,-56),new Vector2(0,side*70),new Vector2(-side*190,0),new Vector2(-side*190,56),new Vector2(-side*190,-56)},
                 };
             }
         }
@@ -443,7 +455,7 @@ namespace Why.Economy.Layers
             if (Current == null || snapshot == null) return;
             // the mind shows nothing of the land: its marks for a newly chosen group wait until the land is seen again
             if (selected != EconomyState.SelectedPlayer && LandView.PresetId != "mind") { Rebuild(snapshot); return; }
-            if (roundVersion != LandView.RoundVersion && HillRebuilds.Take()) Social();
+            if ((roundVersion != LandView.RoundVersion || markedTie != EconomyState.SelectedTie) && HillRebuilds.Take()) Social();
             int incident=EconomyState.TakeIncident();
             if(incident>=0&&incident<snapshot.Society.PairA.Length)
             {
@@ -506,18 +518,10 @@ namespace Why.Economy.Layers
             }
             if(HoverPlayer<0&&(LandView.PresetId=="society"||LandView.PresetId=="betrayal"))
             {
-                var season=userSeason??snapshot.Society;float closest=9;
-                for(int e=0;e<season.PairA.Length;e++)
-                {
-                    int a=season.PairA[e],b=season.PairB[e];
-                    if(EconomyState.SelectedPlayer>=0&&a!=EconomyState.SelectedPlayer&&b!=EconomyState.SelectedPlayer)continue;
-                    for(int j=1;j<10;j++)
-                    {
-                        float t=j/10f;Vector3 point=Vector3.Lerp(Current.People[a],Current.People[b],t)+Vector3.up*(.4f+.7f*Mathf.Sin(t*Mathf.PI));
-                        Vector3 screen=camera.WorldToScreenPoint(frame.World(point));float distance=Vector2.Distance(pointer,screen);
-                        if(screen.z>0&&distance<closest){closest=distance;hoverTie=e;}
-                    }
-                }
+                float reach=14*camera.pixelHeight/1080f;
+                int road=cheatFrom>=0?cheatRoad.Nearest(camera,frame,pointer,reach):-1;
+                if(road==-1)road=tieRoads.Nearest(camera,frame,pointer,reach);
+                if(road!=-1&&tieOf.TryGetValue(road,out int tie))hoverTie=tie;
             }
             if(LandView.PresetId==NamedView||LandView.PresetId==SupplyView)
             {
@@ -598,7 +602,7 @@ namespace Why.Economy.Layers
         void Clear()
         {
             foreach(var e in renderers)if(e.renderer)Destroy(e.renderer.sharedMaterial);
-            if(ties!=null)Destroy(ties.Mesh);ties=null;
+            if(ties!=null)Destroy(ties.Mesh);ties=null;tieOf.Clear();
             if(supplies!=null)Destroy(supplies.Mesh);supplies=null;
             if(capitalText)Destroy(capitalText);
             if(capitalPlate)Destroy(capitalPlate);

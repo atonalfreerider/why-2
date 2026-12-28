@@ -65,6 +65,7 @@ namespace Why.Economy.Layers
         Transform caption;
         TextMeshPro captionHead, captionParts;
         Material captionText;
+        CameraRig eye;
         int revision = -1, selection = -2;
         /// <summary>What the names now say: which hill is pointed at, whether all are named, and whether any show; -2: not yet set.</summary>
         int namedFocus = -2;
@@ -96,22 +97,27 @@ namespace Why.Economy.Layers
             taxPiece.Follow(Keys[(int)Part.Taxes]);
             paidPiece.Follow(Keys[(int)Part.Selected]);
             gotPiece.Follow(Keys[(int)Part.Selected]);
-            // The dollar's split, named once, where the view is about it; it keeps its size on screen.
+            // The dollar's split, named once, where the view is about it; it keeps its size on screen. With a group chosen
+            // the view shows that group's money and its panel stands here: the split of all households' money steps aside.
             bool capture = view == "capture";
-            caption.gameObject.SetActive(capture);
-            if (capture)
-            {
-                caption.rotation = rig.Cam.transform.rotation;
-                caption.localScale = Vector3.one * Mathf.Max(.5f, Vector3.Distance(rig.Cam.transform.position, caption.position) / CaptionDistance);
-            }
+            eye = rig;
+            caption.gameObject.SetActive(capture && EconomyState.SelectedPlayer < 0);
             Names(view, capture, rig.Pose.Distance < 100);
+        }
+
+        // after the camera has moved, so that the caption does not trail it
+        void LateUpdate()
+        {
+            if (eye != null && caption != null && caption.gameObject.activeSelf)
+                HillActivityLayer.Stand(caption, eye, .77f, .52f, .76f, CaptionDistance);
         }
 
         /// <summary>The names on the rings, and the pointed or explored industry's words; set only when they change.</summary>
         void Names(string view, bool capture, bool near)
         {
             int focus = HillExplorer.Industry >= 0 ? HillExplorer.Industry : HillLandscapeLayer.HoverIndustry;
-            if (EconomyViews.Focused(view) || PersonFocus.IsView(view)) focus = -1;
+            // a chosen company's own words stand alone, without its industry's beside them
+            if (EconomyViews.Focused(view) || PersonFocus.IsView(view) || HillExplorer.Company >= 0) focus = -1;
             bool all = near && !EconomyViews.Focused(view) && view != "society" && view != "betrayal" && view != "foundation" && !PersonFocus.IsView(view);
             bool any = capture || all || focus >= 0;
             if (focus == namedFocus && all == namedAll && capture == namedCapture && any == namedAny) return;
@@ -348,7 +354,7 @@ namespace Why.Economy.Layers
         /// </summary>
         void Caption()
         {
-            // over the wake on the valley side, clear of the roads and rings in the capture view's frame
+            // where it lies in a headset: over the wake on the valley side
             caption.localPosition = new Vector3(60, 32, land.CrestZ - 70);
             double sum = 0; for (int k = 0; k < ValueCapture.Parts; k++) sum += Math.Max(0, ledger.Total[k]);
             var order = new[] { ValueCapture.Part.Wages, ValueCapture.Part.Owners, ValueCapture.Part.Upkeep, ValueCapture.Part.Imports, ValueCapture.Part.Taxes };

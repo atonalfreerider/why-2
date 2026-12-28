@@ -385,14 +385,6 @@
         {
           "color": "ice",
           "label": "spent away from a fear"
-        },
-        {
-          "color": "gold",
-          "label": "profit to owners, up"
-        },
-        {
-          "color": "blue",
-          "label": "wages, back down"
         }
       ],
       "reading": "A river widens with the money spent through it in a year.",

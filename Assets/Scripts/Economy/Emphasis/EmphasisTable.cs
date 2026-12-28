@@ -117,12 +117,12 @@ namespace Why.Economy.Emphasis
 
             // HillCaptureLayer: who keeps the money draws every part of the dollar at its weight (the owners' roads and rings,
             // wages, the taxes on production); a selected household's own roads (selected) also where its money is followed in
-            // other views. State: CaptureSelection
+            // other views, but not in the class view, where gold and rose mean who climbed and who fell. State: CaptureSelection
             Row("capture.climb",              .8f,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .8f),
             Row("capture.halo",                 1,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
             Row("capture.wages",             .16f,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .16f),
             Row("capture.taxes",              .1f,     0,     0,   .9f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .1f),
-            Row("capture.selected",             1,     0,     1,     1,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     1),
+            Row("capture.selected",             1,     0,     1,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     1),
 
             // HillFoundationLayer.Emphasis (its content hidden in the mind and section views). The benefits fan out to every
             // household: in the bedrock's own view a weave under the block, not its brightest mark. The regimes view draws the

@@ -37,12 +37,18 @@ namespace Why.Economy.Layers
             Blue = new Color(.28f, .62f, 1), White = new Color(1, .95f, .88f);
         /// <summary>The rivers' roads: at most so many pairs of a place and a market, the eight largest markets among them.</summary>
         const int Pairs = 15, NamedMarkets = 8;
-        /// <summary>The home of the top 1%, who float above the hills (any number no industry has).</summary>
+        /// <summary>The home of the top 1%, who float above the hills (any number no industry has), and how far under them
+        /// their roads begin (the cloud hangs 26 over the highest ground).</summary>
         const int Above = 4000;
+        const float AboveLowered = 14;
         /// <summary>The camera distance (the rivers view's) at which the caption has its drawn size; it keeps that size on screen.</summary>
         const float CaptionDistance = 176;
         /// <summary>A company's stone: its radius at the largest market value, and the least.</summary>
-        const float LargestStone = 4.6f, LeastStone = 1.8f;
+        const float LargestStone = 3.8f, LeastStone = 1.5f;
+        /// <summary>Where the camera is on its way nearer than this (a chosen company, a hill gone into), the stones are cut so
+        /// much smaller, or a few of them would fill the screen. Their middles stay where the roads and the camera look.</summary>
+        const float CloseDistance = 50, CloseStone = .45f;
+        float DrawnStone(int f) => stoneSize[f] * (closeStones ? CloseStone : 1);
 
         static HillActivityLayer active;
         public static Vector3 CompanyPosition(int index) => active != null && active.firmAt != null && index >= 0 && index < active.firmAt.Length ? active.firmAt[index] : Vector3.zero;
@@ -86,13 +92,14 @@ namespace Why.Economy.Layers
         Transform caption;
         TextMeshPro captionText, captionNote;
         Material captionMaterial;
+        CameraRig eye;
         double eliteShare;
         double[] eliteClaim;
         LandSnapshot snapshot;
         HillLandscape land;
         PlayerMindProgram programSeen;
         int version = -1, selection = -2, peopleHover = -2, peopleGroup = -2, litFirm = -2, litIndustry = -2, ringIndustry = -2, riversFor = -2;
-        bool ringSelected, marketsShown;
+        bool ringSelected, marketsShown, closeStones;
         /// <summary>Which companies are named now, as bits: in full, and by ticker.</summary>
         long namedFull = -1, namedTicker = -1;
 
@@ -128,9 +135,17 @@ namespace Why.Economy.Layers
             int focusIndustry = focusPlayer >= 0 ? land.IndustryOf[focusPlayer] : HillExplorer.Industry >= 0 ? HillExplorer.Industry : HillLandscapeLayer.HoverIndustry;
             int group = HillExplorer.Depth >= 3 ? HillExplorer.Group : -1;
             if (hover != peopleHover || group != peopleGroup) { peopleHover = hover; peopleGroup = group; People(); }
-            if (HillExplorer.Company != litFirm || focusIndustry != litIndustry) { litFirm = HillExplorer.Company; litIndustry = focusIndustry; Stones(); }
+            bool close = rig.Goal.Distance < CloseDistance;
+            if (HillExplorer.Company != litFirm || focusIndustry != litIndustry || close != closeStones)
+            {
+                litFirm = HillExplorer.Company; litIndustry = focusIndustry; closeStones = close;
+                Stones();
+                namedFull = namedTicker = -1;
+            }
             bool chosenIndustry = focusIndustry >= 0 && (focusPlayer >= 0 || HillExplorer.Industry == focusIndustry);
-            if (focusIndustry != ringIndustry || chosenIndustry != ringSelected) { ringIndustry = focusIndustry; ringSelected = chosenIndustry; Ring(); }
+            // a chosen company is lit itself and seen close: no ring cuts round it
+            int ringed = HillExplorer.Company >= 0 && focusPlayer < 0 ? -1 : focusIndustry;
+            if (ringed != ringIndustry || chosenIndustry != ringSelected) { ringIndustry = ringed; ringSelected = chosenIndustry; Ring(); }
 
             string view = LandView.PresetId;
             people.Follow(Part.Markers);
@@ -143,15 +158,41 @@ namespace Why.Economy.Layers
 
             // the year's split of household spending and the large markets' names, in the rivers' own view
             bool own = view == "rivers";
+            eye = rig;
             caption.gameObject.SetActive(own);
-            if (own)
-            {
-                caption.rotation = rig.Cam.transform.rotation;
-                caption.localScale = Vector3.one * Mathf.Max(.5f, Vector3.Distance(rig.Cam.transform.position, caption.position) / CaptionDistance);
-            }
             bool named = own && focusPlayer < 0;
             if (named != marketsShown) { marketsShown = named; if (named) HillLabels.Set(marketOwner, marketNames); else HillLabels.Clear(marketOwner); }
             NameFirms(view, rig, focusIndustry);
+        }
+
+        // after the camera has moved, so that the caption does not trail it
+        void LateUpdate()
+        {
+            if (eye == null || caption == null || !caption.gameObject.activeSelf) return;
+            // with a group chosen it steps left, out from under the group's panel
+            Stand(caption, eye, EconomyState.SelectedPlayer >= 0 ? .61f : .715f, .65f, .78f, CaptionDistance);
+        }
+
+        /// <summary>
+        /// A caption of the money views stands on one place of the screen (shares of it from the lower left, on an upright
+        /// screen in the sky over the land), so that no panel and no narrow window cuts it off. It is drawn as large as it
+        /// would be <paramref name="drawnAt"/> away, smaller on an upright screen, whose width is short. In a headset nothing
+        /// may hang from the eyes: there it stays where it was laid in the land.
+        /// </summary>
+        internal static void Stand(Transform caption, CameraRig rig, float x, float y, float upright, float drawnAt)
+        {
+            Camera cam = rig.Cam;
+            caption.rotation = cam.transform.rotation;
+            if (PointerInput.IsXr)
+            {
+                caption.localScale = Vector3.one * Mathf.Max(.5f, Vector3.Distance(cam.transform.position, caption.position) / drawnAt);
+                return;
+            }
+            // nearer than the land, which would else cut into the bar
+            float away = rig.Pose.Distance * .35f;
+            bool narrow = ScreenLayout.IsPortrait;
+            caption.position = cam.ViewportToWorldPoint(new Vector3(narrow ? .5f : x, narrow ? upright : y, away));
+            caption.localScale = Vector3.one * (away / drawnAt * (narrow ? .75f : 1));
         }
 
         /// <summary>The running scenario, when it was built for the shown year's cohorts (else the census stands).</summary>
@@ -254,7 +295,8 @@ namespace Why.Economy.Layers
                 c.a = 1;
                 float r = Mathf.Min(2.1f, .75f + .16f * Mathf.Sqrt(Mathf.Max(1, players[p].Adults.Length)));
                 if (chosen) r *= 1.5f;
-                cut.Stone(land.People[p] + Vector3.up * r * 1.15f, r, c);
+                // the chosen one rises over its neighbours, which would else stand before it
+                cut.Stone(land.People[p] + Vector3.up * r * (chosen ? 2.4f : 1.15f), r, c);
             }
             cut.Into(people.Mesh, 2000);
         }
@@ -270,7 +312,7 @@ namespace Why.Economy.Layers
                 {
                     bool chosen = f == litFirm, related = towers[f].Industry == litIndustry;
                     if ((chosen || related) != (pass == 1)) continue;
-                    cut.Stone(stoneAt[f], stoneSize[f] * (chosen ? 1.3f : 1), chosen ? Color.Lerp(Gold, White, .7f) : pass == 1 ? Color.Lerp(Gold, White, .3f) : Gold);
+                    cut.Stone(stoneAt[f], DrawnStone(f), chosen ? Color.Lerp(Gold, White, .7f) : pass == 1 ? Color.Lerp(Gold, White, .3f) : Gold);
                 }
                 cut.Into(pass == 0 ? stones.Mesh : lit.Mesh, 2000);
             }
@@ -333,6 +375,15 @@ namespace Why.Economy.Layers
             HillLabels.Clear(marketOwner);
         }
 
+        /// <summary>Where a group's roads begin. The top 1% float so high that their roads would leave the picture: theirs
+        /// begin lower, still above every hill.</summary>
+        Vector3 Home(int i)
+        {
+            Vector3 p = land.People[i];
+            if (land.Cloud[i]) p.y -= AboveLowered;
+            return p;
+        }
+
         /// <summary>
         /// The rivers: the year's spending from where people live (their hill) to the markets that sell to them, the widest pairs
         /// of a place and a market, each a rose road for what is wanted beside an ice blue one for what is feared, as broad as the
@@ -387,11 +438,11 @@ namespace Why.Economy.Layers
                     double d = spent[i][h];
                     int key = Bands.Pair(home, h);
                     if (d <= 0 || !chosenPairs.Contains(key)) continue;
-                    Vector3 from = land.People[i] + Vector3.up * 1.2f, to = land.Market(h) + Vector3.up * .8f;
+                    Vector3 from = Home(i) + Vector3.up * 1.2f, to = land.Market(h) + Vector3.up * .8f;
                     roads.Add(key, 0, from, to, d * (1 - feared[i][h]), Want);
                     roads.Add(key, 1, from, to, d * feared[i][h], Fear);
                     homes.TryGetValue(home, out (Vector3 At, double Weight) lived);
-                    homes[home] = (lived.At + land.People[i] * (float)d, lived.Weight + d);
+                    homes[home] = (lived.At + Home(i) * (float)d, lived.Weight + d);
                 }
             }
 
@@ -402,7 +453,7 @@ namespace Why.Economy.Layers
             cut.Clear();
             roads.Fill(cut, land, look);
             // where the roads begin: the people who spend
-            if (focused >= 0) cut.Stone(land.People[focused] + Vector3.up * 2, 1.6f, White);
+            if (focused >= 0) cut.Stone(Home(focused) + Vector3.up * 2, 1.6f, White);
             else
                 foreach (var lived in homes.Values)
                     cut.Stone(lived.At / (float)lived.Weight + Vector3.up * 2, 1.7f, Blue);
@@ -420,13 +471,14 @@ namespace Why.Economy.Layers
             cut.Quad(new Vector3(split + .2f, -.9f, 0), new Vector3(half, -.9f, 0), new Vector3(half, .9f, 0), new Vector3(split + .2f, .9f, 0), Fear, .5f);
             cut.Into(bar.Mesh, 2000);
             bar.Look(1, 1.3f, Cut.Undimmed);
-            // over the wake on the valley side, clear of the roads in the rivers view's frame
+            // where it lies in a headset: over the wake on the valley side
             caption.localPosition = new Vector3(60, 40, land.CrestZ - 60);
         }
 
         /// <summary>
-        /// The companies' words: the chosen one's in full, those of the sector looked at and those the camera stands near by
-        /// their ticker, or in full from close up. Named only where their stones show; set only when who is named changes.
+        /// The companies' words: the chosen one's in full and no other's; with none chosen, those of the sector looked at by
+        /// their ticker, or in full from close up, as those the camera stands near. Named only where their stones show; set only
+        /// when who is named changes.
         /// </summary>
         void NameFirms(string view, CameraRig rig, int focusIndustry)
         {
@@ -438,6 +490,8 @@ namespace Why.Economy.Layers
                 for (int f = 0; f < towers.Length && f < 63; f++)
                 {
                     bool chosen = HillExplorer.Company == f, related = towers[f].Industry == focusIndustry;
+                    // with a company chosen, its words stand alone: a neighbour's ticker would seem to be its name
+                    if (HillExplorer.Company >= 0 && !chosen) continue;
                     bool near = lod >= 1 && Vector3.Distance(rig.Pose.Target, EconomyStage.Land().World(firmAt[f])) < 60;
                     if (chosen || near || related && lod >= 1) full |= 1L << f;
                     else if (related) ticker |= 1L << f;
@@ -451,17 +505,19 @@ namespace Why.Economy.Layers
                 if (!words && (ticker & 1L << f) == 0) continue;
                 var t = towers[f];
                 string symbol = string.IsNullOrWhiteSpace(t.Ticker) ? t.Name.Substring(0, Math.Min(3, t.Name.Length)).ToUpperInvariant() : t.Ticker;
+                bool chosen = f == HillExplorer.Company;
                 firmNames.Add(new HillLabel
                 {
                     Text = words ? FirmText(f) : "<b>" + symbol + "</b>",
-                    At = stoneAt[f] + Vector3.up * stoneSize[f] * 1.3f,
-                    Role = words ? LabelRole.Value : LabelRole.Name,
+                    At = stoneAt[f] + Vector3.up * DrawnStone(f) * 1.3f,
+                    // the chosen company's words are placed before any other, so they are never dropped in a crowd
+                    Role = chosen ? LabelRole.Title : words ? LabelRole.Value : LabelRole.Name,
                     SizePx = 14,
-                    Rank = (float)t.MarketCap + (f == HillExplorer.Company ? 1e7f : 0),
+                    Rank = (float)t.MarketCap + (chosen ? 1e7f : 0),
                     OnTop = true,
                     Plate = Roles.Encoded(Roles.InkBacking),
                     PixelOffset = new Vector2(0, words ? 40 : 12),
-                    Fallbacks = new[] { new Vector2(0, -50), new Vector2(150, 0), new Vector2(-150, 0) }
+                    Fallbacks = new[] { new Vector2(0, -60), new Vector2(190, 0), new Vector2(-190, 0), new Vector2(0, 110), new Vector2(0, -130) }
                 });
             }
             HillLabels.Set(this, firmNames);

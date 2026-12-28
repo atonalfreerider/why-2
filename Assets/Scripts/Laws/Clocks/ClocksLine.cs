@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using TMPro;
 using UnityEngine;
 using Why.UI;
@@ -19,6 +20,8 @@ namespace Why.Laws
         const float Astray = 0.07f;
 
         /// <summary>The chart, and the part of time it shows.</summary>
+        /// <summary>How near a word comes to the side of a screen held upright: 24 pixels of it, in canvas units.</summary>
+        const float Edge = 12;
         float left, right, top, foot, from01, to01;
 
         float X(float t) => left + (t - from01) / Mathf.Max(1e-4f, to01 - from01) * (right - left);
@@ -72,8 +75,8 @@ namespace Why.Laws
             {
                 TextAlignmentOptions aligned = tall ? TextAlignmentOptions.Left : TextAlignmentOptions.Right;
                 // these words stand: they are there at once, also while the curtain moves
-                oneWords.Say(ends[1], tall ? 13 : 15, Quietly, new Vector2(tall ? 8 : left - 16, top + 2), new Vector2(tall ? 0 : 1, 0.5f), tall ? 0 : 140, aligned).From = -1;
-                oneWords.Say(ends[0], tall ? 13 : 15, Quietly, new Vector2(tall ? 8 : left - 16, foot - 2), new Vector2(tall ? 0 : 1, 0.5f), tall ? 0 : 140, aligned).From = -1;
+                oneWords.Say(ends[1], tall ? 13 : 15, Quietly, new Vector2(tall ? Edge : left - 16, top + 2), new Vector2(tall ? 0 : 1, 0.5f), tall ? 0 : 140, aligned).From = -1;
+                oneWords.Say(ends[0], tall ? 13 : 15, Quietly, new Vector2(tall ? Edge : left - 16, foot - 2), new Vector2(tall ? 0 : 1, 0.5f), tall ? 0 : 140, aligned).From = -1;
             }
 
             Scale(scale, tall);
@@ -82,7 +85,7 @@ namespace Why.Laws
             if (!string.IsNullOrEmpty(unit))
             {
                 float room = tall ? Mathf.Max(130, x0 - 0.5f * curtainWide - 18) : Mathf.Max(230, x0 - 130);
-                oneWords.Say(unit, tall ? 13 : 15, Quietly, new Vector2(tall ? 8 : 24, top - (tall ? 14 : 34)), new Vector2(0, tall ? 0 : 0.5f), room).From = -1;
+                oneWords.Say(unit, tall ? 13 : 15, Quietly, new Vector2(tall ? Edge : 24, top - (tall ? 14 : 34)), new Vector2(0, tall ? 0 : 0.5f), room).From = -1;
             }
 
             // under the lowest value, where no year stands
@@ -216,7 +219,8 @@ namespace Why.Laws
                 ClockWords.Word w = oneWords.Say(text, size, Quietly, new Vector2(x, y), new Vector2(0.5f, 0.5f));
                 w.From = -1;
                 // the letters stay on the screen where the mark is at its edge
-                w.At.x = Mathf.Clamp(w.At.x, 0.5f * w.Size.x + 4, UiFactory.CanvasSize.x - 0.5f * w.Size.x - 4);
+                float edge = tall ? Edge : 4;
+                w.At.x = Mathf.Clamp(w.At.x, 0.5f * w.Size.x + edge, UiFactory.CanvasSize.x - 0.5f * w.Size.x - edge);
                 Rect box = ClockWords.Box(w);
                 Rect wide = new Rect(box.x - 9, box.y, box.width + 18, box.height);
                 if (taken.Exists(o => o.Overlaps(wide)))
@@ -261,6 +265,11 @@ namespace Why.Laws
             {
                 Mark(0, one.axis.t[0]);
                 Mark(1, one.axis.t[1]);
+                // where both ends are years, also every tenth year of the window that has room
+                if (int.TryParse(one.axis.t[0], NumberStyles.None, plain, out int first) && int.TryParse(one.axis.t[1], NumberStyles.None, plain, out int last) && last - first >= 30)
+                {
+                    for (int year = first + (10 - first % 10) % 10; year <= last; year += 10) Mark((year - first) / (float)(last - first), year.ToString(plain));
+                }
             }
         }
 

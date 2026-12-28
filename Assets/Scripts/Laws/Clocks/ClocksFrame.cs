@@ -105,6 +105,8 @@ namespace Why.Laws
         {
             if (panel == null) return;
             on &= inside && one != null;
+            // the ten seconds before the line runs again count from the closing, not from before the reading
+            if (unfolded && !on) oneTime = Mathf.Min(oneTime, End);
             unfolded = on;
             if (panel.gameObject.activeSelf != on) panel.gameObject.SetActive(on);
             fold.Text.text = on ? "Less" : "More ›";

@@ -35,10 +35,10 @@ namespace Why.Laws
         }
 
         /// <summary>A plate's height in a band for a clock's ratio: on the white bar at 0, on the steel bar at 1, and above 1 hanging over it,
-        /// drawn together the farther out, so that the farthest stays on the screen.</summary>
-        static float HeightOf(in Band b, float ratio, float half) => ratio <= 1
-            ? b.White - half - (b.White - b.Steel) * Mathf.Max(0, ratio)
-            : b.Steel - half - b.Over * (1 - Mathf.Exp(-(ratio - 1) / 0.35f));
+        /// drawn together the farther out, so that the farthest stays on the screen. At 1 its middle is at <paramref name="on"/>.</summary>
+        static float HeightOf(in Band b, float ratio, float half, float on) => ratio <= 1
+            ? Mathf.Lerp(b.White - half, on, ratio)
+            : Mathf.Lerp(on, b.Steel - half - b.Over, 1 - Mathf.Exp(-(ratio - 1) / 0.35f));
 
         void BuildAll()
         {
@@ -77,18 +77,18 @@ namespace Why.Laws
             {
                 // a phone: one band for each tier, under each other; in a walk under its words and its buttons, down to where the tabs would be
                 float top = walked ? 288 : 212, foot = high - (walked ? 64 : 108), each = (foot - top) / 3;
-                pitch = (wide - 90) / 16f;
+                pitch = (wide - 94) / 16f;
                 for (int t = 0; t < 3; t++)
                 {
                     float y = top + t * each;
                     bands[t] = new Band { Left = 14, Right = 14 + count[t] * pitch, Steel = y + each * 0.36f, White = y + each * 0.90f, Over = each * 0.20f };
-                    Bar(10, wide - 76, bands[t].Steel, ClockMesh.Steel, 1.05f);
-                    Bar(10, wide - 76, bands[t].White, ClockMesh.White, 1.5f);
+                    Bar(10, wide - 80, bands[t].Steel, ClockMesh.Steel, 1.05f);
+                    Bar(10, wide - 80, bands[t].White, ClockMesh.White, 1.5f);
                 }
 
                 plateSize = new Vector2(pitch * 0.86f, pitch * 0.62f);
-                allWords.Say("as before", 13, Plainly, new Vector2(wide - 8, bands[0].Steel + 3), new Vector2(1, 0.5f));
-                allWords.Say("what came", 13, Plainly, new Vector2(wide - 8, bands[0].White + 3), new Vector2(1, 0.5f));
+                allWords.Say("as before", 13, Plainly, new Vector2(wide - 12, bands[0].Steel + 3), new Vector2(1, 0.5f));
+                allWords.Say("what came", 13, Plainly, new Vector2(wide - 12, bands[0].White + 3), new Vector2(1, 0.5f));
             }
 
             int[] nth = new int[3];
@@ -98,7 +98,7 @@ namespace Why.Laws
                 ClockCase c = book.Sorted[i];
                 Band b = bands[c.Tier];
                 int k = nth[c.Tier]++;
-                float x = b.Left + (k + 0.5f) * pitch, y = HeightOf(b, c.ratio, half + 2), start = b.Steel - half - 2, when = Falls[c.Tier] + FallAfter * k;
+                float x = b.Left + (k + 0.5f) * pitch, y = HeightOf(b, c.ratio, half + 2, tall ? b.Steel : b.Steel - half - 2), start = b.Steel - half - 2, when = Falls[c.Tier] + FallAfter * k;
                 plates.Add(new Vector2(x, y));
                 restsAt.Add(new Vector2(x, start));
                 // bright: it beat "as before", and so many are counted under its tier; dim: it did not
@@ -118,7 +118,8 @@ namespace Why.Laws
             {
                 string key = t == 0 ? "matter" : t == 1 ? "life" : "mind", name = t == 0 ? "Matter" : t == 1 ? "Life" : "People";
                 if (!book.tiers.TryGetValue(key, out ClockTier tier)) continue;
-                string beat = tier.better.ToString(plain) + " of " + tier.of.ToString(plain) + " laws beat “as before”";
+                // (what is counted are clocks, in each of which several laws speak)
+                string beat = "In " + tier.better.ToString(plain) + " of " + tier.of.ToString(plain) + " a law beat “as before”";
                 if (!tall)
                 {
                     float x = 0.5f * (bands[t].Left + bands[t].Right);

@@ -48,7 +48,7 @@ FROM = {"A": "farming", "B": "mining", "C": "factory work", "D": "power and gas"
 MOTIVES = {
     "a nicer home": "home", "better food and pleasure": "food eating leisure", "being seen and belonging": "clothes transport eating leisure other", "love and family": "eating clothes health other",
     "mastery": "education leisure communication", "going without": "food home clothes transport", "illness and cold": "health home", "being alone": "communication leisure eating other", "harm": "money transport other",
-    "no children": "health clothes other"}
+    "having no children": "health clothes other"}
 
 
 # Where the work of a company keeps less than this part of its reported profit, the gold goes by the work.

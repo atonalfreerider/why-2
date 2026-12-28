@@ -695,6 +695,7 @@ namespace Why.Frontier
         float calm = 1;          // 0 while the years run: then only the person stays
         float moved;             // when the year last did
         bool closer;   // which of the two views was asked for last
+        bool dimmed;   // the card says that the camera is at the closer one
         float launch = -1;   // seconds till the camera sets out
         int step;   // of the building: 0 done, 1 to be drawn, 2 to be peopled
         bool rebuild, fresh, anew, published;   // fresh: somebody who has not been shown yet; anew: the scene begins again
@@ -997,6 +998,12 @@ namespace Why.Frontier
             bool still = Mathf.Abs(FrontierRoot.Year - FrontierRoot.WantYear) < 0.01f, you = pick != null && pick.Kind == "you";
             float near = Mathf.InverseLerp(Mathf.Log(Gone), Mathf.Log(Whole), Mathf.Log(FrontierRoot.Distance));
             aimed = Stays(rig);
+            if (dimmed != (closer && aimed))
+            {
+                dimmed = !dimmed;
+                FrontierCards.AskAgain();
+            }
+
             Glide(rig);
             if (flying) flownTo = rig.Pose.Target;
             flying = rig.Flying || glided < 1;
@@ -2159,8 +2166,8 @@ namespace Why.Frontier
             string Small(string s) => $"<size=78%><color=#{ColorUtility.ToHtmlStringRGB(FrontierLaw.People)}>{s}</color></size>";
             string About(double share) => $"\u2248{Amount(day.Dollars * share)} a day\n";
             Word(About(day.Want) + Small(wants + plate), Mathf.Max(wants.Length, plate.Length), view.Me + (upright ? new Vector2(0.13f, 0.045f) * h : new Vector2(Mathf.Max(0.104f * w, 0.09f * h), -0.004f * h)), TextAlignmentOptions.Left, ready);
-            Word(About(day.Fear) + Small(fears), fears.Length, new Vector2(Mathf.Clamp(wallEnd + 90 * LabelSystem.UiScale, view.Me.x - 0.146f * w, view.Me.x - 0.118f * w), Mathf.Min(foot, view.Me.y + 0.114f * h)), TextAlignmentOptions.Center, ready);
-            if (cents < 1) Word(Small(none), none.Length, view.Me + new Vector2(upright ? 0.06f * w : 0, 0.056f * h), TextAlignmentOptions.Center, ready);
+            Word(About(day.Fear) + Small(fears), fears.Length, new Vector2(Mathf.Clamp(wallEnd + 90 * LabelSystem.UiScale, view.Me.x - 0.146f * w, view.Me.x - 0.118f * w) - (upright ? 14 * LabelSystem.UiScale : 0), Mathf.Min(foot, view.Me.y + 0.114f * h)), TextAlignmentOptions.Center, ready);
+            if (cents < 1) Word(Small(none), none.Length, view.Me + new Vector2(upright ? 0.06f * w : 0, 0.056f * h), TextAlignmentOptions.Center, ready, false);
             else Word($"\u2248{cents}\u00a2 stays\n{Small(lifts)}", lifts.Length, new Vector2(view.Me.x + (upright ? 0.16f * w : 0), Mathf.Min(foot, view.Me.y + (0.040f + 0.094f * Depth) * h)), TextAlignmentOptions.Center, ready);
 
             // the ten names: each at the pointer, or close up all of them, where those of the fears stand over their wall as its courses lie in it
@@ -2217,10 +2224,13 @@ namespace Why.Frontier
         }
 
         /// <summary>A label where the composed view shows a point of the screen, <paramref name="letters"/> long, and room for it in the crowd.</summary>
-        void Word(string text, int letters, Vector2 px, TextAlignmentOptions align, Func<bool> when)
+        void Word(string text, int letters, Vector2 px, TextAlignmentOptions align, Func<bool> when, bool dark = true)
         {
             if (!view.Under(px, out Vector2 at)) return;
-            Add(new LabelSpec { Text = text, SizePx = 18, Role = LabelRole.Title, Color = GraphStyle.Text, Align = align, Priority = 60 }, ground.On(at), when);
+            var spec = new LabelSpec { Text = text, SizePx = 18, Role = LabelRole.Title, Color = GraphStyle.Text, Align = align, Priority = 60 };
+            // a phone has no room beside the rivers and the wall: the words lie on dark there
+            if (dark && PersonView.Upright) spec.Plate = new Color(0.008f, 0.016f, 0.05f, 0.75f);
+            Add(spec, ground.On(at), when);
             float wide = 7.2f * letters * LabelSystem.UiScale, high = 24 * LabelSystem.UiScale;
             Rect box = new Rect(px - new Vector2(align == TextAlignmentOptions.Left ? 10 : 0.5f * wide, high), new Vector2(wide + 10, 2 * high));
             room.Box(box.min, box.max, Crowding.Scene);
@@ -2286,7 +2296,7 @@ namespace Why.Frontier
             Card c = new Card
             {
                 Title = you ? "You" : char.ToUpperInvariant(f.Who[0]) + f.Who.Substring(1), Subtitle = $"{zone}, {Does[(int)f.Work]}",
-                Text = stands + (you ? "You give first, and return what you get." : "Gives first, returns what it gets."),
+                Text = stands + (you ? "You give first, and return what you get." : "They give first, and return what they get."),
                 Source = (you ? "" : "Simulated: nobody real. ") + "Temper: \u2248 40 to 47% is inherited (solid), life adds the rest (grain).", Accent = you ? FrontierLaw.Attention : f.Wealth >= FrontierTribe.Million ? FrontierLaw.Capital : FrontierTiers.Color(f.Tier)
             };
             c.Row(d.Family ? "Family spends" : f.Work == Work.Retired ? "Lives on" : "Earns", d.Family ? $"\u2248{Amount(d.Dollars)} a day" : $"\u2248{FrontierLaw.Money(f.Income, 2)} a year");
@@ -2300,7 +2310,8 @@ namespace Why.Frontier
             c.Row("Stays", $"\u2248{stay}\u00a2", stays, f.Wealth >= FrontierTribe.Million ? FrontierLaw.Capital : quiet);
             Temper t = f.Temper;
             c.Row("Looks ahead", "", t.Ahead, quiet, facts.inherited.ahead).Row("Bold", "", t.Bold, quiet, facts.inherited.bold).Row("On guard", "", t.Guard, quiet, facts.inherited.guard);
-            c.Button("Closer", Closer);
+            // once there, the button stands dimmed: pressed again it changes nothing
+            c.Button(dimmed ? $"<color=#{ColorUtility.ToHtmlStringRGB(Color.Lerp(quiet, Color.black, 0.2f))}>Closer</color>" : "Closer", Closer);
             if (!you) c.Button("Someone else", Another);
             return c.Button(you ? "Follow your money" : "Follow their money", () => FrontierState.Lens = Lens.Money);
         }

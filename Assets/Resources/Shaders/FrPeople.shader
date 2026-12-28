@@ -130,6 +130,12 @@ Shader "Why/FrPeople"
                 float2 off = v.corner * size;                             // in pixels of a screen 1080 high
                 off.y += size * 0.94 * figure;                            // a figure stands on its feet
                 cs.xy += off * dots * 2 / _ScreenParams.xy * float2(1, _ProjectionParams.x < 0 ? -1 : 1) * cs.w;
+                // a head stands in front of the slope that rises behind it: in depth alone it comes toward the eye by twice its height
+                if (figure > 0)
+                {
+                    float4 clear = TransformWorldToHClip(ws + normalize(_WorldSpaceCameraPos - ws) * (2 * size * px * figure));
+                    cs.z = clear.z / clear.w * cs.w;
+                }
                 #if UNITY_REVERSED_Z
                 cs.z += 2e-4 * cs.w;
                 #else

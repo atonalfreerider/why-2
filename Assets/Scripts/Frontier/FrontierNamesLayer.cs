@@ -766,7 +766,9 @@ namespace Why.Frontier
         {
             float sea = FrontierRoot.Sea, goal = FrontierRoot.Goal;
             // where the ground is loose, in years that have not happened, it has no lines to name
-            bool contours = Own && d < LinesTo && d > LinesFrom && FrontierRoot.True < 0.02f && FrontierGroundLayer.Loose < 0.6f, shore = FrontierRuler.Across < 14 && d > 0.004f && (sea > 0.04f || goal > 0.04f) && FrontierRoot.True < 0.02f;
+            // nor where every light is one person: small grey amounts cannot be read on them, and the scale at the left says the heights
+            bool single = FrontierRoot.HeadsStand || FrontierRoot.PeoplePerLight <= 1;
+            bool contours = Own && !single && d < LinesTo && d > LinesFrom && FrontierRoot.True < 0.02f && FrontierGroundLayer.Loose < 0.6f, shore = FrontierRuler.Across < 14 && d > 0.004f && (sea > 0.04f || goal > 0.04f) && FrontierRoot.True < 0.02f;
             if (FrontierRoot.Presence < 0.6f || !contours && !shore)
             {
                 ClearLines();

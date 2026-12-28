@@ -96,7 +96,8 @@ namespace Why.Personal
             var v = new Vector3[n * 8];
             var soft = new Vector2[n * 8];
             var order = new int[n * 12];
-            float from = map.Upright ? -16 : 9, to = map.X1 + 1.5f;
+            // (beside the roads the names of their ends stand: there a line of height stops with the roads)
+            float from = map.Upright ? -16 : 9, to = map.X1 + (map.Upright ? 1.5f : 0);
             for (int i = 0, o = 0; i < n; i++)
             {
                 float y = map.Y(book.heights[i].money), wide = 0.075f;

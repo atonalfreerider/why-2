@@ -496,6 +496,66 @@ namespace Why.Frontier
             return GeometryUtility.TestPlanesAABB(frame, new Bounds(Place + new Vector3(0.4f, 0.6f, 0.1f), new Vector3(19, 1.6f, 8.6f)));
         }
 
+        // ---------------------------------------------------------------- where nobody is
+
+        /// <summary>So near that the sea can fill the whole picture; so long the wheel has rested before the eye goes on to people.</summary>
+        const float AshoreFrom = 1.5f, Rested = 0.35f;
+
+        static float nearer = float.NaN, rest = -1;
+
+        /// <summary>Whether anybody stands in what the camera sees: there is land under one of a spread of places in the middle of the screen.</summary>
+        public static bool Peopled(Camera cam)
+        {
+            if (cam == null || Land == null || Distance >= AshoreFrom) return true;
+            for (int y = 0; y < 4; y++)
+            {
+                for (int x = 0; x < 5; x++)
+                {
+                    Vector3? hit = Hit(cam.ScreenPointToRay(new Vector2((0.2f + 0.15f * x) * cam.pixelWidth, (0.3f + 0.12f * y) * cam.pixelHeight)));
+                    if (!hit.HasValue) continue;
+                    Vector3 p = ToFrontier(hit.Value);
+                    if (Land.TileAt(new Vector2(p.x, p.z), out _, out _) >= 0) return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>The wheel that has come down on the open sea goes on to the nearest people.</summary>
+        static void Ashore(CameraRig rig)
+        {
+            float d = rig.Pose.Distance;
+            if (rig.UserActive && !rig.Flying && d < nearer * 0.999f) rest = Rested;
+            nearer = d;
+            if (rest < 0 || Presence < 0.5f || FrontierMode.Now != Mode.Where || Mouse.current != null && Mouse.current.leftButton.isPressed) return;
+            rest -= GraphTime.Delta;
+            if (rest >= 0 || rig.Flying || Peopled(rig.Cam)) return;
+            Vector2 from = new Vector2(Focus.x, Focus.z);
+            // ring by ring outward, to the first on which there is land well inside its coast, so that it fills part of the picture
+            float step = Mathf.Clamp(0.25f * Distance, 0.02f, 0.2f), inside = Mathf.Min(0.15f * Distance, 0.04f);
+            for (float r = step; r < 8; r += step)
+            {
+                int ways = Mathf.Clamp(Mathf.CeilToInt(2 * Mathf.PI * r / step), 16, 64);
+                Vector2 best = default;
+                float deepest = inside;
+                for (int i = 0; i < ways; i++)
+                {
+                    float a = 2 * Mathf.PI * i / ways;
+                    Vector2 q = from + r * new Vector2(Mathf.Cos(a), Mathf.Sin(a));
+                    float coast = Land.Coast(q, out _);
+                    if (coast <= deepest) continue;
+                    deepest = coast;
+                    best = q;
+                }
+
+                if (deepest <= inside) continue;
+                CameraPose pose = rig.Pose;
+                pose.Target = ToWorld(new Vector3(best.x, Land.GroundAt(best), best.y));
+                rig.FlyTo(pose, 0.9f);
+                return;
+            }
+        }
+
         /// <summary>One frame: the year glides, the focus follows the camera, the ground settles as the camera comes down.</summary>
         public static void Tick(CameraRig rig)
         {
@@ -589,6 +649,7 @@ namespace Why.Frontier
             }
 
             Crowd(dt);
+            Ashore(rig);
             jumped = false;
             rig.Ground = Presence > 0.5f ? hit : null;
             rig.Floor = Presence > 0.5f ? floor : null;
@@ -627,6 +688,19 @@ namespace Why.Frontier
             crowdHome = float.IsNaN(crowdHome) || jumped ? mine : Mathf.Lerp(crowdHome, mine, 1 - Mathf.Exp(-4 * dt));
             float one = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(Mathf.Log(AllFrom), Mathf.Log(OneFrom), Mathf.Log(Distance)));
             CrowdSide = Mathf.Exp(Mathf.Lerp(Mathf.Log(CrowdFar * Land.PersonSide), crowdHome, one));
+        }
+
+        /// <summary>
+        /// Whether one is so near that each light where the camera looks is drawn as a head (FrPeople.shader, from 8 of its own pixels on).
+        /// </summary>
+        public static bool HeadsStand
+        {
+            get
+            {
+                if (Land == null || FocusTile < 0) return false;
+                float dots = Mathf.Max(1, Mathf.Min(Screen.width, Screen.height) / 1080f);
+                return Land.Side(FocusTile) * PixelsAtOne / (dots * Distance) > 11;
+            }
         }
 
         /// <summary>People one light stands for where the camera looks: the finest level whose lights stand apart there.</summary>

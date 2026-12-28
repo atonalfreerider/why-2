@@ -622,9 +622,29 @@ namespace Why.Personal
             else Pick(under);
         }
 
-        /// <summary>The plate under a place of the screen, -1 none.</summary>
+        /// <summary>Whether a place of the screen lies on the letters of words that are written there now, with a little room round them.</summary>
+        static bool OnWords(TextMeshProUGUI t, Vector2 screen)
+        {
+            if (!t.enabled) return false;
+            Bounds b = t.textBounds;
+            // the canvas lies over the screen, so a place of it is a place of the screen
+            Vector2 low = t.rectTransform.TransformPoint(b.min), high = t.rectTransform.TransformPoint(b.max);
+            float room = 6 * LabelSystem.UiScale;
+            return screen.x > low.x - room && screen.x < high.x + room && screen.y > low.y - room && screen.y < high.y + room;
+        }
+
+        /// <summary>The chapter under a place of the screen, by its title, its years or its plate, -1 none.</summary>
         int Under(Camera cam, Vector2 screen)
         {
+            // words stand on top of everything, so they are asked first
+            if (arrived != null && arrived.alpha > 0.5f)
+            {
+                for (int i = 0; i < chapters.Count; i++)
+                {
+                    if (OnWords(chapters[i].Title, screen) || OnWords(chapters[i].Years, screen)) return i;
+                }
+            }
+
             int best = -1;
             float nearest = float.MaxValue;
             // along, a plate is taken on all of its face, from where its title stands down to its years

@@ -112,7 +112,8 @@ namespace Why.UI
         const string Nearer = "Every light is one person.\nCome closer to meet one.",
             Whose = "Every light is one person.\nClick one: where does their money go?",
             Imagined = "This person is imagined.\nTogether they add up to everyone alive.",
-            Neighbours = "The people around you own\nabout as much as you do.";
+            Neighbours = "The people around you own\nabout as much as you do.",
+            Nobody = "Nobody stands here.\nMove on.";
 
         /// <summary>While the viewer says what they own, once they want more, and with every dollar at its true height.</summary>
         static readonly string Asked = "Say what you own, less what you owe.\n" + Now("The sea will rise to your feet."),
@@ -173,6 +174,9 @@ namespace Why.UI
         readonly GraphRoot root;
         readonly RectTransform head, path, foot, places;
         readonly Image shade;
+        // where every light is one person the words at the foot and at the head of the screen need more dark
+        readonly Image footBand, headBand;
+        float crowded;
         readonly FrontierWord back, sentence;
         readonly FrontierWord[] crumbs = new FrontierWord[4], jumps;
         readonly TextMeshProUGUI[] arrows = new TextMeshProUGUI[3];
@@ -204,6 +208,7 @@ namespace Why.UI
         public static string Saying { get; private set; }
         Action ask, wantedAsk;
         float saying, opened, nextLook, seaMoved;
+        bool peopled = true;
         bool portrait, over, seaDrawn, laid, carded, pathFits = true, placesFit = true;
         float width = Width, block;
 
@@ -224,9 +229,11 @@ namespace Why.UI
         public FrontierReadout(RectTransform parent, RectTransform shades, GraphRoot graphRoot)
         {
             root = graphRoot;
+            footBand = FrontierUi.Band(shades, false);
+            headBand = FrontierUi.Band(shades, true);
             shade = FrontierUi.CornerShade(shades);
             head = UiFactory.Rect(parent, "Where");
-            back = new FrontierWord(head, "Back", "\u2039  Back to the clock", FrontierUi.Small, FrontierUi.Quiet, () => root.Focus("overview"));
+            back = new FrontierWord(head, "Back", "\u2039  Back to the clock", FrontierUi.Small, FrontierUi.Quiet, () => root.Back());
             BackRow = back.Rect;
 
             sentence = new FrontierWord(head, "Sentence", "", SentenceSize, FrontierUi.Plain, null);
@@ -286,6 +293,8 @@ namespace Why.UI
             width = portrait ? size.x - 2 * m : Width;
             HudKit.PlaceTopLeft(head, m, top, new Vector2(width, 10));
             shade.rectTransform.Place(new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, portrait ? new Vector2(size.x * 1.5f, PortraitShade) : new Vector2(900, 330));
+            footBand.rectTransform.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(size.x, portrait ? safeBottom + 320 : 200));
+            headBand.rectTransform.Place(new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(size.x, portrait ? safeTop + 230 : 140));
             float bottom = portrait ? safeBottom + 148 : size.x < 1640 ? 142 : HudKit.Margin;
             across = size.x - 2 * m;
             over = !portrait && bottom > HudKit.Margin;
@@ -330,10 +339,12 @@ namespace Why.UI
             {
                 nextLook = Time.unscaledTime + 0.15f;
                 Look();
+                peopled = FrontierRoot.Peopled(root.Rig.Cam);
             }
 
             Light();
             Key(dt);
+            Crowded(dt);
             placesFade.Show(!FrontierWalk.Running && FrontierMode.Now == Mode.Where && !portrait && Reach <= Reach.Land && placesFit);
             placesFade.Tick(dt);
             pathFade.Show(!FrontierWalk.Running && pathFits);
@@ -345,12 +356,29 @@ namespace Why.UI
             shade.enabled = !(FrontierMode.Now == Mode.Next && NextState.Away); // nothing lies under the words there, and the top lane runs through the corner
             // under a card or the panel for placing the map is drawn up into the upper half: the deep shade would lie on it
             float deep = FrontierMode.Now == Mode.Where && !cardOpen && !FrontierState.Placing ? MapShade : PortraitShade;
+            // among the heads the sentence and the path lie on bright faces: the shade reaches a little past them
+            if (FrontierMode.Now == Mode.Where && cardOpen && FrontierRoot.HeadsStand) deep = PortraitShade + 60;
             Vector2 cover = shade.rectTransform.sizeDelta;
             if (portrait && cover.y != deep) shade.rectTransform.sizeDelta = new Vector2(cover.x, deep);
             back.Tick(dt);
             sentence.Tick(dt);
             foreach (FrontierWord c in crumbs) c.Tick(dt);
             foreach (FrontierWord j in jumps) j.Tick(dt);
+        }
+
+        /// <summary>The dark behind the words comes where every light is one person, as dots or as heads.</summary>
+        void Crowded(float dt)
+        {
+            float to = FrontierMode.Now == Mode.Where && (FrontierRoot.HeadsStand || lightLevel == 0) ? 1 : 0;
+            if (crowded == to) return;
+            crowded = Mathf.MoveTowards(crowded, to, 3 * dt);
+            foreach (Image band in new[] { footBand, headBand })
+            {
+                band.enabled = crowded > 0;
+                Color c = band.color;
+                c.a = 0.94f * crowded;
+                band.color = c;
+            }
         }
 
         // ------------------------------------------------------------------ the sentence
@@ -421,7 +449,7 @@ namespace Why.UI
             {
                 if (someone) return Imagined;
                 if (oneself) return Neighbours;
-                if (Reach == Reach.Street && lightLevel == 0) return Nearer;
+                if (Reach == Reach.Street && (lightLevel == 0 || lightLevel == -2)) return Nearer;
             }
 
             // the two rivers run from whoever is picked
@@ -429,6 +457,17 @@ namespace Why.UI
             // how the gates stand is counted near today only: in other years they fade away, and what is said of them with them
             if (FrontierState.Lens == Lens.Power && Reach == Reach.Land && FrontierRoot.Known < 0.5f) return Soldiery;
             return Sentences[(int)FrontierState.Lens, (int)Reach];
+        }
+
+        /// <summary>
+        /// What is said of lights only while there are some in the picture, and of heads once that is what the lights have become.
+        /// </summary>
+        string Seen(string words)
+        {
+            if (FrontierWalk.Running || FrontierMode.Now != Mode.Where) return words;
+            // (the sea's own questions, and what a picked one is told of, stand also over water)
+            if (!peopled && Reach >= Reach.City && FrontierState.Lens != Lens.Future && !FrontierState.Placing && FrontierState.Picked == null) return Nobody;
+            return FrontierRoot.HeadsStand ? words.Replace("Every light is one person", "Each head is one person") : words;
         }
 
         /// <summary>What the mode one is in writes in place of the map's words; null on the map.</summary>
@@ -445,6 +484,7 @@ namespace Why.UI
             string now = Words(out Action act);
             if (now == First && opened > FirstSeconds) now = Colors;
             if (portrait && carded) now = now == First ? FirstUnder : now == Colors ? ColorsUnder : now;
+            now = Seen(now);
             if (now != wanted)
             {
                 wanted = now;
@@ -732,9 +772,10 @@ namespace Why.UI
 
             double n = FrontierRoot.PeoplePerLight;
             int level = Mathf.RoundToInt((float)Math.Log(Math.Max(1, n), 4));
+            if (level == 0 && FrontierRoot.HeadsStand) level = -2;
             if (level == lightLevel) return;
             lightLevel = level;
-            StandLight("One light is " + (level == 0 ? "one person" : "about " + Rounded(n) + " people"));
+            StandLight(level == -2 ? "One head is one person" : "One light is " + (level == 0 ? "one person" : "about " + Rounded(n) + " people"));
         }
 
         /// <summary>The words over the colours. A second line grows upward: the colours under it stay where they are.</summary>

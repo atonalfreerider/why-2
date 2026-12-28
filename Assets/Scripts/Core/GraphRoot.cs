@@ -500,7 +500,7 @@ namespace Why
         {
             if (CurrentPreset != null && CurrentPreset.Id == Frontier)
             {
-                Focus(cameFrom ?? ViewPresets.Initial);
+                Back();
                 return;
             }
 
@@ -508,6 +508,12 @@ namespace Why
             if (TourActive) Director.DirectorMode.Current?.ExitTour();
             Focus(Frontier);
         }
+
+        /// <summary>
+        /// The way out of the present, to where one came from: the view Tab left, or, where the present was come to by the wheel, the view
+        /// that still counts as the one looked at.
+        /// </summary>
+        public void Back() => Focus(CurrentPreset != null && CurrentPreset.Id != Frontier ? CurrentPreset : cameFrom ?? ViewPresets.Initial);
 
         /// <summary>Opens a named scene ("Why", "Economy", or "Personal") with a smooth fade on desktop.</summary>
         public static void OpenScene(string next)

@@ -23,7 +23,13 @@ namespace Why.Figures
         /// <summary>How bright the line is ahead of the light, and how long it takes to dim when the life begins again (s).</summary>
         const float Ahead = 0.12f, DimSeconds = 0.8f;
 
-        const float TextSize = 16f, TextHeight = 24f, OverLight = 14f;
+        const float TextSize = 16f, TextHeight = 24f, OverLight = Above + HeadHigh + 12f;
+
+        /// <summary>How high the head is that lives the life, and how far over the light it stands (px at 1080p).</summary>
+        const float HeadHigh = 46f, Above = 7f;
+
+        /// <summary>How far from the light the head reaches to its side (px at 1080p).</summary>
+        const float HeadWide = 24f;
 
         /// <summary>Room for the mark of the role before the name, and between the letters and the screen's edge (px at 1080p).</summary>
         const float MarkRoom = 18f, Edge = 8f;
@@ -38,7 +44,11 @@ namespace Why.Figures
         /// Where the name, the year of birth and the last year may stand (px at 1080p from the birth and the end), the first
         /// preferred: each takes the first that no bright line runs through, or the fewest. x below 0: it ends there.
         /// </summary>
-        static readonly Vector2[] NamePlaces = { new Vector2(18, -26), new Vector2(18, -48), new Vector2(-4, -32), new Vector2(18, 28), new Vector2(-4, 32) };
+        static readonly Vector2[] NamePlaces =
+        {
+            new Vector2(18, -26), new Vector2(18, -48), new Vector2(-4, -32), new Vector2(18, 28), new Vector2(-4, 32), new Vector2(64, -26), new Vector2(64, -48),
+            new Vector2(18, -70)
+        };
 
         static readonly Vector2[] BornPlaces = { new Vector2(-14, 0), new Vector2(-14, 19), new Vector2(-14, -19) };
         static readonly Vector2[] EndPlaces = { new Vector2(8, -19), new Vector2(16, 0), new Vector2(8, 19), new Vector2(-8, -19) };
@@ -62,6 +72,8 @@ namespace Why.Figures
         readonly RectTransform plate;
         readonly CanvasGroup group;
         readonly TextMeshProUGUI moment;
+        /// <summary>Who lives it: a head where the light is, looking the way time runs.</summary>
+        readonly Head head;
 
         /// <summary>Straight pieces of the bright lines, in the world and on the screen.</summary>
         readonly List<(Vector3 a, Vector3 b)> lines = new List<(Vector3, Vector3)>();
@@ -79,8 +91,9 @@ namespace Why.Figures
         int shownYear, camera;
         bool placed;
 
-        public FollowedLife(Transform canvas, LabelSystem labels, FamousLives drawn)
+        public FollowedLife(Transform canvas, LabelSystem labels, FamousLives drawn, Transform world)
         {
+            head = new Head(world, HeadShapes.Anyone, PeoplesData.Blue, GraphMaterials.QueueHumans + 30, "Followed life") { Lives = false, Run = 0.5f, Bright = 1.7f };
             this.labels = labels;
             this.drawn = drawn;
             name = new LabelSpec { Text = " ", Priority = 900, SizePx = 20, Color = Color.white, Hidden = true, Undimmed = true,
@@ -131,6 +144,7 @@ namespace Why.Figures
         {
             if (life == null) return;
             life = null;
+            head.Shown = false;
             name.Hidden = born.Hidden = end.Hidden = true;
             labels.MarkDirty();
             drawn.Follow(-1, null, 0, 1);
@@ -247,8 +261,38 @@ namespace Why.Figures
 
             float at = along * (life.Points.Length - 1);
             int k = Mathf.Min((int)at, life.Points.Length - 2);
-            Vector3 screen = rig.Cam.WorldToScreenPoint(GraphWarp.ToWorld(Vector3.Lerp(life.Points[k], life.Points[k + 1], at - k)));
-            plate.position = screen.z > 0 ? new Vector3(screen.x, screen.y + OverLight * UiFactory.CanvasScale, 0) : new Vector3(0, -1e4f, 0);
+            Vector3 here = GraphWarp.ToWorld(Vector3.Lerp(life.Points[k], life.Points[k + 1], at - k)), screen = rig.Cam.WorldToScreenPoint(here);
+            Stand(rig, here, GraphWarp.ToWorld(life.Points[k + 1]) - GraphWarp.ToWorld(life.Points[k]));
+            plate.position = screen.z > 0 ? Moments(screen) : new Vector3(0, -1e4f, 0);
+        }
+
+        /// <summary>Where the year and the age stand: over the head; or beside it, where a tall card reaches down to there.</summary>
+        Vector3 Moments(Vector3 light)
+        {
+            float scale = UiFactory.CanvasScale, half = 0.5f * plate.sizeDelta.x * scale;
+            var over = new Vector3(light.x, light.y + OverLight * scale, 0);
+            if (card == null || !card.gameObject.activeInHierarchy) return over;
+            card.GetWorldCorners(corners);
+            if (over.y + (TextHeight + 4) * scale < corners[0].y || over.x + half < corners[0].x || over.x - half > corners[2].x) return over;
+            float aside = HeadWide * scale + half, x = light.x + aside < Screen.width - half - Edge * scale ? light.x + aside : light.x - aside;
+            return new Vector3(x, light.y + (Above + 0.5f * HeadHigh - 0.5f * TextHeight) * scale, 0);
+        }
+
+        /// <summary>The head over the light: as large on the screen from everywhere, seen from the side, its face the way the life goes.</summary>
+        void Stand(CameraRig rig, Vector3 here, Vector3 way)
+        {
+            Transform eye = rig.Cam.transform;
+            float per = rig.PixelsPerUnit(here);
+            head.Shown = head.Shape != null && per > 0;
+            if (!head.Shown) return;
+            float size = HeadHigh * LabelSystem.UiScale / (per * (head.Shape.Top - head.Shape.Foot));
+            Vector3 along = Vector3.ProjectOnPlane(way, eye.forward);
+            Quaternion facing = Quaternion.LookRotation(along.sqrMagnitude > 1e-12f ? along.normalized : eye.right, eye.up);
+            // it stands on the light, so that neither the light nor the line runs through its face
+            Vector3 chin = here + eye.up * (Above * LabelSystem.UiScale / per - head.Shape.Foot * size);
+            head.Root.SetPositionAndRotation(chin, facing);
+            head.Root.localScale = Vector3.one * (size / Mathf.Max(1e-6f, head.Root.parent.lossyScale.x));
+            head.Tick();
         }
 
         void Say()

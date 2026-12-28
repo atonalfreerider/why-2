@@ -42,6 +42,7 @@ Half an hour, in this order. **New since 22 December** is marked with a star. Th
 - *Famous lives* stand highest in the person's own years of height (since 28 December, order [R7](orders/R7-when-they-were-at-their-height.md)); of the 240 rows 86 are estimates, and the card shows them with "≈".
 - *Map:* upright, as on a phone, it is a small strip. In 1990 Japan looks larger than the Soviet Union, though its number is smaller. India shows a little more red than its number says.
 - *A person:* the slabs of the road are large.
+- *Your life:* "Earlier drawing" is the drawing of November and is kept on purpose: only there can one's own story be typed in, mapped, saved and loaded, and the cloud of the famous be seen. In it names lie over names, in small letters.
 - *The older economy scene:* its people are heads now, but the ladder, the bedrock, "Where do you stand?" and the overview are still drawn in many lines.
 - *Very small phones* (540 x 960): a few words lie over roots and rings.
 - *Not tried:* a real phone, a finger, a headset. Upright was a window on the desktop.

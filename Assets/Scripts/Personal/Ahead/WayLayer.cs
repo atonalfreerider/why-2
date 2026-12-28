@@ -60,7 +60,7 @@ namespace Why.Personal
 
         public string Heading => "Your next five years";
 
-        public string Sentence => Ready ? "The higher, the more is kept. The broader, the more of a hundred stand on their own feet." : "";
+        public string Sentence => Ready ? "The higher, the more is kept. The broader, the more of a hundred stand on their own feet: they have earned their own living and not run out since." : "";
 
         public string Small => !Ready ? "" : LifeDesk.Ahead.of > 0
             ? "≈ Worked out from " + LifeDesk.Ahead.of.ToString("N0", CultureInfo.InvariantCulture) + " simulated lives, not counted."

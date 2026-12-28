@@ -1,0 +1,196 @@
+175 lines, 566 cases at 6 clocks
+
+kind      lines cases     stays  goes-on     half    fades    usual    level   named      speaks
+ability       3     8      0.74     1.31     0.95     1.20     1.29     0.74   usual      usual
+score         9    15      0.92     0.41     0.45     0.36     0.42     0.92   goes-on    fades
+cheaper       2     3      0.32     0.96     0.59     0.85     1.09     0.32   usual      usual
+money        36   152      2.36     1.74     1.96     1.80     1.73     3.10   fades      fades
+use          33    85      1.90     1.43     1.50     1.41     1.52     2.39   fades      fades
+price        12    66      1.40     1.53     1.42     1.49     1.42     1.83   stays      stays
+rate         29   145      1.55     1.96     1.70     1.86     1.93     1.81   stays      stays
+count         8    38      1.09     1.54     1.25     1.42     1.60     1.10   level      level
+jobs          9    54      0.96     0.80     0.74     0.75     0.88     1.69   fades      fades
+all                   1.68     1.58     1.54     1.54     1.58     2.14
+
+N1 named laws 1.436, better of the two plain ones 1.577: 91 of 100 -> stands
+   on the 39 lines that had a year of points at the end of 2023: 91 of 100
+N2 ability: usual 174 of 100 of stays, too high by +1.26 steps on average -> falls
+N3 ranges made on 30 June 2026 held 81 of 100 (126 lines) -> stands
+   in the second way: ranges made on 30 June 2026 held 74 of 100 (126 lines)
+ranges: 0.62 and 1.37 widths hold 50 and 80 of 100 (566 cases)
+
+metr-50-nov                  usual        2,416 ->    10,624   (4,145 to 27,232) minutes
+metr-80-nov                  usual        1,321 ->    14,374   (5,228 to 39,523) minutes
+compute-max                  usual    940,000,000,000,001,738,723,557,376 -> 3,062,137,452,489,305,371,548,057,600   (1,296,403,535,074,513,424,798,973,952 to 7,232,844,962,428,113,023,253,086,208) FLOP
+eci-best                     usual          175 ->       182   (175 to 214) index points
+hle                          goes-on       66.3 ->      77.9   (66.3 to 87.5) percent
+hle-diamond                  fades         74.3 ->      89.1   (80.1 to 94.3) percent
+arc-agi-2                    fades         95.8 ->      98.8   (97.1 to 99.5) percent
+arc-agi-3                    fades         86.6 ->      99.5   (98.6 to 99.8) percent
+swebench-verified            no forecast: counted another way since 2026-06-30
+swebench-pro                 no forecast: counted another way since 2026-09-22
+frontiermath-t13             fades         95.1 ->      97.8   (95.5 to 98.9) percent
+frontiermath-t4              no forecast: the test is full
+osworld                      no forecast: counted another way since 2026-06-30
+osworld-2                    fades         51.8 ->      72.4   (54.7 to 85.1) percent
+rli                          fades         52.9 ->      82.5   (66.4 to 91.8) percent
+gdpval                       no forecast: counted another way since 2026-04-30
+apex-agents                  fades         84.2 ->        95   (89 to 97.8) percent
+arc-agi-2-cost               usual        0.075 ->   0.00372   (0.00128 to 0.0108) US dollars per task
+price-gpt4                   no forecast: counted another way since 2025-02-28
+price-o1                     usual        0.055 ->  0.000766   (0.000187 to 0.00314) US dollars per million tokens
+models-1e25                  no forecast: nobody has counted since 2025-06-06
+tokens-google                fades        3,200 ->    14,084   (4,929 to 40,248) trillion tokens per month
+tokens-google-api            fades           32 ->      72.5   (29.9 to 176) billion tokens per minute
+tokens-openrouter            fades          250 ->     1,695   (592 to 4,853) trillion tokens per week
+tokens-china                 fades        1,200 ->     4,340   (1,539 to 12,243) trillion tokens per day
+lag-open                     stays          8.2 ->       8.2   (2.71 to 13.7) months
+lag-china                    stays          8.2 ->       8.2   (2.71 to 13.7) months
+rev-openai                   fades           50 ->      81.3   (45.4 to 146) USD bn a year
+rev-anthropic                fades           81 ->       292   (113 to 753) USD bn a year
+rev-anthropic-quarter        fades           17 ->      73.3   (24.7 to 217) USD bn a quarter
+rev-spacex-ai-quarter        fades         7.56 ->      27.8   (14.4 to 53.7) USD bn a quarter
+capex-googl                  fades         51.4 ->      80.2   (48.1 to 134) USD bn a quarter
+capex-amzn                   fades         77.3 ->       122   (68 to 221) USD bn a quarter
+capex-meta                   fades         34.9 ->      49.2   (22.7 to 107) USD bn a quarter
+capex-orcl                   fades         30.8 ->      48.3   (23.3 to 100) USD bn a quarter
+nvda-dc                      fades          108 ->       161   (99.4 to 261) USD bn a quarter
+amd-dc                       fades         8.55 ->      12.8   (7.54 to 21.7) USD bn a quarter
+avgo-ai                      fades         22.3 ->      42.9   (19.6 to 94) USD bn a quarter
+tsmc-monthly                 fades          562 ->       711   (520 to 972) NT$ bn a month
+dram-industry-revenue        fades          193 ->       472   (221 to 1,008) USD bn a quarter
+micron-revenue               fades         63.6 ->       129   (62.1 to 270) USD bn a quarter
+gcloud-revenue               fades         30.7 ->      46.4   (28.7 to 74.8) USD bn a quarter
+msft-rpo                     fades          677 ->       931   (538 to 1,612) USD bn
+aws-backlog                  fades          578 ->     1,074   (578 to 1,994) USD bn
+google-rpo                   fades          568 ->     1,199   (499 to 2,880) USD bn
+oracle-rpo                   fades          638 ->       701   (332 to 1,483) USD bn
+gev-orders                   fades         29.3 ->        44   (26.2 to 73.9) USD bn a quarter
+gev-backlog                  fades          197 ->       245   (165 to 362) USD bn
+vc-total                     fades          159 ->       212   (76.9 to 586) USD bn a quarter
+vc-ai                        fades          102 ->       164   (48.6 to 556) USD bn a quarter
+skhynix-op                   fades         83.3 ->       125   (94.8 to 156) KRW trillion a quarter
+capex-four                   fades          203 ->       311   (188 to 514) USD bn a quarter
+users-chatgpt-weekly         fades        1,200 ->     1,384   (808 to 2,371) million
+users-gemini-monthly         fades        1e+03 ->     1,618   (819 to 3,195) million
+users-metaai-monthly         no forecast: nobody has counted since 2025-10-29
+users-doubao-monthly         fades          419 ->       705   (361 to 1,377) million
+users-deepseek-monthly       fades          123 ->       112   (82.4 to 153) million
+vc-ai-share                  fades           64 ->      73.2   (47.8 to 89.1) %
+dram-contract-qoq            no forecast: nobody has counted since 2026-03-31
+azure-growth                 stays           48 ->        48   (36.8 to 59.2) % year on year
+aws-growth                   stays         39.3 ->      39.3   (20.2 to 58.4) % year on year
+gcloud-growth                stays          103 ->       103   (54.9 to 151) % year on year
+us-electricity-generation    fades        4,532 ->     4,606   (4,460 to 4,757) TWh
+us-price-homes               stays         3.84 ->      3.84   (-8.26 to 16) % on a year before
+us-price-commercial          stays         4.61 ->      4.61   (2.62 to 6.6) % on a year before
+h100-rent-index              stays         3.14 ->      3.14   (2.26 to 4.36) USD per GPU-hour
+h100-contract-1y             stays          2.4 ->       2.4   (1.71 to 3.36) USD per GPU-hour
+sp500-close                  stays        7,431 ->     7,431   (6,633 to 8,325) points
+sp500-top10-share            stays           38 ->        38   (34.1 to 42.1) % of index value
+capex-msft-cash              fades         39.4 ->      59.5   (38.6 to 91.8) USD bn a quarter
+us_firms_ai_old              no forecast: nobody has counted since 2025-10-05
+us_firms_ai_now              fades         24.7 ->      28.8   (19.4 to 40.4) % of firms
+us_large_firms_ai_old        no forecast: nobody has counted since 2025-10-05
+us_large_firms_ai_now        fades         48.1 ->      59.1   (44.1 to 72.5) % of firms
+gallup_total                 fades           53 ->      58.1   (46.9 to 68.6) % of employees
+gallup_daily                 fades           16 ->      21.3   (13.1 to 32.7) % of employees
+bbd_work                     fades         38.2 ->      37.1   (27 to 48.4) % of workers
+bbd_daily                    fades         9.69 ->      8.67   (6.23 to 12) % of workers
+ai_songs_share               fades           50 ->      71.2   (53.7 to 84.1) % of new tracks
+ai_articles_share            no forecast: nobody has counted since 2026-03-31
+google_ai_code               fades           75 ->      93.6   (86.6 to 97) % of new code
+unemp_all                    stays            4 ->         4   (3.52 to 4.48) % of labour force
+unemp_20_24                  stays          7.7 ->       7.7   (6.37 to 9.03) % of labour force
+nyf_recent_grads             stays         5.23 ->      5.23   (4.82 to 5.63) % of labour force
+output_per_hour              stays          2.4 ->       2.4   (1.79 to 3.01) %
+pay_growth_low               stays          3.4 ->       3.4   (3.09 to 3.71) %
+pay_growth_high              stays          3.8 ->       3.8   (3.31 to 4.29) %
+jobs_computer_services       fades        2,351 ->     2,337   (2,314 to 2,360) thousand
+jobs_software_publishers     fades          656 ->       655   (647 to 663) thousand
+jobs_call_centres            fades          308 ->       299   (289 to 310) thousand
+jobs_legal                   fades        1,253 ->     1,265   (1,247 to 1,283) thousand
+jobs_accounting              fades        1,130 ->     1,128   (1,119 to 1,137) thousand
+jobs_arch_eng                fades        1,793 ->     1,818   (1,799 to 1,838) thousand
+adverts_software             level         82.4 ->      73.7   (60.1 to 90.5) index
+adverts_all                  level          107 ->       104   (97.1 to 111) index
+cuts_announced               level       75,321 ->    50,542   (28,327 to 90,180) jobs
+cuts_ai_named                level       20,992 ->     9,145   (3,938 to 21,238) jobs
+business_applications        level      513,508 ->   520,342   (478,875 to 565,399) applications
+business_applications_employer level      143,993 ->   146,842   (140,328 to 153,658) applications
+upwork_money                 fades      914,064 ->   859,020   (789,458 to 934,712) thousand US$
+fiverr_spend                 fades          373 ->       401   (342 to 470) US$
+upwork_clients               fades          717 ->       676   (583 to 783) thousand
+fiverr_buyers                fades        2,447 ->     2,056   (1,511 to 2,799) thousand
+waymo_weekly                 fades      925,000 -> 1,377,584   (737,857 to 2,571,958) rides per week
+baidu_rides                  no forecast: cars stood still in some towns by order in the spring of 2026; nobody has said a number since
+aurora_miles                 fades      500,000 -> 1,368,600   (403,674 to 4,640,044) miles
+gdp_us                       stays         2.28 ->      2.28   (1.51 to 3.05) %
+gdp_cn                       stays          4.5 ->       4.5   (3.37 to 5.63) %
+gdp_ea                       stays          1.3 ->       1.3   (0.417 to 2.18) %
+gdp_in                       stays         7.92 ->      7.92   (5.92 to 9.92) %
+gdp_jp                       stays         1.11 ->      1.11   (0.453 to 1.77) %
+cpi_us                       stays         3.68 ->      3.68   (2.42 to 4.94) %
+cpi_cn                       stays          0.6 ->       0.6   (-0.734 to 1.93) %
+cpi_in                       stays         6.17 ->      6.17   (0.541 to 11.8) %
+cpi_jp                       stays          2.5 ->       2.5   (0.438 to 4.56) %
+cpi_ea                       stays          3.7 ->       3.7   (2.95 to 4.45) %
+rate_fed                     stays         4.25 ->      4.25   (3.15 to 5.35) %
+rate_ecb                     stays         2.75 ->      2.75   (1.67 to 3.83) %
+rate_boj                     stays          1.5 ->       1.5   (0.687 to 2.31) %
+tariff_paid                  stays          6.7 ->       6.7   (-9.5 to 22.9) %
+ust10                        stays         4.98 ->      4.98   (4.2 to 5.76) %
+brent                        stays         90.8 ->      90.8   (72.2 to 114) USD a barrel
+usgas                        stays         3.44 ->      3.44   (2.48 to 4.77) USD/MMBtu
+copper                       stays       12,026 ->    12,026   (8,580 to 16,857) USD a tonne
+gold                         stays        3,647 ->     3,647   (2,443 to 5,444) USD an ounce
+bitcoin                      stays       49,237 ->    49,237   (32,775 to 73,967) USD
+us_debt                      fades         40.8 ->      41.9   (38.9 to 45.1) USD trillion
+us_interest_12m              fades        1,064 ->     1,111   (999 to 1,235) USD bn
+imports_cn                   fades          290 ->       265   (167 to 420) USD bn
+solar_new_cn                 level         12.9 ->      12.9   (7.23 to 22.9) GW
+ev_share_cn                  fades         66.4 ->        72   (62.7 to 79.7) %
+ev_share_eu                  fades         24.2 ->      28.4   (22 to 35.8) %
+ev_share_us                  fades          6.4 ->      4.75   (3.01 to 7.42) %
+usd_broad                    stays          121 ->       121   (116 to 127) index
+metr-50-asthen               no forecast: counted another way since 2026-01-29
+metr-th2-80                  stays          326 ->       326   (326 to 820) minutes
+frontiercode-2               stays         57.6 ->      57.6   (57.6 to 85.1) percent
+mirrorcode                   no forecast: the test is full
+frontiermath-t13-v1          no forecast: counted another way since 2026-05-08
+frontiermath-t4-v1           no forecast: counted another way since 2026-05-08
+vending-bench-2              usual       16,843 ->    37,914   (16,843 to 89,620) US dollars
+price-gpt52                  usual         0.14 ->    0.0235   (0.0079 to 0.0699) US dollars per million tokens
+openai-agent-days            stays          6.9 ->       6.9   (3.21 to 14.8) agent working days per researcher per day
+openai-unaided-4-8h          stays         34.2 ->      34.2   (19.5 to 52.7) percent
+anthropic-compute-quarter    fades         9.86 ->      24.7   (9.63 to 63.3) USD bn a quarter
+rev-zai                      no forecast: counted another way since 2026-03-31
+users-chatgpt-paying         fades          100 ->       149   (81.6 to 271) million
+users-china-ai-apps          fades          546 ->       774   (492 to 1,218) million
+capex-spacex                 fades         19.6 ->      36.1   (15.5 to 84.1) USD bn a quarter
+capex-of-cash-big4           fades          115 ->       166   (105 to 264) % of cash from operations
+debt-big4                    fades          425 ->       780   (416 to 1,461) USD bn
+debt-orcl                    fades          135 ->       150   (114 to 197) USD bn
+ai-chips-delivered           fades         6.33 ->        11   (5.21 to 23.4) million H100-equivalents a quarter
+crwv-backlog                 fades          132 ->       233   (96.2 to 566) USD bn
+crwv-debt                    fades         47.5 ->      96.1   (44.9 to 206) USD bn
+ai-dc-power                  fades         16.5 ->      24.3   (10.3 to 57.5) GW
+sox-close                    stays        9,743 ->     9,743   (5,173 to 18,352) points
+food_world                   stays          118 ->       118   (105 to 133) 2010 = 100
+gas_eu                       stays         28.4 ->      28.4   (18.2 to 44.2) USD/MMBtu
+paid_ai_us                   fades         57.8 ->      63.9   (55.2 to 71.8) % of firms
+paid_ai_openai               fades         40.6 ->      40.5   (35.6 to 45.5) % of firms
+paid_ai_anthropic            fades         45.5 ->        62   (42.3 to 78.5) % of firms
+adverts_naming_ai_us         fades         8.08 ->      10.8   (6.57 to 17.2) % of adverts
+advertised_pay_growth_us     stays         2.68 ->      2.68   (1.83 to 3.53) %
+hires_rate_us                stays          3.4 ->       3.4   (3.19 to 3.61) % of jobs
+payrolls_us                  fades      159,209 ->   159,574   (159,201 to 159,947) thousand
+jobs_warehousing             fades        1,836 ->     1,834   (1,814 to 1,854) thousand
+jobs_trucking                fades        1,474 ->     1,476   (1,467 to 1,485) thousand
+self_employed_us             level        9,575 ->     9,561   (9,183 to 9,955) thousand
+nyf_underemployment          stays         42.5 ->      42.5   (40.5 to 44.4) % of employed graduates
+waymo_miles                  fades          420 ->       630   (338 to 1,177) million miles
+pony_fleet                   fades        2,768 ->     5,713   (2,487 to 13,127) vehicles
+kodiak_trucks                fades           37 ->      79.4   (32.1 to 196) trucks
+walmart_drones               fades    2,000,000 -> 5,074,018   (2,068,408 to 12,447,092) deliveries
+tesla_fsd_subs               fades         1.74 ->      2.35   (1.55 to 3.56) million

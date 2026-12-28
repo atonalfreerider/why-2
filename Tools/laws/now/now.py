@@ -21,6 +21,7 @@ TODAY, TARGET = datetime.date(2026, 12, 28), datetime.date(2027, 6, 30)
 LAG = {"day": 1, "week": 10, "two weeks": 20, "month": 40, "quarter": 50, "half-year": 75, "year": 150}      # days until a value is known, where nobody noted it
 EVERY = {"day": 1 / 365, "week": 1 / 52, "two weeks": 1 / 26, "month": 1 / 12, "quarter": 1 / 4, "half-year": 1 / 2, "year": 1.0}
 MOST = 5.0
+TAME = 0.35                                                # ranges: on scales of ratios a usual step counts the less the larger it is (PLAN.md, change 20)
 OLD = 270                                                  # a line whose newest point is older than this serves the test only
 AT_HOME = pathlib.Path.home() / ".cache/why2-laws/now28/closed.json"     # whole histories that may not be copied here (collect.py); without them such a line is not worked out anew
 FULL = 97.0                                                # a test with a ceiling that is as full as this gets no forecast: there is nothing left to foretell
@@ -191,6 +192,11 @@ def step(line, clock):
     return max(statistics.median(ends), 1e-4) if len(ends) >= 2 else None
 
 
+def unit(s, scale, first=False):
+    """In what a miss is measured when a range is made. At first it was the usual step itself; then whatever runs fast looks as unsure as it is fast."""
+    return s if first or scale == "plain" else s / (1 + s / TAME)
+
+
 def cases(lines):
     """One row for each line and clock: what each law said, what came, the usual step."""
     rows = []
@@ -207,7 +213,7 @@ def cases(lines):
             if truth is None or s is None or any(v is None for v in said.values()):
                 continue
             old = at(CLOCKS[0][0]) - at(x.rows[0][0]) >= 1.0 and len([1 for d, _, k in x.rows if k <= CLOCKS[0][0]]) >= 4
-            rows.append({"line": x.id, "kind": x.kind, "clock": clock, "truth": truth, "step": s, "said": said, "old": old})
+            rows.append({"line": x.id, "kind": x.kind, "clock": clock, "truth": truth, "step": s, "unit": unit(s, x.scale), "said": said, "old": old})
     return rows
 
 
@@ -238,23 +244,24 @@ def speaks(kind, rows, leave=None):
     return best
 
 
-def width(line_id, kind, law, rows, clock=None):
-    """How far this law misses for this line, in its usual steps: its own misses, drawn toward those of its kind. clock: only what was known before it."""
+def width(line_id, kind, law, rows, clock=None, by="unit"):
+    """How far this law misses for this line, in units: its own misses, drawn toward those of its kind. clock: only what was known before it."""
     r = [x for x in rows if x["kind"] == kind and (clock is None or x["clock"] < clock)]
-    own = [(x["said"][law] - x["truth"]) / x["step"] for x in r if x["line"] == line_id]
-    other = [(x["said"][law] - x["truth"]) / x["step"] for x in r if x["line"] != line_id]
-    other = other or [(x["said"][law] - x["truth"]) / x["step"] for x in rows if x["line"] != line_id]
+    own = [(x["said"][law] - x["truth"]) / x[by] for x in r if x["line"] == line_id]
+    other = [(x["said"][law] - x["truth"]) / x[by] for x in r if x["line"] != line_id]
+    if len({x["line"] for x in r if x["line"] != line_id}) < 4:       # too few of its kind: those of all lines, as in speaks()
+        other = [(x["said"][law] - x["truth"]) / x[by] for x in rows if x["line"] != line_id and (clock is None or x["clock"] < clock)]
     clip = lambda v: max(-MOST, min(MOST, v))
     kind_ms = mean(clip(v) ** 2 for v in other) if other else 1.0
     return math.sqrt((sum(clip(v) ** 2 for v in own) + 3 * kind_ms) / (len(own) + 3))
 
 
-def quantiles(rows, factor=None):
+def quantiles(rows, by="unit"):
     """How many widths hold 50 and 80 of 100 truths, each line judged without itself."""
     z = []
     for x in rows:
         law = speaks(x["kind"], rows, x["line"])
-        z.append(abs(x["said"][law] - x["truth"]) / x["step"] / width(None, x["kind"], law, [y for y in rows if y["line"] != x["line"]]))
+        z.append(abs(x["said"][law] - x["truth"]) / x[by] / width(None, x["kind"], law, [y for y in rows if y["line"] != x["line"]], by=by))
     z.sort()
     pick = lambda q: z[min(len(z) - 1, max(0, math.ceil(q * len(z)) - 1))]
     return pick(0.5), pick(0.8), len(z)
@@ -268,7 +275,7 @@ def forecast(line, rows, q50, q80, clock=TODAY, target=TARGET, law=None):
         if z is None:
             return None
         s = s or mean(x["step"] for x in rows if x["kind"] == line.kind)
-    w = width(line.id, line.kind, law, rows) * s
+    w = width(line.id, line.kind, law, rows) * unit(s, line.scale)
     if clock == TODAY and target < TARGET:                 # a nearer day is known better, by the root of the time since the newest count (a record: since today)
         start = at(clock) if line.best else line.seen(clock)[-1][0]
         w *= math.sqrt(max(at(target) - start, 1 / 365) / (at(TARGET) - start))
@@ -379,14 +386,11 @@ def report(lines, show=True):
     q50, q80, n = quantiles(rows)
     last = CLOCKS[-1][0]
     early = [x for x in rows if x["clock"] < last]
-    held = []
     if early and len({x["clock"] for x in early}) > 1:
-        e50, e80, _ = quantiles(early)
-        for x in rows:
-            if x["clock"] == last:
-                law = speaks(x["kind"], early, x["line"])
-                held.append(abs(x["said"][law] - x["truth"]) <= e80 * width(x["line"], x["kind"], law, early) * x["step"])
-        tell(f"N3 ranges made on 30 June 2026 held {100 * mean(held):.0f} of 100 ({len(held)} lines) -> {'stands' if 0.7 <= mean(held) <= 0.9 else 'falls'}")
+        for by, name in (("step", "N3"), ("unit", "   in the second way:")):
+            e80 = quantiles(early, by)[1]
+            held = [abs(x["said"][law] - x["truth"]) <= e80 * width(x["line"], x["kind"], law, early, by=by) * x[by] for x in rows if x["clock"] == last for law in [speaks(x["kind"], early, x["line"])]]
+            tell(f"{name} ranges made on 30 June 2026 held {100 * mean(held):.0f} of 100 ({len(held)} lines)" + (f" -> {'stands' if 0.7 <= mean(held) <= 0.9 else 'falls'}" if by == "step" else ""))
     tell(f"ranges: {q50:.2f} and {q80:.2f} widths hold 50 and 80 of 100 ({n} cases)\n")
     return rows, q50, q80
 

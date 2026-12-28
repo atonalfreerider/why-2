@@ -1,17 +1,101 @@
 {
  "note": "What markets said on 28 December 2026: single facts, read by a helper from the pages named. Contracts and dollars are what was traded on the whole question. A price is a chance only as far as people put money on it: thin ones are marked.",
- "gpt7": {"p": 0.57, "where": "Kalshi", "url": "https://kalshi.com/markets/kxgpt", "settles": "Release by OpenAI before 1 June 2027", "traded": "38,593 contracts, thin"},
- "claude6": {"p": 0.725, "where": "Kalshi", "url": "https://kalshi.com/markets/kxclaude", "settles": "Public release before 30 June 2027, not a closed beta", "traded": "84,709 contracts, thin"},
- "h100-mar": {"p": 0.56, "where": "Polymarket", "url": "https://polymarket.com/event/h100-average-rental-price-in-march-2027", "settles": "Ornn H100 SXM index for March 2027 above 2.60 dollars an hour", "traded": "2.2 million dollars"},
- "openai-poly": {"p": 0.57, "where": "Polymarket", "url": "https://polymarket.com/event/openai-ipo-by", "settles": "OpenAI listed by 30 June 2027; the wording was not shown to the reader", "traded": "3.4 million dollars"},
- "gdp-q1": {"p": 0.555, "where": "Kalshi", "url": "https://kalshi.com/markets/kxgdp", "settles": "BEA, first estimate for January to March 2027 above 2.0 per cent a year", "traded": "96,064 contracts, this step only 1,140: thin"},
- "lepen": {"p": 0.495, "where": "Polymarket and Kalshi", "url": "https://polymarket.com/event/next-french-presidential-election", "settles": "Official result", "traded": "214 million dollars and 12.4 million contracts"},
- "ceasefire": {"p": 0.18, "where": "Polymarket", "url": "https://polymarket.com/event/russia-x-ukraine-ceasefire-by", "settles": "A ceasefire by 30 June 2027; the wording was not shown to the reader", "traded": "6.7 million dollars"},
- "hormuz": {"p": 0.145, "where": "Kalshi", "url": "https://kalshi.com/markets/kxhormuznorm", "settles": "Yes if the seven-day average of transit calls in IMF PortWatch goes above 60 before 1 July 2027", "traded": "12.2 million contracts"},
- "taiwan": {"p": 0.06, "where": "Polymarket", "url": "https://polymarket.com/event/will-china-invade-taiwan-by-june-30-2027", "settles": "By 30 June 2027; the wording was not shown to the reader", "traded": "0.74 million dollars"},
- "fed-june": {"p": 0.775, "where": "Kalshi", "url": "https://kalshi.com/markets/kxfed", "settles": "Upper bound above 4.50 per cent after the meeting of 9 June 2027; the rate moves in steps of a quarter, so this is 4.75 or more", "traded": "read beside Polymarket's question on the same meeting (0.18 million dollars)"},
- "nigeria": {"p": 0.85, "where": "Polymarket (Kalshi 0.86)", "url": "https://polymarket.com/event/nigerian-presidential-election-winner-20260602162945585", "settles": "Bola Tinubu wins the election of January 2027", "traded": "0.33 million dollars"},
- "putin": {"p": 0.93, "where": "Polymarket", "url": "https://polymarket.com/event/putin-out-before-2027", "settles": "Still president on 30 June 2027 (out: 0.07)", "traded": "36 million dollars"},
- "brent-jun": {"value": 80.3, "where": "ICE Brent, contract for August 2027, close of 24 December 2026", "url": "https://finance.yahoo.com/quote/BZQ27.NYM/", "settles": "On 30 June 2027 the contract for August is the front month"},
- "vix6m": {"value": 21.14, "now": 7430.93, "high": 7818.93, "where": "CBOE VIX6M and S&P 500, close of 24 December 2026; highest close 6 October 2026", "url": "https://finance.yahoo.com/quote/%5EVIX6M/", "settles": "What options cost on the S&P 500 for half a year, in per cent a year"}
+ "gpt7": {
+  "p": 0.57,
+  "where": "Kalshi",
+  "url": "https://kalshi.com/markets/kxgpt",
+  "settles": "Release by OpenAI before 1 June 2027",
+  "traded": "38,593 contracts, thin"
+ },
+ "claude6": {
+  "p": 0.725,
+  "where": "Kalshi",
+  "url": "https://kalshi.com/markets/kxclaude",
+  "settles": "Public release before 30 June 2027, not a closed beta",
+  "traded": "84,709 contracts, thin"
+ },
+ "h100-mar": {
+  "p": 0.56,
+  "where": "Polymarket",
+  "url": "https://polymarket.com/event/h100-average-rental-price-in-march-2027",
+  "settles": "Ornn H100 SXM index for March 2027 above 2.60 dollars an hour",
+  "traded": "2.2 million dollars"
+ },
+ "openai-poly": {
+  "p": 0.57,
+  "where": "Polymarket",
+  "url": "https://polymarket.com/event/openai-ipo-by",
+  "settles": "OpenAI listed by 30 June 2027; the wording was not shown to the reader",
+  "traded": "3.4 million dollars"
+ },
+ "gdp-q1": {
+  "p": 0.555,
+  "where": "Kalshi",
+  "url": "https://kalshi.com/markets/kxgdp",
+  "settles": "BEA, first estimate for January to March 2027 above 2.0 per cent a year",
+  "traded": "96,064 contracts, this step only 1,140: thin"
+ },
+ "lepen": {
+  "p": 0.495,
+  "where": "Polymarket and Kalshi",
+  "url": "https://polymarket.com/event/next-french-presidential-election",
+  "settles": "Official result",
+  "traded": "214 million dollars and 12.4 million contracts"
+ },
+ "ceasefire": {
+  "p": 0.18,
+  "where": "Polymarket",
+  "url": "https://polymarket.com/event/russia-x-ukraine-ceasefire-by",
+  "settles": "A ceasefire by 30 June 2027; the wording was not shown to the reader",
+  "traded": "6.7 million dollars"
+ },
+ "hormuz": {
+  "p": 0.145,
+  "where": "Kalshi",
+  "url": "https://kalshi.com/markets/kxhormuznorm",
+  "settles": "Yes if the seven-day average of transit calls in IMF PortWatch goes above 60 before 1 July 2027",
+  "traded": "12.2 million contracts"
+ },
+ "taiwan": {
+  "p": 0.06,
+  "where": "Polymarket",
+  "url": "https://polymarket.com/event/will-china-invade-taiwan-by-june-30-2027",
+  "settles": "By 30 June 2027; the wording was not shown to the reader",
+  "traded": "0.74 million dollars"
+ },
+ "fed-june": {
+  "p": 0.775,
+  "where": "Kalshi",
+  "url": "https://polymarket.com/event/fed-decision-in-june-2027",
+  "settles": "Upper bound above 4.50 per cent after the meeting of 9 June 2027; the rate moves in steps of a quarter, so this is 4.75 or more",
+  "traded": "Kalshi's figure, read beside Polymarket's question on the same meeting (0.18 million dollars); 0.385 for 5.00 or more"
+ },
+ "nigeria": {
+  "p": 0.85,
+  "where": "Polymarket (Kalshi 0.86)",
+  "url": "https://polymarket.com/event/nigerian-presidential-election-winner-20260602162945585",
+  "settles": "Bola Tinubu wins the election of January 2027",
+  "traded": "0.33 million dollars"
+ },
+ "putin": {
+  "p": 0.93,
+  "where": "Polymarket",
+  "url": "https://polymarket.com/event/putin-out-before-2027",
+  "settles": "Still president on 30 June 2027 (out: 0.07)",
+  "traded": "36 million dollars"
+ },
+ "brent-jun": {
+  "value": 80.3,
+  "where": "ICE Brent, contract for August 2027, close of 24 December 2026",
+  "url": "https://finance.yahoo.com/quote/BZM27.NYM/",
+  "settles": "On 30 June 2027 the contract for August is the front month. The address is that of the contract for June (82.98 on 28 December), beside which it was read"
+ },
+ "vix6m": {
+  "value": 21.14,
+  "now": 7430.93,
+  "high": 7818.93,
+  "where": "CBOE VIX6M and S&P 500, close of 24 December 2026; highest close 6 October 2026",
+  "url": "https://finance.yahoo.com/quote/%5EVIX6M/",
+  "settles": "What options cost on the S&P 500 for half a year, in per cent a year"
+ }
 }

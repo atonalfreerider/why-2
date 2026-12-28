@@ -202,7 +202,7 @@ touches; a moat slows the loss of gold; now and then something stops (experiment
 judged moats of trades?
 
 - To beat: no relation. A clear relation makes "≈ 11 years" more than an opinion; none means that we must call it one.
-- Data are here for (a): `companies.json`, `moats.json`. For (b) the yearly accounts are here too, 15,974 firms from 2007 to 2025 ([README-firms.md](../../Tools/frontier/predict/laws/data/README-firms.md)); only the trade of each firm is missing (order R3, small).
+- Data are here for (a): `companies.json`, `moats.json`. For (b) the yearly accounts are here too, 15,870 firms from 2007 to 2025 ([README-firms.md](../../Tools/frontier/predict/laws/data/README-firms.md)); only the trade of each firm is missing (order R3, small).
 
 ### 6. Who is not here yet
 

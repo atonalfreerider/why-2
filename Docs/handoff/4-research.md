@@ -49,7 +49,7 @@ trades, things at home, energy, technologies, wealth, the ten largest firms).
 **State, 22 December 2026:** track 1 did it with the register. Each of the 106 questions names its source, the month in which it is read, and what counts if that source is late, changed or gone. The table lies with the questions in [2026-12.json](../../Tools/frontier/predict/register/2026-12.json) (`settles`, `read`, `second`). Open: nobody has looked up systematically whether a publication changed its method in the last ten years.
 
 ### R3. The trade of each firm (for experiment 5b; small)
-`Tools/frontier/predict/laws/data/firms-names.csv.gz` lists 15,974 firms by their number in the US register. The register also gives each a code for its trade. Find the smallest open way to get number and code (ask before downloading), and map the codes to the app's trades (`industries.json`), with "none" allowed.
+`Tools/frontier/predict/laws/data/firms-names.csv.gz` lists 15,870 firms by their number in the US register. The register also gives each a code for its trade. Find the smallest open way to get number and code (ask before downloading), and map the codes to the app's trades (`industries.json`), with "none" allowed.
 **Done:** a table `firm, code, trade` for at least 95 of 100 firms with sales over $10 million, and the map as a file of its own.
 
 ### R4. Tables of what states did to each other (for experiment 9)

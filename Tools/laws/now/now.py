@@ -58,8 +58,9 @@ def out(z, scale):
 class Line:
     """points: (time, value on its scale, when known), in order of time; best: +1 the highest so far counts, -1 the lowest, 0 each value for itself."""
 
-    def __init__(self, id, name, kind, scale, freq, points, best=0, unit=""):
+    def __init__(self, id, name, kind, scale, freq, points, best=0, unit="", until=None):
         self.id, self.name, self.kind, self.scale, self.best, self.unit = id, name, kind, scale, best, unit
+        self.until = day(until) if until else None         # the day on which this way of counting ended: no truth after it
         self.freq = next((k for k in EVERY if k in str(freq)), None)
         rows = []
         for p in points:
@@ -84,7 +85,7 @@ class Line:
     def truth(self, when):
         """What it was on that day, as known today; None if nobody has counted it."""
         r = self.seen(TODAY)
-        if not r:
+        if not r or self.until and when > self.until:
             return None
         t = at(when)
         if self.best:
@@ -323,7 +324,7 @@ def load():
         else:
             sys.exit(f"{i}: has a kind but no points")
         if len(x["points"]) >= 2:
-            lines.append(Line(i, x["name"], k["kind"], k["scale"], x["freq"], x["points"], k.get("best", 0), x["unit"]))
+            lines.append(Line(i, x["name"], k["kind"], k["scale"], x["freq"], x["points"], k.get("best", 0), x["unit"], k.get("until")))
     return lines
 
 
@@ -368,8 +369,8 @@ def main():
     rows, q50, q80 = report(lines)
     out_, short = {}, lambda v: f"{v:,.3g}" if abs(v) < 1000 else f"{v:,.0f}"
     for x in lines:
-        if (TODAY - x.rows[-1][0]).days > OLD:
-            print(f"{x.id:<28} no forecast: nobody has counted since {x.rows[-1][0]}")
+        if (TODAY - x.rows[-1][0]).days > OLD or x.until:
+            print(f"{x.id:<28} no forecast: " + (f"counted another way since {x.until}" if x.until else f"nobody has counted since {x.rows[-1][0]}"))
             continue
         f = forecast(x, rows, q50, q80)
         if f:

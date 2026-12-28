@@ -1,853 +1,247 @@
 {
- "metr-50-nov": {
-  "kind": "ability",
-  "scale": "log",
-  "best": 1
- },
- "metr-80-nov": {
-  "kind": "ability",
-  "scale": "log",
-  "best": 1
- },
- "compute-max": {
-  "kind": "ability",
-  "scale": "log",
-  "best": 1
- },
- "eci-best": {
-  "kind": "ability",
-  "scale": "plain",
-  "best": 1
- },
- "metr-50": {
-  "left_out": "the older fit of the same thing; the refit of November 2026 goes further"
- },
- "metr-80": {
-  "left_out": "the older fit of the same thing; the refit of November 2026 goes further"
- },
- "hle": {
-  "kind": "score",
-  "scale": "share",
-  "best": 1
- },
- "hle-diamond": {
-  "kind": "score",
-  "scale": "share",
-  "best": 1
- },
- "arc-agi-2": {
-  "kind": "score",
-  "scale": "share",
-  "best": 1
- },
- "arc-agi-3": {
-  "kind": "score",
-  "scale": "share",
-  "best": 1
- },
- "swebench-verified": {
-  "kind": "score",
-  "scale": "share",
-  "best": 1
- },
- "swebench-pro": {
-  "kind": "score",
-  "scale": "share",
-  "best": 1
- },
- "frontiermath-t13": {
-  "kind": "score",
-  "scale": "share",
-  "best": 1
- },
- "frontiermath-t4": {
-  "kind": "score",
-  "scale": "share",
-  "best": 1
- },
- "osworld": {
-  "kind": "score",
-  "scale": "share",
-  "best": 1
- },
- "osworld-2": {
-  "kind": "score",
-  "scale": "share",
-  "best": 1
- },
- "rli": {
-  "kind": "score",
-  "scale": "share",
-  "best": 1
- },
- "gdpval": {
-  "kind": "score",
-  "scale": "share",
-  "best": 1
- },
- "apex-agents": {
-  "kind": "score",
-  "scale": "share",
-  "best": 1
- },
- "arc-agi-2-cost": {
-  "kind": "cheaper",
-  "scale": "log",
-  "best": -1
- },
- "price-gpt4": {
-  "kind": "cheaper",
-  "scale": "log",
-  "best": -1
- },
- "price-o1": {
-  "kind": "cheaper",
-  "scale": "log",
-  "best": -1
- },
- "models-1e25": {
-  "kind": "use",
-  "scale": "log"
- },
- "tokens-google": {
-  "kind": "use",
-  "scale": "log"
- },
- "tokens-google-api": {
-  "kind": "use",
-  "scale": "log"
- },
- "tokens-openrouter": {
-  "kind": "use",
-  "scale": "log"
- },
- "tokens-china": {
-  "kind": "use",
-  "scale": "log"
- },
- "lag-open": {
-  "kind": "rate",
-  "scale": "plain"
- },
- "lag-china": {
-  "kind": "rate",
-  "scale": "plain"
- },
- "release-gap-openai": {
-  "left_out": "not a line but a row of events; it answers the questions on releases"
- },
- "release-gap-anthropic": {
-  "left_out": "not a line but a row of events; it answers the questions on releases"
- },
- "release-gap-google": {
-  "left_out": "not a line but a row of events; it answers the questions on releases"
- },
- "release-gap-xai": {
-  "left_out": "not a line but a row of events; it answers the questions on releases"
- },
- "release-gap-meta": {
-  "left_out": "not a line but a row of events; it answers the questions on releases"
- },
- "release-gap-deepseek": {
-  "left_out": "not a line but a row of events; it answers the questions on releases"
- },
- "release-gap-alibaba": {
-  "left_out": "not a line but a row of events; it answers the questions on releases"
- },
- "tokens-openai-api": {
-  "left_out": "two points are no line"
- },
- "agent-turn-999": {
-  "left_out": "two points are no line"
- },
- "agent-longest-claim": {
-  "left_out": "claims of firms, each under its own conditions"
- },
- "rev-openai": {
-  "kind": "money",
-  "scale": "log"
- },
- "rev-anthropic": {
-  "kind": "money",
-  "scale": "log"
- },
- "rev-anthropic-quarter": {
-  "kind": "money",
-  "scale": "log"
- },
- "rev-spacex-ai-quarter": {
-  "kind": "money",
-  "scale": "log"
- },
- "capex-msft": {
-  "kind": "money",
-  "scale": "log"
- },
- "capex-googl": {
-  "kind": "money",
-  "scale": "log"
- },
- "capex-amzn": {
-  "kind": "money",
-  "scale": "log"
- },
- "capex-meta": {
-  "kind": "money",
-  "scale": "log"
- },
- "capex-orcl": {
-  "kind": "money",
-  "scale": "log"
- },
- "nvda-dc": {
-  "kind": "money",
-  "scale": "log"
- },
- "amd-dc": {
-  "kind": "money",
-  "scale": "log"
- },
- "avgo-ai": {
-  "kind": "money",
-  "scale": "log"
- },
- "tsmc-monthly": {
-  "kind": "money",
-  "scale": "log"
- },
- "dram-industry-revenue": {
-  "kind": "money",
-  "scale": "log"
- },
- "micron-revenue": {
-  "kind": "money",
-  "scale": "log"
- },
- "gcloud-revenue": {
-  "kind": "money",
-  "scale": "log"
- },
- "msft-rpo": {
-  "kind": "money",
-  "scale": "log"
- },
- "aws-backlog": {
-  "kind": "money",
-  "scale": "log"
- },
- "google-rpo": {
-  "kind": "money",
-  "scale": "log"
- },
- "oracle-rpo": {
-  "kind": "money",
-  "scale": "log"
- },
- "gev-orders": {
-  "kind": "money",
-  "scale": "log"
- },
- "gev-backlog": {
-  "kind": "money",
-  "scale": "log"
- },
- "vc-total": {
-  "kind": "money",
-  "scale": "log"
- },
- "vc-ai": {
-  "kind": "money",
-  "scale": "log"
- },
- "skhynix-op": {
-  "kind": "money",
-  "scale": "plain"
- },
- "capex-four": {
-  "kind": "money",
-  "scale": "log",
-  "how": "sum",
-  "of": [
-   "capex-msft",
-   "capex-googl",
-   "capex-amzn",
-   "capex-meta"
-  ],
-  "name": "Capital spending of Microsoft, Alphabet, Amazon and Meta together",
-  "unit": "USD bn a quarter",
-  "freq": "quarter"
- },
- "users-chatgpt-weekly": {
-  "kind": "use",
-  "scale": "log"
- },
- "users-gemini-monthly": {
-  "kind": "use",
-  "scale": "log"
- },
- "users-metaai-monthly": {
-  "kind": "use",
-  "scale": "log"
- },
- "users-doubao-monthly": {
-  "kind": "use",
-  "scale": "log"
- },
- "users-deepseek-monthly": {
-  "kind": "use",
-  "scale": "log"
- },
- "vc-ai-share": {
-  "kind": "use",
-  "scale": "share"
- },
- "dram-contract-qoq": {
-  "kind": "rate",
-  "scale": "plain"
- },
- "azure-growth": {
-  "kind": "rate",
-  "scale": "plain"
- },
- "aws-growth": {
-  "kind": "rate",
-  "scale": "plain"
- },
- "gcloud-growth": {
-  "kind": "rate",
-  "scale": "plain"
- },
- "us-electricity-generation": {
-  "kind": "use",
-  "scale": "log",
-  "how": "sum12",
-  "name": "US electricity made in twelve months",
-  "unit": "TWh"
- },
- "us-price-homes": {
-  "kind": "rate",
-  "scale": "plain",
-  "how": "yoy",
-  "unit": "% on a year before"
- },
- "us-price-commercial": {
-  "kind": "rate",
-  "scale": "plain",
-  "how": "yoy",
-  "unit": "% on a year before"
- },
- "h100-rent-index": {
-  "kind": "price",
-  "scale": "log"
- },
- "h100-contract-1y": {
-  "kind": "price",
-  "scale": "log"
- },
- "sp500-close": {
-  "kind": "price",
-  "scale": "log"
- },
- "sp500-top10-share": {
-  "kind": "price",
-  "scale": "share"
- },
- "rev-mistral": {
-  "left_out": "fewer than five points"
- },
- "h100-rent-ornn": {
-  "left_out": "fewer than five points"
- },
- "b200-rent-index": {
-  "left_out": "fewer than five points"
- },
- "gev-gas-gw": {
-  "left_out": "fewer than five points"
- },
- "dc-twh-us": {
-  "left_out": "fewer than five points"
- },
- "dc-twh-world": {
-  "left_out": "fewer than five points"
- },
- "rev-xai": {
-  "left_out": "since the merger part of another line"
- },
- "rev-other-labs": {
-  "left_out": "several firms in one list"
- },
- "capex-msft-cash": {
-  "left_out": "the same thing as its neighbour, counted another way"
- },
- "nvda-total": {
-  "left_out": "the same thing as its neighbour, counted another way"
- },
- "micron-op": {
-  "left_out": "the same thing as its neighbour, counted another way"
- },
- "us-price-industrial": {
-  "left_out": "the same thing as its neighbour, counted another way"
- },
- "capex-outlook": {
-  "left_out": "what a firm says of its own future; it goes into the questions"
- },
- "nvda-outlook": {
-  "left_out": "what a firm says of its own future; it goes into the questions"
- },
- "avgo-ai-outlook": {
-  "left_out": "what a firm says of its own future; it goes into the questions"
- },
- "us_firms_ai_old": {
-  "kind": "use",
-  "scale": "share"
- },
- "us_firms_ai_now": {
-  "kind": "use",
-  "scale": "share"
- },
- "us_large_firms_ai_old": {
-  "kind": "use",
-  "scale": "share"
- },
- "us_large_firms_ai_now": {
-  "kind": "use",
-  "scale": "share"
- },
- "gallup_total": {
-  "kind": "use",
-  "scale": "share"
- },
- "gallup_daily": {
-  "kind": "use",
-  "scale": "share"
- },
- "bbd_work": {
-  "kind": "use",
-  "scale": "share"
- },
- "bbd_daily": {
-  "kind": "use",
-  "scale": "share"
- },
- "ai_songs_share": {
-  "kind": "use",
-  "scale": "share"
- },
- "ai_articles_share": {
-  "kind": "use",
-  "scale": "share"
- },
- "google_ai_code": {
-  "kind": "use",
-  "scale": "share"
- },
- "unemp_all": {
-  "kind": "rate",
-  "scale": "plain"
- },
- "unemp_20_24": {
-  "kind": "rate",
-  "scale": "plain"
- },
- "nyf_recent_grads": {
-  "kind": "rate",
-  "scale": "plain"
- },
- "output_per_hour": {
-  "kind": "rate",
-  "scale": "plain"
- },
- "pay_growth_low": {
-  "kind": "rate",
-  "scale": "plain"
- },
- "pay_growth_high": {
-  "kind": "rate",
-  "scale": "plain"
- },
- "jobs_computer_services": {
-  "kind": "jobs",
-  "scale": "log"
- },
- "jobs_software_publishers": {
-  "kind": "jobs",
-  "scale": "log"
- },
- "jobs_call_centres": {
-  "kind": "jobs",
-  "scale": "log"
- },
- "jobs_legal": {
-  "kind": "jobs",
-  "scale": "log"
- },
- "jobs_accounting": {
-  "kind": "jobs",
-  "scale": "log"
- },
- "jobs_arch_eng": {
-  "kind": "jobs",
-  "scale": "log"
- },
- "adverts_software": {
-  "kind": "count",
-  "scale": "log"
- },
- "adverts_all": {
-  "kind": "count",
-  "scale": "log"
- },
- "cuts_announced": {
-  "kind": "count",
-  "scale": "log"
- },
- "cuts_ai_named": {
-  "kind": "count",
-  "scale": "log"
- },
- "business_applications": {
-  "kind": "count",
-  "scale": "log"
- },
- "business_applications_employer": {
-  "kind": "count",
-  "scale": "log"
- },
- "upwork_money": {
-  "kind": "money",
-  "scale": "log"
- },
- "fiverr_spend": {
-  "kind": "money",
-  "scale": "log"
- },
- "upwork_clients": {
-  "kind": "use",
-  "scale": "log"
- },
- "fiverr_buyers": {
-  "kind": "use",
-  "scale": "log"
- },
- "waymo_weekly": {
-  "kind": "use",
-  "scale": "log"
- },
- "baidu_rides": {
-  "kind": "use",
-  "scale": "log"
- },
- "aurora_miles": {
-  "kind": "use",
-  "scale": "log"
- },
- "eu_firms_ai": {
-  "left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027",
-  "shown": true
- },
- "eu_large_firms_ai": {
-  "left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027",
-  "shown": true
- },
- "occ_programmers": {
-  "left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027",
-  "shown": true
- },
- "occ_developers": {
-  "left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027",
-  "shown": true
- },
- "occ_customer_service": {
-  "left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027",
-  "shown": true
- },
- "occ_translators": {
-  "left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027",
-  "shown": true
- },
- "occ_writers": {
-  "left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027",
-  "shown": true
- },
- "occ_accountants": {
-  "left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027",
-  "shown": true
- },
- "occ_lawyers": {
-  "left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027",
-  "shown": true
- },
- "occ_paralegals": {
-  "left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027",
-  "shown": true
- },
- "occ_graphic_designers": {
-  "left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027",
-  "shown": true
- },
- "cuts_ai_named_year": {
-  "left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027",
-  "shown": true
- },
- "nonemployer_firms": {
-  "left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027",
-  "shown": true
- },
- "nonemployers_over_1m": {
-  "left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027",
-  "shown": true
- },
- "robots_world": {
-  "left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027",
-  "shown": true
- },
- "robots_china": {
-  "left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027",
-  "shown": true
- },
- "amazon_robots": {
-  "left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027",
-  "shown": true
- },
- "zipline": {
-  "left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027",
-  "shown": true
- },
- "meituan_drone": {
-  "left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027",
-  "shown": true
- },
- "young_exposed_gap": {
-  "left_out": "fewer than five points",
-  "shown": true
- },
- "humanoids_half": {
-  "left_out": "fewer than five points",
-  "shown": true
- },
- "humanoids_year": {
-  "left_out": "fewer than five points",
-  "shown": true
- },
- "humanoid_cheapest": {
-  "left_out": "fewer than five points",
-  "shown": true
- },
- "waymo_cities": {
-  "left_out": "fewer than five points",
-  "shown": true
- },
- "tesla_robotaxi_paid_miles": {
-  "left_out": "fewer than five points",
-  "shown": true
- },
- "tesla_unsupervised_miles": {
-  "left_out": "fewer than five points",
-  "shown": true
- },
- "ai_python_us": {
-  "left_out": "fewer than five points"
- },
- "us_firms_ai_expect": {
-  "left_out": "what firms say of their own future; it goes into the questions"
- },
- "gallup_frequent": {
-  "left_out": "the same thing as its neighbour, counted another way"
- },
- "nyf_all_workers": {
-  "left_out": "the same thing as its neighbour, counted another way"
- },
- "fiverr_revenue": {
-  "left_out": "the same thing as its neighbour, counted another way"
- },
- "gdp_us": {
-  "kind": "rate",
-  "scale": "plain"
- },
- "gdp_cn": {
-  "kind": "rate",
-  "scale": "plain"
- },
- "gdp_ea": {
-  "kind": "rate",
-  "scale": "plain"
- },
- "gdp_in": {
-  "kind": "rate",
-  "scale": "plain"
- },
- "gdp_jp": {
-  "kind": "rate",
-  "scale": "plain"
- },
- "cpi_us": {
-  "kind": "rate",
-  "scale": "plain"
- },
- "cpi_cn": {
-  "kind": "rate",
-  "scale": "plain"
- },
- "cpi_in": {
-  "kind": "rate",
-  "scale": "plain"
- },
- "cpi_jp": {
-  "kind": "rate",
-  "scale": "plain"
- },
- "cpi_ea": {
-  "kind": "rate",
-  "scale": "plain"
- },
- "rate_fed": {
-  "kind": "rate",
-  "scale": "plain"
- },
- "rate_ecb": {
-  "kind": "rate",
-  "scale": "plain"
- },
- "rate_boj": {
-  "kind": "rate",
-  "scale": "plain"
- },
- "tariff_paid": {
-  "kind": "rate",
-  "scale": "plain"
- },
- "ust10": {
-  "kind": "price",
-  "scale": "plain"
- },
- "dxy": {
-  "kind": "price",
-  "scale": "log"
- },
- "brent": {
-  "kind": "price",
-  "scale": "log"
- },
- "usgas": {
-  "kind": "price",
-  "scale": "log"
- },
- "copper": {
-  "kind": "price",
-  "scale": "log"
- },
- "gold": {
-  "kind": "price",
-  "scale": "log"
- },
- "bitcoin": {
-  "kind": "price",
-  "scale": "log"
- },
- "us_debt": {
-  "kind": "money",
-  "scale": "log"
- },
- "us_interest_12m": {
-  "kind": "money",
-  "scale": "log"
- },
- "imports_cn": {
-  "kind": "money",
-  "scale": "log",
-  "how": "sum12",
-  "name": "US goods imports from China in twelve months",
-  "unit": "USD bn"
- },
- "solar_new_cn": {
-  "kind": "count",
-  "scale": "log"
- },
- "ev_share_cn": {
-  "kind": "use",
-  "scale": "share"
- },
- "ev_share_eu": {
-  "kind": "use",
-  "scale": "share"
- },
- "ev_share_us": {
-  "kind": "use",
-  "scale": "share"
- },
- "f27_gdp_world": {
-  "left_out": "what others say of the future; it stands beside ours"
- },
- "f27_gdp_us": {
-  "left_out": "what others say of the future; it stands beside ours"
- },
- "f27_gdp_cn": {
-  "left_out": "what others say of the future; it stands beside ours"
- },
- "f27_gdp_ea": {
-  "left_out": "what others say of the future; it stands beside ours"
- },
- "f27_gdp_in": {
-  "left_out": "what others say of the future; it stands beside ours"
- },
- "f27_gdp_jp": {
-  "left_out": "what others say of the future; it stands beside ours"
- },
- "f27_cpi_us": {
-  "left_out": "what others say of the future; it stands beside ours"
- },
- "f27_fedfunds_end": {
-  "left_out": "what others say of the future; it stands beside ours"
- },
- "f27_brent": {
-  "left_out": "what others say of the future; it stands beside ours"
- },
- "usd_broad": {
-  "left_out": "the same thing as its neighbour, counted another way"
- },
- "us_debt_public": {
-  "left_out": "the same thing as its neighbour, counted another way"
- },
- "us_interest": {
-  "left_out": "the same thing as its neighbour, counted another way"
- },
- "tariff_refunds": {
-  "left_out": "one event being paid out, not a line"
- },
- "solar_cum_world": {
-  "left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027",
-  "shown": true
- },
- "solar_cum_cn": {
-  "left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027",
-  "shown": true
- },
- "solar_cum_us": {
-  "left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027",
-  "shown": true
- },
- "batt_price": {
-  "left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027",
-  "shown": true
- },
- "solar_new_us_q": {
-  "left_out": "fewer than five points",
-  "shown": true
- },
- "solar_us_utility": {
-  "left_out": "fewer than five points",
-  "shown": true
- },
- "solar_bnef_world": {
-  "left_out": "fewer than five points",
-  "shown": true
- },
- "batt_us_cum": {
-  "left_out": "fewer than five points",
-  "shown": true
- },
- "batt_cn_cum": {
-  "left_out": "fewer than five points",
-  "shown": true
- }
+ "metr-50-nov": {"kind": "ability", "scale": "log", "best": 1},
+ "metr-80-nov": {"kind": "ability", "scale": "log", "best": 1},
+ "compute-max": {"kind": "ability", "scale": "log", "best": 1},
+ "eci-best": {"kind": "ability", "scale": "plain", "best": 1},
+ "metr-50": {"left_out": "the older fit of the same thing; the refit of November 2026 goes further"},
+ "metr-80": {"left_out": "the older fit of the same thing; the refit of November 2026 goes further"},
+ "hle": {"kind": "score", "scale": "share", "best": 1},
+ "hle-diamond": {"kind": "score", "scale": "share", "best": 1},
+ "arc-agi-2": {"kind": "score", "scale": "share", "best": 1},
+ "arc-agi-3": {"kind": "score", "scale": "share", "best": 1},
+ "swebench-verified": {"kind": "score", "scale": "share", "best": 1},
+ "swebench-pro": {"kind": "score", "scale": "share", "best": 1},
+ "frontiermath-t13": {"kind": "score", "scale": "share", "best": 1},
+ "frontiermath-t4": {"kind": "score", "scale": "share", "best": 1},
+ "osworld": {"kind": "score", "scale": "share", "best": 1},
+ "osworld-2": {"kind": "score", "scale": "share", "best": 1},
+ "rli": {"kind": "score", "scale": "share", "best": 1},
+ "gdpval": {"kind": "score", "scale": "share", "best": 1},
+ "apex-agents": {"kind": "score", "scale": "share", "best": 1},
+ "arc-agi-2-cost": {"kind": "cheaper", "scale": "log", "best": -1},
+ "price-gpt4": {"kind": "cheaper", "scale": "log", "best": -1},
+ "price-o1": {"kind": "cheaper", "scale": "log", "best": -1},
+ "models-1e25": {"kind": "use", "scale": "log"},
+ "tokens-google": {"kind": "use", "scale": "log"},
+ "tokens-google-api": {"kind": "use", "scale": "log"},
+ "tokens-openrouter": {"kind": "use", "scale": "log"},
+ "tokens-china": {"kind": "use", "scale": "log"},
+ "lag-open": {"kind": "rate", "scale": "plain"},
+ "lag-china": {"kind": "rate", "scale": "plain"},
+ "release-gap-openai": {"left_out": "not a line but a row of events; it answers the questions on releases"},
+ "release-gap-anthropic": {"left_out": "not a line but a row of events; it answers the questions on releases"},
+ "release-gap-google": {"left_out": "not a line but a row of events; it answers the questions on releases"},
+ "release-gap-xai": {"left_out": "not a line but a row of events; it answers the questions on releases"},
+ "release-gap-meta": {"left_out": "not a line but a row of events; it answers the questions on releases"},
+ "release-gap-deepseek": {"left_out": "not a line but a row of events; it answers the questions on releases"},
+ "release-gap-alibaba": {"left_out": "not a line but a row of events; it answers the questions on releases"},
+ "tokens-openai-api": {"left_out": "two points are no line"},
+ "agent-turn-999": {"left_out": "two points are no line"},
+ "agent-longest-claim": {"left_out": "claims of firms, each under its own conditions"},
+ "rev-openai": {"kind": "money", "scale": "log"},
+ "rev-anthropic": {"kind": "money", "scale": "log"},
+ "rev-anthropic-quarter": {"kind": "money", "scale": "log"},
+ "rev-spacex-ai-quarter": {"kind": "money", "scale": "log"},
+ "capex-msft": {"kind": "money", "scale": "log"},
+ "capex-googl": {"kind": "money", "scale": "log"},
+ "capex-amzn": {"kind": "money", "scale": "log"},
+ "capex-meta": {"kind": "money", "scale": "log"},
+ "capex-orcl": {"kind": "money", "scale": "log"},
+ "nvda-dc": {"kind": "money", "scale": "log"},
+ "amd-dc": {"kind": "money", "scale": "log"},
+ "avgo-ai": {"kind": "money", "scale": "log"},
+ "tsmc-monthly": {"kind": "money", "scale": "log"},
+ "dram-industry-revenue": {"kind": "money", "scale": "log"},
+ "micron-revenue": {"kind": "money", "scale": "log"},
+ "gcloud-revenue": {"kind": "money", "scale": "log"},
+ "msft-rpo": {"kind": "money", "scale": "log"},
+ "aws-backlog": {"kind": "money", "scale": "log"},
+ "google-rpo": {"kind": "money", "scale": "log"},
+ "oracle-rpo": {"kind": "money", "scale": "log"},
+ "gev-orders": {"kind": "money", "scale": "log"},
+ "gev-backlog": {"kind": "money", "scale": "log"},
+ "vc-total": {"kind": "money", "scale": "log"},
+ "vc-ai": {"kind": "money", "scale": "log"},
+ "skhynix-op": {"kind": "money", "scale": "plain"},
+ "capex-four": {"kind": "money", "scale": "log", "how": "sum", "of": ["capex-msft", "capex-googl", "capex-amzn", "capex-meta"], "name": "Capital spending of Microsoft, Alphabet, Amazon and Meta together", "unit": "USD bn a quarter", "freq": "quarter"},
+ "users-chatgpt-weekly": {"kind": "use", "scale": "log"},
+ "users-gemini-monthly": {"kind": "use", "scale": "log"},
+ "users-metaai-monthly": {"kind": "use", "scale": "log"},
+ "users-doubao-monthly": {"kind": "use", "scale": "log"},
+ "users-deepseek-monthly": {"kind": "use", "scale": "log"},
+ "vc-ai-share": {"kind": "use", "scale": "share"},
+ "dram-contract-qoq": {"kind": "rate", "scale": "plain"},
+ "azure-growth": {"kind": "rate", "scale": "plain"},
+ "aws-growth": {"kind": "rate", "scale": "plain"},
+ "gcloud-growth": {"kind": "rate", "scale": "plain"},
+ "us-electricity-generation": {"kind": "use", "scale": "log", "how": "sum12", "name": "US electricity made in twelve months", "unit": "TWh"},
+ "us-price-homes": {"kind": "rate", "scale": "plain", "how": "yoy", "unit": "% on a year before"},
+ "us-price-commercial": {"kind": "rate", "scale": "plain", "how": "yoy", "unit": "% on a year before"},
+ "h100-rent-index": {"kind": "price", "scale": "log"},
+ "h100-contract-1y": {"kind": "price", "scale": "log"},
+ "sp500-close": {"kind": "price", "scale": "log"},
+ "sp500-top10-share": {"kind": "price", "scale": "share"},
+ "rev-mistral": {"left_out": "fewer than five points"},
+ "h100-rent-ornn": {"left_out": "fewer than five points"},
+ "b200-rent-index": {"left_out": "fewer than five points"},
+ "gev-gas-gw": {"left_out": "fewer than five points"},
+ "dc-twh-us": {"left_out": "fewer than five points"},
+ "dc-twh-world": {"left_out": "fewer than five points"},
+ "rev-xai": {"left_out": "since the merger part of another line"},
+ "rev-other-labs": {"left_out": "several firms in one list"},
+ "capex-msft-cash": {"left_out": "the same thing as its neighbour, counted another way"},
+ "nvda-total": {"left_out": "the same thing as its neighbour, counted another way"},
+ "micron-op": {"left_out": "the same thing as its neighbour, counted another way"},
+ "us-price-industrial": {"left_out": "the same thing as its neighbour, counted another way"},
+ "capex-outlook": {"left_out": "what a firm says of its own future; it goes into the questions"},
+ "nvda-outlook": {"left_out": "what a firm says of its own future; it goes into the questions"},
+ "avgo-ai-outlook": {"left_out": "what a firm says of its own future; it goes into the questions"},
+ "us_firms_ai_old": {"kind": "use", "scale": "share"},
+ "us_firms_ai_now": {"kind": "use", "scale": "share"},
+ "us_large_firms_ai_old": {"kind": "use", "scale": "share"},
+ "us_large_firms_ai_now": {"kind": "use", "scale": "share"},
+ "gallup_total": {"kind": "use", "scale": "share"},
+ "gallup_daily": {"kind": "use", "scale": "share"},
+ "bbd_work": {"kind": "use", "scale": "share"},
+ "bbd_daily": {"kind": "use", "scale": "share"},
+ "ai_songs_share": {"kind": "use", "scale": "share"},
+ "ai_articles_share": {"kind": "use", "scale": "share"},
+ "google_ai_code": {"kind": "use", "scale": "share"},
+ "unemp_all": {"kind": "rate", "scale": "plain"},
+ "unemp_20_24": {"kind": "rate", "scale": "plain"},
+ "nyf_recent_grads": {"kind": "rate", "scale": "plain"},
+ "output_per_hour": {"kind": "rate", "scale": "plain"},
+ "pay_growth_low": {"kind": "rate", "scale": "plain"},
+ "pay_growth_high": {"kind": "rate", "scale": "plain"},
+ "jobs_computer_services": {"kind": "jobs", "scale": "log"},
+ "jobs_software_publishers": {"kind": "jobs", "scale": "log"},
+ "jobs_call_centres": {"kind": "jobs", "scale": "log"},
+ "jobs_legal": {"kind": "jobs", "scale": "log"},
+ "jobs_accounting": {"kind": "jobs", "scale": "log"},
+ "jobs_arch_eng": {"kind": "jobs", "scale": "log"},
+ "adverts_software": {"kind": "count", "scale": "log"},
+ "adverts_all": {"kind": "count", "scale": "log"},
+ "cuts_announced": {"kind": "count", "scale": "log"},
+ "cuts_ai_named": {"kind": "count", "scale": "log"},
+ "business_applications": {"kind": "count", "scale": "log"},
+ "business_applications_employer": {"kind": "count", "scale": "log"},
+ "upwork_money": {"kind": "money", "scale": "log"},
+ "fiverr_spend": {"kind": "money", "scale": "log"},
+ "upwork_clients": {"kind": "use", "scale": "log"},
+ "fiverr_buyers": {"kind": "use", "scale": "log"},
+ "waymo_weekly": {"kind": "use", "scale": "log"},
+ "baidu_rides": {"kind": "use", "scale": "log"},
+ "aurora_miles": {"kind": "use", "scale": "log"},
+ "eu_firms_ai": {"left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027", "shown": true},
+ "eu_large_firms_ai": {"left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027", "shown": true},
+ "occ_programmers": {"left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027", "shown": true},
+ "occ_developers": {"left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027", "shown": true},
+ "occ_customer_service": {"left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027", "shown": true},
+ "occ_translators": {"left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027", "shown": true},
+ "occ_writers": {"left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027", "shown": true},
+ "occ_accountants": {"left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027", "shown": true},
+ "occ_lawyers": {"left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027", "shown": true},
+ "occ_paralegals": {"left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027", "shown": true},
+ "occ_graphic_designers": {"left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027", "shown": true},
+ "cuts_ai_named_year": {"left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027", "shown": true},
+ "nonemployer_firms": {"left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027", "shown": true},
+ "nonemployers_over_1m": {"left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027", "shown": true},
+ "robots_world": {"left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027", "shown": true},
+ "robots_china": {"left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027", "shown": true},
+ "amazon_robots": {"left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027", "shown": true},
+ "zipline": {"left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027", "shown": true},
+ "meituan_drone": {"left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027", "shown": true},
+ "young_exposed_gap": {"left_out": "fewer than five points", "shown": true},
+ "humanoids_half": {"left_out": "fewer than five points", "shown": true},
+ "humanoids_year": {"left_out": "fewer than five points", "shown": true},
+ "humanoid_cheapest": {"left_out": "fewer than five points", "shown": true},
+ "waymo_cities": {"left_out": "fewer than five points", "shown": true},
+ "tesla_robotaxi_paid_miles": {"left_out": "fewer than five points", "shown": true},
+ "tesla_unsupervised_miles": {"left_out": "fewer than five points", "shown": true},
+ "ai_python_us": {"left_out": "fewer than five points"},
+ "us_firms_ai_expect": {"left_out": "what firms say of their own future; it goes into the questions"},
+ "gallup_frequent": {"left_out": "the same thing as its neighbour, counted another way"},
+ "nyf_all_workers": {"left_out": "the same thing as its neighbour, counted another way"},
+ "fiverr_revenue": {"left_out": "the same thing as its neighbour, counted another way"},
+ "gdp_us": {"kind": "rate", "scale": "plain"},
+ "gdp_cn": {"kind": "rate", "scale": "plain"},
+ "gdp_ea": {"kind": "rate", "scale": "plain"},
+ "gdp_in": {"kind": "rate", "scale": "plain"},
+ "gdp_jp": {"kind": "rate", "scale": "plain"},
+ "cpi_us": {"kind": "rate", "scale": "plain"},
+ "cpi_cn": {"kind": "rate", "scale": "plain"},
+ "cpi_in": {"kind": "rate", "scale": "plain"},
+ "cpi_jp": {"kind": "rate", "scale": "plain"},
+ "cpi_ea": {"kind": "rate", "scale": "plain"},
+ "rate_fed": {"kind": "rate", "scale": "plain"},
+ "rate_ecb": {"kind": "rate", "scale": "plain"},
+ "rate_boj": {"kind": "rate", "scale": "plain"},
+ "tariff_paid": {"kind": "rate", "scale": "plain"},
+ "ust10": {"kind": "price", "scale": "plain"},
+ "dxy": {"kind": "price", "scale": "log"},
+ "brent": {"kind": "price", "scale": "log"},
+ "usgas": {"kind": "price", "scale": "log"},
+ "copper": {"kind": "price", "scale": "log"},
+ "gold": {"kind": "price", "scale": "log"},
+ "bitcoin": {"kind": "price", "scale": "log"},
+ "us_debt": {"kind": "money", "scale": "log"},
+ "us_interest_12m": {"kind": "money", "scale": "log"},
+ "imports_cn": {"kind": "money", "scale": "log", "how": "sum12", "name": "US goods imports from China in twelve months", "unit": "USD bn"},
+ "solar_new_cn": {"kind": "count", "scale": "log"},
+ "ev_share_cn": {"kind": "use", "scale": "share"},
+ "ev_share_eu": {"kind": "use", "scale": "share"},
+ "ev_share_us": {"kind": "use", "scale": "share"},
+ "f27_gdp_world": {"left_out": "what others say of the future; it stands beside ours"},
+ "f27_gdp_us": {"left_out": "what others say of the future; it stands beside ours"},
+ "f27_gdp_cn": {"left_out": "what others say of the future; it stands beside ours"},
+ "f27_gdp_ea": {"left_out": "what others say of the future; it stands beside ours"},
+ "f27_gdp_in": {"left_out": "what others say of the future; it stands beside ours"},
+ "f27_gdp_jp": {"left_out": "what others say of the future; it stands beside ours"},
+ "f27_cpi_us": {"left_out": "what others say of the future; it stands beside ours"},
+ "f27_fedfunds_end": {"left_out": "what others say of the future; it stands beside ours"},
+ "f27_brent": {"left_out": "what others say of the future; it stands beside ours"},
+ "usd_broad": {"left_out": "the same thing as its neighbour, counted another way"},
+ "us_debt_public": {"left_out": "the same thing as its neighbour, counted another way"},
+ "us_interest": {"left_out": "the same thing as its neighbour, counted another way"},
+ "tariff_refunds": {"left_out": "one event being paid out, not a line"},
+ "solar_cum_world": {"left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027", "shown": true},
+ "solar_cum_cn": {"left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027", "shown": true},
+ "solar_cum_us": {"left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027", "shown": true},
+ "batt_price": {"left_out": "counted once a year: its next value is not known before July 2027, or says nothing about June 2027", "shown": true},
+ "solar_new_us_q": {"left_out": "fewer than five points", "shown": true},
+ "solar_us_utility": {"left_out": "fewer than five points", "shown": true},
+ "solar_bnef_world": {"left_out": "fewer than five points", "shown": true},
+ "batt_us_cum": {"left_out": "fewer than five points", "shown": true},
+ "batt_cn_cum": {"left_out": "fewer than five points", "shown": true},
+ "metr-50-asthen": {"kind": "ability", "scale": "log", "best": 1, "until": "2026-01-29"},
+ "metr-th2-80": {"kind": "ability", "scale": "log", "best": 1},
+ "frontiercode-2": {"kind": "score", "scale": "share", "best": 1},
+ "mirrorcode": {"kind": "score", "scale": "share", "best": 1},
+ "frontiermath-t13-v1": {"kind": "score", "scale": "share", "best": 1, "until": "2026-05-08"},
+ "frontiermath-t4-v1": {"kind": "score", "scale": "share", "best": 1, "until": "2026-05-08"},
+ "vending-bench-2": {"kind": "ability", "scale": "log", "best": 1},
+ "price-gpt52": {"kind": "cheaper", "scale": "log", "best": -1},
+ "record-gap-any": {"left_out": "not a line but a row of events; it answers the questions on releases"},
+ "openai-agent-days": {"kind": "use", "scale": "log"},
+ "openai-unaided-4-8h": {"kind": "use", "scale": "share"},
+ "anthropic-op-quarter": {"left_out": "goes below nought; no law of its kind can be laid on it"},
+ "anthropic-compute-quarter": {"kind": "money", "scale": "log"},
+ "rev-zai": {"kind": "money", "scale": "log"},
+ "users-chatgpt-paying": {"kind": "use", "scale": "log"},
+ "users-china-ai-apps": {"kind": "use", "scale": "log"},
+ "capex-spacex": {"kind": "money", "scale": "log"},
+ "cash-left-big4": {"left_out": "goes below nought; its neighbour, the share of their cash that goes into building, says the same"},
+ "capex-of-cash-big4": {"kind": "money", "scale": "log"},
+ "debt-big4": {"kind": "money", "scale": "log"},
+ "debt-orcl": {"kind": "money", "scale": "log"},
+ "ai-chips-delivered": {"kind": "money", "scale": "log"},
+ "dram-contract-outlook": {"left_out": "what somebody else expects of the next quarter; it stands beside the line"},
+ "crwv-backlog": {"kind": "money", "scale": "log"},
+ "crwv-debt": {"kind": "money", "scale": "log"},
+ "ai-dc-power": {"kind": "money", "scale": "log"},
+ "value-openai": {"kind": "price", "scale": "log"},
+ "value-anthropic": {"left_out": "listed since November 2026: the price of a single share, and this is no advice what to buy"},
+ "share-anthropic": {"left_out": "a single share: this is no advice what to buy"},
+ "nvda-share": {"left_out": "a single share: this is no advice what to buy; the index of chip makers stands for it"},
+ "sox-close": {"kind": "price", "scale": "log"}
 }

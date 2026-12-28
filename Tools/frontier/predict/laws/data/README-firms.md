@@ -1,4 +1,4 @@
-# Yearly accounts of 15,974 firms, 2007 to 2025
+# Yearly accounts of 15,870 firms, 2007 to 2025
 
 `firms-accounts.csv.gz`: 133,588 rows, one for each firm and year. `firms-names.csv.gz`: name, place (US and state, or the country), and the last year with figures. Both join on `firm`, the firm's number in the register of the US Securities and Exchange Commission.
 

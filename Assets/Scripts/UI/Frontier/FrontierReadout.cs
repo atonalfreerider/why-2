@@ -174,6 +174,7 @@ namespace Why.UI
         readonly RectTransform head, path, foot, places;
         readonly Image shade;
         readonly FrontierWord back, sentence;
+        ChainNet.Node backTo;
         readonly FrontierWord[] crumbs = new FrontierWord[4], jumps;
         readonly TextMeshProUGUI[] arrows = new TextMeshProUGUI[3];
         readonly TextMeshProUGUI crowd, light;
@@ -200,12 +201,12 @@ namespace Why.UI
         /// <summary>On an upright screen: how far down from the top of it the sentence and the line under it reach (canvas units).</summary>
         public static float HeadFoot { get; private set; }
 
-        /// <summary>The headline as it stands on the screen now.</summary>
         static FrontierReadout only;
 
         /// <summary>The same with other words in the headline: whoever sets a view knows what it will say later.</summary>
         internal static float FootOf(string words) => only == null ? 0 : HeadFoot + Mathf.Max(only.block, HudKit.Measure(only.sentence.Text, words, only.width).y) - only.tall;
 
+        /// <summary>The headline as it stands on the screen now.</summary>
         public static string Saying { get; private set; }
         Action ask, wantedAsk;
         float saying, opened, nextLook, seaMoved;
@@ -229,10 +230,14 @@ namespace Why.UI
         public FrontierReadout(RectTransform parent, RectTransform shades, GraphRoot graphRoot)
         {
             root = graphRoot;
-            shade = FrontierUi.CornerShade(shades);
             only = this;
+            shade = FrontierUi.CornerShade(shades);
             head = UiFactory.Rect(parent, "Where");
-            back = new FrontierWord(head, "Back", "\u2039  Back to the clock", FrontierUi.Small, FrontierUi.Quiet, () => root.Focus("overview"));
+            back = new FrontierWord(head, "Back", "\u2039  Back to the clock", FrontierUi.Small, FrontierUi.Quiet, () =>
+            {
+                if (ChainLandLayer.From != null) ChainLandLayer.Return();
+                else root.Focus("overview");
+            });
             BackRow = back.Rect;
 
             sentence = new FrontierWord(head, "Sentence", "", SentenceSize, FrontierUi.Plain, null);
@@ -353,6 +358,14 @@ namespace Why.UI
             float deep = FrontierMode.Now == Mode.Where && !cardOpen && !FrontierState.Placing ? MapShade : PortraitShade;
             Vector2 cover = shade.rectTransform.sizeDelta;
             if (portrait && cover.y != deep) shade.rectTransform.sizeDelta = new Vector2(cover.x, deep);
+            // from the land under a firm the way back leads to that firm
+            if (backTo != ChainLandLayer.From)
+            {
+                backTo = ChainLandLayer.From;
+                back.Text.text = "\u2039  " + (backTo != null ? ChainWords.Label(backTo) : "Back to the clock");
+                laid = false;
+            }
+
             back.Tick(dt);
             sentence.Tick(dt);
             foreach (FrontierWord c in crumbs) c.Tick(dt);
@@ -494,6 +507,7 @@ namespace Why.UI
             HudKit.PlaceTopLeft(sentence.Rect, 0, y, s);
             // on a wide screen nothing stands under the next year's one line but its grey words: they come close
             if (!(FrontierMode.Now == Mode.Next && NextState.Away && !portrait && !FrontierWalk.Running)) s.y = Mathf.Max(s.y, block);
+            tall = s.y;
             y += s.y + (portrait ? 12 : 18);
             // (the path, or how many people there are, stands on that line)
             HeadFoot = -head.anchoredPosition.y + y + 11;
@@ -507,7 +521,6 @@ namespace Why.UI
 
             float x = 0;
             for (int i = 0; i < crumbs.Length; i++)
-            tall = s.y;
             {
                 bool on = crumbs[i].Rect.gameObject.activeSelf;
                 if (i > 0)

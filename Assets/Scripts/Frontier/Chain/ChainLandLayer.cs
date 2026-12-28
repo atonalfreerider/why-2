@@ -128,6 +128,19 @@ namespace Why.Frontier
         internal static bool Takes(ChainNet.Node n)
         {
             ChainNet net = ChainState.Net;
+            From = from;
+        }
+
+        /// <summary>The firm from whose land one has come to "Where", for as long as one stays there.</summary>
+        internal static ChainNet.Node From { get; private set; }
+
+        /// <summary>Back to that firm on the Tree.</summary>
+        internal static void Return()
+        {
+            ChainNet.Node to = From;
+            From = null;
+            FrontierMode.Now = Mode.Why;
+            FrontierState.Picked = ChainLayer.PickOf(to);
             return net != null && n != null && n.kind == "company" && n.Zone >= 0 && ChainState.Shock == null && FrontierRoot.Land != null &&
                    net.Moments[net.Now].year >= FrontierRoot.Land.FirstYear && ChainForm.Now is ChainTree;
         }
@@ -334,6 +347,7 @@ namespace Why.Frontier
 
             int main = TileOf(Zone);
             if (main >= 0)
+            if (FrontierMode.Now != Mode.Where) From = null;
             {
                 Vector2 m = new Vector2(tiles[main].x, tiles[main].y) + middle[main] * tiles[main].z;
                 Land = ChainRoot.ToWorld(On(m, Thick * Raised));

@@ -96,7 +96,9 @@ namespace Why.Director
         AttentionArrow arrow;
         TextMeshProUGUI caption;
         Image captionPlate;
-        float captionWidth;
+        float captionWidth, brokenWidth;
+        string captionLine, captionBroken; // in one line, and in two for where one has no room beside the ring
+        bool captionTwo;
 
         /// <summary>The ring at the arrow's tip as a block that moves the graph's labels aside (LabelSystem.MoveAside) while it shows.</summary>
         RectTransform ringKeepOut;
@@ -1058,8 +1060,26 @@ namespace Why.Director
             arrowMarkers.AddRange(markers);
             arrowReveal = 0;
             if (arrowTarget == null) return;
-            caption.text = string.IsNullOrEmpty(arrowCaption) ? CaptionText(arrowTarget) : arrowCaption;
-            captionWidth = caption.GetPreferredValues(caption.text).x;
+            captionLine = string.IsNullOrEmpty(arrowCaption) ? CaptionText(arrowTarget) : arrowCaption;
+            captionBroken = Broken(captionLine);
+            captionWidth = caption.GetPreferredValues(captionLine).x;
+            brokenWidth = caption.GetPreferredValues(captionBroken).x;
+            captionTwo = false;
+            caption.text = captionLine;
+        }
+
+        /// <summary>A caption in two lines: the date under the name, or without a date the name broken at the space nearest its middle.</summary>
+        static string Broken(string text)
+        {
+            int date = text.IndexOf(DateGap, System.StringComparison.Ordinal);
+            if (date > 0) return text.Substring(0, date) + "\n" + text.Substring(date + DateGap.Length);
+            int best = -1, middle = text.Length / 2;
+            for (int i = text.IndexOf(' '); i > 0; i = text.IndexOf(' ', i + 1))
+            {
+                if (best < 0 || Mathf.Abs(i - middle) < Mathf.Abs(best - middle)) best = i;
+            }
+
+            return best < 0 ? text : text.Substring(0, best) + "\n" + text.Substring(best + 1);
         }
 
         void HideAttention(float dt)
@@ -1092,12 +1112,23 @@ namespace Why.Director
             if (alpha <= 0.001f) return;
 
             float gap = clamped ? 20f : AttentionArrow.RingRadius + 10f;
-            bool left = clamped ? offscreenDir.x > 0.3f : arrow.TipDirection.x < -0.3f;
-            if (!left && tip.x + gap + captionWidth > size.x - 12f) left = true;
-            else if (left && tip.x - gap - captionWidth < 12f) left = false;
+            float toLeft = tip.x - gap - 12f, toRight = size.x - 12f - tip.x - gap;
+            // in a narrow window neither side may hold one line: then the date goes under the name (and stays there while the picture drifts)
+            bool two = captionWidth > Mathf.Max(toLeft, toRight) - (captionTwo ? 24f : 0f);
+            if (two != captionTwo)
+            {
+                captionTwo = two;
+                caption.text = two ? captionBroken : captionLine;
+            }
 
-            float y = clamped ? tip.y - offscreenDir.y * 24f : tip.y;
-            Vector2 pos = new Vector2(tip.x + (left ? -gap : gap), Mathf.Clamp(y, 16f, size.y - 16f));
+            float width = two ? brokenWidth : captionWidth, high = (two ? 2 : 1) * CaptionSize * 1.35f;
+            bool left = clamped ? offscreenDir.x > 0.3f : arrow.TipDirection.x < -0.3f;
+            if (width > (left ? toLeft : toRight)) left = toLeft > toRight;
+
+            float y = clamped ? tip.y - offscreenDir.y * 24f : tip.y, edge = 0.5f * high + 7f;
+            // a name too long even so keeps inside the window
+            float over = Mathf.Max(0, width - (left ? toLeft : toRight));
+            Vector2 pos = new Vector2(tip.x + (left ? over - gap : gap - over), Mathf.Clamp(y, edge, size.y - edge));
             RectTransform rt = caption.rectTransform;
             rt.pivot = new Vector2(left ? 1 : 0, 0.5f);
             rt.anchoredPosition = pos;
@@ -1106,7 +1137,7 @@ namespace Why.Director
             RectTransform plate = captionPlate.rectTransform;
             plate.pivot = rt.pivot;
             plate.anchoredPosition = pos + new Vector2(left ? CaptionPlateMargin.x : -CaptionPlateMargin.x, 0);
-            plate.sizeDelta = new Vector2(captionWidth + 2 * CaptionPlateMargin.x, CaptionSize * 1.35f + 2 * CaptionPlateMargin.y);
+            plate.sizeDelta = new Vector2(width + 2 * CaptionPlateMargin.x, high + 2 * CaptionPlateMargin.y);
         }
 
         /// <summary>
@@ -1151,8 +1182,11 @@ namespace Why.Director
             }
 
             string when = a.When(a.YearsAgo);
-            return $"{label}    <color=#{UiFactory.Hex(GraphStyle.TextDim)}>{when}</color>";
+            return $"{label}{DateGap}<color=#{UiFactory.Hex(GraphStyle.TextDim)}>{when}</color>";
         }
+
+        /// <summary>What stands between a caption's name and its date.</summary>
+        const string DateGap = "    ";
 
         static bool TextFieldFocused()
         {

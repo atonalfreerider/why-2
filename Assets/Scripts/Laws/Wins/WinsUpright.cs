@@ -76,7 +76,7 @@ namespace Why.Laws
                     BrokenUpright(t, i, new Vector2(lane.x + (i + 0.5f) * third, ground - 1), 40 * Mathf.Min(1, scale), s);
                     if (!words || !t.Idea.first) continue;
                     Action open = () => FrontierState.Picked = t.Pick;
-                    Word(t.Name, 14, FrontierUi.Plain, new Vector2(Mathf.Clamp(lane.x + (i + 0.5f) * third, lane.x + 0.5f * Wide(t.Name, 14), lane.xMax - 0.5f * Wide(t.Name, 14)), lane.y + 9), Centred, t.Index, 4, open);
+                    Word(t.Name, 14, FrontierUi.Plain, new Vector2(Mathf.Clamp(lane.x + (i + 0.5f) * third, lane.x + 0.5f * Wide(t.Name, 14), lane.xMax - 0.5f * Wide(t.Name, 14)), lane.y + 5.5f), Centred, t.Index, 4, open);
                     continue;
                 }
 

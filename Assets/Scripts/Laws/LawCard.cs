@@ -28,10 +28,14 @@ namespace Why.Laws
         /// <summary>So much of a wide screen it takes at the right, its margin with it: what must not stand under it keeps left of this.</summary>
         internal const float SideRoom = Wide + HudKit.Margin;
 
-        /// <summary>The formula: at most so high, less where room is short, and drawn at most at this share of its picture, so that a short one is not a poster.</summary>
-        const float FormulaHigh = 84f, LeastFormula = 56f, FormulaScale = 0.5f, FormulaPad = 10f;
+        /// <summary>The formula: at most so high, less where room is short, still less where nothing else is left to give way, and drawn at most at
+        /// this share of its picture, so that a short one is not a poster.</summary>
+        const float FormulaHigh = 84f, LeastFormula = 56f, TightFormula = 40f, FormulaScale = 0.5f, FormulaPad = 10f;
 
         const float PlotHigh = 132f, LeastPlot = 96f;
+
+        /// <summary>How far apart formula, sentence, picture and number stand, less where room is short; and how many such gaps lie over the number.</summary>
+        const float Apart = 16f, LeastApart = 8f, Gaps = 3.5f;
 
         /// <summary>The plates of a number that can be turned: how high they are drawn and how high they are hit, with a finger more.</summary>
         const float PlateHigh = 10f, PlateHit = 32f, FingerHit = 40f, PlateGap = 3f;
@@ -75,7 +79,7 @@ namespace Why.Laws
         LawPlot plot;
         LawPlates plates;
         TextMeshProUGUI valueWords, saysWords;
-        float plotHigh = PlotHigh, formulaHigh = FormulaHigh, formulaIs, turnFoot, swingAt = float.NaN;
+        float plotHigh = PlotHigh, formulaHigh = FormulaHigh, apart = Apart, formulaIs, turnFoot, swingAt = float.NaN;
 
         /// <summary>The card offers the way to its law's time: not where that time is what one looks at.</summary>
         bool offered;
@@ -470,19 +474,28 @@ namespace Why.Laws
             if (sentence > 0) most = Mathf.Min(most, screen.y - low - sentence);
 
             into = content;
-            if (anew) (plotHigh, formulaHigh) = (PlotHigh, FormulaHigh);
+            if (anew) (plotHigh, formulaHigh, apart) = (PlotHigh, FormulaHigh, Apart);
             bodyHigh = Write(law, !portrait);
-            // where what can be turned would not be in sight whole the picture gives way first, then the formula; and so they do where that
-            // brings the whole card into sight
+            // where what can be turned would not be in sight whole the picture gives way first, then the formula, then the air between them, and
+            // last of all the formula once more; and so the first two do where that brings the whole card into sight
             float seen = most - headHigh - (portrait ? WaysHigh : 0), lack = turnFoot - seen, little = bodyHigh - seen - Pad + 6;
             float byPlot = PlotHigh - LeastPlot, byFormula = Mathf.Max(0, formulaIs - LeastFormula);
             if (little <= byPlot + byFormula) lack = Mathf.Max(lack, little);
             if (anew && lack > 0 && plot != null)
             {
-                plotHigh = PlotHigh - Mathf.Min(byPlot, lack);
-                formulaHigh = formulaIs - Mathf.Clamp(lack - byPlot, 0, byFormula);
+                plotHigh = PlotHigh - Give(byPlot);
+                formulaHigh = formulaIs - Give(byFormula);
+                apart = Apart - Give(Gaps * (Apart - LeastApart)) / Gaps;
+                formulaHigh -= Give(Mathf.Max(0, formulaHigh - TightFormula));
                 Clear(content);
                 bodyHigh = Write(law, !portrait);
+            }
+
+            float Give(float all)
+            {
+                float given = Mathf.Clamp(lack, 0, all);
+                lack -= given;
+                return given;
             }
 
             float under = portrait ? folded ? Unfold() : Ways() : 0;
@@ -619,7 +632,7 @@ namespace Why.Laws
         /// <summary>What scrolls under the name; with the two ways on from the card at its end, where they do not stand under it.</summary>
         float Write(Law l, bool ways)
         {
-            float inner = width - 2 * Pad - 2, y = 8;
+            float inner = width - 2 * Pad - 2, y = 0.5f * apart;
             wholes.Clear();
 
             // the formula: the thing one sees first
@@ -629,11 +642,11 @@ namespace Why.Laws
             LawUi.Write(formula, l);
             HudKit.PlaceTopLeft(formula.rectTransform, Mathf.Round(0.5f * (width - 2 - size.x)), Mathf.Round(y), size);
             formulaIs = size.y;
-            y += size.y + 16;
+            y += size.y + apart;
 
             TextMeshProUGUI says = Text("Says", l.says, 16, Plainly);
             says.lineSpacing = 4;
-            y += Para(says, Pad, y, inner) + 16;
+            y += Para(says, Pad, y, inner) + apart;
 
             // a number that can be turned stands high on the card, in sight; else the picture follows what was measured
             bool drawn = l.curve != null && l.curve.line.Length > 1, turns = drawn && l.curve.turn != null;
@@ -812,8 +825,7 @@ namespace Why.Laws
             }
 
             wholes.Add(new Vector2(from, y));
-            y += 16;
-            return y;
+            return y + apart;
         }
 
         /// <summary>Whether at some value of the number what was measured stands off the line.</summary>

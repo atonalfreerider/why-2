@@ -33,7 +33,8 @@ namespace Why.Laws
 
         public RootsWords(Transform parent)
         {
-            canvas = UiFactory.CreateCanvas("RootWords", 30, parent);
+            // (over the button "Why are you here?" and the list of laws, under the card of one)
+            canvas = UiFactory.CreateCanvas("RootWords", 45, parent);
             canvas.GetComponent<GraphicRaycaster>().enabled = false;
             card = Make("Card");
             UiFactory.Panel(card.At, "Plate", new Color(0.03f, 0.03f, 0.034f, 1), false).rectTransform.Fill();

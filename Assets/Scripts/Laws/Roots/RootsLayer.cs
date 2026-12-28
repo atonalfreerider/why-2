@@ -323,6 +323,8 @@ namespace Why.Laws
                 Vector2 screen = new Vector2(ScreenLayout.Width, ScreenLayout.Height) / UiFactory.CanvasScale;
                 float u = 2 * Mathf.Max(eye.z, 0.1f) * Mathf.Tan(CameraRig.FieldOfView * 0.5f * Mathf.Deg2Rad) / screen.y;
                 Vector2 star = new Vector2(l.star[0], l.star[1]), at = screen * 0.5f + (Vector2)eye / u;
+                // (an upright picture stands in the middle of a taller or a lower screen: it goes along, but not down to the key)
+                if (tall) star.y = Mathf.Max(star.y + (screen.y - RootsFrame.Tall.y) * 0.5f, 210);
                 bang = at - star;
                 aim = new Place { At = -bang * u, Radius = l.star[2] * u, Unit = u };
             }
@@ -356,11 +358,7 @@ namespace Why.Laws
             Silence(ctx, here);
             Shine(Mathf.MoveTowards(shine, here ? 1 : 0, dt * 1.6f));
             // closed, with no law shown: nothing works
-            if (!visible && stand == Stand.None && LawDesk.Shown == null && words.Still && wordIn == 0 && !lightR.enabled && over == null)
-            {
-                eight?.Tick(rig.Cam, place.At, place.Radius, pixels, 0, 0, 0);
-                return;
-            }
+            if (!visible && !put && stand == Stand.None && LawDesk.Shown == null && words.Still && wordIn == 0 && !lightR.enabled && over == null) return;
 
             if (wordIn > 0 && --wordIn == 0) Look(wordLook, 0);
             BesideTheTour(root, rig);
@@ -455,9 +453,13 @@ namespace Why.Laws
         float pixels;
         Vector3 labelAt;
 
+        /// <summary>Something of it was drawn at the last look: once more, and it is put away.</summary>
+        bool put;
+
         /// <summary>The drawing follows the Big Bang through every warp and faces the eye.</summary>
         void Put(GraphContext ctx, Camera cam, bool visible)
         {
+            put = visible;
             // (in a headset it stands still: only the view turns it)
             stage.SetPositionAndRotation(RootsFrame.BigBang(GraphWarp.Current), Xr.XrSession.Active ? facing : cam.transform.rotation);
             float deep = Mathf.Max(0.01f, stage.InverseTransformPoint(cam.transform.position).z * -1);

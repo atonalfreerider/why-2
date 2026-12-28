@@ -25,8 +25,8 @@ namespace Why.Frontier
         /// <summary>As large as the one (1), or smaller.</summary>
         public float Size = 1;
 
-        /// <summary>How bright; how much is there; the radius of the light of what stays and of the gold in its middle, and how much it shines.</summary>
-        public float Light = 1, Here = 1, Pool, Gold, Inner = 1;
+        /// <summary>How bright; how much is there; the radius of the light of what stays, and how much it shines.</summary>
+        public float Light = 1, Here = 1, Pool, Inner = 1;
 
         /// <summary>0 awake, 1 asleep.</summary>
         public float Asleep;
@@ -76,7 +76,8 @@ namespace Why.Frontier
             Head.Bright = Light * Mathf.Lerp(1, 0.42f, Asleep) * show;
             Head.MindBright = Light * Mathf.Lerp(1, 0.7f + 0.3f * Mathf.Sin(FlowClock.Wrapped * Mathf.PI * 0.25f), Asleep) * show;
             Head.Awake = 1 - Asleep;
-            Head.Keep(Mathf.Min(1.3f, Pool / Stone), Mathf.Min(1.3f, Gold / Stone), Inner);
+            // what somebody owns lies round the head, never in it: the mind stays blue
+            Head.Keep(Mathf.Min(1.3f, Pool / Stone), 0, Inner);
             Head.Tick();
         }
     }

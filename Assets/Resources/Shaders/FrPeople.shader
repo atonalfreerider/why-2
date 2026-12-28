@@ -163,21 +163,26 @@ Shader "Why/FrPeople"
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 float2 p = i.uv.xy;
                 float dotMark = saturate(1.35 - 1.35 * length(p) * length(p));
-                // close up a light is a person: a head from the side that looks the way time runs, the mind in it, blue as every head. What
-                // they own stands as a rim round it, gold and broader for who owns much
-                float edge = 1.4 / max(i.uv.z, 1), owns = i.kind.y;
+                // close up a light is a person: a head from the side that looks the way time runs, the mind in it, and every head is blue. What
+                // they own lies only round it, as a rim: grey, or gold and broader for who owns much
+                float edge = 1.4 / max(i.uv.z, 1), owns = i.kind.y, bright = i.kind.x;
                 const float high = 1.45, foot = -0.94;
                 float2 q = (p - float2(0, foot)) / high;
                 float outline = WhyHeadSide(q) * high;
                 float headIn = 1 - smoothstep(-edge, edge, outline), mindIn = 1 - smoothstep(-edge, edge, WhyHeadMind(q) * high);
-                float rim = exp(-pow(outline / max(lerp(0.06, 0.13, owns), 1.5 * edge), 2));
+                // four blues from the deep shade at the neck and the back to the pale one where the lamp falls, upper left
+                float lamp = saturate(0.20 + 0.90 * q.y - 0.55 * q.x);
+                float3 skin = lerp(float3(0.012, 0.035, 0.20), float3(0.045, 0.14, 0.72), smoothstep(0.0, 0.45, lamp));
+                skin = lerp(skin, float3(0.11, 0.34, 1.0), smoothstep(0.42, 0.72, lamp));
+                skin = lerp(skin, float3(0.45, 0.70, 1.0), smoothstep(0.75, 1.0, lamp));
+                skin = lerp(skin, float3(0.18, 0.50, 1.12), mindIn * headIn);
+                // the edge of the head pale, and just outside it the light of what they own
+                float around = exp(-pow(outline / max(lerp(0.05, 0.12, owns), 1.5 * edge), 2));
+                float lip = headIn * around, hold = (1 - headIn) * around;
                 float glow = 0.16 * (1 - i.kind.z) * saturate(1 - length(p * float2(1.25, 0.95)));
-                float3 face = float3(0.10, 0.21, 0.50) * lerp(0.55, 1.15, saturate(q.y)) * i.kind.x;
-                float3 mind = float3(0.30, 0.58, 1.0) * i.kind.x * 1.15;
-                float within = mindIn * headIn;
-                float3 body = lerp(lerp(face, mind, within), i.color.rgb * lerp(1.0, 1.6, owns), rim * (1 - within) * lerp(0.8, 1, owns));
-                float shape = max(headIn, rim), a = lerp(dotMark, max(shape, glow), i.uv.w);
-                float3 light = lerp(i.color.rgb * dotMark, body * shape + i.color.rgb * glow, i.uv.w);
+                float3 body = skin * (bright * headIn) + float3(0.36, 0.66, 1.0) * (0.9 * bright * lip) + i.color.rgb * (hold * lerp(1.0, 1.6, owns) + glow);
+                float shape = max(headIn, hold), a = lerp(dotMark, max(shape, glow), i.uv.w);
+                float3 light = lerp(i.color.rgb * dotMark, body, i.uv.w);
                 shape = lerp(dotMark, shape, i.uv.w);
                 clip(a - 0.004);
                 return float4(light * i.color.a, saturate(i.kind.z * shape));

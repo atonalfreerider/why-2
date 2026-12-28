@@ -1,5 +1,5 @@
 // The people in the tree: one light for each million at work, on the leaves of what they work at, in its colours but whiter. From close by
-// a light is somebody's head on a leaf, the mind in it. Asked who does the work, they come forward. They are drawn twice: the firm part of a body
+// a light is somebody's head on a leaf, blue as every head, the mind in it. Asked who does the work, they come forward. They are drawn twice: the firm part of a body
 // before the shade within the crowns, which covers it as much as it is there, the light round it after it.
 Shader "Why/ChFolk"
 {
@@ -109,7 +109,8 @@ Shader "Why/ChFolk"
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 float r = dot(i.at.xy, i.at.xy) * 10.24, person = i.at.z;
                 float far = exp(-1.6 * r) + 0.10 * _ChFolk.y * exp(-0.35 * r);
-                float cover = 0, body = 0, within = 0;
+                float cover = 0, body = 0, within = 0, lip = 0;
+                float3 skin = 0;
                 if (person > 0)
                 {
                     // a head, the mind in it, one looking this way and one that; its neck is lost among the leaves; lit from above
@@ -118,18 +119,25 @@ Shader "Why/ChFolk"
                     const float high = 1.55, foot = -0.92;
                     float2 h = float2(q.x * (i.colour.a < 0 ? -1 : 1), q.y - foot) / high;
                     float head = WhyHeadSide(h) * high;
-                    float among = smoothstep(-0.98, -0.42, q.y), away = max(0, head);
+                    float among = smoothstep(-0.98, -0.42, q.y), away = max(0, head), wide = max(0.06, 1.4 * edge), rim = exp(-head * head / (wide * wide));
                     head = 1 - smoothstep(-edge, edge, head);
                     float mind = head * (1 - smoothstep(-edge, edge, WhyHeadMind(h) * high));
                     cover = head * lerp(0.12, 1, among);
                     // a narrow light goes round the rest
-                    body = cover * lerp(0.30, 0.85, saturate(h.y)) + 0.07 * exp(-11 * away) * among;
+                    body = cover * lerp(0.45, 1.0, saturate(h.y)) + 0.07 * exp(-11 * away) * among;
                     within = mind * among;
+                    // the edge of the head is bright
+                    lip = head * rim * among * lerp(0.45, 1.0, saturate(h.y));
+                    // a head is blue: from a deep shade over the tier's blue to a pale one where the lamp falls
+                    float lamp = saturate(0.20 + 0.90 * h.y - 0.45 * h.x);
+                    skin = lerp(float3(0.015, 0.05, 0.28), float3(0.09, 0.28, 1.0), smoothstep(0.1, 0.65, lamp));
+                    skin = lerp(skin, float3(0.45, 0.70, 1.0), smoothstep(0.70, 1.0, lamp));
                 }
 
-                float3 c = i.colour.rgb * lerp(far, body, person);
-                // the mind is blue in everyone
-                c = lerp(c, float3(0.22, 0.52, 1.0) * max(i.colour.r, max(i.colour.g, i.colour.b)) * 1.25, within * person);
+                // from afar a light in the colour of what they work at; a head, once it is one, is blue
+                float bright = max(i.colour.r, max(i.colour.g, i.colour.b));
+                float3 c = lerp(i.colour.rgb * far, (skin * body * 1.35 + float3(0.36, 0.66, 1.0) * lip * 0.8) * bright, person);
+                c = lerp(c, float3(0.16, 0.45, 1.0) * bright * 1.35, within * person);
                 float shade = person * cover * 0.92 * i.firm;
                 clip(max(c.r, max(c.g, c.b)) + shade - 0.003);
                 clip(_ChFirm > 0.5 ? shade - 0.5 : 0.5 - shade);

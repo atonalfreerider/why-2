@@ -270,7 +270,6 @@ namespace Why.Frontier
             up.Yaw = 0;
             Vector2 r = PersonLaw.Heart(o.Keeps, PersonState.Net.GoldFrom);
             up.Pool = r.x;
-            up.Gold = r.y;
             up.Inner = PersonRoot.Came(2.5f, 3.2f);
             up.Asleep = Mathf.SmoothStep(0, 1, o.Asleep);
             up.Here = there;

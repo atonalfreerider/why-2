@@ -413,7 +413,7 @@ namespace Why.Frontier
     /// <summary>
     /// A head from the side as strokes with a width profile, the mind in it (no bodies: Docs/handoff/orders/S21-heads.md): all drawn a
     /// little wider in light first, then again in the colour of its owner, so only the outline of the whole stays; inside, narrower light
-    /// that makes it round, and grains. The mind is blue in every one.
+    /// that makes it round, and grains. Every head and its mind are blue; only the light round it is in the colour of what it holds.
     /// </summary>
     internal static class Body
     {
@@ -539,7 +539,8 @@ namespace Why.Frontier
 
         const float Dot = 0.012f;
 
-        static readonly Color32 MindInk = new Color32(46, 118, 255, 255);
+        // paler than the face it lies in
+        static readonly Color32 MindInk = new Color32(92, 158, 255, 255);
 
         /// <summary>Where one of the grains lies on the head as it is posed.</summary>
         static Vector2 Speck(uint seed, int g, out float bright)
@@ -749,28 +750,44 @@ namespace Why.Frontier
         /// </summary>
         internal static Color Wears(FrontierPerson p) => !float.IsNaN(p.Keeps) ? Lit(FrontierLaw.Attention) : p.Wealth >= Million ? Held(FrontierLaw.Capital) : Wears(p.Tier);
 
-        // the light of each ring in the colour of each of them, fading outward; drawn at half so that it can double
-        static Body.Look LookOf(int ring, Color own)
+        /// <summary>
+        /// The light round somebody's head: gold round whoever owns over a million dollars, white round the viewer, who looks, and
+        /// else the pale blue of the head's own edge. The head itself is blue whoever they are.
+        /// </summary>
+        internal static Color Around(FrontierPerson p) =>
+            !float.IsNaN(p.Keeps) ? Lit(FrontierLaw.Attention) : p.Wealth >= Million ? Held(FrontierLaw.Capital) : Color.Lerp(Held(PeoplesData.Blue), Color.white, 0.12f);
+
+        // the light of each ring of people, fading outward; drawn at half so that it can double. The face is blue, deep at its sides and
+        // bright within; the line round it in the light round them
+        static Body.Look LookOf(int ring, Color round)
         {
+            Color blue = Held(PeoplesData.Blue);
             Color32 Ink(float white, float alpha = 1)
             {
-                Color c = Color.Lerp(own, Color.white, 0.55f * white) * Half;
+                Color c = Color.Lerp(blue, Color.white, 0.22f * white) * Half;
                 c.a = alpha;
+                return c;
+            }
+
+            Color32 Line(float white)
+            {
+                Color c = Color.Lerp(round, Color.white, 0.25f * white) * Half;
+                c.a = 1;
                 return c;
             }
 
             switch (ring)
             {
                 case 0:
-                    return new Body.Look { Line = Ink(0.85f), Fill = Ink(0.3f), Core = Ink(0.72f, 0.36f), Grain = Ink(0.9f, 0.7f), Power = 2.9f, Dark = 1.5f, Heart = 2.7f, Px = 1.4f, GrainPx = 1.3f, Cores = 3, Grains = 150, Fine = true };
+                    return new Body.Look { Line = Line(0.85f), Fill = Ink(0.3f), Core = Ink(0.72f, 0.36f), Grain = Ink(0.9f, 0.7f), Power = 2.9f, Dark = 1.5f, Heart = 2.7f, Px = 1.4f, GrainPx = 1.3f, Cores = 3, Grains = 150, Fine = true };
                 case 1:
-                    return new Body.Look { Line = Ink(0.32f), Fill = Ink(0.06f), Core = Ink(0.3f, 0.32f), Grain = Ink(0.5f, 0.6f), Power = 2.2f, Dark = 0.8f, Heart = 1.5f, Px = 1.1f, GrainPx = 1.2f, Cores = 2, Grains = 44, Fine = true };
+                    return new Body.Look { Line = Line(0.32f), Fill = Ink(0.06f), Core = Ink(0.3f, 0.32f), Grain = Ink(0.5f, 0.6f), Power = 2.2f, Dark = 0.8f, Heart = 1.5f, Px = 1.1f, GrainPx = 1.2f, Cores = 2, Grains = 44, Fine = true };
                 case 2:
-                    return new Body.Look { Line = Ink(0.2f), Fill = Ink(0.04f), Core = Ink(0.22f, 0.32f), Grain = Ink(0.4f, 0.55f), Power = 1.8f, Dark = 0.62f, Heart = 1.15f, Px = 0.95f, GrainPx = 1.1f, Cores = 2, Grains = 24, Fine = true };
+                    return new Body.Look { Line = Line(0.2f), Fill = Ink(0.04f), Core = Ink(0.22f, 0.32f), Grain = Ink(0.4f, 0.55f), Power = 1.8f, Dark = 0.62f, Heart = 1.15f, Px = 0.95f, GrainPx = 1.1f, Cores = 2, Grains = 24, Fine = true };
                 case 3:
-                    return new Body.Look { Line = Ink(0.12f), Fill = Ink(0.02f), Core = Ink(0.14f, 0.4f), Grain = Ink(0.3f, 0.5f), Power = 1.35f, Dark = 0.42f, Heart = 0.75f, Px = 0.8f, GrainPx = 1, Cores = 1, Grains = 8 };
+                    return new Body.Look { Line = Line(0.12f), Fill = Ink(0.02f), Core = Ink(0.14f, 0.4f), Grain = Ink(0.3f, 0.5f), Power = 1.35f, Dark = 0.42f, Heart = 0.75f, Px = 0.8f, GrainPx = 1, Cores = 1, Grains = 8 };
                 default:
-                    return new Body.Look { Line = Ink(0.08f), Fill = Ink(0.02f), Core = Ink(0.1f, 0.4f), Power = 0.85f, Dark = 0.26f, Heart = 0.42f, Px = 0.7f, Cores = 1 };
+                    return new Body.Look { Line = Line(0.08f), Fill = Ink(0.02f), Core = Ink(0.1f, 0.4f), Power = 0.85f, Dark = 0.26f, Heart = 0.42f, Px = 0.7f, Cores = 1 };
             }
         }
 
@@ -847,7 +864,7 @@ namespace Why.Frontier
                 Vector2 off = (FrontierPerson.Place(land, who.Tile, near[i].x, near[i].y) - me) / land.Side(who.Tile);
                 members[i] = new Member
                 {
-                    Who = p, Ring = ring, Feet = new Vector3(off.x, 0, off.y), Pose = Pose.Rest(looks.X, looks.Y), Look = LookOf(ring, Wears(p)), Seed = (uint)(p.X * 31 + p.Y), Lit = -1,
+                    Who = p, Ring = ring, Feet = new Vector3(off.x, 0, off.y), Pose = Pose.Rest(looks.X, looks.Y), Look = LookOf(ring, Around(p)), Seed = (uint)(p.X * 31 + p.Y), Lit = -1,
                     Build = Frontier.Build.Of(p, ring == 0 ? FrontierPersonLayer.Tall : ring == 1 ? 2.35f : ring == 2 ? 1.9f : ring == 3 ? 1.45f : 1.12f, looks.X, looks.Y),
                     When = ring == 0 ? 0 : 1.1f + 0.5f * ring + 0.4f * FrontierLand.Hash(p.X, p.Y, 64u), Phase = 6.2832f * FrontierLand.Hash(p.X, p.Y, 65u)
                 };

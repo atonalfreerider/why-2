@@ -20,6 +20,12 @@ namespace Why
         static readonly int TierId = Shader.PropertyToID("_HdTier"), LookId = Shader.PropertyToID("_HdLook"), KeptId = Shader.PropertyToID("_HdKept"),
             GazeId = Shader.PropertyToID("_HdGaze"), ShardsId = Shader.PropertyToID("_HdShards"), IdId = Shader.PropertyToID("_HdId");
 
+        /// <summary>Litres of brain at which a forebear's face is all living matter, and from which on it is all blue.</summary>
+        const float SmallBrain = 0.33f, GrownBrain = 1.35f;
+
+        /// <summary>How much of the face of a forebear with so large a brain is still green (<see cref="Life"/>).</summary>
+        public static float LifeOf(float litres) => Mathf.Clamp01((GrownBrain - litres) / (GrownBrain - SmallBrain));
+
         /// <summary>The farthest the head turns by itself, degrees: across and up.</summary>
         const float Across = 7f, Up = 3f;
 
@@ -34,8 +40,14 @@ namespace Why
         readonly Vector4[] lit = new Vector4[HeadShapes.Shards], asked = new Vector4[HeadShapes.Shards];
         readonly float seed;
 
-        /// <summary>The colour of the tier: the face and the glass.</summary>
+        /// <summary>The colour of the tier, the face and the glass: blue for whoever stands for a person.</summary>
         public Color Tier;
+
+        /// <summary>
+        /// How much of the face and of the glass is still living matter, green, from the facets farthest from the mind inward: none of a
+        /// head of our own kind, much of a forebear with a small brain.
+        /// </summary>
+        public float Life;
 
         /// <summary>How much of it is there.</summary>
         public float Alpha = 1;
@@ -247,7 +259,7 @@ namespace Why
             Vector4 look = new Vector4(Alpha, Bright, MindBright, Awake),
                 kept = new Vector4(keptRadius, keptGold, keptMuch, Run),
                 tier = new Vector4(Tier.r, Tier.g, Tier.b, seed),
-                gaze = new Vector4(Mathf.Clamp(ahead.x, -0.004f, 0.004f), Mathf.Clamp(ahead.y, -0.002f, 0.002f), 0, 1 - Fine);
+                gaze = new Vector4(Mathf.Clamp(ahead.x, -0.004f, 0.004f), Mathf.Clamp(ahead.y, -0.002f, 0.002f), Life, 1 - Fine);
             if (told && look == toldLook && kept == toldKept && tier == toldTier && gaze == toldGaze && Id == toldId) return;
             told = true;
             toldLook = look;

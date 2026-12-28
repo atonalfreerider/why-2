@@ -145,3 +145,7 @@ ring, the plates, a gold brow), a state as steel ring or ground, never as the he
 what it is about. **Our ancestors** (Hominins): living matter in which mind grows: the face goes from green to blue with the size of the brain, from a third of a
 litre (green, a small blue mind) to 1.35 litres (all blue); *Homo sapiens* is all blue. Solid and loose plates in "Who stays" keep their meaning. The older economy scene
 follows when order S30 is in: do not touch `Economy/*` now, but list its heads that are not blue, with file and line.
+
+Built on 28 December 2026: every human head outside `Economy/*` is blue with a pale edge (Who stays, map, tribe, Tree folk, people in the Tree, You), with gold or steel rings at the neck in Who stays,
+a gold heart for wealth in a mind, and forebears turning from green to blue with their brains. All heads in `Economy/*` were already blue (`Economy/Layers/Hill*Layer.cs`).
+Left: the flat heads of map, tribe and Tree folk have less form than the 3D heads; the gold in a founder's mind reads as a flat disc.

@@ -60,6 +60,9 @@ namespace Why.Economy.Layers
         readonly CutPiece[] pieces = new CutPiece[(int)Part.Count];
         readonly Cut cut = new Cut();
         readonly Bands roads = new Bands(), suppliersRoads = new Bands(), cascade = new Bands();
+        /// <summary>The roads that leave the hills: forward into the future, to the lip of the cut face and down it. They are
+        /// filled apart, since they stand before the crest, where no ground is to be cleared.</summary>
+        readonly Bands forward = new Bands(), lip = new Bands(), down = new Bands();
         readonly HillStateTips tips = new HillStateTips();
         readonly List<HillLabel> names = new List<HillLabel>(), tip = new List<HillLabel>(1);
         readonly List<UnityEngine.Object> owned = new List<UnityEngine.Object>();
@@ -208,7 +211,7 @@ namespace Why.Economy.Layers
                 names.Add(buildOut);
                 tips.Add(buildOutAt - new Vector3(4, 3, 0), buildOutAt + new Vector3(4, 3, 0), buildOutTold);
             }
-            roads.Clear(); suppliersRoads.Clear(); cut.Clear(); cut.Fill = .3f;
+            roads.Clear(); suppliersRoads.Clear(); forward.Clear(); lip.Clear(); down.Clear(); cut.Clear(); cut.Fill = .3f;
             if (p == null)
             {
                 FocusText = HistoryText = "";
@@ -249,28 +252,38 @@ namespace Why.Economy.Layers
             if (workers > 0 && p.Industry >= 0) roads.Add(Bands.Pair(2, 0), 0, stone, staff + Vector3.up * .8f, workers, Blue);
 
             double future = p.Invest + p.Research;
-            Vector3 ahead = new Vector3(stone.x + 6, Mathf.Max(8, stone.y * .7f), land.CrestZ + 30);
+            Vector3 ahead = new Vector3(stone.x + 8, stone.y + 2, land.CrestZ + 30);
             if (future > 0)
             {
-                roads.Add(Bands.Pair(3, 0), 0, stone, ahead, future * p.Defensive, Ice);
-                roads.Add(Bands.Pair(3, 0), 1, stone, ahead, future * (1 - p.Defensive), Rose);
+                forward.Add(Bands.Pair(3, 0), 0, stone, ahead, future * p.Defensive, Ice);
+                forward.Add(Bands.Pair(3, 0), 1, stone, ahead, future * (1 - p.Defensive), Rose);
             }
             if (p.Owners > 0) roads.Add(Bands.Pair(4, 0), 0, stone, land.CloudCenter, p.Owners, Gold);
             if (p.Attention > 0) roads.Add(Bands.Pair(5, 0), 0, stone, attention, p.Attention, Rose);
             if (p.Deals > 0 && p.Industry >= 0) roads.Add(Bands.Pair(6, 0), 0, stone, land.Halo(p.Industry) + new Vector3(0, 1.5f, -2), p.Deals, Color.Lerp(Gold, White, .6f));
             double state = p.State + (double.IsNaN(p.Lobbying) ? 0 : p.Lobbying / 1000);
-            Vector3 down = new Vector3(stone.x - 34, HillLandscape.Bedrock + 1.5f, land.CrestZ + 3);
-            if (state > 0) roads.Add(Bands.Pair(7, 0), 0, stone, down, state, Steel);
+            // over the hill's edge to the lip of the cut face and down it into the bedrock
+            float over = stone.x - 16;
+            Vector3 edge = new Vector3(over, land.Ground(over, land.CrestZ) + 2, land.CrestZ + 2), bottom = new Vector3(over - 3, HillLandscape.Bedrock + 1.5f, land.CrestZ + 2.5f);
+            if (state > 0)
+            {
+                lip.Add(Bands.Pair(7, 0), 0, stone, edge, state, Steel);
+                down.Add(Bands.Pair(7, 0), 0, edge, bottom, state, Steel);
+            }
 
-            // the roads of one year's money, each as wide as its dollars; suppliers only the four largest industries
-            double widest = 0;
-            void Widest(double d) { widest = Math.Max(widest, d); }
-            Widest(workers); Widest(future * p.Defensive); Widest(future * (1 - p.Defensive)); Widest(p.Owners); Widest(state); Widest(mostOf);
-            var look = Bands.Look.Usual; look.Most = 30; look.Widest = 8; look.Narrowest = 1.8f; look.Rise = 2; look.Arch = .06f;
-            var few = look; few.Most = 4; few.Widest = widest > 0 ? (float)(8 * mostOf / widest) : 4;
+            // the roads of one year's money, each as wide as its dollars in all the pictures they are filled in
+            double widest = Math.Max(Math.Max(workers, mostOf), Math.Max(Math.Max(future * p.Defensive, future * (1 - p.Defensive)), Math.Max(p.Owners, state)));
+            var look = Bands.Look.Usual; look.Widest = 8; look.Narrowest = 1.8f; look.Rise = 2; look.Arch = .06f; look.Of = widest;
+            var few = look; few.Most = 4;
+            var level = look; level.Rise = 3; level.Arch = .08f;
+            var join = look; join.Points = false;
+            var fall = look; fall.Rise = 0; fall.Arch = 0;
             roads.Fill(cut, land, look);
             suppliersRoads.Fill(cut, land, few);
             shown = suppliersRoads.Drawn;
+            forward.Fill(cut, null, level);
+            lip.Fill(cut, null, join);
+            down.Fill(cut, null, fall);
             Piece(Part.Streams);
             Key = HillPresets.StrategyKey(suppliersRoads.Count, (float)shown);
 
@@ -292,7 +305,7 @@ namespace Why.Economy.Layers
             if (p.Owners > 0)
                 End(land.CloudCenter, "owners " + LandFacts.Money(p.Owners), "<b>Owners</b> " + LandFacts.Money(p.Owners) + "\nbuybacks and dividends", Gold, 24);
             if (state > 0)
-                End(down, "the state " + LandFacts.Money(state), "<b>Taxes " + LandFacts.Money(p.State) + "</b>" +
+                End(bottom, "the state " + LandFacts.Money(state), "<b>Taxes " + LandFacts.Money(p.State) + "</b>" +
                     (double.IsNaN(p.Lobbying) ? "" : "\nlobbying $" + p.Lobbying.ToString("0.0", LandFacts.Ci) + "M"), Steel, -24);
             if (p.Attention > 0)
                 tips.Add(attention - new Vector3(3.5f, 2.5f, 0), attention + new Vector3(3.5f, 2.5f, 0), "<b>Advertising</b> " + LandFacts.Money(p.Attention));
@@ -384,9 +397,9 @@ namespace Why.Economy.Layers
             {
                 var y = p.History[k];
                 if (!Stretch(y, out double from, out double to, out double mid)) continue;
-                Vector3 a = TrailAt(life, p, from) + Vector3.up * .8f, b = TrailAt(life, p, to) + Vector3.up * .8f;
+                Vector3 a = TrailAt(life, p, from) + Vector3.up * 2, b = TrailAt(life, p, to) + Vector3.up * 2;
                 double future = y.Invest + y.Research;
-                float width = 1.2f + Mathf.Sqrt((float)Math.Max(0, future)) * .22f;
+                float width = 2.4f + Mathf.Sqrt((float)Math.Max(0, future)) * .36f;
                 if (future > 0)
                 {
                     Vector3 side = Vector3.Cross(Vector3.up, b - a); side = side.sqrMagnitude > 1e-6f ? side.normalized : Vector3.right;
@@ -400,8 +413,8 @@ namespace Why.Economy.Layers
                     Lane(-width * .5f, split, Ice);
                     Lane(split, width * .5f, Rose);
                 }
-                Vector3 c = TrailAt(life, p, mid) + Vector3.up * .8f;
-                float gold = .35f + Mathf.Sqrt((float)Math.Max(0, y.Owners)) * .1f;
+                Vector3 c = TrailAt(life, p, mid) + Vector3.up * 2;
+                float gold = .6f + Mathf.Sqrt((float)Math.Max(0, y.Owners)) * .14f;
                 if (y.Owners > 0) cut.Stone(c + Vector3.up * (gold + .5f), gold, Gold * .85f + new Color(0, 0, 0, 1));
                 string words = "<b>" + y.Year + "</b>" + (y.Judged ? " " + CorporatePrograms.DirectionShort[y.Main] : "");
                 tips.Add(c - new Vector3(width * .5f, .5f, .5f), c + new Vector3(width * .5f, 2 * gold + 1.5f, .5f), words + "\ninvests " + LandFacts.Money(future) +
@@ -480,8 +493,8 @@ namespace Why.Economy.Layers
         }
 
         /// <summary>The AI build-out pouring down the hill: each hyperscaler's AI investment (its investment times Jev's AI
-        /// share) to computers and chips and to data-centre construction, split by the year's US totals for the two, as roads
-        /// pooled by the hill they leave.</summary>
+        /// share) to computers and chips and to data-centre construction, split by the year's US totals for the two: the five
+        /// firms' money as one road to each.</summary>
         void Cascade()
         {
             buildOut = null;
@@ -492,16 +505,16 @@ namespace Why.Economy.Layers
             double toChips = computers / (computers + centers), total = 0;
             var towers = snapshot.Land.Towers;
             cascade.Clear();
-            Color colour = Amber * .45f; colour.a = 1;
+            Color colour = Amber * .5f; colour.a = 1;
             for (int t = 0; t < towers.Length; t++)
             {
                 var p = programs.OfTower(Tower(t)); if (p == null || Array.IndexOf(Hyperscalers, p.Ticker) < 0) continue;
                 double ai = p.Invest * p.Ai; if (ai <= 0) continue; total += ai;
-                Vector3 stone = HillActivityLayer.CompanyHalo(t);
-                cascade.Add(Bands.Pair(towers[t].Industry, hardware.Index), 0, stone, land.Market(hardware.Index) + Vector3.up * 1.2f, ai * toChips, colour);
-                cascade.Add(Bands.Pair(towers[t].Industry, construction.Index), 0, stone, land.Market(construction.Index) + Vector3.up * 1.2f, ai * (1 - toChips), colour);
+                Vector3 stone = HillActivityLayer.CompanyHalo(t) + Vector3.up * 4;
+                cascade.Add(Bands.Pair(0, hardware.Index), 0, stone, land.Market(hardware.Index) + Vector3.up * 1.2f, ai * toChips, colour);
+                cascade.Add(Bands.Pair(0, construction.Index), 0, stone, land.Market(construction.Index) + Vector3.up * 1.2f, ai * (1 - toChips), colour);
             }
-            var look = Bands.Look.Usual; look.Widest = 3.4f; look.Narrowest = 1.2f; look.Rise = 1; look.Arch = .02f; look.Light = .35f;
+            var look = Bands.Look.Usual; look.Widest = 7; look.Narrowest = 1.6f; look.Rise = 1; look.Arch = .02f; look.Light = .5f;
             cut.Clear(); cut.Fill = .24f;
             cascade.Fill(cut, land, look);
             Piece(Part.Cascade);

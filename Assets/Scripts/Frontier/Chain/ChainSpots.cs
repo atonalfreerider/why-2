@@ -224,6 +224,9 @@ namespace Why.Frontier
         /// <summary>Letters stand there already.</summary>
         public void Keep(Vector2 at, Vector2 half) => taken.Add(new Rect(at - half, 2 * half));
 
+        /// <summary>The same for a part of the screen, in heights of it from its middle.</summary>
+        public void Keep(Rect part) => taken.Add(new Rect(part.position * high, part.size * high));
+
         /// <summary>The middle and half the size of what one sees of a crown.</summary>
         public (Vector2 at, Vector2 half) Of(int key)
         {

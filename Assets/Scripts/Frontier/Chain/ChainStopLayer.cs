@@ -269,6 +269,9 @@ namespace Why.Frontier
             back = null;
         }
 
+        /// <summary>On a screen held upright: how high the picture of the stop may reach under the longest sentence of its headline, in heights from the middle.</summary>
+        internal static float Top { get; private set; } = 0.31f;
+
         /// <summary>All that is told, and the ground under it, on the free part of the screen.</summary>
         CameraPose View()
         {
@@ -305,6 +308,7 @@ namespace Why.Frontier
             {
                 // under the longest that the headline will say
                 foreach (string words in ChainWords.Told(told)) free.yMax = Mathf.Min(free.yMax, 1 - (UI.FrontierReadout.FootOf(words) + 10) / UiFactory.CanvasSize.y);
+                Top = free.yMax - 0.5f;
             }
 
             CameraPose pose = ChainRoot.Frame(places, free, ChainRoot.Pitch, 0);
@@ -379,12 +383,12 @@ namespace Why.Frontier
         {
             ChainForm form = ChainForm.Now;
             ChainSpots places = new ChainSpots(net, pose, ChainRoot.Free);
-            // where a whole land stands still its slab lies under the ground, and chains come down to it
+            // where a whole land stands still its slab lies under the ground, and between the two its chains hang
             if (ChainLandLayer.Stops)
             {
                 Rect slab = ChainLandLayer.Lies(pose, true);
-                slab.yMax += 0.02f;
-                places.Keep(slab.center * ScreenLayout.Height, 0.5f * slab.size * ScreenLayout.Height);
+                slab.yMax = Mathf.Max(slab.yMax, ChainRoot.OnScreen(new Vector3(0, form.Ground, 0), pose).y);
+                places.Keep(slab);
             }
 
             HashSet<ChainNet.Node> rooted = new HashSet<ChainNet.Node>(told.All());

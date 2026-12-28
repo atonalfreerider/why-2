@@ -747,7 +747,7 @@ namespace Why.Frontier
             float ring = 1, hands = 1, rising = 1, raining = 1;
             if (ChainRing.Staged is RingStage s) (ring, hands, rising, raining) = (s.Ring, s.Hands, s.Rising, s.Raining);
             // something else is looked at: a faint ring over it, and none where it would stand behind the interface
-            else if (!Unlit && ChainRoot.OnScreen(ChainRing.At(0, 0, ChainRing.High), rig.Pose).y > (ChainRoot.Upright ? 0.31f : 0.43f)) ring = hands = rising = raining = 0;
+            else if (!Unlit && ChainRoot.OnScreen(ChainRing.At(0, 0, ChainRing.High), rig.Pose).y > (!ChainRoot.Upright ? 0.43f : ChainState.Shock != null ? Mathf.Min(0.31f, ChainStopLayer.Top) : 0.31f)) ring = hands = rising = raining = 0;
             else if (ChainState.Shock != null) (ring, hands, rising, raining) = (0.10f, 0, 0.6f, 0);
             else if (!Unlit) (ring, hands, rising, raining) = (0.10f, 0, 0, 0);
             else if (ChainRing.Bead != null) (ring, hands, rising, raining) = (0.45f, 1.15f, 0, 0);

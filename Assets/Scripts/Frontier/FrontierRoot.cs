@@ -455,10 +455,12 @@ namespace Why.Frontier
             GraphRoot root = GraphRoot.Instance;
             if (root == null || root.TourActive || Open < 0.5f) return false;
             bool own = root.CurrentPreset != null && root.CurrentPreset.Id == View;
+            // a turned window: until the camera has arrived where the new shape is seen from, it stands as for the old one (upright, far off
+            // to leave a card room). The present does not go for that, and what is picked stays; come by the wheel, one is not flown out
+            if (turned && Here) reshaping = root.CurrentPreset;
+            else if (!rig.Flying) reshaping = null;
+            if (reshaping != null && reshaping == root.CurrentPreset) return true;
             if (own && rig.Flying) return true;
-            // in the frame the window turns, the camera still stands as for the old shape (upright, far off to leave a card room): the
-            // present does not go for that, and what is picked stays; the stages send the camera to the new shape in this same frame
-            if (own && turned && Here) return true;
             // passing by is no visit: the opening's camera rides over the lands, and so may a flight to another view
             if (GraphReveal.On || (!own && rig.Flying && !Here)) return false;
             // the other ways of seeing stand over the same place and are higher and deeper: they keep the screen in their own view
@@ -467,8 +469,10 @@ namespace Why.Frontier
                    Across < (own ? OwnFrom : Here ? FarFrom : NearFrom);
         }
 
-        /// <summary>The shape of the screen when that was last asked.</summary>
+        /// <summary>The shape of the screen when that was last asked; and the view under which it turned, while the camera is under way to the new one.</summary>
         static int shape;
+
+        static ViewPreset reshaping;
 
         static readonly Plane[] frame = new Plane[6];
 

@@ -13,10 +13,10 @@ namespace Why.Frontier
         /// <summary>Whether there is anything to tell of a thing today.</summary>
         public static bool Known(ChainNet.Node n) => ChainField.Now?.Of(n) != null;
 
-        /// <summary>The word that leads to it, for whoever tells of a thing: "Deep moat, ≈ 11 years ›"; empty where nothing is known.</summary>
-        public static string Way(ChainNet.Node n) => ChainField.Now?.Of(n) is ChainField.Moat m ? char.ToUpperInvariant(m.Name[0]) + ChainMoatWords.Depth(m).Substring(1) + " \u203A" : "";
+        /// <summary>The word that leads to it, for whoever tells of a thing: "≈ Deep moat, ≈ 11 years ›"; empty where nothing is known.</summary>
+        public static string Way(ChainNet.Node n) => ChainField.Now?.Of(n) is ChainField.Moat m ? ChainMoatWords.Capital(ChainMoatWords.Depth(m)) + " \u203A" : "";
 
-        /// <summary>What stands after the name of a thing one points at: ", deep moat, ≈ 11 years"; nothing where nobody looked it up.</summary>
+        /// <summary>What stands after the name of a thing one points at: ", ≈ deep moat, ≈ 11 years"; nothing where nobody looked it up.</summary>
         public static string Beside(Pick over) => over?.Data is ChainNet.Node n && ChainField.Now?.Of(n) is ChainField.Moat m ? ", " + ChainMoatWords.Depth(m) : "";
 
         /// <summary>Goes down to the moat of a thing: it is picked, so that one step back is the thing itself.</summary>
@@ -41,7 +41,7 @@ namespace Why.Frontier
             });
         }
 
-        /// <summary>All things that are known, the deepest first: "Deep moat: ASML". The years would be cut off at the edge of the list.</summary>
+        /// <summary>All things that are known, the deepest first: "≈ Deep moat: ASML". The years would be cut off at the edge of the list.</summary>
         static IEnumerable<Pick> All(ChainNet net)
         {
             List<(ChainNet.Node n, ChainField.Moat m)> all = new List<(ChainNet.Node, ChainField.Moat)>();
@@ -57,7 +57,7 @@ namespace Why.Frontier
                 yield return new Pick
                 {
                     Kind = Kind, Id = n.id, Data = n, Zone = n.Zone, Stand = at.Stand, Reach = at.Reach, Steps = 0.01f * m.years,
-                    Name = $"{(m.IsDeep ? "Deep" : m.Any ? "Shallow" : "No")} moat: {ChainWords.Title(n)}"
+                    Name = $"\u2248\u00A0{(m.IsDeep ? "Deep" : m.Any ? "Shallow" : "No")} moat: {ChainWords.Title(n)}"
                 };
             }
         }

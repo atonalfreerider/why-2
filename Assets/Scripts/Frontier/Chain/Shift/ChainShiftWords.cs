@@ -257,7 +257,7 @@ namespace Why.Frontier
             }
 
             if (best == null) return null;
-            return $"{Upper(ChainWords.Call(best))} {(ChainWords.Many(best) ? "have" : "has")} a deep moat, \u2248 {Math.Round(years)} years.{(ScreenLayout.IsPortrait ? " " : "\n")}No moat holds this off.";
+            return $"{Upper(ChainWords.Call(best))} {(ChainWords.Many(best) ? "have" : "has")} a moat of \u2248 {Math.Round(years)} years.{(ScreenLayout.IsPortrait ? " " : "\n")}No moat holds this off.";
         }
     }
 }

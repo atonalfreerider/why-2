@@ -1,0 +1,388 @@
+"""The next six months: six plain laws on every trend line, tried at past clocks, then set to 30 June 2027. The rules stand in PLAN.md.
+
+    python3 Tools/laws/now/now.py --try      made-up lines whose law is known: does the program do what it says?
+    python3 Tools/laws/now/now.py            the test at past clocks, who speaks for which kind, and the forecasts (forecasts.json)
+    python3 Tools/laws/now/now.py --line ID  one line: its points, what each law says, its range
+"""
+import bisect
+import datetime
+import json
+import math
+import pathlib
+import statistics
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+LAWS = ("stays", "goes-on", "half", "fades", "usual", "level")
+NAMED = {"ability": "usual", "score": "goes-on", "cheaper": "usual", "money": "fades", "use": "fades", "price": "stays", "rate": "stays", "count": "level"}
+CLOCKS = [(datetime.date(y, m, d), datetime.date(y2, m2, d2)) for y, m, d, y2, m2, d2 in (
+    (2023, 12, 31, 2024, 6, 30), (2024, 6, 30, 2024, 12, 31), (2024, 12, 31, 2025, 6, 30), (2025, 6, 30, 2025, 12, 31), (2025, 12, 31, 2026, 6, 30), (2026, 6, 30, 2026, 12, 28))]
+TODAY, TARGET = datetime.date(2026, 12, 28), datetime.date(2027, 6, 30)
+LAG = {"day": 1, "week": 10, "two weeks": 20, "month": 40, "quarter": 50, "half-year": 75, "year": 150}      # days until a value is known, where nobody noted it
+EVERY = {"day": 1 / 365, "week": 1 / 52, "two weeks": 1 / 26, "month": 1 / 12, "quarter": 1 / 4, "half-year": 1 / 2, "year": 1.0}
+MOST = 5.0
+
+
+def day(s):
+    s = str(s)
+    if "Q" in s:
+        y, q = s.replace("-", "").split("Q")
+        return datetime.date(int(y), 3 * int(q), 30 if q in "23" else 31)
+    p = [int(x) for x in s.split("-")]
+    if len(p) == 1:
+        return datetime.date(p[0], 12, 31)
+    if len(p) == 2:
+        nxt = datetime.date(p[0] + (p[1] == 12), p[1] % 12 + 1, 1)
+        return nxt - datetime.timedelta(days=1)
+    return datetime.date(*p)
+
+
+def at(d):
+    return d.year + (d.timetuple().tm_yday - 0.5) / 365.25
+
+
+def into(v, scale):
+    if scale == "log":
+        return math.log(v)
+    if scale == "share":                                   # per cent of a whole; never quite 0 or 100
+        p = min(max(v / 100, 0.002), 0.998)
+        return math.log(p / (1 - p))
+    return v
+
+
+def out(z, scale):
+    return math.exp(z) if scale == "log" else 100 / (1 + math.exp(-z)) if scale == "share" else z
+
+
+class Line:
+    """points: (time, value on its scale, when known), in order of time; best: +1 the highest so far counts, -1 the lowest, 0 each value for itself."""
+
+    def __init__(self, id, name, kind, scale, freq, points, best=0, unit=""):
+        self.id, self.name, self.kind, self.scale, self.best, self.unit = id, name, kind, scale, best, unit
+        self.freq = next((k for k in EVERY if k in str(freq)), None)
+        rows = []
+        for p in points:
+            d = day(p["d"])
+            known = day(p["known"]) if p.get("known") else d + datetime.timedelta(days=LAG.get(self.freq, 0))
+            rows.append((d, into(p["v"], scale), max(known, d)))
+        rows.sort(key=lambda r: (r[0], r[1]))
+        self.rows = rows
+
+    def seen(self, clock):
+        """What stood there on that day: (time, value) pairs; of a record only what beat all before."""
+        r = [(at(d), z) for d, z, known in self.rows if known <= clock]
+        if not self.best:
+            return [p for i, p in enumerate(r) if i + 1 == len(r) or r[i + 1][0] > p[0]]
+        top, kept = None, []
+        for t, z in r:
+            if top is None or self.best * (z - top) > 0:
+                top = z
+                kept = [p for p in kept if p[0] < t] + [(t, z)]
+        return kept
+
+    def truth(self, when):
+        """What it was on that day, as known today; None if nobody has counted it."""
+        r = self.seen(TODAY)
+        if not r:
+            return None
+        t = at(when)
+        if self.best:
+            z = [z for s, z in r if s <= t]
+            return z[-1] if z else None
+        gap = 1.7 * EVERY.get(self.freq, 0.25)
+        i = bisect.bisect_right([s for s, _ in r], t)
+        if i and abs(r[i - 1][0] - t) < 1e-9:
+            return r[i - 1][1]
+        if 0 < i < len(r) and r[i][0] - r[i - 1][0] <= max(gap, 0.3):
+            (a, y), (b, z) = r[i - 1], r[i]
+            return y + (z - y) * (t - a) / (b - a)
+        return r[-1][1] if i == len(r) and t - r[-1][0] <= max(gap * 0.6, 0.12) else None
+
+
+def when(r, t):
+    """The value at a time, between its neighbours; for a time before the first point None."""
+    if t < r[0][0] - 1e-9:
+        return None
+    i = bisect.bisect_right([s for s, _ in r], t + 1e-9)
+    if i >= len(r):
+        return r[-1][1]
+    (a, y), (b, z) = r[i - 1], r[i]
+    return y + (z - y) * (t - a) / (b - a)
+
+
+def pace(r, start, best=0):
+    """The pace of the last twelve months, a year; of five months at least, else None. start: from when it counts (a record stands until it is broken)."""
+    t0, z0 = (start, r[-1][1]) if best else r[-1]
+    span = min(1.0, t0 - r[0][0])
+    if span < 0.42:
+        return None
+    if best:
+        back = [z for t, z in r if t <= t0 - span + 1e-9]
+        z1 = back[-1] if back else r[0][1]
+    else:
+        z1 = when(r, t0 - span)
+    return (z0 - z1) / span
+
+
+def usual(r):
+    t0 = r[-1][0]
+    p = [q for q in r if q[0] >= t0 - 3.0]
+    s = [(b[1] - a[1]) / (b[0] - a[0]) for i, a in enumerate(p) for b in p[i + 1:] if b[0] - a[0] >= 0.25]
+    return statistics.median(s) if len(p) >= 4 and s and p[-1][0] - p[0][0] >= 1.0 else None
+
+
+def say(law, line, clock, target):
+    """What a law says for the target day, on the line's scale, from what stood there on the day of the clock."""
+    r = line.seen(clock)
+    if len(r) < 2:
+        return None
+    start = at(clock) if line.best else r[-1][0]
+    z0, h = r[-1][1], at(target) - start
+    p = pace(r, start, line.best)
+    if law == "stays":
+        return z0
+    if law == "level":
+        last = [z for t, z in r if t > r[-1][0] - 1.0]
+        return statistics.median(last) if len(last) >= 4 and not line.best else z0
+    if law == "usual":
+        u = usual(r)
+        if u is not None:
+            if line.best:                                  # the line through the records, not the last step
+                return max(line.best * z0, line.best * (statistics.median(z - u * t for t, z in r if t >= r[-1][0] - 3.0) + u * at(target))) * line.best
+            return z0 + u * h
+        law = "goes-on"
+    if p is None:
+        return None
+    if law == "goes-on":
+        return z0 + p * h
+    if law == "half":
+        return z0 + 0.5 * p * h
+    if law == "fades":
+        return z0 + p * (1 - 2 ** -h) / math.log(2)
+    raise ValueError(law)
+
+
+def step(line, clock):
+    """The line's usual change in half a year before the clock."""
+    r = line.seen(clock)
+    if len(r) < 3:
+        return None
+    ends, t = [], r[-1][0]
+    while t - 0.5 >= r[0][0] - 1e-9 and len(ends) < 8:
+        a, b = when(r, t - 0.5), when(r, t)
+        ends.append(abs(b - a))
+        t -= 0.25
+    return max(statistics.median(ends), 1e-4) if len(ends) >= 2 else None
+
+
+def cases(lines):
+    """One row for each line and clock: what each law said, what came, the usual step."""
+    rows = []
+    for x in lines:
+        for clock, target in CLOCKS:
+            if target == TODAY:                            # half a year ago: the newest value there is counts, if it is three months younger than the clock
+                newest = max((d for d, _, k in x.rows if k <= TODAY), default=None) if not x.best else TODAY
+                if newest is None or (newest - clock).days < 90:
+                    continue
+                target = min(target, newest)
+            truth, s = x.truth(target), step(x, clock)
+            s = s and s * math.sqrt((at(target) - at(clock)) / 0.5)
+            said = {law: say(law, x, clock, target) for law in LAWS}
+            if truth is None or s is None or any(v is None for v in said.values()):
+                continue
+            old = at(CLOCKS[0][0]) - at(x.rows[0][0]) >= 1.0 and len([1 for d, _, k in x.rows if k <= CLOCKS[0][0]]) >= 4
+            rows.append({"line": x.id, "kind": x.kind, "clock": clock, "truth": truth, "step": s, "said": said, "old": old})
+    return rows
+
+
+def miss(row, law):
+    return min(abs(row["said"][law] - row["truth"]) / row["step"], MOST)
+
+
+def mean(v):
+    v = list(v)
+    return sum(v) / len(v) if v else float("nan")
+
+
+def speaks(kind, rows, leave=None):
+    """The law that speaks for a line of this kind, learned on the others."""
+    named = NAMED[kind]
+    r = [x for x in rows if x["kind"] == kind and x["line"] != leave]
+    if len({x["line"] for x in r}) < 4:
+        return named
+    base, clocks = mean(miss(x, named) for x in r), sorted({x["clock"] for x in r})
+    best = named
+    for law in LAWS:
+        if law == named:
+            continue
+        m = mean(miss(x, law) for x in r)
+        nearer = sum(mean(miss(x, law) for x in r if x["clock"] == c) < mean(miss(x, named) for x in r if x["clock"] == c) for c in clocks)
+        if m <= 0.9 * base and nearer >= math.ceil(len(clocks) * 2 / 3) and (best == named or m < mean(miss(x, best) for x in r)):
+            best = law
+    return best
+
+
+def width(line_id, kind, law, rows, clock=None):
+    """How far this law misses for this line, in its usual steps: its own misses, drawn toward those of its kind. clock: only what was known before it."""
+    r = [x for x in rows if x["kind"] == kind and (clock is None or x["clock"] < clock)]
+    own = [(x["said"][law] - x["truth"]) / x["step"] for x in r if x["line"] == line_id]
+    other = [(x["said"][law] - x["truth"]) / x["step"] for x in r if x["line"] != line_id]
+    other = other or [(x["said"][law] - x["truth"]) / x["step"] for x in rows if x["line"] != line_id]
+    clip = lambda v: max(-MOST, min(MOST, v))
+    kind_ms = mean(clip(v) ** 2 for v in other) if other else 1.0
+    return math.sqrt((sum(clip(v) ** 2 for v in own) + 3 * kind_ms) / (len(own) + 3))
+
+
+def quantiles(rows, factor=None):
+    """How many widths hold 50 and 80 of 100 truths, each line judged without itself."""
+    z = []
+    for x in rows:
+        law = speaks(x["kind"], rows, x["line"])
+        z.append(abs(x["said"][law] - x["truth"]) / x["step"] / width(None, x["kind"], law, [y for y in rows if y["line"] != x["line"]]))
+    z.sort()
+    pick = lambda q: z[min(len(z) - 1, max(0, math.ceil(q * len(z)) - 1))]
+    return pick(0.5), pick(0.8), len(z)
+
+
+def forecast(line, rows, q50, q80, clock=TODAY, target=TARGET, law=None):
+    law = law or speaks(line.kind, rows, line.id)
+    z, s = say(law, line, clock, target), step(line, clock)
+    if z is None or s is None:
+        law, z = "stays", say("stays", line, clock, target)
+        if z is None:
+            return None
+        s = s or mean(x["step"] for x in rows if x["kind"] == line.kind)
+    w = width(line.id, line.kind, law, rows) * s
+    low = lambda q: z - q * w
+    high = lambda q: z + q * w
+    lo80, hi80, lo50, hi50 = low(q80), high(q80), low(q50), high(q50)
+    if line.best:                                          # a record is never taken back
+        z0 = line.seen(clock)[-1][1]
+        clip = lambda v: line.best * max(line.best * v, line.best * z0)
+        lo80, hi80, lo50, hi50, z = clip(lo80), clip(hi80), clip(lo50), clip(hi50), clip(z)
+    v = lambda a: out(a, line.scale)
+    return {"law": law, "now": v(line.seen(clock)[-1][1]), "middle": v(z), "half": sorted((v(lo50), v(hi50))), "eighty": sorted((v(lo80), v(hi80))), "width": w, "z": z, "q": (q50, q80)}
+
+
+def beyond(line, f, mark):
+    """The chance that the line ends above a mark: from its middle and range, with tails a little fatter than a bell."""
+    z, m = f["z"], into(mark, line.scale)
+    s = f["q"][1] * f["width"] / 1.476                     # Student's t with five degrees holds 80 of 100 within 1.476
+    x = (z - m) / s
+    # its distribution function, in closed form for five degrees
+    t = math.atan(x / math.sqrt(5))
+    p = 0.5 + (t + math.sin(t) * math.cos(t) * (1 + 2 / 3 * math.cos(t) ** 2)) / math.pi
+    return min(max(p, 0.01), 0.99)
+
+
+def load():
+    kinds = json.loads((HERE / "kinds.json").read_text(encoding="utf-8"))
+    lines = []
+    for p in sorted((HERE / "data").glob("P*.json")):
+        for x in json.loads(p.read_text(encoding="utf-8"))["lines"]:
+            k = kinds.get(x["id"])
+            if k is None:
+                sys.exit(f"{x['id']}: no kind given in kinds.json")
+            if "left_out" in k:
+                continue
+            lines.append(Line(x["id"], x["name"], k["kind"], k["scale"], k.get("freq", x["freq"]), x["points"], k.get("best", 0), x["unit"]))
+    return lines
+
+
+def report(lines, show=True):
+    rows = cases(lines)
+    tell = print if show else (lambda *a: None)
+    tell(f"{len(lines)} lines, {len(rows)} cases at {len({r['clock'] for r in rows})} clocks\n")
+    tell("kind      lines cases " + "".join(f"{l:>9}" for l in LAWS) + "   named      speaks")
+    for k in NAMED:
+        r = [x for x in rows if x["kind"] == k]
+        if r:
+            tell(f"{k:<9} {len({x['line'] for x in r}):>5} {len(r):>5} " + "".join(f"{mean(miss(x, l) for x in r):>9.2f}" for l in LAWS) + f"   {NAMED[k]:<10} {speaks(k, rows)}")
+    tell("all              " + "".join(f"{mean(miss(x, l) for x in rows):>9.2f}" for l in LAWS))
+    named = mean(miss(x, NAMED[x["kind"]]) for x in rows)
+    plain = min(mean(miss(x, "stays") for x in rows), mean(miss(x, "goes-on") for x in rows))
+    old = [x for x in rows if x["old"]]
+    tell(f"\nN1 named laws {named:.3f}, better of the two plain ones {plain:.3f}: {100 * named / plain:.0f} of 100 -> {'stands' if named <= 0.95 * plain else 'falls'}")
+    if old:
+        o = mean(miss(x, NAMED[x["kind"]]) for x in old) / min(mean(miss(x, "stays") for x in old), mean(miss(x, "goes-on") for x in old))
+        tell(f"   on the {len({x['line'] for x in old})} lines that had a year of points at the end of 2023: {100 * o:.0f} of 100")
+    a = [x for x in rows if x["kind"] == "ability"]
+    if a:
+        share, lean = mean(miss(x, "usual") for x in a) / mean(miss(x, "stays") for x in a), mean((x["said"]["usual"] - x["truth"]) / x["step"] for x in a)
+        tell(f"N2 ability: usual {100 * share:.0f} of 100 of stays, too high by {lean:+.2f} steps on average -> {'stands' if share <= 0.75 and lean <= 0.5 else 'falls'}")
+    q50, q80, n = quantiles(rows)
+    last = CLOCKS[-1][0]
+    early = [x for x in rows if x["clock"] < last]
+    held = []
+    if early and len({x["clock"] for x in early}) > 1:
+        e50, e80, _ = quantiles(early)
+        for x in rows:
+            if x["clock"] == last:
+                law = speaks(x["kind"], early, x["line"])
+                held.append(abs(x["said"][law] - x["truth"]) <= e80 * width(x["line"], x["kind"], law, early) * x["step"])
+        tell(f"N3 ranges made on 30 June 2026 held {100 * mean(held):.0f} of 100 ({len(held)} lines) -> {'stands' if 0.7 <= mean(held) <= 0.9 else 'falls'}")
+    tell(f"ranges: {q50:.2f} and {q80:.2f} widths hold 50 and 80 of 100 ({n} cases)\n")
+    return rows, q50, q80
+
+
+def main():
+    lines = load()
+    rows, q50, q80 = report(lines)
+    out_, short = {}, lambda v: f"{v:,.3g}" if abs(v) < 1000 else f"{v:,.0f}"
+    for x in lines:
+        f = forecast(x, rows, q50, q80)
+        if f:
+            out_[x.id] = {"name": x.name, "unit": x.unit, "kind": x.kind, **{k: f[k] for k in ("law", "now", "middle", "half", "eighty")}}
+            print(f"{x.id:<28} {f['law']:<8} {short(f['now']):>9} -> {short(f['middle']):>9}   ({short(f['eighty'][0])} to {short(f['eighty'][1])}) {x.unit}")
+    (HERE / "forecasts.json").write_text(json.dumps(out_, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def made_up():
+    """Lines whose law is known: the right law must win, the ranges must hold."""
+    import random
+    rng = random.Random(28)
+    months = [datetime.date(y, m, 28) for y in range(2021, 2027) for m in range(1, 13) if datetime.date(y, m, 28) < datetime.date(2026, 11, 30)]
+    lines = []
+    for i in range(12):
+        a, g, s = rng.uniform(1, 5), rng.uniform(0.3, 1.2), 0.02
+        lines.append(Line(f"steady-{i}", "", "cheaper", "log", "month", [{"d": str(d), "v": math.exp(a + g * (at(d) - 2021) + rng.gauss(0, s))} for d in months]))
+        w, walk = rng.uniform(1, 5), []
+        for d in months:
+            w += rng.gauss(0, 0.05)
+            walk.append({"d": str(d), "v": math.exp(w)})
+        lines.append(Line(f"walk-{i}", "", "price", "log", "month", walk))
+        lines.append(Line(f"noise-{i}", "", "count", "log", "month", [{"d": str(d), "v": math.exp(4 + rng.gauss(0, 0.3))} for d in months]))
+        z, rec = 0.0, []
+        for d in months:
+            if rng.random() < 0.35:
+                z = max(z, 1.4 * (at(d) - 2021) + rng.gauss(0, 0.25))
+            rec.append({"d": str(d), "v": math.exp(z)})
+        lines.append(Line(f"record-{i}", "", "ability", "log", "by model", rec, best=1))
+    rows, q50, q80 = report(lines)
+    by = lambda k, l: mean(miss(x, l) for x in rows if x["kind"] == k)
+    assert by("cheaper", "usual") < 0.4 * by("cheaper", "stays"), "a steady line must be foretold by its usual pace"
+    assert by("price", "stays") < by("price", "goes-on"), "a walk must be foretold by standing still"
+    assert by("count", "level") < 0.85 * by("count", "stays"), "noise must be foretold by its middle"
+    assert by("ability", "usual") < 0.7 * by("ability", "stays"), "records that come at a pace must be foretold by it"
+    x = lines[0]
+    f = forecast(x, rows, q50, q80)
+    assert f["eighty"][0] <= f["half"][0] <= f["middle"] <= f["half"][1] <= f["eighty"][1]
+    assert abs(beyond(x, f, f["middle"]) - 0.5) < 1e-9 and abs(beyond(x, f, f["eighty"][1]) - 0.1) < 0.002, "the chance and the range must say the same"
+    assert day("2026-Q3") == datetime.date(2026, 9, 30) and day("2026-02") == datetime.date(2026, 2, 28) and day("2025") == datetime.date(2025, 12, 31)
+    late = Line("late", "", "money", "log", "quarter", [{"d": "2025-03-31", "v": 1}, {"d": "2025-06-30", "v": 2, "known": "2025-08-01"}])
+    assert len(late.seen(datetime.date(2025, 7, 1))) == 1, "nothing may be seen before it was known"
+    print("made-up lines: every law wins where it should, nothing is seen too early")
+
+
+if __name__ == "__main__":
+    if "--try" in sys.argv:
+        made_up()
+    elif "--line" in sys.argv:
+        lines = load()
+        rows, q50, q80 = report(lines, show=False)
+        x = next(l for l in lines if l.id == sys.argv[sys.argv.index("--line") + 1])
+        for t, z in x.seen(TODAY):
+            print(f"  {t:.2f}  {out(z, x.scale):,.4g}")
+        print({law: round(out(v, x.scale), 3) for law in LAWS if (v := say(law, x, TODAY, TARGET)) is not None}, forecast(x, rows, q50, q80))
+    else:
+        main()

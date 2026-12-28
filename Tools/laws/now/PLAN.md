@@ -1,0 +1,61 @@
+# The next six months: 1 January to 30 June 2027
+
+*Track 1, 28 December 2026, a quarter to nine in the morning. Written, with the program [now.py](now.py), before I had read one of the lines that are being gathered for it (order [R28](../../../Docs/handoff/orders/R28-the-next-six-months.md)), and committed at once. What is changed later stands at the end, with the hour and the reason.*
+
+**What the owner asked.** First a very accurate picture of where the lines stand. Then those whose forecasts have come true. Then forward: where are we in six months?
+
+## 1. The lines
+
+Whoever gathers does not forecast. Each line comes with the day a value is for and the day it was known. I give each line a **kind** and a **scale** from its name alone, before any score, in [kinds.json](kinds.json); a line that cannot be used is named there with the reason.
+
+| Kind | What it is | Scale | The law I name for it, and why |
+| --- | --- | --- | --- |
+| `ability` | what the best machine can do, how much computing went into it | logarithm; the best so far | `usual`: many labs push at once, a single release says little, so the pace of three years knows more than that of the last months |
+| `score` | the best mark on a test with a ceiling | log of done to not done; the best so far | `goes-on` |
+| `cheaper` | the price of a thing that is learned to be made | logarithm | `usual` |
+| `money` | sales, income, spending of firms | logarithm | `fades`: whoever has doubled cannot double for ever; growth in per cent falls as the thing grows |
+| `use` | how many, or what share, use it | log of done to not done for shares, logarithm for heads | `fades` |
+| `price` | what markets set every day: shares, oil, gold, currencies, interest on bonds | logarithm; plain for interest | `stays`: if one knew better, somebody would have bought already |
+| `rate` | unemployment, price rises, growth, interest set by a bank | plain | `stays` |
+| `count` | noisy counts by the month: job cuts, new firms, adverts | logarithm | `level`: the middle of the last twelve months |
+
+## 2. Six laws, no more
+
+`stays` (as it was last known) · `goes-on` (the pace of the last twelve months) · `half` (half that pace) · `fades` (that pace, which halves every twelve months) · `usual` (the middle of all paces between pairs of points in the last three years) · `level` (the middle of the last twelve months). No law has a number that is fitted by anybody. On 5,801 lines of thirteen kinds the laws with the fewest knobs foretold best ([RESULT.md](../clock/RESULT.md)); that is why there is nothing cleverer here.
+
+## 3. Tried on yesterday first
+
+The clock is set to the ends of December 2023, June 2024, December 2024, June 2025, December 2025 and June 2026, each time six months ahead, with nothing that became known later. For the last of them the truth is the newest value there is, if it lies at least three months after the clock. A miss is measured in the line's own usual half-year step (for a shorter time in as much less as the root of time says), at most five steps are counted.
+
+**Who speaks for a line today:** the law I named for its kind, unless on the *other* lines of that kind another law missed by at least 10 in 100 less **and** was nearer in at least four of the six clocks (or two thirds, if there are fewer). Kinds with fewer than four other lines keep the named law.
+
+**Ranges.** From the misses of the law that speaks: the line's own, drawn toward those of its kind (as if three more had been seen). They are widened by one factor until 80 of 100 truths at past clocks lie inside the range that was made without the line itself.
+
+| | Question | It stands if | My chance |
+| --- | --- | --- | --- |
+| N1 | Are my names for the kinds worth anything? | over all lines and clocks the named laws miss at most 95 of 100 of the better of `stays` and `goes-on` | 45 |
+| N2 | Does what machines can do go on at its usual pace? | in `ability`, `usual` misses at most 75 of 100 of `stays`, and it was not too high on average by more than half a step | 65 |
+| N3 | Are the ranges honest? | those made on 30 June 2026 hold between 70 and 90 of 100 of what is known today | 55 |
+
+**What spoils this test, and I cannot mend it.** The lines were picked today, because people speak of them; people speak of what has grown. So "it goes on" looks better at past clocks than it was for somebody who stood there. I say this wherever the numbers are shown, print the result for lines that already had a year of points at the end of 2023 apart, and expect to be a little too high in 2027.
+
+## 4. Questions with yes or no
+
+Forty to sixty, written after the lines are read, before any chance is worked out, each with the place where its truth will stand and a rule for odd cases ([questions.py](questions.py)). The chance comes
+
+- from the line, if there is one: the share of its range beyond the mark;
+- else from a counted share: how often such a thing happened in half a year before;
+- **where real money is staked on it** (Polymarket, Kalshi, futures) or somebody with a counted good record has spoken: the mean of all in log odds, the market with weight 2, each such forecaster with 1, our own number with 1. Fixed here, because markets and the best forecasting groups have the longest good records and we have none on such questions.
+
+What each said alone is locked too, so that at the end one sees who was worth listening to.
+
+| | Question for July 2027 | It stands if | My chance |
+| --- | --- | --- | --- |
+| N4 | Was the mean of all better than our own number alone? | smaller mean squared miss over the questions both have answered | 70 |
+| N5 | Were we too high on machines? | more than half of the `ability`, `score` and `use` lines end under our middle | 60 |
+
+## 5. Locked
+
+`forecasts-2027-06.json` with its fingerprint before 1 January 2027 is over, after a second reader has worked out ten lines and ten chances anew. It is never written again. In July and August 2027 [settle.py](settle.py) counts. No advice what to buy; no word on any person's health or death.
+
+## Changes

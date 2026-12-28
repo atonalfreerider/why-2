@@ -506,14 +506,17 @@ namespace Why.Frontier
         {
             get
             {
-                // under the words at the top and a row more: who works there
-                if (ChainRoot.Upright) return new Rect(0.07f, 0.425f, 0.86f, 0.335f);
+                // under the words at the top and all rows below them
+                if (ChainRoot.Upright) return new Rect(0.07f, 0.425f, 0.86f, Mathf.Min(0.335f, Top - 0.425f));
                 float wide = 1080 * ScreenLayout.Aspect, words = (UI.ChainReasons.Words + 16) / wide, to = 1 - (UI.ChainReasons.Column + 96) / wide;
                 // where the screen is not much broader than high there is no room between them: it stands under the words at the left
                 float from = Mathf.Clamp(to - Room / wide, 0.03f, words), under = 6 * (words - from), low = Mathf.Lerp(0.125f, 0.185f, under);
                 return new Rect(from, low, to - from, Mathf.Lerp(0.90f, 0.74f, under) - low);
             }
         }
+
+        /// <summary>On a screen held upright: as high as the names of the picture may come under the card's words, from the foot of the screen.</summary>
+        static float Top => ChainState.Picked == null ? 0.76f : 1 - UI.ChainReasons.HeadOf(ChainState.Picked) - 0.012f;
 
         /// <summary>Turned so far to the side when the picked crown lies behind something higher.</summary>
         static readonly float[] Sides = { 0, 14, -14, 28, -28, 42, -42 };
@@ -547,6 +550,9 @@ namespace Why.Frontier
 
         /// <summary>The camera went to the picked crown itself.</summary>
         internal static bool Near => near;
+
+        /// <summary>It is about to fly to what was picked last.</summary>
+        internal static bool Due => wait >= 0;
 
         /// <summary>To the picked crown itself, or back from it to its chain.</summary>
         internal static void Closer(bool crown)
@@ -630,7 +636,7 @@ namespace Why.Frontier
             float least = ChainState.Chain.Count == 0 ? 0.8f : Nearest;
             CameraPose pose = Fit(Part, Side(), least * ChainRoot.Far, Farthest * ChainRoot.Far);
             // under a firm lies its land (ChainLandLayer)
-            return ChainLandLayer.Takes(ChainState.Picked) ? ChainLandLayer.Room(pose, places, ChainRoot.Upright ? 0.28f : 0.425f) : pose;
+            return ChainLandLayer.Takes(ChainState.Picked) ? ChainLandLayer.Room(pose, places, ChainRoot.Upright ? Top - 0.5f : 0.425f) : pose;
         }
 
         /// <summary>One crown, as large as it can be without filling the screen.</summary>

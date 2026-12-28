@@ -306,6 +306,7 @@ namespace Why.UI
         public override void Init(GraphRoot graphRoot)
         {
             root = graphRoot;
+            only = this;
             Open = false;
             kept.Clear();
             passing.Clear();
@@ -674,8 +675,8 @@ namespace Why.UI
             foreach (Transform t in new Transform[] { land.Rect, facts[0].transform, facts[1].transform, unknown.transform, stays.transform, bar, usualText.transform, moat.Rect, stopRect, more.Rect, ahead.Rect, moreShade.transform.parent })
                 t.SetParent(upright ? inner : who, false);
             foreach (Reason r in reasons) r.Rect.SetParent(upright ? inner : content, false);
-            title.fontSize = Title.Length > 22 ? upright ? 23 : 27 : upright ? 28 : 34;
-            does.fontSize = upright ? 16.5f : 19;
+            title.fontSize = TitleSize(Title, upright);
+            does.fontSize = upright ? DoesTall : 19;
             over.fontSize = under.fontSize = upright ? 14.5f : 17;
             foreach (FrontierWord c in crumbs) c.Reach = upright ? 9 : 3;
             Path();
@@ -1001,8 +1002,7 @@ namespace Why.UI
         void Tall(Vector2 size, float safeTop, float safeFoot)
         {
             const float m = HudKit.PortraitMargin;
-            // in a year of the past its figure stands at the right
-            float width = size.x - 2 * m - (ChainState.Net.Today ? 0 : 150), y;
+            float width = TallWide(size), y;
             LayPath(PathFrom, RowTall - NameTall);
             y = Put(title, 0, 0, width) + 1;
             y += Put(does, 0, y, width);
@@ -1056,6 +1056,33 @@ namespace Why.UI
         /// <summary>
         /// The two lines at the height of the picked one; on a narrow screen each in two short ones. They stand at the left edge only if
         /// nothing that lights up stands or falls there, seen from where the camera goes.
+        /// <summary>
+        /// On a screen held upright: how far down from its top the words about a thing will reach, with the rows that others write under
+        /// them, in heights of the screen. The camera asks before they are written.
+        /// </summary>
+        internal static float HeadOf(ChainNet.Node n)
+        {
+            if (only == null) return 0;
+            Vector2 size = UiFactory.CanvasSize;
+            HudKit.SafeInsets(UiFactory.CanvasScale, out _, out float safeTop);
+            string name = ChainWords.Title(n);
+            // the words there now may be those of another thing, still fading
+            (float a, float b) = (only.title.fontSize, only.does.fontSize);
+            (only.title.fontSize, only.does.fontSize) = (TitleSize(name, true), DoesTall);
+            float width = TallWide(size), y = HudKit.Measure(only.title, name, width).y + 1 + HudKit.Measure(only.does, ChainWords.WhatItDoes(n) + ChainWords.Held(n), width).y;
+            (only.title.fontSize, only.does.fontSize) = (a, b);
+            return (NameTall + safeTop + y + Mathf.Max(ChainShiftPanel.Under(n), PersonDoor.Lines(n))) / size.y;
+        }
+
+        static ChainReasons only;
+
+        const float DoesTall = 16.5f;
+
+        static float TitleSize(string name, bool upright) => name.Length > 22 ? upright ? 23 : 27 : upright ? 28 : 34;
+
+        /// <summary>How wide the words about the picked thing may be on a screen held upright: in a year of the past its figure stands at the right.</summary>
+        static float TallWide(Vector2 size) => size.x - 2 * HudKit.PortraitMargin - (ChainState.Net.Today ? 0 : 150);
+
         /// </summary>
         void LayLevel(Vector2 size, CameraPose pose)
         {

@@ -75,6 +75,18 @@ namespace Why.Frontier
 
         static float Line(ChainNet.Node node) => ChainReasons.Foot + (PersonRoot.Upright ? UnderUpright : Under) + High * Between(node);
 
+        /// <summary>How far under the words of its card this line will reach, before it is written; 0: nobody is known to work there.</summary>
+        internal static float Lines(ChainNet.Node node)
+        {
+            if (PersonState.Net == null || !ChainState.Net.Today) return 0;
+            foreach (PersonNet.Work w in PersonState.Net.Works)
+            {
+                if (w.Person && w.at == node.id) return Line(node) - ChainReasons.Foot + 13;
+            }
+
+            return 0;
+        }
+
         /// <summary>Those who work at this crown, the best known first.</summary>
         void Name(ChainNet.Node node)
         {

@@ -254,6 +254,9 @@ def forecast(line, rows, q50, q80, clock=TODAY, target=TARGET, law=None):
             return None
         s = s or mean(x["step"] for x in rows if x["kind"] == line.kind)
     w = width(line.id, line.kind, law, rows) * s
+    if clock == TODAY and target < TARGET:                 # a nearer day is known better, by the root of the time since the newest count (a record: since today)
+        start = at(clock) if line.best else line.seen(clock)[-1][0]
+        w *= math.sqrt(max(at(target) - start, 1 / 365) / (at(TARGET) - start))
     low = lambda q: z - q * w
     high = lambda q: z + q * w
     lo80, hi80, lo50, hi50 = low(q80), high(q80), low(q50), high(q50)

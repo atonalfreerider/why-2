@@ -8,12 +8,15 @@
 The truths are written by hand into truth.json: {"<id>": {"came": a number, or 1 or 0, "on": "day it was read", "where": "address", "note": ""}, ...}
 
 Rules for odd cases, fixed before anything is known:
-  a line is counted for 30 June 2027      the value for the quarter, month or week that holds that day, as first published; for a record the best published up to that day
+  a line is counted for 30 June 2027      the value for the quarter, month or week that ends on that day, as first published; for a record the best published up to that day
+  no count ends on that day               the straight line, on the line's own scale, between the last count before it and the first after it (NVIDIA, Micron, Broadcom ...):
+                                          then "came" is a list of two pairs, [["2027-04-25", 130.1], ["2027-07-25", 141.9]]
   a line has another way of counting      the old way if it is still printed; else the new number is put on the old scale by the last value that has both; else struck out
   a firm is bought, merged or split       its lines are struck out ("came": null, with the reason)
   a source is late or gone                the next best public count, named in "where"; if none by 31 December 2027, struck out
   a question's own rule                   stands in the question ("settles") and goes before these
 """
+import datetime
 import hashlib
 import json
 import math
@@ -21,13 +24,17 @@ import pathlib
 import random
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import now                                                 # noqa: E402
+
 HERE = pathlib.Path(__file__).resolve().parent
 FILE, LOCK, TRUTH = HERE / "forecasts-2027-06.json", HERE / "LOCK", HERE / "truth.json"
-LOCKED = ["PLAN.md", "now.py", "kinds.json", "questions.py", "forecasts-2027-06.json"]
+LOCKED = ["PLAN.md", "now.py", "kinds.json", "questions.py", "own.py", "others.json", "reader.json", "forecasts-2027-06.json"]
+END = datetime.date(2027, 6, 30)
 
 
 def prints():
-    names = LOCKED + sorted(str(p.relative_to(HERE)) for p in (HERE / "data").glob("*.json"))
+    names = [n for n in LOCKED if (HERE / n).exists()] + sorted(str(p.relative_to(HERE)) for p in (HERE / "data").glob("*.json"))
     return "".join(f"{hashlib.sha256((HERE / n).read_bytes()).hexdigest()}  {n}\n" for n in names)
 
 
@@ -44,8 +51,18 @@ def mean(v):
     return sum(v) / len(v) if v else float("nan")
 
 
+def on_the_day(i, came):
+    """What it was on 30 June 2027: the count itself, or between two counts on the line's own scale."""
+    if not isinstance(came, list):
+        return came
+    scale = json.loads((HERE / "kinds.json").read_text(encoding="utf-8"))[i]["scale"]
+    (a, y), (b, z) = ((now.day(d), now.into(v, scale)) for d, v in came)
+    assert a <= END <= b, f"{i}: 30 June does not lie between {a} and {b}"
+    return now.out(y + (z - y) * ((END - a).days / max((b - a).days, 1)), scale)
+
+
 def count(book, truth):
-    lines = [(i, x, truth[i]["came"]) for i, x in book["lines"].items() if truth.get(i, {}).get("came") is not None]
+    lines = [(i, x, on_the_day(i, truth[i]["came"])) for i, x in book["lines"].items() if truth.get(i, {}).get("came") is not None]
     asked = [(q, truth[q["id"]]["came"]) for q in book["questions"] if truth.get(q["id"], {}).get("came") is not None]
     struck = [i for i, t in truth.items() if t.get("came") is None]
     out = {"lines": len(lines), "questions": len(asked), "struck": struck}

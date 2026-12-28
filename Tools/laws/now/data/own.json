@@ -1,18 +1,18 @@
 {
  "leaders": {
-  "p": 0.133,
+  "p": 0.183,
   "asks": "at least 27 of 29",
-  "middle": 25.1,
+  "middle": 25.3,
   "each": {
    "IND": 0.9,
    "CHN": 0.959,
    "USA": 0.961,
    "IDN": 0.961,
    "PAK": 0.948,
-   "NGA": 0.52,
+   "NGA": 0.766,
    "BRA": 0.961,
    "BGD": 0.948,
-   "RUS": 0.959,
+   "RUS": 0.941,
    "ETH": 0.948,
    "MEX": 0.961,
    "JPN": 0.9,
@@ -34,6 +34,6 @@
    "TWN": 0.961,
    "NLD": 0.9
   },
-  "law": "the calendar of elections, as in Tools/laws/today/heads.py, for 30 June 2027"
+  "law": "the calendar of elections, as in Tools/laws/today/heads.py, for 30 June 2027; for Nigeria and Russia with what markets say"
  }
 }

@@ -59,7 +59,7 @@ ask("rent-june", G, "An hour on an H100 chip costs more than 3 dollars at the en
 G = "The money"
 ask("anthropic-150", G, "Anthropic takes in at a pace of 150 billion dollars a year or more.", "Anthropic's filings and results", odd=SAID, line="rev-anthropic", over=150)
 ask("openai-75", G, "OpenAI takes in at a pace of 75 billion dollars a year or more.", "OpenAI, or Epoch AI's collection of reports", odd=SAID, line="rev-openai", over=75)
-ask("openai-listed", G, "Shares of OpenAI are traded on an exchange.", "The exchange", odd="A first day of trading. The markets' own rules differ a little and go before this.", market=["openai-poly", "openai-kalshi"])
+ask("openai-listed", G, "Shares of OpenAI are traded on an exchange.", "The exchange", odd="A first day of trading. The market's own rule goes before this.", promise="listing", market=["openai-poly"])
 ask("nvidia-140", G, "NVIDIA sells 140 billion dollars or more to data centres in the quarter that ends in April 2027.", "NVIDIA's results in May 2027", by="2027-04-25", odd=FIRST, line="nvda-dc", over=140)
 ask("builders-250", G, "Microsoft, Alphabet, Amazon and Meta spend 250 billion dollars or more on building in January to March 2027.", "Their results in April 2027, counted as in the line", by="2027-03-31", odd=FIRST, line="capex-four", over=250)
 ask("builders-less", G, "The four spend less in January to March 2027 than in July to September 2026.", "The same", by="2027-03-31", odd=FIRST, line="capex-four", under="2026-09-30")
@@ -72,7 +72,7 @@ ask("turbines", G, "GE Vernova has orders for 230 billion dollars or more in its
 G = "Power and matter"
 ask("more-power", G, "The United States made at least 3 per cent more electricity in the twelve months to April 2027 than in the twelve before.", "EIA, Electric Power Monthly of June 2027", by="2027-04-30", odd=FIRST, line="us-electricity-generation", over=(3, "2026-04-30"))
 ask("dearer-power", G, "American homes pay at least 5 per cent more for a unit of electricity in April 2027 than a year before.", "EIA, the same", by="2027-04-30", odd=FIRST, line="us-price-homes", over=5)
-ask("oil-80", G, "A barrel of Brent costs more than 80 dollars on the last trading day of June.", "ICE, front month at the close", line="brent", over=80, futures=("brent-jun", "price"))
+ask("oil-80", G, "A barrel of Brent costs more than 80 dollars on the last trading day of June.", "ICE, front month at the close", line="brent", over=80, futures="brent-jun")
 ask("china-cars", G, "Two of three new vehicles sold in China in May 2027 run on batteries, at least in part.", "China Association of Automobile Manufacturers", by="2027-05-31", odd=FIRST, line="ev_share_cn", over=66.7)
 
 # ---- Work
@@ -97,7 +97,7 @@ ask("tesla-owners", G, "Cars of private owners join Tesla's fleet of robot taxis
 
 # ---- States
 G = "States"
-ask("fed-475", G, "The American central bank's upper rate is 4.75 per cent or more after the meeting of 9 June.", "Federal Reserve", by="2027-06-09", line="rate_fed", over=4.7, futures=("fed-jun", "rate"))
+ask("fed-475", G, "The American central bank's upper rate is 4.75 per cent or more after the meeting of 9 June.", "Federal Reserve", by="2027-06-09", line="rate_fed", over=4.7, market=["fed-june"])
 ask("bond-5", G, "Ten-year American bonds pay 5 per cent or more on the last trading day of June.", "US Treasury, par yield", line="ust10", over=5)
 ask("prices-35", G, "American consumer prices are 3.5 per cent or more above a year before in May 2027.", "BLS, report of June 2027", by="2027-05-31", odd=FIRST, line="cpi_us", over=3.5)
 ask("growth-2", G, "The American economy grew by more than 2.0 per cent a year in January to March 2027.", "BEA, first estimate of 29 April", by="2027-03-31", odd=FIRST, market=["gdp-q1"])
@@ -111,7 +111,7 @@ ask("one-ai-law", G, "A federal law that sets the AI laws of the American states
 
 # ---- Prices
 G = "Prices"
-ask("shares-fall", G, "American shares close at least once a fifth below their highest close before.", "S&P 500, daily closes from 28 December 2026", odd="The highest close ever up to that day.", share=(11, 153, "half-years since 1950 in which such a fall was reached for the first time"), swing=("vix6m", 0.8))
+ask("shares-fall", G, "American shares close at least once a fifth below their highest close before.", "S&P 500, daily closes from 28 December 2026", odd="The highest close ever up to that day.", share=(11, 154, "half-years since 1950 in which such a fall was reached for the first time"), swing=("vix6m", 0.8))
 ask("bitcoin-50", G, "A bitcoin costs more than 50,000 dollars at the end of 30 June.", "Coinbase, midnight UTC", line="bitcoin", over=50000)
 ask("gold-4000", G, "An ounce of gold costs 4,000 dollars or more on the last trading day of June.", "COMEX, front month at the close", line="gold", over=4000)
 
@@ -185,7 +185,7 @@ class Chances:
         if ps:
             return back(sum(map(into, ps)) / len(ps))
         if "futures" in q:                                 # where the market stands, with our own breadth around it
-            name, what = q["futures"]
+            name = q["futures"]
             x = self.lines[q["line"]]
             f = now.forecast(x, self.rows, self.q50, self.q80, target=now.day(q["by"]))
             f = {**f, "z": now.into(self.market[name]["value"], x.scale)}

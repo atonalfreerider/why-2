@@ -48,8 +48,9 @@ namespace Why.Economy.Layers
         /// <summary>How far the cloud's name stands toward the past from the cloud's center (land units): over the cloud's
         /// past half, which the starting view shows right of the HUD's title panel.</summary>
         const float TitleBack = 24;
-        /// <summary>How many of those whom the other most-followed follow are named and ringed.</summary>
-        const int Named = 8;
+        /// <summary>How many of those whom the other most-followed follow are named and ringed: few, so that the loop's
+        /// words round the cloud keep their room.</summary>
+        const int Named = 4;
         /// <summary>How much of the way from the attention view's eye to its place a name is drawn: the same place on that
         /// view's screen, but in front of the stones and roads that stand before it.</summary>
         const float Near = .55f;
@@ -63,10 +64,24 @@ namespace Why.Economy.Layers
         readonly List<(TextMeshPro text, int person, float fame, float size)> labels = new List<(TextMeshPro, int, float, float)>();
         readonly List<UnityEngine.Object> owned = new List<UnityEngine.Object>();
         /// <summary>The attention view's words: where each stands, its own size and its plate's, in the order they are set.</summary>
-        readonly List<(TextMeshPro text, Vector3 at, float size, Vector2 plate)> said = new List<(TextMeshPro, Vector3, float, Vector2)>();
+        readonly List<(TextMeshPro text, Vector3 at, float size, Vector2 plate, Vector2 beside)> said = new List<(TextMeshPro, Vector3, float, Vector2, Vector2)>();
         readonly List<Rect> placed = new List<Rect>();
         /// <summary>How many of <see cref="said"/> are people's names (they are said before the roads' words).</summary>
         int people;
+        /// <summary>A word of the attention view that says more when pointed at: a named person's (at the stone) or a road's
+        /// of the loop (at the word or along the road).</summary>
+        sealed class Told
+        {
+            public TextMeshPro Text;
+            public Transform Plate;
+            public int Said, Person = -1;
+            public string Brief, Full;
+            public Vector3[] Road;
+            /// <summary>Where the short word showed on the screen (px), so that the word held open does not flicker.</summary>
+            public Rect Spot;
+        }
+        readonly List<Told> told = new List<Told>(8);
+        Told open;
         /// <summary>The camera the words were last set for.</summary>
         (Vector3 pos, Quaternion rot, float aspect) set;
         readonly Strand strand = new Strand { Plate = 5, Gap = .9f, Speed = .3f, Light = .55f, Rim = .45f };
@@ -113,6 +128,8 @@ namespace Why.Economy.Layers
             bool early = land.Year < PlatformYear, social = view == "social";
             bool hidden = view == "mind" || view == "section" || PersonFocus.IsView(view) || view == "mobility" || view == "you" || view == "money" || view == "regimes" || view == "strategy"
                 || view == "capture" || view == "rivers" || view == "foundation" || view == "roots" || view == "companies" || view == "society" || view == "betrayal" || view == "present" || view == "history" || view == "politics" || early && !social
+                // in the class view and the layers the stones are drawn at nothing: names alone would stand on empty slopes
+                || view == "people" || view == "landscape"
                 || view == HillSweepLayer.View && HillSweepLayer.On;
             content.SetActive(!hidden); if (hidden) { HoverPerson = -1; return; }
             float d = Vector3.Distance(rig.Cam.transform.position, frame.World(center));
@@ -212,8 +229,11 @@ namespace Why.Economy.Layers
                 var p = ranked[k]; var stands = Placed[p.Index];
                 float r = Mathf.Max(.4f + Mathf.Sqrt(p.elite) * .32f, size[p.Index] * 1.45f + 1);
                 Halo(rings, stands.at, r, .45f, across, up, white);
-                string named = stands.place == 0 ? p.name + " · " + p.elite : p.name + "\nfollowed by " + p.elite + " of the " + graph + "most-followed accounts";
-                Say(TextLabel(named, stands.at + up * (r + 1.4f), .68f, new Color(.9f, .94f, 1f), SocialLabel, 1), look, pose);
+                string named = p.name + " · " + p.elite, full = p.name + "\nfollowed by " + p.elite + " of the " + graph + "most-followed accounts";
+                var word = TextLabel(named, stands.at, .68f, new Color(.9f, .94f, 1f), SocialLabel, 1);
+                // over its ring, not on its stone
+                word.transform.localPosition += up * (r + .9f + PlateSize(word).y * .34f);
+                Hold(word, look, pose, named, full).Person = p.Index;
             }
             Piece(stars, Part.Stars); Piece(anchors, Part.Anchors); Piece(rings, Part.Elite);
             people = said.Count;
@@ -282,23 +302,32 @@ namespace Why.Economy.Layers
                 creators = programs.Total("influencerMarketing.usCreatorEconomyAdSpend_IAB"), minutes = programs.Total("socialMediaTime.usAdultSocialNetworkUsers_eMarketer");
             var b = new Cut { Fill = .45f }; Color rose = EconomyStyle.Desire, gold = EconomyStyle.Capital;
             float W(double billions) => .7f + Mathf.Log10(1 + (float)Math.Max(0, billions)) * .8f;
-            void Arc(Vector3 a, Vector3 z, Color c, float width, float lift, string text)
+            // into and out of the cloud from below, so the roads' points are not buried among the stones
+            Vector3 under = center + Vector3.down * (CloudRadius * Squash * .7f), round = (firms + platforms + under + people) / 4;
+            var pose = ViewPresets.Get("social").Pose();
+            Quaternion view = Quaternion.Inverse(frame.Rotation) * Quaternion.Euler(pose.Pitch, pose.Yaw, 0);
+            Vector3 right = view * Vector3.right, rise = view * Vector3.up;
+            // a road says its name beside it, on the outer side of the loop, and its sum when pointed at
+            void Arc(Vector3 a, Vector3 z, Color c, float width, float lift, string name, string rest)
             {
                 strand.Clear(); strand.Face = face + Vector3.up * .3f;
-                for (int k = 0; k <= 32; k++) { float t = k / 32f; strand.Add(Vector3.Lerp(a, z, t) + Vector3.up * Mathf.Sin(t * Mathf.PI) * lift, width, c.linear); }
+                var road = new Vector3[33];
+                for (int k = 0; k <= 32; k++) { float t = k / 32f; road[k] = Vector3.Lerp(a, z, t) + Vector3.up * Mathf.Sin(t * Mathf.PI) * lift; strand.Add(road[k], width, c.linear); }
                 // its last plate comes to a point: which way the loop runs
                 strand.Lay(b, point: true);
-                // over the arc's middle, on a plate drawn after the roads
-                var pose = ViewPresets.Get("social").Pose();
-                Say(TextLabel(text, Vector3.Lerp(a, z, .5f) + Vector3.up * (lift + 3.5f), .72f, Color.Lerp(c, Color.white, .45f), SocialLabel, 1),
-                    Quaternion.Inverse(frame.Rotation) * Quaternion.Euler(pose.Pitch, pose.Yaw, 0), pose);
+                Vector3 mid = road[16], way = z - a;
+                Vector2 normal = new Vector2(-Vector3.Dot(way, rise), Vector3.Dot(way, right)).normalized;
+                if (Vector2.Dot(normal, new Vector2(Vector3.Dot(mid - round, right), Vector3.Dot(mid - round, rise))) < 0) normal = -normal;
+                string brief = "<b>" + name + "</b>";
+                var word = TextLabel(brief, mid, .72f, Color.Lerp(c, Color.white, .45f), SocialLabel, 1);
+                // (clear of the road's own plates here; clear by its own size in Arrange, which knows how large it is drawn)
+                word.transform.localPosition += (right * normal.x + rise * normal.y) * (width * .5f + .4f);
+                Hold(word, view, pose, brief, brief + rest, normal).Road = road;
             }
-            // into and out of the cloud from below, so the roads' points are not buried among the stones
-            Vector3 under = center + Vector3.down * (CloudRadius * Squash * .7f);
-            Arc(firms, platforms, gold, W(ads), 10, "<b>ADVERTISING</b> · $" + ads.ToString("0", LandFacts.Ci) + "B of US digital ads\n$" + social.ToString("0", LandFacts.Ci) + "B on social media");
-            Arc(platforms, under, gold, W(creators), 8, "<b>TO THE CREATORS</b> · ≈ $" + creators.ToString("0", LandFacts.Ci) + "B a year");
-            Arc(under, people, rose, W(spending * .01), 6, "<b>ATTENTION</b> · about " + (minutes / 60).ToString("0.0", LandFacts.Ci) + " hours a day on social media");
-            Arc(people, firms, rose, W(spending * .05), 4, "<b>SPENDING</b> · " + LandFacts.Money(spending) + " a year" +
+            Arc(firms, platforms, gold, W(ads), 10, "ADVERTISING", " · $" + ads.ToString("0", LandFacts.Ci) + "B of US digital ads\n$" + social.ToString("0", LandFacts.Ci) + "B on social media");
+            Arc(platforms, under, gold, W(creators), 8, "TO THE CREATORS", " · ≈ $" + creators.ToString("0", LandFacts.Ci) + "B a year");
+            Arc(under, people, rose, W(spending * .01), 6, "ATTENTION", " · about " + (minutes / 60).ToString("0.0", LandFacts.Ci) + " hours a day on social media");
+            Arc(people, firms, rose, W(spending * .05), 4, "SPENDING", " · " + LandFacts.Money(spending) + " a year" +
                 (paid > 0 ? "\n" + LandFacts.Percent(persuaded / paid) + " of the owners' surplus in it sold by persuasion (Jev)" : ""));
             Piece(b, Part.Loop);
         }
@@ -365,13 +394,18 @@ namespace Why.Economy.Layers
                 // upright the sky over the cloud is empty: the people's names (the first set) climb into it, the roads' go down
                 float way = ScreenLayout.IsPortrait && k++ < people ? 1 : -1;
                 Transform t = word.text.transform;
-                t.localPosition = word.at;
+                // from the eye that looks now: from the view's own, a tour that raises the picture left the words high above it
+                t.localPosition = Vector3.Lerp(frame.Local(eye.position), word.at, Near);
                 Legible(rig, t, word.size);
                 Vector3 v = t.position - eye.position; float depth = Vector3.Dot(v, eye.forward);
                 if (depth < 1) continue;
                 // the word's place and its plate's size as tangents of the view (across and up over the depth)
                 Vector2 box = Vector2.Scale(word.plate, t.lossyScale) / depth;
                 float x = Vector3.Dot(v, eye.right) / depth, start = Vector3.Dot(v, eye.up) / depth;
+                // a road's word stands wholly on one side of its road, however large the screen draws it
+                float clear = (Mathf.Abs(word.beside.x) * box.x + Mathf.Abs(word.beside.y) * box.y) * .5f;
+                float shift = word.beside.x * clear;
+                x += shift; start += word.beside.y * clear;
                 // a word whose place is in the picture stays whole in it
                 float inside = Mathf.Abs(x) < edge ? Mathf.Clamp(x, -edge + box.x * .5f, edge - box.x * .5f) : x;
                 var own = new Rect(inside - box.x * .5f, start - box.y * .5f, box.x, box.y);
@@ -383,7 +417,7 @@ namespace Why.Economy.Layers
                         if (own.xMin < q.xMax && q.xMin < own.xMax && own.yMin < q.yMax - 1e-5f && q.yMin < own.yMax - 1e-5f) { own.y = way < 0 ? q.yMin - own.height : q.yMax; moved = true; }
                 }
                 placed.Add(own);
-                t.position += eye.right * ((inside - x) * depth) + eye.up * ((own.center.y - start) * depth);
+                t.position += eye.right * ((inside - x + shift) * depth) + eye.up * ((own.center.y - start + word.beside.y * clear) * depth);
             }
         }
 
@@ -408,9 +442,58 @@ namespace Why.Economy.Layers
                     if (s.z > 0 && d < best) { best = d; HoverPerson = kv.Key; }
                 }
             }
-            // the hovered person's name shows however small or far, over the other names (Tick turns only the names it shows)
-            if (HoverPerson >= 0)
+            bool social = LandView.PresetId == "social";
+            if (social) Open(cam, pointer);
+            // the hovered person's name shows however small or far, over the other names (Tick turns only the names it shows);
+            // one named already in the attention view says more where it stands instead
+            if (HoverPerson >= 0 && !(social && open != null && open.Person == HoverPerson))
                 foreach (var l in labels) if (l.person == HoverPerson) { l.text.gameObject.SetActive(true); l.text.transform.rotation = camT.rotation; Legible(rig, l.text.transform, l.size); }
+        }
+
+        /// <summary>Opens the word pointed at (a named person's stone, a road of the loop or its word) and closes the one
+        /// open before; the words are set anew round it.</summary>
+        void Open(Camera cam, Vector2 pointer)
+        {
+            float near = 12 * Screen.height / 1080f;
+            Told found = null;
+            foreach (var t in told)
+                if (t.Person >= 0 && t.Person == HoverPerson) found = t;
+            if (found == null)
+                foreach (var t in told)
+                {
+                    Vector3 middle = cam.WorldToScreenPoint(t.Text.transform.position);
+                    if (t != open)
+                    {
+                        Vector3 size = Vector3.Scale(t.Plate.localScale, t.Text.transform.lossyScale);
+                        Vector3 corner = cam.WorldToScreenPoint(t.Text.transform.position + (cam.transform.right * size.x + cam.transform.up * size.y) * .5f);
+                        Vector2 half = new Vector2(Mathf.Abs(corner.x - middle.x), Mathf.Abs(corner.y - middle.y));
+                        t.Spot = new Rect((Vector2)middle - half, half * 2);
+                    }
+                    bool on = middle.z > 0 && t.Spot.Contains(pointer);
+                    for (int k = 1; !on && t.Road != null && k < t.Road.Length; k++)
+                    {
+                        Vector3 a = cam.WorldToScreenPoint(frame.World(t.Road[k - 1])), z = cam.WorldToScreenPoint(frame.World(t.Road[k]));
+                        if (a.z <= 0 || z.z <= 0) continue;
+                        Vector2 along = (Vector2)z - (Vector2)a;
+                        float part = Mathf.Clamp01(Vector2.Dot(pointer - (Vector2)a, along) / Mathf.Max(1, along.sqrMagnitude));
+                        on = Vector2.Distance(pointer, (Vector2)a + along * part) < near;
+                    }
+                    if (on) found = t;
+                }
+            if (found == open) return;
+            if (open != null) Write(open, open.Brief);
+            open = found;
+            if (open != null) Write(open, open.Full);
+        }
+
+        void Write(Told t, string text)
+        {
+            t.Text.text = text;
+            t.Plate.localScale = PlateSize(t.Text);
+            var word = said[t.Said];
+            word.plate = PlateSize(t.Text);
+            said[t.Said] = word;
+            set = default;
         }
 
         /// <summary>The force-directed layout crowds its hubs at the center; a radial power spreads the core so stars stay apart.</summary>
@@ -437,17 +520,19 @@ namespace Why.Economy.Layers
 
         TextMeshPro Raised(TextMeshPro t) => plates.Raise(t);
 
-        void Plate(TextMeshPro t) => plates.AttachPlate(t, AddMesh);
+        Transform Plate(TextMeshPro t) => plates.AttachPlate(t, AddMesh);
 
         static Vector3 PlateSize(TextMeshPro t) => WorldLabelPlates.PlateSize(t);
 
         /// <summary>A word of the attention view on a plate over everything, <see cref="Near"/> of the way from that view's eye
         /// to its place (on its screen it stays where and as large as it was), to be set by <see cref="Arrange"/>.</summary>
-        void Say(TextMeshPro t, Quaternion view, CameraPose pose)
+        Told Hold(TextMeshPro t, Quaternion view, CameraPose pose, string brief, string full, Vector2 beside = default)
         {
-            Raised(t); Plate(t);
-            Vector3 eye = frame.Local(pose.Target) - view * Vector3.forward * pose.Distance;
-            said.Add((t, Vector3.Lerp(eye, t.transform.localPosition, Near), t.transform.localScale.x * Near, PlateSize(t)));
+            Raised(t);
+            var word = new Told { Text = t, Plate = Plate(t), Said = said.Count, Brief = brief, Full = full };
+            told.Add(word);
+            said.Add((t, t.transform.localPosition, t.transform.localScale.x * Near, PlateSize(t), beside));
+            return word;
         }
 
         void Clear()
@@ -455,7 +540,7 @@ namespace Why.Economy.Layers
             foreach (var o in owned) if (o) Destroy(o);
             if (content) Destroy(content);
             plates.Clear();
-            owned.Clear(); pieces.Clear(); labels.Clear(); said.Clear(); set = default; content = null; title = null; lastPickLod = -1;
+            owned.Clear(); pieces.Clear(); labels.Clear(); said.Clear(); told.Clear(); open = null; set = default; content = null; title = null; lastPickLod = -1;
         }
 
         void OnDestroy() { Clear(); Placed.Clear(); People = null; HoverPerson = -1; }

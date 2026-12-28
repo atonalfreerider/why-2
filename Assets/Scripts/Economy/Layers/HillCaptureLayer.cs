@@ -115,10 +115,13 @@ namespace Why.Economy.Layers
         /// <summary>The names on the rings, and the pointed or explored industry's words; set only when they change.</summary>
         void Names(string view, bool capture, bool near)
         {
-            int focus = HillExplorer.Industry >= 0 ? HillExplorer.Industry : HillLandscapeLayer.HoverIndustry;
+            // an industry chosen in the explorer, and every name from close by, belong to who keeps the money and to the
+            // layers; elsewhere their captions lay over that view's own subject: only the hill under the pointer speaks
+            bool own = capture || view == "landscape";
+            int focus = own && HillExplorer.Industry >= 0 ? HillExplorer.Industry : HillLandscapeLayer.HoverIndustry;
             // a chosen company's own words stand alone, without its industry's beside them
             if (EconomyViews.Focused(view) || PersonFocus.IsView(view) || HillExplorer.Company >= 0) focus = -1;
-            bool all = near && !EconomyViews.Focused(view) && view != "society" && view != "betrayal" && view != "foundation" && !PersonFocus.IsView(view);
+            bool all = near && own;
             bool any = capture || all || focus >= 0;
             if (focus == namedFocus && all == namedAll && capture == namedCapture && any == namedAny) return;
             namedFocus = focus;
@@ -141,6 +144,9 @@ namespace Why.Economy.Layers
             HillLabels.Set(this, names);
         }
 
+        /// <summary>About how far a ring reaches to the side from its middle, px: its radius from the view's own distance.</summary>
+        static float Beside(double owners) => 8.7f * (.9f + Mathf.Sqrt((float)owners) * .12f) + 60;
+
         HillLabel Name(Bundle b, int rank) => new HillLabel
         {
             Text = LandService.Model.Data.Industries[b.Lead].Name,
@@ -150,7 +156,8 @@ namespace Why.Economy.Layers
             OnTop = true,
             Plate = Roles.Encoded(Roles.InkBacking),
             PixelOffset = new Vector2(0, 14),
-            Fallbacks = new[] { new Vector2(0, 36), new Vector2(0, -40), new Vector2(0, 58), new Vector2(0, -62) }
+            // over or under its ring, else beside it, so that it lies on no neighbour's
+            Fallbacks = new[] { new Vector2(0, 36), new Vector2(0, -40), new Vector2(Beside(b.Owners), 0), new Vector2(-Beside(b.Owners), 0), new Vector2(0, 58), new Vector2(0, -62) }
         };
 
         /// <summary>What the industry under the pointer keeps of households' spending, in words.</summary>
@@ -163,13 +170,14 @@ namespace Why.Economy.Layers
                     " a year from household spending\n" + cents.ToString("F0", LandFacts.Ci) + "¢ of each $ it produces · persuaded " +
                     LandFacts.Percent(model.IndustryPersuaded(j)) + " · locked in " + LandFacts.Percent(model.IndustryLockedIn(j)),
                 At = land.Halo(j) + Vector3.up * 1.2f,
-                Role = LabelRole.Value,
+                // a name's rank, not a number's: among the names a number's words found no place, and the ring lost its own
+                Role = LabelRole.Name,
                 SizePx = 14,
                 Rank = 1000,
                 OnTop = true,
                 Plate = Roles.Encoded(Roles.InkBacking),
                 PixelOffset = new Vector2(0, 30),
-                Fallbacks = new[] { new Vector2(0, -60), new Vector2(0, 70) }
+                Fallbacks = new[] { new Vector2(0, -60), new Vector2(0, 70), new Vector2(190, 0), new Vector2(-190, 0), new Vector2(0, -100) }
             };
         }
 

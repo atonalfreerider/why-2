@@ -209,12 +209,13 @@ namespace Why.Economy
         {
             if (from == null || to == null || ReferenceEquals(from, to)) return false;
             bool moved = to.FixedTarget != from.FixedTarget || to.FixedYaw != from.FixedYaw || to.Pitch != from.Pitch ||
-                         to.Distance != from.Distance || to.PortraitWidth != from.PortraitWidth;
+                         to.Distance != from.Distance || to.PortraitWidth != from.PortraitWidth || to.PortraitTarget != from.PortraitTarget;
             to.FixedTarget = from.FixedTarget;
             to.FixedYaw = from.FixedYaw;
             to.Pitch = from.Pitch;
             to.Distance = from.Distance;
             to.PortraitWidth = from.PortraitWidth;
+            to.PortraitTarget = from.PortraitTarget;
             to.Title = from.Title;
             to.Subtitle = from.Subtitle;
             return moved;

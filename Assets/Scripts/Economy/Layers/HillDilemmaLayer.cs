@@ -348,7 +348,7 @@ namespace Why.Economy.Layers
                 ScreenStage.Align(names[k], seat.Align);
                 ScreenStage.Align(rules[k], seat.Align);
                 names[k].transform.localPosition = V(seat.Words);
-                rules[k].transform.localPosition = V(seat.Words + new Vector2(0, 28));
+                rules[k].transform.localPosition = V(seat.Words + new Vector2(0, Broken(seat) ? 40 : 28));
                 names[k].gameObject.SetActive(there);
                 rules[k].gameObject.SetActive(there);
                 if (!there) continue;
@@ -377,9 +377,13 @@ namespace Why.Economy.Layers
             theirs.transform.localPosition = V(first + new Vector2(-6, 19));
         }
 
-        /// <summary>Where a pair's last moves begin, under the name's two lines.</summary>
-        static Vector2 StripAt(Seat at) =>
-            new Vector2(at.Words.x - (at.Align == TextAlignmentOptions.Left ? 0 : at.Align == TextAlignmentOptions.Right ? Strip * 11 - 2 : Strip * 5.5f), at.Words.y + 46);
+        /// <summary>Upright, the words beside a head (the boss's) have no room for one line before the next head: their rule
+        /// and points stand in two.</summary>
+        bool Broken(Seat at) => layout.Beside && at.Align == TextAlignmentOptions.Left;
+
+        /// <summary>Where a pair's last moves begin, under the name's lines.</summary>
+        Vector2 StripAt(Seat at) =>
+            new Vector2(at.Words.x - (at.Align == TextAlignmentOptions.Left ? 0 : at.Align == TextAlignmentOptions.Right ? Strip * 11 - 2 : Strip * 5.5f), at.Words.y + (Broken(at) ? 70 : 46));
 
         /// <summary>A ring of cut plates lying level, seen a little from above, cut into the piece now being made.</summary>
         void Ring(Vector2 middle, float depth, float inner, float outer, int plates, float from, float share, Color tier, float thick)
@@ -441,7 +445,7 @@ namespace Why.Economy.Layers
                 var seat = k < Seats ? arena.Seats[k] : null;
                 names[k].text = seat != null ? Called(seat.Role) : "You";
                 // theirs are one game's points, yours those of all your games
-                rules[k].text = Rule(seat != null ? seat.Strategy : arena.Strategy, seat == null) + " · " + Whole(seat != null ? seat.TheirScore : arena.Score) + " points" +
+                rules[k].text = Rule(seat != null ? seat.Strategy : arena.Strategy, seat == null) + (Broken(layout.Head[k]) ? "\n" : " · ") + Whole(seat != null ? seat.TheirScore : arena.Score) + " points" +
                                 (seat == null ? " in " + Count(arena.Seats.Length) + " games" : "");
             }
 

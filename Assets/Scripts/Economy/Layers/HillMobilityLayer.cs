@@ -53,7 +53,16 @@ namespace Why.Economy.Layers
         /// both ends ranked among all adults (<see cref="Mobility.Moves"/>), where young adults climb as they leave home;
         /// the "You" panel's odds read this population, by age. The tour always shows the default.</summary>
         public static bool AllAdults;
-        bool builtAll;
+        bool builtAll, builtUpright;
+        float builtTall, builtCard;
+
+        /// <summary>Upright the ladder has a form of its own, laid out in the pixels of a 1080 x 2160 screen: what one of them
+        /// covers at the ladder from this view's distance (270, field of view 45), and the height the middle of that screen
+        /// looks at (<see cref="HillPresets"/> aims there).</summary>
+        public const float UprightWidth = 112;
+        const float Px = UprightWidth / 1080, UprightY = 18;
+        /// <summary>The middle of the ladder along time, where the upright view looks.</summary>
+        public static float Middle(int from, int to) => (HillLandscape.Z(from) + HillLandscape.Z(to)) * .5f;
         enum Part { Drift, Ladder, Ribbons, Count }
         /// <summary>Each part's emphasis key, by <see cref="Part"/>: its alpha in every view is the emphasis table's
         /// (EmphasisTable), and its meshes carry the key's highlight ids.</summary>
@@ -74,6 +83,9 @@ namespace Why.Economy.Layers
         int chosen = -1, namedCohort = -1; bool movesNamed;
         readonly List<UnityEngine.Object> owned = new List<UnityEngine.Object>();
         LandSnapshot snapshot; HillLandscape land; GameObject content;
+        /// <summary>The upright form's own: what stands beneath the ladder, the records' outlines, each rung's figures.</summary>
+        GameObject causes, records; readonly GameObject[] details = new GameObject[Mobility.Quintiles];
+        readonly WorldLabelPlates raised = new WorldLabelPlates("Mobility plate", 1f, 3251, 3252);
         int selection = -2;
 
         string benchmarksJson;
@@ -85,7 +97,10 @@ namespace Why.Economy.Layers
             if (HillLandscapeLayer.Current == null || LandService.Current == null || LandService.Model?.Lives == null) return;
             if (HillLandscapeLayer.Current.Source != LandService.Current) return;
             bool all = Counting();
-            if (snapshot != LandService.Current || land != HillLandscapeLayer.Current || all != builtAll)
+            // (the card is the mobility stop's own: at other stops the sheet is not seen and is not set anew)
+            float card = !ScreenLayout.IsPortrait ? 0 : LandView.PresetId == "mobility" ? CardTop() : builtCard;
+            if (snapshot != LandService.Current || land != HillLandscapeLayer.Current || all != builtAll || ScreenLayout.IsPortrait != builtUpright ||
+                builtUpright && (Mathf.Abs(Tall() - builtTall) > 1 || Mathf.Abs(card - builtCard) > 4))
             {
                 if (!HillRebuilds.Take()) return;
                 Build();
@@ -103,6 +118,7 @@ namespace Why.Economy.Layers
                 bool show = view == "mobility";
                 text.gameObject.SetActive(show); if (show) text.transform.rotation = rig.Cam.transform.rotation;
             }
+            if (builtUpright && view == "mobility") PointAtRung(rig);
             NameDrift(view == "people", view == "people" || view == "mobility" ? selection : -1);
         }
 
@@ -132,12 +148,14 @@ namespace Why.Economy.Layers
             // switching whom the ladder counts redraws it from the same model
             bool same = Shown != null && snapshot == LandService.Current && land == HillLandscapeLayer.Current;
             Clear();
-            snapshot = LandService.Current; land = HillLandscapeLayer.Current; builtAll = Counting();
+            snapshot = LandService.Current; land = HillLandscapeLayer.Current; builtAll = Counting(); builtUpright = ScreenLayout.IsPortrait; builtTall = Tall();
+            builtCard = builtUpright && LandView.PresetId == "mobility" ? CardTop() : 0;
             var model = same ? Shown : Mobility.Build(LandService.Model.Lives, snapshot.Players, snapshot.Year);
             Shown = model;
             if (model == null || model.Lines == 0) return;
             content = new GameObject("Mobility"); content.transform.SetParent(transform, false);
-            Drift(model); Ladder(model);
+            Drift(model);
+            if (builtUpright) Upright(model); else Ladder(model);
             if (same) return;
             Debug.Log("[Why] Mobility " + model.Log);
             foreach (string problem in model.Problems()) Debug.LogError("[Why] Mobility check failed: " + problem);
@@ -220,8 +238,9 @@ namespace Why.Economy.Layers
                     Text = "<b>" + ranked[k].who + "</b>\n≈ " + (v.lines * Mobility.PeoplePerLine / 1e6).ToString("0.0", LandFacts.Ci) +
                         " million adults " + (ranked[k].way == 0 ? "climbed" : "fell"),
                     At = mid, Part = "mobility.drift", Rank = 2000 - k, OnTop = true, Color = EconomyStyle.Roles.Encoded(Color.Lerp(ink, White, .45f)),
-                    Plate = EconomyStyle.Roles.Encoded(EconomyStyle.Roles.InkBacking), PixelOffset = new Vector2(0, 26),
-                    Fallbacks = new[] { new Vector2(0, 64), new Vector2(0, 102) },
+                    Plate = EconomyStyle.Roles.Encoded(EconomyStyle.Roles.InkBacking), PixelOffset = new Vector2(0, ScreenLayout.IsPortrait ? 56 : 116),
+                    // clear of its own road, which is broad
+                    Fallbacks = new[] { new Vector2(0, 144), new Vector2(0, 172) },
                 });
             }
         }
@@ -246,31 +265,7 @@ namespace Why.Economy.Layers
             // Each rung is a node at both ends: its stack of people, centered on the rung's altitude.
             var outTop = new float[Q]; var inTop = new float[Q];
             for (int q = 0; q < Q; q++) { outTop[q] = Y(q) + (float)Out(q) * perPerson * .5f; inTop[q] = Y(q) + (float)In(q) * perPerson * .5f; }
-            // Streams leave each start node top-down by destination (highest first) and enter each end node top-down by origin.
-            var leave = (float[])outTop.Clone(); var enter = (float[])inTop.Clone();
-            for (int a = Q - 1; a >= 0; a--)
-                for (int c = Q - 1; c >= 0; c--)
-                {
-                    double people = moves[a, c]; if (people <= 0) continue;
-                    float h = (float)people * perPerson;
-                    float a0 = leave[a], a1 = a0 - h; leave[a] = a1;
-                    float c0 = enter[c], c1 = c0 - h;
-                    enter[c] = c1;
-                    Color col = c > a ? Gold : c < a ? Rose : Steel;
-                    // opacity and the core follow the people in the stream, so the stayers (the largest flows) are not the faintest
-                    float size = (float)(people / cell), alpha = .16f + .44f * size, core = Mathf.Sqrt(size);
-                    var low = new Vector3[25]; var high = new Vector3[25]; var mid = new LinePoint[25];
-                    for (int s = 0; s < 25; s++)
-                    {
-                        float t = s / 24f, e = t * t * (3 - 2 * t), z = z0 + span * t;
-                        float top = Mathf.Lerp(a0, c0, e), bottom = Mathf.Lerp(a1, c1, e);
-                        high[s] = new Vector3(LadderX, top, z); low[s] = new Vector3(LadderX, bottom, z);
-                        mid[s] = new LinePoint(new Vector3(LadderX - .05f, (top + bottom) * .5f, z), WithAlpha(col, .3f + .45f * core), .4f + 1.4f * core);
-                    }
-                    fill.AddBand(low, high, new[] { (Color32)WithAlpha(col, alpha) }, Id(Part.Ribbons));
-                    edges.AddPolyline(high, WithAlpha(col, Mathf.Min(1, alpha * 1.4f)), .8f, 0, Id(Part.Ribbons));
-                    edges.AddFlowPath(mid, Id(Part.Ribbons), .5f, (a * 5 + c) * .37f);
-                }
+            Streams(fill, edges, moves, perPerson, cell, outTop, inTop, z0, z1);
             // Like for like, the tax records' own decade stands on the same rungs as hollow outlines of its streams.
             if (!all) Records(outlines, Out, perPerson, Y, z0, z1);
             // The rungs themselves: a bright bar at each end for the people in it, a faint rail between.
@@ -320,6 +315,214 @@ namespace Why.Economy.Layers
             Lines(edges, Part.Ribbons, true);
             Lines(outlines, Part.Ladder, false);
             Lines(bars, Part.Ladder, false);
+        }
+
+        // ------------------------------------------------------------------ the ladder upright
+
+        /// <summary>A place of the upright form, by the pixel of a 1080 x 2160 screen where it shows.
+        /// The form stands between the title and the panel over the key, in the tour between the top and the card: where
+        /// that room is short (a screen shorter than 1080 x 2160) the whole of it shrinks to it (<see cref="fit"/>).</summary>
+        Vector3 Spot(float zc, float x, float y, float near = 0) =>
+            new Vector3(LadderX - near, UprightY + (builtTall * .5f - (ceiling + (y - 350) * fit)) * Px, zc + (x - 540) * fit * Px);
+        float fit = 1, ceiling = 306;
+        /// <summary>Where the tour's card begins (screen pixels of 1080 across, from the top), or 0 without one: the sheet
+        /// then stands between the top of the screen and it.</summary>
+        float CardTop()
+        {
+            var tour = Director.DirectorMode.Current;
+            if (tour == null || !tour.TryGetCardRect(out Rect card)) return 0;
+            return (1 - card.yMax / UiFactory.CanvasSize.y) * Tall();
+        }
+        static float Tall() => 1080f * Screen.height / Mathf.Max(1, Screen.width);
+
+        /// <summary>The line of a rung's words, in the screen's pixels: the top fifth first; its stack stands 62 px under it.</summary>
+        static float LineAt(int q) => 470 + (Mobility.Quintiles - 1 - q) * 132;
+
+        /// <summary>The same ladder for a tall screen, with fewer words at more than twice the size: the streams over the whole
+        /// width, one line for each rung, what came with the climbs and the falls beneath. What presses on each rung and what
+        /// the records say of it show while the rung is pointed at (<see cref="PointAtRung"/>); the two figures of the records
+        /// the wide form sets beside its outer rungs stand in those rungs' lines.</summary>
+        void Upright(Mobility m)
+        {
+            ceiling = builtCard > 0 ? 30 : 306;
+            fit = Mathf.Min(1, ((builtCard > 0 ? builtCard - 20 : builtTall - 735) - ceiling) / 1115);
+            float zc = Middle(m.From, m.Year), z0 = zc - 450 * fit * Px, z1 = zc + 450 * fit * Px;
+            const int Q = Mobility.Quintiles;
+            LadderCenter = new Vector3(LadderX, UprightY, zc); LadderSpan = z1 - z0;
+            bool all = builtAll; var moves = all ? m.Moves : m.PanelMoves;
+            var fill = new SurfaceMeshBuilder(); var edges = new LineMeshBuilder(); var bars = new LineMeshBuilder(); var outlines = new LineMeshBuilder();
+            double Out(int a) { double s = 0; for (int c = 0; c < Q; c++) s += moves[a, c]; return s; }
+            double In(int c) { double s = 0; for (int a = 0; a < Q; a++) s += moves[a, c]; return s; }
+            double counted = 0, cell = 1, biggest = 1; foreach (double v in moves) { counted += v; cell = Math.Max(cell, v); }
+            for (int q = 0; q < Q; q++) biggest = Math.Max(biggest, Math.Max(Out(q), In(q)));
+            float perPerson = 76 * fit * Px / (float)biggest;
+            float Y(int q) => Spot(zc, 0, LineAt(q) + 62).y;
+            var outTop = new float[Q]; var inTop = new float[Q];
+            for (int q = 0; q < Q; q++) { outTop[q] = Y(q) + (float)Out(q) * perPerson * .5f; inTop[q] = Y(q) + (float)In(q) * perPerson * .5f; }
+            Streams(fill, edges, moves, perPerson, cell, outTop, inTop, z0, z1);
+            if (!all) Records(outlines, Out, perPerson, Y, z0, z1);
+            Color ink = Color.Lerp(White, Steel, .2f);
+            for (int q = 0; q < Q; q++)
+            {
+                float h0 = (float)Out(q) * perPerson, h1 = (float)In(q) * perPerson;
+                bars.AddSegment(new Vector3(LadderX, Y(q) - h0 * .5f, z0), new Vector3(LadderX, Y(q) + h0 * .5f, z0), WithAlpha(White, .9f), 6, 0, Id(Part.Ladder));
+                bars.AddSegment(new Vector3(LadderX, Y(q) - h1 * .5f, z1), new Vector3(LadderX, Y(q) + h1 * .5f, z1), WithAlpha(White, .95f), 7, 0, Id(Part.Ladder));
+                double total = Out(q), stay = total > 0 ? moves[q, q] / total : 0, climbed = 0, fell = 0;
+                for (int c = 0; c < Q; c++) { if (c > q) climbed += moves[q, c] / total; if (c < q) fell += moves[q, c] / total; }
+                double tax = all || q > 0 && q < Q - 1 ? double.NaN : Recorded("treasury2007Table2", q == 0 ? "bottomStay" : "topStay");
+                string line = "<b>" + Mobility.QuintileNames[q].ToUpperInvariant() + "</b>  " + (q < Q - 1 ? "climbed " + LandFacts.Percent(climbed) + " · " : "") +
+                    "stayed " + LandFacts.Percent(stay) + (double.IsNaN(tax) ? "" : " <color=#9AA6BC>(tax records " + LandFacts.Percent(tax) + ")</color>") +
+                    (q > 0 ? " · fell " + LandFacts.Percent(fell) : "");
+                Words(line, Spot(zc, 540, LineAt(q), .3f), 27, ink, TextAlignmentOptions.Center, content.transform, .92f);
+                var rung = all ? m.Rungs[q] : m.PanelRungs[q];
+                details[q] = Detail(m, all, q, rung, zc);
+            }
+            Words("<b>" + (counted / 1e6).ToString("0", LandFacts.Ci) + "M SIMULATED ADULTS</b>" + (all ? "" : " aged 25+ in " + m.From) +
+                  "\nof those on each rung in " + m.From + ":", Spot(zc, 540, 392, .3f), 27, White, TextAlignmentOptions.Center, content.transform, .9f);
+            Words("<b>" + m.From + "</b>", Spot(zc, 90, 1118, .3f), 28, Ice, TextAlignmentOptions.Left, content.transform, 0);
+            Words("<b>" + m.Year + "</b>", Spot(zc, 990, 1118, .3f), 28, Ice, TextAlignmentOptions.Right, content.transform, 0);
+            causes = new GameObject("Mobility causes"); causes.transform.SetParent(content.transform, false);
+            Beneath(m, true, zc, 1160);
+            float last = Beneath(m, false, zc, 1312);
+            Words("× as often as all adults 25-54 · associations, not causes", Spot(zc, 540, last + 10, .3f), 24, Color.Lerp(Steel, White, .55f),
+                TextAlignmentOptions.Center, causes.transform, .9f);
+            Surface(fill, Part.Ribbons);
+            Lines(edges, Part.Ribbons, true);
+            Lines(outlines, Part.Ladder, false);
+            records = renderers[renderers.Count - 1].renderer.gameObject; records.SetActive(false);
+            Lines(bars, Part.Ladder, false);
+        }
+
+        /// <summary>The three events that came most with the climbs or the falls, one to a line, a bar as long as each one's
+        /// lift; returns the screen's pixel under the last line.</summary>
+        float Beneath(Mobility m, bool up, float zc, float top)
+        {
+            var list = m.Leading(up, 1.3, .04, 3);
+            list.Sort((x, y) => m.Lift(y, up).CompareTo(m.Lift(x, up)));
+            Color c = up ? Gold : Rose;
+            var b = new LineMeshBuilder();
+            double moved = (up ? m.PrimeUp : m.PrimeDown) / (double)Math.Max(1, m.PrimeLines);
+            Words((up ? "<b>WHAT CAME WITH THE CLIMBS</b> · " : "<b>WHAT CAME WITH THE FALLS</b> · ") + LandFacts.Percent(moved) + " of adults 25-54",
+                Spot(zc, 540, top, .3f), 25, Color.Lerp(c, White, .35f), TextAlignmentOptions.Center, causes.transform, .9f);
+            float y = top + 38;
+            foreach (var cause in list)
+            {
+                float lift = (float)m.Lift(cause, up), share = (float)m.ShareWith(cause, up);
+                b.AddSegment(Spot(zc, 90, y), Spot(zc, 90 + 55 * lift, y), WithAlpha(c, .9f), 9, 0, Id(Part.Ladder));
+                Words("×" + lift.ToString("0.0", LandFacts.Ci) + " " + Mobility.CauseNames[(int)cause] + " · " + LandFacts.Percent(share) + (up ? " of those who climbed" : " of those who fell"),
+                    Spot(zc, 300, y, .3f), 27, Color.Lerp(c, White, .5f), TextAlignmentOptions.Left, causes.transform, .9f);
+                y += 37;
+            }
+            if (list.Count == 0) { Words("no event stands out", Spot(zc, 540, y, .3f), 27, Steel, TextAlignmentOptions.Center, causes.transform, .9f); y += 37; }
+            Lines(b, Part.Ladder, false);
+            renderers[renderers.Count - 1].renderer.transform.SetParent(causes.transform, false);
+            return y;
+        }
+
+        /// <summary>A rung's forces and records, in place of what stands beneath the ladder while the rung is pointed at.</summary>
+        GameObject Detail(Mobility m, bool all, int q, Mobility.Rung rung, float zc)
+        {
+            string saves = rung.SavingRate >= 0 ? "saves " + LandFacts.Percent(rung.SavingRate) + " of income" : "spends " + LandFacts.Percent(1 - rung.SavingRate) + " of income";
+            string text = "<b>THE " + Mobility.QuintileNames[q].ToUpperInvariant() + "</b>\n" + saves + " · " + LandFacts.Percent(rung.OwnedShare) + " earned by what they own\n" +
+                "debt service " + LandFacts.Percent(rung.DebtService) + " · fear " + LandFacts.Percent(rung.Fear) + " of spending\n" +
+                "runway " + rung.Runway.ToString("0.0", LandFacts.Ci) + " years · in control " + LandFacts.Percent(rung.InControl);
+            string Pct(double v) => double.IsNaN(v) ? "n/a" : LandFacts.Percent(v);
+            void Against(string what, int from, int to, string key)
+            {
+                text += "\n\n<b>" + what + "</b>\nmodel " + Pct(m.PanelShare(from, to)) + " · tax records " + Pct(Recorded("treasury2007Table2", key)) +
+                    "\nsurvey " + Pct(Recorded("psidHungerford1990s", key)) + " · all adults " + Pct(m.Share(from, to));
+            }
+            if (q == Mobility.Quintiles - 1) Against("STAYED IN THE TOP FIFTH", 4, 4, "topStay");
+            if (q == 0) { Against("STAYED IN THE BOTTOM FIFTH", 0, 0, "bottomStay"); Against("ROSE FROM BOTTOM TO TOP", 0, 4, "bottomToTop"); }
+            var group = new GameObject("Mobility rung"); group.transform.SetParent(content.transform, false);
+            TextMeshPro t = Words(text, Spot(zc, 540, 1160, .5f), 27, White, TextAlignmentOptions.Top, group.transform, 1);
+            t.rectTransform.pivot = new Vector2(.5f, 1);
+            // the plate hangs from the text's top, as the text does
+            var plate = t.transform.GetChild(0); plate.localPosition = new Vector3(0, -plate.localScale.y * .5f + .6f, 0);
+            group.SetActive(false);
+            return group;
+        }
+
+        /// <summary>A line of the upright form, <paramref name="px"/> pixels to the em on its screen, over the streams, on a
+        /// dark plate of <paramref name="plate"/> strength (0: none).</summary>
+        TextMeshPro Words(string text, Vector3 at, float px, Color color, TextAlignmentOptions align, Transform parent, float plate)
+        {
+            TextMeshPro t = Label(text, at, px * fit * Px / 2.4f, color, align, new Vector2(60, 6));
+            t.transform.SetParent(parent, false);
+            if (parent != content.transform && parent != (causes ? causes.transform : null)) labels.Remove(t);
+            raised.Raise(t);
+            if (plate > 0) raised.AttachPlate(t, AddMesh);
+            return t;
+        }
+
+        /// <summary>The rung under the pointer: its forces and the records' outlines while it is pointed at.</summary>
+        void PointAtRung(CameraRig rig)
+        {
+            int at = -1;
+            if (PointerInput.Available && !Why.UI.HudKit.PointerOverUi())
+            {
+                var frame = EconomyStage.Land();
+                float zc = Middle(Shown.From, Shown.Year);
+                for (int q = 0; q < Mobility.Quintiles && at < 0; q++)
+                {
+                    Vector3 middle = rig.Cam.WorldToScreenPoint(frame.World(Spot(zc, 540, LineAt(q) + 36)));
+                    Vector3 edge = rig.Cam.WorldToScreenPoint(frame.World(Spot(zc, 540, LineAt(q) + 102)));
+                    if (Mathf.Abs(PointerInput.Position.y - middle.y) <= Mathf.Abs(edge.y - middle.y)) at = q;
+                }
+            }
+            if (causes) causes.SetActive(at < 0);
+            if (records) records.SetActive(at >= 0);
+            for (int q = 0; q < details.Length; q++)
+            {
+                if (!details[q]) continue;
+                details[q].SetActive(q == at);
+                if (q == at) details[q].transform.GetChild(0).rotation = rig.Cam.transform.rotation;
+            }
+        }
+
+        /// <summary>A share a published decade table of mobility-benchmarks.json gives, or NaN.</summary>
+        double Recorded(string id, string key)
+        {
+            if (string.IsNullOrEmpty(benchmarksJson)) return double.NaN;
+            try
+            {
+                foreach (var row in Newtonsoft.Json.Linq.JObject.Parse(benchmarksJson)["decade"] ?? new Newtonsoft.Json.Linq.JArray())
+                    if ((string)row["id"] == id && row[key] != null && row[key].Type != Newtonsoft.Json.Linq.JTokenType.Null) return (double)row[key] / 100;
+            }
+            catch { }
+            return double.NaN;
+        }
+
+        /// <summary>The streams of people between the rungs at the two ends, from the tops of the rungs' stacks down.</summary>
+        void Streams(SurfaceMeshBuilder fill, LineMeshBuilder edges, double[,] moves, float perPerson, double cell, float[] outTop, float[] inTop, float z0, float z1)
+        {
+            const int Q = Mobility.Quintiles;
+            float span = z1 - z0;
+            // Streams leave each start node top-down by destination (highest first) and enter each end node top-down by origin.
+            var leave = (float[])outTop.Clone(); var enter = (float[])inTop.Clone();
+            for (int a = Q - 1; a >= 0; a--)
+                for (int c = Q - 1; c >= 0; c--)
+                {
+                    double people = moves[a, c]; if (people <= 0) continue;
+                    float h = (float)people * perPerson;
+                    float a0 = leave[a], a1 = a0 - h; leave[a] = a1;
+                    float c0 = enter[c], c1 = c0 - h;
+                    enter[c] = c1;
+                    Color col = c > a ? Gold : c < a ? Rose : Steel;
+                    // opacity and the core follow the people in the stream, so the stayers (the largest flows) are not the faintest
+                    float size = (float)(people / cell), alpha = .16f + .44f * size, core = Mathf.Sqrt(size);
+                    var low = new Vector3[25]; var high = new Vector3[25]; var mid = new LinePoint[25];
+                    for (int s = 0; s < 25; s++)
+                    {
+                        float t = s / 24f, e = t * t * (3 - 2 * t), z = z0 + span * t;
+                        float top = Mathf.Lerp(a0, c0, e), bottom = Mathf.Lerp(a1, c1, e);
+                        high[s] = new Vector3(LadderX, top, z); low[s] = new Vector3(LadderX, bottom, z);
+                        mid[s] = new LinePoint(new Vector3(LadderX - .05f, (top + bottom) * .5f, z), WithAlpha(col, .3f + .45f * core), .4f + 1.4f * core);
+                    }
+                    fill.AddBand(low, high, new[] { (Color32)WithAlpha(col, alpha) }, Id(Part.Ribbons));
+                    edges.AddPolyline(high, WithAlpha(col, Mathf.Min(1, alpha * 1.4f)), .8f, 0, Id(Part.Ribbons));
+                    edges.AddFlowPath(mid, Id(Part.Ribbons), .5f, (a * 5 + c) * .37f);
+                }
         }
 
         /// <summary>The US Treasury's closed panel (taxpayers 25+, 1996-2005, fifths ranked within the panel: the records
@@ -423,18 +626,12 @@ namespace Why.Economy.Layers
             if (string.IsNullOrEmpty(benchmarksJson)) return;
             Newtonsoft.Json.Linq.JObject root;
             try { root = Newtonsoft.Json.Linq.JObject.Parse(benchmarksJson); } catch { return; }
-            double Cell(string id, string key)
-            {
-                foreach (var row in root["decade"] ?? new Newtonsoft.Json.Linq.JArray())
-                    if ((string)row["id"] == id && row[key] != null && row[key].Type != Newtonsoft.Json.Linq.JTokenType.Null) return (double)row[key] / 100;
-                return double.NaN;
-            }
             const string Tax = "treasury2007Table2", Survey = "psidHungerford1990s";
             var b = new LineMeshBuilder();
             // each plot (from its "0" to the top of its name, about 4.5 units) centered in its gap between the rungs' labels
-            Dots(b, "STAYED IN THE TOP FIFTH", m.PanelShare(4, 4), m.Share(4, 4), Cell(Tax, "topStay"), Cell(Survey, "topStay"), topRung - RungStep * .68f, z, all);
-            Dots(b, "ROSE FROM BOTTOM TO TOP", m.PanelShare(0, 4), m.Share(0, 4), Cell(Tax, "bottomToTop"), Cell(Survey, "bottomToTop"), bottomRung + RungStep * .32f, z, all);
-            Dots(b, "STAYED IN THE BOTTOM FIFTH", m.PanelShare(0, 0), m.Share(0, 0), Cell(Tax, "bottomStay"), Cell(Survey, "bottomStay"), bottomRung - RungStep * .7f, z, all);
+            Dots(b, "STAYED IN THE TOP FIFTH", m.PanelShare(4, 4), m.Share(4, 4), Recorded(Tax, "topStay"), Recorded(Survey, "topStay"), topRung - RungStep * .68f, z, all);
+            Dots(b, "ROSE FROM BOTTOM TO TOP", m.PanelShare(0, 4), m.Share(0, 4), Recorded(Tax, "bottomToTop"), Recorded(Survey, "bottomToTop"), bottomRung + RungStep * .32f, z, all);
+            Dots(b, "STAYED IN THE BOTTOM FIFTH", m.PanelShare(0, 0), m.Share(0, 0), Recorded(Tax, "bottomStay"), Recorded(Survey, "bottomStay"), bottomRung - RungStep * .7f, z, all);
             Lines(b, Part.Ladder, false);
             var ev = root["events"];
             // as large as the captions of the bars above (at .17 the citations' figures did not resolve), and wrapped 101 wide
@@ -533,6 +730,7 @@ namespace Why.Economy.Layers
             foreach (var o in owned) if (o) Destroy(o);
             if (roadPiece != null) Destroy(roadPiece.Mesh);
             if (content) Destroy(content);
+            raised.Clear(); causes = records = null; Array.Clear(details, 0, details.Length);
             owned.Clear(); renderers.Clear(); labels.Clear(); content = null; roadPiece = null; cohortText = null; moves.Clear();
             movesNamed = false; namedCohort = -1; chosen = -1;
             HillLabels.Clear(this);

@@ -207,6 +207,8 @@ namespace Why.Economy.UI
             pressValid = false;
             float slop = ClickSlopPx * LabelSystem.UiScale;
             if ((pointer - pressPosition).sqrMagnitude > slop * slop || root.Labels.Hovered != null) return;
+            // a person of the attention cloud pointed at is not the land under them: their name says more where it stands
+            if (LandView.PresetId == "social" && HillSocialLayer.HoverPerson >= 0) return;
             Click(PickAt(pointer), pointer);
         }
 

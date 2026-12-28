@@ -298,7 +298,8 @@ namespace Why.Economy.Layers
         void Moments(LineMeshBuilder b, JObject root, float x, Func<float, float> Y, int last)
         {
             var funds = Series(root, "fedFunds"); var tariffs = Series(root, "tariffRate");
-            if (funds.Count > 0)
+            // nothing is said of a year after the one shown: none of the data's, no moment
+            if (funds.Count > 0 && funds[0].year <= last)
             {
                 var peak = funds[0]; foreach (var p in funds) if (p.year <= last && p.value > peak.value) peak = p;
                 Label("peak " + peak.value.ToString("0.0", LandFacts.Ci) + "% in " + peak.year + ": money at its dearest", new Vector3(x, Y(peak.value) + 2f, HillLandscape.Z(peak.year)), .5f, Color.Lerp(Gold, White, .4f));

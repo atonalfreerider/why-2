@@ -59,6 +59,8 @@ namespace Why.Economy.Model
             public int Quintile, WealthGroup, AgeBand;
             /// <summary>Adults the reading rests on (neighbors in rank), and the medians of the year (household income, net worth per adult).</summary>
             public int Neighbors; public double MedianIncome, MedianWealth;
+            /// <summary>The median debt per adult of those ranked at the middle of household income.</summary>
+            public double MedianDebt;
             /// <summary>The industry most of the employed neighbors work in (-1: none employed): the panel's first guess.</summary>
             public int ModalIndustry = -1;
             /// <summary>The neighbors' spending mix (EconomyData.Categories order), fear and fantasy shares of spending,
@@ -100,7 +102,7 @@ namespace Why.Economy.Model
         readonly double[] incomeKey; readonly float[] incomeRank;
         readonly double[] wealthSorted;
         readonly List<(float rank, PersonYear r)> adults = new List<(float, PersonYear)>();
-        readonly double medianIncome, medianWealth;
+        readonly double medianIncome, medianWealth, medianDebt;
         /// <summary>Wages and income from ownership received by adults ranked at or below each hundredth of rank (cumulative).</summary>
         readonly double[] wagesBelow = new double[101], ownedBelow = new double[101];
         double ownedTop1, ownedAll;
@@ -117,6 +119,10 @@ namespace Why.Economy.Model
             this.adults = adults;
             medianIncome = incomeKey.Length > 0 ? incomeKey[incomeKey.Length / 2] : 0;
             medianWealth = wealthSorted.Length > 0 ? wealthSorted[wealthSorted.Length / 2] : 0;
+            var debts = new List<double>();
+            foreach (var (rank, r) in adults) if (Math.Abs(rank - .5f) <= .05f) debts.Add(Math.Max(0, r.Debt));
+            debts.Sort();
+            medianDebt = debts.Count > 0 ? debts[debts.Count / 2] : 0;
             var wagesAt = new double[101]; var ownedAt = new double[101];
             foreach (var (rank, r) in adults)
             {
@@ -153,7 +159,7 @@ namespace Why.Economy.Model
         /// <summary>Reads the viewer's place. <paramref name="capture"/> and <paramref name="mobility"/> may be null.</summary>
         public Result Read(Inputs you, EconomyData data, ValueCapture capture, Mobility mobility)
         {
-            var res = new Result { Year = year, MedianIncome = medianIncome, MedianWealth = medianWealth };
+            var res = new Result { Year = year, MedianIncome = medianIncome, MedianWealth = medianWealth, MedianDebt = medianDebt };
             if (incomeKey.Length == 0) return res;
             // Income rank: the model's own rank at the viewer's household income (the median rank of the records whose
             // household income is nearest, so it matches how the hill places people).

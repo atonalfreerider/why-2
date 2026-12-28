@@ -138,6 +138,14 @@ namespace Why.Economy.UI
             }
         }
 
+        /// <summary>Upright: how far from the screen's lower edge a panel at the foot stands, so that it ends above the key and
+        /// the views' names stay open to be pressed.</summary>
+        public float AboveKey(RectTransform canvas, Vector2 canvasSize)
+        {
+            HudFrame f = Measure(canvas, canvasSize);
+            return f.Legend.IsEmpty ? 8 : Mathf.Max(8, f.Canvas.y - f.Legend.Y + f.Gap);
+        }
+
         /// <summary>True while the social panel is on screen (shown, or still fading out).</summary>
         public static bool SocialPanelShown => !SocialPanel.Occupied.IsEmpty;
 

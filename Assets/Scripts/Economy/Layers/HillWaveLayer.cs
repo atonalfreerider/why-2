@@ -105,7 +105,7 @@ namespace Why.Economy.Layers
         /// <summary>How many of the companies alive in the year shown have a road: the most valuable (the key says so).</summary>
         const int Survivors = 30;
         /// <summary>The companies' roads, and the one that is pointed at or chosen, lit over them.</summary>
-        CutPiece roads, chosenRoad;
+        CutPiece roads, chosenRoad, savingRoad, debtRoad;
         readonly Strand strand = new Strand { Plate = 7, Gap = .9f, Speed = .12f, Light = .35f, Rim = .45f, Face = new Vector3(-.35f, 1, .2f) };
         /// <summary>The companies' view's key, with how many of how many are drawn; made anew with every wave.</summary>
         internal static HillPresets.ViewKey CompaniesKey { get; private set; }
@@ -235,12 +235,15 @@ namespace Why.Economy.Layers
             content.SetActive(!hidden); if (hidden) { HoverCompany = -1; return; }
             foreach (var e in renderers) EconomyEmphasis.Apply(e.renderer, Keys[(int)e.part]);
             ground?.Follow(Land);
+            savingRoad?.Follow(Keys[(int)Part.Saving]); debtRoad?.Follow(Keys[(int)Part.Future]);
             FollowRoads();
+            var keys = UnityEngine.InputSystem.Keyboard.current;
+            if (keys != null && keys.escapeKey.wasPressedThisFrame && !Why.UI.HudKit.TypingInField()) SelectedCompany = -1;
             Pick(rig.Cam);
             int f = HoverCompany >= 0 ? HoverCompany : SelectedCompany;
-            // the spending view tells the stored firms at their towers: a company clicked in another view is not lit there (the
-            // pointer only finds the stored firms' lines, see Pick)
-            if (view == "strategy" && f >= 0 && !towered.Contains(f)) f = -1;
+            // a chosen company is drawn where the companies are: in their view, over the whole wave, and in the spending view
+            // where it has a tower. Elsewhere its road and card would lie over that view's own roads
+            if (view != "companies" && view != "overview" && !(view == "strategy" && f >= 0 && towered.Contains(f))) f = -1;
             if (f != focused) { focused = f; DrawFocus(); }
             bool companies = view == "companies" || view == "overview";
             // the structure is named in the views of the whole wave and in 1972's, where the crest stands back in time
@@ -266,8 +269,10 @@ namespace Why.Economy.Layers
                 // carries the year there outside the tour, which hides it; in capture the caption of the dollar's split names it
                 // too, and the tour shows both views at the default year (LandViewLayer.EnterTour), the year the attention stop's
                 // captions give for their data. In the supply chains' view the crest's line and a crown ran through it, with no
-                // plate there (the view is not one of the wave's), and the chip carries the year.
-                if (e.text == crestName && (view == HillRegimeLayer.View || view == "ladder" || view == "rivers" || view == "capture" || view == "social" || view == "roots" || view == "you")) show = false;
+                // plate there (the view is not one of the wave's), and the chip carries the year. Close to one person in an early
+                // year the name stood as giant letters in the picture of the head; in the mobility view no land is drawn under it.
+                if (e.text == crestName && (view == HillRegimeLayer.View || view == "ladder" || view == "rivers" || view == "capture" || view == "social" || view == "roots" || view == "you" ||
+                    view == "atom" || view == "dilemma" || view == "mobility")) show = false;
                 // the layers view names its layers and industries and nothing besides, the views of the groups their own: the year
                 // chip carries the year there
                 if ((view == "landscape" && (e.text == crestName || wakeName != null && e.text == wakeName.Text)) ||
@@ -282,8 +287,9 @@ namespace Why.Economy.Layers
             // room to show again, so none blinks at an edge as the camera moves past; in a headset, whose eye moves every frame,
             // every year shows. None in the regimes view: it shows one year's economy on another state's foundation and fades the
             // ribs the years name, and they stood small beside its oil hill, crossed by the wave's ridges. None close to one person:
-            // as tall as the head there, they stood among the names of what moves it.
-            bool years = view != "money" && view != "section" && view != "atom" && view != HillRegimeLayer.View, decide = view != stackedView || !rig.Flying;
+            // as tall as the head there, they stood among the names of what moves it. None in the dilemma, nor in the mobility
+            // view, whose streams stand alone without the land the years would name.
+            bool years = view != "money" && view != "section" && view != "atom" && view != "dilemma" && view != "mobility" && view != HillRegimeLayer.View, decide = view != stackedView || !rig.Flying;
             Rect screen = rig.Cam.pixelRect;
             foreach (var d in decades)
             {
@@ -323,7 +329,7 @@ namespace Why.Economy.Layers
                 if (shown)
                 {
                     focusLabel.transform.localPosition = cardAt; focusLabel.transform.rotation = rig.Cam.transform.rotation;
-                    FitCard(rig); LiftCard(rig);
+                    FitCard(rig); OffRoad(rig); LiftCard(rig);
                 }
                 // the time arrow's name under the card's plate would read cut in half at its edge: it hides on the frame the card
                 // comes over it, a new wave's first too (a new wave decides afresh, and the labels above have just shown it),
@@ -344,6 +350,18 @@ namespace Why.Economy.Layers
             Rect box = OnScreen(rig, d), room = Grown(screen, shown ? 0 : -Spare);
             return box.width > 0 && box.xMin >= room.xMin && box.xMax <= room.xMax && box.yMin >= room.yMin && box.yMax <= room.yMax
                 && (plates == null || !plates.UnderPlate(Grown(box, shown ? 0 : Spare)));
+        }
+
+        /// <summary>Stands the card over the middle of its company's road, its foot clear of the plates, or under it where
+        /// there is no room over it.</summary>
+        void OffRoad(CameraRig rig)
+        {
+            Transform t = focusLabel.transform; float per = rig.PixelsPerUnit(t.position);
+            if (per <= 0) return;
+            Rect box = OnScreen(rig, card);
+            float gap = 24 * rig.Cam.pixelHeight / 1080f, up = box.height * .5f + gap;
+            if (rig.Cam.WorldToScreenPoint(t.position).y + up + box.height * .5f > rig.Cam.pixelHeight * .8f) up = -up;
+            t.position += rig.Cam.transform.up * (up / per);
         }
 
         /// <summary>Steps the hover card, where it stands over the crest's name and would cover it, up clear of the name's plate,
@@ -550,8 +568,9 @@ namespace Why.Economy.Layers
                 Vector2 band = land.TierBand(year, k); float mid = (band.x + band.y) * .5f;
                 string[] names = { "", "RAW MATERIALS", "MANUFACTURING · INFRASTRUCTURE", "SERVICES", "TECH" };
                 Vector3 at = new Vector3(mid, (land.LayerAt(year, k - 1, mid) + land.LayerAt(year, k, mid)) * .5f, z + .3f);
-                var tierName = Label(names[k], at, .5f, Color.Lerp(tier[k], White, .5f), besideToday);
-                labels.Add((tierName, Structure, false)); tierNames.Add(tierName); tierPlaces.Add(new Placed { Text = tierName, At = at });
+                // on its plate, so the crest line that crosses it does not strike it through
+                var tierName = Label(names[k], at, .5f, Color.Lerp(tier[k], White, .5f), plate: true);
+                labels.Add((tierName, Structure, false)); tierNames.Add(tierName); tierPlaces.Add(new Placed { Text = tierName, At = at, Margin = PlateMargin });
                 if (k == 1) rawName = new Placed { Text = tierName, At = at };
                 Then(k, at, Color.Lerp(tier[k], White, .5f));
             }
@@ -853,7 +872,7 @@ namespace Why.Economy.Layers
             CompaniesKey = new HillPresets.ViewKey(new (string, Color)[] { ("Sells a need", EconomyStyle.Capital), ("Sells a want", EconomyStyle.Desire), ("Sells safety from a fear", EconomyStyle.Fear) },
                 "Each road is one company over time, higher and broader with its market value; its colour is what it mostly sells, judged by an AI model (Jev). " +
                 "A broken end: it failed. A bend into another road: it was bought. Drawn: " + Mathf.Min(Survivors, alive.Count) + " of " + alive.Count +
-                " alive in " + land.Year + ", the most valuable, and all " + gone.Count + " that ended.");
+                " alive in " + land.Year + ", the most valuable" + (gone.Count > 0 ? ", and all " + gone.Count + " that ended." : "."));
         }
 
         /// <summary>One company's road: its plates, and the broken plate of a failure or a break-up.</summary>
@@ -910,7 +929,7 @@ namespace Why.Economy.Layers
         {
             Vector3 at = end + Vector3.up * NameRise;
             var t = Label(text, at, .3f, color, plate: true);
-            labels.Add((t, life, always)); companyNames.Add(new Placed { Text = t, At = at });
+            labels.Add((t, life, always)); companyNames.Add(new Placed { Text = t, At = at, Margin = PlateMargin });
         }
 
         /// <summary>
@@ -928,7 +947,12 @@ namespace Why.Economy.Layers
             placed.Clear();
             Keep(rig, crestPlate); Keep(rig, wakeName);
             // the tiers' names, where the view shows them, stay clear of the companies'
-            foreach (var n in tierPlaces) Keep(rig, n);
+            // upright the longest runs out at the side: it is held inside first
+            foreach (var n in tierPlaces)
+            {
+                if (ScreenLayout.IsPortrait && !besideToday && n != bedrockName) { n.Text.transform.localPosition = n.At; Inside(rig, n); }
+                Keep(rig, n);
+            }
             foreach (var n in companyNames)
             {
                 if (!n.Text.gameObject.activeSelf) continue;
@@ -1081,7 +1105,7 @@ namespace Why.Economy.Layers
                 // four judgments, each of the firm's sales on its own (0 to 100%), not shares of them: they need not add up to 100%
                 if (l.Judged) text += "\nhow it sells, each judged on its own by Jev:" + (ScreenLayout.IsPortrait ? "\n" : " ") + "manufactured want " + LandFacts.Percent(l.Manufactured) + " · fear " + LandFacts.Percent(l.FearSold) +
                     " · captive " + LandFacts.Percent(l.Captive) + " · habit " + LandFacts.Percent(l.Habit);
-                cardAt = at + Vector3.up * 3.2f;
+                cardAt = path[path.Count / 2].Data;
             }
             // a new card (another company's, or a new wave's) decides afresh whether it steps clear of the crest's name
             focusLabel.text = text; cardLifted = false;
@@ -1113,50 +1137,40 @@ namespace Why.Economy.Layers
             Lines(b, Part.Fan, true, false);
         }
 
-        /// <summary>Money along time: each cohort's saving leaves over the crest into the future as gold (capital that
-        /// builds what comes next), and its debt arrives from the future as a desire / fear stream (spending drawn from
-        /// income not yet earned), colored by the cohort's motive. Widths follow the square root of dollars; the
-        /// scenario's balances are used while one runs.</summary>
+        /// <summary>Money along time, as two roads of plates at the crest: what the households save leaves over the edge into
+        /// the future as gold (capital that builds what comes next), and their debt arrives from there in white (spending
+        /// drawn from income not yet earned); the words beside them give both sums, without the top 1%, whose stones float
+        /// apart. The scenario's balances are used while one runs.</summary>
         void Future()
         {
-            var b = new LineMeshBuilder(); var gold = new LineMeshBuilder(); var players = snapshot.Players.Players; var program = PlayerMindProgram.Active;
+            var players = snapshot.Players.Players; var program = PlayerMindProgram.Active;
             if (program != null && program.Players.Length != players.Length) program = null;
             double saved = 0, owed = 0;
             for (int i = 0; i < players.Length; i++)
             {
                 if (land.Cloud[i]) continue;
                 double saving = program?.Players[i].Saving ?? players[i].Saving, debt = program?.Players[i].Debt ?? players[i].Debt;
-                float fear = program?.Players[i].Fear ?? players[i].Fear;
-                Vector3 home = land.People[i] + Vector3.up * .4f, lip = new Vector3(home.x, land.Ground(home.x, land.CrestZ) + 1.5f, land.CrestZ + 1);
-                Vector3 ahead = new Vector3(home.x, lip.y * .55f + 3, land.CrestZ + 16);
-                if (saving > .05)
-                {
-                    saved += saving;
-                    Stream(gold, Id(Part.Saving), home, lip, ahead, WithAlpha(EconomyStyle.Capital, .8f), .6f + Mathf.Sqrt((float)saving) * .35f, false);
-                }
-                if (debt > .05)
-                {
-                    owed += debt;
-                    Color motive = EconomyStyle.Motive(fear);
-                    Stream(b, Id(Part.Future), ahead + new Vector3(1.5f, 2, 0), lip + new Vector3(1.5f, 0, 0), home + new Vector3(.4f, 0, 0), WithAlpha(motive, .75f), .5f + Mathf.Sqrt((float)debt) * .06f, true);
-                }
+                if (saving > .05) saved += saving;
+                if (debt > .05) owed += debt;
             }
+            float middle = HillLandscape.FootX + land.CrestWidth * .46f, high = land.Ground(middle, land.CrestZ) + 3;
+            savingRoad = OverTheEdge("Saving", new Vector3(middle + 9, high, land.CrestZ - 4), new Vector3(middle + 9, high * .55f, land.CrestZ + 34), EconomyStyle.Capital);
+            debtRoad = OverTheEdge("Debt", new Vector3(middle - 9, high * .55f, land.CrestZ + 34), new Vector3(middle - 9, high, land.CrestZ - 4), White);
             // no arrows in the text: it faces the camera, which looks back at the crest from the future
-            labels.Add((Label("SAVING · capital sent into the future: " + LandFacts.Money(saved) + " a year\nDEBT · spending drawn from future income: " + LandFacts.Money(owed) + " owed",
-                new Vector3(HillLandscape.FootX + land.CrestWidth * .5f, land.Ground(HillLandscape.FootX + land.CrestWidth * .5f, land.CrestZ) + 32, land.CrestZ - 6), .4f, White), Rivers, false));
-            Lines(b, Part.Future, true, false).sharedMaterial.SetFloat("_FlowSpeed", .5f);
-            Lines(gold, Part.Saving, true, false).sharedMaterial.SetFloat("_FlowSpeed", .5f);
+            labels.Add((Label("<color=#FFC456><b>SAVING</b> · " + LandFacts.Money(saved) + " a year, sent into the future</color>\n<b>DEBT</b> · " +
+                LandFacts.Money(owed) + " owed, drawn from future income\n<size=80%>simulated households, without the top 1%</size>",
+                new Vector3(middle, high * .55f - 4, land.CrestZ + 44), .4f, White, plate: true), Rivers, false));
         }
 
-        static void Stream(LineMeshBuilder b, float id, Vector3 a, Vector3 mid, Vector3 z, Color color, float width, bool inward)
+        /// <summary>One road of money across the crest, arched, its last plate a point: which way it goes.</summary>
+        CutPiece OverTheEdge(string name, Vector3 from, Vector3 to, Color colour)
         {
-            var pts = new LinePoint[21];
-            for (int s = 0; s < pts.Length; s++)
-            {
-                float t = s / 20f; Vector3 p = Vector3.Lerp(Vector3.Lerp(a, mid, t), Vector3.Lerp(mid, z, t), t);
-                pts[s] = new LinePoint(p, WithAlpha(color, color.a * (inward ? Mathf.Lerp(.25f, 1, t) : Mathf.Lerp(1, .25f, t))), width, 0, 1);
-            }
-            b.AddFlowPath(pts, id, .6f);
+            var road = new Strand { Plate = 4, Gap = .6f, Speed = .25f, Light = .55f, Rim = .45f, Face = new Vector3(0, 1, .4f) };
+            Color tone = colour.linear; tone.a = 1;
+            for (int k = 0; k <= 24; k++) { float t = k / 24f; road.Add(Vector3.Lerp(from, to, t) + Vector3.up * Mathf.Sin(t * Mathf.PI) * 6, 4.5f, tone); }
+            var cut = new Cut { Fill = .5f };
+            road.Lay(cut, point: true);
+            return Piece(name, cut);
         }
 
         // ------------------------------------------------------------------ picking
@@ -1165,7 +1179,7 @@ namespace Why.Economy.Layers
         {
             HoverCompany = -1;
             if (!PointerInput.Available || UI.HillExplorer.Depth >= 3 || EventSystem.current && EventSystem.current.IsPointerOverGameObject()) return;
-            if (EconomyEmphasis.Get(Keys[(int)Part.Lives]) < .2f && SelectedCompany < 0) return;
+            if (EconomyEmphasis.Get(Keys[(int)Part.Lives]) < .2f && (SelectedCompany < 0 || LandView.PresetId != "strategy")) return;
             // the spending view tells the stored firms (at their towers): the pointer finds only their lines there, each a firm the
             // view can draw in full (HillStrategyLayer.Focus)
             bool strategy = LandView.PresetId == "strategy";
@@ -1265,7 +1279,7 @@ namespace Why.Economy.Layers
         {
             foreach (var o in owned) if (o) Destroy(o);
             if (content) Destroy(content);
-            owned.Clear(); renderers.Clear(); labels.Clear(); samples.Clear(); paths.Clear(); towered.Clear(); content = null; roads = chosenRoad = null; focusLabel = null; raisedText = null;
+            owned.Clear(); renderers.Clear(); labels.Clear(); samples.Clear(); paths.Clear(); towered.Clear(); content = null; roads = chosenRoad = savingRoad = debtRoad = null; focusLabel = null; raisedText = null;
             companyNames.Clear(); decades.Clear(); tierNames.Clear(); tierPlaces.Clear(); compared.Clear(); crestName = null; cardPlate = null; crestPlate = wakeName = bedrockName = rawName = arrowName = card = null; stackedView = null;
             cardOverArrow = false;
         }
@@ -1275,7 +1289,7 @@ namespace Why.Economy.Layers
         {
             DropRetired();
             retired = content; retiredOwned.AddRange(owned);
-            owned.Clear(); renderers.Clear(); labels.Clear(); samples.Clear(); paths.Clear(); towered.Clear(); content = null; roads = chosenRoad = null; focusLabel = null; raisedText = null;
+            owned.Clear(); renderers.Clear(); labels.Clear(); samples.Clear(); paths.Clear(); towered.Clear(); content = null; roads = chosenRoad = savingRoad = debtRoad = null; focusLabel = null; raisedText = null;
             companyNames.Clear(); decades.Clear(); tierNames.Clear(); tierPlaces.Clear(); compared.Clear(); crestName = null; cardPlate = null; crestPlate = wakeName = bedrockName = rawName = arrowName = card = null; stackedView = null;
             cardOverArrow = false;
         }

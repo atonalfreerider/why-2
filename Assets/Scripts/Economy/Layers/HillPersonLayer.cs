@@ -43,7 +43,7 @@ namespace Why.Economy.Layers
     /// <para><b>Ladder.</b> The person's adult life across the wave: each year at that year's z (the road's time), on
     /// the household's hill at the rung of the year's income rank, as one road of cut plates turning from labor blue to
     /// capital gold as agency rises (gold when in control), broader with net worth; jumps between hills arc over the ground;
-    /// the life's events are stones on the road, the eight that weigh most named; a thin white rail of plates runs at the
+    /// the life's events are stones on the road, the five that weigh most named; a thin white rail of plates runs at the
     /// parent's earnings rank; a walker repeats the life in a loop.</para>
     /// Synthetic people (one line = 100,000 people); motives and placements are model assumptions.
     /// </summary>
@@ -57,9 +57,9 @@ namespace Why.Economy.Layers
         static readonly int[] Keys = EconomyEmphasis.Keys("person", "atom", "pulls", "ladder");
         static float Id(Part part) => EconomyEmphasis.Id(Keys[(int)part]);
         /// <summary>How many of a life's events are named.</summary>
-        const int NamedEvents = 8;
-        /// <summary>The smallest em (px at 1080 lines) of the ladder's names.</summary>
-        const float TextPx = 15;
+        const int NamedEvents = 5;
+        /// <summary>The smallest and the largest em (px at 1080 lines) of the ladder's names.</summary>
+        const float TextPx = 15, MostPx = 21;
         /// <summary>How much of the way from the ladder's eye to its place a name is drawn: the same place on that view's
         /// screen, in front of the land and the road that stand before it.</summary>
         const float Near = .55f;
@@ -118,7 +118,7 @@ namespace Why.Economy.Layers
                 // a name keeps at least TextPx letters however far the pose stands
                 e.text.transform.localScale = Vector3.one * e.size;
                 float em = HillWaveLayer.EmPx(rig, e.text.transform);
-                if (em > 1e-3f && em < TextPx) e.text.transform.localScale = Vector3.one * (e.size * TextPx / em);
+                if (em > 1e-3f && (em < TextPx || em > MostPx)) e.text.transform.localScale = Vector3.one * (e.size * Mathf.Clamp(em, TextPx, MostPx) / em);
             }
             Walk(rig);
         }
@@ -149,7 +149,7 @@ namespace Why.Economy.Layers
                 walkerLabel.transform.localScale = Vector3.one * (.14f * grow);
                 walkerLabel.transform.rotation = rig.Cam.transform.rotation;
                 float em = HillWaveLayer.EmPx(rig, walkerLabel.transform);
-                if (em > 1e-3f && em < TextPx) walkerLabel.transform.localScale *= TextPx / em;
+                if (em > 1e-3f) walkerLabel.transform.localScale *= Mathf.Clamp(em, TextPx, MostPx) / em;
                 int record = pathRecord[k];
                 var life = PersonFocus.Life;
                 if (record != shownRecord && life != null && record >= 0 && record < life.Records.Length)
@@ -278,10 +278,24 @@ namespace Why.Economy.Layers
             for (int i = 0; i < life.Events.Count; i++)
             {
                 var ev = life.Events[i]; Vector3 p = at[ev.Index]; Color c = EventColor(ev.Kind);
-                road.Stone(p + Vector3.up * .5f, named.Contains(i) ? 1 : .65f, c.linear);
+                road.Stone(p + Vector3.up * .8f, named.Contains(i) ? 1.7f : 1, c.linear);
                 if (!named.Contains(i)) continue;
-                Vector3 to = Name(ev.Year + " · " + ev.Text, p, 4, Color.Lerp(c, Color.white, .35f), frameOf, placed);
-                leaders.AddSegment(p, to, WithAlpha(c, .7f), 2, 0, Id(Part.Ladder), 1);
+                // the named events of one year share one plate, in the colour of the first that stands there
+                bool told = false;
+                for (int j = 0; j < i; j++) told |= life.Events[j].Year == ev.Year && named.Contains(j);
+                if (told) continue;
+                string text = ev.Year + " · " + ev.Text;
+                for (int j = i + 1, line = text.Length; j < life.Events.Count; j++)
+                {
+                    if (life.Events[j].Year != ev.Year || !named.Contains(j)) continue;
+                    // (a long plate breaks: at the edge of an upright frame one line of three events runs out of it)
+                    string more = life.Events[j].Text;
+                    bool full = line + 3 + more.Length > 30;
+                    text += (full ? "\n" : " · ") + more;
+                    line = full ? more.Length : line + 3 + more.Length;
+                }
+                Vector3 to = Name(text, p, 4, Color.Lerp(c, Color.white, .35f), frameOf, placed);
+                leaders.AddSegment(p, to, WithAlpha(c, .8f), 3.5f, 0, Id(Part.Ladder), 1);
             }
             Lines(leaders, Part.Ladder, "Ladder leaders");
             marks = new CutPiece(content.transform, "Ladder road");
@@ -360,7 +374,7 @@ namespace Why.Economy.Layers
                 foreach (var q in placed)
                     if (Mathf.Abs(x - q.x) < half.x + q.halfX && Mathf.Abs(y - q.y) < (half.y + q.halfY) * .999f) { y = q.y + half.y + q.halfY; moved = true; }
             }
-            placed.Add((x, y, half.x, half.y));
+            placed.Add((x, y, half.x, half.y * 1.15f));   // (and a little air: the upright eye stands farther than this one)
             Vector3 stands = t.transform.localPosition + up * ((y - start) * depth);
             t.transform.localPosition = Vector3.Lerp(from.eye, stands, Near);
             t.transform.localScale *= Near;

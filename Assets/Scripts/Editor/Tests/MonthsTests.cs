@@ -63,6 +63,8 @@ namespace Why.Tests
             Assert.AreEqual("12,000 trillion pieces", MonthsNumbers.Middle(words, 26));
             Assert.AreEqual("12,000", MonthsNumbers.Middle(words, 3));
             Assert.AreEqual("3,200 trillion", MonthsNumbers.Now(words, 16));
+            MonthsBook.Line steps = new MonthsBook.Line { unit = "steps", now = 9.4e26f, middle = 9.4e26f, eighty = new[] { 9.4e26f, 1.5e27f } };
+            StringAssert.EndsWith(" steps", MonthsNumbers.Middle(steps, 20), "signs of how letters look are no letters");
         }
 
         [Test]

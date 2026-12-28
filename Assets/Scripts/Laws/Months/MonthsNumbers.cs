@@ -98,7 +98,7 @@ namespace Why.Laws
         public static string Middle(MonthsBook.Line l, int room)
         {
             string text = Middle(l), number = Middle(l, false);
-            while (text.Length > room && text.Length > number.Length) text = Shorter(text);
+            while (Letters(text) > room && text.Length > number.Length) text = Shorter(text);
             return text.Length < number.Length ? number : text;
         }
 
@@ -106,8 +106,23 @@ namespace Why.Laws
         public static string Now(MonthsBook.Line l, int room)
         {
             string text = Now(l), number = Count(l, l.now);
-            while (text.Length > room && text.Length > number.Length) text = Shorter(text);
+            while (Letters(text) > room && text.Length > number.Length) text = Shorter(text);
             return text.Length < number.Length ? number : text;
+        }
+
+        /// <summary>How many letters are seen: what stands between &lt; and &gt; only says how they look.</summary>
+        static int Letters(string text)
+        {
+            int many = 0;
+            bool seen = true;
+            foreach (char c in text)
+            {
+                if (c == '<') seen = false;
+                if (seen) many++;
+                if (c == '>') seen = true;
+            }
+
+            return many;
         }
 
         /// <summary>One word less at the end, and none of those that wait for another.</summary>

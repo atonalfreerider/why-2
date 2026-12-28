@@ -248,12 +248,12 @@ is keyed off `ScreenLayout.IsPortrait`, so landscape poses and layouts are untou
 
 ## Scenes
 
-`GraphRoot` builds one scene, named by its serialized `scene` field: `why` (the causality graph, `Why.unity`, the default)
-or `economy` (`Economy.unity`). Layers and modules are still discovered by reflection, but only those that belong to the
-scene are created: `[GraphScenes("why", "economy")]` on a type lists its scenes, and a type without it belongs to `why`
-only, so new scenes cannot change the causality graph. `ViewPresets` keeps one catalog per scene (`ViewPresets.Initial` is
-the scene's `overview`); the tour (`Data/tour` or `Data/economy/tour`), narration folder, help sheet, legend and title
-follow the scene.
+`GraphRoot` builds one scene, named by its serialized `scene` field: `why` (the causality graph, `Why.unity`, the
+default) or `economy` (`Economy.unity`). Layers and modules are still discovered by reflection, but only those that
+belong to the scene are created: `[GraphScenes("why", "economy")]` on a type lists its scenes, and a type without it
+belongs to `why` only, so new scenes cannot change the causality graph. `ViewPresets` keeps one catalog per scene
+(`ViewPresets.Initial` is the scene's `overview`); the tour (`Data/Walkthrough/tour` or
+`Data/Walkthrough/economy_tour`), narration folder, help sheet, legend and title follow the scene.
 
 Shared by both scenes: `TimeAxisLayer`, `HumanWorldLoader`, `SmvLayer`, the HUD, the lens, the director and the loading
 overlay. `SmvLayer` publishes the finished United States population as `SmvPopulation` (shared key `smv.population`) and
@@ -263,16 +263,17 @@ graph publishes none, so its lines are unchanged; `SmvSimulation.MarriageLog` re
 
 ### The landscape: geometry beside the timeline
 
-The economy scene stands its hill country beside the road, at the road's present (`EconomyStage.Land()`, a `LandFrame`;
-`Docs/ECONOMY.md`):
+The economy scene stands its hill country on the road of lives (`EconomyStage.Land()`, a `LandFrame`;
+`Docs/ECONOMY.md`): the land's origin is the road's present, and its z runs with the road's time:
 
 * Materials made with `GraphMaterials.Raw` set `_Raw = 1`: `WhyPlace` in `WhyCommon.hlsl` then places vertices through the
   renderer's transform (`TransformObjectToWorld`) instead of the warp, with no lens fade. The land's meshes are built in
   the land's local frame (`LandFrame`) and their GameObjects placed in it.
-* The hill layers (`Layers/Hill*.cs`) stand on one ground, `Draw/HillGround.cs`; what a view shows of them is set by
-  `Emphasis/EmphasisTable.cs`, so a view change eases alphas.
-* `Land/LandService` holds a snapshot per year (layout, players, money, season, circuit), built by `LandModelLayer` at load
-  and on a worker when the year changes. `LandViewLayer` drives the shared view state (`LandView`) from the focused
+* Most hill layers (`Layers/Hill*.cs`) stand on one ground, `Draw/HillGround.cs`, which `HillWaveLayer` draws; ten of
+  the 26 views do without it. How bright each part stands in each view is a row of `Emphasis/EmphasisTable.cs`, so a
+  view change eases alphas.
+* `Land/LandService` holds a snapshot per year (layout, players, money, season, circuit), built by `LandModelLayer` at
+  load and on a worker when the year changes. `LandViewLayer` drives the shared view state (`LandView`) from the focused
   preset's `ViewSpec` (`EconomyViews`).
 * `Anchor.Fixed` and `LabelSpec.Fixed` hold world positions; `Anchor.WorldUnder(warp)` resolves either kind. A land label
   shows while its view lists its label group and the group's alpha is at least 0.3 (`LabelSpec.Hidden`).
@@ -281,7 +282,7 @@ The economy scene stands its hill country beside the road, at the road's present
 * `ViewPreset.FixedTarget` / `FixedYaw` aim the camera at a world point under the scene's one shared lens, so the road
   never moves between views.
 * `LineMeshBuilder.AddFlowPath` writes a path phase into the flow attribute (2 + distance): the line shader then moves
-  flow pulses along the path itself rather than along time (the rivers, the canal and the arcs).
+  flow pulses along the path itself rather than along time (the mobility streams, a person's wants and fears).
 
 Label placement is deterministic: equal priorities break ties by text and position (layers add labels from several
 worker threads, so insertion order alone is not reproducible).

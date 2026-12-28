@@ -110,8 +110,9 @@ fear drives, strategies and a prisoner's dilemma engine.
 8. **Open: placement is by industry, not employer.** People never connect to the 75 companies or 25 towers that employ
    them; family wealth has no place on the map.
 9. **Open: legacy weight.** The retired bowl form's builders (`LandLayout`, `MoneyRouting`, `CanalRouting` and their
-   checks) are still computed for every snapshot, though most of what they give is not shown; view emphasis is still
-   spread over several layers' string switches beside `Emphasis/EmphasisTable.cs`.
+   checks) still run for every snapshot. The views use a part of the first two (the industries' accounts, the 25 firms,
+   investment, who employs a group and whom it pays); nothing shows the rest. How bright each part is in a view stands
+   in `Emphasis/EmphasisTable.cs`, but layers still test view names to choose labels and pieces.
 
 ## Delivered in this pass
 
@@ -130,5 +131,5 @@ fear drives, strategies and a prisoner's dilemma engine.
 
 1. Profile on a Quest 3: frame time per scene, lifeline level of detail, bloom cost; world-width lines for the headset.
 2. A dependence-ordered economy stack with top firms as the summit tier; employer-level placement.
-3. Retire the bowl form's builders from the economy's per-snapshot build.
+3. Take what the views use out of the bowl form's builders and retire the rest from the economy's per-snapshot build.
 4. Geometry picking from `GraphWarp.Inverse`, so any band or branch can be pointed at in a headset.

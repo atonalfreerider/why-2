@@ -273,12 +273,12 @@ the narrow places. The file of a real person lies in `~/.why-personal/` on that 
 
 ## The economy scene (`Data/economy/*.json`)
 
-The economy scene (`Assets/Scenes/Economy.unity`, see `Docs/ECONOMY.md`) reads its files from this folder; seven core ones are parsed by
-`Scripts/Economy/Data/EconomyData.cs` (which validates sums and ids and logs what does not add up). They were authored on
-2026-10-01 from BEA, Federal Reserve, BLS, Census, SSA and other tables (most through GitHub mirrors of the primary
-downloads, because the agencies' sites were not reachable), each checked by an independent pass whose fixes are logged in
-the file's own `corrections` array. Every file carries `vintage` and `sources`; numbers that could not be checked against a
-primary table are marked `recalled` or `derived` in their notes.
+The economy scene (`Assets/Scenes/Economy.unity`, see `Docs/ECONOMY.md`) reads its files from this folder; seven core
+ones are parsed by `Scripts/Economy/Data/EconomyData.cs` (which validates sums and ids and logs what does not add up).
+They were authored on 2026-10-01 from BEA, Federal Reserve, BLS, Census, SSA and other tables (most through GitHub
+mirrors of the primary downloads, because the agencies' sites were not reachable), each checked by an independent pass
+whose fixes are logged in the file's own `corrections` array. Every file carries `vintage` and `sources`; numbers that
+could not be checked against a primary table are marked `recalled` or `derived` in their notes.
 
 Two caveats apply to all of them:
 
@@ -291,7 +291,9 @@ Two caveats apply to all of them:
 
 ### `Data/economy/industries.json`
 
-Each industry's value added from 1947 to 2025 plus a 2026 estimate, and how it splits between workers, taxes, depreciation and owners. The industries sum to GDP every year (within 0.09%).
+Each industry's value added from 1947 to 2025 plus a 2026 estimate, and how it splits between workers, taxes,
+depreciation (estimated) and owners in 2024, a split used for every year. The industries sum to GDP every year (within
+0.09%).
 
 **Schema**
 
@@ -328,7 +330,11 @@ This file calibrates the 2025 money circuit. Money moves from industries to inco
 - `groups` covers bottom50, next40, next9 and top1. Each group has households, net worth (DFA 2026Q1), nine flow shares that sum to 1 across groups, `pensionShare` and a 2025 budget.
 - `groupHistory` covers net-worth shares from 1950 to 2026. `groupEquityHistory` covers equity shares from 1989 to 2026.
 - `io.flows` lists 2024 flows of at least $5B, plus the diagonal, as [supplier, user, $B] over the 25 industry ids. `finalDemand` is broken down by commodity; imports are negative.
-- `capture` lists the 25 largest companies by market cap (`name`, `ticker`, `industry`, `marketCap`, `netIncome`, `revenue`, `fiscalPeriod`, `note`). Market-cap aggregates, `incomeHistory` and `personalHistory` sit alongside it. Each company also carries its US employees: `usEmployees` (thousands), `usEmployeesBasis` (`"10-K FY2025"` when read from the latest annual report's human-capital section, 13 of 25; `"recalled"` otherwise, ±20%, marked "≈") and `usEmployeesSource` (where the number was read, or why no US split was found).
+- `capture` lists the 25 largest companies by market cap (`name`, `ticker`, `industry`, `marketCap`, `netIncome`,
+  `revenue`, `fiscalPeriod`, `note`). Market-cap aggregates, `incomeHistory` and `personalHistory` sit alongside it.
+  Each company also carries its US employees: `usEmployees` (thousands), `usEmployeesBasis` (`"10-K FY2025"` when read
+  from the latest annual report's human-capital section, 13 of 25; `"recalled"` otherwise, ±20%, marked "≈") and
+  `usEmployeesSource` (where the number was read, or why no US split was found).
 
 **Sources**
 
@@ -502,7 +508,9 @@ relative (a rank, a wealth group, the year's median earnings), so the same rule 
 - `cells`: a player is a cell of group × anchor × party with at least `minLines` 10 lines, or `richMinLines` 3 lines holding `richWealthShare` 1% of national net worth; smaller cells join their tier, then their group's rest.
 - `generations`: Silent, Boomer, Gen X, Millennial, Gen Z by birth year (the season's generation affinity).
 - `pseudoAnchors`: where the groups without an employer stand: pensions (comfortable retirees, at finance), Social Security (at federal), schools (students, at education), the safety net (out of work, at state and local).
-- `groups`: twelve entries with `id`, `name`, `short`, `rung` (0-5), `role` (own, work, dependent), the `rule` in one line, the `literature` share (%), `model2025` (the model's share of adults in 2025) and `where` (its place in the retired bowl form).
+- `groups`: twelve entries with `id`, `name`, `short`, `rung` (0-5), `role` (own, work, dependent), the `rule` in one
+  line, the `literature` share (%), `model2025` (the model's share of adults in 2025) and `where` (its place in the
+  retired bowl form).
 - `sources`: each with a mark: `v` verified, `recalled`.
 
 **Sources**
@@ -516,9 +524,10 @@ relative (a rank, a wealth group, the year's median earnings), so the same rule 
 
 ### `Data/Walkthrough/economy_tour.json`
 
-The economy's guided tour (21 stops, silent): `title`, `steps[]` with `id`, `title`, `text`, `focus` (a preset id),
-`anchor`, `highlight`, `hold`, and what each stop rests on (`key`, `reading`, `measured`, `assumed`, `caption`).
-`TourData.cs` loads it; in the hills it does not read a `Data/economy/tour.json` draft.
+The economy's guided tour (21 stops, silent): `title` and `steps[]`. Every step has `id`, `title`, `text`, `key`,
+`reading`, `focus` (a view's id), `anchor`, `highlight` and `hold`; `measured`, `judged` (by the AI model Jev),
+`assumed`, `side`, `cues`, `caption` and `wait` stand where they apply. "Director" above says what each field is for;
+`Assets/Scripts/Director/TourData.cs` loads the file.
 
 ### `Data/economy/corporate-programs.json`
 

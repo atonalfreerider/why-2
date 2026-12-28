@@ -253,6 +253,7 @@ namespace Why.UI
             footFade = new UiFade(foot.gameObject, 1, 5, false);
             LabelSystem.KeepClear(head);
             LabelSystem.KeepClear(foot);
+            LabelSystem.KeepClear(light.rectTransform);
         }
 
         /// <summary>Hears the sea move, once the shared state is in place.</summary>
@@ -715,7 +716,8 @@ namespace Why.UI
         {
             light.text = says;
             bool two = says != null && says.IndexOf('\n') >= 0;
-            HudKit.PlaceTopLeft(light.rectTransform, 0, two ? -19 : 0, new Vector2(two ? 430 : 330, two ? 39 : 20));
+            // as wide as its letters: names and years of the picture keep out from under them, and only from there
+            HudKit.PlaceTopLeft(light.rectTransform, 0, two ? -19 : 0, new Vector2(string.IsNullOrEmpty(says) ? 0 : HudKit.Measure(light, says).x, two ? 39 : 20));
         }
 
         /// <summary>How sure the colors of work are in the year shown, where they are not counted: over a land what is known of it, from afar of all.</summary>

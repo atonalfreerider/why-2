@@ -603,6 +603,8 @@ namespace Why.UI
             facts[0].text = people ?? "";
             facts[1].text = income ?? "";
             stopText.text = ChainWords.Ask(n);
+            // of a land of which this year's tree shows nothing nobody can ask what stops with it
+            stopRect.gameObject.SetActive(n != null || ChainState.Shows(zone));
             filled = 0;
             Tint(stays, richer ? Gold : FrontierUi.Plain);
             for (int i = 0; i < Extras; i++)
@@ -796,8 +798,9 @@ namespace Why.UI
             // the button has left for the name, so the word says itself what it opens more about
             more.Text.text = unfolded ? "less" : ChainState.Picked != null ? "more about " + ChainWords.Call(ChainState.Picked) : "more";
             more.Reach = 5;
-            more.Place(stopRect.sizeDelta.x + 18, y + 22);
-            y += 44;
+            bool asks = stopRect.gameObject.activeSelf;
+            more.Place(asks ? stopRect.sizeDelta.x + 18 : 0, y + 22);
+            y += asks || known.Count > 0 ? 44 : 0;
             ahead.Show(ChainFate.Known(ChainState.Picked));
             if (ChainFate.Known(ChainState.Picked)) ahead.Place(0, (y += 32) - 12);
             moreFade.Show(unfolded);

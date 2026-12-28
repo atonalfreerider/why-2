@@ -127,10 +127,24 @@ namespace Why.Frontier
             List<ChainNet.Node> of = new List<ChainNet.Node>();
             foreach (ChainNet.Node n in Net.Nodes)
             {
-                if (n.Here && n.Zone == zone && n.kind != "state" && n.kind != "person" && n.kind != "class") of.Add(n);
+                if (Made(n, zone)) of.Add(n);
             }
 
             Stop(ChainWords.Country(zone), of, ChainShock.Months, 1, true);
+        }
+
+        /// <summary>It is there and at home in that land, and work of a kind that can stop.</summary>
+        static bool Made(ChainNet.Node n, int zone) => n.Here && n.Zone == zone && n.kind != "state" && n.kind != "person" && n.kind != "class";
+
+        /// <summary>The tree shows something of that land, so that one may ask what stops with it.</summary>
+        public static bool Shows(int zone)
+        {
+            for (int i = 0; zone >= 0 && i < Net.Nodes.Count; i++)
+            {
+                if (Made(Net.Nodes[i], zone)) return true;
+            }
+
+            return false;
         }
 
         /// <summary>

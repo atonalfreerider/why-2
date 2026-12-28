@@ -219,7 +219,7 @@ namespace Why.UI
         static readonly Dictionary<TextMeshProUGUI, (string text, float width, float size, Vector2 box)> boxes = new Dictionary<TextMeshProUGUI, (string, float, float, Vector2)>();
 
         static Sprite[] marks;
-        static Sprite footShade, cornerShade, patch, ramp;
+        static Sprite footShade, cornerShade, patch, ramp, footBand, headBand;
         static Material halo;
 
         /// <summary>How many clickable things of the interface the pointer is over.</summary>
@@ -293,6 +293,16 @@ namespace Why.UI
         /// <summary>Shade that rises from the foot of the screen and is gone at its top edge.</summary>
         public static Image FootShade(Transform parent) =>
             Shade(parent, "Shade", footShade ??= Gradient("Foot shade", 4, 64, (x, y) => Mathf.Pow(1 - y, 1.5f)));
+
+        /// <summary>A band across the foot or the head of the screen, dense over the larger part of it and then gone: for words over a crowd.</summary>
+        public static Image Band(Transform parent, bool head)
+        {
+            Image image = Shade(parent, "Band", head
+                ? headBand ??= Gradient("Head band", 4, 64, (x, y) => Mathf.SmoothStep(1, 0, Mathf.Clamp01((0.7f - y) / 0.7f)))
+                : footBand ??= Gradient("Foot band", 4, 64, (x, y) => Mathf.SmoothStep(1, 0, Mathf.Clamp01((y - 0.55f) / 0.45f))));
+            image.enabled = false;
+            return image;
+        }
 
         /// <summary>Shade that spreads from the top left corner.</summary>
         public static Image CornerShade(Transform parent) => Shade(parent, "Shade", cornerShade ??= Gradient("Corner shade", 64, 64, (x, y) =>

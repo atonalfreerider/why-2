@@ -174,6 +174,9 @@ namespace Why.UI
         readonly GraphRoot root;
         readonly RectTransform head, path, foot, places;
         readonly Image shade;
+        // among heads the words at the foot and at the head of the screen need more dark than over lights
+        readonly Image footBand, headBand;
+        float crowded;
         readonly FrontierWord back, sentence;
         readonly FrontierWord[] crumbs = new FrontierWord[4], jumps;
         readonly TextMeshProUGUI[] arrows = new TextMeshProUGUI[3];
@@ -226,6 +229,8 @@ namespace Why.UI
         public FrontierReadout(RectTransform parent, RectTransform shades, GraphRoot graphRoot)
         {
             root = graphRoot;
+            footBand = FrontierUi.Band(shades, false);
+            headBand = FrontierUi.Band(shades, true);
             shade = FrontierUi.CornerShade(shades);
             head = UiFactory.Rect(parent, "Where");
             back = new FrontierWord(head, "Back", "\u2039  Back to the clock", FrontierUi.Small, FrontierUi.Quiet, () => root.Back());
@@ -288,6 +293,8 @@ namespace Why.UI
             width = portrait ? size.x - 2 * m : Width;
             HudKit.PlaceTopLeft(head, m, top, new Vector2(width, 10));
             shade.rectTransform.Place(new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, portrait ? new Vector2(size.x * 1.5f, PortraitShade) : new Vector2(900, 330));
+            footBand.rectTransform.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(size.x, portrait ? safeBottom + 320 : 200));
+            headBand.rectTransform.Place(new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(size.x, portrait ? safeTop + 230 : 140));
             float bottom = portrait ? safeBottom + 148 : size.x < 1640 ? 142 : HudKit.Margin;
             across = size.x - 2 * m;
             over = !portrait && bottom > HudKit.Margin;
@@ -337,6 +344,7 @@ namespace Why.UI
 
             Light();
             Key(dt);
+            Crowded(dt);
             placesFade.Show(!FrontierWalk.Running && FrontierMode.Now == Mode.Where && !portrait && Reach <= Reach.Land && placesFit);
             placesFade.Tick(dt);
             pathFade.Show(!FrontierWalk.Running && pathFits);
@@ -354,6 +362,21 @@ namespace Why.UI
             sentence.Tick(dt);
             foreach (FrontierWord c in crumbs) c.Tick(dt);
             foreach (FrontierWord j in jumps) j.Tick(dt);
+        }
+
+        /// <summary>The dark behind the words comes as the lights become heads.</summary>
+        void Crowded(float dt)
+        {
+            float to = FrontierMode.Now == Mode.Where && FrontierRoot.HeadsStand ? 1 : 0;
+            if (crowded == to) return;
+            crowded = Mathf.MoveTowards(crowded, to, 3 * dt);
+            foreach (Image band in new[] { footBand, headBand })
+            {
+                band.enabled = crowded > 0;
+                Color c = band.color;
+                c.a = 0.94f * crowded;
+                band.color = c;
+            }
         }
 
         // ------------------------------------------------------------------ the sentence

@@ -93,7 +93,7 @@ namespace Why.Economy
             list.Add(You());
             // The families: a side view of the road's last decades, from the valley side, with the wave rising behind.
             var section = list[1]; section.FixedTarget = EconomyStage.OnRoad(EconomyState.Year - 9, .55f, EconomyStyle.FramingRho);
-            section.FixedYaw = f.Yaw + 70; section.Pitch = 9; section.Distance = 34; section.PortraitWidth = 30;
+            section.FixedYaw = f.Yaw + 70; section.Pitch = 14; section.Distance = 24; section.PortraitWidth = 22;
             return list;
 
             void Add(string id, string title, string subtitle, KeyCode key, Vector3 target, float yaw, float pitch, float distance) =>

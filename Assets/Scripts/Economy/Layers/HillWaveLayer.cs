@@ -197,6 +197,10 @@ namespace Why.Economy.Layers
             active = this; frame = EconomyStage.Land(); frame.Place(transform);
             // a selected household steps the companies' lives back (EmphasisTable.WaveSelection)
             EconomyEmphasis.Multiplier("wave.lives", "a household selected", () => EmphasisTable.WaveSelection(EconomyEmphasis.View, EconomyState.SelectedPlayer >= 0));
+            // the families' view holds the families alone; the tour's first stop, which shows the road opening into the
+            // economy in the same view, keeps the land, the crest and the fan
+            foreach (string key in new[] { "wave.land", "wave.crest", "wave.fan" })
+                EconomyEmphasis.Multiplier(key, "the families alone", () => EconomyEmphasis.View == "section" && !(GraphRoot.Instance && GraphRoot.Instance.TourActive) ? 0 : 1);
         }
 
         public override void Tick(GraphContext ctx, CameraRig rig)
@@ -238,7 +242,7 @@ namespace Why.Economy.Layers
                 // the money chart stands in front of the wave: none of the wave's labels may read as the chart's; the road's fan
                 // is named only where its name is large enough to read (RoadMinPx); the time arrow's name stays hidden while the
                 // hover card covers it (the card, placed after the labels, hides it on the frame it comes over it)
-                bool show = view != "money" && (e.company == Families ? view == "section" : view != "section" && (e.company == Rivers ? view == "rivers"
+                bool show = view != "money" && (e.company == Families ? view == "section" && EconomyEmphasis.Get(Keys[(int)Part.Fan]) > .07f : view != "section" && (e.company == Rivers ? view == "rivers"
                     : e.company == Earlier ? view == "y1972" : e.company == Road ? (companies || view == "foundation") && EmPx(rig, e.text.transform) >= RoadMinPx
                     : e.company == TimeArrow ? EconomyEmphasis.Get(Keys[(int)Part.Arrow]) > 0 && !cardOverArrow
                     : e.company < 0 ? e.always || structure : e.company == f || e.always && (view == "companies" || view == "overview")));

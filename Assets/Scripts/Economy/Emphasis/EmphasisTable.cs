@@ -44,7 +44,7 @@ namespace Why.Economy.Emphasis
             // focused view's structure stands in front of the road, a trace there (.12, the cut .2); the money chart's low pose
             // sees the road edge-on, where its thousands of faint lines added up to a bright bar across the rates (0). LandView
             // eases them for the road of lives (TimeAxisLayer, SmvLayer)
-            Row("land.road",                   1,   .3f,     0,     0,     0,     0,  .35f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .06f,     0,     0,     0,     0,     1),
+            Row("land.road",                   1,   .7f,     0,     0,     0,     0,  .35f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .06f,     0,     0,     0,     0,     1),
             Row("land.cut",                    1,     1,     0,     0,     0,     0,   .6f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
             Row("land.terraces",             .8f,     0,     0,     0,     0,     0,  .25f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .8f),
             Row("land.sectors",              .8f,     0,     0,     0,     0,     0,   .2f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .8f),
@@ -74,16 +74,16 @@ namespace Why.Economy.Emphasis
             // the saving (gold) and the debts arriving from the future (most households' mix of motives, near white). The front
             // breaking forward (spray) is the wave's own image: full in its views, a trace where another story leads. The families'
             // view names the fan and steps it back so the family links read. State: WaveSelection
-            Row("wave.ribs",                .55f,   .3f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .22f),
-            Row("wave.ridges",               .7f,   .2f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .2f),
-            Row("wave.face",                 .8f,   .4f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .2f,     0,     0,     0,     0,   .4f),
-            Row("wave.crest",                  1,     0,     1,   .8f,   .8f,   .5f,     0,   .5f,   .8f,     1,   .8f,   .5f,   .5f,     1,  .45f,     0,  .45f,     0,   .2f,     0,     0,   .8f,   .6f,     1),
-            Row("wave.spray",                .8f,   .5f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .12f),
-            Row("wave.lives",               .75f,   .1f,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .1f),
+            Row("wave.ribs",                .55f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .22f),
+            Row("wave.ridges",               .7f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .2f),
+            Row("wave.face",                 .8f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .2f,     0,     0,     0,     0,   .4f),
+            Row("wave.crest",                  1,   .8f,     1,   .8f,   .8f,   .5f,     0,   .5f,   .8f,     1,   .8f,   .5f,   .5f,     1,  .45f,     0,  .45f,     0,   .2f,     0,     0,   .8f,   .6f,     1),
+            Row("wave.spray",                .8f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .12f),
+            Row("wave.lives",               .75f,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .1f),
             Row("wave.focus",                  1,     1,     1,     1,     1,     1,     0,     1,     1,     1,     1,     1,     1,     1,     1,     0,     1,     1,     0,     1,     1,     1,     1,     1),
             Row("wave.fan",                 .14f,  .35f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
-            Row("wave.future",              .12f,  .04f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
-            Row("wave.saving",              .12f,  .04f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
+            Row("wave.future",              .12f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
+            Row("wave.saving",              .12f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
             Row("wave.arrow",               .85f,     0,  .85f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .85f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
             Row("wave.ghost",                  0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .6f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
             Row("wave.plate",                  1,     0,     1,     0,     1,     0,     0,     1,     1,     1,     0,     0,     1,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
@@ -95,10 +95,10 @@ namespace Why.Economy.Emphasis
             // hills' names and the clouds faintly; the rest steps back. The owners' investment and their pool are a trace under the
             // rivers of desire and fear; in who keeps the money the pool stays (the owners' surplus rises into it) and the
             // investment falling back out of it does not
-            Row("hills.roots",             .055f, .055f,     0,     0,     0,     0, .035f,     0,     0,     0,     0,  .75f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0, .055f),
+            Row("hills.roots",             .055f,     0,     0,     0,     0,     0, .035f,     0,     0,     0,     0,  .75f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0, .055f),
             Row("hills.rungs",                 0,     0,     0,     0,   .9f,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
-            Row("hills.towers",             .12f,  .12f,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .12f),
-            Row("hills.crown",               .1f,   .1f,     0,     0,  .35f,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .1f),
+            Row("hills.towers",             .12f,     0,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .12f),
+            Row("hills.crown",               .1f,     0,     0,     0,  .35f,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .1f),
             Row("hills.family",                1,     1,     0,     0,     1,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
             Row("hills.investment",            0,     0,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
             Row("hills.pool",                  0,     0,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
@@ -256,7 +256,7 @@ namespace Why.Economy.Emphasis
             Row("moments.rails",               0,     0,   .6f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
 
             // the solid ground of the hills (HillGround): how bright it stands, 0 where a view has none
-            Row("wave.land",                   0,     0,     1,   .8f,  .85f,   .7f,     0,   .7f,   .9f,   .9f,  .75f,   .7f,   .7f,     1,   .6f,     0,   .8f,     0,     0,     0,     0,  .85f,  .65f,     1),
+            Row("wave.land",                   0,   .7f,     1,   .8f,  .85f,   .7f,     0,   .7f,   .9f,   .9f,  .75f,   .7f,   .7f,     1,   .6f,     0,   .8f,     0,     0,     0,     0,  .85f,  .65f,     1),
             //                             ovrvw, sectn, lands, captr, peopl, rivrs,  mind, socty, found, comps, socal, roots, betry, y1972, strat, money, regms, mobil, prsnt,  atom, dilem, laddr,   you,     *
         };
 

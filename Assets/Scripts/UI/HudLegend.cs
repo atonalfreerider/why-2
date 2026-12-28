@@ -112,7 +112,7 @@ namespace Why.UI
 
         // where the scale of space was last read: the pointer, the camera and the warp then, and whether the pointer was on it
         Vector2 readAt, flownAt = new Vector2(-1, -1);
-        int readCam = -1, readWarp = -1;
+        int readCam = -1, readLaw = -1, readWarp = -1;
         bool underPointer;
         SpaceLod.Reading pointed;
 
@@ -515,7 +515,7 @@ namespace Why.UI
             if (show || moved) ApplyBottom();
         }
 
-        /// <summary>The scale of space under the pointer (<see cref="pointed"/>), read again when it, the camera or the warp moved. An icon and a name say their own size,
+        /// <summary>The scale of space under the pointer (<see cref="pointed"/>), read again when it, the camera, the warp or the blades moved. An icon and a name say their own size,
         /// a finger rests on nothing, and what a flight brings under a pointer that has not moved since was not asked for.</summary>
         bool UnderPointer(CameraRig rig)
         {
@@ -524,10 +524,11 @@ namespace Why.UI
             Vector2 at = PointerInput.Position;
             if (rig.Flying) flownAt = at;
             if (at == flownAt || GraphRoot.Instance.Labels.Hovered != null || MatterBodiesLayer.Under(rig, at, out _)) return false;
-            if (at == readAt && readCam == rig.Version && readWarp == GraphWarp.Version) return underPointer;
+            if (at == readAt && readCam == rig.Version && readWarp == GraphWarp.Version && readLaw == SpaceLaw.Version) return underPointer;
             readAt = at;
             readCam = rig.Version;
             readWarp = GraphWarp.Version;
+            readLaw = SpaceLaw.Version; // (the blades go on into the new view after the camera has arrived)
             Rect screen = new Rect(0, 0, rig.Cam.pixelWidth, rig.Cam.pixelHeight);
             underPointer = screen.Contains(at) && !HudKit.PointerOverUi() && grid.Read(rig.Cam, at, out pointed) && grid.Shows(pointed);
             return underPointer;

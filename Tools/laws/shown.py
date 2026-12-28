@@ -2,6 +2,7 @@
 
 VIEWS     for each view and each picture of the present, three to five laws that rule what one sees there, the strongest first
           ("The rules" shows all of them and "Old clocks" names its own: those two have none here)
+TIMES     for each view the times whose laws all rule there: the column of a view shows the few of VIEWS and opens the rest from these
 KIN       for each form one well-known law of matter, of life and of mind: "the same shape elsewhere" on the card of a law
 FELL      for each law that fell the one line its card says first: why, shortened from its why_grade (no number that is not there)
 """
@@ -32,6 +33,26 @@ VIEWS = {
     "stays": ["leader-survival", "incumbent-vote", "wealth-tail"],
     "person": ["earnings-by-school", "career-steps", "weak-ties", "success-by-luck", "compounding-luck"],
     "machines": ["scaling-laws", "compute-growth", "price-of-thought", "task-length", "agent-bargain"],
+}
+
+PRESENT = ["actors", "markets", "machines"]
+TIMES = {
+    "cosmos": ["before", "first-minutes", "expansion", "galaxies"],
+    "stars": ["stars"],
+    "earth": ["planets"],
+    "life": ["cells", "evolution"],
+    "complex_life": ["many-cells", "ecology", "nerves"],
+    "permian_triassic": ["evolution", "ecology"],
+    "mammals": ["kin", "evolution", "nerves"],
+    "kpg": ["evolution", "ecology"],
+    "hominins": ["tribes", "kin", "nerves"],
+    "prehistory": ["tribes"],
+    "civilizations": ["civilisation"],
+    "modern": ["civilisation", "markets"],
+    "footprint": ["ecology", "civilisation"],
+    "smv": ["kin", "tribes"],
+    "present": PRESENT, "where": PRESENT, "why": ["markets", "actors"], "next": PRESENT, "next-year": PRESENT, "stays": ["actors"], "person": ["actors", "tribes", "markets"],
+    "machines": ["machines"],
 }
 
 FELL = {

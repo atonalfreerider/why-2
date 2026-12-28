@@ -41,12 +41,19 @@ def quarter_round():
     return lag(1.0, 1.0)
 
 
-@curve("lotka-volterra")
-def two_waves():
-    row = _cycle(1.0, 1.0, kick=0.5, rounds=3, per_round=60)
+def _round(a, d, kick=0.5):
+    """How long one round lasts, from one peak of the prey to the next."""
+    prey = _peaks(_cycle(a, d, kick), 0)
+    return prey[1] - prey[0]
+
+
+@curve("lotka-volterra", turn=dict(name="deaths among hunters who find nothing", unit="times the growth of the prey", values=(0.25, 0.5, 1, 2, 4), start=1,
+                                   tell=lambda d: ("one round of both", _round(1.0, d) / _round(1.0, 1.0), "of the plain round")))
+def two_waves(d=1):
     T = 2 * pi
-    return dict(x="time", xunit="rounds", y="hunters", yunit="times their resting number",
-                line=[(t / T, x[1]) for t, x in row])
+    row = march(lambda t, x: [x[0] * (1 - x[1]), d * x[1] * (x[0] - 1)], [1.5, 1.0], 0.0, 3 * T, 240)
+    return dict(x="time", xunit="rounds", y="how many", yunit="times their resting number", names=("hunters", "prey"),
+                line=[(t / T, x[1]) for t, x in row], second=[(t / T, x[0]) for t, x in row])
 
 
 # --- functional-response --------------------------------------------------------------------------------------------------------

@@ -39,10 +39,11 @@ def neptune():
     return period(30.06992276 * AU, Msun) / year     # a: JPL mean elements
 
 
-@curve("kepler-newton")
-def rounds():
-    return dict(x="distance from the Sun", xunit="AU", y="one round", yunit="years", logx=True, logy=True,
-                line=[(r, period(r * AU, Msun) / year) for r in logspace(0.3, 40, 30)],
+@curve("kepler-newton", turn=dict(name="mass of the star", unit="Suns", values=(0.1, 0.3, 1, 3, 10), start=1,
+                                  tell=lambda M: ("one round at the Earth's distance", period(AU, M * Msun) / day, "days")))
+def rounds(M=1):
+    return dict(x="distance from the star", xunit="AU", y="one round", yunit="years", logx=True, logy=True,
+                line=[(r, period(r * AU, M * Msun) / year) for r in logspace(0.3, 40, 30)],
                 points=[(0.387, 0.2408), (0.723, 0.6152), (1.0, 1.0), (1.524, 1.881), (5.204, 11.86), (9.58, 29.45), (19.2, 84.0), (30.07, 164.8)],
                 source="NASA planetary fact sheet; JPL approximate positions of the planets")
 

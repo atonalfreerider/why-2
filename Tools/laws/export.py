@@ -439,6 +439,16 @@ def thin(rows, most):
     return rows if len(rows) <= most else [rows[round(k * (len(rows) - 1) / (most - 1))] for k in range(most)]
 
 
+def bare_number(v):
+    """A number a reader turns to, or that the law then says: three figures, no idle noughts."""
+    if v == 0:
+        return "0"
+    if v == round(v) and abs(v) < 10000:
+        return f"{int(v):,}".replace("-", "−")
+    t = number(v) if abs(v) >= 1e6 or abs(v) < 0.001 else plain(v, 3)
+    return re.sub(r"(\.\d*?)0+(?=\D|$)", lambda m: m.group(1).rstrip("."), t)
+
+
 def ends_of(i, low, high, log, counted):
     """The two ends of an axis as text, both written the same way."""
     def bare(t):
@@ -469,16 +479,71 @@ def ends_of(i, low, high, log, counted):
     return out
 
 
+def wider(low, high, all_low, all_high, log):
+    """The axis of a picture that can be turned: room for the other values, but the plain line keeps nearly half of it."""
+    if log:
+        low, high, all_low, all_high = (math.log10(v) for v in (low, high, all_low, all_high))
+    span = high - low or abs(high) or 1
+    a, b = max(all_low, low - 0.35 * span), min(all_high, high + 0.8 * span)
+    return (10 ** a, 10 ** b) if log else (a, b)
+
+
+def cut(i, rows):
+    """The part of a line that lies in the picture (0..1 both ways); a line that leaves it ends at the edge."""
+    pieces, piece = [], []
+    inside = lambda p: -1e-9 <= p[0] <= 1 + 1e-9 and -1e-9 <= p[1] <= 1 + 1e-9
+    for p, q in zip(rows, rows[1:]):
+        t0, t1 = 0.0, 1.0
+        for a, b in ((p[0], q[0]), (p[1], q[1])):
+            d = b - a
+            for edge, sign in ((0.0, 1), (1.0, -1)):
+                gap = sign * (a - edge)                    # nought or more: inside this edge
+                move = sign * d
+                if abs(move) < 1e-15:
+                    if gap < -1e-9:
+                        t0, t1 = 1.0, 0.0
+                elif move > 0:
+                    t0 = max(t0, -gap / move)
+                else:
+                    t1 = min(t1, -gap / move)
+        if t0 >= t1:
+            continue
+        at = lambda t: (p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t)
+        if piece and t0 <= 1e-9:
+            piece.append(at(t1))
+        else:
+            piece = [at(t0), at(t1)]
+            pieces.append(piece)
+        if t1 < 1 - 1e-9:
+            piece = []
+    pieces = [p for p in pieces if len(p) > 1]
+    if not pieces:
+        sys.exit(f"{i}: with one of its values the line lies outside the picture: choose tamer values")
+    if len(pieces) > 1:
+        pieces.sort(key=lambda p: -sum(math.dist(a, b) for a, b in zip(p, p[1:])))
+        rest = sum(math.dist(a, b) for q in pieces[1:] for a, b in zip(q, q[1:]))
+        if rest > 0.1:
+            sys.exit(f"{i}: with one of its values the line leaves the picture and comes back: choose tamer values")
+    ups = [b[1] - a[1] for a, b in zip(rows, rows[1:]) if abs(b[1] - a[1]) > 1e-9]
+    waves = sum(a * b < 0 for a, b in zip(ups, ups[1:]))
+    return [[round(min(1, max(0, v)), 3) for v in p] for p in thin(pieces[0], 36 if waves < 3 else 110)]
+
+
 def curve_of(i):
     if i not in core.CURVES:
         return None
-    k = core.CURVES[i]()
-    line, points = thin(list(k["line"]), 48), thin(sorted(k.get("points") or []), 24)
-    out, placed = {}, []
+    k, turn = core.CURVES[i](), core.TURNS.get(i)
+    others = [core.CURVES[i](v) for v in turn["values"]] if turn else []
+    line, points = thin(list(k["line"]), 48 if not k.get("second") else 110), thin(sorted(k.get("points") or []), 24)
+    out, placed, scale = {}, [], []
     for axis, name in enumerate("xy"):
         log = bool(k.get("log" + name))
-        every = [r[axis] for r in list(k["line"]) + list(k.get("points") or [])]
+        every = [r[axis] for r in list(k["line"]) + list(k.get("second") or []) + list(k.get("points") or [])]
         low, high = min(every), max(every)
+        if turn and axis == 1:
+            turned = [r[1] for o in others for r in list(o["line"]) + list(o.get("second") or [])]
+            low, high = wider(low, high, min(turned + every), max(turned + every), log)
+        scale.append((low, high, log))
         a, b = (math.log10(low), math.log10(high)) if log else (low, high)
         placed.append([[round(((math.log10(r[axis]) if log else r[axis]) - a) / (b - a or 1), 4) for r in rows] for rows in (line, points)])
         counted = k[name] in ("year", "decade from") or k[name + "unit"] == "year"
@@ -498,6 +563,22 @@ def curve_of(i):
         out[name + "from"], out[name + "to"], out["log" + name] = ends[0], ends[1], log
     out["line"] = [list(v) for v in zip(placed[0][0], placed[1][0])]
     out["points"] = [list(v) for v in zip(placed[0][1], placed[1][1])]
+
+    def lay(rows):
+        def at(v, axis):
+            low, high, log = scale[axis]
+            a, b = (math.log10(low), math.log10(high)) if log else (low, high)
+            return ((math.log10(v) if log else v) - a) / (b - a or 1)
+        return cut(i, [(at(x, 0), at(y, 1)) for x, y in rows if not (scale[0][2] and x <= 0 or scale[1][2] and y <= 0)])
+
+    if k.get("second"):
+        out["second"], out["names"] = lay(k["second"]), [screen(n) for n in k["names"]]
+    if turn:
+        tells = [turn["tell"](v) for v in turn["values"]]
+        out["turn"] = dict(name=screen(turn["name"]), unit=screen(turn["unit"]), values=[bare_number(v) for v in turn["values"]], start=list(turn["values"]).index(turn["start"]),
+                           what=screen(tells[0][0]), says=[" ".join(filter(None, (bare_number(n), screen(u)))) for _, n, u in tells], lines=[lay(o["line"]) for o in others])
+        if any(o.get("second") for o in others):
+            out["turn"]["seconds"] = [lay(o["second"]) for o in others]
     out["source"] = screen(k.get("source") or "", lowered=False)
     if k.get("guess"):          # the stones are estimates, not measured: the card says so
         out["guess"] = True
@@ -593,6 +674,8 @@ def build():
             else:
                 law["ago"] = starts["years_ago"]
             law.update(still=bool(x["still"]), check=check_of(i, x), curve=curve_of(i), kin=kin, formula=rect(i))
+            if x.get("words"):
+                law["words"] = " · ".join(x["words"])
             if i in clocks:
                 law["clocks"] = clocks.pop(i)
             if x["grade"] == "fell":
@@ -604,6 +687,9 @@ def build():
     if clocks:
         sys.exit(f"clocks.json names laws that are not in the book: {sorted(clocks)}")
     steps = {s: i for s, i in links.standing().items() if i in tier_of}
+    for view, times in shown.TIMES.items():
+        if view not in shown.VIEWS or any(t not in {e for e, _, _ in eras} for t in times):
+            sys.exit(f"shown.TIMES['{view}']: no such view, or no such time")
     for view, ids in shown.VIEWS.items():
         unknown = [i for i in ids if i not in tier_of]
         if unknown:
@@ -618,6 +704,7 @@ def build():
         eras=[dict(id=e, name=n, tier=t) for e, n, t in eras],
         laws=laws,
         views=shown.VIEWS,
+        times=shown.TIMES,
         steps=steps)
 
 

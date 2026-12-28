@@ -102,6 +102,9 @@ def look_at(era, entry, known, problems, asked):
     for s in entry.get("sources") or []:
         if not (s.get("what") and s.get("source")):
             bad("a source needs 'what' and 'source'")
+    words = entry.get("words") or []
+    if not isinstance(words, list) or len(words) > 12 or any(not isinstance(w, str) or not w.strip() or w != w.strip() for w in words) or len(set(words)) != len(words):
+        bad("words: up to twelve different words or phrases")
     if i not in core.LAWS:
         bad("no @law function")
     c = entry.get("check")
@@ -150,13 +153,39 @@ def look_at(era, entry, known, problems, asked):
                 bad("@curve: nought or less on a log axis")
             elif k.get("points") and not k.get("source"):
                 bad("@curve: measured points need a source")
+            elif k.get("second") and not (len(k.get("names") or ()) == 2 and 8 <= len(k["second"]) <= 400 and all(number(a) and number(b) for a, b in k["second"])):
+                bad("@curve: a second line wants 8 to 400 pairs of numbers, and names for both")
             else:
                 out["curve"] = True
+                if i in core.TURNS:
+                    turned(i, bad)
         except Exception as e:
             bad(f"@curve: {type(e).__name__}: {e}")
         if time.process_time() - t > 8:
             bad("@curve is too slow")
     return out
+
+
+def turned(i, bad):
+    """The number a reader may turn: its values, the line for each, and what the law says then."""
+    t = core.TURNS[i]
+    if not all(k in t for k in ("name", "unit", "values", "start", "tell")):
+        return bad("turn needs name, unit, values, start, tell")
+    v = list(t["values"])
+    if not 4 <= len(v) <= 9 or sorted(set(v)) != sorted(v) or v not in (sorted(v), sorted(v, reverse=True)) or t["start"] not in v:
+        return bad("turn: four to nine values in order, and the start among them")
+    plain = core.CURVES[i]()
+    for x in v:
+        k = core.CURVES[i](x)
+        if x == t["start"] and [tuple(r) for r in k["line"]] != [tuple(r) for r in plain["line"]]:
+            bad("turn: with its start value the picture must be the plain one")
+        if not 8 <= len(k["line"]) <= 400 or not all(number(a) and number(b) for a, b in k["line"]):
+            bad(f"turn: at {x} the line is no line")
+        what, said, unit = t["tell"](x)
+        if not (isinstance(what, str) and what and number(said) and isinstance(unit, str)):
+            bad(f"turn: at {x} 'tell' wants words, a number and a unit")
+    if len({t["tell"](x)[0] for x in v}) != 1:
+        bad("turn: 'tell' speaks of the same thing at every value")
 
 
 def run(eras, show_all=False, quiet=False):

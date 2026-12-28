@@ -343,6 +343,8 @@ namespace Why.Matter
         /// </summary>
         bool Choose()
         {
+            // where a stop of the tour has gone close to something else, no blade is in the picture at all
+            if (there.Count == 0) return false;
             float least = float.MaxValue;
             for (int every = 1; every <= Reach.Length; every++)
                 for (int first = 0; first < every; first++)

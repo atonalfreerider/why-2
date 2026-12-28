@@ -1,4 +1,4 @@
-"""Puts the tables of STOPS.md between its marks, from stops.json. Run after stops.py: python3 write_report.py"""
+"""Puts the tables of STOPS.md between its marks, from stops.json, and writes for the app how often the Tree told whether. Run after stops.py: python3 write_report.py"""
 import json
 import os
 import re
@@ -21,3 +21,8 @@ for name, t in (('marks', marks), ('rows', rows)):
     T, n = re.subn(rf'(<!-- {name} -->\n).*?(<!-- end -->)', lambda m: m[1] + '\n'.join(t) + '\n' + m[2], T, flags=re.S)
     assert n == 1, name
 open(HERE + 'STOPS.md', 'w', encoding='utf-8').write(T)
+
+# what the app says beside its own numbers
+with open(HERE + '../../../../Assets/Resources/Data/frontier/stops-tried.json', 'w', encoding='utf-8') as out:
+    json.dump({'of': A['tree']['of'], 'whether': A['tree']['harm']}, out)
+    out.write('\n')

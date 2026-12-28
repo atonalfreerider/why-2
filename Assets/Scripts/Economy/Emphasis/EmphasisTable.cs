@@ -89,16 +89,15 @@ namespace Why.Economy.Emphasis
             Row("wave.plate",                  1,     0,     1,     0,     1,     0,     0,     1,     1,     1,     0,     0,     1,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
 
             // HillLandscapeLayer.Emphasis by group, with its Tick's rule for the mind view (.035, its own mind 1) and the season's
-            // ties (1 in the encounters' views): roots Roots, rungs Glyphs (the class rungs' legend), towers Towers (its builder is
+            // ties (1 in the encounters' views): roots Roots, towers Towers (its builder is
             // empty today), crown Crown (the owners' crowns and the top 1%'s clouds), family Dots (a selected household's family),
             // investment CapitalFlows, pool Pools, mind Mirages, ties the season's renderer. The followed person's views keep the
             // hills' names and the clouds faintly; the rest steps back. The owners' investment and their pool are a trace under the
             // rivers of desire and fear; in who keeps the money the pool stays (the owners' surplus rises into it) and the
             // investment falling back out of it does not
             Row("hills.roots",             .055f, .055f,     0,     0,     0,     0, .035f,     0,     0,     0,     0,  .75f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0, .055f),
-            Row("hills.rungs",                 0,     0,     0,     0,   .9f,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
             Row("hills.towers",             .12f,  .12f,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .12f),
-            Row("hills.crown",               .1f,   .1f,     0,     0,  .35f,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .1f),
+            Row("hills.crown",               .1f,   .1f,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .1f),
             Row("hills.family",                1,     1,     0,     0,     1,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
             Row("hills.investment",            0,     0,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
             Row("hills.pool",                  0,     0,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),

@@ -310,7 +310,7 @@ namespace Why.Economy
             ["capture"] = new ViewKey(new (string, Color)[] { ("To owners", EconomyStyle.Capital), ("To wages", EconomyStyle.Wages), ("To taxes", EconomyStyle.Government) },
                 "From each market, gold climbs to the owners' rings above the hills, blue runs back down to the workers and grey falls into the bedrock as taxes. Rose rings: groups that pay owners more than they collect."),
             ["people"] = new ViewKey(new (string, Color)[] { ("Climbed", EconomyStyle.Capital), ("Fell", EconomyStyle.Desire) },
-                "Height: each group's income rank on the hill that pays it; the top 1% float in the clouds. Arrows: where the group's members stood ten years ago. Each moving dot is a fifth of a group."),
+                "Height: each group's income rank on the hill that pays it; the top 1% float above. Roads: each hill's groups that climbed or fell, from where they stood ten years ago; the wider, the more people (simulated)."),
             ["rivers"] = new ViewKey(new (string, Color)[] { ("Spent toward a want", EconomyStyle.Desire), ("Spent away from a fear", EconomyStyle.Fear), ("Wages", EconomyStyle.Wages), ("Owners", EconomyStyle.Capital) },
                 "Each river carries household money to the industries that sell what it buys; the wider, the more money a year; the moving dots are the money on its way. Which purchases are driven by fear was judged item by item by an AI model."),
             ["mind"] = new ViewKey(new (string, Color)[] { ("Wants", EconomyStyle.Desire), ("Fears", EconomyStyle.Fear), ("Saved", EconomyStyle.Capital) },

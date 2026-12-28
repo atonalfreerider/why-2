@@ -48,11 +48,11 @@ namespace Why.Economy.Layers
         const float CapitalShift = 10;
         float lastClick=-10;int lastPlayer=-1;
         /// <summary>The layers view names this many industries at first sight, the largest; the one whose summit the pointer
-        /// comes within <see cref="NearPx"/> of (px at 1080 lines) is named too.</summary>
+        /// comes within <see cref="NearPx"/> of (px at 1080 lines) is named too. The class view names the valley floor.</summary>
         const int NamedHills=8; const float NearPx=70;
-        const string NamedView="landscape";
+        const string NamedView="landscape", ClassView="people";
         readonly List<int> bySize=new List<int>(); readonly List<HillLabel> hillNames=new List<HillLabel>(NamedHills+1);
-        bool namesShown; int nearHill=-1, extraHill=-1;
+        string namedIn; int nearHill=-1, extraHill=-1;
         Vector2 pressed;
         SocialSeasonResult userSeason;
         int hoverTie=-1;
@@ -66,7 +66,7 @@ namespace Why.Economy.Layers
         static int[] GroupKeys()
         {
             var k=new int[(int)LandGroup.Count];for(int g=0;g<k.Length;g++)k[g]=-1;
-            k[(int)LandGroup.Roots]=EconomyEmphasis.Key("hills.roots");k[(int)LandGroup.Glyphs]=EconomyEmphasis.Key("hills.rungs");
+            k[(int)LandGroup.Roots]=EconomyEmphasis.Key("hills.roots");
             k[(int)LandGroup.Towers]=EconomyEmphasis.Key("hills.towers");k[(int)LandGroup.Crown]=EconomyEmphasis.Key("hills.crown");
             k[(int)LandGroup.Dots]=EconomyEmphasis.Key("hills.family");k[(int)LandGroup.CapitalFlows]=EconomyEmphasis.Key("hills.investment");
             k[(int)LandGroup.Pools]=EconomyEmphasis.Key("hills.pool");k[(int)LandGroup.Mirages]=EconomyEmphasis.Key("hills.mind");
@@ -115,7 +115,6 @@ namespace Why.Economy.Layers
                 if(h.Tier>0&&account.ValueAdded/snapshot.Land.Gdp>.035)
                     Label(LandService.Model.Data.Industries[h.Industry].Name,h.Summit+Vector3.up*.6f,LandGroup.Sectors,.23f,Color.white);
             }
-            Strata();
             var roots=new LineMeshBuilder();var io=LandService.Model.Data.Circuit?.Io;
             if(io!=null)foreach(var edge in io.Flows())
             {
@@ -131,18 +130,29 @@ namespace Why.Economy.Layers
             foreach(var h in Current.Hills)if(h.Tier>0)bySize.Add(h.Industry);
             bySize.Sort((a,b)=>snapshot.Land.Sectors[b].ValueAdded.CompareTo(snapshot.Land.Sectors[a].ValueAdded));
         }
-        /// <summary>The names on the hills of the layers view, through the label system so that none lies on another; set only
-        /// when the view changes or the pointer comes to a hill that has no name yet (moving past named ones leaves them where
-        /// they stand).</summary>
-        void NameHills(bool show)
+        /// <summary>The names on the land, through the label system so that none lies on another; set only when the view
+        /// changes or the pointer comes to a hill that has no name yet (moving past named ones leaves them where they stand).</summary>
+        void NameHills(string view)
         {
-            int named=Math.Min(NamedHills,bySize.Count), extra=show&&nearHill>=0&&bySize.IndexOf(nearHill)>=named?nearHill:-1;
-            if(show==namesShown&&extra==extraHill)return;
-            namesShown=show;extraHill=extra;
-            if(!show){HillLabels.Clear(this);return;}
+            int named=Math.Min(NamedHills,bySize.Count), extra=view==NamedView&&nearHill>=0&&bySize.IndexOf(nearHill)>=named?nearHill:-1;
+            string now=view==NamedView?NamedView:view==ClassView?ClassView:null;
+            if(now==namedIn&&extra==extraHill)return;
+            namedIn=now;extraHill=extra;
+            if(now==null){HillLabels.Clear(this);return;}
             hillNames.Clear();
-            for(int k=0;k<named;k++)hillNames.Add(HillName(bySize[k],k));
-            if(extra>=0)hillNames.Add(HillName(extra,-1));
+            if(now==ClassView)
+                // government's hills lie in the bedrock: those it pays stand on the valley floor in front of the hillside
+                hillNames.Add(new HillLabel
+                {
+                    Text="VALLEY FLOOR · paid by government: public servants,\nSocial Security retirees, the safety net",
+                    At=new Vector3(HillLandscape.FootX-7,2.2f,Current.CrestZ-7),OnTop=true,
+                    Plate=EconomyStyle.Roles.Encoded(EconomyStyle.Roles.InkBacking),
+                });
+            else
+            {
+                for(int k=0;k<named;k++)hillNames.Add(HillName(bySize[k],k));
+                if(extra>=0)hillNames.Add(HillName(extra,-1));
+            }
             HillLabels.Set(this,hillNames);
         }
         /// <summary>One industry's name over its summit; the pointed one (rank -1) goes before all others.</summary>
@@ -153,25 +163,6 @@ namespace Why.Economy.Layers
             Plate=EconomyStyle.Roles.Encoded(EconomyStyle.Roles.InkBacking),PixelOffset=new Vector2(0,14),
             Fallbacks=new[]{new Vector2(0,36),new Vector2(0,58),new Vector2(0,80)},
         };
-        /// <summary>Class is altitude: a legend of the rungs up the flank of the most populated hill.</summary>
-        void Strata()
-        {
-            var count=new int[Current.Hills.Length];foreach(int h in Current.IndustryOf)count[h]++;
-            int best=0;for(int h=1;h<count.Length;h++)if(Current.Hills[h].Tier>0&&count[h]>count[best])best=h;
-            var hill=Current.Hills[best];var b=new LineMeshBuilder();
-            string[] names={"VALLEY FLOOR · out of work","LOWER VALLEY · working poor, students","FOOTHILLS · frontline, gig",
-                "SLOPES · office, comfortable retirees","UPPER SLOPES · professional-managerial class","UNDER THE SUMMIT · business owners"};
-            for(int r=0;r<names.Length;r++)
-            {
-                var ring=new Vector3[41];
-                for(int j=0;j<ring.Length;j++)ring[j]=Current.At(hill,HillLandscape.Valley+Mathf.PI*.5f*j/40f,HillLandscape.RungRadius[r],.12f);
-                b.AddPolyline(ring,WithAlpha(r>=4?Gold:Blue,.55f),1.1f,0,Id(LandGroup.Glyphs));
-                Label(names[r],Current.At(hill,HillLandscape.Valley,HillLandscape.RungRadius[r],1.2f)+Vector3.left*3,LandGroup.Glyphs,.17f,r>=4?Gold:Ice);
-            }
-            // Government's hills lie in the bedrock: those it pays stand on the valley floor in front of the hillside.
-            Label("VALLEY FLOOR · paid by government: public servants,\nSocial Security retirees, the safety net",new Vector3(HillLandscape.FootX-7,2.2f,Current.CrestZ-7),LandGroup.Glyphs,.2f,Ice);
-            Lines(b,LandGroup.Glyphs);
-        }
         void Owners()
         {
             // Hilltop halos are drawn by HillCaptureLayer, sized by the owners' surplus households' spending generates.
@@ -381,7 +372,7 @@ namespace Why.Economy.Layers
             foreach (var entry in labels)
             {
                 bool show=!mind && !social && (entry.group==LandGroup.Crown ? view=="capture"
-                    : entry.group==LandGroup.Glyphs ? view=="people" : entry.group==LandGroup.CapitalFlows ? view=="rivers"
+                    : entry.group==LandGroup.CapitalFlows ? view=="rivers"
                     : view=="capture");
                 entry.text.gameObject.SetActive(show);
                 if (show) entry.text.transform.rotation=rig.Cam.transform.rotation;
@@ -400,7 +391,7 @@ namespace Why.Economy.Layers
                 }
             }
             Pick(rig.Cam,mind);
-            NameHills(view==NamedView);
+            NameHills(view);
         }
         void Pick(Camera camera,bool mind)
         {
@@ -524,7 +515,7 @@ namespace Why.Economy.Layers
             if(capitalPlate)Destroy(capitalPlate);
             foreach(var mesh in meshes)if(mesh)Destroy(mesh);
             if(content)Destroy(content);
-            meshes.Clear();renderers.Clear();labels.Clear();crowns.Clear();bySize.Clear();HillLabels.Clear(this);namesShown=false;nearHill=extraHill=-1;capital=null;capitalText=null;capitalPlate=null;
+            meshes.Clear();renderers.Clear();labels.Clear();crowns.Clear();bySize.Clear();HillLabels.Clear(this);namedIn=null;nearHill=extraHill=-1;capital=null;capitalText=null;capitalPlate=null;
         }
         void OnDestroy(){LandService.Changed-=Rebuild;Clear();Current=null;Shown=null;HoverIndustry=HoverPlayer=-1;HoverOwner=null;}
     }

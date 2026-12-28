@@ -611,10 +611,15 @@ namespace Why.UI
             {
                 // one is a person of today: from a past year of the Tree one goes to today, and comes back
                 float year = FrontierState.Year;
-                bool past = e.Pick.Kind == PersonState.Kind && FrontierMode.Now == Mode.Why && FrontierState.YearOf(year) != FrontierState.YearOf(FrontierState.Today);
+                bool before = FrontierState.YearOf(year) != FrontierState.YearOf(FrontierState.Today), past = before && e.Pick.Kind == PersonState.Kind && FrontierMode.Now == Mode.Why;
                 if (past)
                 {
                     CameFrom = year;
+                    FrontierState.Year = FrontierState.Today;
+                }
+                // a firm, its owners and the famous are known for today, and stand on the map of no other year; one that hangs in the Tree of the year shown is met there
+                else if (before && e.Pick.Kind is "company" or "owner" or "famous" && (FrontierMode.Now == Mode.Where || FrontierMode.Words[(int)FrontierMode.Now]?.Find?.Invoke(e.Pick) == null))
+                {
                     FrontierState.Year = FrontierState.Today;
                 }
 

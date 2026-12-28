@@ -471,7 +471,9 @@ namespace Why.Frontier
             // passing by is no visit: the opening's camera rides over the lands, and so may a flight to another view
             if (GraphReveal.On || (!own && rig.Flying && !Here)) return false;
             // the other ways of seeing stand over the same place and are higher and deeper: they keep the screen in their own view
-            if (own && FrontierMode.Now != Mode.Where) return (rig.Pose.Target - Transform.position).sqrMagnitude < 40f * 40f && Across < (ChainScene.Before ? 1.6f : 1) * OwnFrom;
+            // (what stood before the tree is seen from further off than the tree; the camera has only begun to come back when it goes)
+            bool before = ChainScene.Before || Here && ChainScene.Since < 0.5f;
+            if (own && FrontierMode.Now != Mode.Where) return (rig.Pose.Target - Transform.position).sqrMagnitude < 40f * 40f && Across < (before ? 1.6f : 1) * OwnFrom;
             // in a window nearly square, but still a wide one, the clock's first view (24 away) would by its breadth alone be near enough
             if (!own && !ScreenLayout.IsPortrait && Distance > (Here ? 22f : 20.5f)) return false;
             // upright the whole clock is narrow enough wherever its middle is moved to, as a stop of the tour moves it: it keeps the screen until somebody comes nearer

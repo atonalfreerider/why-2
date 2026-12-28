@@ -69,7 +69,7 @@ namespace Why.UI
             string now = null;
             if (layer != null && FrontierHud.Shown && FrontierMode.Now == Mode.Why)
             {
-                if (layer.Everywhere) now = everywhere ??= "<color=#" + UiFactory.Hex(FrontierUi.Quiet) + "><size=16>all over the world</size></color>";
+                if (layer.Everywhere) now = everywhere ??= "<color=#" + UiFactory.Hex(FrontierUi.Quiet) + "><size=18>all over the world</size></color>";
                 else if (layer.Zone >= 0 && layer.There > 0.75f)
                 {
                     if (!named.Equals((layer.Zone, layer.Stopped))) (named, name) = ((layer.Zone, layer.Stopped), Name(layer));
@@ -114,7 +114,7 @@ namespace Why.UI
         static string Name(ChainLandLayer layer)
         {
             string name = FrontierRoot.Land.Zones[layer.Zone].name + " \u203A";
-            return layer.Stopped ? "<size=18>" + name + "</size>" : "<size=14><color=#" + UiFactory.Hex(FrontierUi.Quiet) + ">at home in</color></size>\n<size=18>" + name + "</size>";
+            return layer.Stopped ? "<size=20>" + name + "</size>" : "<size=15><color=#" + UiFactory.Hex(FrontierUi.Quiet) + ">at home in</color></size>\n<size=20>" + name + "</size>";
         }
 
         /// <summary>A place for the middle of the words, canvas units from the lower left corner: beside the land first, then about the slab.</summary>

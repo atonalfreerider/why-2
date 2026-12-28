@@ -34,6 +34,7 @@ Shader "Why/ChLand"
             float4 _Stone;                          // how thick a land is and the slab (map units), how much is there (0 to 1); the last: how high the lit
                                                     // land stands, against the others (stone), how many plates (chain)
             float4 _Glow;                           // the light round the lit land: its middle and breadth on the map, strength (0 to 1)
+            float _Broad;                           // how bright the lit land itself is: a broad one less
 
             float4 _P0[CH_ROOTS], _P1[CH_ROOTS], _P2[CH_ROOTS], _P3[CH_ROOTS];   // a root's way: from the crown to the land
             float4 _Look[CH_ROOTS];                 // how far it has grown (0 to 1), light, half the gap at the ground (0: whole), the ground's height
@@ -146,7 +147,7 @@ Shader "Why/ChLand"
                     float2 away = (i.map - _Glow.xy) / max(_Glow.z, 0.01);
                     stone = float3(0.007, 0.0095, 0.016) * (0.6 + 1.2 * tone) + edge * float3(0.05, 0.065, 0.095) + (1 - wall) * CH_STEEL * 0.20 * _Glow.w * exp(-dot(away, away));
                 }
-                float3 steel = CH_STEEL * (0.55 + 0.70 * tone) * (1 - 0.55 * wall) + edge * float3(0.80, 0.87, 1.0) * 0.7;
+                float3 steel = CH_STEEL * (0.55 + 0.70 * tone) * (1 - 0.55 * wall) * _Broad + edge * float3(0.80, 0.87, 1.0) * 0.7;
                 float3 c = lerp(stone, steel, lit);
                 return half4(c * _Stone.z * saturate(_ChShow.x * 4), 1);
             #endif

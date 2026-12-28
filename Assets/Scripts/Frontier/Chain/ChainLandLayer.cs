@@ -28,14 +28,14 @@ namespace Why.Frontier
         /// <summary>The land that is told of stands so many times as high as the others (as ChLand.shader raises it).</summary>
         const float Raised = 4.5f;
 
-        /// <summary>Plates of a chain, and how many chains at most.</summary>
-        const int Plates = 46, Roots = 12;
+        /// <summary>Plates of a chain, and how many chains at most: more would be a thicket before the Tree.</summary>
+        const int Plates = 46, Roots = 4;
 
         /// <summary>Seconds it takes to come up, or to sink.</summary>
         const float Rises = 0.5f;
 
         static readonly int TileId = Shader.PropertyToID("_Tile"), PlateId = Shader.PropertyToID("_Plate"), OId = Shader.PropertyToID("_O"), RId = Shader.PropertyToID("_R"), NId = Shader.PropertyToID("_N"),
-            UId = Shader.PropertyToID("_U"), GlowId = Shader.PropertyToID("_Glow"), StoneId = Shader.PropertyToID("_Stone"), P0Id = Shader.PropertyToID("_P0"), P1Id = Shader.PropertyToID("_P1"), P2Id = Shader.PropertyToID("_P2"),
+            UId = Shader.PropertyToID("_U"), GlowId = Shader.PropertyToID("_Glow"), BroadId = Shader.PropertyToID("_Broad"), StoneId = Shader.PropertyToID("_Stone"), P0Id = Shader.PropertyToID("_P0"), P1Id = Shader.PropertyToID("_P1"), P2Id = Shader.PropertyToID("_P2"),
             P3Id = Shader.PropertyToID("_P3"), LookId = Shader.PropertyToID("_Look");
 
         ChainNet net;
@@ -344,7 +344,7 @@ namespace Why.Frontier
             Draw(eased);
         }
 
-        /// <summary>Who hangs on the land: the picked firm, or the firms that stand still with their land, the largest first.</summary>
+        /// <summary>Who hangs on the land: the picked firm, or the largest of the firms that stand still with their land.</summary>
         void Hang(int zone, bool stop)
         {
             List<int> were = new List<int>(hangs);
@@ -354,10 +354,11 @@ namespace Why.Frontier
             {
                 foreach (ChainNet.Node n in ChainState.Shock.Stopped)
                 {
-                    if (n.kind == "company" && n.Here && hangs.Count < Roots) hangs.Add(n.Index);
+                    if (n.kind == "company" && n.Here) hangs.Add(n.Index);
                 }
 
                 hangs.Sort((a, b) => net.Nodes[b].Size.CompareTo(net.Nodes[a].Size));
+                if (hangs.Count > Roots) hangs.RemoveRange(Roots, hangs.Count - Roots);
             }
 
             bool same = were.Count == hangs.Count;
@@ -382,6 +383,9 @@ namespace Why.Frontier
             {
                 Vector2 about = new Vector2(tiles[lit].x, tiles[lit].y) + middle[lit] * tiles[lit].z;
                 m.SetVector(GlowId, new Vector4(about.x, about.y, Mathf.Max(0.75f, 1.3f * Mathf.Max(half[lit].x, half[lit].y) * tiles[lit].z), Stopped ? 0.4f * tiles[lit].w : tiles[lit].w));
+                // a broad land has light enough: it is not to outshine the Tree
+                float broad = 4 * half[lit].x * half[lit].y * tiles[lit].z * tiles[lit].z;
+                m.SetFloat(BroadId, Mathf.Lerp(1, 0.55f, Mathf.InverseLerp(0.3f, 4, broad)));
             }
 
             ChainGpu gpu = ChainGpu.Now;

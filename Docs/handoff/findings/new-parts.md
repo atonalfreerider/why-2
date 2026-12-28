@@ -1,6 +1,6 @@
 # The parts built on 27 December 2026: what is still open
 
-State: 27 December 2026. From the builders' own notes, two rounds of second readers for each part, two rounds of code readers, and my own look at the joined app.
+State: 27 December 2026. From the builders' own notes, two rounds of second readers for each part, three rounds of code readers, and my own look at the joined app.
 "Seen": in a picture of the running app. "Read": in the code or data. What was mended on the way stands in the commits, not here.
 
 ## For all of them
@@ -56,12 +56,11 @@ Your life:
 2. Two names, "old colleagues" and "the climbing hall", have no room upright and at 1024 x 768 (small; seen).
 3. "How you came here" leaves the upper half of a wide screen empty (small; seen).
 4. While one way changes into another, words lie over a plate for less than a second (small; seen).
-5. **Nobody has pressed "Save", "Load" and "Analyze" by hand** since they were mended; the unit tests and pictures say that they keep the whole file. With a life of one's own the scene was run, but no picture was taken, by the rule.
+5. **No hand has pressed "Save", "Load" and "Analyze"** since they were mended. A list of pictures pressed them, with a made-up story typed in, and the tests say that they keep the whole file. With a life of one's own the scene was run, but no picture was taken, by the rule.
 
 The older economy scene has heads and plates now where bodies stood; its other views are as they were:
 
 1. The ladder, the bedrock, the overview and "You" are still drawn in many thin lines (seen). Upright the legend lies over the lower part of the ladder. **Do:** the forms of [forms.md](../forms.md), a package of its own.
-2. Upright, the card of a person lies over the head it speaks of; the card of a group is a sheet from below (small; seen). **Where:** `Economy/UI/PersonInspector.cs`, `Layout`; the rule stands in `PlayerPanel.cs`.
-3. In "Cooperate or cheat?" a card on its way passes over a face for a moment (small; seen).
-4. The tour's arrow is gone at stops 15, 17 and 18: every place for it crossed a face or words.
-5. The end of one river's name is cut by the panel "Where you stand" (small; seen). `ScreenStage` measures the panels in every frame (read).
+2. In "Cooperate or cheat?" a card on its way passes over a face for a moment (small; seen).
+3. The tour's arrow is gone at stops 15, 17 and 18: every place for it crossed a face or words.
+4. The end of one river's name is cut by the panel "Where you stand" (small; seen). `ScreenStage` measures the panels in every frame (read).

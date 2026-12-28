@@ -141,7 +141,8 @@ modeled, not measured; the graph is an education tool about cause and effect, no
 * `Data/extraction.json` - matter under human control, drawn in red beneath the farm layer: annual global
   extraction of fossil fuels, metal ores and non-metallic minerals (UN IRP Global Material Flows,
   Krausmann et al. 2009/2018; rough historical estimates before 1900), 16 materials with first use
-  (each rises out of Earth's matter band), and 30 extraction milestones.
+  (each rises out of Earth's matter band), and 30 extraction milestones. Its `yearsAgo` are counted from
+  the year in `countedFrom`, not from the app's year; the layer adds what lies between.
 * `Data/figures.json` also carries `influencedBy` (figure ids) and `influenceNote` - well-established
   direct influences (teacher and student, succession, acknowledged intellectual debt) drawn as threads
   between lifelines.

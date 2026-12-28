@@ -438,8 +438,14 @@ namespace Why
                 GraphWarp.AnimateTo(CurrentPreset.Warp(), ReframeSeconds);
                 // under the Tree and "What next" their stages have sent the camera to the new shape in this frame's Update already (an arm
                 // that is picked has its own pose, above the card): nothing is sent after it
-                bool present = Why.Frontier.FrontierRoot.Ready && Why.Frontier.FrontierRoot.Here && !Leaves;
-                if (!present) Rig.FlyTo(CurrentPreset.Pose(), ReframeSeconds);
+                bool leaving = Rig.Leaving, present = Why.Frontier.FrontierRoot.Ready && Why.Frontier.FrontierRoot.Here && !Leaves && !leaving;
+                if (!present)
+                {
+                    // on the way out of something told the rig takes no other flight; this one is the same, to the new shape
+                    Rig.Leaving = false;
+                    Rig.FlyTo(CurrentPreset.Pose(), ReframeSeconds);
+                    Rig.Leaving = leaving;
+                }
                 else if (Why.Frontier.FrontierMode.Now == Why.Frontier.Mode.Where) Rig.FlyTo((ViewPresets.Get(Frontier) ?? CurrentPreset).Pose(), ReframeSeconds);
                 foreach (GraphLayer layer in layers.Except(broken)) layer.OnFocus(CurrentPreset);
             }

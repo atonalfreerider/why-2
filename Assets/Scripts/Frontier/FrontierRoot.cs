@@ -456,10 +456,12 @@ namespace Why.Frontier
             shape = ScreenLayout.OrientationVersion;
             GraphRoot root = GraphRoot.Instance;
             if (root == null || root.TourActive || Open < 0.5f) return false;
+            // in the frame of a turn the camera still stands as the old shape wanted it: by that the present may keep the screen, but not take it
+            if (turned && !Here) return false;
             bool own = root.CurrentPreset != null && root.CurrentPreset.Id == View;
             // a turned window: until the camera has arrived where the new shape is seen from, it stands as for the old one (upright, far off
             // to leave a card room). The present does not go for that, and what is picked stays; come by the wheel, one is not flown out
-            if (turned && Here && !root.Leaves) reshaping = root.CurrentPreset;
+            if (turned && Here && !root.Leaves && !rig.Leaving) reshaping = root.CurrentPreset;
             else if (!rig.Flying) reshaping = null;
             if (reshaping != null && reshaping == root.CurrentPreset) return true;
             if (own && rig.Flying) return true;
@@ -469,6 +471,8 @@ namespace Why.Frontier
             if (own && FrontierMode.Now != Mode.Where) return (rig.Pose.Target - Transform.position).sqrMagnitude < 40f * 40f && Across < (ChainScene.Before ? 1.6f : 1) * OwnFrom;
             // in a window nearly square, but still a wide one, the clock's first view (24 away) would by its breadth alone be near enough
             if (!own && !ScreenLayout.IsPortrait && Distance > (Here ? 22f : 20.5f)) return false;
+            // upright the whole clock is narrow enough wherever its middle is moved to, as a stop of the tour moves it: it keeps the screen until somebody comes nearer
+            if (!own && !Here && ScreenLayout.IsPortrait && root.CurrentPreset?.Id == "overview" && Distance > 0.85f * root.CurrentPreset.Pose().Distance) return false;
             return Mathf.Abs(Focus.x - 0.4f) < 9f && Mathf.Abs(Focus.z - 0.1f) < 6.5f &&
                    Across < (own ? OwnFrom : Here ? FarFrom : NearFrom);
         }

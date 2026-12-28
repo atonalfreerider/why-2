@@ -19,9 +19,6 @@ The spoken words of `mammals_radiate` and `calorie_flow` are unchanged; the new 
 ### 3, rest. Where famous names fill every place, the halves of a stream go unnamed (small; seen)
 **Where:** `Humans/Lives/LifelinesLayer.cs` (`PlaceSideLabels`). "Women" and "Men" are missing upright in the Modern era, and at 1280 x 720 when the Modern era is reached from another view. **Why open:** they now give way to famous people's names; to have them there, some name must go, and which one is a choice of meaning.
 
-### 23. Upright, the Modern era: the end of the legend's line runs under the button (small; seen)
-**Where:** `UI/HudLegend.cs:541`. "1 line = 1 million people at this zoom" goes on to the stream's name, which "5 rules at work here" covers. It was so before this round.
-
 ## Repaired since
 
 - 1: zoomed into Rome the key lights "Humans", not "Matter" (seen).
@@ -56,6 +53,9 @@ The spoken words of `mammals_radiate` and `calorie_flow` are unchanged; the new 
 - 12: in Cosmos every body carries its name and its width, and from the small bright spot on each a wedge of glass opens to the next, a thousand times narrower, with two sentences that say so: one sees what lies in what (seen, `view=cosmos`). Not taken over: playing the opening shell by shell each time Cosmos opens.
 - 18 and 19, whole now: what one line stands for is said anew in every scene, and a layer whose data fail is left out while all others go on (tried with a damaged file).
 - 21, the last flight: the stop on the world wars comes close to the streams it speaks of (seen).
+- 23: upright the line "1 line = 1 million people at this zoom" leaves out the stream's name, so nothing of it lies under the button beside it.
+- From a reader of the code, 27 December in the evening, ten points, all confirmed by a second and mended: a window turned over "Everything" shows "Everything" and not the present, and so does the end of the tour on a tall screen; wars before our era were told one year too early and events of mining three years too late; the streams' years are told as "about" and round, since the chart was read in steps of fifty years; a card of the footprint named the year to come; the dates that the pointer brings to the line of time carry "years ago"; a window turned while the opening card stands, or on the way out of something told, is followed.
+- The whole tour upright, all 67 stops (seen): the name at the arrow's tip ran out of the picture at fifteen stops and breaks into two lines now; "the most followed" stood five times at the end of the streams and stands once.
 
 ## Not looked at
-How the narration sounds with the pictures; the headset; dragging the strip of time; the whole tour upright.
+How the narration sounds with the pictures; the headset; dragging the strip of time.

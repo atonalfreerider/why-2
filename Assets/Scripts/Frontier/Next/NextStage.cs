@@ -166,32 +166,18 @@ namespace Why.Frontier
         static CameraPose View() => NextState.Away ? NextPictures.Now.Pose() : Opening();
 
         /// <summary>
-        /// A picture that is no river has opened, and the camera goes to where it is seen from. It may still be on the way to the river's
-        /// first view or to another picture's (the sheet of views sends it off before it opens the picture): that way is changed. Any other
-        /// way is left alone, and so is the first swing where it ends here anyway. While the camera moves it never jumps: the jump would be
-        /// drawn once and undone in the next frame.
+        /// A picture that is no river has opened: the camera goes to where it is seen from, unless it is bound for that place already. A
+        /// swing into this picture ends there by itself and is left alone; one that set out for another picture is ended by this flight,
+        /// for its goal would jump under it.
         /// </summary>
-        internal static void Look(CameraRig rig, CameraPose to, float seconds)
+        internal static void Look(CameraRig rig, CameraPose to)
         {
-            if (swing >= 0 && swingFor == NextState.Picture) return;
-            if (rig.Flying && (Same(rig.Goal, to) || !Meant(rig.Goal))) return;
-            rig.FlyTo(to, rig.Flying || swing >= 0 ? 1.1f : seconds);
-        }
-
-        /// <summary>A flight ends at the first view of the river or of a picture.</summary>
-        static bool Meant(CameraPose goal)
-        {
-            if (Same(goal, Opening())) return true;
-            for (NextPicture p = NextPicture.Year; p <= NextPicture.Clocks; p++)
-            {
-                if (NextPictures.Ready(p) && Same(goal, NextPictures.Of(p).Pose())) return true;
-            }
-
-            return false;
+            if (swing >= 0 && swingFor == NextState.Picture || Same(rig.Goal, to)) return;
+            rig.FlyTo(to, Passage.Still ? 0 : 1.1f);
         }
 
         static bool Same(CameraPose a, CameraPose b) =>
-            (a.Target - b.Target).sqrMagnitude < 1e-4f && Mathf.Abs(a.Distance - b.Distance) < 1e-2f && Mathf.Abs(Mathf.DeltaAngle(a.Yaw, b.Yaw)) < 0.1f && Mathf.Abs(a.Pitch - b.Pitch) < 0.1f;
+            (a.Target - b.Target).sqrMagnitude < 1e-4f && Mathf.Abs(a.Distance - b.Distance) < 1e-2f && Mathf.Abs(Mathf.DeltaAngle(a.Yaw, b.Yaw)) + Mathf.Abs(a.Pitch - b.Pitch) < 0.1f;
 
         static void Limit(CameraRig rig, bool on)
         {

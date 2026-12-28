@@ -297,10 +297,10 @@ namespace Why.UI
         static void Choose(int i)
         {
             NextBook.Group g = NextState.Book.Row[i];
-            // behind another picture the chosen river is not on the screen: it comes back counted as it was, and only a second press turns it
-            if (NextState.Away && g.Ways.Contains(NextState.Chosen)) NextState.Choose(NextState.Chosen);
-            else if (NextState.Stop == null && g.Ways.Contains(NextState.Chosen)) NextState.Turn();
-            else NextState.Choose(g);
+            bool same = g.Ways.Contains(NextState.Chosen);
+            // only a press on the river that is on the screen turns it; picked again from elsewhere it comes back counted as it was
+            if (same && !NextState.Away && NextState.Stop == null) NextState.Turn();
+            else NextState.Choose(same ? NextState.Chosen : g);
         }
 
         /// <summary>The place in the row of the river that is there: its own, or that of the word it would stand under; -1 where it has none.</summary>

@@ -1427,8 +1427,7 @@ namespace Why.Frontier
             if (!wasOpen)
             {
                 wasOpen = true;
-                if (here) NextStage.Look(rig, Pose(), everOpen ? 1.1f : 0);
-                everOpen = true;
+                if (here) NextStage.Look(rig, Pose());
             }
 
             // the shape of the screen changed, or a card comes or goes
@@ -1506,7 +1505,7 @@ namespace Why.Frontier
             Name(rig, wave >= 0.7f || picked != null);
         }
 
-        bool wasOpen, everOpen;
+        bool wasOpen;
 
         /// <summary>The head nods toward the lane it looks at; the beam runs from its brow to where that road begins.</summary>
         void Look(float dt)

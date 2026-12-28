@@ -1,5 +1,5 @@
 # R14: numbers in the Tree that say "measured" and are not
-From track 1, 22 December 2026 · for track 4 · open · small
+From track 1, 22 December 2026 · for track 4 · taken, 28 December 2026 · small
 
 **Question.** Which numbers in the Tree carry `basis: measured` though only the press, an outsider or the firm itself told them?
 

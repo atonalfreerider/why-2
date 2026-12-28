@@ -165,10 +165,15 @@ namespace Why.Economy
         static ViewPreset Make(string id, string title, string subtitle, KeyCode key, Vector3 target, float yaw, float pitch, float distance)
         {
             var f = EconomyStage.Land();
-            return new ViewPreset { Id = id, Title = title, Subtitle = subtitle, Key = key, FixedTarget = f.World(target), FixedYaw = f.Yaw + yaw,
-                Pitch = pitch, Distance = distance, PortraitWidth = id == "foundation" ? 305 : id == "mind" ? 12 : id == "atom" || id == "dilemma" ? 24 : id == "you" ? 44 : id == "mobility" ? 70 : id == HillRegimeLayer.View || id == HillPoliticsLayer.View ? 330 : id == HillPresentLayer.View || id == HillAdvantageLayer.View ? 600 : 165,
+            var preset = new ViewPreset { Id = id, Title = title, Subtitle = subtitle, Key = key, FixedTarget = f.World(target), FixedYaw = f.Yaw + yaw,
+                Pitch = pitch, Distance = distance, PortraitWidth = id == "foundation" ? 305 : id == "mind" ? 12 : id == "atom" || id == "dilemma" ? 24 : id == "you" ? 44 : id == "mobility" ? 70 : id == "strategy" ? 270 : id == HillRegimeLayer.View || id == HillPoliticsLayer.View ? 330 : id == HillPresentLayer.View || id == HillAdvantageLayer.View ? 600 : 165,
                 YaOld = DeepTime.NowYear - EconomyStyle.FirstYear, YaNew = 0, LogOffset = EconomyStyle.WindowLogOffset, Length = EconomyStyle.WindowLength,
                 RhoScale = EconomyStyle.RhoScale, YScale = EconomyStyle.YScale };
+            // upright there is no panel beside the land: it stands in the middle, and above the panel folded at the foot
+            if (id == "foundation") preset.PortraitTarget = f.World(target + new Vector3(24, 0, 0));
+            else if (id == "strategy") preset.PortraitTarget = f.World(new Vector3(104, -44, target.z));
+            else if (id == HillRegimeLayer.View) preset.PortraitTarget = f.World(new Vector3(112, -36, target.z));
+            return preset;
         }
 
         /// <summary>A view of the followed person, posed on where <see cref="PersonFocus"/> last placed them (a default

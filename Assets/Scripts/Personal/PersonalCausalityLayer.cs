@@ -25,6 +25,7 @@ namespace Why.Personal
     /// stratified by log follower count, with the individual's star, real 1st/2nd-degree bridges, and Jev's
     /// Fame-vs-Happiness curve floating beside it.</item>
     /// </list>
+    /// What the file does not tell is drawn in steel at a middle place, or not at all: nothing is judged here.
     /// </summary>
     [GraphScenes(GraphScene.Personal)]
     public sealed class PersonalCausalityLayer : GraphLayer
@@ -54,6 +55,10 @@ namespace Why.Personal
         readonly List<UnityEngine.Object> owned = new List<UnityEngine.Object>();
         readonly List<TextMeshPro> worldLabels = new List<TextMeshPro>();
         readonly WorldLabelPlates plates = new WorldLabelPlates("Personal plate", .88f);
+
+        // heights from 0 to 1 of the life line: at birth, at each chapter, today
+        float born, today;
+        float[] high;
 
         SocialPeople socialPeople;
         ActorPredictor.Priors actorPriors;
@@ -141,6 +146,7 @@ namespace Why.Personal
             var surfaces = new SurfaceMeshBuilder();
             var packets = new PacketMeshBuilder(512);
 
+            Heights(p);
             BuildDeepTimeSpine(lines, packets, p);
             BuildEconomicTopology(lines, surfaces, p);
             BuildLifeTimelineAndCalendar(lines, additiveLines, packets, p);
@@ -166,11 +172,50 @@ namespace Why.Personal
             Debug.Log($"[Why] PersonalCausalityLayer built: {(p.IsSample ? "the made-up person" : "an own file")} (sample={p.IsSample}, chapters={p.Timeline.Count}, rivers={p.Rivers.Count}, bridges={p.Fame.CloudBridges.Count})");
         }
 
+        /// <summary>The place in time of a chapter's point on the line.</summary>
+        static float Middle(PersonalProfile.LifeChapter c) => c.Year + (c.Last() - c.Year) * .45f;
+
+        /// <summary>
+        /// How high the line of the life stands: as told. A chapter without a level stands on the line between its told neighbours (today
+        /// is one, where the income's rank is told); with none told at all the line is level, at half height.
+        /// </summary>
+        void Heights(PersonalProfile p)
+        {
+            int n = p.Timeline.Count;
+            float? now = p.Financial.IncomePercentile;
+            high = new float[n];
+            for (int i = 0; i < n; i++)
+            {
+                PersonalProfile.LifeChapter c = p.Timeline[i];
+                if (c.EconomicLevel.HasValue)
+                {
+                    high[i] = c.EconomicLevel.Value;
+                    continue;
+                }
+
+                int a = i - 1, b = i + 1;
+                while (a >= 0 && !p.Timeline[a].EconomicLevel.HasValue) a--;
+                while (b < n && !p.Timeline[b].EconomicLevel.HasValue) b++;
+                float? before = a >= 0 ? p.Timeline[a].EconomicLevel : null;
+                float? after = b < n ? p.Timeline[b].EconomicLevel : now;
+                if (before.HasValue && after.HasValue)
+                {
+                    float until = b < n ? Middle(p.Timeline[b]) : Math.Max(2026, p.Financial.Year ?? 2026);
+                    high[i] = Mathf.Lerp(before.Value, after.Value, Mathf.InverseLerp(Middle(p.Timeline[a]), until, Middle(c)));
+                }
+                else high[i] = before ?? after ?? .5f;
+            }
+
+            // nobody tells how a life began: the line starts level with what follows
+            born = n == 0 ? now ?? .5f : high[0];
+            today = now ?? (n > 0 ? high[n - 1] : .5f);
+        }
+
         // ------------------------------------------------------------------ 1. Deep-Time 3-Tier Causal Spine
 
         void BuildDeepTimeSpine(LineMeshBuilder lines, PacketMeshBuilder packets, PersonalProfile p)
         {
-            Vector3 birthPos = new Vector3(BirthX, EconY(0.20f), 0f);
+            Vector3 birthPos = new Vector3(BirthX, EconY(born), 0f);
             Color[] tierCols = { GraphStyle.Matter, GraphStyle.Life, GraphStyle.Humans };
             float[] startY = { -4.5f, 1.5f, 7.5f };
             float[] startZ = { -6f, 0f, 6f };
@@ -195,7 +240,12 @@ namespace Why.Personal
                 packets.AddLane(pktPts, PacketKind.People, tierCols[t].WithAlpha(.85f), 0.7f, 14f, 4.5f, 0, 1.2f, 0, t * .3f);
                 Label(names[t], a + new Vector3(2f, 1.4f, 0f), .24f, Color.Lerp(tierCols[t], Color.white, .35f));
             }
-            Label($"<b>BORN {p.Identity.BirthYear}</b>\n{p.Identity.DisplayName}", birthPos + new Vector3(0, 3.2f, -2f), .28f, White, true);
+            string year = p.Identity.BirthYear.HasValue ? "BORN " + p.Identity.BirthYear.Value.ToString(Ci) : "BORN: not told";
+            string name = p.Identity.DisplayName.Length > 0 ? "\n" + p.Identity.DisplayName : "";
+            // where the first chapter lies close to the start, the words of the birth go under the point and leave it its room
+            int now = Math.Max(PersonalProfile.ThisYear, p.Financial.Year ?? 0), start = Start(p, now);
+            bool close = p.Timeline.Count > 0 && Middle(p.Timeline[0]) - start < (now - start) / 8f;
+            Label($"<b>{year}</b>{name}", birthPos + new Vector3(0, close ? -3.2f : 3.2f, -2f), .28f, White, true);
         }
 
         // ------------------------------------------------------------------ 2. 5-Tier Economic Topology & Quintile Rungs
@@ -231,7 +281,9 @@ namespace Why.Personal
             // Quintile elevation ruler at the Present Crest (2026)
             string[] quintiles = { "Bottom 20%", "Lower-Mid", "Middle 20%", "Upper-Mid", "Top 20%", "Top 1%" };
             float[] qVals = { .10f, .30f, .50f, .70f, .88f, .99f };
-            for (int q = 0; q < quintiles.Length; q++)
+            // the ruler only where something is told that it could measure
+            bool told = p.Financial.IncomePercentile.HasValue || p.Timeline.Exists(c => c.EconomicLevel.HasValue);
+            for (int q = 0; told && q < quintiles.Length; q++)
             {
                 float y = EconY(qVals[q]);
                 lines.AddSegment(new Vector3(PresentX, y, -12f), new Vector3(PresentX, y, 12f), White.WithAlpha(.16f), 1f, 0, 0);
@@ -247,60 +299,86 @@ namespace Why.Personal
 
         // ------------------------------------------------------------------ 3. Life Timeline, Happiness & Calendar Pulse
 
+        /// <summary>
+        /// The year the drawing begins: the birth where it is told, else some years before the first chapter; no word says when that is.
+        /// </summary>
+        static int Start(PersonalProfile p, int now)
+        {
+            if (p.Identity.BirthYear.HasValue) return p.Identity.BirthYear.Value;
+            if (p.Timeline.Count == 0) return now - 30;
+            int first = p.Timeline[0].Year;
+            return first - Math.Max(5, (now - first) / 6);
+        }
+
         void BuildLifeTimelineAndCalendar(LineMeshBuilder lines, LineMeshBuilder glow, PacketMeshBuilder packets, PersonalProfile p)
         {
-            int birth = p.Identity.BirthYear;
-            int now = Math.Max(2026, p.Financial.Year);
+            int now = Math.Max(PersonalProfile.ThisYear, p.Financial.Year ?? 0);
+            int birth = Start(p, now);
             float YearX(double yr) => Mathf.Lerp(BirthX, PresentX, Mathf.Clamp01((float)((yr - birth) / Math.Max(1.0, now - birth))));
 
             // Calendar activity bars along floor (Z = +10)
-            if (p.Calendar.Count > 0)
+            int maxEv = 1;
+            foreach (var c in p.Calendar) if (c.EventCount > maxEv) maxEv = c.EventCount.Value;
+            int first = 0, last = 0;
+            foreach (var c in p.Calendar)
             {
-                int maxEv = 1;
-                foreach (var c in p.Calendar) if (c.EventCount > maxEv) maxEv = c.EventCount;
-                foreach (var c in p.Calendar)
-                {
-                    float x = YearX(c.Year);
-                    float h = 1.0f + 5.5f * (c.EventCount / (float)maxEv);
-                    Color col = Color.Lerp(Steel, Cyan, c.TravelIntensity).WithAlpha(.55f);
-                    lines.AddSegment(new Vector3(x, FloorY, 9.5f), new Vector3(x, FloorY + h, 9.5f), col, 3.2f, 0.08f, 0);
-                }
-                Label($"GOOGLE CALENDAR PULSE ({p.Calendar[0].Year}–{p.Calendar[p.Calendar.Count - 1].Year})", new Vector3(0f, FloorY + .6f, 12.2f), .20f, Cyan);
+                if (!c.EventCount.HasValue) continue;
+                if (first == 0) first = c.Year;
+                last = c.Year;
+                float x = YearX(c.Year);
+                float h = 1.0f + 5.5f * (c.EventCount.Value / (float)maxEv);
+                Color col = Color.Lerp(Steel, Cyan, c.TravelIntensity ?? 0).WithAlpha(.55f);
+                lines.AddSegment(new Vector3(x, FloorY, 9.5f), new Vector3(x, FloorY + h, 9.5f), col, 3.2f, 0.08f, 0);
             }
+            if (first != 0) Label($"GOOGLE CALENDAR PULSE ({first}–{last})", new Vector3(0f, FloorY + .6f, 12.2f), .20f, Cyan);
 
             // Life chapters economic spline (gold) + happiness/autonomy spline (emerald)
             var econPts = new List<LinePoint>();
             var happyPts = new List<LinePoint>();
             var pktPts = new List<Vector3>();
 
-            Vector3 startP = new Vector3(BirthX, EconY(.20f), 0f);
-            econPts.Add(new LinePoint(startP, Gold.WithAlpha(.75f), 3.4f, .06f, 1.2f));
-            happyPts.Add(new LinePoint(new Vector3(BirthX, EconY(.55f), 4.5f), Emerald.WithAlpha(.6f), 2.2f, .04f, 1.0f));
+            bool levels = p.Financial.IncomePercentile.HasValue || p.Timeline.Exists(c => c.EconomicLevel.HasValue);
+            // the line of happiness goes only through chapters that have it, and with fewer than two there is none
+            bool happy = p.Timeline.FindAll(c => c.Happiness.HasValue).Count >= 2;
+            Color lineCol = levels ? Gold : Steel;
+
+            Vector3 startP = new Vector3(BirthX, EconY(born), 0f);
+            econPts.Add(new LinePoint(startP, Steel.WithAlpha(.75f), 3.4f, .06f, 1.2f));
             pktPts.Add(startP);
 
             var nodePositions = new List<Vector3>();
             for (int i = 0; i < p.Timeline.Count; i++)
             {
                 var ch = p.Timeline[i];
-                float x = YearX(ch.Year + (ch.EndYear > ch.Year ? (ch.EndYear - ch.Year) * .45 : 0));
-                Vector3 pos = new Vector3(x, EconY(ch.EconomicLevel), 0f);
-                Vector3 hpos = new Vector3(x, EconY(ch.Happiness), 4.5f);
+                float x = YearX(Middle(ch));
+                Vector3 pos = new Vector3(x, EconY(high[i]), 0f);
                 nodePositions.Add(pos);
 
-                Color roleCol = RoleColor(ch.JevCausalRole);
-                econPts.Add(new LinePoint(pos, Color.Lerp(Gold, roleCol, .35f), 3.8f + 1.2f * ch.Agency, .07f, 1.35f));
-                happyPts.Add(new LinePoint(hpos, Color.Lerp(Rose, Emerald, ch.Happiness).WithAlpha(.85f), 2.5f, .05f, 1.1f));
+                bool level = ch.EconomicLevel.HasValue, role = ch.JevCausalRole.Length > 0;
+                Color roleCol = !level ? Steel : role ? RoleColor(ch.JevCausalRole) : Gold;
+                Color onLine = !level ? Steel : role ? Color.Lerp(Gold, roleCol, .35f) : Gold;
+                float agency = ch.Agency ?? .5f;
+                econPts.Add(new LinePoint(pos, onLine, 3.8f + 1.2f * agency, .07f, 1.35f));
                 pktPts.Add(pos);
 
                 // Milestone ring + vertical drop + concise label (staggered height to stay crisp)
-                DrawRing(glow, pos, .85f + .35f * ch.Agency, roleCol, 2.4f, 1.5f);
+                DrawRing(glow, pos, .85f + .35f * agency, roleCol, 2.4f, 1.5f);
                 lines.AddSegment(new Vector3(x, FloorY, 0f), pos, roleCol.WithAlpha(.28f), 1.1f, 0, 0);
-                lines.AddSegment(pos, hpos, Emerald.WithAlpha(.22f), 1f, 0, 0);
+                if (happy && ch.Happiness is float feeling)
+                {
+                    Vector3 hpos = new Vector3(x, EconY(feeling), 4.5f);
+                    happyPts.Add(new LinePoint(hpos, Color.Lerp(Rose, Emerald, feeling).WithAlpha(.85f), 2.5f, .05f, 1.1f));
+                    lines.AddSegment(pos, hpos, Emerald.WithAlpha(.22f), 1f, 0, 0);
+                }
 
                 float lift = 2.4f + (i % 3) * 2.1f;
                 string shortTitle = ch.Title.Length > 34 ? ch.Title.Substring(0, 32) + "…" : ch.Title;
-                Label($"<b>{ch.Year}</b> · {shortTitle}\n<size=80%>{ch.JevCausalRole.Replace('_', ' ')} · happy {Mathf.RoundToInt(ch.Happiness * 100)}%</size>",
-                    pos + new Vector3(0f, lift, (i % 2 == 0 ? -1.4f : 1.4f)), .20f, Color.Lerp(roleCol, White, .45f), true);
+                string said = role ? ch.JevCausalRole.Replace('_', ' ') : "";
+                if (level && ch.Happiness.HasValue) said += (said.Length > 0 ? " · " : "") + $"happy {Mathf.RoundToInt(ch.Happiness.Value * 100)}%";
+                string text = $"<b>{ch.Year}</b>";
+                if (shortTitle.Length > 0) text += " · " + shortTitle;
+                if (said.Length > 0) text += $"\n<size=80%>{said}</size>";
+                Label(text, pos + new Vector3(0f, lift, (i % 2 == 0 ? -1.4f : 1.4f)), .20f, Color.Lerp(roleCol, White, .45f), true);
 
                 // Causal arc from previous chapter
                 if (i > 0)
@@ -310,43 +388,71 @@ namespace Why.Personal
             }
 
             // Connect to current 2026 frontier node
-            Vector3 nowPos = new Vector3(PresentX, EconY(p.Financial.IncomePercentile), 0f);
-            econPts.Add(new LinePoint(nowPos, White, 4.4f, .08f, 1.6f));
-            happyPts.Add(new LinePoint(new Vector3(PresentX, EconY(p.Intelligence.HappinessScore / 100f), 4.5f), Emerald, 2.8f, .05f, 1.2f));
+            bool ranked = p.Financial.IncomePercentile.HasValue;
+            Vector3 nowPos = new Vector3(PresentX, EconY(today), 0f);
+            econPts.Add(new LinePoint(nowPos, ranked ? White : Steel, 4.4f, .08f, 1.6f));
             pktPts.Add(nowPos);
 
             glow.AddFlowPath(econPts, 0, .35f);
-            lines.AddFlowPath(happyPts, 0, .25f, .5f);
-            packets.AddLane(pktPts, PacketKind.Capital, Gold, 1.6f, 16f, 5.5f, 0, 1.2f);
+            if (happy)
+            {
+                if (p.Intelligence.HappinessScore is float score)
+                    happyPts.Add(new LinePoint(new Vector3(PresentX, EconY(score / 100f), 4.5f), Emerald, 2.8f, .05f, 1.2f));
+                lines.AddFlowPath(happyPts, 0, .25f, .5f);
+            }
+            packets.AddLane(pktPts, PacketKind.Capital, lineCol, 1.6f, 16f, 5.5f, 0, 1.2f);
 
             // Present actor glowing beacon + Fear vs Desire force vectors
-            DrawRing(glow, nowPos, 1.6f, White, 3.2f, 1.8f);
-            DrawRing(glow, nowPos + Vector3.up * .1f, 2.2f, Gold, 2.0f, 1.4f);
-            Label($"<b>YOU · 2026</b>\nIncome {Mathf.RoundToInt(p.Financial.IncomePercentile * 100)}%ile · NW {PersonLife.Money(p.Financial.NetWorth)}\nTarget ${p.Financial.MonthlyTargetBurn:N0}/mo",
-                nowPos + new Vector3(-2.5f, 4.2f, -3.5f), .24f, White, true);
+            DrawRing(glow, nowPos, 1.6f, ranked ? White : Steel, 3.2f, 1.8f);
+            DrawRing(glow, nowPos + Vector3.up * .1f, 2.2f, ranked ? Gold : Steel, 2.0f, 1.4f);
+            var money = new List<string>();
+            if (p.Financial.IncomePercentile is float rank) money.Add($"Income {Mathf.RoundToInt(rank * 100)}%ile");
+            else if (p.Financial.AnnualIncome is double income) money.Add($"Income {PersonLife.Money(income)} a year");
+            if (p.Financial.NetWorth is double worth) money.Add("NW " + PersonLife.Money(worth));
+            string you = string.Join(" · ", money);
+            if (p.Financial.MonthlyTargetBurn is double burn) you += (you.Length > 0 ? "\n" : "") + $"Target ${burn:N0}/mo";
+            if (you.Length == 0)
+            {
+                List<string> other = PersonalPanel.OtherMoney(p.Financial);
+                you = other.Count == 0 ? "Money: not told"
+                    : "Income, worth and cost: not told\n" + string.Join(" · ", other.GetRange(0, Math.Min(3, other.Count)));
+            }
 
-            // Fear (ice push back/down) vs Desire (rose pull forward/up) arrows at the present crest
-            Vector3 fearEnd = nowPos + new Vector3(-6.5f * p.Motives.FearShare - 1.5f, -3.5f * p.Motives.FearShare, -4f);
-            Vector3 desireEnd = nowPos + new Vector3(7.5f * p.Motives.DesireShare + 1.5f, 4.5f * p.Motives.DesireShare, 4f);
-            DrawArc(glow, nowPos, fearEnd, Ice, 2.6f, 1.2f);
-            DrawArc(glow, nowPos, desireEnd, Rose, 2.6f, 1.4f);
-            Label($"FEAR ({Mathf.RoundToInt(p.Motives.FearShare * 100)}%)\nmove away from obligation/trap", fearEnd + Vector3.down * 1.4f, .19f, Ice, true);
-            Label($"DESIRE ({Mathf.RoundToInt(p.Motives.DesireShare * 100)}%)\nmove toward autonomy & value capture", desireEnd + Vector3.up * 1.4f, .19f, Rose, true);
+            Label($"<b>YOU · 2026</b>\n{you}", nowPos + new Vector3(-2.5f, ranked ? 4.2f : 9f, -3.5f), .24f, White, true);
+
+            // Fear (ice push back/down) vs Desire (rose pull forward/up) arrows at the present crest, where told
+            if (p.Motives.FearShare is float fear)
+            {
+                Vector3 fearEnd = nowPos + new Vector3(-6.5f * fear - 1.5f, -3.5f * fear, -4f);
+                DrawArc(glow, nowPos, fearEnd, Ice, 2.6f, 1.2f);
+                Label($"FEAR ({Mathf.RoundToInt(fear * 100)}%)" + Named(p.Motives.DominantFears), fearEnd + Vector3.down * 1.4f, .19f, Ice, true);
+            }
+            if (p.Motives.DesireShare is float wish)
+            {
+                Vector3 desireEnd = nowPos + new Vector3(7.5f * wish + 1.5f, 4.5f * wish, 4f);
+                DrawArc(glow, nowPos, desireEnd, Rose, 2.6f, 1.4f);
+                Label($"DESIRE ({Mathf.RoundToInt(wish * 100)}%)" + Named(p.Motives.DominantDesires), desireEnd + Vector3.up * 1.4f, .19f, Rose, true);
+            }
         }
+
+        /// <summary>The first fear or wish the file names, under its arrow; no word where it names none.</summary>
+        static string Named(List<string> all) => all.Count == 0 ? "" : "\n" + PersonalProfile.Words(all[0], 44);
 
         // ------------------------------------------------------------------ 4. Economic Rivers & 2026-2027 Predictive Cones
 
         void BuildEconomicRiversAndFuture(LineMeshBuilder lines, LineMeshBuilder glow, PacketMeshBuilder packets, PersonalProfile p)
         {
-            Vector3 nowPos = new Vector3(PresentX, EconY(p.Financial.IncomePercentile), 0f);
+            Vector3 nowPos = new Vector3(PresentX, EconY(today), 0f);
 
-            // Candidate economic rivers fanning out into 2026-2027 (top 6 Jev-ranked)
+            // Candidate economic rivers fanning out into 2026-2027 (top 6 of the file). Without a verdict and a score one is steel, of
+            // middle width, and ends at half height
             int rCount = Math.Min(6, p.Rivers.Count);
             for (int i = 0; i < rCount; i++)
             {
                 var rv = p.Rivers[i];
                 float zOff = (i - (rCount - 1) * .5f) * 4.4f;
-                float yOff = EconY(Mathf.Clamp01(rv.JevCompositeScore / 4f));
+                float score = rv.JevCompositeScore ?? 2f;
+                float yOff = EconY(Mathf.Clamp01(score / 4f));
                 Vector3 riverEnd = new Vector3(PresentX + 14f, yOff, zOff);
 
                 Color rc = rv.JevVerdict == "prioritize_now" ? Gold
@@ -356,37 +462,54 @@ namespace Why.Personal
 
                 var arcPts = BuildArcPoints(nowPos, riverEnd, 20, 2.4f + .5f * i);
                 var linePts = new LinePoint[arcPts.Length];
-                float w = 1.6f + rv.JevCompositeScore * 1.2f;
+                float w = 1.6f + score * 1.2f;
                 for (int k = 0; k < arcPts.Length; k++) linePts[k] = new LinePoint(arcPts[k], rc.WithAlpha(.82f), w, .04f, 1.25f);
                 lines.AddFlowPath(linePts, 0, .4f, i * .17f);
 
-                float rate = Mathf.Clamp(0.6f + rv.JevCashViability * 0.7f, 0.5f, 3.2f);
-                packets.AddLane(arcPts, PacketKind.Money, rc, rate, 12f, 4.8f + rv.JevCompositeScore, 0, 1.2f, 0, i * .21f);
-                DrawRing(glow, riverEnd, .65f + .2f * rv.JevCompositeScore, rc, 2.2f, 1.4f);
+                float rate = Mathf.Clamp(0.6f + (rv.JevCashViability ?? 2f) * 0.7f, 0.5f, 3.2f);
+                packets.AddLane(arcPts, PacketKind.Money, rc, rate, 12f, 4.8f + score, 0, 1.2f, 0, i * .21f);
+                DrawRing(glow, riverEnd, .65f + .2f * score, rc, 2.2f, 1.4f);
 
                 string shortName = rv.Name.Length > 34 ? rv.Name.Substring(0, 32) + "…" : rv.Name;
-                Label($"<b>#{i + 1} {shortName}</b>\n<size=80%>{rv.JevVerdict.Replace('_', ' ').ToUpperInvariant()} · Jev {rv.JevCompositeScore:0.0}/4 · ${rv.MonthlyPotentialLow / 1000.0:0.#}K–${rv.MonthlyPotentialHigh / 1000.0:0.#}K/mo</size>",
-                    riverEnd + new Vector3(1.5f, 1.5f, 0f), .19f, Color.Lerp(rc, White, .35f), true);
+                var said = new List<string>();
+                if (rv.JevVerdict.Length > 0) said.Add(rv.JevVerdict.Replace('_', ' ').ToUpperInvariant());
+                if (rv.JevCompositeScore.HasValue) said.Add($"Jev {rv.JevCompositeScore.Value:0.0}/4");
+                else if (rv.JevVerdict.Length > 0) said.Add("Jev");
+                double? low = rv.MonthlyPotentialLow / 1000.0, most = rv.MonthlyPotentialHigh / 1000.0;
+                if (low.HasValue && most.HasValue) said.Add($"${low:0.#}K–${most:0.#}K/mo");
+                else if (low.HasValue) said.Add($"from ${low:0.#}K/mo");
+                else if (most.HasValue) said.Add($"up to ${most:0.#}K/mo");
+                int rank = p.WayRank(rv);
+                string title = rank > 0 ? $"<b>#{rank} {shortName}</b>" : $"<b>{shortName}</b>";
+                if (said.Count > 0) title += $"\n<size=80%>{string.Join(" · ", said)}</size>";
+                Label(title, riverEnd + new Vector3(1.5f, 1.5f, 0f), .19f, Color.Lerp(rc, White, .35f), true);
             }
 
-            // Three branching 2026 -> 2027+ predictive scenarios
+            // Three branching 2026 -> 2027+ predictive scenarios. Without an end level one ends as high as today
             int sCount = p.Intelligence.Scenarios.Count;
             for (int i = 0; i < sCount; i++)
             {
                 var sc = p.Intelligence.Scenarios[i];
                 float zOff = (i - (sCount - 1) * .5f) * 9.5f;
-                Vector3 endPos = new Vector3(FutureX, EconY(sc.EndEconomicLevel), zOff);
-                Color col = sc.ColorRole == "gold" ? Gold : (sc.ColorRole == "cyan" || sc.ColorRole == "blue") ? Cyan : Rose;
+                Vector3 endPos = new Vector3(FutureX, EconY(sc.EndEconomicLevel ?? today), zOff);
+                Color col = sc.ColorRole.Length == 0 ? Steel
+                    : sc.ColorRole == "gold" ? Gold : (sc.ColorRole == "cyan" || sc.ColorRole == "blue") ? Cyan : Rose;
 
+                float chance = sc.Probability ?? .33f;
                 var arcPts = BuildArcPoints(nowPos, endPos, 26, 3.0f);
                 var linePts = new LinePoint[arcPts.Length];
-                for (int k = 0; k < arcPts.Length; k++) linePts[k] = new LinePoint(arcPts[k], col.WithAlpha(.9f), 2.8f + 3f * sc.Probability, .06f, 1.5f);
+                for (int k = 0; k < arcPts.Length; k++) linePts[k] = new LinePoint(arcPts[k], col.WithAlpha(.9f), 2.8f + 3f * chance, .06f, 1.5f);
                 glow.AddFlowPath(linePts, 0, .35f, i * .3f);
-                packets.AddLane(arcPts, PacketKind.Capital, col, 1.1f + sc.Probability * 1.6f, 14f, 6f, 0, 1.3f, 0, i * .33f);
+                packets.AddLane(arcPts, PacketKind.Capital, col, 1.1f + chance * 1.6f, 14f, 6f, 0, 1.3f, 0, i * .33f);
                 DrawRing(glow, endPos, 1.3f, col, 2.8f, 1.7f);
 
-                Label($"<b>2027+: {sc.Name}</b>\n<size=82%>p={Mathf.RoundToInt(sc.Probability * 100)}% · Econ {Mathf.RoundToInt(sc.EndEconomicLevel * 100)}% · Happy {Mathf.RoundToInt(sc.EndHappiness * 100)}%</size>",
-                    endPos + new Vector3(1.2f, 2.6f, 0f), .22f, Color.Lerp(col, White, .4f), true);
+                var said = new List<string>();
+                if (sc.Probability is float odds) said.Add($"p={Mathf.RoundToInt(odds * 100)}%");
+                if (sc.EndEconomicLevel is float econ) said.Add($"Econ {Mathf.RoundToInt(econ * 100)}%");
+                if (sc.EndHappiness is float joy) said.Add($"Happy {Mathf.RoundToInt(joy * 100)}%");
+                string title = $"<b>2027+: {(sc.Name.Length > 0 ? sc.Name : "a future")}</b>";
+                if (said.Count > 0) title += $"\n<size=82%>{string.Join(" · ", said)}</size>";
+                Label(title, endPos + new Vector3(1.2f, 2.6f, 0f), .22f, Color.Lerp(col, White, .4f), true);
             }
         }
 
@@ -432,44 +555,9 @@ namespace Why.Personal
                 }
             }
 
-            // YOUR star positioned at exact logarithmic follower altitude!
-            Vector3 yourFamePos = new Vector3(PresentX, FameY(p.Fame.Followers), 0f);
-            Vector3 nowPos = new Vector3(PresentX, EconY(p.Financial.IncomePercentile), 0f);
-
-            // Vertical tether linking your economic position to your fame altitude
-            var tether = new[] { nowPos, yourFamePos };
-            lines.AddSegment(nowPos, yourFamePos, Cyan.WithAlpha(.55f), 2.0f, 0, 0, 1.2f);
-            packets.AddLane(tether, PacketKind.People, Cyan, 1.0f, 10f, 4.5f, 0, 1.2f, 0, .2f);
-
-            DrawRing(glow, yourFamePos, 1.8f, Cyan, 3.2f, 1.8f);
-            DrawRing(glow, yourFamePos, 2.5f, White.WithAlpha(.7f), 1.8f, 1.3f);
-            string handleTag = string.IsNullOrEmpty(p.Fame.Handle) ? p.Identity.DisplayName : "@" + p.Fame.Handle;
-            Label($"<b>YOU IN THE FAME CLOUD</b> · {handleTag}\n{ActorPredictor.FormatFollowers(p.Fame.Followers)} followers · {p.Fame.Mutuals} mutuals · {p.Fame.CloudOverlapCount} cloud overlaps\n<size=82%>Tier: {p.Fame.FameTierId.Replace('_', ' ')}</size>",
-                yourFamePos + new Vector3(-8f, 2.8f, -3f), .24f, Cyan, true);
-
-            // Shimmering bridge arcs to your actual 1st- and 2nd-degree global fame cloud overlaps
-            int shownBridges = Math.Min(8, p.Fame.CloudBridges.Count);
-            for (int i = 0; i < shownBridges; i++)
-            {
-                var br = p.Fame.CloudBridges[i];
-                Vector3 target;
-                if (br.CloudIndex >= 0 && cloudPositions.TryGetValue(br.CloudIndex, out Vector3 exact)) target = exact;
-                else
-                {
-                    float ang = i * 2.1f;
-                    target = new Vector3(cloudCenter.x + Mathf.Cos(ang) * 18f, FameY(br.CloudFollowers), Mathf.Sin(ang) * 14f);
-                }
-                Color bc = br.Degree == 1 ? Gold : White.WithAlpha(.5f);
-                var pts = BuildArcPoints(yourFamePos, target, 18, 2.2f);
-                var lpts = new LinePoint[pts.Length];
-                for (int k = 0; k < pts.Length; k++) lpts[k] = new LinePoint(pts[k], bc, br.Degree == 1 ? 2.4f : 1.3f, 0, 1.2f);
-                glow.AddFlowPath(lpts, 0, .35f, i * .15f);
-                if (i < 5)
-                {
-                    Label($"{br.Name} (deg {br.Degree} · {ActorPredictor.FormatFollowers(br.CloudFollowers)})",
-                        target + Vector3.up * 1.1f, .18f, br.Degree == 1 ? Gold : White, true);
-                }
-            }
+            // your place, where the followers are told; without them there is no star and nothing that leaves it
+            if (p.Fame.Followers is double followers) BuildYou(lines, glow, packets, p, followers, FameY, cloudPositions, cloudCenter);
+            else Label("<b>YOU IN THE FAME CLOUD</b>\nFollowers: not told", new Vector3(PresentX - 8f, FameBaseY + 2.8f, -3f), .24f, Steel, true);
 
             // Jev's 3D Fame vs. Happiness & Autonomy Curve floating beside the cloud (X = PresentX + 34)
             if (actorPriors != null && actorPriors.FameTiers.Count > 0)
@@ -492,12 +580,65 @@ namespace Why.Personal
                 }
                 glow.AddPolyline(happyCurve, 0);
                 lines.AddPolyline(autoCurve, 0);
-                Label("<b>JEV FAME vs. HAPPINESS CURVE</b>\n<size=80%>Green: happiness · Cyan: autonomy (peaks at Domain Specialist)</size>",
+                Label("<b>FAME AND HAPPINESS ≈</b>\n<size=80%>Judged by an AI model. Green: happiness · Cyan: autonomy (peaks at Domain Specialist)</size>",
                     new Vector3(curveX + 6f, FameTopY + 3.5f, 6f), .21f, Emerald, true);
             }
 
             Label("<b>GLOBAL INSTAGRAM FAME CLOUD</b>\n<size=80%>1,074 most-followed accounts · vertical axis = log10(followers)</size>",
                 new Vector3(cloudCenter.x, FameTopY + 4.5f, -4f), .26f, White, true);
+        }
+
+        /// <summary>Your star at your followers' height, tied to where you stand in money, and the arcs to those in the cloud you reach.</summary>
+        void BuildYou(LineMeshBuilder lines, LineMeshBuilder glow, PacketMeshBuilder packets, PersonalProfile p, double followers,
+            Func<double, float> fameY, Dictionary<int, Vector3> cloudPositions, Vector3 cloudCenter)
+        {
+            // YOUR star positioned at exact logarithmic follower altitude!
+            Vector3 yourFamePos = new Vector3(PresentX, fameY(followers), 0f);
+            Vector3 nowPos = new Vector3(PresentX, EconY(today), 0f);
+
+            // Vertical tether linking your economic position to your fame altitude
+            var tether = new[] { nowPos, yourFamePos };
+            lines.AddSegment(nowPos, yourFamePos, Cyan.WithAlpha(.55f), 2.0f, 0, 0, 1.2f);
+            packets.AddLane(tether, PacketKind.People, Cyan, 1.0f, 10f, 4.5f, 0, 1.2f, 0, .2f);
+
+            DrawRing(glow, yourFamePos, 1.8f, Cyan, 3.2f, 1.8f);
+            DrawRing(glow, yourFamePos, 2.5f, White.WithAlpha(.7f), 1.8f, 1.3f);
+            string handleTag = string.IsNullOrEmpty(p.Fame.Handle) ? p.Identity.DisplayName : "@" + p.Fame.Handle;
+            string text = "<b>YOU IN THE FAME CLOUD</b>";
+            if (handleTag.Length > 0) text += " · " + handleTag;
+            text += $"\n{ActorPredictor.FormatFollowers(followers)} followers";
+            if (p.Fame.Mutuals.HasValue) text += $" · {p.Fame.Mutuals.Value} mutuals";
+            if (p.Fame.CloudOverlapCount.HasValue) text += $" · {p.Fame.CloudOverlapCount.Value} cloud overlaps";
+            if (p.Fame.FameTierId.Length > 0) text += $"\n<size=82%>Tier: {p.Fame.FameTierId.Replace('_', ' ')}</size>";
+            Label(text, yourFamePos + new Vector3(-8f, 2.8f, -3f), .24f, Cyan, true);
+
+            // Shimmering bridge arcs to your actual 1st- and 2nd-degree global fame cloud overlaps
+            int shownBridges = Math.Min(8, p.Fame.CloudBridges.Count);
+            for (int i = 0; i < shownBridges; i++)
+            {
+                var br = p.Fame.CloudBridges[i];
+                Vector3 target;
+                if (br.CloudIndex >= 0 && cloudPositions.TryGetValue(br.CloudIndex, out Vector3 exact)) target = exact;
+                else if (br.CloudFollowers is double theirs)
+                {
+                    float ang = i * 2.1f;
+                    target = new Vector3(cloudCenter.x + Mathf.Cos(ang) * 18f, fameY(theirs), Mathf.Sin(ang) * 14f);
+                }
+                else continue;
+                Color bc = br.Degree == 1 ? Gold : White.WithAlpha(.5f);
+                var pts = BuildArcPoints(yourFamePos, target, 18, 2.2f);
+                var lpts = new LinePoint[pts.Length];
+                for (int k = 0; k < pts.Length; k++) lpts[k] = new LinePoint(pts[k], bc, br.Degree == 1 ? 2.4f : 1.3f, 0, 1.2f);
+                glow.AddFlowPath(lpts, 0, .35f, i * .15f);
+                if (i < 5)
+                {
+                    var said = new List<string>();
+                    if (br.Degree.HasValue) said.Add($"deg {br.Degree.Value}");
+                    if (br.CloudFollowers.HasValue) said.Add(ActorPredictor.FormatFollowers(br.CloudFollowers.Value));
+                    Label(said.Count > 0 ? $"{br.Name} ({string.Join(" · ", said)})" : br.Name,
+                        target + Vector3.up * 1.1f, .18f, br.Degree == 1 ? Gold : White, true);
+                }
+            }
         }
 
         // ------------------------------------------------------------------ Helpers

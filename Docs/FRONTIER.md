@@ -450,7 +450,9 @@ The scene "Your life" is photographed only with `look.py shots LIST --scene pers
 opens anybody's own file. Its pictures are `view=ways`, `narrow`, `came` and `before`. The ways ahead take `way=product` (one of the ways, by its id),
 `date=4` (the fourth half-year from today, held) and `card=1`; with `worked=0` the scene shows what stands there while nothing has been worked out for a file.
 The narrow places take `year=2` (the third year), `place=0` (its card; `none` closes it), `unfold=1` (all of the card), `throat=0` (close to its gap) and
-`rerun=1` (the first seconds again); how one came here takes `chapter=2`.
+`rerun=1` (the first seconds again); how one came here takes `chapter=2`. `told=bare` shows the made-up person with a name, a birth year and the chapters
+without levels, and nothing else, to see what is said where little is told; it is made from the sample, never from an own file, and holds for the rest of
+its group of lines.
 
 ### Data
 

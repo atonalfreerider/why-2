@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Text;
+using System.Text.RegularExpressions;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -34,6 +36,8 @@ namespace Why.Personal
         readonly TextMeshProUGUI[] tabLabels = new TextMeshProUGUI[5];
 
         int activeTab; // 0 Overview, 1 Decisions, 2 Rivers, 3 Timeline, 4 Narrate/Load
+        /// <summary>The profile the boxes were last filled from: what is typed stays until another one comes.</summary>
+        PersonalProfile filledFrom;
         bool expanded = true;
 
         Canvas canvas;
@@ -160,124 +164,292 @@ namespace Why.Personal
 
             badgeText.text = p.IsSample
                 ? "<color=#E6A23C>● FICTIONAL SAMPLE PROFILE</color>  <color=#8EA0B5>(" +
-                  (p.Unreadable ? "your profile.json could not be read" : "no ~/.why-personal/profile.json found") + ")</color>"
+                  (p.Unreadable ? "your profile.json could not be read" : p.NotFound ? "no ~/.why-personal/profile.json found" : "made up, not yours") +
+                  ")</color>"
                 : "<color=#38D98A>● OFFLINE PRIVATE PROFILE</color>  <color=#8EA0B5>(local only · gitignored · never in Git)</color>";
 
-            if (activeTab == 0) bodyText.text = FormatOverview(p);
-            else if (activeTab == 1) bodyText.text = FormatDecisions(p);
-            else if (activeTab == 2) bodyText.text = FormatRivers(p);
-            else if (activeTab == 3) bodyText.text = FormatTimeline(p);
+            if (activeTab == 0) bodyText.text = OverviewText(p);
+            else if (activeTab == 1) bodyText.text = DecisionsText(p);
+            else if (activeTab == 2) bodyText.text = WaysText(p);
+            else if (activeTab == 3) bodyText.text = StoryText(p);
             else PopulateNarrateFields(p);
         }
 
-        // ------------------------------------------------------------------ Tab Formatters
+        // ------------------------------------------------------------------ the words of the tabs
 
-        static string FormatOverview(PersonalProfile p)
+        const string NotTold = "not told";
+
+        /// <summary>What the tabs of the ways and the decisions say where the file holds none.</summary>
+        public const string NothingWorkedOut =
+            "Nothing is worked out here. The three pictures ahead are worked out on this computer from your own file: Tools/personal/README.md.";
+
+        const string ScoredByJev = "<size=88%><color=#9AB0C8>Scored by Jev</color></size>\n";
+
+        static string Percent(float share) => Mathf.RoundToInt(share * 100).ToString(Ci) + "%";
+
+        static string Dollars(double v) => "$" + v.ToString("N0", Ci);
+
+        static string Score(float v) => v.ToString("0.0", Ci) + "/4";
+
+        static string Or(float? v, Func<float, string> said) => v.HasValue ? said(v.Value) : NotTold;
+
+        public static string OverviewText(PersonalProfile p)
         {
             var sb = new StringBuilder(1200);
-            sb.Append("<b>").Append(p.Identity.DisplayName).Append("</b> · age ").Append(p.Identity.Age)
-              .Append(" · ").Append(p.Identity.Location).Append('\n');
-            sb.Append("<color=#9AB0C8>").Append(p.Identity.Bio).Append("</color>\n\n");
-
-            sb.Append("<b>2026–2027 CAUSAL SCORES</b>\n");
-            sb.Append("• Value Capture <b>").Append(p.Intelligence.ValueCaptureScore.ToString("0", Ci))
-              .Append("/100</b> · Happiness <b>").Append(p.Intelligence.HappinessScore.ToString("0", Ci))
-              .Append("/100</b> · Autonomy <b>").Append(p.Intelligence.AutonomyScore.ToString("0", Ci)).Append("/100</b>\n");
-            sb.Append("• Economic Rung: Income <b>").Append(Mathf.RoundToInt(p.Financial.IncomePercentile * 100))
-              .Append("%ile</b> · NW <b>").Append(PersonLife.Money(p.Financial.NetWorth))
-              .Append("</b> · Target Burn <b>$").Append(p.Financial.MonthlyTargetBurn.ToString("N0", Ci)).Append("/mo</b>\n");
-            sb.Append("• Fame Position: <b>").Append(ActorPredictor.FormatFollowers(p.Fame.Followers))
-              .Append("</b> followers (").Append(p.Fame.FameTierId.Replace('_', ' '))
-              .Append(") · ").Append(p.Fame.Mutuals).Append(" mutuals · <b>")
-              .Append(p.Fame.CloudOverlapCount).Append("</b> global cloud bridges\n\n");
-
-            if (!string.IsNullOrEmpty(p.Motives.CoreTension))
-                sb.Append("<b>CORE CAUSAL TENSION</b>\n").Append(p.Motives.CoreTension).Append("\n\n");
-
-            if (!string.IsNullOrEmpty(p.Intelligence.FameVsHappinessNote))
-                sb.Append("<b>FAME vs. HAPPINESS (Jev Calibrated)</b>\n<color=#B8D4E8>")
-                  .Append(p.Intelligence.FameVsHappinessNote).Append("</color>\n\n");
-
-            if (p.Intelligence.Scenarios.Count > 0)
+            PersonalProfile.IdentityInfo who = p.Identity;
+            sb.Append("<b>").Append(who.DisplayName.Length > 0 ? who.DisplayName : "Name " + NotTold).Append("</b> · ")
+              .Append(who.Age.HasValue ? "age " + who.Age.Value.ToString(Ci) : who.BirthYear.HasValue ? "born " + who.BirthYear.Value.ToString(Ci) : "age " + NotTold);
+            if (who.Location.Length > 0) sb.Append(" · ").Append(who.Location);
+            sb.Append('\n');
+            if (who.Bio.Length > 0)
             {
-                sb.Append("<b>2026–2027 PREDICTIVE BRANCHES</b>\n");
-                foreach (var sc in p.Intelligence.Scenarios)
+                string shown = PersonalProfile.Words(who.Bio, 340);
+                sb.Append("<color=#9AB0C8>").Append(shown).Append(shown.Length < who.Bio.Length ? "..." : "").Append("</color>\n");
+            }
+            sb.Append('\n');
+
+            // a group in which nothing is told is one line
+            PersonalProfile.StrategicIntelligence ahead = p.Intelligence;
+            if (ahead.ValueCaptureScore.HasValue || ahead.HappinessScore.HasValue || ahead.AutonomyScore.HasValue)
+            {
+                Func<float, string> of = v => "<b>" + v.ToString("0", Ci) + "/100</b>";
+                sb.Append("<b>2026–2027 CAUSAL SCORES</b>\n• Value Capture ").Append(Or(ahead.ValueCaptureScore, of))
+                  .Append(" · Happiness ").Append(Or(ahead.HappinessScore, of))
+                  .Append(" · Autonomy ").Append(Or(ahead.AutonomyScore, of)).Append('\n');
+            }
+            else if (ahead.ProsperityScore is float prosperity)
+                sb.Append("• Scores: Prosperity <b>").Append(prosperity.ToString("0", Ci)).Append("/100</b>\n");
+            else sb.Append("Scores: not told.\n");
+
+            PersonalProfile.FinancialInfo money = p.Financial;
+            if (money.IncomePercentile.HasValue || money.AnnualIncome.HasValue || money.NetWorth.HasValue || money.MonthlyTargetBurn.HasValue)
+            {
+                string income = money.IncomePercentile.HasValue ? "<b>" + Mathf.RoundToInt(money.IncomePercentile.Value * 100) + "%ile</b>"
+                    : money.AnnualIncome.HasValue ? "<b>" + PersonLife.Money(money.AnnualIncome.Value) + "</b> a year" : NotTold;
+                sb.Append(money.IncomePercentile.HasValue ? "• Economic Rung: Income " : "• Money: Income ").Append(income)
+                  .Append(" · NW ").Append(money.NetWorth.HasValue ? "<b>" + PersonLife.Money(money.NetWorth.Value) + "</b>" : NotTold)
+                  .Append(" · Target Burn ").Append(money.MonthlyTargetBurn.HasValue ? "<b>" + Dollars(money.MonthlyTargetBurn.Value) + "/mo</b>" : NotTold)
+                  .Append('\n');
+            }
+            else
+            {
+                // never "not told" over money the file does tell of
+                List<string> other = OtherMoney(money);
+                if (other.Count == 0) sb.Append("Money: not told.\n");
+                else sb.Append("Income, worth and monthly cost: not told.\n• Money: ").Append(string.Join(" · ", other)).Append('\n');
+            }
+
+            PersonalProfile.FameInfo reach = p.Fame;
+            if (reach.Followers.HasValue || reach.Mutuals.HasValue || reach.CloudOverlapCount.HasValue || reach.FameTierId.Length > 0)
+            {
+                sb.Append("• Fame Position: ").Append(reach.Followers.HasValue
+                    ? "<b>" + ActorPredictor.FormatFollowers(reach.Followers.Value) + "</b> followers" : "followers " + NotTold);
+                if (reach.FameTierId.Length > 0) sb.Append(" (").Append(reach.FameTierId.Replace('_', ' ')).Append(')');
+                if (reach.Mutuals.HasValue) sb.Append(" · ").Append(reach.Mutuals.Value).Append(" mutuals");
+                if (reach.CloudOverlapCount.HasValue) sb.Append(" · <b>").Append(reach.CloudOverlapCount.Value).Append("</b> global cloud bridges");
+                sb.Append('\n');
+            }
+            else
+            {
+                List<string> other = OtherReach(reach);
+                if (other.Count == 0) sb.Append("Reach: not told.\n");
+                else sb.Append("Followers: not told.\n• Reach: ").Append(string.Join(" · ", other)).Append('\n');
+            }
+
+            if (p.Motives.CoreTension.Length > 0)
+                sb.Append("\n<b>CORE CAUSAL TENSION</b>\n").Append(p.Motives.CoreTension).Append('\n');
+            else if (!p.Motives.Told) sb.Append("What you fear and want: not told.\n");
+            else AppendMotives(sb, p.Motives);
+
+            if (ahead.FameVsHappinessNote.Length > 0)
+                sb.Append("\n<b>FAME vs. HAPPINESS</b>\n<color=#B8D4E8>").Append(ahead.FameVsHappinessNote).Append("</color>\n");
+
+            if (ahead.Scenarios.Count > 0)
+            {
+                sb.Append("\n<b>2026–2027 PREDICTIVE BRANCHES</b>\n");
+                foreach (var sc in ahead.Scenarios)
                 {
-                    sb.Append("• <b>").Append(sc.Name).Append("</b> (p=").Append(Mathf.RoundToInt(sc.Probability * 100))
-                      .Append("%): Econ ").Append(Mathf.RoundToInt(sc.EndEconomicLevel * 100))
-                      .Append("%, Happy ").Append(Mathf.RoundToInt(sc.EndHappiness * 100)).Append("%\n  <size=88%><color=#9AB0C8>")
-                      .Append(sc.Summary).Append("</color></size>\n");
+                    sb.Append("• <b>").Append(sc.Name.Length > 0 ? sc.Name : "A future").Append("</b>");
+                    if (sc.Probability.HasValue) sb.Append(" (p=").Append(Percent(sc.Probability.Value)).Append(')');
+                    if (sc.EndEconomicLevel.HasValue || sc.EndHappiness.HasValue)
+                        sb.Append(": Econ ").Append(Or(sc.EndEconomicLevel, Percent)).Append(", Happy ").Append(Or(sc.EndHappiness, Percent));
+                    sb.Append('\n');
+                    if (sc.Summary.Length > 0) sb.Append("  <size=88%><color=#9AB0C8>").Append(sc.Summary).Append("</color></size>\n");
                 }
             }
-            if (!string.IsNullOrEmpty(p.Intelligence.MacroSummary))
-                sb.Append("\n<size=85%><color=#7C8FA6>").Append(p.Intelligence.MacroSummary).Append("</color></size>");
-            if (p.Jev.Used)
-                sb.Append("\n<size=85%><color=#7C8FA6>Jev judgments: ").Append(p.Jev.Model).Append(" (").Append(p.Jev.Tokens).Append(" tokens, ").Append(p.Jev.JudgedAt).Append(")</color></size>");
+            else sb.Append("Branches ahead: not told.\n");
+
+            if (ahead.MacroSummary.Length > 0)
+                sb.Append("\n<size=85%><color=#7C8FA6>").Append(ahead.MacroSummary).Append("</color></size>");
             return sb.ToString();
         }
 
-        static string FormatDecisions(PersonalProfile p)
+        /// <summary>What is told of money beside income, net worth and monthly cost.</summary>
+        internal static List<string> OtherMoney(PersonalProfile.FinancialInfo money)
         {
+            var said = new List<string>();
+            if (money.LiquidAssets is double liquid) said.Add("liquid " + PersonLife.Money(liquid));
+            if (money.Debt is double debt) said.Add("debt " + PersonLife.Money(debt));
+            if (money.RunwayMonths is float runway) said.Add("runway " + runway.ToString("0.#", Ci) + " months");
+            if (money.WealthPercentile is float wealth) said.Add("wealth " + Mathf.RoundToInt(wealth * 100) + "%ile");
+            if (money.FinancialAutonomy is float free) said.Add("financial autonomy " + Percent(free));
+            if (money.MonthlySocialBudget is double social) said.Add("social budget " + Dollars(social) + "/mo");
+            if (money.LivingSituation.Length > 0) said.Add(money.LivingSituation);
+            return said;
+        }
+
+        /// <summary>What is told of reach where neither followers, mutuals, cloud bridges nor a tier are.</summary>
+        static List<string> OtherReach(PersonalProfile.FameInfo reach)
+        {
+            var said = new List<string>();
+            if (reach.Handle.Length > 0) said.Add("@" + reach.Handle.TrimStart('@'));
+            if (reach.Following.HasValue) said.Add("follows " + reach.Following.Value.ToString("N0", Ci));
+            if (reach.SecondDegreeReach.HasValue) said.Add(reach.SecondDegreeReach.Value.ToString("N0", Ci) + " at second degree");
+            if (reach.Communities.HasValue) said.Add("communities: " + reach.Communities.Value.ToString("N0", Ci));
+            if (reach.DmThreads.HasValue) said.Add("message threads: " + reach.DmThreads.Value.ToString("N0", Ci));
+            if (reach.InteractionEvents.HasValue) said.Add("interactions: " + reach.InteractionEvents.Value.ToString("N0", Ci));
+            if (reach.FamePercentileInCloud is float fame) said.Add("fame " + Mathf.RoundToInt(fame * 100) + "%ile");
+            if (reach.TopTies.Count > 0) said.Add("closest ties: " + reach.TopTies.Count);
+            if (reach.CloudBridges.Count > 0) said.Add("cloud bridges: " + reach.CloudBridges.Count);
+            return said;
+        }
+
+        /// <summary>Fears and wishes told without a sentence on the tension between them.</summary>
+        static void AppendMotives(StringBuilder sb, PersonalProfile.MotivesInfo mind)
+        {
+            sb.Append("\n<b>WHAT YOU FEAR AND WANT</b>\n");
+            var said = new List<string>();
+            if (mind.FearShare is float fear) said.Add("Fear " + Percent(fear));
+            if (mind.DesireShare is float wish) said.Add("Wish " + Percent(wish));
+            if (mind.Reason is float reason) said.Add("Reason " + Percent(reason));
+            if (mind.Agency is float agency) said.Add("Agency " + Percent(agency));
+            if (mind.Cooperation is float together) said.Add("Cooperation " + Percent(together));
+            if (mind.AutonomyDesire is float own) said.Add("Wish for autonomy " + Percent(own));
+            if (said.Count > 0) sb.Append(string.Join(" · ", said)).Append('\n');
+            if (mind.DominantFears.Count > 0) sb.Append("• Fear: ").Append(string.Join(", ", mind.DominantFears)).Append('\n');
+            if (mind.DominantDesires.Count > 0) sb.Append("• Wish: ").Append(string.Join(", ", mind.DominantDesires)).Append('\n');
+        }
+
+        public static string DecisionsText(PersonalProfile p)
+        {
+            List<PersonalProfile.StrategicDecision> all = p.Intelligence.Decisions;
+            if (all.Count == 0) return NothingWorkedOut;
             var sb = new StringBuilder(1400);
-            sb.Append("<b>JEV-RANKED 2026–2027 DECISION PLAYBOOK</b>\n<size=88%><color=#9AB0C8>Ranked by TypeSafe Jev priority &amp; happiness alignment for late-2026 macro reality.</color></size>\n\n");
-            for (int i = 0; i < Math.Min(6, p.Intelligence.Decisions.Count); i++)
+            sb.Append("<b>What to decide</b>\n");
+            if (all.Exists(d => d.Judged())) sb.Append(ScoredByJev);
+            sb.Append('\n');
+            var meta = new List<string>();
+            for (int i = 0; i < Math.Min(6, all.Count); i++)
             {
-                var d = p.Intelligence.Decisions[i];
-                sb.Append("<b>#").Append(d.Rank).Append(" ").Append(d.Title).Append("</b>\n");
-                sb.Append("<size=86%><color=#E6C15A>").Append(d.Horizon)
-                  .Append(" · Jev Priority ").Append(d.JevPriorityScore.ToString("0.0", Ci))
-                  .Append("/4 · Happiness ").Append(d.JevHappinessAlignment.ToString("0.0", Ci)).Append("/4</color></size>\n");
-                sb.Append(d.Action).Append('\n');
-                if (!string.IsNullOrEmpty(d.ExpectedMonthlyImpact))
+                PersonalProfile.StrategicDecision d = all[i];
+                // without a score a row has its text and nothing else
+                sb.Append("<b>");
+                if (d.Judged() && d.Rank.HasValue) sb.Append('#').Append(d.Rank.Value).Append(' ');
+                sb.Append(d.Title).Append("</b>\n");
+                meta.Clear();
+                if (d.Horizon.Length > 0) meta.Add(d.Horizon);
+                if (d.JevPriorityScore.HasValue) meta.Add("Jev Priority " + Score(d.JevPriorityScore.Value));
+                if (d.JevHappinessAlignment.HasValue) meta.Add((d.JevPriorityScore.HasValue ? "Happiness " : "Jev Happiness ") + Score(d.JevHappinessAlignment.Value));
+                if (meta.Count > 0) sb.Append("<size=86%><color=#E6C15A>").Append(string.Join(" · ", meta)).Append("</color></size>\n");
+                if (d.Action.Length > 0) sb.Append(d.Action).Append('\n');
+                if (d.ExpectedMonthlyImpact.Length > 0)
                     sb.Append("<size=86%><color=#6CE0A0>Impact: ").Append(d.ExpectedMonthlyImpact).Append("</color></size>");
-                if (!string.IsNullOrEmpty(d.AvoidPitfall))
-                    sb.Append(" · <size=86%><color=#F07890>Avoid: ").Append(d.AvoidPitfall).Append("</color></size>");
+                if (d.AvoidPitfall.Length > 0)
+                    sb.Append(d.ExpectedMonthlyImpact.Length > 0 ? " · " : "").Append("<size=86%><color=#F07890>Avoid: ").Append(d.AvoidPitfall).Append("</color></size>");
                 sb.Append("\n\n");
             }
             return sb.ToString();
         }
 
-        static string FormatRivers(PersonalProfile p)
+        public static string WaysText(PersonalProfile p)
         {
+            if (p.Rivers.Count == 0) return NothingWorkedOut;
             var sb = new StringBuilder(1400);
-            sb.Append("<b>CANDIDATE ECONOMIC RIVERS (Jev Scored)</b>\n<size=88%><color=#9AB0C8>Scored on 2026–27 cash viability, Pareto upside, and geographic autonomy.</color></size>\n\n");
+            sb.Append("<b>Ways to earn</b>\n");
+            if (p.Rivers.Exists(r => r.Scored())) sb.Append(ScoredByJev);
+            sb.Append('\n');
+            var parts = new List<string>();
             for (int i = 0; i < Math.Min(8, p.Rivers.Count); i++)
             {
-                var r = p.Rivers[i];
-                string badgeColor = r.JevVerdict == "prioritize_now" ? "#F5C242" : r.JevVerdict == "build_as_option" ? "#54D2F0" : r.JevVerdict == "cap_downside_exit" ? "#F06484" : "#9AA7B8";
-                sb.Append("<b>").Append(i + 1).Append(". ").Append(r.Name).Append("</b>\n");
-                sb.Append("<size=86%><color=").Append(badgeColor).Append(">").Append(r.JevVerdict.Replace('_', ' ').ToUpperInvariant())
-                  .Append("</color> · Composite <b>").Append(r.JevCompositeScore.ToString("0.00", Ci))
-                  .Append("/4</b> (Cash ").Append(r.JevCashViability.ToString("0.0", Ci))
-                  .Append(", Pareto ").Append(r.JevParetoUpside.ToString("0.0", Ci))
-                  .Append(", Auto ").Append(r.JevAutonomyFit.ToString("0.0", Ci)).Append(")\n");
-                sb.Append("Potential: $").Append(r.MonthlyPotentialLow.ToString("N0", Ci)).Append("–$")
-                  .Append(r.MonthlyPotentialHigh.ToString("N0", Ci)).Append("/mo · ~").Append(r.TimeToCashMonths).Append(" mo to cash</size>\n");
-                sb.Append("<size=86%><color=#9AB0C8>").Append(r.Why).Append("</color></size>\n\n");
+                PersonalProfile.EconomicRiver r = p.Rivers[i];
+                sb.Append("<b>");
+                int rank = p.WayRank(r);
+                if (rank > 0) sb.Append(rank).Append(". ");
+                sb.Append(r.Name).Append("</b>\n");
+
+                var meta = new StringBuilder();
+                if (r.JevVerdict.Length > 0)
+                {
+                    string colour = r.JevVerdict == "prioritize_now" ? "#F5C242" : r.JevVerdict == "build_as_option" ? "#54D2F0" : r.JevVerdict == "cap_downside_exit" ? "#F06484" : "#9AA7B8";
+                    meta.Append("<color=").Append(colour).Append('>').Append(r.JevVerdict.Replace('_', ' ').ToUpperInvariant()).Append("</color>");
+                }
+                parts.Clear();
+                if (r.JevCashViability.HasValue) parts.Add("Cash " + r.JevCashViability.Value.ToString("0.0", Ci));
+                if (r.JevParetoUpside.HasValue) parts.Add("Pareto " + r.JevParetoUpside.Value.ToString("0.0", Ci));
+                if (r.JevAutonomyFit.HasValue) parts.Add("Auto " + r.JevAutonomyFit.Value.ToString("0.0", Ci));
+                if (r.Judged())
+                {
+                    if (meta.Length > 0) meta.Append(" · ");
+                    if (r.JevCompositeScore.HasValue)
+                    {
+                        meta.Append("Jev composite <b>").Append(r.JevCompositeScore.Value.ToString("0.00", Ci)).Append("/4</b>");
+                        if (parts.Count > 0) meta.Append(" (").Append(string.Join(", ", parts)).Append(')');
+                    }
+                    else meta.Append(parts.Count > 0 ? "Jev: " + string.Join(", ", parts) : "judged by Jev");
+                }
+
+                parts.Clear();
+                double? low = r.MonthlyPotentialLow, high = r.MonthlyPotentialHigh;
+                if (low.HasValue && high.HasValue) parts.Add("Potential: " + Dollars(low.Value) + "–" + Dollars(high.Value) + "/mo");
+                else if (low.HasValue) parts.Add("Potential: from " + Dollars(low.Value) + "/mo");
+                else if (high.HasValue) parts.Add("Potential: up to " + Dollars(high.Value) + "/mo");
+                if (r.TimeToCashMonths.HasValue) parts.Add("~" + r.TimeToCashMonths.Value.ToString(Ci) + " mo to cash");
+                if (parts.Count > 0) meta.Append(meta.Length > 0 ? "\n" : "").Append(string.Join(" · ", parts));
+
+                if (meta.Length > 0) sb.Append("<size=86%>").Append(meta).Append("</size>\n");
+                if (r.Why.Length > 0) sb.Append("<size=86%><color=#9AB0C8>").Append(r.Why).Append("</color></size>\n");
+                sb.Append('\n');
             }
             return sb.ToString();
         }
 
-        static string FormatTimeline(PersonalProfile p)
+        public static string StoryText(PersonalProfile p)
         {
             var sb = new StringBuilder(1400);
-            sb.Append("<b>LIFE STORY TIMELINE &amp; CAUSAL ROLES</b>\n");
-            if (p.Calendar.Count > 0)
+            bool roles = p.Timeline.Exists(c => c.JevCausalRole.Length > 0);
+            sb.Append(roles ? "<b>LIFE STORY TIMELINE & CAUSAL ROLES</b>\n" : "<b>LIFE STORY TIMELINE</b>\n");
+            int events = 0, years = 0;
+            foreach (var c in p.Calendar)
             {
-                int totalEv = 0;
-                foreach (var c in p.Calendar) totalEv += c.EventCount;
-                sb.Append("<size=86%><color=#54D2F0>Calendar telemetry: ").Append(totalEv.ToString("N0", Ci))
-                  .Append(" events across ").Append(p.Calendar.Count).Append(" years</color></size>\n\n");
+                if (!c.EventCount.HasValue) continue;
+                events += c.EventCount.Value;
+                years++;
             }
+            if (years > 0)
+                sb.Append("<size=86%><color=#54D2F0>Calendar telemetry: ").Append(events.ToString("N0", Ci))
+                  .Append(" events across ").Append(years).Append(" years</color></size>\n\n");
+            if (p.Timeline.Count == 0) sb.Append("Chapters: not told.\n");
+            else if (!p.Timeline.Exists(c => c.EconomicLevel.HasValue || c.Happiness.HasValue || c.JevEconomicLeverage.HasValue))
+                sb.Append("How well off and happy you were: not told.\n\n");
+
+            var meta = new List<string>();
             foreach (var ch in p.Timeline)
             {
-                string span = ch.EndYear > ch.Year ? $"{ch.Year}–{ch.EndYear}" : ch.Year.ToString(Ci);
-                sb.Append("<b>").Append(span).Append(" · ").Append(ch.Title).Append("</b>\n");
-                sb.Append("<size=85%><color=#E6C15A>").Append(ch.JevCausalRole.Replace('_', ' ').ToUpperInvariant())
-                  .Append("</color> · Econ ").Append(Mathf.RoundToInt(ch.EconomicLevel * 100))
-                  .Append("% · Happy ").Append(Mathf.RoundToInt(ch.Happiness * 100))
-                  .Append("% · Jev Leverage ").Append(ch.JevEconomicLeverage.ToString("0.0", Ci)).Append("/4</size>\n");
-                sb.Append("<size=86%><color=#9AB0C8>").Append(ch.Summary).Append("</color></size>\n\n");
+                string span = ch.Last() > ch.Year ? $"{ch.Year}–{ch.Last()}" : ch.Year.ToString(Ci);
+                sb.Append("<b>").Append(span);
+                if (ch.Title.Length > 0) sb.Append(" · ").Append(ch.Title);
+                sb.Append("</b>\n");
+                meta.Clear();
+                if (ch.JevCausalRole.Length > 0) meta.Add("<color=#E6C15A>" + ch.JevCausalRole.Replace('_', ' ').ToUpperInvariant() + "</color>");
+                if (ch.EconomicLevel.HasValue || ch.Happiness.HasValue)
+                {
+                    meta.Add("Econ " + Or(ch.EconomicLevel, Percent));
+                    meta.Add("Happy " + Or(ch.Happiness, Percent));
+                }
+                if (ch.JevEconomicLeverage.HasValue) meta.Add("Jev Leverage " + Score(ch.JevEconomicLeverage.Value));
+                if (meta.Count > 0) sb.Append("<size=85%>").Append(string.Join(" · ", meta)).Append("</size>\n");
+                if (ch.Summary.Length > 0) sb.Append("<size=86%><color=#9AB0C8>").Append(ch.Summary).Append("</color></size>\n");
+                sb.Append('\n');
             }
             return sb.ToString();
         }
@@ -290,16 +462,16 @@ namespace Why.Personal
             Text(parent, "NarrateHint", "<b>MAP YOUR OWN LIFE STORY (100% OFFLINE)</b>\n<size=85%><color=#9AB0C8>Paste raw transcripts or load any local JSON profile. Saved strictly outside Git at ~/.why-personal/profile.json.</color></size>", 11.5f, 0, y, 422, 42);
             y += 46;
 
-            nameInput = LabeledInput(parent, "Display Name", 0, y, 206, "Alex Mercer");
-            birthInput = LabeledInput(parent, "Birth Year", 216, y, 206, "1990");
+            nameInput = LabeledInput(parent, "Display Name", 0, y, 206, "");
+            birthInput = LabeledInput(parent, "Birth Year", 216, y, 206, "");
             y += 44;
 
-            incomeInput = LabeledInput(parent, "Annual Income ($)", 0, y, 206, "85000");
-            netWorthInput = LabeledInput(parent, "Net Worth ($)", 216, y, 206, "50000");
+            incomeInput = LabeledInput(parent, "Annual Income ($)", 0, y, 206, "");
+            netWorthInput = LabeledInput(parent, "Net Worth ($)", 216, y, 206, "");
             y += 44;
 
-            burnInput = LabeledInput(parent, "Monthly Target ($)", 0, y, 206, "4500");
-            followersInput = LabeledInput(parent, "Social Followers", 216, y, 206, "5000");
+            burnInput = LabeledInput(parent, "Monthly Target ($)", 0, y, 206, "");
+            followersInput = LabeledInput(parent, "Social Followers", 216, y, 206, "");
             y += 48;
 
             Text(parent, "StoryLbl", "Life Narrative (unpunctuated transcripts OK — include years like 2016, 2023, 2026):", 10.5f, 0, y, 422, 18);
@@ -328,35 +500,80 @@ namespace Why.Personal
             Place((RectTransform)loadSampleBtn.transform, 216, y, 206, 26);
             y += 34;
 
-            statusText = Text(parent, "Status", "CLI for full Jev + Calendar + IG analysis:\npython3 Tools/personal/analyze.py --input <folder>", 10f, 0, y, 422, 46);
+            statusText = Text(parent, "Status", "From a folder of your own: python3 Tools/personal/analyze.py --input <folder>. Nothing leaves this computer unless you add --ask-jev.", 10f, 0, y, 422, 46);
             statusText.color = new Color(.65f, .82f, .95f);
         }
 
+        /// <summary>A number in its box; the box of one that is not told stays empty.</summary>
+        static string Box(double? v) => v.HasValue ? Math.Round(v.Value).ToString("0", Ci) : "";
+
+        /// <summary>
+        /// A number as somebody types it: "95000", "$95,000", "95k", "1.2m". Null where it is empty, and where it cannot be read for sure
+        /// ("1,2m" and "95.000" mean other things elsewhere).
+        /// </summary>
+        public static double? ReadNumber(string typed)
+        {
+            string text = (typed ?? "").Replace("$", "").Replace(" ", "");
+            double times = 1;
+            if (text.EndsWith("k", StringComparison.OrdinalIgnoreCase)) times = 1e3;
+            else if (text.EndsWith("m", StringComparison.OrdinalIgnoreCase)) times = 1e6;
+            if (times > 1) text = text.Substring(0, text.Length - 1);
+            if (!Regex.IsMatch(text, @"^-?(\d{1,3}(,\d{3})+|\d+)(\.\d+)?$") || times == 1 && Regex.IsMatch(text, @"\.\d{3}$")) return null;
+            return double.TryParse(text, NumberStyles.Float | NumberStyles.AllowThousands, Ci, out double v) && !double.IsInfinity(v)
+                ? v * times : (double?)null;
+        }
+
+        /// <summary>
+        /// What the six boxes and the story show for a profile, in their order on the tab: all empty for the made-up person, whose numbers
+        /// must never become somebody's own.
+        /// </summary>
+        public static string[] BoxTexts(PersonalProfile p) => p.IsSample
+            ? new[] { "", "", "", "", "", "", "" }
+            : new[]
+            {
+                p.Identity.DisplayName, p.Identity.BirthYear?.ToString(Ci) ?? "", Box(p.Financial.AnnualIncome), Box(p.Financial.NetWorth),
+                Box(p.Financial.MonthlyTargetBurn), Box(p.Fame.Followers), p.Identity.Bio,
+            };
+
         void PopulateNarrateFields(PersonalProfile p)
         {
-            if (nameInput == null) return;
-            nameInput.text = p.Identity.DisplayName;
-            birthInput.text = p.Identity.BirthYear.ToString(Ci);
-            incomeInput.text = Math.Round(p.Financial.AnnualIncome).ToString("0", Ci);
-            netWorthInput.text = Math.Round(p.Financial.NetWorth).ToString("0", Ci);
-            burnInput.text = Math.Round(p.Financial.MonthlyTargetBurn).ToString("0", Ci);
-            followersInput.text = Math.Round(p.Fame.Followers).ToString("0", Ci);
-            if (string.IsNullOrEmpty(narrativeInput.text)) narrativeInput.text = p.Identity.Bio;
+            if (nameInput == null || p == filledFrom) return;
+            filledFrom = p;
+            TMP_InputField[] boxes = { nameInput, birthInput, incomeInput, netWorthInput, burnInput, followersInput, narrativeInput };
+            string[] texts = BoxTexts(p);
+            for (int i = 0; i < boxes.Length; i++) boxes[i].text = texts[i];
             if (!p.IsSample && Path.IsPathRooted(p.SourcePath) && File.Exists(p.SourcePath)) pathInput.text = p.SourcePath;
         }
 
         void ApplyLiveNarrative()
         {
-            int.TryParse(birthInput.text, NumberStyles.Integer, Ci, out int birth);
-            if (birth < 1935 || birth > 2008) birth = 1990;
-            double.TryParse(incomeInput.text, NumberStyles.Float, Ci, out double inc);
-            double.TryParse(netWorthInput.text, NumberStyles.Float, Ci, out double nw);
-            double.TryParse(burnInput.text, NumberStyles.Float, Ci, out double burn);
-            double.TryParse(followersInput.text, NumberStyles.Float, Ci, out double fol);
+            var unread = new List<string>();
+            // what cannot be read is named, and stays in its box
+            double? Read(TMP_InputField box, string name, bool below = false)
+            {
+                if (box.text.Trim().Length == 0) return null;
+                double? v = ReadNumber(box.text);
+                if (v == null || v < 0 && !below) unread.Add(name);
+                return below || v >= 0 ? v : null;
+            }
 
-            PersonalProfile p = PersonalProfile.BuildFromNarrative(nameInput.text, birth, inc, nw, burn > 0 ? burn : 4500, fol, narrativeInput.text);
+            int? birth = null;
+            if (birthInput.text.Trim().Length > 0)
+            {
+                if (int.TryParse(birthInput.text, NumberStyles.Integer, Ci, out int year) && year >= 1900 && year <= PersonalProfile.ThisYear)
+                    birth = year;
+                else unread.Add("Birth Year");
+            }
+
+            PersonalProfile p = PersonalProfile.BuildFromNarrative(nameInput.text, birth, Read(incomeInput, "Annual Income"),
+                Read(netWorthInput, "Net Worth", true), Read(burnInput, "Monthly Target"), Read(followersInput, "Social Followers"),
+                narrativeInput.text);
+            // the boxes keep what was typed into them
+            filledFrom = p;
             PersonalCausalityLayer.Instance?.SetProfile(p);
-            statusText.text = $"Mapped '{p.Identity.DisplayName}' ({p.Timeline.Count} chapters) into 3D!" + Elsewhere();
+            string whose = p.Identity.DisplayName.Length > 0 ? $"'{p.Identity.DisplayName}'" : "your story";
+            statusText.text = $"Mapped {whose} ({p.Timeline.Count} chapters) into 3D!" +
+                              (unread.Count > 0 ? " Not read: " + string.Join(", ", unread) + "." : "") + Elsewhere();
             SelectTab(0);
         }
 
@@ -367,8 +584,9 @@ namespace Why.Personal
             try
             {
                 // the field's made-up default of a picture run is no path
-                string saved = PersonalProfile.SaveOffline(p, pathInput != null && !PersonalProfile.Pictured ? pathInput.text : null);
-                statusText.text = "Saved: " + saved;
+                string saved = PersonalProfile.SaveOffline(p, pathInput != null && !PersonalProfile.Pictured ? pathInput.text : null, out string kept);
+                statusText.text = "Saved: " + saved + (kept == null ? "" : ". The file that lay there is kept beside it: " + Path.GetFileName(kept) +
+                                  (p.Typed ? ". The new one holds only the boxes and the story." : ""));
             }
             catch (Exception e)
             {
@@ -389,7 +607,7 @@ namespace Why.Personal
                 return;
             }
             PersonalCausalityLayer.Instance?.SetProfile(loaded);
-            statusText.text = "Loaded offline profile: " + loaded.Identity.DisplayName + "." + Elsewhere();
+            statusText.text = (loaded.Identity.DisplayName.Length > 0 ? "Loaded offline profile: " + loaded.Identity.DisplayName + "." : "Loaded the offline profile.") + Elsewhere();
             SelectTab(0);
         }
 

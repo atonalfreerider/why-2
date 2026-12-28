@@ -10,8 +10,8 @@ namespace Why.Personal
     /// <list type="number">
     /// <item><b>Overview</b>: Your life on the causality graph — Matter/Life/Civilization foundation, life timeline, 2026–2027 branches, and Fame Cloud above.</item>
     /// <item><b>Timeline</b>: Chronological close-up of life chapters, happiness vs. economic altitude, causal arcs, and calendar telemetry.</item>
-    /// <item><b>Mobility &amp; Rivers</b>: Your 2026 economic stratum, fear vs. desire forces, and Jev-scored economic rivers flowing into 2027.</item>
-    /// <item><b>Fame Cloud</b>: Your star relative to the 1,074-person global Instagram fame cloud, 1st/2nd-degree bridges, and Jev's fame-vs-happiness curve.</item>
+    /// <item><b>Mobility &amp; Rivers</b>: Your 2026 economic stratum, fear vs. desire forces, and the ways to earn flowing into 2027.</item>
+    /// <item><b>Fame Cloud</b>: Your star relative to the 1,074-person global Instagram fame cloud, 1st/2nd-degree bridges, and the fame-vs-happiness curve.</item>
     /// </list>
     /// </summary>
     public static class PersonalPresets
@@ -25,13 +25,13 @@ namespace Why.Personal
                 "Matter, life, and human civilization converge into your timeline, economic mobility frontier (2026–2027), and relative fame cloud above.",
                 KeyCode.Alpha4, new Vector3(14f, 18f, 0f), 12f, 20f, 108f),
             Make("timeline", "Life Story & Calendar Pulse",
-                "Narrated chapters from birth to 2026: gold economic altitude, rose/emerald happiness & autonomy, and calendar activity bars beneath.",
+                "Your chapters from birth to today, and what is told about them.",
                 KeyCode.None, new Vector3(-6f, 12f, 0f), 4f, 14f, 64f),
             Make("mobility", "Economic Mobility & 2026–2027 Rivers",
-                "Your rung on the 5-tier US economic strata, fear vs. desire pulls, Jev-ranked economic rivers, and branching 2026–2027 trajectories.",
+                "Today and the years after: money, fear and wish, ways to earn and what may come, each where told.",
                 KeyCode.None, new Vector3(36f, 14f, 2f), -16f, 18f, 66f),
             Make("fame", "Relative Fame & Social Graph",
-                "Your position inside the global Instagram fame cloud (1,074 most-followed accounts), real network bridges, and Jev's fame-vs-happiness curve.",
+                "The 1,074 most-followed Instagram accounts, your place among them where told, and how fame goes with happiness ≈.",
                 KeyCode.None, new Vector3(26f, 46f, 0f), 18f, 14f, 72f),
         };
 

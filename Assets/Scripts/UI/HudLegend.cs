@@ -61,12 +61,13 @@ namespace Why.UI
         static readonly (string, Color)[] PersonalSwatches =
         {
             ("Matter", GraphStyle.Matter), ("Life", GraphStyle.Life), ("Humans", GraphStyle.Humans),
-            ("Economic altitude & rivers", new Color(1f, .76f, .24f)), ("Happiness", new Color(.22f, .92f, .52f)),
-            ("Fame & bridges", new Color(.28f, .86f, 1f)), ("Fear", new Color(.48f, .82f, 1f)), ("Desire", new Color(1f, .28f, .52f)),
+            ("Economic altitude & rivers, where told", new Color(1f, .76f, .24f)), ("Happiness, where told", new Color(.22f, .92f, .52f)),
+            ("Fame & bridges", new Color(.28f, .86f, 1f)), ("Fear, where told", new Color(.48f, .82f, 1f)),
+            ("Desire, where told", new Color(1f, .28f, .52f)),
         };
 
         const string PersonalGrammar =
-            "Left to right: deep-time spine → your life chapters → 2026 frontier → 2027+ Jev-ranked predictive branches.\nVertical altitude: economic quintile (floor) & logarithmic Instagram follower cloud (above).\nAll personal data stays 100% offline (~/.why-personal/profile.json), never committed to Git.";
+            "Left to right: deep-time spine → your life chapters → 2026 frontier → branches into 2027 and after.\nVertical altitude: economic quintile, where told (floor) & logarithmic Instagram follower cloud (above).\nAll personal data stays 100% offline (~/.why-personal/profile.json), never committed to Git.";
 
         /// <summary>Space between swatches (tighter in the economy, which has more of them).</summary>
         const float EconomyItemGap = 13f;

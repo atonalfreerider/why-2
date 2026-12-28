@@ -2,23 +2,23 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering;
+using Why.Economy.Draw;
 using Why.Economy.Emphasis;
 using Why.Economy.Land;
 using Why.Economy.Model;
 using Why.Economy.UI;
+using Roles = Why.Economy.EconomyStyle.Roles;
 
 namespace Why.Economy.Layers
 {
     /// <summary>
-    /// Value creation and capture on the landscape (<see cref="ValueCapture"/>). Households' desire / fear rivers reach
-    /// each hill's market on its valley-facing slope; there the money splits by the hill's 2024 accounts and its supply
-    /// chain: wages run back down to the people who earn them (blue), production taxes drop to the government bedrock
-    /// (steel), upkeep stays (a faint ring) and the owners' surplus climbs the hill as a gold river into the summit's
-    /// halo. The halo's size is the surplus households' spending generates there; its rose / ice arcs are the share Jev
-    /// judged a manufactured want / a sold fear, its white ticks the share that is captive or habitual. From the halo,
-    /// gold rises to whoever holds the claims: business owners on the slopes, diversified wealth in the clouds, abroad.
-    /// Purchases between industries that households' spending sets off run underground. Every player carries a ledger
-    /// ring: gold when it collects more owners' surplus than its own spending pays, rose when it pays more.
+    /// Value creation and capture on the landscape (<see cref="ValueCapture"/>): the household dollar splits at every market.
+    /// The owners' surplus climbs as a gold road to a ring of cut gold plates over the summit, as wide as the surplus; wages run
+    /// back down to where the workers stand as blue roads; the taxes on production fall down the cut face into the government's
+    /// bedrock as steel roads. The roads of one hill are one bundle; the small hills of a layer share one, drawn at the largest
+    /// of them. All three kinds share one measure of breadth, so a road is as broad as what it carries. A chosen household's own
+    /// money is shown by itself: rose roads of what it pays into the rings, gold ones of what they pay back to it.
     /// </summary>
     [GraphScenes(EconomyLayouts.HillsScene)]
     public sealed class HillCaptureLayer : GraphLayer
@@ -27,42 +27,56 @@ namespace Why.Economy.Layers
         public override IEnumerable<string> RequiredTexts => new[] { ValueCapture.JudgmentsPath };
         /// <summary>The ledger drawn (the scenario's when one runs).</summary>
         public static ValueCapture.Ledger Shown { get; private set; }
-        enum Part { Climb, Halo, Glow, Ascent, Wages, Taxes, Ledger, Roots, Selected, Count }
-        /// <summary>Each part's emphasis key, by <see cref="Part"/>: its alpha in every view and state is the emphasis table's
-        /// (EmphasisTable), and its meshes carry the key's highlight ids.</summary>
-        static readonly int[] Keys = EconomyEmphasis.Keys("capture", "climb", "halo", "glow", "ascent", "wages", "taxes", "ledger", "roots", "selected");
-        static float Id(Part part) => EconomyEmphasis.Id(Keys[(int)part]);
-        static readonly Color Gold = new Color(1, .68f, .20f), Blue = new Color(.30f, .70f, 1), Rose = new Color(1, .23f, .48f),
-            Ice = new Color(.40f, .80f, 1), Steel = new Color(.50f, .60f, .72f), White = new Color(1, .96f, .88f), Amber = new Color(1, .82f, .55f);
-        readonly List<(Renderer renderer, Part part)> renderers = new List<(Renderer, Part)>();
-        readonly List<(TextMeshPro text, int industry)> labels = new List<(TextMeshPro, int)>();
-        /// <summary>Labels kept for the next rebuild (under the layer, not the content): each year's swap rebuilds the layer,
-        /// and making a text object costs more than drawing a halo.</summary>
-        readonly List<TextMeshPro> spare = new List<TextMeshPro>();
+        enum Part { Climb, Halo, Wages, Taxes, Selected, Count }
+        /// <summary>Each part's emphasis key, by <see cref="Part"/>: its light in every view and state is the emphasis table's.</summary>
+        static readonly int[] Keys = EconomyEmphasis.Keys("capture", "climb", "halo", "wages", "taxes", "selected");
+        static readonly Color Gold = new Color(1, .68f, .20f), Blue = new Color(.30f, .66f, 1), Rose = new Color(1, .25f, .50f),
+            Steel = new Color(.74f, .84f, 1), Upkeep = new Color(.62f, .66f, .72f), Imports = new Color(.40f, .43f, .48f), White = new Color(1, .95f, .88f);
+        /// <summary>A hill whose wages, surplus and taxes are less than this share of all of them goes with its layer.</summary>
+        const double SmallShare = .04;
+        /// <summary>Breadth of the broadest road, of the narrowest (never a hair), and the thickness of a ring's plates.</summary>
+        const float Widest = 6.5f, Narrowest = 1.2f, RingThick = 1.1f;
+        /// <summary>The names of the industries at first sight: at most so many.</summary>
+        const int Named = 8;
+        /// <summary>The camera distance (the capture view's) at which the caption has its drawn size; it keeps that size on screen.</summary>
+        const float CaptionDistance = 170;
+
+        /// <summary>One bundle of the dollar: a hill, or the small hills of a layer together.</summary>
+        struct Bundle
+        {
+            public int Lead;
+            public bool Single;
+            public double Wages, Owners, Taxes, LeadTotal;
+        }
+
+        readonly List<Bundle> bundles = new List<Bundle>();
+        readonly Bands climbs = new Bands(), wages = new Bands(), taxes = new Bands(), paid = new Bands(), got = new Bands();
+        readonly Cut cut = new Cut { Fill = .62f };
+        CutPiece climbPiece, ringPiece, wagePiece, taxPiece, paidPiece, gotPiece, barPiece;
         readonly List<UnityEngine.Object> owned = new List<UnityEngine.Object>();
+        readonly List<HillLabel> names = new List<HillLabel>();
+        /// <summary>Where the blue roads end: there stand those who are paid.</summary>
+        readonly List<Vector3> workers = new List<Vector3>();
         LandSnapshot snapshot;
         HillLandscape land;
         ValueCapture model;
         ValueCapture.Ledger ledger;
-        GameObject content;
         /// <summary>The capture view's caption: the year's split of a household dollar in words over a bar of its parts.</summary>
         Transform caption;
-        /// <summary>The camera distance (the capture view's) at which the caption has its drawn size; it keeps that size on screen.</summary>
-        const float CaptionDistance = 170;
-        /// <summary>How far a flow's pulse brightens a line (1 = the shader's fourfold): a sheen, under the bloom. Only the
-        /// selected player's arcs keep the full pulse.</summary>
-        const float Pulse = .2f;
-        int revision = -1, selection = -2, lod = -1;
+        TextMeshPro captionHead, captionParts;
+        Material captionText;
+        int revision = -1, selection = -2;
+        /// <summary>What the names now say: which hill is pointed at, whether all are named, and whether any show; -2: not yet set.</summary>
+        int namedFocus = -2;
+        bool namedAll, namedCapture, namedAny;
 
         public override void Prepare(GraphContext ctx) { ValueCapture.Provide(ctx.Text(ValueCapture.JudgmentsPath)); }
         public override void Upload(GraphContext ctx)
         {
             EconomyStage.Land().Place(transform);
-            // a selected household dims the dollar's other flows (its own arcs read), and the households' ledger rings step back
-            // with distance (EmphasisTable.CaptureSelection, CaptureDetail)
-            foreach (string key in new[] { "capture.climb", "capture.ascent", "capture.wages", "capture.taxes" })
+            // a selected household dims the dollar's other flows (its own roads read; EmphasisTable.CaptureSelection)
+            foreach (string key in new[] { "capture.climb", "capture.wages", "capture.taxes" })
                 EconomyEmphasis.Multiplier(key, "a household selected", () => EmphasisTable.CaptureSelection(key, EconomyEmphasis.View, EconomyState.SelectedPlayer >= 0));
-            EconomyEmphasis.Multiplier("capture.ledger", "level of detail", () => EmphasisTable.CaptureDetail("capture.ledger", EconomyEmphasis.View, lod));
         }
 
         public override void Tick(GraphContext ctx, CameraRig rig)
@@ -74,389 +88,323 @@ namespace Why.Economy.Layers
                 if (!HillRebuilds.Take()) return;
                 Build();
             }
-            if (content == null) return;
+            if (ledger == null) return;
             string view = LandView.PresetId;
-            // the money chart's view draws none of it (as none of the firms' halos and owner rings, HillActivityLayer): seen
-            // edge-on behind the chart's board, the halos' rings stacked into faint towers where its later years plot
-            bool hidden = view == "mind" || view == "section" || view == "money";
-            content.SetActive(!hidden);
-            if (hidden) { foreach (var entry in labels) entry.text.gameObject.SetActive(false); return; }
-            lod = rig.Pose.Distance < 35 ? 2 : rig.Pose.Distance < 100 ? 1 : 0;
-            foreach (var entry in renderers)
-                EconomyEmphasis.Apply(entry.renderer, Keys[(int)entry.part]);
-            // The dollar's split, named once, where the view is about it; it keeps its size on screen. Built on the view's
-            // first frame, not with the rest: the replay rebuilds this layer every year in views that never show it.
-            bool named = view == "capture";
-            if (named && caption == null) Caption();
-            if (caption) caption.gameObject.SetActive(named);
-            if (named)
+            climbPiece.Follow(Keys[(int)Part.Climb]);
+            ringPiece.Follow(Keys[(int)Part.Halo]);
+            wagePiece.Follow(Keys[(int)Part.Wages]);
+            taxPiece.Follow(Keys[(int)Part.Taxes]);
+            paidPiece.Follow(Keys[(int)Part.Selected]);
+            gotPiece.Follow(Keys[(int)Part.Selected]);
+            // The dollar's split, named once, where the view is about it; it keeps its size on screen.
+            bool capture = view == "capture";
+            caption.gameObject.SetActive(capture);
+            if (capture)
             {
                 caption.rotation = rig.Cam.transform.rotation;
                 caption.localScale = Vector3.one * Mathf.Max(.5f, Vector3.Distance(rig.Cam.transform.position, caption.position) / CaptionDistance);
             }
+            Names(view, capture, rig.Pose.Distance < 100);
+        }
+
+        /// <summary>The names on the rings, and the pointed or explored industry's words; set only when they change.</summary>
+        void Names(string view, bool capture, bool near)
+        {
             int focus = HillExplorer.Industry >= 0 ? HillExplorer.Industry : HillLandscapeLayer.HoverIndustry;
-            // The halos' names (and ABROAD) are world-sized: from the capture view's 150 units their capitals are 4-5 px, so
-            // there too they show only from mid distance or for the hovered or explored industry.
-            foreach (var entry in labels)
+            if (EconomyViews.Focused(view) || PersonFocus.IsView(view)) focus = -1;
+            bool all = near && !EconomyViews.Focused(view) && view != "society" && view != "betrayal" && view != "foundation" && !PersonFocus.IsView(view);
+            bool any = capture || all || focus >= 0;
+            if (focus == namedFocus && all == namedAll && capture == namedCapture && any == namedAny) return;
+            namedFocus = focus;
+            namedAll = all;
+            namedCapture = capture;
+            namedAny = any;
+            names.Clear();
+            if (any)
             {
-                bool show = !EconomyViews.Focused(view) && (entry.industry == focus && !PersonFocus.IsView(view) ||
-                    lod >= 1 && view != "society" && view != "betrayal" && view != "foundation" && !PersonFocus.IsView(view));
-                entry.text.gameObject.SetActive(show);
-                if (show) entry.text.transform.rotation = rig.Cam.transform.rotation;
+                if (focus >= 0 && land.Hills[focus].Tier > 0 && ledger.Owners[focus] > .5) names.Add(Words(focus));
+                int rank = 0;
+                if (capture || all)
+                    foreach (Bundle b in bundles)
+                    {
+                        if (!b.Single || b.Lead == focus || b.Owners <= .5 || land.Hills[b.Lead].Tier == 0) continue;
+                        if (++rank > (all ? 99 : Named)) break;
+                        names.Add(all ? Words(b.Lead) : Name(b, rank));
+                    }
             }
+            HillLabels.Set(this, names);
+        }
+
+        HillLabel Name(Bundle b, int rank) => new HillLabel
+        {
+            Text = LandService.Model.Data.Industries[b.Lead].Name,
+            At = land.Halo(b.Lead) + Vector3.up * 1.2f,
+            Role = LabelRole.Name,
+            Rank = 100 - rank,
+            OnTop = true,
+            Plate = Roles.Encoded(Roles.InkBacking),
+            PixelOffset = new Vector2(0, 14),
+            Fallbacks = new[] { new Vector2(0, 36), new Vector2(0, -40), new Vector2(0, 58), new Vector2(0, -62) }
+        };
+
+        /// <summary>What the industry under the pointer keeps of households' spending, in words.</summary>
+        HillLabel Words(int j)
+        {
+            double cents = ledger.Output[j] > 0 ? 100 * ledger.Owners[j] / ledger.Output[j] : 0;
+            return new HillLabel
+            {
+                Text = "<b>" + LandService.Model.Data.Industries[j].Name + "</b>\nowners keep " + LandFacts.Money(ledger.Owners[j]) +
+                    " a year from household spending\n" + cents.ToString("F0", LandFacts.Ci) + "¢ of each $ it produces · persuaded " +
+                    LandFacts.Percent(model.IndustryPersuaded(j)) + " · locked in " + LandFacts.Percent(model.IndustryLockedIn(j)),
+                At = land.Halo(j) + Vector3.up * 1.2f,
+                Role = LabelRole.Value,
+                SizePx = 14,
+                Rank = 1000,
+                OnTop = true,
+                Plate = Roles.Encoded(Roles.InkBacking),
+                PixelOffset = new Vector2(0, 30),
+                Fallbacks = new[] { new Vector2(0, -60), new Vector2(0, 70) }
+            };
         }
 
         void Build()
         {
-            Clear();
             snapshot = LandService.Current; land = HillLandscapeLayer.Current; model = ValueCapture.Get();
             var program = PlayerMindProgram.Active;
             revision = program?.Revision ?? -1; selection = EconomyState.SelectedPlayer;
+            ledger = null; namedFocus = -2;
+            HillLabels.Clear(this);
             if (model == null || land == null || snapshot?.Players?.Players == null) return;
             if (program != null && program.Players.Length != snapshot.Players.Players.Length) program = null;
             ledger = model.Account(snapshot, program); Shown = ledger;
-            content = new GameObject("Value creation and capture"); content.transform.SetParent(transform, false);
-            Climbs(); Halos(); Ascent(); Wages(); Taxes(); Ledgers(); Roots(); Selected();
+            if (climbPiece == null) Make();
+            Bundles();
+            Flows();
+            Selected(program);
+            Caption();
             double owners = ledger.OwnersTotal, spent = 0; foreach (double v in ledger.Spent) spent += v;
             Debug.Log("[Why] Capture " + snapshot.Year + ": households spend " + LandFacts.Money(spent) + "; wages " +
                 LandFacts.Money(ledger.Total[0]) + ", taxes " + LandFacts.Money(ledger.Total[1]) + ", upkeep " + LandFacts.Money(ledger.Total[2]) +
                 ", owners " + LandFacts.Money(owners) + " (abroad " + LandFacts.Money(ledger.Abroad) + "), imports " + LandFacts.Money(ledger.Imports) +
                 "; Leontief residual " + model.MaxInverseResidual.ToString("G3", LandFacts.Ci) + "; judgments " +
-                (model.Judged ? model.Judgments.Count + " by " + model.Model + " (" + model.JudgedOn + ")" : "absent, category motives used") + ".");
+                (model.Judged ? model.Judgments.Count + " by " + model.Model + " (" + model.JudgedOn + ")" : "absent, category motives used") +
+                "; drawn in " + bundles.Count + " bundles.");
         }
 
-        float HaloRadius(int j) => .7f + Mathf.Sqrt((float)Math.Max(0, ledger.Owners[j])) * .12f;
+        void Make()
+        {
+            climbPiece = new CutPiece(transform, "Capture: to owners");
+            ringPiece = new CutPiece(transform, "Capture: owners' rings");
+            wagePiece = new CutPiece(transform, "Capture: to wages");
+            taxPiece = new CutPiece(transform, "Capture: to taxes");
+            paidPiece = new CutPiece(transform, "Capture: the chosen household pays");
+            gotPiece = new CutPiece(transform, "Capture: the chosen household is paid");
+            caption = new GameObject("Capture caption").transform; caption.SetParent(transform, false); caption.gameObject.SetActive(false);
+            barPiece = new CutPiece(caption, "Capture caption bar");
+            captionHead = Text(Vector3.up * 3.2f, 1f, new Color(.95f, .97f, 1));
+            captionParts = Text(Vector3.down * 3f, .9f, Color.white);
+        }
+
+        /// <summary>The hills' flows gathered: the large hills each by itself, the small ones with their layer; the largest first.</summary>
+        void Bundles()
+        {
+            bundles.Clear();
+            int n = land.Hills.Length;
+            double all = 0;
+            for (int j = 0; j < n; j++) all += ledger.Wages[j] + Math.Max(0, ledger.Owners[j]) + ledger.Taxes[j];
+            var at = new Dictionary<int, int>();
+            for (int j = 0; j < n; j++)
+            {
+                var hill = land.Hills[j];
+                double own = hill.Tier == 0 ? 0 : Math.Max(0, ledger.Owners[j]), total = ledger.Wages[j] + own + ledger.Taxes[j];
+                bool small = total < SmallShare * all;
+                int key = small ? n + hill.Tier : j;
+                if (!at.TryGetValue(key, out int k))
+                {
+                    at[key] = k = bundles.Count;
+                    bundles.Add(new Bundle { Lead = j, Single = !small, LeadTotal = -1 });
+                }
+                Bundle b = bundles[k];
+                b.Wages += ledger.Wages[j];
+                b.Owners += own;
+                b.Taxes += ledger.Taxes[j];
+                if (total > b.LeadTotal) { b.Lead = j; b.LeadTotal = total; }
+                bundles[k] = b;
+            }
+            bundles.Sort((a, b) => b.LeadTotal.CompareTo(a.LeadTotal));
+        }
+
+        /// <summary>Where the dollar of a hill's market splits, as it is drawn: low on the valley side of the hill, near the face of the cut, where
+        /// all three roads out of it can be seen.</summary>
+        Vector3 Split(int j)
+        {
+            var hill = land.Hills[j];
+            float x = hill.Tier == 0 ? land.Market(j).x : hill.Center.x - hill.Width * .5f, z = land.CrestZ - 1.5f;
+            return new Vector3(x, land.Ground(x, z) + .8f, z);
+        }
+
+        void Flows()
+        {
+            double most = 0;
+            foreach (Bundle b in bundles) most = Math.Max(most, Math.Max(b.Wages, Math.Max(b.Owners, b.Taxes)));
+            climbs.Clear(); wages.Clear(); taxes.Clear(); workers.Clear();
+            cut.Clear();
+            float lip = land.CrestZ + .6f;
+            for (int i = 0; i < bundles.Count; i++)
+            {
+                Bundle b = bundles[i];
+                Vector3 split = Split(b.Lead);
+                if (b.Owners > .5)
+                {
+                    Vector3 halo = land.Halo(b.Lead);
+                    float r = .9f + Mathf.Sqrt((float)b.Owners) * .12f;
+                    climbs.Add(Bands.Pair(i, 0), 0, split, halo + new Vector3(0, -.3f, r * .6f), b.Owners, Gold);
+                    cut.Ring(halo, r * .55f, r, 10, 0, Mathf.PI * 2, .07f, RingThick, Gold);
+                }
+                if (b.Wages > .5)
+                {
+                    // back down the valley side, where those it pays stand, as far as the hill is broad
+                    float x = split.x - Mathf.Clamp(land.Hills[b.Lead].Width * 1.2f, 13, 20), z = land.CrestZ - .8f;
+                    var end = new Vector3(x, land.Ground(x, z) + .8f, z);
+                    wages.Add(Bands.Pair(i, 1), 0, split, end, b.Wages, Blue);
+                    workers.Add(end);
+                }
+                if (b.Taxes > .5)
+                    taxes.Add(Bands.Pair(i, 2), 0, new Vector3(split.x, split.y, lip), new Vector3(split.x, -11, lip + .3f), b.Taxes, Steel);
+            }
+            climbPiece.Look(1, 0);
+            Mesh rings = ringPiece.Mesh;
+            cut.Into(rings, 2000);
+            var look = Bands.Look.Usual;
+            look.Widest = Widest; look.Narrowest = Narrowest; look.Of = most;
+            look.Rise = .6f; look.Arch = .05f;
+            Fill(climbs, climbPiece, look, land);
+            look.Rise = 1.6f; look.Arch = .1f;
+            cut.Clear();
+            wages.Fill(cut, land, look);
+            foreach (Vector3 end in workers)
+            {
+                cut.Stone(end + new Vector3(-1.6f, .9f, 0), 1.15f, Blue);
+                cut.Stone(end + new Vector3(.3f, .7f, -1.8f), .9f, Blue);
+                cut.Stone(end + new Vector3(1.4f, .7f, .2f), .8f, Blue);
+            }
+            cut.Into(wagePiece.Mesh, 2000);
+            look.Rise = .2f; look.Arch = 0;
+            // down the face of the cut, where no ground is to be cleared
+            Fill(taxes, taxPiece, look, null);
+        }
+
+        void Fill(Bands roads, CutPiece piece, in Bands.Look look, HillLandscape over)
+        {
+            cut.Clear();
+            roads.Fill(cut, over, look);
+            cut.Into(piece.Mesh, 2000);
+        }
+
+        /// <summary>The chosen household's own money: what it pays into each ring (rose) and what each ring pays back to it (gold).</summary>
+        void Selected(PlayerMindProgram program)
+        {
+            paid.Clear(); got.Clear();
+            int p = EconomyState.SelectedPlayer; var players = snapshot.Players.Players;
+            if (p >= 0 && p < players.Length)
+            {
+                var spend = program != null ? program.Players[p].Category : players[p].Category;
+                Vector3 home = land.People[p] + Vector3.up * 1.2f;
+                double most = 0;
+                for (int j = 0; j < land.Hills.Length; j++)
+                {
+                    if (land.Hills[j].Tier == 0) continue;
+                    double into = 0; for (int c = 0; c < 6; c++) into += Math.Max(0, spend[c]) * (model.CategoryOwnersBy[c][j] - model.CategorySelfOwnedBy[c][j]);
+                    double back = ledger.ReceivedFrom[p][j] - ledger.SelfOwnedBy[p][j];
+                    Vector3 halo = land.Halo(j);
+                    if (into > .02) paid.Add(Bands.Pair(j, 0), 0, home, halo, into, Rose);
+                    if (back > .02) got.Add(Bands.Pair(j, 1), 0, halo, home, back, Gold);
+                    most = Math.Max(most, Math.Max(into, back));
+                }
+                var look = Bands.Look.Usual;
+                look.Most = 12; look.Widest = 3; look.Narrowest = .7f; look.Of = most;
+                look.Rise = 2; look.Arch = .08f;
+                Fill(paid, paidPiece, look, land);
+                look.Rise = 4; look.Arch = .12f;
+                cut.Clear();
+                got.Fill(cut, land, look);
+                // where the household lives, white as all that is looked at
+                cut.Stone(home, 2.2f, White);
+                cut.Into(gotPiece.Mesh, 2000);
+            }
+            else
+            {
+                cut.Clear();
+                cut.Into(paidPiece.Mesh, 2000);
+                cut.Into(gotPiece.Mesh, 2000);
+            }
+        }
 
         /// <summary>
         /// The capture view's caption, from the ledger's totals: of each household dollar in the shown year (before income
         /// taxes), the cents that pay wages, the owners, upkeep, imports and the taxes on production (sales, excise and
-        /// property taxes), over a bar of the same parts in the colors the view draws them in (upkeep and imports, which it
-        /// hardly draws, in greys). In the scene, so it shows during the tour too, when the HUD's subtitle is hidden.
+        /// property taxes), over a bar of the same parts in the colours the view draws them in (upkeep and imports, which it
+        /// does not draw, in greys). In the scene, so it shows during the tour too, when the HUD's subtitle is hidden.
         /// </summary>
         void Caption()
         {
-            caption = new GameObject("Capture caption").transform; caption.SetParent(content.transform, false); caption.gameObject.SetActive(false);
-            // over the wake on the valley side, clear of the climbs and the arcs in the capture view's frame
+            // over the wake on the valley side, clear of the roads and rings in the capture view's frame
             caption.localPosition = new Vector3(60, 32, land.CrestZ - 70);
             double sum = 0; for (int k = 0; k < ValueCapture.Parts; k++) sum += Math.Max(0, ledger.Total[k]);
-            if (sum <= 0) return;
             var order = new[] { ValueCapture.Part.Wages, ValueCapture.Part.Owners, ValueCapture.Part.Upkeep, ValueCapture.Part.Imports, ValueCapture.Part.Taxes };
-            string[] names = { "wages", "owners", "upkeep", "imports", "sales and property taxes" };
-            Color[] colors = { Blue, Gold, new Color(.70f, .74f, .80f), new Color(.46f, .49f, .54f), Steel };
-            var bar = new LineMeshBuilder(8); var words = new List<string>(); float x = -24, length = 48;
+            string[] words = { "wages", "owners", "upkeep", "imports", "sales and property taxes" };
+            Color[] colors = { Blue, Gold, Upkeep, Imports, Steel };
             var shares = new double[order.Length];
-            for (int k = 0; k < order.Length; k++) shares[k] = Math.Max(0, ledger.Total[(int)order[k]]) / sum;
+            for (int k = 0; k < order.Length; k++) shares[k] = sum > 0 ? Math.Max(0, ledger.Total[(int)order[k]]) / sum : 0;
             // whole cents that add up to 100, as the one-year view's bar prints them (largest remainders): each part rounded
             // alone can print 101 (41/27/15/11/7 for 2025's 41.39/27.07/14.51/10.51/6.52)
             int[] cents = InstantModel.WholeCents(shares);
+            var parts = new string[order.Length];
+            cut.Clear();
+            float fill = cut.Fill, x = -28, length = 56;
+            cut.Fill = .8f;
             for (int k = 0; k < order.Length; k++)
             {
                 float w = length * (float)shares[k];
-                if (w > .5f) bar.AddSegment(new Vector3(x + .15f, 0, 0), new Vector3(x + w - .15f, 0, 0), colors[k], 12, 0, 0);
+                if (w > .5f) cut.Quad(new Vector3(x + .15f, -1, 0), new Vector3(x + w - .15f, -1, 0), new Vector3(x + w - .15f, 1, 0), new Vector3(x + .15f, 1, 0), colors[k], .5f);
                 x += w;
-                words.Add("<color=#" + ColorUtility.ToHtmlStringRGB(Color.Lerp(colors[k], Color.white, .25f)) + ">" + cents[k].ToString(LandFacts.Ci) + "¢ " + names[k] + "</color>");
+                parts[k] = "<color=#" + ColorUtility.ToHtmlStringRGB(Color.Lerp(colors[k], Color.white, .25f)) + ">" + cents[k].ToString(LandFacts.Ci) + "¢ " + words[k] + "</color>";
             }
-            // drawn after the hills (queue 3252): the font's own queue and the bar's would let the wake's lines draw over them
-            Mesh mesh = bar.ToMesh("Capture caption bar"); owned.Add(mesh);
-            Material material = GraphMaterials.Raw(GraphMaterials.Line(Color.white, 1, 3252, false)); owned.Add(material);
-            AddMesh("Capture caption bar", mesh, material).transform.SetParent(caption, false);
-            var head = Label("<b>OF EACH HOUSEHOLD DOLLAR IN " + snapshot.Year + "</b>, before income taxes", Vector3.up * 2.4f, .8f, new Color(.92f, .95f, 1), false);
-            var parts = Label(string.Join(" · ", words), Vector3.down * 2.2f, .75f, Color.white, false);
-            Material text = head.fontSharedMaterial != null ? new Material(head.fontSharedMaterial) { renderQueue = 3252 } : null;
-            if (text != null) { owned.Add(text); head.fontSharedMaterial = text; parts.fontSharedMaterial = text; }
-            head.transform.SetParent(caption, false); parts.transform.SetParent(caption, false);
+            cut.Fill = fill;
+            cut.Into(barPiece.Mesh, 2000);
+            barPiece.Look(1, 1, Cut.Undimmed);
+            captionHead.text = "<b>OF EACH HOUSEHOLD DOLLAR IN " + snapshot.Year + "</b>, before income taxes";
+            captionParts.text = string.Join(" · ", parts);
         }
 
-        void Climbs()
+        /// <summary>A line of the caption, drawn over the land it stands in front of.</summary>
+        TextMeshPro Text(Vector3 at, float size, Color color)
         {
-            var fill = new SurfaceMeshBuilder(); var lines = new LineMeshBuilder();
-            for (int j = 0; j < land.Hills.Length; j++)
+            var t = new GameObject("Capture caption words").AddComponent<TextMeshPro>();
+            t.transform.SetParent(caption, false);
+            t.transform.localPosition = at; t.transform.localScale = Vector3.one * size;
+            t.fontSize = 24; t.alignment = TextAlignmentOptions.Center; t.textWrappingMode = TextWrappingModes.NoWrap;
+            t.rectTransform.sizeDelta = new Vector2(60, 8); t.color = color; t.text = " ";
+            // the label has woken only under an active parent: the material is taken on the first showing (Raise)
+            caption.gameObject.SetActive(true);
+            if (captionText == null && t.fontSharedMaterial != null)
             {
-                var hill = land.Hills[j]; double k = ledger.Owners[j];
-                if (hill.Tier == 0 || k <= .5) continue;
-                // The gold river starts where the household river ends and winds up the valley side to the halo.
-                var path = new List<LinePoint>();
-                for (int s = 0; s <= 44; s++)
-                {
-                    float t = s / 44f, angle = HillLandscape.Valley + Mathf.Sin(t * 5.5f + j) * .09f * (1 - t);
-                    Vector3 p = land.At(hill, angle, Mathf.Lerp(.86f, .08f, t), .32f);
-                    Color c = Color.Lerp(Color.Lerp(Rose, Ice, .5f), Gold, Mathf.SmoothStep(0, 1, t * 5));
-                    path.Add(new LinePoint(p, c, 1.6f));
-                }
-                Vector3 top = path[path.Count - 1].Data, halo = land.Halo(j);
-                for (int s = 1; s <= 6; s++) path.Add(new LinePoint(Vector3.Lerp(top, halo - Vector3.up * .15f, s / 6f), Gold, 1.6f));
-                float width = .12f + Mathf.Sqrt((float)k) * .06f;
-                Ribbon(fill, Id(Part.Climb), path, width, Gold, .55f);
-                lines.AddFlowPath(path, Id(Part.Climb), .8f, j * .37f);
+                captionText = new Material(t.fontSharedMaterial) { renderQueue = 3320 };
+                captionText.SetInt("unity_GUIZTestMode", (int)CompareFunction.Always);
+                owned.Add(captionText);
             }
-            Surface(fill, Part.Climb, false);
-            var r = Lines(lines, Part.Climb, true, true); r.sharedMaterial.SetFloat("_FlowFreq", 1.4f); r.sharedMaterial.SetFloat("_FlowSpeed", .55f);
+            if (captionText != null) t.fontSharedMaterial = captionText;
+            caption.gameObject.SetActive(false);
+            return t;
         }
 
-        void Halos()
+        void OnDestroy()
         {
-            var rings = new LineMeshBuilder(); var bed = new SurfaceMeshBuilder();
-            var ranked = new List<int>();
-            for (int j = 0; j < land.Hills.Length; j++)
-            {
-                if (land.Hills[j].Tier == 0 || ledger.Owners[j] <= .5) continue;
-                ranked.Add(j);
-                // Drawn in their hues (intensity 1): bloom is left to what is hovered or selected.
-                Vector3 h = land.Halo(j); float R = HaloRadius(j);
-                float id = Id(Part.Halo);
-                Circle(rings, id, h, R, Gold, 3, 1, 1);
-                Circle(rings, id, h + Vector3.up * .06f, R * 1.10f, Gold, 1.4f, 1, .55f);
-                Circle(rings, id, h - Vector3.up * .04f, R * .80f, White, 1, 1, .5f);
-                rings.AddSegment(land.Hills[j].Summit, h, WithAlpha(Gold, .35f), 1, 0, id);
-                // The levers behind this hill's captured surplus (Jev judgments, owners'-surplus weighted).
-                double m = model.IndustryLevers[j][0], f = model.IndustryLevers[j][1], persuaded = model.IndustryPersuaded(j);
-                float rose = (float)(Math.PI * 2 * persuaded * (m + f > 0 ? m / (m + f) : .5)), ice = (float)(Math.PI * 2 * persuaded * (m + f > 0 ? f / (m + f) : .5));
-                Arc(rings, id, h + Vector3.up * .12f, R * 1.24f, Mathf.PI * .5f, Mathf.PI * .5f + rose, Rose, 2.6f, 1);
-                Arc(rings, id, h + Vector3.up * .12f, R * 1.24f, Mathf.PI * .5f + rose, Mathf.PI * .5f + rose + ice, Ice, 2.6f, 1);
-                int ticks = Mathf.RoundToInt((float)model.IndustryLockedIn(j) * 32);
-                for (int t = 0; t < ticks; t++)
-                {
-                    float a = Mathf.PI * 1.5f + (t - ticks * .5f) * Mathf.PI * 2 / 32;
-                    Vector3 at = h + new Vector3(Mathf.Cos(a) * R * 1.38f, .12f, Mathf.Sin(a) * R * 1.38f);
-                    rings.AddSegment(at - Vector3.up * R * .07f, at + Vector3.up * R * .07f, WithAlpha(White, .8f), 1.4f, 0, id);
-                }
-                Annulus(bed, Id(Part.Glow), h, R * .45f, R, 0, .20f); Annulus(bed, Id(Part.Glow), h, R, R * 1.55f, .20f, 0);
-            }
-            // the rings and their glow blended, not added (decision 36: the hills have no tonemapper): where the tech hills'
-            // halos stack on screen, their gold summed to a flat yellow-white. Over the dark, one halo shows as it did added.
-            Lines(rings, Part.Halo, false, false);
-            Surface(bed, Part.Glow, false);
-            ranked.Sort((a, b) => ledger.Owners[b].CompareTo(ledger.Owners[a]));
-            for (int n = 0; n < ranked.Count; n++)
-            {
-                int j = ranked[n]; if (n >= 9 && ledger.Owners[j] < 60) continue;
-                Vector3 h = land.Halo(j); float R = HaloRadius(j);
-                double cents = ledger.Output[j] > 0 ? 100 * ledger.Owners[j] / ledger.Output[j] : 0;
-                string text = "<b>" + LandService.Model.Data.Industries[j].Name + "</b>\nowners keep " + LandFacts.Money(ledger.Owners[j]) +
-                    " a year from household spending\n" + cents.ToString("F0", LandFacts.Ci) + "¢ of each $ it produces · persuaded " +
-                    LandFacts.Percent(model.IndustryPersuaded(j)) + " · locked in " + LandFacts.Percent(model.IndustryLockedIn(j));
-                labels.Add((Label(text, h + Vector3.up * (1.1f + R * .35f), .17f, new Color(1, .86f, .55f)), j));
-            }
-        }
-
-        void Ascent()
-        {
-            var b = new LineMeshBuilder(); var players = snapshot.Players.Players;
-            var order = new List<int>();
-            for (int j = 0; j < land.Hills.Length; j++)
-            {
-                if (land.Hills[j].Tier == 0 || ledger.Owners[j] <= .5) continue;
-                Vector3 h = land.Halo(j);
-                order.Clear(); for (int p = 0; p < players.Length; p++) if (ledger.ReceivedFrom[p][j] > .05) order.Add(p);
-                order.Sort((x, y) => ledger.ReceivedFrom[y][j].CompareTo(ledger.ReceivedFrom[x][j]));
-                double pool = 0, drawn = 0; foreach (int p in order) pool += ledger.ReceivedFrom[p][j];
-                for (int n = 0; n < order.Count && n < 10 && drawn < pool * .85; n++)
-                {
-                    int p = order[n]; double amount = ledger.ReceivedFrom[p][j]; drawn += amount;
-                    Vector3 to = land.People[p] + Vector3.up * .9f;
-                    Arch(b, Id(Part.Ascent), h, to, WithAlpha(Gold, .55f), .6f + Mathf.Sqrt((float)amount) * .32f, 1, Vector3.Distance(h, to) * .12f + 1);
-                }
-                double abroad = ledger.Owners[j] * model.AbroadShare;
-                if (abroad > 3) Arch(b, Id(Part.Ascent), h, land.Abroad, WithAlpha(Gold, .25f), .5f + Mathf.Sqrt((float)abroad) * .25f, 1, 6);
-            }
-            // hundreds of arcs converge on the clouds: blended, not added, so their crossings keep their gold
-            var r = Lines(b, Part.Ascent, true, false); r.sharedMaterial.SetFloat("_FlowFreq", 1.2f); r.sharedMaterial.SetFloat("_FlowSpeed", .35f);
-            labels.Add((Label("ABROAD\nforeign holders of US corporate equity", land.Abroad + Vector3.up * 2, .2f, new Color(1, .8f, .5f)), -2));
-        }
-
-        void Wages()
-        {
-            var b = new LineMeshBuilder(); var players = snapshot.Players.Players; var order = new List<int>();
-            for (int j = 0; j < land.Hills.Length; j++)
-            {
-                if (ledger.Wages[j] <= .5) continue;
-                Vector3 market = land.Market(j);
-                order.Clear(); for (int p = 0; p < players.Length; p++) if (ledger.WagesFrom[p][j] > .3) order.Add(p);
-                order.Sort((x, y) => ledger.WagesFrom[y][j].CompareTo(ledger.WagesFrom[x][j]));
-                for (int n = 0; n < order.Count && n < 7; n++)
-                {
-                    int p = order[n];
-                    GroundPath(b, Id(Part.Wages), market, land.People[p] + Vector3.up * .2f, WithAlpha(Blue, .7f), .7f + Mathf.Sqrt((float)ledger.WagesFrom[p][j]) * .22f, 1);
-                }
-            }
-            var r = Lines(b, Part.Wages, true, false); r.sharedMaterial.SetFloat("_FlowFreq", 2.5f); r.sharedMaterial.SetFloat("_FlowSpeed", .5f);
-        }
-
-        void Taxes()
-        {
-            var b = new LineMeshBuilder();
-            for (int j = 0; j < land.Hills.Length; j++)
-            {
-                if (land.Hills[j].Tier == 0) continue;
-                Vector3 market = land.Market(j);
-                if (ledger.Taxes[j] > .5)
-                {
-                    var drop = new LinePoint[12];
-                    for (int s = 0; s < drop.Length; s++) drop[s] = new LinePoint(Vector3.Lerp(market, new Vector3(market.x, HillLandscape.Bedrock + .4f, market.z), s / 11f), WithAlpha(Steel, .6f), .6f + Mathf.Sqrt((float)ledger.Taxes[j]) * .25f);
-                    b.AddFlowPath(drop, Id(Part.Taxes), .6f, j * .2f);
-                }
-                if (ledger.Upkeep[j] > .5) Circle(b, Id(Part.Taxes), market + Vector3.up * .05f, .25f + Mathf.Sqrt((float)ledger.Upkeep[j]) * .05f, WithAlpha(Steel, .35f), .9f, 1, 1);
-            }
-            Lines(b, Part.Taxes, true, false);
-        }
-
-        void Ledgers()
-        {
-            var b = new LineMeshBuilder(); var players = snapshot.Players.Players;
-            for (int p = 0; p < players.Length; p++)
-            {
-                double net = ledger.Net(p); Vector3 at = land.People[p] + Vector3.up * .06f;
-                float r = .35f + Mathf.Log10(1 + (float)Math.Abs(net)) * .55f;
-                Color c = net >= 0 ? Gold : Rose;
-                Circle(b, Id(Part.Ledger), at, r, WithAlpha(c, .85f), 1.6f, 1, 1, 48);
-                if (Math.Abs(net) > 10) Circle(b, Id(Part.Ledger), at + Vector3.up * .05f, r * 1.18f, WithAlpha(c, .4f), 1, 1, 1, 48);
-            }
-            Lines(b, Part.Ledger, false, false);
-        }
-
-        void Roots()
-        {
-            var b = new LineMeshBuilder(); int n = land.Hills.Length;
-            for (int i = 0; i < n; i++) for (int j = 0; j < n; j++)
-            {
-                double v = ledger.Inputs[i, j]; if (i == j || v < 25) continue;
-                // Money runs from the buyer (j) to its supplier (i) underground, beneath the goods it pays for.
-                Vector3 a = land.Market(j), z = land.Market(i); var pts = new LinePoint[33];
-                for (int s = 0; s < pts.Length; s++)
-                {
-                    float t = s / 32f; Vector3 p = Vector3.Lerp(a, z, t);
-                    p.y = Mathf.Min(p.y - 6 * Mathf.Sin(t * Mathf.PI), land.Ground(p.x, p.z) - 3 - 3 * Mathf.Sin(t * Mathf.PI));
-                    pts[s] = new LinePoint(p, WithAlpha(Amber, .5f), .5f + Mathf.Sqrt((float)v) * .09f);
-                }
-                b.AddFlowPath(pts, Id(Part.Roots), .5f, (i * 7 + j) * .13f);
-            }
-            Lines(b, Part.Roots, true, false);
-        }
-
-        void Selected()
-        {
-            int p = EconomyState.SelectedPlayer; var players = snapshot.Players.Players;
-            if (p < 0 || p >= players.Length) return;
-            var b = new LineMeshBuilder(); var program = PlayerMindProgram.Active;
-            var spend = program != null && program.Players.Length == players.Length ? program.Players[p].Category : players[p].Category;
-            Vector3 home = land.People[p] + Vector3.up * .9f;
-            for (int j = 0; j < land.Hills.Length; j++)
-            {
-                if (land.Hills[j].Tier == 0) continue;
-                double paid = 0; for (int c = 0; c < 6; c++) paid += Math.Max(0, spend[c]) * (model.CategoryOwnersBy[c][j] - model.CategorySelfOwnedBy[c][j]);
-                Vector3 h = land.Halo(j);
-                // What the player's own spending pays into this halo (rose), and what this halo pays back to the player (gold).
-                if (paid > .02) Arch(b, Id(Part.Selected), home, h, WithAlpha(Rose, .9f), .9f + Mathf.Sqrt((float)paid) * .9f, 3.2f, Vector3.Distance(h, home) * .10f + .5f);
-                double got = ledger.ReceivedFrom[p][j] - ledger.SelfOwnedBy[p][j];
-                if (got > .02) Arch(b, Id(Part.Selected), h, home, WithAlpha(Gold, .95f), .9f + Mathf.Sqrt((float)got) * .9f, 4.5f, Vector3.Distance(h, home) * .16f + 1);
-            }
-            var r = Lines(b, Part.Selected, true, true); r.sharedMaterial.SetFloat("_FlowFreq", 1.6f); r.sharedMaterial.SetFloat("_FlowSpeed", .6f);
-        }
-
-        // ------------------------------------------------------------------ geometry
-
-        void Ribbon(SurfaceMeshBuilder fill, float id, List<LinePoint> path, float width, Color color, float alpha)
-        {
-            int n = path.Count; var left = new Vector3[n]; var mid = new Vector3[n]; var right = new Vector3[n];
-            for (int k = 0; k < n; k++)
-            {
-                Vector3 d = path[Math.Min(k + 1, n - 1)].Data - path[Math.Max(0, k - 1)].Data;
-                Vector3 normal = new Vector3(-d.z, 0, d.x); normal = normal.sqrMagnitude > 1e-6f ? normal.normalized : Vector3.right;
-                float taper = Mathf.Min(1, Mathf.Min(k, n - 1 - k) / 4f + .25f);
-                mid[k] = path[k].Data - Vector3.up * .02f; left[k] = mid[k] + normal * width * .5f * taper; right[k] = mid[k] - normal * width * .5f * taper;
-            }
-            Color32 core = WithAlpha(color, alpha), edge = WithAlpha(color, 0);
-            fill.AddBand(mid, left, new[] { core }, new[] { edge }, id);
-            fill.AddBand(mid, right, new[] { core }, new[] { edge }, id);
-        }
-
-        void GroundPath(LineMeshBuilder b, float id, Vector3 a, Vector3 z, Color color, float width, float intensity)
-        {
-            var pts = new LinePoint[25];
-            for (int s = 0; s < pts.Length; s++)
-            {
-                float t = s / 24f; Vector3 p = Vector3.Lerp(a, z, t);
-                p.y = Mathf.Max(land.Ground(p.x, p.z) + .22f, Mathf.Lerp(a.y, z.y, t)) + Mathf.Sin(t * Mathf.PI) * .35f;
-                pts[s] = new LinePoint(p, color, width, 0, intensity);
-            }
-            b.AddFlowPath(pts, id, .8f);
-        }
-
-        static void Arch(LineMeshBuilder b, float id, Vector3 a, Vector3 z, Color color, float width, float intensity, float lift)
-        {
-            var pts = new LinePoint[29];
-            for (int s = 0; s < pts.Length; s++)
-            {
-                float t = s / 28f; pts[s] = new LinePoint(Vector3.Lerp(a, z, t) + Vector3.up * Mathf.Sin(t * Mathf.PI) * lift, color, width, 0, intensity);
-            }
-            b.AddFlowPath(pts, id, .5f);
-        }
-
-        static void Circle(LineMeshBuilder b, float id, Vector3 c, float r, Color color, float width, float intensity, float alpha, int segments = 96)
-        {
-            var pts = new Vector3[segments + 1];
-            for (int s = 0; s <= segments; s++) { float a = s * Mathf.PI * 2 / segments; pts[s] = c + new Vector3(Mathf.Cos(a) * r, 0, Mathf.Sin(a) * r); }
-            color.a *= alpha; b.AddPolyline(pts, color, width, 0, id, intensity);
-        }
-
-        static void Arc(LineMeshBuilder b, float id, Vector3 c, float r, float a0, float a1, Color color, float width, float intensity)
-        {
-            if (a1 - a0 < .01f) return;
-            int n = Mathf.Max(2, Mathf.CeilToInt((a1 - a0) / (Mathf.PI * 2) * 96)); var pts = new Vector3[n + 1];
-            for (int s = 0; s <= n; s++) { float a = Mathf.Lerp(a0, a1, s / (float)n); pts[s] = c + new Vector3(Mathf.Cos(a) * r, 0, Mathf.Sin(a) * r); }
-            b.AddPolyline(pts, color, width, 0, id, intensity);
-        }
-
-        static void Annulus(SurfaceMeshBuilder b, float id, Vector3 c, float r0, float r1, float a0, float a1)
-        {
-            var inner = new Vector3[65]; var outer = new Vector3[65];
-            for (int s = 0; s <= 64; s++) { float a = s * Mathf.PI * 2 / 64; var d = new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a)); inner[s] = c + d * r0; outer[s] = c + d * r1; }
-            b.AddBand(inner, outer, new[] { (Color32)WithAlpha(Gold, a0) }, new[] { (Color32)WithAlpha(Gold, a1) }, id);
-        }
-
-        // ------------------------------------------------------------------ plumbing
-
-        MeshRenderer Lines(LineMeshBuilder b, Part part, bool flow, bool additive)
-        {
-            Mesh mesh = b.ToMesh("Capture " + part); owned.Add(mesh);
-            Material material = GraphMaterials.Raw(GraphMaterials.Line(Color.white, 1, 3215, additive, 0, !flow ? 0 : part == Part.Selected ? 1 : Pulse)); owned.Add(material);
-            var r = AddMesh("Capture " + part, mesh, material); r.transform.SetParent(content.transform, false);
-            renderers.Add((r, part)); return r;
-        }
-
-        MeshRenderer Surface(SurfaceMeshBuilder b, Part part, bool additive)
-        {
-            Mesh mesh = b.ToMesh("Capture " + part); owned.Add(mesh);
-            Material material = GraphMaterials.Raw(GraphMaterials.Surface(Color.white, 1, 3212, additive)); owned.Add(material);
-            var r = AddMesh("Capture " + part, mesh, material); r.transform.SetParent(content.transform, false);
-            renderers.Add((r, part)); return r;
-        }
-
-        /// <summary>A label at a point of the land: a kept one (<see cref="spare"/>, returned by <see cref="Clear"/>) unless
-        /// <paramref name="kept"/> is false, for one that goes with the content.</summary>
-        TextMeshPro Label(string text, Vector3 at, float size, Color color, bool kept = true)
-        {
-            TextMeshPro t;
-            if (kept && spare.Count > 0) { t = spare[spare.Count - 1]; spare.RemoveAt(spare.Count - 1); t.gameObject.SetActive(true); }
-            else
-            {
-                t = new GameObject("Capture label").AddComponent<TextMeshPro>(); t.fontSize = 24; t.alignment = TextAlignmentOptions.Center;
-                t.textWrappingMode = TextWrappingModes.NoWrap; t.rectTransform.sizeDelta = new Vector2(40, 8);
-            }
-            t.transform.SetParent(kept ? transform : content.transform, false); t.transform.localPosition = at;
-            t.transform.localScale = Vector3.one * size; t.text = text; t.color = color; return t;
-        }
-
-        static Color WithAlpha(Color c, float a) { c.a = a; return c; }
-
-        void Clear()
-        {
+            HillLabels.Clear(this);
+            foreach (var piece in new[] { climbPiece, ringPiece, wagePiece, taxPiece, paidPiece, gotPiece, barPiece })
+                if (piece != null) Destroy(piece.Mesh);
             foreach (var o in owned) if (o) Destroy(o);
-            if (content) Destroy(content);
-            foreach (var entry in labels) if (entry.text) { entry.text.gameObject.SetActive(false); spare.Add(entry.text); }
-            owned.Clear(); renderers.Clear(); labels.Clear(); content = null; caption = null;
+            Shown = null;
         }
-
-        void OnDestroy() { Clear(); Shown = null; }
     }
 }

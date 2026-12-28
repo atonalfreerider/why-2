@@ -36,7 +36,7 @@ namespace Why.Economy
             // follows a what-if program as the drawing does, and it shows during the tour too, when this subtitle is hidden.
             Add("capture", "Who keeps the money", "Where each household dollar goes at the market: to wages, to owners, to upkeep, to imports and to taxes.", KeyCode.Alpha4, new Vector3(120, 40, crest - 14), 150, 28, 150);
             Add("people", "Class is height on the hill that pays you", "Groups of households stand on the hill of the industry that pays them, higher with more income; the top 1% float above.", KeyCode.Alpha5, new Vector3(80, 20, crest - 14), 152, 34, 135);
-            Add("rivers", "Rivers of desire and fear", "Household spending flows to the industries that sell what it buys, in two colors: rose for wants, ice blue for fears.", KeyCode.Alpha6, new Vector3(100, 24, crest - 18), 150, 42, 175);
+            Add("rivers", "Rivers of desire and fear", "Household spending flows to the industries that sell what it buys, in two colours: rose for wants, ice blue for fears.", KeyCode.Alpha6, new Vector3(100, 24, crest - 18), 150, 42, 175);
             Add("mind", "Inside one decision", "One mind deciding: what is wanted ahead, what is feared behind, and what becomes of the money.", KeyCode.Alpha7, HillLandscapeLayer.MindOrigin + new Vector3(0, 1, 0), 0, 4, 15);
             Add("society", "Repeated encounters", "Groups of households meet again and again and choose to cooperate or cheat; most copy what the other did last time.", KeyCode.Alpha8, new Vector3(90, 20, crest - 14), 150, 46, 150);
             Add("foundation", "Government, the bedrock", "Federal spending as the bedrock under every hill, in layers by what it pays for; taxes flow in, and programs flow out to people.", KeyCode.Alpha9, new Vector3(100, -6, crest - 16), 168, 9, 205);
@@ -339,11 +339,11 @@ namespace Why.Economy
             ["section"] = new ViewKey(new (string, Color)[] { ("One simulated American life", EconomyStyle.People) },
                 "Each line is a life through time. Where two lines meet, partners join; where a new line starts at a junction, their child is born."),
             ["capture"] = new ViewKey(new (string, Color)[] { ("To owners", EconomyStyle.Capital), ("To wages", EconomyStyle.Wages), ("To taxes", EconomyStyle.Government) },
-                "From each market, gold climbs to the owners' rings above the hills, blue runs back down to the workers and grey falls into the bedrock as taxes. Rose rings: groups that pay owners more than they collect."),
+                "At each market the dollar splits: gold climbs to a ring over the hill as wide as the owners' share, blue runs back to the workers, steel falls into the bedrock as taxes. Small industries go with their layer. A chosen group: rose is what it pays into the rings, gold what comes back."),
             ["people"] = new ViewKey(new (string, Color)[] { ("Climbed", EconomyStyle.Capital), ("Fell", EconomyStyle.Desire) },
                 "Height: each group's income rank on the hill that pays it; the top 1% float in the clouds. Arrows: where the group's members stood ten years ago. Each moving dot is a fifth of a group."),
-            ["rivers"] = new ViewKey(new (string, Color)[] { ("Spent toward a want", EconomyStyle.Desire), ("Spent away from a fear", EconomyStyle.Fear), ("Wages", EconomyStyle.Wages), ("Owners", EconomyStyle.Capital) },
-                "Each river carries household money to the industries that sell what it buys; the wider, the more money a year; the moving dots are the money on its way. Which purchases are driven by fear was judged item by item by an AI model."),
+            ["rivers"] = new ViewKey(new (string, Color)[] { ("Spent toward a want", EconomyStyle.Desire), ("Spent away from a fear", EconomyStyle.Fear) },
+                "Each road carries a year of spending from where people live to the market that sells to them; the broader, the more money. Which purchases are driven by fear was judged item by item by an AI model."),
             ["mind"] = new ViewKey(new (string, Color)[] { ("Wants", EconomyStyle.Desire), ("Fears", EconomyStyle.Fear), ("Saved", EconomyStyle.Capital) },
                 "Bowls and blades are as large as their share of the motive. Money comes in at the nape."),
             ["society"] = Encounters,

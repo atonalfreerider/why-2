@@ -311,8 +311,16 @@ namespace Why.Frontier
                     Text = ChainWords.Label(n) + "\n\u2248 10 months left", Fixed = true, OnTop = true, Hidden = true, Align = TextAlignmentOptions.Center, SizePx = main ? MainSize : NameSize, Priority = 300 - k, Color = GraphStyle.Text
                 };
                 name.Shape = ChainSpots.Outline(ChainLeavesLayer.PadOf(net, n.Index));
-                // as wide as "≈ 10 months left", as "paid: about half left" where money fails to come, or as "stopped"
-                name.Half = name.Spec.SizePx * new Vector2(Mathf.Max(0.29f * ChainWords.Label(n).Length, 0.25f * (main ? 8 : told.Below.Contains(n) ? 21 : 15)), 1.15f);
+                // as wide as "≈ 10 months left" or "stopped"; where money fails to come, as the longest this name will say from the bar's first
+                // step on. In the weeks before it, hardly anything is missed yet: room for those words would leave names out all the years after
+                int letters = main ? 8 : 15;
+                for (int m = 3; !main && m <= ChainShock.Months; m += 3)
+                {
+                    string said = told.Under(n, ChainState.Shock.LeftAfter(n.Index, m), m);
+                    if (said.StartsWith("paid", StringComparison.Ordinal)) letters = Mathf.Max(letters, said.Length);
+                }
+
+                name.Half = name.Spec.SizePx * new Vector2(Mathf.Max(0.29f * ChainWords.Label(n).Length, 0.25f * letters), 1.15f);
                 names.Add(name);
                 specs.Add(name.Spec);
             }

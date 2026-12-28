@@ -2,8 +2,8 @@ using System;
 
 namespace Why.Frontier
 {
-    /// <summary>What has the stage of the tree to itself for a while: someone has stopped, a moat seen from near, a law at work, a push that shifts the field, a look ahead.</summary>
-    public enum Scene { None, Stop, Moat, Law, Push, Fate }
+    /// <summary>What has the stage of the tree to itself for a while: someone has stopped, a moat seen from near, a law at work, a push that shifts the field, a look ahead, all years side by side.</summary>
+    public enum Scene { None, Stop, Moat, Law, Push, Fate, Years }
 
     /// <summary>
     /// One thing is told at a time. Whoever wants the stage begins its scene; the one that had it hears so and clears it at once. While
@@ -20,7 +20,7 @@ namespace Why.Frontier
         /// Something stands before the tree: a moat from near by, a law on its stage, a look ahead, a person. The tree is only the ground
         /// behind it then, and its names wait.
         /// </summary>
-        public static bool Before => Now == Scene.Moat || Now == Scene.Law || Now == Scene.Fate || ChainRoot.Back > 0;
+        public static bool Before => Now == Scene.Moat || Now == Scene.Law || Now == Scene.Fate || Now == Scene.Years || ChainRoot.Aside || ChainRoot.Back > 0;
 
         /// <summary>Raised with the scene that was on and the one that is on now.</summary>
         public static event Action<Scene, Scene> Changed;

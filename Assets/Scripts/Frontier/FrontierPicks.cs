@@ -146,6 +146,13 @@ namespace Why.Frontier
 
             Keyboard kb = Keyboard.current;
             if (kb != null && kb.escapeKey.wasPressedThisFrame && !HudKit.TypingInField() && !ChainScene.Leave()) FrontierState.Picked = null;
+            // the row of all years reads the pointer itself; and while the Tree is still away for it there is nothing to point at
+            if (ChainScene.Now == Scene.Years || ChainRoot.Aside)
+            {
+                down = false;
+                return;
+            }
+
             Mouse mouse = Mouse.current;
             if (mouse == null || CameraRig.InputLocked)
             {

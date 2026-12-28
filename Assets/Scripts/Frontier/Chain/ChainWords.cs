@@ -97,6 +97,26 @@ namespace Why.Frontier
         /// <summary>A year of the past: what stood highest then, first of all what the year is remembered for, and what had to be there first.</summary>
         static string Past(ChainNet.Moment m)
         {
+            ChainNet.Node top = Highest(m);
+            return top == null ? "" : Say($"In {m.year} the top was {Named(top)}.", "What had to be there first?");
+        }
+
+        static string Named(ChainNet.Node n) => Things.TryGetValue(n.id, out string thing) ? thing : Call(n);
+
+        /// <summary>The name at the top of a year's Tree as it stands over it in the row of all years: the one its own heading says.</summary>
+        internal static string TopOf(ChainNet.Moment m)
+        {
+            // today's own first sentence names no firm
+            if (m == ChainState.Net.Moments[ChainState.Net.Moments.Count - 1]) return "Machines that think";
+
+            ChainNet.Node top = Highest(m);
+            if (top == null) return "";
+            string name = Named(top);
+            return name.StartsWith("the ", StringComparison.Ordinal) ? "The " + name.Substring(4) : char.ToUpperInvariant(name[0]) + name.Substring(1);
+        }
+
+        static ChainNet.Node Highest(ChainNet.Moment m)
+        {
             ChainNet.Node top = null;
             int place = int.MaxValue;
             foreach (ChainNet.Node n in ChainState.Net.Nodes)
@@ -109,7 +129,7 @@ namespace Why.Frontier
                 place = at;
             }
 
-            return top == null ? "" : Say($"In {m.year} the top was {(Things.TryGetValue(top.id, out string thing) ? thing : Call(top))}.", "What had to be there first?");
+            return top;
         }
 
         /// <summary>Where the past is known for.</summary>

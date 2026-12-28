@@ -10,7 +10,7 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parents[3]
 DATA = HERE / "Assets/Resources/Data/laws"
 OUT = HERE / "Docs/theory/clocks/data.js"
-PLAIN = ("id tier name title title_for moment why more note verdict ratio laws forecasts sources kind unit said_name guess_name of rows axis after groups").split()
+PLAIN = ("id tier name title title_for moment why more note verdict ratio laws forecasts sources kind unit said_name guess_name of rows axis after groups counted").split()
 
 
 def run(r):

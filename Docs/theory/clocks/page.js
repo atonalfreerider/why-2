@@ -139,10 +139,10 @@ function line(c, r) {
 }
 
 /** Things measured, each with what was said. */
-const pairs = c => `<div class="key"><span><i style="background:var(--ink)"></i>measured</span><span><i style="background:var(--now)"></i>${esc(c.said_name)}</span><span><i style="background:var(--hush)"></i>${esc(c.guess_name)}</span></div>` + c.rows.map(r => `<div class="pair">${esc(r.name)}<div class="axis"><u style="left:${r.g * 100}%"></u><b style="left:${r.s * 100}%"></b><i style="left:${r.m * 100}%"></i></div><span class="small">measured ${esc(r.measured)} · ${esc(c.said_name)}: ${esc(r.said)} · ${esc(c.guess_name)}: ${esc(r.guess)}</span></div>`).join('') + `<p class="small">${c.of > c.rows.length ? `${c.rows.length} of ${c.of} shown. ` : ''}${esc(c.unit || '')}</p>`;
+const pairs = c => `<div class="key"><span><i style="background:var(--ink)"></i>measured</span><span><i style="background:var(--now)"></i>${esc(c.said_name)}</span><span><i style="background:var(--hush)"></i>${esc(c.guess_name)}</span></div>` + c.rows.map((r, k) => `${r.head && r.head !== (c.rows[k - 1] || {}).head ? `<p class="small">${esc(r.head)}</p>` : ''}<div class="pair">${esc(r.name)}<div class="axis"><u style="left:${r.g * 100}%"></u><b style="left:${r.s * 100}%"></b><i style="left:${r.m * 100}%"></i></div><span class="small">measured ${esc(r.measured)} · ${esc(c.said_name)}: ${esc(r.said)} · ${esc(c.guess_name)}: ${esc(r.guess)}</span></div>`).join('') + `<p class="small">${c.of > c.rows.length ? `${c.rows.length} of ${c.of} shown. ` : ''}${esc(c.unit || '')}</p>`;
 
 /** Of a hundred, how many were said to be there still, and how many were. */
-const share = c => `<p class="small">Still there ${esc(c.after)}, of a hundred</p>` + c.groups.map(g => `<div class="pair">${esc(g.name)} <span class="small">(${g.n.toLocaleString('en-GB')} counted)</span><div class="of said"><span>said</span><i style="width:${g.said}%"></i><b>${g.said}</b></div><div class="of"><span>came</span><i style="width:${g.came}%"></i><b>${g.came}</b></div></div>`).join('');
+const share = c => `<p class="small">${esc(c.counted)} ${esc(c.after)}, of a hundred</p>` + c.groups.map(g => `<div class="pair">${esc(g.name)} <span class="small">(${g.n.toLocaleString('en-GB')} counted)</span><div class="of said"><span>said</span><i style="width:${g.said}%"></i><b>${g.said}</b></div><div class="of"><span>came</span><i style="width:${g.came}%"></i><b>${g.came}</b></div></div>`).join('');
 
 /** How far off each law was, by how far it looked ahead. */
 const miss = c => { const top = Math.max(...c.rows.flatMap(r => r.at.map(a => a[2]))); return `<p class="small">How far off, by how far ahead one asks (${esc(c.unit)})</p>` + c.rows[0].at.map((a, k) => `<div class="pair"><b>${esc(a[0])} ahead</b>${[...c.rows].sort((p, q) => p.at[k][2] - q.at[k][2]).map((r, n) => `<div class="of${n ? '' : ' said'}" style="grid-template-columns:minmax(7rem,13rem) minmax(0,1fr) 6.5rem"><span>${esc(r.name)}</span><i style="width:${r.at[k][2] / top * 100}%;${n ? 'background:var(--hush)' : ''}"></i><small>${esc(r.at[k][1])}</small></div>`).join('')}</div>`).join(''); };
@@ -166,7 +166,7 @@ function stays() {
   $('heads').innerHTML = [...list].sort((a, b) => last(b) - last(a)).map(h => `<button data-id="${esc(h.id)}" aria-pressed="${h.id === who}"><span style="opacity:${Math.max(0.07, chance(h))};display:block">${head(paint)}</span><b>${Math.round(chance(h) * 100)}</b>${esc(h.name)}<span>${esc(h.seat.replace(/^(Leader|Chief) of /, '').replace(' of the richest', ''))}</span></button>`).join('');
   const h = list.find(x => x.id === who), sum = list.reduce((a, x) => a + chance(x), 0);
   $('who').innerHTML = h
-    ? `<h3>${esc(h.name)}</h3><p>${esc(h.seat)}, ${esc(h.office)}. ${esc(h.since)} ${esc(h.why)}</p><p>${h.such.map(esc).join(' ')}</p><p class="small">The reading model says ${h.reader.map((r, i) => `${Math.round(r * 100)} of 100 for ${esc(g.dates[i + 1].name)}`).join(', ')}. ${esc(TODAY.readerIs)}</p>`
+    ? `<h3>${esc(h.name)}</h3><p>${esc([h.seat, h.office].filter(Boolean).join(', '))}. ${esc(h.since)} ${esc(h.why)}</p><p>${[...new Set(h.such)].map(esc).join(' ')}</p><p class="small">The reading model says ${h.reader.map((r, i) => `${Math.round(r * 100)} of 100 for ${esc(g.dates[i + 1].name)}`).join(', ')}. ${esc(TODAY.readerIs)}</p>`
     : `<p>${date ? `About ${Math.round(sum)} of these ${list.length} are still there ${g.dates[date].name.startsWith('end') ? 'at the ' : 'in '}${esc(g.dates[date].name)}.` : `All ${list.length} as they are today.`} Press a head to see why.</p><p class="small">${esc(g.counted)} ${esc(g.tried)}</p>`;
 }
 
@@ -182,7 +182,7 @@ table('states', ['State', 'Grew lately, a year', 'To 2031, a year', 'Millions of
 const when = f => { const y = f.at, m = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']; return `${m[Math.floor((y % 1) * 12 + 0.01)]} ${Math.floor(y)}`; };
 const money = n => n >= 100 ? Math.round(n).toLocaleString('en-GB') : +n.toPrecision(2);
 table('firms', ['Firm', 'Sales now', 'One year on', 'Three years on', 'Keeps of a dollar, in three years', 'Among the ten largest, end of 2031, of 100'], TODAY.firms.map(f => [
-  esc(f.name) + (f.rare ? ' *' : ''), f.sales ? money(f.sales[0].now) : '', ...[0, 1].map(k => f.sales && f.sales[k] ? `<b>${money(f.sales[k].middle)}</b><small>${money(f.sales[k].low)} to ${money(f.sales[k].high)}</small>` : ''),
+  esc(f.name) + ((f.sales || []).some(s => s.rare) || (f.keeps || {}).rare ? ' *' : ''), f.sales ? money(f.sales[0].now) : '', ...[0, 1].map(k => f.sales && f.sales[k] ? `<b>${money(f.sales[k].middle)}</b><small>${money(f.sales[k].low)} to ${money(f.sales[k].high)}</small>` : ''),
   f.keeps ? `${dash(Math.round(f.keeps.middle))} cents<small>today ${dash(Math.round(f.keeps.now))}; ${dash(Math.round(f.keeps.low))} to ${dash(Math.round(f.keeps.high))}</small>` : '', f.ten ? said(f.ten[f.ten.length - 1]) : '']));
 
 // ------------------------------------------------------------------ begin

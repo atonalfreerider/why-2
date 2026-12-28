@@ -332,76 +332,41 @@ def parse_instagram(ig_dir):
 
 
 def extract_basic_from_transcripts(folder):
-    """Generic fallback extractor when a user supplies raw transcripts without a structured blueprint."""
+    """What raw transcripts say when there is no structured blueprint: the years they name, each with its sentence. Nothing else is
+    known from them, so nothing else is written: no money, no motives, no place, no trade. What is missing here the app calls not told."""
     txts = sorted(glob.glob(os.path.join(folder, "*.txt")) + glob.glob(os.path.join(folder, "*.md")))
     combined = []
     for p in txts:
         combined.append(clean_transcript(open(p, encoding="utf-8", errors="replace").read()))
     full = "\n\n".join(combined)
-    years = sorted({int(y) for y in re.findall(r"\b(19[5-9]\d|20[0-2]\d)\b", full)})
-    birth = years[0] if years and years[0] < 2005 else 1990
+    this_year = datetime.date.today().year
+    born = re.search(r"\bborn\b[^.]{0,40}?\b(19\d\d|20[01]\d)\b", full, re.I)
+    birth = int(born.group(1)) if born else None
     timeline = []
-    for yr in years:
-        if yr < birth + 14 or yr > 2026:
+    for yr in sorted({int(y) for y in re.findall(r"\b(19[5-9]\d|20[0-2]\d)\b", full)}):
+        if yr > this_year or birth and yr < birth + 14:
             continue
         m = re.search(rf"[^.]*\b{yr}\b[^.]*\.?", full)
-        snippet = m.group(0).strip()[:220] if m else f"Milestone in {yr}"
         timeline.append({
             "year": yr,
             "endYear": yr,
             "title": f"Chapter ({yr})",
             "category": "milestone",
-            "economicLevel": 0.45,
-            "happiness": 0.55,
-            "agency": 0.50,
-            "fameSignal": 0.15,
-            "industryId": "software",
-            "location": "United States",
-            "summary": snippet,
+            "summary": m.group(0).strip()[:220],
             "causalEffects": [],
         })
+    identity = {
+        "displayName": "Personal Profile",
+        "bio": full[:380] if full else "Offline personal narrative profile.",
+        "skills": [],
+        "networkAnchors": [],
+        "healthNotes": "",
+        "isSample": False,
+    }
+    if birth:
+        identity.update({"birthYear": birth, "age": this_year - birth})
     return {
-        "identity": {
-            "displayName": "Personal Profile",
-            "birthYear": birth,
-            "birthMonth": 1,
-            "birthDay": 1,
-            "age": 2026 - birth,
-            "location": "United States",
-            "homeRegion": "us",
-            "bio": full[:380] if full else "Offline personal narrative profile.",
-            "skills": ["Generalist"],
-            "networkAnchors": [],
-            "healthNotes": "",
-            "isSample": False,
-        },
-        "financialState": {
-            "year": 2026,
-            "annualIncome": 65000,
-            "netWorth": 25000,
-            "liquidAssets": 15000,
-            "debt": 10000,
-            "monthlyTargetBurn": 4500,
-            "monthlySocialBudget": 1000,
-            "livingSituation": "Self-reported",
-            "primaryIndustry": "software",
-            "secondaryIndustries": ["media_telecom"],
-            "incomePercentile": 0.45,
-            "wealthPercentile": 0.35,
-            "financialAutonomy": 0.25,
-            "runwayMonths": 3.3,
-        },
-        "motives": {
-            "fearShare": 0.48,
-            "desireShare": 0.52,
-            "reason": 0.72,
-            "agency": 0.55,
-            "cooperation": 0.68,
-            "autonomyDesire": 0.85,
-            "dominantFears": ["financial dependence", "wasted time"],
-            "dominantDesires": ["autonomy", "wealth creation", "meaningful craft"],
-            "coreTension": "Balancing near-term cashflow reliability with long-term autonomy and asymmetric upside.",
-        },
+        "identity": identity,
         "timeline": timeline[:12],
         "projectsAndRivers": [],
         "decisionsSeed": [],
@@ -428,17 +393,19 @@ def enrich_with_jev(profile):
     """Calls TypeSafe Jev in parallel to score chapters, candidate economic rivers, and 2026-2027 decisions. A request that fails
     loses only its own scores: the others are kept, and what was not judged is named."""
     if not jev.available():
-        profile["jevMeta"] = {"used": False, "note": "Jev key unavailable; heuristic defaults kept."}
+        profile["jevMeta"] = {"used": False, "note": "Jev key unavailable: nothing was judged."}
         return profile
 
-    actor_brief = {
-        "age": profile["identity"]["age"],
-        "location": profile["identity"]["location"],
-        "skills": profile["identity"].get("skills", []),
-        "financial": profile["financialState"],
-        "fame": {k: profile["fameProfile"][k] for k in ("followers", "mutuals", "fameTierId", "cloudOverlapCount") if k in profile["fameProfile"]},
-        "motives": profile["motives"],
-    }
+    # only what the file tells: what is missing is not filled in, and not sent
+    who, fame = profile.get("identity") or {}, profile.get("fameProfile") or {}
+    actor_brief = {k: v for k, v in {
+        "age": who.get("age"),
+        "location": who.get("location"),
+        "skills": who.get("skills"),
+        "financial": profile.get("financialState"),
+        "fame": {k: fame[k] for k in ("followers", "mutuals", "fameTierId", "cloudOverlapCount") if k in fame},
+        "motives": profile.get("motives"),
+    }.items() if v not in (None, "", [], {})}
 
     jobs = []
     for idx, ch in enumerate(profile.get("timeline", [])):
@@ -492,12 +459,15 @@ def enrich_with_jev(profile):
     for i, d in enumerate(decs, 1):
         d["rank"] = i
 
-    profile["jevMeta"] = {
-        "used": True,
-        "model": model_name,
-        "tokens": tokens,
-        "judgedAt": datetime.date.today().isoformat(),
-    }
+    if len(failed) < len(jobs):
+        profile["jevMeta"] = {
+            "used": True,
+            "model": model_name,
+            "tokens": tokens,
+            "judgedAt": datetime.date.today().isoformat(),
+        }
+    else:
+        profile["jevMeta"] = {"used": False, "note": "Jev answered nothing: nothing was judged." if jobs else "There was nothing to ask about."}
     if failed:
         profile["jevMeta"]["notJudged"] = failed
         print("Jev did not answer for: " + "; ".join(failed))

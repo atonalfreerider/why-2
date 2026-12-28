@@ -252,7 +252,8 @@ namespace Why.Laws
                         word.Pivot = pivot;
                         Rect box = ClockWords.Box(word);
                         // two names keep a little air between them
-                        Rect wider = new Rect(box.x - 5, box.y, box.width + 10, box.height);
+                        float gap = tall ? 0 : 3;
+                        Rect wider = new Rect(box.x - 5, box.y - gap, box.width + 10, box.height + 2 * gap);
                         if (box.xMin < 6 || box.xMax > across - 6 || taken.Exists(t => t.Overlaps(wider))) continue;
                         // nor does it stand on the line to another name
                         if (ties.Exists(t => Enumerable.Range(0, 21).Any(s => wider.Contains(Vector2.Lerp(t.a, t.b, s / 20f))))) continue;

@@ -74,6 +74,10 @@ namespace Why.Laws
             t.fontStyle = bold ? FontStyles.Bold : FontStyles.Normal;
             t.text = text;
             w.Size = wrap > 0 ? FrontierUi.Balanced(t, wrap) : HudKit.Measure(t, text);
+            // evening out the lines must not make them narrower than a word, or the word is broken in two
+            if (wrap > 0 && w.Size.x < wrap)
+                foreach (string one in text.Split(' ', '\n'))
+                    w.Size.x = Mathf.Max(w.Size.x, Mathf.Min(wrap, Mathf.Ceil(HudKit.Measure(t, one).x) + 2));
             w.At = at;
             w.Pivot = pivot;
             w.Fixed = false;

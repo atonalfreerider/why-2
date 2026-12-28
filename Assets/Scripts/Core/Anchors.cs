@@ -84,10 +84,11 @@ namespace Why
 
             if (key == "now")
             {
+                // (where the whole clock is seen, from above, the end of the path is its foot: the height of the people lies over an earlier year)
                 anchor = new Anchor
                 {
                     Key = key, Label = "Now", Level = GraphLevel.Matter, YearsAgo = 0, EndYearsAgo = 0,
-                    Y = GraphStyle.HumansY, Rho = 0, Tier = 1
+                    Y = GraphWarp.Target.Unroll < 0.5f ? GraphStyle.MatterY : GraphStyle.HumansY, Rho = 0, Tier = 1
                 };
                 return true;
             }

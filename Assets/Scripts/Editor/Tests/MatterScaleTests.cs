@@ -99,8 +99,8 @@ namespace Why.Tests
             Assert.That(Degrees(7, 1), Is.EqualTo(UI.HudHelp.DegreesAfterIt).Within(0.5), "after it");
         }
 
-        /// <summary>On the clock a blade runs with our line for about forty degrees, close outside it, then bends back; its tip comes back to 0.72 of the way it had come
-        /// since the Big Bang where it left the line. Where the line is laid out straight the tips come back farther, to a half.</summary>
+        /// <summary>On the clock a blade runs with our line for about fifty degrees, close outside it, then bends back; its tip comes back to 0.72 of the way it had come
+        /// since the Big Bang where it left the line. Where the line is laid out straight the tips come back farther, to a half and to three tenths.</summary>
         [Test]
         public void ABladeRunsWithOurLineFirstAndThenFallsBehind()
         {
@@ -122,7 +122,7 @@ namespace Why.Tests
 
                     Assert.That(at, Is.GreaterThan(0.05 * law.Ends).And.LessThan(0.6 * law.Ends), $"{view}: 10^{size} m turns back too early or too late");
                     Assert.That(law.Outward(at), Is.LessThan(0.15 * law.Outward(law.Ends)), $"{view}: 10^{size} m is far out before it turns back");
-                    double back = view == "overview" ? 0.72 : 0.5;
+                    double back = view == "overview" ? 0.72 : view == "cosmos" ? 0.5 : 0.3;
                     Assert.That(law.Along(size, law.Ends) - law.First, Is.EqualTo(back * (start - law.First)).Within(1e-6), $"{view}: the tip of 10^{size} m");
                     if (view == "overview" && size > 20)
                         Assert.That((farthest - start) / GraphStyle.R0 * Mathf.Rad2Deg, Is.InRange(32, 68), $"10^{size} m runs with our line for so many degrees");

@@ -78,6 +78,9 @@ namespace Why.Matter
         /// <summary>E-folds from the root of a blade to its tip.</summary>
         public double Ends => way.Long;
 
+        /// <summary>E-folds a blade goes in while our line goes on by one unit, as long as it runs with us.</summary>
+        public double Keeps => way.Turns / way.Runs;
+
         /// <summary>How much deeper a sail hangs by how far out it is.</summary>
         public double Hangs => way.Hangs;
 
@@ -200,19 +203,19 @@ namespace Why.Matter
         {
             "cosmos" => With(MatterLayout.AgeYears, GreatestSize, 3.6e9, 4.8, new Way
             {
-                Runs = 5.3, Turns = 1.1, Depth = 0.55, Long = 2.75, Back = 0.5, Leans = tall ? 0.6 : 0.35, LeansLate = tall ? 0.6 : -0.55, Hangs = 0.5
+                Runs = 12, Turns = 1.1, Depth = 0.55, Long = 2.75, Back = 0.5, Leans = tall ? 0.6 : -1.2, LeansLate = tall ? 0.6 : -0.8, Hangs = 0.2
             }),
             "stars" => With(4.71e9, 18, 4.42e9, 2, new Way
             {
-                Runs = 3.9, Turns = 1.1, Depth = 0.36, Long = 2.75, Back = 0.5, Leans = tall ? 0.7 : -0.2, LeansLate = tall ? 0.7 : -0.5, Hangs = 0.55
+                Runs = 8, Turns = 1.1, Depth = 0.36, Long = 2.75, Back = 0.7, Leans = tall ? 0.7 : -0.2, LeansLate = tall ? 0.7 : -0.5, Hangs = 0.2
             }),
             "earth" => With(4.63e9, 11, 3.8e9, PersonSize, new Way
             {
-                Runs = 3.5, Turns = 1.1, Depth = 0.32, Long = 2.75, Back = 0.5, Leans = tall ? 0.8 : -0.3, LeansLate = tall ? 0.8 : -0.5, Hangs = 0.55
+                Runs = 7, Turns = 1.1, Depth = 0.32, Long = 2.75, Back = 0.7, Leans = tall ? 0.8 : -0.3, LeansLate = tall ? 0.8 : -0.5, Hangs = 0.2
             }),
             _ => With(MatterLayout.AgeYears, GreatestSize, PeopleYa, PersonSize, new Way
             {
-                Runs = GraphStyle.R0 * 165 * Mathf.Deg2Rad, Turns = 1.1, Depth = 0.36, Long = 3.2, Back = 0.28, Leans = -0.5, LeansLate = -0.5, Hangs = 0.5
+                Runs = GraphStyle.R0 * 190 * Mathf.Deg2Rad, Turns = 1.1, Depth = 0.36, Long = 3.2, Back = 0.28, Leans = -0.5, LeansLate = -0.5, Hangs = 0.2
             })
         };
 

@@ -118,25 +118,26 @@ namespace Why.Matter
         /// <summary>E-folds a facet is long: it spans this share of how far away things are on its blade.</summary>
         public const float FacetLong = 0.25f;
 
-        /// <summary>How deep a sail hangs at its root (depths of the law); the law says how much deeper farther out (<see cref="SpaceLaw.Hangs"/>). It is broadest at this
-        /// share of its length and narrows from there on, down to this share of itself at its tip.</summary>
-        public const float RootDeep = 0.6f, Broadest = 0.6f, TipDeep = 0.03f;
+        /// <summary>How deep a sail hangs at its root (depths of the law): a narrow blade, so that the black between two roots stays. The law says how much deeper it
+        /// hangs farther out (<see cref="SpaceLaw.Hangs"/>): as the distance grows, so does its breadth, all the way to its end, where it fades. A foot that lies
+        /// behind its rim takes up at most this share of the way back to the Big Bang: there was nothing before.</summary>
+        public const float RootDeep = 0.2f, FootStays = 0.9f;
 
         /// <summary>The ridge stands out by this share of how deep the sail hangs there; the lip outside the rim is so broad a share of how far out it is.</summary>
         public const float Ridge = 0.14f, Lip = 0.05f;
 
         /// <summary>The share of its light a sail keeps at its foot, and the share of its length from which on it fades toward its tip.</summary>
-        public const float FootLight = 0.11f, FadesFrom = 0.7f;
+        public const float FootLight = 0.11f, FadesFrom = 0.55f;
 
         /// <summary>A place of a sail: along the path, outward from it, and how high, after s e-folds of the blade of a size, so many rows down from its rim
         /// (-1: the edge of its lip). The shader's Corner; bend: the radius of the path there.</summary>
         public static void Corner(SpaceLaw law, double size, float s, int row, float open, double bend, out double along, out double outward, out float high)
         {
             float t = Mathf.Max(row, 0) / (float)Rows, q = s / (float)law.Ends;
-            double out0 = law.Outward(s);
-            double deep = (law.Depth * RootDeep * Soft(0, 0.12f, q) + law.Hangs * out0) * (1 - Soft(Broadest, 1, q) * (1 - TipDeep)) * open;
+            double out0 = law.Outward(s), rim = law.Along(size, s);
+            double deep = (law.Depth * RootDeep * Soft(0, 0.12f, q) + law.Hangs * out0) * open;
             double lip = row < 0 ? Lip * (out0 + 0.6 * law.Depth * Soft(0, 0.1f, q)) : 0;
-            along = law.Along(size, s) + law.Leans(size) * deep * t / (1 + out0 / bend);
+            along = rim + Math.Max(law.Leans(size) * deep * t / (1 + out0 / bend), -FootStays * Math.Max(rim - law.First, 0));
             outward = out0 + lip + (row == 1 ? Ridge * deep : 0);
             high = (float)(-deep * t - 0.35 * lip);
         }

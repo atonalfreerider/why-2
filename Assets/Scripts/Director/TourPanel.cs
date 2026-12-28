@@ -181,7 +181,8 @@ namespace Why.Director
             progressImage.raycastTarget = false;
 
             // the graph's labels keep out from under the card while it shows (one straddling its edge read half hidden)
-            LabelSystem.KeepClear(root);
+            // (a little wider than the card, so that no name stands against its edge)
+            LabelSystem.KeepClear(UiFactory.Rect(root, "About").Fill(-6, -13, -6, -13));
             root.gameObject.SetActive(false);
         }
 

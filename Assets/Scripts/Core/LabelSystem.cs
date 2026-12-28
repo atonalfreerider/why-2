@@ -469,6 +469,21 @@ namespace Why
             dirty = true;
         }
 
+        HashSet<string> onlyNames, hiddenNames;
+
+        /// <summary>A stop of the tour narrows what the view says: only the names of the anchors in <paramref name="only"/>
+        /// (null: all of them), and none of those in <paramref name="without"/>. (null, null) says everything again.</summary>
+        public void Narrow(IReadOnlyCollection<string> only, IReadOnlyCollection<string> without)
+        {
+            if (only == null && without == null && onlyNames == null && hiddenNames == null) return;
+            onlyNames = only == null ? null : new HashSet<string>(only, StringComparer.Ordinal);
+            hiddenNames = without == null ? null : new HashSet<string>(without, StringComparer.Ordinal);
+            dirty = true;
+        }
+
+        bool Narrowed(LabelSpec s) => onlyNames != null && (s.AnchorKey == null || !onlyNames.Contains(s.AnchorKey)) ||
+                                      hiddenNames != null && s.AnchorKey != null && hiddenNames.Contains(s.AnchorKey);
+
         bool Doubles(LabelSpec s) => saidKey != null && s.AnchorKey == saidKey && !string.IsNullOrEmpty(s.Text) &&
                                      saidWords.IndexOf(s.Text, StringComparison.OrdinalIgnoreCase) >= 0;
 
@@ -1164,7 +1179,7 @@ namespace Why
                     continue;
                 }
 
-                if (s.Hidden || s.Twin || s.Soft == 0 || (dataLabelsHidden && !s.Fixed) || (Silenced != null && Silenced(s)) || Doubles(s)) continue;
+                if (s.Hidden || s.Twin || s.Soft == 0 || (dataLabelsHidden && !s.Fixed) || (Silenced != null && Silenced(s)) || Doubles(s) || Narrowed(s)) continue;
                 if (s.Fixed && s.FixedRange > 0 && (rig.Pose.Target - s.Data).sqrMagnitude > s.FixedRange * s.FixedRange) continue;
                 // not said twice: asked before it takes any room, so that a name which would not show pushes no other one out
                 if (s.SaidBy != null && s.SaidBy.Text == s.Text && Stands(s.SaidBy)) continue;

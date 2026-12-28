@@ -31,6 +31,22 @@ namespace Why.Director
         [JsonProperty("pitch")] public float? Pitch;
         [JsonProperty("distance")] public float? Distance;
 
+        /// <summary>Highlighted anchors that glow without their small ring: it would mark an empty place.</summary>
+        [JsonProperty("unringed")] public List<string> Unringed;
+
+        /// <summary>Anchor keys whose names alone stand while the stop plays (a stop whose picture is too crowded to read);
+        /// absent: every name the view has.</summary>
+        [JsonProperty("names")] public List<string> Names;
+
+        /// <summary>Anchor keys whose names step aside for this stop.</summary>
+        [JsonProperty("hide")] public List<string> Hide;
+
+        /// <summary>What a tall screen needs differently (<see cref="TourTall"/>); null: nothing.</summary>
+        [JsonProperty("tall")] public TourTall Tall;
+
+        /// <summary>"top": on a wide screen the arrow leaves the card's upper edge and bends over what lies between.</summary>
+        [JsonProperty("arrow")] public string Arrow;
+
         /// <summary>Anchor key ("kind:id") the attention arrow points at.</summary>
         [JsonProperty("anchor")] public string AnchorKey;
 
@@ -80,6 +96,20 @@ namespace Why.Director
         /// Data/pictures/&lt;id&gt;.jpg or .png; at most three show, <see cref="UI.TourPictures"/>), in the order they are named.
         /// </summary>
         [JsonProperty("pictures")] public List<string> Pictures = new List<string>();
+    }
+
+    /// <summary>A stop on a tall screen: the camera's distance as a multiple of what it would be, the picture moved right and
+    /// down by shares of the screen, and the widest a picture card may be (canvas units of the 500-wide canvas; 0: no
+    /// pictures).</summary>
+    public sealed class TourTall
+    {
+        [JsonProperty("distance")] public float Distance = 1;
+        [JsonProperty("right")] public float Right;
+        [JsonProperty("down")] public float Down;
+        [JsonProperty("picture")] public float? Picture;
+
+        /// <summary>The pictures stand at the screen's top, in the title's place: the tour shows no title there.</summary>
+        [JsonProperty("high")] public bool High;
     }
 
     /// <summary>A swatch of a stop's key: a color ("gold", "rose" ... or "#RRGGBB") and what it marks.</summary>

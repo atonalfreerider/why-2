@@ -63,6 +63,16 @@ namespace Why.Director
             TipDirection = arrive.sqrMagnitude > 1e-8f ? arrive.normalized : Vector2.right;
         }
 
+        /// <summary>The arrow as last drawn: points along it from the panel to short of the target's ring, for the names that
+        /// move out of its way; none without an arrow.</summary>
+        public void Path(List<Vector2> into)
+        {
+            into.Clear();
+            if (!hasTarget || curve.Count == 0) return;
+            float end = lengths[lengths.Count - 1] - (clamped ? 0 : RingRadius + TipGap);
+            for (int i = 0; i < curve.Count && lengths[i] <= end; i += 2) into.Add(curve[i]);
+        }
+
         /// <summary>No arrow this frame (markers may still show).</summary>
         public void ClearArrow(float markerAlpha)
         {

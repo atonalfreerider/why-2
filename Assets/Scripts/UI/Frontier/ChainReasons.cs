@@ -584,7 +584,7 @@ namespace Why.UI
                 under.text = ChainWords.Under(n);
                 ChainWords.More(n, known);
                 bool at = n.Zone >= 0;
-                land.Text.text = at ? FrontierRoot.Land.Zones[n.Zone].name : "";
+                land.Text.text = at ? FrontierRoot.Land.Zones[n.Zone].name : ChainWords.Lands(n);
                 land.Act = at ? () => FrontierState.Picked = FrontierPlaces.Land(n.Zone) : (Action)null;
             }
             else

@@ -525,7 +525,7 @@ def build(files, ask, year=None, part=None):
         n, i = nodes[k], at[k]
         s = steps[step_at[(n["chain"], words(n["step"]).lower())]]
         usd, keeps = money(n), kept(n)
-        rows.append(dict(id=k, name=words(n["name"], 60), kind=n["kind"], does=words(n.get("does")), why=words(n.get("why")), zone=n.get("zone") or "world",
+        rows.append(dict(id=k, name=words(n["name"], 60), kind=n["kind"], does=words(n.get("does")), why=words(n.get("why")), zone=n.get("zone") or "",   # "world": the research says so; "": nobody noted a land, and nothing is said of one
                          period=words(n.get("revenueNowPeriod") or n.get("period"), 80), basis=n.get("basis") or "estimate", source=words(n.get("source")), inside=None,
                          kindOf=n["kindOf"], chain=s["chain"], step=steps.index(s), level=round(float(lev[i]), 3), works=works[k], usd=round(usd, 3), kept=round(keeps, 3),
                          gold=round(max(0.0, keeps - ORDINARY * usd), 3), value=round(number(n.get("value")), 2), people=round(number(n.get("people"))), pay=round(number(n.get("pay"))),

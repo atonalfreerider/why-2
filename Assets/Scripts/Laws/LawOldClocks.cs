@@ -20,10 +20,11 @@ namespace Why.Laws
         const float Track = 84f, Number = 36f;
 
         static readonly Color Quietly = new Color(0.66f, 0.69f, 0.76f), Plainly = new Color(0.86f, 0.88f, 0.92f);
+        static readonly Color Even = new Color(0.72f, 0.72f, 0.74f), Worse = new Color(0.52f, 0.52f, 0.54f);
         static readonly List<LawClock> shown = new List<LawClock>();
 
         /// <summary>Writes the section at this height of the card and returns the height under it.</summary>
-        public static float Write(RectTransform card, Law law, float x, float y, float wide, Color ink, bool all, Action more)
+        public static float Write(RectTransform card, Law law, float x, float y, float wide, bool all, Action more)
         {
             LawClocks c = law.clocks;
             if (c == null || c.rows.Length == 0) return y;
@@ -51,7 +52,8 @@ namespace Why.Laws
                 float h = HudKit.Measure(name, r.name, names).y, middle = 4 + 0.5f * h;
                 HudKit.PlaceTopLeft(row, x - 6, y, new Vector2(wide + 12, h + 8));
                 HudKit.PlaceTopLeft(name.rectTransform, 6, 4, new Vector2(names, h));
-                Color hue = r.how < 0 ? ink : r.how == 0 ? Plainly : Quietly;
+                // nearer than the simple guess white, as near light grey, farther dark grey
+                Color hue = r.how < 0 ? Color.white : r.how == 0 ? Even : Worse;
                 float from = 6 + names + 10;
                 Line(row, from, middle - 1, Track, 2, new Color(LawUi.Steel.r, LawUi.Steel.g, LawUi.Steel.b, 0.30f));
                 Line(row, from, middle - 2.5f, Mathf.Max(2, Track * Mathf.Min(r.miss, 200) / 200f), 5, hue);

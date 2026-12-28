@@ -355,7 +355,7 @@ namespace Why.Causes
             if (said)
             {
                 // a law once a list: seven rows of the same one say nothing
-                if (l != null && l.Law != null && !linked && say == 0 && told.Add(l.Law) && (judgedLaw = true)) how += "\n<color=#" + UiFactory.Hex(Color.Lerp(GraphStyle.TextDim, GraphStyle.Level(l.LawLevel), 0.3f)) + ">" + l.Law + "</color>";
+                if (l != null && l.Law != null && !linked && say == 0 && told.Add(l.Law) && (judgedLaw = true)) how += "\n<color=#" + UiFactory.Hex(GraphStyle.TextDim) + ">" + l.Law + "</color>";
                 row.How.text = how;
                 float lines = HudKit.Measure(row.How, how, text).y;
                 HudKit.PlaceTopLeft(row.How.rectTransform, RowPad, 28, new Vector2(text, lines));
@@ -367,7 +367,7 @@ namespace Why.Causes
             row.AtWork.gameObject.SetActive(row.Law != null);
             if (row.Law != null)
             {
-                row.AtWorkName.text = "At work here: <color=#" + UiFactory.Hex(LawUi.Ink(row.Law.Level)) + ">" + LawUi.Rich(row.Law.name) + "\u00A0\u203A</color>";
+                row.AtWorkName.text = "At work here: <color=#FFFFFF>" + LawUi.Rich(row.Law.name) + "\u00A0\u203A</color>";
                 row.AtWorkName.color = GraphStyle.TextDim;
                 float wide = HudKit.Measure(row.AtWorkName, row.AtWorkName.text, text).x, high = HudKit.Measure(row.AtWorkName, row.AtWorkName.text, text).y;
                 float at = tall - (said ? 4 : 2);
@@ -514,7 +514,6 @@ namespace Why.Causes
         {
             bool near = Near;
             if (!near) from = root.CurrentPreset;
-            layer.LensFoot = ScreenLayout.IsPortrait ? card.anchoredPosition.y + card.sizeDelta.y + 8 : LensFootLandscape;
             own = true;
             root.Focus(Lens(p), near ? StepSeconds : OpenSeconds);
             own = false;
@@ -531,8 +530,8 @@ namespace Why.Causes
         /// <summary>
         /// The view of one stop: time is stretched so that all its causes stand left of it and all its effects right of it, as
         /// far apart on screen as there is room, whether years or billions of years lie between, with the emphasis and tilt of
-        /// the view that shows its time. The axis runs across the middle, left of the card, over the room the arcs hang in; in
-        /// portrait across the upper part, over the card.
+        /// the view that shows its time. The axis runs across the middle, left of the card, over the room for what is said
+        /// under it; in portrait across the upper part, over the card.
         /// </summary>
         ViewPreset Lens(TurningPoint p)
         {
@@ -588,9 +587,6 @@ namespace Why.Causes
 
         /// <summary>How far below the middle the axis runs (of half the screen's height); in portrait it runs above it.</summary>
         const float AxisY = 0.1f, PortraitAxisY = -0.56f;
-
-        /// <summary>What the arcs keep clear at the foot of a lens (canvas units): the views' bar.</summary>
-        const float LensFootLandscape = 132f;
 
         /// <summary>The nearest point back (or ahead) on the chain that stands apart from this one in time at all.</summary>
         static TurningPoint Apart(TurningPoint p, bool towardCause)
@@ -713,7 +709,7 @@ namespace Why.Causes
             }
             else
             {
-                // clear of the arcs and the dates beside the branch
+                // clear of the dates beside the branch
                 caption.pivot = new Vector2(1, 0.5f);
                 caption.anchoredPosition = layer.ScreenOf(captionOf) / UiFactory.CanvasScale + new Vector2(-54, 0);
             }

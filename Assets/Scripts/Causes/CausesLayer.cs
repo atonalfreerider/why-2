@@ -10,14 +10,13 @@ using Why.UI;
 namespace Why.Causes
 {
     /// <summary>
-    /// The chain of causes, in the empty inside of the path: each turning point is a light on the time axis in its tier's
-    /// colour, and from cause to effect an arc leaps through the inside, deeper the longer the time between - across the
-    /// clock's face, beside the human branch, and under the axis where a view unrolls time. At rest only the main chain is
-    /// lit, with one light running along it from the Big Bang to now; touching a turning point lights its own causes and
-    /// effects instead (<see cref="Touched"/>), and the links a walk has taken stay lit (<see cref="Walked"/>).
+    /// The chain of causes, on the curve itself: each turning point is a bead at its time, cut like a stone, in its tier's colour,
+    /// and one light runs along the curve from the Big Bang to now, each bead shining as it passes. At rest nothing else is added to
+    /// the curve; touching a bead lights its causes and effects, and between them the stretch of the curve (<see cref="Touched"/>),
+    /// and the links a walk has taken stay lit there (<see cref="Walked"/>).
     ///
-    /// The arcs are one mesh in world space, written again only while the camera or the warp moves or something fades; the
-    /// lights run in the shader (Why/Cause).
+    /// Beads and stretches are one mesh in world space, written again only while the camera or the warp moves or something fades; the
+    /// light runs in the shader (Why/Cause).
     /// </summary>
     public sealed partial class CausesLayer : GraphLayer
     {
@@ -38,7 +37,7 @@ namespace Why.Causes
         /// <summary>The turning point whose causes and effects are lit.</summary>
         public TurningPoint Touched => Hovered ?? Selected;
 
-        /// <summary>The link the pointer is on in the card, or null: its arc stands out.</summary>
+        /// <summary>The link the pointer is on in the card, or null: its stretch of the curve stands out.</summary>
         public CauseLink Pointed
         {
             get => pointed;
@@ -54,7 +53,7 @@ namespace Why.Causes
 
         /// <summary>The turning point the light on the chain reached last; null while no light runs.</summary>
         public TurningPoint LightOn => route.Count == 0 || Touched != null || litTo < Web.Chain.Count ? null
-            : lightRest > 0 ? route[route.Count - 1].To : route[Mathf.Min(lightArc, route.Count - 1)].From;
+            : lightRest > 0 ? route[route.Count - 1].To : route[Mathf.Min(lightStretch, route.Count - 1)].From;
 
         /// <summary>How far the light has gone from there toward the next (0..1); at the end of the chain, how much of its rest is over.</summary>
         public float LightAway => lightRest > 0 ? 1 - lightRest / RestSeconds : lightAt;
@@ -62,7 +61,7 @@ namespace Why.Causes
         /// <summary>The links a walk has taken.</summary>
         public readonly HashSet<CauseLink> Walked = new HashSet<CauseLink>();
 
-        /// <summary>True once a walk has drawn the whole main chain: then every link of it shows, instead of arcs that stand for several.</summary>
+        /// <summary>True once a walk has drawn the whole main chain: then every bead of it shows, however close two stand.</summary>
         public bool WholeWalked { get; set; }
 
         /// <summary>How present the layer is (0: a tour runs, the graph is growing or the frontier is shown).</summary>
@@ -72,39 +71,18 @@ namespace Why.Causes
 
         public override IEnumerable<string> RequiredTexts => new[] { CauseWeb.DataPath };
 
-        const int MaxArcs = 48, MaxSegments = 44, MaxSentences = 8, MaxBeside = 3;
-
-        /// <summary>An arc shorter than this, or hanging less far under its ends, carries no sentence (px at 1080p): it would lie on the dates.</summary>
-        const float LeastSentenceArc = 200f, LeastSentenceDrop = 56f;
-
-        /// <summary>A sentence stands on its arc; under one shorter than this, which it would cover (px at 1080p).</summary>
-        const float SentenceOnArc = 400f;
+        const int MaxStretches = 48, MaxSegments = 160, MaxSentences = 8, MaxBeside = 3;
 
         /// <summary>Closest the chain's points stand on screen before the lesser of two is left out (px at 1080p): on the clock and unrolled.</summary>
         const float GapClock = 18f, GapUnrolled = 40f;
 
-        /// <summary>How deep an arc leaps for its width, and at most, where the path is a clock (world units).</summary>
-        const float SlopeClock = 0.3f, DeepestClock = 1.2f;
+        /// <summary>A bead's half width (px at 1080p): of the chain, beside it, of one not named, of a cause or effect of the touched one, of that one.</summary>
+        const float ChainBead = 6f, BesideBead = 5.4f, FaintBead = 4f, LitBead = 6.4f, TouchedBead = 9f;
 
-        /// <summary>The same for an arc under an unrolled axis; there the room on screen is the most (<see cref="room"/>).</summary>
-        const float SlopeUnrolled = 0.34f;
+        const float LitAlpha = 1f;
 
-        /// <summary>What the arcs keep clear at the foot of the screen (canvas units): the key and the views' bar.</summary>
-        const float FootLandscape = 132f;
-
-        /// <summary>The same on a portrait screen whose view lays time across it.</summary>
-        const float FootPortrait = 215f;
-
-        /// <summary>The same in the card's own views, where a portrait screen's card lies across the foot (<see cref="CausePanel"/>).</summary>
-        public float LensFoot { get; set; } = FootLandscape;
-
-        const float RestAlpha = 0.62f, RestAlphaClock = 0.8f, DimAlpha = 0.13f, LitAlpha = 1f;
-
-        /// <summary>With less room than this under the axis (px at 1080p) the chain's arcs would lie on the dates: they stay away.</summary>
-        const float LeastRoom = 58f;
-
-        /// <summary>Seconds the light takes over an arc: a start and a share of its length (px at 1080p); on the clock it leaves time to read each name.</summary>
-        const float ArcSeconds = 0.42f, SecondsPerPx = 0.0021f, LongestArcSeconds = 1.5f, ClockArcSeconds = 1.05f, RestSeconds = 2.2f;
+        /// <summary>Seconds the light takes from one bead to the next: a start and a share of the way (px at 1080p); on the clock it leaves time to read each name.</summary>
+        const float StepSeconds = 0.42f, SecondsPerPx = 0.0021f, LongestSeconds = 1.5f, ClockSeconds = 1.05f, RestSeconds = 2.2f;
 
         struct Dot
         {
@@ -114,37 +92,29 @@ namespace Why.Causes
             public bool InView, Kept;
         }
 
-        sealed class Arc
+        /// <summary>The curve between two turning points, where something is lit on it or the light runs.</summary>
+        sealed class Stretch
         {
             public TurningPoint From, To;
-            public float Alpha, Want, Width, WantWidth, Place, Length, Drop;
+            public float Alpha, Want, Width, WantWidth, Place, Length;
             public int Role;
-            public bool Used;
 
-            /// <summary>Its lowest point, in the world and on screen (pixels from the bottom left).</summary>
-            public Vector3 Low;
-            public Vector2 LowAt;
-
-            /// <summary>Its way over the screen as it was last drawn, from cause to effect: what stands beside it keeps off it.</summary>
-            public readonly List<Vector2> Way = new List<Vector2>(MaxSegments + 1);
-
-            /// <summary>The law of the book that carries it, once sought.</summary>
-            public Law Law;
-            public bool Sought;
+            /// <summary>Drawn over the others: the link a card or a law is about.</summary>
+            public bool Top;
         }
 
         GraphRoot root;
         Dot[] dots;
-        readonly List<Arc> arcs = new List<Arc>();
-        readonly Stack<Arc> spare = new Stack<Arc>();
-        readonly List<Arc> route = new List<Arc>();
+        readonly List<Stretch> stretches = new List<Stretch>();
+        readonly Stack<Stretch> spare = new Stack<Stretch>();
+        readonly List<Stretch> route = new List<Stretch>();
         readonly List<TurningPoint> kept = new List<TurningPoint>(), beside = new List<TurningPoint>();
         TurningPoint[] chainByRank;
 
-        // the group of labels shown: names, the lit arcs' sentences, and what each stands for
+        // the group of labels shown: names, the lit links' sentences, and what each stands for
         readonly List<LabelSpec> labels = new List<LabelSpec>();
         readonly List<TurningPoint> labelPoints = new List<TurningPoint>();
-        readonly List<(LabelSpec label, Arc arc, Vector2 half)> sentences = new List<(LabelSpec, Arc, Vector2)>();
+        readonly List<CauseLink> said = new List<CauseLink>();
         int shownHash;
 
         // a press on a light, for a click (a finger touches without hovering first)
@@ -159,19 +129,14 @@ namespace Why.Causes
         Color[] col;
         ushort[] tris;
 
-        /// <summary>Pieces an arc is drawn in at most.</summary>
+        /// <summary>Pieces a stretch is drawn in at most.</summary>
         int segments = MaxSegments;
 
         int warpVersion = -1, camVersion = -1, screenVersion = -1;
         bool dirty = true, labelsDirty = true;
-        readonly float[] room = { 2f, 2f, 2f, 2f, 2f }, roomWant = { 2f, 2f, 2f, 2f, 2f };
-        bool cramped;
 
-        // how steeply the view looks down (radians): the arcs under an unrolled axis hang in a plane that faces it
-        float tilt = Mathf.PI * 0.5f, tiltWant = Mathf.PI * 0.5f;
-
-        // the light on the chain: the arc of the route it is on, how far along it, and its rest at the end
-        int lightArc;
+        // the light on the chain: the stretch of the route it is on, how far along it, and its rest at the end
+        int lightStretch;
         float lightAt, lightRest;
 
         // the main chain lights up once, from the Big Bang on (chain steps)
@@ -180,6 +145,7 @@ namespace Why.Causes
         TurningPoint beatOf;
 
         static readonly int HeadId = Shader.PropertyToID("_CauseHead");
+        static readonly int UnitId = Shader.PropertyToID("_CauseUnit");
         static readonly int BeatId = Shader.PropertyToID("_CauseBeat");
         static readonly Comparison<TurningPoint> ByTime = (x, y) => x.Index.CompareTo(y.Index);
 
@@ -197,14 +163,14 @@ namespace Why.Causes
             Current = this;
             root = GraphRoot.Instance;
             if (SystemInfo.deviceType == DeviceType.Handheld) segments = MaxSegments / 3;
-            int arcVerts = MaxArcs * (MaxSegments + 1) * 2, verts = arcVerts + Web.Points.Count * 4;
+            int verts = MaxStretches * (MaxSegments + 1) * 2 + Web.Points.Count * 4;
             pos = new Vector3[verts];
             prev = new Vector3[verts];
             next = new Vector3[verts];
             a = new Vector4[verts];
             b = new Vector4[verts];
             col = new Color[verts];
-            tris = new ushort[MaxArcs * MaxSegments * 6 + Web.Points.Count * 6];
+            tris = new ushort[MaxStretches * MaxSegments * 6 + Web.Points.Count * 6];
             mesh = new Mesh { name = "Causes", indexFormat = IndexFormat.UInt16 };
             mesh.MarkDynamic();
             material = new Material(Shader.Find("Why/Cause")) { renderQueue = GraphMaterials.QueueOverlay };
@@ -236,64 +202,12 @@ namespace Why.Causes
         /// <summary>Something the layer draws by changed from outside (the walked links).</summary>
         public void Refresh() => dirty = labelsDirty = true;
 
-        public override void OnFocus(ViewPreset preset)
-        {
-            if (preset == null || preset.Polar) return;
-            MeasureRoom(preset);
-        }
-
-        /// <summary>
-        /// How deep an arc may hang at five places along the view's window: its lowest point stays above the panels at the
-        /// foot of the screen (landscape), or right of the screen's left edge where a portrait view runs time up the screen.
-        /// </summary>
-        void MeasureRoom(ViewPreset preset)
-        {
-            WarpState w = preset.Warp();
-            CameraPose pose = preset.Pose();
-            Quaternion toView = Quaternion.Inverse(Quaternion.Euler(pose.Pitch, pose.Yaw, 0));
-            Vector3 eye = pose.Target - Quaternion.Euler(pose.Pitch, pose.Yaw, 0) * Vector3.forward * pose.Distance;
-            float tan = Mathf.Tan(CameraRig.FieldOfView * 0.5f * Mathf.Deg2Rad), aspect = Mathf.Max(ScreenLayout.Aspect, 0.1f);
-            // most portrait views run time up the screen
-            bool lens = preset.FixedTarget.HasValue, up = ScreenLayout.IsPortrait && !lens && preset.Portrait == PortraitFraming.Turn;
-            tiltWant = up ? Mathf.PI * 0.5f : Mathf.Clamp(pose.Pitch, 5, 90) * Mathf.Deg2Rad;
-            float keep = lens ? LensFoot : ScreenLayout.IsPortrait ? FootPortrait : FootLandscape;
-            float foot = up ? -0.98f : -1f + 2f * keep / UiFactory.CanvasSize.y;
-            for (int k = 0; k < room.Length; k++)
-            {
-                double s = (k / (room.Length - 1.0) - 0.5) * 2 * w.FadeHalfLength * 0.8;
-                float u = ArcAt(s, w);
-                Vector3 at = GraphWarp.ToWorld(u, 0, 0, w), hang = Hang(-GraphWarp.NormalAt(u, w), tiltWant, 1);
-                float deep = 0.2f;
-                Vector2 axis = default, low = default;
-                for (float t = 0; t < 6f; t += 0.05f)
-                {
-                    Vector3 v = toView * (at + hang * t - eye);
-                    if (v.z <= 0.01f) break;
-                    Vector2 ndc = new Vector2(v.x / (v.z * tan * aspect), v.y / (v.z * tan));
-                    if (t == 0) axis = low = ndc;
-                    if (ndc.y < foot || up && ndc.x < -0.95f) break;
-                    low = ndc;
-                    deep = Mathf.Max(t, 0.2f);
-                }
-
-                roomWant[k] = deep;
-                if (k == room.Length / 2) cramped = !up && (axis.y - low.y) * 540f < LeastRoom;
-            }
-        }
-
         /// <summary>The time on the path that stands this far along an unrolled axis from the view's focus (world units).</summary>
         static float ArcAt(double s, WarpState w)
         {
             double ya = Math.Exp(Math.Log(w.FocusYearsAgo + w.LogOffset) - s / w.KLin) - w.LogOffset;
             return Mathf.Max(DeepTime.Arc(Math.Max(ya, 0)), DeepTime.NowArc);
         }
-
-        /// <summary>
-        /// The way an arc leaps: over the clock's face; under an unrolled axis down the screen, however flat the view looks over
-        /// the ground (in portrait, where time runs up the screen, along the ground to the side).
-        /// </summary>
-        static Vector3 Hang(Vector3 inward, float tilt, float unroll) =>
-            (inward * Mathf.Lerp(1, Mathf.Sin(tilt), unroll) - Vector3.up * (Mathf.Cos(tilt) * unroll)).normalized;
 
         // ------------------------------------------------------------------ every frame
 
@@ -337,7 +251,6 @@ namespace Why.Causes
             RunLight(dt);
             if (labelsDirty) Label();
             else if ((named.Count > 0 || nowName != null) && GraphTime.Now >= nextTwins) HideTwins();
-            if (easing || moved) PlaceSentences();
             dirty = false;
             if (!view.enabled) view.enabled = true;
             TickFormulas(rig, dt);
@@ -431,7 +344,7 @@ namespace Why.Causes
 
         // ------------------------------------------------------------------ what is lit
 
-        /// <summary>Which points and arcs show, and how brightly.</summary>
+        /// <summary>Which beads and stretches show, and how brightly.</summary>
         void Choose()
         {
             bool unrolled = GraphWarp.Current.Unroll > 0.5f;
@@ -439,16 +352,17 @@ namespace Why.Causes
             float scale = ScreenLayout.UiScale;
             for (int i = 0; i < dots.Length; i++)
             {
-                dots[i].Want = unrolled && dots[i].InView ? touched == null ? 0.4f : 0.16f : 0;
-                dots[i].WantSize = 2.2f;
+                dots[i].Want = unrolled && dots[i].InView ? touched == null ? 0.55f : 0.25f : 0;
+                dots[i].WantSize = FaintBead;
                 dots[i].Place = -1;
             }
 
-            foreach (Arc arc in arcs)
+            foreach (Stretch s in stretches)
             {
-                arc.Want = 0;
-                arc.Role = 0;
-                arc.Place = -1;
+                s.Want = 0;
+                s.Role = 0;
+                s.Place = -1;
+                s.Top = false;
             }
 
             // the main chain: its foremost points that stand apart, in time order
@@ -485,69 +399,86 @@ namespace Why.Causes
             }
 
             float onChain = LightStep();
-            Arc on = route.Count > 0 ? route[Mathf.Min(lightArc, route.Count - 1)] : null;
+            Stretch on = route.Count > 0 ? route[Mathf.Min(lightStretch, route.Count - 1)] : null;
             route.Clear();
-            float rest = unrolled && cramped ? 0 : touched != null ? DimAlpha : unrolled ? RestAlpha : RestAlphaClock;
             if (kept.Count > 0)
             {
                 // where a view shows a stretch of time the chain comes in from the past and goes on toward now
                 TurningPoint first = kept[0], last = kept[kept.Count - 1];
-                if (unrolled && first.Step > 0) Chain(Web.Chain[first.Step - 1], first, rest);
+                if (unrolled && first.Step > 0) Chain(Web.Chain[first.Step - 1], first);
                 for (int k = 0; k < kept.Count; k++)
                 {
                     TurningPoint p = kept[k];
                     ref Dot d = ref dots[p.Index];
-                    d.Want = p.Step <= litTo ? touched == null ? 1 : 0.3f : 0;
-                    d.WantSize = 3.4f;
-                    if (k + 1 < kept.Count) Chain(p, kept[k + 1], rest);
+                    d.Want = p.Step <= litTo ? touched == null ? 1 : 0.45f : 0;
+                    d.WantSize = ChainBead;
+                    if (k + 1 < kept.Count) Chain(p, kept[k + 1]);
                 }
 
-                if (unrolled && last.Step < Web.Chain.Count - 1) Chain(last, Web.Chain[last.Step + 1], rest);
+                if (unrolled && last.Step < Web.Chain.Count - 1) Chain(last, Web.Chain[last.Step + 1]);
             }
 
             foreach (TurningPoint p in beside)
             {
-                foreach (CauseLink l in p.Causes) Branch(l, rest);
-                foreach (CauseLink l in p.Effects) Branch(l, rest);
+                LightDot(p, 1, BesideBead);
+                foreach (CauseLink l in p.Causes) Branch(l);
+                foreach (CauseLink l in p.Effects) Branch(l);
             }
 
-            // the line the viewer has walked stays; on the clock it steps back while a turning point is touched
-            bool back = !unrolled && touched != null;
-            foreach (CauseLink l in Walked) Light(l, unrolled ? 0.9f : back ? 0.3f : 1.3f, unrolled ? 2.2f : back ? 1.7f : 2.8f, 0, back ? 0.35f : 1);
+            // the line the viewer has walked stays; it steps back while a turning point is touched
+            bool back = touched != null;
+            foreach (CauseLink l in Walked) Light(l.From, l.To, back ? 0.3f : 0.75f, back ? 2.6f : 3.4f, 0, back ? 0.45f : 1);
             if (touched != null)
             {
+                // from the earliest cause to the touched one, and from it to the latest effect
+                TurningPoint since = touched, until = touched;
+                foreach (CauseLink l in touched.Causes)
+                {
+                    if (l.From.Index < since.Index) since = l.From;
+                    LightDot(l.From, 1, LitBead);
+                }
+
+                foreach (CauseLink l in touched.Effects)
+                {
+                    if (l.To.Index > until.Index) until = l.To;
+                    LightDot(l.To, 1, LitBead);
+                }
+
                 // while the card of a law stands, the link it is at work on stands out as under the pointer
                 CauseLink stress = pointed ?? Carrier(touched, LawDesk.Shown);
-                foreach (CauseLink l in touched.Causes) Light(l, stress == null || stress == l ? LitAlpha : 0.4f, stress == l ? 3f : 2.2f, 1);
-                foreach (CauseLink l in touched.Effects) Light(l, stress == null || stress == l ? LitAlpha : 0.4f, stress == l ? 3f : 2.2f, 2);
+                float soft = stress == null ? 1 : 0.45f;
+                if (since != touched) Light(since, touched, soft * 0.95f, 3.6f, 1);
+                if (until != touched) Light(touched, until, soft * 0.95f, 3.6f, 2);
+                if (stress != null) Stress(stress, stress.To == touched ? 1 : 2);
                 dots[touched.Index].Want = 1;
-                dots[touched.Index].WantSize = 5.2f;
+                dots[touched.Index].WantSize = TouchedBead;
             }
 
-            // the pointer is on a law's name somewhere: the arc where it works stands out
+            // the pointer is on a law's name somewhere: the stretch where it works stands out
             Law lit = touched == null ? LawDesk.Pointed : null;
             if (lit != null)
             {
-                foreach (Arc arc in route)
+                foreach (Stretch s in route)
                 {
-                    if (!Carries(arc, lit)) continue;
-                    arc.Want = LitAlpha;
-                    arc.WantWidth = 3f;
+                    if (!Carries(s, lit)) continue;
+                    s.Want = LitAlpha;
+                    s.WantWidth = 4.6f;
+                    s.Top = true;
                 }
 
-                // and the arcs beside the chain that carry it: many a law works only there
+                // and the links beside the chain that carry it: many a law works only there
                 LawBook book = LawDesk.Book;
                 foreach (TurningPoint p in Web.Points)
                 {
                     foreach (CauseLink l in p.Causes)
                     {
-                        if (book != null && book.Between(l.From.Id, l.To.Id) == lit && (dots[l.From.Index].InView || dots[l.To.Index].InView)) Light(l, LitAlpha, 3f, 0);
+                        if (book != null && book.Between(l.From.Id, l.To.Id) == lit && (dots[l.From.Index].InView || dots[l.To.Index].InView)) Stress(l, 0);
                     }
                 }
             }
 
             int still = on != null ? route.IndexOf(on) : -1;
-            if (still >= 0) lightArc = still;
+            if (still >= 0) lightStretch = still;
             else FindLight(onChain);
         }
 
@@ -575,89 +506,94 @@ namespace Why.Causes
             beside.Sort(ByTime);
         }
 
-        /// <summary>A link beside the main chain, lit at rest; the light runs over it as well.</summary>
-        void Branch(CauseLink l, float want)
+        /// <summary>A link beside the main chain: the light runs over it as well.</summary>
+        void Branch(CauseLink l)
         {
-            Arc arc = Find(l.From, l.To);
-            if (arc == null || route.Contains(arc)) return;
-            arc.Want = Mathf.Max(arc.Want, want);
-            arc.WantWidth = 1.7f;
-            route.Add(arc);
-            LightDot(l.From);
-            LightDot(l.To);
+            Stretch s = Find(l.From, l.To);
+            if (s == null || route.Contains(s)) return;
+            s.WantWidth = 3.4f;
+            route.Add(s);
+            LightDot(l.From, 1, ChainBead);
+            LightDot(l.To, 1, ChainBead);
         }
 
-        /// <summary>Where the light is on the main chain, in its steps (the arcs shown may stand for several).</summary>
+        /// <summary>Where the light is on the main chain, in its steps (the stretches shown may stand for several).</summary>
         float LightStep()
         {
             if (route.Count == 0) return 0;
-            Arc arc = route[Mathf.Min(lightArc, route.Count - 1)];
-            return Mathf.Lerp(arc.From.Step, arc.To.Step, lightAt);
+            Stretch s = route[Mathf.Min(lightStretch, route.Count - 1)];
+            return Mathf.Lerp(s.From.Step, s.To.Step, lightAt);
         }
 
-        /// <summary>Puts the light back where it was on the chain after the arcs shown changed; out of view it starts again.</summary>
+        /// <summary>Puts the light back where it was on the chain after the stretches shown changed; out of view it starts again.</summary>
         void FindLight(float step)
         {
             for (int i = 0; i < route.Count; i++)
             {
                 float from = route[i].From.Step, to = route[i].To.Step;
                 if (step < from || step > to) continue;
-                lightArc = i;
+                lightStretch = i;
                 lightAt = Mathf.Clamp01((step - from) / Mathf.Max(to - from, 1e-3f));
                 return;
             }
 
-            lightArc = 0;
+            lightStretch = 0;
             lightAt = 0;
         }
 
-        /// <summary>An arc of the main chain, which may stand for several of its links where they are too close to tell apart.</summary>
-        void Chain(TurningPoint from, TurningPoint to, float want)
+        /// <summary>A stretch of the main chain, which may stand for several of its links where they are too close to tell apart.</summary>
+        void Chain(TurningPoint from, TurningPoint to)
         {
-            Arc arc = Find(from, to);
-            if (arc == null) return;
-            arc.Want = Mathf.Max(arc.Want, to.Step <= litTo ? want : 0);
-            arc.WantWidth = 1.7f;
-            route.Add(arc);
+            Stretch s = Find(from, to);
+            if (s == null) return;
+            s.WantWidth = 3.4f;
+            route.Add(s);
         }
 
-        void Light(CauseLink l, float want, float width, int role, float ends = 1)
+        void Light(TurningPoint from, TurningPoint to, float want, float width, int role, float ends = 1)
         {
-            Arc arc = Find(l.From, l.To);
-            if (arc == null) return;
-            arc.Want = Mathf.Max(arc.Want, want);
-            arc.WantWidth = width;
-            arc.Role = role;
-            LightDot(l.From, ends);
-            LightDot(l.To, ends);
+            Stretch s = Find(from, to);
+            if (s == null) return;
+            s.Want = Mathf.Max(s.Want, want);
+            s.WantWidth = width;
+            s.Role = role;
+            LightDot(from, ends, LitBead);
+            LightDot(to, ends, LitBead);
         }
 
-        void LightDot(TurningPoint p, float want = 1)
+        void Stress(CauseLink l, int role)
+        {
+            Light(l.From, l.To, LitAlpha, 4.6f, role);
+            Stretch s = Find(l.From, l.To);
+            if (s != null) s.Top = true;
+        }
+
+        void LightDot(TurningPoint p, float want, float size)
         {
             ref Dot d = ref dots[p.Index];
             d.Want = Mathf.Max(d.Want, want);
-            d.WantSize = Mathf.Max(d.WantSize, 3.4f);
+            d.WantSize = Mathf.Max(d.WantSize, size);
         }
 
-        Arc Find(TurningPoint from, TurningPoint to)
+        Stretch Find(TurningPoint from, TurningPoint to)
         {
-            foreach (Arc arc in arcs)
+            foreach (Stretch s in stretches)
             {
-                if (arc.From == from && arc.To == to) return arc;
+                if (s.From == from && s.To == to) return s;
             }
 
-            if (arcs.Count >= MaxArcs) return null;
-            Arc made = spare.Count > 0 ? spare.Pop() : new Arc();
+            if (stretches.Count >= MaxStretches) return null;
+            Stretch made = spare.Count > 0 ? spare.Pop() : new Stretch();
             made.From = from;
             made.To = to;
             made.Alpha = 0;
             made.Want = 0;
-            made.Width = 1.7f;
+            made.Width = 3.4f;
+            made.WantWidth = 3.4f;
             made.Role = 0;
             made.Place = -1;
-            made.Law = null;
-            made.Sought = false;
-            arcs.Add(made);
+            made.Top = false;
+            stretches.Add(made);
             return made;
         }
 
@@ -673,31 +609,17 @@ namespace Why.Causes
                 dots[i].Size = size;
             }
 
-            for (int i = arcs.Count - 1; i >= 0; i--)
+            for (int i = stretches.Count - 1; i >= 0; i--)
             {
-                Arc arc = arcs[i];
-                float alpha = Mathf.MoveTowards(arc.Alpha, arc.Want, dt * 4f);
-                float width = Mathf.MoveTowards(arc.Width, arc.WantWidth, dt * 6f);
-                easing |= alpha != arc.Alpha || width != arc.Width;
-                arc.Alpha = alpha;
-                arc.Width = width;
-                if (alpha > 0 || arc.Want > 0) continue;
-                arcs.RemoveAt(i);
-                spare.Push(arc);
-            }
-
-            float glide = 1 - Mathf.Exp(-3.2f * dt);
-            if (Mathf.Abs(tilt - tiltWant) > 1e-3f)
-            {
-                tilt = Mathf.Lerp(tilt, tiltWant, glide);
-                easing = true;
-            }
-
-            for (int k = 0; k < room.Length; k++)
-            {
-                if (Mathf.Abs(room[k] - roomWant[k]) < 1e-3f) continue;
-                room[k] = Mathf.Lerp(room[k], roomWant[k], glide);
-                easing = true;
+                Stretch s = stretches[i];
+                float alpha = Mathf.MoveTowards(s.Alpha, s.Want, dt * 4f);
+                float width = Mathf.MoveTowards(s.Width, s.WantWidth, dt * 8f);
+                easing |= alpha != s.Alpha || width != s.Width;
+                s.Alpha = alpha;
+                s.Width = width;
+                if (alpha > 0 || s.Want > 0 || route.Contains(s)) continue;
+                stretches.RemoveAt(i);
+                spare.Push(s);
             }
 
             return easing;
@@ -713,23 +635,29 @@ namespace Why.Causes
         {
             Matrix4x4 m = cam.projectionMatrix * cam.worldToCameraMatrix;
             float w = cam.pixelWidth, h = cam.pixelHeight;
-            float unroll = Mathf.Clamp01(GraphWarp.Current.Unroll);
+            float unit = ScreenLayout.UiScale;
             int v = 0, t = 0;
 
             float place = 0;
             for (int k = 0; k < route.Count; k++)
             {
-                Arc arc = route[k];
-                arc.Place = place;
-                dots[arc.From.Index].Place = place;
-                BuildArc(arc, m, w, h, unroll, ref v, ref t);
-                place += arc.Length;
-                dots[arc.To.Index].Place = place;
+                Stretch s = route[k];
+                s.Place = place;
+                dots[s.From.Index].Place = place;
+                if (!s.Top) BuildStretch(s, m, w, h, ref v, ref t);
+                else s.Length = Length(s, m, w, h);
+                place += s.Length;
+                dots[s.To.Index].Place = place;
             }
 
-            foreach (Arc arc in arcs)
+            foreach (Stretch s in stretches)
             {
-                if (arc.Place < 0) BuildArc(arc, m, w, h, unroll, ref v, ref t);
+                if (s.Place < 0 && !s.Top) BuildStretch(s, m, w, h, ref v, ref t);
+            }
+
+            foreach (Stretch s in stretches)
+            {
+                if (s.Top) BuildStretch(s, m, w, h, ref v, ref t);
             }
 
             for (int i = 0; i < dots.Length; i++)
@@ -756,6 +684,7 @@ namespace Why.Causes
                 v += 4;
             }
 
+            material.SetFloat(UnitId, unit);
             mesh.Clear(true);
             mesh.SetVertices(pos, 0, v);
             mesh.SetUVs(0, prev, 0, v);
@@ -767,93 +696,70 @@ namespace Why.Causes
             mesh.bounds = new Bounds(Vector3.zero, Vector3.one * 1e4f);
         }
 
-        /// <summary>How far under its chord an arc hangs on the screen at the most (pixels); in perspective not always halfway.</summary>
-        static float Below(in Matrix4x4 m, Vector3 p0, Vector3 p1, Vector3 p2, Vector3 p3, float w, float h, Vector2 s0, Vector2 s3)
+        /// <summary>The part of the path a stretch covers that the view shows: its two times, and how many pieces to draw it in.</summary>
+        int Span(Stretch s, out float from, out float to)
         {
-            Vector2 chord = s3 - s0, down = new Vector2(chord.y, -chord.x).normalized;
-            if (down.y > 0) down = -down;
-            float most = 0;
-            for (int i = 1; i < 8; i++)
+            WarpState w = GraphWarp.Current;
+            from = s.From.Arc;
+            to = s.To.Arc;
+            if (w.Unroll > 0.5f)
             {
-                Screen(m, Bezier(p0, p1, p2, p3, i / 8f), w, h, out Vector2 at);
-                // straight down the picture, as the eye measures it
-                float under = down.y < -0.1f ? Vector2.Dot(at - s0, down) / -down.y : 0;
-                most = Mathf.Max(most, under);
+                float late = ArcAt(w.FadeHalfLength * 1.15, w), early = ArcAt(-w.FadeHalfLength * 1.15, w);
+                from = Mathf.Clamp(from, late, early);
+                to = Mathf.Clamp(to, late, early);
             }
 
-            return most;
+            float chord = (dots[s.From.Index].Screen - dots[s.To.Index].Screen).magnitude / ScreenLayout.UiScale;
+            return Mathf.Clamp(Mathf.CeilToInt(Mathf.Max((from - to) * 160f, Mathf.Min(chord, 4000f) / 16f)) + 10, 10, segments);
+        }
+
+        float Length(Stretch s, in Matrix4x4 m, float w, float h)
+        {
+            int n = Span(s, out float from, out float to);
+            Vector2 last = default;
+            float along = 0;
+            for (int i = 0; i <= n; i++)
+            {
+                Screen(m, GraphWarp.ToWorld(Mathf.Lerp(from, to, i / (float)n), 0, 0), w, h, out Vector2 at);
+                if (i > 0) along += (at - last).magnitude;
+                last = at;
+            }
+
+            return along;
         }
 
         /// <summary>
-        /// One arc: a leap from cause to effect through the inside, as deep as its width asks for and the place allows. Its
-        /// hue is the cause's until halfway, then the effect's.
+        /// One stretch of the curve from a cause to its effect. Its hue is the cause's until halfway, then the effect's. It is written
+        /// while the light runs on it, though nothing steady shows there.
         /// </summary>
-        void BuildArc(Arc arc, in Matrix4x4 m, float w, float h, float unroll, ref int v, ref int t)
+        void BuildStretch(Stretch s, in Matrix4x4 m, float w, float h, ref int v, ref int t)
         {
-            Dot from = dots[arc.From.Index], to = dots[arc.To.Index];
-            Vector3 p0 = from.World, p3 = to.World, chord = p3 - p0;
-            float width = chord.magnitude;
-            Vector3 inward = -(GraphWarp.NormalAt(arc.From.Arc, GraphWarp.Current) + GraphWarp.NormalAt(arc.To.Arc, GraphWarp.Current));
-            inward = Hang(inward.sqrMagnitude > 1e-6f ? inward.normalized : -p0.normalized, tilt, unroll);
-            float most = Mathf.Lerp(DeepestClock, RoomAt(0.5f * (from.S + to.S)), unroll);
-            float slope = Mathf.Lerp(SlopeClock, SlopeUnrolled, unroll);
-            // on the clock a short leap stays flat, so that neighbours do not turn into beads
-            float asked = slope * width + 0.06f * (1 - unroll) * width * width;
-            float deep = most * (1 - Mathf.Exp(-asked / Mathf.Max(most, 1e-3f)));
-            Vector3 p1 = p0 + chord * 0.2f + inward * (deep / 0.75f), p2 = p3 - chord * 0.2f + inward * (deep / 0.75f);
-
-            Screen(m, p0, w, h, out Vector2 s0);
-            Screen(m, p3, w, h, out Vector2 s3);
-            int n = Mathf.Clamp(Mathf.CeilToInt((s3 - s0).magnitude / (12f * ScreenLayout.UiScale)) + 8, 8, segments);
-            arc.Low = 0.125f * (p0 + p3) + 0.375f * (p1 + p2);
-            Screen(m, arc.Low, w, h, out arc.LowAt);
-            arc.Drop = (0.5f * (s0 + s3) - arc.LowAt).magnitude;
-            // close by, in the views of space, a leap stays within a tenth of the picture below the line: deeper it is a curve from nowhere
-            if (unroll > 0.5f && GraphRoot.Instance.CurrentPreset?.Id is "cosmos" or "stars" or "earth" && Below(m, p0, p1, p2, p3, w, h, s0, s3) is float below && below > 0.1f * h)
-            {
-                float within = 0.1f * h / below;
-                p1 = Vector3.Lerp(p0 + chord * 0.2f, p1, within);
-                p2 = Vector3.Lerp(p3 - chord * 0.2f, p2, within);
-                arc.Low = 0.125f * (p0 + p3) + 0.375f * (p1 + p2);
-                Screen(m, arc.Low, w, h, out arc.LowAt);
-                arc.Drop = (0.5f * (s0 + s3) - arc.LowAt).magnitude;
-            }
-
-            if (arc.Alpha * Shown <= 0.004f && arc.Place < 0) return;
-            Color c0 = Hue(arc.From.Level), c3 = Hue(arc.To.Level);
-            bool crossing = arc.From.Level != arc.To.Level;
+            if (s.Alpha * Shown <= 0.004f && s.Place < 0) return;
+            int n = Span(s, out float from, out float to);
+            Color c0 = Hue(s.From.Level), c1 = Hue(s.To.Level);
+            bool crossing = s.From.Level != s.To.Level;
             WarpState warp = GraphWarp.Current;
             int start = v;
-            arc.Way.Clear();
             float along = 0;
-            Vector2 last = s0;
-            Vector3 before = p0, here = p0;
+            Vector3 here = GraphWarp.ToWorld(from, 0, 0), before = here;
+            Screen(m, here, w, h, out Vector2 last);
             for (int i = 0; i <= n; i++)
             {
-                float k = i / (float)n;
-                Vector3 after = i < n ? Bezier(p0, p1, p2, p3, (i + 1) / (float)n) : p3;
+                float k = i / (float)n, u = Mathf.Lerp(from, to, k);
+                Vector3 after = i < n ? GraphWarp.ToWorld(Mathf.Lerp(from, to, (i + 1) / (float)n), 0, 0) : here;
                 Screen(m, here, w, h, out Vector2 at);
-                arc.Way.Add(at);
                 along += (at - last).magnitude;
                 last = at;
-                float fade = 1;
-                if (warp.FadeAmount > 0)
-                {
-                    float s = Mathf.Abs(Mathf.LerpUnclamped(from.S, to.S, k));
-                    float out01 = Mathf.Clamp01((s - warp.FadeHalfLength * 0.94f) / (0.35f * warp.FadeSoftness));
-                    fade = 1 - warp.FadeAmount * out01;
-                }
 
-                Color c = crossing ? Color.LerpUnclamped(c0, c3, Mathf.SmoothStep(0, 1, Mathf.Clamp01((k - 0.38f) / 0.24f))) : c0;
-                // it gathers light on the way from cause to effect, so a still frame says which way it leads
-                c.a = arc.Alpha * fade * Shown * Mathf.Lerp(0.42f, 1.12f, k * k * (3 - 2 * k));
+                Color c = crossing ? Color.LerpUnclamped(c0, c1, Mathf.SmoothStep(0, 1, Mathf.Clamp01((k - 0.38f) / 0.24f))) : c0;
+                c.a = GraphWarp.FocusFade(u, warp) * Shown;
                 for (int side = 0; side < 2; side++)
                 {
                     pos[v] = here;
                     prev[v] = before;
                     next[v] = after;
-                    a[v] = new Vector4(side == 0 ? -1 : 1, arc.Width, 0, 0);
-                    b[v] = new Vector4(along, 0, arc.Place, arc.Role);
+                    a[v] = new Vector4(side == 0 ? -1 : 1, s.Width, 0, s.Alpha);
+                    b[v] = new Vector4(along, 0, s.Place, s.Role);
                     col[v] = c;
                     v++;
                 }
@@ -873,21 +779,8 @@ namespace Why.Causes
                 here = after;
             }
 
-            arc.Length = along;
+            s.Length = along;
             for (int i = start; i < v; i++) b[i].y = along;
-        }
-
-        static Vector3 Bezier(Vector3 p0, Vector3 p1, Vector3 p2, Vector3 p3, float t)
-        {
-            float q = 1 - t;
-            return q * q * q * p0 + 3 * q * q * t * p1 + 3 * q * t * t * p2 + t * t * t * p3;
-        }
-
-        float RoomAt(float s)
-        {
-            float x = Mathf.Clamp01(s / Mathf.Max(GraphWarp.Current.FadeHalfLength * 1.6f, 1e-3f) + 0.5f) * (room.Length - 1);
-            int k = Mathf.Min((int)x, room.Length - 2);
-            return Mathf.Lerp(room[k], room[k + 1], x - k);
         }
 
         // ------------------------------------------------------------------ the lights
@@ -897,36 +790,37 @@ namespace Why.Causes
         {
             float scale = ScreenLayout.UiScale;
             float strength = Touched == null && litTo >= Web.Chain.Count ? 1 : 0;
+            material.SetFloat(UnitId, scale);
             if (route.Count > 0)
             {
-                if (lightArc >= route.Count) lightArc = 0;
+                if (lightStretch >= route.Count) lightStretch = 0;
                 if (lightRest > 0)
                 {
                     lightRest -= dt;
-                    if (lightRest <= 0) lightArc = 0;
+                    if (lightRest <= 0) lightStretch = 0;
                 }
                 else
                 {
-                    float seconds = GraphWarp.Current.Unroll < 0.5f ? ClockArcSeconds
-                        : Mathf.Min(ArcSeconds + route[lightArc].Length / scale * SecondsPerPx, LongestArcSeconds);
+                    float seconds = GraphWarp.Current.Unroll < 0.5f ? ClockSeconds
+                        : Mathf.Min(StepSeconds + route[lightStretch].Length / scale * SecondsPerPx, LongestSeconds);
                     lightAt += dt / seconds;
                     if (lightAt >= 1)
                     {
                         lightAt = 0;
-                        if (++lightArc >= route.Count)
+                        if (++lightStretch >= route.Count)
                         {
                             lightRest = RestSeconds;
-                            lightArc = route.Count - 1;
+                            lightStretch = route.Count - 1;
                             lightAt = 1;
                         }
                     }
                 }
 
-                Arc arc = route[Mathf.Min(lightArc, route.Count - 1)];
+                Stretch s = route[Mathf.Min(lightStretch, route.Count - 1)];
                 float eased = Mathf.Lerp(lightAt, Mathf.SmoothStep(0, 1, lightAt), 0.6f);
-                float head = arc.Place + eased * arc.Length + (lightRest > 0 ? (RestSeconds - lightRest) * 160f * scale : 0);
+                float head = s.Place + eased * s.Length + (lightRest > 0 ? (RestSeconds - lightRest) * 160f * scale : 0);
                 if (lightRest <= 0 && lightAt >= 1) lightAt = 0;
-                material.SetVector(HeadId, new Vector4(head, 46f * scale, strength, scale));
+                material.SetVector(HeadId, new Vector4(head, 56f * scale, strength, 0));
             }
 
             if (Touched != beatOf)
@@ -941,7 +835,7 @@ namespace Why.Causes
 
         // ------------------------------------------------------------------ names
 
-        // nearly opaque: a bright arc shines through anything less and strikes the words out
+        // nearly opaque: a bright stretch shines through anything less and strikes the words out
         static readonly Color PlateColor = new Color(0.008f, 0.009f, 0.013f, 0.97f);
 
         // labels of other layers that name the same events, by anchor or name; hidden while a name here says it
@@ -956,15 +850,15 @@ namespace Why.Causes
 
         /// <summary>
         /// The names and sentences that go with what is lit, as one group: the chain's names under the axis where a view
-        /// unrolls time; a touched point's with its date, those of its causes and effects, and on each arc between them how
-        /// the one led to the other, where there is room.
+        /// unrolls time; a touched point's with its date, those of its causes and effects, and under each of those how the one
+        /// led to the other, where there is room.
         /// </summary>
         void Label()
         {
             labelsDirty = false;
             labels.Clear();
             labelPoints.Clear();
-            sentences.Clear();
+            said.Clear();
             bool unrolled = GraphWarp.Current.Unroll > 0.5f;
             TurningPoint touched = Touched;
             if (Shown > 0.5f)
@@ -974,8 +868,8 @@ namespace Why.Causes
                     if (unrolled) AddName(touched, 400); // else the clock's face says it (CausePanel)
                     foreach (CauseLink l in touched.Causes) AddName(l.From, 300 + 10 * l.Need);
                     foreach (CauseLink l in touched.Effects) AddName(l.To, 300 + 10 * l.Need);
-                    foreach (CauseLink l in touched.Causes) AddSentence(l);
-                    foreach (CauseLink l in touched.Effects) AddSentence(l);
+                    foreach (CauseLink l in touched.Causes) AddSentence(l, l.From);
+                    foreach (CauseLink l in touched.Effects) AddSentence(l, l.To);
                 }
                 else if (unrolled)
                 {
@@ -984,8 +878,8 @@ namespace Why.Causes
                     foreach (TurningPoint p in beside)
                     {
                         // the view is about this event: it says at rest what came of it
-                        foreach (CauseLink l in p.Causes) AddSentence(l);
-                        foreach (CauseLink l in p.Effects) AddSentence(l);
+                        foreach (CauseLink l in p.Causes) AddSentence(l, p);
+                        foreach (CauseLink l in p.Effects) AddSentence(l, p);
                     }
                 }
 
@@ -1020,7 +914,6 @@ namespace Why.Causes
 
             root.Labels.Replace(this, labels);
             HideTwins();
-            PlaceSentences();
         }
 
         /// <summary>One event, one name: the event labels of the life and matter layers rest while a name here says the same.</summary>
@@ -1133,9 +1026,10 @@ namespace Why.Causes
             Put(label, p);
         }
 
-        /// <summary>The way into the empty inside at a turning point, on screen.</summary>
+        /// <summary>The way into the empty inside at a turning point, on screen; under the axis where the path lies flat.</summary>
         public Vector2 InsideOnScreen(TurningPoint p)
         {
+            if (GraphWarp.Current.Unroll > 0.5f) return Vector2.down;
             Camera cam = root.Rig.Cam;
             Matrix4x4 m = cam.projectionMatrix * cam.worldToCameraMatrix;
             Vector3 inward = -GraphWarp.NormalAt(p.Arc, GraphWarp.Current);
@@ -1143,62 +1037,34 @@ namespace Why.Causes
             return (at - dots[p.Index].Screen).normalized;
         }
 
-        void AddSentence(CauseLink l)
+        /// <summary>How the one led to the other, under the name of a bead: on the inner side of the curve, or under the axis.</summary>
+        void AddSentence(CauseLink l, TurningPoint at)
         {
-            if (sentences.Count >= MaxSentences || GraphWarp.Current.Unroll < 0.5f) return;
-            foreach ((LabelSpec _, Arc arc, Vector2 _) in sentences)
+            if (said.Count >= MaxSentences || GraphWarp.Current.Unroll < 0.5f || !dots[at.Index].InView || said.Contains(l)) return;
+            said.Add(l);
+            string text = Wrap(l.How, 30);
+            int lines = 1, longest = 0, letters = 0;
+            foreach (char c in text)
             {
-                if (arc.From == l.From && arc.To == l.To) return;
+                lines += c == '\n' ? 1 : 0;
+                letters = c == '\n' ? 0 : letters + 1;
+                longest = Mathf.Max(longest, letters);
             }
 
-            foreach (Arc arc in arcs)
+            // from its bead the way the name went, past the name
+            Vector2 half = new Vector2(3.6f * longest + 8, 9.5f * lines + 4), inside = InsideOnScreen(at);
+            float out_ = 68f + Mathf.Abs(inside.x) * half.x + Mathf.Abs(inside.y) * half.y;
+            Vector2 here = inside * out_, along = new Vector2(-inside.y, inside.x);
+            Put(new LabelSpec
             {
-                if (arc.From != l.From || arc.To != l.To) continue;
-                LabelSpec label = new LabelSpec
+                Text = text, Role = LabelRole.Name, SizePx = 15, Align = TextAlignmentOptions.Center, Priority = 200 + 10 * l.Need,
+                Color = GraphStyle.Text, Plate = PlateColor, Tier = GlanceTier.Pointed, Data = new Vector3(at.Arc, 0, 0), PixelOffset = here,
+                Fallbacks = new[]
                 {
-                    Text = Wrap(l.How, 32), Role = LabelRole.Name, SizePx = 15, Align = TextAlignmentOptions.Center,
-                    Priority = 200 + 10 * l.Need, Color = GraphStyle.Text, Plate = PlateColor, Hidden = true, Tier = GlanceTier.Pointed
-                };
-                int lines = 1, longest = 0, letters = 0;
-                foreach (char c in label.Text)
-                {
-                    lines += c == '\n' ? 1 : 0;
-                    letters = c == '\n' ? 0 : letters + 1;
-                    longest = Mathf.Max(longest, letters);
+                    here + along * half.x, here - along * half.x, here + inside * (2 * half.y + 8), here + along * (2 * half.x + 12),
+                    here - along * (2 * half.x + 12), here + inside * (4 * half.y + 16)
                 }
-
-                sentences.Add((label, arc, new Vector2(3.3f * longest + 6, 9.5f * lines)));
-                Put(label, null);
-                return;
-            }
-        }
-
-        /// <summary>Keeps each sentence on the lowest point of its arc, or under a short one; an arc too short for one shows none.</summary>
-        void PlaceSentences()
-        {
-            if (sentences.Count == 0) return;
-            Camera cam = root.Rig.Cam;
-            Matrix4x4 m = cam.projectionMatrix * cam.worldToCameraMatrix;
-            WarpState w = GraphWarp.Current;
-            float scale = ScreenLayout.LabelScale, wide = cam.pixelWidth;
-            foreach ((LabelSpec label, Arc arc, Vector2 half) in sentences)
-            {
-                // placed by its time and depth under the axis, not by a point in the world: a view that clears its picture of
-                // other layers' labels lets those at the axis be
-                float u = ArcAt(0.5 * (dots[arc.From.Index].S + dots[arc.To.Index].S), w);
-                Vector3 off = arc.Low - GraphWarp.ToWorld(u, 0, 0, w);
-                label.Data = new Vector3(u, off.y / w.YScale, Vector3.Dot(off, GraphWarp.NormalAt(u, w)) / w.RhoScale);
-                Screen(m, GraphWarp.ToWorld(label.Data.x, label.Data.y, label.Data.z, w), wide, cam.pixelHeight, out Vector2 at);
-
-                // on the arc's lowest point, a little aside where the screen ends
-                float edge = (half.x + 14) * scale;
-                Vector2 place = arc.LowAt;
-                if (place.x > 0 && place.x < wide) place.x = Mathf.Clamp(place.x, edge, wide - edge);
-                label.PixelOffset = (place - at) / scale - new Vector2(0, arc.Length < SentenceOnArc * scale ? half.y + 8 : 0);
-                label.Hidden = arc.Length < LeastSentenceArc * scale || arc.Drop < LeastSentenceDrop * scale || arc.Want < 0.3f;
-            }
-
-            root.Labels.MarkDirty();
+            }, null);
         }
 
         /// <summary>Breaks a sentence into lines of about so many letters.</summary>

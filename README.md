@@ -21,8 +21,8 @@ the same? What is the best way? What is likely? What grows? What reaches what?*)
 each piece of a figure one of **255 laws**, from E8 and the light cone to the odds that a firm is still there in ten years. Every
 one has its formula and a function that runs, and all but four a number somebody measured, so that the card says how far off the law
 is ("It says 33,000. Measured 49,000. 33 in 100 too low."). Laws and rules sit in place, models a little loose, guesses hover, and
-the ten that failed lie dark on the ground. Where a cause leads to an effect, the formula of the law at work hangs on the arc between them, and in
-every view one quiet line says how many rules are at work there. The book itself: [Tools/laws](Tools/laws/README.md); what it
+the ten that failed lie dark on the ground. Where the chain of causes runs along the clock, the formula of the law that brought a turning point about stands
+beside it, and in every view one quiet line says how many rules are at work there. The book itself: [Tools/laws](Tools/laws/README.md); what it
 adds up to: [THEORY-4.md](Docs/theory/THEORY-4.md).
 
 ![The rules: five questions, fifteen figures, 255 laws](Docs/images/rules.jpg)

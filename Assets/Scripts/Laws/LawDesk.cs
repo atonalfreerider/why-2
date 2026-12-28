@@ -5,7 +5,7 @@ namespace Why.Laws
 {
     /// <summary>
     /// The book of laws as the app has it open: which law's card is shown, which law the pointer is on. Whoever shows something of a law (the
-    /// roots, an arc, the column of what rules here, the search) asks here and is told here, and knows nothing of the others. Main thread.
+    /// roots, a formula on the clock, the column of what rules here, the search) asks here and is told here, and knows nothing of the others. Main thread.
     /// </summary>
     public static class LawDesk
     {

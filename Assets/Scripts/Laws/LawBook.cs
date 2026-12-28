@@ -52,6 +52,52 @@ namespace Why.Laws
         /// <summary>The stones are estimates, not measured.</summary>
         public bool guess;
         public float[][] line = Array.Empty<float[]>(), points = Array.Empty<float[]>();
+
+        /// <summary>Where the line stands at so far from the left (its points run from left to right); its end beyond them.</summary>
+        public float At(float x)
+        {
+            float[] before = null;
+            foreach (float[] p in line)
+            {
+                if (p == null || p.Length < 2) continue;
+                if (p[0] >= x) return before == null || p[0] <= before[0] ? p[1] : before[1] + (p[1] - before[1]) * (x - before[0]) / (p[0] - before[0]);
+                before = p;
+            }
+
+            return before == null ? 0 : before[1];
+        }
+
+        /// <summary>The line is drawn at this place from the left, or all but: only there can something measured miss it.</summary>
+        public bool Reaches(float x)
+        {
+            float from = float.MaxValue, to = float.MinValue;
+            foreach (float[] p in line)
+            {
+                if (p == null || p.Length < 2) continue;
+                from = Math.Min(from, p[0]);
+                to = Math.Max(to, p[0]);
+            }
+
+            return x >= from - 0.02f && x <= to + 0.02f;
+        }
+
+        /// <summary>A share of the picture's height by which something measured stands off the line, from which the miss is drawn.</summary>
+        public const float SeenMiss = 0.1f;
+
+        /// <summary>Something measured stands visibly off the line.</summary>
+        [JsonIgnore]
+        public bool Misses
+        {
+            get
+            {
+                foreach (float[] p in points)
+                {
+                    if (p != null && p.Length > 1 && Reaches(p[0]) && Math.Abs(p[1] - At(p[0])) > SeenMiss) return true;
+                }
+
+                return false;
+            }
+        }
     }
 
     /// <summary>One old clock a law spoke in: how far it missed, where the best simple guess missed by 100; -1 nearer than that, 0 as near, 1 farther.</summary>

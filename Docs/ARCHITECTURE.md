@@ -349,7 +349,7 @@ about a law is written there. `LawsLayer` reads them and lays them on the **desk
 | `LawCard`, `LawPlot` | the card of a law: formula, sentence, what was said and what was measured, its curve, laws of the same shape, "Go there" |
 | `LawColumn` | "5 rules at work here": what the book lists for this view (`views` in `laws.json`, chosen in `Tools/laws/shown.py`) |
 | `LawUi` | what they share: colours, a formula as a picture (`formulas-0.png`, drawn by `Tools/laws/plates.py`), and `Quiet`, when nothing may show by itself |
-| `Causes/` | on the arcs from cause to effect hangs the formula of the law at work (`steps` in `laws.json`) |
+| `Causes/` | beside a turning point on the curve stands the formula of the law at work (`steps` in `laws.json`) |
 | `Laws/Clocks/` | "Old clocks", a picture of "What next": 39 cases, one class for each kind of picture (`ClocksLine`, `ClocksShare`, `ClocksPairs`, `ClocksMiss`) |
 | `Laws/Stays/` | "Who stays": leaders, chiefs and the richest as heads as solid as their chance to be there still |
 | `Laws/Coming/` | the coming years on the card of a firm or a state |

@@ -22,6 +22,7 @@ namespace Why.UI
         const float ColumnGap = 40f;
         const float RowGap = 7f;
         const float SectionGap = 16f;
+        const float CloseSize = 34f;
 
         readonly UiFade fade;
         readonly RectTransform panel, window, content, leftColumn, rightColumn, thirdColumn;
@@ -32,6 +33,7 @@ namespace Why.UI
         readonly ScrollRect scroll;
         readonly TextMeshProUGUI hint;
         readonly Vector2 hintSize;
+        readonly RectTransform closer;
         readonly float columnsTop, leftHeight, rightHeight, thirdHeight;
         Vector2 canvas;
         bool upright;
@@ -69,6 +71,8 @@ namespace Why.UI
             hint = HudKit.Line(panel, "Hint", "H, ? or Esc to close", Small, HudKit.TextFaint,
                 FontStyles.Normal, TextAlignmentOptions.TopRight);
             hintSize = HudKit.FitText(hint);
+            // the way out in the corner, as the cards have
+            closer = (RectTransform)HudKit.Button(panel, "Close", "\u00D7", 20, () => Show(false)).transform;
 
             columnsTop = PanelPad + titleSize.y + 18;
             window = UiFactory.Rect(panel, "Window");
@@ -413,7 +417,8 @@ namespace Why.UI
             HudKit.PlaceTopLeft(content, 0, 0, new Vector2(width, tall));
             scroll.vertical = seen < tall - 1;
             panel.Place(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(width + 2 * PanelPad, columnsTop + seen + PanelPad));
-            HudKit.PlaceTopLeft(hint.rectTransform, width + PanelPad - hintSize.x, PanelPad, hintSize);
+            HudKit.PlaceTopLeft(closer, width + 2 * PanelPad - CloseSize - 14, 14, new Vector2(CloseSize, CloseSize));
+            HudKit.PlaceTopLeft(hint.rectTransform, width + 2 * PanelPad - CloseSize - 26 - hintSize.x, 14 + 0.5f * (CloseSize - hintSize.y), hintSize);
             panel.localScale = new Vector3(fit, fit, 1);
         }
 

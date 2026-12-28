@@ -145,6 +145,9 @@ namespace Why.Matter
             public Vector3 At;
             public bool Flies;
 
+            /// <summary>How much of its way lies behind it (0..1).</summary>
+            public float Share;
+
             public FacetMesh Facets;
             public MeshRenderer Renderer, Flash;
             public Material Material, FlashMaterial;
@@ -279,10 +282,13 @@ namespace Why.Matter
             return GraphWarp.OnPath(p.x, p.y, GraphStyle.MatterY, warp);
         }
 
-        /// <summary>A name rides along with its body, and is gone with it.</summary>
+        /// <summary>The name of a body that comes slowly is gone this far on its way: what it strikes has names and lines of its own.</summary>
+        const float NameLeaves = 0.72f;
+
+        /// <summary>A name rides along with its body, and is gone with it or before it.</summary>
         bool Ride(Paths p, float alpha)
         {
-            bool hidden = p.Rocks.Count == 0 || p.Target <= 0 || p.Radius <= 0 || alpha < 0.5f || !p.Rocks[0].Flies || !names.There, moved = hidden != p.Rides.Hidden;
+            bool hidden = p.Rocks.Count == 0 || p.Target <= 0 || p.Radius <= 0 || alpha < 0.5f || !p.Rocks[0].Flies || !p.Falls && p.Rocks[0].Share > NameLeaves || !names.There, moved = hidden != p.Rides.Hidden;
             p.Rides.Hidden = hidden;
             if (hidden) return moved;
             p.Rides.Data = p.Rocks[0].At;
@@ -367,6 +373,7 @@ namespace Why.Matter
             bool shown = radius > 0 && alpha > 0;
             float phase = Mathf.Repeat((float)(FlowClock.Seconds / TravelSeconds % 1.0) - rock.Start, 1f), since = phase * TravelSeconds / FlashSeconds;
             float share = rock.Hastens ? 1 - Mathf.Pow(1 - phase, 0.75f) : Mathf.Max((phase - Gone) / (1 - Gone), 0);
+            rock.Share = share;
             rock.Flies = shown && share > 0;
             if (rock.Renderer.enabled != rock.Flies) rock.Renderer.enabled = rock.Flies;
             bool flashes = shown && since < 1;

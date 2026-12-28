@@ -201,11 +201,16 @@ namespace Why.UI
         public static float HeadFoot { get; private set; }
 
         /// <summary>The headline as it stands on the screen now.</summary>
+        static FrontierReadout only;
+
+        /// <summary>The same with other words in the headline: whoever sets a view knows what it will say later.</summary>
+        internal static float FootOf(string words) => only == null ? 0 : HeadFoot + Mathf.Max(only.block, HudKit.Measure(only.sentence.Text, words, only.width).y) - only.tall;
+
         public static string Saying { get; private set; }
         Action ask, wantedAsk;
         float saying, opened, nextLook, seaMoved;
         bool portrait, over, seaDrawn, laid, carded, pathFits = true, placesFit = true;
-        float width = Width, block;
+        float width = Width, block, tall;
 
         // the land the camera looks at, and from how far off it is reached
         int facing = -2;
@@ -225,6 +230,7 @@ namespace Why.UI
         {
             root = graphRoot;
             shade = FrontierUi.CornerShade(shades);
+            only = this;
             head = UiFactory.Rect(parent, "Where");
             back = new FrontierWord(head, "Back", "\u2039  Back to the clock", FrontierUi.Small, FrontierUi.Quiet, () => root.Focus("overview"));
             BackRow = back.Rect;
@@ -501,6 +507,7 @@ namespace Why.UI
 
             float x = 0;
             for (int i = 0; i < crumbs.Length; i++)
+            tall = s.y;
             {
                 bool on = crumbs[i].Rect.gameObject.activeSelf;
                 if (i > 0)

@@ -301,6 +301,12 @@ namespace Why.Frontier
             Rect free = ChainRoot.Free;
             // under the ground is room for a line of words
             if (!ChainRoot.Upright) free = Rect.MinMaxRect(0.10f, 0.135f, 0.90f, 0.93f);
+            else
+            {
+                // under the longest that the headline will say
+                foreach (string words in ChainWords.Told(told)) free.yMax = Mathf.Min(free.yMax, 1 - (UI.FrontierReadout.FootOf(words) + 10) / UiFactory.CanvasSize.y);
+            }
+
             CameraPose pose = ChainRoot.Frame(places, free, ChainRoot.Pitch, 0);
             // where a whole land stands still, the lands lie under the ground
             return ChainLandLayer.Stops ? ChainLandLayer.Room(pose, places, free.yMax - 0.5f, true) : pose;

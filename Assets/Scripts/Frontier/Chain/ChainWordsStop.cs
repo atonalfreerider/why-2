@@ -13,6 +13,12 @@ namespace Why.Frontier
         static int stopDay = -1, stopScene = -1, stopSteps = -1;
         static string stopLine;
 
+        /// <summary>Everything that will be said of a stop, one after the other.</summary>
+        internal static IEnumerable<string> Told(ChainStory of)
+        {
+            for (int k = 0; k < of.Scenes; k++) yield return Say(of.Head(of.From(k)), of.Line(k));
+        }
+
         /// <summary>
         /// What is said of the month shown. While it runs the line above keeps the time at which that became true, or of the last mark that has
         /// gone by since, so that one has the time to read it; at rest it is the month one has chosen.

@@ -46,9 +46,16 @@ namespace Why.Frontier
             if (root == null || root.Rig == null) return;
             CameraRig rig = root.Rig;
             Stands = FrontierRoot.Ready && FrontierRoot.Here && FrontierMode.Now != Mode.Where && !root.TourActive;
-            rig.Body = Stands ? meets : null;
-            rig.Keep = Stands ? keeps : null;
-            if (!Stands) return;
+            if (!Stands)
+            {
+                // (only its own: "The rules" is a flat drawing before the eye and has a hand of its own)
+                if (rig.Body == meets) rig.Body = null;
+                if (rig.Keep == keeps) rig.Keep = null;
+                return;
+            }
+
+            rig.Body = meets;
+            rig.Keep = keeps;
             if (Own || FrontierState.Picked != null || ChainState.Shock != null || FrontierState.Placing || FrontierWalk.Running || ChainScene.Now != Scene.None ||
                 PersonState.Self != null || HudKit.TypingInField() || NextState.Picked != null || NextState.Example != null || NextState.Stop != null) busy = Time.frameCount;
             // a law is pulled aside like a picture, and somebody in the river has handles of their own

@@ -18,7 +18,7 @@ Nearly every equation in the book is one of fifteen kinds, and the kinds answer 
 | **What grows?** | more makes more · growth meets a wall · the fitter are more · two chase each other | lumps in space | yeast, wolves, eyes | cities, chips, fashions |
 | **What reaches what?** | large and near pull · it seeps outward · links decide · size changes the price | gravity | food webs, breath | trade, news, towns |
 
-**They are there from the first moment; what changes is what they rule.** That is how the picture shows it: roots under the Big Bang, fifteen figures, and each plate a law. It is a way of sorting, made by me, and forbids nothing.
+**They are there from the first moment; what changes is what they rule.** That is how the picture shows it: one white E8 under the Big Bang, five branches out of it, and at the end of every twig a law's equation. It is a way of sorting, made by me, and forbids nothing.
 
 One kind appears late: a *game* needs somebody who reckons with the other, so matter has none. And exact laws, never seen to fail where they apply, thin out: 23 of the 27 in the book rule matter, 3 life, and the one in mind is again physics (forgetting costs heat).
 

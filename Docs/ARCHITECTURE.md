@@ -345,7 +345,7 @@ about a law is written there. `LawsLayer` reads them and lays them on the **desk
 
 | Part | What it is |
 | --- | --- |
-| `Laws/Roots/` | the roots under the Big Bang: fifteen figures, one plate for each law (`shapes.json`), their motion, their light, the view `rules` with five nearer looks (`root=` in a list of pictures) |
+| `Laws/Roots/` | one white E8 under the Big Bang and the equations that branch off it: the view `rules` with five nearer looks (`root=` in a list of pictures), small in "Everything" and "Cosmos". `RootsData` reads where each equation, twig and stem stands (`shapes.json`; nothing is laid out in C#), `RootsSheet` makes one mesh of each layout, `RootsLayer` moves them, `RootsLight` runs a light from an equation into the Big Bang |
 | `LawCard`, `LawPlot` | the card of a law: formula, sentence, what was said and what was measured, its curve, laws of the same shape, "Go there" |
 | `LawColumn` | "5 rules at work here": what the book lists for this view (`views` in `laws.json`, chosen in `Tools/laws/shown.py`) |
 | `LawUi` | what they share: colours, a formula as a picture (`formulas-0.png`, drawn by `Tools/laws/plates.py`), and `Quiet`, when nothing may show by itself |

@@ -121,7 +121,7 @@ namespace Why.UI
         readonly TextMeshProUGUI[] tierNames;
         int shownTier = int.MinValue;
 
-        const string RulesWords = "Each piece is one law.";
+        const string RulesWords = "The whiter an equation, the better it is proven.";
         string ownWords;
         readonly UiFade legendFade;
         bool shown = true;
@@ -210,9 +210,16 @@ namespace Why.UI
         /// <summary>The tiers in one line, the laws beside the one that holds; on a screen too narrow for that, under them.</summary>
         bool LayoutTiers()
         {
-            bool all = shownTier < 0 || ownWords != null, below = false;
+            bool all = shownTier < 0, below = false, own = ownWords != null;
             float width = 0;
-            for (int pass = 0; pass < 2; pass++)
+            // where the view says one thing of its own instead, no tier stands there
+            for (int i = 0; i < Tiers.Length; i++)
+            {
+                tierDots[i].gameObject.SetActive(!own);
+                tierNames[i].gameObject.SetActive(!own);
+            }
+
+            for (int pass = 0; pass < 2 && !own; pass++)
             {
                 float x = HudKit.Pad;
                 for (int i = 0; i < Tiers.Length; i++)
@@ -242,7 +249,7 @@ namespace Why.UI
             string laws = below ? Tiers[shownTier].laws : "";
             string reading = ownWords ?? (all ? SpaceWords : laws.Length > 0 ? char.ToUpperInvariant(laws[0]) + laws.Substring(1) : "");
             grammar.gameObject.SetActive(reading.Length > 0);
-            float y = HudKit.Pad + TierRow;
+            float y = own ? HudKit.Pad + 1 - RowGap : HudKit.Pad + TierRow;
             if (reading.Length > 0)
             {
                 grammar.text = reading;
@@ -291,8 +298,7 @@ namespace Why.UI
             }
             else
             {
-                // the universe's key goes by tier (SetTier); "The rules" says one thing of its own under the three, for what it says of
-                // places does not hold there
+                // the universe's key goes by tier (SetTier); in "The rules", which are white, it says what the white means instead
                 string own = id == Why.Laws.RootsFrame.View ? RulesWords : null;
                 if (own == ownWords || tierNames == null) return false;
                 ownWords = own;

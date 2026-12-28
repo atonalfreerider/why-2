@@ -600,6 +600,7 @@
         "epoch:ice_ages"
       ],
       "hold": 14,
+      "side": "right bottom",
       "pictures": [
         "tools-olduvai-chopper",
         "tools-dmanisi-skull",
@@ -1024,6 +1025,7 @@
       "anchor": "smv:us",
       "highlight": [],
       "hold": 15,
+      "side": "left bottom",
       "pictures": [
         "life-and-age-of-woman-1848",
         "life-and-age-of-man-1848"

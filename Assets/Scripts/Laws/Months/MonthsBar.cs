@@ -224,12 +224,12 @@ namespace Why.Laws
         {
             for (int i = 0; i < words.Count; i++)
             {
-                words[i].Rest = i == months.Chosen ? FrontierUi.Bright : FrontierUi.Quiet;
+                words[i].Rest = i == months.Lit ? FrontierUi.Bright : FrontierUi.Quiet;
                 words[i].Tick(dt);
             }
 
-            if (months.Chosen >= words.Count) return;
-            RectTransform at = words[months.Chosen].Rect;
+            if (months.Lit >= words.Count) return;
+            RectTransform at = words[months.Lit].Rect;
             float x = at.anchoredPosition.x + 6, w = at.sizeDelta.x - 12, y = 13 - at.anchoredPosition.y + 2, k = 1 - Mathf.Exp(-14 * dt);
             // from one line of the row to the other it does not slide
             bool there = lineW <= 0 || y != lineY || Mathf.Abs(x - lineX) + Mathf.Abs(w - lineW) < 0.2f;

@@ -94,6 +94,9 @@ namespace Why.Laws
 
         internal int Chosen { get; private set; }
 
+        /// <summary>The word of the row that is lit: a question that was opened from the card of a line stands among the questions.</summary>
+        internal int Lit => FrontierState.Picked?.Data is Plate ? Groups.Length - 1 : Chosen;
+
         internal bool Open { get; private set; }
 
         /// <summary>How much of it is there, 0 to 1: it comes in once, and goes and comes again when another of its pictures is asked for.</summary>

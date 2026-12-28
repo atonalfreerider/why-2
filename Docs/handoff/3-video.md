@@ -52,6 +52,10 @@ Result: `Docs/handoff/scripts/present-walk.json` in the format of `tour_narratio
 close to see women's and men's halves; the coding track changes the flights). Stop 12 `galaxies_split` was reworded on the screen, its spoken words are old. The end no longer leads into the economy but into the present ("It will return, in money, when we reach the economy", `calorie_flow`; the last three stops).
 Walk through all 67 against the pictures of `look.py test` and list every stop where word and picture part. Result: `Docs/handoff/scripts/tour-changes.md`, old words beside new ones. Change `tour_narration.json` only after the owner has read them.
 
+Proposed words for two of them, on paper only, 27 December 2026 (the spoken text in `tour.json` is unchanged):
+- 32 `mammals_radiate`: "With the dinosaurs gone, placental mammals radiated into the empty niches: whales, bats, horses, cats, dogs and primates. The little layered cakes above the tree show who lives on whom: plants below, plant eaters on them, hunters on top."
+- 33 `calorie_flow`: "Plants capture sunlight, and every step up passes on only about a tenth of the energy. So each layer of the cake is a tenth of the one below. Grasses feed moths, moths feed swallows, swallows feed falcons, and very few falcons can live on it."
+
 **V3. Five short films**, 60 to 90 seconds each, as scripts with pictures. Each has one question and one answer:
 - *Who can be pushed out?* Deep and shallow moats, NVIDIA beside TSMC beside OpenAI.
 - *What if it stops?* Electricity, then Taiwan. (Say that it is the worst case: [1-theory.md](1-theory.md), experiment 3.)

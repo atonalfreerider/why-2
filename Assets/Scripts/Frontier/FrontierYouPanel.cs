@@ -596,7 +596,7 @@ namespace Why.Frontier
             Image dot = UiFactory.Panel(back.transform, "Dot", tint, false);
             dot.pixelsPerUnitMultiplier = 2.8f;
             At(dot.rectTransform, 12, 14, 10, 10);
-            TextMeshProUGUI t = HudKit.Line(back.transform, "Name", $"<b>{name}</b>  <color=#{ColorUtility.ToHtmlStringRGB(Soft)}>{price}</color>", Body, Color.white);
+            TextMeshProUGUI t = HudKit.Line(back.transform, "Name", $"<b><cspace=-0.04em>{name}</cspace></b>  <color=#{ColorUtility.ToHtmlStringRGB(Soft)}>{price}</color>", Body, Color.white);
             At(t.rectTransform, 32, 9, Inner - 40, 22);
             TextMeshProUGUI detail = HudKit.Line(back.transform, "Detail", "", Small, Soft);
             detail.textWrappingMode = TextWrappingModes.Normal;

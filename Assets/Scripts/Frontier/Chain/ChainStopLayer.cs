@@ -465,7 +465,7 @@ namespace Why.Frontier
                     name.Said = under;
                     // what is left of it is what one looks for: the less, the stronger the letters
                     bool falls = left < 0.93f;
-                    context.Labels.SetText(name.Spec, left < 0.6f && under[0] == '\u2248' ? $"{ChainWords.Label(name.Node)}\n<size={Second}%><b>{under}</b>" : $"{ChainWords.Label(name.Node)}\n<size={Second}%>{under}");
+                    context.Labels.SetText(name.Spec, left < 0.6f && under[0] == '\u2248' ? $"{ChainWords.Label(name.Node)}\n<size={Second}%><b><cspace=-0.04em>{under}</cspace></b>" : $"{ChainWords.Label(name.Node)}\n<size={Second}%>{under}");
                     name.Spec.Color = left < 0.6f ? Low : falls || under[0] == '\u2248' ? Middle : Whole;
                     changed = true;
                 }

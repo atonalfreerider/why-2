@@ -752,7 +752,7 @@ namespace Why.Frontier
         }
 
         /// <summary>A way's name and price, and beneath it what that means.</summary>
-        static string Named(string name, string price, string meaning) => $"<b>{name}</b> {price}\n<size=80%><color=#D1D6E1>{meaning}</color></size>";
+        static string Named(string name, string price, string meaning) => $"<b><cspace=-0.04em>{name}</cspace></b> {price}\n<size=80%><color=#D1D6E1>{meaning}</color></size>";
 
         /// <summary>"USA,35,40000,900": a land, an age, what they own, who follows them.</summary>
         void ShotYou(string v)

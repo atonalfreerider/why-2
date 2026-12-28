@@ -69,50 +69,49 @@ In a worktree everything works as in the main folder; `look.py build` uses one s
 - The repository is public: nothing from Unity's package samples, no pictures without a free licence, no keys, no private paths.
 - The Editor may be open on the project while you work. Never start a second Unity on the same folder; `look.py` uses its mirror for that reason.
 
-## 5. The packages
+## 5. What is still open
 
-Each package is one session with files of its own, so several can run at the same time. In this order of value:
+The lists of 22 December were worked off on the 27th (order [S28](orders/S28-the-old-lists.md)): of some sixty points about ten stay, most of them small. Each list names what is open first and what was repaired below it, so that nobody repairs it twice. What the parts built since then still lack stands in [new-parts.md](findings/new-parts.md).
 
-| | Package | List | Files it owns | Effort |
+In this order of value:
+
+| | What | List | Files | Effort |
 | --- | --- | --- | --- | --- |
-| **A** | The clock: words and names. Ten faults a stranger meets in the first minutes | [clock.md](findings/clock.md) 1–11, 21, 22 | `UI/Hud*.cs`, `Humans/Bands/*Names*.cs`, `Humans/Lives/`, `Causes/`, `Figures/`, `Core/{LabelSystem,DeepTime,CameraRig}.cs`, `tour.json` (flights only) | medium |
-| **C** | The map: gates of past years, picking a person, the phone, the key | [land.md](findings/land.md), [recolour.md](findings/recolour.md) | `Frontier/*.cs` (not `Chain/`, `Next/`), `UI/Frontier/`, `Core/ViewPresets.cs`, `Fr*.shader` | high |
-| **D** | The Tree: futures on the phone, Escape, stops, pushes | [fate.md](findings/fate.md), [stop.md](findings/stop.md), [shift.md](findings/shift.md), [laws.md](findings/laws.md) | `Frontier/Chain/`, `Ch*.shader` | medium |
-| **G** | Tools and data that lose work or cannot be repeated | [tools.md](findings/tools.md) | `Tools/` | medium |
-| **B** | The clock: bodies, light, small things; first of all "space inside space" at rest | [clock.md](findings/clock.md) 12–20 | `Matter/`, `Director/Genesis.cs`, `Humans/Smv/`, `Humans/Shared/`, `Axis/`, `Domination/`, `WhyStream.shader` | medium |
-| **E** | Time to load, and the cost of a frame | below | any `Upload` that is slow | high |
-| **F** | The headset | below | `Xr/` | high |
+| **1** | **The phone.** The map is a small strip, the present has no list of its rules, the near looks at the rules use only the middle of the screen. Then an hour with a real one | [land.md](findings/land.md) 1, [new-parts.md](findings/new-parts.md) | `Frontier/FrontierView.cs`, `Laws/LawColumn.cs`, `Laws/Roots/RootsLayer.cs` | high |
+| **2** | **Formulas where there are none.** "Life", "Civilizations" and "Everything" show no law on their long arcs: it needs a law for each arc, no code | [new-parts.md](findings/new-parts.md) | `Tools/laws/links.json`, `links.py` | medium |
+| **3** | **The older economy scene.** Its people are heads now; its ladder, its bedrock, "Where do you stand?" and its overview are still drawn in many lines. It needs an order first ([1-theory.md](1-theory.md)), then hands | [new-parts.md](findings/new-parts.md) | `Economy/Layers/` | high |
+| **4** | What is left on the clock, the map and the Tree | [clock.md](findings/clock.md), [land.md](findings/land.md), [recolour.md](findings/recolour.md), [fate.md](findings/fate.md), [stop.md](findings/stop.md), [tools.md](findings/tools.md) | as named there | medium |
+| **5** | The headset | below | `Xr/` | high |
 
-Packages A and C both touch `UI/HudHelp.cs` and `UI/HudViews.cs` now and then: whoever comes second rebases.
+### Speed: where it stands
+Measured on 27 December 2026 on the owner's computer with nothing else running, three starts each: **2.8 to 3.3 seconds** until the first picture, against 4.2 to 4.5 for the build of 22 December. The files are read after 0.05 s, all is prepared after 2.4 to 2.8 s, the uploads take 1.3 s together. With other programs at work it takes two to three times as long.
 
-### E. Speed
-The app loads in about 5 seconds on the owner's computer when nothing else runs; before the redesign it was about 2. Two uploads stand out: `NextLayer.Upload` (≈520 ms) and `SmvStage.Upload` (≈240 ms); the log names every step over 50 ms.
-1. Measure on a quiet machine (`uptime` before and after), three runs, one at a time. Write down every layer's Prepare and Upload before you change anything.
-2. The largest first. What usually helps: read JSON in `Prepare`; build a panel when it is first opened; fill meshes from NativeArrays once; do nothing twice.
-3. Then the frame: 8 ms at rest and 11 ms at worst at 1920 by 1080, nothing allocated while nothing changes. Look first for what works every frame though nothing changed (the panel of the futures is one).
-4. **Nothing on the screen may change**: the same list before and after, compared picture by picture.
+- The dearest to prepare: the money and the ground of the map (1.1 to 1.4 s each, side by side), then the futures, the reading of the cards, power and "What next" (0.7 to 1.0 s). The dearest uploads: `SmvStage` (70 to 180 ms), `FrontierGroundLayer` (100 to 250 ms), `ChainWoodLayer` (about 110 ms), `PopularCloudsLayer` (140 ms). The log names every step over 50 ms.
+- A layer with `Needs` begins as soon as the things it names are shared, instead of waiting for its whole tier: that is where most of the time came from. `slow=1` in a list of pictures writes every frame over 40 ms into the log with what was at work.
+- What stopped the app for long and is mended: the names of the rules (2.2 s, letters drawn one by one on the first look) and the names of the Tree behind a person.
+- The Tree at rest takes 1.5 to 1.9 ms at its slowest frame. **Not measured on a quiet machine:** the map with a company open, "What next", the scene "Your life", the opening film.
+- **Nothing on the screen may change** when you make something faster: the same list before and after, compared picture by picture.
 
-### F. The headset
+### The headset
 Never tried on a device since the redesign. `Tools/build-quest.sh` makes the APK; the owner has to put on the headset. Until then only `-xr -xrmenu` on the desktop shows its menu (list `hands.txt`). Known gaps: `FrCheck.shader` lacks the macros for two eyes;
-the pictures of the Tree were tuned for a flat screen.
+the pictures of the Tree, the rules and the heads were tuned for a flat screen.
 
 ## 6. Loose ends
 
 From the builders' own notes, not checked again. Take one when you are in the file anyway.
 
-- Shader warnings: `ChMoatStem.shader:104`, `ChFateWood.shader:93`. Deprecated call: `NextLayer.cs:480` (`FindAnyObjectByType`).
+- Warnings in the build, all harmless: a slow whole-number modulus in `WhyChain.hlsl:56, 69` (seen in `ChCut`, `ChFateWood`, `ChMoatStem`), `ChLawLight.shader:92`, `ChWood.shader:88, 298`; `PnRiver.shader:102`; in C# unused or old names in `LandStyle.cs:317`, `HillCloseUpLayer.cs:63, 70`, `HillWaveLayer.cs:790, 903`, `LandLegend.cs:44`, `Economy/UI/PersonPanel.cs:288`, `PlayerPanel.cs:150`, `PersonMade.cs:88`.
 - `MoatCup.cs` shares one `MaterialPropertyBlock`. `ChSap.hlsl` keeps functions for an older shape.
-- Words in bold stand too close: `FrontierWalk.cs:194`, `ChainLawPanel.cs:208, 685`, `ChainMoatLayer.cs:127`, `ChainOwners.cs:689`, `PersonWords.cs:198`, `ChainFateWords.cs:46`, `ChainFolkLayer.cs:29`, `ChainGuide.cs:133`, `ChainFateLayer.cs:372`.
-- British spelling here and there: favour, licence, neighbours, aluminium, tyres, centres.
+- Bold words are drawn thicker, not cut anew, and stand too far apart without `<cspace=-0.04em>`: a new bold sentence needs it, a single number does not.
+- British spelling holds in the newer data; the older economy scene's data still have American words.
 - The hairdresser's "At work" lands on shops. A card's "more" ("What nobody writes down", `ChainWords.Plain`) was never looked at.
 - Ships' lanes cross the edge of the land on Vulkan (`FrWall.shader`, `Mark`).
 - Flights from the map to the Tree and to a person take six seconds and more. "Show me how" stands close to the golden ring on the phone.
-- Names on the map of 2045 overlap; on the phone the map's headline lies over the clock's blue strands. "Turkey to Central Asia" is called "Rest of Europe" in 1985 and 1990.
+- "Turkey to Central Asia" is called "Rest of Europe" in 1985 and 1990; on the phone the map's headline lies over the clock's blue strands.
 - Search ranks by the beginning of a word, not by importance. A click on Australia from the clock does not open the present. Seven cities share a place on the map.
-- How the names on the Tree look for places: an unfinished rework lies in [design/names-on-the-tree.patch](design/names-on-the-tree.patch) (`git apply`; it still fitted on 22 December). It asks a long name piece by piece what lies behind it, lets the names with only bad places choose
+- How the names on the Tree look for places: an unfinished rework lies in [design/names-on-the-tree.patch](design/names-on-the-tree.patch), made against the state of 22 December (the file has changed since). It asks a long name piece by piece what lies behind it, lets the names with only bad places choose
   first, and moves a name half a step to each side. Never judged against what is there now: take pictures with `Tools/look/lists/tree.txt` before and after, and drop it if one cannot tell which is better.
 - Input falls back to the mouse only: `FrontierPointer` could take `Touchscreen.current` where there is no mouse.
-- `CompileCheck_*.csproj` in the root are left over from an older tool.
 
 ## 7. Orders from the other tracks
 

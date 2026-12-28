@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 using Why.Economy.Data;
+using Why.Economy.Layers;
 using Why.Economy.Model;
 using Why.Humans;
 using Why.Humans.Smv;
@@ -344,45 +345,9 @@ namespace Why.Economy.UI
 
         void FillDrives(EconomicLives lives, EconomyData data, int person, int year)
         {
-            float[] d = new float[5], f = new float[5];
-            if (!lives.DriveWeights(person, year, d, f))
-            {
-                Wants = Fears = "";
-                return;
-            }
-
-            Wants = TopOf(d, LivesInputs.DesireIds, data.Psyche?.Desires);
-            Fears = TopOf(f, LivesInputs.FearIds, data.Psyche?.Fears);
-        }
-
-        /// <summary>The strongest drives of a pole: "Shelter 31%  ·  Food 24%  ·  Sex 18%".</summary>
-        static string TopOf(float[] weights, string[] ids, List<Drive> names)
-        {
-            int n = Math.Min(weights.Length, ids.Length);
-            int[] order = new int[n];
-            for (int i = 0; i < n; i++) order[i] = i;
-            Array.Sort(order, (a, b) => weights[b].CompareTo(weights[a]) != 0 ? weights[b].CompareTo(weights[a]) : a.CompareTo(b));
-            StringBuilder sb = new StringBuilder();
-            for (int i = 0; i < Math.Min(TopDrives, n); i++)
-            {
-                if (i > 0) sb.Append("  \u00B7  ");
-                sb.Append(DriveName(ids[order[i]], names)).Append(' ').Append(Pct(weights[order[i]]));
-            }
-
-            return sb.ToString();
-        }
-
-        static string DriveName(string id, List<Drive> names)
-        {
-            if (names != null)
-            {
-                foreach (Drive d in names)
-                {
-                    if (d != null && d.Id == id && !string.IsNullOrEmpty(d.Name)) return d.Name;
-                }
-            }
-
-            return id.Length > 0 ? char.ToUpperInvariant(id[0]) + id.Substring(1) : id;
+            MindState mind = MindState.Of(lives, person, year);
+            Wants = mind != null ? Drives.Top(mind, false, PersonFacts.TopDrives) : "";
+            Fears = mind != null ? Drives.Top(mind, true, PersonFacts.TopDrives) : "";
         }
 
         void FillLife(EconomicLives lives, int person, int first, int last)
@@ -942,34 +907,15 @@ namespace Why.Economy.UI
                 return count>0?(float)(value/count):0;
             }
 
-            // the strongest desires and fears: the members' mean drive weights
-            float[] d = new float[5], fr = new float[5], ds = new float[5], fs = new float[5];
-            int n = 0;
+            // the strongest desires and fears, as the group's mind is drawn
             if (lives != null && lives.Ready)
             {
-                foreach (int person in p.Adults)
-                {
-                    if (!lives.DriveWeights(person, year, d, fr)) continue;
-                    for (int k = 0; k < 5; k++)
-                    {
-                        ds[k] += d[k];
-                        fs[k] += fr[k];
-                    }
-
-                    n++;
-                }
-            }
-
-            if (n > 0)
-            {
-                for (int k = 0; k < 5; k++)
-                {
-                    ds[k] /= n;
-                    fs[k] /= n;
-                }
-
-                Wants = Top(ds, LivesInputs.DesireIds, data.Psyche?.Desires);
-                Fears = Top(fs, LivesInputs.FearIds, data.Psyche?.Fears);
+                var scenario = PlayerMindProgram.Active;
+                int index = Array.IndexOf(all, p);
+                var state = scenario != null && index >= 0 && scenario.Players.Length == all.Length ? scenario.Players[index] : null;
+                MindState mind = MindState.Of(lives, p, year, state);
+                Wants = Drives.Top(mind, false, PersonFacts.TopDrives);
+                Fears = Drives.Top(mind, true, PersonFacts.TopDrives);
             }
 
             StringBuilder m = new StringBuilder("Modes of thought (population shares of waking time, not modeled per player): ");
@@ -983,26 +929,6 @@ namespace Why.Economy.UI
             Modes = m.ToString();
             Family = "Married " + Land.LandFacts.Percent(p.Married) + Dot + "with children " + Land.LandFacts.Percent(p.WithKids) + Dot +
                      "mean age " + p.Age.ToString("0", Ci);
-        }
-
-        static string Top(float[] weights, string[] ids, List<Drive> names)
-        {
-            int[] order = { 0, 1, 2, 3, 4 };
-            Array.Sort(order, (a, b) => weights[b] != weights[a] ? weights[b].CompareTo(weights[a]) : a.CompareTo(b));
-            StringBuilder sb = new StringBuilder();
-            for (int i = 0; i < 3; i++)
-            {
-                if (i > 0) sb.Append(Dot);
-                string id = ids[order[i]], name = id;
-                foreach (Drive dr in names ?? new List<Drive>())
-                {
-                    if (dr != null && dr.Id == id && !string.IsNullOrEmpty(dr.Name)) name = dr.Name;
-                }
-
-                sb.Append(name).Append(' ').Append(PersonFacts.Pct(weights[order[i]]));
-            }
-
-            return sb.ToString();
         }
 
         // ------------------------------------------------------------------ society

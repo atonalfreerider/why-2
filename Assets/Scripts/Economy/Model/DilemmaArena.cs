@@ -45,6 +45,8 @@ namespace Why.Economy.Model
         /// <summary>The person's payoff points over the matches, against mutual defection (P a round with everyone).</summary>
         public double Points { get; private set; }
         public double Dividend { get; private set; }
+        /// <summary>Whether the slip is one mistake in a peace: both cooperated with each other in the round before it.</summary>
+        public readonly bool Mistake;
         readonly int seed;
         Random rng;
 
@@ -52,6 +54,13 @@ namespace Why.Economy.Model
         {
             Strategy = strategy; Seats = seats; Pay = pay; this.seed = seed;
             SlipSeat = Math.Max(0, Array.FindIndex(seats, s => s.Role == "Coworker"));
+            Reset();
+            // every match plays the same, so the one before the screen tells what the slip will break
+            for (int r = 0; r < SlipRound; r++) Step();
+            Seat slip = seats[SlipSeat];
+            Mistake = slip.MyMoves[SlipRound - 1] == PdMove.Cooperate && slip.TheirMoves[SlipRound - 1] == PdMove.Cooperate;
+            Points = Dividend = 0;
+            Total = 0;
             Reset();
         }
 

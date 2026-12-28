@@ -32,13 +32,12 @@ namespace Why.Economy.Layers
 
         static readonly int Key = EconomyEmphasis.Key("hills.mind");
 
-        static float Id => EconomyEmphasis.Id(Key);
-
         // ------------------------------------------------------------------ the two layouts (pixels, y down)
 
         sealed class Layout
         {
             public Vector2 Size, Title, Small, WantHead, FearHead, Head;    // Head: across, and the neck's cut
+            public float SentenceWide;
             public float HeadHigh, Bowl, Blade, Stream, StreamAt, PlateWide, Words;
             public Vector2[] Want, Tip, Toward;                             // toward: from the point of a blade to its foot
             public Vector2[] Spend, Borrowed;
@@ -54,7 +53,7 @@ namespace Why.Economy.Layers
 
         static readonly Layout Wide = new Layout
         {
-            Size = P(1920, 1080), Title = P(960, 178), Small = P(960, 217), TitleWide = 1000,
+            Size = P(1920, 1080), Title = P(960, 174), Small = P(960, 211), TitleWide = 1000, SentenceWide = 1100,
             FearHead = P(250, 250), WantHead = P(1690, 250),
             Head = P(950, 795), HeadHigh = 500, Bowl = 1, Blade = 1, Words = 1,
             // food, company, law, shelter, sex
@@ -63,18 +62,18 @@ namespace Why.Economy.Layers
             Tip = new[] { P(748, 626), P(800, 392), P(778, 674), P(768, 462), P(796, 778) },
             Toward = new[] { Way(-9), Way(40), Way(-27), Way(19), Way(-44) },
             Stream = 74, StreamAt = 537,
-            Spend = new[] { P(815, 537), P(930, 590), P(1070, 700), P(1215, 790), P(1310, 900), P(1350, 1020) },
-            Saved = new[] { P(815, 560), P(808, 700), P(840, 790), P(940, 800), P(1012, 850) },
+            Spend = new[] { P(815, 537), P(930, 590), P(1070, 700), P(1215, 790), P(1320, 885), P(1372, 975) },
+            Saved = new[] { P(815, 560), P(808, 700), P(840, 790), P(940, 800), P(975, 824) },
             Borrowed = new[] { P(1940, 900), P(1700, 900), P(1500, 900), P(1270, 780), P(1070, 700) },
             Owes = P(850, 952), Owns = P(975, 952), PlateWide = 98, Unit = P(948, 975), OwesWord = P(789, 934), OwnsWord = P(1046, 934),
-            SavesAt = P(1062, 884), SpendsAt = P(1525, 957), BorrowsAt = P(1690, 852),
-            Bounds = Rect.MinMaxRect(150, 165, 1850, 990)
+            SavesAt = P(1062, 884), SpendsAt = P(1525, 940), BorrowsAt = P(1690, 852),
+            Bounds = Rect.MinMaxRect(105, 160, 1865, 990)
         };
 
         static readonly Layout Tall = new Layout
         {
-            Size = P(1080, 2160), Title = P(540, 455), Small = P(540, 500), TitleWide = 1030,
-            FearHead = P(170, 560), WantHead = P(905, 560),
+            Size = P(1080, 2160), Title = P(540, 455), Small = P(540, 500), TitleWide = 1030, SentenceWide = 1030,
+            FearHead = P(170, 522), WantHead = P(905, 522),
             Head = P(535, 1055), HeadHigh = 390, Bowl = .74f, Blade = .72f, Words = 1,
             Want = new[] { P(930, 985), P(950, 850), P(840, 1100), P(905, 715), P(775, 640) },
             Tip = new[] { P(378, 940), P(420, 705), P(398, 1005), P(392, 790), P(440, 1062) },
@@ -138,6 +137,12 @@ namespace Why.Economy.Layers
 
         const int Numbers = 16;
 
+        /// <summary>How far the head turns by itself toward what it looks at, degrees across and up (Head), and how far a
+        /// blade's point stays off its outline at rest, of which the hand's breadth it comes closer is <see cref="Reach"/>.</summary>
+        static readonly float[] SwingAcross = { -14, -7, 0, 7, 14 }, SwingUp = { -6, 0, 6 };
+        const float Off = 62, Reach = 42, PileStep = 10.6f, FadeOver = 150;
+        const int PileHigh = 12;
+
         ScreenStage stage;
         GameObject content;
         Head head;
@@ -146,7 +151,14 @@ namespace Why.Economy.Layers
         CutPiece splinterRose, splinterIce, money, piles;
         readonly Cut cut = new Cut();
         readonly TextMeshPro[] item = new TextMeshPro[10];
-        TextMeshPro title, small, sentence, wantHead, fearHead, saves, spends, borrows, owns, owes, unit;
+        TextMeshPro title, small, what, sentence, wantHead, fearHead, saves, spends, borrows, owns, owes, unit;
+        readonly Vector2[] tip = new Vector2[5], savedWay = new Vector2[5];
+        readonly int[] parts = new int[10];
+        Vector3 tipsEye;
+        Vector2 brow;
+        float openLeft, openRight, heldPer;
+        int heldPlayer = -1;
+        bool paysBack;
         int[] shards;
         readonly float[] flash = new float[HeadShapes.Shards];
         Transform[] texts;
@@ -163,7 +175,6 @@ namespace Why.Economy.Layers
         int seenPerson = -2, seenPlayer = -2, seenRevision = -2, iceShown = -1;
         float seenAlpha = -1;
         int hover = -1, hoverShown = -2, lastEvent = -1, event_ = -1;
-        readonly bool[] dirtyRoads = new bool[5];
 
         public override void Prepare(GraphContext ctx) { }
 
@@ -212,6 +223,22 @@ namespace Why.Economy.Layers
                 glide = Mathf.Min(glide, .999f);
             }
 
+            // the blades' points keep off the head wherever it turns, as it is seen from the view's pose
+            if (turned || (stage.Eye - tipsEye).sqrMagnitude > 400)
+            {
+                Tips();
+                glide = Mathf.Min(glide, .999f);
+            }
+
+            // the streams begin and end inside what is open of the screen
+            float left = stage.Open.xMin, right = stage.Open.xMax;
+            if (Mathf.Abs(left - openLeft) > 4 || Mathf.Abs(right - openRight) > 4)
+            {
+                openLeft = left;
+                openRight = right;
+                glide = Mathf.Min(glide, .999f);
+            }
+
             if (glide < 1 || turned || first)
             {
                 glide = first ? 1 : Mathf.Min(1, glide + GraphTime.Delta / Glide);
@@ -233,6 +260,8 @@ namespace Why.Economy.Layers
             var lives = LandService.Model.Lives;
             var players = snapshot.Players.Players;
             MindState m = EconomyState.Person >= 0 ? MindState.Of(lives, EconomyState.Person, snapshot.Year) : null;
+            bool running = false;
+            int player = -1;
             if (m != null) m.Title = "Synthetic person #" + EconomyState.Person + ", " + snapshot.Year;
             else
             {
@@ -241,7 +270,11 @@ namespace Why.Economy.Layers
                 var scenario = PlayerMindProgram.Active;
                 var state = scenario != null && scenario.Players.Length == players.Length ? scenario.Players[index] : null;
                 m = MindState.Of(lives, p, snapshot.Year, state);
-                m.Title = Who(p) + ", " + (state != null && scenario.Steps > 0 ? "what if, " + scenario.Year : snapshot.Year.ToString(CultureInfo.InvariantCulture));
+                running = state != null && scenario.Steps > 0;
+                // a fear or a reason tried but not yet run is already not what was measured
+                bool tried = running || state != null && (Mathf.Abs(state.Fear - p.Fear) > .001f || Mathf.Abs(state.Reason - p.Reason) > .001f);
+                m.Title = Who(p) + ", " + (tried ? "what if, " : "") + (running ? scenario.Year : snapshot.Year).ToString(CultureInfo.InvariantCulture);
+                player = index;
             }
 
             mind = m;
@@ -256,7 +289,13 @@ namespace Why.Economy.Layers
             to[11] = m.Spend;
             to[12] = m.Save;
             to[13] = m.Borrow;
-            double per = PerPlate(Math.Max(m.Assets, m.Debt));
+            // while the same group's scenario runs, a plate keeps its worth: a second pile stands beside the first
+            double most = Math.Max(m.Assets, m.Debt), per = PerPlate(most);
+            if (running && player == heldPlayer && heldPer > 0 && most / heldPer <= 2 * PileHigh) per = heldPer;
+            heldPer = (float)per;
+            heldPlayer = player;
+            // what a scenario saves while something is still owed has all gone to what is owed (PlayerMindProgram.Step)
+            paysBack = running && m.Saving > 0 && m.Debt > .0005;
             to[14] = (float)(m.Assets / per);
             to[15] = (float)(m.Debt / per);
             if (first) from = to;
@@ -265,13 +304,15 @@ namespace Why.Economy.Layers
             title.text = m.Title;
             Fit(title, 32, layout ?? Wide);
             small.text = "reason " + Of100(m.Reason) + " · the future " + Of100(m.Future) + " · dreams " + Of100(m.Fantasy) + ", of 100";
-            for (int k = 0; k < 10; k++) item[k].text = Drives.Word(k >= 5, k % 5) + " " + Of100(to[k]);
+            Drives.Parts(m, parts);
+            for (int k = 0; k < 10; k++) item[k].text = Drives.Word(k >= 5, k % 5) + " " + parts[k].ToString(CultureInfo.InvariantCulture);
             spends.text = "Spends " + Money(m, m.Spending) + " a year";
-            saves.text = m.Saving <= 0 ? "" : "Saves " + (m.Group ? Money(m, m.Saving) : PersonLife.Pct(m.Save));
+            saves.text = m.Saving <= 0 ? "" : (paysBack ? "Pays back " : "Saves ") + Money(m, m.Saving);
             borrows.text = m.Saving >= 0 ? "" : "Borrows " + Money(m, -m.Saving);
             owns.text = "Owns " + Money(m, m.Assets);
             owes.text = "Owes " + Money(m, m.Debt);
-            unit.text = Math.Max(m.Assets, m.Debt) > 0 ? "one plate is " + Money(m, per) : "";
+            unit.text = most > 0 ? "one plate is " + Money(m, per) : "";
+            if (layout != null) PlaceWords();
             hoverShown = -2;
         }
 
@@ -296,11 +337,13 @@ namespace Why.Economy.Layers
 
         static string Of100(float share) => Mathf.RoundToInt(100 * Mathf.Clamp01(share)).ToString(CultureInfo.InvariantCulture);
 
+        /// <summary>A group's money (the model's billions) in the unit that reads best.</summary>
         static string Money(MindState m, double v)
         {
             if (!m.Group) return PersonLife.Money(v);
-            if (v < .05) return "$0";
-            return "$" + v.ToString(v >= 9.95 ? "N0" : "0.0", LandFacts.Ci) + " billion";
+            if (v >= 999.5) return "$" + (v / 1000).ToString(v >= 9995 ? "N1" : "0.00", LandFacts.Ci) + " trillion";
+            if (v >= .9995) return "$" + v.ToString(v >= 9.95 ? "N0" : "0.0", LandFacts.Ci) + " billion";
+            return v >= .0005 ? "$" + (1000 * v).ToString("N0", LandFacts.Ci) + " million" : "$0";
         }
 
         /// <summary>What one plate of the piles is: the least of 1, 2 or 5 times a power of ten with at most twelve plates
@@ -342,10 +385,15 @@ namespace Why.Economy.Layers
             money = new CutPiece(content.transform, "Money");
             money.Mesh.MarkDynamic();
             piles = new CutPiece(content.transform, "Owned and owed");
+            for (int k = 0; k < 5; k++) meshes.Add(road[k].Mesh);
+            meshes.Add(money.Mesh);
+            meshes.Add(piles.Mesh);
 
             for (int k = 0; k < 10; k++) item[k] = stage.Label(k < 5 ? "Want words" : "Fear words", 26, Words, TextAlignmentOptions.Center);
             title = stage.Label("Who", 32, Words, TextAlignmentOptions.Center);
             small = stage.Label("Reason", 23, Grey, TextAlignmentOptions.Center);
+            what = stage.Label("What the numbers are", 21, Grey, TextAlignmentOptions.Center);
+            what.text = "wants and fears: parts of 100 of what moves them";
             sentence = stage.Label("Sentence", 22, Words, TextAlignmentOptions.Top);
             sentence.textWrappingMode = TextWrappingModes.Normal;
             sentence.rectTransform.pivot = new Vector2(.5f, 1);
@@ -405,19 +453,52 @@ namespace Why.Economy.Layers
 
         void Put(TextMeshPro t, Vector2 at) => t.transform.localPosition = V(at);
 
+        /// <summary>A blade's point, pushed out along its own way until it is clear of the head wherever the head turns.</summary>
+        void Tips()
+        {
+            tipsEye = stage.Eye;
+            Vector3 at = V(layout.Head) + new Vector3(0, -shape.Foot * headSize, 0);
+            for (int k = 0; k < 5; k++) tip[k] = layout.Tip[k];
+            var push = new float[5];
+            foreach (float across in SwingAcross)
+            foreach (float up in SwingUp)
+            {
+                Quaternion turned = Quaternion.Euler(0, Turn, 0) * Quaternion.Euler(-up, across, 0);
+                foreach (int[] f in shape.Facets)
+                    for (int e = 0; e < 6; e++)
+                    {
+                        // the corners and the middles of the sides
+                        Vector3 local = e < 3 ? shape.Points[f[e]] : .5f * (shape.Points[f[e - 3]] + shape.Points[f[(e - 2) % 3]]);
+                        Vector2 on = stage.Seen(at + turned * local * headSize);
+                        for (int k = 0; k < 5; k++)
+                        {
+                            Vector2 d = on - layout.Tip[k];
+                            float along = Vector2.Dot(d, layout.Toward[k]), aside = d.sqrMagnitude - along * along;
+                            if (aside < Off * Off) push[k] = Mathf.Max(push[k], along + Mathf.Sqrt(Off * Off - aside));
+                        }
+                    }
+            }
+
+            for (int k = 0; k < 5; k++) tip[k] += layout.Toward[k] * push[k];
+            brow = Mark(shape.Brow);
+        }
+
         void PlaceWords()
         {
             Put(title, layout.Title);
             Put(small, layout.Small);
-            Put(sentence, layout.Small + new Vector2(0, -16));
-            sentence.rectTransform.sizeDelta = new Vector2(layout.TitleWide, 80);
+            Put(what, layout.Small + new Vector2(0, 30));
+            Put(sentence, layout.Small + new Vector2(0, -14));
+            sentence.rectTransform.sizeDelta = new Vector2(layout.SentenceWide, 80);
             Put(wantHead, layout.WantHead);
             Put(fearHead, layout.FearHead);
             Put(saves, layout.SavesAt);
             Put(spends, layout.SpendsAt);
             Put(borrows, layout.BorrowsAt);
-            Put(owns, layout.OwnsWord);
-            Put(owes, layout.OwesWord);
+            // past twelve plates a second pile stands beside the first, outward
+            float beside = layout.PlateWide + 10;
+            Put(owns, layout.OwnsWord + new Vector2(to[14] > PileHigh + .02f ? beside : 0, 0));
+            Put(owes, layout.OwesWord - new Vector2(to[15] > PileHigh + .02f ? beside : 0, 0));
             Put(unit, layout.Unit);
             if (mind != null) Fit(title, 32, layout);
         }
@@ -431,7 +512,7 @@ namespace Why.Economy.Layers
         /// <summary>The road from the brow to a bowl: t from 0 (brow) to 1.</summary>
         Vector2 Road(int k, float t)
         {
-            Vector2 a = Mark(shape.Brow) + new Vector2(16, (layout.Want[k].y - Mark(shape.Brow).y) * .05f);
+            Vector2 a = brow + new Vector2(10, (layout.Want[k].y - brow.y) * .05f);
             Vector2 c = layout.Want[k] + new Vector2(-BowlRadius(k) - 10, 4);
             Vector2 b = new Vector2(Mathf.Lerp(a.x, c.x, .42f), Mathf.Lerp(a.y, c.y, .80f));
             float u = 1 - t;
@@ -453,9 +534,9 @@ namespace Why.Economy.Layers
                 blade[k].At.localScale = new Vector3(length, length, length);
                 // the blade's point looks along +x: turned to look back at the head
                 blade[k].At.localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(toward.y, -toward.x) * Mathf.Rad2Deg);
-                blade[k].At.localPosition = V(layout.Tip[k]);
-                Vector2 foot = layout.Tip[k] + toward * (length + 12);
-                bool above = layout == Tall || k == 1;
+                blade[k].At.localPosition = V(tip[k]);
+                Vector2 foot = tip[k] + toward * (length + 12);
+                bool above = layout == Tall;
                 TextMeshPro word = item[5 + k];
                 ScreenStage.Align(word, above ? TextAlignmentOptions.Center : TextAlignmentOptions.Right);
 
@@ -532,8 +613,8 @@ namespace Why.Economy.Layers
 
         /// <summary>A flat stream of cut strands, <paramref name="wide"/> across, along the path sampled into <see cref="path"/>;
         /// of its strands <paramref name="ice"/> are ice and the others <paramref name="tier"/>. <paramref name="aside"/>
-        /// moves it across its own way.</summary>
-        void Strands(float wide, float ice, Color tier, float aside)
+        /// moves it across its own way; at an end that would be cut in the air it thins out over a few strands.</summary>
+        void Strands(float wide, float ice, Color tier, float aside, bool fadeIn = false, bool fadeOut = false)
         {
             if (wide < 1) return;
             run[0] = 0;
@@ -555,12 +636,17 @@ namespace Why.Economy.Layers
                     if (j <= i) continue;
                     Vector2 a = path[i], b = path[j], da = Tangent(i), db = Tangent(j), na = new Vector2(-da.y, da.x), nb = new Vector2(-db.y, db.x);
                     Vector2 along = (b - a).normalized * 1.5f;
-                    float lean = ((s + i / Piece) & 1) == 0 ? 2.5f : -2.5f;
-                    Vector3 p0 = V(a + na * (across - .5f * broad) + along, lean), p1 = V(a + na * (across + .5f * broad) + along, -lean),
-                        p2 = V(b + nb * (across + .5f * broad) - along, -lean), p3 = V(b + nb * (across - .5f * broad) - along, lean);
+                    float lean = ((s + i / Piece) & 1) == 0 ? 2.5f : -2.5f, middle = .5f * (run[i] + run[j]), there = 1;
+                    if (fadeIn) there = Mathf.Min(there, middle / FadeOver);
+                    if (fadeOut) there = Mathf.Min(there, (run[Samples] - middle) / FadeOver);
+                    there = Mathf.Clamp(there, .08f, 1);
+                    c.a = there;
+                    float half = .5f * broad * Mathf.Lerp(.4f, 1, there);
+                    Vector3 p0 = V(a + na * (across - half) + along, lean), p1 = V(a + na * (across + half) + along, -lean),
+                        p2 = V(b + nb * (across + half) - along, -lean), p3 = V(b + nb * (across - half) - along, lean);
                     float f0 = run[i] / 330 + s * .13f, f1 = run[j] / 330 + s * .13f;
-                    cut.Tri(p0, p1, p2, c, new Vector3(.25f, 0, 0), new Vector3(f0, f0, f1), .45f, .9f);
-                    cut.Tri(p0, p2, p3, c, new Vector3(.25f, 0, 0), new Vector3(f0, f1, f1), .45f, .9f);
+                    cut.Tri(p0, p1, p2, c, new Vector3(.25f, 0, 0), new Vector3(f0, f0, f1), .45f, .9f * there);
+                    cut.Tri(p0, p2, p3, c, new Vector3(.25f, 0, 0), new Vector3(f0, f1, f1), .45f, .9f * there);
                 }
             }
         }
@@ -577,21 +663,29 @@ namespace Why.Economy.Layers
             cut.Clear();
             cut.Fill = .1f;
             float w = layout.Stream, ice = now[10], spend = now[11], save = now[12], borrow = now[13];
-            // income comes in level at the nape
-            Vector2 nape = new Vector2(layout.Spend[0].x, layout.StreamAt);
-            for (int i = 0; i <= Samples; i++) path[i] = Vector2.Lerp(new Vector2(-40, layout.StreamAt), nape, i / (float)Samples);
-            Strands(w, ice, Rose, 0);
+            // income comes in level at the nape, from where the screen (or the panel at its side) begins
+            Vector2 nape = new Vector2(layout.Spend[0].x, layout.StreamAt), from = new Vector2(Mathf.Clamp(openLeft - 10, -40, nape.x - 200), layout.StreamAt);
+            for (int i = 0; i <= Samples; i++) path[i] = Vector2.Lerp(from, nape, i / (float)Samples);
+            Strands(w, ice, Rose, 0, true);
             // spent: on through the head and out under the chin
             Sample(layout.Spend);
-            Strands(w * spend, ice, Rose, 0);
-            // saved: down at the back of the neck, to the pile of what they own
-            Sample(layout.Saved);
+            Strands(w * spend, ice, Rose, 0, false, true);
+            // saved: down at the back of the neck, to the top of the pile it feeds: what they own, or what they pay back
+            Vector2 foot = paysBack ? layout.Owes : layout.Owns;
+            int high = Mathf.CeilToInt(Mathf.Min(PileHigh, paysBack ? now[15] : now[14]) - .02f);
+            Vector2 onTop = foot - new Vector2(0, high > 0 ? (high - 1) * PileStep + 10 : 0);
+            Array.Copy(layout.Saved, savedWay, savedWay.Length);
+            savedWay[3] = new Vector2(Mathf.Lerp(savedWay[2].x, onTop.x, .7f), Mathf.Min(onTop.y - 26, savedWay[2].y + 16));
+            savedWay[4] = onTop;
+            Sample(savedWay);
             cut.Fill = .35f;
             Strands(w * save, 0, Gold, 0);
             cut.Fill = .1f;
-            // borrowed: from ahead
-            Sample(layout.Borrowed);
-            Strands(w * borrow, 0, Rose, 0);
+            // borrowed: from ahead, a strand at least where there is any
+            Array.Copy(layout.Borrowed, savedWay, savedWay.Length);
+            savedWay[0].x = Mathf.Min(savedWay[0].x, openRight + 10);
+            Sample(savedWay);
+            Strands(borrow > .0005f ? Mathf.Max(5, w * borrow) : 0, 0, Rose, 0, true);
             cut.Into(money.Mesh, 4000);
         }
 
@@ -599,19 +693,20 @@ namespace Why.Economy.Layers
         {
             cut.Clear();
             cut.Fill = .3f;
-            Pile(layout.Owns, now[14], Gold);
-            Pile(layout.Owes, now[15], Rose);
+            Pile(layout.Owns, now[14], Gold, 1);
+            Pile(layout.Owes, now[15], Rose, -1);
             cut.Into(piles.Mesh, 4000);
         }
 
-        /// <summary>So many plates, the last one as broad as what is left of one.</summary>
-        void Pile(Vector2 foot, float plates, Color tier)
+        /// <summary>So many plates, the last one as broad as what is left of one; past twelve a second pile beside the first,
+        /// on the side <paramref name="outward"/> (-1 left, 1 right).</summary>
+        void Pile(Vector2 foot, float plates, Color tier, float outward)
         {
             float wide = layout.PlateWide;
             for (int i = 0; i < Mathf.CeilToInt(plates - .02f); i++)
             {
                 float part = Mathf.Clamp(plates - i, .04f, 1);
-                float x = foot.x - .5f * wide, y = -foot.y + i * 10.6f;
+                float x = foot.x - .5f * wide + (i / PileHigh) * outward * (wide + 10), y = -foot.y + i % PileHigh * PileStep;
                 cut.Slab(x, x + wide * part, y, 6.5f, 9, 5, tier);
             }
         }
@@ -638,7 +733,7 @@ namespace Why.Economy.Layers
                 }
 
                 bool fear = event_ >= 5;
-                Vector2 source = fear ? layout.Tip[event_ - 5] : layout.Want[event_];
+                Vector2 source = fear ? tip[event_ - 5] : layout.Want[event_];
                 head.Glance(content.transform.TransformPoint(V(source, -40)), 1.1f);
             }
 
@@ -649,7 +744,7 @@ namespace Why.Economy.Layers
             for (int k = 0; k < 5; k++)
             {
                 float reach = afraid && drive == k ? Mathf.Sin(Mathf.PI * Mathf.Clamp01(since / .7f)) : 0;
-                blade[k].At.localPosition = V(layout.Tip[k] - layout.Toward[k] * (42 * reach));
+                blade[k].At.localPosition = V(tip[k] - layout.Toward[k] * (Reach * reach));
             }
 
             float t = Mathf.Clamp01((since - (afraid ? .28f : 0)) / Flight);
@@ -664,21 +759,25 @@ namespace Why.Economy.Layers
                 Vector2 at, ahead;
                 if (afraid)
                 {
-                    Vector2 tip = layout.Tip[drive] - layout.Toward[drive] * 42;
-                    at = Vector2.Lerp(tip, mindAt, e);
-                    ahead = mindAt - tip;
+                    // up to the height of the brain behind the head, and into it from there: never over neck or face
+                    Vector2 point = tip[drive] - layout.Toward[drive] * Reach, hind = mindAt + new Vector2(-46, 6),
+                        bend = new Vector2(Mathf.Min(point.x, hind.x) - 24, hind.y);
+                    at = Bend(point, bend, hind, e);
+                    ahead = Bend(point, bend, hind, Mathf.Min(1, e + .05f)) - Bend(point, bend, hind, Mathf.Max(0, e - .05f));
                 }
-                else if (e < .75f)
+                else if (e < .72f)
                 {
-                    float back = 1 - e / .75f;
+                    float back = 1 - e / .72f;
                     at = Road(drive, back);
                     ahead = Road(drive, Mathf.Max(0, back - .05f)) - Road(drive, Mathf.Min(1, back + .05f));
                 }
                 else
                 {
-                    Vector2 brow = Road(drive, 0);
-                    at = Vector2.Lerp(brow, mindAt, (e - .75f) / .25f);
-                    ahead = mindAt - brow;
+                    // from the brow over the brain, not over the brow or the eye
+                    Vector2 start = Road(drive, 0), fore = mindAt + new Vector2(40, -8), bend = new Vector2(start.x, fore.y - 30);
+                    float t2 = (e - .72f) / .28f;
+                    at = Bend(start, bend, fore, t2);
+                    ahead = Bend(start, bend, fore, Mathf.Min(1, t2 + .1f)) - Bend(start, bend, fore, Mathf.Max(0, t2 - .1f));
                 }
 
                 // inside the head it flies in the middle of it, where the mind is
@@ -700,8 +799,22 @@ namespace Why.Economy.Layers
             }
 
             head.Tick();
+            // the roads begin at the brow as it is now
+            Vector2 seen = stage.Seen(content.transform.InverseTransformPoint(head.World(shape.Brow)));
+            if ((seen - brow).sqrMagnitude > .6f)
+            {
+                brow = seen;
+                for (int k = 0; k < 5; k++) CutRoad(k);
+            }
+
             Quaternion facing = cam.transform.rotation;
             for (int i = 0; i < texts.Length; i++) texts[i].rotation = facing;
+        }
+
+        static Vector2 Bend(Vector2 a, Vector2 b, Vector2 c, float t)
+        {
+            float u = 1 - t;
+            return u * u * a + 2 * u * t * b + t * t * c;
         }
 
         // ------------------------------------------------------------------ pointing
@@ -724,7 +837,7 @@ namespace Why.Economy.Layers
                         if (k < 5) onForm = Vector2.Distance(p, layout.Want[k]) < BowlRadius(k) + 6;
                         else
                         {
-                            Vector2 a = layout.Tip[k - 5], ab = layout.Toward[k - 5] * BladeLength(k - 5);
+                            Vector2 a = tip[k - 5], ab = layout.Toward[k - 5] * BladeLength(k - 5);
                             float along = Mathf.Clamp01(Vector2.Dot(p - a, ab) / Mathf.Max(1, ab.sqrMagnitude));
                             onForm = Vector2.Distance(p, a + ab * along) < 6 + .16f * BladeLength(k - 5) * along;
                         }
@@ -739,7 +852,7 @@ namespace Why.Economy.Layers
 
         void Alpha(float alpha, bool force)
         {
-            float id = Id;
+            float id = Cut.Undimmed;
             bool words = force || hover != hoverShown || !Mathf.Approximately(alpha, seenAlpha);
             head.Alpha = alpha;
             head.Id = id;
@@ -770,9 +883,10 @@ namespace Why.Economy.Layers
                 sentence.fontSize = 220;
             }
 
+            // a sentence stands where the two grey lines were; whose mind it is stays written
             sentence.alpha = hover >= 0 ? alpha : 0;
-            small.alpha = hover >= 0 ? 0 : alpha;
-            title.alpha = hover >= 0 ? 0 : alpha;
+            small.alpha = what.alpha = hover >= 0 ? 0 : alpha;
+            title.alpha = alpha;
             wantHead.alpha = fearHead.alpha = alpha;
             saves.alpha = spends.alpha = borrows.alpha = owns.alpha = owes.alpha = unit.alpha = rest;
         }

@@ -471,6 +471,8 @@ namespace Why.UI
 
             double people = HumansLod.PeoplePerLine;
             if (double.IsNaN(people) || double.IsInfinity(people) || GraphReveal.On || !shown) people = 0;
+            // the views of one mind draw no road: its measure would count nothing on the screen
+            if (GraphScene.IsEconomy && Economy.Land.LandView.PresetId is "mind" or "atom" or "dilemma") people = 0;
             string context = HumansLod.Context ?? "";
             if (people != shownPeople || context != shownContext)
             {

@@ -22,6 +22,12 @@ namespace Why.Economy.Draw
         Vector2 offset;
         Material ink;
 
+        /// <summary>Where the view's own pose looks from, on the stage (layout pixels; z toward the viewer is negative).</summary>
+        public Vector3 Eye { get; private set; }
+
+        /// <summary>What of the layout is not under a panel or off the screen (layout pixels).</summary>
+        public Rect Open { get; private set; }
+
         public ScreenStage(Transform parent, string name)
         {
             Root = new GameObject(name);
@@ -42,8 +48,12 @@ namespace Why.Economy.Draw
             float scale = Mathf.Min(wide / size.x, high / size.y);
             var shift = new Vector2(.5f * (wide - scale * size.x), .5f * (high - scale * size.y));
 
-            // tall panels at a side (the player's card, "What if?") and the tour's card leave less of the screen
+            // tall panels at a side (the player's card, "What if?") and the tour's card leave less of the screen; upright the
+            // panels are as wide as the screen, and the picture stands between those above and below
+            bool upright = high > wide;
             var free = new Rect(0, 0, wide, high);
+            float under = 0, keyTop = high;    // the foot of the readouts in the top corners and the top of the key at the foot, from the top
+            float above = 0, below = high;    // upright: the band between the panels
             var root = GraphRoot.Instance;
             if (root != null)
             {
@@ -52,10 +62,34 @@ namespace Why.Economy.Draw
                 blocks.ScreenRects(shown, root.Rig.Cam);
                 foreach (Rect panel in shown)
                 {
-                    if (panel.height < .3f * high || panel.width > .45f * wide) continue;
+                    if (upright && panel.width > .3f * wide)
+                    {
+                        // the rects count from the bottom left
+                        if (panel.center.y < .5f * high) below = Mathf.Min(below, high - panel.yMax - 8 * scale);
+                        else above = Mathf.Max(above, high - panel.yMin + 8 * scale);
+                        continue;
+                    }
+
+                    if (panel.width > .45f * wide) continue;
+
+                    if (panel.height < .3f * high)
+                    {
+                        if (!upright && panel.center.y > .75f * high) under = Mathf.Max(under, high - panel.yMin);
+                        if (!upright && panel.center.y < .25f * high) keyTop = Mathf.Min(keyTop, high - panel.yMax);
+                        continue;
+                    }
+
                     if (panel.center.x < .5f * wide) free.xMin = Mathf.Max(free.xMin, panel.xMax + 12);
                     else free.xMax = Mathf.Min(free.xMax, panel.xMin - 12);
                 }
+            }
+
+            // between them the picture stands whole, unless a card leaves so little that its words could not be read: then the
+            // card, which one closes, lies over it
+            if (upright && below - above >= .67f * scale * bounds.height)
+            {
+                free.yMin = above;
+                free.yMax = below;
             }
 
             var director = DirectorMode.Current;
@@ -71,6 +105,14 @@ namespace Why.Economy.Draw
                 }
                 else if (held.center.y > .5f * high) free.yMax = held.yMin - 8 * scale;
                 else free.yMin = held.yMax + 8 * scale;
+            }
+
+            // moved aside, the picture's head would run under the readouts in the corners and its foot under the key: it stands
+            // between them then
+            if (!upright && free.width < wide - .5f)
+            {
+                free.yMin = Mathf.Max(free.yMin, under + 8 * scale);
+                free.yMax = Mathf.Min(free.yMax, Mathf.Min(shift.y + scale * bounds.yMax, keyTop - 6 * scale));
             }
 
             if (free.width < wide - .5f || free.height < high - .5f)
@@ -91,12 +133,24 @@ namespace Why.Economy.Draw
                 offset = (offset - shift).sqrMagnitude < .05f ? shift : Vector2.Lerp(offset, shift, ease);
             }
 
+            float over = (free.x - offset.x) / fit, top = (free.y - offset.y) / fit;
+            Open = new Rect(over, top, free.width / fit, free.height / fit);
+
             float unit = 2 * pose.Distance * Mathf.Tan(CameraRig.FieldOfView * .5f * Mathf.Deg2Rad) / high;
             Quaternion facing = Quaternion.Euler(pose.Pitch, pose.Yaw, 0);
             At.SetPositionAndRotation(pose.Target + facing * new Vector3((offset.x - .5f * wide) * unit, (.5f * high - offset.y) * unit, 0), facing);
             float s = fit * unit;
             var all = new Vector3(s, s, s);
             if (At.localScale != all) At.localScale = all;
+            Eye = At.InverseTransformPoint(pose.Target - Quaternion.Euler(pose.Pitch, pose.Yaw, 0) * Vector3.forward * pose.Distance);
+        }
+
+        /// <summary>Where a point of the stage's own space is seen on the layout from the view's own pose (pixels, y down): the
+        /// same while the camera is still on its way there.</summary>
+        public Vector2 Seen(Vector3 local)
+        {
+            Vector3 from = Eye, on = from + (local - from) * (from.z / Mathf.Min(-1e-3f, from.z - local.z));
+            return new Vector2(on.x, -on.y);
         }
 
         /// <summary>Stands the stage before the camera as it is now, over the whole screen at a depth: a point of the layout

@@ -326,7 +326,8 @@ namespace Why.Economy.Layers
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
             if (Current == null || snapshot == null) return;
-            if (selected != EconomyState.SelectedPlayer) { Rebuild(snapshot); return; }
+            // the mind shows nothing of the land: its marks for a newly chosen group wait until the land is seen again
+            if (selected != EconomyState.SelectedPlayer && LandView.PresetId != "mind") { Rebuild(snapshot); return; }
             if (roundVersion != LandView.RoundVersion && HillRebuilds.Take()) Social();
             int incident=EconomyState.TakeIncident();
             if(incident>=0&&incident<snapshot.Society.PairA.Length)

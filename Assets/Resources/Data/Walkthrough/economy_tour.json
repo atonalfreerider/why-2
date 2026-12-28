@@ -464,7 +464,7 @@
       "reading": "The head stands on its household's hill, at the rung of its income.",
       "assumed": "a synthetic person who stands for 100,000 people, and their drives",
       "focus": "atom",
-      "anchor": "atom:person",
+      "anchor": "",
       "side": "right",
       "highlight": [],
       "hold": 14
@@ -516,7 +516,7 @@
       "reading": "Each plate that flies from head to head is a move in one round.",
       "assumed": "the strategies, the payoffs and their worth in dollars",
       "focus": "dilemma",
-      "anchor": "dilemma:arena",
+      "anchor": "",
       "side": "right",
       "highlight": [],
       "hold": 14
@@ -547,10 +547,10 @@
           "label": "the other tribe's ring"
         }
       ],
-      "reading": "Two rings, two tribes: 128 groups of people play tit for tat within and across them.",
+      "reading": "Two rings, two tribes: about 125 groups of people play tit for tat within and across them.",
       "assumed": "the groups' strategies and the season's rules",
       "focus": "dilemma",
-      "anchor": "dilemma:groups",
+      "anchor": "",
       "side": "right",
       "highlight": [],
       "hold": 14

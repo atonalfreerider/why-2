@@ -174,7 +174,7 @@ namespace Why.UI
         readonly GraphRoot root;
         readonly RectTransform head, path, foot, places;
         readonly Image shade;
-        // among heads the words at the foot and at the head of the screen need more dark than over lights
+        // where every light is one person the words at the foot and at the head of the screen need more dark
         readonly Image footBand, headBand;
         float crowded;
         readonly FrontierWord back, sentence;
@@ -364,10 +364,10 @@ namespace Why.UI
             foreach (FrontierWord j in jumps) j.Tick(dt);
         }
 
-        /// <summary>The dark behind the words comes as the lights become heads.</summary>
+        /// <summary>The dark behind the words comes where every light is one person, as dots or as heads.</summary>
         void Crowded(float dt)
         {
-            float to = FrontierMode.Now == Mode.Where && FrontierRoot.HeadsStand ? 1 : 0;
+            float to = FrontierMode.Now == Mode.Where && (FrontierRoot.HeadsStand || lightLevel == 0) ? 1 : 0;
             if (crowded == to) return;
             crowded = Mathf.MoveTowards(crowded, to, 3 * dt);
             foreach (Image band in new[] { footBand, headBand })

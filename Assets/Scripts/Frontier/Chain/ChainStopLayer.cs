@@ -526,7 +526,7 @@ namespace Why.Frontier
         }
 
         /// <summary>
-        /// On a tall screen the crowns stand so close that a name can seem to be another's: where one stands off its own, a thin line says
+        /// The crowns stand so close that a name can seem to be another's: where one stands off its own dotted rim, a thin line says
         /// whose it is. After <see cref="Shade"/>, which looks where the names stand.
         /// </summary>
         void Tie(Camera cam)
@@ -536,7 +536,7 @@ namespace Why.Frontier
             hairs.Clear();
             foreach (Name name in names)
             {
-                if (!ChainRoot.Upright || name.Spec.Hidden) continue;
+                if (name.Spec.Hidden) continue;
                 Vector3 p = cam.WorldToScreenPoint(name.Spec.Data);
                 foreach ((LabelSpec of, Rect letters, float _) in standing)
                 {

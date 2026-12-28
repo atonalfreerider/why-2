@@ -48,8 +48,8 @@ namespace Why.Economy.Layers
         /// </summary>
         int catalogYear = -1, catalogShown = -1;
 
-        /// <summary>The section view follows a new year over this time (s).</summary>
-        const float SectionRefocusSeconds = 0.4f;
+        /// <summary>The view on screen follows a new year over this time (s).</summary>
+        const float YearRefocusSeconds = 0.4f;
 
         GraphRoot root;
 
@@ -108,26 +108,39 @@ namespace Why.Economy.Layers
 
         /// <summary>
         /// Follows the cut's year and the land on screen: a new land refreshes the whole catalog in place (the generated
-        /// subtitles); a new cut year (every step of a scrubber drag) only the section preset, and the section view
-        /// follows the cut to its new year over <paramref name="seconds"/>.
+        /// subtitles, the poses that stand on the year), a step of a scrubber drag on the bowl's land only the section
+        /// preset. Where the pose of the view on screen changed, the camera follows over <paramref name="seconds"/>: the
+        /// hills stand where their year is, and a camera left behind looked past them.
         /// </summary>
         void FollowCatalog(float seconds)
         {
             int year = EconomyState.CutYear, shown = LandService.ShownYear;
             if (year == catalogYear && shown == catalogShown) return;
-            bool moved = year != catalogYear;
             ViewPreset section = CatalogPreset("section");
+            ViewPreset now = root != null ? root.CurrentPreset : null;
+            string id = LandView.PresetId;
+            // the pose on screen, before the catalog (whose object it mostly is) learns of the year
+            var before = Posed(now);
             // the hills build their section (the families) from the year with the rest of the catalog: the bowl's cut pose
             // and title would replace it until the land caught up
             if (shown != catalogShown || EconomyLayouts.UseHills) EconomyPresets.Refresh(ViewPresets.All);
             else EconomyPresets.RefreshSection(section);
             catalogYear = year;
             catalogShown = shown;
-            if (!moved || root == null || root.Rig == null || LandView.PresetId != "section") return;
-            ViewPreset now = root.CurrentPreset ?? section;
+            if (now == null || root.Rig == null || FitsItself(id)) return;
+            // the director frames the tour's stops itself (the families' view alone follows there), a replay carries the
+            // camera with its crest (ReplayPanel), and the explorer has flown to what was asked for
+            if (id != "section" && (root.TourActive || EconomyReplay.Active || UI.HillExplorer.Depth > 0)) return;
             Freshen(now);
-            if (now.FixedTarget.HasValue) root.Rig.FlyTo(now.Pose(), seconds);
+            if (now.FixedTarget.HasValue && !Posed(now).Equals(before)) root.Rig.FlyTo(now.Pose(), seconds);
         }
+
+        static (Vector3?, Vector3?, float, float, float, float, float, float) Posed(ViewPreset p) =>
+            p == null ? default : (p.FixedTarget, p.PortraitTarget, p.FixedYaw, p.Pitch, p.Distance, p.PortraitWidth, p.PortraitYaw, p.PortraitPitch);
+
+        /// <summary>The views whose layers fit the camera to the year themselves.</summary>
+        static bool FitsItself(string id) => id == null || id == "overview" || id == HillPresentLayer.View ||
+            id == HillAdvantageLayer.View || id == HillHistoryLayer.View || id == HillPoliticsLayer.View;
 
         /// <summary>The catalog's preset with this id, or null (<see cref="ViewPresets.Get"/> falls back to the first).</summary>
         static ViewPreset CatalogPreset(string id)
@@ -281,7 +294,7 @@ namespace Why.Economy.Layers
             }
 
             LandService.Tick();
-            FollowCatalog(SectionRefocusSeconds);
+            FollowCatalog(YearRefocusSeconds);
             float road = LandView.RoadAlpha;
             Axis.TimeAxisLayer.SceneAlpha = road;
             Humans.Smv.SmvLayer.SceneAlpha = road;

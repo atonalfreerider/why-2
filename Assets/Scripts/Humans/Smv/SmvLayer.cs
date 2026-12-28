@@ -46,7 +46,7 @@ namespace Why.Humans.Smv
         /// Years between the families view's year and each mark: the marriage before it, the birth after, so their labels
         /// (both running right from their points) stand apart instead of one hiding the other.
         /// </summary>
-        const int FamilyMarkSpread = 3;
+        const int FamilyMarkSpread = 1;
 
         /// <summary>
         /// The road of lives at the year the economy shows, where its wave fans out of the road (the fan's own origin in
@@ -124,7 +124,7 @@ namespace Why.Humans.Smv
         SmvGeometry geometry;
         Material fineMat, coarseMat, markerMat, surfaceMat;
         MeshRenderer[] fineRenderers = Array.Empty<MeshRenderer>();
-        MeshRenderer coarseRenderer, markerRenderer, surfaceRenderer;
+        MeshRenderer coarseRenderer, markerRenderer, surfaceRenderer, planeRenderer, planeEdgeRenderer;
         float fineAlpha, coarseAlpha, crowd = 1f;
 
         /// <summary>
@@ -146,6 +146,10 @@ namespace Why.Humans.Smv
         // marriages and births (data space, from markFirstYear) near the year the view looks at
         LabelSpec marriageMark, birthMark;
         Vector3?[] marriageMarks = Array.Empty<Vector3?>(), birthMarks = Array.Empty<Vector3?>();
+        int[][] marriageLines, birthLines;
+        const string MarriageWords = "a marriage: two partners' lines join", BirthWords = "a birth: the child's line starts where its parents meet";
+        /// <summary>How bright the marked couple's and child's lines stand, and how far the road steps back round them.</summary>
+        const float MarkGlow = 10, RoadBesideMarks = .25f;
         int markFirstYear;
         bool familyMarksShown;
         int familyWarp = -1;
@@ -388,6 +392,7 @@ namespace Why.Humans.Smv
         {
             marriageMarks = geo.MarriageMarks;
             birthMarks = geo.BirthMarks;
+            marriageLines = geo.MarriageLines; birthLines = geo.BirthLines;
             markFirstYear = geo.MarkFirstYear;
             if (marriageMarks.Length == 0) return;
             LabelSpec Mark(string text, Vector2 offset)
@@ -398,17 +403,19 @@ namespace Why.Humans.Smv
                     Plate = new Color(0.02f, 0.027f, 0.047f, 0.75f),
                     Fixed = true,
                     Priority = 40,
-                    SizePx = 12,
+                    SizePx = 16,
                     Color = GraphStyle.Text,
                     PixelOffset = offset,
+                    Led = true,
                     Hidden = true
                 };
                 ctx.Labels?.Add(spec);
                 return spec;
             }
 
-            marriageMark = Mark("a marriage: two partners' lines join", new Vector2(8, 12));
-            birthMark = Mark("a birth: the child's line starts where its parents meet", new Vector2(8, -12));
+            // clear of the band, one over it and one under it, each with its leader, so that the lines stay in sight
+            marriageMark = Mark(MarriageWords, new Vector2(40, 190));
+            birthMark = Mark(BirthWords, new Vector2(40, -240));
         }
 
         /// <summary>
@@ -426,14 +433,24 @@ namespace Why.Humans.Smv
             familyWarp = GraphWarp.Version;
             familyTarget = target;
             marriageMark.Hidden = birthMark.Hidden = true;
+            lit.Clear();
             if (families)
             {
                 int year = NearestMarkYear(target);
-                ShowMark(marriageMark, marriageMarks, year - FamilyMarkSpread - markFirstYear);
-                ShowMark(birthMark, birthMarks, year + FamilyMarkSpread - markFirstYear);
+                Lit(marriageLines, ShowMark(ctx, marriageMark, marriageMarks, year - FamilyMarkSpread - markFirstYear, MarriageWords));
+                Lit(birthLines, ShowMark(ctx, birthMark, birthMarks, year + FamilyMarkSpread - markFirstYear, BirthWords));
             }
 
+            Highlighter.SetPersistent("families", lit);
             ctx.Labels?.MarkDirty();
+        }
+
+        readonly List<(IdRange range, float glow)> lit = new List<(IdRange, float)>(8);
+
+        void Lit(int[][] lines, int at)
+        {
+            if (lines == null || at < 0 || at >= lines.Length || lines[at] == null) return;
+            foreach (int id in lines[at]) lit.Add((IdRange.Single(id), MarkGlow));
         }
 
         /// <summary>The year of the mark of either kind nearest a world point (under the current warp).</summary>
@@ -455,7 +472,8 @@ namespace Why.Humans.Smv
         }
 
         /// <summary>Puts a mark's label on the year's candidate (index from markFirstYear), or on the nearest year's that has one.</summary>
-        static void ShowMark(LabelSpec label, Vector3?[] marks, int index)
+        /// <returns>The index of the mark shown, or -1.</returns>
+        int ShowMark(GraphContext ctx, LabelSpec label, Vector3?[] marks, int index, string words)
         {
             for (int d = 0; d < marks.Length; d++)
             {
@@ -464,8 +482,18 @@ namespace Why.Humans.Smv
                 if (i < 0) continue;
                 label.Data = GraphWarp.ToWorld(marks[i].Value);
                 label.Hidden = false;
-                return;
+                // the mark's year in its words: the axis beneath has none at this nearness
+                // upright time runs up the screen: a short note at the band's side, the later one higher, so that their
+                // leaders do not cross; wide, one line over or under the band
+                bool upright = ScreenLayout.IsPortrait;
+                label.PixelOffset = label == marriageMark ? upright ? new Vector2(-370, -130) : new Vector2(40, 190)
+                    : upright ? new Vector2(-310, 130) : new Vector2(40, -240);
+                string said = (markFirstYear + i) + ": " + words;
+                ctx.Labels?.SetText(label, upright ? said.Replace("marriage: ", "marriage:\n").Replace("birth: the child's line ", "birth: the child's line\n") : said);
+                return i;
             }
+
+            return -1;
         }
 
         /// <summary>The road of lives at the year the economy shows (<see cref="WaveAnchor"/>), where the wave fans out.</summary>
@@ -537,12 +565,15 @@ namespace Why.Humans.Smv
             coarseRenderer = AddMesh("SmvLifelinesCoarse", geometry.Coarse.ToMesh("SmvLifelinesCoarse"), coarseMat);
             markerRenderer = AddMesh("SmvMarkers", geometry.Markers.ToMesh("SmvMarkers"), markerMat);
             surfaceRenderer = AddMesh("SmvSurfaces", geometry.Surfaces.ToMesh("SmvSurfaces"), surfaceMat);
+            planeRenderer = AddMesh("SmvGenerations", geometry.Planes.ToMesh("SmvGenerations"), surfaceMat);
+            planeEdgeRenderer = AddMesh("SmvGenerationEdges", geometry.PlaneEdges.ToMesh("SmvGenerationEdges"), markerMat);
             geometry = null;
 
             Apply(fineMat, fineRenderers, 0);
             Apply(coarseMat, coarseRenderer, 0);
             Apply(markerMat, markerRenderer, 0);
             Apply(surfaceMat, surfaceRenderer, 0);
+            planeRenderer.enabled = planeEdgeRenderer.enabled = false;
             ShowLabels(ctx, false);
         }
 
@@ -585,11 +616,16 @@ namespace Why.Humans.Smv
                 : 1f;
             crowd = Mathf.Lerp(crowd, crowdTarget, 1f - Mathf.Exp(-6f * dt));
 
-            float scene = SceneAlpha * (GraphScene.IsEconomy ? 1 : InStream);
+            // in the families view the road steps back round the couple and the child the marks light
+            float scene = SceneAlpha * (GraphScene.IsEconomy ? 1 : InStream) * (families && !root.TourActive ? RoadBesideMarks : 1);
             Apply(fineMat, fineRenderers, fineAlpha * crowd * scene);
             Apply(coarseMat, coarseRenderer, coarseAlpha * crowd * scene);
             Apply(markerMat, markerRenderer, any * scene);
             Apply(surfaceMat, surfaceRenderer, any * scene);
+            // the generations' walls are not of the families view (nor the tour's stop on it), which has no names for them
+            bool walls = !families && !(marriageMark != null && Economy.Land.LandView.PresetId == FamiliesView);
+            if (planeRenderer) planeRenderer.enabled = surfaceRenderer.enabled && walls;
+            if (planeEdgeRenderer) planeEdgeRenderer.enabled = markerRenderer.enabled && walls;
             if (any > 0.3f != labelsShown) ShowLabels(ctx, any > 0.3f);
             if (any > 0.003f) CompensateHighlight(dt);
 

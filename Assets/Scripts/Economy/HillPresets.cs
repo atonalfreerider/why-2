@@ -17,7 +17,10 @@ namespace Why.Economy
         {
             var f = EconomyStage.Land();
             var list = new List<ViewPreset>();
-            float crest = HillLandscape.Z(EconomyState.Year), y1972 = HillLandscape.Z(EconomyViews.Year1972);
+            float crest = HillLandscape.Z(EconomyState.Year);
+            // 1972's view stands on the year its chip shows: opened on 1972, moved from there, it follows
+            int then = LandView.PresetId == "y1972" ? EconomyState.Year : EconomyViews.Year1972;
+            float back = HillLandscape.Z(then);
             // The views of the whole time axis (the overview, the companies' lives, the money chart) frame the wake up to the
             // present whatever year the crest stands at: an earlier year, or the replay, grows the wave across them instead of
             // carrying them into the empty past before the first rib. The other views stand on the crest.
@@ -39,19 +42,19 @@ namespace Why.Economy
             Add("rivers", "Rivers of desire and fear", "Household spending flows to the industries that sell what it buys, in two colours: rose for wants, ice blue for fears.", KeyCode.Alpha6, new Vector3(100, 24, crest - 18), 150, 42, 175);
             Add("mind", "Inside one decision", "One mind deciding: what is wanted ahead, what is feared behind, and what becomes of the money.", KeyCode.Alpha7, HillLandscapeLayer.MindOrigin + new Vector3(0, 1, 0), 0, 4, 15);
             Add("society", "Repeated encounters", "Groups of households meet again and again and choose to cooperate or cheat; most copy what the other did last time.", KeyCode.Alpha8, new Vector3(90, 20, crest - 14), 150, 46, 150);
-            Add("foundation", "Government, the bedrock", "Federal spending as the bedrock under every hill, in layers by what it pays for; taxes flow in, and programmes flow out to people.", KeyCode.Alpha9, new Vector3(100, -6, crest - 16), 168, 9, 205);
+            Add("foundation", "Government, the bedrock", "Federal spending as the bedrock under every hill, in layers by what it pays for; taxes flow in, and programmes flow out to people.", KeyCode.Alpha9, new Vector3(100, 11, crest - 16), 168, 9, 205);
             Add("companies", "Companies live and die", "Each road is a company's life on its industry's ridge, higher and broader with its market value.", KeyCode.Alpha0, new Vector3(100, 22, axis - 68), 104, 33, 302);
             Add("social", "Attention above capital", "The most-followed Americans (followers across platforms, 2025) float above the economy, placed by who follows whom on Instagram.", KeyCode.None, new Vector3(95, 70, crest - 10), 150, 18, 175);
-            Add("roots", "Industries depend on each other", "Roads join the industries that buy the most from one another; the wider the road, the more money a year.", KeyCode.None, new Vector3(100, 10, crest - 16), 150, 34, 190);
+            Add("roots", "Industries depend on each other", "Roads join the industries that buy the most from one another; the wider the road, the more money a year.", KeyCode.None, new Vector3(100, 25, crest - 16), 150, 34, 190);
             Add("betrayal", "One betrayal", "One group cheats a partner that trusted it. Play the rounds: roads turn rose where others strike back and blue again where they forgive.", KeyCode.None, new Vector3(90, 20, crest - 14), 150, 46, 150);
             // Aimed high enough that today's crest, outlined over 1972's (HillWaveLayer), stays below the title: its tech end,
             // highest and furthest up the hillside, stands about 150 px down at 1920x1080, right of the What if? chip (aimed 10
             // units lower, it stood behind the title). From 190 units the comparison's labels keep the size they were made for.
             // HillWaveLayer sizes the tiers' shares and places the bedrock's name for this pose (Then, Face): measure them
             // again if it changes.
-            Add("y1972", "The economy in 1972", Subtitle1972(), KeyCode.None, new Vector3(60, 22, y1972 - 30), 140, 24, 190);
+            Add("y1972", "The economy in " + then, Subtitle1972(then), KeyCode.None, new Vector3(60, 15, back - 30), 140, 24, 201);
             Add("strategy", "Companies spend too", "Where one large company's money went in its latest year: to suppliers, workers, the future, its owners and the state.",
-                KeyCode.None, new Vector3(140, 24, crest - 8), 162, 32, 232);
+                KeyCode.None, new Vector3(107, 24, crest - 19), 162, 32, 270);
             // The price of money and the edge of trade stand beyond the far side of the wave (HillMoneyLayer), seen from
             // beyond them so time runs left to right with the wave behind. The chart ends at the year on screen.
             float first = HillLandscape.Z(1950);
@@ -70,12 +73,12 @@ namespace Why.Economy
             // The present, taken apart (HillPresentLayer): the crest's cut face exploded into the empty future beyond it, seen
             // from further on, looking back at the crest 20 degrees off the wave's axis (the design's pose, its distance grown
             // with the present's width). Entering plays the choreography (PresentFace, then PresentRise, then this pose).
-            Add(HillPresentLayer.View, "The present, taken apart", "This year's economy taken out of the wave: the state beneath, tiers as terraces, each industry a field of its firms, every peak as wide as its market share and as tall as its margin, gold where it rises above normal profit; veins for what the industries buy from one another, threads for who owns the profits.",
+            Add(HillPresentLayer.View, "The present, taken apart", "This year's economy taken apart: each industry a field of its firms, each peak as wide as its market share and as tall as its margin, gold above normal profit.",
                 KeyCode.None, new Vector3(PresentX, 70, crest + PresentLayout.Gap0 + 100), 160, 24, 590);
             // The present as a contest (HillAdvantageLayer): the crest of 2026 opened into the arena past it, seen from the
             // future side and above, looking back toward the wave 20 degrees off its axis. Key I opens it (the crest's cut
             // face, then the floor spreading out of it as the peaks rise).
-            Add(HillAdvantageLayer.View, "The present as a contest", "2026's economy as a living contest: each company its balance sheet inside a shell of market value, higher the more it dominates; rivers of money between them; their owners in gold above.",
+            Add(HillAdvantageLayer.View, "The present as a contest", "2026's economy as a contest: each company's balance sheet inside its market value, higher the more it dominates; money flows between them, owners in gold above.",
                 KeyCode.I, HillAdvantageLayer.FrameTarget(crest), HillAdvantageLayer.FrameYaw, HillAdvantageLayer.FramePitch, HillAdvantageLayer.FrameDistance);
             // Advantage through history (HillHistoryLayer): the AI story's lanes over the wave of its years, seen from the
             // hillside so time runs left to right; the layer flies to the story and year shown, and opens the cross-section.
@@ -92,8 +95,10 @@ namespace Why.Economy
             // The viewer (HillYouLayer): the pose follows where the "You" panel places them.
             list.Add(You());
             // The families: a side view of the road's last decades, from the valley side, with the wave rising behind.
-            var section = list[1]; section.FixedTarget = EconomyStage.OnRoad(EconomyState.Year - 9, .55f, EconomyStyle.FramingRho);
-            section.FixedYaw = f.Yaw + 70; section.Pitch = 14; section.Distance = 24; section.PortraitWidth = 22;
+            var section = list[1]; section.FixedTarget = EconomyStage.OnRoad(EconomyState.Year - 9, .55f, EconomyStyle.FramingRho) + Vector3.up * 1.5f;
+            section.FixedYaw = f.Yaw + 70; section.Pitch = 14; section.Distance = 11; section.PortraitWidth = 9;
+            // upright time runs from the foot of the screen to its head: seen along the road, from above
+            section.PortraitYaw = f.Yaw + 12; section.PortraitPitch = 52;
             return list;
 
             void Add(string id, string title, string subtitle, KeyCode key, Vector3 target, float yaw, float pitch, float distance) =>
@@ -166,13 +171,24 @@ namespace Why.Economy
         {
             var f = EconomyStage.Land();
             var preset = new ViewPreset { Id = id, Title = title, Subtitle = subtitle, Key = key, FixedTarget = f.World(target), FixedYaw = f.Yaw + yaw,
-                Pitch = pitch, Distance = distance, PortraitWidth = id == "foundation" ? 305 : id == "companies" || id == "social" ? 215 : id == "y1972" ? 210 : id == "mind" ? 12 : id == "atom" || id == "dilemma" ? 24 : id == "you" ? 44 : id == "mobility" ? 70 : id == "strategy" ? 270 : id == HillRegimeLayer.View ? 350 : id == HillPoliticsLayer.View ? 330 : id == HillPresentLayer.View || id == HillAdvantageLayer.View ? 600 : 165,
+                Pitch = pitch, Distance = distance, PortraitWidth = id == "foundation" ? 275 : id == "companies" || id == "social" ? 215 : id == "y1972" ? 245 : id == "mind" ? 12 : id == "atom" || id == "dilemma" ? 24 : id == "you" ? 44 : id == "mobility" ? 70 : id == "strategy" ? 270 : id == HillRegimeLayer.View ? 305 : id == HillPoliticsLayer.View ? 330 : id == HillPresentLayer.View || id == HillAdvantageLayer.View ? 600 : id == "landscape" ? 275 : 165,
                 YaOld = DeepTime.NowYear - EconomyStyle.FirstYear, YaNew = 0, LogOffset = EconomyStyle.WindowLogOffset, Length = EconomyStyle.WindowLength,
                 RhoScale = EconomyStyle.RhoScale, YScale = EconomyStyle.YScale };
             // upright there is no panel beside the land: it stands in the middle, and above the panel folded at the foot
-            if (id == "foundation") preset.PortraitTarget = f.World(target + new Vector3(24, 0, 0));
-            else if (id == "strategy") preset.PortraitTarget = f.World(new Vector3(128, -44, target.z));
-            else if (id == HillRegimeLayer.View) preset.PortraitTarget = f.World(new Vector3(120, -36, target.z));
+            if (id == "foundation")
+            {
+                preset.PortraitTarget = f.World(target + new Vector3(41, -18, -6));
+                preset.PortraitYaw = f.Yaw + yaw + 30; preset.PortraitPitch = 24;
+            }
+            // upright 1972's land stands right of the middle: the latest crest's outline reaches out to the left
+            else if (id == "y1972") preset.PortraitTarget = f.World(target + new Vector3(38, 0, 14));
+            else if (id == "strategy") preset.PortraitTarget = f.World(new Vector3(128, -44, HillLandscape.Z(EconomyState.Year) - 8));
+            else if (id == HillRegimeLayer.View)
+            {
+                // upright the block is turned, so that its long face recedes and the camera comes nearer
+                preset.PortraitTarget = f.World(new Vector3(118, -52, target.z));
+                preset.PortraitYaw = f.Yaw + yaw + 24; preset.PortraitPitch = 16;
+            }
             return preset;
         }
 
@@ -219,29 +235,31 @@ namespace Why.Economy
 
         /// <summary>The 1972 view's caption: real growth since then and the services tier's share then and now, read off the
         /// industries' value added (industries.json, in 2025 dollars), so then-versus-now is on screen, not left to memory.</summary>
-        static string Subtitle1972()
+        static string Subtitle1972(int then)
         {
             var data = LandService.Model?.Data;
-            if (data != null && ReferenceEquals(data, subtitleData)) return subtitle1972;
-            subtitleData = data;
-            return subtitle1972 = Growth1972(data);
+            if (data != null && ReferenceEquals(data, subtitleData) && then == subtitleYear) return subtitle1972;
+            subtitleData = data; subtitleYear = then;
+            return subtitle1972 = Growth1972(data, then);
         }
 
         static Data.EconomyData subtitleData;
         static string subtitle1972;
+        static int subtitleYear;
 
-        static string Growth1972(Data.EconomyData data)
+        static string Growth1972(Data.EconomyData data, int then)
         {
-            int then = EconomyViews.Year1972, now = EconomyState.DefaultYear(EconomyState.MaxYear);
+            int now = EconomyState.DefaultYear(EconomyState.MaxYear);
+            if (then >= now) return "The wave's bright crest at " + then + ", the latest year.";
             double past = data != null ? data.Real(data.ValueAddedTotal(then), then) : 0, present = data != null ? data.Real(data.ValueAddedTotal(now), now) : 0;
-            if (past <= 0 || present <= 0) return "The wave's bright crest set back to 1972: a smaller economy, before most of today's companies were born.";
+            if (past <= 0 || present <= 0) return "The wave's bright crest set back to " + then + ": a smaller economy, before most of today's companies were born.";
             double Services(int year)
             {
                 double s = 0;
                 foreach (var industry in data.Industries) if (industry.TierId == "services") s += industry.ValueAdded.GrowthAt(year);
                 return s / Math.Max(1e-9, data.ValueAddedTotal(year));
             }
-            return "The wave's bright crest set back to 1972. Since then the economy has become " + LandFacts.Num(present / past, 1) +
+            return "The wave's bright crest set back to " + then + ". Since then the economy has become " + LandFacts.Num(present / past, 1) +
                    " times as large after inflation, and services went from " + LandFacts.Percent(Services(then)) + " to " + LandFacts.Percent(Services(now)) + " of it.";
         }
 
@@ -303,7 +321,7 @@ namespace Why.Economy
         public static ViewKey StrategyKey(int suppliers, float share) => new ViewKey(
             new (string, Color)[] { ("Suppliers", Amber), ("Workers", EconomyStyle.Wages), ("Investing so as not to fall behind", EconomyStyle.Fear),
                 ("Investing and advertising for new demand", EconomyStyle.Desire), ("Owners", EconomyStyle.Capital), ("Taxes and lobbying", EconomyStyle.Government) },
-            "One firm's money in a year, each road as wide as its dollars" +
+            "One firm's money in a year; the wider a road, the more dollars" +
             (suppliers > 0 ? "; the " + suppliers + " largest supplying industries, " + Mathf.RoundToInt(100 * share) + " of 100 dollars to suppliers" : "") +
             ". White arrows: which way the money moves it, ≈ judged by Jev, an AI.");
 
@@ -347,9 +365,12 @@ namespace Why.Economy
         }
         static ViewKey supplyKey; static (int roads, int of100, int year) supplyOf;
 
+        /// <summary>The raw materials' stone as the hills show it (HillGround's, lit): brown red, not the palette's pure one.</summary>
+        static readonly Color RawStone = new Color(.60f, .27f, .21f);
+
         static readonly Dictionary<string, ViewKey> Keys = new Dictionary<string, ViewKey>
         {
-            [HillMomentsLayer.View] = new ViewKey(new (string, Color)[] { ("Government, the bedrock", EconomyStyle.Government), ("Raw materials", EconomyStyle.Matter) },
+            [HillMomentsLayer.View] = new ViewKey(new (string, Color)[] { ("Government, the bedrock", EconomyStyle.Government), ("Raw materials", RawStone) },
                 "Each ridge is an industry, as wide as its share of what the economy produces; the past runs back. Plates: the government's key moments, in the colour of their kind, as high as Jev (an AI model) judged each touched the industry, 2 to 4 (dim: unsure)."),
             ["y1972"] = new ViewKey(Array.Empty<(string, Color)>(),
                 "The land as it stood then, each ridge an industry as wide as its share of what the economy produced. The white outline: the crest of the latest year, for scale."),

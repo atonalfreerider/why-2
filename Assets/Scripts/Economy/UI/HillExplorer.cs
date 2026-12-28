@@ -23,7 +23,6 @@ namespace Why.Economy.UI
     {
         public static HillExplorer Instance { get; private set; }
         public static int Depth { get; private set; }
-        public static bool EvidenceOnly { get; private set; }
         public static int Industry { get; private set; }=-1;
         public static int Company { get; private set; }=-1;
         public static int Group { get; private set; }=-1;
@@ -42,11 +41,10 @@ namespace Why.Economy.UI
         /// in the bottom-left column instead of over them.</summary>
         HudBlocks hud;
         TextMeshProUGUI title, details, pagination;
-        UnityEngine.UI.Button evidence,dependency,previous,next;
+        UnityEngine.UI.Button dependency,previous,next;
         readonly List<(string label,Action open)> items=new List<(string,Action)>();
         readonly List<UnityEngine.UI.Button> rows=new List<UnityEngine.UI.Button>();
         readonly List<TextMeshProUGUI> rowLabels=new List<TextMeshProUGUI>();
-        TextMeshProUGUI evidenceLabel;
         readonly List<int> members=new List<int>();
         readonly List<Vector3> memberAt=new List<Vector3>();
         readonly List<int> memberIds=new List<int>();
@@ -61,7 +59,7 @@ namespace Why.Economy.UI
         Vector2 press;
         public override void Init(GraphRoot graphRoot)
         {
-            root=graphRoot;Instance=this;Depth=0;EvidenceOnly=false;Industry=Company=Group=-1;
+            root=graphRoot;Instance=this;Depth=0;Industry=Company=Group=-1;
             var canvas=UiFactory.CreateCanvas("Explore economic hierarchy",46,transform);canvasRect=(RectTransform)canvas.transform;
             chip=(RectTransform)UiFactory.Button(canvas.transform,"Explore the hill","Explore the hill  ›",12,()=>{Expand();Refresh();}).transform;
             chip.anchorMin=chip.anchorMax=chip.pivot=Vector2.zero;chip.anchoredPosition=new Vector2(HudKit.Margin,HudKit.Margin);chip.sizeDelta=new Vector2(ChipWidth,ChipHeight);
@@ -73,8 +71,6 @@ namespace Why.Economy.UI
             Button("Up",10,97,70,()=>Up());Button("Go into",84,97,112,()=>DiveSelected());
             dependency=Button("Trades with",200,97,144,()=>{dependencies=!dependencies;page=0;Refresh();});
             for(int i=0;i<MaxRows;i++){int row=i;var b=Button("",10,RowsTop+i*RowStep,334,()=>{int n=First+row;if(n<items.Count)items[n].open();});rows.Add(b);rowLabels.Add(b.GetComponentInChildren<TextMeshProUGUI>());}
-            evidence=Button("Show only measured links",10,0,334,()=>{EvidenceOnly=!EvidenceOnly;evidenceLabel.text=EvidenceOnly?"Show all links (some illustrative)":"Show only measured links";});
-            evidenceLabel=evidence.GetComponentInChildren<TextMeshProUGUI>();
             previous=Button("Previous",10,0,83,()=>{page=Math.Max(0,page-1);RefreshRows();});
             pagination=Text("Page",11,105,0,140,22);
             next=Button("Next",262,0,82,()=>{page=Math.Min(Pages-1,page+1);RefreshRows();});
@@ -156,7 +152,7 @@ namespace Why.Economy.UI
             dependency.interactable=Depth==1||Depth==2;
             items.Clear();var source=LandService.Current;var data=LandService.Model.Data;
             string sector=Industry>=0?data.Industries[Industry].Name:"";
-            title.text=Depth==0?"EXPLORE THE HILL":Depth==1?"INDUSTRY · "+sector.ToUpperInvariant():Depth==2?"COMPANY · "+source.Land.Towers[Company].Name.ToUpperInvariant():
+            title.text=Depth==0?"EXPLORE THE HILL":Depth==1?sector.ToUpperInvariant():Depth==2?"COMPANY · "+source.Land.Towers[Company].Name.ToUpperInvariant():
                 Depth==3?"A GROUP OF HOUSEHOLDS":Depth==4?"ONE SIMULATED PERSON":"INSIDE ONE MIND";
             details.text="Click an industry to fly to it. Heights show what depends on what, not measured value. Double-click a group of people to see who is in it.";
             if(Depth==0)
@@ -167,14 +163,14 @@ namespace Why.Economy.UI
                 {
                     int index=t.Index;bool open=tier==index;double share=0;
                     for(int h=0;h<source.Land.Sectors.Length;h++)if(data.Industries[h].TierIndex==index)share+=Math.Max(0,source.Land.Sectors[h].ValueAdded);
-                    items.Add((TierName(t).ToUpperInvariant()+"  ·  "+LandFacts.Percent(share/Math.Max(1e-9,all))+" of the economy  "+(open?"▼":"►"),()=>{tier=tier==index?-1:index;Refresh();}));
+                    items.Add((TierName(t).ToUpperInvariant()+"  ·  "+LandFacts.Percent(share/Math.Max(1e-9,all))+" of output  "+(open?"▼":"►"),()=>{tier=tier==index?-1:index;Refresh();}));
                     if(open)for(int h=0;h<source.Land.Sectors.Length;h++)if(data.Industries[h].TierIndex==index){int ind=h;items.Add((data.Industries[h].Name,()=>EnterSector(ind)));}
                 }
             }
             else if(Depth<=2)
             {
                 var s=source.Land.Sectors[Industry];
-                details.text=sector+" · "+source.Year+"\nValue added "+LandFacts.Money(s.ValueAdded)+", of which wages "+LandFacts.Money(s.Wages)+".\nLinks between industries are measured; company suppliers and org charts are illustrative.";
+                details.text=sector+" · "+source.Year+"\nValue added "+LandFacts.Money(s.ValueAdded)+", of which wages "+LandFacts.Money(s.Wages)+".\nLinks between industries are measured.";
                 if(Depth==2)
                 {
                     var f=source.Land.Towers[Company];var record=data.Circuit.Capture[f.Company];
@@ -194,7 +190,12 @@ namespace Why.Economy.UI
                 else
                 {
                     if(Depth==1)for(int f=0;f<source.Land.Towers.Length;f++)if(source.Land.Towers[f].Industry==Industry){int index=f;items.Add(("Company: "+source.Land.Towers[f].Name,()=>EnterCompany(index)));}
-                    for(int p=0;p<source.Players.Players.Length;p++)if(HillLandscapeLayer.Current.IndustryOf[p]==Industry){int index=p;items.Add(("Group: "+data.GroupsFile.Groups[(int)source.Players.Players[p].Group].Name,()=>EnterGroup(index)));}
+                    var alike=new Dictionary<Why.Economy.Land.Group,int>();
+                    for(int p=0;p<source.Players.Players.Length;p++)if(HillLandscapeLayer.Current.IndustryOf[p]==Industry){var g=source.Players.Players[p].Group;alike[g]=alike.TryGetValue(g,out int n)?n+1:1;}
+                    for(int p=0;p<source.Players.Players.Length;p++)if(HillLandscapeLayer.Current.IndustryOf[p]==Industry){int index=p;var of=source.Players.Players[p];
+                        // two groups of one name in one industry are told apart by what each of theirs gets in a year
+                        string told=alike[of.Group]>1?"  ·  ≈ $"+((of.Wages+of.Business+of.Capital+of.Transfers+of.SocialSecurity)*1e6/Math.Max(1,of.People)).ToString("F0",LandFacts.Ci)+"k each":"";
+                        items.Add(("Group: "+data.GroupsFile.Groups[(int)of.Group].Name+told,()=>EnterGroup(index)));}
                     if(Depth==2)foreach(var owner in HillLandscapeLayer.OwnerEvidence)if(source.Land.Towers[Company].Name.StartsWith(owner.company,StringComparison.OrdinalIgnoreCase))
                     {var evidence=owner;items.Insert(0,("Owner's filing: "+owner.name,()=>{details.text=evidence.name+" · "+evidence.asOfYear+"\n"+evidence.note;Application.OpenURL(evidence.source);}));}
                 }
@@ -224,13 +225,12 @@ namespace Why.Economy.UI
             if(group<0){details.text="Person #"+id+" is not alive in this year; pick another year to find them.";return;}
             EnterGroup(group);EnterPerson(id);
         }
-        /// <summary>The rows of the page on screen, then the evidence switch and the pages under them; the panel grows with them.</summary>
+        /// <summary>The rows of the page on screen, then the pages under them; the panel grows with them.</summary>
         void RefreshRows()
         {
             int first=First,count=Math.Max(0,Math.Min(items.Count-first,Depth==0?MaxRows:PageRows));
             for(int row=0;row<rows.Count;row++){bool on=row<count;rows[row].gameObject.SetActive(on);if(on)rowLabels[row].text=items[first+row].label;}
             float y=RowsTop+count*RowStep+4;
-            Place((RectTransform)evidence.transform,10,y,334,21);y+=27;
             bool paged=Depth>0&&items.Count>PageRows;
             previous.gameObject.SetActive(paged);next.gameObject.SetActive(paged);pagination.gameObject.SetActive(paged);
             if(paged)
@@ -269,6 +269,8 @@ namespace Why.Economy.UI
             if(!root||!root.IsLoaded)return;
             string view=LandView.PresetId??"";
             bool newView=view!=lastView;lastView=view;
+            // a view with no "Explore the hill" takes nothing chosen with it
+            if(newView&&Depth>0&&!IsLandView(view)&&view!="mind")ClearPath();
             // the tour narrates the land with nothing chosen (LandViewLayer clears the selection as it starts): a path explored
             // before it would keep an industry's firms lit through its stops
             bool tour=root.TourActive;if(tour&&!touring&&Depth>0)ClearPath();touring=tour;

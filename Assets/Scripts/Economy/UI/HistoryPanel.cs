@@ -51,8 +51,17 @@ namespace Why.Economy.UI
             reading = Text("Reading", 11, 12, 168, Width - 24, Height - 168 - 70); reading.textWrappingMode = TextWrappingModes.Normal; reading.overflowMode = TextOverflowModes.Ellipsis;
             method = Text("Method", 9, 12, Height - 64, Width - 24, 58); method.textWrappingMode = TextWrappingModes.Normal; method.color = new Color(.62f, .67f, .74f);
             method.text = "Every number is a fact whose quote was found on its cited page. Sizes are the cube root of a measure: a thousand under arms, at work or in orders draws as a hundred thousand civilians; money of 1775-1815 at £1 = 24 livres (assumed). Walls: Jev's judgments, 0-4.";
+            var all = UiFactory.Button(panel, "More", "", 10.5f, () => more = !more);
+            moreButton = (RectTransform)all.transform; moreLabel = all.GetComponentInChildren<TextMeshProUGUI>();
+            canvasRect = (RectTransform)canvas.transform;
             HillHistoryLayer.Changed += OnChanged;
         }
+
+        /// <summary>Upright the panel waits above the key, folded to its buttons and a few lines, until asked for all.</summary>
+        bool more;
+        RectTransform canvasRect, moreButton;
+        TextMeshProUGUI moreLabel;
+        HudBlocks hud;
 
         void OnChanged() => dirty = true;
 
@@ -97,11 +106,30 @@ namespace Why.Economy.UI
             if (!show) return;
             if (!made) Make();
             Vector2 canvas = UiFactory.CanvasSize;
-            if (ScreenLayout.IsPortrait) { panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, 0); panel.anchoredPosition = new Vector2(0, 8); panel.sizeDelta = new Vector2(Mathf.Min(Width, canvas.x - 16), Mathf.Min(Height, canvas.y * .5f)); }
+            bool portrait = ScreenLayout.IsPortrait, small = portrait && !more;
+            if (portrait)
+            {
+                float bottom = 8;
+                if (!more)
+                {
+                    hud ??= new HudBlocks(root);
+                    HudFrame f = hud.Measure(canvasRect, canvas);
+                    if (!f.Legend.IsEmpty) bottom = Mathf.Max(bottom, f.Canvas.y - f.Legend.Y + f.Gap);
+                }
+                panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, 0); panel.anchoredPosition = new Vector2(0, bottom);
+                panel.sizeDelta = new Vector2(Mathf.Min(Width, canvas.x - 16), small ? 168 + 82 : Mathf.Min(Height, canvas.y * .7f));
+                panel.GetComponent<Image>().color = new Color(.02f, .03f, .05f, 1);
+            }
             else { float top = EconomyUiLayout.SideColumnTop; panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(1, 1); panel.anchoredPosition = new Vector2(-18, -top); panel.sizeDelta = new Vector2(Width, Mathf.Min(Height, canvas.y - top - 54)); }
             var size = panel.sizeDelta;
-            Place(reading.rectTransform, 12, 168, Width - 24, Mathf.Max(60, size.y - 168 - 70));
-            Place(method.rectTransform, 12, size.y - 64, Width - 24, 58);
+            float inner = size.x - 24;
+            moreButton.gameObject.SetActive(portrait);
+            moreLabel.text = more ? "Show less" : "Show all the numbers";
+            method.gameObject.SetActive(!small);
+            reading.maxVisibleLines = small ? 3 : int.MaxValue;
+            Place(reading.rectTransform, 12, 168, inner, small ? 46 : Mathf.Max(60, size.y - 168 - 70 - (portrait ? 30 : 0)));
+            Place(method.rectTransform, 12, size.y - 64 - (portrait ? 30 : 0), inner, 58);
+            if (portrait) Place(moreButton, 12, small ? 168 + 50 : size.y - 28, inner, 22);
             if (!dirty) return;
             dirty = false;
             foreach (var (background, label, id) in stories)

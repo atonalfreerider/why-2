@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using Why.Economy.Draw;
 using Why.Economy.Emphasis;
 using Why.Economy.Land;
@@ -97,14 +98,52 @@ namespace Why.Economy.Layers
             content.SetActive(!hidden);
             if (!hidden) for (int i = 0; i < pieces.Length; i++) pieces[i]?.Follow(Keys[i]);
             if (view != View) { Unname(); return; }
-            if (tips.Look(rig.Cam, transform)) { tip.Clear(); var l = tips.Label(); if (l != null) tip.Add(l); HillLabels.Set(tips, tip); }
+            bool other = tips.Look(rig.Cam, transform);
+            int road = RoadUnder(rig.Cam, out bool tax);
+            if (other || road != roadUnder || road >= 0 && tax != roadTax)
+            {
+                roadUnder = road; roadTax = road >= 0 && tax;
+                tip.Clear();
+                var l = road >= 0 ? RoadWords(road, roadTax) : tips.Label();
+                if (l != null) tip.Add(l);
+                HillLabels.Set(tips, tip);
+            }
             if (!named) { HillLabels.Set(this, names); named = true; }
         }
 
         void Unname()
         {
             if (!named) return;
-            HillLabels.Clear(this); HillLabels.Clear(tips); named = false; tips.Leave();
+            HillLabels.Clear(this); HillLabels.Clear(tips); named = false; tips.Leave(); roadUnder = -1;
+        }
+
+        int roadUnder = -1; bool roadTax;
+
+        /// <summary>The road under the pointer, a programme's before a tax's (they lie over it), or -1.</summary>
+        int RoadUnder(Camera cam, out bool tax)
+        {
+            tax = false;
+            if (!PointerInput.Available || EventSystem.current && EventSystem.current.IsPointerOverGameObject()) return -1;
+            float reach = 10 * cam.pixelHeight / 1080f;
+            var frame = EconomyStage.Land();
+            int found = programmes.Nearest(cam, frame, PointerInput.Position, reach);
+            if (found >= 0) return found;
+            found = taxes.Nearest(cam, frame, PointerInput.Position, reach);
+            tax = found >= 0;
+            return found;
+        }
+
+        /// <summary>What a road carries, in words, over its middle.</summary>
+        HillLabel RoadWords(int pair, bool tax)
+        {
+            if (!(tax ? taxes : programmes).Told(pair, out Vector3 at, out double dollars)) return null;
+            var data = LandService.Model.Data;
+            int place = pair % 4096;
+            string where = place == ToCloud ? "the top 1%" : place == ToBedrock ? "those the government pays" : data.Industries[place].Name;
+            string words = tax ? "<b>Taxes from " + where + "</b>\n" + LandFacts.Money(dollars) + " a year"
+                : "<b>" + pillars[pair / 4096].Title + " to " + where + "</b>\n" + LandFacts.Money(dollars) + " a year";
+            return new HillLabel { Text = words, At = at, Role = LabelRole.Title, SizePx = 15, Rank = 1000, PixelOffset = new Vector2(0, 24),
+                Plate = Roles.Encoded(Roles.InkBacking), OnTop = true, Undimmed = true };
         }
 
         void Build()
@@ -123,7 +162,7 @@ namespace Why.Economy.Layers
             var health = Add("MEDICARE + MEDICAID", "Medicare and Medicaid", "federal health programmes; hospitals and insurers are paid", G("health", u => u.health), Ice);
             Add("MILITARY", "Military", "national defense, federal", G("defense", u => u.defense), new Color(.40f, .48f, .62f));
             var local = Add("SCHOOLS · POLICE · ROADS · COURTS", "Schools, police, roads", "state and local purchases", G("stateLocalPurchases", u => u.stateLocal), Blue);
-            var other = Add("OTHER FEDERAL", "Other federal", "agencies, food and income support, veterans", G("otherOutlays", u => u.incomeSecurity + u.otherOutlays), Steel);
+            var other = Add("INCOME SUPPORT AND OTHER", "Income support and other", "federal agencies, food and income support, veterans", G("otherOutlays", u => u.incomeSecurity + u.otherOutlays), Steel);
             var bonds = Add("INTEREST TO BONDHOLDERS", "Interest on the debt", "net interest on the federal debt: taxes paid to lenders", G("netInterest", u => u.netInterest), Gold);
             double topCapital = 0; foreach (var p in players) if (p.Group == Group.Top1) topCapital += Math.Max(0, p.Capital);
             for (int i = 0; i < players.Length; i++)
@@ -243,7 +282,8 @@ namespace Why.Economy.Layers
             Name("<b>FEDERAL OUTLAYS " + now.year + "  " + LandFacts.Money(now.Outlays * gdp) + " · " + LandFacts.Percent(now.Outlays, 1) + " of GDP</b>" +
                 "\nsocial programs " + LandFacts.Money(now.Social * gdp) + " · military " + LandFacts.Money(now.defense * gdp) + " · interest " + LandFacts.Money(now.netInterest * gdp) +
                 " · other " + LandFacts.Money(now.otherOutlays * gdp) +
-                "\n" + (now.receipts < now.Outlays ? "white rail: receipts " + LandFacts.Money(now.receipts * gdp) + "; under it, borrowed" : "white rail: receipts " + LandFacts.Money(now.receipts * gdp) + ", more than went out"),
+                "\n" + (now.receipts < now.Outlays ? "white rail: receipts " + LandFacts.Money(now.receipts * gdp) + "; under it, borrowed" : "white rail: receipts " + LandFacts.Money(now.receipts * gdp) + ", more than went out") +
+                "\nstates and towns (schools, police, roads) are not in this block",
                 new Vector3(Mathf.Lerp(x0, x1, .5f), top - depth, z + 1), Steel, -40, 16);
         }
 
@@ -256,7 +296,7 @@ namespace Why.Economy.Layers
             for (int k = 0; k < pillars.Count; k++)
             {
                 var p = pillars[k];
-                float x = Mathf.Lerp(x0, x1, PillarAt[k]), h = 2.5f + 16 * (float)(Math.Max(0, p.Dollars) / most), y = HillLandscape.Bedrock;
+                float x = Mathf.Lerp(x0, x1, PillarAt[k]), h = Mathf.Max(.3f, 18.5f * (float)(Math.Max(0, p.Dollars) / most)), y = HillLandscape.Bedrock;
                 p.Base = new Vector3(x, y, z + 4); p.Top = new Vector3(x, y + h, z + 4);
                 Color body = p.Color * .78f; body.a = 1;
                 const float W = 3.4f;
@@ -317,7 +357,7 @@ namespace Why.Economy.Layers
             {
                 Vector3 from = At(land.Hills[hill].Tier == 0 ? ToBedrock : hill);
                 // drawn together on their way down, so that they read as falling into one thing
-                taxes.Add(Bands.Pair(0, hill), 0, from, new Vector3(Mathf.Lerp(from.x, (x0 + x1) * .5f, .3f), HillLandscape.Bedrock - 2.5f, z), dollars, Steel * .6f + new Color(0, 0, 0, 1));
+                taxes.Add(Bands.Pair(0, hill), 0, from, new Vector3(Mathf.Lerp(from.x, (x0 + x1) * .5f, .3f), HillLandscape.Bedrock - 2.5f, z), dollars, Steel * .5f + new Color(0, 0, 0, 1));
             }
             for (int i = 0; i < players.Length; i++)
                 if (chosen < 0 || i == chosen) Fall(land.IndustryOf[i], Math.Max(0, players[i].Taxes));
@@ -326,7 +366,7 @@ namespace Why.Economy.Layers
                     if (land.Hills[j].Tier > 0) Fall(j, corporate * Math.Max(0, snapshot.Land.Sectors[j].Owners) / surplus);
 
             var look = Bands.Look.Usual; look.Most = 14; look.Widest = 3.6f; look.Narrowest = .7f; look.Rise = 2; look.Arch = .05f;
-            var fall = look; fall.Most = 8; fall.Widest = 2.8f; fall.Rise = .6f; fall.Arch = 0; fall.Light = .5f;
+            var fall = look; fall.Most = 4; fall.Widest = 2.8f; fall.Rise = .6f; fall.Arch = 0; fall.Light = .25f;
             cut.Clear(); cut.Fill = .3f;
             // those at the ends of the roads who are not on a hill: a few cut stones, of one piece with the roads to them
             void Stones(Vector3 at, Color colour)

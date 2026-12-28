@@ -60,6 +60,7 @@ namespace Why
         public string Part;               // emphasis key ("capture.owners"): alpha from LabelSystem.PartAlpha, hidden below 0.3
         public Action OnClick;            // a click or pinch on the label runs this (main thread)
         public bool Candidates;           // tries the four candidate places, with a leader, before it is dropped (role labels always do)
+        public bool Led;                  // draws the leader back to its point from its own place too (a note set well off what it names)
         public bool OnTop;                // drawn over the scene's depth (ZTest Always), for a view whose marks write depth; off: as before
         public byte Glance;               // a name of the first glance in "Everything", by its weight (1 the first); 0: none (FirstGlance)
         public GlanceTier Tier;           // what brings it back there when pointed at
@@ -1268,7 +1269,9 @@ namespace Why
                 int found = Test(s, role, x, y, est, ref tru, ref truState, w, h, out Rect line, out Rect letters);
                 if (found == Aside) aside = true;
                 if (found != Free) continue;
-                Add(s, world, k, Vector2.zero, unit, em, line, letters, fade, false, default, default, new Vector2(x, y));
+                Vector2 start = default, end = default;
+                bool led = s.Led && LeaderSegment(new Vector2(sp.x, sp.y), line, out start, out end);
+                Add(s, world, k, Vector2.zero, unit, em, line, letters, fade, led, start, end, new Vector2(x, y));
                 return true;
             }
 

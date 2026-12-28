@@ -1010,16 +1010,18 @@ namespace Why.Economy.Layers
                 labels.Add(new HillLabel { Text = text, At = face, Role = LabelRole.Name, Part = "present.terraces", Rank = k });
                 // the terrace's largest industries, on their summits
                 foreach (PresentLayout.Hill h in t.Hills.Where(h => !h.Flat).OrderByDescending(h => h.ValueAdded).Take(IndustryLabels))
-                    labels.Add(new HillLabel { Text = data.Industries[h.Industry].Name, At = OnGround(k, h.Center, PresentLayout.D * .5f, 3), Role = LabelRole.Note, Part = "present.hills", Rank = (float)h.ValueAdded });
+                    // on a dark plate and in front of the glow of the peaks, or it is not read
+                    labels.Add(new HillLabel { Text = data.Industries[h.Industry].Name, At = OnGround(k, h.Center, PresentLayout.D * .5f, 3), Role = LabelRole.Note, SizePx = 14, Plate = Plate, OnTop = true, Part = "present.hills", Rank = (float)h.ValueAdded });
             }
 
             InstantState s = instant?.State;
             PresentLayout.RootPose bed = layout.Root(0, PresentLayout.Seconds);
             Vector3 slab = bed.Apply(new Vector3((layout.BedrockX0 + layout.BedrockX1) * .5f, -layout.BedrockDepth * .5f, PresentLayout.D + PresentLayout.Apron));
+            // on two lines: as one it was wider than an upright screen and so not drawn
             string state = "<b>THE STATE</b> · all levels of government" + (s != null && s.Outlays > 0
-                ? " · spends " + LandFacts.Money(s.Outlays, 1) + " · takes in " + LandFacts.Money(s.Receipts, 1) + (s.Borrowing > 0 ? " · borrows " + LandFacts.Money(s.Borrowing, 1) : "")
+                ? "\nspends " + LandFacts.Money(s.Outlays, 1) + " · takes in " + LandFacts.Money(s.Receipts, 1) + (s.Borrowing > 0 ? " · borrows " + LandFacts.Money(s.Borrowing, 1) : "")
                 : "");
-            labels.Add(new HillLabel { Text = state, At = slab, Role = LabelRole.Name, Part = "present.bedrock", Rank = 5 });
+            labels.Add(new HillLabel { Text = state, At = slab, Role = LabelRole.Name, Plate = Plate, OnTop = true, Part = "present.bedrock", Rank = 30 });
             labels.Add(new HillLabel
             {
                 Text = "<b>The present, taken apart</b> · " + layout.Year, At = new Vector3((x0 + x1) * .5f, top + CanopyRise + 46, layout.NearZ + PresentLayout.D * .5f),
@@ -1043,6 +1045,8 @@ namespace Why.Economy.Layers
             Vector3 plane = InTerrace(wide.Tier, new Vector3(wide.Band0 + (wide.Band1 - wide.Band0) * .15f, PresentPeaks.Height(peaks.NormalMargin) / PresentLayout.S, 8));
             labels.Add(new HillLabel { Text = "normal profit · " + Percent(peaks.NormalMargin) + " net margin (Fortune 500): gold above it is advantage", At = plane, Role = LabelRole.Note, Part = "present.hills", Rank = 13 });
         }
+
+        static readonly Color Plate = EconomyStyle.Roles.Encoded(EconomyStyle.Roles.InkBacking);
 
         static string Percent(double v) => (100 * v).ToString(Math.Abs(v) < .1 ? "0.#" : "0", LandFacts.Ci) + "%";
 

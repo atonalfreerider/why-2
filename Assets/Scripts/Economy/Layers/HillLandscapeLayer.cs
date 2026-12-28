@@ -43,9 +43,17 @@ namespace Why.Economy.Layers
         /// <summary>The gold pool's name, shown beside the white cloud of attention (Tick), not by its group's rule, its font
         /// material drawn after the hills and its plate's material.</summary>
         TextMeshPro capital; Material capitalText, capitalPlate;
-        /// <summary>How far toward the past (world units) the pool's name stands in the companies view: that view looks across
-        /// the wave with the pool under the title block's corner, and 10 units move the name about 55 px right, clear of it.</summary>
-        const float CapitalShift = 10;
+        /// <summary>Where the pool's name stands (world) and how large its plate is, while it is shown: the attention view's
+        /// words keep clear of it.</summary>
+        internal static bool CapitalShown(out Vector3 at, out Vector2 size)
+        {
+            TextMeshPro t = Current != null && instance ? instance.capital : null;
+            bool shown = t && t.gameObject.activeInHierarchy;
+            at = shown ? t.transform.position : default;
+            size = shown ? Vector2.Scale(instance.capitalSize, t.transform.lossyScale) : default;
+            return shown;
+        }
+        static HillLandscapeLayer instance; Vector2 capitalSize;
         float lastClick=-10;int lastPlayer=-1;
         /// <summary>The layers view names this many industries at first sight, the largest; the one whose summit the pointer
         /// comes within <see cref="NearPx"/> of (px at 1080 lines) is named too. The class view names the valley floor.</summary>
@@ -350,6 +358,7 @@ namespace Why.Economy.Layers
         {
             // TextMeshPro sets 2.4 local units per em at its font size 24
             Vector2 half = (capital.GetPreferredValues(capital.text) + new Vector2(.7f, .24f) * 2.4f) * .5f;
+            instance = this; capitalSize = half * 2;
             var b = new SurfaceMeshBuilder();
             b.AddBand(new[] { new Vector3(-half.x, -half.y, 0), new Vector3(half.x, -half.y, 0) }, new[] { new Vector3(-half.x, half.y, 0), new Vector3(half.x, half.y, 0) },
                 new[] { (Color32)WithAlpha(GraphStyle.Background, .9f) }, 0, 1);
@@ -480,13 +489,15 @@ namespace Why.Economy.Layers
             // pool is the money's destination (capture, people), at about 11 px capitals from any distance.
             if (capital)
             {
-                bool show=!mind && !social && view!=NamedView && view!="section" && view!="rivers" && view!="roots" && view!="foundation" && !PersonFocus.IsView(view) && !EconomyViews.Focused(view);
+                bool show=!mind && !social && view!=NamedView && view!="section" && view!="rivers" && view!="roots" && view!="foundation" && view!="companies" && view!="y1972" && !PersonFocus.IsView(view) && !EconomyViews.Focused(view);
                 capital.gameObject.SetActive(show);
                 if (show)
                 {
-                    capital.transform.localPosition=Current.CloudCenter+Vector3.up*8+(view=="companies"?Vector3.back*CapitalShift:Vector3.zero);
+                    // in the attention view the stones hang where the name would stand: it stands under them, to the screen's right,
+                    // and larger, so that its second line can be read from there
+                    capital.transform.localPosition=Current.CloudCenter+(view=="social"?new Vector3(-62,-4,-30):Vector3.up*8);
                     capital.transform.rotation=rig.Cam.transform.rotation;
-                    capital.transform.localScale=Vector3.one*Mathf.Max(.45f,Vector3.Distance(rig.Cam.transform.position,capital.transform.position)*.005f);
+                    capital.transform.localScale=Vector3.one*Mathf.Max(.45f,Vector3.Distance(rig.Cam.transform.position,capital.transform.position)*(view=="social"?.0064f:.005f));
                 }
             }
             Pick(rig.Cam,mind);

@@ -44,7 +44,7 @@ namespace Why.Economy.Emphasis
             // focused view's structure stands in front of the road, a trace there (.12, the cut .2); the money chart's low pose
             // sees the road edge-on, where its thousands of faint lines added up to a bright bar across the rates (0). LandView
             // eases them for the road of lives (TimeAxisLayer, SmvLayer)
-            Row("land.road",                   1,   .3f,     0,     0,     0,     0,  .35f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .06f,     0,     0,     0,     0,     1),
+            Row("land.road",                   1,   .7f,     0,     0,     0,     0,  .35f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .06f,     0,     0,     0,     0,     1),
             Row("land.cut",                    1,     1,     0,     0,     0,     0,   .6f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
             Row("land.terraces",             .8f,     0,     0,     0,     0,     0,  .25f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .8f),
             Row("land.sectors",              .8f,     0,     0,     0,     0,     0,   .2f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .8f),
@@ -74,17 +74,17 @@ namespace Why.Economy.Emphasis
             // the saving (gold) and the debts arriving from the future (most households' mix of motives, near white). The front
             // breaking forward (spray) is the wave's own image: full in its views, a trace where another story leads. The families'
             // view names the fan and steps it back so the family links read. State: WaveSelection
-            Row("wave.ribs",                .55f,   .3f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .22f),
-            Row("wave.ridges",               .7f,   .2f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .2f),
-            Row("wave.face",                 .8f,   .4f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .2f,     0,     0,     0,     0,   .4f),
-            Row("wave.crest",                  1,     0,     1,   .8f,   .8f,   .5f,     0,   .5f,   .8f,     1,   .8f,   .5f,   .5f,     1,  .45f,     0,  .45f,     0,   .2f,     0,     0,   .8f,   .6f,     1),
-            Row("wave.spray",                .8f,   .5f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .12f),
-            Row("wave.lives",               .75f,   .1f,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .1f),
+            Row("wave.ribs",                .55f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .22f),
+            Row("wave.ridges",               .7f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .2f),
+            Row("wave.face",                 .8f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .2f,     0,     0,     0,     0,   .4f),
+            Row("wave.crest",                  1,   .8f,     1,   .8f,   .8f,   .5f,     0,   .5f,   .8f,     1,   .8f,   .5f,   .5f,     1,  .45f,     0,  .45f,     0,   .2f,     0,     0,   .8f,   .6f,     1),
+            Row("wave.spray",                .8f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .12f),
+            Row("wave.lives",               .75f,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .1f),
             Row("wave.focus",                  1,     1,     1,     1,     1,     1,     0,     1,     1,     1,     1,     1,     1,     1,     1,     0,     1,     1,     0,     1,     1,     1,     1,     1),
             Row("wave.fan",                 .14f,  .35f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
-            Row("wave.future",              .12f,  .04f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
-            Row("wave.saving",              .12f,  .04f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
-            Row("wave.arrow",               .85f,     0,     0,     0,     0,     0,     0,     0,     0,  .85f,     0,     0,     0,  .85f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
+            Row("wave.future",              .12f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
+            Row("wave.saving",              .12f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
+            Row("wave.arrow",               .85f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
             Row("wave.ghost",                  0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .6f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
             Row("wave.plate",                  1,     0,     1,     0,     1,     0,     0,     1,     1,     1,     0,     0,     1,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
 
@@ -95,9 +95,9 @@ namespace Why.Economy.Emphasis
             // hills' names and the clouds faintly; the rest steps back. The owners' investment and their pool are a trace under the
             // rivers of desire and fear; in who keeps the money the pool stays (the owners' surplus rises into it) and the
             // investment falling back out of it does not
-            Row("hills.roots",             .055f, .055f,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0, .055f),
-            Row("hills.towers",             .12f,  .12f,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .12f),
-            Row("hills.crown",               .1f,   .1f,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .1f),
+            Row("hills.roots",             .055f,     0,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0, .055f),
+            Row("hills.towers",             .12f,     0,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .12f),
+            Row("hills.crown",               .1f,     0,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .1f),
             Row("hills.family",                1,     1,     0,     0,     1,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
             Row("hills.investment",            0,     0,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
             Row("hills.pool",                  0,     0,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
@@ -109,7 +109,7 @@ namespace Why.Economy.Emphasis
             // layers of the economy, the companies' spending and under the attention cloud (.lit: the chosen company and the sector
             // looked at); the spending's roads (rivers) and the ring round the sector looked at (focus) in the rivers' view
             Row("activity.markers",             1,     0,     0,     0,     1,     0,     0,     1,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
-            Row("activity.halos",               1,     0,   .9f,     0,     0,     0,     0,     0,     0,     0,   .5f,     0,     0,     0,   .8f,     0,     0,     0,     0,     0,     0,     0,     0,     1),
+            Row("activity.halos",               1,     0,   .9f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .8f,     0,     0,     0,     0,     0,     0,     0,     0,     1),
             Row("activity.halos.lit",           1,     0,     1,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     1),
             Row("activity.rivers",              1,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
             Row("activity.focus",               1,     0,     1,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
@@ -137,14 +137,9 @@ namespace Why.Economy.Emphasis
             // HillSocialLayer.Emphasis (its content hidden in the views at 0 below, and before Instagram outside its own view):
             // outside its own view the cloud is context, named but no longer the brightest thing on screen. State: SocialDetail,
             // SocialEarly
-            Row("social.glow",               .4f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .4f),
             Row("social.stars",                1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
-            Row("social.bright",             .7f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .7f),
-            Row("social.ties",               .6f,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .5f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .6f),
-            Row("social.rings",              .6f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .6f),
             Row("social.anchors",              1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
-            Row("social.threads",           .25f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .25f),
-            Row("social.elite",              .3f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .3f),
+            Row("social.elite",                0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
             Row("social.loop",                 0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
 
             // HillMobilityLayer.Emphasis (its content drawn in the mobility, people and you views only): the people view (class is
@@ -219,7 +214,7 @@ namespace Why.Economy.Emphasis
             Row("moments.names",               0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
 
             // the solid ground of the hills (HillGround): how bright it stands, 0 where a view has none
-            Row("wave.land",                   0,     0,     1,   .8f,  .85f,   .7f,     0,   .7f,   .9f,   .9f,  .75f,   .7f,   .7f,     1,   .6f,     0,   .8f,     0,     0,     0,     0,  .85f,  .65f,     1),
+            Row("wave.land",                   0,   .7f,     1,   .8f,  .85f,   .7f,     0,   .7f,   .9f,   .9f,  .75f,   .7f,   .7f,     1,   .6f,     0,   .8f,     0,     0,     0,     0,  .85f,  .65f,     1),
             //                             ovrvw, sectn, lands, captr, peopl, rivrs,  mind, socty, found, comps, socal, roots, betry, y1972, strat, money, regms, mobil, prsnt,  atom, dilem, laddr,   you,     *
         };
 
@@ -269,24 +264,12 @@ namespace Why.Economy.Emphasis
         }
 
         /// <summary>
-        /// "level of detail" on social.stars, .ties, .rings, .threads and .elite (HillSocialLayer's lod: the camera within
-        /// 45 units of the cloud's centre 2, within 140 1, 0 beyond): outside the attention view, far off the stars fall to
-        /// .25, the category clouds' rings to .15, the threads to the cloud to .08 and the rings of those the most followed
-        /// follow (elite) to .05, and the mutual follows (ties) show only close up.
+        /// "level of detail" on social.stars and .elite (HillSocialLayer's lod: the camera within 45 units of the cloud's
+        /// centre 2, within 140 1, 0 beyond): outside the attention view, far off the stones fall to .25 and the rings of
+        /// those the most followed follow to nothing.
         /// </summary>
-        public static float SocialDetail(string key, string view, int lod)
-        {
-            if (view == "social") return 1;
-            switch (key)
-            {
-                case "social.stars": return lod >= 1 ? 1 : .25f;
-                case "social.ties": return lod >= 2 ? 1 : 0;
-                case "social.rings": return lod >= 1 ? 1 : .15f / .6f;
-                case "social.threads": return lod >= 1 ? 1 : .08f / .25f;
-                case "social.elite": return lod >= 1 ? 1 : .05f / .3f;
-                default: return 1;
-            }
-        }
+        public static float SocialDetail(string key, string view, int lod) =>
+            view == "social" || lod >= 1 ? 1 : key == "social.stars" ? .25f : 0;
 
         /// <summary>"before Instagram" on every social key: before the platform whose follows place the stars (2010), the
         /// cloud is a faint ghost (.3) in its own view (and not drawn elsewhere).</summary>

@@ -404,6 +404,8 @@ namespace Why.Director
             root.AllowPresetKeys = savedPresetKeys;
             Highlighter.Clear();
             panel.Hide();
+            if (aboveSheet && root.CurrentPreset != null) root.Rig.FlyTo(root.CurrentPreset.Pose(), TransitionSeconds);
+            aboveSheet = false;
             narrator?.Stop();
             Genesis g = Genesis;
             if (g != null && g.Playing) g.Stop();
@@ -803,10 +805,18 @@ namespace Why.Director
         bool Frame(ViewPreset preset, Anchor anchor, out Vector2 canvasPoint, TourStep step = null)
         {
             canvasPoint = Vector2.zero;
+            aboveSheet = false;
             focusing = true;
             root.Focus(preset, TransitionSeconds);
             focusing = false;
-            if (anchor == null) return false;
+            // upright a stop with nothing to point at has its card over the foot of the screen: the views below stand
+            // their picture in the part left free (the families' view does so even with its anchor, whose card then
+            // keeps to the foot)
+            if (anchor == null || ScreenLayout.IsPortrait && preset.Id == "section")
+            {
+                if (ScreenLayout.IsPortrait && preset.FixedTarget.HasValue && System.Array.IndexOf(OverSheet, preset.Id) >= 0) FlyAboveSheet(preset);
+                return false;
+            }
 
             Vector3 world = anchor.WorldUnder(preset.Warp());
             CameraPose pose = preset.Pose();
@@ -848,17 +858,39 @@ namespace Why.Director
         /// views (below <see cref="LiftAlongGroundPitch"/>, where that slide would be long and change the depth a lot)
         /// slide straight down the screen instead, which keeps the depth.
         /// </summary>
-        static Vector3 PortraitLift(CameraPose pose, float fovDegrees)
+        static Vector3 PortraitLift(CameraPose pose, float fovDegrees, float lift = PortraitAnchorLift)
         {
             float tan = Mathf.Tan(fovDegrees * 0.5f * Mathf.Deg2Rad);
             if (pose.Pitch < LiftAlongGroundPitch)
             {
-                return Quaternion.Euler(pose.Pitch, pose.Yaw, 0) * Vector3.down * (PortraitAnchorLift * pose.Distance * tan);
+                return Quaternion.Euler(pose.Pitch, pose.Yaw, 0) * Vector3.down * (lift * pose.Distance * tan);
             }
 
             float sin = Mathf.Sin(pose.Pitch * Mathf.Deg2Rad), cos = Mathf.Cos(pose.Pitch * Mathf.Deg2Rad);
-            float d = PortraitAnchorLift * tan * pose.Distance / (sin - PortraitAnchorLift * tan * cos);
+            float d = lift * tan * pose.Distance / (sin - lift * tan * cos);
             return Quaternion.Euler(0, pose.Yaw, 0) * Vector3.back * d;
+        }
+
+        /// <summary>The views whose picture stands above the card of an upright stop without an anchor, and how far up (of
+        /// half the screen, from its middle): the card reaches some 45% up it, so the free part's middle is that much
+        /// above the screen's.</summary>
+        static readonly string[] OverSheet = { "section", "foundation", "regimes", "landscape", "strategy", "advantage" };
+
+        const float PortraitSheetLift = 0.45f;
+
+        /// <summary>The camera stands above the card: leaving the tour takes it back to the view's own pose.</summary>
+        bool aboveSheet;
+
+        void FlyAboveSheet(ViewPreset preset)
+        {
+            CameraPose pose = preset.Pose();
+            // what a view lowers its picture by to make room for its own folded panel is taken back: that panel is
+            // hidden under the card
+            if (preset.PortraitTarget.HasValue) pose.Target.y = preset.FixedTarget.Value.y;
+            // the regimes' card is the tallest: its block stands higher still
+            pose.Target += PortraitLift(pose, root.Rig.Cam.fieldOfView, preset.Id == "regimes" ? .59f : PortraitSheetLift);
+            root.Rig.FlyTo(pose, TransitionSeconds);
+            aboveSheet = true;
         }
 
         void Highlight(Anchor main, List<Anchor> others, float glow, float dim)

@@ -7,6 +7,7 @@ using Why.Economy.Draw;
 using Why.Economy.Emphasis;
 using Why.Economy.Land;
 using Why.Economy.Model;
+using Roles = Why.Economy.EconomyStyle.Roles;
 
 namespace Why.Economy.Layers
 {
@@ -101,6 +102,12 @@ namespace Why.Economy.Layers
         readonly WorldLabelPlates plates = new WorldLabelPlates("Regime plate", .9f, 3250, 3252);
         /// <summary>The trade gauge's name, which steps aside with its lanes while the tour's card covers the far border.</summary>
         TextMeshPro tradeLabel;
+        /// <summary>Upright the picture is a third as wide: its world names would be some 10 px high, so it says fewer
+        /// things, as screen labels of a fixed size, with the gauge and the rings one over the other above the hill and the
+        /// border's lanes left out.</summary>
+        bool upright, worded;
+        readonly List<HillLabel> words = new List<HillLabel>();
+        readonly object wordNames = new object();
         /// <summary>The names written on the bedrock's face, which lie in it instead of turning to the camera, and whether they
         /// are read from its front (the future's side, where the view stands) or from behind, the camera gone round.</summary>
         readonly List<TextMeshPro> inFace = new List<TextMeshPro>();
@@ -128,6 +135,7 @@ namespace Why.Economy.Layers
             {
                 if (wasOn) { wasOn = false; tips.Leave(); HillLabels.Clear(tips); }
                 if (content) content.SetActive(false);
+                if (worded) { HillLabels.Clear(wordNames); worded = false; }
                 return;
             }
             // stepping through starts at the baseline each time the view opens, in the order the tour's card names the states
@@ -148,13 +156,14 @@ namespace Why.Economy.Layers
             // rather than step to a negative state)
             float stepped = GraphTime.Now - enteredAt; if (stepped < 0) { enteredAt = GraphTime.Now; stepped = 0; } bool tour = GraphRoot.Instance != null && GraphRoot.Instance.TourActive;
             int shown = Pinned >= 0 && Pinned < n ? Pinned : tour ? Mathf.Min(n - 1, (int)(stepped / TourCycleSeconds)) : (int)(stepped / CycleSeconds) % n;
-            if (snapshot != LandService.Current || land != HillLandscapeLayer.Current || shown != built)
+            if (snapshot != LandService.Current || land != HillLandscapeLayer.Current || shown != built || upright != ScreenLayout.IsPortrait)
             {
                 if (!HillRebuilds.Take()) return;
                 Build(shown);
             }
             if (content == null) return;
             content.SetActive(true);
+            if (!worded && words.Count > 0) { HillLabels.Set(wordNames, words); worded = true; }
             // the tour docks its card at the left bottom, over the far border where the trade lanes run: seen through the
             // card their words read as the card's own (the panel gives the same share), so they step aside (their
             // multiplier, EmphasisTable.RegimeTourCard)
@@ -175,6 +184,7 @@ namespace Why.Economy.Layers
         {
             Clear();
             snapshot = LandService.Current; land = HillLandscapeLayer.Current; built = index; Shown = index;
+            upright = ScreenLayout.IsPortrait;
             var data = LandService.Model.Data; var r = regimes.All[index]; var us = regimes.Baseline;
             content = new GameObject("Regime: " + r.Name); content.transform.SetParent(transform, false);
             double gdp = snapshot.Land.Gdp;
@@ -189,12 +199,14 @@ namespace Why.Economy.Layers
             Rules(r);
             Taxes(r, rev, gdp, steel, mid);
             Votes(r);
-            Trade(r);
+            if (!upright) Trade(r);
             Cloud(r);
 
             // the title above the crest: a thought experiment, not the country (its own economy is in the caption)
             string title = r.Baseline ? "<b>THE US ECONOMY ON ITS OWN STATE</b>" : "<b>WHAT IF: THE US ECONOMY ON " + Possessive(r).ToUpperInvariant() + " STATE</b>";
             Label(title, new Vector3(LabelX, land.CloudY + 30, cz + 4), 2.1f, White);
+            // upright everything written in the land gives way to the screen's labels (the header gives the title)
+            if (upright) { foreach (var t in labels) t.gameObject.SetActive(false); foreach (var t in inFace) t.gameObject.SetActive(false); }
             ReadoutText = Readout(r, us, data, gdp);
             DrawingText = Drawing(r);
             Key = new HillPresets.ViewKey(new (string, Color)[] { ("Owned by the state", Steel), ("Privately owned", Gold), ("Votes", White) },
@@ -253,6 +265,7 @@ namespace Why.Economy.Layers
             {
                 var t = Label(text, new Vector3(BedrockLabelX, at, cz + 1), 1.5f, color);
                 labels.Remove(t); inFace.Add(t); t.transform.localRotation = Facing(faceFront);
+                if (upright) { int cut = text.IndexOf(" · ", StringComparison.Ordinal); Say(cut < 0 ? text : text.Substring(0, cut), new Vector3(BedrockLabelX, at, cz + 1), color, 700); }
             }
 
             cut.Clear(); cut.Fill = .24f;
@@ -321,13 +334,22 @@ namespace Why.Economy.Layers
             // the depth in words beneath the bedrock: every level of government, and for another state a counterfactual in
             // dollars set beside the country's own economy; the bars' key takes a line of its own
             string economy = "$" + (gdp / 1000).ToString("0.0", LandFacts.Ci) + "T";
+            // moved to an earlier year, the share is still of its own year: what it comes to there is an estimate, and says so
+            bool earlier = r.Spending.Has && land.Year < r.Spending.Year;
+            string comes = (earlier ? "≈ " : "") + LandFacts.Money(g * gdp, 1), atShare = earlier ? " at the share of " + r.Spending.Year : "";
             string caption = r.Baseline
                 ? "<b>ALL LEVELS OF US GOVERNMENT SPEND " + LandFacts.Percent(g, 1) + " OF " + r.Spending.Of + "</b> and take in " + LandFacts.Percent(rev, 1) +
-                  "\n<size=80%>federal, state and local: " + LandFacts.Money(g * gdp, 1) + " of " + economy + "\nwhite bar: revenue · steel bar: spending</size>"
-                : "<b>IF THE US SPENT LIKE " + Called(r).ToUpperInvariant() + ": " + LandFacts.Percent(g, 1) + " OF " + r.Spending.Of + ", " + LandFacts.Money(g * gdp, 1) + "</b>" +
-                  "\n<size=80%>of the US's " + economy + " · " + OwnEconomy(r) + "\nwhite bar: revenue · steel bar: spending · dashes: the US, " +
+                  "\n<size=80%>federal, state and local: " + comes + " of " + economy + atShare + "\nwhite bar: revenue · steel bar: spending</size>"
+                : "<b>IF THE US SPENT LIKE " + Called(r).ToUpperInvariant() + ": " + LandFacts.Percent(g, 1) + " OF " + r.Spending.Of + ", " + comes + "</b>" +
+                  "\n<size=80%>of the US's " + economy + atShare + " · " + OwnEconomy(r) + "\nwhite bar: revenue · steel bar: spending · dashes: the US, " +
                   (us != null && us.Spending.Has ? LandFacts.Percent(us.Spending.Value, 1) : "not found") + "</size>";
             Label(caption, new Vector3(BedrockLabelX, bottom - 8, cz + .8f), 1.5f, Color.Lerp(Steel, White, .5f));
+            if (upright)
+                Say(r.Baseline
+                        ? "<b>ALL LEVELS OF US GOVERNMENT\nSPEND " + LandFacts.Percent(g, 1) + " OF GDP</b>, take in " + LandFacts.Percent(rev, 1) + "\nwhite bar: revenue · steel: spending"
+                        : "<b>IF THE US SPENT LIKE " + Called(r).ToUpperInvariant() + ":\n" + LandFacts.Percent(g, 1) + " OF GDP, " + comes + "</b>" + atShare + "\ndashes: the US, " +
+                          (us != null && us.Spending.Has ? LandFacts.Percent(us.Spending.Value, 1) : "not found"),
+                    new Vector3(BedrockLabelX, bottom - 4, cz + .8f), Color.Lerp(Steel, White, .5f), 850, 14, -45);
             return mid;
         }
 
@@ -368,6 +390,7 @@ namespace Why.Economy.Layers
             int n = land.Hills.Length; var steel = new double[n];
             var names = new List<(TextMeshPro text, Vector3 ring, float top, float width)>();
             var drawn = new List<(Vector3 center, float radius)>();
+            var crowned = new List<(string words, Vector3 ring, float radius, Color color)>();
             unrankedShown = 0;
             cut.Clear(); cut.Fill = .42f;
             for (int j = 0; j < n; j++)
@@ -379,7 +402,8 @@ namespace Why.Economy.Layers
                 Vector3 h = land.Halo(j); drawn.Add((h, radius * 1.15f));
                 var firm = r.SummitFirm(j);
                 string industry = data.Industries[j].Name;
-                bool named = Array.IndexOf(Named, data.Industries[j].Id) >= 0;
+                // the US firms named are today's: in an earlier year its crowns go unnamed
+                bool named = Array.IndexOf(Named, data.Industries[j].Id) >= 0 && !(r.Baseline && land.Year < LandStyle.TowersFromYear);
                 Vector3 a = h - new Vector3(radius * 1.2f, radius * .7f, 0), b = h + new Vector3(radius * 1.2f, radius, 0);
                 if (!r.Decided(j))
                 {
@@ -394,9 +418,12 @@ namespace Why.Economy.Layers
                     continue;
                 }
                 Crown(h, radius, (float)s);
-                tips.Add(a, b, "<b>" + industry + "</b>\n" + (firm == null ? "the state's, by law" : Short(firm.Name) + " · " + Owner(firm)));
+                tips.Add(a, b, "<b>" + industry + "</b>\n" + (firm == null ? "the state's, by law" : r.Baseline && land.Year < LandStyle.TowersFromYear ? Owner(firm) : Short(firm.Name) + " · " + Owner(firm)));
                 if (firm != null && named)
+                {
                     names.Add(Name("<b>" + Short(firm.Name) + "</b> · " + Owner(firm), h, radius, s >= .5 ? Color.Lerp(Steel, White, .45f) : Color.Lerp(Gold, White, .45f)));
+                    crowned.Add(("<b>" + Short(firm.Name) + "</b> · " + Owner(firm), h, radius, s >= .5 ? Color.Lerp(Steel, White, .45f) : Color.Lerp(Gold, White, .45f)));
+                }
             }
             Piece(Part.Summits);
             // before the rules' plates on the hills' feet, which would cover a name
@@ -404,6 +431,14 @@ namespace Why.Economy.Layers
             Mesh mesh = lines.ToMesh("Regime leaders"); owned.Add(mesh);
             Material m = GraphMaterials.Raw(GraphMaterials.Line(Color.white, 1, 3251, false, 0, 0)); owned.Add(m);
             leaders = AddMesh("Regime leaders", mesh, m); leaders.transform.SetParent(content.transform, false);
+            if (upright)
+            {
+                // the three largest crowns name their firms; the pointer names the others
+                leaders.gameObject.SetActive(false);
+                crowned.Sort((a, b) => b.radius.CompareTo(a.radius));
+                for (int k = 0; k < crowned.Count && k < 3; k++)
+                    Say(crowned[k].words, crowned[k].ring + Vector3.up * crowned[k].radius, crowned[k].color, 600 - k, 14, 26);
+            }
             return steel;
         }
 
@@ -430,7 +465,7 @@ namespace Why.Economy.Layers
             // name stands that far above a ring's top: its plate's half height (1.67), the ring's line and a little air
             const float Line = 3.2f * FirmLabelScale, Gap = 1.5f, Above = 2.2f;
             names.Sort((a, b) => a.top.CompareTo(b.top));
-            var placed = new List<(float x0, float x1, float y)>();
+            var placed = new List<(float x0, float x1, float y, float foot)>();
             foreach (var (text, ring, top, width) in names)
             {
                 float start = top + Above, y = start, half = width * .5f + Gap;
@@ -444,15 +479,17 @@ namespace Why.Economy.Layers
                 }
                 // a name raised to p.y + Line can land a rounding error short of a full line above p, so the test leaves
                 // that much slack: without it the same name was raised to the same height forever (the regimes view hung)
+                float foot = float.MaxValue;
                 for (bool moved = true; moved;)
                 {
                     moved = false;
                     foreach (var p in placed)
-                        if (ring.x + half > p.x0 && ring.x - half < p.x1 && Mathf.Abs(y - p.y) < Line * .999f) { y = p.y + Line; moved = true; }
+                        if (ring.x + half > p.x0 && ring.x - half < p.x1 && Mathf.Abs(y - p.y) < Line * .999f) { y = p.y + Line; foot = Mathf.Min(foot, p.foot); moved = true; }
                 }
-                placed.Add((ring.x - half, ring.x + half, y));
+                foot = Mathf.Min(foot, y);
+                placed.Add((ring.x - half, ring.x + half, y, foot));
                 text.transform.localPosition = new Vector3(ring.x, y, front);
-                leaders.AddSegment(new Vector3(ring.x, top + .3f, ring.z), new Vector3(ring.x, y - Line * .45f, front), WithAlpha(text.color, .55f), 1.2f, 0, EconomyEmphasis.Id(Keys[(int)Part.Summits]), 1);
+                leaders.AddSegment(new Vector3(ring.x, top + .3f, ring.z), new Vector3(ring.x, Mathf.Max(top + .3f, foot - Line * .45f), front), WithAlpha(text.color, .55f), 1.2f, 0, EconomyEmphasis.Id(Keys[(int)Part.Summits]), 1);
             }
         }
 
@@ -462,7 +499,7 @@ namespace Why.Economy.Layers
         {
             var m = r.StateFirms;
             // from the future +x runs to the left: the bar fills from its left end (x0) toward x1
-            float x0 = LabelX + 88, x1 = LabelX + 18, y = land.CloudY + 6, z = land.CrestZ + 4;
+            float x0 = upright ? BedrockLabelX + 40 : LabelX + 88, x1 = upright ? BedrockLabelX - 40 : LabelX + 18, y = land.CloudY + (upright ? 36 : 6), z = land.CrestZ + 4;
             float share = m.Has ? Mathf.Clamp01((float)m.Value) : 0, filled = Mathf.Lerp(x0, x1, share);
             cut.Clear(); cut.Fill = .3f;
             Face(filled, x1, y - 1, y + 1, z, Grey * .22f);
@@ -474,6 +511,9 @@ namespace Why.Economy.Layers
                 : "<b>THE STATE HOLDS " + LandFacts.Percent(m.Value) + " OF THE VALUE OF " + (r.Baseline ? "US" : Possessive(r).ToUpperInvariant()) + " LISTED FIRMS</b> (" + m.Year + ")";
             tips.Add(new Vector3(x1, y - 2, z), new Vector3(x0, y + 2, z), "The steel part of the bar: the state's share of the value of the country's listed firms");
             Label(head, new Vector3((x0 + x1) * .5f, y + 4f, z), 1.35f, Color.Lerp(Steel, White, .5f));
+            if (!upright) return;
+            Say(!m.Has ? head : m.Basis == "by law" ? "<b>EVERY SUMMIT THE STATE'S</b>\nby law" : "<b>THE STATE HOLDS " + LandFacts.Percent(m.Value) + "</b>\nof the value of listed firms",
+                new Vector3((x0 + x1) * .5f, y + 1, z), Color.Lerp(Steel, White, .5f), 800, 14, 46);
         }
 
         /// <summary>At the foot of each hill on the cut face: a steel plate as high as the state's rules bind it, a gold one
@@ -575,6 +615,7 @@ namespace Why.Economy.Layers
             string prev = double.IsNaN(r.Democracy.Previous) ? "" : " (" + r.Democracy.Previous.ToString("0.00", LandFacts.Ci) + " in " + r.Democracy.PreviousYear + ")";
             string words = "<b>VOTES</b> · democracy " + r.Democracy.Value.ToString("0.00", LandFacts.Ci) + " of 1";
             Plate(Label(words, new Vector3(x - 13, HillLandscape.Bedrock + 9, z + 5), 1.35f, White));
+            if (upright) Say(words, new Vector3(x - 13, HillLandscape.Bedrock + 6, z + 5), White, 750, 14);
             tips.Add(from - new Vector3(5, 3, 0), from + new Vector3(5, 3, 0), words + " in " + r.Democracy.Year + prev +
                 "\nthe people's say in the state, as strong as their choice reaches it (V-Dem)");
         }
@@ -610,7 +651,7 @@ namespace Why.Economy.Layers
         /// of income (both: area proportional to the share).</summary>
         void Cloud(Regimes.Regime r)
         {
-            Vector3 c = land.CloudCenter + new Vector3(-40, 4, 26);
+            Vector3 c = upright ? new Vector3(BedrockLabelX, land.CloudY + 2, land.CrestZ + 4) : land.CloudCenter + new Vector3(-40, 4, 26);
             const float Scale = 22;
             cut.Clear(); cut.Fill = .45f;
             void Annulus(float radius, float thick, Color color, int gap = 0)
@@ -633,6 +674,7 @@ namespace Why.Economy.Layers
             string wealth = r.Top1Wealth.Has ? LandFacts.Percent(r.Top1Wealth.Value) + " of wealth" : "wealth not measured";
             string income = r.Top1Income.Has ? LandFacts.Percent(r.Top1Income.Value) + " of income" : "income not measured";
             Label("<b>THE TOP 1%</b> · " + wealth + " · " + income, c + Vector3.up * (Scale * .62f + 5), 1.35f, Color.Lerp(Gold, White, .45f));
+            if (upright) { Say("<b>THE TOP 1%</b>\n" + wealth + " · " + income, c + Vector3.up * outer, Color.Lerp(Gold, White, .45f), 780, 14, 26); }
             tips.Add(c - new Vector3(outer, outer, 0), c + new Vector3(outer, outer, 0), "<b>The top 1%</b>\ngold ring: their share of wealth" +
                 (r.Top1Wealth.Has ? " (" + r.Top1Wealth.Year + ")" : "") + " · white: of income" + (r.Top1Income.Has ? " (" + r.Top1Income.Year + ")" : "") + " (area)");
         }
@@ -866,6 +908,14 @@ namespace Why.Economy.Layers
             go.transform.localScale = Vector3.one * size; labels.Add(t); return t;
         }
 
+        /// <summary>One thing said upright: a label of its own size over its point, on a plate.</summary>
+        void Say(string text, Vector3 at, Color color, float rank, float px = 15, float lift = 0) => words.Add(new HillLabel
+        {
+            Text = text, At = at, Color = color, Role = LabelRole.Title, SizePx = px, Rank = rank, Plate = Roles.Encoded(Roles.InkBacking),
+            OnTop = true, Undimmed = true, PixelOffset = new Vector2(0, lift),
+            Fallbacks = new[] { new Vector2(0, lift + 30), new Vector2(0, lift - 30), new Vector2(0, lift + 56) }
+        });
+
         TextMeshPro Plate(TextMeshPro t)
         {
             plates.AttachPlate(t, AddMesh);
@@ -886,6 +936,7 @@ namespace Why.Economy.Layers
             plates.Clear();
             owned.Clear(); labels.Clear(); inFace.Clear(); content = null; tradeLabel = null; leaders = null; gauge = null;
             Array.Clear(pieces, 0, pieces.Length); tips.Clear(); HillLabels.Clear(tips);
+            words.Clear(); HillLabels.Clear(wordNames); worded = false;
         }
 
         void OnDestroy() { Clear(); Shown = -1; ReadoutText = DrawingText = ""; Key = null; }

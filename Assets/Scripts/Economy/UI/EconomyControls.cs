@@ -157,7 +157,8 @@ namespace Why.Economy.UI
             readoutText = HudKit.Line(readout, "Text", "", HudKit.SizeSmall, GraphStyle.TextDim, FontStyles.Normal,
                 TextAlignmentOptions.MidlineLeft);
             readoutText.textWrappingMode = TextWrappingModes.Normal; // a portrait screen wraps it under the title
-            tooltip = new HudTooltip(canvasRect);
+            // the year's notes are read over the views' own panels (their canvases sort at 47)
+            tooltip = new HudTooltip((RectTransform)UiFactory.CreateCanvas("Year notes", 48, transform).transform);
 
             // created last: a hidden fade deactivates its panel
             chipFade = new UiFade(chip.gameObject, 0, FadeSpeed, true);

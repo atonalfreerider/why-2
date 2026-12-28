@@ -131,7 +131,12 @@ namespace Why.Economy.Layers
         CutPiece supplies; readonly Bands supplyRoads=new Bands(); readonly Cut supplyCut=new Cut{Fill=.6f};
         /// <summary>The industries those roads join, the most money first: the supply chains view names them.</summary>
         readonly List<int> joined=new List<int>();
-        const int SupplyMost=20, SupplyNamed=14;
+        const int SupplyMost=20, SupplyNamed=10, SupplyPriced=3;
+        /// <summary>The purchases drawn and undrawn, the largest first, the road the pointer is on and its words.</summary>
+        readonly List<(int buyer,int seller,double value)> purchases=new List<(int,int,double)>();
+        readonly List<HillLabel> roadWords=new List<HillLabel>(1);
+        readonly object roadNames=new object();
+        int roadUnder=-1, roadNamed=-1;
         /// <summary>How many of the purchases are roads, how much of the money between industries they carry (of 100) and the
         /// year of the accounts.</summary>
         public static (int roads,int of100,int year) Supplies { get; private set; }
@@ -139,7 +144,7 @@ namespace Why.Economy.Layers
         {
             var data=LandService.Model.Data;var io=data.Circuit?.Io;
             supplyRoads.Clear();joined.Clear();
-            var bought=new List<(int buyer,int seller,double value)>();
+            var bought=purchases;bought.Clear();
             if(io!=null)foreach(var edge in io.Flows())
             {
                 var seller=data.IndustryById(edge.from);var buyer=data.IndustryById(edge.to);
@@ -198,19 +203,39 @@ namespace Why.Economy.Layers
             {
                 for(int k=0;k<named;k++)hillNames.Add(HillName(list[k],k));
                 if(extra>=0)hillNames.Add(HillName(extra,-1));
+                // the widest roads say what they carry without being asked
+                if(now==SupplyView)for(int k=0;k<SupplyPriced&&k<purchases.Count;k++)
+                    if(supplyRoads.Told(Bands.Pair(purchases[k].buyer,purchases[k].seller),out Vector3 at,out double value))
+                        hillNames.Add(new HillLabel{Text=LandFacts.Money(value)+" a year",At=at,Role=LabelRole.Title,SizePx=15,Rank=3000,OnTop=true,
+                            Plate=EconomyStyle.Roles.Encoded(EconomyStyle.Roles.InkBacking)});
             }
             HillLabels.Set(this,hillNames);
+        }
+        /// <summary>The road of purchases under the pointer says who buys what from whom.</summary>
+        void NameRoad()
+        {
+            if(roadUnder==roadNamed)return;
+            roadNamed=roadUnder;
+            if(roadUnder<0||!supplyRoads.Told(roadUnder,out Vector3 at,out double value)){HillLabels.Clear(roadNames);return;}
+            var industries=LandService.Model.Data.Industries;
+            roadWords.Clear();
+            roadWords.Add(new HillLabel{Text="<b>"+industries[roadUnder/4096].Name+"</b> buys "+LandFacts.Money(value)+" a year\nfrom <b>"+industries[roadUnder%4096].Name+
+                "</b> ("+Supplies.year+")",At=at,Role=LabelRole.Title,SizePx=15,Rank=4000,OnTop=true,Undimmed=true,PixelOffset=new Vector2(0,26),
+                Plate=EconomyStyle.Roles.Encoded(EconomyStyle.Roles.InkBacking)});
+            HillLabels.Set(roadNames,roadWords);
         }
         /// <summary>One industry's name over its summit; the pointed one (rank -1) goes before all others.</summary>
         HillLabel HillName(int industry,int rank)=>new HillLabel
         {
-            Text=LandService.Model.Data.Industries[industry].Name,
+            // the government's hills lie in the bedrock: named over the land above them, so it is said
+            Text=LandService.Model.Data.Industries[industry].Name+(namedIn==SupplyView&&Current.Hills[industry].Tier==0?"\n(in the bedrock)":""),
             At=(namedIn==SupplyView?Port(Current.Hills[industry].Summit):Current.Hills[industry].Summit)+Vector3.up*1.2f,
             // of the same part as the moments' names over their plates, so that the hills' names stand first and do not jump
             // when a plate is pointed at
             Part=namedIn==NamedView?"moments.names":null,Role=LabelRole.Name,Rank=rank<0?2000:1000-rank,OnTop=true,
             Plate=EconomyStyle.Roles.Encoded(EconomyStyle.Roles.InkBacking),PixelOffset=new Vector2(0,14),
-            Fallbacks=new[]{new Vector2(0,36),new Vector2(0,58),new Vector2(0,80)},
+            // a name stays by its hill: in the layers view two small steps and no more
+            Fallbacks=namedIn==NamedView?new[]{new Vector2(0,26),new Vector2(0,38)}:new[]{new Vector2(0,36),new Vector2(0,58),new Vector2(0,80)},
         };
         void Owners()
         {
@@ -501,13 +526,15 @@ namespace Why.Economy.Layers
                 }
             }
             Pick(rig.Cam,mind);
+            NameRoad();
             NameHills(view);
             NameCheat(social,rig);
         }
         void Pick(Camera camera,bool mind)
         {
-            HoverIndustry=HoverPlayer=hoverTie=nearHill=-1; HoverOwner=null;
-            if(!PointerInput.Available||mind||UI.HillExplorer.Depth>=3||EventSystem.current&&EventSystem.current.IsPointerOverGameObject())return;
+            HoverIndustry=HoverPlayer=hoverTie=nearHill=roadUnder=-1; HoverOwner=null;
+            // the families' view hides the hills: nothing of them answers there
+            if(!PointerInput.Available||mind||LandView.PresetId=="section"||UI.HillExplorer.Depth>=3||EventSystem.current&&EventSystem.current.IsPointerOverGameObject())return;
             Vector2 pointer=PointerInput.Position; float best=18*camera.pixelHeight/1080f;
             var moving=HillActivityLayer.Positions;
             for(int i=0;i<(moving?.Length??Current.People.Length);i++)
@@ -534,6 +561,7 @@ namespace Why.Economy.Layers
                 if(road==-1)road=tieRoads.Nearest(camera,frame,pointer,reach);
                 if(road!=-1&&tieOf.TryGetValue(road,out int tie))hoverTie=tie;
             }
+            if(LandView.PresetId==SupplyView)roadUnder=supplyRoads.Nearest(camera,frame,pointer,10*camera.pixelHeight/1080f);
             if(LandView.PresetId==NamedView||LandView.PresetId==SupplyView)
             {
                 float within=NearPx*camera.pixelHeight/1080f;
@@ -619,7 +647,7 @@ namespace Why.Economy.Layers
             if(capitalPlate)Destroy(capitalPlate);
             foreach(var mesh in meshes)if(mesh)Destroy(mesh);
             if(content)Destroy(content);
-            meshes.Clear();renderers.Clear();labels.Clear();crowns.Clear();bySize.Clear();HillLabels.Clear(this);namedIn=null;nearHill=extraHill=-1;HillLabels.Clear(cheatNames);namedCheat=cheatFrom=cheatTo=-1;capital=null;capitalText=null;capitalPlate=null;
+            meshes.Clear();renderers.Clear();labels.Clear();crowns.Clear();bySize.Clear();HillLabels.Clear(this);HillLabels.Clear(roadNames);namedIn=null;nearHill=extraHill=roadUnder=roadNamed=-1;HillLabels.Clear(cheatNames);namedCheat=cheatFrom=cheatTo=-1;capital=null;capitalText=null;capitalPlate=null;
         }
         void OnDestroy(){LandService.Changed-=Rebuild;Clear();Current=null;Shown=null;HoverIndustry=HoverPlayer=-1;HoverOwner=null;}
     }

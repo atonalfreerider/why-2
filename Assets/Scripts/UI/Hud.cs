@@ -112,7 +112,7 @@ namespace Why.UI
         Vector2 laidOutSize, brandSize;
         string titleName = "", titleSentence = "", titleWhen;
         int laidOutVersion = -1;
-        float titleWidth = TitleWidth, sentenceWidth = TitleWidth, titleRow = TitleRowY, titleHeight = 24, subtitleRow = SubtitleRowY, subtitleTwoLines, subtitleThreeLines;
+        float titleWidth = TitleWidth, sentenceWidth = TitleWidth, titleRow = TitleRowY, titleHeight = 24, subtitleRow = SubtitleRowY, subtitleTwoLines, subtitleThreeLines, subtitleSixLines;
         float legendBottomWithBar = HudKit.Margin, legendBottomAlone = HudKit.Margin;
         bool loaded, tourWasActive, ownsHighlight, pressValid, probing, wandered;
         readonly object probeKey = new object();
@@ -236,6 +236,13 @@ namespace Why.UI
             titleFade = new UiFade(block.gameObject, 0, 2.5f, false);
         }
 
+        /// <summary>The economy's scene on an upright screen: its names are longer than the room beside the buttons, so the name may
+        /// take a second line, and the sentence and the key have more lines (the pictures there begin low enough).</summary>
+        static bool Tall => GraphScene.IsEconomy && ScreenLayout.IsPortrait;
+
+        /// <summary>What a second line of the name adds (0: it stands on one).</summary>
+        float titleExtra;
+
         /// <summary>The title's letters and rows on this screen, and what two and three lines under it take.</summary>
         void SizeTitle()
         {
@@ -254,6 +261,7 @@ namespace Why.UI
 
             subtitleTwoLines = HudKit.Measure(presetSubtitle, "Ag\nAg").y;
             subtitleThreeLines = HudKit.Measure(presetSubtitle, "Ag\nAg\nAg").y;
+            subtitleSixLines = HudKit.Measure(presetSubtitle, "Ag\nAg\nAg\nAg\nAg\nAg").y;
         }
 
         /// <summary>
@@ -265,17 +273,26 @@ namespace Why.UI
         {
             float inner = Mathf.Max(40f, titleWidth - 2 * TitlePad), wide = Mathf.Max(inner, sentenceWidth - 2 * TitlePad);
             if (Universe) WriteTitle(inner);
-            float title = Mathf.Min(HudKit.Measure(presetTitle, presetTitle.text).x, inner);
-            HudKit.PlaceTopLeft(presetTitle.rectTransform, TitlePad, TitlePad + titleRow, new Vector2(Mathf.Max(title, 1), titleHeight));
+            presetTitle.textWrappingMode = TextWrappingModes.NoWrap;
+            float title = HudKit.Measure(presetTitle, presetTitle.text).x;
+            titleExtra = 0;
+            if (Tall && title > inner)
+            {
+                presetTitle.textWrappingMode = TextWrappingModes.Normal;
+                titleExtra = HudKit.Measure(presetTitle, "Ag\nAg").y - HudKit.Measure(presetTitle, "Ag").y;
+            }
+
+            title = Mathf.Min(title, inner);
+            HudKit.PlaceTopLeft(presetTitle.rectTransform, TitlePad, TitlePad + titleRow, new Vector2(Mathf.Max(title, 1), titleHeight + titleExtra));
 
             bool subtitled = presetSubtitle.text.Length > 0;
-            float row = subtitleRow - (Universe && titleWhen != null && presetTitle.text == titleName ? WhenRise : 0);
+            float row = subtitleRow + titleExtra - (Universe && titleWhen != null && presetTitle.text == titleName ? WhenRise : 0);
             Vector2 sub = subtitled ? HudKit.Measure(presetSubtitle, presetSubtitle.text, wide) : Vector2.zero;
-            sub.y = Mathf.Min(sub.y, ScreenLayout.IsPortrait ? subtitleThreeLines : subtitleTwoLines);
+            sub.y = Mathf.Min(sub.y, Tall ? subtitleSixLines : ScreenLayout.IsPortrait ? subtitleThreeLines : subtitleTwoLines);
             HudKit.PlaceTopLeft(presetSubtitle.rectTransform, TitlePad, TitlePad + row, new Vector2(Mathf.Max(sub.x, 1), Mathf.Max(sub.y, 1)));
 
             float width = Mathf.Max(brandSize.x, Mathf.Max(title, sub.x)) + 2 * TitlePad;
-            float height = TitlePad + (subtitled ? row + sub.y : titleRow + titleHeight) + TitlePad;
+            float height = TitlePad + (subtitled ? row + sub.y : titleRow + titleHeight + titleExtra) + TitlePad;
             titleBlock.sizeDelta = new Vector2(Mathf.Ceil(Mathf.Min(width, wide + 2 * TitlePad)), Mathf.Ceil(height));
         }
 
@@ -801,7 +818,7 @@ namespace Why.UI
             stats.Place(m, top + TopButtonHeight + HudKit.Gap);
             legend.SetLeft(m);
             // the bottom band above the bar is short on a phone: the key keeps its swatches and the start of its reading
-            legend.SetMaxWidth(size.x - 2 * m, 2);
+            legend.SetMaxWidth(size.x - 2 * m, Tall ? 5 : 2);
             legend.SetReadoutsBeside(false);
 
             float bottom = m + safeBottom + Lift;
@@ -841,7 +858,7 @@ namespace Why.UI
         public float TitleBottom => titleBlock == null
             ? HudKit.Margin + TitleHeight
             : -titleBlock.anchoredPosition.y + Mathf.Max(titleBlock.sizeDelta.y,
-                TitlePad + subtitleRow + (ScreenLayout.IsPortrait ? subtitleThreeLines : subtitleTwoLines) + TitlePad);
+                TitlePad + subtitleRow + titleExtra + (ScreenLayout.IsPortrait ? subtitleThreeLines : subtitleTwoLines) + TitlePad);
 
         /// <summary>
         /// Preset buttons explain their view; labels with an anchor explain what they mark, except while the tour runs: as

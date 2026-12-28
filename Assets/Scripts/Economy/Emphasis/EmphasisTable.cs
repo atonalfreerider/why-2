@@ -66,7 +66,7 @@ namespace Why.Economy.Emphasis
 
             // HillWaveLayer.Emphasis (its content hidden in the mind view). Today's crest outlined over an earlier one (ghost)
             // belongs to 1972's view; the plates behind the names the lines cross to the views of the wave and the encounters'; the
-            // arrow of time to the views of the whole wave (from the foundation's low pose it fell in the corner under the title).
+            // arrow of time to the views of the whole wave and 1972's, where it says that the depth is time (from the foundation's low pose it fell in the corner under the title).
             // The ladder runs across the wake: its ribs and ridges are the ground the life climbs over. The money chart stands in
             // front of the wave on the same time axis: a bright crest would climb past its 20% rule like a fifth series, so only
             // the ribs remain, the ground of the years. The wave is the faint ground of a focused view; the companies' spending
@@ -84,7 +84,7 @@ namespace Why.Economy.Emphasis
             Row("wave.fan",                 .14f,  .35f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
             Row("wave.future",              .12f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
             Row("wave.saving",              .12f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
-            Row("wave.arrow",               .85f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
+            Row("wave.arrow",               .85f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .85f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
             Row("wave.ghost",                  0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .6f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
             Row("wave.plate",                  1,     0,     1,     0,     1,     0,     0,     1,     1,     1,     0,     0,     1,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
 

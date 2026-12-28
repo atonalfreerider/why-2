@@ -88,6 +88,11 @@ namespace Why.Humans.Smv
         /// <summary>One birth junction per calendar year from <see cref="MarkFirstYear"/>, as <see cref="MarriageMarks"/>.</summary>
         public Vector3?[] BirthMarks { get; private set; } = Array.Empty<Vector3?>();
 
+        /// <summary>The lines each mark speaks of, to be lit: the two partners, and the child with its parents.</summary>
+        public int[][] MarriageLines { get; private set; } = Array.Empty<int[]>();
+
+        public int[][] BirthLines { get; private set; } = Array.Empty<int[]>();
+
         /// <summary>The calendar year of the first entry of <see cref="MarriageMarks"/> and <see cref="BirthMarks"/>.</summary>
         public int MarkFirstYear { get; private set; }
         Dictionary<int, List<(double time, Vector3 point)>> familyEvents;
@@ -120,6 +125,9 @@ namespace Why.Humans.Smv
         public readonly LineMeshBuilder Coarse;
         public readonly LineMeshBuilder Markers = new LineMeshBuilder(4096);
         public readonly SurfaceMeshBuilder Surfaces = new SurfaceMeshBuilder();
+        /// <summary>The generation planes and their outlines, apart, so that a view can do without them.</summary>
+        public readonly SurfaceMeshBuilder Planes = new SurfaceMeshBuilder();
+        public readonly LineMeshBuilder PlaneEdges = new LineMeshBuilder(64);
 
         /// <summary>Samples before thinning, and points kept per tier (for the timing log).</summary>
         public int RawSamples { get; private set; }
@@ -513,6 +521,7 @@ namespace Why.Humans.Smv
             MarkFirstYear = (int)Math.Floor(sim.StartTime);
             int years = Math.Max(0, (int)Math.Floor(sim.NowYear) - MarkFirstYear + 1);
             MarriageMarks = new Vector3?[years]; BirthMarks = new Vector3?[years];
+            MarriageLines = new int[years][]; BirthLines = new int[years][];
             double[] marriageGap = new double[years], birthGap = new double[years];
             for (int i = 0; i < years; i++) marriageGap[i] = birthGap[i] = double.MaxValue;
             foreach (SmvMarriage marriage in sim.MarriageLog)
@@ -523,7 +532,8 @@ namespace Why.Humans.Smv
                 Vector3 pa = new Vector3(U(marriage.Start),sim.SampleY[a.SampleOffset+k-a.FirstStep],sim.SampleRho[a.SampleOffset+k-a.FirstStep]);
                 Vector3 pb = new Vector3(U(marriage.Start),sim.SampleY[b.SampleOffset+k-b.FirstStep],sim.SampleRho[b.SampleOffset+k-b.FirstStep]);
                 Links.AddSegment(pa,pb,Tint(GraphStyle.HumansFemale,MarriageAlpha),FamilyLinkPx,0,Id(a)); LinkCount++;
-                Mark(MarriageMarks, marriageGap, marriage.Start, (pa + pb) * .5f);
+                int at = Mark(MarriageMarks, marriageGap, marriage.Start, (pa + pb) * .5f);
+                if (at >= 0) MarriageLines[at] = new[] { Id(a), Id(b) };
             }
             foreach (SmvPerson child in sim.People)
             {
@@ -541,21 +551,24 @@ namespace Why.Humans.Smv
                         Links.AddSegment(from,e.point,Tint(parent.Male?GraphStyle.HumansMale:GraphStyle.HumansFemale,BirthAlpha),FamilyLinkPx,0,Id(child));
                         LinkCount++;
                     }
-                    Mark(BirthMarks, birthGap, child.Birth, e.point);
+                    int at = Mark(BirthMarks, birthGap, child.Birth, e.point);
+                    if (at >= 0) BirthLines[at] = new[] { Id(child), Id(sim.People[child.Mother]), Id(sim.People[child.Father]) };
                     break;
                 }
             }
         }
 
         /// <summary>Keeps an event as its year's mark when it lies nearer the middle of the year than the one kept so far.</summary>
-        void Mark(Vector3?[] marks, double[] gaps, double time, Vector3 point)
+        /// <returns>The year's place where the event is now its mark, or -1.</returns>
+        int Mark(Vector3?[] marks, double[] gaps, double time, Vector3 point)
         {
             int i = (int)Math.Floor(time) - MarkFirstYear;
-            if (i < 0 || i >= marks.Length) return;
+            if (i < 0 || i >= marks.Length) return -1;
             double gap = Math.Abs(time - (MarkFirstYear + i + 0.5));
-            if (gap >= gaps[i]) return;
+            if (gap >= gaps[i]) return -1;
             gaps[i] = gap;
             marks[i] = point;
+            return i;
         }
 
         // ------------------------------------------------------------------ population and generations
@@ -615,10 +628,10 @@ namespace Why.Humans.Smv
             Vector3 outerLow = new Vector3(u, y0, c + e), outerHigh = new Vector3(u, y1, c + e);
 
             Color32 fill = Tint(GraphStyle.Axis, 0.05f);
-            Surfaces.AddBand(new[] { innerLow, innerHigh }, new[] { outerLow, outerHigh }, new[] { fill, fill }, GraphIds.None);
+            Planes.AddBand(new[] { innerLow, innerHigh }, new[] { outerLow, outerHigh }, new[] { fill, fill }, GraphIds.None);
 
             Color32 edge = Tint(GraphStyle.AxisDim, 0.55f);
-            Markers.AddPolyline(new[] { innerLow, outerLow, outerHigh, innerHigh, innerLow }, edge, 1f, 0, GraphIds.None);
+            PlaneEdges.AddPolyline(new[] { innerLow, outerLow, outerHigh, innerHigh, innerLow }, edge, 1f, 0, GraphIds.None);
         }
 
         static Color32 Tint(Color c, float alpha) =>

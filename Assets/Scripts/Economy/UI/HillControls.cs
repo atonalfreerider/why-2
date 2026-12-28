@@ -126,7 +126,7 @@ namespace Why.Economy.UI
             var ledger=HillCaptureLayer.Shown;var capture=ValueCapture.Get();
             if(dataBasis)summary+="\nAccounts: BEA, BLS, the Federal Reserve and the Census; who keeps each dollar follows the BEA's 2024 table of what industries buy from each other. 2026 is an estimate."+
                 "\nHow purchases are sold: "+(capture!=null&&capture.Judged?"judged by an AI model (Jev, "+capture.Model+", "+capture.Judgments.Count+" items), not measured.":"fixed shares for each kind of spending.")+
-                "\nAssumed by the model: heights, holdings, motives, seller pressure and allowances. Named owners: two SEC filings; company org charts are illustrative.";
+                "\nAssumed by the model: heights, holdings, motives, seller pressure and allowances. Named owners: two SEC filings.";
             else if(owner!=null) summary+="\n<b>"+owner.name+" / "+owner.company+"</b>\n"+owner.note;
             else if(sector>=0)
             {

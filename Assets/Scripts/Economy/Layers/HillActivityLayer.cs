@@ -517,7 +517,9 @@ namespace Why.Economy.Layers
                     OnTop = true,
                     Plate = Roles.Encoded(Roles.InkBacking),
                     PixelOffset = new Vector2(0, words ? 40 : 12),
-                    Fallbacks = new[] { new Vector2(0, -60), new Vector2(190, 0), new Vector2(-190, 0), new Vector2(0, 110), new Vector2(0, -130) }
+                    // a ticker moves a little or not at all: farther away it stands on another hill
+                    Fallbacks = words ? new[] { new Vector2(0, -60), new Vector2(190, 0), new Vector2(-190, 0), new Vector2(0, 110), new Vector2(0, -130) }
+                        : new[] { new Vector2(0, -26), new Vector2(28, 0), new Vector2(-28, 0) }
                 });
             }
             HillLabels.Set(this, firmNames);
@@ -526,7 +528,6 @@ namespace Why.Economy.Layers
         string FirmText(int f)
         {
             var t = snapshot.Land.Towers[f];
-            if (HillExplorer.EvidenceOnly) return t.Name + "\nStored revenue " + LandFacts.Money(t.Revenue);
             string s = "<b>" + t.Name + "</b>";
             if (t.Revenue > 0) s += "\nrevenue " + LandFacts.Money(t.Revenue) + " · profit " + LandFacts.Money(t.NetIncome) + " (" + LandFacts.Percent(t.NetIncome / t.Revenue) + ")";
             if (t.NetIncome > 0) s += "\nmarket value " + LandFacts.Money(t.MarketCap) + " = " + (t.MarketCap / t.NetIncome).ToString("F0", LandFacts.Ci) + " years of today's profit";

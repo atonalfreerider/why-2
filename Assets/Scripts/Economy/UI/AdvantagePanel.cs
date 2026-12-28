@@ -41,11 +41,18 @@ namespace Why.Economy.UI
         bool laidPortrait, laidMethod, laidBars, layoutDirty = true, barsWanted;
         float readingTop = 160;
         bool methodOpen;
+        /// <summary>Upright the panel waits above the key, folded to its buttons and a few lines, until asked for all.</summary>
+        bool more;
+        float folded;
+        RectTransform canvasRect, moreButton;
+        TextMeshProUGUI moreLabel;
+        HudBlocks hud;
 
         public override void Init(GraphRoot graphRoot)
         {
             root = graphRoot;
             Canvas canvas = UiFactory.CreateCanvas("The present as a contest", 47, transform);
+            canvasRect = (RectTransform)canvas.transform;
             panel = UiFactory.Panel(canvas.transform, "Contest", new Color(.02f, .03f, .05f, .94f)).rectTransform;
             panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(1, 1);
             panel.anchoredPosition = new Vector2(-18, -176); panel.sizeDelta = new Vector2(Width, Height);
@@ -63,6 +70,8 @@ namespace Why.Economy.UI
             methodButton = (RectTransform)m.transform; methodLabel = m.GetComponentInChildren<TextMeshProUGUI>();
             method = Text("Method", 9.5f, 12, Height - 128, Width - 24, 118); method.textWrappingMode = TextWrappingModes.Normal; method.overflowMode = TextOverflowModes.Overflow;
             method.color = new Color(.74f, .79f, .86f);
+            var all = UiFactory.Button(panel, "More", "", 10.5f, () => { more = !more; layoutDirty = true; });
+            moreButton = (RectTransform)all.transform; moreLabel = all.GetComponentInChildren<TextMeshProUGUI>();
             card = new HudTooltip(canvas.transform);
         }
 
@@ -124,15 +133,33 @@ namespace Why.Economy.UI
         void Update()
         {
             if (!root || !root.IsLoaded) return;
-            bool show = LandView.PresetId == HillAdvantageLayer.View;
+            bool show = LandView.PresetId == HillAdvantageLayer.View && !(ScreenLayout.IsPortrait && root.TourActive);
             panel.gameObject.SetActive(show);
-            if (!show) { card.Hide(); hoverShown = null; return; }
+            if (!show)
+            {
+                // the card is this view's: hidden here and now, for nothing ticks it once the view is left
+                card.Hide(); hoverShown = null; card.Tick(PointerInput.Position, UiFactory.CanvasSize, Time.unscaledDeltaTime);
+                return;
+            }
             var data = Advantage.Get();
             if (data == null) return;
             if (worlds.Count == 0) MakeButtons(data);
             Vector2 canvas = UiFactory.CanvasSize;
             bool portrait = ScreenLayout.IsPortrait;
-            if (portrait) { panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, 0); panel.anchoredPosition = new Vector2(0, 8); panel.sizeDelta = new Vector2(Mathf.Min(Width, canvas.x - 16), Mathf.Min(Height, canvas.y * .55f)); }
+            if (portrait)
+            {
+                float bottom = 8;
+                if (!more)
+                {
+                    // above the key and the bar, so that the picture's foot and the way on stay open
+                    hud ??= new HudBlocks(root);
+                    HudFrame f = hud.Measure(canvasRect, canvas);
+                    if (!f.Legend.IsEmpty) bottom = Mathf.Max(bottom, f.Canvas.y - f.Legend.Y + f.Gap);
+                }
+                panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, 0); panel.anchoredPosition = new Vector2(0, bottom);
+                panel.sizeDelta = new Vector2(Mathf.Min(Width, canvas.x - 16), more || folded <= 0 ? Mathf.Min(Height, canvas.y * .7f) : folded);
+                panel.GetComponent<Image>().color = new Color(.02f, .03f, .05f, 1);
+            }
             else { float top = EconomyUiLayout.SideColumnTop; panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(1, 1); panel.anchoredPosition = new Vector2(-18, -top); panel.sizeDelta = new Vector2(Width, Mathf.Min(Height, canvas.y - top - 54)); }
             if (!shown || HillAdvantageLayer.Scenario != shownScenario || HillAdvantageLayer.Year != shownYear || HillAdvantageLayer.Selected != shownSelected ||
                 HillAdvantageLayer.History != shownHistory || HillAdvantageLayer.Playing != shownPlaying || HillAdvantageLayer.Focus != shownFocus)
@@ -235,7 +262,7 @@ namespace Why.Economy.UI
             var b = new StringBuilder();
             if (!string.IsNullOrEmpty(a.Role)) b.Append(Cap(a.Role)).Append(". ");
             if (!string.IsNullOrEmpty(a.AdvantageText)) b.Append(a.AdvantageText);
-            b.Append("\n<i>Click for its balance sheet, owners and rivers.</i>");
+            b.Append("\nClick for its balance sheet, owners and rivers.");
             return b.ToString();
         }
 
@@ -649,6 +676,29 @@ namespace Why.Economy.UI
             detail.gameObject.SetActive(!methodOpen);
             bars.gameObject.SetActive(barsWanted && !methodOpen);
             float w = panel.sizeDelta.x - 24, top = readingTop;
+            bool small = portrait && !more;
+            moreButton.gameObject.SetActive(portrait);
+            moreLabel.text = more ? "Show less" : "Show all the numbers";
+            methodButton.gameObject.SetActive(!small);
+            reading.maxVisibleLines = small ? 4 : int.MaxValue;
+            // folded, only the two ways of looking stand above the lines: the worlds, years and strata wait
+            foreach (var b in worlds) b.background.gameObject.SetActive(!small);
+            foreach (var b in years) b.background.gameObject.SetActive(!small);
+            foreach (var b in focuses) b.background.gameObject.SetActive(!small);
+            if (playBack) playBack.gameObject.SetActive(!small);
+            if (small) top = WorldsTop;
+            if (small)
+            {
+                method.gameObject.SetActive(false); detail.gameObject.SetActive(false); bars.gameObject.SetActive(false); reading.gameObject.SetActive(true);
+                reading.fontSize = 9.5f;
+                float few = Mathf.Min(reading.GetPreferredValues(reading.text, w, 0).y, 4 * 12.5f);
+                Place(reading.rectTransform, 12, top, w, few);
+                Place(moreButton, 12, top + few + 6, w, MethodHeight);
+                folded = top + few + 6 + MethodHeight + 8;
+                return;
+            }
+
+            if (portrait) Place(moreButton, 12, panel.sizeDelta.y - MethodHeight - 6, w, MethodHeight);
             if (methodOpen)
             {
                 float roomM = panel.sizeDelta.y - top - 12 - MethodHeight - 8, ms = portrait ? 8.5f : 9.5f, hm = 0;
@@ -665,7 +715,7 @@ namespace Why.Economy.UI
             }
 
             float labelH = barsWanted ? barLabel.GetPreferredValues(barLabel.text, w, 0).y + 4 : 0, barsH = barsWanted ? 3 * (BarHeight + 4) + labelH : 0;
-            float room = panel.sizeDelta.y - top - 12 - MethodHeight - 8 - barsH;
+            float room = panel.sizeDelta.y - top - 12 - MethodHeight - 8 - barsH - (portrait ? MethodHeight + 6 : 0);
             float size = portrait ? 9 : 11, scale = 1, hr = 0, hd = 0;
             for (int i = 0; i < 8; i++, scale -= .05f)
             {

@@ -124,7 +124,7 @@ namespace Why.Economy.Layers
         /// <summary>The years of each stream nearest the year shown that the camera's fit keeps on screen (fewer on a portrait
         /// screen, whose width the services row takes); the rest run on to the left, fading, where the fit has room or off the
         /// screen's edge.</summary>
-        const int StreamFitYears = 10, PortraitStreamFitYears = 6;
+        const int StreamFitYears = 25, PortraitStreamFitYears = 6;
 
         const int SlantYears = 25;
 
@@ -202,7 +202,7 @@ namespace Why.Economy.Layers
         /// Portrait: the name hangs at half its one line's height less 1 and the heading stands at half its height less 1 over
         /// its point: the label system pads every label 4 px, and at 12 and 12 a name under the right of a row met the next
         /// stratum's heading by 1 to 5 px and was moved up onto its own cluster (the port: 2 to 5 a frame).</summary>
-        const float IndustryDropPx = 19, PortraitIndustryDropPx = 19, CompanyLiftPx = 9, StratumLiftPx = 18, HeadingLiftPx = 10, ColumnNamePx = 6;
+        const float IndustryDropPx = 19, PortraitIndustryDropPx = 19, CompanyLiftPx = 9, StratumLiftPx = -40, HeadingLiftPx = 10, ColumnNamePx = 6;
 
         /// <summary>The label system's padding round each label (px): two names closer than twice it meet.</summary>
         const float LabelPaddingPx = 4;
@@ -1632,8 +1632,11 @@ namespace Why.Economy.Layers
         {
             int n = frame.R.Length;
             for (int i = 0; i < n; i++) labelled[i] = false;
-            foreach (int i in Enumerable.Range(0, n).Where(i => frame.R[i] > 0 && (CloseUp == null || layout.Strata[layout.StratumOf[i]].Tier == CloseUp))
-                         .OrderByDescending(i => frame.Share[i]).ThenBy(i => i).Take(CloseUp == null ? NamedIndustries : n))
+            var shown = Enumerable.Range(0, n).Where(i => frame.R[i] > 0 && (CloseUp == null || layout.Strata[layout.StratumOf[i]].Tier == CloseUp))
+                         .OrderByDescending(i => frame.Share[i]).ThenBy(i => i).ToList();
+            // the largest of each level first, so that no level stays nameless, then by size
+            var first = shown.GroupBy(i => layout.StratumOf[i]).Select(g => g.First()).ToList();
+            foreach (int i in first.Concat(shown.Except(first)).Take(CloseUp == null ? NamedIndustries : n))
                 labelled[i] = true;
         }
 

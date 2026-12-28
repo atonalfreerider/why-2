@@ -106,7 +106,7 @@ namespace Why.Economy
             // road's off. The cached overview spec stays as it was, since the views without a spec of their own copy it
             if ((presetId == null || presetId == "overview") && Layers.HillSweepLayer.On) return Sweep();
             if (presetId == null) return specs["overview"];
-            if (specs.TryGetValue(presetId, out ViewSpec s)) return s;
+            if (specs.TryGetValue(presetId, out ViewSpec s)) return Held(s);
             ViewSpec o = specs["overview"];
             s = new ViewSpec { Id = presetId, MorphTarget = o.MorphTarget, HideRoadLabels = Layers.PersonFocus.IsView(presetId) || o.HideRoadLabels, Labels = o.Labels };
             Alphas(s);
@@ -118,6 +118,14 @@ namespace Why.Economy
             // terraces, the crown) would be read as theirs
             if (presetId == "history" || presetId == "politics") s.Labels = Array.Empty<LandGroup>();
             specs[presetId] = s;
+            return Held(s);
+        }
+
+        /// <summary>Firms' accounts and the states' numbers are the latest year's: the views of them open on it, and the viewer's
+        /// own year comes back on leaving them, as after 1972's.</summary>
+        static ViewSpec Held(ViewSpec s)
+        {
+            if (s.Id == "strategy" || s.Id == Layers.HillRegimeLayer.View) s.Year = EconomyState.DefaultYear(EconomyState.MaxYear);
             return s;
         }
 

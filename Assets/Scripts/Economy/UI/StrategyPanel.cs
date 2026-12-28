@@ -35,7 +35,7 @@ namespace Why.Economy.UI
             root = graphRoot;
             Canvas canvas = UiFactory.CreateCanvas("Companies spend too", 47, transform);
             canvasRect = (RectTransform)canvas.transform;
-            panel = UiFactory.Panel(canvas.transform, "Strategy", new Color(.02f, .03f, .05f, .94f)).rectTransform;
+            panel = UiFactory.Panel(canvas.transform, "Strategy", new Color(.02f, .03f, .05f, 1)).rectTransform;
             panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(1, 1);
             panel.anchoredPosition = new Vector2(-18, -176); panel.sizeDelta = new Vector2(420, 640);
             var title = Text("Title", 15, 12, 10, 396, 22); title.text = "<b>COMPANIES SPEND TOO</b>";
@@ -68,15 +68,15 @@ namespace Why.Economy.UI
         {
             if (!root || !root.IsLoaded) return;
             bool show = LandView.PresetId == "strategy";   // also during the tour: the firm's numbers are the stop's evidence
-            // upright a chosen household's card takes the foot of the screen: this panel waits
-            if (ScreenLayout.IsPortrait && (EconomyState.SelectedPlayer >= 0 || EconomyState.Person >= 0)) show = false;
+            // upright a chosen household's card or the tour's takes the foot of the screen: this panel waits
+            if (ScreenLayout.IsPortrait && (root.TourActive || EconomyState.SelectedPlayer >= 0 || EconomyState.Person >= 0)) show = false;
             panel.gameObject.SetActive(show);
             if (!show) return;
             Vector2 canvas = UiFactory.CanvasSize;
             bool portrait = ScreenLayout.IsPortrait;
             firm.fontSize = portrait ? 9.5f : 12; history.fontSize = portrait ? 8.5f : 10.5f; totals.fontSize = portrait ? 9 : 11;
             bool changed = portrait != shownPortrait || restack; shownPortrait = portrait; restack = false;
-            if (shownFocus != HillStrategyLayer.FocusText) { shownFocus = HillStrategyLayer.FocusText; firm.text = string.IsNullOrEmpty(shownFocus) ? "Point at a company line or step through the firms." : shownFocus; changed = true; }
+            if (shownFocus != HillStrategyLayer.FocusText) { shownFocus = HillStrategyLayer.FocusText; changed = true; }
             if (shownHistory != HillStrategyLayer.HistoryText) { shownHistory = HillStrategyLayer.HistoryText; history.text = shownHistory; changed = true; }
             if (shownTotals != HillStrategyLayer.ReadoutText) { shownTotals = HillStrategyLayer.ReadoutText; totals.text = shownTotals; changed = true; }
             float width = portrait ? Mathf.Min(440, canvas.x - 16) : 420, inner = width - 24;
@@ -109,7 +109,11 @@ namespace Why.Economy.UI
             noteRect.gameObject.SetActive(!small);
             Place(steps[0], 12, 66 - lift, 120, 24); Place(steps[1], width + 12 - 120, 66 - lift, 120, 24); Place(steps[2], 12 + (width - 120) * .5f, 66 - lift, 120, 24);
             int says = shownFocus == null ? -1 : shownFocus.IndexOf("\n\n", System.StringComparison.Ordinal);
-            if (!string.IsNullOrEmpty(shownFocus)) firm.text = small && says > 0 ? shownFocus.Substring(0, says) : shownFocus;
+            // no firm in the year shown: nothing to step through
+            bool any = HillStrategyLayer.Ranked.Count > 0;
+            foreach (var step in steps) step.gameObject.SetActive(any);
+            firm.text = !any ? "Firms' accounts are drawn from 2024 on." : string.IsNullOrEmpty(shownFocus) ? "Point at a stone or step through the firms."
+                : small && says > 0 ? shownFocus.Substring(0, says) : shownFocus;
             history.gameObject.SetActive(!small); totals.gameObject.SetActive(!small);
             foreach (var t in new[] { firm, history, totals })
             {

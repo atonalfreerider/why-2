@@ -213,6 +213,21 @@ namespace Why.Economy.Draw
             r.Plates = plates;
         }
 
+        /// <summary>A drawn pair's middle (land-local, on its widest kind) and all it carries; false where it is not drawn.</summary>
+        public bool Told(int pair, out Vector3 middle, out double amount)
+        {
+            middle = default; amount = 0;
+            for (int i = 0; i < Count && i < sorted.Count; i++)
+            {
+                Road r = sorted[i];
+                if (r.Pair != pair || r.Plates == 0) continue;
+                if (amount == 0) middle = r.Line[r.Plates / 2];
+                amount += r.Amount;
+            }
+
+            return amount > 0;
+        }
+
         /// <summary>The drawn road under a point of the screen, as its pair: the one whose middle line passes nearest, within
         /// <paramref name="within"/> pixels of it; -1 where none does.</summary>
         public int Nearest(Camera camera, in Why.Economy.Land.LandFrame frame, Vector2 pointer, float within)

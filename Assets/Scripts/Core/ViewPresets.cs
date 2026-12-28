@@ -155,6 +155,8 @@ namespace Why
 
         /// <summary>The same place on a portrait screen, where something at the side needs room (null: <see cref="FixedTarget"/>).</summary>
         public Vector3? PortraitTarget;
+        /// <summary>A fixed target seen from another side on a portrait screen (NaN: as on a wide one; its tilt is <see cref="PortraitPitch"/>).</summary>
+        public float PortraitYaw = float.NaN;
 
         /// <summary>A <see cref="FixedTarget"/> view as wide as the screen: on a screen squarer than 16:9 it steps back until its width fits.</summary>
         public bool FitWidth;
@@ -212,7 +214,7 @@ namespace Why
                 // a diagram beside the timeline: on a portrait screen step back until its width fits
                 if (portrait) distance = Mathf.Max(Distance, PortraitWidth / (2f * TanHalfFov * PortraitAspect));
                 else if (FitWidth) distance *= Mathf.Max(1, LandscapeAspect / Mathf.Max(1, ScreenLayout.Aspect));
-                return new CameraPose { Target = portrait && PortraitTarget.HasValue ? PortraitTarget.Value : FixedTarget.Value, Yaw = FixedYaw, Pitch = Pitch, Distance = distance };
+                return new CameraPose { Target = portrait && PortraitTarget.HasValue ? PortraitTarget.Value : FixedTarget.Value, Yaw = portrait && !float.IsNaN(PortraitYaw) ? PortraitYaw : FixedYaw, Pitch = portrait && PortraitPitch > 0 ? PortraitPitch : Pitch, Distance = distance };
             }
 
             if (Polar && PolarArc < 0)

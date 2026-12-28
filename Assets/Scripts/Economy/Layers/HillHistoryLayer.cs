@@ -1532,7 +1532,18 @@ namespace Why.Economy.Layers
             string word = MeasureWord(v.Part);
             // a value the fact gives for a span of years ("c. 1800-1815") is not of the year its row was filed under: no year
             bool dated = Mathf.FloorToInt(v.Year) != Mathf.FloorToInt(Year) && !Spans(v.Unit, Year);
-            return (word != null ? word + ": " : "") + Raw(v) + " " + v.Unit + (dated ? " (" + Mathf.FloorToInt(v.Year) + ")" : "");
+            var (amount, unit) = Told(v);
+            return (word != null ? word + ": " : "") + amount + " " + unit + (dated ? " (" + Mathf.FloorToInt(v.Year) + ")" : "");
+        }
+
+        /// <summary>A value's number and unit as they are read: a few thousandths of a billion dollars are said in millions.</summary>
+        static (string amount, string unit) Told(History.Value v)
+        {
+            string unit = v.Unit ?? "";
+            if (!unit.StartsWith("USD bn", StringComparison.Ordinal) || !(v.V > 0 && v.V < .1)) return (Raw(v), unit);
+            int said = unit.IndexOf(" (USD ", StringComparison.Ordinal);
+            if (said >= 0) unit = unit.Substring(0, said);
+            return ((1000 * v.V).ToString("0.###", System.Globalization.CultureInfo.InvariantCulture), "USD million" + unit.Substring(6));
         }
 
         /// <summary>
@@ -1543,12 +1554,12 @@ namespace Why.Economy.Layers
         {
             string full = ValueText(v);
             if (full.Length <= 46) return full;
-            string unit = v.Unit ?? "";
+            var (amount, unit) = Told(v);
             int open = unit.IndexOf(" (", StringComparison.Ordinal);
             if (open < 0 || !unit.EndsWith(")", StringComparison.Ordinal)) return Wrap(full, 44);
             string word = MeasureWord(v.Part);
             bool dated = Mathf.FloorToInt(v.Year) != Mathf.FloorToInt(Year) && !Spans(v.Unit, Year);
-            string line = (word != null ? word + ": " : "") + Raw(v) + " " + unit.Substring(0, open) + (dated ? " (" + Mathf.FloorToInt(v.Year) + ")" : "");
+            string line = (word != null ? word + ": " : "") + amount + " " + unit.Substring(0, open) + (dated ? " (" + Mathf.FloorToInt(v.Year) + ")" : "");
             return line + "\n<size=76%>" + Wrap(unit.Substring(open + 2, unit.Length - open - 3), 44) + "</size>";
         }
 

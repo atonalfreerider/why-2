@@ -117,8 +117,9 @@ namespace Why.Economy.Layers
         {
             int focus = HillExplorer.Industry >= 0 ? HillExplorer.Industry : HillLandscapeLayer.HoverIndustry;
             // a chosen company's own words stand alone, without its industry's beside them
-            if (EconomyViews.Focused(view) || PersonFocus.IsView(view) || HillExplorer.Company >= 0) focus = -1;
-            bool all = near && !EconomyViews.Focused(view) && view != "society" && view != "betrayal" && view != "foundation" && !PersonFocus.IsView(view);
+            // only where the hills are the subject: a chosen industry's card does not follow into another view
+            if (view != "capture" && view != "landscape" || HillExplorer.Company >= 0) focus = -1;
+            bool all = near && !EconomyViews.Focused(view) && view != "society" && view != "betrayal" && view != "foundation" && view != "section" && !PersonFocus.IsView(view);
             bool any = capture || all || focus >= 0;
             if (focus == namedFocus && all == namedAll && capture == namedCapture && any == namedAny) return;
             namedFocus = focus;

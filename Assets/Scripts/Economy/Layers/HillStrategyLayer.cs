@@ -143,7 +143,13 @@ namespace Why.Economy.Layers
             Clear();
             snapshot = LandService.Current; land = HillLandscapeLayer.Current;
             CorporatePrograms.Provide(LandService.Model.Data, json); programs = CorporatePrograms.Get();
-            if (programs == null || snapshot.Land.Towers.Length == 0) return;
+            if (programs == null || snapshot.Land.Towers.Length == 0)
+            {
+                // no firm in this year: nothing of another year's may stay in the panel or the key
+                Ranked.Clear(); Focused = -1; focused = -2; FocusText = HistoryText = ReadoutText = "";
+                Key = new HillPresets.ViewKey(Array.Empty<(string, Color)>(), "Firms' accounts are drawn from 2024 on.");
+                return;
+            }
             foreach (string problem in programs.Problems(snapshot.Land.Towers.Length)) Debug.LogError("[Why] Strategy check failed: " + problem);
             content = new GameObject("Corporate programs"); content.transform.SetParent(transform, false);
             var data = LandService.Model.Data;
@@ -239,7 +245,7 @@ namespace Why.Economy.Layers
             Piece(Part.Focus);
             tips.Add(stone - new Vector3(size, size, 0), stone + new Vector3(size, size, 0), "<b>" + p.Name + "</b>\n" + p.Period +
                 (double.IsNaN(p.Revenue) ? "" : " · revenue " + LandFacts.Money(p.Revenue)));
-            Name("<b>" + p.Name + "</b>" + (p.Judged ? "\n≈ " + CorporatePrograms.DirectionShort[p.Main] + " " + LandFacts.Percent(p.Direction[p.Main]) : ""),
+            Name("<b>" + p.Name + "</b>" + (p.Judged ? "\n≈ " + Goes[p.Main] + ", " + LandFacts.Percent(p.Direction[p.Main]) : ""),
                 stone + Vector3.up * (size + 1), White, 46, 18, 1000);
 
             var bySupplier = new double[land.Hills.Length];
@@ -350,6 +356,7 @@ namespace Why.Economy.Layers
         void TipOthers()
         {
             int left = Others;
+            Vector3 chosen = HillActivityLayer.CompanyHalo(focused);
             foreach (int t in Ranked)
             {
                 if (t == focused) continue;
@@ -357,11 +364,18 @@ namespace Why.Economy.Layers
                 Vector3 at = HillActivityLayer.CompanyHalo(t);
                 string way = p.Judged ? "≈ " + CorporatePrograms.DirectionShort[p.Main] + " " + LandFacts.Percent(p.Direction[p.Main]) : "not judged";
                 tips.Add(at - new Vector3(2.5f, 2.5f, 0), at + new Vector3(2.5f, 2.5f, 0), "<b>" + p.Name + "</b>\n" + way + "\nclick to follow it");
-                if (left <= 0) continue;
+                // a name close by the chosen firm's would knot with its own: the pointer names that one
+                if (left <= 0 || new Vector2(at.x - chosen.x, at.y - chosen.y).magnitude < NameRoom) continue;
                 left--;
                 Name(p.Name, at + Vector3.up * 2.5f, Color.Lerp(Gold, White, .5f), 18, 14, 100 - Others + left);
             }
         }
+
+        /// <summary>How far from the chosen firm's stone, across and up, another firm has to stand to be named (land units).</summary>
+        const float NameRoom = 30;
+
+        /// <summary>Jev's directions in the words of the hill (<see cref="CorporatePrograms.DirectionShort"/>'s order).</summary>
+        static readonly string[] Goes = { "its money goes up the hill", "its money goes down the hill", "its money spreads across", "its money leans on the state", "its money is taken out" };
 
         /// <summary>Which way the money moves the firm: a white arrow of cut stone for each direction Jev gave at least a
         /// fifth of its weight, as long as its probability (spreading across: a ring around the firm). Judgments, not

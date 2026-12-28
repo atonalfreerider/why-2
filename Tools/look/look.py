@@ -16,11 +16,15 @@ instance, is built with --project DIR.
 
 A LIST holds one picture a line: a name, then settings ("tree mode=why wait=6"). The words are explained in Docs/FRONTIER.md,
 section "Testing"; ready lists are in Tools/look/lists. An empty line starts a new group, and every group is a run of the app of
-its own, all at the same time. A group may begin with "@1080x2160" (the size of the window: here a phone) and with
+its own, several at the same time. A group may begin with "@1080x2160" (the size of the window: here a phone) and with
 "+-xr -xrmenu" (more arguments for the app: here the menu of the headset). Pictures, logs and a sheet with all pictures land in
---out; what went wrong is printed. Eight groups at once are as much as 32 cores and 60 GB carry well.
+--out; what went wrong is printed.
 
-"test" starts four copies of the app at once (the views and the tour, of the clock's scene and of the economy's) and fails if any of
+However many sessions use this, at most six copies of the app and two builds run on the machine at once, and none starts while less
+than 12 GB of memory are free: the rest waits its turn, and --limit counts from the start of each run. On 27 December 2026 some thirty
+copies at once used up 60 GB, and the system ended other programs. Never start the app or the Editor for pictures by other ways.
+
+"test" runs four copies of the app (the views and the tour, of the clock's scene and of the economy's) and fails if any of
 them logs an error. "--personal" adds the scene "Your life" with the made-up person; "shots LIST --scene personal" photographs it from a
 list. A run that takes pictures never reads anybody's own files (PersonalProfile.Pictured), and here it finds an empty home besides.
 "--own" runs the scene with one's own files, without a single picture.
@@ -28,11 +32,13 @@ list. A run that takes pictures never reads anybody's own files (PersonalProfile
 What this cannot see: how it moves (add "film=8,.25" to a line for eight frames), how a hand feels, and the headset itself.
 """
 import argparse
+import ctypes
 import fcntl
 import glob
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -43,6 +49,9 @@ HOME = os.path.expanduser("~")
 CACHE = os.path.join(HOME, ".cache", "why2-look")
 MIRROR = os.environ.get("WHY_MIRROR") or os.path.join(CACHE, "mirror")
 RUN = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "why-look")
+
+PLAYERS, BUILDS, SPARE = 6, 2, 12                                      # on the whole machine at once; and GB that must be free before one starts
+LIBC = ctypes.CDLL(None)
 
 
 def editor(project):
@@ -84,17 +93,58 @@ def race(args):
     return subprocess.call([sys.executable, os.path.join(ROOT, "Tools", "look", "race", "race.py"), "--project", args.project])
 
 
-def slot(many=3):
-    """Waits for one of so many places; it is free again when the file is closed."""
-    while True:
-        for k in range(many):
-            place = open(os.path.join(CACHE, f"slot-{k}.lock"), "w")
-            try:
-                fcntl.flock(place, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                return place
-            except BlockingIOError:
+def spare():
+    """How much memory is free to use, in GB."""
+    return int(re.search(r"MemAvailable:\s+(\d+)", open("/proc/meminfo").read()).group(1)) / 1048576
+
+
+def slot(kind, many):
+    """One of so many places on this machine, or None: they are taken, or too little memory is free. It is free again when the file is closed."""
+    os.makedirs(CACHE, exist_ok=True)
+    for k in range(many if spare() > SPARE else 0):
+        place = open(os.path.join(CACHE, f"{kind}-{k}.lock"), "w")
+        try:
+            fcntl.flock(place, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return place
+        except BlockingIOError:
+            place.close()
+    return None
+
+
+def humble(nice, end):
+    """For what is started here: it gives way to others, it ends with whoever started it, and should memory run out all the same, the system ends it first and not what somebody works with."""
+    def before():
+        os.nice(nice)
+        with open("/proc/self/oom_score_adj", "w") as score:
+            score.write("900")
+        LIBC.prctl(1, end)                                             # PR_SET_PDEATHSIG
+    return before
+
+
+def together(jobs, limit):
+    """Runs the app once for each (name, command, surroundings), as many at once as there are places, and gives (name, how it ended) as each ends."""
+    waiting, going, said = list(jobs), [], False
+    while waiting or going:
+        place = slot("player", PLAYERS) if waiting else None
+        if place:
+            name, command, env = waiting.pop(0)
+            going.append((name, place, time.time() + limit, subprocess.Popen(command, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                                                             preexec_fn=humble(5, signal.SIGKILL))))
+        elif waiting and not going and not said:
+            said = True
+            print(f"waiting for a place: {PLAYERS} copies of the app run already, or less than {SPARE} GB of memory are free ({spare():.0f})", flush=True)
+        for one in list(going):
+            name, place, end, run = one
+            code = run.poll()
+            if code is None and time.time() > end:
+                run.kill()
+                run.wait()
+                code = "out of time"
+            if code is not None:
+                going.remove(one)
                 place.close()
-        time.sleep(1)
+                yield name, code
+        time.sleep(0.2)
 
 
 def bring(project):
@@ -104,7 +154,8 @@ def bring(project):
     name = os.path.basename(MIRROR.rstrip("/"))
     own = open(os.path.join(CACHE, name + ".lock"), "w")           # sessions in several worktrees may share a mirror: one builds in it at a time
     fcntl.flock(own, fcntl.LOCK_EX)
-    turn = slot()                                                  # and three on the machine
+    while not (turn := slot("build", BUILDS)):                      # and so many on the machine
+        time.sleep(1)
     keep = []
     if not os.path.isdir(os.path.join(project, "Assets", "TextMesh Pro")):
         # Git leaves the font out, so a fresh worktree or clone has none, and without it no text shows; the mirror keeps the one it has
@@ -130,7 +181,8 @@ def unit(args):
         os.remove(out)
     print(f"testing {project} in {MIRROR} (log: {log}) ...", flush=True)
     began = time.time()
-    subprocess.call([unity, "-batchmode", "-nographics", "-projectPath", MIRROR, "-runTests", "-testPlatform", "EditMode", "-testResults", out, "-logFile", log])
+    subprocess.call([unity, "-batchmode", "-nographics", "-projectPath", MIRROR, "-runTests", "-testPlatform", "EditMode", "-testResults", out, "-logFile", log],
+                    preexec_fn=humble(10, signal.SIGTERM))
     if not os.path.exists(out):
         text = open(log, encoding="utf-8", errors="replace").read()
         for line in sorted(set(re.findall(r"^.*error CS\d+.*$", text, re.M)))[:20]:
@@ -155,7 +207,7 @@ def build(args):
     print(f"building {project} in {MIRROR} (log: {log}) ...", flush=True)
     began = time.time()
     subprocess.call([unity, "-batchmode", "-quit", "-projectPath", MIRROR, "-buildTarget", "Linux64",
-                     "-executeMethod", "Why.EditorTools.DesktopBuild.BuildLinuxFromCommandLine", "-logFile", log])
+                     "-executeMethod", "Why.EditorTools.DesktopBuild.BuildLinuxFromCommandLine", "-logFile", log], preexec_fn=humble(10, signal.SIGTERM))
     text = open(log, encoding="utf-8", errors="replace").read()
     for line in sorted(set(re.findall(r"^.*(?:error CS\d+|Shader error in 'Why|Shader warning in 'Why).*$", text, re.M)))[:20]:
         print("  " + line[:220])
@@ -257,7 +309,7 @@ def test(args):
         runs["personal"] = ["-smokescene", "personal", "-smokenotour"]
     if args.own:
         runs["own"] = ["-smokescene", "personal", "-smokenotour", "-smokestraight"]
-    started, end, bad = [], time.time() + args.limit, 0
+    jobs, bad = [], 0
     for name, more in runs.items():
         own = os.path.join(out, name)
         shutil.rmtree(own, ignore_errors=True)
@@ -265,16 +317,10 @@ def test(args):
         # an own life is tested, never photographed: a run that takes pictures shows the made-up person (PersonalProfile.Pictured) and
         # finds an empty home besides
         pictures = [] if name == "own" else ["-screenshots", own]
-        started.append((name, own, time.time(), subprocess.Popen(
-            [player, "-logFile", os.path.join(own, "player.log"), "-screen-width", "1600", "-screen-height", "900", "-screen-fullscreen", "0", "-smoketest", *pictures, *more],
-            env=nobody(env) if name == "personal" else env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)))
-    for name, own, began, run in started:
-        try:
-            code = run.wait(max(1, end - time.time()))
-        except subprocess.TimeoutExpired:
-            run.kill()
-            run.wait()
-            code = "out of time"
+        jobs.append((name, [player, "-logFile", os.path.join(own, "player.log"), "-screen-width", "1600", "-screen-height", "900", "-screen-fullscreen", "0",
+                            "-smoketest", *pictures, *more], nobody(env) if name == "personal" else env))
+    for name, code in together(jobs, args.limit):
+        own = os.path.join(out, name)
         log = open(os.path.join(own, "player.log"), encoding="utf-8", errors="replace").read()
         wrong = sorted(set(re.findall(r"^(?:.*Exception.*|\[Why\] smoke problem.*)$", log, re.M)))
         print(f"{name}: exit {code}, {len(glob.glob(os.path.join(own, '*.png')))} pictures, {len(wrong)} problems", flush=True)
@@ -320,18 +366,11 @@ def shots(args):
         listing = {"personal": ["-smokenotour", "-smokeextra", "life-shots", "-lifeshots", listed],
                    "economy": ["-smokenotour", "-smokeextra", "economy-shots", "-ecshots", listed],
                    "why": ["-smokeextra", "frontier-shots", "-frshots", listed]}[args.scene]
-        runs.append((k, own, subprocess.Popen(
-            [player, "-logFile", os.path.join(out, f"player-{k}.log"), "-screen-width", wide, "-screen-height", high, "-screen-fullscreen", "0",
-             "-smoketest", "-screenshots", own, "-smokeonly", "none", "-smokescene", args.scene, *listing, *more],
-            env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)))
-    end, bad, thrown = time.time() + args.limit, 0, []
-    for k, own, run in runs:
-        try:
-            code = run.wait(max(1, end - time.time()))
-        except subprocess.TimeoutExpired:
-            run.kill()
-            run.wait()
-            code = "out of time"
+        runs.append((k, [player, "-logFile", os.path.join(out, f"player-{k}.log"), "-screen-width", wide, "-screen-height", high, "-screen-fullscreen", "0",
+                         "-smoketest", "-screenshots", own, "-smokeonly", "none", "-smokescene", args.scene, *listing, *more], env))
+    bad, thrown = 0, []
+    for k, code in together(runs, args.limit):
+        own = os.path.join(out, f".run{k}")
         log = open(os.path.join(out, f"player-{k}.log"), encoding="utf-8", errors="replace").read()
         if personal and "[Why] your life: the made-up person, the made-up years ahead" not in log:
             shutil.rmtree(own, ignore_errors=True)
@@ -412,7 +451,7 @@ def main():
     one.add_argument("--out")
     one.add_argument("--build", default="Builds/Look", help="the folder of the built app")
     one.add_argument("--player", help="another built app, by its path")
-    one.add_argument("--limit", type=float, default=240, help="seconds until runs that hang are ended")
+    one.add_argument("--limit", type=float, default=240, help="seconds until a run that hangs is ended")
     one.add_argument("--wide", type=int, default=640, help="how wide each picture is on the sheet (0: no sheet)")
     one.add_argument("--columns", type=int, default=3)
     one.add_argument("--scene", choices=("why", "personal", "economy"), default="why",

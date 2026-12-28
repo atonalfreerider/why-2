@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Globalization;
 using TMPro;
 using UnityEngine;
 
@@ -35,6 +36,7 @@ namespace Why.Frontier
         readonly ChainNet net;
         readonly ChainField.Fate[] fates;
         readonly GraphContext ctx;
+        readonly ChainHairs hairs;
         readonly LabelSpec[] specs = new LabelSpec[Open + 3];
         readonly int[] named = new int[Open + 3], place = new int[Open + 3], before = new int[Open + 3];
         readonly bool[] slim = new bool[Open + 3];
@@ -49,9 +51,9 @@ namespace Why.Frontier
         CameraPose seen;
         float still, since, laid;
 
-        public ChainFateNames(ChainNet net, ChainField.Fate[] fates, GraphContext ctx, object owner)
+        public ChainFateNames(ChainNet net, ChainField.Fate[] fates, GraphContext ctx, object owner, ChainHairs hairs)
         {
-            (this.net, this.fates, this.ctx) = (net, fates, ctx);
+            (this.net, this.fates, this.ctx, this.hairs) = (net, fates, ctx, hairs);
             crowns = new Rect[net.Nodes.Count];
             for (int k = 0; k < specs.Length; k++)
             {
@@ -75,6 +77,8 @@ namespace Why.Frontier
                 speaks = false;
                 foreach (LabelSpec l in specs) l.Hidden = true;
                 ctx.Labels.MarkDirty();
+                hairs.Clear();
+                hairs.Show();
                 ChainLentNames.GiveBack(this);
                 return;
             }
@@ -137,27 +141,29 @@ namespace Why.Frontier
         }
 
         /// <param name="narrow">In three short lines, where there is no room beside a crown for a long one.</param>
+        /// <remarks>Of trades the sentence says which were counted: American ones, not all the trades of the world.</remarks>
         string Said(ChainNet.Node n, int year, bool narrow, out string number)
         {
-            bool firm = n.kind == "company";
-            number = year == 0 ? "" : firm ? ChainFate.OneIn(ChainFate.Gone(fates[n.Index], year)) : Of(ChainFate.Chance(fates[n.Index], 1, year));
-            string line = firm ? narrow ? "gone\nor bought" : "gone or bought" : (n.kind == "good" ? "goods" : "trades") + (narrow ? "\ngrow" : " grow");
-            return year == 0 ? n.Brief : $"{n.Brief}\n<size=82%><color=#C3CBDA>\u2248 {number} {line}";
-        }
-
-        /// <summary>A large part as one says it: "9 in 10".</summary>
-        internal static string Of(float p)
-        {
-            (float part, string word)[] all = { (0.5f, "1 in 2"), (0.6f, "3 in 5"), (0.667f, "2 in 3"), (0.75f, "3 in 4"), (0.8f, "4 in 5"), (0.9f, "9 in 10"), (0.95f, "19 in 20") };
-            string best = all[0].word;
-            float off = 1;
-            foreach ((float part, string word) in all)
+            number = "";
+            if (year == 0) return n.Brief;
+            string line;
+            if (n.kind == "company")
             {
-                if (Mathf.Abs(part - p) < off) (best, off) = (word, Mathf.Abs(part - p));
+                number = ChainFate.OneIn(ChainFate.Gone(fates[n.Index], year));
+                line = $"\u2248 {number} " + (narrow ? "gone\nor bought" : "gone or bought");
+            }
+            else
+            {
+                number = Hundred(ChainFate.Chance(fates[n.Index], 1, year));
+                bool goods = n.kind == "good";
+                line = narrow ? $"of 100 American\n{(goods ? "goods trades" : "trades")} \u2248 {number}\ngrow" : $"of 100 American {(goods ? "goods " : "")}trades\n\u2248 {number} grow";
             }
 
-            return best;
+            return $"{n.Brief}\n<size=82%><color=#C3CBDA>{line}";
         }
+
+        /// <summary>A large part of a hundred, no closer than it was counted.</summary>
+        static string Hundred(float p) => (p > 0.975f ? Mathf.RoundToInt(100 * p) : 5 * Mathf.RoundToInt(20 * p)).ToString(CultureInfo.InvariantCulture);
 
         /// <summary>All that could be named, in the order of how much their number tells.</summary>
         void Sort()
@@ -351,20 +357,31 @@ namespace Why.Frontier
             return r.xMin < 0.3f * head || r.xMax > words[1].width - 0.3f * head ? cost + 6 : cost;
         }
 
-        /// <summary>Gives the names the places that were found, the text always beginning or ending at its crown.</summary>
+        /// <summary>
+        /// Gives the names the places that were found, the text always beginning or ending at its crown. A crown is often a tiny thing in
+        /// a wide field of chances: a thin line leads from each name that stands off it.
+        /// </summary>
         void Set(CameraRig rig)
         {
             Camera cam = rig.Cam;
             float unit = LabelSystem.UiScale;
+            ChainGpu gpu = ChainGpu.Now;
+            hairs.Clear();
             for (int k = 0; k < count; k++)
             {
                 LabelSpec l = specs[k];
                 Rect r = taken[k];
                 float side = Ways[place[k] / Off.Length].x;
                 ChainLetters.Set(ctx, l, side > 0 ? TextAlignmentOptions.Left : side < 0 ? TextAlignmentOptions.Right : TextAlignmentOptions.Center, upright ? Tall : Broad);
-                l.Data = ChainRoot.ToWorld(ChainGpu.Now.At[named[k]]);
-                l.PixelOffset = (new Vector2(side > 0 ? r.xMin : side < 0 ? r.xMax : r.center.x, r.center.y) - (Vector2)cam.WorldToScreenPoint(l.Data)) / unit;
+                l.Data = ChainRoot.ToWorld(gpu.At[named[k]]);
+                Vector3 at = cam.WorldToScreenPoint(l.Data);
+                l.PixelOffset = (new Vector2(side > 0 ? r.xMin : side < 0 ? r.xMax : r.center.x, r.center.y) - (Vector2)at) / unit;
+                // the crown itself, not the field of chances round it
+                Vector2 half = new Vector2(gpu.Reach[named[k]], gpu.Tall[named[k]]) * (cam.pixelHeight / (2 * Mathf.Tan(CameraRig.FieldOfView * Mathf.Deg2Rad * 0.5f) * at.z));
+                hairs.Tie(gpu.At[named[k]], new Rect(r.position - (Vector2)at, r.size), Vector2.zero, half, 8 * unit, 1);
             }
+
+            hairs.Show();
 
             ctx.Labels.MarkDirty();
         }

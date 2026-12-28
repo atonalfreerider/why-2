@@ -92,6 +92,7 @@ namespace Why.Frontier
         Vector2 pressed, pulled;
         bool down, dragged;
         float scrolled, outs;
+        bool toClock;
 
         public override void Prepare(GraphContext ctx) => net = ctx.Shared<ChainNet>(ChainNet.SharedKey);
 
@@ -218,6 +219,7 @@ namespace Why.Frontier
             plates = Meshed("Years", form.At, form.To, form.Of, form.More, form.Off, solid);
             strands = Meshed("Strands", form.StrandAt, form.StrandTo, form.StrandOf, form.StrandMore, null, faint);
             aspect = -1;
+            pan = float.NaN;
         }
 
         MeshRenderer Meshed(string name, List<Vector3> at, List<Vector3> to, List<Vector4> of, List<Vector4> more, List<Vector3> off, Material material)
@@ -478,7 +480,7 @@ namespace Why.Frontier
                     if (outs >= FarNotches)
                     {
                         ChainScene.End(Scene.Years);
-                        GraphRoot.Instance.Focus("overview");
+                        toClock = true;
                     }
                 }
 
@@ -574,6 +576,13 @@ namespace Why.Frontier
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
             if (now != this || !ChainRoot.Ready) return;
+            // a frame after the wheel's last notch there, which would stop the flight where it starts
+            if (toClock)
+            {
+                toClock = false;
+                GraphRoot.Instance.Focus("overview");
+            }
+
             if (Open && !Can()) ChainScene.End(Scene.Years);
             Mouse mouse = Mouse.current;
             float wheel = mouse == null || CameraRig.InputLocked ? 0 : mouse.scroll.ReadValue().y;

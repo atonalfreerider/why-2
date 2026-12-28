@@ -21,3 +21,6 @@ From track 1, 22 December 2026 · for track 2 · open · after the findings of p
 The sketch to look at: `python3 Docs/handoff/design/avenue/make.py`, then `avenue.html`, buttons "Bow" and "Line".
 
 ## Answer
+
+Built on 28 December. What stands: all seven years in one row at true distances, with strands, reached by the wheel or "All years" at the year bar and left by the wheel, Escape, the dark, a Tree or a year; pointing lights a thing in every year. A plate is the same share of its year's work, and under each year stands how much of that work is drawn, because the line "Each Tree is all the work of its year" would be false: the Trees draw only the counted trades, from 5 to 54 of 100.
+Left: that line is a decision for the owner of the words; upright more than three Trees show where the years stand close; strands of less than a fiftieth of the drawn work are left out; a pinch does not lead there; nobody new to it has yet answered the three questions under "Check".

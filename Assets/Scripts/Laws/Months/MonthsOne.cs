@@ -18,8 +18,8 @@ namespace Why.Laws
 
         int marked = -1;
 
-        /// <summary>Where the blade of today stands in the picture of one line.</summary>
-        float blade;
+        /// <summary>The room for what is said at a mark: from the scale to the blade of today, from the upper edge to the ground, and past the end of the unit that stands over the scale.</summary>
+        float begins, blade, roof, floor, clear;
 
         void One(Vector2 canvas, bool tall, float top, float foot)
         {
@@ -70,7 +70,7 @@ namespace Why.Laws
 
             Counted(r, y, start, left, now, thick, 0, null, null, l.record);
             Ahead(r, y, now + (tall ? 6 : 14), right, tall ? new Grain { Along = 12, Inner = 46, Outer = 44, Long = 11, Thick = 3.4f } : new Grain { Along = 17, Inner = 84, Outer = 84, Long = 26, Thick = 8 }, 0, 4);
-            blade = now;
+            (begins, blade, roof, floor, clear) = (left, now, top, ground, unit.Length > 0 ? (tall ? 14 : HudKit.Margin) + 0.43f * word * MonthsNumbers.Letters(unit) + 8 : 0);
             Blade(now, top + (tall ? 0 : 4), ground, tall ? 3 : 6);
             foreach (float[] p in l.points)
             {
@@ -98,7 +98,7 @@ namespace Why.Laws
                     Hair(said + size * u, said + size * v, 1.35f, -1, 0.8f, 6, ClockMesh.White, tall ? 2.4f : 2.2f);
                 }
 
-                marks.Add((said, "On " + MonthsNumbers.Day(p[0]) + " it pointed at <b>" + MonthsNumbers.Told(l, p[2]) + "</b>\nWhat came: <b>" + MonthsNumbers.Told(l, p[3]) + "</b>"));
+                marks.Add((said, "On " + MonthsNumbers.Day(p[0]) + "\nit pointed at <b>" + MonthsNumbers.Told(l, p[2]) + "</b>\nWhat came: <b>" + MonthsNumbers.Told(l, p[3]) + "</b>"));
             }
 
             // the ground, each new year, today and the last day
@@ -213,15 +213,13 @@ namespace Why.Laws
             Vector2 at = marks[best].at;
             float aside = tall ? 40 : 80, before = Height(at.x - aside), after = Height(at.x + aside), steep = tall ? 8 : 16;
             float side = after < at.y - steep && before > after ? 1 : before < at.y - steep ? 0 : 0.5f;
-            // not over the edge of the picture
-            if (side > 0 && at.x < (tall ? 130 : 260)) side = 0;
-            // nor across the blade of today, where there is room before it
-            float wide = 0;
-            foreach (string row in marks[best].says.Split('\n')) wide = Mathf.Max(wide, (tall ? 6.8f : 7.8f) * MonthsNumbers.Letters(row));
-            if (at.x < blade && at.x + (1 - side) * wide > blade - 6 && at.x > wide + 14) side = 1;
+            string[] rows = marks[best].says.Split('\n');
+            float size = tall ? 14 : 16, wide = 0;
+            foreach (string row in rows) wide = Mathf.Max(wide, size * Ems(row));
+            (at, side) = Place(at, side, wide, 1.12f * size * rows.Length, tall);
             Tell(new Say
             {
-                Text = marks[best].says, Size = tall ? 14 : 16, Tone = FrontierUi.Bright, Id = -1, At = at + new Vector2((side - 0.5f) * (tall ? 12 : 24), tall ? -11 : -18), Pivot = new Vector2(side, 0),
+                Text = marks[best].says, Size = size, Tone = FrontierUi.Bright, Id = -1, At = at, Pivot = new Vector2(side, 0),
                 Align = side > 0.9f ? TMPro.TextAlignmentOptions.TopRight : side < 0.1f ? TMPro.TextAlignmentOptions.TopLeft : TMPro.TextAlignmentOptions.Top
             });
         }
@@ -236,6 +234,65 @@ namespace Why.Laws
             }
 
             return way.Count > 0 ? way[way.Count - 1].y : 0;
+        }
+
+        /// <summary>The place nearest to a mark where what is said of it lies free: its foot, and the side at which it is held.</summary>
+        (Vector2 at, float side) Place(Vector2 mark, float side, float wide, float high, bool tall)
+        {
+            float aside = tall ? 6 : 12, step = tall ? 5 : 9, gap = tall ? 5 : 10;
+            float first = mark.y - (tall ? 11 : 18);
+            // over the mark, else a little higher, a little lower, and so on, as long as one sees what it belongs to
+            for (int k = 0; k < 23; k++)
+            {
+                float y = first + ((k & 1) == 1 ? -step : step) * ((k + 1) / 2);
+                if (y - high < roof - (tall ? 10 : 58) || y > floor - gap) continue;
+                foreach (float s in new[] { side, 0, 1, 0.5f })
+                {
+                    float x = mark.x + (2 * s - 1) * aside;
+                    if (s == 0) x = Mathf.Max(x, y - high < roof + 9 ? clear : begins);
+                    if (s == 1) x = Mathf.Min(x, blade - gap);
+                    if (Free(new Rect(x - s * wide, y - high, wide, high), mark, gap)) return (new Vector2(x, y), s);
+                }
+            }
+
+            // nowhere: over the mark all the same, only not beyond the blade
+            if (mark.x + (1 - side) * wide > blade) side = 1;
+            return (new Vector2(mark.x + (2 * side - 1) * aside, first), side);
+        }
+
+        /// <summary>How wide a row of a tip is, about, in the size of its letters; what stands in angle brackets is not seen.</summary>
+        static float Ems(string row)
+        {
+            float wide = 0;
+            bool seen = true;
+            foreach (char c in row)
+            {
+                if (c == '<') seen = false;
+                else if (c == '>') seen = true;
+                else if (seen) wide += char.IsDigit(c) || char.IsUpper(c) ? 0.62f : 0.45f;
+            }
+
+            return wide;
+        }
+
+        /// <summary>Whether a piece of the picture holds neither the road nor the mark itself, neither the scale and its unit nor the blade of today.</summary>
+        bool Free(Rect r, Vector2 mark, float gap)
+        {
+            if (r.xMin < begins || r.xMax > blade - gap || r.yMin < roof + 9 && r.xMin < clear) return false;
+            Rect wider = new Rect(r.x - gap, r.y - gap, r.width + 2 * gap, r.height + 2 * gap);
+            if (wider.Contains(mark)) return false;
+            List<Vector2> way = one.Way;
+            for (int i = 0; i + 1 < way.Count; i++)
+            {
+                Vector2 a = way[i], b = way[i + 1];
+                if (b.x < r.xMin || a.x > r.xMax) continue;
+                // the part of the road that lies over or under the piece; an upright step wholly
+                bool upright = b.x - a.x < 0.01f;
+                float from = upright ? a.y : Mathf.Lerp(a.y, b.y, (r.xMin - a.x) / (b.x - a.x)), to = upright ? b.y : Mathf.Lerp(a.y, b.y, (r.xMax - a.x) / (b.x - a.x));
+                if (Mathf.Min(from, to) < wider.yMax && Mathf.Max(from, to) > wider.yMin) return false;
+            }
+
+            return true;
         }
     }
 }

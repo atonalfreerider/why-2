@@ -164,9 +164,10 @@ namespace Why.Director
             close = FooterButton("Close", "\u00D7", 20, onClose, out _);
             secondary = FooterButton("Secondary", "", 15, () => content?.Secondary?.Invoke(), out secondaryLabel);
             primary = FooterButton("Primary", "", 15, () => content?.Primary?.Invoke(), out primaryLabel);
-            primary.GetComponent<Image>().color = new Color(1f, 1f, 1f, 0.16f);
-            // the button's tint doubles that fill to a light grey: the factory's light text read at 2:1 on it, dark text at 7:1
+            // the main choice of a card is a full pale button with dark words, as "Place me" is: in grey it looked switched off
+            primary.GetComponent<Image>().color = Color.white;
             primaryLabel.color = GraphStyle.Background;
+            primaryLabel.fontStyle = FontStyles.Bold;
 
             progressTrack = UiFactory.Rect(root, "Progress");
             Image track = progressTrack.gameObject.AddComponent<Image>();

@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 using Why.Economy.Land;
 using Why.Economy.Layers;
 
@@ -92,6 +93,8 @@ namespace Why.Economy.UI
                 }
                 panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, 0); panel.anchoredPosition = new Vector2(0, bottom);
                 panel.sizeDelta = new Vector2(width, Mathf.Min(content, canvas.y * .8f));
+                // unfolded it lies over the key and the bar, which must not show through
+                panel.GetComponent<Image>().color = new Color(.02f, .03f, .05f, more ? 1 : .94f);
             }
             else { float top = EconomyUiLayout.SideColumnTop; panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(1, 1); panel.anchoredPosition = new Vector2(-18, -top); panel.sizeDelta = new Vector2(width, Mathf.Min(content, canvas.y - top - 20)); }
         }

@@ -216,6 +216,7 @@ namespace Why.Laws
             Vector2 at = tall ? new Vector2(16, size.y - (150 + below + NextBar.RowExtra + 94)) : said.ListAt;
             head.alignment = tall ? TextAlignmentOptions.TopLeft : TextAlignmentOptions.TopRight;
             Vector2 high = HudKit.Measure(head, said.NextHead);
+            if (!tall && said.ListStands) at.y -= high.y + 3 + said.NextNames.Count * row;
             HudKit.PlaceTopLeft(head.rectTransform, tall ? at.x : at.x - high.x, at.y, high);
             for (int i = 0; i < names.Count; i++)
             {

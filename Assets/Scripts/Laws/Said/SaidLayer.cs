@@ -89,13 +89,19 @@ namespace Why.Laws
 
         internal string NextHead { get; private set; } = "";
 
-        /// <summary>Wide: the top right corner of the list of names, in canvas units from the top left.</summary>
+        /// <summary>
+        /// Wide: the right end of the list of names, in canvas units from the top left, and whether the list stands up from
+        /// there (from the ground, beside today) or hangs down (at the top right).
+        /// </summary>
         internal Vector2 ListAt { get; private set; }
+
+        internal bool ListStands { get; private set; }
 
         /// <summary>The plate whose name the pointer rests on in the list.</summary>
         internal Item Pointed;
 
         Item[] items;
+        string sentence;
         readonly ClockMesh mesh = new ClockMesh();
         readonly List<Item> order = new List<Item>(), row = new List<Item>();
         SaidRail rail;
@@ -163,6 +169,7 @@ namespace Why.Laws
 
         void Take(SaidBook book)
         {
+            sentence = "<b><cspace=-0.04em><color=#FFFFFF>" + book.count + "</color></cspace></b>\n" + book.state;
             FrontierPicks.Clear(this);
             items = new Item[book.plates.Length];
             for (int i = 0; i < items.Length; i++)
@@ -211,7 +218,7 @@ namespace Why.Laws
         bool INextView.Ready => Now == this;
         string INextView.Word => "What we said";
         CameraPose INextView.Pose() => Pose();
-        string INextView.Sentence => "<b><cspace=-0.04em><color=#FFFFFF>" + Book.count + "</color></cspace></b>\n" + Book.state;
+        string INextView.Sentence => sentence;
         // once one is asked about, the path to it stands where the line about them all stood
         string INextView.Score => Appear > 0 && FrontierState.Picked?.Kind != Kind ? Book.about : "";
 
@@ -459,7 +466,7 @@ namespace Why.Laws
         /// <summary>A plate cracked through: two pieces, the right one slipped down.</summary>
         void Split(Vector2 c, Vector2 size, in ClockMesh.Style s)
         {
-            float x = 0.5f * size.x, y = 0.5f * size.y, gap = Mathf.Max(1, 0.1f * size.x), slant = 0.3f * x, slip = Mathf.Max(1.5f, 0.16f * size.y);
+            float x = 0.5f * size.x, y = 0.5f * size.y, gap = Mathf.Max(0.7f, 0.07f * size.x), slant = 0.3f * x, slip = Mathf.Max(1.2f, 0.13f * size.y);
             mesh.Quad(c + new Vector2(-x, -y), 0, c + new Vector2(slant - gap, -y), 0, c + new Vector2(-slant - gap, y), 1.5f, c + new Vector2(-x, y), 1.5f, true, true, true, true, s);
             Vector2 down = c + new Vector2(0, slip);
             mesh.Quad(down + new Vector2(slant + gap, -y), 0, down + new Vector2(x, -y), 0, down + new Vector2(x, y), 1.5f, down + new Vector2(-slant + gap, y), 1.5f, true, true, true, true, s);
@@ -484,18 +491,32 @@ namespace Why.Laws
         /// <summary>
         /// Wide: one ground line, the years from left to right, over every month in which something can be read its plates in a
         /// stack. A stack is as many plates wide as it needs so that none is higher than the others may be; the stacks of one year
-        /// move apart where they would touch, and stay within their year.
+        /// move apart where they would touch, and stay within their year. Years with nothing to read share a short stretch.
         /// </summary>
         void Wall(Vector2 page, float e)
         {
-            const float Side = 84, Ceiling = 215, Foot = 212, Apart = 2.5f, Beside = 262;
+            const float Side = 84, Ceiling = 215, Foot = 212, Apart = 2.5f, Beside = 262, Nothing = 9;
             int last = 0;
             foreach (Item it in items) last = Mathf.Max(last, it.Data.month);
-            int end = (last / 12 + 1) * 12, start = Mathf.Min(-2, Book.asof - 1), years = end / 12;
+            int end = (last / 12 + 1) * 12, start = Mathf.Min(-3, Book.asof - 2), years = end / 12;
+            bool[] any = new bool[years];
+            foreach (Item it in items) any[it.Data.month / 12] = true;
+            // where each month begins, in months from January 2027
+            float[] begins = new float[end + 1];
+            List<(int from, int to)> spans = new List<(int, int)>();
+            for (int y = 0; y < years; y = spans[spans.Count - 1].to + 1)
+            {
+                int to = y;
+                while (!any[y] && to + 1 < years && !any[to + 1]) to++;
+                spans.Add((y, to));
+                float each = any[y] ? 1 : Nothing / (12 * (to - y + 1));
+                for (int m = 12 * y; m < 12 * (to + 1); m++) begins[m + 1] = begins[m] + each;
+            }
+
             // while nothing is read the names stand left of today, where one day what was read will lie
             float near = Book.asof < 0 ? Mathf.Lerp(Beside, Side, e) : Side;
-            float right = page.x - Side - 440 * e, month = (right - near) / (end - start), ground = page.y - Foot, room = ground - 8 - Ceiling;
-            float X(float m) => near + (m - start + 0.5f) * month;
+            float right = page.x - Side - 440 * e, month = (right - near) / (begins[end] - start), ground = page.y - Foot, room = ground - 8 - Ceiling;
+            float Edge(int m) => near + ((m < 0 ? m : begins[Mathf.Min(m, end)]) - start) * month;
 
             int[] count = new int[end];
             foreach (Item it in items)
@@ -504,7 +525,7 @@ namespace Why.Laws
             }
 
             // the largest plates with which every year's stacks still fit into the year, and the lowest stacks that go with them
-            float side = 19;
+            float side = 20;
             int rows;
             while (true)
             {
@@ -520,17 +541,17 @@ namespace Why.Laws
             for (int y = 0; y < years; y++)
             {
                 // from the left each takes its place over its month, or the next free one; from the right they then give way to the year's end
-                float free = X(12 * y - 0.5f) + 2;
+                float free = Edge(12 * y) + 2;
                 for (int m = 12 * y; m < 12 * y + 12; m++)
                 {
                     if (count[m] == 0) continue;
                     cols[m] = (count[m] + rows - 1) / rows;
                     wide[m] = cols[m] * side;
-                    left[m] = Mathf.Max(X(m) - 0.5f * wide[m], free);
+                    left[m] = Mathf.Max(0.5f * (Edge(m) + Edge(m + 1) - wide[m]), free);
                     free = left[m] + wide[m] + Apart;
                 }
 
-                float most = X(12 * y + 11.5f) - 2;
+                float most = Edge(12 * y + 12) - 2;
                 for (int m = 12 * y + 11; m >= 12 * y; m--)
                 {
                     if (count[m] == 0) continue;
@@ -556,22 +577,27 @@ namespace Why.Laws
                 k++;
             }
 
-            float now = X(Book.asof + 0.5f);
+            float now = Edge(Book.asof + 1);
             ClockMesh.Style line = ClockMesh.Style.Of(ClockMesh.Steel, 1);
             line.Move = ClockMesh.Move.Glint;
-            for (int y = 0; y < years; y++)
+            foreach ((int from, int to) in spans)
             {
-                float a = X(12 * y - 0.5f), b = X(12 * y + 11.5f);
+                float a = Edge(12 * from), b = Edge(12 * to + 12);
                 mesh.Plank(new Vector2(a + 3, ground), new Vector2(b - 3, ground), 6, line);
-                Marks.Add(new Mark { Text = (2027 + y).ToString(CultureInfo.InvariantCulture), At = new Vector2(0.5f * (a + b), ground + 24) });
+                Marks.Add(new Mark { Text = Years(from, to), At = new Vector2(0.5f * (a + b), ground + 24) });
+                if (!any[from]) Marks.Add(new Mark { Text = "nothing to read", At = new Vector2(0.5f * (a + b), ground - 18), Quiet = true });
             }
 
             float top = ground - 440;
             Curtain(new Vector2(now, top), new Vector2(now, ground + 6));
             Marks.Add(new Mark { Text = "today", At = new Vector2(now, top - 14) });
             // the names: beside today and down to the ground; once something lies there, at the top right
-            ListAt = Book.asof < 0 ? new Vector2(now - 20, ground - 42 - 27 * MostNamed) : new Vector2(page.x - HudKit.Margin, 208);
+            ListStands = Book.asof < 0;
+            ListAt = ListStands ? new Vector2(now - 20, ground + 6) : new Vector2(page.x - HudKit.Margin, 208);
         }
+
+        static string Years(int from, int to) =>
+            (2027 + from).ToString(CultureInfo.InvariantCulture) + (to > from ? "\u2013" + ((2027 + to) % 100).ToString("00", CultureInfo.InvariantCulture) : "");
 
         static bool Fits(int[] count, int rows, float side, float year, float apart)
         {
@@ -658,9 +684,7 @@ namespace Why.Laws
                     it.Stands = true;
                 }
 
-                string name = (2027 + from).ToString(CultureInfo.InvariantCulture);
-                if (to > from) name += "\u2013" + ((2027 + to) % 100).ToString("00", CultureInfo.InvariantCulture);
-                Marks.Add(new Mark { Text = name, At = new Vector2(14, at + 0.5f * tall * pitch), Left = true });
+                Marks.Add(new Mark { Text = Years(from, to), At = new Vector2(14, at + 0.5f * tall * pitch), Left = true });
                 if (row.Count == 0) Marks.Add(new Mark { Text = "nothing to read", At = new Vector2(Left + 8, at + 0.5f * pitch), Left = true, Quiet = true });
                 // the curtain of today: over the first row while nothing is read, else behind the last that is
                 if (!drawn && Book.asof < 0)

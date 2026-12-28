@@ -255,9 +255,9 @@ namespace Why.UI
                 Section("On the hills", new[]
                 {
                     Row("Click a hilltop", "fly to that industry"),
-                    Row("Click a gold ring", "fly to that company: its money, its owners and the groups in its industry"),
-                    Row("Click a moving dot", "its group of households: who they are, their money, their minds, their encounters"),
-                    Row("Double-click a dot", "the simulated people in that group; click one to follow them"),
+                    Row("Click a gold stone", "fly to that company: its money, its owners and the groups in its industry"),
+                    Row("Click a small stone", "its group of households: who they are, their money, their minds, their encounters"),
+                    Row("Double-click a stone", "the simulated people in that group; click one to follow them"),
                     Row("Click a line on the road", "look inside one simulated person (in views 1 and 2 it also opens that year)"),
                     Row("N", "the next notable person (owner, striver, the indebted ...); the person views follow them; with a group open, its next member"),
                     Row("F", "find any individual actor (simulated Americans or Instagram social cloud) and read their Jev-calibrated causal behaviour & mobility prediction"),

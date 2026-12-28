@@ -44,7 +44,7 @@ namespace Why.UI
         /// rose to about 120 behind the brand line's dim letters) and inner padding; the brand, title and subtitle rows from
         /// its top.
         /// </summary>
-        const float TitleFill = 0.9f, TitlePad = 10f, TitleRowY = 19f, SubtitleRowY = 45f;
+        const float TitlePad = 10f, TitleRowY = 19f, SubtitleRowY = 45f;
 
         // the universe's title: the view's name large, one sentence under it, no brand line and no panel but a soft plate
         const float NameSize = 25f, SentenceSize = 16f, PortraitNameSize = 21f, PortraitSentenceSize = 14.5f, SentenceWidth = 640f;
@@ -206,7 +206,7 @@ namespace Why.UI
         /// </summary>
         void BuildTitle(RectTransform parent)
         {
-            RectTransform block = titleBlock = Universe ? HudSoft.Corner(parent, "Title") : HudKit.FramedPanel(parent, "Title", TitleFill);
+            RectTransform block = titleBlock = HudSoft.Corner(parent, "Title");
             block.Place(new Vector2(0, 1), new Vector2(0, 1), new Vector2(HudKit.Margin, -HudKit.Margin), new Vector2(TitleWidth, TitleHeight));
             // the graph's labels keep out from under the title while it shows (it fades out for the tour; the Sun's icon ran
             // under its edge in the mammals view), measured as it grows and shrinks with the view's title
@@ -548,6 +548,7 @@ namespace Why.UI
 
             titleFade.Tick(dt);
             presetFade.Tick(dt);
+            if (presetFade.Shown) presetBar?.Tick(dt);
             topButtonsFade.Tick(dt);
             legend.Tick(dt, root.Rig);
             help.Tick(dt);
@@ -877,8 +878,8 @@ namespace Why.UI
             {
                 string target = presetBar.HoveredSceneTarget;
                 if (target == GraphScene.Personal)
-                    tooltip.Show(presetBar, "Your Life Story & Predictive Intelligence", null,
-                        "Map any individual's life timeline, economic mobility, candidate value rivers, and global fame-cloud position completely offline.");
+                    tooltip.Show(presetBar, "Your life", null,
+                        "The next five years as ways one can compare, the narrow places on them, and how you came here. All of it stays on this computer.");
                 else if (target == GraphScene.Why)
                     tooltip.Show(presetBar, "Back to the universe", "TAB",
                         "From the Big Bang to this moment: matter, life and people. The economy is the newest link of that chain.");

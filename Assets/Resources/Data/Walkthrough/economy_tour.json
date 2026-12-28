@@ -73,7 +73,7 @@
         },
         {
           "color": "grey",
-          "label": "regulation, up into each hill"
+          "label": "rules, at the foot of each hill"
         }
       ],
       "reading": "Pillars rise out of the bedrock to the people they pay.",
@@ -310,10 +310,6 @@
         {
           "color": "gold",
           "label": "profit to owners, up"
-        },
-        {
-          "color": "rose",
-          "label": "rings that pay more than they collect"
         }
       ],
       "reading": "Of each household dollar in 2025, before income taxes, the model gives wages about 41¢, owners 27¢ and sales and property taxes 7¢; upkeep and imports take the rest.",
@@ -389,14 +385,6 @@
         {
           "color": "ice",
           "label": "spent away from a fear"
-        },
-        {
-          "color": "gold",
-          "label": "profit to owners, up"
-        },
-        {
-          "color": "blue",
-          "label": "wages, back down"
         }
       ],
       "reading": "A river widens with the money spent through it in a year.",

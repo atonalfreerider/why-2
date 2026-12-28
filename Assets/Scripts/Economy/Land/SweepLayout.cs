@@ -93,11 +93,10 @@ namespace Why.Economy.Land
         /// than any gap within one.</summary>
         public const float RowGap = 4, StratumGap = 12, PortraitStratumGap = 2;
 
-        /// <summary>A landscape row holds at most this many industries (services' eleven stand in two rows); a portrait row
-        /// this many: one row a stratum. A portrait screen's free rect (1,048 x 726 px under the HUD's blocks at 1080 x 1920)
-        /// is wider than tall and its labels are 1.5 times larger, so its height binds: wrapped at 450 units (nine rows),
-        /// 2025 needed 0.32 pixels a unit and the fit ran to its distance limit; one row a stratum fits at 0.73.</summary>
-        public const int RowMax = 6, PortraitRowMax = 11;
+        /// <summary>A row holds at most this many industries (services' eleven stand in two rows), on a portrait screen too:
+        /// with every industry named, one row a stratum was all that fitted there; with the largest named only, two rows of
+        /// services let the stones stand half as large again.</summary>
+        public const int RowMax = 6, PortraitRowMax = 6;
 
         /// <summary>The column right of the stack (x +40 to +110): the owners' four circles stacked from the top row's top
         /// (each 22 √(its share of wealth) across) and the households' node at the first manufacturing row's height.</summary>
@@ -792,12 +791,14 @@ namespace Why.Economy.Land
         void Name(Frame f, Room room)
         {
             var given = new List<(int row, float x, float y, float w)>(room.Named * 2);
+            var taken = new HashSet<int>();
             int named = 0;
             for (int k = 0; k < f.Companies.Count; k++)
             {
                 var p = f.Companies[k];
                 p.Tier = 0;
-                if (named < room.Named && p.Level != Level.Dot)
+                // no two names of one industry, so that the few there are spread over the picture
+                if (named < room.Named && p.Level != Level.Dot && taken.Add(IndustryOf[p.Company]))
                 {
                     named++;
                     int i = IndustryOf[p.Company], r = f.RowOf[i];

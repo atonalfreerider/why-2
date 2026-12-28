@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
+using Why.Economy.Emphasis;
 
 namespace Why.Economy.Draw
 {
@@ -197,7 +198,14 @@ namespace Why.Economy.Draw
         /// <summary>The highlight id of what is itself the picture of a view: a person chosen elsewhere never dims it (WhyHighlight).</summary>
         public const float Undimmed = -1000;
 
-        static Material shared;
+        static Material shared, under;
+
+        /// <summary>The material of a solid ground: the same, drawn before everything that stands on it, so that it hides what lies behind it.</summary>
+        public static Material Ground()
+        {
+            if (under == null && Material() != null) under = new Material(Material()) { name = "Ground", renderQueue = 2990 };
+            return under;
+        }
 
         /// <summary>The material of all cut forms: before the heads (3300), which write their depth over it where they stand in front.
         /// One for the whole run, as the shader's.</summary>
@@ -230,14 +238,14 @@ namespace Why.Economy.Draw
         readonly MaterialPropertyBlock block = new MaterialPropertyBlock();
         Vector4 told = new Vector4(-1, 0, 0, 0);
 
-        public CutPiece(Transform parent, string name, Mesh shared = null)
+        public CutPiece(Transform parent, string name, Mesh shared = null, Material of = null)
         {
             At = new GameObject(name).transform;
             At.SetParent(parent, false);
             Mesh = shared != null ? shared : new Mesh { name = name };
             At.gameObject.AddComponent<MeshFilter>().sharedMesh = Mesh;
             drawn = At.gameObject.AddComponent<MeshRenderer>();
-            drawn.sharedMaterial = Cut.Material();
+            drawn.sharedMaterial = of != null ? of : Cut.Material();
             drawn.shadowCastingMode = ShadowCastingMode.Off;
             drawn.receiveShadows = false;
             drawn.lightProbeUsage = LightProbeUsage.Off;
@@ -257,6 +265,15 @@ namespace Why.Economy.Draw
         public bool Shown
         {
             set => drawn.enabled = value;
+        }
+
+        /// <summary>Shown as the emphasis table says: its value in the view is how bright the piece stands there; what is all but dark is not
+        /// drawn at all, since a solid thing would still hide what is behind it.</summary>
+        public void Follow(int key)
+        {
+            float light = EconomyEmphasis.Get(key);
+            Shown = light > .07f && Mesh.vertexCount > 0;
+            Look(1, light, Cut.Undimmed);
         }
     }
 }

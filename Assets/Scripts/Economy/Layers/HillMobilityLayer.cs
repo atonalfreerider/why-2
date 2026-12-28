@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using Why.Economy.Draw;
 using Why.Economy.Emphasis;
 using Why.Economy.Land;
 using Why.Economy.Model;
@@ -11,11 +12,12 @@ namespace Why.Economy.Layers
     /// <summary>
     /// What moves people up or down the hill (view "mobility"; the model is <see cref="Mobility"/>):
     /// <list type="bullet">
-    /// <item><b>The cohorts drift.</b> On the hills, every cohort of the shown year gets an arrow from where its adult
-    /// members stood a decade before (their mean household income rank then, on the same hill, at that year's place on
-    /// the wake) to where they stand now: gold where they climbed, rose where they fell, faint where they held. The
-    /// largest moves are named with the event that sets the cohort apart (a lost job, retirement, found work ...) where
-    /// their names are large enough to read (<see cref="NameMinPx"/>); a selected or hovered cohort's at any size.</item>
+    /// <item><b>The cohorts drift.</b> On the hills (view "people"), a road of cut plates for the groups of each hill that
+    /// climbed and one for those that fell, from where their adult members stood a decade before (their mean household
+    /// income rank then, on the same hill, at that year's place on the wake) to where they stand now: gold where they
+    /// climbed, rose where they fell, as wide as the people it carries; those that held are no road. The two largest moves
+    /// are named. A chosen group has the road to itself; a chosen or pointed one is named with the event that sets it
+    /// apart (a lost job, retirement, found work ...).</item>
     /// <item><b>Who moved up or down.</b> Beside the wave, the hillside's altitude pulled out into a ladder of five rungs
     /// (household income fifths) at the window's start and at the crest, joined by streams of people: up in gold, down in
     /// rose, staying in steel; widths are people, and so are the streams' opacity and their cores, so the stayers (the
@@ -59,17 +61,17 @@ namespace Why.Economy.Layers
         static float Id(Part part) => EconomyEmphasis.Id(Keys[(int)part]);
         /// <summary>How far a flow's pulse brightens a line (1 = the shader's fourfold): a sheen, under the bloom.</summary>
         const float Pulse = .2f;
-        /// <summary>The smallest em (px at 1080 lines) at which a largest move's name shows without a selection: the road's
-        /// fan's, by the same measure (HillWaveLayer.RoadMinPx and EmPx). The people view sees the hills from 135 units, where
-        /// a name's three lines stood about 4 px tall, a smudge on the hillside; a selected or hovered cohort's shows at any
-        /// size.</summary>
-        const float NameMinPx = HillWaveLayer.RoadMinPx;
         static readonly Color Gold = EconomyStyle.Capital, Rose = EconomyStyle.Desire, Steel = EconomyStyle.Government,
             White = new Color(1, .96f, .90f), Ice = new Color(.45f, .82f, 1);
         readonly List<(Renderer renderer, Part part)> renderers = new List<(Renderer, Part)>();
-        /// <summary>Labels, the cohort each names (-1: none) and whether a drift label names one of the largest moves: those
-        /// show without a selection where their letters are large enough to read (<see cref="NameMinPx"/>).</summary>
-        readonly List<(TextMeshPro text, Part part, int player, bool named)> labels = new List<(TextMeshPro, Part, int, bool)>();
+        /// <summary>The ladder's labels.</summary>
+        readonly List<TextMeshPro> labels = new List<TextMeshPro>();
+        /// <summary>The roads of the drift; what each cohort's name says and where it stands; the names of the largest moves.</summary>
+        CutPiece roadPiece; readonly Bands roads = new Bands(); readonly Cut roadCut = new Cut { Fill = .75f };
+        string[] cohortText; Vector3[] cohortAt, then, now;
+        readonly List<HillLabel> moves = new List<HillLabel>(2), shownNames = new List<HillLabel>(3);
+        /// <summary>The group the roads are of (-1: all), and what the names on screen say: the two moves, and a cohort.</summary>
+        int chosen = -1, namedCohort = -1; bool movesNamed;
         readonly List<UnityEngine.Object> owned = new List<UnityEngine.Object>();
         LandSnapshot snapshot; HillLandscape land; GameObject content;
         int selection = -2;
@@ -91,17 +93,35 @@ namespace Why.Economy.Layers
             if (content == null) return;
             string view = LandView.PresetId;
             bool on = view == "mobility" || view == "you" || view == "people";
-            content.SetActive(on); if (!on) return;
+            content.SetActive(on); if (!on) { NameDrift(false, -1); return; }
+            if (chosen != EconomyState.SelectedPlayer && HillRebuilds.Take()) Roads();
             selection = EconomyState.SelectedPlayer >= 0 ? EconomyState.SelectedPlayer : HillLandscapeLayer.HoverPlayer;
+            roadPiece?.Follow(Keys[(int)Part.Drift]);
             foreach (var e in renderers) EconomyEmphasis.Apply(e.renderer, Keys[(int)e.part]);
-            foreach (var e in labels)
+            foreach (TextMeshPro text in labels)
             {
-                // the ladder's labels in its view; a cohort's while it is selected or hovered, else only the largest moves, where
-                // their letters are large enough to read (NameMinPx)
-                bool show = e.part == Part.Drift ? (view == "people" || view == "mobility") && (selection >= 0 ? e.player == selection
-                    : e.named && HillWaveLayer.EmPx(rig, e.text.transform) >= NameMinPx) : view == "mobility";
-                e.text.gameObject.SetActive(show); if (show) e.text.transform.rotation = rig.Cam.transform.rotation;
+                bool show = view == "mobility";
+                text.gameObject.SetActive(show); if (show) text.transform.rotation = rig.Cam.transform.rotation;
             }
+            NameDrift(view == "people", view == "people" || view == "mobility" ? selection : -1);
+        }
+
+        /// <summary>The names over the hills: the two largest moves in the class view, and the chosen or pointed cohort's own;
+        /// set only when one of them changes.</summary>
+        void NameDrift(bool largest, int cohort)
+        {
+            if (cohortText == null || cohort >= cohortText.Length || cohort >= 0 && cohortText[cohort] == null) cohort = -1;
+            if (largest == movesNamed && cohort == namedCohort) return;
+            movesNamed = largest; namedCohort = cohort;
+            shownNames.Clear();
+            if (largest) shownNames.AddRange(moves);
+            if (cohort >= 0) shownNames.Add(new HillLabel
+            {
+                Text = cohortText[cohort], At = cohortAt[cohort], Rank = 3000, OnTop = true,
+                Plate = EconomyStyle.Roles.Encoded(EconomyStyle.Roles.InkBacking), PixelOffset = new Vector2(0, 30),
+            });
+            if (shownNames.Count > 0) HillLabels.Set(this, shownNames);
+            else HillLabels.Clear(this);
         }
 
         /// <summary>Whether the ladder counts every adult now (the tour shows like for like whatever was chosen).</summary>
@@ -125,50 +145,84 @@ namespace Why.Economy.Layers
 
         // ------------------------------------------------------------------ the cohorts drift on their hills
 
+        /// <summary>Where each cohort stood a decade before and stands now, and what its name says.</summary>
         void Drift(Mobility m)
         {
-            var b = new LineMeshBuilder(); var players = snapshot.Players.Players;
+            var players = snapshot.Players.Players;
             float z0 = HillLandscape.Z(m.From), z1 = HillLandscape.Z(m.Year);
-            var ranked = new List<(float weight, int player)>();
+            cohortText = new string[players.Length]; cohortAt = new Vector3[players.Length];
+            then = new Vector3[players.Length]; now = new Vector3[players.Length];
             for (int p = 0; p < players.Length && p < m.Drifts.Length; p++)
             {
                 if (land.Cloud[p]) continue;
                 var d = m.Drifts[p];
                 if (d.Tracked < 3) continue;
                 int hill = land.IndustryOf[p]; bool owner = players[p].Group == Group.Owners;
-                Vector3 then = land.Rung(m.From, hill, d.RankThen, owner, z0, .6f), now = land.Rung(m.Year, hill, d.RankNow, owner, z1, .6f);
-                float delta = d.RankNow - d.RankThen;
-                Color c = delta > .02f ? Gold : delta < -.02f ? Rose : Steel;
-                float alpha = Mathf.Abs(delta) > .02f ? .85f : .35f;
-                float width = .8f + Mathf.Sqrt(d.Members) * .32f;
-                var pts = new LinePoint[17];
-                for (int s = 0; s < pts.Length; s++)
-                {
-                    float t = s / 16f; Vector3 q = Vector3.Lerp(then, now, t);
-                    q.y = Mathf.Max(land.Ground(q.x, q.z) + .5f, Mathf.Lerp(then.y, now.y, t)) + Mathf.Sin(t * Mathf.PI) * (1 + 6 * Mathf.Abs(delta));
-                    pts[s] = new LinePoint(q, WithAlpha(c, alpha * Mathf.Lerp(.35f, 1, t)), width);
-                }
-                b.AddFlowPath(pts, Id(Part.Drift), .35f, p * .23f);
-                // the arrow's head points along the last step
-                Vector3 dir = (pts[16].Data - pts[13].Data); dir = dir.sqrMagnitude > 1e-6f ? dir.normalized : Vector3.forward;
-                Vector3 side = Vector3.Cross(dir, Vector3.up); side = side.sqrMagnitude > 1e-6f ? side.normalized : Vector3.right;
-                b.AddSegment(now, now - dir * 1.1f + side * .55f, WithAlpha(c, alpha), width, 0, Id(Part.Drift));
-                b.AddSegment(now, now - dir * 1.1f - side * .55f, WithAlpha(c, alpha), width, 0, Id(Part.Drift));
-                ranked.Add((d.Members * Mathf.Abs(delta), p));
-            }
-            Lines(b, Part.Drift, true);
-            // Name the largest moves; every cohort's label shows while it is selected.
-            ranked.Sort((a, c) => c.weight.CompareTo(a.weight));
-            for (int k = 0; k < ranked.Count; k++)
-            {
-                int p = ranked[k].player; var d = m.Drifts[p];
-                int hill = land.IndustryOf[p]; bool owner = players[p].Group == Group.Owners;
-                Vector3 now = land.Rung(m.Year, hill, d.RankNow, owner, z1, .6f);
+                then[p] = land.Rung(m.From, hill, d.RankThen, owner, z0, .6f);
+                now[p] = land.Rung(m.Year, hill, d.RankNow, owner, z1, .6f);
                 float delta = d.RankNow - d.RankThen;
                 string why = d.Cause >= 0 ? "\n" + LandFacts.Percent(d.CauseShare) + " " + Mobility.CauseNames[d.Cause] + " (x" + d.CauseLift.ToString("0.0", LandFacts.Ci) + " the average)" : "";
-                string text = "<b>" + HillLandscapeLayer.PlayerTitle(players[p]) + "</b>\nincome rank " + LandFacts.Percent(d.RankThen) + " → " + LandFacts.Percent(d.RankNow) +
+                cohortText[p] = "<b>" + HillLandscapeLayer.PlayerTitle(players[p]) + "</b>\nincome rank " + LandFacts.Percent(d.RankThen) + " → " + LandFacts.Percent(d.RankNow) +
                     " (" + (delta >= 0 ? "+" : "−") + (100 * Mathf.Abs(delta)).ToString("0", LandFacts.Ci) + " pts since " + m.From + ")" + why;
-                Label(text, now + Vector3.up * 2.2f, .16f, Color.Lerp(delta > .02f ? Gold : delta < -.02f ? Rose : Steel, White, .45f), Part.Drift, p, k < 8);
+                cohortAt[p] = now[p] + Vector3.up * 2.2f;
+            }
+            NameMoves(m);
+            Roads();
+        }
+
+        /// <summary>The roads of the drift: each hill's climbers as one and its fallers as one, or the chosen group's own.</summary>
+        void Roads()
+        {
+            var m = Shown; chosen = EconomyState.SelectedPlayer;
+            roads.Clear();
+            for (int p = 0; p < cohortText.Length; p++)
+            {
+                if (cohortText[p] == null || chosen >= 0 && p != chosen) continue;
+                int way = Way(m.Drifts[p]); if (way < 0) continue;
+                roads.Add(land.IndustryOf[p], way, then[p], now[p], m.Drifts[p].Tracked, (way == 0 ? Gold : Rose).linear);
+            }
+            var look = Bands.Look.Usual; look.Most = 60; look.Widest = 4; look.Narrowest = .6f; look.Rise = 2.4f; look.Arch = .1f;
+            roadCut.Clear(); roads.Fill(roadCut, land, look);
+            if (roadPiece == null) roadPiece = new CutPiece(content.transform, "Climbs and falls", null, Cut.Ground());
+            roadCut.Into(roadPiece.Mesh, 2000);
+        }
+
+        /// <summary>0: climbed, 1: fell, -1: held.</summary>
+        static int Way(in Mobility.Drift d) => d.RankNow - d.RankThen > .02f ? 0 : d.RankNow - d.RankThen < -.02f ? 1 : -1;
+
+        /// <summary>The names of the two largest moves: those on one hill, the same way, of the same people, by the industry that
+        /// pays them or, where none does (retirees, students, those out of work), by their group.</summary>
+        void NameMoves(Mobility m)
+        {
+            moves.Clear();
+            var data = LandService.Model.Data; var players = snapshot.Players.Players;
+            var sum = new Dictionary<(int hill, int way, string who), (int lines, Vector3 from, Vector3 to)>();
+            for (int p = 0; p < cohortText.Length; p++)
+            {
+                if (cohortText[p] == null) continue;
+                int way = Way(m.Drifts[p]); if (way < 0) continue;
+                string who = players[p].Anchor >= 0 ? data.Industries[players[p].Anchor].Name : data.GroupsFile.Groups[(int)players[p].Group].Name;
+                var key = (land.IndustryOf[p], way, who);
+                sum.TryGetValue(key, out var v);
+                float n = m.Drifts[p].Tracked;
+                sum[key] = (v.lines + m.Drifts[p].Tracked, v.from + then[p] * n, v.to + now[p] * n);
+            }
+            var ranked = new List<(int hill, int way, string who)>(sum.Keys);
+            ranked.Sort((a, b) => sum[b].lines != sum[a].lines ? sum[b].lines.CompareTo(sum[a].lines) : a.CompareTo(b));
+            for (int k = 0; k < 2 && k < ranked.Count; k++)
+            {
+                var v = sum[ranked[k]];
+                Vector3 mid = (v.from + v.to) * (.5f / v.lines);
+                mid.y = Mathf.Max(mid.y, land.Ground(mid.x, mid.z)) + 3;
+                Color ink = ranked[k].way == 0 ? Gold : Rose;
+                moves.Add(new HillLabel
+                {
+                    Text = "<b>" + ranked[k].who + "</b>\n≈ " + (v.lines * Mobility.PeoplePerLine / 1e6).ToString("0.0", LandFacts.Ci) +
+                        " million adults " + (ranked[k].way == 0 ? "climbed" : "fell"),
+                    At = mid, Part = "mobility.drift", Rank = 2000 - k, OnTop = true, Color = EconomyStyle.Roles.Encoded(Color.Lerp(ink, White, .45f)),
+                    Plate = EconomyStyle.Roles.Encoded(EconomyStyle.Roles.InkBacking), PixelOffset = new Vector2(0, 26),
+                    Fallbacks = new[] { new Vector2(0, 64), new Vector2(0, 102) },
+                });
             }
         }
 
@@ -234,7 +288,7 @@ namespace Why.Economy.Layers
                 string saves = rung.SavingRate >= 0 ? "saves " + LandFacts.Percent(rung.SavingRate) + " of income" : "spends " + LandFacts.Percent(1 - rung.SavingRate) + " of income (borrows, draws down)";
                 string forces = saves + " · " + LandFacts.Percent(rung.OwnedShare) + " earned by what they own · debt service " + LandFacts.Percent(rung.DebtService) +
                     "\nfear " + LandFacts.Percent(rung.Fear) + " of spending · runway " + rung.Runway.ToString("0.0", LandFacts.Ci) + " yr · in control " + LandFacts.Percent(rung.InControl);
-                Label(head + "  " + went + "\n" + forces, new Vector3(LadderX - .4f, Y(q), z1 + 1.6f), .24f, Color.Lerp(White, Steel, .2f), Part.Ladder, -1, true, TextAlignmentOptions.Left, new Vector2(80, 6));
+                Label(head + "  " + went + "\n" + forces, new Vector3(LadderX - .4f, Y(q), z1 + 1.6f), .24f, Color.Lerp(White, Steel, .2f), TextAlignmentOptions.Left, new Vector2(80, 6));
                 // At the rung: what people save and earn by owning (up) and pay in debt service (down), as shares of income;
                 // no arrow up where the sum is negative (a fifth that spends more than its income).
                 float lift = (float)(rung.SavingRate + rung.OwnedShare) * 14, pull = (float)rung.DebtService * 14;
@@ -246,15 +300,15 @@ namespace Why.Economy.Layers
             // income at most in the record), so the replay's readout at the foot of the screen does not cover them. Each stands
             // inside its end, flush with it: the start's clear of the records' last line, the year's clear of the arrow and of the
             // bottom fifth's dot plot beside it. And the title.
-            Label("<b>" + m.From + "</b>", new Vector3(LadderX, LadderY - RungStep * .6f, z0), .3f, Ice, Part.Ladder, -1, true, TextAlignmentOptions.Left);
-            Label("<b>" + m.Year + "</b>", new Vector3(LadderX, LadderY - RungStep * .6f, z1), .3f, Ice, Part.Ladder, -1, true, TextAlignmentOptions.Right);
+            Label("<b>" + m.From + "</b>", new Vector3(LadderX, LadderY - RungStep * .6f, z0), .3f, Ice, TextAlignmentOptions.Left);
+            Label("<b>" + m.Year + "</b>", new Vector3(LadderX, LadderY - RungStep * .6f, z1), .3f, Ice, TextAlignmentOptions.Right);
             string who = all ? "who were adults in both " + m.From + " and " + m.Year + ", ranked among all adults (young adults climb as they leave home)"
                 : "aged 25 and older in " + m.From + ", ranked among themselves as the tax records rank people";
             Label("<b>WHO MOVED UP OR DOWN, AND WHAT CAME WITH IT</b> · " + m.From + " → " + m.Year +
                 "\nSIMULATED ADULTS, calibrated to national totals: " + (counted / 1e6).ToString("0", LandFacts.Ci) + "M " + who +
                 "\nfive rungs of household income · streams are people: gold climbed · rose fell · steel stayed" + (all ? "" : " · dashed outlines: US tax records, 1996-2005") +
                 "\nat each rung, shares of income: <color=#FFB347>↑ saved or earned by what they own</color> · <color=#FF5C8A>↓ paid in debt service</color>",
-                new Vector3(LadderX, Y(Q - 1) + RungStep * 1.35f, (z0 + z1) * .5f + 4), .3f, White, Part.Ladder, -1);
+                new Vector3(LadderX, Y(Q - 1) + RungStep * 1.35f, (z0 + z1) * .5f + 4), .3f, White);
             // What came with the moves stands on the past's side of the ladder: the climbs by the upper rungs, the falls by the lower.
             Causes(m, true, new Vector3(LadderX, Y(Q - 1) + RungStep * .2f, z0 - 2.5f));
             Causes(m, false, new Vector3(LadderX, Y(1) + RungStep * .2f, z0 - 2.5f));
@@ -331,7 +385,7 @@ namespace Why.Economy.Layers
                 (up ? " climbed" : " fell") + " a fifth or more\nbars: how many times as often as all adults 25-54";
             // at .24 the population line reads about as easily as the captions it qualifies (at .26 the falls' title would reach
             // the edge of tour 13's card)
-            Label(title, at + Vector3.up * 2.6f, .24f, Color.Lerp(c, White, .35f), Part.Ladder, -1, true, TextAlignmentOptions.Right, new Vector2(80, 6));
+            Label(title, at + Vector3.up * 2.6f, .24f, Color.Lerp(c, White, .35f), TextAlignmentOptions.Right, new Vector2(80, 6));
             float yTop = at.y + .9f, yBottom = at.y - Math.Max(0, list.Count - 1) * Row - .9f;
             if (list.Count > 0)
             {
@@ -339,7 +393,7 @@ namespace Why.Economy.Layers
                     b.AddSegment(new Vector3(at.x - .05f, y, at.z - PerTimes), new Vector3(at.x - .05f, Mathf.Min(yTop, y + .25f), at.z - PerTimes), WithAlpha(White, .6f), 1.2f, 0, Id(Part.Ladder), 1);
                 // it names the line the bars are read against: at .2 about 7 px tall (at .16 a smudge of 5), still about 4 px
                 // under the last dash and 7 above the caveat
-                Label("1× as often", new Vector3(at.x, yBottom - .45f, at.z - PerTimes), .2f, Color.Lerp(Steel, White, .4f), Part.Ladder, -1);
+                Label("1× as often", new Vector3(at.x, yBottom - .45f, at.z - PerTimes), .2f, Color.Lerp(Steel, White, .4f));
             }
             for (int k = 0; k < list.Count; k++)
             {
@@ -350,11 +404,11 @@ namespace Why.Economy.Layers
                 // left, away from the ladder, into the empty side of the view (the longest of any decade, 1960-70's ×3.4 debt
                 // discharged, still ends about half a unit inside the portrait frame)
                 Label("×" + lift.ToString("0.0", LandFacts.Ci) + " " + Mobility.CauseNames[(int)cause] + " · " + LandFacts.Percent(share) + (up ? " of those who climbed" : " of those who fell"),
-                    start - Vector3.forward * .6f, .26f, Color.Lerp(c, White, .5f), Part.Ladder, -1, true, TextAlignmentOptions.Right, new Vector2(80, 5));
+                    start - Vector3.forward * .6f, .26f, Color.Lerp(c, White, .5f), TextAlignmentOptions.Right, new Vector2(80, 5));
             }
             // as large as the captions: the caveat qualifies them, so it reads as easily
-            if (list.Count == 0) Label("no event stands out", at, .26f, Steel, Part.Ladder, -1, true, TextAlignmentOptions.Right, new Vector2(60, 5));
-            Label("associations in the simulation, not causes", new Vector3(at.x, yBottom - 1.3f, at.z), .26f, Color.Lerp(c, White, .6f), Part.Ladder, -1, true, TextAlignmentOptions.Right, new Vector2(60, 5));
+            if (list.Count == 0) Label("no event stands out", at, .26f, Steel, TextAlignmentOptions.Right, new Vector2(60, 5));
+            Label("associations in the simulation, not causes", new Vector3(at.x, yBottom - 1.3f, at.z), .26f, Color.Lerp(c, White, .6f), TextAlignmentOptions.Right, new Vector2(60, 5));
             Lines(b, Part.Ladder, false);
         }
 
@@ -388,7 +442,7 @@ namespace Why.Economy.Layers
             // 35 units either side of the view's target. Only that one breaks; the next longest needs 99.
             if (ev != null)
                 Label("<b>IN THE RECORDS</b>\n" + (string)ev["jobLoss"]?["label"] + "\n" + (string)ev["divorce"]?["label"] + "\n" + (string)ev["health"]?["label"],
-                    events, .26f, new Color(.80f, .70f, .76f), Part.Ladder, -1, true, TextAlignmentOptions.Right, new Vector2(101, 8)).textWrappingMode = TextWrappingModes.Normal;
+                    events, .26f, new Color(.80f, .70f, .76f), TextAlignmentOptions.Right, new Vector2(101, 8)).textWrappingMode = TextWrappingModes.Normal;
         }
 
         /// <summary>One dot plot on a 0-100% axis running away from the ladder (toward the future): the model like for like
@@ -417,13 +471,13 @@ namespace Why.Economy.Layers
             Vector3 dot = new Vector3(x - .05f, y, Z(model));
             for (float r = .07f; r <= Mark; r += .07f) Circle(b, Id(Part.Ladder), dot, r, marks, 2.4f);
             string Pct(double v) => double.IsNaN(v) ? "n/a" : LandFacts.Percent(v);
-            Label("<b>" + what + "</b>", new Vector3(LadderX - .4f, y + 3.2f, z0), .4f, new Color(.84f, .89f, .95f), Part.Ladder, -1, true, TextAlignmentOptions.Left, new Vector2(100, 6));
+            Label("<b>" + what + "</b>", new Vector3(LadderX - .4f, y + 3.2f, z0), .4f, new Color(.84f, .89f, .95f), TextAlignmentOptions.Left, new Vector2(100, 6));
             // the values in two lines (at y + 2.1 and y + 1), each shorter than the axis
             Label("● model " + Pct(model) + (all ? "" : " (drawn)") + "  ○ tax records " + Pct(tax) +
                   "\n◊ survey " + Pct(survey) + "  <color=#8D9BB0>× all adults " + Pct(everyone) + (all ? " (drawn)" : "") + "</color>",
-                  new Vector3(LadderX - .4f, y + 1.55f, z0), .4f, new Color(.84f, .89f, .95f), Part.Ladder, -1, true, TextAlignmentOptions.Left, new Vector2(100, 6));
-            Label("0", new Vector3(LadderX - .4f, y - .75f, z0), .2f, axis, Part.Ladder, -1);
-            Label("100%", new Vector3(LadderX - .4f, y - .75f, z0 + Length), .2f, axis, Part.Ladder, -1);
+                  new Vector3(LadderX - .4f, y + 1.55f, z0), .4f, new Color(.84f, .89f, .95f), TextAlignmentOptions.Left, new Vector2(100, 6));
+            Label("0", new Vector3(LadderX - .4f, y - .75f, z0), .2f, axis);
+            Label("100%", new Vector3(LadderX - .4f, y - .75f, z0 + Length), .2f, axis);
         }
 
         static void Circle(LineMeshBuilder b, float id, Vector3 c, float r, Color color, float width)
@@ -461,7 +515,7 @@ namespace Why.Economy.Layers
             renderers.Add((r, part));
         }
 
-        TextMeshPro Label(string text, Vector3 at, float size, Color color, Part part, int player, bool named = true,
+        TextMeshPro Label(string text, Vector3 at, float size, Color color,
             TextAlignmentOptions align = TextAlignmentOptions.Center, Vector2? box = null)
         {
             var go = new GameObject("Mobility label"); go.transform.SetParent(content.transform, false); go.transform.localPosition = at;
@@ -469,7 +523,7 @@ namespace Why.Economy.Layers
             t.color = color; t.textWrappingMode = TextWrappingModes.NoWrap; t.rectTransform.sizeDelta = box ?? new Vector2(40, 6);
             if (align == TextAlignmentOptions.Left) t.rectTransform.pivot = new Vector2(0, .5f);
             else if (align == TextAlignmentOptions.Right) t.rectTransform.pivot = new Vector2(1, .5f);
-            go.transform.localScale = Vector3.one * size; labels.Add((t, part, player, named)); return t;
+            go.transform.localScale = Vector3.one * size; labels.Add(t); return t;
         }
 
         static Color WithAlpha(Color c, float a) { c.a = a; return c; }
@@ -477,8 +531,11 @@ namespace Why.Economy.Layers
         void Clear()
         {
             foreach (var o in owned) if (o) Destroy(o);
+            if (roadPiece != null) Destroy(roadPiece.Mesh);
             if (content) Destroy(content);
-            owned.Clear(); renderers.Clear(); labels.Clear(); content = null;
+            owned.Clear(); renderers.Clear(); labels.Clear(); content = null; roadPiece = null; cohortText = null; moves.Clear();
+            movesNamed = false; namedCohort = -1; chosen = -1;
+            HillLabels.Clear(this);
         }
 
         void OnDestroy() { Clear(); Shown = null; }

@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using Why.Economy.Draw;
 using Why.Economy.Emphasis;
 using Why.Economy.Land;
 using Why.Economy.Model;
@@ -42,12 +43,25 @@ namespace Why.Economy.Layers
         /// <summary>The gold pool's name, shown beside the white cloud of attention (Tick), not by its group's rule, its font
         /// material drawn after the hills and its plate's material.</summary>
         TextMeshPro capital; Material capitalText, capitalPlate;
-        /// <summary>How far toward the past (world units) the pool's name stands in the companies view: that view looks across
-        /// the wave with the pool under the title block's corner, and 10 units move the name about 55 px right, clear of it.</summary>
-        const float CapitalShift = 10;
+        /// <summary>Where the pool's name stands (world) and how large its plate is, while it is shown: the attention view's
+        /// words keep clear of it.</summary>
+        internal static bool CapitalShown(out Vector3 at, out Vector2 size)
+        {
+            TextMeshPro t = Current != null && instance ? instance.capital : null;
+            bool shown = t && t.gameObject.activeInHierarchy;
+            at = shown ? t.transform.position : default;
+            size = shown ? Vector2.Scale(instance.capitalSize, t.transform.lossyScale) : default;
+            return shown;
+        }
+        static HillLandscapeLayer instance; Vector2 capitalSize;
         float lastClick=-10;int lastPlayer=-1;
+        /// <summary>The layers view names this many industries at first sight, the largest; the one whose summit the pointer
+        /// comes within <see cref="NearPx"/> of (px at 1080 lines) is named too. The class view names the valley floor.</summary>
+        const int NamedHills=8; const float NearPx=70;
+        const string NamedView="landscape", ClassView="people", SupplyView="roots";
+        readonly List<int> bySize=new List<int>(); readonly List<HillLabel> hillNames=new List<HillLabel>(NamedHills+1);
+        string namedIn; int nearHill=-1, extraHill=-1;
         Vector2 pressed;
-        MeshRenderer socialRenderer;
         SocialSeasonResult userSeason;
         int hoverTie=-1;
         LandFrame frame;
@@ -60,7 +74,7 @@ namespace Why.Economy.Layers
         static int[] GroupKeys()
         {
             var k=new int[(int)LandGroup.Count];for(int g=0;g<k.Length;g++)k[g]=-1;
-            k[(int)LandGroup.Roots]=EconomyEmphasis.Key("hills.roots");k[(int)LandGroup.Glyphs]=EconomyEmphasis.Key("hills.rungs");
+            k[(int)LandGroup.Roots]=EconomyEmphasis.Key("hills.roots");
             k[(int)LandGroup.Towers]=EconomyEmphasis.Key("hills.towers");k[(int)LandGroup.Crown]=EconomyEmphasis.Key("hills.crown");
             k[(int)LandGroup.Dots]=EconomyEmphasis.Key("hills.family");k[(int)LandGroup.CapitalFlows]=EconomyEmphasis.Key("hills.investment");
             k[(int)LandGroup.Pools]=EconomyEmphasis.Key("hills.pool");k[(int)LandGroup.Mirages]=EconomyEmphasis.Key("hills.mind");
@@ -89,7 +103,7 @@ namespace Why.Economy.Layers
             if (next?.Players?.Players == null) return;
             Current = new HillLandscape(next);
             content = new GameObject("Hill landscape"); content.transform.SetParent(transform, false);
-            Terrain(); Owners(); Inhabitants(); Money();
+            Terrain(); Owners(); Inhabitants(); Money(); Sizes();
             // the ties (seen in the society views) are drawn by Tick in the next free frame (HillRebuilds): with them the
             // swap's frame was the longest of the landscape's; until then Shown is still the last season (readers check its year)
             roundVersion=-1;
@@ -102,42 +116,102 @@ namespace Why.Economy.Layers
         void Terrain()
         {
             // The wave's terrain (strata, ridges along time, the crest's cut face) is drawn by HillWaveLayer; this layer
-            // names the hills at the crest and runs the measured input-output purchases underground.
+            // names the hills at the crest and lays the measured input-output purchases over them.
             foreach(var h in Current.Hills)
             {
                 var account=snapshot.Land.Sectors[h.Industry];
                 if(h.Tier>0&&account.ValueAdded/snapshot.Land.Gdp>.035)
                     Label(LandService.Model.Data.Industries[h.Industry].Name,h.Summit+Vector3.up*.6f,LandGroup.Sectors,.23f,Color.white);
             }
-            Strata();
-            var roots=new LineMeshBuilder();var io=LandService.Model.Data.Circuit?.Io;
+            SupplyRoads();
+        }
+        /// <summary>The widest purchases of one industry from another, as roads over the land from the buyer's summit to the
+        /// seller's (the light runs with the money). Where two industries buy from each other, the second road lies a little
+        /// way back along the ridges.</summary>
+        CutPiece supplies; readonly Bands supplyRoads=new Bands(); readonly Cut supplyCut=new Cut{Fill=.6f};
+        /// <summary>The industries those roads join, the most money first: the supply chains view names them.</summary>
+        readonly List<int> joined=new List<int>();
+        const int SupplyMost=20, SupplyNamed=14;
+        /// <summary>How many of the purchases are roads, how much of the money between industries they carry (of 100) and the
+        /// year of the accounts.</summary>
+        public static (int roads,int of100,int year) Supplies { get; private set; }
+        void SupplyRoads()
+        {
+            var data=LandService.Model.Data;var io=data.Circuit?.Io;
+            supplyRoads.Clear();joined.Clear();
+            var bought=new List<(int buyer,int seller,double value)>();
             if(io!=null)foreach(var edge in io.Flows())
             {
-                var a=LandService.Model.Data.IndustryById(edge.from);var b=LandService.Model.Data.IndustryById(edge.to);
-                if(a==null||b==null||a.Index==b.Index||edge.value<100)continue;
-                Underground(roots,Id(LandGroup.Roots),Current.Hills[a.Index].Foot,Current.Hills[b.Index].Foot,WithAlpha(Blue,.32f),.8f+(float)System.Math.Sqrt(edge.value)*.015f);
+                var seller=data.IndustryById(edge.from);var buyer=data.IndustryById(edge.to);
+                if(seller!=null&&buyer!=null&&seller.Index!=buyer.Index&&edge.value>0)bought.Add((buyer.Index,seller.Index,edge.value));
             }
-            Lines(roots,LandGroup.Roots,true);
-        }
-        /// <summary>Class is altitude: a legend of the rungs up the flank of the most populated hill.</summary>
-        void Strata()
-        {
-            var count=new int[Current.Hills.Length];foreach(int h in Current.IndustryOf)count[h]++;
-            int best=0;for(int h=1;h<count.Length;h++)if(Current.Hills[h].Tier>0&&count[h]>count[best])best=h;
-            var hill=Current.Hills[best];var b=new LineMeshBuilder();
-            string[] names={"VALLEY FLOOR · out of work","LOWER VALLEY · working poor, students","FOOTHILLS · frontline, gig",
-                "SLOPES · office, comfortable retirees","UPPER SLOPES · professional-managerial class","UNDER THE SUMMIT · business owners"};
-            for(int r=0;r<names.Length;r++)
+            foreach(var (buyer,seller,value) in bought)
             {
-                var ring=new Vector3[41];
-                for(int j=0;j<ring.Length;j++)ring[j]=Current.At(hill,HillLandscape.Valley+Mathf.PI*.5f*j/40f,HillLandscape.RungRadius[r],.12f);
-                b.AddPolyline(ring,WithAlpha(r>=4?Gold:Blue,.55f),1.1f,0,Id(LandGroup.Glyphs));
-                Label(names[r],Current.At(hill,HillLandscape.Valley,HillLandscape.RungRadius[r],1.2f)+Vector3.left*3,LandGroup.Glyphs,.17f,r>=4?Gold:Ice);
+                Vector3 back=Vector3.back*(buyer>seller?3:0);
+                Vector3 from=Port(Current.Hills[buyer].Summit+back),to=Port(Current.Hills[seller].Summit+back);
+                // the pieces take their colours as linear light: the palette's own would come out pale
+                supplyRoads.Add(Bands.Pair(buyer,seller),0,from,to,value,HillPresets.Amber.linear);
             }
-            // Government's hills lie in the bedrock: those it pays stand on the valley floor in front of the hillside.
-            Label("VALLEY FLOOR · paid by government: public servants,\nSocial Security retirees, the safety net",new Vector3(HillLandscape.FootX-7,2.2f,Current.CrestZ-7),LandGroup.Glyphs,.2f,Ice);
-            Lines(b,LandGroup.Glyphs);
+            var look=Bands.Look.Usual;look.Most=SupplyMost;look.Widest=3.4f;look.Narrowest=.8f;look.Points=false;look.Rise=3;look.Arch=.22f;
+            supplyCut.Clear();supplyRoads.Fill(supplyCut,Current,look);
+            Supplies=(supplyRoads.Count,Mathf.RoundToInt(100*supplyRoads.Drawn),io?.Year??0);
+            bought.Sort((a,b)=>b.value.CompareTo(a.value));
+            var money=new double[data.Industries.Count];
+            for(int k=0;k<supplyRoads.Count&&k<bought.Count;k++){money[bought[k].buyer]+=bought[k].value;money[bought[k].seller]+=bought[k].value;}
+            for(int i=0;i<money.Length;i++)if(money[i]>0)joined.Add(i);
+            joined.Sort((a,b)=>money[b].CompareTo(money[a]));
+            if(joined.Count>SupplyNamed)joined.RemoveRange(SupplyNamed,joined.Count-SupplyNamed);
+            if(supplies==null)supplies=new CutPiece(content.transform,"Supply roads",null,Cut.Ground());
+            supplyCut.Into(supplies.Mesh,2000);
         }
+        /// <summary>Where a road of purchases starts or ends: on the land over a hill's summit (government's summits lie in
+        /// the bedrock, so theirs is the land above them).</summary>
+        static Vector3 Port(Vector3 summit)=>new Vector3(summit.x,Current.Ground(summit.x,summit.z)+.5f,summit.z);
+        /// <summary>The industries above the bedrock, the largest first.</summary>
+        void Sizes()
+        {
+            foreach(var h in Current.Hills)if(h.Tier>0)bySize.Add(h.Industry);
+            bySize.Sort((a,b)=>snapshot.Land.Sectors[b].ValueAdded.CompareTo(snapshot.Land.Sectors[a].ValueAdded));
+        }
+        /// <summary>The names on the land, through the label system so that none lies on another; set only when the view
+        /// changes or the pointer comes to a hill that has no name yet (moving past named ones leaves them where they stand).
+        /// The layers view names the largest industries, the supply chains view those its roads join.</summary>
+        void NameHills(string view)
+        {
+            var list=view==SupplyView?joined:bySize;
+            int named=view==SupplyView?joined.Count:Math.Min(NamedHills,bySize.Count);
+            int extra=(view==NamedView||view==SupplyView)&&nearHill>=0&&!(list.IndexOf(nearHill)>=0&&list.IndexOf(nearHill)<named)?nearHill:-1;
+            string now=view==NamedView?NamedView:view==ClassView?ClassView:view==SupplyView?SupplyView:null;
+            if(now==namedIn&&extra==extraHill)return;
+            namedIn=now;extraHill=extra;
+            if(now==null){HillLabels.Clear(this);return;}
+            hillNames.Clear();
+            if(now==ClassView)
+                // government's hills lie in the bedrock: those it pays stand on the valley floor in front of the hillside
+                hillNames.Add(new HillLabel
+                {
+                    Text="VALLEY FLOOR · paid by government: public servants,\nSocial Security retirees, the safety net",
+                    At=new Vector3(HillLandscape.FootX-7,2.2f,Current.CrestZ-7),OnTop=true,
+                    Plate=EconomyStyle.Roles.Encoded(EconomyStyle.Roles.InkBacking),
+                });
+            else
+            {
+                for(int k=0;k<named;k++)hillNames.Add(HillName(list[k],k));
+                if(extra>=0)hillNames.Add(HillName(extra,-1));
+            }
+            HillLabels.Set(this,hillNames);
+        }
+        /// <summary>One industry's name over its summit; the pointed one (rank -1) goes before all others.</summary>
+        HillLabel HillName(int industry,int rank)=>new HillLabel
+        {
+            Text=LandService.Model.Data.Industries[industry].Name,
+            At=(namedIn==SupplyView?Port(Current.Hills[industry].Summit):Current.Hills[industry].Summit)+Vector3.up*1.2f,
+            // of the same part as the moments' names over their plates, so that the hills' names stand first and do not jump
+            // when a plate is pointed at
+            Part=namedIn==NamedView?"moments.names":null,Role=LabelRole.Name,Rank=rank<0?2000:1000-rank,OnTop=true,
+            Plate=EconomyStyle.Roles.Encoded(EconomyStyle.Roles.InkBacking),PixelOffset=new Vector2(0,14),
+            Fallbacks=new[]{new Vector2(0,36),new Vector2(0,58),new Vector2(0,80)},
+        };
         void Owners()
         {
             // Hilltop halos are drawn by HillCaptureLayer, sized by the owners' surplus households' spending generates.
@@ -161,17 +235,6 @@ namespace Why.Economy.Layers
             }
             Lines(architecture,LandGroup.Towers);
             Lines(glow,LandGroup.Crown,true);
-        }
-        void Underground(LineMeshBuilder b,float id,Vector3 a,Vector3 end,Color color,float width)
-        {
-            var points=new LinePoint[49];
-            for(int k=0;k<points.Length;k++)
-            {
-                float t=k/48f;Vector3 v=Vector3.Lerp(a,end,t);
-                v.y=Mathf.Min(v.y-8*Mathf.Sin(t*Mathf.PI),Current.Ground(v.x,v.z)-6);
-                points[k]=new LinePoint(v,color,width);
-            }
-            b.AddFlowPath(points,id,1);
         }
         void GroundFlow(LineMeshBuilder builder,Vector3 a,Vector3 b,Color color,float width)
         {
@@ -295,6 +358,7 @@ namespace Why.Economy.Layers
         {
             // TextMeshPro sets 2.4 local units per em at its font size 24
             Vector2 half = (capital.GetPreferredValues(capital.text) + new Vector2(.7f, .24f) * 2.4f) * .5f;
+            instance = this; capitalSize = half * 2;
             var b = new SurfaceMeshBuilder();
             b.AddBand(new[] { new Vector3(-half.x, -half.y, 0), new Vector3(half.x, -half.y, 0) }, new[] { new Vector3(-half.x, half.y, 0), new Vector3(half.x, half.y, 0) },
                 new[] { (Color32)WithAlpha(GraphStyle.Background, .9f) }, 0, 1);
@@ -302,33 +366,105 @@ namespace Why.Economy.Layers
             capitalPlate = GraphMaterials.Raw(GraphMaterials.Surface(Color.white, 1, 3251)); capitalPlate.SetFloat("_EdgeSoft", 0);
             AddMesh("Capital plate", mesh, capitalPlate).transform.SetParent(capital.transform, false);
         }
+        /// <summary>The ties between the groups of the hills, those between the same two hills as one road; where one group
+        /// betrays another, those two have a road of their own, wider and higher than the rest, with a white stone at each
+        /// end, and the others are muted so that it is found at a glance.</summary>
+        const int CheatRoad=-2;
+        /// <summary>The chosen meeting as the roads were last cut: its road stands pale, so that a click is seen.</summary>
+        int markedTie=-1;
+        CutPiece ties; readonly Bands tieRoads=new Bands(), cheatRoad=new Bands(); readonly Cut tieCut=new Cut();
+        /// <summary>For each road of ties the meeting that weighs most in it: what a click on the road chooses.</summary>
+        readonly Dictionary<int,int> tieOf=new Dictionary<int,int>();
+        /// <summary>How much of all the meetings between hills the roads carry, of 100, and in how many roads.</summary>
+        public static (int roads,int of100) Ties { get; private set; }
+        readonly List<HillLabel> cheatNames=new List<HillLabel>(2); Vector3 cheats,cheated; int cheatFrom=-1,cheatTo=-1; int namedCheat=-1;
         void Social()
         {
-            if (socialRenderer)
-            { Mesh m=socialRenderer.GetComponent<MeshFilter>().sharedMesh; meshes.Remove(m); Destroy(m); Destroy(socialRenderer.sharedMaterial); Destroy(socialRenderer.gameObject); }
-            var lines = new LineMeshBuilder();
             var season = userSeason ?? (LandView.ShowBetrayal ? LandService.Betrayal(false) ?? snapshot.Society : snapshot.Society);
             Shown=season;
             if (season == null) return;
             int round = Mathf.Clamp(LandView.Round,0,season.Rounds);
+            var cheat=season.Incident;
+            tieRoads.Clear();cheatRoad.Clear();tieOf.Clear();
+            markedTie=EconomyState.SelectedTie;
+            int marked=markedTie>=0&&markedTie<season.PairA.Length?Bands.Pair(Current.IndustryOf[season.PairA[markedTie]],Current.IndustryOf[season.PairB[markedTie]],false):-1;
             for (int e=0;e<season.PairA.Length;e++)
             {
                 int a=season.PairA[e],b=season.PairB[e];
+                float c=(season.CoopAB[round][e]+season.CoopBA[round][e])*.5f;
+                if (cheat is Incident pair && (a==pair.From&&b==pair.To || a==pair.To&&b==pair.From))
+                {
+                    // rose as long as either of the two cheats
+                    float least=Mathf.Min(season.CoopAB[round][e],season.CoopBA[round][e]);
+                    cheatRoad.Add(CheatRoad,0,Current.People[pair.From],Current.People[pair.To],1,Color.Lerp(Rose,Blue,least*least).linear);
+                    tieOf[CheatRoad]=e;
+                    continue;
+                }
                 if (EconomyState.SelectedPlayer >= 0 && a != EconomyState.SelectedPlayer && b != EconomyState.SelectedPlayer) continue;
                 if (season.Exposure[round][e] < .08f) continue;
-                float c=(season.CoopAB[round][e]+season.CoopBA[round][e])*.5f;
-                Flow(lines,Id(LandGroup.Ties),Current.People[a]+Vector3.up*.4f,Current.People[b]+Vector3.up*.4f,
-                    WithAlpha(Color.Lerp(Rose,Blue,c),.4f),1.1f,.7f);
+                int from=Current.IndustryOf[a],to=Current.IndustryOf[b];if(from==to)continue;if(from>to){int swap=a;a=b;b=swap;}
+                Color colour=Color.Lerp(Rose,Blue,c).linear;
+                // beside a betrayal the roads that still cooperate step back, so that the cheated pair is found first and
+                // a road that turns rose is still seen
+                int road=Bands.Pair(from,to,false);
+                if(road==marked)colour=Color.Lerp(colour,HillPresets.White.linear,.55f);
+                else if(cheat.HasValue)colour*=Mathf.Lerp(.6f,.25f,Mathf.InverseLerp(.3f,.7f,c));
+                if(!tieOf.TryGetValue(road,out int most)||season.Exposure[round][e]>season.Exposure[round][most])tieOf[road]=e;
+                tieRoads.Add(road,0,Current.People[a],Current.People[b],season.Exposure[round][e],colour);
             }
-            socialRenderer=Lines(lines,LandGroup.Ties,true,false);
+            var look=Bands.Look.Usual;look.Most=24;look.Widest=3.2f;look.Points=false;look.Rise=2;look.Arch=.16f;
+            look.Light=cheat.HasValue?.15f:.5f;
+            tieCut.Clear();tieCut.Fill=cheat.HasValue?.2f:.4f;tieRoads.Fill(tieCut,Current,look);
+            Ties=(tieRoads.Count,Mathf.RoundToInt(100*tieRoads.Drawn));
+            cheatFrom=cheat?.From??-1;cheatTo=cheat?.To??-1;
+            if(cheat.HasValue)
+            {
+                look.Widest=5;look.Rise=24;look.Arch=.3f;look.Light=1;
+                tieCut.Fill=.85f;cheatRoad.Fill(tieCut,Current,look);
+                cheats=Current.People[cheatFrom]+Vector3.up*3;cheated=Current.People[cheatTo]+Vector3.up*3;
+                Color white=HillPresets.White.linear;
+                tieCut.Stone(cheats,3.2f,white);tieCut.Stone(cheated,3.2f,white);
+            }
+            if(ties==null)ties=new CutPiece(content.transform,"Ties",null,Cut.Ground());
+            tieCut.Into(ties.Mesh,2000);
             roundVersion=LandView.RoundVersion;
+        }
+        /// <summary>The two of a betrayal by name, at their stones; set only when the pair or the view changes.</summary>
+        void NameCheat(bool show,CameraRig rig)
+        {
+            show&=cheatFrom>=0;
+            int of=show?cheatFrom*4096+cheatTo:-1;
+            if(of==namedCheat)return;
+            namedCheat=of;
+            if(!show){HillLabels.Clear(cheatNames);return;}
+            cheatNames.Clear();
+            // the two stand close: their names go to either side, so that neither covers the road between them
+            var view=rig.Cam;
+            bool first=view.WorldToScreenPoint(frame.World(cheats)).x<=view.WorldToScreenPoint(frame.World(cheated)).x;
+            cheatNames.Add(Named("Cheats its partner",cheatFrom,cheats,first?-1:1,1));
+            cheatNames.Add(Named("Trusted it",cheatTo,cheated,first?1:-1,0));
+            HillLabels.Set(cheatNames,cheatNames);
+            HillLabel Named(string what,int player,Vector3 at,int side,int rank)
+            {
+                Player p=snapshot.Players.Players[player];
+                var data=LandService.Model.Data;
+                int party=SocialSeason.Majority(p);
+                string who=data.GroupsFile.Groups[(int)p.Group].Name+(party==0?", Democrats":party==1?", Republicans":"")+(p.Anchor>=0?"\n"+data.Industries[p.Anchor].Name:"");
+                return new HillLabel
+                {
+                    Text="<b>"+what+"</b>\n"+who,At=at,Role=LabelRole.Name,Rank=3000+rank,OnTop=true,Part="hills.ties",
+                    Plate=EconomyStyle.Roles.Encoded(EconomyStyle.Roles.InkBacking),PixelOffset=new Vector2(side*190,0),
+                    // the last three turn it inward, for a narrow screen whose edge the stone stands near
+                    Fallbacks=new[]{new Vector2(side*190,56),new Vector2(side*190,-56),new Vector2(0,side*70),new Vector2(-side*190,0),new Vector2(-side*190,56),new Vector2(-side*190,-56)},
+                };
+            }
         }
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
             if (Current == null || snapshot == null) return;
             // the mind shows nothing of the land: its marks for a newly chosen group wait until the land is seen again
             if (selected != EconomyState.SelectedPlayer && LandView.PresetId != "mind") { Rebuild(snapshot); return; }
-            if (roundVersion != LandView.RoundVersion && HillRebuilds.Take()) Social();
+            if ((roundVersion != LandView.RoundVersion || markedTie != EconomyState.SelectedTie) && HillRebuilds.Take()) Social();
             int incident=EconomyState.TakeIncident();
             if(incident>=0&&incident<snapshot.Society.PairA.Length)
             {
@@ -339,13 +475,13 @@ namespace Why.Economy.Layers
             }
             bool mind=LandView.PresetId=="mind", social=LandView.PresetId=="society"||LandView.PresetId=="betrayal";
             foreach (var entry in renderers) EconomyEmphasis.Apply(entry.renderer,Keys[(int)entry.group]);
-            EconomyEmphasis.Apply(socialRenderer,Keys[(int)LandGroup.Ties]);
+            ties?.Follow(Keys[(int)LandGroup.Ties]);supplies?.Follow(Keys[(int)LandGroup.Roots]);
             string view=LandView.PresetId;
             foreach (var entry in labels)
             {
                 bool show=!mind && !social && (entry.group==LandGroup.Crown ? view=="capture"
-                    : entry.group==LandGroup.Glyphs ? view=="people" : entry.group==LandGroup.CapitalFlows ? view=="rivers"
-                    : entry.text.text=="GOVERNMENT" || view=="landscape" || view=="capture");
+                    : entry.group==LandGroup.CapitalFlows ? view=="rivers"
+                    : view=="capture");
                 entry.text.gameObject.SetActive(show);
                 if (show) entry.text.transform.rotation=rig.Cam.transform.rotation;
             }
@@ -353,20 +489,24 @@ namespace Why.Economy.Layers
             // pool is the money's destination (capture, people), at about 11 px capitals from any distance.
             if (capital)
             {
-                bool show=!mind && !social && view!="section" && view!="rivers" && view!="roots" && view!="foundation" && !PersonFocus.IsView(view) && !EconomyViews.Focused(view);
+                bool show=!mind && !social && view!=NamedView && view!="section" && view!="rivers" && view!="roots" && view!="foundation" && view!="companies" && view!="y1972" && !PersonFocus.IsView(view) && !EconomyViews.Focused(view);
                 capital.gameObject.SetActive(show);
                 if (show)
                 {
-                    capital.transform.localPosition=Current.CloudCenter+Vector3.up*8+(view=="companies"?Vector3.back*CapitalShift:Vector3.zero);
+                    // in the attention view the stones hang where the name would stand: it stands under them, to the screen's right,
+                    // and larger, so that its second line can be read from there
+                    capital.transform.localPosition=Current.CloudCenter+(view=="social"?new Vector3(-62,-4,-30):Vector3.up*8);
                     capital.transform.rotation=rig.Cam.transform.rotation;
-                    capital.transform.localScale=Vector3.one*Mathf.Max(.45f,Vector3.Distance(rig.Cam.transform.position,capital.transform.position)*.005f);
+                    capital.transform.localScale=Vector3.one*Mathf.Max(.45f,Vector3.Distance(rig.Cam.transform.position,capital.transform.position)*(view=="social"?.0064f:.005f));
                 }
             }
             Pick(rig.Cam,mind);
+            NameHills(view);
+            NameCheat(social,rig);
         }
         void Pick(Camera camera,bool mind)
         {
-            HoverIndustry=HoverPlayer=hoverTie=-1; HoverOwner=null;
+            HoverIndustry=HoverPlayer=hoverTie=nearHill=-1; HoverOwner=null;
             if(!PointerInput.Available||mind||UI.HillExplorer.Depth>=3||EventSystem.current&&EventSystem.current.IsPointerOverGameObject())return;
             Vector2 pointer=PointerInput.Position; float best=18*camera.pixelHeight/1080f;
             var moving=HillActivityLayer.Positions;
@@ -389,17 +529,19 @@ namespace Why.Economy.Layers
             }
             if(HoverPlayer<0&&(LandView.PresetId=="society"||LandView.PresetId=="betrayal"))
             {
-                var season=userSeason??snapshot.Society;float closest=9;
-                for(int e=0;e<season.PairA.Length;e++)
+                float reach=14*camera.pixelHeight/1080f;
+                int road=cheatFrom>=0?cheatRoad.Nearest(camera,frame,pointer,reach):-1;
+                if(road==-1)road=tieRoads.Nearest(camera,frame,pointer,reach);
+                if(road!=-1&&tieOf.TryGetValue(road,out int tie))hoverTie=tie;
+            }
+            if(LandView.PresetId==NamedView||LandView.PresetId==SupplyView)
+            {
+                float within=NearPx*camera.pixelHeight/1080f;
+                for(int i=0;i<bySize.Count;i++)
                 {
-                    int a=season.PairA[e],b=season.PairB[e];
-                    if(EconomyState.SelectedPlayer>=0&&a!=EconomyState.SelectedPlayer&&b!=EconomyState.SelectedPlayer)continue;
-                    for(int j=1;j<10;j++)
-                    {
-                        float t=j/10f;Vector3 point=Vector3.Lerp(Current.People[a],Current.People[b],t)+Vector3.up*(.4f+.7f*Mathf.Sin(t*Mathf.PI));
-                        Vector3 screen=camera.WorldToScreenPoint(frame.World(point));float distance=Vector2.Distance(pointer,screen);
-                        if(screen.z>0&&distance<closest){closest=distance;hoverTie=e;}
-                    }
+                    Vector3 screen=camera.WorldToScreenPoint(frame.World(Current.Hills[bySize[i]].Summit));
+                    float d=Vector2.Distance(pointer,screen);
+                    if(screen.z>0&&d<within){within=d;nearHill=bySize[i];}
                 }
             }
             if(PointerInput.PressedThisFrame)pressed=pointer;
@@ -471,12 +613,13 @@ namespace Why.Economy.Layers
         void Clear()
         {
             foreach(var e in renderers)if(e.renderer)Destroy(e.renderer.sharedMaterial);
-            if(socialRenderer)Destroy(socialRenderer.sharedMaterial);
+            if(ties!=null)Destroy(ties.Mesh);ties=null;tieOf.Clear();
+            if(supplies!=null)Destroy(supplies.Mesh);supplies=null;
             if(capitalText)Destroy(capitalText);
             if(capitalPlate)Destroy(capitalPlate);
             foreach(var mesh in meshes)if(mesh)Destroy(mesh);
             if(content)Destroy(content);
-            meshes.Clear();renderers.Clear();labels.Clear();crowns.Clear();socialRenderer=null;capital=null;capitalText=null;capitalPlate=null;
+            meshes.Clear();renderers.Clear();labels.Clear();crowns.Clear();bySize.Clear();HillLabels.Clear(this);namedIn=null;nearHill=extraHill=-1;HillLabels.Clear(cheatNames);namedCheat=cheatFrom=cheatTo=-1;capital=null;capitalText=null;capitalPlate=null;
         }
         void OnDestroy(){LandService.Changed-=Rebuild;Clear();Current=null;Shown=null;HoverIndustry=HoverPlayer=-1;HoverOwner=null;}
     }

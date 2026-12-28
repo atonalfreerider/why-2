@@ -30,25 +30,22 @@
       "text": "The road of American lives since 1950 and the economy's accounts since 1946 share one time axis. At now, the cross-section opens into a wave: each rib behind the crest is one year, widening as real output grows. The crest is the year shown, and the past recedes behind it. This is a model, built on public accounts and on assumptions.",
       "key": [
         {
-          "color": "grey",
-          "label": "a stone: an industry, as large as its share of the year's GDP"
-        },
-        {
-          "color": "gold",
-          "label": "its companies"
+          "color": "white",
+          "label": "the crest: the year shown"
         },
         {
           "color": "wake",
-          "label": "a row of plates: the years back to 1947"
+          "label": "a rib: one earlier year"
         }
       ],
-      "reading": "A stone is as large as its industry's share of that year's GDP: the sizes compare industries within one year, not the years with each other.",
+      "reading": "Width grows with the square root of real output: 11 times the output since 1947 draws the industries about 3.3 times as wide.",
       "measured": "real output and the national accounts (BEA)",
-      "assumed": "where the stones stand, and the scale of the companies' gold",
-      "focus": "overview",
+      "assumed": "the wave's shape and its square-root width",
+      "focus": "landscape",
       "anchor": "",
       "highlight": [],
-      "hold": 14
+      "hold": 14,
+      "side": "left bottom"
     },
     {
       "id": "hills_foundation",
@@ -603,19 +600,20 @@
       "text": "Back to the whole wave. It is a model, with assumptions built into it, but its shape follows everything before it: the economy is the newest layer of the same causal chain that began with the Big Bang - and you are somewhere on this hillside, moving with it into the future.",
       "key": [
         {
-          "color": "grey",
-          "label": "a stone: an industry's share of the year's GDP"
+          "color": "white",
+          "label": "the crest: now"
         },
         {
           "color": "wake",
-          "label": "the past, row by row"
+          "label": "the past, rib by rib"
         }
       ],
-      "reading": "Each row of plates is an earlier year; the future is not yet made.",
-      "focus": "overview",
+      "reading": "The past recedes behind the crest; ahead of it lies the future, not yet made.",
+      "focus": "landscape",
       "anchor": "",
       "highlight": [],
-      "hold": 14
+      "hold": 14,
+      "side": "left bottom"
     }
   ]
 }

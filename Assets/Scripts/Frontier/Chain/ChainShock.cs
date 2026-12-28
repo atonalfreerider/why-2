@@ -88,6 +88,9 @@ namespace Why.Frontier
 
         public string Title { get; private set; }
 
+        /// <summary>They stand still because their land does.</summary>
+        public bool Land { get; private set; }
+
         /// <summary>The month from which a node does less than <see cref="Shows"/> of its work (NaN: never).</summary>
         public float[] Hit { get; }
 
@@ -135,6 +138,7 @@ namespace Why.Frontier
         /// </summary>
         public void Run(string title, IEnumerable<ChainNet.Node> stopped, float lasts = Months, float part = 1, bool land = false)
         {
+            Land = land;
             Title = title;
             Stopped.Clear();
             Stopped.AddRange(stopped);

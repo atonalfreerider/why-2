@@ -22,6 +22,22 @@ reads this page first; whoever refutes another one adds it here.
 | "The AI read the firm's report (the country's page, the leader's record) and so knows more than the numbers." | Tested on 1,281 past cases by a plan locked beforehand: reading added nothing, all four questions fell ([RESULT.md](../../Tools/laws/reads/RESULT.md)). Asked outright it was better at one thing, which firms last, and that lead nearly vanished where the firm could not be told. | "Judged, with weight zero: the coming years will settle it." |
 | "Down" or "a rival takes over" beside a forecast that stands higher ten years on | The picture contradicts the word. | Name the strongest cause first: "Up, but more slowly than usual". |
 
+## Who wins (firms and states, `Tools/laws/wins/`)
+
+- "Firms with honest books (more cash than booked profit) are the coming winners." 73 of 100 of them had just booked a loss, and a bad year goes away; among firms with a booked profit the difference is nought to three.
+- "Whoever builds fast loses later." Only among loss-making firms that spend much on research. Among firms in profit the fastest builders win more often.
+- "Winning never repeats." By profit hardly (24 of 100, luck gives 20). By growth of sales 24 of 100 winners win again, 12 of 100 losers.
+- "The recipe works where things change fast." There its worst tenth has as many winners (32) as its best (31).
+- "Large research firms grow faster", or that size *makes* them win. They win more often and vanish less; their sales do not grow faster.
+- "High margins grow by 5.52 cents." One single firm makes that number. Say: of 100 firms in the best fifth 63 are still in it after five years.
+- "Right at nine of nine starting years" as nine proofs. The windows overlap; only two share no year, both in one era.
+- "The recipe for states was right in 5 of 5 starting years", "making things in 6 of 6". 1990 fails once the former Soviet lands are in; two of the six are close to nought.
+- "Poor countries do not catch up." Before 2000 the poorest fifth fell back, since 2000 it has caught up (+1.5 points a year).
+- "The bonus of a young country is over." The turn since 2010 is eastern Europe.
+- "Investing makes any country grow", "the rule of law makes countries grow", "debt does no harm", "last decade carries on". Little without East Asia; two overlapping decades; the table says only that slower growth did not follow; nothing after the 1990s.
+- Any of it as a cause, or as a list of the next winners. What stood there before is a tilt, no forecast.
+- Anything from it about banks, insurers, landlords, start-ups or private firms: they are hardly in the table.
+
 ## Moats
 
 - Any depth or number of years without the sign for judged. Nobody measures it. Say "about ten years, judged from who tried".

@@ -485,10 +485,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "The founder owns 35% of the shares but has more than 84% of the votes: nobody can vote the founder out.",
-"held": 0.844,
+"chief": "The founder owns 35% of the shares but has 86% of the votes: nobody can vote the founder out.",
+"held": 0.861,
 "holder": "chief",
-"ring": "has over 84% of the votes",
+"ring": "has 86% of the votes",
 "ties": [
 {
 "to": "anthropic",

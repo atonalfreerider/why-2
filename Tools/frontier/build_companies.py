@@ -63,7 +63,7 @@ FUNDS = lambda who, part: f"Nobody owns much: the largest owners are funds, {who
 # Who can replace the chief, where the repo knows more than "the board": control.json, advantage.json (owners-*), regimes.json and research/companies.json.
 CHIEF = {
     "meta": "The founder owns 13% of the shares but has 61% of the votes: nobody can vote the founder out.",
-    "spacex": "The founder owns 35% of the shares but has more than 84% of the votes: nobody can vote the founder out.",
+    "spacex": "The founder owns 35% of the shares but has 86% of the votes: nobody can vote the founder out.",
     "alphabet": "The founders, Larry Page and Sergey Brin, own 12% of the shares but have 52.7% of the votes, and can replace the chief.",
     "tesla": "The chief owns 18% of the shares and has 20% of the votes, more than anyone else.",
     "oracle": "Its founder, Larry Ellison, owns 37%.",
@@ -121,7 +121,7 @@ CHIEF = {
 # The ring at the crown: the largest single holder of votes (or of shares, where the words say "owns"), who that is to the company (its chief, a state, another
 # owner), and the words beside it. From the same files as CHIEF; a state's part is taken from STATE.
 RING = {
-    "meta": (.606, "chief", "has 61% of the votes"), "spacex": (.844, "chief", "has over 84% of the votes"), "tesla": (.198, "chief", "has 20% of the votes"),
+    "meta": (.606, "chief", "has 61% of the votes"), "spacex": (.861, "chief", "has 86% of the votes"), "tesla": (.198, "chief", "has 20% of the votes"),
     "nvidia": (.0358, "chief", "owns 3.6% of it"), "alphabet": (.527, "owner", "its two founders have 53% of the votes"), "oracle": (.369, "owner", "its founder owns 37%"),
     "amazon": (.088, "owner", "its founder has 9% of the votes"), "openai": (1.0, "owner", "a foundation names the whole board"), "anthropic": (.501, "owner", "seven founders have half of the votes"),
     "arm": (.864, "owner", "SoftBank owns 86%"), "kyivstar": (.84, "owner", "VEON owns about 84%"), "safaricom": (.55, "owner", "Vodacom owns 55%"),
@@ -193,7 +193,7 @@ def checked():
     """
     Every stake of a holder typed into this file, drawn (STATE, RING) or said (CHIEF, RING), against control.json: prints each one that is not
     there. A figure is there if it is one holder's shares or votes there, the sum of two, or the sum of what all states hold (Airbus: three).
-    "over 84%" and "more than 84%" (SpaceX) hold, for the words and for the ring, where one holder has that or up to three more.
+    Where the words say "over" or "more than", one holder must have that or up to three more: so for the words, and so for the ring.
     """
     held, states = collections.defaultdict(list), collections.defaultdict(float)
     same = {"google": "alphabet", "eli-lilly": "lilly", "exxon-mobil": "exxon", "johnson-and-johnson": "jnj"}

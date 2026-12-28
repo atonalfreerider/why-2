@@ -43,6 +43,17 @@ namespace Why.Economy.Layers
         /// <summary>The gold pool's name, shown beside the white cloud of attention (Tick), not by its group's rule, its font
         /// material drawn after the hills and its plate's material.</summary>
         TextMeshPro capital; Material capitalText, capitalPlate;
+        /// <summary>Where the pool's name stands (world) and how large its plate is, while it is shown: the attention view's
+        /// words keep clear of it.</summary>
+        internal static bool CapitalShown(out Vector3 at, out Vector2 size)
+        {
+            TextMeshPro t = Current != null && instance ? instance.capital : null;
+            bool shown = t && t.gameObject.activeInHierarchy;
+            at = shown ? t.transform.position : default;
+            size = shown ? Vector2.Scale(instance.capitalSize, t.transform.lossyScale) : default;
+            return shown;
+        }
+        static HillLandscapeLayer instance; Vector2 capitalSize;
         float lastClick=-10;int lastPlayer=-1;
         Vector2 pressed;
         SocialSeasonResult userSeason;
@@ -292,6 +303,7 @@ namespace Why.Economy.Layers
         {
             // TextMeshPro sets 2.4 local units per em at its font size 24
             Vector2 half = (capital.GetPreferredValues(capital.text) + new Vector2(.7f, .24f) * 2.4f) * .5f;
+            instance = this; capitalSize = half * 2;
             var b = new SurfaceMeshBuilder();
             b.AddBand(new[] { new Vector3(-half.x, -half.y, 0), new Vector3(half.x, -half.y, 0) }, new[] { new Vector3(-half.x, half.y, 0), new Vector3(half.x, half.y, 0) },
                 new[] { (Color32)WithAlpha(GraphStyle.Background, .9f) }, 0, 1);

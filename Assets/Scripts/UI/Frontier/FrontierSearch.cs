@@ -24,7 +24,10 @@ namespace Why.UI
     internal sealed class FrontierSearch
     {
         const int MaxHits = 7;
-        const float Width = 300f, BoxHeight = 36f, RowHeight = 34f;
+        const float BoxHeight = 36f, RowHeight = 34f;
+
+        /// <summary>The box: as wide as it gets, and the narrowest; its hits on a wide screen; half of what the three ways to see take in the middle of the top, with some air.</summary>
+        internal const float Width = 300f, Least = 110f, HitsWide = 440f, HalfOfWays = 160f;
 
         /// <summary>Where a hit leads: one of these is set.</summary>
         sealed class Target
@@ -52,8 +55,8 @@ namespace Why.UI
         readonly Finder finder = new Finder();
         List<Finder.Entry> found = new List<Finder.Entry>();
         readonly UiFade listFade;
-        int count, chosen, openedFrame;
-        float closed;
+        int count, chosen, openedFrame, laws;
+        float closed, hitsWide = HitsWide;
         bool shielding, slash, down, up, leave, enter, escapeHeld, enterHeld;
         Keyboard heard;
 
@@ -76,15 +79,16 @@ namespace Why.UI
             }
         }
 
-        /// <summary>For what needs the present: sees that one is there in that way, and then does the rest.</summary>
-        public Action<string, Action> Lead { get; set; }
-
-        /// <summary>A person was looked up in a past year of the Tree: "today" stands under the name, and leaving them leads back.</summary>
+        /// <summary>A person was looked up in this past year of the Tree: "today" stands under the name, and leaving them leads back; else NaN.</summary>
         internal static float CameFrom { get; private set; } = float.NaN;
+
+        /// <summary>One goes on from there: nothing leads back to that year.</summary>
+        internal static void Stay() => CameFrom = float.NaN;
 
         public FrontierSearch(RectTransform parent)
         {
             Listing = false;
+            Stay();
             box = FrontierUi.Glass(parent, "Search");
             RectTransform area = UiFactory.Rect(box, "Text area").Fill(16, 2, 40, 2);
             area.gameObject.AddComponent<RectMask2D>();
@@ -143,26 +147,16 @@ namespace Why.UI
             LabelSystem.KeepClear(UiFactory.Rect(list, "Clear").Fill(-12, -12, -12, -12));
         }
 
-        /// <summary>Half of what the three ways to see take in the middle of the top, with some air.</summary>
-        const float HalfOfWays = 160;
-
-        /// <summary>The narrowest the box gets; the wide hits' width.</summary>
-        const float Least = 110, WideHits = 440f;
-
         /// <summary>In a window squarer still the three ways move out of the middle by this much, for the box beside them.</summary>
         internal static float Lack(float across) => Mathf.Max(0, Least - (across * 0.5f - HalfOfWays - (Hud.ButtonsReach + 12)));
-
-        bool tall;
-        float wideNow = Width;
 
         /// <summary>
         /// Puts the box at a place from the top left, so wide, and its hits under it, so wide and from where (from the same corner);
         /// <paramref name="keyed"/>: the slash is named in it.
         /// </summary>
-        public void Place(Vector2 at, float width, Vector2 hitsAt, float hitsWide, bool upright, bool keyed)
+        public void Place(Vector2 at, float width, Vector2 hitsAt, float wide, bool upright, bool keyed)
         {
-            tall = upright;
-            wideNow = hitsWide;
+            hitsWide = wide;
             HudKit.PlaceTopLeft(box, at.x, at.y, new Vector2(width, BoxHeight));
             FrontierUi.Solid(box, upright);
             // the list lies over whatever card stands, and a wide one would show through it
@@ -171,24 +165,36 @@ namespace Why.UI
             key.gameObject.SetActive(keyed);
             HudKit.PlaceTopLeft(list, hitsAt.x, hitsAt.y, new Vector2(hitsWide, 40));
             for (int i = 0; i < MaxHits; i++) HudKit.PlaceTopLeft(hits[i].Rect, 6, 6 + i * RowHeight, new Vector2(hitsWide - 12, RowHeight));
-            HudKit.PlaceTopLeft(nothing.rectTransform, 18, 10, new Vector2(hitsWide - 36, 24));
+            // where the first hit's name would stand
+            HudKit.PlaceTopLeft(nothing.rectTransform, 18, 11, new Vector2(hitsWide - 36, 24));
             for (int i = 0; i < found.Count; i++) Row(i);
-            Fit();
             Size();
         }
 
-        /// <summary>A hit's name and, at the right, what it is; the name takes all the room that leaves.</summary>
+        /// <summary>
+        /// A hit's name and, at the right, what it is, with the word it was found by where the name does not have it and there is room for
+        /// both; the name takes all the room that leaves.
+        /// </summary>
         void Row(int i)
         {
-            hits[i].Name.text = found[i].Name;
-            hits[i].Note.text = found[i].Note;
-            float note = HudKit.Measure(hits[i].Note, found[i].Note).x;
-            hits[i].Note.rectTransform.Place(new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-12, 0), new Vector2(Mathf.Ceil(note) + 2, 24));
-            HudKit.PlaceTopLeft(hits[i].Name.rectTransform, 12, 5, new Vector2(wideNow - 48 - note, 24));
+            Finder.Entry e = found[i];
+            Hit h = hits[i];
+            float room = hitsWide - 48, wide = HudKit.Measure(h.Note, e.Note).x;
+            h.Name.text = e.Name;
+            h.Note.text = e.Note;
+            if (e.By != null)
+            {
+                string both = e.Note + " \u00B7 " + e.By;
+                float longer = HudKit.Measure(h.Note, both).x;
+                if (HudKit.Measure(h.Name, e.Name).x + longer <= room) (h.Note.text, wide) = (both, longer);
+            }
+
+            h.Note.rectTransform.Place(new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-12, 0), new Vector2(Mathf.Ceil(wide) + 2, 24));
+            HudKit.PlaceTopLeft(h.Name.rectTransform, 12, 5, new Vector2(room - wide, 24));
         }
 
-        /// <summary>The list is as high as its hits.</summary>
-        void Size() => list.sizeDelta = new Vector2(list.sizeDelta.x, 12 + Mathf.Max(1, found.Count) * RowHeight + (found.Count == 0 ? 10 : 0));
+        /// <summary>The list is as high as its hits, and as high as one where there is none.</summary>
+        void Size() => list.sizeDelta = new Vector2(list.sizeDelta.x, 12 + Mathf.Max(1, found.Count) * RowHeight);
 
         // ------------------------------------------------------------------ opening and closing
 
@@ -298,7 +304,13 @@ namespace Why.UI
             if (heard != null) heard.onTextInput += Typed;
         }
 
-        void Typed(char c) => slash |= c == '/' && !HudKit.TypingInField();
+        void Typed(char c)
+        {
+            if (c != '/' || HudKit.TypingInField()) return;
+            slash = true;
+            // on some keyboards it stands on a figure, and the figures lead to views
+            HudKit.TakeKeys();
+        }
 
         /// <summary>Some systems send no text while no field has the focus: there the key counts, unless the keyboard has another sign on it.</summary>
         static bool Slashed(Keyboard kb)
@@ -339,53 +351,69 @@ namespace Why.UI
             Back();
         }
 
-        /// <summary>Whoever was looked up from a past year has been left: back to that year.</summary>
+        /// <summary>Whoever was looked up from a past year has been left: back to that year, unless something else was chosen from there.</summary>
         void Back()
         {
-            if (float.IsNaN(CameFrom)) return;
-            if (PersonState.Self != null)
-            {
-                met = true;
-                return;
-            }
-
-            if (!met) return;
+            if (float.IsNaN(CameFrom) || PersonState.Self != null) return;
             float year = CameFrom;
-            CameFrom = float.NaN;
+            Stay();
+            // Escape leaves the crown of their work chosen
+            if (FrontierState.Picked != null && FrontierState.Picked.Data != PersonRoot.CrownPick?.Data) return;
             FrontierState.Picked = null;
             if (FrontierRoot.Here && FrontierMode.Now == Mode.Why) FrontierState.Year = year;
         }
 
-        bool met;
-
         // ------------------------------------------------------------------ names
 
-        /// <summary>All that can be found; asked for each time the box opens, as the parts' lists may grow.</summary>
+        /// <summary>All that can be found; asked for each time the box opens, as the parts' lists may grow. The laws stay as they are: they are taken once.</summary>
         void Gather()
         {
-            finder.Clear();
-            FrontierLand land = FrontierRoot.Land;
-            if (land != null) Present(land);
-            finder.AddLaws(LawDesk.Book, l => new Target { Law = l });
-            if (CausesLayer.Current?.Web != null)
+            finder.Clock = !FrontierHud.Shown;
+            finder.Keep(laws);
+            if (laws == 0)
             {
-                foreach (TurningPoint p in CausesLayer.Current.Web.Points) finder.Add(p.Name, "moment", Finder.Kind.Law, null, new Target { Moment = p });
+                finder.AddLaws(LawDesk.Book, l => new Target { Law = l });
+                laws = finder.Count;
             }
 
-            foreach ((string id, string name) in HudViews.Named()) finder.Add(name, "view", Finder.Kind.Other, null, new Target { View = id });
-            if (FigureTracker.Current != null)
+            FrontierLand land = FrontierRoot.Land;
+            if (land != null) Present(land);
+            if (CausesLayer.Current?.Web != null)
             {
-                foreach (Figure f in FigureTracker.Current.Drawn) finder.Add(f.name, "life", Finder.Kind.Person, null, new Target { Life = f });
+                // its short name in the file says it in another word ("plague" for the Black Death)
+                foreach (TurningPoint p in CausesLayer.Current.Web.Points) finder.Add(p.Name, "moment", Finder.Kind.Moment, new[] { p.Id.Replace('_', ' ') }, new Target { Moment = p });
+            }
+
+            Dictionary<string, Target> views = new Dictionary<string, Target>();
+            foreach ((string id, string name) in HudViews.Named())
+            {
+                if (!views.TryGetValue(id, out Target t)) views[id] = t = new Target { View = id };
+                finder.Add(name, "view", Finder.Kind.View, null, t);
+            }
+
+            if (FigureTracker.Current == null) return;
+            foreach (Figure f in FigureTracker.Current.Drawn)
+            {
+                string born = f.born < 0 ? -f.born + " BCE" : f.born.ToString(CultureInfo.InvariantCulture);
+                List<string> homes = new List<string>(FigureTracker.Current.Home(f));
+                if (CountryOf.TryGetValue(homes[0], out string country)) homes.Insert(0, country);
+                finder.Add(f.name, "a life, " + born, Finder.Kind.Life, homes.ToArray(), new Target { Life = f }).Size = f.prominence;
             }
         }
 
+        /// <summary>Whoever types the country means its people too.</summary>
+        static readonly Dictionary<string, string> CountryOf = new Dictionary<string, string> { { "Romans", "Rome" }, { "Greeks", "Greece" }, { "Egyptians", "Egypt" } };
+
         void Present(FrontierLand land)
         {
+            HashSet<string> lands = new HashSet<string>();
             for (int z = 0; z < land.Zones.Count; z++)
             {
                 float size = 1 + Mathf.Log10(1000 * (float)land.Population(z, land.Year)); // a step more: whoever types it means the land
-                Add(land.Zones[z].name, "land", Finder.Kind.Firm, new Target { Land = z }, size);
-                foreach (string other in Also(land.Zones[z].id)) Add(other, land.Zones[z].name, Finder.Kind.Firm, new Target { Land = z }, size);
+                Target t = new Target { Land = z };
+                lands.Add(land.Zones[z].name);
+                Add(land.Zones[z].name, "land", Finder.Kind.Firm, t, size);
+                foreach (string other in Also(land.Zones[z].id)) Add(other, land.Zones[z].name, Finder.Kind.Firm, t, size);
             }
 
             // the country someone lives in may be a part of a land here
@@ -398,6 +426,7 @@ namespace Why.UI
                     Target t = new Target { Land = zone, Name = country.Substring(0, lon) };
                     t.Lon = float.Parse(country.Substring(lon + 1, lat - lon - 1), CultureInfo.InvariantCulture);
                     t.Lat = float.Parse(country.Substring(lat + 1), CultureInfo.InvariantCulture);
+                    lands.Add(t.Name);
                     Add(t.Name, "in " + land.Zones[zone].name, Finder.Kind.Firm, t, 7.3f); // some ten millions, as most of them
                 }
             }
@@ -406,26 +435,30 @@ namespace Why.UI
                 Add(land.Cities[c].name, "city, " + land.Zones[land.Tiles[land.Cities[c].tile].Zone].name, Finder.Kind.Firm, new Target { City = c }, 6 + land.Cities[c].weight);
             foreach (KeyValuePair<string, Func<IEnumerable<Pick>>> list in FrontierSearchables.Lists)
             {
-                // the laws are gathered from the book itself
-                if (list.Key == "city" || list.Key == "zone" || list.Key == "law") continue;
+                if (list.Key == "city" || list.Key == "zone") continue;
+                Finder.Kind kind = Among(list.Key);
+                string note = Said(list.Key);
                 foreach (Pick p in list.Value() ?? Array.Empty<Pick>())
                 {
-                    if (string.IsNullOrEmpty(p?.Name)) continue;
-                    Finder.Kind kind = p.Name.StartsWith("Deep moat", StringComparison.Ordinal) ? Finder.Kind.Last : Among(list.Key);
-                    Add(p.Name, Said(list.Key), kind, new Target { Pick = p }, float.IsNaN(p.Steps) ? 0 : p.Steps);
+                    // a land that steers something is found as the land
+                    if (string.IsNullOrEmpty(p?.Name) || list.Key == "steers" && lands.Contains(p.Name)) continue;
+                    Add(p.Name, note, kind, new Target { Pick = p }, float.IsNaN(p.Steps) ? 0 : p.Steps);
                 }
             }
         }
 
         void Add(string name, string note, Finder.Kind kind, Target t, float size) => finder.Add(name, note, kind, null, t).Size = size;
 
-        /// <summary>People and trades, then lands and firms, then the rest.</summary>
+        /// <summary>What kind of thing a list of the present holds.</summary>
         static Finder.Kind Among(string list)
         {
             switch (list)
             {
-                case "people": case "trade": case "goods": case "raw material": case "famous": case PersonState.Kind: return Finder.Kind.Person;
-                case "firm": case "company": case "owner": case "steers": case "strait": case "passage": return Finder.Kind.Firm;
+                case "people": case "trade": case PersonState.Kind: return Finder.Kind.Person;
+                case "goods": case "raw material": return Finder.Kind.Goods;
+                case "famous": case "owner": return Finder.Kind.Famous;
+                case "firm": case "company": case "steers": case "strait": case "passage": return Finder.Kind.Firm;
+                case ChainMoat.Kind: return Finder.Kind.Last;
                 default: return Finder.Kind.Other;
             }
         }
@@ -435,10 +468,13 @@ namespace Why.UI
         {
             switch (kind)
             {
-                case "event": return "what if?";
+                case "event": return "could happen";
                 case "path": return "give and take";
-                case "strait": return "sea passage";
+                case "strait": case "passage": return "sea passage";
                 case "company": return "firm";
+                case "famous": return "famous today";
+                case "steers": return "who steers";
+                case ChainMoat.Kind: return "hard to push out";
                 case PersonState.Kind: return "a person today";
                 default: return kind;
             }
@@ -486,7 +522,7 @@ namespace Why.UI
         {
             switch (zone)
             {
-                case "USA": return new[] { "America", "USA" };
+                case "USA": return new[] { "America", "USA", "US" };
                 case "GBR": return new[] { "United Kingdom", "England", "UK" };
                 case "EU27": return new[] { "Europe", "EU" };
                 case "KOR": return new[] { "South Korea" };
@@ -507,36 +543,7 @@ namespace Why.UI
             }
 
             nothing.gameObject.SetActive(count == 0);
-            Fit();
             Size();
-        }
-
-        /// <summary>A law's name, or a line of the next six months, is longer than a place's: the list grows for it on a wide screen.</summary>
-        void Fit()
-        {
-            if (count == 0) return;
-            bool grows = false;
-            for (int i = 0; i < count; i++)
-            {
-                Target t = (Target)found[i].Tag;
-                grows |= t.Law != null || t.Pick?.Kind == MonthsLayer.Kind;
-            }
-
-            if (!tall) Widen(grows ? Mathf.Max(wideNow, WideHits) : Width);
-        }
-
-        /// <summary>The hits grow to the left: their right edge stays where it is.</summary>
-        void Widen(float wide)
-        {
-            if (list.sizeDelta.x == wide) return;
-            list.anchoredPosition += new Vector2(list.sizeDelta.x - wide, 0);
-            list.sizeDelta = new Vector2(wide, list.sizeDelta.y);
-            wideNow = wide;
-            for (int i = 0; i < MaxHits; i++)
-            {
-                hits[i].Rect.sizeDelta = new Vector2(wide - 12, RowHeight);
-                if (i < count) Row(i);
-            }
         }
 
         void Go(int i)
@@ -566,7 +573,7 @@ namespace Why.UI
             {
                 // what needs the present leads there first: a person and a trade stand in the Tree, all else on the map
                 bool tree = t.Pick != null && (t.Pick.Kind == PersonState.Kind || t.Pick.Stand != null && (t.Pick.Data is ChainNet.Node || t.Pick.Data is ChainNet.Holder));
-                Lead?.Invoke(tree ? "why" : "where", () => Visit(t, e.Name));
+                HudViews.Lead(tree ? "why" : "where", () => Visit(t, e.Name));
             }
         }
 
@@ -602,15 +609,20 @@ namespace Why.UI
             else
             {
                 // one is a person of today: from a past year of the Tree one goes to today, and comes back
-                if (e.Pick.Kind == PersonState.Kind && FrontierMode.Now == Mode.Why && FrontierState.YearOf(FrontierState.Year) != FrontierState.YearOf(FrontierState.Today))
+                float year = FrontierState.Year;
+                bool past = e.Pick.Kind == PersonState.Kind && FrontierMode.Now == Mode.Why && FrontierState.YearOf(year) != FrontierState.YearOf(FrontierState.Today);
+                if (past)
                 {
-                    CameFrom = FrontierState.Year;
-                    met = false;
+                    CameFrom = year;
                     FrontierState.Year = FrontierState.Today;
                 }
 
                 if (e.Pick.Clicked != null) e.Pick.Clicked();
                 else FrontierPlaces.Meet(e.Pick);
+                // nobody came: the year stays, and there is nothing to come back from
+                if (!past || PersonState.Self != null) return;
+                Stay();
+                FrontierState.Year = year;
             }
         }
     }

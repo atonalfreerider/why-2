@@ -77,7 +77,7 @@ namespace Why.UI
 
         static HudViews current;
 
-        /// <summary>All the ways there are, by id and name: what the search finds them by.</summary>
+        /// <summary>All the ways there are, by id and name, and the views on the line of time by their words there: what the search finds them by.</summary>
         internal static IEnumerable<(string id, string name)> Named()
         {
             if (current == null) yield break;
@@ -87,6 +87,11 @@ namespace Why.UI
                 {
                     if (v.There()) yield return (v.Id, v.Name);
                 }
+            }
+
+            foreach ((string id, string name) in HudTimeTrack.Words())
+            {
+                if (ViewPresets.Get(id) != null) yield return (id, name);
             }
         }
 
@@ -100,7 +105,7 @@ namespace Why.UI
         /// <summary>On an upright screen the field of the search stands at the top of the sheet: this far from the top, so far in from the sides.</summary>
         internal static Vector2 SearchPlace { get; private set; }
 
-        /// <summary>Goes to one of the ways from another part of the app, and does one thing more as soon as one is there.</summary>
+        /// <summary>Goes to one of the ways, or to a view of the line of time, from another part of the app, and does one thing more as soon as one is there.</summary>
         public static void Lead(string id, Action more)
         {
             HudViews me = current;
@@ -112,21 +117,23 @@ namespace Why.UI
                     if (v.Id != id || !v.There()) continue;
                     me.then = null;
                     v.Go();
-                    if (me.then == null)
-                    {
-                        more?.Invoke();
-                        return;
-                    }
-
                     Action first = me.then;
-                    me.then = () =>
+                    if (first != null)
                     {
-                        first();
-                        more?.Invoke();
-                    };
+                        me.then = () =>
+                        {
+                            first();
+                            more?.Invoke();
+                        };
+                    }
+                    // on the way into the present it waits, and is forgotten if one turns elsewhere
+                    else if (me.root.CurrentPreset?.Id == GraphRoot.Frontier && (!FrontierRoot.Here || me.root.Rig.Flying)) me.then = more;
+                    else more?.Invoke();
                     return;
                 }
             }
+
+            if (ViewPresets.Get(id) != null) me.root.Focus(id);
         }
 
         public HudViews(Transform parent, GraphRoot graphRoot)

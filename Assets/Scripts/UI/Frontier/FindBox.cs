@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using Why.Frontier;
 using Why.Laws;
@@ -13,10 +12,8 @@ namespace Why.UI
     [GraphScenes(GraphScene.Why)]
     public sealed class FindBox : GraphModule
     {
-        /// <summary>With the frontier's panels, and over the sheet "Views" while it stands in that one.</summary>
-        const int SortingOrder = 42, OnSheet = 205;
-
-        const float Width = 300f, Least = 110f, HalfOfWays = 160f;
+        /// <summary>Its hits hang over every card and list, a law's too (46), but not over a tour (50); and over the sheet "Views" while it stands in that one.</summary>
+        const int SortingOrder = 48, OnSheet = 205;
 
         /// <summary>How far right a clock view's title and its sentence may reach.</summary>
         const float Titles = HudKit.Margin + 640f;
@@ -27,7 +24,6 @@ namespace Why.UI
         GraphRoot root;
         Canvas canvas;
         FrontierSearch search;
-        Action then;
         (int, float, bool, bool, int) laid;
 
         public override void Init(GraphRoot graphRoot) => root = graphRoot;
@@ -35,15 +31,7 @@ namespace Why.UI
         public override void OnLoaded(GraphRoot graphRoot)
         {
             canvas = UiFactory.CreateCanvas("Find", SortingOrder, transform);
-            search = new FrontierSearch(UiFactory.Rect(canvas.transform, "Content").Fill())
-            {
-                // on the way to the present: what was asked for is done on arrival
-                Lead = (way, more) =>
-                {
-                    HudViews.Lead(way, null);
-                    then = more;
-                }
-            };
+            search = new FrontierSearch(UiFactory.Rect(canvas.transform, "Content").Fill());
             // "find=war": the box open with a word typed in it ("_" for a blank); "find=none" closes it
             FrontierShots.Setting("find", v =>
             {
@@ -55,36 +43,35 @@ namespace Why.UI
         string word;
         bool asked;
 
-        void OnDestroy() => search?.Leave();
+        void OnDestroy()
+        {
+            search?.Leave();
+            // the way back to a past year goes with the scene
+            FrontierSearch.Stay();
+        }
 
         void LateUpdate()
         {
             if (search == null) return;
-            if (then != null && FrontierRoot.Here && !root.Rig.Flying)
-            {
-                Action now = then;
-                then = null;
-                now();
-            }
-
             bool quiet = LawUi.Quiet, portrait = ScreenLayout.IsPortrait, sheet = portrait && HudViews.Up, present = FrontierHud.Shown;
             Vector2 size = UiFactory.CanvasSize;
             float aside = Hud.ButtonsReach + 12, room = 0;
             if (!portrait)
             {
                 // in the present the three ways stand in the middle of the top; on the clock only the title stands at the left
-                float taken = present ? size.x * 0.5f + HalfOfWays : Titles + 12;
-                room = Mathf.Min(Width, Mathf.Max(present ? Least : 0, size.x - taken - aside));
+                float taken = present ? size.x * 0.5f + FrontierSearch.HalfOfWays : Titles + 12;
+                room = Mathf.Min(FrontierSearch.Width, Mathf.Max(present ? FrontierSearch.Least : 0, size.x - taken - aside));
             }
 
-            bool shown = !quiet && (portrait ? sheet || present : room >= Least && !HudViews.Up);
+            bool shown = !quiet && (portrait ? sheet || present : room >= FrontierSearch.Least && !HudViews.Up);
             if (canvas.enabled != shown)
             {
                 if (!shown) search.Leave();
                 canvas.enabled = shown;
             }
 
-            search.Usable = shown;
+            // the help lies over it: a box that opened under it would hold the keys unseen
+            search.Usable = shown && !Hud.HelpOpen;
             if (shown)
             {
                 (int, float, bool, bool, int) now = (ScreenLayout.Version, aside + room, sheet, present, Mathf.RoundToInt(size.x));
@@ -108,19 +95,23 @@ namespace Why.UI
             }
 
             search.Tick(GraphTime.Delta, !quiet);
-            // a slash where the box is not to be seen: upright the sheet comes, and the box with it
-            if (!shown && !quiet && portrait && search.Asked)
-            {
-                HudViews.Unfold();
-                opening = true;
-            }
-            else if (opening && shown && sheet)
+            // a slash where the box is not to be seen: upright the sheet comes and the box with it, wide the sheet goes and the box is there;
+            // where neither brings it the slash is forgotten
+            bool slash = search.Asked;
+            if (opening)
             {
                 opening = false;
-                search.Start();
+                if (shown) search.Start();
+            }
+            else if (slash && !shown && !quiet && !Hud.HelpOpen)
+            {
+                if (portrait) HudViews.Unfold();
+                else HudViews.Close();
+                opening = true;
             }
         }
 
+        /// <summary>In the last frame a slash asked for the box, and what stood in its way was sent off.</summary>
         bool opening;
 
         void Lay(Vector2 size, bool portrait, bool sheet, float room, float aside)
@@ -141,7 +132,7 @@ namespace Why.UI
             else
             {
                 float left = size.x - aside - room;
-                search.Place(new Vector2(left, 20), room, new Vector2(size.x - aside - Width, 62), Width, false, true);
+                search.Place(new Vector2(left, 20), room, new Vector2(size.x - aside - FrontierSearch.HitsWide, 62), FrontierSearch.HitsWide, false, true);
             }
         }
     }

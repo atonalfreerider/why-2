@@ -102,6 +102,13 @@ namespace Why.UI
             { "frontier", ("The present", 0, "everyone alive today") },
         };
 
+        /// <summary>What each view is called on the line, and the chapter it opens: by these words somebody looks for it.</summary>
+        internal static IEnumerable<(string id, string name)> Words()
+        {
+            foreach ((string name, string view, double _) in Chapters) yield return (view, name);
+            foreach (KeyValuePair<string, (string name, double at, string when)> k in Known) yield return (k.Key, k.Value.name);
+        }
+
         /// <summary>Where the tiers begin: life with the last common ancestor, humans with Homo sapiens (life_clades.json).</summary>
         const double LifeBegins = 4.2e9, HumansBegin = 3e5;
 

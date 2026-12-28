@@ -445,6 +445,13 @@ namespace Why.Figures
             return world != null && world.ById.TryGetValue(f.civ, out Civ c) ? StreamNames.NameIn(c, year, DeepTime.NowYear) : f.civ;
         }
 
+        /// <summary>Among whom somebody lived, in the middle of their life ("Romans"), and their stream by its whole name ("Amorites (Babylon)").</summary>
+        internal string[] Home(Figure f)
+        {
+            string then = StateAt(f, 0.5 * (f.born + f.End(DeepTime.NowYear)));
+            return world != null && world.ById.TryGetValue(f.civ, out Civ c) && c.Name != then ? new[] { then, c.Name } : new[] { then };
+        }
+
         /// <summary>The card's line under the name: the years, the role and the state of the year the light has reached.</summary>
         string Meta() => following.Years + "  ·  " + Roles.Word(following.role, following.id) + "  ·  " + cardState;
 

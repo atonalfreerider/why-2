@@ -51,7 +51,7 @@ namespace Why.Economy
             // again if it changes.
             Add("y1972", "The economy in 1972", Subtitle1972(), KeyCode.None, new Vector3(60, 22, y1972 - 30), 140, 24, 190);
             Add("strategy", "Companies spend too", "Where one large company's money went in its latest year: to suppliers, workers, the future, its owners and the state.",
-                KeyCode.None, new Vector3(150, 34, crest - 4), 150, 20, 150);
+                KeyCode.None, new Vector3(114, 20, crest - 8), 162, 29, 250);
             // The price of money and the edge of trade stand beyond the far side of the wave (HillMoneyLayer), seen from
             // beyond them so time runs left to right with the wave behind. The chart ends at the year on screen.
             float first = HillLandscape.Z(1950);
@@ -291,11 +291,20 @@ namespace Why.Economy
             (roads > 0 ? "The " + roads + " widest roads out, " + Mathf.RoundToInt(100 * share) + " of 100 dollars. " : "") +
             "Plates on each hill: rules bind it (steel), it shapes them (gold), ≈ judged by Jev, an AI.");
 
+        /// <summary>The key of the view of one firm's money (HillStrategyLayer), which says how much of what it pays its
+        /// suppliers the roads carry.</summary>
+        public static ViewKey StrategyKey(int suppliers, float share) => new ViewKey(
+            new (string, Color)[] { ("Suppliers", Amber), ("Workers", EconomyStyle.Wages), ("Investing so as not to fall behind", EconomyStyle.Fear),
+                ("Investing and advertising for new demand", EconomyStyle.Desire), ("Owners", EconomyStyle.Capital), ("Taxes and lobbying", EconomyStyle.Government) },
+            "One firm's money in a year, each road as wide as its dollars" +
+            (suppliers > 0 ? "; the " + suppliers + " largest supplying industries, " + Mathf.RoundToInt(100 * share) + " of 100 dollars to suppliers" : "") +
+            ". White arrows: which way the money moves it, ≈ judged by Jev, an AI.");
+
         /// <summary>The key of a view, or null for the views of the whole wave (the legend's own key); the present's carries its
         /// year's area scale (HillPresentLayer), and the landscape's is the legend's own with a line on its fences
         /// (<see cref="LandscapeKey"/>).</summary>
         public static ViewKey Key(string id) => id == HillSweepLayer.View && HillSweepLayer.On ? HillSweepLayer.Key :
-            id == "foundation" ? HillFoundationLayer.Key : id == HillRegimeLayer.View ? HillRegimeLayer.Key :
+            id == "foundation" ? HillFoundationLayer.Key : id == HillRegimeLayer.View ? HillRegimeLayer.Key : id == "strategy" ? HillStrategyLayer.Key :
             id == HillPresentLayer.View ? HillPresentLayer.Key : id == HillAdvantageLayer.View ? HillAdvantageLayer.Key : id == HillHistoryLayer.View ? HillHistoryLayer.Key :
             id == HillPoliticsLayer.View ? HillPoliticsLayer.Key : id == HillMomentsLayer.View ? LandscapeKey() : id != null && Keys.TryGetValue(id, out ViewKey k) ? k : null;
 
@@ -362,9 +371,6 @@ namespace Why.Economy
                 "Size: followers across Instagram, TikTok, YouTube and X (2025). Placed by who follows whom on Instagram. Rings: how many of the 1,139 most-followed accounts follow them. The loop: companies pay platforms, platforms pay creators, people give their attention."),
             ["roots"] = new ViewKey(Array.Empty<(string, Color)>(),
                 "Lines under the hills: what each industry buys from the others (US accounts, 2024); the wider the line, the more money a year."),
-            ["strategy"] = new ViewKey(new (string, Color)[] { ("Suppliers", Amber), ("Workers", EconomyStyle.Wages), ("Investing so as not to fall behind", EconomyStyle.Fear),
-                    ("Investing and advertising for new demand", EconomyStyle.Desire), ("Owners", EconomyStyle.Capital), ("Taxes and lobbying", EconomyStyle.Government) },
-                "White arrows: which way the money moves the company, as judged by an AI model (Jev)."),
             ["money"] = new ViewKey(new (string, Color)[] { ("Central bank rate", EconomyStyle.Capital), ("Mortgage rate", EconomyStyle.Desire), ("Government borrowing rate", EconomyStyle.Fear), ("Tariff on imports", EconomyStyle.Government) },
                 "Each line shows percent a year, left to right up to the year shown, starting with the first year of its data (some start later). The strip below: exports above its line, imports below, as shares of GDP on its own scale; hatched, the gap between them, a deficit financed from abroad or a surplus lent abroad. Moving squares are goods, dots the money paid for them."),
             ["mobility"] = new ViewKey(new (string, Color)[] { ("Climbed", EconomyStyle.Capital), ("Fell", EconomyStyle.Desire), ("Stayed", EconomyStyle.Government) },

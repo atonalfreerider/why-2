@@ -81,6 +81,7 @@ Shader "Why/PnAgent"
 
             half4 Frag(Varyings i) : SV_Target
             {
+                UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 if (i.first.w > 1.5)
                 {
                     float q = dot(i.first.xy, i.first.xy);

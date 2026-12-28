@@ -83,6 +83,7 @@ Shader "Why/PnRing"
 
             half4 Frag(Varyings i) : SV_Target
             {
+                UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 if (i.own.w > 1.5) return half4(Crown(i, i.own.w > 2.5) * _PnShow.x, 1);
                 float chance = PnHash(float2(i.share * 97, i.own.w * 31 + 3));
                 clip(_Look.x * 1.02 - 0.01 - chance);

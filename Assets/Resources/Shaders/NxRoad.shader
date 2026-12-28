@@ -117,6 +117,7 @@ Shader "Why/NxRoad"
 
             half4 Frag(Varyings i) : SV_Target
             {
+                UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 int kind = (int)(i.look.w + 0.5);
                 int which = (int)(i.look.x + 0.5);
                 // the blade belongs to no tier: it has the pale light of the curtain of the other tabs

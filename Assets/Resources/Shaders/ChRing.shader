@@ -99,6 +99,7 @@ Shader "Why/ChRing"
 
             half4 Frag(Varyings i) : SV_Target
             {
+                UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 // a stone of a few flat faces, each in one tone
                 float3 at = TransformObjectToWorld(i.away), n = WhyFacetNormal(at, _WorldSpaceCameraPos);
                 float tone = WhyFacetTone(n, at, _WorldSpaceCameraPos, 0.5, 0);

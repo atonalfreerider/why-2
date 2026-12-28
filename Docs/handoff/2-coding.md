@@ -92,8 +92,8 @@ Measured on 27 December 2026 on the owner's computer with nothing else running, 
 - **Nothing on the screen may change** when you make something faster: the same list before and after, compared picture by picture.
 
 ### The headset
-Never tried on a device since the redesign. `Tools/build-quest.sh` makes the APK; the owner has to put on the headset. Until then only `-xr -xrmenu` on the desktop shows its menu (list `hands.txt`). Known gaps: `FrCheck.shader` lacks the macros for two eyes;
-the pictures of the Tree, the rules and the heads were tuned for a flat screen.
+Never tried on a device since the redesign. `Tools/build-quest.sh` makes the APK; the owner has to put on the headset. Until then only `-xr -xrmenu` on the desktop shows its menu (list `hands.txt`). All 84 shaders carry the macros for two eyes; five that worked out their light in the pixel stage without asking which eye they draw for were mended on 27 December (read, not seen on a device). `FrCheck.shader` has none and needs none: it draws into the picture of a check, never for an eye.
+The pictures of the Tree, the rules and the heads were tuned for a flat screen.
 
 ## 6. Loose ends
 

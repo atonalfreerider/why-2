@@ -137,6 +137,7 @@ Shader "Why/LwClock"
 
             half4 Frag(Varyings i) : SV_Target
             {
+                UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 int which = (int)(i.look.x + 0.5);
                 // steel is grey blue (states, frames, the clock), white only what was measured
                 float3 tier = which == 3 ? float3(0.30, 0.38, 0.55) : which == 4 ? float3(0.66, 0.70, 0.78) : PnTier(i.look.x);

@@ -4,6 +4,7 @@
     python3 Tools/laws/check.py                 all eras; writes Tools/laws/results.json
     python3 Tools/laws/check.py planets stars   only these; writes nothing
     python3 Tools/laws/check.py planets --all   also prints the laws whose check is fine
+    python3 Tools/laws/check.py --table         the table of README.md, counted anew, and what else the pages say in numbers
 
 A law is an entry in eras/<era>.json and up to three functions in eras/<era>.py (@law, @check, @curve; see core.py). What a law
 foretells is never typed in: this program calls the function. An entry that breaks a rule of the book is reported and makes the
@@ -13,6 +14,7 @@ import importlib.util
 import json
 import math
 import os
+import statistics
 import sys
 import time
 
@@ -203,13 +205,42 @@ def run(eras, show_all=False, quiet=False):
     return entries, results, problems
 
 
+def times_off(r):
+    """How far off, in 100: the larger of the two numbers against the smaller, so that half and double miss by the same."""
+    a, b = sorted((abs(r["predicted"]), abs(r["measured"])))
+    return 0 if a == b else 100 * (b / a - 1) if a else math.inf
+
+
+def table(entries, results):
+    """The numbers README.md, THEORY-4.md and the handoff pages give of the book, on numbers a law was not fitted to."""
+    names = {era: name for era, name, _, _ in plan.ERAS}
+    tier_of = {era: tier for era, _, tier, _ in plan.ERAS}
+    missed = {}
+    for era in names:
+        if era not in entries:
+            print(f"| {names[era]} | | | | *waits, see below* |")
+            continue
+        grades = [x["grade"] for x in entries[era]]
+        v = [times_off(results[x["id"]]) for x in entries[era] if "predicted" in results[x["id"]] and not results[x["id"]]["fitted"]]
+        missed.setdefault(tier_of[era], []).extend(v)
+        weak = str(grades.count("model")) + "".join(f" + {n} {word}" for n, word in ((grades.count("conjecture"), "untried"), (grades.count("fell"), "fell")) if n)
+        print(f"| {names[era]} | {len(grades)} | {grades.count('law') + grades.count('rule')} | {weak} | {statistics.median(v):.0f} |")
+    for tier, v in missed.items():
+        print(f"{tier}: middle miss {statistics.median(v):.1f} in 100, {100 * sum(x <= 10 for x in v) / len(v):.0f} of 100 within a tenth ({len(v)} checks)")
+    every = [(era, x["grade"]) for era, laws in entries.items() for x in laws]
+    print(", ".join(f"{g}: {sum(1 for _, k in every if k == g)}" for g in GRADES))
+    print("laws never seen to fail, by tier:", ", ".join(f"{t} {sum(1 for era, k in every if k == 'law' and tier_of[era] == t)}" for t in missed))
+
+
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     every = [e for e, _, _, _ in plan.ERAS]
     for a in args:
         if a not in every:
             sys.exit(f"no era '{a}'. There are: {', '.join(every)}")
-    entries, results, problems = run(args or [e for e in every if e not in plan.WAITING], "--all" in sys.argv)
+    entries, results, problems = run(args or [e for e in every if e not in plan.WAITING], "--all" in sys.argv, "--table" in sys.argv)
+    if "--table" in sys.argv:
+        table(entries, results)
     n = sum(len(x) for x in entries.values())
     checked = [r for r in results.values() if "predicted" in r]
     print(f"\n{n} laws, {len(checked)} with a check, {sum(1 for r in checked if not r['fitted'])} of them on a number the law was not fitted to, "

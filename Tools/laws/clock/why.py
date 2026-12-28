@@ -1,6 +1,6 @@
 """Why the winner won: written on 27 December 2026 after the scores, from the second readers' work on each case. Not part of the plan, and no proof.
 
-For each clock: `moment` (the scene), `why` (one sentence for the screen), `more` (what stayed true and what broke), `turned` (what decided):
+For each clock: `moment` (the scene; it must hold for every year this clock can be set to), `why` (one sentence for the screen), `more` (what stayed true and what broke), `turned` (what decided):
 
     known    a number that decides was known from somewhere else than from the curve itself
     form     the winner has the right form: it knows how the thing behaves
@@ -49,10 +49,10 @@ WHY = {
     "yeast": dict(turned="form", held="half", moment="1913. Yeast grows in a flask of sugar water.",
                   why="The slowing down is in the curve early, and the ceiling it points to held.",
                   more="At a quarter of the way it already saw the ceiling. Doubling went on and on: 8,700 where 660 came. The numbers were smoothed before they were printed."),
-    "reindeer": dict(turned="drift", held="half", moment="1911. Twenty-five reindeer are set down on an island in the Bering Sea.",
+    "reindeer": dict(turned="drift", held="half", moment="An island in the Bering Sea. Twenty-five reindeer were set down here in 1911.",
                      why="Nobody won. The herd stood still, leapt to 2,046 and starved, and none of it could be read in the counts.",
                      more="What decided was the lichen they ate. It is not in the curve, so no curve could know."),
-    "flu-school": dict(turned="form", held="half", moment="January 1978. Three boys of 763 lie in bed.",
+    "flu-school": dict(turned="form", held="half", moment="January 1978. The flu goes round a school of 763 boys.",
                        why="It is the only law that can turn round: whoever has had it does not get it again.",
                        more="The number of boys tells it that the fever must end, not when. On the fourth and fifth day it was wrong; after the top it was the nearest, though still 1.4 to 2.2 times off."),
     "measles": dict(turned="form", held="half", moment="England, 1953 to 1965. Every other winter is a bad one.",
@@ -64,13 +64,13 @@ WHY = {
     "wolves": dict(turned="chance", held="half", moment="An island in Lake Superior with wolves and moose, counted since 1959.",
                    why="Nobody really won. The great swings came from outside: a sickness, a hard winter, wolves brought in by people.",
                    more="Knowing the moose helps a little to foretell the wolves, not the other way round."),
-    "bacteria": dict(turned="form", held="yes", moment="A flask in a laboratory, 5,000 generations after the start.",
+    "bacteria": dict(turned="form", held="yes", moment="A flask in a laboratory. Every day the bacteria get fresh food and breed on.",
                      why="Better can always be bettered a little: each gain makes the next one smaller, but there is no last one.",
                      more="The rival law named a best form four times, and four times the bacteria went past it. At two clocks it had fitted the past better."),
     "finches": dict(turned="known", held="half", moment="Two islands in the Galápagos, after a drought. Only some finches are left.",
                     why="How much the survivors differed, and how much of it is passed on, was known before the young hatched.",
                     more="It shows in the great changes only. Leave one drought out, and it is a draw."),
-    "moths": dict(turned="drift", held="half", moment="England, about 1970. The air grows clean, the dark moth stands out.",
+    "moths": dict(turned="drift", held="half", moment="England. The air grows clean, the dark moth stands out.",
                   why="The last few years were the best guide, because the force itself was growing.",
                   more="The law of selection has the right form. But the yearly loss went from 4 to 19 in 100, and a fit over fifteen years mixes the old force with the new."),
     "sea-life": dict(turned="drift", held="half", moment="Some moment in the last 450 million years. The seas are full of shells.",
@@ -79,7 +79,7 @@ WHY = {
     "genera": dict(turned="known", held="no", moment="1,500 kinds of shells and ammonites. Which will still be there in ten million years?",
                    why="Those that are old mostly belong to groups that last long.",
                    more="Not age protects, but the family. I had said that the widely spread last; the way 'still there' has to be counted hides whether that is true."),
-    "farming": dict(turned="chance", held="half", moment="8500 BCE. The first fields lie in the Near East.",
+    "farming": dict(turned="chance", held="half", moment="The first fields lie in the Near East, and they spread.",
                     why="A draw. One kilometre a year is right while the fields are on the move, and wrong before and after.",
                     more="The wave needs new land. When it reached the sea it had nowhere to go, and nobody had told the law."),
     "people-long": dict(turned="drift", held="no", moment="1700 to 1950. There are more people every year.",

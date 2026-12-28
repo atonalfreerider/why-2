@@ -5,6 +5,7 @@
 ```bash
 python3 Tools/laws/check.py                 # works every check out anew (about six seconds)
 python3 Tools/laws/check.py planets --all   # one era, law by law
+python3 Tools/laws/check.py --table         # the table below, counted anew
 ```
 
 | Era | Laws | Tested and held (law, rule) | Weaker | Middle miss in 100 |
@@ -28,7 +29,7 @@ python3 Tools/laws/check.py planets --all   # one era, law by law
 | People, firms and states today | 19 | 10 | 8 + 1 fell | 15 |
 | Machines that think | 13 | 5 | 7 + 1 fell | 76 |
 
-**The middle miss** is taken over the numbers a law was *not* fitted to: half the checks of that era missed by less. Over all of matter it is **3 in 100**, over all of life **20**, over all of mind **28**; within a tenth of the truth came 65, 37 and 30 of 100. The checks were picked by the people who wrote the entries, one for each law, so this
+**The middle miss** is taken over the numbers a law was *not* fitted to: half the checks of that era missed by less. A miss is how much larger the larger of the two numbers is, so half as much and twice as much miss by the same. Over all of matter it is **3 in 100**, over all of life **20**, over all of mind **28**; within a tenth of the truth came 65, 37 and 30 of 100. The checks were picked by the people who wrote the entries, one for each law, so this
 is a picture of the book and no measurement of nature.
 
 **What a grade means:** *law* tested to the last digit and never seen to fail where it applies (27) · *rule* holds on the whole, with a known miss, also on cases it was not made from (120) · *model* explains what was seen, its forecasts are mixed or untried (88) · *conjecture* nobody could test it (4) · *fell* tested and failed, kept because the failure teaches something (10).

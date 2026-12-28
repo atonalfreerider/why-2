@@ -83,12 +83,14 @@ function open(i, go) {
   $('which').value = i;
   document.querySelectorAll('.plate').forEach(g => g.classList.toggle('on', +g.dataset.i === i));
   $('moment').textContent = c.moment.replace(/ [^.?]*\?$/, '');
-  $('why').innerHTML = `<b>Nearest: ${esc(c.laws[0].name)}.</b> ${esc(c.why)}`;
+  // a law that was told part of what came is listed, but it made no forecast and is never named the nearest
+  const won = c.laws.find(l => !l.given) || c.laws[0];
+  $('why').innerHTML = `<b>Nearest: ${esc(won.name)}.</b> ${esc(c.why)}`;
   $('more').textContent = c.more || '';
   $('note').textContent = c.note || '';
   $('sources').innerHTML = 'Sources: ' + (c.sources || []).map(s => `${esc(s.what)}: ${/^https?:/.test(s.url || '') ? `<a href="${esc(s.url)}">${esc(s.source)}</a>` : esc(s.source)}`).join(' · ');
-  const best = Math.min(...c.laws.map(l => l.ratio)), end = Math.max(1.05, Math.min(2.5, Math.max(...c.laws.map(l => l.ratio))));
-  $('laws').innerHTML = c.laws.map(l => `<div class="law${l.ratio === best ? ' best' : ''}"><span>${esc(l.name)}</span><small>${esc(l.miss)}</small><div class="bar"><i style="width:${Math.min(1, l.ratio / end) * 100}%"></i><u style="left:${100 / end}%"></u></div></div>`).join('');
+  const end = Math.max(1.05, Math.min(2.5, Math.max(...c.laws.map(l => l.ratio))));
+  $('laws').innerHTML = c.laws.map(l => `<div class="law${l === won ? ' best' : ''}"><span>${esc(l.name)}${l.given ? '<em>, told what came: no forecast</em>' : ''}</span><small>${esc(l.miss)}</small><div class="bar"><i style="width:${Math.min(1, l.ratio / end) * 100}%"></i><u style="left:${100 / end}%"></u></div></div>`).join('');
   $('lawsNote').textContent = `How far off each was over ${c.forecasts === 1 ? 'the one forecast' : `all ${c.forecasts.toLocaleString('en-GB')} forecasts`}. The upright line is the best simple guess: ${c.simple}.`;
   const runs = c.runs || [];
   $('pull').hidden = runs.length < 2;

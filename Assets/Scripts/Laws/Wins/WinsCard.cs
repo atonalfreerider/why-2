@@ -13,10 +13,19 @@ namespace Why.Laws
     /// </summary>
     internal sealed class WinsCard : CardSheet
     {
-        const float Usual = 15.5f, Small = 14, Large = 17.5f, Aside = 20;
+        /// <summary>On a small window every letter has fewer points: there those of the card are larger, and it says less at first.</summary>
+        static float Larger => Mathf.Clamp(0.8f / Mathf.Max(0.1f, UiFactory.CanvasScale), 1, 1.16f);
 
-        /// <summary>So many tests are shown at first, the newest ones.</summary>
+        static float Usual => 15.5f * Larger;
+        static float Small => 14 * Larger;
+        static float Large => 17.5f * Larger;
+
+        const float Aside = 20;
+
+        /// <summary>So many tests are shown at first, the newest ones, and so many counts of a record.</summary>
         const int Newest = 3;
+
+        static int Counted => Larger > 1 ? 2 : 3;
 
         /// <summary>As light as a plate in the picture is that speaks for an idea, a mixed one, and one against it.</summary>
         static readonly Color White = new Color(0.93f, 0.95f, 1), Half = new Color(0.50f, 0.52f, 0.57f), Dark = new Color(0.23f, 0.24f, 0.28f);
@@ -111,25 +120,35 @@ namespace Why.Laws
         }
 
         /// <summary>A quiet head and what it is about; nothing where there is nothing to say.</summary>
-        float Part(string head, string says, float h, float width, float size = Usual, Color? tone = null)
+        float Part(string head, string says, float h, float width, float size = 0, Color? tone = null)
         {
             if (string.IsNullOrEmpty(says)) return h;
             h = Put(head, Small, FrontierUi.Quiet, h, width) + 2;
-            return Put(says, size, tone ?? FrontierUi.Plain, h, width) + 15;
+            return Put(says, size > 0 ? size : Usual, tone ?? FrontierUi.Plain, h, width) + 15;
         }
 
         float OfIdea(float width)
         {
             float h = Put("How well tested", Small, FrontierUi.Quiet, 0, width) + 2;
-            h = Put(WinsLayer.Tally(idea) + " \u00B7 " + book.grades[idea.grade], Large, FrontierUi.Bright, h, width) + 8;
-            // all its tests in one road, the oldest first, as in the rows of the picture
+            h = Put(WinsLayer.Tally(idea), Large, FrontierUi.Bright, h, width) + 8;
+            // all its tests in one road, the oldest first, as in the rows of the picture; below it the newest come first, so the road says its years
             int n = idea.tests.Length;
             if (n > 0)
             {
-                float step = Mathf.Min(34, (width + 4) / n);
-                for (int i = 0; i < n; i++) Bar(i * step, h, step - 4, 9, Tone(idea.tests[i]));
-                h += 22;
+                bool years = n > 1 && idea.tests[0].year > 0;
+                float own = years ? 2.7f * Small : 0, step = Mathf.Min(34, (width - 2 * own + 4) / n), high = 1.2f * Small;
+                if (years)
+                {
+                    Put(idea.tests[0].year.ToString(), Small, FrontierUi.Quiet, h, width);
+                    if (idea.tests[n - 1].year != idea.tests[0].year) Put(idea.tests[n - 1].year.ToString(), Small, FrontierUi.Quiet, h, width, own + n * step + 2);
+                }
+
+                for (int i = 0; i < n; i++) Bar(own + i * step, h + 0.5f * high - 4.5f, step - 4, 9, Tone(idea.tests[i]));
+                h += high + 6;
             }
+
+            // the tests are counted; the grade weighs them
+            h = Put("Judged from them all: " + book.grades[idea.grade], Usual, FrontierUi.Plain, h, width) + 11;
 
             int first = all ? 0 : Mathf.Max(0, n - Newest - (n == Newest + 1 ? 1 : 0));
             for (int i = n - 1; i >= first; i--)
@@ -141,11 +160,7 @@ namespace Why.Laws
                 h = Put(t.result, Usual, FrontierUi.Plain, h, width, Aside) + 10;
             }
 
-            if (n > Newest + 1) h = Link(all ? "less" : first + (first == 1 ? " older test \u203A" : " older tests \u203A"), Usual, FrontierUi.Bright, h, width, () =>
-            {
-                all = !all;
-                FrontierCards.AskAgain();
-            }, Aside) + 4;
+            if (n > Newest + 1) h = More(first, " older tests \u203A", h, width);
             h += 11;
             h = Part("The best case against it", idea.against, h, width);
             h = Part("What one would do by it", idea.deed, h, width, Large, FrontierUi.Bright);
@@ -156,6 +171,13 @@ namespace Why.Laws
             return h;
         }
 
+        /// <summary>The way to what the card does not show at first, and back.</summary>
+        float More(int many, string of, float h, float width) => Link(all ? "less" : many + of, Usual, FrontierUi.Bright, h, width, () =>
+        {
+            all = !all;
+            FrontierCards.AskAgain();
+        }, Aside) + 4;
+
         static Color Tone(WinsBook.Test t) => t.speaks > 0 ? White : t.speaks < 0 ? Dark : Half;
 
         static Action Opens(string url) => string.IsNullOrEmpty(url) ? (Action)null : () => Application.OpenURL(url);
@@ -164,17 +186,20 @@ namespace Why.Laws
         {
             // where nothing was counted, why there is no record
             float h = Put(voice.counts.Length > 0 ? "What was counted" : voice.why, voice.counts.Length > 0 ? Small : Usual, voice.counts.Length > 0 ? FrontierUi.Quiet : FrontierUi.Plain, 0, width) + 4;
-            foreach (WinsBook.Count c in voice.counts)
+            int shown = all || voice.counts.Length <= Counted + 1 ? voice.counts.Length : Counted;
+            for (int i = 0; i < shown; i++)
             {
+                WinsBook.Count c = voice.counts[i];
                 // solid where others counted, hollow where they counted themselves
                 Bar(0, h + 5, 13, 10, voice.grade == book.Records[0] ? White : Half);
                 if (c.home) Bar(2, h + 7, 9, 6, new Color(0.075f, 0.075f, 0.082f));
                 h = Put(c.Miss ? c.result + "  <color=#" + UiFactory.Hex(FrontierUi.Quiet) + ">how far off, 0 is best</color>" : c.result, Usual, FrontierUi.Bright, h, width, Aside) + 1;
                 h = Put(c.what, Small, FrontierUi.Quiet, h, width, Aside) + 1;
                 if (c.against.Length > 0) h = Put("Beside it: " + c.against, Small, FrontierUi.Quiet, h, width, Aside) + 1;
-                h = Link((c.home ? "Counted at home: " : "Counted by ") + c.by + (c.url.Length > 0 ? " \u203A" : ""), Small, FrontierUi.Quiet, h, width, Opens(c.url), Aside) + 13;
+                h = Link((c.home ? "Counted at home: " : "Counted by others: ") + c.by + (c.url.Length > 0 ? " \u203A" : ""), Small, FrontierUi.Quiet, h, width, Opens(c.url), Aside) + 13;
             }
 
+            if (voice.counts.Length > Counted + 1) h = More(voice.counts.Length - Counted, " more counts \u203A", h, width);
             if (voice.says.Length == 0) return h - 6;
             h = Put("What they say for the next half-year", Small, FrontierUi.Quiet, h + 4, width) + 4;
             foreach (WinsBook.Said s in voice.says)

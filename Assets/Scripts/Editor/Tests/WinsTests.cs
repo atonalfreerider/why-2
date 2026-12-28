@@ -59,15 +59,50 @@ namespace Why.Tests
         [Test]
         public void WhatCannotBeDrawnIsLeftOut()
         {
-            const string Head = "{\"grades\":{\"strong\":\"a\",\"fair\":\"b\",\"weak\":\"c\",\"fell\":\"d\"},\"records\":{\"good\":\"good\"},\"kinds\":{\"state\":\"S\",\"firm\":\"F\",\"person\":\"P\"},\"forecasters\":[],\"ideas\":[";
+            const string Head = "{\"grades\":{\"strong\":\"a\",\"fair\":\"b\",\"weak\":\"c\",\"fell\":\"d\"},\"records\":{\"good\":\"good\",\"mixed\":\"m\",\"poor\":\"p\",\"not scored\":\"n\"},\"kinds\":{\"state\":\"S\",\"firm\":\"F\",\"person\":\"P\"},\"forecasters\":[],\"ideas\":[";
             const string Whole = "{\"id\":\"x\",\"about\":\"firm\",\"name\":\"X\",\"grade\":\"fair\",\"tests\":[{\"who\":\"A\",\"year\":2020,\"result\":\"r\",\"for\":-1}]}";
             WinsBook b = WinsBook.Load(Head + Whole + "]}");
             Assert.AreEqual(1, b.ideas.Length);
             Assert.AreEqual(1, b.ideas[0].Against);
             LogAssert.Expect(LogType.Error, "[Why] " + WinsBook.Path + ": 'x' is left out, nobody knows its grade");
             Assert.AreEqual(0, WinsBook.Load(Head + Whole.Replace("fair", "good") + "]}").ideas.Length);
-            LogAssert.Expect(LogType.Error, "[Why] " + WinsBook.Path + ": no four grades and three kinds; the picture is left out");
+            LogAssert.Expect(LogType.Error, "[Why] " + WinsBook.Path + ": no four grades, four records and three kinds; the picture is left out");
             Assert.IsNull(WinsBook.Load("{}"));
+        }
+
+        [Test]
+        public void WhatIsNullInTheFileIsAsIfItWereNotThere()
+        {
+            const string Text = "{\"grades\":{\"strong\":\"a\",\"fair\":\"b\",\"weak\":\"c\",\"fell\":\"d\"},\"records\":{\"good\":\"g\",\"mixed\":\"m\",\"poor\":\"p\",\"not scored\":\"n\"},\"kinds\":{\"state\":\"S\",\"firm\":\"F\",\"person\":\"P\"},"
+                + "\"ideas\":[{\"id\":\"x\",\"about\":\"firm\",\"name\":\"X\",\"grade\":\"fair\",\"when\":null,\"url\":null,\"tests\":[{\"who\":\"A\",\"year\":2020,\"cases\":null,\"result\":\"r\",\"url\":null,\"for\":1},null]}],"
+                + "\"forecasters\":[{\"id\":\"y\",\"name\":\"Y\",\"grade\":\"good\",\"says\":null,\"counts\":[{\"by\":null,\"result\":\"r\",\"against\":null,\"measure\":null,\"url\":null}]}]}";
+            WinsBook b = WinsBook.Load(Text);
+            Assert.AreEqual("", b.ideas[0].when);
+            Assert.AreEqual("", b.ideas[0].tests.Single().cases);
+            Assert.AreEqual("", b.voices[0].counts.Single().against);
+            Assert.IsFalse(b.voices[0].counts.Single().Miss);
+            Assert.AreEqual(0, b.voices[0].says.Length);
+        }
+
+        [Test]
+        public void EveryRowStandsOnOneSheet([Values(40, 54, 71, 17, 1)] int of, [Values(1, 7, 8, 9, 14, 17)] int most)
+        {
+            int[] filled = Enumerable.Range(0, WinsSheets.Count(of, most)).SelectMany(k => Enumerable.Range(k * most, Mathf.Min(most, of - k * most))).ToArray();
+            CollectionAssert.AreEqual(Enumerable.Range(0, of), filled);
+            int[] even = WinsSheets.Even(of, most);
+            Assert.AreEqual(of, even.Sum());
+            Assert.LessOrEqual(even.Max() - even.Min(), 1);
+            Assert.LessOrEqual(even.Max(), most);
+        }
+
+        [Test]
+        public void AsManyRowsAsFit()
+        {
+            Assert.AreEqual(7, WinsSheets.Fit(454, 60, 9), "a short window that stands upright");
+            Assert.AreEqual(9, WinsSheets.Fit(562, 60, 9), "a phone");
+            Assert.AreEqual(1, WinsSheets.Fit(10, 60, 9), "one always");
+            Assert.AreEqual("17 of 59", WinsSheets.Says(16, 1, 59));
+            Assert.AreEqual("1 to 14 of 71", WinsSheets.Says(0, 14, 71));
         }
     }
 }

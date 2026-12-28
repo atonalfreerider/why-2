@@ -40,4 +40,10 @@ The same glass card as in "Six months": name; who and when; what it claims; "How
 
 ## Answer
 
-Built on 28 December 2026: "What holds" stands after "Six months", with the sieve at first glance, the three groups in rows, "In times of change", "Who was right" and a card for each idea and each forecaster, wide, at 1280 and upright. Three ways of standing were tried; plates that show their broad side to the light from the left won over blades that face the viewer and over plates lit from the head's side. Open: 24 of the 91 ideas called "more for it than against" have as many tests against them as for them, or more, and card and rows show both side by side.
+Built on 28 December 2026: "What holds" stands after "Six months", with the sieve at first glance, the three groups in rows, "In times of change", "Who was right" and a card for each idea and each forecaster, wide, at 1280 and upright. Three ways of standing were tried; plates that show their broad side to the light from the left won over blades that face the viewer and over plates lit from the head's side. Two who had not built it looked at it the same day, and what lay in the picture was mended: upright a name no longer lies over the rows, the card leaves one room of the sieve instead of a stack of lines, no row is lost between two sheets, every row on a wide screen says what its idea claims, plates of one grade are equally light, the search finds an idea by who had it.
+
+Open, all of it words in the data (`Tools/laws/wins/export.py`, `words.py`):
+- 24 of the 91 ideas called "more for it than against" have as many tests against them as for them, or more; 23 of the 42 called "hardly tested" have five tests or more. The picture now says that the word was judged from the tests and not counted. Two words that are true of all: "holds in part" and "weak so far".
+- Working notes on the cards: "own count (method: see own_test)" on 32 tests, "(t 2.1)" on 28, "(P2)" in 19 ideas, "(see return-to-average)" and the like in 5.
+- Numbers of forecasters without what they measure, and the line of the Superforecasters, whose 86 of 100 is by the card itself the count of the whole project and not theirs.
+- Advice in two voices: a command for firms and states, "One would ..." for persons.

@@ -49,6 +49,9 @@ namespace Why.Laws
             /// <summary>How much farther than by a hair a loose piece drifts: 0 as usual, 1 twice as far.</summary>
             public float Sway;
 
+            /// <summary>The chance of its facets, where they are to have none of their own (above 0): pieces that share it are equally light.</summary>
+            public float Same;
+
             public static Style Of(int tier, float bright = 1) => new Style { Tier = tier, Bright = bright, Dark = 1e6f, Id = -1, Lasts = 0.5f };
         }
 
@@ -90,6 +93,12 @@ namespace Why.Laws
             return ((seed >> 16) & 0x7fff) / 32767f;
         }
 
+        float Chance(in Style s)
+        {
+            float own = Chance();
+            return s.Same > 0 ? s.Same : own;
+        }
+
         void Vertex(Vector2 p, float near, Vector3 bary, Vector3 lit, float chance, in Style s)
         {
             at.Add(Place(p.x, p.y, near + s.Near));
@@ -104,7 +113,7 @@ namespace Why.Laws
         /// <summary>One facet of three corners. lit: 1 for each side (lying opposite to corner a, b, c) where the form turns.</summary>
         public void Tri(Vector2 a, float za, Vector2 b, float zb, Vector2 c, float zc, Vector3 lit, in Style s)
         {
-            float chance = Chance();
+            float chance = Chance(s);
             int k = at.Count;
             Vertex(a, za, new Vector3(1, 0, 0), lit, chance, s);
             Vertex(b, zb, new Vector3(0, 1, 0), lit, chance, s);
@@ -117,7 +126,7 @@ namespace Why.Laws
         /// <summary>A flat face of four corners in a ring; ab, bc, cd, da say which of its sides are lit edges.</summary>
         public void Quad(Vector2 a, float za, Vector2 b, float zb, Vector2 c, float zc, Vector2 d, float zd, bool ab, bool bc, bool cd, bool da, in Style s)
         {
-            float chance = Chance();
+            float chance = Chance(s);
             int k = at.Count;
             // the diagonal a c only divides the face
             Vector3 first = new Vector3(bc ? 1 : 0, 0, ab ? 1 : 0), second = new Vector3(cd ? 1 : 0, da ? 1 : 0, 0);

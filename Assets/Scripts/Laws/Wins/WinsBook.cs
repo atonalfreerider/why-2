@@ -85,14 +85,15 @@ namespace Why.Laws
         /// <summary>Reads the file. Null where there is none; an idea or a voice that lacks what the picture needs is left out and named in the log.</summary>
         public static WinsBook Load(string text)
         {
-            WinsBook b = string.IsNullOrEmpty(text) ? null : JsonConvert.DeserializeObject<WinsBook>(text);
+            // what stands there as null is as if it were not there: every field keeps what it has before anything is read
+            WinsBook b = string.IsNullOrEmpty(text) ? null : JsonConvert.DeserializeObject<WinsBook>(text, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
             if (b == null) return null;
             b.Grades = Keys(b.grades);
             b.Records = Keys(b.records);
             b.Kinds = Keys(b.kinds);
-            if (b.Grades.Length != 4 || b.Kinds.Length != 3 || b.ideas == null || b.voices == null)
+            if (b.Grades.Length != 4 || b.Records.Length != 4 || b.Kinds.Length != 3 || b.ideas == null || b.voices == null)
             {
-                Debug.LogError("[Why] " + Path + ": no four grades and three kinds; the picture is left out");
+                Debug.LogError("[Why] " + Path + ": no four grades, four records and three kinds; the picture is left out");
                 return null;
             }
 

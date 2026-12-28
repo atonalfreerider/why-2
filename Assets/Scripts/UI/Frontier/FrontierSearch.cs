@@ -360,6 +360,7 @@ namespace Why.UI
                     Entry e = Add(p.Name, Said(list.Key), p);
                     e.Late = list.Key == "event" || list.Key == "path";
                     e.Size = float.IsNaN(p.Steps) ? 0 : p.Steps;
+                    if (p.Also != null) e.Folded = Fold(p.Name + " | " + p.Also);
                     // a law is found by its name, its title and who found it, and says whose it is
                     if (p.Data is Why.Laws.Law law)
                     {

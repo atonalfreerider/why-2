@@ -49,7 +49,7 @@ namespace Why.Laws
         {
             if (tall)
             {
-                GlanceUpright(room, e);
+                GlanceUpright(room);
                 return;
             }
 
@@ -68,6 +68,9 @@ namespace Why.Laws
 
             for (int k = 0; k < 3; k++) floors[k] = room.y + (k + 1) * storey - Front;
             float most = 0.50f * storey;
+
+            for (int r = 0; r < 4; r++) (roomFrom[3 - r], roomTo[3 - r]) = (from[r] - 8, to[r] - 2);
+            if (carded <= 0) Word("The whiter, the better tested. The taller, the more tests.", 15, FrontierUi.Quiet, new Vector2(room.x, room.yMax + 20), FromLeft);
 
             // the floors, a slab for each room, and their names
             for (int k = 0; k < 3; k++)
@@ -119,6 +122,7 @@ namespace Why.Laws
                         float turned = grade == 2 ? 9 + 7 * Own(t.Index, 0.618034f) : grade == 1 ? 3 * (Own(t.Index, 0.618034f) - 0.5f) : 0;
                         Vector2 own = new Vector2(-15, -7.2f);
                         Stand(new Vector2(x, ground) - 0.5f * own, high, thick, turned, own, 8, -0.5f * Far + 4, s);
+                        if (grade == 2) Forward(t, new Vector2(x, ground) - 0.5f * own, high, thick, turned, own, 8, -0.5f * Far + 4);
                         float r0 = turned * Mathf.Deg2Rad;
                         t.A = new Vector2(x - 4, ground - 2);
                         t.B = t.A + high * new Vector2(Mathf.Sin(r0), -Mathf.Cos(r0));
@@ -133,28 +137,55 @@ namespace Why.Laws
             PlaceHead(new Vector2(right + 0.58f * zone, floors[1] + half.y - 0.80f * most), 0.94f * storey);
         }
 
-        /// <summary>The names that stand there at first: over the fallen in the middle, over the others as flags, the longest at the left and highest.</summary>
+        /// <summary>
+        /// Those that lean cover one another: the one the pointer is on stands before the others, whole, as long as the pointer is there. As
+        /// light as the shader makes what the pointer is on, for it does not count as that itself.
+        /// </summary>
+        void Forward(Thing t, Vector2 foot, float high, float thick, float lean, Vector2 deep, float far, float near)
+        {
+            ClockMesh.Style s = White(3.2f * Light[Book.Grade(t.Idea)], ClockMesh.ComesWith(t.Index));
+            Stand(foot, high, thick, lean, deep, far, near + 14, s);
+        }
+
+        /// <summary>
+        /// The names that stand there at first: over the others as flags, the longest at the left and highest; over the fallen the one at the
+        /// right highest, so that no line down to a plate passes through a name. The lines are gone while the pointer is on another plate, for
+        /// they would run through the words that stand there then.
+        /// </summary>
         void Flags(List<Thing> all, int grade, float ground, float most, float from, float to)
         {
             List<Thing> named = all.FindAll(t => t.Idea.first);
             const float Size = 16.5f, Line = 22;
-            for (int j = 0; j < named.Count; j++)
+            // clear of the post of the gate
+            float right = to - 9;
+            for (int j = named.Count - 1; j >= 0; j--)
             {
                 Thing t = named[j];
                 Action open = () => FrontierState.Picked = t.Pick;
                 if (grade == 3)
                 {
-                    // over its pieces, but between the names of the floors and the gate; one line higher than the next, so that none meets another
-                    float half = 0.5f * Wide(t.Name, Size), own = 0.5f * (t.A.x + t.B.x), x = Mathf.Clamp(own, from - 34 + half, to + 2 - half), y = ground - 80 - (named.Count < 3 ? named.Count - 1 - j : j == 1 ? 2 : j == 0 ? 1 : 0) * Line;
+                    float half = 0.52f * Wide(t.Name, Size), own = 0.5f * (t.A.x + t.B.x), x = Mathf.Min(Mathf.Max(own, from - 34 + half), right - half), y = ground - 80 - j * Line;
                     Hair(new Vector2(own, y + 11), new Vector2(own, Mathf.Min(t.A.y, t.B.y) - 28), 0.55f, ClockMesh.OnlyWith(t.Index));
-                    Word(t.Name, Size, Inks[0], new Vector2(x, y), Centred, t.Index, 4, open);
+                    First(t, Size, Inks[0], new Vector2(x, y), Centred, open);
+                    // the next one ends before this line
+                    right = own - 8;
                     continue;
                 }
 
                 float at = t.B.x + 1, line = ground - most - 16 - (named.Count - 1 - j) * Line;
                 Hair(new Vector2(at, line + 9), new Vector2(at, t.B.y - 6), 0.55f, ClockMesh.OnlyWith(t.Index));
-                Word(t.Name, Size, Inks[grade], new Vector2(Mathf.Max(from - 6, at - 30), line), FromLeft, t.Index, 4, open);
+                // the uppermost has nothing at its left but the gate, and begins further from the head
+                First(t, Size, Inks[grade], new Vector2(Mathf.Max(from + 5, at - (j == 0 ? 50 : 30)), line), FromLeft, open);
             }
+        }
+
+        /// <summary>Which of the words are the names that stand there at first.</summary>
+        readonly List<int> fourteen = new List<int>();
+
+        void First(Thing t, float size, Color tone, Vector2 at, Vector2 pivot, Action open)
+        {
+            fourteen.Add(says.Count);
+            Word(t.Name, size, tone, at, pivot, t.Index, 0, open);
         }
 
         /// <summary>An idea that fell: its plate lies there broken, in one of three ways: over its own stump, fallen in on itself, or flat and torn through.</summary>
@@ -232,27 +263,73 @@ namespace Why.Laws
             }
         }
 
-        /// <summary>The name of what the pointer is on, over it, and how its tests came out; those that have their name there need none.</summary>
+        /// <summary>
+        /// The name of what the pointer is on and how its tests came out: over it, or upright, where the rows are close, in the place of the word
+        /// of its room. Those that have their name there need none. The names that stand there at first stay, but for those it would touch.
+        /// </summary>
         void Named(Thing t)
         {
             bool tall = ScreenLayout.IsPortrait;
-            if (t == null || !t.Stands || page != Page.Glance || t.Idea.first && carded <= 0)
+            if (page == Page.Rows && t != null && t.Stands)
             {
-                if (page != Page.Rows || t == null || !t.Stands) Tell(default);
-                else Claim(t);
+                Claim(t);
                 return;
             }
 
-            string says = t.Name + (tall ? "  " : "\n<size=86%>") + Quietly(Tally(t.Idea)) + (tall ? "" : "</size>");
-            float size = tall ? 14 : 18, half = 0.5f * (tall ? Wide(t.Name, size) + Wide(Tally(t.Idea), size) : Wide(t.Name, size)) + 8, wide = UiFactory.CanvasSize.x;
-            float x = Mathf.Clamp(0.5f * (t.A.x + t.B.x), half + HudKit.Margin, wide - half - HudKit.Margin), y = Mathf.Min(t.A.y, t.B.y);
+            if (t == null || !t.Stands || page != Page.Glance || t.Idea.first && carded <= 0)
+            {
+                Tell(default);
+                GiveWay(default, -1);
+                return;
+            }
+
+            float size = tall ? 14 : 18, half = 0.54f * Mathf.Max(Wide(t.Name, size), Wide(Tally(t.Idea), size));
+            if (tall)
+            {
+                int grade = Book.Grade(t.Idea);
+                Vector2 at = roomAt[grade];
+                Tell(Saying(t.Name + "  " + Quietly(Tally(t.Idea)), alone >= 0 ? 15 : size, FrontierUi.Bright, at, FromLeft));
+                GiveWay(new Rect(at.x, at.y - 9, 1.1f * Wide(t.Name + "  " + Tally(t.Idea), size), 18), grade);
+                return;
+            }
+
+            // between the gates of its room, or in the middle of it where the name is as long as that
+            int own = Book.Grade(t.Idea);
+            float least = roomFrom[own] + half, last = roomTo[own] - half, x = least < last ? Mathf.Clamp(0.5f * (t.A.x + t.B.x), least, last) : 0.5f * (least + last), y = Mathf.Min(t.A.y, t.B.y);
+            x = Mathf.Clamp(x, half + HudKit.Margin, UiFactory.CanvasSize.x - half - HudKit.Margin);
             // over whatever stands beside it on its floor, too: letters on plates could not be read
             foreach (Thing u in things)
             {
-                if (u.Stands && Book.Kind(u.Idea) == Book.Kind(t.Idea) && Mathf.Abs(u.A.y - t.A.y) < 30 && Mathf.Abs(u.B.x - x) < half + 8) y = Mathf.Min(y, u.B.y);
+                if (u.Stands && Book.Kind(u.Idea) == Book.Kind(t.Idea) && Mathf.Abs(u.A.y - t.A.y) < 30 && Mathf.Abs(u.B.x - x) < half + 16) y = Mathf.Min(y, u.B.y);
             }
 
-            Tell(Saying(says, size, FrontierUi.Bright, new Vector2(x, y - (tall ? 5 : 12)), Standing));
+            Tell(Saying(t.Name + "\n<size=86%>" + Quietly(Tally(t.Idea)) + "</size>", size, FrontierUi.Bright, new Vector2(x, y - 12), Standing));
+            GiveWay(new Rect(x - half - 10, y - 58, 2 * half + 20, 50), -1);
+        }
+
+        /// <summary>From where to where each room reaches on a wide screen, by its grade.</summary>
+        readonly float[] roomFrom = new float[4], roomTo = new float[4];
+
+        /// <summary>The names under these words, and the word of this room, are gone while the words stand there.</summary>
+        void GiveWay(Rect words, int room)
+        {
+            foreach (int i in fourteen)
+            {
+                float wide = 1.1f * Wide(says[i].Text, says[i].Size), high = 1.1f * says[i].Size;
+                Hide(i, words.width > 0 && words.Overlaps(new Rect(says[i].At.x - says[i].Pivot.x * wide, says[i].At.y - 0.5f * high, wide, high)));
+            }
+
+            for (int k = 0; k < roomSay.Length; k++)
+            {
+                if (roomSay[k] >= 0) Hide(roomSay[k], k == room);
+            }
+
+            void Hide(int i, bool hidden)
+            {
+                MonthsLayer.Say say = says[i];
+                say.When = hidden ? 4 : 0;
+                says[i] = say;
+            }
         }
 
         /// <summary>How the tests of an idea came out.</summary>
@@ -362,10 +439,12 @@ namespace Why.Laws
             if (runs)
             {
                 float s = t * t * (3 - 2 * t);
-                Vector2 a = things[sparkOf].B, b = headAt + new Vector2(-0.30f * headHigh, 0), c = new Vector2(0.5f * (a.x + b.x), Mathf.Min(a.y, b.y) - (ScreenLayout.IsPortrait ? 30 : 64));
+                // it leaves the top of its plate and comes in level with the eye
+                bool tall = ScreenLayout.IsPortrait;
+                Vector2 a = things[sparkOf].B, b = headAt + new Vector2(-0.30f * headHigh, 0), c = new Vector2(Mathf.Lerp(a.x, b.x, 0.45f), b.y - (tall ? 8 : 26));
                 Vector2 At(float q) => (1 - q) * (1 - q) * a + 2 * q * (1 - q) * c + q * q * b;
                 Vector2 now = At(s), way = At(Mathf.Min(1, s + 0.02f)) - At(Mathf.Max(0, s - 0.02f));
-                float size = Mathf.Min(1, 6 * Mathf.Min(t, 1 - t)) * (UiFactory.CanvasSize.y > 0 ? 1080 / UiFactory.CanvasSize.y : 1) * (ScreenLayout.IsPortrait ? 0.45f : 1);
+                float size = Mathf.Min(1, Mathf.Min(0.4f + 6 * t, 10 * (1 - t))) * (UiFactory.CanvasSize.y > 0 ? 1080 / UiFactory.CanvasSize.y : 1) * (tall ? 0.45f : 1);
                 spark.transform.localPosition = mesh.Place(now.x, now.y, 30);
                 spark.transform.localRotation = Quaternion.Euler(0, 0, -Mathf.Atan2(way.y, way.x) * Mathf.Rad2Deg);
                 spark.transform.localScale = new Vector3(size, size, size);

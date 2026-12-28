@@ -96,6 +96,17 @@ namespace Why.Laws
         int sheet, shownChosen, shownSheet;
 
         readonly int[] turned = new int[3];
+
+        /// <summary>The first row that is shown, of the rows and of each kind in times of change; -1 before anything was laid out.</summary>
+        int foremost = -1;
+
+        readonly int[] foremostOf = { -1, -1, -1 };
+
+        /// <summary>Upright, with the card of an idea up, the sieve gives way to the one room the idea stands in: its grade, else -1.</summary>
+        int alone = -1;
+
+        /// <summary>The columns begin with their first sheet when the page that is asked for comes.</summary>
+        bool afresh;
         readonly ClockMesh mesh = new ClockMesh();
         Transform picture;
         Mesh cut;
@@ -134,7 +145,7 @@ namespace Why.Laws
                 string kind = own < 0 ? Kind : VoiceKind, id = "holds:" + (own < 0 ? t.Idea.id : t.Voice.id);
                 t.Pick = new Pick { Kind = kind, Id = id, Name = t.Name, Data = t, Stand = () => World(Under(t)), Named = () => true, AtName = Nowhere };
                 // found by its name it opens this picture first, from wherever one is
-                t.Found = new Pick { Kind = kind, Name = t.Name, Clicked = () => Go(t) };
+                t.Found = new Pick { Kind = kind, Name = t.Name, Also = t.Idea?.who, Clicked = () => Go(t) };
                 things[i] = t;
                 FrontierPicks.Add(this, t.Pick, 3, 0, float.PositiveInfinity, () => Open && t.Stands && NextStage.Alone, Mode.Next);
             }
@@ -179,8 +190,9 @@ namespace Why.Laws
             });
             FrontierShots.Setting("winsheet", v =>
             {
-                sheet = int.Parse(v, System.Globalization.CultureInfo.InvariantCulture) - 1;
+                sheet = Mathf.Max(0, int.Parse(v, System.Globalization.CultureInfo.InvariantCulture) - 1);
                 for (int k = 0; k < turned.Length; k++) turned[k] = sheet;
+                afresh = false;
                 dirty = true;
             });
             FrontierShots.Setting("idea", v => Ask(v, true));
@@ -233,6 +245,7 @@ namespace Why.Laws
 
         string score;
         Page scored = (Page)(-1);
+        bool scoredTall;
 
         /// <summary>The grey line under the title. Once one is asked about, the path to it stands there.</summary>
         string INextView.Score
@@ -241,14 +254,17 @@ namespace Why.Laws
             {
                 if (Appear <= 0 || Its(FrontierState.Picked)) return "";
                 Page now = Wanted();
-                if (now == scored) return score;
-                scored = now;
+                bool tall = ScreenLayout.IsPortrait;
+                if (now == scored && tall == scoredTall) return score;
+                (scored, scoredTall) = (now, tall);
+                // one line on a wide screen, for the words of the rooms stand close under it, and two upright
                 return score = now switch
                 {
-                    Page.Glance => Book.ideas.Length + " ideas on why states, firms and persons win. The whiter, the better tested. The taller, the more tests.",
-                    Page.Rows => "Each plate is a test, the oldest first. White speaks for the idea, dark against it.",
+                    Page.Glance => "Of " + Book.ideas.Length + " ideas on why states, firms and persons win, " + Many(0) + " are well tested. Some of the best known fell.",
+                    Page.Rows => tall ? "White plates are tests that speak for the idea, dark ones against it. The word at the right was judged from them."
+                        : "Each plate is a test, the oldest first. White speaks for the idea, dark against it. The word at the right was judged from them, not counted.",
                     Page.Change => "What one would do while techniques, markets and rules change. The whiter, the better tested.",
-                    _ => Book.voices.Length + " who foretell. Each plate is a count of what came true, hollow where they counted it themselves."
+                    _ => Book.voices.Length + " who foretell. Each plate is one check of their record, hollow where they made it themselves."
                 };
             }
         }
@@ -280,6 +296,9 @@ namespace Why.Laws
             if (FrontierState.Picked != null) FrontierState.Picked = null;
             chosen = k;
             sheet = 0;
+            // the page that is still there goes as it stands; only one that stays is laid out anew here
+            afresh = k != shownChosen;
+            if (afresh) return;
             Array.Clear(turned, 0, turned.Length);
             dirty = true;
         }
@@ -394,7 +413,7 @@ namespace Why.Laws
                 since = time = 0;
                 turn = 1;
                 if (here) NextStage.Look(rig, Pose());
-                (page, shownChosen, shownSheet) = (want, chosen, sheet);
+                (page, shownChosen, shownSheet, afresh) = (want, chosen, sheet, false);
                 dirty = true;
             }
 
@@ -405,12 +424,17 @@ namespace Why.Laws
             Appear = still ? here ? 1 : 0 : Mathf.MoveTowards(Appear, here && (arrived || Appear > 0) ? 1 : 0, dt / (here ? 0.3f : 0.2f));
 
             // another of its pictures: the one that is there goes, then the other comes
-            bool other = chosen != shownChosen || sheet != shownSheet;
+            int room = want == Page.Glance && ScreenLayout.IsPortrait && FrontierState.Picked?.Data is Thing { Idea: not null } of ? Book.Grade(of.Idea) : -1;
+            bool anew = chosen != shownChosen || sheet != shownSheet, other = anew || room != alone;
             turn = still ? 1 : Mathf.MoveTowards(turn, other ? 0 : 1, dt / (other ? 0.14f : 0.2f));
             if (other && (still || turn <= 0 || Appear <= 0))
             {
-                (page, shownChosen, shownSheet) = (want, chosen, sheet);
-                time = 0;
+                if (afresh) Array.Clear(turned, 0, turned.Length);
+                afresh = false;
+                if (anew) (foremost, foremostOf[0], foremostOf[1], foremostOf[2]) = (-1, -1, -1, -1);
+                (page, shownChosen, shownSheet, alone) = (want, chosen, sheet, room);
+                // from the sieve to one of its rooms and back nothing is built up again
+                if (anew) time = 0;
                 carded = Its(FrontierState.Picked) ? 1 : 0;
                 dirty = true;
             }
@@ -477,6 +501,7 @@ namespace Why.Laws
             DrawHead(false, 0);
             // the next time it opens at a glance
             chosen = sheet = 0;
+            alone = foremost = foremostOf[0] = foremostOf[1] = foremostOf[2] = -1;
             Array.Clear(turned, 0, turned.Length);
             foreach (Thing t in things) t.Stands = false;
         }
@@ -492,6 +517,8 @@ namespace Why.Laws
             bool tall = ScreenLayout.IsPortrait, asked = Its(FrontierState.Picked);
             mesh.Begin(canvas, StageHigh);
             says.Clear();
+            fourteen.Clear();
+            Array.Fill(roomSay, -1);
             foreach (Thing t in things)
             {
                 t.Stands = false;
@@ -502,15 +529,20 @@ namespace Why.Laws
             hot = -2;
             look.SetFloat(UnitId, 0.5f * Unit);
             look.SetFloat(OthersId, Others);
-            HudKit.SafeInsets(UiFactory.CanvasScale, out float below, out float above);
-            // under the heading, over the groups and the row; upright the grey lines give way to the path once one is asked about
-            float top = tall ? (asked ? 198 : 224) + above : 166, foot = canvas.y - (tall ? 150 + below + extra + 34 : 176);
             float e = carded * carded * (3 - 2 * carded);
-            Rect room = tall ? new Rect(14, top, canvas.x - 28, (cardTop > 0 ? Mathf.Lerp(foot, Mathf.Min(foot, canvas.y - cardTop - 12), carded) : foot) - top)
-                : new Rect(HudKit.Margin, top, canvas.x - 2 * HudKit.Margin - e * (card.Wide + 34), foot - top);
+            Rect free = Free(tall), room = free;
+            if (!tall) room.width -= e * (card.Wide + 34);
+            else
+            {
+                // the grey lines give way to the path once one is asked about, and the card comes up from below
+                if (asked) room.yMin -= 26;
+                if (cardTop > 0) room.yMax = Mathf.Lerp(room.yMax, Mathf.Min(room.yMax, canvas.y - cardTop - 12), carded);
+            }
+
             switch (page)
             {
-                case Page.Glance: Glance(room, tall, e); break;
+                case Page.Glance when tall && alone >= 0: RoomUpright(room, alone); break;
+                case Page.Glance: Glance(tall ? free : room, tall, e); break;
                 case Page.Rows: Rows(room, tall); break;
                 case Page.Change: Change(room, tall); break;
                 default: Voices(room, tall); break;
@@ -520,8 +552,27 @@ namespace Why.Laws
             reshaped = false;
         }
 
-        /// <summary>On a window that was turned another number of rows stands on a sheet: the one that is asked about stays on the sheet that is shown.</summary>
-        int Kept(int at, int asked, int most) => reshaped && asked >= 0 ? asked / most : at;
+        /// <summary>The room under the heading, over the groups and the row, while no card is up.</summary>
+        Rect Free(bool tall)
+        {
+            Vector2 canvas = UiFactory.CanvasSize;
+            HudKit.SafeInsets(UiFactory.CanvasScale, out float below, out float above);
+            float side = tall ? 14 : HudKit.Margin, top = tall ? 224 + above : 166, foot = canvas.y - (tall ? 150 + below + NextBar.RowExtra + 34 : 176);
+            return new Rect(side, top, canvas.x - 2 * side, foot - top);
+        }
+
+        /// <summary>On a window that was turned another number of rows stands on a sheet: the one that is asked about, or else the first that was shown, stays there.</summary>
+        int Kept(int at, int asked, int most, int first) => !reshaped ? at : asked >= 0 ? asked / most : first >= 0 ? first / most : at;
+
+        /// <summary>The first that was shown stays the first as long as it is on the sheet: a window turned and turned back shows what it showed.</summary>
+        static int Held(int first, int begin, int many) => first >= begin && first < begin + many ? first : begin;
+
+        /// <summary>This sheet is shown now, and unless another was asked for meanwhile it is the one that is asked for.</summary>
+        void Turned(int at)
+        {
+            if (chosen == shownChosen && sheet == shownSheet) sheet = at;
+            shownSheet = at;
+        }
 
         /// <summary>The words beside what the pointer is on; none while it has no text.</summary>
         void Tell(MonthsLayer.Say say)

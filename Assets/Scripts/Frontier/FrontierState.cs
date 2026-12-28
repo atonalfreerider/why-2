@@ -30,6 +30,9 @@ namespace Why.Frontier
 
         public string Name;
 
+        /// <summary>Other words by which the search finds it: whose it is, how else it is called (null: only its name).</summary>
+        public string Also;
+
         /// <summary>The zone it belongs to (index), -1 when none.</summary>
         public int Zone = -1;
 

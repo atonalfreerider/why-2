@@ -10,7 +10,7 @@ namespace Why.Laws
     public sealed partial class WinsLayer
     {
         /// <summary>The light of a plate by how well it is tested, from the well tested to the fallen; and how white the letters of its name are.</summary>
-        static readonly float[] Light = { 6.5f, 1.25f, 0.36f, 0.34f };
+        static readonly float[] Light = { 6.5f, 0.92f, 0.36f, 0.34f };
 
         static readonly Color[] Inks = { Grey(1), Grey(0.80f), Grey(0.66f), Grey(0.60f) };
 
@@ -21,6 +21,17 @@ namespace Why.Laws
             ClockMesh.Style s = ClockMesh.Style.Of(ClockMesh.White, bright);
             s.Id = id;
             return s;
+        }
+
+        /// <summary>The vignette as <see cref="GraphRoot"/> sets it: how strong, how soft.</summary>
+        const float RimStrong = 0.32f, RimSoft = 0.45f;
+
+        /// <summary>How much of its light the darker rim of the frame leaves at a place on the screen, 0 to 1.</summary>
+        static float Rim(Vector2 at)
+        {
+            if (GraphRoot.Instance.Rig.XrOrigin != null) return 1;
+            Vector2 canvas = UiFactory.CanvasSize, off = 3 * RimStrong * new Vector2(at.x / canvas.x - 0.5f, at.y / canvas.y - 0.5f);
+            return Mathf.Pow(Mathf.Clamp01(1 - off.sqrMagnitude), 5 * RimSoft);
         }
 
         static ClockMesh.Style Steel(float bright)

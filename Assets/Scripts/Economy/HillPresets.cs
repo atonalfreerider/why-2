@@ -42,7 +42,7 @@ namespace Why.Economy
             Add("foundation", "Government, the bedrock", "Federal spending as the bedrock under every hill, in layers by what it pays for; taxes flow in, and programs flow out to people.", KeyCode.Alpha9, new Vector3(100, -6, crest - 16), 168, 9, 205);
             Add("companies", "Companies live and die", "Each line is a company's life on its industry's ridge, rising with its market value; × marks a failure, ○ a takeover.", KeyCode.Alpha0, new Vector3(95, 16, axis - 78), 104, 14, 235);
             Add("social", "Attention above capital", "The most-followed Americans (followers across platforms, 2025) float above the economy, placed by who follows whom on Instagram.", KeyCode.None, new Vector3(95, 70, crest - 10), 150, 18, 175);
-            Add("roots", "Industries depend on each other", "Lines under the hills join each industry to the ones it buys from; the wider the line, the more money a year.", KeyCode.None, new Vector3(100, 10, crest - 16), 150, 34, 190);
+            Add("roots", "Industries depend on each other", "Roads join the industries that buy the most from one another; the wider the road, the more money a year.", KeyCode.None, new Vector3(100, 10, crest - 16), 150, 34, 190);
             Add("betrayal", "One betrayal", "One group cheats a partner that trusted it. Play the rounds: roads turn rose where others strike back and blue again where they forgive.", KeyCode.None, new Vector3(90, 20, crest - 14), 150, 46, 150);
             // Aimed high enough that today's crest, outlined over 1972's (HillWaveLayer), stays below the title: its tech end,
             // highest and furthest up the hillside, stands about 150 px down at 1920x1080, right of the What if? chip (aimed 10
@@ -288,7 +288,7 @@ namespace Why.Economy
         /// year's area scale (HillPresentLayer).</summary>
         public static ViewKey Key(string id) => id == HillSweepLayer.View && HillSweepLayer.On ? HillSweepLayer.Key :
             id == HillPresentLayer.View ? HillPresentLayer.Key : id == HillAdvantageLayer.View ? HillAdvantageLayer.Key : id == HillHistoryLayer.View ? HillHistoryLayer.Key :
-            id == HillPoliticsLayer.View ? HillPoliticsLayer.Key : id == "society" || id == "betrayal" ? Encounters() : id != null && Keys.TryGetValue(id, out ViewKey k) ? k : null;
+            id == HillPoliticsLayer.View ? HillPoliticsLayer.Key : id == "society" || id == "betrayal" ? Encounters() : id == "roots" ? SupplyKey() : id != null && Keys.TryGetValue(id, out ViewKey k) ? k : null;
 
         /// <summary>The first year the attention cloud is drawn on the wave: Instagram's, whose follows place its stars (the
         /// cloud's own gate, HillSocialLayer's PlatformYear, is set from it).</summary>
@@ -310,6 +310,19 @@ namespace Why.Economy
         }
         static ViewKey encounters; static (int roads, int of100) encountersOf;
 
+        /// <summary>The key of the supply chains: the count, share and year are the drawn roads' own.</summary>
+        static ViewKey SupplyKey()
+        {
+            var of = HillLandscapeLayer.Supplies;
+            if (supplyKey == null || of != supplyOf)
+                supplyKey = new ViewKey(Array.Empty<(string, Color)>(),
+                    "Roads: the " + of.roads + " widest purchases of one industry from another (US accounts, " + of.year + "), " + of.of100 +
+                    " of 100 dollars; the wider, the more a year. The light runs from buyer to seller.");
+            supplyOf = of;
+            return supplyKey;
+        }
+        static ViewKey supplyKey; static (int roads, int of100, int year) supplyOf;
+
         static readonly Dictionary<string, ViewKey> Keys = new Dictionary<string, ViewKey>
         {
             [HillMomentsLayer.View] = new ViewKey(new (string, Color)[] { ("Government, the bedrock", EconomyStyle.Government), ("Raw materials", EconomyStyle.Matter) },
@@ -330,8 +343,6 @@ namespace Why.Economy
                 "Each line is one company over time, rising with its market value (compressed scale); its color is what it mostly sells, as judged by an AI model (Jev). × failed · ○ bought."),
             ["social"] = new ViewKey(new (string, Color)[] { ("The most-followed Americans", White), ("Their companies", EconomyStyle.Capital), ("In office", EconomyStyle.Government) },
                 "Size: followers across Instagram, TikTok, YouTube and X (2025). Placed by who follows whom on Instagram. Rings: how many of the 1,139 most-followed accounts follow them. The loop: companies pay platforms, platforms pay creators, people give their attention."),
-            ["roots"] = new ViewKey(Array.Empty<(string, Color)>(),
-                "Lines under the hills: what each industry buys from the others (US accounts, 2024); the wider the line, the more money a year."),
             ["strategy"] = new ViewKey(new (string, Color)[] { ("Suppliers", Amber), ("Workers", EconomyStyle.Wages), ("Investing so as not to fall behind", EconomyStyle.Fear),
                     ("Investing and advertising for new demand", EconomyStyle.Desire), ("Owners", EconomyStyle.Capital), ("Taxes and lobbying", EconomyStyle.Government) },
                 "White arrows: which way the money moves the company, as judged by an AI model (Jev)."),

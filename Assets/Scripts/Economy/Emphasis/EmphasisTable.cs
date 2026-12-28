@@ -95,7 +95,7 @@ namespace Why.Economy.Emphasis
             // hills' names and the clouds faintly; the rest steps back. The owners' investment and their pool are a trace under the
             // rivers of desire and fear; in who keeps the money the pool stays (the owners' surplus rises into it) and the
             // investment falling back out of it does not
-            Row("hills.roots",             .055f, .055f,     0,     0,     0,     0, .035f,     0,     0,     0,     0,  .75f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0, .055f),
+            Row("hills.roots",             .055f, .055f,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0, .055f),
             Row("hills.towers",             .12f,  .12f,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .12f),
             Row("hills.crown",               .1f,   .1f,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .1f),
             Row("hills.family",                1,     1,     0,     0,     1,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
@@ -126,7 +126,7 @@ namespace Why.Economy.Emphasis
             Row("activity.orgs.related",     .3f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .3f),
             Row("activity.orgs.chosen",      .9f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .9f),
             Row("activity.orgs.employer",      0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
-            Row("activity.supply",         .018f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .35f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0, .018f),
+            Row("activity.supply",         .018f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0, .018f),
             Row("activity.rivalry",         .07f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .07f),
             Row("activity.circles",         .75f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .45f),
             Row("activity.threads",         .08f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .08f),
@@ -149,7 +149,7 @@ namespace Why.Economy.Emphasis
             Row("capture.wages",            .16f,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .16f),
             Row("capture.taxes",             .1f,     0,     0,   .8f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .1f),
             Row("capture.ledger",            .7f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .7f),
-            Row("capture.roots",            .04f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
+            Row("capture.roots",            .04f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
             Row("capture.selected",            1,     0,     1,     1,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     1),
 
             // HillFoundationLayer.Emphasis (its content hidden in the mind and section views). The benefits fan out to every

@@ -50,7 +50,7 @@ namespace Why.Economy.Layers
         /// <summary>The layers view names this many industries at first sight, the largest; the one whose summit the pointer
         /// comes within <see cref="NearPx"/> of (px at 1080 lines) is named too. The class view names the valley floor.</summary>
         const int NamedHills=8; const float NearPx=70;
-        const string NamedView="landscape", ClassView="people";
+        const string NamedView="landscape", ClassView="people", SupplyView="roots";
         readonly List<int> bySize=new List<int>(); readonly List<HillLabel> hillNames=new List<HillLabel>(NamedHills+1);
         string namedIn; int nearHill=-1, extraHill=-1;
         Vector2 pressed;
@@ -108,22 +108,56 @@ namespace Why.Economy.Layers
         void Terrain()
         {
             // The wave's terrain (strata, ridges along time, the crest's cut face) is drawn by HillWaveLayer; this layer
-            // names the hills at the crest and runs the measured input-output purchases underground.
+            // names the hills at the crest and lays the measured input-output purchases over them.
             foreach(var h in Current.Hills)
             {
                 var account=snapshot.Land.Sectors[h.Industry];
                 if(h.Tier>0&&account.ValueAdded/snapshot.Land.Gdp>.035)
                     Label(LandService.Model.Data.Industries[h.Industry].Name,h.Summit+Vector3.up*.6f,LandGroup.Sectors,.23f,Color.white);
             }
-            var roots=new LineMeshBuilder();var io=LandService.Model.Data.Circuit?.Io;
+            SupplyRoads();
+        }
+        /// <summary>The widest purchases of one industry from another, as roads over the land from the buyer's summit to the
+        /// seller's (the light runs with the money). Where two industries buy from each other, the second road lies a little
+        /// way back along the ridges.</summary>
+        CutPiece supplies; readonly Bands supplyRoads=new Bands(); readonly Cut supplyCut=new Cut{Fill=.6f};
+        /// <summary>The industries those roads join, the most money first: the supply chains view names them.</summary>
+        readonly List<int> joined=new List<int>();
+        const int SupplyMost=20, SupplyNamed=14;
+        /// <summary>How many of the purchases are roads, how much of the money between industries they carry (of 100) and the
+        /// year of the accounts.</summary>
+        public static (int roads,int of100,int year) Supplies { get; private set; }
+        void SupplyRoads()
+        {
+            var data=LandService.Model.Data;var io=data.Circuit?.Io;
+            supplyRoads.Clear();joined.Clear();
+            var bought=new List<(int buyer,int seller,double value)>();
             if(io!=null)foreach(var edge in io.Flows())
             {
-                var a=LandService.Model.Data.IndustryById(edge.from);var b=LandService.Model.Data.IndustryById(edge.to);
-                if(a==null||b==null||a.Index==b.Index||edge.value<100)continue;
-                Underground(roots,Id(LandGroup.Roots),Current.Hills[a.Index].Foot,Current.Hills[b.Index].Foot,WithAlpha(Blue,.32f),.8f+(float)System.Math.Sqrt(edge.value)*.015f);
+                var seller=data.IndustryById(edge.from);var buyer=data.IndustryById(edge.to);
+                if(seller!=null&&buyer!=null&&seller.Index!=buyer.Index&&edge.value>0)bought.Add((buyer.Index,seller.Index,edge.value));
             }
-            Lines(roots,LandGroup.Roots,true);
+            foreach(var (buyer,seller,value) in bought)
+            {
+                Vector3 back=Vector3.back*(buyer>seller?3:0);
+                Vector3 from=Port(Current.Hills[buyer].Summit+back),to=Port(Current.Hills[seller].Summit+back);
+                supplyRoads.Add(Bands.Pair(buyer,seller),0,from,to,value,HillPresets.Amber);
+            }
+            var look=Bands.Look.Usual;look.Most=SupplyMost;look.Widest=3.4f;look.Narrowest=.8f;look.Points=false;look.Rise=3;look.Arch=.22f;
+            supplyCut.Clear();supplyRoads.Fill(supplyCut,Current,look);
+            Supplies=(supplyRoads.Count,Mathf.RoundToInt(100*supplyRoads.Drawn),io?.Year??0);
+            bought.Sort((a,b)=>b.value.CompareTo(a.value));
+            var money=new double[data.Industries.Count];
+            for(int k=0;k<supplyRoads.Count&&k<bought.Count;k++){money[bought[k].buyer]+=bought[k].value;money[bought[k].seller]+=bought[k].value;}
+            for(int i=0;i<money.Length;i++)if(money[i]>0)joined.Add(i);
+            joined.Sort((a,b)=>money[b].CompareTo(money[a]));
+            if(joined.Count>SupplyNamed)joined.RemoveRange(SupplyNamed,joined.Count-SupplyNamed);
+            if(supplies==null)supplies=new CutPiece(content.transform,"Supply roads",null,Cut.Ground());
+            supplyCut.Into(supplies.Mesh,2000);
         }
+        /// <summary>Where a road of purchases starts or ends: on the land over a hill's summit (government's summits lie in
+        /// the bedrock, so theirs is the land above them).</summary>
+        static Vector3 Port(Vector3 summit)=>new Vector3(summit.x,Current.Ground(summit.x,summit.z)+.5f,summit.z);
         /// <summary>The industries above the bedrock, the largest first.</summary>
         void Sizes()
         {
@@ -131,11 +165,14 @@ namespace Why.Economy.Layers
             bySize.Sort((a,b)=>snapshot.Land.Sectors[b].ValueAdded.CompareTo(snapshot.Land.Sectors[a].ValueAdded));
         }
         /// <summary>The names on the land, through the label system so that none lies on another; set only when the view
-        /// changes or the pointer comes to a hill that has no name yet (moving past named ones leaves them where they stand).</summary>
+        /// changes or the pointer comes to a hill that has no name yet (moving past named ones leaves them where they stand).
+        /// The layers view names the largest industries, the supply chains view those its roads join.</summary>
         void NameHills(string view)
         {
-            int named=Math.Min(NamedHills,bySize.Count), extra=view==NamedView&&nearHill>=0&&bySize.IndexOf(nearHill)>=named?nearHill:-1;
-            string now=view==NamedView?NamedView:view==ClassView?ClassView:null;
+            var list=view==SupplyView?joined:bySize;
+            int named=view==SupplyView?joined.Count:Math.Min(NamedHills,bySize.Count);
+            int extra=(view==NamedView||view==SupplyView)&&nearHill>=0&&!(list.IndexOf(nearHill)>=0&&list.IndexOf(nearHill)<named)?nearHill:-1;
+            string now=view==NamedView?NamedView:view==ClassView?ClassView:view==SupplyView?SupplyView:null;
             if(now==namedIn&&extra==extraHill)return;
             namedIn=now;extraHill=extra;
             if(now==null){HillLabels.Clear(this);return;}
@@ -150,7 +187,7 @@ namespace Why.Economy.Layers
                 });
             else
             {
-                for(int k=0;k<named;k++)hillNames.Add(HillName(bySize[k],k));
+                for(int k=0;k<named;k++)hillNames.Add(HillName(list[k],k));
                 if(extra>=0)hillNames.Add(HillName(extra,-1));
             }
             HillLabels.Set(this,hillNames);
@@ -158,7 +195,8 @@ namespace Why.Economy.Layers
         /// <summary>One industry's name over its summit; the pointed one (rank -1) goes before all others.</summary>
         HillLabel HillName(int industry,int rank)=>new HillLabel
         {
-            Text=LandService.Model.Data.Industries[industry].Name,At=Current.Hills[industry].Summit+Vector3.up*1.2f,
+            Text=LandService.Model.Data.Industries[industry].Name,
+            At=(namedIn==SupplyView?Port(Current.Hills[industry].Summit):Current.Hills[industry].Summit)+Vector3.up*1.2f,
             Role=LabelRole.Name,Rank=rank<0?2000:1000-rank,OnTop=true,
             Plate=EconomyStyle.Roles.Encoded(EconomyStyle.Roles.InkBacking),PixelOffset=new Vector2(0,14),
             Fallbacks=new[]{new Vector2(0,36),new Vector2(0,58),new Vector2(0,80)},
@@ -186,17 +224,6 @@ namespace Why.Economy.Layers
             }
             Lines(architecture,LandGroup.Towers);
             Lines(glow,LandGroup.Crown,true);
-        }
-        void Underground(LineMeshBuilder b,float id,Vector3 a,Vector3 end,Color color,float width)
-        {
-            var points=new LinePoint[49];
-            for(int k=0;k<points.Length;k++)
-            {
-                float t=k/48f;Vector3 v=Vector3.Lerp(a,end,t);
-                v.y=Mathf.Min(v.y-8*Mathf.Sin(t*Mathf.PI),Current.Ground(v.x,v.z)-6);
-                points[k]=new LinePoint(v,color,width);
-            }
-            b.AddFlowPath(points,id,1);
         }
         void GroundFlow(LineMeshBuilder builder,Vector3 a,Vector3 b,Color color,float width)
         {
@@ -422,7 +449,7 @@ namespace Why.Economy.Layers
             }
             bool mind=LandView.PresetId=="mind", social=LandView.PresetId=="society"||LandView.PresetId=="betrayal";
             foreach (var entry in renderers) EconomyEmphasis.Apply(entry.renderer,Keys[(int)entry.group]);
-            ties?.Follow(Keys[(int)LandGroup.Ties]);
+            ties?.Follow(Keys[(int)LandGroup.Ties]);supplies?.Follow(Keys[(int)LandGroup.Roots]);
             string view=LandView.PresetId;
             foreach (var entry in labels)
             {
@@ -487,7 +514,7 @@ namespace Why.Economy.Layers
                     }
                 }
             }
-            if(LandView.PresetId==NamedView)
+            if(LandView.PresetId==NamedView||LandView.PresetId==SupplyView)
             {
                 float within=NearPx*camera.pixelHeight/1080f;
                 for(int i=0;i<bySize.Count;i++)

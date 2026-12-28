@@ -34,7 +34,7 @@ namespace Why.UI
         const float PushedTall = 190f, FootTall = 146f;
 
         /// <summary>The way one came stands in the row of the interface's own way back: so far from the margin, with its middle at this height; the name under it.</summary>
-        const float PathFrom = 148f, RowWide = 33f, RowTall = 103f, NameWide = 50f, NameTall = 119f;
+        const float PathFrom = 148f, RulesWide = 76f, RowWide = 33f, RowTall = 103f, NameWide = 50f, NameTall = 119f;
 
         /// <summary>How near to the paid end of a stream a hairline ends: at its neck. Where it would strike out a name there it slides along the limb, no further than this.</summary>
         const float Neck = 0.8f, NeckHigh = 0.48f, NeckLow = 0.92f;
@@ -306,13 +306,14 @@ namespace Why.UI
         public override void Init(GraphRoot graphRoot)
         {
             root = graphRoot;
+            only = this;
             Open = false;
             kept.Clear();
             passing.Clear();
             Hairlines.Clear();
             StopRoom = default;
             Title = null;
-            Edge = 0;
+            Edge = SheetTop = 0;
             canvas = UiFactory.CreateCanvas("Why is it here", SortingOrder, transform);
             canvasRect = (RectTransform)canvas.transform;
             content = UiFactory.Rect(canvasRect, "Content").Fill();
@@ -583,7 +584,7 @@ namespace Why.UI
                 under.text = ChainWords.Under(n);
                 ChainWords.More(n, known);
                 bool at = n.Zone >= 0;
-                land.Text.text = at ? FrontierRoot.Land.Zones[n.Zone].name : "";
+                land.Text.text = at ? FrontierRoot.Land.Zones[n.Zone].name : ChainWords.Lands(n);
                 land.Act = at ? () => FrontierState.Picked = FrontierPlaces.Land(n.Zone) : (Action)null;
             }
             else
@@ -602,6 +603,8 @@ namespace Why.UI
             facts[0].text = people ?? "";
             facts[1].text = income ?? "";
             stopText.text = ChainWords.Ask(n);
+            // of a land of which this year's tree shows nothing nobody can ask what stops with it
+            stopRect.gameObject.SetActive(n != null || ChainState.Shows(zone));
             filled = 0;
             Tint(stays, richer ? Gold : FrontierUi.Plain);
             for (int i = 0; i < Extras; i++)
@@ -621,7 +624,7 @@ namespace Why.UI
         void Path()
         {
             trail.RemoveAll(t => t.node != null && !t.node.Here);
-            float room = (upright ? canvasRect.rect.width - 2 * HudKit.PortraitMargin : canvasRect.rect.width * 0.5f - 114 - HudKit.Margin) - PathFrom;
+            float room = (upright ? canvasRect.rect.width - 2 * HudKit.PortraitMargin : canvasRect.rect.width * 0.5f - 114 - HudKit.Margin) - PathFrom - (upright ? RulesWide : 0);
             for (int most = Crumbs - 1; most > 0; most--)
             {
                 if (Steps(most) <= room) break;
@@ -674,8 +677,8 @@ namespace Why.UI
             foreach (Transform t in new Transform[] { land.Rect, facts[0].transform, facts[1].transform, unknown.transform, stays.transform, bar, usualText.transform, moat.Rect, stopRect, more.Rect, ahead.Rect, moreShade.transform.parent })
                 t.SetParent(upright ? inner : who, false);
             foreach (Reason r in reasons) r.Rect.SetParent(upright ? inner : content, false);
-            title.fontSize = Title.Length > 22 ? upright ? 23 : 27 : upright ? 28 : 34;
-            does.fontSize = upright ? 16.5f : 19;
+            title.fontSize = TitleSize(Title, upright);
+            does.fontSize = upright ? DoesTall : 19;
             over.fontSize = under.fontSize = upright ? 14.5f : 17;
             foreach (FrontierWord c in crumbs) c.Reach = upright ? 9 : 3;
             Path();
@@ -795,8 +798,9 @@ namespace Why.UI
             // the button has left for the name, so the word says itself what it opens more about
             more.Text.text = unfolded ? "less" : ChainState.Picked != null ? "more about " + ChainWords.Call(ChainState.Picked) : "more";
             more.Reach = 5;
-            more.Place(stopRect.sizeDelta.x + 18, y + 22);
-            y += 44;
+            bool asks = stopRect.gameObject.activeSelf;
+            more.Place(asks ? stopRect.sizeDelta.x + 18 : 0, y + 22);
+            y += asks || known.Count > 0 ? 44 : 0;
             ahead.Show(ChainFate.Known(ChainState.Picked));
             if (ChainFate.Known(ChainState.Picked)) ahead.Place(0, (y += 32) - 12);
             moreFade.Show(unfolded);
@@ -872,7 +876,8 @@ namespace Why.UI
         void Stack(Vector2 size, CameraPose pose)
         {
             columnX = size.x - HudKit.Margin - Column;
-            float foot = size.y - (columnX < 0.5f * size.x + RowRight ? ColumnFootHigh : ColumnFoot);
+            // at the right foot stands the line about the rules at work: the list ends above it
+            float foot = size.y - Mathf.Max(columnX < 0.5f * size.x + RowRight ? ColumnFootHigh : ColumnFoot, Laws.LawColumn.TreeTop + 8);
             int n = 0;
             while (n < Reasons && reasons[n].Link != null)
             {
@@ -1001,8 +1006,7 @@ namespace Why.UI
         void Tall(Vector2 size, float safeTop, float safeFoot)
         {
             const float m = HudKit.PortraitMargin;
-            // in a year of the past its figure stands at the right
-            float width = size.x - 2 * m - (ChainState.Net.Today ? 0 : 150), y;
+            float width = TallWide(size), y;
             LayPath(PathFrom, RowTall - NameTall);
             y = Put(title, 0, 0, width) + 1;
             y += Put(does, 0, y, width);
@@ -1054,6 +1058,33 @@ namespace Why.UI
         }
 
         /// <summary>
+        /// On a screen held upright: how far down from its top the words about a thing will reach, with the rows that others write under
+        /// them, in heights of the screen. The camera asks before they are written.
+        /// </summary>
+        internal static float HeadOf(ChainNet.Node n)
+        {
+            if (only == null) return 0;
+            Vector2 size = UiFactory.CanvasSize;
+            HudKit.SafeInsets(UiFactory.CanvasScale, out _, out float safeTop);
+            string name = ChainWords.Title(n);
+            // the words there now may be those of another thing, still fading
+            (float a, float b) = (only.title.fontSize, only.does.fontSize);
+            (only.title.fontSize, only.does.fontSize) = (TitleSize(name, true), DoesTall);
+            float width = TallWide(size), y = HudKit.Measure(only.title, name, width).y + 1 + HudKit.Measure(only.does, ChainWords.WhatItDoes(n) + ChainWords.Held(n), width).y;
+            (only.title.fontSize, only.does.fontSize) = (a, b);
+            return (NameTall + safeTop + y + Mathf.Max(ChainShiftPanel.Under(n), PersonDoor.Lines(n))) / size.y;
+        }
+
+        static ChainReasons only;
+
+        const float DoesTall = 16.5f;
+
+        static float TitleSize(string name, bool upright) => name.Length > 22 ? upright ? 23 : 27 : upright ? 28 : 34;
+
+        /// <summary>How wide the words about the picked thing may be on a screen held upright: in a year of the past its figure stands at the right.</summary>
+        static float TallWide(Vector2 size) => size.x - 2 * HudKit.PortraitMargin - (ChainState.Net.Today ? 0 : 150);
+
+        /// <summary>
         /// The two lines at the height of the picked one; on a narrow screen each in two short ones. They stand at the left edge only if
         /// nothing that lights up stands or falls there, seen from where the camera goes.
         /// </summary>
@@ -1097,7 +1128,11 @@ namespace Why.UI
             HudKit.PlaceTopLeft(view, 0, 6, new Vector2(size.x, foot - top - 6));
             HudKit.PlaceTopLeft(inner, HudKit.PortraitMargin, edge - top, inner.sizeDelta);
             sheetTop = size.y - top;
+            SheetTop = sheetTop * canvas.scaleFactor;
         }
+
+        /// <summary>On a screen held upright: how high the card's edge stands over the foot of the screen, px; 0: there is no card.</summary>
+        internal static float SheetTop { get; private set; }
 
         // ------------------------------------------------------------------ a frame
 
@@ -1129,7 +1164,8 @@ namespace Why.UI
             PointerLine(dt);
             if (fade.Alpha <= 0 && !fade.Shown)
             {
-                Edge = 0;
+                Edge = SheetTop = 0;
+                sheetAt = -1;
                 kept.Clear();
                 passing.Clear();
                 Hairlines.Clear();
@@ -1321,7 +1357,8 @@ namespace Why.UI
             for (int i = 0; i < names.Count; i++)
             {
                 Rect q = names[i].letters;
-                if (q.yMin / scale - 5 < y && q.yMax / scale + 5 > y && q.xMax / scale > from) least = Mathf.Min(least, q.xMin / scale - 16);
+                // nor does it run close under a name, like a stroke under a word
+                if (q.yMin / scale - 14 < y && q.yMax / scale + 5 > y && q.xMax / scale > from) least = Mathf.Min(least, q.xMin / scale - 16);
             }
 
             ChainGpu now = ChainGpu.Now;

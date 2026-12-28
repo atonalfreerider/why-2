@@ -138,6 +138,37 @@ namespace Why.Frontier
 
         public Vector2 On(Vector3 place) => ChainRoot.OnScreen(place, pose) * high;
 
+        /// <summary>A place given in heights of the screen from its middle, in label pixels.</summary>
+        public Vector2 Point(Vector2 heights) => heights * high;
+
+        /// <summary>The point of the flat the tree stands in that is seen at a place.</summary>
+        public Vector3 Seen(Vector2 at)
+        {
+            float tall = 2 * Mathf.Tan(CameraRig.FieldOfView * Mathf.Deg2Rad * 0.5f);
+            Vector3 eye = ChainRoot.EyeOf(pose), ray = Quaternion.Euler(pose.Pitch, pose.Yaw, 0) * new Vector3(at.x / high * tall, at.y / high * tall, 1);
+            return eye - ray * (eye.z / ray.z);
+        }
+
+        /// <summary>
+        /// The best of the places for letters that lies on no other words, and keeps it for them; -1: none does. They may stand lower than
+        /// the names of the picture, down to the floor given (label pixels), where only the interface is below.
+        /// </summary>
+        public int Free(IReadOnlyList<(Vector2 at, float cost)> places, Vector2 letters, float floor)
+        {
+            int best = -1;
+            float least = float.PositiveInfinity;
+            for (int i = 0; i < places.Count; i++)
+            {
+                Rect r = new Rect(places[i].at - letters, 2 * letters);
+                if (r.xMin < free.xMin || r.xMax > free.xMax || r.yMin < Mathf.Min(floor, free.yMin) || r.yMax > free.yMax || taken.Exists(t => t.Overlaps(r))) continue;
+                float cost = places[i].cost + Costs(places[i].at, letters);
+                if (cost < least) (best, least) = (i, cost);
+            }
+
+            if (best >= 0) Keep(places[best].at, letters + new Vector2(6, 2));
+            return best;
+        }
+
         /// <summary>What a crown covers, seen from the front, in its own room, in which it reaches as far as 1: an uneven one less than that.</summary>
         public static Rect Outline(ChainPad pad)
         {
@@ -224,6 +255,9 @@ namespace Why.Frontier
         /// <summary>Letters stand there already.</summary>
         public void Keep(Vector2 at, Vector2 half) => taken.Add(new Rect(at - half, 2 * half));
 
+        /// <summary>The same for a part of the screen, in heights of it from its middle.</summary>
+        public void Keep(Rect part) => taken.Add(new Rect(part.position * high, part.size * high));
+
         /// <summary>The middle and half the size of what one sees of a crown.</summary>
         public (Vector2 at, Vector2 half) Of(int key)
         {
@@ -295,23 +329,6 @@ namespace Why.Frontier
         }
 
         static Vector2 Gap(Vector2 off, Vector2 half) => Vector2.Max(Vector2.zero, new Vector2(Mathf.Abs(off.x), Mathf.Abs(off.y)) - half);
-
-        /// <summary>Which of several places is the best for letters that are so wide and so high, both halved; it is kept for them.</summary>
-        public int Best(IReadOnlyList<(Vector2 at, float cost)> places, Vector2 letters)
-        {
-            int best = 0;
-            float least = float.PositiveInfinity;
-            for (int i = 0; i < places.Count; i++)
-            {
-                float cost = places[i].cost + Costs(places[i].at, letters);
-                if (cost >= least) continue;
-                least = cost;
-                best = i;
-            }
-
-            Keep(places[best].at, letters + new Vector2(6, 2));
-            return best;
-        }
 
         /// <summary>What it costs to write there; nothing for the crown that hung in this hole (-1: it is none).</summary>
         float Costs(Vector2 at, Vector2 letters, int hole = -1)

@@ -181,6 +181,10 @@ namespace Why.Frontier
             ["USA"] = "America", ["EU27"] = "Europe", ["GBR"] = "Britain", ["MEA"] = "the Middle East", ["OCE"] = "Australia", ["REU"] = "Turkey and Central Asia"
         };
 
+        /// <summary>Of a thing that has no one land: that it is made in many, today and where the research says so; the trees of past years are America's. Else nothing.</summary>
+        internal static string Lands(ChainNet.Node n) =>
+            n.zone != "world" || !ChainState.Net.Today ? "" : n.kind == "good" && n.id != "farmland" && n.id != "water" ? "made in many lands" : n.kind == "good" || n.kind == "industry" ? "in many lands" : "";
+
         internal static string Country(int zone) => Countries.TryGetValue(FrontierRoot.Land.Zones[zone].id, out string name) ? name : FrontierRoot.Land.Zones[zone].name;
 
         // a name that begins with capitals stays as it is, and one like xAI too

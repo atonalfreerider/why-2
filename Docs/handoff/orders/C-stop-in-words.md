@@ -1,5 +1,7 @@
 # C, package D: a stop says how much in words, not in hundredths
-From track 1, 22 December 2026 · for track 2 · open
+From track 1, 22 December 2026 · for track 2 · done, 28 December 2026
+
+Came out: a stop says how much in five words, on names, card, pointer and headline, and the line about all that still goes on stands clear of the slab; the numbers stand behind "more".
 
 **Question.** Can a viewer see who falls, in what order and roughly how far, without reading a number that we cannot stand behind?
 
@@ -16,4 +18,4 @@ From track 1, 22 December 2026 · for track 2 · open
 **Check.** `stop=TWN` at months 0, 3, 9, 18 and `stop=electricity month=3`: somebody who has not seen it tells from the picture alone who fell most. `python3 Tools/frontier/check_stop.py` still agrees.
 
 ## Answer
-Built on 28 December: a stop says how much in the five words, on the names, the card, the pointer, the headline and the line under the ground; the numbers stand behind "more" on the card, with how far the rule held on 21 real stops. Where money fails to come a name reads "paid: most left". What is left: in a small window a name or two still finds no room, and nobody new to it has yet been asked who fell most.
+Built on 28 December: a stop says how much in the five words, on the names, the card, the pointer, the headline and the line under the ground; the numbers stand behind "more" on the card, with how far the rule held on 21 real stops. Where money fails to come a name reads "most income left"; once a stock is gone the first word is "a little short". The line under the ground is measured against what the tree draws in that year and says so ("Of the work drawn here, most is still done."); behind "more" stands how much of all work that is at least. What is left: in a small window a name or two still finds no room, and nobody new to it has yet been asked who fell most.

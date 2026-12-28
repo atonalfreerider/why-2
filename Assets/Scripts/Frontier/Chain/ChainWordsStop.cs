@@ -13,6 +13,12 @@ namespace Why.Frontier
         static int stopDay = -1, stopScene = -1, stopSteps = -1;
         static string stopLine;
 
+        /// <summary>Everything that will be said of a stop, one after the other.</summary>
+        internal static IEnumerable<string> Told(ChainStory of)
+        {
+            for (int k = 0; k < of.Scenes; k++) yield return Say(of.Head(of.From(k)), of.Line(k));
+        }
+
         /// <summary>
         /// What is said of the month shown. While it runs the line above keeps the time at which that became true, or of the last mark that has
         /// gone by since, so that one has the time to read it; at rest it is the month one has chosen.
@@ -43,19 +49,21 @@ namespace Why.Frontier
             return of >= 85 ? 0 : of >= 60 ? 1 : of >= 40 ? 2 : of >= 15 ? 3 : 4;
         }
 
-        public static string StopWord(float left) => Amounts[StopStep(left)];
 
         public static string StopAmount(int step) => Amounts[step];
 
-        /// <summary>Whose work a stop is measured against: the trees of past years are America's.</summary>
-        static string WorkIn => ChainState.Net.Moments[ChainState.Net.Now].land == "USA" ? "work in America" : "work in the world";
+        /// <summary>What stands under a name once its stock is gone: "most left"; of what still makes nearly all of it, that it is a little short.</summary>
+        public static string StopLeft(int step) => step == 0 ? "a little short" : Amounts[step] + " left";
 
-        /// <summary>How much of all that is worked for goes on, in the same five words; <paramref name="lost"/>: the part of it that is lost, 0 to 1.</summary>
-        internal static string StillDone(int step, bool twoLines) =>
-            Upper(Amounts[step]) + (step == 2 ? " of all " : " ") + WorkIn + (twoLines ? "\n" : " ") + "is still done";
+        /// <summary>The same where it is money that fails to come.</summary>
+        public static string StopIncome(int step, bool many) => step == 2 ? "half " + (many ? "their" : "its") + " income left" : Amounts[step] + " income left";
 
-        /// <summary>The number behind that word, for whoever asks for it.</summary>
-        internal static string Lost(double lost, int of) => OfAll(lost, of) + " of all " + WorkIn + " is lost";
+        /// <summary>How much of the work that the tree shows goes on, in the same five words. Of what it does not draw it knows nothing: that stands on electricity too.</summary>
+        public static string StillDone(int step, int rows) =>
+            rows < 3 ? "Of the work drawn here," + (rows == 2 ? "\n" : " ") + Amounts[step] + " is still done." : "Of the work drawn\nhere, " + Amounts[step] + "\nis still done.";
+
+        /// <summary>The number for all work, for whoever asks for it: only what is drawn is counted as lost, so it is that much at least. <paramref name="lost"/>: 0 to 1.</summary>
+        internal static string Lost(double lost, int of) => lost * of < 0.995 ? "Of the work drawn here hardly any is lost" : "At least " + OfAll(lost, of) + " of all work is lost";
 
         [Serializable]
         sealed class Tried { public int of, whether; }
@@ -275,6 +283,9 @@ namespace Why.Frontier
         /// <summary>All that is worked for in a year, in leaves of today's size: what is lost is a part of that, not only of what this tree shows.</summary>
         public double Whole => Math.Max(1, net.Moments[^1].gdp);
 
+        /// <summary>All that this tree shows of it, in the same leaves: what the line under the ground is measured against.</summary>
+        public double Drawn => shock.All();
+
         /// <summary>Who loses most of those that pass a way.</summary>
         ChainNet.Node Passes()
         {
@@ -467,7 +478,7 @@ namespace Why.Frontier
 
         /// <summary>
         /// What stands under a name so many months later: "stopped", how long it can still go on, then how much is left in one of the five
-        /// words (<see cref="ChainWords.StopWord"/>), "paid: little left" where it is money that fails to come, or that it still stands.
+        /// words (<see cref="ChainWords.StopLeft"/>), "little income left" where it is money that fails to come, or that it still stands.
         /// <paramref name="left"/>: 0 to 1. A word changes only where it crosses a border, so nothing flickers while the months run.
         /// </summary>
         public string Under(ChainNet.Node n, float left, float since) => Under(n, left, since, out _);
@@ -477,19 +488,21 @@ namespace Why.Frontier
         {
             hundred = -1;
             bool back = ChainState.Returning, many = ChainWords.Many(n);
-            string again = many ? "run again" : "runs again";
-            if (shock.Stops(n.Index) && shock.Part(n.Index) > 0.95f) return back && left > 0.5f ? again : ChainState.Passage(n) ? "closed" : "stopped";
+            if (shock.Stops(n.Index) && shock.Part(n.Index) > 0.95f) return back && left > 0.5f ? many ? "run again" : "runs again" : ChainState.Passage(n) ? "closed" : "stopped";
             // a trade that has stopped in one land says from the start what is left of it, though its leaves come down a moment later
             if (shock.Stops(n.Index) && !back) left = Mathf.Min(left, shock.MadeAfter(n.Index, since));
-            // of one that never loses a fifth one does not say how long it lasts
-            float more = net.Today && !back && !shock.Stops(n.Index) && left >= Shows && shock.Least(n.Index) < 0.8f ? hit[n.Index] - since : 0;
+            // of one that never loses a fifth one does not say how long it lasts. Where what it makes will still fall for lack of stock,
+            // that time is told, though it has lost customers already; words of income are for those that lack nothing they use
+            bool waits = net.Today && !back && !shock.Stops(n.Index) && shock.MadeAfter(n.Index, since) >= Shows;
+            float more = !waits ? 0 : shock.LeastMade[n.Index] < 0.8f ? dry[n.Index] - since :
+                left >= Shows && shock.LeastPaid[n.Index] < 0.8f && shock.LeftAfter(n.Index, since) >= Shows ? hit[n.Index] - since : 0;
             if (more > 0) return "\u2248 " + Long(more) + " left";
             int of = Mathf.Min(Mathf.RoundToInt(100 * Mathf.Clamp01(left)), !back && since >= hit[n.Index] ? 99 : 100);
-            if (of >= 100) return back && shock.LeftAfter(n.Index, since) < Shows ? again : many ? "still stand" : "still stands";
+            if (of >= 100) return back && shock.LeftAfter(n.Index, since) < Shows ? "whole again" : many ? "still stand" : "still stands";
             hundred = of;
             bool paid = Below.Contains(n) || shock.MadeAfter(n.Index, since) > left + 0.02f;
-            string word = ChainWords.StopWord(of / 100f);
-            return (paid ? "paid: " : "") + word + " left";
+            int step = ChainWords.StopStep(of / 100f);
+            return paid ? ChainWords.StopIncome(step, many) : ChainWords.StopLeft(step);
         }
 
         /// <summary>What the pointer says of a thing: how much of it is left, where that does not stand under its name already, and by what it fell.</summary>
@@ -548,15 +561,23 @@ namespace Why.Frontier
         }
 
         // by thing: so many months later it begins to lose leaves, for want of something or of money, as far as one sees it; never: infinity
-        float[] hit;
+        /// <summary>By thing: the month in which it starts to make less for lack of something, whatever it has lost in customers before.</summary>
+        float[] hit, dry;
 
         void Falls()
         {
             hit = new float[net.Nodes.Count];
+            dry = new float[net.Nodes.Count];
             foreach (ChainNet.Node n in net.Nodes)
             {
-                hit[n.Index] = float.PositiveInfinity;
+                hit[n.Index] = dry[n.Index] = float.PositiveInfinity;
                 if (!n.Here || shock.Stops(n.Index) || shock.Least(n.Index) >= Shows) continue;
+                if (shock.LeastMade[n.Index] < Shows)
+                {
+                    int m = 0;
+                    while (m < shock.Steps - 1 && shock.MadeAfter(n.Index, shock.When(m)) >= Shows) m++;
+                    dry[n.Index] = shock.Because[n.Index] is ChainNet.Link b && b.stock > 0 && shock.Empty(b) < shock.When(m) ? shock.Empty(b) : shock.When(m);
+                }
                 int s = 0;
                 while (s < shock.Steps - 1 && shock.LeftAfter(n.Index, shock.When(s)) >= Shows) s++;
                 // who loses a buyer at once and lacks something later is told of when that happens
@@ -768,7 +789,7 @@ namespace Why.Frontier
                 bool small = at > 0 && most < 0.1 * told;
                 told = Math.Max(told, most);
                 bool once = from <= Same / 2;
-                string too = at > 0 ? " too" : once ? " at once" : "", before = at > 0 ? "It climbs. " : once && !One ? Stand() : "", after = "";
+                string too = at > 0 ? " too" : once ? " at once" : "", before = at > 0 ? "The harm climbs. " : once && !One ? Stand() : "", after = "";
                 if (at == 0 && next < all.Count && Stocks(all[next]))
                     after = once ? " The others have a stock." : !Else(now, until) ? " The others still live on stock." : "";
                 if (!small)
@@ -782,14 +803,23 @@ namespace Why.Frontier
                 if (asked || last > 26 || until - last < 2 * Asks && next < all.Count) continue;
                 asked = true;
                 float asks = Mathf.Max(Early, last + Asks), rest = last + Mathf.Max(1.2f, 0.4f * last);
-                if (next == all.Count && !Further(last) && rest < asks - 1) Add(rest, "It climbs no further.");
+                if (next == all.Count && !Further(last) && rest < asks - 1) Add(rest, "The harm climbs no further.");
                 Add(asks, Instead());
             }
 
             StandsStill(saidLast, saidBy);
-            if (last > 28) return;
             double worst = 0, end = shock.LostAfter(ChainShock.Months);
-            for (int m = 0; m <= ChainShock.Months; m++) worst = Math.Max(worst, shock.LostAfter(m));
+            int eases = 0;
+            for (int m = 0; m <= ChainShock.Months; m++)
+            {
+                double lost = shock.LostAfter(m);
+                if (lost > worst) (worst, eases) = (lost, 0);
+                else if (eases == 0 && lost < Eased * worst) eases = m;
+            }
+
+            // what one sees rise again is said when it begins, if the last word of all does not say it just then
+            if (eases > 0 && eases < 30) Insert(new Scened { From = eases, Line = "Slowly some of the lost work comes back." });
+            if (last > 28) return;
             ChainNet.Node low = all[0];
             foreach (ChainNet.Node n in all) low = Down(n, ChainShock.Months) > Down(low, ChainShock.Months) ? n : low;
             bool back = all.TrueForAll(n => shock.LeftAfter(n.Index, ChainShock.Months) > 0.97f);
@@ -809,9 +839,18 @@ namespace Why.Frontier
             float month = Mathf.Floor(said) + 1;
             while (month <= ChainShock.Months && !of.TrueForAll(n => shock.MadeAfter(n.Index, month) < Still)) month++;
             if (month > ChainShock.Months) return;
-            int at = scenes.FindIndex(o => o.From > month);
             (string names, bool many) = ChainWords.Both(of);
-            scenes.Insert(at < 0 ? scenes.Count : at, new Scened { From = month, Line = $"{names} almost {(many ? "stand" : "stands")} still.", Of = of, Before = "", Too = "", After = "" });
+            Insert(new Scened { From = month, Line = $"{names} almost {(many ? "stand" : "stands")} still.", Of = of, Before = "", Too = "", After = "" });
+        }
+
+        /// <summary>Of what was lost at the worst there is only so much left when one says that some of it comes back.</summary>
+        const float Eased = 0.9f;
+
+        /// <summary>Among the sentences that are there, at its time.</summary>
+        void Insert(Scened one)
+        {
+            int at = scenes.FindIndex(o => o.From > one.From);
+            scenes.Insert(at < 0 ? scenes.Count : at, one);
         }
 
         /// <summary>How many leaves of it are down.</summary>
@@ -915,7 +954,8 @@ namespace Why.Frontier
             string first = ChainWords.Titled(ChainWords.Call(Main));
             if (Middle.Count < 2) return $"{first} {(ChainWords.Many(Main) ? "stand" : "stands")} still. ";
             string next = ChainWords.Call(Middle[1]);
-            if (Main.kind != "company" && more > 1) return $"Its {ChainWords.Call(Main)}, {next} and {more} others are missing. ";
+            if (Main.kind != "company" && more > 1)
+                return $"Its {(shock.Part(Main.Index) < 0.95f ? "part of " : "")}{ChainWords.Call(Main)}, {next} and {more} others {(shock.Part(Main.Index) < 0.95f ? "is" : "are")} missing. ";
             return more > 1 ? $"{first}, {next} and {more} others stand still. " : $"{first} and {next} stand still. ";
         }
 
@@ -1124,7 +1164,7 @@ namespace Why.Frontier
             }
 
             // of some trades the file counts the largest firms by themselves: those go on
-            if (of.zone != "world" || of.kind == "company" || ChainState.Passage(of) || of.kind == "class" || of.name.StartsWith("Other ", StringComparison.Ordinal)) return false;
+            if (of.Zone >= 0 || of.kind == "company" || ChainState.Passage(of) || of.kind == "class" || of.name.StartsWith("Other ", StringComparison.Ordinal)) return false;
             foreach (string word in Makers)
             {
                 if (said.IndexOf(word, StringComparison.Ordinal) >= 0) return true;

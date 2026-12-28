@@ -1,5 +1,7 @@
 # C, packages D and C: a root from a firm down to its land
-From track 1, 22 December 2026 · for track 2 · open
+From track 1, 22 December 2026 · for track 2 · done, 28 December 2026
+
+Came out: a picked firm has the lands under the ground and a steel chain to its own; a land that stands still breaks the chains of its named firms at the ground.
 
 **Question.** Does somebody who picks TSMC on the Tree see, without leaving it, that all this hangs on Taiwan?
 
@@ -21,4 +23,4 @@ The sketch to look at: `python3 Docs/handoff/design/avenue/make.py`, then `avenu
 
 ## Answer
 
-Built on 28 December: a picked firm has the lands of "Where" under the ground line and a steel chain down to the one it is at home in, whose name leads to "Where"; a land that stands still has the chains of its four largest firms, broken at the ground line; what has no land reads "all over the world". Left: no slab before 1980, where the lands have no sizes (only Aramco in 1955); a small land such as Taiwan is a small light on the slab; nobody who has not seen it has been asked.
+Built on 28 December: a picked firm has the lands of "Where" under the ground line and a steel chain down to the one it is at home in, whose name leads to "Where"; a land that stands still has the chains of the largest of its firms that are named on the Tree, four at most, broken at the ground line; of what is made in many lands the card says so, today and where the research noted it, and nothing stands under the Tree. From the land one comes back to the firm by the word at the upper left. Left: no slab before 1980, where the lands have no sizes (only Aramco in 1955); a small land such as Taiwan is a small light on the slab; nobody who has not seen it has been asked.

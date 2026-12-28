@@ -21,7 +21,10 @@ namespace Why.Frontier
         /// <summary>A company, an industry, a good, a state, a fund, a person, a class of owners.</summary>
         public sealed class Node
         {
-            public string id, name, kind, does, why, zone, period, basis, source, inside;
+            public string id, name, kind, does, why, period, basis, source, inside;
+
+            /// <summary>The land it is at home in; "world": the research says that it is made in many; "": nobody noted a land.</summary>
+            public string zone;
 
             /// <summary>Its chain and its step in it (indexes into <see cref="Chains"/> and <see cref="Steps"/>), -1: none.</summary>
             public int chain = -1, step = -1;

@@ -168,12 +168,12 @@ namespace Why.Frontier
         /// <summary>While something has stopped what stands behind keeps the limb that holds it, though what this grew out of has gone to the front.</summary>
         static bool Leads(ChainNet.Link link) => ChainState.Shock != null && Part.Grows[link.from] && !Part.Grows[link.to] && Whole.Shows[link.Index];
 
-        /// <summary>How far the foot of such a limb moves: it runs on into the trunk, the lower the farther it has to go, or it would end in the air.</summary>
+        /// <summary>How far the foot of such a limb moves: it runs on into the trunk, the lower the farther it has to go, and at least down to where other limbs still are, or it would end in the air.</summary>
         static Vector3 Foot(ChainNet.Link link)
         {
             if (!Leads(link)) return Vector3.zero;
             Vector3 foot = Whole.Foot[link.from];
-            float low = Mathf.Min(foot.y, Whole.Foot[link.to].y) - 0.35f * Mathf.Abs(foot.x);
+            float low = Mathf.Min(Mathf.Min(foot.y, Whole.Foot[link.to].y) - 0.35f * Mathf.Abs(foot.x), Mathf.Lerp(Whole.Space.Ground, foot.y, 0.5f));
             return new Vector3(-foot.x, Mathf.Max(Whole.Space.Ground + 0.1f, low) - foot.y, -foot.z);
         }
 

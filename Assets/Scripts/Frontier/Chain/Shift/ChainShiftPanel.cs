@@ -895,7 +895,8 @@ namespace Why.Frontier
             Vector2 box = HudKit.Measure(number, "A\nA", Wide);
             if (sides) HudKit.PlaceTopLeft(number.rectTransform, 0, y + 10, new Vector2(Wide, box.y));
             float tall = y + (sides ? 14 + box.y : 0);
-            HudKit.PlaceTopLeft(column, size.x - m - Wide, size.y - low - ColumnFoot - tall, new Vector2(Wide, tall));
+            // and above the line about the rules at work, which stands at this foot too
+            HudKit.PlaceTopLeft(column, size.x - m - Wide, size.y - Mathf.Max(low + ColumnFoot, Laws.LawColumn.TreeTop + 8) - tall, new Vector2(Wide, tall));
         }
 
         // ---- what pushes a picked thing
@@ -904,7 +905,7 @@ namespace Why.Frontier
         {
             ChainNet.Node main = FrontierHud.Shown && FrontierMode.Now == Mode.Why && ChainState.Shock == null && ChainScene.Now == Scene.None && !ChainShift.Barred ? ChainState.Main : null;
             linksFade.Show(main != null && pushed.Count > 0 && linked == main && ChainReasons.Foot > 0);
-            Rows = main != null && linked == main && pushedHeads.Count > 0 ? ChainReasons.Foot + (upright ? 12 : 22) + 24 * pushedHeads.Count - 11 : 0;
+            Rows = main != null && linked == main && pushedHeads.Count > 0 ? ChainReasons.Foot + Tall(pushedHeads.Count) : 0;
             if (main == null || main == linked) return;
             linked = main;
             links.gameObject.SetActive(true);
@@ -912,18 +913,14 @@ namespace Why.Frontier
             foreach (TextMeshProUGUI h in pushedHeads) Destroy(h.gameObject);
             pushed.Clear();
             pushedHeads.Clear();
-            int from = net.Today ? 0 : Before(net.Now), to = net.Moments[net.Now].year;
-            IReadOnlyList<ChainField.Push> of = net.Today ? ChainShift.UnderWay : ChainField.Now.Pushes;
             for (int k = 0; k < 2; k++)
             {
                 int many = 0;
                 bool holds = true;
                 TextMeshProUGUI head = null;
-                foreach (ChainField.Push p in of)
+                foreach (ChainField.Push p in Of(net))
                 {
-                    if (!net.Today && (p.from < from || p.to > to || from <= 0) || many == 2) continue;
-                    ChainShift.Whom(p, k == 0, some);
-                    if (!some.Contains(main)) continue;
+                    if (many == 2 || !Moves(net, p, k == 0, main)) continue;
                     if (many++ == 0)
                     {
                         pushedHeads.Add(head = Text(links, k == 0 ? "Up" : "Down", FrontierUi.Small, FrontierUi.Quiet, TextAlignmentOptions.Left));
@@ -939,6 +936,40 @@ namespace Why.Frontier
             }
 
             laid = -1;
+        }
+
+        /// <summary>What may push something in the year shown.</summary>
+        static IReadOnlyList<ChainField.Push> Of(ChainNet net) => net.Today ? ChainShift.UnderWay : ChainField.Now.Pushes;
+
+        static readonly List<ChainNet.Node> whom = new List<ChainNet.Node>();
+
+        /// <summary>It pushes this thing up, or down, in the year shown or on the way to it.</summary>
+        static bool Moves(ChainNet net, ChainField.Push p, bool up, ChainNet.Node node)
+        {
+            int from = net.Now > 0 ? net.Moments[net.Now - 1].year : 0;
+            if (!net.Today && (p.from < from || p.to > net.Moments[net.Now].year || from <= 0)) return false;
+            ChainShift.Whom(p, up, whom);
+            return whom.Contains(node);
+        }
+
+        static float Tall(int rows) => (ChainRoot.Upright ? 12 : 22) + 24 * rows - 11;
+
+        /// <summary>How far under the words of its card the rows of what pushes this thing will reach, before they are written; 0: nothing does.</summary>
+        internal static float Under(ChainNet.Node node)
+        {
+            ChainNet net = ChainState.Net;
+            int rows = 0;
+            for (int k = 0; k < 2 && ChainField.Now != null; k++)
+            {
+                foreach (ChainField.Push p in Of(net))
+                {
+                    if (!Moves(net, p, k == 0, node)) continue;
+                    rows++;
+                    break;
+                }
+            }
+
+            return rows > 0 ? Tall(rows) : 0;
         }
 
         void LayLinks(float m)

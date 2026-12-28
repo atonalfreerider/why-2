@@ -192,7 +192,7 @@ namespace Why.UI
                 int zone = clicked.Zone;
                 clicked = null;
                 FrontierState.Picked = null;
-                ChainState.Stop(zone, FrontierRoot.Land.Zones[zone].name);
+                if (ChainState.Shows(zone)) ChainState.Stop(zone, FrontierRoot.Land.Zones[zone].name);
             }
 
             // the pointer lets go of a pick by itself; with nothing picked the same key lets everything run again

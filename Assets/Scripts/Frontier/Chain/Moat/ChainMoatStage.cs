@@ -693,7 +693,9 @@ namespace Why.Frontier
             else if (tall)
             {
                 // there is no room beside the rings: they stand in a row under them and under the words
+                // an odd row would have its middle one on the stem: that one steps to the left of it
                 float x = (k - 0.5f * (named - 1)) * (named > 3 ? 235 : 300), drop = 0.62f * MoatRings.Outer(ring) / unit + 488 + 26 * (k % 2);
+                if (named % 2 == 1 && k == named / 2) x = -140;
                 r.Angle = -0.5f * Mathf.PI + x / 900;
                 r.Rest = ring.Middle + new Vector3(x * unit, -drop * unit / 0.866f, 0);
                 r.Root = r.Rest + new Vector3(0.1f * x * unit, -520 * unit, 0);

@@ -234,6 +234,7 @@ namespace Why
             public Material Material;     // the font's own material, which every label but a role label keeps
             public LabelSpec Spec;
             public int TextVersion;       // the spec's TextVersion this slot shows
+            public TextAlignmentOptions Align; // and its alignment, which a layer may change while the label shows
             public float Alpha;
             public float Fade = 1;        // last focus/handoff fade while placed, kept while fading out
             public bool Used;
@@ -280,8 +281,8 @@ namespace Why
 
             Box(float left, float width, float height, float margin, float x0, float x1, float half, float inset)
             {
-                Left = left;
                 Inset = inset;
+                Left = left;
                 Width = width;
                 Height = height;
                 Margin = margin;
@@ -457,7 +458,6 @@ namespace Why
         /// <summary>Labels that may not stand just now (FastFlight). Null: all may.</summary>
         public static Func<LabelSpec, bool> Silenced { get; set; }
 
-        /// <summary>
         string saidKey, saidWords;
 
         /// <summary>Something else names this anchor in these words just now (the tour's arrow): a label of the anchor that
@@ -472,6 +472,7 @@ namespace Why
         bool Doubles(LabelSpec s) => saidKey != null && s.AnchorKey == saidKey && !string.IsNullOrEmpty(s.Text) &&
                                      saidWords.IndexOf(s.Text, StringComparison.OrdinalIgnoreCase) >= 0;
 
+        /// <summary>
         /// Main thread: adds the screen rects (pixels, origin bottom-left, as the camera projects) of the HUD's blocks shown now
         /// to a list, every frame; role labels keep their letters out from under them, as from the blocks of
         /// <see cref="KeepClear"/>. The economy sets it (Economy.UI.HudBlocks: the title, the legend, the panels, the tour card,
@@ -1527,9 +1528,9 @@ namespace Why
                     }
                 }
 
-                if (slot != null && slot.TextVersion != s.TextVersion)
+                if (slot != null && (slot.TextVersion != s.TextVersion || slot.Align != s.Align))
                 {
-                    Assign(slot, s); // the text changed while shown
+                    Assign(slot, s); // the text or the side it stands on changed while shown
                 }
 
                 if (slot == null && s.Owner != null)
@@ -1610,6 +1611,7 @@ namespace Why
             slot.Foreign = s.OnTop && HasForeign(tmp.font, s.Text);
             tmp.text = s.Text ?? string.Empty;
             slot.TextVersion = s.TextVersion;
+            slot.Align = s.Align;
             if (slot.Foreign)
             {
                 // the child that draws the sign comes with the text's mesh, by itself only at the end of the frame: a still camera would not look again

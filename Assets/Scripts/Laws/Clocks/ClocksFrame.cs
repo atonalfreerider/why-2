@@ -298,6 +298,8 @@ namespace Why.Laws
             if (frame.gameObject.activeSelf != on)
             {
                 frame.gameObject.SetActive(on);
+                // a hand on the curtain's handle is not told that it let go when the handle vanishes under it
+                if (!on) dragFrom = float.NaN;
                 framedShape = -1;
                 grabStale = true;
             }

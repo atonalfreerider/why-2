@@ -53,10 +53,15 @@ def editor(project):
 
 
 def check(args):
+    """Compiles what the app is made of and, beside it, the Editor's part with its tests: a build stops at an error in either."""
     command = [sys.executable, os.path.join(ROOT, "Tools", "compile-check.py"), "--project", args.project]
     if os.path.isdir(os.path.join(MIRROR, "Library", "ScriptAssemblies")):
         command += ["--refs-from", MIRROR]
-    return max(subprocess.call(command), tiles(args.project))
+    editors = subprocess.Popen([*command, "--editor"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    app = subprocess.call(command)
+    said = editors.communicate()[0]
+    print("\n".join("with the Editor's part: " + line for line in said.splitlines() if ": warning " not in line))   # its warnings are those of the app
+    return max(app, abs(editors.returncode), tiles(args.project))
 
 
 def tiles(project):

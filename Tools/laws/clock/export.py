@@ -395,26 +395,38 @@ def value(case, x, plus=None, form=None):
     return one(s + tail)
 
 
-def off(case, said, true):
-    """How far off, in words. "Right on it" is a miss that rounds to nought, where what was said and what came also read the same, and no other."""
+def off(case, said, true, times=False):
+    """How far off, in words. "Right on it" is a miss that rounds to nought at the digits in which misses are written here, and no other: beside a
+    path that is 0.02 off, one that is 0.05 off is not right on it, though what it said may read like what came. times: see by_times."""
     if said is None or not math.isfinite(said):
         return "says nothing this far"
     d = abs(said - true)
     if case == "comet":
         return one(f"{digits(d, 0, most=1)} days") + f" too {'early' if said > true else 'late'}" if whole(d) else "right on it"
     high = "too high" if said > true else "too low"
-    same = value(case, said) == value(case, true)
     if PLAN[case]["measure"] == "log" and said > 0 and true > 0:
         r = max(said / true, true / said)
-        if r >= 1.95:
+        if r >= 1.95 or times and r >= 1.05:
             return (f"{digits(r, 1)} times {high}" if r < 1e6 else f"{value(case, r, form='{:.0f}')} times {high}")
         d = 100 * abs(said / true - 1)
-        amount, tail, small = str(whole(d) or digits(d, 0, most=1)), " in 100", not whole(d)
+        amount, tail = str(whole(d) or digits(d, 0, most=1)), " in 100"
     else:
-        amount, tail, small = units(value(case, d, plus=False)), "", d < 0.5 * 10.0 ** -shape(screen.PICTURES[case][3])[1]
-    if (small and same) or not re.search("[1-9]", amount):
+        amount, tail = units(value(case, d, plus=False)), ""
+    if not re.search("[1-9]", amount):
         return "right on it"
     return f"{amount}{tail} {high}"
+
+
+def by_times(case, row, laws):
+    """Misses counted by factors can read the wrong way round in hundredths, where one is too high and another too low: 39 in 100 too high (1.4
+    times) is nearer than 34 in 100 too low (1.5 times). True where the nearest of a row would not read as the nearest: then all are written as
+    factors."""
+    if case == "comet" or PLAN[case]["measure"] != "log" or row["true"] <= 0:
+        return False
+    r = [row["said"][k] / row["true"] for k in laws if (row["said"].get(k) or 0) > 0 and math.isfinite(row["said"][k])]
+    r = sorted((x for x in r if max(x, 1 / x) < 1.95), key=lambda x: max(x, 1 / x))
+    written = [round(100 * abs(x - 1)) for x in r]
+    return bool(written) and written[0] > min(written)
 
 
 def units(text):
@@ -513,8 +525,9 @@ def marks(lo, hi, told):
 
     return [[round((math.log(x) - lo) / (hi - lo), 4), short(x)] for x in found], note
 
-def miss_of(plan, row, law, simple):
-    """As clock.py scores it: silence gets the miss of the worst simple guess, and the miss of a chance is squared."""
+def miss_of(plan, row, law, simple, capped=True):
+    """As clock.py scores it: silence gets the miss of the worst simple guess, and the miss of a chance is squared. capped=False: past the
+    greatest miss that is counted, too, for telling which of two that went far astray went less far."""
     def one(k):
         m = clock.miss(plan["measure"], row["said"].get(k), row["true"])
         return m * m if m is not None and plan["kind"] == "chance" else m
@@ -522,7 +535,7 @@ def miss_of(plan, row, law, simple):
     m = one(law)
     if m is None:
         m = max((x for x in map(one, simple) if x is not None), default=None)
-    return None if m is None else min(m, plan.get("cap", 1e9))
+    return None if m is None else min(m, plan.get("cap", 1e9)) if capped else m
 
 
 def total(plan, rows, law):
@@ -642,11 +655,13 @@ def nearest(case, sc, plan, rows, paths):
     simple = [k for k in rows[0]["said"] if k in plan["simple"]]
     means = {law: total(plan, rows, law) for law in paths}
     way = min((k for k in means if means[k] is not None), key=lambda k: means[k])
-    ends = {law: miss_of(plan, rows[-1], law, simple) for law in paths}
+    ends = {law: miss_of(plan, rows[-1], law, simple, capped=False) for law in paths}
     end = min((k for k in ends if ends[k] is not None), key=lambda k: (ends[k], k != way))
 
+    times = by_times(case, rows[-1], paths)
+
     def told(k):
-        return re.sub(" too (high|low|early|late)$", "", off(case, rows[-1]["said"].get(k), rows[-1]["true"]))
+        return re.sub(" too (high|low|early|late)$", "", off(case, rows[-1]["said"].get(k), rows[-1]["true"], times))
 
     if told(end) == told(way):                                 # both misses read the same: no second name
         end = way
@@ -806,6 +821,7 @@ def line_picture(case, sc, mod, result):
         run["came"] = [place(t, x) for t, x in b["came"]]
         farthest = b["rows"][-1]
         run["paths"] = []
+        times = by_times(case, farthest, b["paths"])
         for law, p in b["paths"].items():
             at = [place(t, x) for t, x, _ in p]
             if comet:
@@ -813,7 +829,7 @@ def line_picture(case, sc, mod, result):
             else:
                 said = [told(b, x) for _, x, _ in p]
             row = dict(law=law, name=screen.name(case, law), at=at, said=said,
-                       miss=off(case, farthest["said"].get(law), farthest["true"]))
+                       miss=off(case, farthest["said"].get(law), farthest["true"], times))
             cut = [k for k, (_, x, _) in enumerate(p) if not w[0] - 1e-9 <= f(x) <= w[1] + 1e-9]
             if cut:
                 row["off"] = cut

@@ -48,7 +48,7 @@ namespace Why.Laws
                     oneWords.Say(r.head, tall ? 13 : 16, Plainly, new Vector2(tall ? 14 : Mathf.Max(24, a - 350), at), new Vector2(0, 0.5f), 0, TextAlignmentOptions.TopLeft, true);
                 }
 
-                float middle = start + (i + 0.5f) * row + below * headRoom, y = tall ? middle + 9 : middle;
+                float middle = start + (i + 0.5f) * row + below * headRoom, y = tall ? middle + Mathf.Min(9, 0.24f * row) : middle;
                 // the last row of those on one measure: the values of the rail's marks stand under it
                 bool closes = i == n - 1 || !string.IsNullOrEmpty(one.rows[i + 1].head);
                 // nought, where the rail has one; on a stretched rail the marks it is stretched by
@@ -150,7 +150,8 @@ namespace Why.Laws
                 }
                 else
                 {
-                    float up = middle - 0.24f * row - 3, small = n > 8 ? 12 : 15;
+                    // (where the rows are close the words are small enough to stay clear of the plates of the row above)
+                    float up = middle - 0.24f * row - (row > 40 ? 3 : 0), small = Mathf.Min(n > 8 ? 12 : 15, 0.45f * row);
                     oneWords.Say(r.name, small, Plainly, new Vector2(14, up), new Vector2(0, 0.5f));
                     // the three numbers in the order of the key: measured, the law, the simple guess
                     ClockWords.Word guessWord = oneWords.Say(r.guess, small, guessInk, new Vector2(size.x - 10, up), new Vector2(1, 0.5f));

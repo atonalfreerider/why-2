@@ -125,10 +125,15 @@ namespace Why.Tests
             try
             {
                 File.WriteAllText(file, made.Replace("\"sample\":true", "\"sample\":false").Replace("Alex Mercer", "Somebody Synthetic"));
-                Assert.AreEqual("Somebody Synthetic", AheadBook.Load(new[] { file }, false, made).who, "one's own years beside one's own life");
-                Assert.AreEqual("Alex Mercer", AheadBook.Load(new[] { file }, true, made).who, "one's own years never beside the made-up life");
-                Assert.IsNull(AheadBook.Load(Array.Empty<string>(), false, made), "no made-up years beside one's own life");
-                Assert.IsNull(AheadBook.Load(new[] { file + ".nowhere" }, false, made));
+                Assert.AreEqual("Somebody Synthetic", AheadBook.Load(new[] { file }, false, made, out bool unreadable).who, "one's own years beside one's own life");
+                Assert.IsFalse(unreadable);
+                Assert.AreEqual("Alex Mercer", AheadBook.Load(new[] { file }, true, made, out _).who, "one's own years never beside the made-up life");
+                Assert.IsNull(AheadBook.Load(Array.Empty<string>(), false, made, out _), "no made-up years beside one's own life");
+                Assert.IsNull(AheadBook.Load(new[] { file + ".nowhere" }, false, made, out unreadable));
+                Assert.IsFalse(unreadable, "no file is not a broken file");
+                File.WriteAllText(file, "{ \"sample\": false, ");
+                Assert.IsNull(AheadBook.Load(new[] { file }, false, made, out unreadable), "a broken file is not made good by the made-up years");
+                Assert.IsTrue(unreadable, "a broken file is said to be broken");
             }
             finally
             {

@@ -144,7 +144,8 @@ namespace Why.Laws
             // what "beat" means, and so what the bright plates are
             if (!tall) allWords.Say(book.beat, 15, Quietly, new Vector2(0.5f * wide, people.White + 138), new Vector2(0.5f, 0.5f)).From = SentenceAt;
             else
-                allWords.Say(book.beat, 12, Quietly, new Vector2(0.5f * wide, ClockWords.Box(thought).yMax + 2), new Vector2(0.5f, 1), wide - 40,
+                // (one line: with two the second would lie on the people's bar in a low window)
+                allWords.Say(book.beat, 11, Quietly, new Vector2(0.5f * wide, ClockWords.Box(thought).yMax + 2), new Vector2(0.5f, 1), wide - 40,
                     TextAlignmentOptions.Top).From = SentenceAt;
 
             List<Rect> named = Names(bands, tall);

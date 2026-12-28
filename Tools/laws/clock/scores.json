@@ -1134,7 +1134,7 @@
   "verdict": "draw",
   "turned": "drift",
   "held": "half",
-  "moment": "1911. Twenty-five reindeer are set down on an island in the Bering Sea.",
+  "moment": "An island in the Bering Sea. Twenty-five reindeer were set down here in 1911.",
   "why": "Nobody won. The herd stood still, leapt to 2,046 and starved, and none of it could be read in the counts.",
   "more": "What decided was the lichen they ate. It is not in the curve, so no curve could know.",
   "laws": {
@@ -1220,7 +1220,7 @@
   "verdict": "better",
   "turned": "form",
   "held": "half",
-  "moment": "January 1978. Three boys of 763 lie in bed.",
+  "moment": "January 1978. The flu goes round a school of 763 boys.",
   "why": "It is the only law that can turn round: whoever has had it does not get it again.",
   "more": "The number of boys tells it that the fever must end, not when. On the fourth and fifth day it was wrong; after the top it was the nearest, though still 1.4 to 2.2 times off.",
   "laws": {
@@ -1667,7 +1667,7 @@
   "verdict": "better",
   "turned": "form",
   "held": "yes",
-  "moment": "A flask in a laboratory, 5,000 generations after the start.",
+  "moment": "A flask in a laboratory. Every day the bacteria get fresh food and breed on.",
   "why": "Better can always be bettered a little: each gain makes the next one smaller, but there is no last one.",
   "more": "The rival law named a best form four times, and four times the bacteria went past it. At two clocks it had fitted the past better.",
   "laws": {
@@ -1813,7 +1813,7 @@
   "verdict": "worse",
   "turned": "drift",
   "held": "half",
-  "moment": "England, about 1970. The air grows clean, the dark moth stands out.",
+  "moment": "England. The air grows clean, the dark moth stands out.",
   "why": "The last few years were the best guide, because the force itself was growing.",
   "more": "The law of selection has the right form. But the yearly loss went from 4 to 19 in 100, and a fit over fifteen years mixes the old force with the new.",
   "laws": {
@@ -2047,7 +2047,7 @@
   "verdict": "draw",
   "turned": "chance",
   "held": "half",
-  "moment": "8500 BCE. The first fields lie in the Near East.",
+  "moment": "The first fields lie in the Near East, and they spread.",
   "why": "A draw. One kilometre a year is right while the fields are on the move, and wrong before and after.",
   "more": "The wave needs new land. When it reached the sea it had nowhere to go, and nobody had told the law.",
   "laws": {

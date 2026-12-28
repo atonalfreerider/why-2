@@ -22,21 +22,30 @@ namespace Why.Laws
 
             // one group alone on a phone has the whole width, and stands as on a wide screen
             bool beside = tall && groups > 1;
-            float cell = !tall ? 30 : groups == 1 ? 19 : groups == 2 ? 18 : 14, plate = cell * 0.8f, block = 10 * cell;
             float head = tall ? 290 : 188, step = beside ? 7 : !tall ? 15 : 9;
+            // on a phone the blocks are as large as the words under them leave room for
+            float foot = size.y - 215 - lift - 8, each = beside ? Mathf.Min(232, (foot - head - 14) / groups) : Mathf.Min(520, (size.x - (tall ? 20 : 160)) / groups);
+            float cell = !tall ? 30 : groups == 1 ? 19 : groups == 2 ? 18 : 14;
+            if (beside) cell = Mathf.Min(cell, (each - 12) / 10);
+            else if (tall)
+            {
+                // the block, the heap under it and one or two lines of words
+                cell = Mathf.Min(cell, (foot - head - 96 - (one.points != null ? 82 : 58)) / (10 + 90 / 19f));
+                step = cell * 9 / 19;
+            }
+
+            float plate = cell * 0.8f, block = 10 * cell;
             for (int g = 0; g < groups; g++)
             {
                 ClockGroup group = one.groups[g];
                 float x, y;
                 if (!beside)
                 {
-                    float each = Mathf.Min(520, (size.x - (tall ? 20 : 160)) / groups);
                     x = 0.5f * size.x + (g - 0.5f * (groups - 1)) * each - 0.5f * block;
                     y = head + (tall ? 96 : 112);
                 }
                 else
                 {
-                    float each = Mathf.Min(232, (size.y - 510) / groups);
                     x = 16;
                     y = head + 14 + g * each;
                 }
@@ -107,12 +116,12 @@ namespace Why.Laws
                 }
                 else
                 {
-                    float column = x + block + 110;
-                    oneWords.Say(group.name, 15, Bright, new Vector2(column, y + 2), new Vector2(0, 1), size.x - column - 8);
-                    oneWords.Say(one.counted, 13, Quietly, new Vector2(column, y + 48), new Vector2(0, 0.5f)).From = 0.6f;
-                    oneWords.Say(said, 20, TierInk[tier], new Vector2(column, y + 72), new Vector2(0, 0.5f)).From = 0.6f;
-                    oneWords.Say(came, 20, Bright, new Vector2(column, y + 97), new Vector2(0, 0.5f)).From = begins + spread + drop * 0.7f;
-                    oneWords.Say("counted from " + group.n.ToString("N0", plain), 13, Quietly, new Vector2(column, y + 121), new Vector2(0, 0.5f));
+                    float column = x + block + 110, close = Mathf.Min(1, (each - 8) / 128);
+                    oneWords.Say(group.name, 15 * close, Bright, new Vector2(column, y + 2), new Vector2(0, 1), size.x - column - 8);
+                    oneWords.Say(one.counted, 13 * close, Quietly, new Vector2(column, y + 48 * close), new Vector2(0, 0.5f)).From = 0.6f;
+                    oneWords.Say(said, 20 * close, TierInk[tier], new Vector2(column, y + 72 * close), new Vector2(0, 0.5f)).From = 0.6f;
+                    oneWords.Say(came, 20 * close, Bright, new Vector2(column, y + 97 * close), new Vector2(0, 0.5f)).From = begins + spread + drop * 0.7f;
+                    oneWords.Say("counted from " + group.n.ToString("N0", plain), 13 * close, Quietly, new Vector2(column, y + 121 * close), new Vector2(0, 0.5f));
                 }
             }
 
@@ -125,7 +134,7 @@ namespace Why.Laws
                 TextAlignmentOptions.Center);
             if (one.points != null)
                 oneWords.Say(Capital("said " + one.points.said + ", came " + one.points.came), tall ? 13 : 17, Quietly,
-                    new Vector2(0.5f * size.x, tall ? size.y - 232 : head + 112 + block + 70 + step * 10), new Vector2(0.5f, 0.5f)).From = begins + spread + drop;
+                    new Vector2(0.5f * size.x, head + (tall ? 96 + 67 : 112 + 70) + block + step * 10), new Vector2(0.5f, 0.5f)).From = begins + spread + drop;
         }
     }
 }

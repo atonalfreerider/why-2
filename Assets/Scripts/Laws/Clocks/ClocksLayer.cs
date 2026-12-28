@@ -206,7 +206,8 @@ namespace Why.Laws
         void Open(ClockCase c)
         {
             if (c == null) return;
-            bool other = one != c || !inside;
+            // the same clock too, where its curtain stands at another moment: picture and words are to be of one and the same
+            bool other = one != c || !inside || run != c.FirstRun;
             one = c;
             run = c.FirstRun;
             inside = true;
@@ -219,17 +220,20 @@ namespace Why.Laws
                 Unfold(false);
             }
 
+            dragFrom = float.NaN;
             hot = -1;
             pointed = -1;
             Tip();
             Say();
         }
 
-        /// <summary>Back to all of them.</summary>
+        /// <summary>Back to all of them. A law's card that stands beside the one clock goes with it.</summary>
         void Close()
         {
             if (!inside) return;
             inside = false;
+            dragFrom = float.NaN;
+            LawDesk.Show(null);
             held = float.NaN;
             hot = -1;
             pointed = -1;
@@ -348,7 +352,7 @@ namespace Why.Laws
             float room = inside && LawDesk.Shown != null && !ScreenLayout.IsPortrait ? 1 : 0;
             if (aside != room)
             {
-                aside = inside ? Mathf.MoveTowards(aside, room, dt / 0.35f) : room;
+                aside = inside || zoom > 0 ? Mathf.MoveTowards(aside, room, dt / 0.35f) : room;
                 laid = false;
             }
 
@@ -383,7 +387,8 @@ namespace Why.Laws
             float tOne = hold && inside ? Held(held) : oneTime;
 
             if (dirtyAll) BuildAll();
-            if (dirtyOne && (inside || zoom > 0) && one != null) BuildOne();
+            // (on the way out it is not built anew: it stands at no moment any more)
+            if (dirtyOne && inside && one != null) BuildOne();
 
             Pointer(rig, words && !FrontierWalk.Running, tAll);
             Flight(tAll, tOne);

@@ -429,6 +429,9 @@ lists `film=` is a number of seconds. Ready ones: `space` (how big everything is
 `who-keeps` (where money stays) and `years` (the same Tree from 1900 on). A film of 40 seconds takes two to three minutes to make.
 Keys have the names of Unity's `Key` (`key=L`, `Digit5`, `Slash`, `Enter`, `Escape`, `RightArrow`), and in `type=` an underscore is a blank.
 
+**All the words there are**, read from the code with the line that hears each: `python3 Tools/look/look.py words` (or `words law`, `words Clocks`). A card
+that is to stand in the same picture as a new view gets a line of its own under the view's: leaving the present closes it.
+
 The Tree has words of its own: `mode=why` or `next`, `node=nvidia` (`none` lets go), `moat=tsmc`, `law=erode lawtime=.75`, `push=ai-work pushtime=4`,
 `stop=electricity month=3` (or a land, `TWN`), `fate=10` (years ahead, for the node that is picked), `person=hospital-nurse`, `door=future`,
 `year=1900`. Only one of them has the stage at a time.

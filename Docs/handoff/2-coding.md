@@ -19,7 +19,7 @@ One finding at a time, or a few that touch the same file:
 python3 Tools/look/look.py check                             compiles everything, seconds
 python3 Tools/look/look.py race                              only if you touched Prepare, Upload or something static (a minute)
 python3 Tools/look/look.py build                             1 to 3 minutes; also the only thing that finds shaders that do not compile
-python3 Tools/look/look.py shots my-list.txt --out DIR       pictures of exactly what you changed; words in FRONTIER.md, "Testing"
+python3 Tools/look/look.py shots my-list.txt --out DIR       pictures of exactly what you changed; words in FRONTIER.md, "Testing"; all of them: look.py words
                                                              the older economy scene: add --scene economy, words in Assets/Scripts/Economy/EconomyShots.cs
                                                              (name view=ID wait= tour=N group=next film=12,.5; "@1080x2160" sets the size)
 python3 Tools/look/look.py test                              before you push: every view, every stop of both tours (five minutes); --personal also the scene "Your life"

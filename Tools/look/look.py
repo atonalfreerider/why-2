@@ -7,6 +7,7 @@
     python3 Tools/look/look.py test [--out DIR]               the app tests itself: every view and every stop of both tours, about five minutes
     python3 Tools/look/look.py unit                           runs the Editor's own tests (Assets/Scripts/Editor/Tests) in the mirror, about two minutes
     python3 Tools/look/look.py race                          finds layers that read what is not ready yet while the app loads (Tools/look/race)
+    python3 Tools/look/look.py words [PART]                   the words a list of pictures may use, each with the line of code that hears it
     python3 Tools/look/look.py display stop                   ends that display (it starts by itself)
 
 The mirror is a second copy of the project with a Library of its own: ~/.cache/why2-look/mirror, or $WHY_MIRROR. The very first
@@ -370,6 +371,29 @@ def sheet(pictures, path, wide, columns):
     print(f"all of them on one sheet: {path}")
 
 
+def words(args):
+    """Read from the code, so that none is missing: the present's own (FrontierShots.cs) and those a layer or a panel adds (FrontierShots.Setting)."""
+    home, found = os.path.join(args.project, "Assets", "Scripts"), []
+    for folder, _, files in os.walk(home):
+        for name in sorted(f for f in files if f.endswith(".cs")):
+            path = os.path.join(folder, name)
+            lines = open(path, encoding="utf-8-sig").read().splitlines()
+            for k, line in enumerate(lines):
+                heard = re.search(r'(?:FrontierShots\.|\s)Setting\("([A-Za-z0-9]+)",\s*(.*)', line)
+                if heard is None and name == "FrontierShots.cs":
+                    heard = re.search(r'^\s*case "([a-z0-9]+)":\s*(.*)', line)
+                if not heard:
+                    continue
+                said = heard.group(2).strip()
+                if said.endswith("=>") or not said:                    # what it does stands on the lines below
+                    said += " " + " ".join(x.strip() for x in lines[k + 1:k + 4] if x.strip() not in "{}")
+                found.append((heard.group(1), f"{os.path.relpath(path, home)}:{k + 1}", said))
+    for word, place, said in sorted(set(found)):
+        if args.part.lower() in (word + place).lower():
+            print(f"{word + '=':12} {place:46} {said[:150]}")
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     what = parser.add_subparsers(dest="what", required=True)
@@ -378,6 +402,9 @@ def main():
         one.add_argument("--project", default=ROOT)
         if name == "build":
             one.add_argument("--out", default="Builds/Look")
+    one = what.add_parser("words")
+    one.add_argument("part", nargs="?", default="", help="only those with this in their name or place: \"law\", \"Clocks\"")
+    one.add_argument("--project", default=ROOT)
     one = what.add_parser("shots")
     one.add_argument("list")
     one.add_argument("--out")
@@ -401,7 +428,7 @@ def main():
     if args.what == "display":
         display(args.do == "stop")
         return 0
-    return {"check": check, "race": race, "build": build, "unit": unit, "shots": shots, "test": test}[args.what](args)
+    return {"check": check, "race": race, "build": build, "unit": unit, "words": words, "shots": shots, "test": test}[args.what](args)
 
 
 if __name__ == "__main__":

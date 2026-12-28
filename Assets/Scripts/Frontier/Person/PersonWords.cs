@@ -474,6 +474,111 @@ namespace Why.Frontier
             }
         }
 
+        /// <summary>A place for words that begin there and are so wide: moved to the left as far as it takes to end before the rings of the moat.</summary>
+        static Vector3 ClearOfRings(Vector3 stage, float wide)
+        {
+            PersonCast cast = PersonCast.Now;
+            if (cast == null || !cast.Moat.Stands(0)) return stage;
+            float outer = cast.Moat.Outer(0, out Vector3 middle), left = float.MaxValue;
+            Vector2 p = PersonRoot.Seen(stage);
+            for (int i = 0; i < 48; i++)
+            {
+                float round = Mathf.PI / 24 * i;
+                Vector2 rim = PersonRoot.Seen(middle + outer * new Vector3(Mathf.Cos(round), 0, Mathf.Sin(round)));
+                if (Mathf.Abs(rim.y - p.y) < 24) left = Mathf.Min(left, rim.x);
+            }
+
+            return p.x + wide + 14 > left ? PersonRoot.Spot(left - wide - 14, p.y) : stage;
+        }
+
+        static readonly Vector2[] banks = new Vector2[3];
+
+        /// <summary>Whether the river of money is drawn across a part of the picture, units from the left and the top.</summary>
+        static bool River(Rect part)
+        {
+            PersonRiverLayer river = PersonRiverLayer.Now;
+            PersonCast cast = PersonCast.Now;
+            if (river == null || cast == null) return false;
+            Vector3 head = cast.Two[0].Head;
+            bool run = false;
+            for (float u = 0; u < 14; u += u < 3 ? 0.14f : 0.35f)
+            {
+                PersonRiverLayer.Way(u, head.x, 1, out Vector3 at, out Vector3 across, out float wide, out float shines);
+                if (shines < 0.15f)
+                {
+                    run = false;
+                    continue;
+                }
+
+                at = PersonRiverLayer.OnStage(at, u, head.z);
+                Vector3 half = across * (0.5f * river.Own.Breadth * wide);
+                for (int k = 0; k < 3; k++)
+                {
+                    Vector2 now = PersonRoot.Seen(at + half * (k - 1)), was = run ? banks[k] : now;
+                    for (int i = 1; i <= 5; i++)
+                        if (part.Contains(Vector2.Lerp(was, now, 0.2f * i))) return true;
+                    banks[k] = now;
+                }
+
+                run = true;
+            }
+
+            return false;
+        }
+
+        /// <summary>How far down from beside its crown each name of a place that grows stands, and where it stands in this frame.</summary>
+        readonly float[] placeDown = new float[3];
+        readonly Rect[] placeRect = new Rect[3];
+
+        static readonly float[] Downs = { 0, 34, -34, 52, -52, 70, -70 };
+
+        /// <summary>A name of a place stands beside its crown: a little lower or higher where the river or another such name lies.</summary>
+        float Down(int i, float left, float middle)
+        {
+            float wide = Broad(placeText[i], 15 * larger), deep = 34 * larger;
+            bool Free(float down)
+            {
+                Rect r = new Rect(left, middle + down - deep / 2, wide, deep);
+                for (int k = 0; k < i; k++)
+                    if (placeRect[k].Overlaps(r)) return false;
+                return !River(r);
+            }
+
+            if (!Free(placeDown[i]))
+            {
+                placeDown[i] = 0;
+                foreach (float down in Downs)
+                {
+                    if (!Free(down)) continue;
+                    placeDown[i] = down;
+                    break;
+                }
+            }
+
+            placeRect[i] = new Rect(left, middle + placeDown[i] - deep / 2, wide, deep);
+            return placeDown[i];
+        }
+
+        /// <summary>The words of the one beside, centred over their head: moved to the left, not far, where the Tree's crowns stand in them.</summary>
+        static Vector3 ClearOfTree(Vector3 over, float broad, float deep, float up)
+        {
+            ChainGpu tree = ChainGpu.Now;
+            if (tree == null) return over;
+            Vector2 mine = PersonRoot.Seen(over);
+            float middle = mine.y - up, edge = float.MaxValue;
+            for (int i = 0; i < tree.At.Length; i++)
+            {
+                if (tree.Reach[i] <= 0.001f) continue;
+                Vector3 at = PersonRoot.OnStage(tree.At[i]);
+                Vector2 p = PersonRoot.Seen(at);
+                float reach = tree.Reach[i] * PersonRoot.Scale * PersonRoot.PixelsPerMetre(at) / LabelSystem.UiScale;
+                if (p.x > mine.x - 20 && Mathf.Abs(p.y - middle) < reach + deep / 2) edge = Mathf.Min(edge, p.x - reach);
+            }
+
+            float x = Mathf.Max(broad / 2 + 24, mine.x - 130, Mathf.Min(mine.x, edge - 8 - broad / 2));
+            return x < mine.x ? PersonRoot.Spot(x, mine.y) : over;
+        }
+
         /// <summary>Somebody can be looked up by the name of their work.</summary>
         static void Register(PersonNet net)
         {
@@ -990,7 +1095,7 @@ namespace Why.Frontier
             // under the other doors the roots are dim or gone, and their names go with them
             RootNames(cast, words && roots != null && roots.Asked > 0.6f && roots.Shows > 0.2f && cast != null && alone && (door == Lens.People || door == Lens.Future), tall);
             // upright they come in at the left edge: their name stands over them there
-            Put(causes, words && first && s.Work.Person && !owns && !asleep && !aside && !(tall && PersonThreads.Now != null && PersonThreads.Now.Asked > 0.6f), tall ? s.You ? "What made\nyou" : "What made\nthem" : s.You ? CausesMine : Causes, tall ? PersonRoot.Spot(24, Foot - 16) : rootsNamed ? PersonRoot.Spot(rootsHead.x, rootsHead.y) : new Vector3(0, -0.20f, -1.45f), Vector2.zero);
+            Put(causes, words && first && s.Work.Person && !owns && !asleep && !aside && !(tall && PersonThreads.Now != null && PersonThreads.Now.Asked > 0.6f), tall ? s.You ? "What made\nyou" : "What made\nthem" : s.You ? CausesMine : Causes, tall ? PersonRoot.Spot(24, Foot - 16) : rootsNamed ? PersonRoot.Spot(rootsHead.x, rootsHead.y) : ClearOfRings(new Vector3(0, -0.20f, -1.45f), Broad(s.You ? CausesMine : Causes, 15 * larger)), Vector2.zero);
 
             Side(may, aside ? TextAlignmentOptions.Right : tall && !(first && !ahead) ? TextAlignmentOptions.Left : TextAlignmentOptions.Center);
             // where helpers speak, what is counted of the ten years ahead steps back, and so do the small names in the sky
@@ -1052,6 +1157,8 @@ namespace Why.Frontier
                 if (named) Side(places[i], right ? TextAlignmentOptions.Left : TextAlignmentOptions.Right);
                 float broad = named ? ChainGpu.Now.Reach[at.Index] * PersonRoot.Scale * PersonRoot.PixelsPerMetre(stands) / LabelSystem.UiScale : 0;
                 Vector2 off = right ? new Vector2(broad + 10, 0) : new Vector2(Mathf.Min(-broad - 10, seen.y > from.y - 12 ? from.x - 60 - seen.x : 0), 0);
+                if (named && !tall) off.y = -Down(i, seen.x + off.x - (right ? 0 : Broad(placeText[i], 15 * larger)), seen.y);
+                else placeRect[i] = default;
                 if (named && tall)
                 {
                     // upright what they put out has its names beside the crowns: the name stands under its crown there
@@ -1306,6 +1413,9 @@ namespace Why.Frontier
                 float y = !ahead && other.Self != null && !other.Self.Owns && !o.Self.Owns ? Mathf.Min(mine.y, theirs.y) : mine.y;
                 if (x != mine.x || y != mine.y) stands = PersonRoot.Spot(x, y);
             }
+
+            // on a wide screen the Tree stands right of the one beside: their words keep off its crowns
+            if (!tall && i == 1 && there && ring <= 0) stands = ClearOfTree(over, broad, 2 * half, up);
 
             Vector2 off = new Vector2(0, up);
             float under = 0;

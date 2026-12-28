@@ -194,7 +194,8 @@ namespace Why.Frontier
                 Put(pays[i], pay[i] > 0 && !tall, null, Bead(y), pay[i] > 0 ? -10 - Mathf.Round(PersonLaw.Pool(pay[i]) * PersonRoot.PixelsPerMetre(Bead(y)) / LabelSystem.UiScale) : 0);
             }
 
-            Put(shift, ground, shiftText, Bead(0.05f), -40);
+            // on a wide screen they stand over their light: the buttons at the foot reach nearly to it
+            Put(shift, ground, shiftText, Bead(tall ? 0.05f : 0.42f), tall ? -40 : -20);
             Put(whose, ground, nameText, Own(s), -14);
             Put(famous, !tall, null, PersonRoot.Across(0.58f, 6.12f));
             Put(nobody, ground && !tall, null, PersonRoot.Across(edge, 0.66f));

@@ -623,7 +623,7 @@ namespace Why.Frontier
                 said[1] = l.Same > 0 ? $"\u2248{l.Same} of 100: about as much" : null;
                 said[2] = l.Less > 0 ? $"\u2248{l.Less} of 100: less" : null;
                 if (l.Gone > 0) said[2] = (said[2] == null ? "" : said[2] + "\n") + $"\u2248{l.Gone} of 100: no longer alive";
-                said[3] = l.Five > 0 ? $"\u2248{l.Five} of 100: five times and more" : null;
+                said[3] = l.Five > 0 ? $"of these \u2248{l.Five}: five times and more" : null;
                 // where the screen stands upright they are parted in two lines, to stand above or under their road
                 for (int i = 0; i < 4; i++) narrow[i] = said[i]?.Replace(": ", ":\n").Replace("twice as much and", "twice as much\nand");
             }

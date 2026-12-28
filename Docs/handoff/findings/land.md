@@ -1,30 +1,12 @@
 # The map whose lands are as large as their power: what is still open
-Checked on 22 December 2026 against the build of the checkpoint. "Seen": in a picture of the running app. "Read": in the code or data.
+State: checked and mended on 27 December 2026 (order S28). "Seen": in a picture of the running app. "Read": in the code or data.
 
 ## Open, worst first
-### 1. On a phone, picking a land drops into the clock view (serious; seen, new)
-On a 1080x1920 screen, after a land was picked, the top reads "The present, everyone alive today", the foot shows the clock's eras, and there is no card, lens row or year. It stayed so after the pick was let go. The land was picked with the test word, not a tap, so try a tap first. **Where:** probably the card's camera lift, Assets/Scripts/UI/Frontier/FrontierCardPanel.cs:514-515, taking the camera so far that the map counts as left (FrontierRoot.cs:485); not proven. **Do:** keep the map's chrome and the card while a pick is framed. **Check:** `@1080x1920`, then `lens=power wait=5`, `lens=power year=2050 pickland=CHN wait=6`.
+### 1. On a phone the map is still a small strip (serious; seen)
+The lands fill about 920 by 420 pixels of 1080 by 1920. The numbers the finding gave were tried: the pitch of 64 is in use already (Assets/Scripts/Frontier/FrontierView.cs), and at a distance of about 27.5 (`TallWidth` 12.8) the United States loses its name behind the ruler, at 13.2 the gain is hardly to be seen. The old numbers are kept. **Do:** first move the ruler or let it lie over the lands without taking their names, then come nearer.
 
-### 2. On a phone the map is a small strip (serious; seen)
-The lands fill about 900 by 400 pixels of 1080 by 1920, names cover much of them, and the ruler takes the left edge. **Where:** Assets/Scripts/Core/ViewPresets.cs:524 (`PortraitWidth = 15.6f`, no `PortraitPitch`). **Do:** set `PortraitPitch = 64`, lower `PortraitWidth` until the distance is about 27.5, and move `PortraitTarget` a little east. **Check:** `@1080x1920`, `lens=power wait=5`.
-
-### 3. Past years still have today's gates (serious; seen)
-In 1985 Taiwan's wall stands open under "Gates open wide where people vote", though it was then under martial law. Gates come from today's democracy figure in every year. The other parts of this finding (soldiers' lights, tariffs, dollars a day) are repaired. **Where:** Assets/Scripts/Frontier/FrontierPowerLayer.cs:563; the sentence is printed with the walls of the closer view. **Do:** shut or fade the gates away from today, or say "Gates as in 2025". **Check:** `lens=power year=1985 over=TWN wait=6`.
-
-### 4. The tour never says who leads, by what, since when (small; read)
-The ice-and-rose-river words are gone, but the power stop on the map is still the saying about blows and kindness. **Where:** Assets/Scripts/Frontier/FrontierWalk.cs:246-253. **Do:** make one stop "The United States leads, with 33 of 100 of the world's power." with the years running, and one "By bombs alone Russia is as large as America." **Check:** `python3 Tools/look/look.py test`.
-
-### 5. In 1990 Japan still looks larger than the Soviet Union (small; seen)
-The names now say 12 and 14 of 100, but Japan stands in front and reads as clearly larger. **Where:** Assets/Scripts/Core/ViewPresets.cs:523 (Pitch 46, Distance 11.1). **Do:** try Pitch 58, Distance 10.6; this narrows the error but may not remove it. **Check:** `lens=power year=1990 wait=4`.
-
-### 6. The card still covers the north of a picked Japan (small; seen)
-The large sideways jump is gone, but Japan's upper islands lie under the card. **Where:** FrontierCardPanel.cs:507 (only the point picked is tested against the card). **Do:** test the land's eastern end, within `MostAside` (190). **Check:** `lens=power pickland=JPN wait=4`.
-
-### 7. From afar, companies float without names or stems (small; seen)
-Under People, company orbs hang over Japan and Turkey with nothing tying them to their own land. The power views are clean. **Where:** Assets/Scripts/Frontier/FrontierCompaniesLayer.cs. **Do:** draw the thin stem in the far view too, or hide the orbs there. **Check:** `view=frontier wait=4`.
-
-### 8. In 2050 the key still explains soldiers' lights that are gone (small; seen, new)
-Close up in 2050 the walls and their lights have rightly given way, but the key still reads "One gray light is $1 billion a year for soldiers". **Where:** Assets/Scripts/UI/Frontier/FrontierReadout.cs:664. **Do:** drop that line and its colour entries when the walls are faded. **Check:** `lens=power year=2050 over=CHN wait=6`.
+### 2. In 1990 Japan still looks larger than the Soviet Union (small; seen)
+The numbers say 12 and 14 of 100. The numbers the finding gave (pitch 58, distance 10.6) are in use already (FrontierView.cs); Japan stands in front and is tall, and still reads as larger. **Do:** nothing short of a steeper view of all lands, which changes the first picture of the map.
 
 ## Repaired since
 - 2050 is a loose field with no walls, under All and the levers (seen).
@@ -47,9 +29,19 @@ Close up in 2050 the walls and their lights have rightly given way, but the key 
 - A city's hill stays within 200 km of its place (read in Tools/frontier/build.py).
 - Old subtitle words are gone; the ruler's "richest person" shows only near today (seen, read).
 - Phone card offers "2 more" rows; numbers under the three largest only (read, seen).
+- On a phone a picked land keeps the chrome, the lens row, the year bar and the card, by a press and by the test word (seen).
+- In years nobody counted the gates, only "The lights on the wall are soldiers." is said (seen for Taiwan in 1985).
+- The walk's first stop on the map says how large the two largest lands are, from the data: the United States 33 of 100, the European Union 14 (seen).
+- A picked land's eastern end steps out from under the card (seen for Japan).
+- From afar every company is tied to its land by a thread, the small ones too (seen).
+- In years without walls the key no longer explains soldiers' lights (seen for 2050).
+- Sea roads against coasts, counted: no point on land today, in 2015 or in 2020; in 1980 and 1985 five of 2432 points, in other years at most two, at most 0.03 world units inside (counted).
+- Ships no longer sail over the walls and mountains that stand before their road: the pull toward the eye was some 6 in 100 of the distance from afar (seen).
+- Names on the map of 2045 do not lie on one another, wide or upright (seen; gone).
+- Upright, the clock's strands under the map's sentence are shaded (seen).
+- "Rest of Europe" in 1985 and 1990 is meant: Central Asia was Soviet then, and the card says who is counted (seen; not a fault).
+- Cities that share a place: of 119, only Rio de Janeiro lost its name, climbing to São Paulo's mountain; it now has its own (seen). Seven were not found.
 
 ## Could not be decided
-- Whether any sea road still crosses land in some year: needs the twelve key years tested.
 - Whether the year rests at the end of 1991, and top and foot years agree while running: needs a moving year.
-- The phone card against the year and ruler: finding 1 hid the card.
 - The ultrawide screen: not pictured.

@@ -1,15 +1,12 @@
 # Laws of competition on the Tree: what is still open
 State: 27 December 2026, seen in pictures of a build of this day. "Seen": in a picture of the running app. "Read": in the code or data.
 
-## Open, worst first
+## Open
 
-### 1. Escape over the help sheet also leaves what lies under it (small; seen)
-Press H over a playing law, then Escape: the sheet goes and the law goes with it. Over a stop, the months run back. The sheet of views (C) no longer does this.
-**Where:** Assets/Scripts/UI/Hud.cs, `HandleKeys` (another helper's file on this day, so not touched); Assets/Scripts/UI/HudViews.cs, `HasEscape`.
-**Do:** Let `HasEscape` be true for the help sheet too, open or shut by this same press.
-**Check:** `mode=why law=compete lawtime=.86 wait=6`, `key=H wait=2`, `key=Escape wait=3`; the law must still be there.
+Nothing that is known. (State: evening of 27 December 2026.)
 
 ## Repaired since
+- Escape over the help sheet closes the sheet alone; the playing law, or the months of a stop, stay as they are (read; the sheet of views was mended before).
 - A click on the sentence, number, explanation or play no longer leaves the law; only empty dark does (read).
 - "run": trunks climb with a rising light, leavers sink under it without going dry; all ten are named in 2016 (phone) and 2026 (wide and phone).
 - "run": the 2026 list is now the app's own, with Anthropic and without Tesla.

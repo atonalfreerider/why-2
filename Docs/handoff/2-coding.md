@@ -105,8 +105,7 @@ From the builders' own notes, not checked again. Take one when you are in the fi
 - British spelling holds in the newer data; the older economy scene's data still have American words.
 - The hairdresser's "At work" lands on shops. A card's "more" ("What nobody writes down", `ChainWords.Plain`) was never looked at.
 - Flights from the map to the Tree and to a person take six seconds and more. "Show me how" stands close to the golden ring on the phone.
-- "Turkey to Central Asia" is called "Rest of Europe" in 1985 and 1990; on the phone the map's headline lies over the clock's blue strands.
-- Search ranks by the beginning of a word, not by importance. A click on Australia from the clock does not open the present. Seven cities share a place on the map.
+- Search ranks by the beginning of a word, not by importance. A click on Australia from the clock does not open the present.
 - How the names on the Tree look for places: an unfinished rework lies in [design/names-on-the-tree.patch](design/names-on-the-tree.patch), made against the state of 22 December (the file has changed since). It asks a long name piece by piece what lies behind it, lets the names with only bad places choose
   first, and moves a name half a step to each side. Never judged against what is there now: take pictures with `Tools/look/lists/tree.txt` before and after, and drop it if one cannot tell which is better.
 - Input falls back to the mouse only: `FrontierPointer` could take `Touchscreen.current` where there is no mouse.

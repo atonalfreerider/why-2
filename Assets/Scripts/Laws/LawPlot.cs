@@ -69,7 +69,9 @@ namespace Why.Laws
             for (int i = 0; i < stones.Count; i++)
             {
                 float[] p = stones[i];
-                bool before = i > 0 && p[0] - stones[i - 1][0] <= Joined, after = i + 1 < stones.Count && stones[i + 1][0] - p[0] <= Joined;
+                if (!curve.Reaches(p[0])) continue; // where the law has no line it says nothing, and misses nothing
+                bool before = i > 0 && curve.Reaches(stones[i - 1][0]) && p[0] - stones[i - 1][0] <= Joined;
+                bool after = i + 1 < stones.Count && curve.Reaches(stones[i + 1][0]) && stones[i + 1][0] - p[0] <= Joined;
                 if (after)
                 {
                     float[] q = stones[i + 1];

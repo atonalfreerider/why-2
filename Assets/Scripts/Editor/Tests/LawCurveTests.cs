@@ -26,5 +26,15 @@ namespace Why.Tests
             Assert.IsFalse(Curve(new[] { 0.25f, 0.31f }).Misses);
             Assert.IsTrue(Curve(new[] { 0.25f, 0.31f }, new[] { 0.75f, 0.5f }).Misses);
         }
+
+        [Test]
+        public void NothingIsMissedWhereThereIsNoLine()
+        {
+            var late = new LawCurve { line = new[] { new[] { 0.6f, 0.5f }, new[] { 1f, 0.6f } }, points = new[] { new[] { 0.1f, 0.05f }, new[] { 0.6f, 0.5f } } };
+            Assert.IsFalse(late.Reaches(0.1f));
+            Assert.IsTrue(late.Reaches(0.59f));
+            Assert.IsTrue(late.Reaches(1f));
+            Assert.IsFalse(late.Misses);
+        }
     }
 }

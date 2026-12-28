@@ -67,6 +67,20 @@ namespace Why.Laws
             return before == null ? 0 : before[1];
         }
 
+        /// <summary>The line is drawn at this place from the left, or all but: only there can something measured miss it.</summary>
+        public bool Reaches(float x)
+        {
+            float from = float.MaxValue, to = float.MinValue;
+            foreach (float[] p in line)
+            {
+                if (p == null || p.Length < 2) continue;
+                from = Math.Min(from, p[0]);
+                to = Math.Max(to, p[0]);
+            }
+
+            return x >= from - 0.02f && x <= to + 0.02f;
+        }
+
         /// <summary>A share of the picture's height by which something measured stands off the line, from which the miss is drawn.</summary>
         public const float SeenMiss = 0.1f;
 
@@ -78,7 +92,7 @@ namespace Why.Laws
             {
                 foreach (float[] p in points)
                 {
-                    if (p != null && p.Length > 1 && Math.Abs(p[1] - At(p[0])) > SeenMiss) return true;
+                    if (p != null && p.Length > 1 && Reaches(p[0]) && Math.Abs(p[1] - At(p[0])) > SeenMiss) return true;
                 }
 
                 return false;

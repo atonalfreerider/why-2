@@ -932,7 +932,7 @@ namespace Why.Frontier
             for (int k = 0; k <= 48; k++)
             {
                 float u = Mathf.Lerp(0, PersonRoot.Show.z, k / 48f);
-                PersonRiverLayer.Way(u, o.Shift.x, 1, out Vector3 way, out Vector3 side, out float wide, out float light);
+                PersonRiverLayer.Way(u, o.Shift.x, PersonRoot.Upright ? 0.3f : 1, out Vector3 way, out Vector3 side, out float wide, out float light);
                 way = PersonRiverLayer.OnStage(way, u, o.Shift.z);
                 Vector3 half = new Vector3(side.x, side.y, -side.z) * (0.5f * broad * wide);
                 Vector2 a = PersonRoot.Seen(way - half), b = PersonRoot.Seen(way + half);
@@ -1072,6 +1072,15 @@ namespace Why.Frontier
                 }
             }
 
+            if (names && tall && PersonRoot.Crown() != null && cast?.Two[0].Self != null && alone)
+            {
+                // upright the river can run through the place of the name: it stands under the river then
+                Vector2 by = PersonRoot.Seen(crown);
+                River(cast.Two[0], wide, by.x + apart.x - crownWide, by.x + apart.x, out float upper, out float lower);
+                float middle = by.y - apart.y;
+                if (upper < middle + crownHigh / 2 && lower > middle - crownHigh / 2) apart.y = by.y - (lower + 8 + crownHigh / 2);
+            }
+
             Put(two[0].Crown, names, tall ? crownName : crownText, crown, apart);
             Vector2 end = names ? PersonRoot.Seen(crown) + new Vector2(apart.x, -apart.y) : default;
             source = names ? new Rect(end.x - crownWide, end.y - crownHigh / 2, crownWide, crownHigh) : default;
@@ -1103,7 +1112,7 @@ namespace Why.Frontier
             bool say = later && (first && s.Work.Parts == 0 || ahead) && mayText != null && !helpers;
             Vector3 over = default;
             if (!say) this.beside = 0;
-            else if (tall) over = aside ? PersonRoot.Spot(-24, 612) : ahead ? PersonRoot.Spot(300, Foot - mayHigh / 2) : first ? PersonRoot.Spot(PersonRoot.Width - 94, 762) : PersonRoot.Spot(Clear(s, asleep ? 24 : 210, Head + 48, mayWide, mayHigh, false), Head + 48);
+            else if (tall) over = aside ? PersonRoot.Spot(-24, 612) : ahead ? PersonRoot.Spot(300, Foot - mayHigh / 2) : first ? PersonRoot.Spot(PersonRoot.Width - 94, 0.5f * PersonRoot.High) : PersonRoot.Spot(Clear(s, asleep ? 24 : 210, Head + 48, mayWide, mayHigh, false), Head + 48);
             else
             {
                 // over the lives themselves, and beside every light that stands there

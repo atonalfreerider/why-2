@@ -28,15 +28,18 @@ namespace Why.Laws
         /// <summary>So much of a wide screen it takes at the right, its margin with it: what must not stand under it keeps left of this.</summary>
         internal const float SideRoom = Wide + HudKit.Margin;
 
-        /// <summary>The formula: at most so high, and drawn at most at this share of its picture, so that a short one is not a poster.</summary>
-        const float FormulaHigh = 84f, FormulaScale = 0.5f, FormulaPad = 10f;
+        /// <summary>The formula: at most so high, less where room is short, and drawn at most at this share of its picture, so that a short one is not a poster.</summary>
+        const float FormulaHigh = 84f, LeastFormula = 56f, FormulaScale = 0.5f, FormulaPad = 10f;
 
         const float PlotHigh = 132f, LeastPlot = 96f;
 
         /// <summary>The plates of a number that can be turned: how high they are drawn and how high they are hit, with a finger more.</summary>
         const float PlateHigh = 10f, PlateHit = 32f, FingerHit = 40f, PlateGap = 3f;
 
-        /// <summary>Since the app started a card has shown once by itself that its line can be moved, or somebody has moved one.</summary>
+        /// <summary>The swing: so long after a card came it goes to the next value, so slowly, and so long after that back.</summary>
+        const float SwingAfter = 0.6f, SwingGlide = 0.5f, SwingBack = 0.95f;
+
+        /// <summary>Since the app started a card has shown once by itself that its number can be turned, or somebody has turned one.</summary>
         static bool shownHow;
 
         public static LawCard Current { get; private set; }
@@ -46,7 +49,7 @@ namespace Why.Laws
         /// <summary>The name with what stands over it keeps its place at the top; the rest scrolls under it, and a thumb says that it does.</summary>
         RectTransform card, head, window, content, foot, into;
         Image thumb;
-        float headHigh, seenHigh, bodyHigh, keyTop, restAt;
+        float headHigh, seenHigh, bodyHigh, low, restAt;
         int stood;
         ScrollRect scroll;
         UiFade fade;
@@ -66,13 +69,13 @@ namespace Why.Laws
         bool folded;
         string view;
 
-        /// <summary>The value the open law's number is turned to; what its picture and words are; until when the line's one swing lasts.</summary>
+        /// <summary>The value the open law's number is turned to; what its picture and words are; when the swing does something next.</summary>
         int turned;
 
         LawPlot plot;
         LawPlates plates;
         TextMeshProUGUI valueWords, saysWords;
-        float plotHigh = PlotHigh, turnFoot, swingUntil;
+        float plotHigh = PlotHigh, formulaHigh = FormulaHigh, formulaIs, turnFoot, swingAt = float.NaN;
 
         /// <summary>The card offers the way to its law's time: not where that time is what one looks at.</summary>
         bool offered;
@@ -82,6 +85,9 @@ namespace Why.Laws
 
         /// <summary>The card stands.</summary>
         public bool Open => law != null;
+
+        /// <summary>It is on its way out: what comes in its place waits for that.</summary>
+        internal bool Leaves => law == null && fade != null && fade.Alpha > 0;
 
         /// <summary>The card's rect on screen, for whoever must not stand under it (pixels, as the camera counts).</summary>
         public Rect OnScreen
@@ -101,7 +107,6 @@ namespace Why.Laws
         {
             Current = this;
             root = graphRoot;
-            searchable = null;
             canvas = UiFactory.CreateCanvas("Law card", SortingOrder, transform);
             // wholly dark: in linear colour even a hundredth of a bright world shows through
             card = HudKit.FramedPanel(canvas.transform, "Card", 1f, true);
@@ -155,24 +160,6 @@ namespace Why.Laws
             causes = CausesLayer.Current;
             if (causes != null) causes.SelectedChanged += OnTurningPoint;
             FrontierState.PickedChanged += OnPicked;
-            // the present's search finds them by name, title and who found them
-            FrontierSearchables.Register("law", Searchable);
-        }
-
-        static List<Pick> searchable;
-
-        static IEnumerable<Pick> Searchable()
-        {
-            if (searchable != null) return searchable;
-            searchable = new List<Pick>();
-            if (LawDesk.Book == null) return searchable;
-            foreach (Law l in LawDesk.Book.laws)
-            {
-                Law law = l;
-                searchable.Add(new Pick { Kind = "law", Name = LawUi.Plain(law.name), Data = law, Clicked = () => LawDesk.Show(law) });
-            }
-
-            return searchable;
         }
 
         void OnDestroy()
@@ -240,13 +227,7 @@ namespace Why.Laws
 
             law = l;
             turned = l.curve?.turn?.start ?? 0;
-            swingUntil = 0;
-            if (!shownHow && l.curve?.turn != null)
-            {
-                shownHow = true;
-                swingUntil = Time.unscaledTime + 2.5f;
-            }
-
+            swingAt = shownHow || l.curve?.turn == null ? float.NaN : GraphTime.Now + SwingAfter;
             flies = false;
             view = root.CurrentPreset?.Id;
             unfolded = allClocks = folded = false;
@@ -319,7 +300,8 @@ namespace Why.Laws
             // a tour, a walk or a film begins: what was open closes. What its own script asks for later stays.
             if (quiet && !wasQuiet && Open) LawDesk.Show(null);
             wasQuiet = quiet;
-            fade.Tick(GraphTime.Delta);
+            // the list it was opened from goes first: two panels in one place never shine through each other
+            if (fade.Alpha > 0 || LawColumn.Current == null || !LawColumn.Current.Leaves) fade.Tick(GraphTime.Delta);
             escape.Stand(Open && !HudKit.TypingInField() && !Hud.SheetUp);
             if (!Open) return;
             if (escape.Pressed)
@@ -329,6 +311,7 @@ namespace Why.Laws
             }
 
             Keys();
+            Swing();
 
             // the card was about what one saw: another picture, and it goes (opening it, and "Go there", change the picture themselves)
             flies &= root.Rig.Flying;
@@ -339,8 +322,8 @@ namespace Why.Laws
                 return;
             }
 
-            // (the button to a law's time goes once that time is what one looks at)
-            if (layoutVersion != ScreenLayout.Version || Mathf.Abs(Director.PanelPlacement.LegendTop - keyTop) > 1 || offered != (LawDesk.CanGo?.Invoke(law) == true)) Fill(false);
+            // (the button to a law's time goes once that time is what one looks at, and upright another foot stands under the card there)
+            if (layoutVersion != ScreenLayout.Version || Mathf.Abs(Low() - low) > 1 || offered != (LawDesk.CanGo?.Invoke(law) == true)) Fill(false);
             if (FrontierState.Placing)
             {
                 LawDesk.Show(null);
@@ -379,10 +362,26 @@ namespace Why.Laws
             if (turn == null) return;
             to = Mathf.Clamp(to, 0, turn.values.Length - 1);
             shownHow = true;
-            swingUntil = 0;
+            swingAt = float.NaN;
             if (to == turned) return;
             turned = to;
             if (plot != null) plot.Turn(to);
+            Told(turn);
+        }
+
+        /// <summary>
+        /// Once since the app started a card turns its number by itself to the next value and back: plate, line, value and sentence
+        /// together, so that one sees that it can be turned, and what that does.
+        /// </summary>
+        void Swing()
+        {
+            if (float.IsNaN(swingAt) || GraphTime.Now < swingAt) return;
+            LawTurn turn = law.curve.turn;
+            bool goes = turned == turn.start;
+            shownHow = true;
+            swingAt = goes ? GraphTime.Now + SwingBack : float.NaN;
+            turned = !goes ? turn.start : turn.start + 1 < turn.values.Length ? turn.start + 1 : turn.start - 1;
+            if (plot != null) plot.Turn(turned, SwingGlide);
             Told(turn);
         }
 
@@ -394,9 +393,14 @@ namespace Why.Laws
             if (plates != null) plates.Choose(turned);
         }
 
-        static string Valued(LawTurn t, int i) => string.IsNullOrEmpty(t.unit) ? t.values[i] : t.values[i] + "\u00A0<color=#" + UiFactory.Hex(Quietly) + ">" + t.unit + "</color>";
+        static string Valued(LawTurn t, int i)
+        {
+            string unit = t.values[i] == "1" && !string.IsNullOrEmpty(t.one) ? t.one : t.unit;
+            return string.IsNullOrEmpty(unit) ? t.values[i] : t.values[i] + "\u00A0<color=#" + UiFactory.Hex(Quietly) + ">" + unit + "</color>";
+        }
 
-        static string Sentence(LawTurn t, int i) => "<color=#" + UiFactory.Hex(Quietly) + ">" + t.what + ":</color> " + t.says[i];
+        /// <summary>What it says for a value; the number and what it counts are never torn apart at the end of a line.</summary>
+        static string Sentence(LawTurn t, int i) => "<color=#" + UiFactory.Hex(Quietly) + ">" + t.what + ":</color> " + t.says[i].Replace(' ', '\u00A0');
 
         void LateUpdate()
         {
@@ -424,11 +428,15 @@ namespace Why.Laws
             return FrontierHud.Shown ? FrontierCardPanel.From : Mathf.Max(safe + PortraitFoot, keyTop + 8);
         }
 
+        /// <summary>How high over the foot of the screen the card ends, in the picture as it stands.</summary>
+        static float Low() => ScreenLayout.IsPortrait ? SheetFoot(Director.PanelPlacement.LegendTop) : LandscapeFoot;
+
         /// <summary>Writes the card anew for what is shown and the screen as it is.</summary>
         void Fill(bool fromTop)
         {
+            bool anew = fromTop || layoutVersion != ScreenLayout.Version;
             layoutVersion = ScreenLayout.Version;
-            keyTop = Director.PanelPlacement.LegendTop;
+            low = Low();
             bool portrait = ScreenLayout.IsPortrait;
             Vector2 screen = UiFactory.CanvasSize;
             width = portrait ? screen.x - 16 : Wide;
@@ -440,17 +448,20 @@ namespace Why.Laws
             into = head;
             headHigh = Mathf.Ceil(Head(law));
             HudKit.SafeInsets(UiFactory.CanvasScale, out _, out float safeTop);
-            float low = portrait ? SheetFoot(keyTop) : LandscapeFoot;
             float most = portrait ? Mathf.Min(0.66f * screen.y, screen.y - low - safeTop - 40) : screen.y - low - TopRoom;
 
             into = content;
-            plotHigh = PlotHigh;
+            if (anew) (plotHigh, formulaHigh) = (PlotHigh, FormulaHigh);
             bodyHigh = Write(law, !portrait);
-            // where what can be turned would not be in sight whole, the picture gives way first
-            float seen = most - headHigh - (portrait ? WaysHigh : 0);
-            if (turnFoot > seen && plotHigh > LeastPlot)
+            // where what can be turned would not be in sight whole the picture gives way first, then the formula; and so they do where that
+            // brings the whole card into sight
+            float seen = most - headHigh - (portrait ? WaysHigh : 0), lack = turnFoot - seen, little = bodyHigh - seen - Pad + 6;
+            float byPlot = PlotHigh - LeastPlot, byFormula = Mathf.Max(0, formulaIs - LeastFormula);
+            if (little <= byPlot + byFormula) lack = Mathf.Max(lack, little);
+            if (anew && lack > 0 && plot != null)
             {
-                plotHigh = Mathf.Max(LeastPlot, PlotHigh - (turnFoot - seen));
+                plotHigh = PlotHigh - Mathf.Min(byPlot, lack);
+                formulaHigh = formulaIs - Mathf.Clamp(lack - byPlot, 0, byFormula);
                 Clear(content);
                 bodyHigh = Write(law, !portrait);
             }
@@ -483,12 +494,16 @@ namespace Why.Laws
             }
         }
 
-        readonly List<Vector2> taken = new List<Vector2>(128);
+        readonly List<Vector2> taken = new List<Vector2>(128), wholes = new List<Vector2>(4);
 
-        /// <summary>The largest height up to so much at which the window ends between two lines, never through one.</summary>
+        /// <summary>
+        /// The largest height up to so much at which the window ends between two lines, never through one, nor through what belongs
+        /// together: a question and its answer, a picture and its axes.
+        /// </summary>
         float Between(float room)
         {
             taken.Clear();
+            taken.AddRange(wholes);
             for (int i = 0; i < content.childCount; i++)
             {
                 RectTransform r = (RectTransform)content.GetChild(i);
@@ -502,7 +517,8 @@ namespace Why.Laws
                 }
                 else
                 {
-                    taken.Add(new Vector2(top, top + r.sizeDelta.y));
+                    // a bar goes with what stands under it: it is never the last thing over the foot, which has a bar of its own
+                    taken.Add(new Vector2(top, top + r.sizeDelta.y + (r.sizeDelta.y < 3 ? 20 : 0)));
                 }
             }
 
@@ -582,13 +598,15 @@ namespace Why.Laws
         float Write(Law l, bool ways)
         {
             float inner = width - 2 * Pad - 2, y = 8;
+            wholes.Clear();
 
             // the formula: the thing one sees first
             float over = width - 2 * FormulaPad - 2;
-            Vector2 size = LawUi.Sized(l.formula, over, FormulaHigh, FormulaScale);
+            Vector2 size = LawUi.Sized(l.formula, over, formulaHigh, FormulaScale);
             RawImage formula = LawUi.Formula(into, "Formula");
             LawUi.Write(formula, l);
             HudKit.PlaceTopLeft(formula.rectTransform, Mathf.Round(0.5f * (width - 2 - size.x)), Mathf.Round(y), size);
+            formulaIs = size.y;
             y += size.y + 16;
 
             TextMeshProUGUI says = Text("Says", l.says, 16, Plainly);
@@ -601,7 +619,7 @@ namespace Why.Laws
             plot = null;
             plates = null;
             valueWords = saysWords = null;
-            if (turns) y = Turned(l.curve, Plot(l.curve, y, inner) - 8, inner) + 8;
+            if (turns) y = Turned(l.curve, Plot(l.curve, y, inner), inner) + 8;
             if (l.check != null) y = Test(l, y, inner);
             if (drawn && !turns) y = Plot(l.curve, y, inner);
             y = LawOldClocks.Write(into, l, Pad, y, inner, allClocks, () =>
@@ -686,7 +704,8 @@ namespace Why.Laws
         float Test(Law l, float y, float inner)
         {
             LawCheck c = l.check;
-            Bar(Pad, y - 8, inner, 2, new Color(LawUi.Steel.r, LawUi.Steel.g, LawUi.Steel.b, 0.28f));
+            float top = y - 8;
+            Bar(Pad, top, inner, 2, new Color(LawUi.Steel.r, LawUi.Steel.g, LawUi.Steel.b, 0.28f));
             y += 4;
             TextMeshProUGUI question = Text("Question", c.question, 15, Quietly);
             y += Para(question, Pad, y, inner) + 10;
@@ -720,6 +739,7 @@ namespace Why.Laws
 
             TextMeshProUGUI miss = Text("Miss", c.miss, 17, Color.white);
             y += Para(miss, Pad, y, inner) + 4;
+            wholes.Add(new Vector2(top, y));
             if (c.fitted)
             {
                 TextMeshProUGUI fitted = Text("Fitted", "Its numbers were fitted to these same measurements.", 14, Quietly);
@@ -740,6 +760,7 @@ namespace Why.Laws
         /// <summary>The law drawn, with words at both ends of both axes.</summary>
         float Plot(LawCurve c, float y, float inner)
         {
+            float from = y;
             TextMeshProUGUI up = Text("Y", Axis(c.y, c.yunit, c.logy) + "\u00A0\u2191", 14, Quietly);
             y += Para(up, Pad, y, inner) + 6;
             TextMeshProUGUI top = Text("Y to", c.yto, 14, Plainly), foot = Text("Y from", c.yfrom, 14, Plainly);
@@ -751,7 +772,6 @@ namespace Why.Laws
             plot = UiFactory.Rect(into, "Plot").gameObject.AddComponent<LawPlot>();
             HudKit.PlaceTopLeft(plot.rectTransform, Pad + margin, y, new Vector2(inner - margin, high));
             plot.Show(c, turned);
-            if (Time.unscaledTime < swingUntil) plot.Swing();
             y += high + 7;
             TextMeshProUGUI left = Text("X from", c.xfrom, 14, Plainly), right = Text("X to", c.xto, 14, Plainly);
             right.alignment = TextAlignmentOptions.TopRight;
@@ -769,6 +789,7 @@ namespace Why.Laws
                 y += 4 + Para(stones, Pad, y + 4, inner);
             }
 
+            wholes.Add(new Vector2(from, y));
             y += 16;
             return y;
         }
@@ -786,23 +807,23 @@ namespace Why.Laws
 
         /// <summary>
         /// The number one can turn, as wide as the picture: its name and value, a plate for each value with a notch under the book's
-        /// own, and what the law then says. Every value has the same room.
+        /// own and the smallest and the largest under the ends of the row, and what the law then says. Every value has the same room.
         /// </summary>
         float Turned(LawCurve c, float y, float inner)
         {
             LawTurn t = c.turn;
-            TextMeshProUGUI name = Text("Turn", t.name, 14, Quietly);
+            TextMeshProUGUI name = Text("Turn", t.name, 15, Plainly);
             valueWords = Text("Turned", Valued(t, 0), 17, Color.white);
             valueWords.alignment = TextAlignmentOptions.TopRight;
             float wide = 0;
             for (int i = 0; i < t.values.Length; i++) wide = Mathf.Max(wide, HudKit.Measure(valueWords, LawUi.Rich(Valued(t, i))).x);
             wide = Mathf.Ceil(wide) + 2;
             float left = inner - wide - 12, named = HudKit.Measure(name, name.text).x;
-            // side by side where the name keeps at least two short lines, else one over the other
-            if (left >= Mathf.Min(named, 140))
+            // side by side where the name keeps a few short lines, else one over the other
+            if (left >= Mathf.Min(named, 100))
             {
                 float high = HudKit.Measure(name, name.text, left).y;
-                HudKit.PlaceTopLeft(name.rectTransform, Pad, y + 3, new Vector2(left, high));
+                HudKit.PlaceTopLeft(name.rectTransform, Pad, y + 2, new Vector2(left, high));
                 HudKit.PlaceTopLeft(valueWords.rectTransform, Pad + inner - wide, y, new Vector2(wide, 24));
                 y += Mathf.Max(high + 3, 24);
             }
@@ -819,7 +840,13 @@ namespace Why.Laws
             plates = UiFactory.Rect(into, "Plates").gameObject.AddComponent<LawPlates>();
             HudKit.PlaceTopLeft(plates.rectTransform, Pad, y, new Vector2(inner, hit));
             plates.Show(t.values.Length, t.start, PlateHigh, PlateGap, Turn);
-            y += hit;
+            // under the ends of the row, clear of the notch: from here to there
+            y += 0.5f * (hit + PlateHigh) + 5;
+            TextMeshProUGUI least = Text("Least", t.values[0], 14, Quietly), largest = Text("Largest", t.values[t.values.Length - 1], 14, Quietly);
+            largest.alignment = TextAlignmentOptions.TopRight;
+            HudKit.PlaceTopLeft(least.rectTransform, Pad, y, new Vector2(0.5f * inner, 18));
+            HudKit.PlaceTopLeft(largest.rectTransform, Pad + 0.5f * inner, y, new Vector2(0.5f * inner, 18));
+            y += 22;
 
             saysWords = Text("Then", Sentence(t, 0), 16, Color.white);
             float most = 0;
@@ -864,16 +891,18 @@ namespace Why.Laws
 
         /// <summary>
         /// "The same shape:" with its name; on a card one came to by those words the shape that led there is named first, then the
-        /// law's own.
+        /// law's own. A law that is itself called as its shape is does not say its name again: there it is the shape's sentence.
         /// </summary>
         string Shapes(Law l)
         {
             LawForm own = l.Forms.Count > 0 ? l.Forms[0] : null, led = null;
             Law before = back.Count > 0 ? back[back.Count - 1] : null;
             if (before != null && before.Kin.Contains(l)) led = l.Forms.Find(before.Forms.Contains);
-            string named = led != null ? Lower(led.name) : null;
-            if (own != null && own != led) named = named == null ? Lower(own.name) : named + ", " + Lower(own.name);
+            string named = led != null ? Called(led) : null;
+            if (own != null && own != led) named = named == null ? Called(own) : named + ", " + Called(own);
             return named == null ? "The same shape:" : "The same shape: <color=#" + UiFactory.Hex(Plainly) + ">" + named + "</color>";
+
+            string Called(LawForm f) => Lower(f.name == l.name ? f.says.TrimEnd('.') : f.name);
         }
 
         static string Lower(string s) => string.IsNullOrEmpty(s) ? s : char.ToLowerInvariant(s[0]) + s.Substring(1);

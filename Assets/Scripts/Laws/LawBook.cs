@@ -92,6 +92,28 @@ namespace Why.Laws
         /// <summary>A share of the picture's height by which something measured stands off the line, from which the miss is drawn.</summary>
         public const float SeenMiss = 0.1f;
 
+        /// <summary>Once read: what is not whole is none, and every line runs from left to right, as all who read one take it to.</summary>
+        internal void Settle()
+        {
+            if (!Drawn(line)) line = Array.Empty<float[]>();
+            if (!Drawn(second)) second = null;
+            if (turn != null && !(line.Length > 0 && turn.Whole)) turn = null;
+            Forward(line);
+            Forward(second);
+            if (turn == null) return;
+            foreach (float[][] l in turn.lines) Forward(l);
+            if (turn.seconds == null) return;
+            foreach (float[][] l in turn.seconds) Forward(l);
+        }
+
+        static void Forward(float[][] l)
+        {
+            if (Drawn(l) && l[0][0] > l[l.Length - 1][0]) Array.Reverse(l);
+        }
+
+        /// <summary>At least two points of two numbers each, and no gap between them.</summary>
+        internal static bool Drawn(float[][] l) => l != null && l.Length > 1 && Array.TrueForAll(l, p => p != null && p.Length > 1);
+
         /// <summary>Something measured stands visibly off the line.</summary>
         [JsonIgnore]
         public bool Misses
@@ -113,6 +135,10 @@ namespace Why.Laws
     public sealed class LawTurn
     {
         public string name = "", unit = "", what = "";
+
+        /// <summary>The unit where the value is 1, where it is another word then ("1 Sun", not "1 Suns").</summary>
+        public string one = "";
+
         public string[] values = Array.Empty<string>(), says = Array.Empty<string>();
         public int start;
 
@@ -123,7 +149,8 @@ namespace Why.Laws
 
         /// <summary>A value, a sentence and a line for each.</summary>
         public bool Whole => values != null && says != null && lines != null && values.Length >= 2 && says.Length == values.Length && lines.Length == values.Length
-            && start >= 0 && start < values.Length && (seconds == null || seconds.Length == 0 || seconds.Length == values.Length);
+            && start >= 0 && start < values.Length && Array.TrueForAll(lines, LawCurve.Drawn)
+            && (seconds == null || seconds.Length == 0 || seconds.Length == values.Length && Array.TrueForAll(seconds, LawCurve.Drawn));
     }
 
     /// <summary>One old clock a law spoke in: how far it missed, where the best simple guess missed by 100; -1 nearer than that, 0 as near, 1 farther.</summary>
@@ -245,7 +272,7 @@ namespace Why.Laws
                 l.Grade = l.grade == "law" ? LawGrade.Law : l.grade == "rule" ? LawGrade.Rule : l.grade == "model" ? LawGrade.Model : l.grade == "fell" ? LawGrade.Fell : LawGrade.Conjecture;
                 l.Era = Array.Find(book.eras, e => e.id == l.era);
                 l.words ??= "";
-                if (l.curve != null && l.curve.turn != null && !l.curve.turn.Whole) l.curve.turn = null;
+                l.curve?.Settle();
                 foreach (string f in l.forms)
                 {
                     if (!kinds.TryGetValue(f, out LawForm kind)) continue;
@@ -275,25 +302,34 @@ namespace Why.Laws
 
         static readonly List<Law> none = new List<Law>();
 
-        /// <summary>The times of a view with their laws, each time's in the book's order; none for a view without a list of its own.</summary>
+        /// <summary>
+        /// The times of a view with their laws, each time's in the book's order, and after them what rules in the view from another time,
+        /// under that time; none for a view without a list of its own.
+        /// </summary>
         public List<(LawEra era, List<Law> laws)> Times(string view)
         {
             var found = new List<(LawEra, List<Law>)>();
-            if (view == null || times == null || !times.TryGetValue(view, out string[] ids)) return found;
-            foreach (string id in ids)
+            if (view == null || times == null || !times.TryGetValue(view, out string[] ids) || ids == null) return found;
+            foreach (string id in ids) Gather(Array.Find(eras, e => e.id == id), l => true);
+            List<Law> own = inView.TryGetValue(view, out List<Law> here) ? here : none;
+            foreach (LawEra era in eras)
             {
-                LawEra era = Array.Find(eras, e => e.id == id);
-                if (era == null) continue;
-                var of = new List<Law>();
+                if (Array.IndexOf(ids, era.id) < 0) Gather(era, own.Contains);
+            }
+
+            return found;
+
+            void Gather(LawEra era, Predicate<Law> its)
+            {
+                if (era == null) return;
+                List<Law> of = new List<Law>();
                 foreach (Law l in laws)
                 {
-                    if (l.era == id) of.Add(l);
+                    if (l.era == era.id && its(l)) of.Add(l);
                 }
 
                 if (of.Count > 0) found.Add((era, of));
             }
-
-            return found;
         }
 
         public Law Of(string id) => id != null && byId.TryGetValue(id, out Law l) ? l : null;

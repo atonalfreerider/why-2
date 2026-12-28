@@ -39,15 +39,16 @@ namespace Why.Laws
 
         public void OnDrag(PointerEventData e) => Take(e);
 
-        public void OnPointerEnter(PointerEventData e) => Point(At(e));
+        public void OnPointerEnter(PointerEventData e) => Point(At(e, e.enterEventCamera));
 
-        public void OnPointerMove(PointerEventData e) => Point(At(e));
+        public void OnPointerMove(PointerEventData e) => Point(At(e, e.enterEventCamera));
 
         public void OnPointerExit(PointerEventData e) => Point(-1);
 
         void Take(PointerEventData e)
         {
-            int at = At(e);
+            // (a finger counts as the left button)
+            int at = e.button == PointerEventData.InputButton.Left ? At(e, e.pressEventCamera) : -1;
             if (at >= 0) choose?.Invoke(at);
         }
 
@@ -58,9 +59,9 @@ namespace Why.Laws
             SetVerticesDirty();
         }
 
-        int At(PointerEventData e)
+        int At(PointerEventData e, Camera cam)
         {
-            if (count <= 0 || !RectTransformUtility.ScreenPointToLocalPointInRectangle(rectTransform, e.position, e.enterEventCamera, out Vector2 p)) return -1;
+            if (count <= 0 || !RectTransformUtility.ScreenPointToLocalPointInRectangle(rectTransform, e.position, cam, out Vector2 p)) return -1;
             Rect r = rectTransform.rect;
             return Mathf.Clamp((int)((p.x - r.xMin) / r.width * count), 0, count - 1);
         }

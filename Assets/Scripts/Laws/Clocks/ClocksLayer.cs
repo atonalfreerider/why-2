@@ -395,8 +395,8 @@ namespace Why.Laws
             TickFrame(words, tOne, dt);
         }
 
-        /// <summary>A law's card stands: , and . turn its number.</summary>
-        static bool Carded => LawCard.Current != null && LawCard.Current.Open;
+        /// <summary>The card of a law stands that has a number to turn: , and . do that.</summary>
+        static bool Carded => LawDesk.Shown?.curve?.turn != null;
 
         void Keys(CameraRig rig)
         {

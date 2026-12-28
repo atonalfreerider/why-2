@@ -20,20 +20,30 @@ namespace Why.Laws
         /// <summary>The law's card has the same: the two are never there at once.</summary>
         const int SortingOrder = 46;
 
-        const float Pad = 18f, HeadHigh = 56f, FormulaScale = 0.375f, FormulaHigh = 46f, Rise = 48f, PushAway = 60f, SwitchRow = 32f;
+        const float Pad = 18f, HeadHigh = 56f, FormulaScale = 0.375f, FormulaHigh = 46f, Rise = 48f, PushAway = 60f, SwitchRow = 32f, WayHigh = 52f;
 
-        /// <summary>A line of the list of all; the soft end above and below it; a heading; what a wide one leaves at the foot and at the top.</summary>
-        const float LineHigh = 40f, Soft = 22f, TimeHigh = 34f, WideFoot = 102f, TopRoom = 70f;
+        /// <summary>
+        /// A line of the list of all; the soft end above and below it; a heading; its head with the words that tell how to read it; how wide a
+        /// wide one is, so that most names stand on one line with their equation, and what it leaves at the foot and at the top.
+        /// </summary>
+        const float LineHigh = 40f, Soft = 22f, TimeHigh = 34f, ListHead = 72f, ListWide = 500f, WideFoot = 102f, TopRoom = 70f;
+
+        /// <summary>The letters of an equation in the list; in a small window they are larger, since a minus thinner than a pixel is not drawn.</summary>
+        const float Letters = 13f, LeastPixels = 11f;
 
         readonly Canvas canvas;
-        readonly RectTransform panel, window, content, grip, upper, lower;
+        readonly RectTransform panel, window, content, grip, way;
+        readonly LawFade upper, lower;
         readonly ScrollRect scroll;
-        readonly TextMeshProUGUI head;
+        readonly TextMeshProUGUI head, reads, wayWords;
+        readonly Image wayBar;
         readonly UiFade fade;
         readonly Action close;
         readonly Vector3[] corners = new Vector3[4];
-        float rise, pushed, held, foot, aside, seen, long_;
+        float rise, pushed, held, foot, aside, seen, long_, headHigh = HeadHigh;
         bool wide;
+        /// <summary>To all rules of the time, from the foot of the short list.</summary>
+        Action onward;
         /// <summary>Where one is in a list that is longer than its window.</summary>
         readonly Image thumb;
         /// <summary>Where each rule ends, from the head of the list.</summary>
@@ -46,10 +56,11 @@ namespace Why.Laws
             panel = HudKit.FramedPanel(canvas.transform, "Sheet", 1f, true);
             LawPush push = panel.gameObject.AddComponent<LawPush>();
             push.Began = y => held = y;
-            push.Moved = y => pushed = Mathf.Min(0, (y - held) / Mathf.Max(canvas.scaleFactor, 1e-3f));
+            // (at the edge of a wide screen there is nowhere to push it to)
+            push.Moved = y => pushed = wide ? 0 : Mathf.Min(0, (y - held) / Mathf.Max(canvas.scaleFactor, 1e-3f));
             push.Ended = () =>
             {
-                if (pushed < -PushAway && !wide) close();
+                if (pushed < -PushAway) close();
                 else pushed = 0;
             };
 
@@ -60,6 +71,8 @@ namespace Why.Laws
             grip.Place(new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -7), new Vector2(46, 5));
             head = HudKit.Line(panel, "Head", "What rules here", 18, Color.white);
             HudKit.PlaceTopLeft(head.rectTransform, Pad, 22, new Vector2(300, 24));
+            reads = HudKit.Line(panel, "How to read it", "The whiter, the better proven. A stroke marks what rules here.", 14, new Color(0.66f, 0.69f, 0.76f));
+            HudKit.PlaceTopLeft(reads.rectTransform, Pad, 47, new Vector2(420, 19));
             Button x = HudKit.Button(panel, "Close", "\u00D7", 20, close);
             ((RectTransform)x.transform).Place(Vector2.one, Vector2.one, new Vector2(-10, -12), new Vector2(34, 34));
 
@@ -78,20 +91,32 @@ namespace Why.Laws
             thumb = UiFactory.Rect(panel, "Thumb").gameObject.AddComponent<Image>();
             thumb.color = new Color(LawUi.Steel.r, LawUi.Steel.g, LawUi.Steel.b, 0.8f);
             thumb.raycastTarget = false;
-            scroll.onValueChanged.AddListener(_ => Thumb());
+            scroll.onValueChanged.AddListener(_ => Ends());
+
+            // the way on to all rules of the time: at the foot, whatever is scrolled over it
+            wayBar = UiFactory.Rect(panel, "Bar").gameObject.AddComponent<Image>();
+            wayBar.color = new Color(LawUi.Steel.r, LawUi.Steel.g, LawUi.Steel.b, 0.45f);
+            wayBar.raycastTarget = false;
+            Button all = LawUi.Bare(panel, "All", () => onward?.Invoke());
+            way = (RectTransform)all.transform;
+            wayWords = all.GetComponentInChildren<TextMeshProUGUI>();
+            wayWords.fontSize = 16;
+            wayWords.color = new Color(0.8f, 0.83f, 0.9f);
             LabelSystem.KeepClear(panel);
             fade = new UiFade(panel.gameObject, 0, 7f, true);
         }
 
+        /// <summary>How much of it is there to see.</summary>
+        public float Light => fade.Alpha;
+
         /// <summary>A soft end: what scrolls goes out into the sheet's own dark.</summary>
-        RectTransform Fade(string name, bool top)
+        LawFade Fade(string name, bool top)
         {
             LawFade f = UiFactory.Rect(panel, name).gameObject.AddComponent<LawFade>();
             f.Top = top;
             f.color = panel.GetChild(0).GetComponent<Image>().color;
             f.raycastTarget = false;
-            f.gameObject.SetActive(false);
-            return f.rectTransform;
+            return f;
         }
 
         public bool Covers(Rect r)
@@ -101,56 +126,81 @@ namespace Why.Laws
             return r.Overlaps(Rect.MinMaxRect(corners[0].x, corners[0].y, corners[2].x, corners[2].y));
         }
 
-        /// <summary>Writes the sheet for these laws: its foot so far from the foot of the screen, at most so high.</summary>
+        /// <summary>
+        /// Writes the sheet for these laws: its foot so far from the foot of the screen, at most so high; at its foot the way on, if there is one.
+        /// </summary>
         public void Fill(IReadOnlyList<Law> laws, float foot, float most, Action<Law, bool> point, (string words, Action open) more = default)
         {
             this.foot = foot;
             wide = false;
             aside = 0;
+            headHigh = HeadHigh;
             grip.gameObject.SetActive(true);
             head.text = "What rules here";
-            upper.gameObject.SetActive(false);
-            lower.gameObject.SetActive(false);
-            float width = UiFactory.CanvasSize.x - 16, room = most - HeadHigh;
-            float y = Rows(laws, width, 0, point, more);
+            onward = more.open;
+            float ways = more.words != null ? WayHigh : 0, width = UiFactory.CanvasSize.x - 16, room = most - HeadHigh - ways;
+            float y = Rows(laws, width, 0, point);
             // where they do not all fit, they are set closer: first the gaps, and then the tall formulas are drawn smaller
-            for (int tight = 1; tight <= 2 && y + 4 > room; tight++) y = Rows(laws, width, tight, point, more);
+            for (int tight = 1; tight <= 2 && y + 4 > room; tight++) y = Rows(laws, width, tight, point);
 
             seen = Mathf.Min(y + 8, room);
             // under the map's heading stands the ruler's switch: the sheet covers it whole or ends well below it
             if (FrontierHud.Shown && y + 4 <= seen && room - seen < SwitchRow) seen = room;
-            // and where they still do not, the window ends between two rules, never through one
+            // and where they still do not, the window ends a little under a rule: what follows goes out in the dark and says that there is more
             if (y + 4 > seen)
             {
                 for (int i = ends.Count - 1; i >= 0; i--)
                 {
-                    if (ends[i] + 2 > room) continue;
-                    seen = ends[i] + 2;
+                    if (ends[i] + Soft > room) continue;
+                    seen = ends[i] + Soft;
                     break;
                 }
             }
 
             long_ = y + 4;
-            panel.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, foot), new Vector2(width, HeadHigh + seen));
-            HudKit.PlaceTopLeft(window, 1, HeadHigh, new Vector2(width - 2, seen - 2));
+            Stand(0.5f, width, ways);
+            wayBar.gameObject.SetActive(ways > 0);
+            way.gameObject.SetActive(ways > 0);
+            if (ways > 0)
+            {
+                wayWords.text = more.words;
+                HudKit.PlaceTopLeft(wayBar.rectTransform, Pad, HeadHigh + seen, new Vector2(width - 2 * Pad, 1.5f));
+                HudKit.PlaceTopLeft(way, Pad, HeadHigh + seen + 4, new Vector2(width - 2 * Pad, 44));
+            }
+
+            content.anchoredPosition = Vector2.zero;
+            Ends();
+        }
+
+        /// <summary>Puts the panel, its window and what the window moves over in their places, with so much more under the window.</summary>
+        void Stand(float x, float width, float under)
+        {
+            reads.gameObject.SetActive(headHigh > HeadHigh);
+            panel.Place(new Vector2(x, 0), new Vector2(x, 0), new Vector2(aside, foot), new Vector2(width, headHigh + seen + under));
+            HudKit.PlaceTopLeft(window, 1, headHigh, new Vector2(width - 2, seen - 2));
             HudKit.PlaceTopLeft(content, 0, 0, new Vector2(width - 2, long_));
+            HudKit.PlaceTopLeft(upper.rectTransform, 1, headHigh, new Vector2(width - 2, Soft));
+            HudKit.PlaceTopLeft(lower.rectTransform, 1, headHigh + seen - 2 - Soft, new Vector2(width - 2, Soft));
             // a list that fits does not scroll: then a push anywhere on the sheet pushes the sheet
             scroll.enabled = long_ > seen;
-            content.anchoredPosition = Vector2.zero;
             scroll.velocity = Vector2.zero;
-            Thumb();
         }
 
-        void Thumb()
+        /// <summary>A soft end where there is more, and where one is in it.</summary>
+        void Ends()
         {
-            thumb.enabled = long_ > seen;
-            if (!thumb.enabled) return;
-            float over = seen - 2, high = Mathf.Max(24, over * over / long_), along = Mathf.Clamp01(content.anchoredPosition.y / (long_ - over));
-            HudKit.PlaceTopLeft(thumb.rectTransform, panel.sizeDelta.x - 7, HeadHigh + along * (over - high), new Vector2(4, high));
+            float over = seen - 2, at = content.anchoredPosition.y, left = long_ - over - at;
+            bool longer = long_ > seen;
+            upper.enabled = longer && at > 1;
+            lower.enabled = longer && left > 1;
+            thumb.enabled = longer;
+            if (!longer) return;
+            float high = Mathf.Max(24, over * over / long_);
+            HudKit.PlaceTopLeft(thumb.rectTransform, panel.sizeDelta.x - 7, headHigh + Mathf.Clamp01(at / (long_ - over)) * (over - high), new Vector2(4, high));
         }
 
-        /// <summary>The rules one under another, and the line that leads on to all of the time; returns their height.</summary>
-        float Rows(IReadOnlyList<Law> laws, float width, int tight, Action<Law, bool> point, (string words, Action open) more)
+        /// <summary>The rules one under another; returns their height.</summary>
+        float Rows(IReadOnlyList<Law> laws, float width, int tight, Action<Law, bool> point)
         {
             Empty();
             ends.Clear();
@@ -195,12 +245,6 @@ namespace Why.Laws
                 ends.Add(y);
             }
 
-            if (more.words != null)
-            {
-                y += More(more.words, more.open, Pad, y, inner);
-                ends.Add(y);
-            }
-
             return y;
         }
 
@@ -216,22 +260,6 @@ namespace Why.Laws
             panel.gameObject.SetActive(true);
         }
 
-        /// <summary>The line that leads on to all laws of the time, under a list; returns its height.</summary>
-        float More(string words, Action open, float x, float y, float inner)
-        {
-            Image bar = UiFactory.Rect(content, "Bar").gameObject.AddComponent<Image>();
-            bar.color = new Color(LawUi.Steel.r, LawUi.Steel.g, LawUi.Steel.b, 0.28f);
-            bar.raycastTarget = false;
-            HudKit.PlaceTopLeft(bar.rectTransform, x, y, new Vector2(inner, 1.5f));
-            Button b = LawUi.Bare(content, "All", () => open());
-            TextMeshProUGUI t = b.GetComponentInChildren<TextMeshProUGUI>();
-            t.text = words;
-            t.fontSize = 16;
-            t.color = new Color(0.8f, 0.83f, 0.9f);
-            HudKit.PlaceTopLeft((RectTransform)b.transform, x, y + 4, new Vector2(inner, 44));
-            return 50;
-        }
-
         /// <summary>
         /// Writes all laws of the times of a view: under each time's plain name one line for each law, its name at the left, its short
         /// equation at the right, as white as it is proven; those of the view's own list have a small cut mark. Wide, it stands at
@@ -243,12 +271,13 @@ namespace Why.Laws
             Vector2 screen = UiFactory.CanvasSize;
             foot = wide ? WideFoot : under;
             aside = wide ? -HudKit.Margin : 0;
+            headHigh = ListHead;
             float kept = content.anchoredPosition.y;
             Empty();
             int count = 0;
             foreach ((LawEra _, List<Law> laws) in times) count += laws.Count;
-            head.text = "All " + count + " of this time";
-            float width = wide ? LawCard.SideRoom - HudKit.Margin : screen.x - 16, inner = width - 2 * Pad, y = Soft - 8;
+            head.text = "All " + count + " rules of this time";
+            float width = wide ? ListWide : screen.x - 16, inner = width - 2 * Pad, y = Soft - 14;
             foreach ((LawEra era, List<Law> laws) in times)
             {
                 TextMeshProUGUI time = HudKit.Line(content, "Time", era.name, 17, Color.white);
@@ -271,23 +300,17 @@ namespace Why.Laws
 
             y += Soft;
             float high = wide ? screen.y - WideFoot - TopRoom : most;
-            seen = wide ? high - HeadHigh : Mathf.Min(y, high - HeadHigh);
+            seen = wide ? high - ListHead : Mathf.Min(y, high - ListHead);
             long_ = y;
             grip.gameObject.SetActive(!wide);
-            panel.Place(new Vector2(wide ? 1 : 0.5f, 0), new Vector2(wide ? 1 : 0.5f, 0), new Vector2(aside, foot), new Vector2(width, HeadHigh + seen));
-            HudKit.PlaceTopLeft(window, 1, HeadHigh, new Vector2(width - 2, seen - 2));
-            HudKit.PlaceTopLeft(content, 0, 0, new Vector2(width - 2, y));
-            upper.gameObject.SetActive(true);
-            lower.gameObject.SetActive(true);
-            HudKit.PlaceTopLeft(upper, 1, HeadHigh, new Vector2(width - 2, Soft));
-            HudKit.PlaceTopLeft(lower, 1, HeadHigh + seen - 2 - Soft, new Vector2(width - 2, Soft));
-            scroll.enabled = y > seen;
+            wayBar.gameObject.SetActive(false);
+            way.gameObject.SetActive(false);
+            Stand(wide ? 1 : 0.5f, width, 0);
             content.anchoredPosition = new Vector2(0, Mathf.Clamp(kept, 0, Mathf.Max(0, y - seen + 2)));
-            scroll.velocity = Vector2.zero;
-            Thumb();
+            Ends();
         }
 
-        /// <summary>One law in one line; returns its height.</summary>
+        /// <summary>One law in one line, its equation only where there is room for it whole, else under its name while it is pointed at; returns its height.</summary>
         float Line(Law law, bool ours, float y, float inner, Action<Law, bool> point, Action<Law> open)
         {
             Button row = LawUi.Bare(content, "Law", () => open(law));
@@ -309,25 +332,26 @@ namespace Why.Laws
             Color ink = LawUi.Ink(law.Grade);
             TextMeshProUGUI name = HudKit.Line(r, "Name", LawUi.Rich(law.name), 15, ink);
             name.overflowMode = TextOverflowModes.Ellipsis;
-            TextMeshProUGUI short_ = HudKit.Line(r, "Equation", LawUi.Rich(law.line), 13, ink, FontStyles.Normal, TextAlignmentOptions.Right);
+            // on the name's own line of writing, whether it has raised signs or not, and in a room high enough for them: a lower one would cut it short
+            TextMeshProUGUI short_ = HudKit.Line(r, "Equation", LawUi.Rich(law.line), Mathf.Max(Letters, LeastPixels / UiFactory.CanvasScale), ink, FontStyles.Normal,
+                TextAlignmentOptions.BaselineLeft);
             short_.overflowMode = TextOverflowModes.Ellipsis;
-            float named = HudKit.Measure(name, name.text).x + 2, written = HudKit.Measure(short_, short_.text).x + 2, room = inner - 2;
-            if (named + written + 14 <= room)
-            {
-                HudKit.PlaceTopLeft(name.rectTransform, 12, 10, new Vector2(named, 20));
-                HudKit.PlaceTopLeft(short_.rectTransform, 8 + inner - written, 11, new Vector2(written, 19));
-            }
-            else
-            {
-                HudKit.PlaceTopLeft(name.rectTransform, 12, 2, new Vector2(Mathf.Min(named, room - 4), 20));
-                float most = Mathf.Min(written, room - 4);
-                HudKit.PlaceTopLeft(short_.rectTransform, 8 + inner - most, 21, new Vector2(most, 18));
-            }
+            float room = inner - 6, named = Mathf.Min(HudKit.Measure(name, name.text).x + 2, room), written = Mathf.Min(HudKit.Measure(short_, short_.text).x + 2, room);
+            bool beside = named + written + 14 <= room;
+            HudKit.PlaceTopLeft(name.rectTransform, 12, 10, new Vector2(named, 20));
+            HudKit.PlaceTopLeft(short_.rectTransform, beside ? 8 + inner - written : 12, beside ? 4 : 13, new Vector2(written, LineHigh));
+            short_.enabled = beside;
 
             LawUi.Hover(r.gameObject, on =>
             {
                 ground.color = new Color(1, 1, 1, on ? 0.1f : 0);
                 name.color = short_.color = on ? Color.white : ink;
+                if (!beside)
+                {
+                    short_.enabled = on;
+                    name.rectTransform.anchoredPosition = new Vector2(12, on ? -1 : -10);
+                }
+
                 point(law, on);
             });
             return LineHigh;

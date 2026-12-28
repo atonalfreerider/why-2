@@ -1,3 +1,4 @@
+using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -26,10 +27,41 @@ namespace Why.Laws
 
         /// <summary>
         /// The book's raised and lowered figures, larger than the font's own: at the size of small text its superscript was too small
-        /// for the minus of an exponent to show at all.
+        /// for the minus of an exponent to show at all. An index within an exponent stands a little lower than it, and what follows goes on
+        /// at the exponent's height (closing such a tag would drop it to the line).
         /// </summary>
-        public static string Rich(string s) => s == null || s.IndexOf('<') < 0 ? s : s.Replace("<sup>", "<voffset=0.38em><size=74%>")
-            .Replace("<sub>", "<voffset=-0.16em><size=74%>").Replace("</sup>", "</size></voffset>").Replace("</sub>", "</size></voffset>");
+        public static string Rich(string s)
+        {
+            if (s == null || s.IndexOf("<su", System.StringComparison.Ordinal) < 0) return s;
+            StringBuilder b = new StringBuilder(s.Length + 64);
+            // how many are open, and whether the first of them is raised
+            int open = 0;
+            bool up = false;
+            for (int i = 0; i < s.Length; i++)
+            {
+                bool raised = Is(s, i, "<sup>");
+                if (raised || Is(s, i, "<sub>"))
+                {
+                    // (em counts from the size that holds there, per cent from that of the line)
+                    if (open++ == 0) b.Append((up = raised) ? "<voffset=0.38em><size=74%>" : "<voffset=-0.16em><size=74%>");
+                    else b.Append(up ? raised ? "<voffset=0.7em><size=62%>" : "<voffset=0.36em><size=62%>" : raised ? "<voffset=-0.02em><size=62%>" : "<voffset=-0.35em><size=62%>");
+                    i += 4;
+                }
+                else if (open > 0 && (Is(s, i, "</sup>") || Is(s, i, "</sub>")))
+                {
+                    b.Append(--open == 0 ? "</size></voffset>" : up ? "</size><voffset=0.51em>" : "</size><voffset=-0.22em>");
+                    i += 5;
+                }
+                else
+                {
+                    b.Append(s[i]);
+                }
+            }
+
+            return b.ToString();
+        }
+
+        static bool Is(string s, int at, string tag) => s[at] == '<' && string.CompareOrdinal(s, at, tag, 0, tag.Length) == 0;
 
         /// <summary>The same words without their raising, for where tags are not read.</summary>
         public static string Plain(string s) => s == null || s.IndexOf('<') < 0 ? s : s.Replace("<sup>", "").Replace("<sub>", "").Replace("</sup>", "").Replace("</sub>", "");

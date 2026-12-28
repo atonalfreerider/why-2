@@ -106,10 +106,10 @@ namespace Why.Laws
 
         bool leading, fromRules, refly;
         int lookVersion, lookTurn;
-        /// <summary>The angle between the fan and the eye at take-off, and how far the flight under way had come in the frame before.</summary>
         /// <summary>Where the figures of a near look and their words are on the way to their places.</summary>
         Vector3[] goByNow, wordsNow;
         float[] goSizeNow;
+        /// <summary>The angle between the fan and the eye at take-off, and how far the flight under way had come in the frame before.</summary>
         Quaternion turnedBy = Quaternion.identity;
         float flownShare = 2;
 
@@ -411,9 +411,9 @@ namespace Why.Laws
             {
                 // a figure that stands out already glides to a new place (a law's card opened or closed); one still at home takes it at once
                 bool home = gone[f] <= 0;
-                goByNow[f] = home || (goBy[f] - goByNow[f]).sqrMagnitude < 1e-6f ? goBy[f] : Vector3.Lerp(goByNow[f], goBy[f], glide);
-                goSizeNow[f] = home || Mathf.Abs(goSize[f] - goSizeNow[f]) < 1e-3f ? goSize[f] : Mathf.Lerp(goSizeNow[f], goSize[f], glide);
-                wordsNow[f] = home || (wordsAt[f] - wordsNow[f]).sqrMagnitude < 1e-6f ? wordsAt[f] : Vector3.Lerp(wordsNow[f], wordsAt[f], glide);
+                goByNow[f] = home || (goBy[f] - goByNow[f]).sqrMagnitude < 1e-4f ? goBy[f] : Vector3.Lerp(goByNow[f], goBy[f], glide);
+                goSizeNow[f] = home || Mathf.Abs(goSize[f] - goSizeNow[f]) < 5e-3f ? goSize[f] : Mathf.Lerp(goSizeNow[f], goSize[f], glide);
+                wordsNow[f] = home || (wordsAt[f] - wordsNow[f]).sqrMagnitude < 1e-4f ? wordsAt[f] : Vector3.Lerp(wordsNow[f], wordsAt[f], glide);
                 gone[f] = Mathf.MoveTowards(gone[f], look >= 0 && data.forms[f].question == look ? 1 : 0, dt / 1.1f);
                 float k = Smooth(gone[f]);
                 shift[f] = goByNow[f] * k;

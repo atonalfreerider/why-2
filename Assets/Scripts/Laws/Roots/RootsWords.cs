@@ -292,8 +292,9 @@ namespace Why.Laws
             room.Take(portrait ? new Rect(0, screen.y - 150, screen.x, 150) : new Rect(0, screen.y - 110, 600, 110));
             // the buttons at the upper right
             if (!portrait) room.Take(new Rect(screen.x - 250, screen.y - 66, 250, 66));
-            // the card of the tour's stop: no name stands under it
-            if (Director.DirectorMode.Current != null && Director.DirectorMode.Current.TryGetCardRect(out Rect told)) room.Take(told);
+            // the card of the tour's stop: the fan stands beside it (RootsLayer.BesideTheTour), and no name stands under it. On a tall screen the
+            // card lies over the foot of the fan, and the names keep their places by their roots
+            if (!portrait && Director.DirectorMode.Current != null && Director.DirectorMode.Current.TryGetCardRect(out Rect told)) room.Take(told);
 
             // the limbs: no name stands on them
             for (int l = 0; l < layer.LimbCount; l++)

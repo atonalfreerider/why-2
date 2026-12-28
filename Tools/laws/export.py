@@ -196,6 +196,7 @@ SHOWN_SIGNS = {
     "nuclear-binding": ["B", "A", "Z", ("a_V, a_S, a_C, a_A", "weights for the bulk, the surface, the push of the protons and unequal numbers", "MeV"), "δ"],
     "hidden-knowledge": ["p", "Q", "β", ("γ, δ", "what a buyer gets from even the worst one, and more for each unit of quality", ""),
                          ("Pr( ), E[ ]", "the chance that, and the mean of", "")],
+    "every-knob": ["\\mathrm{AIC}", "k", "L", "n", ("m_1, m_0", "typical miss on new cases, and on those that set the knobs", "")],
 }
 SIGN_KEYS = {("michaelis-menten", "kcat"): "k_cat", ("michaelis-menten", "KM"): "K_M", ("endosymbiosis-energy", "Pg"): "P_g", ("monod", "μmax"): "μ_max",
              ("monod", "Ks"): "K_s", ("ph-buffer", "pKa"): "pK_a", ("growth-law", "κt"): "κ_t", ("supply-demand", "εs"): "ε_s", ("supply-demand", "εd"): "ε_d",

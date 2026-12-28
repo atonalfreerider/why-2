@@ -413,3 +413,73 @@ def iceland():
 def atlantic():
     return dict(x="latitude along the Atlantic", xunit="degrees north", y="Europe and America part", yunit="mm per year",
                 line=[(la, plate_speed(62.4, 135.8, 0.21, la, -25.0) * year * 1000) for la in linspace(35, 70, 36)])
+
+
+# --- light-through --------------------------------------------------------------------------------------------------------------
+O3_300 = 3.616e-19 * 1e-4                            # ozone at 300 nm and 226 K, m^2 (Molina and Molina 1986, 0.5 nm mean)
+DOBSON = 101325 / (kB * 273.15) * 1e-5               # molecules per m^2 in one Dobson unit: 0.01 mm of gas at 0 C and 1 atm
+
+
+@law("light-through")
+def light_through(sigma, N):
+    """Share of a straight beam of one colour that gets through: N particles per m^2 of the beam, each shading sigma (m^2)."""
+    return exp(-sigma * N)
+
+
+WINTER = list(range(335, 366)) + list(range(1, 91))   # December to March
+
+
+def straight_beam(layer, days, north=43.8):
+    """Light of 300 nm straight from the Sun on flat ground, added up over all hours of these days (no unit: only ratios are
+    used), through 'layer' Dobson units of ozone 22 km up round an Earth of 6371 km."""
+    total = 0.0
+    for d in days:
+        tilt = radians(-23.44 * cos(2 * pi * (d + 10) / 365.0))
+        for k in range(48):                           # every half hour; 'up' is the sine of the Sun's height
+            up = sin(radians(north)) * sin(tilt) + cos(radians(north)) * cos(tilt) * cos(radians(7.5 * (k + 0.5) - 180))
+            if up > 0.02:
+                way = 1 / sqrt(1 - (6371 / 6393) ** 2 * (1 - up ** 2))
+                total += up * light_through(O3_300, layer * DOBSON * way)
+    return total
+
+
+def stronger_at_300(lost, layer=360.0, days=WINTER):
+    """How many times more 300 nm light comes straight through when the share 'lost' of a layer of 'layer' Dobson units is gone."""
+    return straight_beam(layer * (1 - lost), days) / straight_beam(layer, days)
+
+
+@check("light-through")
+def toronto_winters():
+    # winter 1992-93 had 10.9 per cent less ozone than winter 1989-90 (WMO 1994, chapter 9).
+    # 360 Dobson units for 1989-90 is read off a chart of Kerr and others 1994 (before 1980) less the 8 per cent they name: about.
+    return stronger_at_300(0.109)
+
+
+@curve("light-through")
+def thinner_ozone():
+    return dict(x="ozone lost over Toronto in winter", xunit="per cent", y="sunlight at 300 nm", yunit="times as strong",
+                line=[(p, stronger_at_300(p / 100)) for p in linspace(0, 15, 31)],
+                points=[(10.9, 1.9)], source="WMO Scientific Assessment of Ozone Depletion 1994, chapter 9 (winter 1992-93)")
+
+
+# --- stock-and-flow -------------------------------------------------------------------------------------------------------------
+@law("stock-and-flow")
+def store(inflow, stay, after=inf, first=0.0):
+    """What is in a store: things coming in per unit of time, mean stay in the same unit. Solves dM/dt = Z - M/tau from 'first'
+    at time nought. Without 'after' it is the store at rest, inflow times stay (Little 1961)."""
+    rest = inflow * stay
+    return rest + (first - rest) * exp(-after / stay)
+
+
+@check("stock-and-flow")
+def state_prisons():
+    # 551,875 admissions to state prisons in 2018 with a sentence of more than one year (BJS, Prisoners in 2018, table 8);
+    # those first released in 2018 had served 2.7 years on average (BJS, Time Served in State Prison, 2018, table 1).
+    return store(551875, 2.7)
+
+
+@curve("stock-and-flow")
+def by_stay():
+    return dict(x="mean stay", xunit="years", y="people in state prisons at rest", yunit="millions",
+                line=[(t, store(551875, t) / 1e6) for t in linspace(0.1, 4.0, 40)],
+                points=[(2.7, 1.2505)], source="BJS: Prisoners in 2018 (yearend 2018); Time Served in State Prison, 2018 (mean stay)")

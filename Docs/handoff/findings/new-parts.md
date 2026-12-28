@@ -24,10 +24,9 @@ Nobody has tried these: a real phone, a finger, a headset, a stranger. Upright w
 
 ## Old clocks
 
-1. **The line of time under "Homes" is a smear**: 61 runs in one row (small; seen).
-2. Upright, clocks with one or two groups leave half the screen empty, and pairs do not say the simple guess's number (small; seen).
-3. On narrow charts "what came" sometimes sits on the curtain (small; seen).
-4. Of 294 runs only the first of each clock was looked at, and some more by chance.
+1. Upright, clocks with one or two groups leave half the screen empty (small; seen).
+2. On narrow charts "what came" sometimes sits on the curtain (small; seen).
+3. Of 294 runs only the first of each clock was looked at, and some more by chance.
 
 ## Who stays
 

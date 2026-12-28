@@ -1539,6 +1539,201 @@
      "url": "https://www.kristinelarson.net/wp-content/uploads/2015/10/Larsonplates_etal_1997.pdf"
     }
    ]
+  },
+  {
+   "id": "light-through",
+   "name": "What a layer lets through",
+   "title": "The law of Bouguer, Lambert and Beer",
+   "who": "Bouguer 1729; Lambert 1760; Beer 1852",
+   "forms": [
+    "chance"
+   ],
+   "grade": "rule",
+   "why_grade": "From ozone's grip on light and the path of the Sun it says an 11 per cent loss made 300 nm light over Toronto 1.8 times stronger in winter; 1.9 was measured. The rise at other colours follows ozone's own curve too. Light scattered by the air needs more.",
+   "tex": "I = I_0 e^{-\\sigma N}",
+   "line": "I = I₀ e^(−σN)",
+   "says": "Each further layer of equal thickness stops the same share of the light that still comes through.",
+   "symbols": [
+    [
+     "I",
+     "light that comes through",
+     "W/m²"
+    ],
+    [
+     "I_0",
+     "light that goes in",
+     "W/m²"
+    ],
+    [
+     "\\sigma",
+     "area with which one particle blocks light of this colour",
+     "m²"
+    ],
+    [
+     "N",
+     "particles in the way of each square metre of the beam",
+     "1/m²"
+    ],
+    [
+     "e",
+     "the number 2.718",
+     ""
+    ]
+   ],
+   "starts": {
+    "years_ago": 2400000000
+   },
+   "still": true,
+   "foretells": "How much of a beam gets through a layer of known make and thickness, such as how much more ultraviolet light comes down when the ozone thins.",
+   "sees": {
+    "how_far": "as far ahead as the thickness of the layer can be told, for ozone over one town some days",
+    "what_ends_it": "not enough known at the start: the ozone moves with the weather, and clouds and haze come on top"
+   },
+   "holds": "One colour at a time, a straight beam, and particles that each block on their own.",
+   "breaks": "Light scattered in from the side adds to the beam, mixed colours do not fade by one share, and very strong or very dense cases bend the rule. Much of the ultraviolet at the ground comes from the whole sky.",
+   "needs": [],
+   "hands_on": [
+    "greenhouse"
+   ],
+   "check": {
+    "question": "How many times more light of 300 nm reached Toronto on a mean winter day of 1992-93, with 10.9% less ozone, than in 1989-90?",
+    "measured": 1.9,
+    "error": 0,
+    "unit": "times",
+    "basis": "measured",
+    "fitted": false,
+    "source": "WMO, Scientific Assessment of Ozone Depletion 1994, chapter 9 (measurements of Kerr and McElroy, Toronto)",
+    "url": "https://csl.noaa.gov/assessments/ozone/1994/chapters/chapter9.pdf",
+    "read": "2026-12-27",
+    "note": "The page does not give, so assumed: 360 Dobson units of ozone in winter 1989-90 (a chart of the years before 1980, about 388, less the 8 per cent the same paper names), winter as December to March, a layer 22 km up, the straight beam on flat ground, added up over all hours. With 330 to 390 units the law gives 1.76 to 1.92, for December to February alone 2.13, with the light lost to the air itself 1.79. Summer 1993 against 1989 (7.4% less ozone, 345 units, May to August): law 1.35, measured 1.3. Yearly trends of the same report, winter: law 25% a year (ozone -4%), measured 35 ±20; summer: law 8% (ozone -2%), measured 6 ±10. Those trends were disputed (Michaels and others 1994): a few days near the end drove them, and the report calls the 1992-93 rise a passing disturbance, not a trend. The best test needs no guess about Sun or layer: from the rise at 300 nm as drawn (1.93) the law gives 2.36, 1.38 and 1.17 at 298, 305 and 310 nm; the report's chart shows 2.36, 1.37 and 1.17 (read by eye). The ozone itself is measured with this same law at other colours."
+   },
+   "sources": [
+    {
+     "what": "Bouguer 1729, Lambert 1760, Beer 1852",
+     "source": "Wikipedia, Beer-Lambert law",
+     "url": "https://en.wikipedia.org/wiki/Beer%E2%80%93Lambert_law"
+    },
+    {
+     "what": "the law is a limiting law with narrow conditions",
+     "source": "Mayerhöfer, Pahlow and Popp 2020, ChemPhysChem 21, 2029",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7540309"
+    },
+    {
+     "what": "how strongly ozone takes up light of 300 nm at 226 K",
+     "source": "Molina and Molina 1986, in the MPI-Mainz UV/VIS Spectral Atlas",
+     "url": "https://uv-vis-spectral-atlas-mainz.org/uvvis_data/cross_sections/Ozone/O3_MolinaMolina(1986)_226K_185-350nm(0.5nm).txt"
+    },
+    {
+     "what": "rise of the light and loss of ozone over Toronto",
+     "source": "WMO Scientific Assessment of Ozone Depletion 1994, chapter 9",
+     "url": "https://csl.noaa.gov/assessments/ozone/1994/chapters/chapter9.pdf"
+    },
+    {
+     "what": "35 per cent a year in winter, 7 in summer",
+     "source": "Kerr and McElroy 1993, Science 262, 1032 (abstract)",
+     "url": "https://www.meteor.iastate.edu/gcp/chem/ozone/ref/kerr.html"
+    },
+    {
+     "what": "ozone over Toronto through the year and since 1960",
+     "source": "Kerr, McElroy, Tarasick and Wardle 1994, The Canadian Ozone Watch and UV-B Advisory Programs",
+     "url": "https://ntrs.nasa.gov/api/citations/19950004680/downloads/19950004680.pdf"
+    },
+    {
+     "what": "how thick the ozone layer was since oxygen rose (a model, lower than earlier ones)",
+     "source": "Cooke and others 2022, Royal Society Open Science 9, 211165",
+     "url": "https://arxiv.org/abs/2102.11675"
+    }
+   ]
+  },
+  {
+   "id": "stock-and-flow",
+   "name": "What comes in, what leaves, what stays",
+   "title": "The balance of a store, and Little's law",
+   "who": "Morse 1958; Little 1961 (proof)",
+   "forms": [
+    "balance"
+   ],
+   "grade": "rule",
+   "why_grade": "At rest it is a proven theorem. Put to counts of American state prisoners it says 1.49 million where 1.25 million were held, a fifth too many, probably because the stay was counted only for first releases, not for those sent back. The way to rest is untested.",
+   "tex": "\\frac{dM}{dt} = Z - \\frac{M}{\\tau}, \\quad M_{rest} = Z \\tau",
+   "line": "dM/dt = Z − M/τ; at rest M = Z τ",
+   "says": "A store that neither grows nor shrinks holds what comes in each year times the years a thing stays on average.",
+   "symbols": [
+    [
+     "M",
+     "what is in the store",
+     "things"
+    ],
+    [
+     "t",
+     "time",
+     "years"
+    ],
+    [
+     "Z",
+     "what comes in",
+     "things per year"
+    ],
+    [
+     "\\tau",
+     "mean stay of one thing",
+     "years"
+    ],
+    [
+     "M_{rest}",
+     "what is in the store once in and out are equal",
+     "things"
+    ]
+   ],
+   "starts": {
+    "years_ago": 2400000000
+   },
+   "still": true,
+   "foretells": "How full a store will be once in and out balance, how long it takes to get there, and any one of store, inflow and stay from the other two.",
+   "sees": {
+    "how_far": "a few times the mean stay, as long as the inflow and the stay keep",
+    "what_ends_it": "a break: the inflow or the stay changes for reasons that are not in the sum, or people react"
+   },
+   "holds": "Any store whose arrivals can be counted, when the stay averaged is that of the very things counted in and the store is neither filling nor emptying fast.",
+   "breaks": "While the store fills or drains fast, when the stay is measured on other things than those counted in, or when the middle stay stands in for the average one. The rate M/τ also assumes that old and new leave alike.",
+   "needs": [],
+   "hands_on": [
+    "rock-thermostat"
+   ],
+   "check": {
+    "question": "How many people with a sentence of more than a year were the states of the United States holding at the end of 2018?",
+    "measured": 1250509,
+    "error": 0,
+    "unit": "people",
+    "basis": "measured",
+    "fitted": false,
+    "source": "Bureau of Justice Statistics, Prisoners in 2018 (NCJ 253516), table 4",
+    "url": "https://bjs.ojp.gov/content/pub/pdf/p18.pdf",
+    "read": "2026-12-27",
+    "note": "In: 551,875 admissions in 2018 with a sentence of more than a year (table 8). Stay: mean 2.7 years from first admission to first release, for those released in 2018, 44 states, jail time not counted (Time Served in State Prison, 2018). The stay comes from another survey than the other two, and they do not match: of the admissions 370,924 were new court commitments and 165,092 people sent back after release, for broken terms or new crimes, whose second stay is not in the 2.7. New commitments alone give 1.00 million, 20% too few. Without deaths and life sentences the stay is 2.6 years (1.43 million). The median, 1.3 years, would give 0.72 million: the law needs the mean. People held for a state in a local jail are counted too. Admissions were also falling (-1.8%) and the stay is that of leavers, not of those coming in. Why it misses is our reading, not tested."
+   },
+   "sources": [
+    {
+     "what": "the law, its proof, and that it holds over any stretch of time as bookkeeping",
+     "source": "Little 2011, Operations Research 59, 536 (with Little 1961)",
+     "url": "https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf"
+    },
+    {
+     "what": "prisoners at the end of 2018 and admissions in 2018",
+     "source": "BJS, Prisoners in 2018",
+     "url": "https://bjs.ojp.gov/content/pub/pdf/p18.pdf"
+    },
+    {
+     "what": "mean time served",
+     "source": "BJS, Time Served in State Prison, 2018",
+     "url": "https://bjs.ojp.gov/document/tssp18.pdf"
+    },
+    {
+     "what": "oxygen rose only once what buried remains of living things left over outran the gases that use it up",
+     "source": "Catling and Zahnle 2020, Science Advances 6, eaax1420",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7043912"
+    }
+   ]
   }
  ]
 }

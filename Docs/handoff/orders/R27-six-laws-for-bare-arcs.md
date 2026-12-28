@@ -1,6 +1,6 @@
 # R27: six laws for the arcs that carry none
 
-From track 1, 27 December 2026 · for track 4 · taken
+From track 1, 27 December 2026 · for track 4 · done
 
 **Question.** Between "oxygen fills the air" and "plants on land", between "written law" and Rome, between algebra and science the app draws its longest arcs, and no law stands on them. Which equation does the work there, who found it, and how far does it miss a number that somebody measured?
 **What hangs on it.** "At all points along the timeline all of these equations should be well understood and defined and introduced into the causal representation" (the owner, 27 December 2026). "Life", "Civilizations" and "Modern era" show no formula today. And one of the six answers the owner's other question, why some models of the future are better than others.
@@ -27,3 +27,18 @@ The hints come from memory and may be wrong: check them, do not copy them.
 - `what-is-copied`: Kestemont and others 2022: about 9 of 100 copies and 68 of 100 tales are left. With equal numbers of copies for each tale the law gives too much, with very unequal ones it comes near: work both out and say it.
 - `every-knob`: the planner makes this check with open data. Write the entry with its sources and the function: expected miss on unseen cases ÷ miss on the cases it was fitted to, for k knobs and n cases.
 - `watch-enough`: the field trial of the polio vaccine of 1954: with the illness as frequent as its planners expected and a vaccine that halves it, how many children were needed on each side; how many took part. And what the law does not cover: errors that all go the same way (polls miss about twice as far as the number of people asked would say; Shirani-Mehr and others 2018).
+
+## Answer
+
+*27 December 2026.* All six are in the book ([planets](../../../Tools/laws/eras/planets.json), [civilisation](../../../Tools/laws/eras/civilisation.json)), three as a rule and three as a model; what the second reader changed stands in [CHECKS.md](../../../Tools/laws/CHECKS.md).
+
+| law | it says | measured |
+| --- | --- | --- |
+| `light-through` | with 10.9 in 100 less ozone, 1.84 times as much light of 300 nm over Toronto in winter | 1.9 |
+| `stock-and-flow` | 1.49 million prisoners of the American states at the end of 2018 | 1.25 million |
+| `one-for-all` | yes or no: one money on one side of all trade | 89 of 100 dollars traded |
+| `what-is-copied` | 50 of 100 medieval tales left | ≈ 68 (estimate) |
+| `every-knob` | a curve of six numbers misses new years 1.36 times as far as the 20 that set it | 1.30 |
+| `watch-enough` | 13.6 of 100 scatter in twelve dice | 13.7 |
+
+**On the arcs.** Asked without knowing which law was meant, Jev found the law at work in five of eight steps: written law to Rome 0.90, oxygen to plants on land 0.81, printing to science 0.81, farming to cities 0.67, writing to written law 0.50 (just). It did not in photosynthesis to oxygen (0.29), algebra to science (0.45) and science to germs (0.42). Of 24 laws drawn by chance none stood. So 72 of 106 steps carry a law now, and `every-knob` and `watch-enough` stand in the book and in "The rules", not on an arc.

@@ -396,6 +396,26 @@
      0.06,
      0.12
     ]
+   },
+   "third": {
+    "law": "stock-and-flow",
+    "whole": 0.1,
+    "part": 0.29,
+    "beside": {},
+    "others": {
+     "uncertainty": [
+      0.03,
+      0.23
+     ],
+     "recombination": [
+      0.03,
+      0.06
+     ],
+     "chandrasekhar": [
+      0.01,
+      0.01
+     ]
+    }
    }
   },
   {
@@ -496,6 +516,26 @@
      0.04,
      0.1
     ]
+   },
+   "third": {
+    "law": "light-through",
+    "whole": 0.47,
+    "part": 0.81,
+    "beside": {},
+    "others": {
+     "plate-motion": [
+      0.02,
+      0.05
+     ],
+     "entropy": [
+      0.11,
+      0.28
+     ],
+     "star-formation-law": [
+      0.02,
+      0.02
+     ]
+    }
    }
   },
   {
@@ -970,6 +1010,26 @@
       0.22
      ]
     }
+   },
+   "third": {
+    "law": "stock-and-flow",
+    "whole": 0.32,
+    "part": 0.67,
+    "beside": {},
+    "others": {
+     "noether": [
+      0.03,
+      0.16
+     ],
+     "atom-size": [
+      0.01,
+      0.05
+     ],
+     "sky-dipole": [
+      0.02,
+      0.03
+     ]
+    }
    }
   },
   {
@@ -1049,6 +1109,26 @@
      0.04,
      0.1
     ]
+   },
+   "third": {
+    "law": "what-is-copied",
+    "whole": 0.48,
+    "part": 0.5,
+    "beside": {},
+    "others": {
+     "culture-size": [
+      0.05,
+      0.17
+     ],
+     "mate-reach": [
+      0.03,
+      0.05
+     ],
+     "scaling-laws": [
+      0.03,
+      0.06
+     ]
+    }
    }
   },
   {
@@ -1207,6 +1287,26 @@
      0.02,
      0.02
     ]
+   },
+   "third": {
+    "law": "one-for-all",
+    "whole": 0.82,
+    "part": 0.9,
+    "beside": {},
+    "others": {
+     "weak-link": [
+      0.03,
+      0.12
+     ],
+     "war-sizes": [
+      0.03,
+      0.12
+     ],
+     "wealth-tail": [
+      0.02,
+      0.05
+     ]
+    }
    }
   },
   {
@@ -1483,6 +1583,31 @@
       0.55
      ]
     }
+   },
+   "third": {
+    "law": "what-is-copied",
+    "whole": 0.44,
+    "part": 0.81,
+    "beside": {
+     "watch-enough": [
+      0.03,
+      0.09
+     ]
+    },
+    "others": {
+     "malthus": [
+      0.03,
+      0.03
+     ],
+     "compute-growth": [
+      0.02,
+      0.02
+     ],
+     "reputation": [
+      0.11,
+      0.21
+     ]
+    }
    }
   },
   {
@@ -1503,6 +1628,31 @@
      0.02,
      0.03
     ]
+   },
+   "third": {
+    "law": "one-for-all",
+    "whole": 0.2,
+    "part": 0.45,
+    "beside": {
+     "every-knob": [
+      0.04,
+      0.1
+     ]
+    },
+    "others": {
+     "one-complexity": [
+      0.05,
+      0.16
+     ],
+     "earnings-by-school": [
+      0.02,
+      0.03
+     ],
+     "hidden-knowledge": [
+      0.03,
+      0.03
+     ]
+    }
    }
   },
   {
@@ -1741,6 +1891,26 @@
      0.02,
      0.04
     ]
+   },
+   "third": {
+    "law": "watch-enough",
+    "whole": 0.14,
+    "part": 0.42,
+    "beside": {},
+    "others": {
+     "agent-owner": [
+      0.1,
+      0.17
+     ],
+     "brokers": [
+      0.03,
+      0.1
+     ],
+     "matching-market": [
+      0.01,
+      0.02
+     ]
+    }
    }
   },
   {

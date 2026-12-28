@@ -1,6 +1,6 @@
 # The book of laws
 
-*Track 1, 27 December 2026. 249 equations, from what was fixed before time began to the machines of this year, each with a function that runs, one number it says and the number that somebody measured.*
+*Track 1, 27 December 2026. 255 equations, from what was fixed before time began to the machines of this year, each with a function that runs, one number it says and the number that somebody measured.*
 
 ```bash
 python3 Tools/laws/check.py                 # works every check out anew (about six seconds)
@@ -15,7 +15,7 @@ python3 Tools/laws/check.py --table         # the table below, counted anew
 | Space grows | 9 | 6 | 2 + 1 untried | 3 |
 | Galaxies gather | 10 | 7 | 3 | 56 |
 | Stars live and die | 13 | 11 | 2 | 18 |
-| A sun, planets, an Earth | 18 | 11 | 6 + 1 fell | 7 |
+| A sun, planets, an Earth | 20 | 13 | 6 + 1 fell | 7 |
 | Chemistry that keeps a memory | | | | *waits, see below* |
 | Cells | 13 | 9 | 4 | 8 |
 | Genes, sex and selection | 17 | 9 | 7 + 1 untried | 19 |
@@ -24,15 +24,15 @@ python3 Tools/laws/check.py --table         # the table below, counted anew
 | Nerves, eyes, brains | 16 | 10 | 6 | 21 |
 | Kin, queens and drones | 12 | 7 | 4 + 1 fell | 14 |
 | Tribes and tempers | 16 | 4 | 10 + 1 untried + 1 fell | 32 |
-| Farms, cities, states | 15 | 5 | 9 + 1 fell | 27 |
+| Farms, cities, states | 19 | 6 | 12 + 1 fell | 15 |
 | Trade and markets | 23 | 13 | 9 + 1 fell | 15 |
 | People, firms and states today | 19 | 10 | 8 + 1 fell | 15 |
 | Machines that think | 13 | 5 | 7 + 1 fell | 76 |
 
-**The middle miss** is taken over the numbers a law was *not* fitted to: half the checks of that era missed by less. A miss is how much larger the larger of the two numbers is, so half as much and twice as much miss by the same. Over all of matter it is **3 in 100**, over all of life **20**, over all of mind **28**; within a tenth of the truth came 65, 37 and 30 of 100. The checks were picked by the people who wrote the entries, one for each law, so this
+**The middle miss** is taken over the numbers a law was *not* fitted to: half the checks of that era missed by less. A miss is how much larger the larger of the two numbers is, so half as much and twice as much miss by the same. Over all of matter it is **3 in 100**, over all of life **20**, over all of mind **27**; within a tenth of the truth came 65, 37 and 31 of 100. The checks were picked by the people who wrote the entries, one for each law, so this
 is a picture of the book and no measurement of nature.
 
-**What a grade means:** *law* tested to the last digit and never seen to fail where it applies (27) · *rule* holds on the whole, with a known miss, also on cases it was not made from (120) · *model* explains what was seen, its forecasts are mixed or untried (88) · *conjecture* nobody could test it (4) · *fell* tested and failed, kept because the failure teaches something (10).
+**What a grade means:** *law* tested to the last digit and never seen to fail where it applies (27) · *rule* holds on the whole, with a known miss, also on cases it was not made from (123) · *model* explains what was seen, its forecasts are mixed or untried (91) · *conjecture* nobody could test it (4) · *fell* tested and failed, kept because the failure teaches something (10).
 
 **Fell:** Why anything is left at all; A proton as a tiny black hole; The lithium that is not there; Kelvin's age of the Earth; A brain for about 150 friends; Alpha, beta, gamma, delta; The day numbers were to be endless; Worth of a network; How often coups are tried; More computing for the same power.
 

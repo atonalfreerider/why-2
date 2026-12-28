@@ -887,6 +887,28 @@
    "sigmas": 0.3,
    "curve": true
   },
+  "light-through": {
+   "era": "planets",
+   "predicted": 1.84062,
+   "measured": 1.9,
+   "error": 0,
+   "unit": "times",
+   "fitted": false,
+   "miss_percent": -3.13,
+   "sigmas": null,
+   "curve": true
+  },
+  "stock-and-flow": {
+   "era": "planets",
+   "predicted": 1490060.0,
+   "measured": 1250509,
+   "error": 0,
+   "unit": "people",
+   "fitted": false,
+   "miss_percent": 19.16,
+   "sigmas": null,
+   "curve": true
+  },
   "cell-doubling": {
    "era": "cells",
    "predicted": 8192.0,
@@ -2092,6 +2114,50 @@
    "fitted": false,
    "miss_percent": 13.53,
    "sigmas": null
+  },
+  "one-for-all": {
+   "era": "civilisation",
+   "predicted": 100.0,
+   "measured": 89.2,
+   "error": 0,
+   "unit": "of 100 dollars traded",
+   "fitted": false,
+   "miss_percent": 12.11,
+   "sigmas": null,
+   "curve": true
+  },
+  "what-is-copied": {
+   "era": "civilisation",
+   "predicted": 49.486,
+   "measured": 68.3,
+   "error": 2.6,
+   "unit": "of 100 tales",
+   "fitted": true,
+   "miss_percent": -27.55,
+   "sigmas": 7.2,
+   "curve": true
+  },
+  "every-knob": {
+   "era": "civilisation",
+   "predicted": 1.36277,
+   "measured": 1.305,
+   "error": 0.02,
+   "unit": "times",
+   "fitted": false,
+   "miss_percent": 4.43,
+   "sigmas": 2.9,
+   "curve": true
+  },
+  "watch-enough": {
+   "era": "civilisation",
+   "predicted": 13.6083,
+   "measured": 13.69,
+   "error": 0.06,
+   "unit": "of 100",
+   "fitted": false,
+   "miss_percent": -0.6,
+   "sigmas": 1.4,
+   "curve": true
   },
   "supply-demand": {
    "era": "markets",

@@ -371,3 +371,162 @@ def first_share(eigenvalues):
 @check("one-complexity")
 def seshat_share():
     return first_share([TURCHIN, 100 - TURCHIN])
+
+
+# ---------------------------------------------------------------------------------------------- one-for-all
+@law("one-for-all")
+def pairwise_against_common(n, join=1.0, deal=1.0):
+    """How many times dearer it is to arrange every pair than to have each party join one common rule. Above 1 the common
+    rule pays, which is the same as n > 1 + 2 join / deal.
+
+    n     parties (peoples, currencies, tongues)
+    join  cost to one party of joining the common rule, once
+    deal  cost of arranging one pair, once
+    Nothing is fitted: n (n - 1) / 2 pairs, each at `deal`, against n parties, each at `join`.
+    """
+    return deal * n * (n - 1) / 2 / (join * n)
+
+
+@check("one-for-all")
+def trades_through_one_money():
+    # Currencies: a market against the common money costs about as much to run as a market between any other two, so
+    # join = deal and the common money pays from four currencies on. n = 193 (one for each member state of the United
+    # Nations) only says "far more than four"; the answer is the same for any n above 3. If it pays, every trade goes over
+    # the common money (100 of 100); if not, the common money is in 2 of every n pairs.
+    n = 193
+    return 100.0 if pairwise_against_common(n) > 1 else 100.0 * 2 / n
+
+
+@curve("one-for-all")
+def pairs_and_treaties():
+    return dict(x="parties", xunit="", y="separate arrangements if each pair makes its own", yunit="arrangements",
+                logx=True, logy=True,
+                line=[(n, n * (n - 1) / 2) for n in logspace(3, 1000, 30)],
+                points=[(193, 2500)],
+                source="Investment treaties between two states in force about 2008, more than 2,500 (Dolzer and Schreuer 2008, "
+                       "as given by Wikipedia, Bilateral investment treaty); 193 states of the United Nations")
+
+
+# ---------------------------------------------------------------------------------------------- what-is-copied
+# Chivalry and hero tales written by hand in six languages of medieval Europe (Kestemont and others 2022, table 1):
+# tales known today, manuscripts that hold them, estimated share of all tales that still exist.
+SIX = {"Dutch": (75, 167, 0.492), "English": (69, 176, 0.386), "French": (222, 1473, 0.535), "German": (128, 1088, 0.790),
+       "Icelandic": (117, 295, 0.773), "Irish": (188, 449, 0.810)}
+
+
+@law("what-is-copied")
+def text_survives(s, n):
+    """Chance that a text with n copies is still there, if each copy lasts with chance s, each on its own."""
+    return 1 - (1 - s) ** n
+
+
+def tales_left(s, per_tale, shape="geometric"):
+    """Share of all tales still there, from the chance s that one copy lasts and the copies per tale that still exists.
+
+    shape  how the copies were shared out at the start:
+           "equal"      every tale had the same number
+           "geometric"  many had few, some many: what plain copying and loss gives for the copies alive at one moment
+           "logseries"  more uneven still: the same with new texts being written all the while
+    The number of copies at the start follows from s and per_tale; nothing is fitted to the answer.
+    """
+    if shape == "equal":
+        n = solve(lambda n: s * n / text_survives(s, n) - per_tale, 1e-6, per_tale / s)
+        return text_survives(s, n)
+    if shape == "geometric":
+        return 1 - (1 - s) / per_tale
+    y = solve(lambda y: -y / ((1 - y) * log(1 - y)) - per_tale, 1e-9, 1 - 1e-12)     # copies that are left
+    x = y / (y * (1 - s) + s)                                                        # copies at the start
+    return 1 - log(1 - x * (1 - s)) / log(1 - x)
+
+
+@check("what-is-copied")
+def tales_still_there():
+    # 3,648 manuscripts hold 799 tales (counted). 7 of 100 manuscripts last: the figure book history had from medieval
+    # library catalogues, not from these tales. The share of copies that comes nearest to the 326 tales known from one manuscript.
+    return 100 * tales_left(0.07, 3648 / 799, "logseries")
+
+
+@curve("what-is-copied")
+def tales_by_copies():
+    return dict(x="manuscripts left for each tale that is left", xunit="manuscripts", y="tales still there", yunit="of 100",
+                line=[(c, 100 * tales_left(0.07, c, "logseries")) for c in linspace(1.2, 10, 30)],
+                points=[(round(docs / works, 3), round(100 * left, 1)) for works, docs, left in SIX.values()],
+                source="Kestemont and others 2022, Science, table 1: Dutch, English, French, German, Icelandic, Irish")
+
+
+# ---------------------------------------------------------------------------------------------- every-knob
+def akaike(k, ln_likelihood):
+    """Akaike's score of a rule with k knobs; of two rules tried on the same cases the lower one is expected to foretell better."""
+    return 2 * k - 2 * ln_likelihood
+
+
+@law("every-knob")
+def new_miss_over_old(k, n):
+    """Typical (root mean square) miss on new cases, divided by the typical miss on the n cases the k knobs were fitted to.
+
+    Root of Akaike's final prediction error over the fitted squared miss, sqrt((n + k) / (n - k)). Least squares, a rule of
+    the right shape, new cases drawn like the old ones; k counts every fitted number, the constant too. Nothing in it is
+    fitted. With as many knobs as cases the sum says nothing any more (inf here).
+    """
+    if k >= n:
+        return inf
+    return sqrt((n + k) / (n - k))
+
+
+@check("every-knob")
+def rivers_between():
+    # Tools/laws/clock/knobs.py: six numbers set by 20 of 40 years of a river, tried on the 20 years between
+    return new_miss_over_old(6, 20)
+
+
+@curve("every-knob")
+def knobs_and_misses():
+    # squared miss on the 20 years kept away over that on the 20 years used, 576 rivers, 1 to 8 numbers (clock/knobs.json)
+    seen = [1.084, 1.163, 1.276, 1.403, 1.537, 1.702, 1.949, 2.308]
+    return dict(x="numbers set by 20 years", xunit="", y="miss on years kept away, against years used", yunit="times",
+                line=[(k, new_miss_over_old(k, 20)) for k in linspace(1, 10, 37)],
+                points=[(k + 1, sqrt(v)) for k, v in enumerate(seen)],
+                source="US Geological Survey, yearly mean flow of 576 undisturbed rivers; our sums")
+
+
+# ---------------------------------------------------------------------------------------------- watch-enough
+# Alpha particles from americium-241 (Berkson 1966): in how many spells of ten seconds were 0, 1, 2, ... 19 counted.
+SPELLS = (1, 4, 13, 28, 56, 105, 126, 146, 164, 161, 123, 101, 74, 53, 23, 15, 9, 3, 1, 1)
+
+
+@law("watch-enough")
+def doubt(sigma, n):
+    """Typical miss, by luck alone, of the average of n cases that do not sway one another, where one case typically lies
+    sigma from the true average (de Moivre's square root). Nothing in it is fitted."""
+    return sigma / sqrt(n)
+
+
+def needed_each_side(rate=50 / 1e5, cut=0.5, sure=1.96, seen=0.8416):
+    """Cases to watch on each side of a trial: the gap between the two shares must be (sure + seen) times its own doubt.
+
+    rate  share who fall ill untreated (50 in 100,000: Meier's example, about the American average of the 1950s).
+    cut   share of the illness that the treatment prevents.
+    sure  1.96: luck alone gives so large a gap one time in twenty. seen 0.8416: a real effect is found four times in five
+          (1.2816 for nine in ten). Both are choices made for this book, not the planners' own.
+    """
+    p, q = rate, rate * (1 - cut)
+    one_case = sqrt(p * (1 - p) + q * (1 - q))
+    return ((sure + seen) * one_case / (p - q)) ** 2
+
+
+# Weldon's dice (1894): in how many of 26,306 throws of twelve dice were 0, 1, 2, ... 10 or more fives and sixes.
+THROWS = (185, 1149, 3265, 5475, 6114, 5194, 3067, 1331, 403, 105, 18)
+
+
+@check("watch-enough")
+def share_in_twelve_dice():
+    # a fair die shows a five or a six in one of three throws: one case lies sqrt(1/3 * 2/3) from the average
+    return 100 * doubt(sqrt(1 / 3 * 2 / 3), 12)
+
+
+@curve("watch-enough")
+def more_dice_less_doubt():
+    seen = 100 * sqrt(sum(f * (k / 12 - 1 / 3) ** 2 for k, f in enumerate(THROWS)) / sum(THROWS))
+    return dict(x="dice in one throw", xunit="", y="how far their share of fives and sixes typically lies from the fair one", yunit="of 100",
+                line=[(n, 100 * doubt(sqrt(2) / 3, n)) for n in range(1, 41)],
+                points=[(12, round(seen, 2))], source="Weldon 1894, printed by Pearson 1900, 26,306 throws; table in M. Friendly's tutorial")

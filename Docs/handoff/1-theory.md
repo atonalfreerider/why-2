@@ -45,7 +45,7 @@ The theory in one page, eight rules and what each forbids: [THEORY-2.md](../theo
 
 **Why things change**, across all three tiers, with seven rules that can lose and the day on which each is settled: [THEORY-3.md](../theory/THEORY-3.md). What the test one year ahead said, and 2027: [YEAR.md](../theory/YEAR.md).
 
-**The laws themselves, era by era, and how far each one sees:** [THEORY-4.md](../theory/THEORY-4.md), with 249 equations worked out ([book of laws](../../Tools/laws/README.md)), the clock set back 39 times and 522 forecasts from today. It is the newest page and the one to read first.
+**The laws themselves, era by era, and how far each one sees:** [THEORY-4.md](../theory/THEORY-4.md), with 255 equations worked out ([book of laws](../../Tools/laws/README.md)), the clock set back 39 times and 522 forecasts from today. It is the newest page and the one to read first.
 
 The older theory of the economy scene is in [THEORY.md](../hills-design/THEORY.md): every actor runs one program (money in → a mind weighs desire against fear →
 money out → the next balance sheet). Two things in it are not yet in the new present: **the two rivers of desire and fear for every actor**, and **temper**
@@ -365,7 +365,7 @@ with the accounts of others, and a wrong conclusion about the chain; all mended,
 
 **Done in the second session (22 December 2026):** why things change ([THEORY-3.md](../theory/THEORY-3.md), 122 findings each opened twice, 50 objections worked in); 200 lines of public data fetched and checked; the forecast one year ahead on 46 years, locked first, then built anew by one reader and attacked by another; 2027; a small world of who climbs; the language of facets for all forms ([forms.md](forms.md)) with ten orders built by helpers; silent films.
 
-**Done in the third session (27 December 2026):** 249 equations from before the Big Bang to this year, each with a function that runs and a number that somebody measured ([book of laws](../../Tools/laws/README.md)); the clock set back 39 times and tried on 3,893 lines ([clock](../../Tools/laws/clock/RESULT.md)); a reading model tried on 1,281 hidden cases ([reads](../../Tools/laws/reads/RESULT.md)); 522 forecasts of leaders, firms, chiefs and the richest, locked ([today](../../Tools/laws/today/README.md)); what became of others who went each of sixteen ways ([ways](../../Tools/laws/ways/README.md)) and an engine for one person's next sixty months ([personal](../../Tools/personal/README.md)); people as heads only, the Tree more abstract, blades of space a thousand times apart; orders S20 to S26 and R20 to R26.
+**Done in the third session (27 December 2026):** 255 equations from before the Big Bang to this year, each with a function that runs and a number that somebody measured ([book of laws](../../Tools/laws/README.md)); the clock set back 39 times and tried on 3,893 lines ([clock](../../Tools/laws/clock/RESULT.md)); a reading model tried on 1,281 hidden cases ([reads](../../Tools/laws/reads/RESULT.md)); 522 forecasts of leaders, firms, chiefs and the richest, locked ([today](../../Tools/laws/today/README.md)); what became of others who went each of sixteen ways ([ways](../../Tools/laws/ways/README.md)) and an engine for one person's next sixty months ([personal](../../Tools/personal/README.md)); people as heads only, the Tree more abstract, blades of space a thousand times apart; orders S20 to S26 and R20 to R26.
 
 **Next session, in this order:**
 

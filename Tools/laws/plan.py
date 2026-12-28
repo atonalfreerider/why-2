@@ -42,7 +42,8 @@ ERAS = [
         "eddington-limit", "chandrasekhar", "core-collapse", "neutron-star-limit", "schwarzschild", "hoyle-state"]),
     ("planets", "A sun, planets, an Earth", "matter", [
         "disk-spin", "kepler-newton", "chaos-horizon", "snow-line", "hill-radius", "radioactive-clock", "moon-tides", "planet-temperature",
-        "greenhouse", "young-sun", "rock-thermostat", "air-escape", "impact-rate", "earth-cooling", "sea-floor", "orbit-ice-ages"]),
+        "greenhouse", "young-sun", "rock-thermostat", "air-escape", "impact-rate", "earth-cooling", "sea-floor", "orbit-ice-ages",
+        "light-through", "stock-and-flow"]),
     ("chemistry", "Chemistry that keeps a memory", "life", [
         "gibbs", "arrhenius", "proton-force", "strecker-miller", "space-delivery", "water-origin", "peptide-uphill", "molecule-lifetime",
         "replicator-growth", "autocatalytic-sets", "error-threshold", "genetic-code", "membrane-assembly", "mirror-hand", "how-many-others"]),
@@ -72,7 +73,8 @@ ERAS = [
     ("civilisation", "Farms, cities, states", "mind", [
         "farming-wave", "malthus", "people-make-ideas", "doomsday-growth", "city-scaling", "city-ranks", "chain-of-command",
         "empire-lifetime", "empire-cycles", "lanchester", "war-sizes", "arms-race", "moral-equilibrium", "inequality-frontier",
-        "one-complexity"]),
+        "one-complexity",
+        "one-for-all", "what-is-copied", "every-knob", "watch-enough"]),
     ("markets", "Trade and markets", "mind", [
         "supply-demand", "nash", "hidden-knowledge", "signalling", "agent-owner", "firm-boundary", "few-sellers", "production-growth",
         "ideas-harder", "learning-curve", "adoption-curve", "gravity-trade", "money-prices", "cost-disease", "firm-sizes",

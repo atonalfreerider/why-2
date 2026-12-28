@@ -334,3 +334,23 @@
 - moore: 336 billion is the maker's own count. Wikipedia now gives 2,250 for the 4004 where IEEE Spectrum gives 2,300; I left 2,300. The Blackwell figure was confirmed at NVIDIA.
 - No page was opened for these older works, which stand without a link: Landauer 1961, Jevons 1865, Amdahl 1967, Gustafson 1988, Rubinstein 1982, Little 1961, Goodhart 1975.
 - goodhart: the abstract of Manheim and Garrabrant says at least four mechanisms but does not name them; the full paper was not opened.
+
+## The six written last (order R27)
+
+*Evening of 27 December 2026, for steps of the chain that had no law. 6 laws read, 30 places changed; two of the checks were exchanged or worked out anew, and one took another shape.*
+
+- **light-through**: The check set a single noon Sun against whole days of light and said 2.07 where 1.9 was measured. *Now:* the beam is added up over all hours from December to March and gives 1.84. The rise at three other colours, which needs no guess about Sun or layer, follows ozone's own curve (2.36, 1.38, 1.17 against 2.36, 1.37, 1.17 read off the chart).
+- **stock-and-flow**: The question asked for people "serving more than a year"; the table counts people with a *sentence* of more than a year. The cause of the miss was told as known. *Now:* right question, "probably", and "the way to rest is untested".
+- **one-for-all**: The function can only say 100 or 2 in n, so how far 89 lies from it means nothing. *Now:* the entry calls it a yes-or-no test, counts dollars and not trades, and tells the case that went the other way (investment treaties, made two by two).
+- **what-is-copied**: The shape that came near (80 of 100) says 175 tales are known from one manuscript; 326 were counted. *Now:* the more uneven shape, which says 291, and it gives 50, further from the 68 of the study. The 68 is marked as an estimate, and the check as fitted, since the copies for each tale come from the same table.
+- **every-knob**: "7.5 times as far as the plain mean" was wrong (a root taken twice): 57 times. The error counted 576 rivers as if neighbours did not share their weather: 0.02, not 0.007.
+- **watch-enough**: The check, counts of alpha particles, never tested the root of n. *Now:* 26,306 throws of twelve dice: 13.6 said, 13.7 counted. The same dice show what the law does not cover: all together they leaned, five times as far as luck allows.
+
+The planner worked three of the second reader's own sums out again by another way (the days of light, the shares of copies, the dice) and got the same numbers.
+
+**Not verified:**
+
+- light-through: the paper of Kerr and McElroy (1993) itself was not opened, so which months are its winter is assumed. The step "oxygen to plants on land" is not tested by this check: a source puts an ozone shield long before land plants.
+- one-for-all: the final table of the Bank for International Settlements was not found; 89.1 comes from Australia's central bank. The count of investment treaties is of about 2008.
+- what-is-copied: the accepted manuscript was read, not the printed paper; Weitzman 1987 and Cisne 2005 were not opened in full.
+- stock-and-flow: why it misses is a reading, not tested. Little's paper of 1961 was not opened, only his look back of 2011.

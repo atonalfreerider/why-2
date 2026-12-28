@@ -1274,6 +1274,417 @@
      "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0232609"
     }
    ]
+  },
+  {
+   "id": "one-for-all",
+   "name": "One rule for all, or one for each pair",
+   "title": "Pairwise deals against one common standard",
+   "who": "Jevons 1875 (the count of pairs); Krugman 1979 (one common money)",
+   "forms": [
+    "network",
+    "least"
+   ],
+   "grade": "model",
+   "why_grade": "The dollar is on one side of 89 of every 100 dollars of currency traded, as one common money would have it. But that is a yes-or-no test, at most 40 of 100 of its trade is go-between, and states signed investment treaties two by two, by the thousand.",
+   "tex": "\\frac{n (n - 1)}{2} d > n j \\Rightarrow n > 1 + 2 \\frac{j}{d}",
+   "line": "one common rule pays if n > 1 + 2 j/d",
+   "says": "When many must deal with one another, one common money or rule saves most of the separate deals.",
+   "symbols": [
+    [
+     "n",
+     "parties: peoples, currencies or tongues",
+     ""
+    ],
+    [
+     "d",
+     "cost of arranging one deal between two of them",
+     "any one unit"
+    ],
+    [
+     "j",
+     "cost to one party of joining the common rule",
+     "the same unit"
+    ]
+   ],
+   "starts": {
+    "years_ago": 5000
+   },
+   "still": true,
+   "foretells": "From how many must deal with one another, and what joining costs compared with one deal, whether a common money, tongue, law or plug would save work.",
+   "sees": {
+    "how_far": "as long as the costs and the number of parties stay as they are",
+    "what_ends_it": "people who react: whoever gains from the old pairs, or fears the owner of the common thing, holds out"
+   },
+   "holds": "Many parties who would each deal with each, at about the same cost for every pair, and a common thing that all can join.",
+   "breaks": "It says what would save, not that it comes: states made investment treaties two by two, and the one for all, tried until 1998, failed. And the saving may go mostly to whoever owns the common thing.",
+   "needs": [],
+   "hands_on": [
+    "money-prices"
+   ],
+   "check": {
+    "question": "Of each 100 dollars' worth of currency traded in April 2025, how many had the one common money, the US dollar, on one side?",
+    "measured": 89.2,
+    "error": 0,
+    "unit": "of 100 dollars traded",
+    "basis": "measured",
+    "fitted": false,
+    "source": "Bank for International Settlements, Triennial Central Bank Survey of 2025 (30 September 2025)",
+    "url": "https://www.bis.org/statistics/rpfx25_fx.htm",
+    "read": "2026-12-27",
+    "note": "A yes-or-no test: the function can only say 100 or 2 in n, and it takes the two costs j and d as equal, which nobody measured; how far 89 lies from 100 says nothing about the law. 89.2 is from the first release of 30 September 2025; the later count gives 89.1 (8,471 of 9,510 billion dollars a day). 88.4 in 2022. It tests that trade gathers on one money, not why: many trades want the dollar for its own sake. A study of trading data puts the go-between share at up to 36 to 40 of 100 of the volume in the most traded dollar pairs. With 30 currencies the dollar is in only 7 of 100 of the possible pairs (2 in 30, plain arithmetic). Against it: 193 states could make 18,528 investment treaties two by two; more than 2,500 were in force about 2008, and no common one for all came."
+   },
+   "sources": [
+    {
+     "what": "the count: between one hundred articles 4,950 ratios of exchange",
+     "source": "Jevons 1875, Money and the Mechanism of Exchange, chapter 1",
+     "url": "https://www.econlib.org/library/YPDBooks/Jevons/jvnMME1.html"
+    },
+    {
+     "what": "the count: 1,000 goods need 499,500 prices by barter, 1,000 with money",
+     "source": "Money and Banking, version 2.0, section 3.1 (open textbook, no authors named on the page)",
+     "url": "https://saylordotorg.github.io/text_money-and-banking-v2.0/s06-01-of-love-money-and-transactiona.html"
+    },
+    {
+     "what": "how costs of dealing make one money the go-between (summary)",
+     "source": "Krugman 1979, Vehicle currencies and the structure of international exchange, NBER working paper 333",
+     "url": "https://econpapers.repec.org/RePEc:nbr:nberwo:0333"
+    },
+    {
+     "what": "the check",
+     "source": "Bank for International Settlements, Triennial Survey 2025",
+     "url": "https://www.bis.org/statistics/rpfx25_fx.htm"
+    },
+    {
+     "what": "how much of the dollar's trade is as a go-between (summary)",
+     "source": "Somogyi 2021, Dollar dominance in FX trading (conference paper)",
+     "url": "https://www.alexandria.unisg.ch/handle/20.500.14171/109866"
+    },
+    {
+     "what": "the gains from a common money lean to the country that issues it (summary)",
+     "source": "Devereux and Shi 2008, Vehicle currency, University of Toronto working paper 315",
+     "url": "https://ideas.repec.org/p/tor/tecipa/tecipa-315.html"
+    },
+    {
+     "what": "more than 2,500 investment treaties between two states in force (a count of about 2008)",
+     "source": "Wikipedia, Bilateral investment treaty, citing Dolzer and Schreuer 2008",
+     "url": "https://en.wikipedia.org/wiki/Bilateral_investment_treaty"
+    },
+    {
+     "what": "the common investment agreement that was tried and given up in 1998",
+     "source": "Wikipedia, Multilateral Agreement on Investment",
+     "url": "https://en.wikipedia.org/wiki/Multilateral_Agreement_on_Investment"
+    },
+    {
+     "what": "193 states of the United Nations",
+     "source": "Wikipedia, Member states of the United Nations",
+     "url": "https://en.wikipedia.org/wiki/Member_states_of_the_United_Nations"
+    }
+   ]
+  },
+  {
+   "id": "what-is-copied",
+   "name": "What is copied survives",
+   "title": "Survival of a text through many copies",
+   "who": "Plain chance; for old books Weitzman 1987, Cisne 2005, Kestemont and others 2022",
+   "forms": [
+    "chance",
+    "selection"
+   ],
+   "grade": "model",
+   "why_grade": "Copied equally often, 99 of 100 medieval tales should be left. Shared out as unevenly as the tales known from one copy show, it says 50; one study estimates 68 at most, another that up to 60 of 100 French ones are lost. That spread is seldom known.",
+   "tex": "P = 1 - (1 - s)^{n}",
+   "line": "P = 1 − (1 − s)^n",
+   "says": "A text is lost only when its last copy is lost, so the more copies there are, the safer it is.",
+   "symbols": [
+    [
+     "P",
+     "chance that the text is still there",
+     "from 0 to 1"
+    ],
+    [
+     "s",
+     "chance that one copy lasts",
+     "from 0 to 1"
+    ],
+    [
+     "n",
+     "copies that were made",
+     "copies"
+    ]
+   ],
+   "starts": {
+    "years_ago": 5200
+   },
+   "still": true,
+   "foretells": "How much of what was written will still be there, from how many copies each text had and how likely one copy is to last.",
+   "sees": {
+    "how_far": "centuries, as long as copies go on being lost at the same rate",
+    "what_ends_it": "breaks and not enough known: fires, wars and changes of taste take many copies at once, and how the copies were shared out is seldom known"
+   },
+   "holds": "Copies that are lost each on their own, where one copy is enough to bring the text back.",
+   "breaks": "Where copies go together. With independent loss nearly every edition printed before 1501 should be left; a study from how many copies turn up puts the lost ones at a third to a half.",
+   "needs": [],
+   "hands_on": [
+    "people-make-ideas"
+   ],
+   "check": {
+    "question": "Of 100 tales of knights and heroes written down by hand in six languages of medieval Europe, how many are still there in at least one manuscript?",
+    "measured": 68.3,
+    "error": 2.6,
+    "unit": "of 100 tales",
+    "basis": "estimate",
+    "fitted": true,
+    "source": "Kestemont and others 2022, Science 375, pages 765 to 769 (accepted manuscript)",
+    "url": "https://ora.ox.ac.uk/objects/uuid:3a462be7-d808-4267-a554-4ba199ddde72/files/rrn301190k",
+    "read": "2026-12-27",
+    "note": "68.3 (95% range 63.2 to 73.5, error worked out from it) is itself an estimate, worked out from how many tales survive once or twice, and by its method an upper limit. The function uses 3,648 manuscripts and 799 tales of the same table, so it is no independent test, and 7 of 100 for one manuscript lasting (book history). How the copies were shared out decides: every tale alike 99, many few and some many 80, still more uneven 50 (given here). The last comes nearest to what was counted: 326 tales are known from one manuscript, the law says 291, the milder share only 175. By tongue it fits French (54 of 100, estimate 54) and English (40, estimate 39) and is far too low for Icelandic (40, estimate 77) and Irish (39, estimate 81), whose copies were spread more evenly. A model of copying and loss has up to 60 of 100 French tales lost (Camps and others 2025)."
+   },
+   "sources": [
+    {
+     "what": "the check: 799 of about 1,170 tales and 3,648 of about 40,614 manuscripts left; 7 of 100 from book history",
+     "source": "Kestemont and others 2022, Forgotten books, accepted manuscript",
+     "url": "https://ora.ox.ac.uk/objects/uuid:3a462be7-d808-4267-a554-4ba199ddde72/files/rrn301190k"
+    },
+    {
+     "what": "the same figures, told by the authors",
+     "source": "Forgotten Books, page of the study",
+     "url": "https://forgotten-books.netlify.app"
+    },
+    {
+     "what": "old manuscripts treated as a population that is copied and lost (news report)",
+     "source": "Cornell University news on Cisne 2005, Science 307",
+     "url": "https://news.cornell.edu/node/285146"
+    },
+    {
+     "what": "early printed books: why loss copy by copy does not work (a first guess of 40 to 60 of 100 lost)",
+     "source": "Jonathan Green, Research Fragments, on Green, McIntyre and Needham 2011",
+     "url": "https://researchfragments.blogspot.com/2011/10/shape-of-incunable-survival.html"
+    },
+    {
+     "what": "a later estimate by the same authors: 33 to 49 of 100 lost",
+     "source": "Jonathan Green, Research Fragments, 2014",
+     "url": "https://researchfragments.blogspot.com/2014/09/abstract-bibliographic-databases-and.html"
+    },
+    {
+     "what": "a model of copying and loss: up to 60 of 100 French tales and 99 of 100 manuscripts lost (abstract)",
+     "source": "Camps, Randon-Furling and Godreau 2025, On the transmission of texts",
+     "url": "https://arxiv.org/abs/2505.19246"
+    }
+   ]
+  },
+  {
+   "id": "every-knob",
+   "name": "Every knob must pay for itself",
+   "title": "Akaike's criterion and the shortest description",
+   "who": "Akaike 1969 and 1973; Rissanen 1978",
+   "forms": [
+    "information",
+    "least"
+   ],
+   "grade": "model",
+   "why_grade": "Proved for a rule of the right shape in a steady world, with far more cases than knobs; on 576 rivers it came within 5 of 100. It speaks only of new cases of the same kind: on the next ten years such curves missed 57 times as far as the plain mean.",
+   "tex": "\\mathrm{AIC} = 2k - 2\\ln L, \\quad \\frac{m_1}{m_0} \\approx \\sqrt{\\frac{n + k}{n - k}}",
+   "line": "AIC = 2k − 2 ln L; new miss ÷ old ≈ √((n+k)/(n−k))",
+   "says": "Each knob helps a rule fit the past, and must earn its place by missing less on cases it has not seen.",
+   "symbols": [
+    [
+     "\\mathrm{AIC}",
+     "Akaike's score: the lower, the better the rule is expected to foretell",
+     ""
+    ],
+    [
+     "k",
+     "knobs: numbers that may be set to fit the cases",
+     ""
+    ],
+    [
+     "L",
+     "how likely the rule, at its best setting, makes what was seen",
+     ""
+    ],
+    [
+     "n",
+     "cases that set the knobs",
+     ""
+    ],
+    [
+     "m_0",
+     "typical miss on the cases that set the knobs",
+     "as what is foretold"
+    ],
+    [
+     "m_1",
+     "typical miss on new cases",
+     "as what is foretold"
+    ]
+   ],
+   "starts": {
+    "years_ago": 400
+   },
+   "still": true,
+   "foretells": "How much worse a rule will do on new cases than on those it was tuned to, and which of two rules is likely to miss less there, which need not be the one that fits the past better.",
+   "sees": {
+    "how_far": "as long as new cases come from the same world as the old ones",
+    "what_ends_it": "a break: the world that made the old cases changes"
+   },
+   "holds": "Many more cases than knobs, new cases like the old ones, and knobs set to miss the old ones as little as possible. Only rules tried on the same cases can be compared.",
+   "breaks": "When the world changes, or the rule was picked from many after looking. With more knobs than cases, very large models can improve again. It ranks rules and does not say that any of them is good.",
+   "needs": [
+    "watch-enough"
+   ],
+   "hands_on": [],
+   "check": {
+    "question": "A curve with six numbers in it is set by 20 years of a river's flow. How many times as large is its typical miss on the 20 years that lie between them?",
+    "measured": 1.305,
+    "error": 0.02,
+    "unit": "times",
+    "basis": "derived",
+    "fitted": false,
+    "source": "US Geological Survey, National Water Information System: yearly mean flow of 576 rivers little disturbed by people (gauges of HCDN-2009); our sums",
+    "url": "https://waterservices.usgs.gov/nwis/stat/?format=rdb&statReportType=annual&statTypeCd=mean&parameterCd=00060&statYearType=water&sites=01013500",
+    "read": "2026-12-27",
+    "note": "Tools/laws/clock/knobs.py, on the logarithm of the flow: every other year of 40 sets the curve, the 20 years between are kept away. The squared misses of all rivers together were 1.702 times as large; this is the root. Its error counts 17 regions, because neighbouring rivers share their weather (river by river it would be 0.007); two other stretches of 40 years give 1.32 and 1.34. With 1 to 8 numbers the law came out up to 5 in 100 too high; with six numbers on 13 kinds of lines 2 to 21 in 100, most where a year is much like the one before. Twenty cases for six numbers are few: with the 20 years drawn at random instead of every other one the ratio is 2.0, because some years then lie beyond the fitted ones. Rivers had been named beforehand as nearly without memory from year to year; the test itself was thought of after the locked questions. On 97 medical records with 9 numbers, split 20,000 times into 67 and 30, 1.16 ± 0.01 was found, the law says 1.145. The link opens the first of the 576 rivers."
+   },
+   "sources": [
+    {
+     "what": "the measured misses: yearly mean flow, 40 years of each of 576 rivers",
+     "source": "US Geological Survey, National Water Information System, yearly statistics",
+     "url": "https://waterservices.usgs.gov/nwis/stat/?format=rdb&statReportType=annual&statTypeCd=mean&parameterCd=00060&statYearType=water&sites=01013500"
+    },
+    {
+     "what": "the score, who and when, its tie to leaving one case out, and that it only ranks",
+     "source": "Wikipedia, Akaike information criterion",
+     "url": "https://en.wikipedia.org/wiki/Akaike_information_criterion"
+    },
+    {
+     "what": "the miss on new data as fitted miss × (1 + d/N) / (1 − d/N), Akaike's final prediction error",
+     "source": "MathWorks, documentation of fpe (Akaike 1969, Fitting autoregressive models for prediction)",
+     "url": "https://www.mathworks.com/help/ident/ref/idmodel.fpe.html"
+    },
+    {
+     "what": "the shortest account of the data",
+     "source": "Rissanen 1978, Modeling by shortest data description (abstract)",
+     "url": "https://research.ibm.com/publications/modeling-by-shortest-data-description"
+    },
+    {
+     "what": "how the shortest account relates to other scores",
+     "source": "Wikipedia, Minimum description length",
+     "url": "https://en.wikipedia.org/wiki/Minimum_description_length"
+    },
+    {
+     "what": "a second case: 9 numbers set by 67 of 97 medical records, tried on the other 30; our splits",
+     "source": "Hastie, Tibshirani and Friedman, The Elements of Statistical Learning, prostate data",
+     "url": "https://hastie.su.domains/ElemStatLearn/datasets/prostate.data"
+    },
+    {
+     "what": "on 1,045 monthly series, a closer fit to the past did not mean better forecasts",
+     "source": "Makridakis, Spiliotis and Assimakopoulos 2018, PLOS ONE",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5870978"
+    },
+    {
+     "what": "models with more knobs than cases can improve again (abstract)",
+     "source": "Belkin, Hsu, Ma and Mandal 2019",
+     "url": "https://arxiv.org/abs/1812.11118"
+    },
+    {
+     "what": "rules for share prices that missed on new years, in a world that would not hold still (abstract)",
+     "source": "Welch and Goyal 2008, Review of Financial Studies 21",
+     "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:21:y:2008:i:4:p:1455-1508"
+    }
+   ]
+  },
+  {
+   "id": "watch-enough",
+   "name": "How many to watch to be sure",
+   "title": "The square root law of averages",
+   "who": "de Moivre 1733; Neyman and Pearson 1933",
+   "forms": [
+    "chance",
+    "information"
+   ],
+   "grade": "rule",
+   "why_grade": "Shares of fives and sixes in throws of twelve dice scatter as it says, to within 1%. It speaks only of luck: election polls miss about twice as far as their stated margins say, and no number of cases removes an error that leans one way.",
+   "tex": "\\delta = \\frac{\\sigma}{\\sqrt{n}}",
+   "line": "doubt = σ / √n: to halve it, watch four times as many",
+   "says": "To halve the doubt about an average, you must watch four times as many cases, drawn fairly.",
+   "symbols": [
+    [
+     "\\delta",
+     "typical miss of the average by luck alone",
+     "as what is averaged"
+    ],
+    [
+     "\\sigma",
+     "typical distance of one case from the true average",
+     "as what is averaged"
+    ],
+    [
+     "n",
+     "cases watched, none swaying another",
+     ""
+    ]
+   ],
+   "starts": {
+    "years_ago": 293
+   },
+   "still": true,
+   "foretells": "Before anything is tried, how many must be watched to tell an effect from luck: with polio in 50 of 100,000 children and a vaccine that halves it, about 94,000 on each side, to see it four times in five.",
+   "sees": {
+    "how_far": "for any later cases drawn the same way as those watched",
+    "what_ends_it": "not time but a lean: cases that were not drawn fairly"
+   },
+   "holds": "Cases that do not sway one another, none favoured in the drawing, from a spread without rare giants that outweigh all the rest.",
+   "breaks": "Errors that all lean one way stay however many are watched, as in polls; cases that move together count as fewer; where rare huge values rule the average, it settles far more slowly or never.",
+   "needs": [],
+   "hands_on": [
+    "every-knob",
+    "cue-combination",
+    "crowd-forecast"
+   ],
+   "check": {
+    "question": "Twelve dice were thrown together 26,306 times. How far did the share of fives and sixes in one throw typically lie from the fair 33.3 of 100?",
+    "measured": 13.69,
+    "error": 0.06,
+    "unit": "of 100",
+    "basis": "derived",
+    "fitted": false,
+    "source": "Weldon 1894, dice, printed by Pearson 1900; table as given in M. Friendly's course on categorical data",
+    "url": "https://friendly.github.io/psy6136/tutorials/binomial.html",
+    "read": "2026-12-27",
+    "note": "Worked out from the table (185, 1149, 3265, 5475, 6114, 5194, 3067, 1331, 403, 105 throws with 0 to 9 fives and sixes, 18 with ten or more, counted as ten). Nothing is taken from the data: one fair die has a third, so one case lies 47.1 of 100 from its average, and twelve dice 47.1 / root of 12 = 13.6. The same table shows the limit: over all 315,672 dice luck would allow 0.08 of 100, but they were 0.44 off, because these dice leaned to fives and sixes. A second case, 1,207 spells of ten seconds with 8.37 alpha particles on average: the law says 100 / root of 8.37 = 34.6 per cent of scatter, 35.1 ± 0.7 was counted. The polio trial is not the check, as the size of a trial is a choice and no measurement of the law: 94,000 a side by the sum (126,000 to see it nine times in ten; luck allowed one time in twenty, choices of this book), 200,745 and 201,229 took part, with 57 against 142 cases."
+   },
+   "sources": [
+    {
+     "what": "the square root of the number of trials",
+     "source": "de Moivre 1733, from the Doctrine of Chances (University of York)",
+     "url": "https://www.york.ac.uk/depts/maths/histstat/demoivre.htm"
+    },
+    {
+     "what": "the two kinds of mistake and the chance of finding a real effect",
+     "source": "Wikipedia, Neyman-Pearson lemma (paper of 1933)",
+     "url": "https://en.wikipedia.org/wiki/Neyman%E2%80%93Pearson_lemma"
+    },
+    {
+     "what": "the throws of the check",
+     "source": "Weldon's dice, 26,306 throws of twelve, table in M. Friendly's tutorial",
+     "url": "https://friendly.github.io/psy6136/tutorials/binomial.html"
+    },
+    {
+     "what": "the counts of the second case",
+     "source": "Berkson 1966, table on randomservices.org",
+     "url": "https://www.randomservices.org/random/data/Alpha.html"
+    },
+    {
+     "what": "polio: a rate assumed for the example, about the American average of the 1950s; why 40,000 a side would not have persuaded; who took part; cases",
+     "source": "Meier, The biggest public health experiment ever",
+     "url": "https://webpages.math.luc.edu/~mgb/courses/s203/MeierPolio.htm"
+    },
+    {
+     "what": "polls miss about twice as far as their margins say (abstract)",
+     "source": "Shirani-Mehr, Rothschild, Goel and Gelman 2018, Journal of the American Statistical Association 113",
+     "url": "https://econpapers.repec.org/RePEc:taf:jnlasa:v:113:y:2018:i:522:p:607-614"
+    }
+   ]
   }
  ]
 }

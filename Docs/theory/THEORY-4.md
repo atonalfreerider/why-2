@@ -1,10 +1,10 @@
 # The same few laws, and how far each one sees
 
-*Track 1, 27 December 2026. It goes on from [THEORY-3.md](THEORY-3.md) (four kinds of cause, three tiers). What is new: 249 equations written down and worked out ([book of laws](../../Tools/laws/README.md)), the clock set back 39 times ([scores](../../Tools/laws/clock/SCORES.md)), a machine that reads tried on 1,281 old cases ([result](../../Tools/laws/reads/RESULT.md)). Parts 1 to 6 were written before the last run, the thousands of lines of part 7.*
+*Track 1, 27 December 2026. It goes on from [THEORY-3.md](THEORY-3.md) (four kinds of cause, three tiers). What is new: 255 equations written down and worked out ([book of laws](../../Tools/laws/README.md)), the clock set back 39 times ([scores](../../Tools/laws/clock/SCORES.md)), a machine that reads tried on 1,281 old cases ([result](../../Tools/laws/reads/RESULT.md)). Parts 1 to 6 were written before the last run, the thousands of lines of part 7.*
 
 **In one sentence:** the same fifteen kinds of law rule atoms, animals and people, but the nearer one comes to us, the less the laws in our book add to the plain guess "as before", and what helps most is not a better curve but a number known from somewhere else.
 
-**The misses first.** I named the winner in 23 of 39 clocks and had hoped for 26. A machine that reads added nothing to the numbers, in none of four questions. For people, states, firms and machines a law was clearly better than the best simple guess in 4 of 16 clocks. 39 of the 106 steps from the Big Bang to now have no law at all.
+**The misses first.** I named the winner in 23 of 39 clocks and had hoped for 26. A machine that reads added nothing to the numbers, in none of four questions. For people, states, firms and machines a law was clearly better than the best simple guess in 4 of 16 clocks. 34 of the 106 steps from the Big Bang to now have no law at all.
 
 ## 1. Fifteen kinds, five questions
 
@@ -26,7 +26,7 @@ One kind appears late: a *game* needs somebody who reckons with the other, so ma
 
 | | Matter | Life | People, states, firms, machines |
 | --- | ---: | ---: | ---: |
-| Middle miss of a law on a number it was not made from | 3 in 100 | 20 | 28 |
+| Middle miss of a law on a number it was not made from | 3 in 100 | 20 | 27 |
 | Clocks where the best law clearly beat the best simple guess | 9 of 11 | 7 of 12 | 4 of 16 |
 | What decided: a number known from elsewhere, or the right form | 10 of 11 | 8 of 12 | 6 of 16 |
 | What decided: the numbers drifted, or next to nothing could be told | 1 of 11 | 4 of 12 | 10 of 16 |
@@ -87,7 +87,7 @@ The forecasts of people, firms and states ([part 10](#10-from-today-on)) are mad
 
 ## 5. What a law does not do
 
-**It says how a thing behaves, seldom why one thing led to the next.** The app follows 106 steps from the Big Bang to a chatbot. For 67 of them a law from the book is at work (why a cloud falls together, why a price drops); for 39 there is none: why these cells took in those, why farming began, who would write the first program. There the picture says nothing, and that is right.
+**It says how a thing behaves, seldom why one thing led to the next.** The app follows 106 steps from the Big Bang to a chatbot. For 72 of them a law from the book is at work (why a cloud falls together, why a price drops); for 34 there is none: the blow that made the Moon, hands freed by walking, a revolution after a lost war. There the picture says nothing, and that is right. Six laws were written afterwards for eight steps that had none; asked without knowing which was meant, Jev found the law at work in five of the eight, and in none of 24 tries with laws drawn by chance.
 
 **It does not see its own end.** "A higher layer chooses, a lower one limits" ([part 1 of THEORY-3](THEORY-3.md)) stays a guess. The clocks do not test it.
 

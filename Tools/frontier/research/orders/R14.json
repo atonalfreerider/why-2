@@ -2775,16 +2775,16 @@
   },
   {
    "id": "share:cxmt",
-   "value": "reported",
+   "value": "estimate",
    "unit": "label",
    "year": 2026,
    "basis": "judged",
    "known": null,
-   "source": "stockanalysis.com, CXMT",
-   "url": "https://stockanalysis.com/quote/sha/688825/financials/",
+   "source": "TrendForce, in Herald Business, second quarter 2026",
+   "url": "https://biz.heraldcorp.com/article/10866656",
    "read": "2026-12-28",
    "how": "share of: main memory, second quarter 2026",
-   "note": "was measured"
+   "note": "was measured; second reader: the share is TrendForce's (9.5%), a market researcher"
   },
   {
    "id": "share:openai",
@@ -3100,16 +3100,16 @@
   },
   {
    "id": "share:phones-and-pcs",
-   "value": "reported",
+   "value": "estimate",
    "unit": "label",
    "year": 2026,
    "basis": "judged",
    "known": null,
-   "source": "Wikipedia, LG Electronics",
-   "url": "https://en.wikipedia.org/wiki/LG_Electronics",
+   "source": "IDC, phones sold in July to September 2026",
+   "url": "https://www.idc.com/promo/smartphone-market-share/",
    "read": "2026-12-28",
    "how": "share of: the world's phones: Samsung, the biggest, July to September 2026",
-   "note": "was measured"
+   "note": "was measured; second reader: the share is IDC's (22.4%), a market researcher; the row's main source is about LG"
   },
   {
    "id": "share:batteries",
@@ -3321,16 +3321,16 @@
   },
   {
    "id": "share:supermarkets",
-   "value": "reported",
+   "value": "estimate",
    "unit": "label",
    "year": 2026,
    "basis": "judged",
    "known": null,
-   "source": "Entrepreneur, January 2026",
-   "url": "https://www.entrepreneur.com/business-news/amazon-is-closing-every-amazon-go-and-amazon-fresh-store/502248",
+   "source": "Food Trade News, April 2026 (from Numerator)",
+   "url": "https://foodtradenews.com/2026/04/29/walmart-is-losing-share-but-it-still-runs-the-table/",
    "read": "2026-12-28",
    "how": "share of: the largest chain's (Walmart's) part of US grocery sales, year to March 2026",
-   "note": "was measured"
+   "note": "was measured; second reader: same figure as Walmart's own row; the Entrepreneur page holds no share"
   },
   {
    "id": "share:hospitals",
@@ -3386,7 +3386,7 @@
   },
   {
    "id": "share:soy",
-   "value": "reported",
+   "value": "estimate",
    "unit": "label",
    "year": 2026,
    "basis": "judged",
@@ -3395,7 +3395,7 @@
    "url": "https://www.hellenicshippingnews.com/brazil-sets-new-records-as-global-soybean-leader-amid-us-china-trade-tensions/",
    "read": "2026-12-28",
    "how": "share of: Brazil's part of world soybean exports, 2025/26",
-   "note": "was measured"
+   "note": "was measured; second reader: projected by analysts of S&P Global Energy CERA, a market researcher"
   },
   {
    "id": "share:eli-lilly",
@@ -3555,7 +3555,7 @@
   },
   {
    "id": "share:shopify",
-   "value": "estimate",
+   "value": "reported",
    "unit": "label",
    "year": 2026,
    "basis": "judged",
@@ -3564,7 +3564,7 @@
    "url": "https://www.marketplacepulse.com/articles/amazon-and-shopify-are-now-half-of-us-e-commerce",
    "read": "2026-12-28",
    "how": "share of: online shopping in America, 2025",
-   "note": "was measured"
+   "note": "was measured; second reader: the page says the 14% is Shopify's own claim"
   },
   {
    "id": "share:jpmorgan",
@@ -3646,16 +3646,16 @@
   },
   {
    "id": "share:prosus",
-   "value": "reported",
+   "value": "estimate",
    "unit": "label",
    "year": 2026,
    "basis": "judged",
    "known": null,
-   "source": "StockAnalysis, yearly accounts of Prosus",
-   "url": "https://stockanalysis.com/quote/ams/PRX/financials/",
+   "source": "Wikipedia, iFood, after Measurable AI",
+   "url": "https://en.wikipedia.org/wiki/IFood",
    "read": "2026-12-28",
    "how": "share of: meals ordered by app in Brazil, by its iFood, before Meituan came in October 2025",
-   "note": "was measured"
+   "note": "was measured; second reader: the 80% is from Measurable AI, a market researcher, and from 2021"
   },
   {
    "id": "share:naspers",
@@ -3711,16 +3711,16 @@
   },
   {
    "id": "share:kyivstar",
-   "value": "reported",
+   "value": "estimate",
    "unit": "label",
    "year": 2026,
    "basis": "judged",
    "known": null,
-   "source": "Wikipedia, Kyivstar",
-   "url": "https://en.wikipedia.org/wiki/Kyivstar",
+   "source": "TeleGeography, Ukraine's telecom market",
+   "url": "https://resources.telegeography.com/ukraines-telecom-market-explained",
    "read": "2026-12-28",
    "how": "share of: mobile phone lines in Ukraine, June 2025",
-   "note": "was measured"
+   "note": "was measured; second reader: a market researcher's estimate (47%, June 2025)"
   },
   {
    "id": "share:qnb",
@@ -3867,7 +3867,7 @@
   }
  ],
  "thin": [
-  "no second reader: none could be started from this session",
+  "second reader (28 December): 20 rows at random and the rows of listed firms; several pages did not open (see the order)",
   "most labels rest on the source named in the research file; the page was opened for a sample only",
   "no web search was left; the truce and SMIC rest on pages whose address was already in the repository",
   "Zeiss and Trumpf: audit not found on their release pages, so reported",

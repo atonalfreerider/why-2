@@ -112,7 +112,7 @@
     "who": "Walmart, Costco, Kroger, Albertsons, Aldi",
     "share": 0.199,
     "shareOf": "the largest chain's (Walmart's) part of US grocery sales, year to March 2026",
-    "shareBasis": "reported"
+    "shareBasis": "estimate"
    },
    "years": 10,
    "tried": "Amazon ran its own food shops for ten years, then closed all 72 in January 2026",
@@ -1508,7 +1508,7 @@
     "who": "Brazil, USA, Argentina",
     "share": 0.592,
     "shareOf": "Brazil's part of world soybean exports, 2025/26",
-    "shareBasis": "reported"
+    "shareBasis": "estimate"
    },
    "years": 3,
    "tried": "From 2016 to 2026 Brazil went from 39% to 59% of exports, America fell from 40% to 23%",

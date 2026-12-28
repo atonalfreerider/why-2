@@ -5,25 +5,29 @@ namespace Why.Matter
 {
     /// <summary>
     /// Where the icons of a view float: over the fan of the blades, at mid distance, each above the blade of its own size or close to it, well apart from one
-    /// another, from our line, from words, and with lines to our own line that cross as little as they can. Places are tried one icon after the other, again
-    /// and again, until none finds a better one.
+    /// another, from our line, from words, and with lines to our own line that cross as little as they can, each with its name on the side where that has room. They are
+    /// placed one after the other, the largest first; the best few ways to do so are followed to the end.
     /// </summary>
     public static class SpaceChain
     {
-        /// <summary>An icon to be placed: its size (log10 of the metres across), its radius on the screen (pixels), and the moment on our line its own line leads to.</summary>
+        /// <summary>
+        /// An icon to be placed: its size (log10 of the metres across), the moment on our line its own line leads to, the radius of the room it wants on the screen
+        /// (pixels), half its height there, and half the breadth of its name (0: it has none in this view).
+        /// </summary>
         public struct Body
         {
             public double Size;
-            public float Radius, ToU;
+            public float ToU, Radius, Height, Name;
         }
 
-        /// <summary>Where one was placed: above the blade of which size, how many e-folds from its root, how high over it (world units), and where the view's own
-        /// camera sees it (pixels from the bottom left, depth).</summary>
+        /// <summary>Where one was placed: above the blade of which size, how many e-folds from its root, how high over it (world units), where the view's own
+        /// camera sees it (pixels from the bottom left, depth), and on which side of it its name stands: under it, to the right, to the left, over it.</summary>
         public struct Place
         {
             public double Size;
             public float S, High;
             public Vector3 Screen;
+            public int Side;
         }
 
         /// <summary>The fan ends, for the eye, so many e-folds before the blades do. Icons float between these shares of its depth.</summary>
@@ -35,10 +39,20 @@ namespace Why.Matter
         /// <summary>An icon may stand over a place that is so many powers of ten larger or smaller than itself.</summary>
         const double Aside = 5;
 
-        const int Outward = 9, Along = 21, Rounds = 12;
+        const int Outward = 9, Along = 21;
 
-        /// <summary>The room a name takes beside its icon (pixels at 1080p).</summary>
-        static readonly Vector2 NameRoom = new Vector2(190, 46);
+        /// <summary>So many places of an icon are tried beside those of the others, and so many ways to place them all are followed.</summary>
+        const int Tries = 90, Ways = 24;
+
+        static readonly Vector2[] Beside = { Vector2.down, Vector2.right, Vector2.left, Vector2.up };
+
+        /// <summary>A place an icon may have, with a side for its name: where both are on the screen, and what speaks against it whatever the others do.</summary>
+        struct Try
+        {
+            public Place Place;
+            public Vector2 At, Name;
+            public float Cost;
+        }
 
         /// <summary>Where the view's own camera sees a place of the world.</summary>
         public static Vector3 Project(Vector3 w, in CameraPose pose, float wide, float high)
@@ -52,10 +66,10 @@ namespace Why.Matter
         /// <summary>Our own line as the view's camera sees it, a place every little way along it.</summary>
         public static List<Vector2> Line(SpaceLaw law, in WarpState warp, in CameraPose pose, float wide, float high)
         {
-            List<Vector2> line = new List<Vector2>(200);
-            for (int i = 0; i <= 160; i++)
+            List<Vector2> line = new List<Vector2>(100);
+            for (int i = 0; i <= 90; i++)
             {
-                Vector3 s = Project(GraphWarp.OnPath(law.TableFrom + (law.TableTo - law.TableFrom) * i / 160.0, 0, GraphStyle.MatterY, warp), pose, wide, high);
+                Vector3 s = Project(GraphWarp.OnPath(law.TableFrom + (law.TableTo - law.TableFrom) * i / 90.0, 0, GraphStyle.MatterY, warp), pose, wide, high);
                 if (s.z > 0) line.Add(s);
             }
 
@@ -68,27 +82,24 @@ namespace Why.Matter
 
         /// <summary>
         /// Places the icons. <paramref name="keep"/> is the part of the screen they may stand in (shares, from the bottom left), <paramref name="clear"/> the parts of
-        /// it that words and panels have, <paramref name="words"/> what no line runs through (the same). One whose blade is not in the picture gets no place (its depth stays 0).
+        /// it that words and panels have, <paramref name="words"/> what neither a line nor a name runs through (the same). One whose blade is not in the picture gets no place (its depth stays 0).
         /// </summary>
         public static void Solve(IReadOnlyList<Body> bodies, SpaceLaw law, in WarpState warp, in CameraPose pose, float wide, float high, Rect keep, IReadOnlyList<Rect> clear, IReadOnlyList<Rect> words, Place[] into)
         {
-            float px = high / 1080f;
+            float px = high / 1080f, lines = 19 * px;
             int n = bodies.Count;
             List<Vector2> line = Line(law, warp, pose, wide, high);
-            List<Place>[] places = new List<Place>[n];
-            List<float>[] alone = new List<float>[n];
+            Try[][] tries = new Try[n][];
             Vector2[] ends = new Vector2[n];
-            int[] chosen = new int[n];
             double depth = law.Outward(law.Ends - SeenShort), from = law.After(From * depth), to = law.After(To * depth);
             float up = (float)(Above * law.Depth);
+            List<Try> all = new List<Try>(Outward * Along * Beside.Length);
             for (int b = 0; b < n; b++)
             {
                 Body body = bodies[b];
-                places[b] = new List<Place>(Outward * Along);
-                alone[b] = new List<float>(Outward * Along);
-                chosen[b] = -1;
-                ends[b] = Project(GraphWarp.ToWorld(body.ToU, GraphStyle.MatterY, 0, warp), pose, wide, high);
-                float r = body.Radius, least = float.MaxValue;
+                all.Clear();
+                Vector2 end = ends[b] = Project(GraphWarp.ToWorld(body.ToU, GraphStyle.MatterY, 0, warp), pose, wide, high);
+                float r = body.Radius;
                 for (int i = 0; i < Outward; i++)
                 for (int k = 0; k < Along; k++)
                 {
@@ -111,70 +122,120 @@ namespace Why.Matter
 
                     // its line runs through no words
                     foreach (Rect c in words)
-                    {
-                        Vector2 a = new Vector2(c.xMin * wide, c.yMin * high), z = new Vector2(c.xMax * wide, c.yMax * high);
-                        if (Cross(at, ends[b], a, z) || Cross(at, ends[b], new Vector2(a.x, z.y), new Vector2(z.x, a.y))) cost += 24;
-                    }
-
+                        if (Runs(at, end, new Vector2(c.center.x * wide, c.center.y * high), new Vector2(0.5f * c.width * wide, 0.5f * c.height * high))) cost += 36;
                     // off our own line, where the dates are, and with a line of its own long enough to be seen
                     float near = float.MaxValue;
                     foreach (Vector2 p in line) near = Mathf.Min(near, (p - at).sqrMagnitude);
                     float room = r + 60 * px, free2 = Mathf.Sqrt(near);
                     if (free2 < room) cost += 40 * (1 - free2 / room) + 5;
                     // the shorter its line the better
-                    cost += 3 * (at - ends[b]).magnitude / high;
-                    places[b].Add(place);
-                    alone[b].Add(cost);
-                    if (cost >= least) continue;
-                    least = cost;
-                    chosen[b] = places[b].Count - 1;
+                    cost += 3 * (at - end).magnitude / high;
+                    if (body.Name <= 0)
+                    {
+                        all.Add(new Try { Place = place, At = at, Cost = cost });
+                        continue;
+                    }
+
+                    for (int side = 0; side < Beside.Length; side++)
+                    {
+                        // the middle of the two lines of its name
+                        Vector2 name = at + Beside[side] * (side is 1 or 2 ? r + body.Name + 12 * px : body.Height + 30 * px), half = new Vector2(body.Name, lines);
+                        float said = cost + (side == 0 ? 0 : side == 3 ? 1 : 1.5f);
+                        if (Runs(at, end, name, half)) said += 14;
+                        foreach (Rect c in clear)
+                            if (Over(c, name, half)) said += 14;
+                        foreach (Rect c in words)
+                            if (Over(c, name, half)) said += 14;
+                        foreach (Vector2 p in line)
+                        {
+                            if (Mathf.Abs(p.x - name.x) > half.x || Mathf.Abs(p.y - name.y) > 34 * px) continue;
+                            said += 14;
+                            break;
+                        }
+
+                        if (name.x < half.x || name.x > wide - half.x || name.y < 0.14f * high || name.y > 0.92f * high) said += 30;
+                        place.Side = side;
+                        all.Add(new Try { Place = place, At = at, Name = name, Cost = said });
+                    }
                 }
+
+                all.Sort((x, y) => x.Cost.CompareTo(y.Cost));
+                tries[b] = new Try[Mathf.Min(all.Count, Tries)];
+                all.CopyTo(0, tries[b], 0, tries[b].Length);
             }
 
-            float Pair(int a, in Place place, int b, in Place other)
+            bool Over(Rect c, Vector2 name, Vector2 half) =>
+                name.x + half.x > c.xMin * wide && name.x - half.x < c.xMax * wide && name.y + half.y > c.yMin * high && name.y - half.y < c.yMax * high;
+
+            // the name of a and what b puts in its way: b's line, b's icon
+            float Covers(int a, in Try name, int b, in Try other)
             {
-                Vector2 at = place.Screen, there = other.Screen;
+                Vector2 half = new Vector2(bodies[a].Name, lines);
+                float cost = Runs(other.At, ends[b], name.Name, half) ? 14 : 0;
+                float dx = Mathf.Max(Mathf.Abs(other.At.x - name.Name.x) - half.x, 0), dy = Mathf.Max(Mathf.Abs(other.At.y - name.Name.y) - half.y, 0), room = bodies[b].Radius + 9 * px;
+                float near = dx * dx + dy * dy;
+                return near < room * room ? cost + 28 - 14 * Mathf.Sqrt(near) / room : cost;
+            }
+
+            float Pair(int a, in Try here, int b, in Try there)
+            {
                 // the larger ones stand nearer the beginning
-                float cost = (bodies[a].Size - bodies[b].Size) * (place.Size - other.Size) < 0 ? 12 : 0, ra = bodies[a].Radius, rb = bodies[b].Radius;
-                // the discs keep apart by the names under them
-                Vector2 off = new Vector2(Mathf.Abs(at.x - there.x), Mathf.Abs(at.y - there.y));
-                float wants = ra + rb + 26 * px, apart = (at - there).magnitude;
+                float cost = (bodies[a].Size - bodies[b].Size) * (here.Place.Size - there.Place.Size) < 0 ? 7 : 0, ra = bodies[a].Radius, rb = bodies[b].Radius;
+                float wants = ra + rb + 26 * px, airy = ra + rb + 80 * px, apart = (here.At - there.At).magnitude;
+                if (apart < airy) cost += 6 * (1 - apart / airy);
                 if (apart < wants) cost += 30 + 40 * (1 - apart / wants);
-                Vector2 name = new Vector2(Mathf.Max(ra + rb, NameRoom.x * px), ra + rb + NameRoom.y * px);
-                if (off.x < name.x && off.y < name.y) cost += 14 * (1 - off.x / name.x) + 14 * (1 - off.y / name.y);
-                if (Cross(at, ends[a], there, ends[b])) cost += 14;
-                float through = FromSegment(at, there, ends[b]), over = FromSegment(there, at, ends[a]);
-                if (through < ra + 14 * px) cost += 12;
-                if (over < rb + 14 * px) cost += 12;
+                if (Cross(here.At, ends[a], there.At, ends[b])) cost += 18;
+                if (FromSegment(here.At, there.At, ends[b]) < ra + 14 * px) cost += 26;
+                if (FromSegment(there.At, here.At, ends[a]) < rb + 14 * px) cost += 26;
+                if (bodies[a].Name > 0) cost += Covers(a, here, b, there);
+                if (bodies[b].Name > 0) cost += Covers(b, there, a, here);
+                if (bodies[a].Name > 0 && bodies[b].Name > 0 && Mathf.Abs(here.Name.x - there.Name.x) < bodies[a].Name + bodies[b].Name + 10 * px &&
+                    Mathf.Abs(here.Name.y - there.Name.y) < 2 * lines) cost += 24;
                 return cost;
             }
 
-            for (int round = 0; round < Rounds; round++)
+            // the ways followed, the best first: what each costs, and which place each icon has in it
+            (float cost, int way, int place)[] kept = new (float, int, int)[Ways];
+            int[][] ways = { new int[n] };
+            float[] costs = { 0 };
+            for (int b = 0; b < n; b++)
             {
-                bool better = false;
-                for (int b = 0; b < n; b++)
+                if (tries[b].Length == 0) continue;
+                int count = 0;
+                for (int w = 0; w < ways.Length; w++)
+                for (int i = 0; i < tries[b].Length; i++)
                 {
-                    if (chosen[b] < 0) continue;
-                    int best = chosen[b];
-                    float least = float.MaxValue;
-                    for (int i = 0; i < places[b].Count; i++)
-                    {
-                        float cost = alone[b][i];
-                        for (int o = 0; o < n && cost < least; o++)
-                            if (o != b && chosen[o] >= 0) cost += Pair(b, places[b][i], o, places[o][chosen[o]]);
-                        if (cost >= least) continue;
-                        least = cost;
-                        best = i;
-                    }
-
-                    better |= best != chosen[b];
-                    chosen[b] = best;
+                    float cost = costs[w] + tries[b][i].Cost, least = count < Ways ? float.MaxValue : kept[Ways - 1].cost;
+                    if (cost >= least) break; // those after it cost more by themselves
+                    for (int o = 0; o < b && cost < least; o++)
+                        if (tries[o].Length > 0) cost += Pair(b, tries[b][i], o, tries[o][ways[w][o]]);
+                    if (cost >= least) continue;
+                    int at = count < Ways ? count++ : Ways - 1;
+                    for (; at > 0 && kept[at - 1].cost > cost; at--) kept[at] = kept[at - 1];
+                    kept[at] = (cost, w, i);
                 }
 
-                if (!better) break;
+                int[][] next = new int[count][];
+                costs = new float[count];
+                for (int k = 0; k < count; k++)
+                {
+                    next[k] = (int[])ways[kept[k].way].Clone();
+                    next[k][b] = kept[k].place;
+                    costs[k] = kept[k].cost;
+                }
+
+                ways = next;
             }
 
-            for (int b = 0; b < n; b++) into[b] = chosen[b] < 0 ? default : places[b][chosen[b]];
+            for (int b = 0; b < n; b++) into[b] = tries[b].Length == 0 ? default : tries[b][ways[0][b]].Place;
+        }
+
+        /// <summary>A piece of a line runs through a box (its middle, half its breadth and height).</summary>
+        static bool Runs(Vector2 a, Vector2 b, Vector2 middle, Vector2 half)
+        {
+            Vector2 d = 0.5f * (b - a), m = 0.5f * (a + b) - middle;
+            float x = Mathf.Abs(d.x), y = Mathf.Abs(d.y);
+            return Mathf.Abs(m.x) <= half.x + x && Mathf.Abs(m.y) <= half.y + y && Mathf.Abs(m.x * d.y - m.y * d.x) <= half.x * y + half.y * x;
         }
 
         static bool Cross(Vector2 a, Vector2 b, Vector2 c, Vector2 d)

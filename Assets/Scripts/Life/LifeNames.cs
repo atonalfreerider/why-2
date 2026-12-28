@@ -268,6 +268,12 @@ namespace Why.Life
                             label.PixelOffset = new Vector2(20, -28);
                             label.Align = TextAlignmentOptions.Left;
                         }
+                        else if (name.View == "earth")
+                        {
+                            // (the trunk falls away to the right there)
+                            label.PixelOffset = new Vector2(6, 12);
+                            label.Align = TextAlignmentOptions.Left;
+                        }
 
                         break;
                     }

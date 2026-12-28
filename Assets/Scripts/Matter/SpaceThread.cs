@@ -15,7 +15,7 @@ namespace Why.Matter
         const float Spacing = 0.15f;
         const int Lanes = 4;
 
-        /// <summary>Plates of a lane: enough for the whole clock and the human road, or the window of a lens.</summary>
+        /// <summary>Plates of a lane: enough for the whole clock and the human road, or the window of a lens (PLATES of Why/SpaceThread).</summary>
         const int Plates = 160;
 
         /// <summary>By so many plates their own shapes repeat (ROUND of Why/SpaceThread); and how many times the thread runs through them until the clock starts again.</summary>

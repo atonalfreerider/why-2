@@ -7,7 +7,8 @@ Shader "Why/SpaceThread"
         _Color ("Matter", Color) = (1, 0.13, 0.075, 1)
         [HDR] _Hot ("Matter at the Big Bang", Color) = (1.5, 0.95, 0.62, 1)
         _Alpha ("Alpha", Range(0, 1)) = 1
-        _Wide ("Half its breadth (units): from the Earth on, more at the Big Bang, on the human road; how fast it narrows", Vector) = (0.075, 0.19, 0.036, 2.6)
+        _Wide ("Half its breadth (units): from the Earth on, more at the Big Bang, on the human road; how fast it narrows", Vector) = (0.075, 0.19, 0.032, 2.6)
+        _Under ("How much of its light it keeps under people", Range(0, 1)) = 0.6
         _Loose ("How loose it is at the Big Bang, how fast that ends; how hot, how fast that ends", Vector) = (1, 4.5, 1, 7)
         _Gain ("Light of a facet, of an edge, differences between facets, light of the run", Vector) = (2.3, 0.8, 0.6, 1.4)
         _Spacing ("Units from plate to plate", Float) = 0.15
@@ -39,12 +40,14 @@ Shader "Why/SpaceThread"
 
             #define HOMES 8
             #define ROUND 128.0
-            
+            #define PLATES 160.0
+
             CBUFFER_START(UnityPerMaterial)
                 float4 _Color;
                 float4 _Hot;
                 float _Alpha;
                 float4 _Wide;
+                float _Under;
                 float4 _Loose;
                 float4 _Gain;
                 float _Spacing;
@@ -85,14 +88,18 @@ Shader "Why/SpaceThread"
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
 
                 float lane = v.which.y, own = fmod(v.which.x - _Run.y + 2.0 * ROUND, ROUND);
-                float along = _WhySpaceRange.x + (v.which.x - 1.0 + _Run.x + 0.29 * lane) * _Spacing;
+                
+                // from where the picture's line begins, or, where that is far off (on the way out of a closer look), from around the middle of the picture on
+                float reach = PLATES * _Spacing, from = max(_WhySpaceRange.x, min(-0.5 * reach, _WhySpaceRange.y - reach));
+                float along = from + (v.which.x - 1.0 + _Run.x + 0.29 * lane) * _Spacing;
                 if (along > _WhySpaceRange.y + _Spacing) { o.posCS = float4(0, 0, -10, 1); return o; }
                 float u = WhySpaceArcAt(along), ya = WhyYearsAgo(u);
                 // 0 at the Big Bang, 1 when the Earth forms
                 float t = WhyBaseSigma(u, ya) / _Earth;
                 float loose = _Loose.x * exp(-_Loose.y * t), hot = _Loose.z * exp(-_Loose.w * t);
                 float wide = _Wide.x + _Wide.y * exp(-_Wide.w * t);
-                wide = lerp(wide, _Wide.z, smoothstep(1.0, 1.9, t));
+                float under = smoothstep(1.0, 1.9, t);
+                wide = lerp(wide, _Wide.z, under);
 
                 // the lanes beside the middle one are there only while the thread is loose
                 float size = lane < 0.5 ? 1.0 : smoothstep(0.03, 0.35, loose) * lerp(0.5, 1.0, Chance(float2(own, 3.0 + lane)));
@@ -133,6 +140,7 @@ Shader "Why/SpaceThread"
                 float run = frac(along * 0.16 - WhyFlowCycles(0.09));
                 run *= run;
                 o.a = float4(Chance(float2(own * 8.0 + v.which.z, 5.0 + lane)), saturate(hot), 1.0 + 0.25 * (min(glow, 8.0) - 1.0) + 0.6 * lead + _Gain.w * run * run * run * run, there);
+                o.a.z *= lerp(1.0, _Under, under);
                 o.along = along;
                 return o;
             }

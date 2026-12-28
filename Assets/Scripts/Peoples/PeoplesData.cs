@@ -139,7 +139,7 @@ namespace Why
         /// The tiers' colours as light: a shader adds up linear light, which shows <see cref="GraphStyle"/>'s values, meant for the
         /// screen, as pastels.
         /// </summary>
-        public static readonly Color Red = Light(GraphStyle.Matter), Green = Light(GraphStyle.Life), Blue = Light(GraphStyle.Humans);
+        public static readonly Color Green = Light(GraphStyle.Life), Blue = Light(GraphStyle.Humans);
 
         static Color Light(Color shown) => Color.Lerp(shown, shown.linear, 0.6f);
 

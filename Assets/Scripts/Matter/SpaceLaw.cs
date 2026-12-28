@@ -202,11 +202,11 @@ namespace Why.Matter
             {
                 Runs = 5.3, Turns = 1.1, Depth = 0.55, Long = 2.75, Back = 0.5, Leans = tall ? 0.6 : 0.35, LeansLate = tall ? 0.6 : -0.55, Hangs = 0.5
             }),
-            "stars" => With(4.71e9, 14.6, 4.38e9, 2, new Way
+            "stars" => With(4.71e9, 18, 4.42e9, 2, new Way
             {
                 Runs = 3.9, Turns = 1.1, Depth = 0.36, Long = 2.75, Back = 0.5, Leans = tall ? 0.7 : -0.2, LeansLate = tall ? 0.7 : -0.5, Hangs = 0.55
             }),
-            "earth" => With(4.63e9, 8.2, 3.6e9, PersonSize, new Way
+            "earth" => With(4.63e9, 11, 3.8e9, PersonSize, new Way
             {
                 Runs = 3.5, Turns = 1.1, Depth = 0.32, Long = 2.75, Back = 0.5, Leans = tall ? 0.8 : -0.3, LeansLate = tall ? 0.8 : -0.5, Hangs = 0.55
             }),

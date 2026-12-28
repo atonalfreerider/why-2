@@ -114,20 +114,20 @@ namespace Why.Matter
             if (view == "overview")
                 // (the rules and their strand to the Big Bang have the lower left)
                 return tall
-                    ? (Box(0.03f, 0.30f, 0.97f, 0.88f), new[] { Box(0.24f, 0.3f, 0.65f, 0.6f) }, new[] { Box(0.28f, 0.48f, 0.39f, 0.5f) })
+                    ? (Box(0.03f, 0.30f, 0.97f, 0.88f), new[] { Box(0.24f, 0.3f, 0.65f, 0.6f), Box(0.12f, 0.3f, 0.3f, 0.41f) }, new[] { Box(0.28f, 0.48f, 0.39f, 0.5f) })
                     : (Box(0.06f, 0.36f, 0.94f, 0.92f), new[] { Box(0.36f, 0.36f, 0.58f, 0.72f), Box(0.30f, 0.36f, 0.42f, 0.54f) },
                         new[] { Box(0.365f, 0.58f, 0.402f, 0.605f) });
             if (view == "cosmos")
                 // (on a tall screen the line of time and its dates run down the lower left)
                 return tall
-                    ? (Box(0.01f, 0.185f, 0.99f, 0.88f), new[] { Box(0.42f, 0.79f, 1, 0.86f), Box(0, 0.15f, 0.27f, 0.46f), Box(0.19f, 0.745f, 0.36f, 0.77f) }, new[] { Box(0.19f, 0.745f, 0.35f, 0.77f) })
-                    : (Box(0.02f, 0.14f, 0.98f, 0.91f), new[] { Box(0, 0.59f, 0.20f, 0.80f), Box(0.20f, 0.72f, 0.45f, 0.80f), Box(0, 0.84f, 0.30f, 1) },
-                        new[] { Box(0.19f, 0.56f, 0.23f, 0.58f), Box(0.64f, 0.27f, 0.72f, 0.295f) });
+                    ? (Box(0.01f, 0.185f, 0.99f, 0.88f), new[] { Box(0, 0.15f, 0.27f, 0.46f), Box(0.19f, 0.745f, 0.36f, 0.77f), Box(0.5f, 0.24f, 1, 0.32f) }, new[] { Box(0.19f, 0.745f, 0.35f, 0.77f) })
+                    : (Box(0.02f, 0.14f, 0.98f, 0.91f), new[] { Box(0, 0.57f, 0.19f, 0.80f), Box(0.1f, 0.785f, 0.32f, 0.825f), Box(0, 0.84f, 0.30f, 1) },
+                        new[] { Box(0.565f, 0.275f, 0.64f, 0.295f) });
             // (the moments of our line are named to the right of it on a tall screen)
             if (tall)
                 return view == "stars"
                     ? (Box(0.01f, 0.20f, 0.99f, 0.88f), new[] { Box(0.19f, 0.64f, 0.36f, 0.71f) }, new[] { Box(0.21f, 0.685f, 0.36f, 0.705f), Box(0.2f, 0.645f, 0.36f, 0.67f) })
-                    : (Box(0.01f, 0.20f, 0.99f, 0.88f), new[] { Box(0.2f, 0.835f, 0.56f, 0.88f) }, new[] { Box(0.32f, 0.845f, 0.56f, 0.865f) });
+                    : (Box(0.01f, 0.20f, 0.99f, 0.88f), new[] { Box(0.2f, 0.835f, 0.56f, 0.88f), Box(0.15f, 0.65f, 0.27f, 0.69f) }, new[] { Box(0.32f, 0.845f, 0.56f, 0.865f), Box(0.15f, 0.66f, 0.27f, 0.68f) });
             // (in Early Earth the collision is named beside the line's beginning, where no icon may stand)
             Rect title = Box(0, 0.84f, 0.30f, 1), buttons = Box(0.76f, 0.91f, 1, 1);
             return view == "earth"
@@ -400,17 +400,10 @@ namespace Why.Matter
             public SpaceChain.Place To;
             public float ToRadius;
 
-            /// <summary>Where the view's own camera sees it (pixels, depth) and how large.</summary>
-            public Vector3 Seen, SeenEnd;
-            public float SeenPx;
-
             /// <summary>At the start of a flight: how much of it was there, where on the screen and how large (pixels, depth); and its place
             /// in the order in which the new view's come up.</summary>
             public float WasThere, WasPx, Turnup;
             public Vector3 From;
-
-            /// <summary>The side its name goes (0 under it, 1 right, 2 left, 3 over).</summary>
-            public int Side;
 
             /// <summary>Where it floats now: over the blade of which size, how many e-folds out on it, how high; its radius, that drawn, how much of it there is.</summary>
             public double Over;
@@ -703,9 +696,6 @@ namespace Why.Matter
                         : GraphWarp.OnPath(SpaceLaw.Ahead.Along(place.Size, place.S), SpaceLaw.Ahead.Outward(place.S), GraphStyle.MatterY + place.High, warp);
                     float depth = pose.Distance + Vector3.Dot(at - pose.Target, ahead);
                     body.ToRadius = spot.Px * Standing.Narrow * depth * 2 * Mathf.Tan(CameraRig.FieldOfView * 0.5f * Mathf.Deg2Rad) / 1080f;
-                    body.Seen = SpaceChain.Project(at, pose, wide, high);
-                    body.SeenEnd = SpaceChain.Project(GraphWarp.ToWorld(body.Was, GraphStyle.MatterY, 0, warp), pose, wide, high);
-                    body.SeenPx = spot.Px * Standing.Narrow * high / 1080f;
                     if (body.Look is Look.Earth or Look.YoungEarth) earth = body;
                     if (tour && body.Thing != null) body.Thing.Fixed = at; // what the tour speaks of is seen there, not on our line where it was born
                     break;
@@ -726,8 +716,10 @@ namespace Why.Matter
 
             if (moon?.Now != null && earth != null) moon.ToRadius = earth.ToRadius * moon.Now.Value.Px / earth.Now.Value.Px;
             earth ??= before; // a view without an Earth: the old one carries the Moon while both go out
-            Sides(wide, high, SpaceChain.Line(SpaceLaw.Ahead, warp, pose, wide, high));
         }
+
+        /// <summary>The breadth of a letter of a name, about (px at 1080p).</summary>
+        const float LetterPx = 8.5f;
 
         /// <summary>Where the icons of a view float: found once for each view and screen.</summary>
         SpaceChain.Place[] Chain(ViewPreset preset, string view, int wide, int high)
@@ -748,66 +740,24 @@ namespace Why.Matter
                 {
                     if (spot.View != view || spot.Look != body.Look || !body.Leads) continue;
                     // the Moon rides round its Earth and wants the room too
-                    float room = body.Look is Look.Earth or Look.YoungEarth ? 1.45f : Edge(body.Look);
-                    all.Add(new SpaceChain.Body { Size = body.Size, Radius = spot.Px * scale * room, ToU = body.Was });
+                    float room = body.Look is Look.Earth or Look.YoungEarth ? 1.45f : Edge(body.Look), across = spot.Px * scale;
+                    all.Add(new SpaceChain.Body
+                    {
+                        Size = body.Size, ToU = body.Was, Radius = across * room, Name = body.Names.ContainsKey(view) ? 0.5f * body.Shell.Name.Length * LetterPx * LabelSystem.UiScale : 0,
+                        Height = across * Edge(body.Look) * (Flat(body.Look) ? Mathf.Sin(spot.Above * Mathf.Deg2Rad) : 1)
+                    });
                     looks.Add(body.Look);
                 }
 
             found = new SpaceChain.Place[Enum.GetValues(typeof(Look)).Length];
             SpaceChain.Place[] places = new SpaceChain.Place[all.Count];
             (Rect keep, Rect[] clear, Rect[] words) = Room(view, high > wide);
+            Stopwatch sw = Stopwatch.StartNew();
             SpaceChain.Solve(all, SpaceLaw.For(view, warp, high > wide), warp, own.Pose(), wide, high, keep, clear, words, places);
+            Debug.Log($"[Why] places of the icons in {view}: {sw.Elapsed.TotalMilliseconds:0} ms");
             for (int i = 0; i < places.Length; i++) found[(int)looks[i]] = places[i];
             chains[(view, wide, high)] = found;
             return found;
-        }
-
-        /// <summary>The breadth of a letter of a name, about (px at 1080p).</summary>
-        const float LetterPx = 8.5f;
-
-        /// <summary>Each name goes where no line runs and nothing else stands, and on the screen.</summary>
-        void Sides(int wide, int high, List<Vector2> line)
-        {
-            Vector2[] ways = { Vector2.down, Vector2.right, Vector2.left, Vector2.up };
-            foreach (Body body in bodies)
-            {
-                if (!body.Now.HasValue || !body.Leads) continue;
-                float best = float.MaxValue;
-                for (int side = 0; side < ways.Length; side++)
-                {
-                    // the middle of its two lines, and half their breadth
-                    float half = 0.5f * (body.Shell?.Name.Length ?? 0) * LetterPx * LabelSystem.UiScale, lines = 0.018f * high;
-                    Vector2 way = ways[side], at = (Vector2)body.Seen + way * (body.SeenPx + (side is 1 or 2 ? half + 0.012f * high : 0.03f * high));
-                    float cost = side == 0 ? 0 : side == 3 ? 0.25f : 0.35f;
-                    foreach (Body other in bodies)
-                    {
-                        if (!other.Now.HasValue || !other.Leads) continue;
-                        for (int i = -2; i <= 2; i++)
-                        {
-                            float off = SpaceChain.FromSegment(at + new Vector2(0.5f * i * half, 0), other.Seen, other.SeenEnd);
-                            if (off < lines) cost += 1.2f * (1.5f - off / lines);
-                        }
-
-                        if (other == body) continue;
-                        // (another icon, and its own name under it)
-                        float room = other.SeenPx + 0.008f * high, dx = Mathf.Max(Mathf.Abs(other.Seen.x - at.x) - half, 0), dy = Mathf.Max(Mathf.Abs(other.Seen.y - at.y) - lines, 0),
-                            apart = Mathf.Sqrt(dx * dx + dy * dy);
-                        if (apart < room) cost += 3 + 3 * (1 - apart / room);
-                    }
-
-                    foreach (Vector2 p in line)
-                    {
-                        if (Mathf.Abs(p.x - at.x) > half || Mathf.Abs(p.y - at.y) > 0.035f * high) continue;
-                        cost += 1.5f;
-                        break;
-                    }
-
-                    if (at.x < half || at.x > wide - half || at.y < 0.14f * high || at.y > 0.92f * high) cost += 4;
-                    if (cost >= best) continue;
-                    best = cost;
-                    body.Side = side;
-                }
-            }
         }
 
         /// <summary>While the graph grows (Genesis) an icon comes to be when its time has come and its blade is there, and rides out on that to its place; what lies on
@@ -1037,7 +987,7 @@ namespace Why.Matter
                 float half = r * Edge(body.Look);
                 if (body.Head != null) high = (half = 0.5f * HeadHigh * r) + 14;
                 // two lines of a name: the lower hangs under the point the label stands at
-                int side = body == moon ? 0 : body.Side;
+                int side = body == moon ? 0 : body.To.Side;
                 moved |= Standing.Beside(body.Name, side, way + side switch
                 {
                     1 => new Vector2(half + 12, 0),

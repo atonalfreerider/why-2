@@ -17,22 +17,25 @@ namespace Why.Matter
         const string HowToRead = "Each blade is a thousand times wider than the next.\nWhat is far runs with us at first, then falls behind.";
 
         /// <summary>The same on a tall screen: shorter lines.</summary>
-        const string HowToReadNarrow = "Each blade is a thousand times\nwider than the next. What is far\nruns with us at first,\nthen falls behind.";
+        const string HowToReadNarrow = "Each blade is a thousand\ntimes wider than the next.\nWhat is far runs with us\nat first, then falls behind.";
 
-        /// <summary>Where that line stands: beside the greatest blade, so many e-folds from its root, in pixels at 1080p.</summary>
-        static readonly (bool tall, bool left, float at, Vector2 off)[] Readings = { (false, true, 2.2f, new Vector2(-30, 60)), (true, true, 2.2f, new Vector2(120, -70)) };
+        /// <summary>Where that line stands: beside the blade of which size, so many e-folds from its root, in pixels at 1080p.</summary>
+        static readonly (bool tall, bool left, double size, float at, Vector2 off)[] Readings =
+        {
+            (false, true, SpaceLaw.GreatestSize, 2.2f, new Vector2(-30, 110)), (true, false, 3, 1.9f, new Vector2(0, 0))
+        };
 
         const float ReadingPx = 17;
 
         static readonly Color Soft = new Color(0.86f, 0.80f, 0.79f);
 
         readonly ViewNames names = new ViewNames();
-        readonly List<(LabelSpec label, float at)> readings = new List<(LabelSpec, float)>();
+        readonly List<(LabelSpec label, double size, float at)> readings = new List<(LabelSpec, double, float)>();
         int law = -1;
 
         public void Prepare(GraphContext ctx)
         {
-            foreach ((bool tall, bool left, float at, Vector2 off) in Readings)
+            foreach ((bool tall, bool left, double size, float at, Vector2 off) in Readings)
             {
                 LabelSpec label = names.Own(ctx, new LabelSpec
                 {
@@ -43,7 +46,7 @@ namespace Why.Matter
                 else names.Wide(label);
                 names.Bare(label);
                 names.Still(label);
-                readings.Add((label, at));
+                readings.Add((label, size, at));
             }
         }
 
@@ -62,8 +65,8 @@ namespace Why.Matter
             if (law == SpaceLaw.Version) return;
             law = SpaceLaw.Version;
             SpaceLaw space = SpaceLaw.Now;
-            foreach ((LabelSpec label, float at) in readings)
-                label.Data = GraphWarp.OnPath(space.Along(SpaceLaw.GreatestSize, at), space.Outward(at), GraphStyle.MatterY);
+            foreach ((LabelSpec label, double size, float at) in readings)
+                label.Data = GraphWarp.OnPath(space.Along(size, at), space.Outward(at), GraphStyle.MatterY);
         }
     }
 }

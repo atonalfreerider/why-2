@@ -74,10 +74,16 @@ namespace Why.Matter
         /// nearly the same.</summary>
         static readonly HashSet<string> TooMany = new HashSet<string>
         {
-            "cosmic_noon", "solar_nebula_collapse", "solar_system_forms", "earth_accretion", "moon_impact", "first_oceans"
+            "cosmic_noon", "dark_energy", "solar_nebula_collapse", "solar_system_forms", "earth_accretion", "moon_impact", "first_oceans"
         };
 
-        static readonly HashSet<string> UnderTheAxis = new HashSet<string> { "ice_ages", "holocene" };
+        static readonly HashSet<string> UnderTheAxis = new HashSet<string> { "ice_ages", "holocene", "oldest_rocks" };
+
+        /// <summary>Names to the left of their moment, where the lines of our own bodies run to the right of it (<see cref="SpaceLeads"/>): so far from it (px).</summary>
+        static readonly Dictionary<string, Vector2> ToTheLeft = new Dictionary<string, Vector2>
+        {
+            ["first_stars"] = new Vector2(-17, 39), ["dark_energy"] = new Vector2(-6, 17)
+        };
 
         /// <summary>What the green layer names as well, and the views in which it does.</summary>
         static readonly Dictionary<string, string[]> SaidByLife = new Dictionary<string, string[]>
@@ -322,13 +328,13 @@ namespace Why.Matter
 
                 // the first moments stand in a ladder beside the Big Bang; every later one over its tick on the axis, or under it
                 // in the views where life's and our own line run close above
-                bool under = UnderTheAxis.Contains(e.Id);
+                bool under = UnderTheAxis.Contains(e.Id), left = ToTheLeft.TryGetValue(e.Id, out Vector2 toTheLeft);
                 LabelSpec Label() => new LabelSpec
                 {
                     Text = name, Data = new Vector3(mark.U, GraphStyle.MatterY, ladder || under ? EpochRho : TickOuter),
                     Priority = first ? 58 : tier == 1 ? 34 : tier == 2 ? 26 : 20, SizePx = first ? EpochPx + 2 : under ? 14 : EpochPx,
-                    Color = first ? GraphStyle.Text : Quiet, Align = ladder || under ? TextAlignmentOptions.Right : TextAlignmentOptions.Left,
-                    PixelOffset = ladder ? new Vector2(-10, mark.LabelOffsetY + LadderFoot) : under ? new Vector2(-6, 0) : e.Id == "moon_impact" ? BesideTheEarth : new Vector2(-2, 17),
+                    Color = first ? GraphStyle.Text : Quiet, Align = ladder || under || left ? TextAlignmentOptions.Right : TextAlignmentOptions.Left,
+                    PixelOffset = ladder ? new Vector2(-10, mark.LabelOffsetY + LadderFoot) : under ? new Vector2(-6, 0) : left ? toTheLeft : e.Id == "moon_impact" ? BesideTheEarth : new Vector2(-2, 17),
                     AnchorKey = a.Key, Ids = a.Ids
                 };
                 bool shown = EpochViews.TryGetValue(e.Id, out string[] views);

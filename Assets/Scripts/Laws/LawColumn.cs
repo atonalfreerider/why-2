@@ -412,7 +412,8 @@ namespace Why.Laws
                 Show(false);
 
             // upright the line stays while the sheet is up: it is the way back too
-            lineFade.Show(any && placed && (upright || !open && !all) && !card);
+            // upright the hits of the search box hang down over its place
+            lineFade.Show(any && placed && (upright || !open && !all) && !card && !(upright && UI.FrontierSearch.Typing));
             columnFade.Show(!upright && any && placed && open && !card);
             lineFade.Tick(dt);
             columnFade.Tick(dt);

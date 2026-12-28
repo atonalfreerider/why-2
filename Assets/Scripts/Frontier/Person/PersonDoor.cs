@@ -23,6 +23,11 @@ namespace Why.Frontier
 
         const float Under = 22, UnderUpright = 12, High = 24;
 
+        /// <summary>How low the line reaches while it is written, units from the top; 0 while there is none. What is written below begins under it.</summary>
+        internal static float Foot { get; private set; }
+
+        float low;
+
         GraphRoot root;
         Canvas canvas;
         RectTransform line;
@@ -59,6 +64,7 @@ namespace Why.Frontier
 
             fade.Show(now != null && names.Count > 0 && ChainReasons.Foot > 0);
             fade.Tick(GraphTime.Delta);
+            Foot = now != null && names.Count > 0 ? low : 0;
             if (fade.Alpha <= 0) return;
             Lay();
             foreach (FrontierWord w in names) w.Tick(GraphTime.Delta);
@@ -124,6 +130,7 @@ namespace Why.Frontier
             }
 
             HudKit.PlaceTopLeft(line, m, y - 13, new Vector2(x, 26));
+            low = y + 13;
         }
     }
 }

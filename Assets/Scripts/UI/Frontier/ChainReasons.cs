@@ -1285,6 +1285,9 @@ namespace Why.UI
                 Vector3 at = ChainGpu.Now.At[n.Index], p = OnCanvas(at);
                 float reach = ChainGpu.Now.Reach[n.Index] * ChainRoot.PixelsAtOne / Mathf.Max(0.1f, p.z) / Mathf.Max(1e-4f, canvas.scaleFactor);
                 y = levelAt = Mathf.Round(p.y);
+                // where its words would lie on the line that says who works there, they begin under that line
+                float door = size.y - PersonDoor.Foot;
+                if (!upright && PersonDoor.Foot > 0 && y + 6 + over.rectTransform.sizeDelta.y > door && y - 7 - under.rectTransform.sizeDelta.y < door + 26) y = Mathf.Round(door - over.rectTransform.sizeDelta.y - 10);
                 x1 = p.x - Mathf.Max(reach + nameWide + 28, upright ? 50 : 130);
                 float room = Mathf.Max(over.rectTransform.sizeDelta.x, under.rectTransform.sizeDelta.x);
                 x0 = upright ? HudKit.PortraitMargin : HudKit.Margin;

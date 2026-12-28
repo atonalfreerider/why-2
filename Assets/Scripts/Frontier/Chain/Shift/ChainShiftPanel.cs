@@ -55,6 +55,8 @@ namespace Why.Frontier
 
         /// <summary>How high from the foot of the canvas the words at the right reach on a wide screen, whether they stand there yet or not.</summary>
         internal static float FootTop { get; private set; }
+        /// <summary>How far under the card of a thing the rows of what pushes it reach; 0: none are shown.</summary>
+        internal static float Rows { get; private set; }
         TextMeshProUGUI called, side, pace, moat, count, title, number;
         RectTransform sideMark;
         readonly RectTransform[] sides = new RectTransform[3];
@@ -901,6 +903,7 @@ namespace Why.Frontier
         {
             ChainNet.Node main = FrontierHud.Shown && FrontierMode.Now == Mode.Why && ChainState.Shock == null && ChainScene.Now == Scene.None && !ChainShift.Barred ? ChainState.Main : null;
             linksFade.Show(main != null && pushed.Count > 0 && linked == main && ChainReasons.Foot > 0);
+            Rows = main != null && linked == main && pushedHeads.Count > 0 ? 24 * pushedHeads.Count - 4 : 0;
             if (main == null || main == linked) return;
             linked = main;
             links.gameObject.SetActive(true);

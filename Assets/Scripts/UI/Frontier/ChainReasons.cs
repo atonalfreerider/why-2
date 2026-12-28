@@ -1297,7 +1297,8 @@ namespace Why.UI
             levelOn = Mathf.MoveTowards(levelOn, on && ChainState.Since > 0.2f ? 1 : 0, 3 * dt);
             bool drawn = levelOn > 0;
             if (level.enabled != drawn) level.enabled = drawn;
-            bool a = drawn && above, b = drawn && below;
+            // upright the card of the thing may reach down to the line: the words over it give way
+            bool a = drawn && above && (!upright || size.y - levelAt - 6 - over.rectTransform.sizeDelta.y >= whoFoot + ChainShiftPanel.Rows), b = drawn && below;
             if (over.gameObject.activeSelf != a) over.gameObject.SetActive(a);
             if (under.gameObject.activeSelf != b) under.gameObject.SetActive(b);
             if (!drawn) return;

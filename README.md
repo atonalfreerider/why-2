@@ -32,7 +32,9 @@ thousand times wider than the next**: everything we can see, our supercluster, t
 Sun came from, where the rocky planets are, the Sun, a large country, a village, you. A blade leaves the line where the line has its
 size: there our own matter still filled so much space. It runs with the line at first, close outside it, then its way turns over and it
 bends outward and back, ever faster: what is far falls behind, for its light left long ago. No two blades ever cross, and none reaches
-back before the Big Bang. The inner line itself is our own matter, one thread of cut plates from the Big Bang to the cloud, the Sun, the
+back before the Big Bang. Every blade is a folded wall that hangs from its rim and goes on downward without an end; its light fades, and
+after a hundred units nothing of it is seen. The grid between two blades counts the way from one to the next: two thinner lines, at ten
+and at a hundred times, and at the tips the powers of ten. The inner line itself is our own matter, one thread of cut plates from the Big Bang to the cloud, the Sun, the
 Earth and us. The things we came out of float over the blades, and from each a thin grey line leads to the moment on the thread when
 our own matter was that. Point at a blade, a name, an icon or its line and it says how wide it is; click it and the camera flies there;
 the probe (G) reads real numbers anywhere. The blades dissolve before the human branch.
@@ -129,7 +131,7 @@ Tree) and [DATA.md](Docs/DATA.md); how the forms were chosen, with the ones that
 | | |
 | --- | --- |
 | ![Space as the wheel of a compressor](Docs/images/cosmos.jpg) | ![The tree of life](Docs/images/life.jpg) |
-| **Space.** Ten blades, each a thousand times wider than the next, from everything we can see down to you; the bodies we came out of stand where their size puts them. | **Life.** The roots of the tree of life, our direct ancestors glowing on the inside track. |
+| **Space.** Ten blades, each a thousand times wider than the next, from everything we can see down to you, with the powers of ten at their tips; over them the bodies we came out of. | **Life.** The roots of the tree of life, our direct ancestors glowing on the inside track. |
 | ![The forebears](Docs/images/hominins.jpg) | ![A law and its card](Docs/images/law-card.jpg) |
 | **The forebears.** One branch of apes stands up, picks up stones, and becomes us; the mind in each head has its true size. | **A law and its card.** The formula, what it says, what was measured, how far off it is, and which laws in the other tiers have the same shape. |
 | ![Civilizations](Docs/images/civilizations.jpg) | ![Human footprint](Docs/images/footprint.jpg) |

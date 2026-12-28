@@ -767,7 +767,7 @@ namespace Why.Matter
             return chains[(view, wide, high)] = Task.Run(() =>
             {
                 SpaceChain.Place[] places = new SpaceChain.Place[all.Count], byLook = new SpaceChain.Place[Enum.GetValues(typeof(Look)).Length];
-                SpaceChain.Solve(all, SpaceLaw.For(view, warp, high > wide), warp, pose, wide, high, keep, clear, words, places);
+                SpaceChain.Solve(all, SpaceLaw.For(view, warp), warp, pose, wide, high, keep, clear, words, places);
                 for (int i = 0; i < places.Length; i++) byLook[(int)looks[i]] = places[i];
                 return byLook;
             });

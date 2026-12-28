@@ -64,7 +64,7 @@ namespace Why
             // (in "Everything" "The present" names the present: the beacon's "Now" beside it would say it a second time. The end of
             // the branch says "You" instead, while that picture rests: nearer, it would stand off its tip among the years)
             !(s.AnchorKey == Axis.TimeAxisLayer.BeaconAnchor && Here) && !(s.AnchorKey == Axis.TimeAxisLayer.YouAnchor && !Held) &&
-            (!Held || s.Glance > 0 || s.Tier == GlanceTier.Pointed || s.Tier != GlanceTier.None && s.Tier == Pointed || PointedAt(s.Ids));
+            (!Held || s.Mark || s.Glance > 0 || s.Tier == GlanceTier.Pointed || s.Tier != GlanceTier.None && s.Tier == Pointed || PointedAt(s.Ids));
 
         /// <summary>The thing itself is pointed at (the same rule as <see cref="ViewNames"/> has for its finer names).</summary>
         static bool PointedAt(IdRange ids) =>
@@ -146,7 +146,7 @@ namespace Why
             root.Labels.Shown(shown);
             List<(string words, Rect box)> names = new List<(string, Rect)>();
             foreach ((LabelSpec spec, Rect letters, float _) in shown)
-                if (!string.IsNullOrEmpty(spec.Text) && spec.Color.a > 0 && spec.Soft > 0.5f) names.Add((spec.Text.Replace('\n', ' '), letters));
+                if (!string.IsNullOrEmpty(spec.Text) && !spec.Mark && spec.Color.a > 0 && spec.Soft > 0.5f) names.Add((spec.Text.Replace('\n', ' '), letters));
             if (Note.width > 0) names.Add(("the passing note", Note));
             Debug.Log($"[Why] first glance: {names.Count} names: {string.Join(" | ", names.ConvertAll(n => n.words))}");
             if (names.Count > Most) yield return $"{names.Count} names stand at rest, more than {Most}";

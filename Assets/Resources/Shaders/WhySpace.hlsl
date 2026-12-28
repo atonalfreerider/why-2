@@ -11,7 +11,6 @@
 float4 _WhySpace;                         // a (units of the path), c (e-folds), depth (world units), ends (e-folds)
 float4 _WhySpaceHome;                     // where our line has the Earth's size (units of the path from the focus), how much farther on a larger decade, a smaller one; the Earth's size
 float4 _WhySpaceTurn;                     // where the picture begins (units of the path), the share a tip comes back, 1 - exp(-ends / c), the last place of our line
-float4 _WhySpaceSail;                     // how far the foot of a sail lies ahead of its rim (a share of how deep it hangs) where the picture begins, how much more by the Earth, 1 / the way there; how much deeper it hangs by how far out it is
 float4 _WhySpaceRange;                    // first and last place of the table of arcs, its steps a unit of the path, a blade's fade begins here (share of its length)
 float _WhySpaceArc[WHY_SPACE_ARCS];       // arcs at equal steps of the path
 float4 _WhySpaceBranch;                   // where the human branch begins (world x, z), which way it runs (x, z)
@@ -22,12 +21,6 @@ float WhySpaceStart(float size)
 {
     float d = size - _WhySpaceHome.w;
     return _WhySpaceHome.x + d * (d > 0 ? _WhySpaceHome.y : _WhySpaceHome.z);
-}
-
-// how far the foot of the sail of a size lies ahead of its rim, as a share of how deep it hangs there
-float WhySpaceLeans(float size)
-{
-    return _WhySpaceSail.x + _WhySpaceSail.y * saturate((WhySpaceStart(size) - _WhySpaceTurn.x) * _WhySpaceSail.z);
 }
 
 // a point of the blade of a size: along the path, outward from it (world units)
@@ -56,7 +49,9 @@ float WhySpaceBefore(float3 w)
     float2 off = seen - _WhySpaceBranch.xy;
     float before = -dot(off, _WhySpaceBranch.zw), out1 = dot(off, float2(-_WhySpaceBranch.w, _WhySpaceBranch.z));
     float left = smoothstep(0.0, _WhySpaceFade.x + _WhySpaceFade.y * max(out1, 0.0), before);
-    return lerp(1.0, left, smoothstep(-2.2, -1.2, out1));   // the far side of the clock is not before it
+    // the far side of the clock is not before it: what is left there draws back from the branch the farther that has run
+    float run = saturate(-before / 2.0), to = -1.3 * run;
+    return lerp(1.0, left, smoothstep(to - 0.3 - 0.7 * run, to, out1));
 }
 
 // While the graph grows (Genesis) the farther out on a blade, the later: units of the path an e-fold (SpaceSight.Late).

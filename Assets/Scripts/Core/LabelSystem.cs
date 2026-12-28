@@ -61,6 +61,7 @@ namespace Why
         public Action OnClick;            // a click or pinch on the label runs this (main thread)
         public bool Candidates;           // tries the four candidate places, with a leader, before it is dropped (role labels always do)
         public bool OnTop;                // drawn over the scene's depth (ZTest Always), for a view whose marks write depth; off: as before
+        public bool Mark;                 // a number at a line of a drawing, not a name (FirstGlance does not count it)
         public byte Glance;               // a name of the first glance in "Everything", by its weight (1 the first); 0: none (FirstGlance)
         public GlanceTier Tier;           // what brings it back there when pointed at
 
@@ -2138,6 +2139,31 @@ namespace Why
             }
 
             return false;
+        }
+
+        /// <summary>Main thread: the room a label without a role takes with its point at a place of the screen (px): its line box, as wide as the layout reckons it, and the
+        /// padding round it.</summary>
+        public Rect Room(LabelSpec s, Vector2 at)
+        {
+            Rect line = Box.Of(s, s.Width * UiScale, s.SizePx, UiScale, LineEm * s.Lines, CapEm + 0.5f * LineEm * (s.Lines - 1)).Line(at.x, at.y);
+            return new Rect(line.x - Padding, line.y - Padding, line.width + Padding * 2, line.height + Padding * 2);
+        }
+
+        /// <summary>Main thread: whether a room (<see cref="Room"/>) is clear of what the last layout placed, of its leaders and of the HUD. Labels of one kind may be left
+        /// out: a layer that looks for new places for all its own.</summary>
+        public bool HasRoom(Rect room, Predicate<LabelSpec> but)
+        {
+            for (int j = 0; j < placed.Count; j++)
+            {
+                if (placed[j].Rect.Overlaps(room) && !but(placed[j].Spec)) return false;
+            }
+
+            for (int j = 0; j < leaders.Count; j++)
+            {
+                if (SegmentMeets(leaders[j].from, leaders[j].to, room)) return false;
+            }
+
+            return !UnderHud(room);
         }
 
         /// <summary>

@@ -46,17 +46,18 @@ namespace Why.Matter
         readonly double[] sizes;
         readonly float[] open;
 
-        /// <summary>A corner of a facet: on the screen (pixels, depth), e-folds from the root, along the path and outward, how much of the blade is there.</summary>
+        /// <summary>A corner of a facet: on the screen (pixels, depth), in the world, e-folds from the root, along the path and outward.</summary>
         struct Corner
         {
-            public Vector3 At;
-            public float S, Along, Outward, There;
+            public Vector3 At, World;
+            public float S, Along, Outward;
         }
 
         /// <summary>The corners of all blades as they stand on the screen now: blade after blade, row after row. Laid out once for all looks of a frame.</summary>
         readonly Corner[] corners;
 
-        const int Row = BladeForm.Along + 1, Rows = BladeForm.Rows + 2;
+        const int Row = BladeForm.Along + 1;
+        static readonly int Rows = BladeForm.Cuts.Length;
         int laidAt = -1;
         Matrix4x4 laidFor;
 
@@ -142,18 +143,17 @@ namespace Why.Matter
                 for (int row = 0; row < Rows - 1; row++)
                 {
                     int upper = (k * Rows + row) * Row, lower = upper + Row;
-                    bool odd = (row & 1) == 0; // (the first row is the lip's, half a facet farther along)
                     for (int i = 0; i < BladeForm.Along; i++)
                     {
-                        found |= Triangle(corners[upper + i], corners[upper + i + 1], corners[lower + (odd ? i + 1 : i)], k, ref hit);
-                        found |= Triangle(corners[lower + i], corners[lower + i + 1], corners[upper + (odd ? i : i + 1)], k, ref hit);
+                        // (cut across as the mesh is)
+                        bool rises = BladeForm.Rises(i, row);
+                        found |= Triangle(corners[upper + i], corners[upper + i + 1], corners[lower + (rises ? i : i + 1)], k, ref hit);
+                        found |= Triangle(corners[lower + i], corners[lower + i + 1], corners[upper + (rises ? i + 1 : i)], k, ref hit);
                     }
                 }
             }
 
             if (!found) return false;
-            Ray ray = cam.ScreenPointToRay(screen);
-            hit.World = ray.GetPoint((nearest - Vector3.Dot(ray.origin - eye, cam.transform.forward)) / Mathf.Max(Vector3.Dot(ray.direction, cam.transform.forward), 1e-3f));
             hit.U = SpaceLaw.Now.Near(hit.Path);
             hit.FacetPx /= Px(cam);
             return true;
@@ -168,16 +168,18 @@ namespace Why.Matter
                 // what lies straight on the facet lies bent on the screen: evenly spread there is one over how far off a place is
                 float near0 = 1 / a.At.z, over1 = 1 / b.At.z - near0, over2 = 1 / c.At.z - near0, over = near0 + v * over1 + w * over2, deep = 1 / over;
                 if (deep >= nearest) return false;
-                float ma = (1 - v - w) * near0 * deep, mb = v / b.At.z * deep, mc = w / c.At.z * deep, there = ma * a.There + mb * b.There + mc * c.There;
+                float ma = (1 - v - w) * near0 * deep, mb = v / b.At.z * deep, mc = w / c.At.z * deep, s = ma * a.S + mb * b.S + mc * c.S, path = ma * a.Along + mb * b.Along + mc * c.Along;
+                Vector3 world = ma * a.World + mb * b.World + mc * c.World;
+                float there = There(eye, world, path, s);
                 if (there < Least) return false;
                 nearest = deep;
-                float s = ma * a.S + mb * b.S + mc * c.S;
                 // how fast the e-folds change from pixel to pixel right here, as the shader sees it
                 Vector2 risesV = new Vector2(y2, -x2) / area, risesW = new Vector2(-y1, x1) / area;
                 Vector2 rises = (risesV * (b.S / b.At.z - a.S * near0 - s * over1) + risesW * (c.S / c.At.z - a.S * near0 - s * over2)) * deep;
                 best.Shell = blade;
                 best.S = s;
-                best.Path = ma * a.Along + mb * b.Along + mc * c.Along;
+                best.Path = path;
+                best.World = world;
                 best.Outward = ma * a.Outward + mb * b.Outward + mc * c.Outward;
                 best.There = there;
                 best.FacetPx = BladeForm.FacetLong / Mathf.Max(rises.magnitude, 1e-6f);
@@ -185,7 +187,7 @@ namespace Why.Matter
             }
         }
 
-        /// <summary>Lays all corners out as this frame has them; every other row lies half a facet farther along (ExpansionGridLayer.Build).</summary>
+        /// <summary>Lays all corners out as this frame has them (ExpansionGridLayer.Build).</summary>
         void LayOut(Camera cam)
         {
             Matrix4x4 view = cam.projectionMatrix * cam.worldToCameraMatrix;
@@ -193,22 +195,20 @@ namespace Why.Matter
             laidAt = Time.frameCount;
             laidFor = view;
             Refresh();
-            Vector3 eye = cam.transform.position;
             float wide = cam.pixelWidth, high = cam.pixelHeight;
             SpaceLaw law = SpaceLaw.Now;
             for (int k = 0, at = 0; k < sizes.Length; k++)
-            for (int row = -1; row <= BladeForm.Rows; row++)
+            foreach (float under in BladeForm.Cuts)
             for (int i = 0; i < Row; i++, at++)
             {
                 if (open[k] <= 0.001f) continue;
-                float s = Mathf.Clamp((i + ((row & 1) != 0 ? 0.5f : 0) - 1 + Run) * BladeForm.FacetLong, 0, (float)law.Ends * open[k]);
-                BladeForm.Corner(law, sizes[k], s, row, open[k], bend, out double along, out double outward, out float up);
+                float s = Mathf.Clamp((i - 1 + Run) * BladeForm.FacetLong, 0, (float)law.Ends * open[k]);
+                BladeForm.Corner(law, sizes[k], s, under, open[k], out double along, out double outward, out float up);
                 Vector3 w = World(along, outward, up);
                 Vector4 c = view * new Vector4(w.x, w.y, w.z, 1);
                 corners[at] = new Corner
                 {
-                    At = new Vector3((0.5f + 0.5f * c.x / c.w) * wide, (0.5f + 0.5f * c.y / c.w) * high, c.w), S = s, Along = (float)along, Outward = (float)outward,
-                    There = There(eye, w, (float)along, s)
+                    At = new Vector3((0.5f + 0.5f * c.x / c.w) * wide, (0.5f + 0.5f * c.y / c.w) * high, c.w), World = w, S = s, Along = (float)along, Outward = (float)outward
                 };
             }
         }
@@ -228,11 +228,21 @@ namespace Why.Matter
             return new Vector3(p.x, high, p.y);
         }
 
-        /// <summary>How much of a blade is left at a point of it (WhySpaceThere).</summary>
+        /// <summary>How much of a blade's light is left at a point of it (the shader's There and Light).</summary>
         float There(Vector3 eye, Vector3 at, float along, float s)
         {
             float focus = 1 - fadeAmount * Soft(0, 1, (Mathf.Abs(along) - fadeHalf) / fadeSoft);
-            return BeforeBranch(eye, at) * focus * Soft(0, ComesOut, s) * Mathf.Exp(-Dims * s) * (1 - Soft(BladeForm.FadesFrom, 1, s / (float)SpaceLaw.Now.Ends)) * (1 - back);
+            return BeforeBranch(eye, at) * focus * Soft(0, ComesOut, s) * Mathf.Exp(-Dims * s) * (1 - Soft(BladeForm.FadesFrom, 1, s / (float)SpaceLaw.Now.Ends)) * (1 - back) *
+                   BladeForm.There(-at.y) * BladeForm.Light(-at.y);
+        }
+
+        /// <summary>Whether the rim of a blade is drawn after so many e-folds, its fade toward the tip left aside: not where it has drawn back before the human branch, nor
+        /// far off along our line.</summary>
+        public bool Runs(Vector3 eye, double size, float s)
+        {
+            Refresh();
+            double along = SpaceLaw.Now.Along(size, s);
+            return BeforeBranch(eye, World(along, SpaceLaw.Now.Outward(s), 0)) * (1 - fadeAmount * Soft(0, 1, (Mathf.Abs((float)along) - fadeHalf) / fadeSoft)) > 0.5f;
         }
 
         float BeforeBranch(Vector3 eye, Vector3 at)
@@ -241,7 +251,8 @@ namespace Why.Matter
             if (at.y < 0 && eye.y > 1e-3f) seen = from + (seen - from) * (eye.y / (eye.y - at.y));
             Vector2 off = seen - branch;
             float outward = Vector2.Dot(off, branchOut), before = -Vector2.Dot(off, new Vector2(branchOut.y, -branchOut.x));
-            return Mathf.Lerp(1, Soft(0, Fade.x + Fade.y * Mathf.Max(outward, 0), before), Soft(-2.2f, -1.2f, outward));
+            float run = Mathf.Clamp01(-before / 2), to = -1.3f * run;
+            return Mathf.Lerp(1, Soft(0, Fade.x + Fade.y * Mathf.Max(outward, 0), before), Soft(to - 0.3f - 0.7f * run, to, outward));
         }
 
         /// <summary>Pixels a pixel at 1080p.</summary>

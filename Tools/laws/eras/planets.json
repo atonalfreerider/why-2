@@ -6,6 +6,15 @@
    "id": "disk-spin",
    "name": "A spinning cloud ends up flat",
    "title": "Conservation of angular momentum: the centrifugal radius",
+   "words": [
+    "solar system",
+    "birth of planets",
+    "planet formation",
+    "protoplanetary disk",
+    "disc round a young star",
+    "solar nebula",
+    "rotation"
+   ],
    "who": "Laplace 1796; Ulrich 1976; Terebey, Shu and Cassen 1984",
    "forms": [
     "symmetry"
@@ -90,6 +99,16 @@
    "id": "kepler-newton",
    "name": "How long a round trip takes",
    "title": "Kepler's third law, by Newton's gravity",
+   "words": [
+    "solar system",
+    "orbits",
+    "planets",
+    "planetary motion",
+    "exoplanets",
+    "satellites",
+    "moons",
+    "length of a year"
+   ],
    "who": "Kepler 1619; Newton 1687",
    "forms": [
     "pull"
@@ -184,6 +203,14 @@
    "id": "chaos-horizon",
    "name": "How far ahead anything can be told",
    "title": "The Lyapunov horizon of a chaotic system",
+   "words": [
+    "chaos theory",
+    "butterfly effect",
+    "weather forecast",
+    "prediction",
+    "predictability",
+    "solar system"
+   ],
    "who": "Poincaré 1890; Lorenz 1963 and 1969; Laskar 1989",
    "forms": [
     "chance",
@@ -260,6 +287,14 @@
    "id": "snow-line",
    "name": "Where water freezes round a star",
    "title": "The water snow line of a disk",
+   "words": [
+    "frost line",
+    "water ice",
+    "solar system",
+    "giant planets",
+    "planet formation",
+    "comets"
+   ],
    "who": "Hayashi 1981; Sasselov and Lecar 2000",
    "forms": [
     "balance"
@@ -343,6 +378,14 @@
    "id": "hill-radius",
    "name": "How far a planet's grip reaches",
    "title": "The Hill radius",
+   "words": [
+    "sphere of influence",
+    "moons",
+    "satellites",
+    "Saturn's rings",
+    "gravity",
+    "solar system"
+   ],
    "who": "Hill 1878; Gladman 1993",
    "forms": [
     "pull"
@@ -435,6 +478,16 @@
    "id": "radioactive-clock",
    "name": "Atoms that keep time",
    "title": "Radioactive decay and radiometric dating",
+   "words": [
+    "half-life",
+    "isotopes",
+    "uranium and lead",
+    "carbon dating",
+    "dating of rocks",
+    "age of the Earth",
+    "age of the solar system",
+    "meteorites"
+   ],
    "who": "Rutherford and Soddy 1902; Patterson 1956",
    "forms": [
     "chance"
@@ -528,6 +581,14 @@
    "id": "moon-tides",
    "name": "The Moon creeps away",
    "title": "Tidal recession of the Moon",
+   "words": [
+    "tides",
+    "length of the day",
+    "days in a year",
+    "Earth's rotation",
+    "lunar orbit",
+    "corals"
+   ],
    "who": "G. H. Darwin 1879; MacDonald 1964",
    "forms": [
     "pull"
@@ -616,6 +677,15 @@
    "id": "planet-temperature",
    "name": "How warm a bare planet is",
    "title": "Radiative equilibrium temperature",
+   "words": [
+    "exoplanets",
+    "habitable zone",
+    "albedo",
+    "sunlight",
+    "climate",
+    "energy balance",
+    "greenhouse effect"
+   ],
    "who": "Stefan 1879; Poynting 1903",
    "forms": [
     "balance"
@@ -710,6 +780,14 @@
    "id": "greenhouse",
    "name": "Each doubling of CO2 warms the same",
    "title": "Climate sensitivity to carbon dioxide",
+   "words": [
+    "climate change",
+    "global warming",
+    "greenhouse effect",
+    "greenhouse gases",
+    "emissions",
+    "coal, oil and gas"
+   ],
    "who": "Arrhenius 1896; Manabe and Wetherald 1967; Charney 1979",
    "forms": [
     "balance"
@@ -805,6 +883,15 @@
    "id": "young-sun",
    "name": "The Sun grows brighter",
    "title": "Luminosity evolution of the Sun",
+   "words": [
+    "faint young Sun",
+    "solar luminosity",
+    "sunlight",
+    "age of the Sun",
+    "future of the Earth",
+    "end of the oceans",
+    "habitable zone"
+   ],
    "who": "Gough 1981",
    "forms": [
     "balance"
@@ -889,6 +976,15 @@
    "id": "rock-thermostat",
    "name": "Rock weathering as a thermostat",
    "title": "The silicate weathering feedback",
+   "words": [
+    "carbon cycle",
+    "carbon dioxide",
+    "climate",
+    "volcanoes",
+    "limestone",
+    "erosion",
+    "snowball Earth"
+   ],
    "who": "Walker, Hays and Kasting 1981; Brantley and others 2023",
    "forms": [
     "balance"
@@ -970,6 +1066,14 @@
    "id": "air-escape",
    "name": "Why some worlds lose their air",
    "title": "Jeans escape",
+   "words": [
+    "atmosphere",
+    "escape velocity",
+    "hydrogen",
+    "helium",
+    "Mars",
+    "why the Moon has no air"
+   ],
    "who": "Waterston 1846; Jeans 1904",
    "forms": [
     "disorder"
@@ -1057,6 +1161,15 @@
    "id": "impact-rate",
    "name": "How often rocks from space hit",
    "title": "The size-frequency law of impactors",
+   "words": [
+    "asteroids",
+    "meteors",
+    "meteorite impact",
+    "fireballs",
+    "craters",
+    "Tunguska",
+    "planetary defence"
+   ],
    "who": "Shoemaker 1983; Brown and others 2002",
    "forms": [
     "chance",
@@ -1131,6 +1244,14 @@
    "id": "earth-cooling",
    "name": "Kelvin's age of the Earth",
    "title": "Cooling of the Earth by conduction",
+   "words": [
+    "Lord Kelvin",
+    "heat flow",
+    "geothermal heat",
+    "inside of the Earth",
+    "temperature underground",
+    "mantle convection"
+   ],
    "who": "Fourier 1822; Kelvin 1862; Perry 1895",
    "forms": [
     "spread"
@@ -1218,6 +1339,14 @@
    "id": "sea-floor",
    "name": "Old sea floor lies deeper",
    "title": "Age-depth law of the ocean floor",
+   "words": [
+    "seafloor spreading",
+    "mid-ocean ridge",
+    "ocean depth",
+    "oceanic crust",
+    "plate tectonics",
+    "sea level"
+   ],
    "who": "Parker and Oldenburg 1973; Parsons and Sclater 1977",
    "forms": [
     "spread"
@@ -1300,6 +1429,16 @@
    "id": "orbit-ice-ages",
    "name": "The orbit sets the beat of ice ages",
    "title": "Milankovitch forcing",
+   "words": [
+    "Milankovitch cycles",
+    "glacial cycles",
+    "climate",
+    "Earth's tilt",
+    "Earth's axis",
+    "obliquity",
+    "precession",
+    "eccentricity"
+   ],
    "who": "Adhémar 1842; Croll 1864; Milankovitch 1941; Hays, Imbrie, Shackleton 1976",
    "forms": [
     "pull",
@@ -1385,6 +1524,14 @@
    "id": "warm-air-water",
    "name": "Warm air carries more water",
    "title": "The Clausius-Clapeyron relation",
+   "words": [
+    "heavy rain",
+    "floods",
+    "humidity",
+    "water vapour",
+    "evaporation",
+    "climate change"
+   ],
    "who": "Clapeyron 1834; Clausius 1850",
    "forms": [
     "disorder"
@@ -1472,6 +1619,14 @@
    "id": "plate-motion",
    "name": "Where the continents are going",
    "title": "Plate tectonics: rotation of rigid plates",
+   "words": [
+    "continental drift",
+    "earthquakes",
+    "mountains",
+    "Pangaea",
+    "Atlantic",
+    "Iceland"
+   ],
    "who": "Wegener 1912; McKenzie and Parker 1967; DeMets and others 1990",
    "forms": [
     "symmetry"
@@ -1544,6 +1699,14 @@
    "id": "light-through",
    "name": "What a layer lets through",
    "title": "The law of Bouguer, Lambert and Beer",
+   "words": [
+    "Beer-Lambert law",
+    "absorption of light",
+    "ozone layer",
+    "ozone hole",
+    "ultraviolet light",
+    "sunburn"
+   ],
    "who": "Bouguer 1729; Lambert 1760; Beer 1852",
    "forms": [
     "chance"
@@ -1649,6 +1812,15 @@
    "id": "stock-and-flow",
    "name": "What comes in, what leaves, what stays",
    "title": "The balance of a store, and Little's law",
+   "words": [
+    "system dynamics",
+    "inflow and outflow",
+    "bathtub",
+    "queues",
+    "waiting time",
+    "residence time",
+    "prison population"
+   ],
    "who": "Morse 1958; Little 1961 (proof)",
    "forms": [
     "balance"

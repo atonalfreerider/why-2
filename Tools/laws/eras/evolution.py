@@ -22,8 +22,8 @@ def hfe_carriers():
 
 @curve("hardy-weinberg")
 def carriers_curve():
-    return dict(x="share of one form of the gene", xunit="", y="share of people with one copy of each", yunit="",
-                line=[(q, hardy_weinberg(1 - q)[1]) for q in linspace(0, 1, 41)],
+    return dict(x="share of one form of the gene", xunit="", y="share of people", yunit="", names=("with one copy", "with two copies"),
+                line=[(q, hardy_weinberg(1 - q)[1]) for q in linspace(0, 1, 41)], second=[(q, hardy_weinberg(1 - q)[2]) for q in linspace(0, 1, 41)],
                 points=[((2 * 2890 + 64444) / (2 * 451243), 64444 / 451243)],
                 source="Pilling and others 2019, BMJ, table 1 (HFE C282Y in UK Biobank)")
 
@@ -65,14 +65,22 @@ def black_moths(f0, s, years):
     return 1 - (1 - q) ** 2
 
 
-@curve("selection-step")
-def moths():
-    f0 = CALDY[0][1] / (CALDY[0][1] + CALDY[0][2])
-    seen = [(y, b / (b + o)) for y, b, o in CALDY]
-    # s is fitted here to these very points by least squares (it comes out near 0.15)
-    s = min((k / 1000 for k in range(50, 300)), key=lambda s: sum((black_moths(f0, s, y - 1959) - v) ** 2 for y, v in seen))
+BLACK_1959 = CALDY[0][1] / (CALDY[0][1] + CALDY[0][2])
+SEEN = [(y, b / (b + o)) for y, b, o in CALDY]
+# s is fitted here to these very points by least squares: 0.148
+LOST = min((k / 1000 for k in range(50, 300)), key=lambda s: sum((black_moths(BLACK_1959, s, y - 1959) - v) ** 2 for y, v in SEEN))
+
+
+def years_until_half(s):
+    """Years from 1959 until fewer than half of the moths are black."""
+    return next(n for n in range(1000) if black_moths(BLACK_1959, s, n) < 0.5)
+
+
+@curve("selection-step", turn=dict(name="share of their young that black moths lose", unit="", values=(0.05, 0.1, LOST, 0.2, 0.3), start=LOST,
+                                   tell=lambda s: ("from 1959 until fewer than half of the moths are black", years_until_half(s), "years")))
+def moths(s=LOST):
     return dict(x="year", xunit="", y="black among peppered moths near Liverpool", yunit="share",
-                line=[(y, black_moths(f0, s, y - 1959)) for y in range(1959, 1999)], points=seen,
+                line=[(y, black_moths(BLACK_1959, s, y - 1959)) for y in range(1959, 1999)], points=SEEN,
                 source="Grant and Clarke 1999, J. Lepidopterists' Society 53, table 1; line: selection fitted to these points")
 
 
@@ -92,9 +100,17 @@ def finches_2005():
     return response((0.66 + 1.00) / 2 / S, S)
 
 
-@curve("breeders-equation")
-def finch_line():
-    h2 = 0.855
+def breed_from(h2, gain):
+    """Of 100 in a bell-shaped crowd, how many of the best one may breed from if the young are to gain so much at once, all in standard
+    deviations. Those above z lead by (height of the bell at z) / (share above z), and that lead must be gain / h2."""
+    above = lambda z: 0.5 * erfc(z / sqrt(2))
+    lead = lambda z: exp(-z * z / 2) / sqrt(2 * pi) / above(z)
+    return 100 * above(solve(lambda z: lead(z) - gain / h2, -8, 8, 60))
+
+
+@curve("breeders-equation", turn=dict(name="share of the difference that is inherited", unit="", values=(0.1, 0.3, 0.5, 0.7, 0.855), start=0.855,
+                                      tell=lambda h2: ("to gain a quarter of a standard deviation, breed only from the best", breed_from(h2, 0.25), "in 100")))
+def finch_line(h2=0.855):
     return dict(x="lead of the survivors", xunit="standard deviations", y="change in the young", yunit="standard deviations",
                 line=[(S, response(h2, S)) for S in linspace(0, 1.2, 25)],
                 points=[(0.97, 0.70)], source="Grant and Grant 2006, Science 313: 224 (size of the two numbers, both downward)")
@@ -133,11 +149,12 @@ def buri_share():
     return fixation(0.5, 0.0, 11.5)
 
 
-@curve("fixation")
-def one_new_copy():
+@curve("fixation", turn=dict(name="copies of the new form there are now", unit="of 2,000", values=(1, 3, 10, 30, 100), start=1,
+                             tell=lambda copies: ("chance to take over with an advantage of 1 in 100", 100 * fixation(copies / 2000, 0.01, 1000), "in 100")))
+def one_new_copy(copies=1):
     N = 1000
-    return dict(x="advantage of the new form", xunit="", y="chance that one new copy takes over", yunit="", logx=True, logy=True,
-                line=[(s, fixation(1 / (2 * N), s, N)) for s in logspace(1e-5, 0.1, 40)])
+    return dict(x="advantage of the new form", xunit="", y="chance that it takes over", yunit="", logx=True, logy=True,
+                line=[(s, fixation(copies / (2 * N), s, N)) for s in logspace(1e-5, 0.1, 40)])
 
 
 # ---- the molecular clock ----------------------------------------------------------------------------------------------------
@@ -154,9 +171,12 @@ def from_families():
     return neutral_rate(1.20e-8, 29.7) * 1e9
 
 
-@curve("molecular-clock")
-def missing():
-    r = neutral_rate(1.20e-8, 29.7)
+# two lines part and both gather changes, so a difference of 1 in 1,000 took half of 1/1,000 divided by the rate. The years from parent
+# to child are not turned: older fathers hand on more new changes (Kong and others 2012), so the two do not move one without the other
+@curve("molecular-clock", turn=dict(name="new changes from parent to child", unit="in 100 million letters", values=(0.8, 1, 1.2, 1.5, 2, 2.5), start=1.2,
+                                    tell=lambda new: ("two copies of a piece of DNA that differ at one letter in 1,000 parted", 0.001 / 2 / neutral_rate(new / 1e8, 29.7), "years ago")))
+def missing(new=1.2):
+    r = neutral_rate(new / 1e8, 29.7)
     return dict(x="age of a genome", xunit="years", y="changes it lacks against ours", yunit="per million sites",
                 line=[(t, r * t * 1e6) for t in linspace(0, 100000, 30)])
 
@@ -179,10 +199,11 @@ def buri_mixed():
     return heterozygosity(0.5, 16, 19)
 
 
-@curve("drift-coalescent")
-def decay():
+@curve("drift-coalescent", turn=dict(name="animals that breed", unit="", values=(5, 11, 16, 30, 100), start=16,
+                                     tell=lambda N: ("variety left after 20 generations", 100 * heterozygosity(1, N, 20), "in 100")))
+def decay(N=16):
     return dict(x="generations", xunit="", y="chance that two genes differ", yunit="",
-                line=[(t, heterozygosity(0.5, 16, t)) for t in range(0, 31)],
+                line=[(t, heterozygosity(0.5, N, t)) for t in range(0, 31)],
                 points=[(0, 0.5), (19, 0.204)],
                 source="Buri 1956, series II, bars drawn by Birkner 2013; 0.204 worked out from the row of generation 19")
 
@@ -202,10 +223,11 @@ def lethal_chromosomes():
     return 100 * (1 - exp(-balance(0.0060, 0.025)))
 
 
-@curve("mutation-balance")
-def lethals_by_loss():
+@curve("mutation-balance", turn=dict(name="new lethal changes in 1,000 chromosomes", unit="each generation", values=(2, 4, 6, 10, 20), start=6,
+                                     tell=lambda new: ("chromosomes with a lethal change, if one copy costs 2.5 of 100 young", 100 * (1 - exp(-balance(new / 1000, 0.025))), "of 100")))
+def lethals_by_loss(new=6):
     return dict(x="loss of a carrier with one copy", xunit="", y="chromosomes with a lethal", yunit="per 100",
-                line=[(h, 100 * (1 - exp(-balance(0.006, h)))) for h in linspace(0.01, 0.08, 36)],
+                line=[(h, 100 * (1 - exp(-balance(new / 1000, h)))) for h in linspace(0.01, 0.08, 36)],
                 points=[(0.025, 25)], source="median of published surveys, as given by Marion and others 2026, PLOS Biology")
 
 
@@ -224,10 +246,22 @@ def snails():
     return 100 * asexual_share(0.29, 2.0)
 
 
-@curve("sex-cost-red-queen")
-def takeover():
+def lead_of_cloner(sons):
+    """c of the law: she makes daughters only, the sexual mother so many sons among 100 young."""
+    return 100 / (100 - sons)
+
+
+def nine_of_ten(sons):
+    """The first generation in which nine of ten females clone, begun with 29 of 100."""
+    return next(n for n in range(1000) if asexual_share(0.29, lead_of_cloner(sons), n) >= 0.9)
+
+
+@curve("sex-cost-red-queen", turn=dict(name="sons among the young of a sexual mother", unit="of 100", values=(10, 20, 35, 50, 60), start=50,
+                                       tell=lambda sons: ("females that clone grow from 29 to 90 in 100 within", nine_of_ten(sons), "generations")))
+def takeover(sons=50):
+    c = lead_of_cloner(sons)
     return dict(x="generations", xunit="", y="females that clone", yunit="share",
-                line=[(n, asexual_share(0.29, 2.0, n)) for n in range(0, 13)],
+                line=[(n, asexual_share(0.29, c, n)) for n in range(0, 13)],
                 points=[(0, 0.29), (1, 0.464)], source="Gibson, Delph and Lively 2017, Evolution Letters (29 per 100, then 1.60 times)")
 
 
@@ -238,9 +272,10 @@ def share_of_sons(cost_son=1.0, cost_daughter=1.0):
     return cost_daughter / (cost_son + cost_daughter)
 
 
-def local_mates(n):
-    """Hamilton 1967: share of sons when only n mothers' young mate among themselves (simple two-sex-chromosome case)."""
-    return (n - 1) / (2 * n)
+def local_mates(n, cost_son=1):
+    """Hamilton 1967: share of sons when only n mothers' young mate among themselves (simple two-sex-chromosome case).
+    What the argument fixes is the spending, (n-1)/(2n) of it on sons: where a son costs more than a daughter, that makes fewer sons."""
+    return (n - 1) / ((n - 1) + (n + 1) * cost_son)
 
 
 @check("sex-ratio")
@@ -248,10 +283,11 @@ def boys():
     return 100 * share_of_sons(1.0, 1.0)
 
 
-@curve("sex-ratio")
-def few_mothers():
+@curve("sex-ratio", turn=dict(name="cost of a son", unit="times that of a daughter", values=(0.5, 0.75, 1, 1.5, 2), start=1,
+                              tell=lambda cost: ("sons among 100 young, where anyone may mate with anyone", 100 * share_of_sons(cost, 1.0), "")))
+def few_mothers(cost=1):
     return dict(x="mothers whose young mate among themselves", xunit="", y="sons among all young", yunit="share",
-                line=[(n, local_mates(n)) for n in range(1, 21)])
+                line=[(n, local_mates(n, cost)) for n in range(1, 21)])
 
 
 # ---- runaway ----------------------------------------------------------------------------------------------------------------------
@@ -300,11 +336,12 @@ def females():
     return gradient(mates, [100 for m in mates])
 
 
-@curve("bateman")
-def two_sexes():
-    """Illustration: every female lays 100 eggs and one mate is enough; a male shares each clutch with one rival."""
-    return dict(x="mates", xunit="", y="young of one male (a female keeps 100)", yunit="",
-                line=[(m, 50.0 * m) for m in range(0, 11)])
+@curve("bateman", turn=dict(name="males who share each clutch", unit="", values=(1, 2, 3, 4, 5), start=2,
+                            tell=lambda sharing: ("a male with ten mates against a female with ten", 10 / sharing, "times as many young")))
+def two_sexes(sharing=2):
+    """Illustration: every female lays 100 eggs and one mate is enough; a male shares each clutch with one rival (or none, or more)."""
+    return dict(x="mates", xunit="", y="young of one animal", yunit="", names=("males", "females"),
+                line=[(m, 100 / sharing * m) for m in range(0, 11)], second=[(m, 100.0 if m else 0.0) for m in range(0, 11)])
 
 
 # ---- the slowing climb -------------------------------------------------------------------------------------------------------
@@ -341,10 +378,11 @@ def seven_hundred_thousand():
     return largest_mass(0.7)
 
 
-@curve("diversity-recovery")
-def mammals():
+@curve("diversity-recovery", turn=dict(name="weight of the largest survivor", unit="kilograms", values=(1, 3, 6.92, 20, 50), start=6.92,
+                                       tell=lambda M0: ("largest land mammal after 10 million years", largest_mass(10, M0), "kilograms")))
+def mammals(M0=6.92):
     return dict(x="time since the dinosaurs died", xunit="million years", y="largest land mammal", yunit="kg", logy=True,
-                line=[(t, largest_mass(t)) for t in linspace(0, 40, 41)],
+                line=[(t, largest_mass(t, M0)) for t in linspace(0, 40, 41)],
                 points=[(0.1, 6), (0.3, 20), (0.7, 47)],
                 source="Lyson and others 2019, Denver Basin, as given by Science in the Classroom")
 
@@ -383,8 +421,9 @@ def darwins_moth():
     return tongue_for_flower(11.5, 1.5) * 2.54
 
 
-@curve("predicted-forms")
-def spur_and_tongue():
+@curve("predicted-forms", turn=dict(name="height of the nectar in the spur", unit="centimetres", values=(0, 2, 1.5 * 2.54, 6, 8), start=1.5 * 2.54,
+                                    tell=lambda nectar: ("tongue needed for Darwin's orchid", tongue_for_flower(11.5 * 2.54, nectar), "centimetres")))
+def spur_and_tongue(nectar=1.5 * 2.54):
     return dict(x="depth of the flower's spur", xunit="cm", y="tongue needed to reach the nectar", yunit="cm",
-                line=[(d, tongue_for_flower(d, 1.5 * 2.54)) for d in linspace(10, 45, 30)],
+                line=[(d, tongue_for_flower(d, nectar)) for d in linspace(10, 45, 30)],
                 points=[(11.5 * 2.54, 20.8)], source="mean tongue of 77 Xanthopan praedicta, Minet and others 2021")

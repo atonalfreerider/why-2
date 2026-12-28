@@ -19,10 +19,11 @@ def rubin():
     return transistors(2026.0) / 1e9                       # NVIDIA Rubin, announced January 2026
 
 
-@curve("moore")
-def transistors_curve():
+@curve("moore", turn=dict(name="time for one doubling", unit="years", values=(1.5, 1.75, 2, 2.5, 3), start=2,
+                          tell=lambda T: ("parts on the largest chip of 2026 (336 came)", transistors(2026.0, T=T) / 1e9, "billion")))
+def transistors_curve(T=2):
     return dict(x="year", xunit="year", y="parts on the largest chips", yunit="transistors", logy=True,
-                line=[(t, transistors(t)) for t in linspace(1971, 2028, 30)],
+                line=[(t, transistors(t, T=T)) for t in linspace(1971, 2028, 30)],
                 points=[(1971, 2300), (1978, 29000), (1985, 275000), (1993, 3.1e6), (2000, 4.2e7), (2006, 2.91e8),
                         (2024, 2.08e11), (2026, 3.36e11)],
                 source="Intel 4004 to Core 2: Wikipedia, Transistor count; Blackwell and Rubin: NVIDIA (each two dies in one package)")
@@ -70,11 +71,13 @@ def opus_4_6():
     return horizon(11.37)                                  # 24 February 2025 to 5 February 2026
 
 
-@curve("task-length")
-def horizon_curve():
+@curve("task-length", turn=dict(name="time for one doubling", unit="months", values=(3, 4, 5, 7, 10), start=7,
+                                tell=lambda doubling: ("task done half of the time in February 2026 (12 hours came)",
+                                                       horizon(11.37, doubling=doubling) / 60, "hours of human work")))
+def horizon_curve(doubling=7):
     start = 2025.15                                        # Claude 3.7 Sonnet
     return dict(x="year the model came out", xunit="year", y="task done half of the time", yunit="minutes of human work", logy=True,
-                line=[(t, horizon(12 * (t - start))) for t in linspace(2023.0, 2027.0, 40)],
+                line=[(t, horizon(12 * (t - start), doubling=doubling)) for t in linspace(2023.0, 2027.0, 40)],
                 points=[(2023.2, 3.99), (2023.85, 4.04), (2024.37, 7.0), (2024.47, 11.4), (2024.70, 20.3), (2024.81, 20.5), (2024.93, 38.8), (2025.15, 60.4),
                         (2025.29, 119.7), (2025.60, 203.0), (2025.88, 223.7), (2025.90, 293.0), (2025.94, 352.2), (2026.10, 718.8),
                         (2026.27, 1044.8)],
@@ -95,10 +98,12 @@ def gpqa_18_months():
     return price(0) / price(1.5, fall=40)                  # 40 a year: Epoch's GPQA figure of March 2025
 
 
-@curve("price-of-thought")
-def price_curve():
+@curve("price-of-thought", turn=dict(name="how much cheaper each year", unit="times", values=(9, 13, 40, 200, 900), start=13,
+                                     tell=lambda fall: ("an answer that cost a dollar, 18 months later",
+                                                        100 * price(1.5, fall=fall), "cents")))
+def price_curve(fall=13):
     return dict(x="years after a level is first reached", xunit="years", y="price of that level", yunit="share of the first price", logy=True,
-                line=[(t, price(t)) for t in linspace(0, 4, 30)],
+                line=[(t, price(t, fall=fall)) for t in linspace(0, 4, 30)],
                 points=[(0.0, 1.0), (1.5, 0.0004 / 0.30)],
                 source="Epoch AI, The plunging price of thought: GPQA Diamond 75, o3 at $0.30 a question, GPT-5.6 Luna at $0.0004")
 
@@ -143,10 +148,11 @@ def half_price():
     return use_after(0.5)
 
 
-@curve("rebound")
-def rebound_curve():
+@curve("rebound", turn=dict(name="how strongly use answers the price (elasticity)", unit="", values=(0.3, 0.5, 0.8, 1.1, 1.5), start=1.1,
+                            tell=lambda e: ("spent on it once the price is a tenth", 100 * 0.1 * use_after(0.1, e), "for each 100 before")))
+def rebound_curve(e=1.1):
     return dict(x="price, as a share of the old one", xunit="share", y="use", yunit="times the old use", logx=True, logy=True,
-                line=[(p, use_after(p)) for p in logspace(0.01, 1, 30)],
+                line=[(p, use_after(p, e)) for p in logspace(0.01, 1, 30)],
                 points=[(0.5, 2 ** 0.32)], source="token-weighted elasticity 0.32, arXiv 2612.22049, OpenRouter 2024 to 2026")
 
 
@@ -165,10 +171,12 @@ def releases():
     return 100 * (speedup(0.11, 3.4) - 1)
 
 
-@curve("weak-link")
-def amdahl_curve():
+@curve("weak-link", turn=dict(name="share of all the time that this part takes", unit="of 100", values=(5, 8, 11, 20, 31), start=11,
+                              tell=lambda part: ("the most the whole can gain, however fast that part gets",
+                                                 100 * (speedup(part / 100, inf) - 1), "per cent")))
+def amdahl_curve(part=11):
     return dict(x="how much faster the one part gets", xunit="times", y="how much faster the whole gets", yunit="times", logx=True,
-                line=[(s, speedup(0.11, s)) for s in logspace(1, 1000, 40)],
+                line=[(s, speedup(part / 100, s)) for s in logspace(1, 1000, 40)],
                 points=[(3.4, 1.3)], source="commits 3.4 times, releases 1.3 times: Demirer, Musolff, Yang, NBER 35275")
 
 
@@ -219,10 +227,12 @@ def patient_buyer():
     return 100 * buyer_share(0.9, 0.4)
 
 
-@curve("agent-bargain")
-def bargain_curve():
-    return dict(x="what the buyer keeps after a round of waiting (seller keeps 0.9)", xunit="share", y="buyer's share of the gain", yunit="share",
-                line=[(d, buyer_share(d, 0.9)) for d in linspace(0.3, 0.98, 30)],
+@curve("agent-bargain", turn=dict(name="what the seller keeps after a round of waiting", unit="of 1", values=(0.5, 0.7, 0.8, 0.9, 0.95), start=0.9,
+                                  tell=lambda seller: ("share of a buyer who keeps 0.9 each round",
+                                                       100 * buyer_share(0.9, seller), "per cent of the gain")))
+def bargain_curve(seller=0.9):
+    return dict(x="what the buyer keeps after a round of waiting", xunit="share", y="buyer's share of the gain", yunit="share",
+                line=[(d, buyer_share(d, seller)) for d in linspace(0.3, 0.98, 30)],
                 points=[(0.4, 0.402), (0.7, 0.513), (0.9, 0.515)],
                 source="Liang and Xu, arXiv 2608.07538: nine language models bargaining with each other")
 
@@ -241,10 +251,11 @@ def turbines():
     return wait(122, 4 * 5)                                # GE Vernova Q3 2026: 122 GW under contract, 5 GW shipped in the quarter
 
 
-@curve("power-queue")
-def queue_curve():
+@curve("power-queue", turn=dict(name="how much is shipped", unit="GW a year", values=(10, 15, 20, 30, 40), start=20,
+                                tell=lambda shipped: ("wait of who orders now, with 122 GW in line", wait(122, shipped), "years")))
+def queue_curve(shipped=20):
     return dict(x="what stands in line", xunit="GW", y="wait for the last in line", yunit="years",
-                line=[(q, wait(q, 20)) for q in linspace(10, 200, 30)],
+                line=[(q, wait(q, shipped)) for q in linspace(10, 200, 30)],
                 points=[(122, 5.0)], source="line: GE Vernova Q3 2026; wait: Wood Mackenzie, 2025, market average")
 
 
@@ -265,12 +276,14 @@ def four_best_batters():
     return true_value(four, 0.2654, 0.209)
 
 
-@curve("goodhart")
-def batters():
+@curve("goodhart", turn=dict(name="part of the spread that is real difference", unit="of 100", values=(0, 20.9, 50, 80, 100), start=20.9,
+                             tell=lambda real: ("rest of the season for the one who began with .400 (he made .346)",
+                                                true_value(0.4, 0.2654, real / 100), "")))
+def batters(real=20.9):
     first = [.400, .378, .356, .333, .311, .311, .289, .267, .244, .244, .222, .222, .222, .222, .222, .200, .178, .156]
     rest = [.346, .298, .276, .222, .273, .270, .263, .210, .269, .230, .264, .256, .303, .264, .226, .285, .316, .200]
     return dict(x="batting average over the first 45 tries", xunit="average", y="over the rest of the season", yunit="average",
-                line=[(u, true_value(u, 0.2654, 0.209)) for u in linspace(0.15, 0.41, 20)],
+                line=[(u, true_value(u, 0.2654, real / 100)) for u in linspace(0.15, 0.41, 20)],
                 points=list(zip(first, rest)), source="Efron and Morris 1975, Table 1, 18 players, season 1970")
 
 
@@ -288,10 +301,12 @@ def green500_2026():
     return per_joule(16, 1.684)                            # GFlop/s per watt: first of the Green500, November 2010 to November 2026
 
 
-@curve("koomey")
-def green_curve():
+@curve("koomey", turn=dict(name="time for one doubling", unit="years", values=(1.57, 2, 2.6, 3, 4), start=1.57,
+                           tell=lambda T: ("the most frugal large computer of November 2026 (73 came)",
+                                           per_joule(16, 1.684, T), "billion operations a second per watt")))
+def green_curve(T=1.57):
     return dict(x="year", xunit="year", y="most frugal large computer", yunit="GFlop/s per W", logy=True,
-                line=[(t, per_joule(t - 2010.87, 1.684)) for t in linspace(2010.87, 2026.87, 33)],
+                line=[(t, per_joule(t - 2010.87, 1.684, T)) for t in linspace(2010.87, 2026.87, 33)],
                 points=[(2010.87, 1.684), (2011.46, 2.097), (2026.87, 73.28)], source="Green500 lists, November 2010, June 2011, November 2026")
 
 
@@ -309,9 +324,11 @@ def gpt_6_astra():
     return training_compute(2.74, 5e25) / 1e26             # Gemini Ultra, 6 December 2023, to GPT-6 Astra, 3 September 2026
 
 
-@curve("compute-growth")
-def compute_curve():
+@curve("compute-growth", turn=dict(name="growth of the largest run", unit="times a year", values=(2, 3, 4.5, 7, 10), start=4.5,
+                                   tell=lambda factor: ("the largest run of September 2026, against December 2023 (19 came)",
+                                                        training_compute(2.74, 1, factor), "times")))
+def compute_curve(factor=4.5):
     return dict(x="year", xunit="year", y="largest training run", yunit="FLOP", logy=True,
-                line=[(t, training_compute(t - 2023.93, 5e25)) for t in linspace(2020.0, 2028.0, 33)],
+                line=[(t, training_compute(t - 2023.93, 5e25, factor)) for t in linspace(2020.0, 2028.0, 33)],
                 points=[(2023.2, 2e25), (2023.93, 5e25), (2025.52, 5e26), (2026.67, 9.4e26)],
                 guess=True, source="Epoch AI estimates: GPT-4, Gemini Ultra, Grok 4, GPT-6 Astra")

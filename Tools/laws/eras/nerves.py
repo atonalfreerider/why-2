@@ -1,4 +1,6 @@
 """Nerves, eyes, brains."""
+from functools import lru_cache
+
 import numpy as np
 
 from core import *
@@ -57,9 +59,17 @@ def squid_axon():
     return nerve_speed(238.0, 35.4, 18.5)
 
 
-@curve("nerve-speed")
-def speed_and_warmth():
-    line = [(t, nerve_speed(celsius=t, dx_cm=0.1, dt_s=5e-6)) for t in linspace(6, 30, 20)]
+@lru_cache(maxsize=None)
+def squid_speed(celsius, dx_cm=0.05, dt_s=2e-6):
+    """The same for the squid's fibre of 238 micrometres, kept once worked out. In the equation the radius stands only before the bend
+    of the voltage along the fibre, so the speed of any other goes as the root of its radius (worked out anew at 50: 8.62, by the root 8.62)."""
+    return nerve_speed(celsius=celsius, dx_cm=dx_cm, dt_s=dt_s)
+
+
+@curve("nerve-speed", turn=dict(name="radius of the bare fibre", unit="micrometres", values=(100, 150, 238, 350, 500), start=238,
+                                tell=lambda radius: ("a pulse runs ten centimetres, at 18.5 degrees, in", 1000 * 0.1 / (squid_speed(18.5) * sqrt(radius / 238.0)), "milliseconds")))
+def speed_and_warmth(radius=238):
+    line = [(t, squid_speed(t, 0.1, 5e-6) * sqrt(radius / 238.0)) for t in linspace(6, 30, 20)]
     return dict(x="warmth of the water", xunit="°C", y="speed of the pulse", yunit="m/s", line=line,
                 points=[(18.5, 21.2)], source="Hodgkin and Huxley 1952, page 528")
 
@@ -86,8 +96,8 @@ def elephant_nerve():
 
 @curve("speed-diameter")
 def thickness_and_speed():
-    return dict(x="thickness of the fibre", xunit="µm", y="speed of the pulse", yunit="m/s",
-                line=[(d, fibre_speed(d)) for d in linspace(1, 20, 40)],
+    return dict(x="thickness of the fibre", xunit="µm", y="speed of the pulse", yunit="m/s", logx=True, logy=True, names=("wrapped", "bare"),
+                line=[(d, fibre_speed(d)) for d in linspace(1, 20, 40)], second=[(d, fibre_speed(d, myelinated=False)) for d in linspace(1, 20, 40)],
                 points=[(7, 42), (15, 70)], source="More and others 2010: shrew and elephant")
 
 
@@ -210,10 +220,11 @@ def change_each_generation():
     return per_generation / spread                  # in standard deviations of the trait (haldanes)
 
 
-@curve("eye-steps")
-def generations_and_change():
+@curve("eye-steps", turn=dict(name="lead of the parents over the crowd", unit="of the spread", values=(0.005, 0.007, 0.01, 0.02, 0.04), start=0.01,
+                              tell=lambda i: ("from a flat light spot to a lens eye", eye_generations(i=i), "generations")))
+def generations_and_change(i=0.01):
     return dict(x="change of shape in all", xunit="times", y="generations needed", yunit="generations", logx=True,
-                line=[(r, eye_generations(r)) for r in logspace(1.01, 80129540.0, 40)])
+                line=[(r, eye_generations(r, i=i)) for r in logspace(1.01, 80129540.0, 40)])
 
 
 # ---------------------------------------------------------------- eye-sharpness
@@ -235,9 +246,15 @@ def living_fovea():
     return finest_gap(13149.0)                      # mean cone density where the 16 eyes of Witten and others looked
 
 
-@curve("eye-sharpness")
-def pupil_and_sharpness():
-    cones = 199000 * 0.28**2                        # Curcio and others 1990: 199,000 /mm2; 0.35 mm = 1.25 degrees
+CONES = 199000 * 0.28**2                            # a square degree of us; Curcio and others 1990: 199,000 /mm2; 0.35 mm = 1.25 degrees
+
+
+# five times as many: about an eagle; a tenth: our own eye some four degrees beside the point we look at. In the forecast the pupil is
+# 6 mm wide: from 5 mm on the light catchers set the limit at every one of these values
+@curve("eye-sharpness", turn=dict(name="light catchers on the same patch of view", unit="times ours", values=(0.1, 0.3, 1, 2, 5), start=1,
+                                  tell=lambda times: ("with a flawless lens, a gap of one centimetre shows from up to", 0.01 / radians(finest_gap(times * CONES, 6e-3) / 3600), "metres")))
+def pupil_and_sharpness(times=1):
+    cones = times * CONES
     return dict(x="width of the pupil", xunit="mm", y="finest stripe", yunit="seconds of arc", logy=True,
                 line=[(d, finest_gap(cones, d * 1e-3)) for d in linspace(0.5, 8, 60)])
 
@@ -257,10 +274,12 @@ def rod_slope():
     return log(least_visible_step(b) / least_visible_step(a)) / log(b / a)
 
 
-@curve("photon-noise")
-def threshold_and_background():
-    return dict(x="background light", xunit="quanta, dark light = 1", y="smallest step seen", yunit="quanta", logx=True, logy=True,
-                line=[(x, least_visible_step(x)) for x in logspace(0.01, 1e5, 40)])
+# fewer false sparks where the eye is cold, more where it is warm
+@curve("photon-noise", turn=dict(name="dark light, the false sparks of the eye itself", unit="times ours", values=(0.01, 0.1, 1, 10, 100), start=1,
+                                 tell=lambda dark: ("faintest flash seen in full darkness", least_visible_step(0, dark) / least_visible_step(0), "times ours")))
+def threshold_and_background(dark=1.0):
+    return dict(x="background light", xunit="quanta, our dark light = 1", y="smallest step seen", yunit="quanta", logx=True, logy=True,
+                line=[(x, least_visible_step(x, dark)) for x in logspace(0.01, 1e5, 40)])
 
 
 # ---------------------------------------------------------------- weber-fechner
@@ -271,17 +290,19 @@ def noticeable_step(strength, k):
     return k * strength
 
 
+TONE = 0.463 * (10 ** (40 / 10)) ** -0.072          # k at 40 dB above the threshold: the tones of Jesteadt, Wier and Green (1977)
+
+
 @check("weber-fechner")
 def louder_tone():
-    # k read at 40 dB above the threshold from the tones of Jesteadt, Wier and Green (1977), then carried to 80 dB
-    k = 0.463 * (10 ** (40 / 10)) ** -0.072
+    # k read at 40 dB, then carried to 80 dB
     loud = 10 ** (80 / 10)
-    return noticeable_step(loud, k) / loud
+    return noticeable_step(loud, TONE) / loud
 
 
-@curve("weber-fechner")
-def steps_of_loudness():
-    k = 0.463 * (10 ** (40 / 10)) ** -0.072
+@curve("weber-fechner", turn=dict(name="share by which a sound must grow to be noticed", unit="", values=(0.1, 0.15, TONE, 0.35, 0.5), start=TONE,
+                                  tell=lambda k: ("steps one can tell apart while the sound doubles in strength", log(2) / log(1 + k), "")))
+def steps_of_loudness(k=TONE):
     return dict(x="level above the faintest heard", xunit="dB", y="noticeable steps climbed (Fechner)", yunit="steps",
                 line=[(db, log(10 ** (db / 10)) / log(1 + k)) for db in linspace(0, 90, 40)])
 
@@ -311,10 +332,11 @@ def rare_threats():
     return ideal_miss_rate(1.97, 0.02, GAME)        # d' = 1.97 from the run in which half the bags held a target
 
 
-@curve("signal-detection")
-def rarity_and_misses():
+@curve("signal-detection", turn=dict(name="cost of a false alarm", unit="of the cost of a miss", values=(0.01, 0.03, 0.1, GAME, 1), start=GAME,
+                                     tell=lambda worth: ("dangers let pass where 2 cases in 100 are dangers", 100 * ideal_miss_rate(1.97, 0.02, worth), "of 100")))
+def rarity_and_misses(worth=GAME):
     return dict(x="share of cases that are targets", xunit="share", y="targets missed", yunit="share", logx=True,
-                line=[(p, ideal_miss_rate(1.97, p, GAME)) for p in logspace(0.01, 0.9, 40)],
+                line=[(p, ideal_miss_rate(1.97, p, worth)) for p in logspace(0.01, 0.9, 40)],
                 points=[(0.02, 0.46), (0.5, 0.20)], source="Wolfe and others 2007, experiment 1a")
 
 
@@ -333,8 +355,9 @@ def monkey_heading():
 
 @curve("cue-combination")
 def two_senses():
-    return dict(x="scatter of the second sense against the first", xunit="times", y="scatter of both against the first", yunit="times",
-                logx=True, line=[(r, combined_scatter(1.0, r)) for r in logspace(0.1, 10, 40)],
+    return dict(x="scatter of the second sense against the first", xunit="times", y="scatter against the first alone", yunit="times",
+                logx=True, names=("both together", "the better one alone"),
+                line=[(r, combined_scatter(1.0, r)) for r in logspace(0.1, 10, 40)], second=[(r, min(1.0, r)) for r in logspace(0.1, 10, 40)],
                 points=[(3.1 / 3.2, 2.1 / 3.2)], source="Gu, Angelaki and DeAngelis 2008, monkey C")
 
 
@@ -359,10 +382,12 @@ def blocking_experiments():
     return 0 if blocked < 0.5 * control else 15     # experiments of 15 without blocking: the law foretells none
 
 
-@curve("reward-learning")
-def learning_curve_of_a_cue():
+# what is still missing shrinks by (1 - rate) each time; trials are whole, so up to the next one
+@curve("reward-learning", turn=dict(name="share of each surprise that is learnt", unit="", values=(0.05, 0.1, 0.2, 0.4, 0.8), start=0.2,
+                                    tell=lambda rate: ("nine tenths learnt after", ceil(log(0.1) / log(1 - rate)), "trials")))
+def learning_curve_of_a_cue(rate=0.2):
     return dict(x="rewarded trials", xunit="trials", y="what the cue is worth", yunit="share of the reward",
-                line=[(n, learn([("A", 1.0)] * n).get("A", 0.0)) for n in range(0, 31)])
+                line=[(n, learn([("A", 1.0)] * n, rate).get("A", 0.0)) for n in range(0, 31)])
 
 
 # ---------------------------------------------------------------- choice-time
@@ -418,7 +443,7 @@ def a_chase():
     # hunter at 30 m/s from the origin, prey starting 60 m ahead and 40 m up, crossing at 12 m/s
     x, y, head = 0.0, 0.0, atan2(40, 60)
     px, py = 60.0, 40.0
-    dt, path = 0.01, [(0.0, 0.0)]
+    dt, path, prey = 0.01, [(0.0, 0.0)], [(px, py)]
     old = atan2(py - y, px - x)
     for _ in range(400):
         px -= 12.0 * dt
@@ -428,9 +453,10 @@ def a_chase():
         x += 30.0 * cos(head) * dt
         y += 30.0 * sin(head) * dt
         path.append((x, y))
+        prey.append((px, py))
         if hypot(px - x, py - y) < 0.4:
             break
-    return dict(x="across", xunit="m", y="the hunter's path", yunit="m", line=path)
+    return dict(x="across", xunit="m", y="up", yunit="m", names=("hunter", "prey"), line=path, second=prey)
 
 
 # ---------------------------------------------------------------- forgetting

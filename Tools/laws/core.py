@@ -18,6 +18,15 @@
                     line=[(r, period(r * AU, Msun) / year) for r in a],
                     points=[(0.387, 0.2408), (1, 1), (30.07, 164.8)], source="NASA planetary fact sheet")
 
+A picture may have a second line on the same axes (names=("hunters", "prey"), second=[...]), and one number of the law a reader may turn:
+
+    @curve("kepler-newton", turn=dict(name="mass of the star", unit="Suns", values=(0.1, 0.3, 1, 3, 10), start=1,
+                                      tell=lambda M: ("one round at the Earth's distance", period(AU, M * Msun) / day, "days")))
+    def rounds(M=1): ...
+
+`values` are four to nine, in order, all inside what the law holds for; `start` is the one the book's own case has: with it the picture is
+the one that measurements belong to. `tell` says in words what the law foretells for each value: what, a number, its unit.
+
 Plain Python with math (numpy allowed). No file is read, nothing is fetched, no random numbers without a fixed seed.
 """
 from math import (pi, sqrt, exp, log, log2, log10, sin, cos, tan, asin, acos, atan, atan2, sinh, cosh, tanh, erf, erfc, gamma,
@@ -106,7 +115,7 @@ def march(rate, x0, t0, t1, n=1000):
     return out
 
 
-LAWS, CHECKS, CURVES = {}, {}, {}
+LAWS, CHECKS, CURVES, TURNS = {}, {}, {}, {}
 
 
 def _mark(table, id):
@@ -128,6 +137,9 @@ def check(id):
     return _mark(CHECKS, id)
 
 
-def curve(id):
-    """The law as a picture: a dict with x, xunit, y, yunit, line, and if there are any measured points, points and source."""
+def curve(id, turn=None):
+    """The law as a picture: a dict with x, xunit, y, yunit, line, and if there are any measured points, points and source; names and second
+    for a second line; turn: the one number of the law that a reader may turn (see above)."""
+    if turn is not None:
+        TURNS[id] = turn
     return _mark(CURVES, id)

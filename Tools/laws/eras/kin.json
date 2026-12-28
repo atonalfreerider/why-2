@@ -6,6 +6,16 @@
    "id": "hamilton",
    "name": "Help your own blood",
    "title": "Hamilton's rule of kin selection",
+   "words": [
+    "kinship bias",
+    "nepotism",
+    "relatives",
+    "family",
+    "brothers and cousins",
+    "altruism",
+    "selfish gene",
+    "inclusive fitness"
+   ],
    "who": "Hamilton 1964",
    "forms": [
     "selection",
@@ -90,6 +100,16 @@
    "id": "haplodiploid",
    "name": "Sisters closer than daughters",
    "title": "The haplodiploidy hypothesis and three to one",
+   "words": [
+    "ants",
+    "bees",
+    "wasps",
+    "social insects",
+    "queens",
+    "drones",
+    "workers",
+    "kinship"
+   ],
    "who": "Hamilton 1964; Trivers and Hare 1976",
    "forms": [
     "selection",
@@ -157,6 +177,16 @@
    "id": "caste-pareto",
    "name": "Shapes lie between the specialists",
    "title": "Pareto optimality and archetypes",
+   "words": [
+    "Pareto frontier",
+    "castes",
+    "roles",
+    "division of labour",
+    "division of labor",
+    "trade-offs",
+    "ants",
+    "body plans"
+   ],
    "who": "Shoval, Alon and others 2012",
    "forms": [
     "least",
@@ -233,6 +263,16 @@
    "id": "size-number",
    "name": "Many small or few large",
    "title": "The size-number trade-off (Smith-Fretwell)",
+   "words": [
+    "parental investment",
+    "high K",
+    "high r",
+    "high N",
+    "few or many children",
+    "eggs",
+    "offspring",
+    "litter size"
+   ],
    "who": "Lack 1947; Smith and Fretwell 1974",
    "forms": [
     "limit",
@@ -317,6 +357,15 @@
    "id": "parent-offspring",
    "name": "The child wants more than is given",
    "title": "Trivers's parent-offspring conflict",
+   "words": [
+    "parental investment",
+    "weaning",
+    "parenting",
+    "mother and child",
+    "siblings",
+    "sibling rivalry",
+    "begging"
+   ],
    "who": "Trivers 1974; Trivers and Hare 1976",
    "forms": [
     "game",
@@ -393,6 +442,15 @@
    "id": "harem-skew",
    "name": "The top male takes a large share",
    "title": "Priority-of-access model of male reproductive skew",
+   "words": [
+    "alpha male",
+    "harems",
+    "dominance",
+    "paternity",
+    "polygyny",
+    "chimpanzees",
+    "baboons"
+   ],
    "who": "Altmann 1962",
    "forms": [
     "game",
@@ -457,6 +515,15 @@
    "id": "hawk-dove",
    "name": "Fighters and yielders",
    "title": "The hawk-dove game and the evolutionarily stable strategy",
+   "words": [
+    "game theory",
+    "aggression",
+    "fighting",
+    "contests",
+    "conflict",
+    "territory",
+    "chicken game"
+   ],
    "who": "Maynard Smith and Price 1973",
    "forms": [
     "game",
@@ -531,6 +598,14 @@
    "id": "rank-order",
    "name": "Pecking orders run in a line",
    "title": "Linear dominance hierarchies",
+   "words": [
+    "hierarchy",
+    "ranks",
+    "status",
+    "hens",
+    "chickens",
+    "alpha"
+   ],
    "who": "Schjelderup-Ebbe 1922; Landau 1951",
    "forms": [
     "network",
@@ -600,6 +675,16 @@
    "id": "reciprocity",
    "name": "I help you if you help me",
    "title": "Direct reciprocity and the shadow of the future",
+   "words": [
+    "cooperation",
+    "prisoner's dilemma",
+    "tit for tat",
+    "game theory",
+    "trust",
+    "friendship",
+    "altruism",
+    "vampire bats"
+   ],
    "who": "Trivers 1971; Axelrod and Hamilton 1981",
    "forms": [
     "game",
@@ -679,6 +764,15 @@
    "id": "safety-in-numbers",
    "name": "Lost in the crowd",
    "title": "The dilution effect and the selfish herd",
+   "words": [
+    "safety in numbers",
+    "predators",
+    "flocks",
+    "schools of fish",
+    "swarms",
+    "insects",
+    "herds"
+   ],
    "who": "Hamilton 1971; Foster and Treherne 1981",
    "forms": [
     "chance",
@@ -755,6 +849,16 @@
    "id": "social-brain",
    "name": "A brain for about 150 friends",
    "title": "Dunbar's number and the social brain hypothesis",
+   "words": [
+    "neocortex",
+    "group size",
+    "number of friends",
+    "social network",
+    "relationships",
+    "primates",
+    "monkeys",
+    "apes"
+   ],
    "who": "Dunbar 1992, 1993",
    "forms": [
     "scaling",
@@ -839,6 +943,15 @@
    "id": "life-history-pace",
    "name": "Die late, grow up late",
    "title": "Charnov's life-history invariants",
+   "words": [
+    "maturity",
+    "puberty",
+    "childhood",
+    "lifespan",
+    "age at first birth",
+    "mortality",
+    "life expectancy"
+   ],
    "who": "Charnov 1993",
    "forms": [
     "scaling",

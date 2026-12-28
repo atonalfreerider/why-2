@@ -6,6 +6,15 @@
    "id": "cloud-collapse",
    "name": "How heavy a cold cloud can grow",
    "title": "The Bonnor-Ebert mass",
+   "words": [
+    "star formation",
+    "birth of stars",
+    "molecular clouds",
+    "dark clouds",
+    "nebulae",
+    "protostars",
+    "gravitational collapse"
+   ],
    "who": "Ebert 1955 and Bonnor 1956, after Jeans 1902",
    "forms": [
     "pull",
@@ -85,6 +94,14 @@
    "id": "hydrostatic-balance",
    "name": "How hot the middle of a star is",
    "title": "Hydrostatic balance",
+   "words": [
+    "core of the Sun",
+    "inside of the Sun",
+    "temperature of the Sun",
+    "pressure",
+    "gravity",
+    "why stars do not collapse"
+   ],
    "who": "Lane 1870; Emden 1907; Eddington 1926",
    "forms": [
     "balance",
@@ -172,6 +189,15 @@
    "id": "stefan-boltzmann",
    "name": "How much a warm ball glows",
    "title": "The Stefan-Boltzmann law",
+   "words": [
+    "luminosity",
+    "brightness of stars",
+    "size of stars",
+    "heat radiation",
+    "thermal radiation",
+    "red giants",
+    "Betelgeuse"
+   ],
    "who": "Josef Stefan 1879; Ludwig Boltzmann 1884",
    "forms": [
     "disorder",
@@ -261,6 +287,15 @@
    "id": "fusion-energy",
    "name": "Why the Sun can shine so long",
    "title": "Mass becomes energy: hydrogen fusion",
+   "words": [
+    "nuclear fusion",
+    "E=mc2",
+    "helium",
+    "sunlight",
+    "age of the Sun",
+    "neutrinos",
+    "fusion reactor"
+   ],
    "who": "Einstein 1905; Eddington 1920; Bethe 1939",
    "forms": [
     "symmetry"
@@ -346,6 +381,15 @@
    "id": "gamow-tunnel",
    "name": "How particles slip through a wall",
    "title": "Gamow's tunnelling",
+   "words": [
+    "quantum tunnelling",
+    "tunnel effect",
+    "alpha decay",
+    "radioactivity",
+    "radioactive decay",
+    "half-life",
+    "uranium"
+   ],
    "who": "George Gamow 1928; Gurney and Condon 1928",
    "forms": [
     "chance"
@@ -456,6 +500,14 @@
    "id": "mass-luminosity",
    "name": "Heavy stars shine more and die young",
    "title": "The mass-luminosity relation",
+   "words": [
+    "brightness of stars",
+    "lifetime of stars",
+    "main sequence",
+    "massive stars",
+    "red dwarfs",
+    "Sirius"
+   ],
    "who": "Hertzsprung and Russell; Eddington 1924",
    "forms": [
     "scaling"
@@ -536,6 +588,14 @@
    "id": "star-numbers",
    "name": "How many stars of each weight form",
    "title": "The initial mass function",
+   "words": [
+    "star masses",
+    "star formation",
+    "birth of stars",
+    "star clusters",
+    "red dwarfs",
+    "massive stars"
+   ],
    "who": "Edwin Salpeter 1955; Kroupa 2001; Chabrier 2003",
    "forms": [
     "scaling",
@@ -616,6 +676,14 @@
    "id": "eddington-limit",
    "name": "The brightest a body can steadily be",
    "title": "The Eddington limit",
+   "words": [
+    "radiation pressure",
+    "brightest stars",
+    "quasars",
+    "X-ray bursts",
+    "accretion",
+    "growth of black holes"
+   ],
    "who": "Arthur Eddington, 1920s",
    "forms": [
     "balance"
@@ -714,6 +782,14 @@
    "id": "chandrasekhar",
    "name": "The heaviest white dwarf",
    "title": "The Chandrasekhar limit",
+   "words": [
+    "white dwarfs",
+    "star collapse",
+    "dead stars",
+    "type Ia supernovae",
+    "electron degeneracy pressure",
+    "Sirius B"
+   ],
    "who": "Subrahmanyan Chandrasekhar 1931",
    "forms": [
     "balance"
@@ -798,6 +874,16 @@
    "id": "core-collapse",
    "name": "When a star's heart falls in",
    "title": "Core-collapse supernova",
+   "words": [
+    "star collapse",
+    "collapsing star",
+    "supernovae",
+    "exploding stars",
+    "death of a star",
+    "neutron stars",
+    "neutrinos",
+    "SN 1987A"
+   ],
    "who": "Baade and Zwicky 1934; Colgate and White 1966",
    "forms": [
     "pull",
@@ -878,6 +964,14 @@
    "id": "neutron-star-limit",
    "name": "The heaviest neutron star",
    "title": "The Tolman-Oppenheimer-Volkoff limit",
+   "words": [
+    "neutron stars",
+    "pulsars",
+    "star collapse",
+    "dense matter",
+    "birth of black holes",
+    "TOV limit"
+   ],
    "who": "Tolman, Oppenheimer and Volkoff 1939",
    "forms": [
     "balance",
@@ -972,6 +1066,15 @@
    "id": "schwarzschild",
    "name": "When nothing gets out any more",
    "title": "The Schwarzschild radius and the shadow",
+   "words": [
+    "black holes",
+    "Event Horizon Telescope",
+    "Sagittarius A*",
+    "escape velocity",
+    "star collapse",
+    "singularity",
+    "general relativity"
+   ],
    "who": "Karl Schwarzschild 1916",
    "forms": [
     "pull"
@@ -1065,6 +1168,16 @@
    "id": "hoyle-state",
    "name": "The rung that carbon needed",
    "title": "The Hoyle state of carbon-12",
+   "words": [
+    "triple alpha",
+    "helium burning",
+    "origin of carbon",
+    "origin of the elements",
+    "nucleosynthesis",
+    "red giants",
+    "fine-tuning",
+    "anthropic principle"
+   ],
    "who": "Fred Hoyle 1953; found by Ward Whaling's group",
    "forms": [
     "disorder",

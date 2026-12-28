@@ -3,6 +3,15 @@
  "id": "coulomb",
  "name": "How charges push and pull",
  "title": "Coulomb's law",
+ "words": [
+  "electric charge",
+  "electric force",
+  "charge of the ion",
+  "ions",
+  "static electricity",
+  "protons and electrons",
+  "why atoms do not fly apart"
+ ],
  "who": "Coulomb 1785; Cavendish before him",
  "forms": [
   "pull"
@@ -104,6 +113,14 @@
  "id": "strong-coupling",
  "name": "The strong force weakens up close",
  "title": "The running of the strong coupling (asymptotic freedom)",
+ "words": [
+  "quarks",
+  "gluons",
+  "strong nuclear force",
+  "QCD",
+  "quantum chromodynamics",
+  "colour charge"
+ ],
  "who": "Gross and Wilczek; Politzer, 1973",
  "forms": [
   "scaling"
@@ -196,6 +213,15 @@
  "id": "confinement",
  "name": "Why a quark is never alone",
  "title": "The Cornell potential: confinement of quarks",
+ "words": [
+  "strong force",
+  "strong nuclear force",
+  "free quarks",
+  "gluons",
+  "mesons",
+  "protons and neutrons",
+  "QCD"
+ ],
  "who": "Eichten and others 1975-1980; Wilson 1974",
  "forms": [
   "pull"
@@ -289,6 +315,14 @@
  "id": "mass-from-energy",
  "name": "Mass is energy held together",
  "title": "Mass-energy equivalence",
+ "words": [
+  "E=mc2",
+  "rest energy",
+  "nuclear energy",
+  "relativity",
+  "where mass comes from",
+  "weight"
+ ],
  "who": "Einstein 1905",
  "forms": [
   "symmetry"
@@ -374,6 +408,14 @@
  "id": "residual-strong-force",
  "name": "How far the nuclear glue reaches",
  "title": "Yukawa's law: force carried by the pion",
+ "words": [
+  "strong force",
+  "strong nuclear force",
+  "mesons",
+  "atomic nucleus",
+  "protons and neutrons",
+  "why atoms do not fly apart"
+ ],
  "who": "Yukawa 1935",
  "forms": [
   "pull"
@@ -472,6 +514,15 @@
  "id": "nuclear-binding",
  "name": "What holds a nucleus, and when not",
  "title": "The liquid-drop mass formula",
+ "words": [
+  "binding energy",
+  "nuclear fission",
+  "nuclear fusion",
+  "atomic nucleus",
+  "iron",
+  "uranium",
+  "superheavy elements"
+ ],
  "who": "Weizsäcker 1935; Bethe and Bacher 1936",
  "forms": [
   "balance",
@@ -589,6 +640,14 @@
  "id": "atom-size",
  "name": "Why electrons do not fall in",
  "title": "The size of an atom: uncertainty against attraction",
+ "words": [
+  "atoms",
+  "Bohr radius",
+  "hydrogen",
+  "electron shells",
+  "orbitals",
+  "why matter is solid"
+ ],
  "who": "Bohr 1913; Heisenberg 1927; Pauli 1925",
  "forms": [
   "least",
@@ -686,6 +745,14 @@
  "id": "time-temperature",
  "name": "How fast the young universe cooled",
  "title": "Time and temperature in the age of radiation",
+ "words": [
+  "early universe",
+  "Big Bang",
+  "first second",
+  "cooling of the universe",
+  "neutrinos",
+  "expansion of space"
+ ],
  "who": "Gamow, Alpher and Herman, 1948",
  "forms": [
   "pull",
@@ -807,6 +874,14 @@
  "id": "helium-fraction",
  "name": "A quarter of it became helium",
  "title": "Big Bang nucleosynthesis of helium-4",
+ "words": [
+  "first three minutes",
+  "origin of the elements",
+  "light elements",
+  "neutrons",
+  "neutron lifetime",
+  "hydrogen"
+ ],
  "who": "Alpher, Bethe, Gamow 1948; Peebles 1966",
  "forms": [
   "disorder",
@@ -885,6 +960,14 @@
  "id": "deuterium-left",
  "name": "The heavy hydrogen that was left",
  "title": "Primordial deuterium",
+ "words": [
+  "heavy water",
+  "Big Bang nucleosynthesis",
+  "light elements",
+  "ordinary matter",
+  "baryon density",
+  "quasars"
+ ],
  "who": "Wagoner, Fowler, Hoyle 1967; Reeves and others 1973",
  "forms": [
   "chase",
@@ -959,6 +1042,13 @@
  "id": "lithium-seven",
  "name": "The lithium that is not there",
  "title": "The primordial lithium problem",
+ "words": [
+  "Big Bang nucleosynthesis",
+  "light elements",
+  "old stars",
+  "halo stars",
+  "Spite plateau"
+ ],
  "who": "Spite and Spite 1982; Cyburt, Fields, Olive 2008",
  "forms": [
   "chase",
@@ -1031,6 +1121,14 @@
  "id": "matter-radiation",
  "name": "When matter began to outweigh light",
  "title": "Matter-radiation equality",
+ "words": [
+  "dark matter",
+  "early universe",
+  "radiation era",
+  "matter era",
+  "photons",
+  "density of the universe"
+ ],
  "who": "Standard hot Big Bang model",
  "forms": [
   "scaling"
@@ -1112,6 +1210,15 @@
  "id": "recombination",
  "name": "When the first atoms formed",
  "title": "Saha's equation and Peebles' recombination",
+ "words": [
+  "cosmic microwave background",
+  "last scattering",
+  "ionisation",
+  "plasma",
+  "hydrogen",
+  "first light",
+  "transparent universe"
+ ],
  "who": "Saha 1920; Peebles 1968; Zeldovich and others 1968",
  "forms": [
   "disorder",
@@ -1229,6 +1336,14 @@
  "id": "sound-horizon",
  "name": "The ripple left in the galaxies",
  "title": "The sound horizon (baryon acoustic oscillations)",
+ "words": [
+  "BAO",
+  "standard ruler",
+  "sound waves",
+  "galaxy survey",
+  "large-scale structure",
+  "cosmic microwave background"
+ ],
  "who": "Peebles and Yu 1970; Sunyaev and Zeldovich 1970",
  "forms": [
   "spread"

@@ -6,6 +6,16 @@
    "id": "lotka-volterra",
    "name": "Hunter and hunted go round",
    "title": "Predator and prey cycles (Lotka-Volterra equations)",
+   "words": [
+    "predators",
+    "food chain",
+    "hare and lynx",
+    "fox and rabbit",
+    "wolves",
+    "population cycles",
+    "boom and bust",
+    "ecosystem"
+   ],
    "who": "Lotka 1925; Volterra 1926",
    "forms": [
     "chase"
@@ -89,6 +99,16 @@
    "id": "functional-response",
    "name": "A hunter can only eat so fast",
    "title": "Holling's type II functional response",
+   "words": [
+    "predators",
+    "prey",
+    "hunting",
+    "foraging",
+    "appetite",
+    "handling time",
+    "feeding rate",
+    "disc equation"
+   ],
    "who": "Holling 1959",
    "forms": [
     "limit"
@@ -167,6 +187,16 @@
    "id": "trophic-tenth",
    "name": "Each step up keeps about a tenth",
    "title": "Trophic transfer efficiency (the ten per cent rule)",
+   "words": [
+    "food chain",
+    "food web",
+    "food pyramid",
+    "apex predators",
+    "herbivores",
+    "plankton",
+    "energy flow",
+    "ten percent rule"
+   ],
    "who": "Lindeman 1942; Pauly and Christensen 1995",
    "forms": [
     "limit",
@@ -246,6 +276,14 @@
    "id": "predator-prey-mass",
    "name": "Prey weight sets the hunters",
    "title": "Carnivore abundance per prey biomass",
+   "words": [
+    "predators",
+    "food chain",
+    "tigers",
+    "lions",
+    "wolves",
+    "nature reserve"
+   ],
    "who": "Carbone and Gittleman 2002",
    "forms": [
     "scaling",
@@ -319,6 +357,16 @@
    "id": "competitive-exclusion",
    "name": "The one that needs least wins",
    "title": "Competitive exclusion and the R* rule",
+   "words": [
+    "competition",
+    "competitors",
+    "rivals",
+    "niche",
+    "scarce resources",
+    "limiting nutrient",
+    "coexistence",
+    "plankton"
+   ],
    "who": "Gause 1934; Tilman 1982",
    "forms": [
     "selection",
@@ -397,6 +445,16 @@
    "id": "epidemic",
    "name": "Who must be immune",
    "title": "SIR epidemic model and the herd threshold",
+   "words": [
+    "diseases",
+    "virus",
+    "covid",
+    "pandemic",
+    "herd immunity",
+    "vaccines",
+    "flu vaccination",
+    "R0"
+   ],
    "who": "Kermack and McKendrick 1927",
    "forms": [
     "network",
@@ -470,6 +528,15 @@
    "id": "species-area",
    "name": "Bigger islands hold more kinds",
    "title": "The species-area power law",
+   "words": [
+    "biodiversity",
+    "extinction",
+    "habitat loss",
+    "island biogeography",
+    "rainforest",
+    "number of species",
+    "conservation"
+   ],
    "who": "Arrhenius 1921; Preston 1962; MacArthur and Wilson 1967",
    "forms": [
     "scaling",
@@ -549,6 +616,14 @@
    "id": "abundance-size",
    "name": "Big animals are few",
    "title": "Damuth's rule of abundance and body size",
+   "words": [
+    "population density",
+    "how many animals",
+    "body mass",
+    "energy equivalence",
+    "mice and elephants",
+    "rarity"
+   ],
    "who": "Damuth 1981",
    "forms": [
     "scaling",
@@ -617,6 +692,15 @@
    "id": "metabolic-temperature",
    "name": "Warmer bodies live faster",
    "title": "Metabolic theory: the Boltzmann-Arrhenius factor",
+   "words": [
+    "metabolism",
+    "temperature",
+    "cold-blooded",
+    "warm-blooded",
+    "Q10",
+    "global warming",
+    "activation energy"
+   ],
    "who": "Gillooly, Brown, West, Savage and Charnov 2001",
    "forms": [
     "scaling",
@@ -706,6 +790,16 @@
    "id": "pace-of-life",
    "name": "Small breeds fast, big breeds slow",
    "title": "Maximum growth rate and body size",
+   "words": [
+    "population growth",
+    "high K",
+    "high r",
+    "r-selected",
+    "K-selected",
+    "many or few children",
+    "reproduction rate",
+    "generation time"
+   ],
    "who": "Fenchel 1974; Pianka 1970 (r and K)",
    "forms": [
     "scaling",
@@ -784,6 +878,13 @@
    "id": "patch-leaving",
    "name": "When to move on",
    "title": "Charnov's marginal value theorem",
+   "words": [
+    "optimal foraging",
+    "bees",
+    "diminishing returns",
+    "when to quit",
+    "exploration"
+   ],
    "who": "Charnov 1976",
    "forms": [
     "least",
@@ -860,6 +961,15 @@
    "id": "stability-complexity",
    "name": "Big tangled webs should break",
    "title": "May's stability criterion for random webs",
+   "words": [
+    "ecosystems",
+    "food web",
+    "networks",
+    "collapse",
+    "resilience",
+    "biodiversity",
+    "microbiome"
+   ],
    "who": "May 1972",
    "forms": [
     "network",
@@ -941,6 +1051,16 @@
    "id": "human-share",
    "name": "Our share of all that grows",
    "title": "Human appropriation of net primary production",
+   "words": [
+    "land use",
+    "farming",
+    "ecological footprint",
+    "HANPP",
+    "biosphere",
+    "photosynthesis",
+    "resource use",
+    "sustainability"
+   ],
    "who": "Vitousek and others 1986; Haberl and others 2007",
    "forms": [
     "growth"

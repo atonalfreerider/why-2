@@ -1,5 +1,6 @@
 """Galaxies gather. SI units inside; conversions are written out where a number leaves a function."""
 from core import *
+from functools import lru_cache
 
 H0_P, OM, OB_H2 = 67.36, 0.3153, 0.02237    # Planck 2018: Hubble rate (km/s/Mpc), share of matter, share of atoms times h^2
 NS, SIG8, TCMB = 0.9649, 0.8111, 2.7255     # Planck 2018: tilt and size of the first ripples; warmth of the oldest light
@@ -38,14 +39,18 @@ def smoothing_at_z24():
     return jeans_length(T, rho) * (1 + z) / kpc
 
 
-@curve("jeans-mass")
-def mass_through_time():
-    line = []
-    for z in logspace(10, 3000, 50):
-        T = TCMB * (1 + z) if z > 150 else TCMB * 151 * ((1 + z) / 151)**2     # gas follows the light until z~150
-        mu = 1.22                                                             # neutral gas
-        rho = OM * rho_crit() * (1 + z)**3
-        line.append((1 + z, jeans_mass(T, rho, mu) / Msun))
+def smallest_cloud(z, warmth=1):
+    """Solar masses of the smallest cloud that falls in at stretch z, in even gas; warmth: against that of gas nothing has heated."""
+    T = TCMB * (1 + z) if z > 150 else TCMB * 151 * ((1 + z) / 151)**2         # gas follows the light until z~150
+    mu = 1.22                                                                 # neutral gas
+    rho = OM * rho_crit() * (1 + z)**3
+    return jeans_mass(T * warmth, rho, mu) / Msun
+
+
+@curve("jeans-mass", turn=dict(name="warmth of the gas", unit="times the usual", values=(0.5, 1, 2, 5, 10), start=1,
+                               tell=lambda warmth: ("smallest cloud to fall in, 180 million years after the start", smallest_cloud(20, warmth), "Suns")))
+def mass_through_time(warmth=1):
+    line = [(1 + z, smallest_cloud(z, warmth)) for z in logspace(10, 3000, 50)]
     return dict(x="1 + redshift (earlier is to the right)", xunit="", y="smallest cloud that falls in", yunit="solar masses",
                 logx=True, logy=True, line=line)
 
@@ -98,6 +103,7 @@ def _var(R_Mpc, n=1200):
     return integrate(f, log(1e-5), log(60 / R_Mpc), n)
 
 
+@lru_cache(maxsize=None)
 def sigma_of_mass(M_sun):
     """How uneven the early matter was on the scale that holds the mass M (solar masses), carried to today."""
     rho = OM * rho_crit() / (Msun / Mpc**3)
@@ -128,10 +134,10 @@ def nfw_virial_over_200(c=4.0):
     return m(y) / m(c)
 
 
-def share_inside_r200(M200_sun):
-    """Share of all matter that lies inside r200 of clumps with M200 above the given mass."""
+def share_inside_r200(M200_sun, lumps=1):
+    """Share of all matter that lies inside r200 of clumps with M200 above the given mass; lumps: how uneven the first light was, against ours."""
     ratio = nfw_virial_over_200()
-    return share_above(sigma_of_mass(M200_sun * ratio)) / ratio
+    return share_above(sigma_of_mass(M200_sun * ratio) * lumps) / ratio
 
 
 @check("halo-numbers")
@@ -139,10 +145,11 @@ def matter_in_clusters():
     return 100 * share_inside_r200(1e14)
 
 
-@curve("halo-numbers")
-def shares():
+@curve("halo-numbers", turn=dict(name="lumpiness of the first light", unit="times ours", values=(0.6, 0.8, 1, 1.2, 1.5), start=1,
+                                 tell=lambda lumps: ("of all matter, big clusters of galaxies hold", 100 * share_inside_r200(1e14, lumps), "in 100")))
+def shares(lumps=1):
     return dict(x="clump heavier than", xunit="solar masses", y="share of all matter inside such clumps", yunit="per cent",
-                logx=True, logy=True, line=[(M, 100 * share_inside_r200(M)) for M in logspace(1e11, 2e15, 24)],
+                logx=True, logy=True, line=[(M, 100 * share_inside_r200(M, lumps)) for M in logspace(1e11, 2e15, 24)],
                 points=[(1e13, 14.0), (1e14, 4.4)],
                 source="Boehringer, Chon and Fukugita 2017, REFLEX II galaxy clusters, arXiv:1708.02449")
 
@@ -201,10 +208,12 @@ def best_halo():
     return largest_cooling_mass() / Msun / 1e12
 
 
-@curve("gas-cooling")
-def cool_or_not():
-    return dict(x="mass of the dark clump", xunit="solar masses", y="cooling time over falling time", yunit="", logx=True,
-                logy=True, line=[(m, cool_over_fall(m * Msun)) for m in logspace(1e10, 1e15, 40)])
+@curve("gas-cooling", turn=dict(name="heavy elements in the gas", unit="times the Sun's share", values=(0.03, 0.1, 0.3, 1), start=0.1,
+                                tell=lambda Z: ("heaviest clump whose gas can still cool", largest_cooling_mass(Z=Z) / Msun, "Suns")))
+def cool_or_not(Z=0.1):
+    clumps = logspace(1e10, 1e15, 40)
+    return dict(x="mass of the dark clump", xunit="solar masses", y="time the gas takes, falling in = 1", yunit="", logx=True, logy=True,
+                names=("to cool", "to fall in"), line=[(m, cool_over_fall(m * Msun, Z=Z)) for m in clumps], second=[(m, 1.0) for m in clumps])
 
 
 # ---- how fast a galaxy turns --------------------------------------------------------------------------------------------
@@ -231,14 +240,24 @@ def andromeda():
     return flat_speed(ANDROMEDA) / 1e3
 
 
-@curve("rotation-curve")
-def andromeda_curve():
-    def seen(r_kpc, h=5.0):                       # a rough round stand-in for how the seen matter lies
-        x = r_kpc / h
-        return ANDROMEDA * (1 - (1 + x) * exp(-x))
+def seen_inside(r_kpc, h=5.0):
+    """Andromeda's stars and gas within r: a rough round stand-in for how the seen matter lies."""
+    x = r_kpc / h
+    return ANDROMEDA * (1 - (1 + x) * exp(-x))
+
+
+def circling(r_kpc, unseen=0):
+    """km/s by Newton; unseen: matter nobody sees within 30 kpc, against the seen. It lies so that its share grows evenly with the distance,
+    as a halo must that keeps the outer speed level."""
+    return newton_speed(seen_inside(r_kpc) + unseen * ANDROMEDA * r_kpc / 30, r_kpc * kpc) / 1e3
+
+
+@curve("rotation-curve", turn=dict(name="unseen matter within this picture", unit="times the seen", values=(0, 0.5, 1, 1.5, 2), start=0,
+                                   tell=lambda unseen: ("speed of the gas at the rim of this picture (229 is measured)", circling(30, unseen), "km a second")))
+def andromeda_curve(unseen=0):
     return dict(x="distance from the middle of Andromeda", xunit="kpc",
-                y="speed (line: Newton with seen matter only, roughly; points: measured)", yunit="km/s",
-                line=[(r, newton_speed(seen(r), r * kpc) / 1e3) for r in linspace(2, 30, 40)],
+                y="speed (line: Newton with the matter counted, roughly; points: measured)", yunit="km/s",
+                line=[(r, circling(r, unseen)) for r in linspace(2, 30, 40)],
                 points=[(5.71, 221.6), (7.61, 241.7), (9.90, 259.0), (11.42, 265.9), (13.70, 260.8), (15.99, 266.1),
                         (18.27, 257.1), (20.56, 245.9), (22.84, 233.1), (25.13, 226.9), (27.41, 230.1), (29.32, 228.8)],
                 source="Chemin, Carignan and Foster 2009, table 5, arXiv:0909.3846")
@@ -340,11 +359,26 @@ def local_group():
     return timing_mass(*ANDROMEDA_NOW) / Msun / 1e12
 
 
-@curve("galaxy-merger")
-def the_way_in():
+TOGETHER = timing_mass(*ANDROMEDA_NOW) / Msun / 1e12
+
+
+def _their_orbit(mass):
+    """The path of the two, from today's distance and speeds, if both together weigh mass million million Suns."""
     r, vr, vt, age = ANDROMEDA_NOW
-    M = timing_mass(r, vr, vt, age)
-    a, ecc, eta0, t0 = _orbit(M, r, vr, vt)
+    M = timing_mass(r, vr, vt, age) if mass == TOGETHER else mass * 1e12 * Msun
+    return M, *_orbit(M, r, vr, vt)
+
+
+def closest_again(mass):
+    """Seconds from now to the next closest passage of two points."""
+    M, a, ecc, eta0, t0 = _their_orbit(mass)
+    return 2 * pi * sqrt(a**3 / (G * M)) - t0
+
+
+@curve("galaxy-merger", turn=dict(name="mass of both together", unit="trillion Suns", values=(2, 2.5, 3, TOGETHER, 5, 6), start=TOGETHER,
+                                  tell=lambda mass: ("without friction they come closest again in", closest_again(mass) / Gyr, "billion years")))
+def the_way_in(mass=TOGETHER):
+    M, a, ecc, eta0, t0 = _their_orbit(mass)
     n = sqrt(a**3 / (G * M))
     line = []
     for eta in linspace(0.25, 2 * pi + 0.0, 80):          # up to the next closest passage, without friction

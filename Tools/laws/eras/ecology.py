@@ -41,12 +41,19 @@ def quarter_round():
     return lag(1.0, 1.0)
 
 
-@curve("lotka-volterra")
-def two_waves():
-    row = _cycle(1.0, 1.0, kick=0.5, rounds=3, per_round=60)
+def _round(a, d, kick=0.5):
+    """How long one round lasts, from one peak of the prey to the next."""
+    prey = _peaks(_cycle(a, d, kick), 0)
+    return prey[1] - prey[0]
+
+
+@curve("lotka-volterra", turn=dict(name="deaths among hunters who find nothing", unit="times the growth of the prey", values=(0.25, 0.5, 1, 2, 4), start=1,
+                                   tell=lambda d: ("one round of both", _round(1.0, d) / _round(1.0, 1.0), "of the plain round")))
+def two_waves(d=1):
     T = 2 * pi
-    return dict(x="time", xunit="rounds", y="hunters", yunit="times their resting number",
-                line=[(t / T, x[1]) for t, x in row])
+    row = march(lambda t, x: [x[0] * (1 - x[1]), d * x[1] * (x[0] - 1)], [1.5, 1.0], 0.0, 3 * T, 240)
+    return dict(x="time", xunit="rounds", y="how many", yunit="times their resting number", names=("hunters", "prey"),
+                line=[(t / T, x[1]) for t, x in row], second=[(t / T, x[0]) for t, x in row])
 
 
 # --- functional-response --------------------------------------------------------------------------------------------------------
@@ -65,9 +72,10 @@ def handling_share_at_the_ceiling():
     return 100 * h * intake(N, a, h)
 
 
-@curve("functional-response")
-def ceiling():
-    a, h = 1.0, 0.2
+@curve("functional-response", turn=dict(name="time to handle one prey", unit="seconds", values=(3, 6, 12, 30, 60), start=12,
+                                        tell=lambda seconds: ("eaten in an hour where a searching hunter meets ten prey a minute", 60 * intake(10, 1.0, seconds / 60), "prey")))
+def ceiling(seconds=12):
+    a, h = 1.0, seconds / 60
     return dict(x="prey around", xunit="in the area searched per minute", y="prey eaten", yunit="per minute",
                 line=[(N, intake(N, a, h)) for N in linspace(0, 60, 40)])
 
@@ -84,10 +92,11 @@ def one_step():
     return production(100.0, 0.10, 2)                       # 0.10: the usual round figure (Lindeman 1942; Pauly and Christensen 1995)
 
 
-@curve("trophic-tenth")
-def pyramid():
+@curve("trophic-tenth", turn=dict(name="share that each step hands on", unit="in 100", values=(3, 5, 10, 15, 20), start=10,
+                                  tell=lambda e: ("plants it takes for one kilogram of a hunter three steps up", 1 / production(1.0, e / 100, 4), "kilograms")))
+def pyramid(e=10):
     return dict(x="step of the food chain", xunit="1 = plants", y="production", yunit="plants = 100", logy=True,
-                line=[(n, production(100.0, 0.10, n)) for n in linspace(1, 5, 30)])
+                line=[(n, production(100.0, e / 100, n)) for n in linspace(1, 5, 30)])
 
 
 # --- predator-prey-mass ---------------------------------------------------------------------------------------------------------
@@ -140,10 +149,19 @@ def lowest_rstar_wins():
     return 100 * won / pairs
 
 
-@curve("competitive-exclusion")
-def loser_fades():
-    row = _chemostat([(0.5, 1.0), (2.0, 1.2)], days=80, n=400)[::8]
-    return dict(x="time", xunit="days", y="numbers of the kind that loses", yunit="food units held", line=[(t, x[2]) for t, x in row])
+def halved_every(K, D=0.25):
+    """Days in which the loser (half its best growth at the food level K, top rate 1.2) is halved, once the winner (0.5 and 1.0) keeps
+    the food down at its own R*. Below K = 0.63 the loser would be the winner."""
+    food = rstar(0.5, D, 1.0)
+    return log(2) / (D - 1.2 * food / (K + food))
+
+
+@curve("competitive-exclusion", turn=dict(name="food the loser needs for half its best growth", unit="units, the winner 0.5", values=(0.7, 1, 2, 4, 8), start=2,
+                                          tell=lambda K: ("once the food is eaten down, the loser is halved every", halved_every(K), "days")))
+def loser_fades(K=2.0):
+    row = _chemostat([(0.5, 1.0), (K, 1.2)], days=80, n=400)[::8]
+    return dict(x="time", xunit="days", y="numbers of each kind", yunit="food units held", names=("the one that loses", "the one that wins"),
+                line=[(t, x[2]) for t, x in row], second=[(t, x[1]) for t, x in row])
 
 
 # --- epidemic -------------------------------------------------------------------------------------------------------------------
@@ -165,10 +183,17 @@ def boarding_school():
     return 763 * final_share(5.0)
 
 
-@curve("epidemic")
-def share_against_r0():
-    return dict(x="cases caused by the first case", xunit="R0", y="share that falls ill", yunit="per 100",
-                line=[(r, 100 * final_share(r)) for r in linspace(1.05, 8, 60)])
+def ill_of_100(R0, immune=0):
+    """The same when so many of 100 are immune before it starts: only the rest can catch it, so each case makes fewer new ones."""
+    rest = 1 - immune / 100
+    return 100 * rest * final_share(R0 * rest)
+
+
+@curve("epidemic", turn=dict(name="immune before it starts", unit="of 100", values=(0, 20, 40, 60, 80), start=0,
+                             tell=lambda immune: ("fall ill where one case could infect three others", ill_of_100(3, immune), "of 100")))
+def share_against_r0(immune=0):
+    return dict(x="cases one case makes where nobody is immune", xunit="R0", y="share that falls ill", yunit="per 100",
+                line=[(r, ill_of_100(r, immune)) for r in linspace(1.05 / (1 - immune / 100), 8, 60)])
 
 
 # --- species-area ---------------------------------------------------------------------------------------------------------------
@@ -183,10 +208,11 @@ def island_plants_power():
     return log(species(1000.0) / species(10.0)) / log(100.0)
 
 
-@curve("species-area")
-def kinds_and_area():
+@curve("species-area", turn=dict(name="power to which the area is raised", unit="", values=(0.2, 0.23, 0.262, 0.29, 0.32, 0.35), start=0.262,
+                                 tell=lambda z: ("an island a hundred times larger holds", species(100.0, z=z), "times as many kinds")))
+def kinds_and_area(z=0.262):
     return dict(x="area", xunit="times the smallest island", y="kinds", yunit="times those on the smallest", logx=True, logy=True,
-                line=[(a, species(a)) for a in logspace(1, 1e6, 30)])
+                line=[(a, species(a, z=z)) for a in logspace(1, 1e6, 30)])
 
 
 # --- abundance-size -------------------------------------------------------------------------------------------------------------
@@ -201,10 +227,11 @@ def power_across_all_cells():
     return log(abundance(1e3) / abundance(1e-3)) / log(1e6)
 
 
-@curve("abundance-size")
-def fewer_when_bigger():
+@curve("abundance-size", turn=dict(name="power to which the weight is raised", unit="", values=(-1, -0.9, -0.75, -0.6, -0.5), start=-0.75,
+                                   tell=lambda k: ("a kind ten times heavier is rarer by", 1 / abundance(10.0, k=k), "times")))
+def fewer_when_bigger(k=-0.75):
     return dict(x="body weight", xunit="kg", y="animals on the same area", yunit="times those of 1 kg", logx=True, logy=True,
-                line=[(m, abundance(m)) for m in logspace(0.01, 5000, 30)])
+                line=[(m, abundance(m, k=k)) for m in logspace(0.01, 5000, 30)])
 
 
 # --- metabolic-temperature ------------------------------------------------------------------------------------------------------
@@ -221,11 +248,12 @@ def activation_energy():
     return -kB * log(metabolism(1, T2) / metabolism(1, T1)) / (1 / T2 - 1 / T1) / eV
 
 
-@curve("metabolic-temperature")
-def warmer_faster():
-    base = metabolism(1, 293.15)
+@curve("metabolic-temperature", turn=dict(name="energy barrier", unit="electronvolts", values=(0.55, 0.65, 0.75, 0.85, 1), start=0.65,
+                                          tell=lambda E: ("life at 30 degrees against life at 20", metabolism(1, 303.15, E=E) / metabolism(1, 293.15, E=E), "times as fast")))
+def warmer_faster(E=0.65):
+    base = metabolism(1, 293.15, E=E)
     return dict(x="temperature of the body", xunit="degrees C", y="rate of living", yunit="times the rate at 20 degrees",
-                line=[(t, metabolism(1, t + 273.15) / base) for t in linspace(0, 40, 41)])
+                line=[(t, metabolism(1, t + 273.15, E=E) / base) for t in linspace(0, 40, 41)])
 
 
 # --- pace-of-life ---------------------------------------------------------------------------------------------------------------
@@ -269,12 +297,13 @@ def share_of_best_rate():
     return 100 * _take(n) / (travel + n * per_take) / top
 
 
-@curve("patch-leaving")
-def longer_way_longer_stay():
+@curve("patch-leaving", turn=dict(name="the first taking gives 306, each later one less by", unit="microlitres", values=(10, 15, 19, 25, 40), start=19,
+                                  tell=lambda fall: ("best number of takings, with 5.5 seconds to the next patch", best_stay(5.5, fall=fall), "")))
+def longer_way_longer_stay(fall=19.0):
     def t_best(T, per_take=1.4):
         # the tangent rule with the takings smoothed: gain of the next taking = mean rate so far
-        g = lambda t: 306.0 * t / per_take - 19.0 * (t / per_take) * (t / per_take - 1) / 2
-        dg = lambda t: (306.0 - 19.0 * (t / per_take - 0.5)) / per_take
+        g = lambda t: 306.0 * t / per_take - fall * (t / per_take) * (t / per_take - 1) / 2
+        dg = lambda t: (306.0 - fall * (t / per_take - 0.5)) / per_take
         return solve(lambda t: dg(t) * (t + T) - g(t), 1e-6, 16 * per_take, 60)
     return dict(x="time to the next patch", xunit="s", y="time to stay", yunit="s",
                 line=[(T, t_best(T)) for T in linspace(0.5, 10.5, 30)])

@@ -6,6 +6,15 @@
    "id": "moore",
    "name": "Chips double every two years",
    "title": "Moore's law",
+   "words": [
+    "transistors",
+    "microchips",
+    "processors",
+    "semiconductors",
+    "integrated circuits",
+    "computers",
+    "exponential growth"
+   ],
    "who": "G. Moore 1965; revised 1975",
    "forms": [
     "growth"
@@ -102,6 +111,16 @@
    "id": "scaling-laws",
    "name": "Bigger models err less, by a curve",
    "title": "Neural scaling laws",
+   "words": [
+    "artificial intelligence",
+    "AI models",
+    "language models",
+    "Chinchilla",
+    "training data",
+    "deep learning",
+    "neural networks",
+    "machine learning"
+   ],
    "who": "Hestness 2017; Kaplan 2020; Hoffmann and others 2022",
    "forms": [
     "scaling"
@@ -206,6 +225,15 @@
    "id": "task-length",
    "name": "Machines manage ever longer tasks",
    "title": "The time-horizon trend (METR)",
+   "words": [
+    "AI agents",
+    "automation",
+    "autonomy",
+    "artificial intelligence",
+    "software engineering",
+    "doubling time",
+    "jobs"
+   ],
    "who": "Kwa, West and others (METR) 2025",
    "forms": [
     "growth"
@@ -300,6 +328,15 @@
    "id": "price-of-thought",
    "name": "The same answer gets ever cheaper",
    "title": "The falling price of a level of AI",
+   "words": [
+    "tokens",
+    "language models",
+    "artificial intelligence",
+    "AI prices",
+    "cost of intelligence",
+    "inference",
+    "LLMs"
+   ],
    "who": "Epoch AI and others, 2024 to 2026",
    "forms": [
     "growth"
@@ -385,6 +422,14 @@
    "id": "landauer",
    "name": "Forgetting costs heat",
    "title": "Landauer's principle",
+   "words": [
+    "erasing a bit",
+    "information",
+    "Maxwell's demon",
+    "reversible computing",
+    "entropy",
+    "thermodynamics of computing"
+   ],
    "who": "R. Landauer 1961",
    "forms": [
     "information",
@@ -456,6 +501,15 @@
    "id": "rebound",
    "name": "Cheaper to use, so more is used",
    "title": "Jevons' rebound effect",
+   "words": [
+    "Jevons paradox",
+    "elasticity",
+    "energy efficiency",
+    "saving energy",
+    "coal",
+    "consumption",
+    "demand"
+   ],
    "who": "W. S. Jevons 1865",
    "forms": [
     "scaling",
@@ -545,6 +599,15 @@
    "id": "weak-link",
    "name": "The slow part decides",
    "title": "Amdahl's law; weak links",
+   "words": [
+    "bottlenecks",
+    "parallel computing",
+    "critical path",
+    "automation",
+    "O-ring",
+    "productivity",
+    "weakest link"
+   ],
    "who": "G. Amdahl 1967; Aghion, Jones, Jones 2017",
    "forms": [
     "limit"
@@ -626,6 +689,14 @@
    "id": "task-automation",
    "name": "Which work the machines take over",
    "title": "The task model of automation",
+   "words": [
+    "robots",
+    "unemployment",
+    "jobs",
+    "wages",
+    "labour market",
+    "future of work"
+   ],
    "who": "Zeira 1998; Acemoglu and Restrepo 2018",
    "forms": [
     "least",
@@ -717,6 +788,15 @@
    "id": "agent-bargain",
    "name": "How two bargainers split the gain",
    "title": "Alternating-offers bargaining",
+   "words": [
+    "negotiation",
+    "haggling",
+    "game theory",
+    "patience",
+    "AI agents",
+    "compromise",
+    "deals"
+   ],
    "who": "Nash 1950; Rubinstein 1982",
    "forms": [
     "game"
@@ -795,6 +875,15 @@
    "id": "power-queue",
    "name": "How long a line takes",
    "title": "Little's law",
+   "words": [
+    "waiting time",
+    "queues",
+    "backlog",
+    "gas turbines",
+    "electricity grid",
+    "data centres",
+    "delivery time"
+   ],
    "who": "J. Little 1961",
    "forms": [
     "limit"
@@ -876,6 +965,15 @@
    "id": "goodhart",
    "name": "Picked by a score, it falls back",
    "title": "Goodhart's law, its regression kind",
+   "words": [
+    "regression to the mean",
+    "benchmarks",
+    "targets",
+    "teaching to the test",
+    "winner's curse",
+    "metrics",
+    "gaming the numbers"
+   ],
    "who": "Galton 1886; Goodhart 1975",
    "forms": [
     "selection",
@@ -966,6 +1064,14 @@
    "id": "koomey",
    "name": "More computing for the same power",
    "title": "Koomey's law",
+   "words": [
+    "energy efficiency",
+    "supercomputers",
+    "performance per watt",
+    "electricity",
+    "data centres",
+    "green computing"
+   ],
    "who": "Koomey, Berard, Sanchez, Wong 2011",
    "forms": [
     "growth"
@@ -1059,6 +1165,14 @@
    "id": "compute-growth",
    "name": "Training runs grow severalfold a year",
    "title": "Growth of training compute",
+   "words": [
+    "artificial intelligence",
+    "AI training",
+    "supercomputers",
+    "GPUs",
+    "exponential growth",
+    "data centres"
+   ],
    "who": "Sevilla and others 2022; Epoch AI 2024",
    "forms": [
     "growth"

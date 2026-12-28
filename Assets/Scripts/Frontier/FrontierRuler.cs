@@ -870,8 +870,9 @@ namespace Why.Frontier
             PlaceWords(dt);
             PlaceSwitch(dt);
             float close = 1 - Mathf.InverseLerp(2, 6, d);
-            // among the heads the amounts would stand on bright faces: the dark comes deeper and reaches farther, as behind the foot
-            among = Mathf.MoveTowards(among, FrontierRoot.HeadsStand ? 1 : 0, 3 * dt);
+            // where every light is one person, as dots or as heads, the amounts would stand on bright things: the dark comes deeper and
+            // reaches farther, as behind the foot
+            among = Mathf.MoveTowards(among, FrontierRoot.HeadsStand || FrontierRoot.PeoplePerLight <= 1 ? 1 : 0, 3 * dt);
             scrim.color = Alpha(scrim.color, Mathf.Lerp(Mathf.Lerp(0.5f, 0.82f, close), 0.98f, among));
             float reach = (slot.Line + (tall ? 30 : 200)) * (1 + 0.6f * among);
             if (Mathf.Abs(scrim.rectTransform.sizeDelta.x - reach) > 0.5f) scrim.rectTransform.sizeDelta = new Vector2(reach, scrim.rectTransform.sizeDelta.y);
@@ -883,7 +884,7 @@ namespace Why.Frontier
             ink.SetVerticesDirty();
         }
 
-        /// <summary>How far the dark behind the scale has come for the heads, 0 to 1.</summary>
+        /// <summary>How far the dark behind the scale has come for the single lights, 0 to 1.</summary>
         float among;
 
         /// <summary>What the thread was last drawn from, as one number.</summary>

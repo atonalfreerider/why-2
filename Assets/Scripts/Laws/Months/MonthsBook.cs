@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using Newtonsoft.Json;
+using UnityEngine;
 
 namespace Why.Laws
 {
@@ -34,6 +36,9 @@ namespace Why.Laws
             /// <summary>The questions that hang on it.</summary>
             public string[] asks = Array.Empty<string>();
 
+            /// <summary>The best so far: it stands until it is broken, and does not climb from count to count.</summary>
+            public bool record;
+
             /// <summary>On a scale of tens; else on a plain one.</summary>
             [JsonIgnore] public bool Tens => scale == "log";
         }
@@ -56,6 +61,9 @@ namespace Why.Laws
 
             /// <summary>The line it hangs on, by its id; null where there is none.</summary>
             public string from;
+
+            /// <summary>Its place among those that matter most, 0 where it is none of them.</summary>
+            public int matters;
         }
 
         /// <summary>The forecasts are invented, to build and to look at the picture.</summary>
@@ -70,7 +78,57 @@ namespace Why.Laws
         public Line[] lines = Array.Empty<Line>();
         public Ask[] asks = Array.Empty<Ask>();
 
-        public static MonthsBook Load(string text) => string.IsNullOrEmpty(text) ? null : JsonConvert.DeserializeObject<MonthsBook>(text);
+        /// <summary>Reads the file. Null where there is none, or none that can be drawn; a line or a question that lacks what its picture needs is left out and named in the log.</summary>
+        public static MonthsBook Load(string text)
+        {
+            MonthsBook b = string.IsNullOrEmpty(text) ? null : JsonConvert.DeserializeObject<MonthsBook>(text);
+            if (b == null) return null;
+            if (!DateTime.TryParseExact(b.until, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _) || b.today <= 0 || b.end <= b.today || b.groups == null || b.laws == null || b.lines == null || b.asks == null)
+            {
+                Debug.LogError("[Why] " + Path + ": no day the forecasts are for, or no lines; the picture is left out");
+                return null;
+            }
+
+            b.lines = Array.FindAll(b.lines, l => Whole(l?.id, b.Lacks(l)));
+            b.asks = Array.FindAll(b.asks, a => Whole(a?.id, Lacks(a)));
+            return b;
+        }
+
+        static bool Whole(string id, string lacks)
+        {
+            if (lacks != null) Debug.LogError($"[Why] {Path}: '{id}' is left out, {lacks}");
+            return lacks == null;
+        }
+
+        /// <summary>What a line lacks that its picture needs, or null; what may be missing is made empty, and what was counted after today is not shown.</summary>
+        string Lacks(Line l)
+        {
+            if (string.IsNullOrEmpty(l?.id) || string.IsNullOrEmpty(l.name)) return "it has no name";
+            l.unit ??= "";
+            l.say ??= "";
+            l.law ??= "";
+            l.source ??= "";
+            l.url ??= "";
+            l.asks ??= Array.Empty<string>();
+            bool Holds(float v) => !float.IsNaN(v) && !float.IsInfinity(v) && (!l.Tens || v > 0);
+            l.past = Array.FindAll(l.past ?? Array.Empty<float[]>(), p => p != null && p.Length > 3 && Holds(p[2]) && Holds(p[3]));
+            if (l.half?.Length != 2 || l.eighty?.Length != 2) return "it has no range";
+            if (!Holds(l.now) || !Holds(l.middle) || !Array.TrueForAll(l.half, Holds) || !Array.TrueForAll(l.eighty, Holds)) return "a number of it cannot stand on its scale";
+            if (l.points == null || !Array.TrueForAll(l.points, p => p != null && p.Length > 1 && Holds(p[1]))) return "a count of it cannot stand on its scale";
+            l.points = Array.FindAll(l.points, p => p[0] <= today + 0.001f);
+            return l.points.Length == 0 ? "nothing was counted" : null;
+        }
+
+        static string Lacks(Ask a)
+        {
+            if (string.IsNullOrEmpty(a?.id) || string.IsNullOrEmpty(a.text)) return "it asks nothing";
+            a.by ??= "";
+            a.settles ??= "";
+            a.odd ??= "";
+            a.who = Array.FindAll(a.who ?? Array.Empty<Voice>(), v => v?.who != null);
+            foreach (Voice v in a.who) v.said ??= "";
+            return a.said >= 0 && a.said <= 1 ? null : "its chance is none";
+        }
 
         public Line Of(string id) => Array.Find(lines, l => l.id == id);
 

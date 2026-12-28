@@ -54,18 +54,23 @@ namespace Why.Laws
             if (shown.Count == 0) return;
             float today = Book.today, start = today - 2;
             // the row of names decides what is left for the picture
-            float names = tall ? canvas.x - 207 : canvas.x - 24 - Mathf.Clamp(0.225f * canvas.x, 420, 470), right = names - (tall ? 19 : 62), left = tall ? 64 : 132;
+            float names = tall ? canvas.x - 207 : canvas.x - 24 - Mathf.Clamp(0.225f * canvas.x, 420, 470), right = names - (tall ? 19 : 62), left = tall ? 74 : 132;
             float ground = foot - (tall ? 20 : 26), high = tall ? 80 : canvas.y / 6, middle = tall ? canvas.x * 0.345f : Mathf.Lerp(left, right, 0.60f);
 
-            // one scale for all: ten times and a hundredth are always on it
+            // one scale for all: ten times and a hundredth are always on it, and what has grown faster still
             float up = 1.12f, down = tall ? -2.2f : -2.06f;
             foreach (Road r in shown)
             {
                 if (r.Data.eighty.Length < 2) continue;
                 up = Mathf.Max(up, Mathf.Log10(r.Data.eighty[1] / r.Data.now) + 0.04f);
+                foreach (float[] p in r.Data.points)
+                {
+                    if (p[0] >= start) down = Mathf.Min(down, Mathf.Log10(p[1] / r.Data.now) - 0.04f);
+                }
             }
 
             up = Mathf.Min(up, 1.5f);
+            down = Mathf.Max(down, -2.6f);
             Scale Of(Road r) => new Scale { Tens = true, Low = down + Mathf.Log10(r.Data.now), High = up + Mathf.Log10(r.Data.now), Top = top, Foot = ground - 8 };
             float level = Of(shown[0]).Y(shown[0].Data.now);
             (float back, float front) = Stand(new Vector2(middle, level), high);
@@ -131,16 +136,25 @@ namespace Why.Laws
             // the futures, and their names at the right in the order of their middles
             shown.Sort((a, b) => (b.Data.middle / b.Data.now).CompareTo(a.Data.middle / a.Data.now));
             float[] rows = new float[shown.Count], tips = new float[shown.Count];
-            Grain grain = tall ? new Grain { Along = 8, Inner = 22, Outer = 24, Long = 7, Thick = 2.4f } : new Grain { Along = 14, Inner = 36, Outer = 44, Long = 18, Thick = 5.4f };
+            // what stands still has few shards, or all of them would lie in one heap
+            Grain Few(Road r)
+            {
+                Scale y = Of(r);
+                float wide = Mathf.InverseLerp(tall ? 10 : 20, tall ? 70 : 150, Mathf.Abs(y.Y(r.Data.eighty[0]) - y.Y(r.Data.eighty[1])));
+                int inner = Mathf.RoundToInt(Mathf.Lerp(0.45f, 1, wide) * (tall ? 22 : 36)), outer = Mathf.RoundToInt(Mathf.Lerp(0.2f, 1, wide) * (tall ? 24 : 44));
+                return tall ? new Grain { Along = 8, Inner = inner, Outer = outer, Long = 7, Thick = 2.4f } : new Grain { Along = 14, Inner = inner, Outer = outer, Long = 18, Thick = 5.4f };
+            }
+
             for (int i = 0; i < shown.Count; i++) rows[i] = tips[i] = Mathf.Clamp(Of(shown[i]).Y(shown[i].Data.middle), top, ground);
             // what stands still ends where it began: there too they lie side by side, so that one can follow each to its name
-            Apart(tips, tall ? 2.6f : 5.4f, top, ground);
+            Apart(tips, tall ? 4.2f : 9, top, ground);
             for (int i = 0; i < shown.Count; i++)
-                Ahead(shown[i], Of(shown[i]), front, right, grain, (i - 0.5f * (shown.Count - 1)) * 0.86f * pitch, shown.Count - i, tips[i] - rows[i]);
+                Ahead(shown[i], Of(shown[i]), front, right, Few(shown[i]), (i - 0.5f * (shown.Count - 1)) * 0.86f * pitch, shown.Count - i, tips[i] - rows[i]);
 
             float row = tall ? Mathf.Min(37, (foot + 22 - top) / shown.Count) : 31;
             Apart(rows, row, top + (tall ? 8 : 10), tall ? foot + 8 : ground - 10);
             float letters = tall ? 14 : 16.5f;
+            string by = " by " + MonthsNumbers.DayAlone(Book.until);
             for (int i = 0; i < shown.Count; i++)
             {
                 Road r = shown[i];
@@ -156,13 +170,14 @@ namespace Why.Laws
                     Vector2 second = new Vector2(names, rows[i] + 0.46f * row);
                     Word(name, letters, FrontierUi.Bright, new Vector2(names, rows[i]), FromLeft, r.Index, 0, open);
                     Word(more + factor + "  " + range, letters, FrontierUi.Quiet, second, FromLeft, r.Index, 2, open);
-                    Word(more + MonthsNumbers.Middle(r.Data, more.Length > 0 ? 14 : 28), letters, FrontierUi.Bright, second, FromLeft, r.Index, 1, open);
+                    Word(more + MonthsNumbers.Middle(r.Data, false) + by, letters, FrontierUi.Bright, second, FromLeft, r.Index, 1, open);
                     continue;
                 }
 
                 string quiet = "  <color=#" + UiFactory.Hex(FrontierUi.Quiet) + ">" + factor + "  <size=88%>" + range + "</size></color>";
                 Word(r.Data.name + quiet, letters, FrontierUi.Bright, new Vector2(names, rows[i]), FromLeft, r.Index, 2, open);
-                Word(r.Data.name + "  <color=#FFFFFF>" + MonthsNumbers.Middle(r.Data, Mathf.FloorToInt((canvas.x - HudKit.Margin - names) / 8) - r.Data.name.Length - 2) + "</color>", letters, FrontierUi.Bright, new Vector2(names, rows[i]), FromLeft, r.Index, 1, open);
+                // its unit stands under the head, at what it counts today
+                Word(r.Data.name + "  <color=#FFFFFF>" + MonthsNumbers.Middle(r.Data, false) + by + "</color>", letters, FrontierUi.Bright, new Vector2(names, rows[i]), FromLeft, r.Index, 1, open);
             }
 
             // today stands under the head, and what the one pointed at counts today

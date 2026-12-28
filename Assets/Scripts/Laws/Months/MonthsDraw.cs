@@ -49,7 +49,8 @@ namespace Why.Laws
         /// </summary>
         /// <param name="aside">How far the road is moved up or down at a year, or null.</param>
         /// <param name="slim">How much of its breadth the road keeps at a year, or null: all.</param>
-        void Counted(Road r, Scale y, float start, float left, float right, float thick, float near, Func<float, float> aside = null, Func<float, float> slim = null)
+        /// <param name="steps">A record lies level until the day it was broken, and a thin plate stands where it rose.</param>
+        void Counted(Road r, Scale y, float start, float left, float right, float thick, float near, Func<float, float> aside = null, Func<float, float> slim = null, bool steps = false)
         {
             float today = Book.today;
             float X(float t) => Mathf.LerpUnclamped(left, right, (t - start) / (today - start));
@@ -68,6 +69,17 @@ namespace Why.Laws
             {
                 if (c[0] <= first) continue;
                 Vector2 b = At(c[0], c[1]);
+                if (steps)
+                {
+                    Vector2 broken = new Vector2(b.x, a.y);
+                    Piece(a, broken);
+                    Piece(broken + new Vector2(0, Mathf.Sign(b.y - a.y) * 0.5f * thick), b, 0.45f);
+                    r.Way.Add(broken);
+                    r.Way.Add(b);
+                    a = b;
+                    continue;
+                }
+
                 if ((b - a).magnitude < shortest && c[0] < last) continue;
                 Piece(a, b);
                 r.Way.Add(b);
@@ -94,12 +106,13 @@ namespace Why.Laws
                 r.Way.Add(end);
             }
 
-            void Piece(Vector2 from, Vector2 to)
+            void Piece(Vector2 from, Vector2 to, float part = 1)
             {
-                // what comes from over the picture begins at its edge
-                if (from.y < y.Top && to.y < y.Top) return;
-                if (from.y < y.Top) from = Vector2.Lerp(from, to, (y.Top - from.y) / (to.y - from.y));
-                else if (to.y < y.Top) to = Vector2.Lerp(to, from, (y.Top - to.y) / (from.y - to.y));
+                // what comes from over the picture, or from under its ground, begins at its edge
+                if (from.y < y.Top && to.y < y.Top || from.y > y.Foot && to.y > y.Foot) return;
+                Vector2 a0 = from, b0 = to;
+                if (a0.y < y.Top || a0.y > y.Foot) from = Vector2.Lerp(a0, b0, (Mathf.Clamp(a0.y, y.Top, y.Foot) - a0.y) / (b0.y - a0.y));
+                if (b0.y < y.Top || b0.y > y.Foot) to = Vector2.Lerp(b0, a0, (Mathf.Clamp(b0.y, y.Top, y.Foot) - b0.y) / (a0.y - b0.y));
                 Vector2 way = to - from;
                 float long_ = way.magnitude;
                 if (long_ < 0.6f) return;
@@ -111,7 +124,7 @@ namespace Why.Laws
                     Vector2 q = Vector2.Lerp(from, to, i / (float)n), e = Vector2.Lerp(from, to, (i + 1f) / n);
                     s.At = 0.05f + RoadComes * Mathf.InverseLerp(left, right, q.x);
                     s.From = new Vector2(-14, 0);
-                    mesh.Plank(q + way * (0.5f * gap), e - way * (0.5f * gap), thick * (slim?.Invoke(Mathf.Lerp(start, today, Mathf.InverseLerp(left, right, 0.5f * (q.x + e.x)))) ?? 1), s);
+                    mesh.Plank(q + way * (0.5f * gap), e - way * (0.5f * gap), part * thick * (slim?.Invoke(Mathf.Lerp(start, today, Mathf.InverseLerp(left, right, 0.5f * (q.x + e.x)))) ?? 1), s);
                 }
             }
         }

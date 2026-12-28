@@ -115,7 +115,7 @@ namespace Why.UI
         internal static float RowExtra { get; private set; }
 
         /// <summary>From one line of the row to the next.</summary>
-        const float RowStep = 24f;
+        const float RowStep = 28f;
 
         public override void Init(GraphRoot graphRoot)
         {
@@ -223,7 +223,7 @@ namespace Why.UI
             shownExample = null;
             if (NextState.Group == null) return;
             fade.Snap(1);
-            // the next year is the first of them
+            // the next six months and the next year stand before the rivers
             Add(NextPictures.Before, before);
             List<NextBook.Group> groups = NextState.Book.Row;
             rivers = new FrontierWord[groups.Count];
@@ -410,7 +410,7 @@ namespace Why.UI
                 else if (NextState.Example != null) NextState.Show(null);
             }
 
-            // the next year comes first, the rivers after it
+            // in the order of the row: the next six months, the next year, the rivers, what stands after them
             for (int i = 0, all = before.Count + rivers.Length + after.Count; i < all && i < 9; i++)
             {
                 if (!kb[Key.Digit1 + i].wasPressedThisFrame) continue;

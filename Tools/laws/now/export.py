@@ -2,12 +2,14 @@
 
     python3 Tools/laws/now/export.py            writes the file
     python3 Tools/laws/now/export.py --check    says whether it is up to date
+    python3 Tools/laws/now/export.py --words    writes only the words of the file anew (words.py); no number in it changes
     python3 Tools/laws/now/export.py --try DIR  true lines, INVENTED forecasts and chances: only for building the picture ("try": true in the file)
 """
 import json
 import math
 import pathlib
 import random
+import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -19,6 +21,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parents[2] / "Assets/Resources/Data/frontier/months.json"
 BACK = 3.05                                                # years of the past that the picture may show
 MADE = {"Machines that move": "Wheels", "What machines can do": "Machines", "What it costs, who uses it": "Use", "The money": "Money", "Power and matter": "Building", "Work": "Work", "States": "States", "Prices": "Prices"}
+
+INSIDE = re.compile(r"\.(json|py|md|txt|csv)\b|\b(Tools|Docs|Assets|Builds|LocalPersonal)/")
 
 
 def r4(v):
@@ -50,6 +54,34 @@ def past(x, law):
         if z is not None and came is not None and len(x.seen(clock)) >= 2:
             out.append([round(now.at(clock), 3), round(now.at(target), 3), r4(now.out(z, x.scale)), r4(now.out(came, x.scale))])
     return out
+
+
+def called(x):
+    """A line as it stands on the screen; what a piece of a word is, is said wherever one is counted."""
+    short, group, made, unit, say = words.W[x["id"]]
+    if "pieces of words" in unit:
+        say = (say + " " + words.PIECE).strip()
+    return {**x, "name": short, "unit": unit, "group": group, "made": made, "glance": words.GLANCE.index(x["id"]) + 1 if x["id"] in words.GLANCE else 0, "say": say}
+
+
+def asked(q):
+    """A question as it stands on the screen."""
+    return {**q, **words.ASKS.get(q["id"], {}), "matters": words.MATTERS.index(q["id"]) + 1 if q["id"] in words.MATTERS else 0}
+
+
+def readable(b):
+    """No word for the screen may speak of our own files."""
+    for x in b["lines"] + b["asks"]:
+        for k, v in x.items():
+            if k != "url" and isinstance(v, str) and INSIDE.search(v):
+                sys.exit(f"{x['id']}: \"{v}\" names a file; say it in words (words.py)")
+    return b
+
+
+def reworded():
+    """The file that is there, its words written anew."""
+    b = json.loads(OUT.read_text(encoding="utf-8"))
+    return {**b, "groups": words.GROUPS, "laws": words.LAWS, "lines": [called(x) for x in b["lines"]], "asks": [asked(q) for q in b["asks"]]}
 
 
 def book(tried=None):
@@ -95,12 +127,12 @@ def book(tried=None):
     for q in asks:
         q["group"] = MADE[q["group"]]
         q["made"] = made.get(q.get("from")) or {"Machines": "mind", "Use": "mind", "Wheels": "matter", "Building": "matter", "Work": "mind"}.get(q["group"], "money")
-    return {**({"try": True} if tried else {}), "made": "2026-12-28", "for": questions.END, "today": round(now.at(now.TODAY), 3), "end": round(now.at(now.TARGET), 3), "groups": words.GROUPS, "laws": words.LAWS, "lines": out, "asks": asks}
+    return {**({"try": True} if tried else {}), "made": "2026-12-28", "for": questions.END, "today": round(now.at(now.TODAY), 3), "end": round(now.at(now.TARGET), 3), "groups": words.GROUPS, "laws": words.LAWS, "lines": [called(x) for x in out], "asks": [asked(q) for q in asks]}
 
 
 def main():
     tried = sys.argv[sys.argv.index("--try") + 1] if "--try" in sys.argv else None
-    text = json.dumps(book(tried), ensure_ascii=False, separators=(",", ":")) + "\n"
+    text = json.dumps(readable(reworded() if "--words" in sys.argv else book(tried)), ensure_ascii=False, separators=(",", ":")) + "\n"
     if "--check" in sys.argv:
         sys.exit(0 if OUT.exists() and OUT.read_text(encoding="utf-8") == text else "months.json is older than what it is made from: run export.py")
     OUT.write_text(text, encoding="utf-8")

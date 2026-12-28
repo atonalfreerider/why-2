@@ -15,6 +15,8 @@ namespace Why.Laws
         /// <summary>So many lanes stand on one sheet.</summary>
         const int LanesWide = 12, LanesUpright = 7;
 
+        static int Most => ScreenLayout.IsPortrait ? LanesUpright : LanesWide;
+
         void Lanes(Vector2 canvas, bool tall, float top, float foot)
         {
             string group = Groups[Chosen];
@@ -24,14 +26,17 @@ namespace Why.Laws
                 if (r.Data.group == group) all.Add(r);
             }
 
-            int most = tall ? LanesUpright : LanesWide, sheets = Mathf.Max(1, (all.Count + most - 1) / most);
+            int most = Most, sheets = Mathf.Max(1, (all.Count + most - 1) / most);
             sheet = shownSheet = Mathf.Clamp(sheet, 0, sheets - 1);
             int from = sheet * most, many = Mathf.Min(most, all.Count - from);
             if (many <= 0) return;
 
             float ground = foot - (tall ? 20 : 26), lane = Mathf.Min((ground - 6 - top) / many, tall ? 92 : 100);
             ground = Mathf.Min(ground, top + many * lane + 6);
-            float left = tall ? 14 : 24 + Mathf.Clamp(0.172f * canvas.x, 300, 380), words = tall ? canvas.x - 112 : canvas.x - Mathf.Clamp(0.19f * canvas.x, 330, 390);
+            // upright the roads end where the longest range of the sheet needs the room
+            int longest = 0;
+            for (int i = 0; tall && i < many; i++) longest = Mathf.Max(longest, MonthsNumbers.Letters(Reach(all[from + i].Data)));
+            float left = tall ? 14 : 24 + Mathf.Clamp(0.172f * canvas.x, 300, 380), words = canvas.x - (tall ? Mathf.Clamp(6.7f * longest + 12, 112, 150) : Mathf.Clamp(0.19f * canvas.x, 330, 390));
             float right = words - (tall ? 10 : 34), now = Mathf.Lerp(left, right, tall ? 0.70f : 0.72f), start = Book.today - 2, thick = tall ? 3.2f : 6.6f;
             Grain grain = tall ? new Grain { Along = 7, Inner = 14, Outer = 16, Long = 7.5f, Thick = 2.3f } : new Grain { Along = 11, Inner = 24, Outer = 26, Long = 15, Thick = 4.6f };
             float letters = tall ? 14 : 16.5f, small = tall ? 14 : 15;
@@ -45,10 +50,10 @@ namespace Why.Laws
                 string counts = MonthsNumbers.Now(l);
                 if (tall)
                 {
-                    // the name over the road, with as much of the unit as goes on one line
-                    counts = MonthsNumbers.Now(l, 73 - l.name.Length);
-                    Word(l.name + "  <color=#" + UiFactory.Hex(FrontierUi.Quiet) + ">" + counts + "</color>", letters, FrontierUi.Bright, new Vector2(left, high), Hanging, r.Index, 0, open);
-                    begin = high + 21;
+                    // the name over the road, and behind it what is counted; under it where the unit is too long for one line
+                    bool two = l.name.Length + MonthsNumbers.Letters(counts) > 71;
+                    Word(l.name + (two ? "\n" : "  ") + "<color=#" + UiFactory.Hex(FrontierUi.Quiet) + ">" + counts + "</color>", letters, FrontierUi.Bright, new Vector2(left, high), Hanging, r.Index, 0, open);
+                    begin = high + (two ? 37 : 21);
                     end = high + lane - 4;
                 }
                 else
@@ -70,15 +75,20 @@ namespace Why.Laws
                 values.AddRange(l.eighty);
                 Scale y = Scale.Fill(l.Tens, values, begin + 0.6f * thick, end - 0.6f * thick);
                 r.Stands = true;
-                Counted(r, y, start, left, now, thick, 0);
+                Counted(r, y, start, left, now, thick, 0, null, null, l.record);
                 Ahead(r, y, now + (tall ? 4 : 8), right, grain, 0, 4);
 
-                (string low, string far) = MonthsNumbers.Range(l);
-                string range = low + " to " + far;
-                float at = tall ? 0.5f * (begin + end) : middle;
+                float at = tall ? high + 0.5f * (lane + 17) : middle;
                 Word(tall ? MonthsNumbers.Middle(l, false) : MonthsNumbers.Middle(l, Mathf.FloorToInt((canvas.x - HudKit.Margin - words) / 8)), letters, FrontierUi.Bright, new Vector2(words, at - (tall ? 8 : 10)), FromLeft, r.Index);
-                Word(range, small, FrontierUi.Quiet, new Vector2(words, at + (tall ? 9 : 11)), FromLeft, r.Index);
+                Word(Reach(l), small, FrontierUi.Quiet, new Vector2(words, at + (tall ? 9 : 11)), FromLeft, r.Index);
                 Blade(now, begin, end, tall ? 2.6f : 5);
+            }
+
+            // what the two columns of numbers are; upright the years under the roads must do
+            if (!tall)
+            {
+                Word("today", small, FrontierUi.Quiet, new Vector2(HudKit.Margin, top - 12), FromLeft);
+                Word("by " + MonthsNumbers.Day(Book.until), small, FrontierUi.Quiet, new Vector2(words, top - 12), FromLeft);
             }
 
             Ground(left, now, now, right, ground, foot, tall, now);
@@ -86,6 +96,13 @@ namespace Why.Laws
             bool last = sheet == sheets - 1;
             string turns = (from + many) + " of " + all.Count + " \u00B7 " + (last ? "from the first \u203A" : "more \u203A");
             Word(turns, tall ? 14 : 16, FrontierUi.Plain, tall ? new Vector2(canvas.x - 14, ground + 31) : new Vector2(HudKit.Margin, ground + 21), tall ? FromRight : FromLeft, -1, 0, () => sheet = last ? 0 : sheet + 1);
+        }
+
+        /// <summary>Between what it lies eight times of ten: "76 to 180".</summary>
+        static string Reach(MonthsBook.Line l)
+        {
+            (string low, string high) = MonthsNumbers.Range(l);
+            return low + " to " + high;
         }
     }
 }

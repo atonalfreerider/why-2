@@ -1,6 +1,7 @@
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.TestTools;
 using Why.Laws;
 
 namespace Why.Tests
@@ -29,6 +30,7 @@ namespace Why.Tests
 
             Assert.AreEqual(14, b.lines.Count(l => l.glance > 0));
             foreach (MonthsBook.Ask a in b.asks) Assert.IsTrue(a.said >= 0 && a.said <= 1, a.id);
+            CollectionAssert.AreEquivalent(new[] { 1, 2, 3, 4 }, b.asks.Where(a => a.matters > 0).Select(a => a.matters), "four questions have their names at rest");
         }
 
         [Test]
@@ -44,14 +46,67 @@ namespace Why.Tests
         public void NumbersAreWrittenInTheirOwnUnit()
         {
             MonthsBook.Line minutes = new MonthsBook.Line { unit = "minutes", now = 2416, middle = 4583, eighty = new[] { 3120f, 7930f } };
-            Assert.AreEqual("2,416 minutes", MonthsNumbers.Now(minutes));
-            Assert.AreEqual("4,600 minutes", MonthsNumbers.Middle(minutes));
-            Assert.AreEqual(("3,100", "7,900"), MonthsNumbers.Range(minutes));
+            Assert.AreEqual("40.3 hours", MonthsNumbers.Now(minutes), "nobody can feel two thousand minutes");
+            Assert.AreEqual("76 hours", MonthsNumbers.Middle(minutes));
+            Assert.AreEqual(("52", "130"), MonthsNumbers.Range(minutes));
             Assert.AreEqual(("\u00D7 1.9", "(1.3 to 3.3)"), MonthsNumbers.Factor(minutes));
+            Assert.AreEqual("7.1 minutes", MonthsNumbers.Told(minutes, 7.1f));
+            Assert.AreEqual("1 hour", MonthsNumbers.Told(minutes, 60));
             // a count in thousands that has grown past a thousand of them is said in millions
             MonthsBook.Line jobs = new MonthsBook.Line { unit = "thousand people", now = 2351, middle = 2349, eighty = new[] { 2318f, 2380f } };
             Assert.AreEqual("2.351 million people", MonthsNumbers.Now(jobs));
             Assert.AreEqual(("2.318", "2.380"), MonthsNumbers.Range(jobs));
+            // less than a dollar is said in cents; what it cost before may be dollars
+            MonthsBook.Line price = new MonthsBook.Line { unit = "dollars for a million pieces of words", now = 0.175f, middle = 0.1226f, eighty = new[] { 0.005805f, 0.175f } };
+            Assert.AreEqual("17.5 cents for a million pieces of words", MonthsNumbers.Now(price));
+            Assert.AreEqual("12", MonthsNumbers.Middle(price, false));
+            Assert.AreEqual("60 dollars", MonthsNumbers.Told(price, 60));
+            Assert.AreEqual("for a million pieces of words", MonthsNumbers.Over(price));
+            // a unit that explains the number is said after "now"
+            MonthsBook.Line adverts = new MonthsBook.Line { unit = ", where February 2020 was 100", now = 82, middle = 85.9f, eighty = new[] { 78.8f, 93.8f } };
+            Assert.AreEqual("82 now, where February 2020 was 100", MonthsNumbers.Today(adverts));
+        }
+
+        [Test]
+        public void ARangeEndsWhereARecordStandsAndNeverAtAll()
+        {
+            MonthsBook.Line task = new MonthsBook.Line { unit = "minutes", now = 2416, middle = 5886, eighty = new[] { 2416f, 52530f } };
+            Assert.AreEqual(("40.3", "880"), MonthsNumbers.Range(task), "a record cannot fall");
+            MonthsBook.Line exam = new MonthsBook.Line { unit = "of 100", scale = "share", now = 86.6f, middle = 98.61f, eighty = new[] { 86.6f, 100f } };
+            Assert.AreEqual(("86.6", "nearly 100"), MonthsNumbers.Range(exam));
+        }
+
+        [Test]
+        public void PowersOfTenAreWrittenAsSuch()
+        {
+            StringAssert.StartsWith("1 \u00D7 10<sup>", MonthsNumbers.Digits(9.9999998e26, 4), "not ten times the power below");
+            StringAssert.Contains(">27<", MonthsNumbers.Digits(9.9999998e26, 4));
+            StringAssert.DoesNotContain("^", MonthsNumbers.Raised("A training run of more than 10^27 calculations is known."));
+        }
+
+        [Test]
+        public void TheNamesStandInTheOrderOneReads()
+        {
+            MonthsBook.Line firms = new MonthsBook.Line { unit = "of 100", scale = "share", now = 24.7f, middle = 25.74f, eighty = new[] { 17.82f, 35.65f } };
+            Assert.AreEqual("\u00D7 1.04", MonthsNumbers.Factor(firms).middle);
+        }
+
+        [Test]
+        public void ALineThatCannotBeDrawnIsLeftOut()
+        {
+            const string Head = "{\"for\":\"2027-06-30\",\"today\":2026.99,\"end\":2027.494,\"groups\":[\"Work\"],\"laws\":{},\"asks\":[],\"lines\":[";
+            const string Whole = "{\"id\":\"a\",\"name\":\"A\",\"now\":2,\"middle\":3,\"half\":[2,4],\"eighty\":[1,5],\"asks\":null,\"past\":null,\"points\":[[2025,1],[2026,2],[2027.2,9]]}";
+            MonthsBook b = MonthsBook.Load(Head + Whole + "]}");
+            Assert.AreEqual(1, b.lines.Length);
+            Assert.AreEqual(2, b.lines[0].points.Length, "what is dated after today was not counted");
+            Assert.IsNotNull(b.lines[0].asks);
+
+            LogAssert.ignoreFailingMessages = true;
+            Assert.AreEqual(1, MonthsBook.Load(Head + Whole + "," + Whole.Replace("\"half\":[2,4],", "") + "," + Whole.Replace("\"now\":2", "\"now\":0") + "," + Whole.Replace("[[2025,1],[2026,2],[2027.2,9]]", "null") + "]}").lines.Length);
+            Assert.IsNull(MonthsBook.Load(Head.Replace("2027-06-30", "soon") + Whole + "]}"), "no day");
+            Assert.IsNull(MonthsBook.Load(Head.Replace("2027.494", "2026.5") + Whole + "]}"), "the last day is not after today");
+            Assert.IsNull(MonthsBook.Load("{}"));
+            LogAssert.ignoreFailingMessages = false;
         }
 
         [Test]
@@ -59,10 +114,7 @@ namespace Why.Tests
         {
             MonthsBook.Line words = new MonthsBook.Line { unit = "trillion pieces of words a month", now = 3200, middle = 11600, eighty = new[] { 1430f, 94000f } };
             Assert.AreEqual("12,000 trillion pieces of words a month", MonthsNumbers.Middle(words, 60));
-            Assert.AreEqual("12,000 trillion pieces of words", MonthsNumbers.Middle(words, 35));
-            Assert.AreEqual("12,000 trillion pieces", MonthsNumbers.Middle(words, 26));
-            Assert.AreEqual("12,000", MonthsNumbers.Middle(words, 3));
-            Assert.AreEqual("3,200 trillion", MonthsNumbers.Now(words, 16));
+            Assert.AreEqual("12,000", MonthsNumbers.Middle(words, 35), "half a unit is another unit");
             MonthsBook.Line steps = new MonthsBook.Line { unit = "steps", now = 9.4e26f, middle = 9.4e26f, eighty = new[] { 9.4e26f, 1.5e27f } };
             StringAssert.EndsWith(" steps", MonthsNumbers.Middle(steps, 20), "signs of how letters look are no letters");
         }

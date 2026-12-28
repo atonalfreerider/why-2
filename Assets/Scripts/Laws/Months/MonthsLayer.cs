@@ -84,8 +84,8 @@ namespace Why.Laws
 
         internal static MonthsLayer Now { get; private set; }
 
-        /// <summary>Nobody has seen it yet: whoever asks "What next" for the first time comes to it, from wherever.</summary>
-        internal static bool Unseen => Now != null && !Now.seen;
+        /// <summary>It is what "What next" opens, and nobody has seen it yet: then the way there leads straight to it, from wherever.</summary>
+        internal static bool Unseen => Now != null && !Now.seen && NextState.Picture == NextPicture.Months;
 
         internal MonthsBook Book { get; private set; }
 
@@ -201,7 +201,7 @@ namespace Why.Laws
         static string Short(string text)
         {
             const int Most = 46;
-            return text.Length <= Most ? text.TrimEnd('.') : text.Substring(0, text.LastIndexOf(' ', Most)).TrimEnd(',') + "\u2026";
+            return MonthsNumbers.Raised(text.Length <= Most ? text.TrimEnd('.') : text.Substring(0, text.LastIndexOf(' ', Most)).TrimEnd(',') + "\u2026");
         }
 
         /// <summary>What a list of pictures can ask for (Docs/FRONTIER.md).</summary>
@@ -282,7 +282,7 @@ namespace Why.Laws
                 string until = MonthsNumbers.Day(Book.until);
                 return score = (Book.trial ? "Trial numbers. " : "") + (now == Page.Asks
                     ? Book.asks.Length + " questions, answered by the middle of " + until.Substring(until.Length - 4) + ". The looser a plate hangs, the less sure it is."
-                    : (now == Page.Glance ? "Measured by where each stands today." : "Each on a scale of its own.") + " Solid: counted. Loose: what may come by " + until + ".");
+                    : (now == Page.Glance ? Array.FindAll(roads, r => r.Data.glance > 0).Length + " counts around AI. Today is 1 for each." : "Each on a scale of its own.") + " Solid:\u00A0counted. Loose:\u00A0what may come by " + until + ".");
             }
         }
 
@@ -325,6 +325,9 @@ namespace Why.Laws
             FrontierMode.Now = Mode.Next;
             if (!FrontierRoot.Here) GraphRoot.Instance.Focus(GraphRoot.Frontier, 3f);
             NextState.OpenPicture(NextPicture.Months);
+            // its card closed, one stands in the group it belongs to
+            Chosen = Mathf.Max(0, Array.IndexOf(Groups, r.Data.group));
+            sheet = Chosen > 0 ? Array.FindAll(roads, x => x.Data.group == r.Data.group && x.Index < r.Index).Length / Most : 0;
             FrontierState.Picked = r.Pick;
         }
 

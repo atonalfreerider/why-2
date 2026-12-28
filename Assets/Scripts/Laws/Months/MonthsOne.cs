@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using Why.Frontier;
 using Why.UI;
 
@@ -19,19 +18,19 @@ namespace Why.Laws
 
         int marked = -1;
 
+        /// <summary>Where the blade of today stands in the picture of one line.</summary>
+        float blade;
+
         void One(Vector2 canvas, bool tall, float top, float foot)
         {
             Road r = one;
             MonthsBook.Line l = r.Data;
             marks.Clear();
             marked = -1;
-            float ground = foot - (tall ? 38 : 26), left = tall ? 66 : 132, right = tall ? canvas.x - 24 : canvas.x - 24 - card.Wide - 62;
+            float ground = foot - (tall ? 38 : 26), right = tall ? canvas.x - 24 : canvas.x - 24 - card.Wide - 62;
             float start = l.points[0][0];
             foreach (float[] p in l.past) start = Mathf.Min(start, p[1] - 0.05f);
             start = Mathf.Min(start, Book.today - 0.75f);
-            float now = Mathf.Lerp(left, right, 0.70f), thick = tall ? 4.4f : 11, today = Book.today;
-            float X(float t) => t <= today ? Mathf.Lerp(left, now, (t - start) / (today - start)) : Mathf.Lerp(now, right, (t - today) / (Book.end - today));
-
             List<float> values = new List<float> { l.now, l.middle };
             values.AddRange(l.eighty);
             foreach (float[] p in l.points) values.Add(p[1]);
@@ -41,27 +40,41 @@ namespace Why.Laws
                 values.Add(p[3]);
             }
 
-            Scale y = Scale.Fill(l.Tens, values, top + (tall ? 8 : 16), ground - (tall ? 14 : 30));
+            Scale y = Scale.Fill(l.Tens, values, top + (tall ? 14 : 16), ground - (tall ? 14 : 30));
             r.Stands = true;
 
-            // the scale: a few round numbers
-            float word = tall ? 14 : 15;
-            float before = float.PositiveInfinity;
+            // the scale: a few round numbers, their unit once over them; the picture begins where the longest of them ends
+            float word = tall ? 14 : 15, before = float.PositiveInfinity, by = MonthsNumbers.Unit(l).by;
+            string unit = MonthsNumbers.Over(l);
+            List<(float at, string says)> rungs = new List<(float, string)>();
+            int letters = 0;
             foreach (float v in Rounds(l, y))
             {
-                float at = y.Y(v * MonthsNumbers.Unit(l).by);
+                float at = y.Y(v * by);
                 if (before - at < 1.5f * word) continue;
                 before = at;
-                Hair(new Vector2(left, at), new Vector2(right, at), 0.16f, -1, 0, -6);
-                Word(MonthsNumbers.Digits(v, 4), word, FrontierUi.Quiet, new Vector2(left - (tall ? 6 : 14), at), FromRight);
+                string says = unit == MonthsNumbers.Unit(l).word.TrimStart(',', ' ') ? MonthsNumbers.Digits(v, 4) : MonthsNumbers.Told(l, v * by);
+                letters = Mathf.Max(letters, MonthsNumbers.Letters(says));
+                rungs.Add((at, says));
             }
 
-            Counted(r, y, start, left, now, thick, 0);
+            float left = tall ? Mathf.Max(66, 24 + 7.2f * letters) : 132, now = Mathf.Lerp(left, right, 0.70f), thick = tall ? 4.4f : 11, today = Book.today;
+            float X(float t) => t <= today ? Mathf.Lerp(left, now, (t - start) / (today - start)) : Mathf.Lerp(now, right, (t - today) / (Book.end - today));
+            foreach ((float at, string says) in rungs)
+            {
+                Hair(new Vector2(left, at), new Vector2(right, at), 0.16f, -1, 0, -6);
+                Word(says, word, FrontierUi.Quiet, new Vector2(left - (tall ? 6 : 14), at), FromRight);
+            }
+
+            if (unit.Length > 0) Word(unit, word, FrontierUi.Quiet, new Vector2(tall ? 14 : HudKit.Margin, top - (tall ? 1 : 5)), FromLeft);
+
+            Counted(r, y, start, left, now, thick, 0, null, null, l.record);
             Ahead(r, y, now + (tall ? 6 : 14), right, tall ? new Grain { Along = 12, Inner = 46, Outer = 44, Long = 11, Thick = 3.4f } : new Grain { Along = 17, Inner = 84, Outer = 84, Long = 26, Thick = 8 }, 0, 4);
+            blade = now;
             Blade(now, top + (tall ? 0 : 4), ground, tall ? 3 : 6);
             foreach (float[] p in l.points)
             {
-                if (p[0] >= start) marks.Add((new Vector2(X(p[0]), y.Y(p[1])), MonthsNumbers.Day(p[0]) + "\n<b>" + MonthsNumbers.Count(l, p[1]) + "</b>"));
+                if (p[0] >= start) marks.Add((new Vector2(X(p[0]), y.Y(p[1])), MonthsNumbers.Day(p[0]) + "\n<b>" + MonthsNumbers.Told(l, p[1]) + "</b>"));
             }
 
             // the frame round the inner half on the last day
@@ -76,7 +89,8 @@ namespace Why.Laws
             float size = tall ? 3.6f : 7;
             foreach (float[] p in l.past)
             {
-                Vector2 said = new Vector2(X(p[1]), y.Y(p[2])), came = new Vector2(said.x, y.Y(p[3]));
+                // one that spoke of these days stands beside the blade of today, not in it
+                Vector2 said = new Vector2(Mathf.Min(X(p[1]), now - size - (tall ? 3 : 7)), y.Y(p[2])), came = new Vector2(said.x, y.Y(p[3]));
                 Hair(said, came, 0.5f, -1, 0.8f, 5);
                 for (int i = 0; i < 4; i++)
                 {
@@ -84,7 +98,7 @@ namespace Why.Laws
                     Hair(said + size * u, said + size * v, 1.35f, -1, 0.8f, 6, ClockMesh.White, tall ? 2.4f : 2.2f);
                 }
 
-                marks.Add((said, "On " + MonthsNumbers.Day(p[0]) + " it pointed at <b>" + MonthsNumbers.Count(l, p[2]) + "</b>\nWhat came: <b>" + MonthsNumbers.Count(l, p[3]) + "</b>"));
+                marks.Add((said, "On " + MonthsNumbers.Day(p[0]) + " it pointed at <b>" + MonthsNumbers.Told(l, p[2]) + "</b>\nWhat came: <b>" + MonthsNumbers.Told(l, p[3]) + "</b>"));
             }
 
             // the ground, each new year, today and the last day
@@ -103,7 +117,7 @@ namespace Why.Laws
             Word("today", word, FrontierUi.Bright, new Vector2(now, under), Centred);
             Word(MonthsNumbers.Day(Book.until), word, FrontierUi.Quiet, new Vector2(tall ? canvas.x - 14 : right, under), tall ? FromRight : Centred);
             if (l.past.Length > 0)
-                Word("Hollow: where the same rule pointed half a year before.", word, FrontierUi.Quiet, new Vector2(tall ? 14 : left, under + (tall ? 18 : 25)), FromLeft);
+                Word("Hollow: where our rule had pointed, three to six months before.", word, FrontierUi.Quiet, new Vector2(tall ? 14 : left, under + (tall ? 18 : 25)), FromLeft);
         }
 
         static Vector2 Corner(int i) => (i & 3) == 0 ? new Vector2(0, -1) : (i & 3) == 1 ? new Vector2(1, 0) : (i & 3) == 2 ? new Vector2(0, 1) : new Vector2(-1, 0);
@@ -125,7 +139,7 @@ namespace Why.Laws
             }
         }
 
-        /// <summary>Three to six round numbers on a scale, in the unit the line is written in.</summary>
+        /// <summary>Three round numbers or more on a scale, in the unit the line is written in.</summary>
         static List<float> Rounds(MonthsBook.Line l, Scale y)
         {
             float by = MonthsNumbers.Unit(l).by;
@@ -157,11 +171,12 @@ namespace Why.Laws
 
         static List<float> Even(float low, float high)
         {
-            double rough = (high - low) / 4, ten = Math.Pow(10, Math.Floor(Math.Log10(Math.Max(rough, 1e-9)))), step = ten;
-            foreach (double s in new[] { 1.0, 2.0, 5.0, 10.0 })
+            // the widest step that still gives three
+            double ten = Math.Pow(10, Math.Floor(Math.Log10(Math.Max(high - low, 1e-9)))), step = ten;
+            foreach (double s in new[] { 5.0, 2.0, 1.0, 0.5, 0.2, 0.1 })
             {
                 step = s * ten;
-                if (step >= rough) break;
+                if (Math.Floor(high / step) - Math.Ceiling(low / step) >= 2) break;
             }
 
             List<float> found = new List<float>();
@@ -175,7 +190,7 @@ namespace Why.Laws
             Vector2 p = Pointer();
             int best = -1;
             float reach = ScreenLayout.IsPortrait ? 12 : 22, least = reach * reach;
-            if (Mouse.current != null && !HudKit.PointerOverUi())
+            if (UnityEngine.InputSystem.Pointer.current != null && !HudKit.PointerOverUi())
             {
                 // the last that is as near: the hollow marks come after the counts
                 for (int i = 0; i < marks.Count; i++)
@@ -200,6 +215,10 @@ namespace Why.Laws
             float side = after < at.y - steep && before > after ? 1 : before < at.y - steep ? 0 : 0.5f;
             // not over the edge of the picture
             if (side > 0 && at.x < (tall ? 130 : 260)) side = 0;
+            // nor across the blade of today, where there is room before it
+            float wide = 0;
+            foreach (string row in marks[best].says.Split('\n')) wide = Mathf.Max(wide, (tall ? 6.8f : 7.8f) * MonthsNumbers.Letters(row));
+            if (at.x < blade && at.x + (1 - side) * wide > blade - 6 && at.x > wide + 14) side = 1;
             Tell(new Say
             {
                 Text = marks[best].says, Size = tall ? 14 : 16, Tone = FrontierUi.Bright, Id = -1, At = at + new Vector2((side - 0.5f) * (tall ? 12 : 24), tall ? -11 : -18), Pivot = new Vector2(side, 0),

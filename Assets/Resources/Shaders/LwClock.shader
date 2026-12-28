@@ -127,6 +127,8 @@ Shader "Why/LwClock"
                     if (abs(v.from.w - _Hot) < 0.5) { lit += 1.0; dark = 0; bright *= 1.25; }
                     else bright *= _Others;
                 }
+                // one that comes with its own: there only while the pointer is on that
+                else if (v.from.w < -999.5) gone = abs(-1000 - v.from.w - _Hot) > 0.5;
                 // one that is there only with its own: gone while the pointer is on another
                 else if (_Hot > -0.5 && v.from.w < -1.5 && abs(-2 - v.from.w - _Hot) > 0.5) gone = true;
 

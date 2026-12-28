@@ -55,6 +55,9 @@ namespace Why.Laws
         /// <summary>The id of a piece that belongs to another and is gone while the pointer rests on a third.</summary>
         public static int OnlyWith(int id) => -2 - id;
 
+        /// <summary>The id of a piece that is there only while the pointer rests on another.</summary>
+        public static int ComesWith(int id) => -1000 - id;
+
         readonly List<Vector3> at = new List<Vector3>(4096);
         readonly List<Vector4> corner = new List<Vector4>(4096), turns = new List<Vector4>(4096), more = new List<Vector4>(4096), from = new List<Vector4>(4096), other = new List<Vector4>(4096);
         readonly List<int> tris = new List<int>(6144);

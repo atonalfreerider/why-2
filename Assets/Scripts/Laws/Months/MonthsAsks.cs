@@ -13,16 +13,16 @@ namespace Why.Laws
     /// </summary>
     public sealed partial class MonthsLayer
     {
-        /// <summary>Those that matter most: they have their names at rest, beside the two that are surest on each side.</summary>
-        static readonly string[] Matter = { "fortnight", "openai-listed", "shares-fall", "le-pen" };
-
-        /// <summary>Where the words of a question stand that the pointer is on: over its column (wide), under the heading (upright).</summary>
-        readonly float[] over = new float[10];
-
         /// <summary>Those whose words stand in the picture: they need no others beside the pointer.</summary>
         readonly List<Plate> called = new List<Plate>();
 
         float askLeft, askRight, askTop;
+
+        /// <summary>How far under the top the words over the plates end, on a wide screen.</summary>
+        const float AskFoot = 100;
+
+        /// <summary>The words of a question that has no name at rest: so wide, in the empty band over the plates.</summary>
+        const float AskWide = 400;
 
         static int Column(float p) => Mathf.Clamp(Mathf.FloorToInt(p * 10 + 1e-4f), 0, 9);
 
@@ -83,8 +83,6 @@ namespace Why.Laws
                     Vector2 half = new Vector2(0.5f * wide, other * loose * 0.42f * high);
                     mesh.Plank(p.At - half, p.At + half, high * (shown ? 1.15f : 1), s);
                 }
-
-                over[c] = at - stacks[c].Count * pitch - (tall ? 6 : 14);
             }
 
             float words = tall ? 14 : 18, under = ground + (tall ? 14 : 24);
@@ -92,16 +90,40 @@ namespace Why.Laws
             Word("as likely as not", tall ? 14 : 15, FrontierUi.Quiet, new Vector2(0.5f * (left + right), under), Centred);
             Word("yes", words, FrontierUi.Bright, new Vector2(right - (tall ? 0 : 4), under), FromRight);
             if (tall) NamesUpright(named, asked, top);
-            else NamesWide(named, canvas, top, e);
+            else
+            {
+                NamesWide(named, canvas, top, e);
+                Leads(top, column);
+            }
+        }
+
+        /// <summary>From the band over the plates a hairline comes down beside the column to each plate that has no name there, while the pointer is on it.</summary>
+        void Leads(float top, float column)
+        {
+            foreach (Plate p in plates)
+            {
+                if (called.Contains(p) || FrontierState.Picked?.Data == p) continue;
+                float x = Beside(p, column), side = Mathf.Sign(x - p.At.x);
+                Vector2 end = new Vector2(p.At.x + side * (0.5f * p.Size.x + 2), p.At.y);
+                Hair(new Vector2(x, top + AskFoot + 8), new Vector2(x, end.y), 0.6f, ClockMesh.ComesWith(p.Index), 0, 8);
+                Hair(new Vector2(x, end.y), end, 0.6f, ClockMesh.ComesWith(p.Index), 0, 8);
+            }
+        }
+
+        /// <summary>The gap between the plate's column and the next one toward the middle.</summary>
+        float Beside(Plate p, float column)
+        {
+            int c = Column(p.Data.said);
+            return askLeft + (c < 5 ? c + 1 : c) * column;
         }
 
         /// <summary>The two that are surest on each side and those that matter most, from no to yes; upright only the latter.</summary>
         List<Plate> Named(bool tall)
         {
             List<Plate> found = new List<Plate>();
-            foreach (string id in Matter)
+            foreach (Plate p in plates)
             {
-                if (PlateOf(id) is Plate p) found.Add(p);
+                if (p.Data.matters > 0) found.Add(p);
             }
 
             if (!tall)
@@ -130,11 +152,11 @@ namespace Why.Laws
             for (int i = 0; i < named.Count; i++)
             {
                 Plate p = named[i];
-                float middle = at[i] + 0.5f * Wide, foot = top + 100;
+                float middle = at[i] + 0.5f * Wide, foot = top + AskFoot;
                 Action open = () => FrontierState.Picked = p.Pick;
-                Word(p.Data.text, 15, FrontierUi.Bright, new Vector2(middle, foot), new Vector2(0.5f, 0), p.Index, 3, open, Wide);
+                Word(MonthsNumbers.Raised(p.Data.text), 15, FrontierUi.Bright, new Vector2(middle, foot), new Vector2(0.5f, 0), p.Index, 3, open, Wide);
                 // pointed at it has its chance over it
-                Word("<color=#" + UiFactory.Hex(FrontierUi.Quiet) + ">" + MonthsNumbers.Chance(p.Data.said) + "</color>\n" + p.Data.text, 15, FrontierUi.Bright, new Vector2(middle, foot), new Vector2(0.5f, 0), p.Index, 1, open, Wide);
+                Word("<color=#" + UiFactory.Hex(FrontierUi.Quiet) + ">" + MonthsNumbers.Chance(p.Data.said) + "</color>\n" + MonthsNumbers.Raised(p.Data.text), 15, FrontierUi.Bright, new Vector2(middle, foot), new Vector2(0.5f, 0), p.Index, 1, open, Wide);
                 // to the top of its plate where that lies free, else to the end that is on the way
                 float half = 0.5f * p.Size.x;
                 bool first = true;
@@ -154,7 +176,7 @@ namespace Why.Laws
             {
                 Action open = () => FrontierState.Picked = p.Pick;
                 Word(MonthsNumbers.Chance(p.Data.said), 14, FrontierUi.Bright, new Vector2(14, at), Hanging, p.Index, 4, open, 78);
-                Word(p.Data.text, 14, FrontierUi.Plain, new Vector2(98, at), Hanging, p.Index, 4, open, UiFactory.CanvasSize.x - 112);
+                Word(MonthsNumbers.Raised(p.Data.text), 14, FrontierUi.Plain, new Vector2(98, at), Hanging, p.Index, 4, open, UiFactory.CanvasSize.x - 112);
                 at += p.Data.text.Length > 58 ? 42 : p.Data.said < 0.01f || p.Data.said > 0.99f ? 42 : 25;
             }
         }
@@ -170,27 +192,16 @@ namespace Why.Laws
             }
 
             bool tall = ScreenLayout.IsPortrait;
-            const float Wide = 400, Beside = 270;
-            string text = p.Data.text + "\n<color=#" + UiFactory.Hex(FrontierUi.Quiet) + ">" + MonthsNumbers.Chance(p.Data.said) + "</color>";
-            int c = Column(p.Data.said);
-            if (!tall && (c == 0 || c == 9))
-            {
-                // the stacks at both ends reach up to the names: there the words stand beside the plate, over the low stacks next to it
-                float low = Mathf.Min(over[c == 0 ? 1 : 8], over[c == 0 ? 2 : 7]) - 44, away = 0.5f * p.Size.x + 22;
-                Tell(new Say
+            string chance = "<color=#" + UiFactory.Hex(FrontierUi.Quiet) + ">" + MonthsNumbers.Chance(p.Data.said) + "</color>", text = MonthsNumbers.Raised(p.Data.text);
+            // upright under the heading; on a wide screen where the named ones stand, a hairline leads down to it
+            Tell(tall
+                ? new Say { Text = text + "\n" + chance, Size = 14, Tone = FrontierUi.Bright, Id = -1, Wrap = UiFactory.CanvasSize.x - 28, At = new Vector2(14, askTop), Pivot = Hanging, Align = TMPro.TextAlignmentOptions.TopLeft }
+                : new Say
                 {
-                    Text = text, Size = 17, Tone = FrontierUi.Bright, Id = -1, Wrap = Beside, At = new Vector2(p.At.x + (c == 0 ? away : -away), Mathf.Min(p.At.y, low)),
-                    Pivot = c == 0 ? FromLeft : FromRight, Align = c == 0 ? TMPro.TextAlignmentOptions.TopLeft : TMPro.TextAlignmentOptions.TopRight
+                    Text = chance + "\n" + text, Size = 17, Tone = FrontierUi.Bright, Id = -1, Wrap = AskWide,
+                    At = new Vector2(Mathf.Clamp(Beside(p, (askRight - askLeft) / 10), HudKit.Margin + 0.5f * AskWide, askRight + 60 - 0.5f * AskWide), askTop + AskFoot),
+                    Pivot = new Vector2(0.5f, 0), Align = TMPro.TextAlignmentOptions.Top
                 });
-                return;
-            }
-
-            Tell(new Say
-            {
-                Text = text, Size = tall ? 14 : 17, Tone = FrontierUi.Bright, Id = -1, Wrap = tall ? UiFactory.CanvasSize.x - 28 : Wide,
-                At = tall ? new Vector2(14, askTop) : new Vector2(Mathf.Clamp(p.At.x, askLeft + 0.5f * Wide - 60, askRight - 0.5f * Wide + 60), over[c]),
-                Pivot = tall ? Hanging : new Vector2(0.5f, 0), Align = tall ? TMPro.TextAlignmentOptions.TopLeft : TMPro.TextAlignmentOptions.Top
-            });
         }
     }
 }

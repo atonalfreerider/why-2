@@ -224,8 +224,14 @@ namespace Why.Causes
                 if (f.Law == null || i >= most) continue;
                 // where it stands if that is still free, else another place on its arc; a little give, so that it does not come and
                 // go at the edge of the rules
-                f.Want = Fits(f.Arc, 0.9f) && (Free(cam, Padded(f.Rect(f.Arc.LowAt)), f, f.On ? f.Arc : null) ||
-                    Place(cam, f.Arc, f.Law, f, out f.Half, out f.Off, out f.On));
+                if (!Fits(f.Arc, 0.9f)) continue;
+                f.Want = Free(cam, Padded(f.Rect(f.Arc.LowAt)), f, f.On ? f.Arc : null);
+                // (one that finds none fades where it stands)
+                if (f.Want || !Place(cam, f.Arc, f.Law, f, out Vector2 newHalf, out Vector2 newOff, out bool newOn)) continue;
+                f.Half = newHalf;
+                f.Off = newOff;
+                f.On = newOn;
+                f.Want = true;
             }
 
             int standing = 0;

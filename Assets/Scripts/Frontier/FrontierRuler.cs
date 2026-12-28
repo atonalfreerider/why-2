@@ -861,7 +861,7 @@ namespace Why.Frontier
             PlaceSwitch(dt);
             float close = 1 - Mathf.InverseLerp(2, 6, d);
             scrim.color = Alpha(scrim.color, Mathf.Lerp(0.5f, 0.82f, close));
-            float sum = At(0) + 1.7f * At(3) + 0.61f * At(6) + 0.37f * At(9) + 3.1f * At(FrontierRoot.Sea) + 977 * FrontierRoot.True + 0.9f * ringY + (you != null ? 555 : 0);
+            float sum = At(0) + 1.7f * At(3) + 0.61f * At(6) + 0.37f * At(9) + 3.1f * At(FrontierRoot.Sea) + 977 * FrontierRoot.True + 0.9f * ringY + 0.53f * Ceiling + (you != null ? 555 : 0);
             foreach (Mark m in marks) sum += m.Alpha * (m.Y + (m.Major ? 1300 : 900));
             foreach (Word w in words) sum += w.Alpha > 0 && !float.IsNaN(w.Y) ? w.Alpha * (w.Y + 700) : 0;
             if (Mathf.Abs(sum - drawn) < 0.02f) return;

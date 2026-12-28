@@ -818,7 +818,8 @@ namespace Why.UI
             if (upright || n == null)
             {
                 stopOf = null;
-                stopRect.localScale = Vector3.one;
+                // let go of before the button had come, it does not flash in the column while that fades
+                if (upright || ChainState.Land >= 0) stopRect.localScale = Vector3.one;
                 return;
             }
 

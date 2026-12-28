@@ -524,7 +524,7 @@ namespace Why.UI
             sincePick += dt;
             Covers = portrait && shown > 0;
             Reaches = Covers ? foot + height : 0;
-            Stepped = Mathf.MoveTowards(Stepped, FrontierRoot.Here && Stays(rig) ? aside : 0, dt * 320);
+            Stepped = Mathf.MoveTowards(Stepped, FrontierRoot.Here && FrontierMode.Now == Mode.Where && Stays(rig) ? aside : 0, dt * 320);
             if (shown <= 0)
             {
                 if (panel.gameObject.activeSelf) panel.gameObject.SetActive(false);
@@ -532,8 +532,10 @@ namespace Why.UI
                 tie = 0;
                 builtWidth = 0;
                 if (!open) card = null;
-                if (aside != 0 && FrontierState.Picked == null) Aside(rig, scale, 0);
-                if (down != null && FrontierState.Picked == null) Down(rig);
+                if (FrontierState.Picked != null) return;
+                if (stood != null) Back(rig, ref stood, asideAt);
+                if (stood == null) aside = 0;
+                if (down != null) Back(rig, ref down, up);
                 return;
             }
 
@@ -590,7 +592,7 @@ namespace Why.UI
                 flights = FrontierPlaces.Flights;
                 framed = false;
                 aside = 0;
-                down = null;
+                stood = down = null;
             }
 
             // what the card itself covers is brought out from under it, once, when nothing else moves the camera or the land; for
@@ -598,6 +600,9 @@ namespace Why.UI
             bool still = !rig.Flying && Mathf.Abs(FrontierRoot.Year - FrontierRoot.WantYear) < 0.01f;
             if (land && open && !framed && sincePick > 0.9f && still && !PointerInput.Pressed && seen)
             {
+                // moved by the viewer since it stepped aside for the card of another land: its place is where it stands now
+                if (stood != null && !Still(rig.Pose, asideAt)) stood = null;
+                if (stood == null) aside = 0;
                 // where it would lie if the world stood in its place
                 Vector2 place = thing + new Vector2(aside, 0);
                 framed = true;
@@ -689,21 +694,30 @@ namespace Why.UI
             return beyond || end < canvas.x ? under : -1e5f;
         }
 
-        /// <summary>Moves the world so far to the left of its place, or back to it, unless the viewer has gone elsewhere since.</summary>
+        /// <summary>Moves the world so far to the left of its place (0: back to it).</summary>
         void Aside(CameraRig rig, float scale, float to)
         {
-            if (rig.Flying) return;
             float by = to - aside;
-            bool same = aside == 0 || Stays(rig);
-            aside = same ? to : 0;
-            if (!same || Mathf.Abs(by) < 1) return;
+            aside = to;
+            if (Mathf.Abs(by) < 1) return;
+            if (to == 0)
+            {
+                FrontierRoot.Return(rig, stood.Value, 0.9f);
+                stood = null;
+                return;
+            }
+
             CameraPose pose = rig.Pose;
+            stood ??= pose;
             pose.Target += rig.Cam.transform.right * (by * scale / FrontierRoot.PixelsAtOne * pose.Distance);
             asideAt = FrontierRoot.Fly(rig, pose, 0.9f);
         }
 
-        /// <summary>The viewer still looks from about where the world was moved for them.</summary>
+        /// <summary>One still looks from about where the world was moved, or is on the way there.</summary>
         bool Stays(CameraRig rig) => (rig.Pose.Target - asideAt.Target).magnitude < 0.35f * rig.Pose.Distance && Mathf.Abs(Mathf.Log(rig.Pose.Distance / asideAt.Distance)) < 0.3f;
+
+        /// <summary>The map has stepped aside for a card: where it stood before, and where the step ends. Null: it has not.</summary>
+        CameraPose? stood;
 
         CameraPose asideAt;
 
@@ -712,12 +726,15 @@ namespace Why.UI
 
         CameraPose up;
 
-        /// <summary>The card is gone: the map comes down to where it stood, unless the viewer has moved it since.</summary>
-        void Down(CameraRig rig)
+        /// <summary>
+        /// The card is gone: the map goes back to where it stood, unless the viewer has moved it since. Only on the map: the Tree and
+        /// "What next" have places of their own, and from there one comes back to the moved map first.
+        /// </summary>
+        void Back(CameraRig rig, ref CameraPose? was, in CameraPose moved)
         {
-            if (FrontierMode.Now != Mode.Where || rig.Flying) return; // from another way to see one comes back to the lifted map first
-            if (flights == FrontierPlaces.Flights && Still(rig.Pose, up)) FrontierRoot.Return(rig, down.Value, 0.9f);
-            down = null;
+            if (FrontierMode.Now != Mode.Where || rig.Flying) return;
+            if (flights == FrontierPlaces.Flights && Still(rig.Pose, moved)) FrontierRoot.Return(rig, was.Value, 0.9f);
+            was = null;
         }
 
         static bool Still(in CameraPose a, in CameraPose b) =>

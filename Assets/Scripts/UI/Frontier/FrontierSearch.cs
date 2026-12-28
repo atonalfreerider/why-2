@@ -131,8 +131,14 @@ namespace Why.UI
         /// <summary>Half of what the three ways to see take in the middle of the top, with some air.</summary>
         const float HalfOfWays = 160;
 
+        /// <summary>The narrowest the box gets.</summary>
+        const float Least = 110;
+
         /// <summary>How wide the box may be beside them: on a screen as square as a tablet's it grows short.</summary>
-        float Room => Mathf.Clamp(across * 0.5f - HalfOfWays - Aside, 110, Width);
+        float Room => Mathf.Clamp(across * 0.5f - HalfOfWays - Aside, Least, Width);
+
+        /// <summary>In a window squarer still the three ways move out of the middle by this much, for the box beside them.</summary>
+        internal static float Lack(float across) => Mathf.Max(0, Least - (across * 0.5f - HalfOfWays - Aside));
 
         string Hint => beside && Room < 210 ? "Find" : "Find a place, a name";
         float across;

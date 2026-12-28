@@ -465,8 +465,10 @@ namespace Why.Frontier
             if (GraphReveal.On || (!own && rig.Flying && !Here)) return false;
             // the other ways of seeing stand over the same place and are higher and deeper: they keep the screen in their own view
             if (own && FrontierMode.Now != Mode.Where) return (rig.Pose.Target - Transform.position).sqrMagnitude < 40f * 40f && Across < (ChainScene.Before ? 1.6f : 1) * OwnFrom;
+            // in a window nearly square, but still a wide one, the clock's first view would by its breadth alone be near enough
+            float far = own || ScreenLayout.IsPortrait ? Across : Distance;
             return Mathf.Abs(Focus.x - 0.4f) < 9f && Mathf.Abs(Focus.z - 0.1f) < 6.5f &&
-                   Across < (own ? OwnFrom : Here ? FarFrom : NearFrom);
+                   far < (own ? OwnFrom : Here ? FarFrom : NearFrom);
         }
 
         /// <summary>The shape of the screen when that was last asked; and the view under which it turned, while the camera is under way to the new one.</summary>

@@ -35,7 +35,7 @@ namespace Why.Laws
         ClockCase framed;
         int framedRun = -1, framedShape = -1;
         float backWide, backAside = -1;
-        float lineLeft, lineWide, dragFrom = float.NaN, foldUnder = -1, foldAcross = -1, foldDrawn;
+        float lineLeft, lineWide, dragFrom = float.NaN, foldUnder = -1, foldAcross = -1, foldDrawn, unfoldedDrawn;
         int dragRun;
         bool dragged;
 
@@ -112,7 +112,9 @@ namespace Why.Laws
 
             bool tall = ScreenLayout.IsPortrait;
             Vector2 size = UiFactory.CanvasSize;
-            float wide = tall ? size.x - 24 : 940, pad = tall ? 16 : 26, inner = wide - 2 * pad;
+            // in the middle of what a law's card leaves free
+            unfoldedDrawn = Drawn;
+            float drawn = tall ? 0 : unfoldedDrawn, wide = tall ? size.x - 24 : Mathf.Min(940, size.x - 2 * drawn - 24), pad = tall ? 16 : 26, inner = wide - 2 * pad;
             panelMore.fontSize = tall ? 16 : 19;
             panelMine.fontSize = tall ? 15 : 18;
             panelNote.fontSize = tall ? 13 : 15;
@@ -136,8 +138,8 @@ namespace Why.Laws
             y += 30 + pad * 0.5f;
             // (upright it stands above the two rows of the pictures' names)
             float foot = Mathf.Min(tall ? 114 : 92, Mathf.Max(4, size.y - y - 8));
-            panel.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, foot), new Vector2(wide, y));
-            panelAt = new Rect(0.5f * (size.x - wide), foot, wide, y);
+            panel.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(-drawn, foot), new Vector2(wide, y));
+            panelAt = new Rect(0.5f * (size.x - wide) - drawn, foot, wide, y);
             panel.SetAsLastSibling();
         }
 
@@ -317,6 +319,7 @@ namespace Why.Laws
             }
 
             if (unfolded && !may) Unfold(false);
+            else if (unfolded && unfoldedDrawn != Drawn) Unfold(true); // the card beside it came or went
             if (!on) return;
             if (framed != one || framedRun != run || framedShape != ScreenLayout.Version) Frame();
             float a = Mathf.InverseLerp(0.75f, 1, zoom);

@@ -11,6 +11,7 @@ row of our forebears, whose vaults have the volume that Data/peoples.json gives.
 The file, metres, x to their left (a face looks along +z, y is up; Unity's axes), the origin on the axis of the neck under the chin:
 
   heads[]: id, litres (of the brain), points [[x, y, z]...], mind {at, half} (the ellipsoid the stone of the mind fills),
+           (a little less than the brain's volume where the vault is too tight for it: LAID),
            marks {brow, nape, chin, crown, neck, eyeL, eyeR} (places other things hold on to)
   facets [[a, b, c]...]  the same for every head, turned so that Unity's front face looks outward
   kinds  [..]            for each facet: 0 face, 1 glass (the vault over the mind), 2 eye, 3 neck, 4 ear
@@ -257,10 +258,7 @@ def turned(V, facets, kinds):
     """The facets so that their front looks outward for Unity (clockwise seen from outside); ears are open and look away from the skull."""
     F = np.array(facets)
     # the neck is open below: a lid closes it for this question alone
-    low = [i for i, p in enumerate(V) if p[1] < -.0699]
-    order = sorted(low, key=lambda i: math.atan2(V[i][2] + .02, V[i][0]))
-    lid = [[order[0], order[i], order[i + 1]] for i in range(1, len(order) - 1)]
-    G = np.array([f for f, k in zip(facets, kinds) if k != EAR] + lid)
+    G = np.array(closed(V, facets, kinds))
     A, B, C = V[G[:, 0]], V[G[:, 1]], V[G[:, 2]]
     rng = np.random.default_rng(1)
     out = []
@@ -277,6 +275,60 @@ def turned(V, facets, kinds):
         # Unity's front face is the clockwise one as one sees it, and in its own left-handed axes cross(b - a, c - a) then points outward
         out.append([int(i) for i in (f[::-1] if inward else f)])
     return out
+
+
+# how the stone of the mind lies in a vault it would stand out of, at the back: millimetres up and on, and how many times as broad, high and
+# long. The smallest change that keeps every corner behind the glass, found by trying; make() says so when a corner stands out.
+LAID = {'man': (-2.3, 1.9, .98, .991, .969), 'woman': (-1.1, 0, .98, 1.009, .951), 'child': (-6, 2.6, .909, 1.029, .92), 'old': (-2.3, 2.6, 1, 1, 1),
+        'erectus': (-.4, 3.8, 1, 1, 1), 'heidelbergensis': (0, 0, 1.02, 1.02, .933), 'neanderthal': (0, 0, 1.02, 1.02, .933), 'sapiens': (-1.5, .8, .976, 1.021, .944)}
+
+
+def chance(i, k):
+    """As PersonLaw.Chance in the app: the same number for the same shard."""
+    m = 0xffffffff
+    h = ((i * 0x9E3779B1) & m) ^ ((k * 0x85EBCA77) & m) ^ 0x5bd1e995
+    h = ((h ^ h >> 15) * 0x2C1B3C6D) & m
+    h = ((h ^ h >> 12) * 0x297A2D39) & m
+    return ((h ^ h >> 15) >> 8) / 16777216
+
+
+def stone(n=7):
+    """The outer corners of the stone of the mind, as HeadShapes.Stone cuts it, in half breadths of the ellipsoid it fills."""
+    def cut(along, around, which):
+        a, broad = 2 * math.pi * around / n, math.sqrt(1 - along * along) * (.93 + .14 * chance(which, 61))
+        return np.array([broad * math.sin(a), broad * math.cos(a), along + .10 * (chance(which, 62) - .5)])
+    behind, point = np.array([0, -.05, -1.06]), np.array([0, .08, 1.08])
+    back, front = [cut(-.48, i, i) for i in range(n)], [cut(.42, i + .5, n + i) for i in range(n)]
+    out = []
+    for i in range(n):
+        j = (i + 1) % n
+        for f in ((behind, back[j], back[i]), (back[i], back[j], front[i]), (front[i], back[j], front[j]), (front[i], front[j], point)):
+            middle = sum(f) / 3
+            out += [p + (middle - p) * .11 for p in f]
+    return np.array(out)
+
+
+def outside(points, V, facets):
+    """How far each point stands out of the closed head, in metres; below nothing: how deep it lies inside."""
+    p = points[:, None]
+    a, b, c = (V[[f[i] for f in facets]][None] for i in range(3))
+    dot = lambda x, y: (x * y).sum(-1)
+    side = lambda o, e: np.linalg.norm(p - o - np.clip(dot(p - o, e) / dot(e, e), 0, 1)[..., None] * e, axis=-1)
+    n = np.cross(b - a, c - a)
+    over = np.abs(dot(p - a, n)) / np.sqrt(dot(n, n))
+    within = np.all([dot(np.cross(e, p - o), n) >= 0 for o, e in ((a, b - a), (b, c - b), (c, a - c))], axis=0)
+    near = np.where(within, over, np.minimum(np.minimum(side(a, b - a), side(b, c - b)), side(c, a - c))).min(1)
+    A, B, C = a - p, b - p, c - p
+    la, lb, lc = (np.linalg.norm(x, axis=-1) for x in (A, B, C))
+    turns = np.arctan2(dot(A, np.cross(B, C)), la * lb * lc + dot(A, B) * lc + dot(B, C) * la + dot(C, A) * lb).sum(1) / (2 * math.pi)
+    return np.where(np.abs(turns) < .5, near, -near)
+
+
+def closed(V, facets, kinds):
+    """The head without its ears and with a lid on the open neck."""
+    low = [i for i, p in enumerate(V) if p[1] < -.0699]
+    order = sorted(low, key=lambda i: math.atan2(V[i][2] + .02, V[i][0]))
+    return [f for f, k in zip(facets, kinds) if k != EAR] + [[order[0], order[i], order[i + 1]] for i in range(1, len(order) - 1)]
 
 
 def volume(V, facets):
@@ -309,6 +361,8 @@ def make():
     if odd:
         said.append('open sides: ' + ', '.join(names[a] + '-' + names[b] for a, b in odd))
 
+    corners = stone()
+
     def head(id, P, litres, small=1.0):
         V = places(names, P)
         # the mind fills the vault: an ellipsoid with the volume of the brain, as long as the vault allows
@@ -317,6 +371,11 @@ def make():
         room = np.array([(high[0] - low[0]) / 2, (high[1] - low[1]) / 2 * .92, (high[2] - low[2]) / 2])
         at = np.array([0, low[1] + (high[1] - low[1]) * .47, (high[2] + low[2]) / 2 - .002])
         half = room * (litres * 1e-3 / (4 / 3 * math.pi * room.prod()))**(1 / 3)
+        up, on, *times = LAID.get(id, (0, 0, 1, 1, 1))
+        at, half = at + [0, up / 1000, on / 1000], half * times
+        out = outside(at + corners * half, V, closed(V, facets, kinds)).max()
+        if out > -.0005:
+            said.append(f"the mind of '{id}' reaches to {-1000 * out:.1f} mm behind its glass")
         P = {k: p / 100 for k, p in P.items()}
         marks = {'brow': P['m4'], 'nape': P['b4'], 'chin': P['m15'], 'crown': P['m0'], 'neck': [0, -.07, -.016], 'eyeL': P['e0'], 'eyeR': P['e0'] * [-1, 1, 1]}
         r = lambda v, n=4: [round(float(x), n) for x in v]

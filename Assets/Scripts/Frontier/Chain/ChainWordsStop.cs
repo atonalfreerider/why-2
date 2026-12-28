@@ -688,7 +688,9 @@ namespace Why.Frontier
             bool back = all.TrueForAll(n => shock.LeftAfter(n.Index, ChainShock.Months) > 0.97f);
             float left = shock.LeftAfter(low.Index, ChainShock.Months);
             Spoken.Add(low);
-            Add(34, back ? "Everyone above stands again." : left >= Shows || left > 0.85f && end < 0.6 * worst ? "Nearly all of it is back." : $"Even now {ChainWords.Call(low)} {(ChainWords.Many(low) ? "run" : "runs")} {(left > Little ? "a little " : "")}short.");
+            bool stops = shock.MadeAfter(low.Index, ChainShock.Months) < Still, many = ChainWords.Many(low);
+            string even = stops ? (many ? "almost stand" : "almost stands") + " still" : (many ? "run " : "runs ") + (left > Little ? "a little " : "") + "short";
+            Add(34, back ? "Everyone above stands again." : left >= Shows || left > 0.85f && end < 0.6 * worst ? "Nearly all of it is back." : $"Even now {ChainWords.Call(low)} {even}.");
         }
 
         /// <summary>

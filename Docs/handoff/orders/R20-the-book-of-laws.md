@@ -1,5 +1,5 @@
 # R20: the book of laws
-From track 1, 27 December 2026 · for track 4 · taken
+From track 1, 27 December 2026 · for track 4 · done
 
 **Question.** For each of the 252 laws named in [plan.py](../../../Tools/laws/plan.py): what is the equation, what does it let one foretell, how far ahead, what breaks it, and by how much does it miss a number that somebody measured?
 **What hangs on it.** The app shows each law at the moment of time from which it rules; the forecasts from past years are made with these functions; and the owner wants a model that can be used, not a poster.

@@ -207,7 +207,8 @@ namespace Why.UI
             bool portrait = ScreenLayout.IsPortrait;
             HudKit.SafeInsets(canvas.scaleFactor, out float bottom, out _);
             // in a small window the letters of the months are larger (below), and the track is longer by as much
-            width = portrait ? size.x - 2 * HudKit.PortraitMargin - 118 : 13 / Mathf.Max(0.1f, ScreenLayout.UiScale) > FrontierUi.Small ? 560 : 440;
+            float readable = 13 / Mathf.Max(0.1f, UiFactory.CanvasScale);
+            width = portrait ? size.x - 2 * HudKit.PortraitMargin - 118 : readable > FrontierUi.Small ? 560 : 440;
             float foot = portrait ? bottom + 6 : 8;
             const float y = 12, x = 72;
             months.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(portrait ? -3 : 0, foot), new Vector2(width + 128, 40));
@@ -230,7 +231,7 @@ namespace Why.UI
                 if (month == 0) continue;
                 words[i].Text.text = Named(month);
                 // in a small window too the months can be read: not under 13 px
-                words[i].Text.fontSize = Mathf.Max(FrontierUi.Small, 13 / Mathf.Max(0.1f, ScreenLayout.UiScale));
+                words[i].Text.fontSize = Mathf.Max(FrontierUi.Small, readable);
                 float w = words[i].Fit(), first = i > 1 ? width * MonthOf(1) / Whole + 0.5f * w + 8 : 0;
                 if (i == marks.Length - 1) last = 0.5f * w;
                 bool room = at + 0.5f * w < free && (i == 1 || at - 0.5f * w > first);

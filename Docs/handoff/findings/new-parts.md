@@ -50,4 +50,18 @@ Nobody has tried these: a real phone, a finger, a headset, a stranger. Upright w
 
 ## Your life, and the older economy scene
 
-Both are still being mended on this day; what stays open is written here when they are in.
+Your life:
+
+1. **Another file while the scene runs** (read): only the earlier drawing follows; the three new pictures keep the life the scene began with, and the drawer says so. **Do:** build the three layers anew when the file changes. **Where:** `PersonalCausalityLayer.SetProfile`, `LifeDesk.Other`.
+2. Two names, "old colleagues" and "the climbing hall", have no room upright and at 1024 x 768 (small; seen).
+3. "How you came here" leaves the upper half of a wide screen empty (small; seen).
+4. While one way changes into another, words lie over a plate for less than a second (small; seen).
+5. **Nobody has pressed "Save", "Load" and "Analyze" by hand** since they were mended; the unit tests and pictures say that they keep the whole file. With a life of one's own the scene was run, but no picture was taken, by the rule.
+
+The older economy scene has heads and plates now where bodies stood; its other views are as they were:
+
+1. The ladder, the bedrock, the overview and "You" are still drawn in many thin lines (seen). Upright the legend lies over the lower part of the ladder. **Do:** the forms of [forms.md](../forms.md), a package of its own.
+2. Upright, the card of a person lies over the head it speaks of; the card of a group is a sheet from below (small; seen). **Where:** `Economy/UI/PersonInspector.cs`, `Layout`; the rule stands in `PlayerPanel.cs`.
+3. In "Cooperate or cheat?" a card on its way passes over a face for a moment (small; seen).
+4. The tour's arrow is gone at stops 15, 17 and 18: every place for it crossed a face or words.
+5. The end of one river's name is cut by the panel "Where you stand" (small; seen). `ScreenStage` measures the panels in every frame (read).

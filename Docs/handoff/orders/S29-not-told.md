@@ -1,6 +1,6 @@
 # S29 · "Not told"
 
-From track 1, 27 December 2026 · for track 2 · taken
+From track 1, 27 December 2026 · for track 2 · done
 
 **Why.** `Tools/personal/analyze.py` used to write invented numbers where a person's own folder said nothing (a share of fear of 0.45, 4,500 dollars a month), and scores in Jev's name that nobody had asked for. Since 27 December it writes only what is told or counted. The scene "Your life" still fills the same gaps with the same inventions, and its earlier drawing prints them. For the person whose life it is there is no worse fault: an invention that looks like a finding about them.
 

@@ -137,7 +137,9 @@ namespace Why.Frontier
         {
             GraphRoot root = GraphRoot.Instance;
             left[(int)now] = null;
-            if (root != null) Why.UI.FrontierPlaces.Take(); // a flight like any other: a card's step aside is not taken back after it
+            // on the map a flight like any other: a card's step aside is not taken back after it. "What next" has a move of its own for the
+            // first time one comes there, which a hand on the view would end
+            if (root != null && now == Mode.Where) Why.UI.FrontierPlaces.Take();
             // the lands open in the view's own pose
             if (root != null && now == Mode.Where) root.Focus(FrontierRoot.View, 1.8f);
             else if (root != null && Opening[(int)now]?.Invoke() is CameraPose pose) root.Rig.FlyTo(pose, 1.6f);

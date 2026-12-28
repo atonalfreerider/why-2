@@ -450,7 +450,7 @@ def tales_still_there():
 def tales_by_copies():
     return dict(x="manuscripts left for each tale that is left", xunit="manuscripts", y="tales still there", yunit="of 100",
                 line=[(c, 100 * tales_left(0.07, c, "logseries")) for c in linspace(1.2, 10, 30)],
-                points=[(round(docs / works, 3), round(100 * left, 1)) for works, docs, left in SIX.values()],
+                points=[(round(docs / works, 3), round(100 * left, 1)) for works, docs, left in SIX.values()], guess=True,
                 source="Kestemont and others 2022, Science, table 1: Dutch, English, French, German, Icelandic, Irish")
 
 

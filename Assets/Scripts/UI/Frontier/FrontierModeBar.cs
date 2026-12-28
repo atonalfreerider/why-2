@@ -26,7 +26,7 @@ namespace Why.UI
         readonly Image line;
         readonly FrontierWord[] words = new FrontierWord[3];
         readonly TextMeshProUGUI hint;
-        float lineX, lineW, hinted;
+        float lineX, lineW, hinted, across;
         int hinting = -1;
 
         public FrontierModeBar(RectTransform parent)
@@ -91,7 +91,8 @@ namespace Why.UI
             float width = Mathf.Max(0, x - gap);
             // on a phone it stands under the search box, over the sentence
             if (portrait) HudKit.PlaceTopLeft(bar, HudKit.PortraitMargin, HudKit.PortraitMargin + safeTop + 38, new Vector2(width, Height));
-            else bar.Place(new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -18), new Vector2(width, Height));
+            else bar.Place(new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(-FrontierSearch.Lack(size.x), -18), new Vector2(width, Height));
+            across = portrait ? 0 : size.x;
             hint.gameObject.SetActive(!portrait);
             hint.rectTransform.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 1), new Vector2(0, -2), new Vector2(520, 22));
             lineW = 0;
@@ -99,6 +100,9 @@ namespace Why.UI
 
         public void Tick(float dt)
         {
+            // the buttons at the right change their words, and with them the room for the search box
+            float aside = across > 0 ? -FrontierSearch.Lack(across) : 0;
+            if (across > 0 && bar.anchoredPosition.x != aside) bar.anchoredPosition = new Vector2(aside, bar.anchoredPosition.y);
             int chosen = (int)FrontierMode.Now, over = -1;
             for (int i = 0; i < words.Length; i++)
             {

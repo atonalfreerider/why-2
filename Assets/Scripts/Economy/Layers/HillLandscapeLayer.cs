@@ -594,6 +594,7 @@ namespace Why.Economy.Layers
         {
             foreach(var e in renderers)if(e.renderer)Destroy(e.renderer.sharedMaterial);
             if(ties!=null)Destroy(ties.Mesh);ties=null;
+            if(supplies!=null)Destroy(supplies.Mesh);supplies=null;
             if(capitalText)Destroy(capitalText);
             if(capitalPlate)Destroy(capitalPlate);
             foreach(var mesh in meshes)if(mesh)Destroy(mesh);

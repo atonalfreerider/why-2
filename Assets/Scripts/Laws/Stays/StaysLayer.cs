@@ -315,8 +315,9 @@ namespace Why.Laws
                     // a head is named by its seat, as everywhere in the picture; the person stands on the card
                     Kind = Kind, Id = "stays:" + p.id, Name = s.Called[0], Data = s, Stand = () => Heart(s), Reach = () => 0.45f * s.High,
                     Named = () => s.Who.front,
-                    // no line is drawn to it: it would lie across other heads, and the head itself lights
-                    AtName = () => (Behind(), Behind())
+                    // on a wide screen no line is drawn to it: it would lie across other heads, and the head itself lights. Upright it stands
+                    // alone over its card, and a hairline leads down from it to there
+                    AtName = () => ScreenLayout.IsPortrait ? (UnderWords(s), UnderWords(s)) : (Behind(), Behind())
                 };
                 Seat seat = s;
                 Kin own = kin;
@@ -334,6 +335,9 @@ namespace Why.Laws
         }
 
         Vector3 Heart(Seat s) => NextStage.ToWorld(s.Foot + new Vector3(0, 0.55f * s.High, 0));
+
+        /// <summary>Upright, just under the name and the number that stand under a head shown alone.</summary>
+        Vector3 UnderWords(Seat s) => NextStage.ToWorld(s.Foot + new Vector3(0, -(s.Says[Date].Length > 11 ? 56 : 46) * World(), 0));
 
         /// <summary>"Leader of the United States" is "United States" under its head; "Chief of Alphabet (Google)" is "Alphabet".</summary>
         static string Short(string seat)
@@ -788,9 +792,9 @@ namespace Why.Laws
             float bottom = 150 + below + extra, top = page.y - 262 - above, pitch = (top - bottom) / rows, cell = (page.x - 2 * Side) / Per;
             float high = Mathf.Max(48, Mathf.Min(pitch - 8, (cell - Words - 4) / 0.78f, 220));
             float e = carded;
-            // between the path under the heading and the top of the card, with its name under it
-            const float Under = 46;
-            float over = page.y - 296 - above, low = Mathf.Max(cardTop, bottom) + 4;
+            // between the path under the heading and the top of the card, with its name under it and room for the hairline to the card
+            const float Under = 70;
+            float over = page.y - 268 - above, low = Mathf.Max(cardTop, bottom) + 4;
             float large = Mathf.Clamp(over - low - Under, 48, 0.6f * page.x);
             float largeFoot = low + Under + 0.5f * Mathf.Max(0, over - low - Under - large);
             for (int i = 0; i < kin.Seats.Length; i++)

@@ -1,5 +1,6 @@
 using System.Globalization;
 using Why.Frontier;
+using Why.UI;
 
 namespace Why.Laws
 {
@@ -19,7 +20,10 @@ namespace Why.Laws
 
             string such = p.such.Length >= last ? p.such[last - 1] : "";
             string office = Capital(p.office);
-            card.Text = Paragraphs(Join((office.Length > 0 ? office + "." : ""), p.since), p.why, such);
+            // upright the card stands under the head it speaks of and is kept low: what such a seat did, which the last bar says too, waits
+            // behind "more"
+            bool tall = ScreenLayout.IsPortrait;
+            card.Text = Paragraphs(Join((office.Length > 0 ? office + "." : ""), p.since), p.why, tall ? "" : such);
 
             for (int d = 1; d <= last && d - 1 < p.chance.Length; d++)
                 card.Row(Capital(dates[d].name), seat.Says[d], p.chance[d - 1], kin.Tier);
@@ -32,7 +36,7 @@ namespace Why.Laws
             const string Said = "A reading model that knows the names";
             int stop = is_.StartsWith(Said, System.StringComparison.Ordinal) ? is_.IndexOf(". ", System.StringComparison.Ordinal) : -1;
             if (reads.Length > 0 && stop > 0) is_ = is_.Substring(stop + 2);
-            card.Source = book.never + "\n\n" + Join(reads, is_);
+            card.Source = book.never + "\n\n" + Paragraphs(tall ? such : "", Join(reads, is_));
             return card;
         }
 

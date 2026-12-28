@@ -33,6 +33,9 @@ namespace Why.Laws
     {
         public string question = "", said = "", measured = "", error = "", unit = "", basis = "", miss = "", source = "", url = "";
 
+        /// <summary>The number it is checked against is itself the outcome of a model or a scaling up.</summary>
+        public bool Estimate => basis == "estimate";
+
         /// <summary>Its numbers were fitted to the same measurements it is checked against.</summary>
         public bool fitted;
 
@@ -45,6 +48,9 @@ namespace Why.Laws
     {
         public string x = "", xunit = "", xfrom = "", xto = "", y = "", yunit = "", yfrom = "", yto = "", source = "";
         public bool logx, logy;
+
+        /// <summary>The stones are estimates, not measured.</summary>
+        public bool guess;
         public float[][] line = Array.Empty<float[]>(), points = Array.Empty<float[]>();
     }
 

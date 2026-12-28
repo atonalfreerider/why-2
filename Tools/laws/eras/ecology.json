@@ -222,7 +222,7 @@
     "measured": 7.7,
     "error": 0,
     "unit": "per 100",
-    "basis": "study",
+    "basis": "estimate",
     "source": "du Pontavice and others 2020, Global Change Biology: mean transfer efficiency of coastal waters 7.7 per cent in 2010",
     "url": "https://doi.org/10.1111/gcb.14944",
     "fitted": false,

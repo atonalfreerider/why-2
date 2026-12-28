@@ -48,7 +48,11 @@ namespace Why.Laws
         TurningPoint from;
         bool stepping, unfolded, allClocks, pressedBeside, wasQuiet;
         Vector2 pressedAt;
-        int shownAt, closeAt = -1, going, layoutVersion = -1;
+        int shownAt, closeAt = -1, layoutVersion = -1;
+
+        /// <summary>"Go there" was pressed in this very moment; the flight it began is still under way; the view the card stands in.</summary>
+        bool leads, flies;
+        string view;
         float width;
 
         public override int Order => 62;
@@ -168,10 +172,13 @@ namespace Why.Laws
             if (p != null && Open) LawDesk.Show(null);
         }
 
-        /// <summary>Another view was chosen: the card was about what one saw. "Go there" flies with it open.</summary>
+        /// <summary>Another view was chosen: the card was about what one saw. "Go there" flies with it open, and the same view framed anew (a
+        /// window turned upright) is no other one.</summary>
         void OnFocus(ViewPreset p)
         {
-            if (Open && Time.frameCount > going && shownAt != Time.frameCount) LawDesk.Show(null);
+            if (leads || p != null && p.Id == view) return;
+            flies = false;
+            if (Open && shownAt != Time.frameCount) LawDesk.Show(null);
         }
 
         void OnShown(Law l)
@@ -206,6 +213,8 @@ namespace Why.Laws
             }
 
             law = l;
+            flies = false;
+            view = root.CurrentPreset?.Id;
             unfolded = allClocks = false;
             fade.Show(true);
             Fill(true);
@@ -286,7 +295,8 @@ namespace Why.Laws
             }
 
             // the card was about what one saw: another picture, and it goes (opening it, and "Go there", change the picture themselves)
-            if (Time.frameCount <= shownAt + 2 || Time.frameCount <= going) stood = Standing();
+            flies &= root.Rig.Flying;
+            if (Time.frameCount <= shownAt + 2 || flies) stood = Standing();
             else if (Standing() != stood)
             {
                 LawDesk.Show(null);
@@ -506,8 +516,10 @@ namespace Why.Laws
             {
                 Button go = HudKit.Button(into, "Go", "Go there", 16, () =>
                 {
-                    going = Time.frameCount + 120;
+                    leads = flies = true;
                     LawDesk.Go?.Invoke(l);
+                    leads = false;
+                    view = root.CurrentPreset?.Id;
                 });
                 HudKit.PlaceTopLeft((RectTransform)go.transform, Pad, y + 4, new Vector2(inner, 36));
                 y += 46;
@@ -525,8 +537,8 @@ namespace Why.Laws
             TextMeshProUGUI question = Text("Question", c.question, 15, Quietly);
             y += Para(question, Pad, y, inner) + 10;
 
-            TextMeshProUGUI says = Text("It says", "It says", 14, Quietly), was = Text("Measured", "Measured", 14, Quietly);
-            TextMeshProUGUI said = Text("Said", c.said, 27, ink), measured = Text("Value", c.measured, 27, Color.white);
+            TextMeshProUGUI says = Text("It says", "It says", 14, Quietly), was = Text("Measured", c.Estimate ? "Estimated" : "Measured", 14, Quietly);
+            TextMeshProUGUI said = Text("Said", c.said, 27, ink), measured = Text("Value", (c.Estimate ? "\u2248 " : "") + c.measured, 27, Color.white);
             float saidWide = HudKit.Measure(said, said.text).x, measuredWide = HudKit.Measure(measured, measured.text).x, half = Mathf.Max(inner * 0.5f, saidWide + 18);
             if (saidWide + 18 + measuredWide <= inner && half + measuredWide <= inner + 0.5f)
             {
@@ -596,7 +608,7 @@ namespace Why.Laws
             // what the stones are, said once
             if (c.points.Length > 0)
             {
-                TextMeshProUGUI stones = Text("Stones", "White stones: measured.", 14, Quietly);
+                TextMeshProUGUI stones = Text("Stones", c.guess ? "White stones: estimates." : "White stones: measured.", 14, Quietly);
                 y += 4 + Para(stones, Pad, y + 4, inner);
             }
 
@@ -678,7 +690,7 @@ namespace Why.Laws
             y = Section("What ends that", l.ends, y, inner);
             if (l.Grade != LawGrade.Fell) y = Section("How sure", l.why, y, inner);
             y = Section("Named", l.title + (string.IsNullOrEmpty(l.who) ? "" : ". " + l.who), y, inner);
-            if (l.check != null) y = Section("Measured by", l.check.source, y, inner);
+            if (l.check != null) y = Section(l.check.Estimate ? "Estimated by" : "Measured by", l.check.source, y, inner);
             if (l.curve != null && !string.IsNullOrEmpty(l.curve.source) && l.curve.source != l.check?.source) y = Section("The drawing", l.curve.source, y, inner);
             return y;
         }

@@ -498,6 +498,8 @@ def curve_of(i):
     out["line"] = [list(v) for v in zip(placed[0][0], placed[1][0])]
     out["points"] = [list(v) for v in zip(placed[0][1], placed[1][1])]
     out["source"] = screen(k.get("source") or "", lowered=False)
+    if k.get("guess"):          # the stones are estimates, not measured: the card says so
+        out["guess"] = True
     return out
 
 

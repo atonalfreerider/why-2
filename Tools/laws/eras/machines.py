@@ -314,4 +314,4 @@ def compute_curve():
     return dict(x="year", xunit="year", y="largest training run", yunit="FLOP", logy=True,
                 line=[(t, training_compute(t - 2023.93, 5e25)) for t in linspace(2020.0, 2028.0, 33)],
                 points=[(2023.2, 2e25), (2023.93, 5e25), (2025.52, 5e26), (2026.67, 9.4e26)],
-                source="Epoch AI estimates: GPT-4, Gemini Ultra, Grok 4, GPT-6 Astra")
+                guess=True, source="Epoch AI estimates: GPT-4, Gemini Ultra, Grok 4, GPT-6 Astra")

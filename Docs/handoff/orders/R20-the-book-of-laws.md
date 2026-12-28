@@ -27,7 +27,7 @@ Two files for each era: `Tools/laws/eras/<era>.json` (the words) and `Tools/laws
 | `sees` | `how_far` (seconds, years, "for ever") and `what_ends_it` (chaos, a limit out of sight, a break, people who react to the forecast, not enough known at the start) |
 | `holds`, `breaks` | where it applies; where it stops being true |
 | `needs`, `hands_on` | ids of laws it rests on, and of laws it makes possible (also in other eras) |
-| `check` | one question with a number as its answer: `measured`, `error` (one standard error, in the same unit; 0 if none is given), `unit`, `basis` (`measured`, `study`, `reported`, `derived`), `source`, `url`, `read`, `fitted`, `note` |
+| `check` | one question with a number as its answer: `measured`, `error` (one standard error, in the same unit; 0 if none is given), `unit`, `basis` (`measured`, `study`, `reported`, `derived`, or `estimate` where the number is itself the outcome of a model or a scaling up: the card then writes "Estimated" and "≈"), `source`, `url`, `read`, `fitted`, `note` |
 | `sources` | for the law and for the measured number, each with `what`, `source`, `url` |
 
 `check.fitted` is true when a constant in the law was fitted to this very number or to the data it comes from. **Look for a check that is not fitted**: a case from another place, a later year, another species, another firm. That is what makes the book worth something.

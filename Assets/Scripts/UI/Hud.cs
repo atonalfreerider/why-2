@@ -391,6 +391,7 @@ namespace Why.UI
                     ownsHighlight = false;
                     help.Show(false);
                     views?.Show(false);
+                    views?.Forget();
                 }
 
                 topButtonsFade.Show(!tour && !aside);
@@ -664,6 +665,7 @@ namespace Why.UI
 
         void OnFocusChanged(ViewPreset preset)
         {
+            if (preset != null && preset.Id != GraphRoot.Frontier) views?.Forget();
             if (!loaded || preset == null) return;
             EaseIntoFrontier(preset);
             presetBar?.SetActive(preset);

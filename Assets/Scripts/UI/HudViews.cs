@@ -427,6 +427,9 @@ namespace Why.UI
             return true;
         }
 
+        /// <summary>One turned elsewhere before one was there: what was to be told on arrival is told no more.</summary>
+        public void Forget() => then = null;
+
         public void Tick(float dt)
         {
             fade.Tick(dt);

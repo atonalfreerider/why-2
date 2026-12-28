@@ -131,7 +131,8 @@ namespace Why.Frontier
         float lastClick = -1;
         Pick lastPick;
         Vector2 pressed;
-        bool down;
+        /// <summary>The button went down in the picture; and a law's card stood open then: a click beside it only closes the card.</summary>
+        bool down, beside;
 
         public override void Init(GraphRoot graphRoot) => root = graphRoot;
 
@@ -159,6 +160,7 @@ namespace Why.Frontier
             {
                 down = !overUi;
                 pressed = at;
+                beside = Why.Laws.LawCard.Current != null && Why.Laws.LawCard.Current.Open;
             }
 
             if (!mouse.leftButton.wasReleasedThisFrame || !down) return;
@@ -173,6 +175,7 @@ namespace Why.Frontier
             }
 
             Pick pick = FrontierPicks.Hovered;
+            if (pick == null && beside) return;
             if (pick == null && ChainScene.Now != Scene.Law && ChainScene.Leave()) return;
             bool twice = Time.unscaledTime - lastClick < 0.4f && pick != null && lastPick != null && pick.Kind == lastPick.Kind;
             lastClick = Time.unscaledTime;

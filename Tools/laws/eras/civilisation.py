@@ -70,7 +70,7 @@ def wages_and_people():
     return dict(x="people, 1340s = 1", xunit="times", y="real wage, 1340s = 1", yunit="times",
                 line=[(n, wage_ratio(1.0, n)) for n in linspace(0.45, 1.4, 40)],
                 points=[(round(n / 4.39, 3), round(w / 47.1, 3)) for n, w in seen],
-                source="Clark 2009, macroeconomic aggregates for England, tables 7, 28 (1300-1600; his people before 1540 lean on wages)")
+                guess=True, source="Clark 2009, macroeconomic aggregates for England, tables 7, 28 (1300-1600; his people before 1540 lean on wages)")
 
 
 # ---------------------------------------------------------------------------------------------- people-make-ideas
@@ -94,7 +94,7 @@ def growth_against_people():
             (8.142, 0.962)]
     return dict(x="people in the world", xunit="billion", y="growth", yunit="% a year",
                 line=[(n, growth_percent(n)) for n in linspace(0.1, 8.5, 40)],
-                points=seen, source="Kremer 1993, table I (1 AD to 1970); World Bank (2024)")
+                points=seen, guess=True, source="Kremer 1993, table I (1 AD to 1970); World Bank (2024)")
 
 
 # ---------------------------------------------------------------------------------------------- doomsday-growth
@@ -120,7 +120,7 @@ def toward_the_wall():
     years = linspace(1000, 1900, 20) + linspace(1920, 2020, 20) + [2022, 2024, 2025, 2026, 2026.5]
     return dict(x="year", xunit="", y="people", yunit="billion", logy=True,
                 line=[(t, people(t) / 1e9) for t in years], points=seen,
-                source="Kremer 1993, table I (to 1950 and 1990); World Bank (1975, 2025)")
+                guess=True, source="Kremer 1993, table I (to 1950 and 1990); World Bank (1975, 2025)")
 
 
 # ---------------------------------------------------------------------------------------------- city-scaling
@@ -355,7 +355,7 @@ def frontier():
             (2.1, 49.7), (2.3, 50.4)]
     return dict(x="mean income, in times what one needs to live", xunit="times", y="largest possible Gini", yunit="of 100",
                 line=[(a, gini(a, 1.0)) for a in linspace(1.05, 7.0, 40)], points=seen,
-                source="Milanovic, Lindert, Williamson 2011, table 2 (measured Ginis); Aztecs: Alfani and Carballo 2023")
+                guess=True, source="Milanovic, Lindert, Williamson 2011, table 2 (measured Ginis); Aztecs: Alfani and Carballo 2023")
 
 
 # ---------------------------------------------------------------------------------------------- one-complexity

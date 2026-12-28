@@ -1114,7 +1114,7 @@
     "measured": 9.4,
     "error": 0,
     "unit": "10^26 operations",
-    "basis": "study",
+    "basis": "estimate",
     "source": "Epoch AI, model page of GPT-6 Astra",
     "url": "https://epoch.ai/models/gpt-6-astra",
     "read": "2026-12-27",

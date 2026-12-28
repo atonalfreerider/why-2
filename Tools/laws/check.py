@@ -29,7 +29,7 @@ GRADES = {
     "conjecture": "nobody could test it yet",
     "fell": "was tested and failed; kept because its failure teaches something",
 }
-BASIS = ("measured", "study", "reported", "derived")
+BASIS = ("measured", "study", "reported", "derived", "estimate")
 LONGEST = {"name": 38, "title": 60, "says": 110, "line": 60, "foretells": 220, "holds": 200, "breaks": 220, "why_grade": 260}
 NEEDED = ("id", "name", "title", "who", "forms", "grade", "why_grade", "tex", "line", "says", "symbols", "starts", "still", "foretells", "sees",
           "holds", "breaks", "needs", "hands_on", "sources")

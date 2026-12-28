@@ -595,7 +595,7 @@
     "measured": 2.4,
     "error": 0,
     "unit": "solar masses per pc² per billion years",
-    "basis": "derived",
+    "basis": "estimate",
     "source": "Fuchs, Jahreiss and Flynn 2008: a Schmidt-Kennicutt law in the Milky Way disk",
     "url": "https://arxiv.org/abs/0810.1656",
     "fitted": false,

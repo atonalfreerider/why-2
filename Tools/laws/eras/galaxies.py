@@ -264,7 +264,7 @@ def sun_neighbourhood():
 def kennicutt_line():
     return dict(x="gas", xunit="solar masses per square parsec", y="new stars", yunit="solar masses per pc^2 in a billion years",
                 logx=True, logy=True, line=[(s, stars_per_area(s) * 1e3) for s in logspace(1, 1e4, 30)],
-                points=[(6.5, 2.4)], source="Fuchs, Jahreiss and Flynn 2008, the Sun's neighbourhood, arXiv:0810.1656")
+                points=[(6.5, 2.4)], guess=True, source="Fuchs, Jahreiss and Flynn 2008, the Sun's neighbourhood, arXiv:0810.1656")
 
 
 # ---- the history of star making ------------------------------------------------------------------------------------------

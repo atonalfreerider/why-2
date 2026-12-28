@@ -52,8 +52,9 @@ namespace Why.Causes
             public CauseLink Link;
             public TurningPoint To;
 
-            /// <summary>The law of the book at work between the two, and the words that lead to its card.</summary>
-            public Law Law;
+            /// <summary>The law of the book at work between the two, the words that lead to its card, and the law the pointer rests on: the row may
+            /// be given another one meanwhile.</summary>
+            public Law Law, Pointed;
             public Button AtWork;
             public TextMeshProUGUI AtWorkName;
         }
@@ -192,8 +193,9 @@ namespace Why.Causes
             row.AtWorkName.rectTransform.Fill(5, 0, 5, 2);
             row.AtWork.gameObject.AddComponent<HoverRelay>().Changed = inside =>
             {
-                if (inside) LawDesk.Point(row.Law);
-                else LawDesk.Unpoint(row.Law);
+                if (!inside) LawDesk.Unpoint(row.Pointed);
+                row.Pointed = inside ? row.Law : null;
+                if (inside) LawDesk.Point(row.Pointed);
             };
             return row;
         }
@@ -339,7 +341,14 @@ namespace Why.Causes
             HudKit.PlaceTopLeft(row.Without.rectTransform, inner - RowPad - side, 7, new Vector2(side, 20));
 
             float tall = 28;
-            row.Law = l == null ? null : LawDesk.Book?.Between(l.From.Id, l.To.Id);
+            Law law = l == null ? null : LawDesk.Book?.Between(l.From.Id, l.To.Id);
+            if (row.Pointed != null && row.Pointed != law)
+            {
+                LawDesk.Unpoint(row.Pointed);
+                row.Pointed = null;
+            }
+
+            row.Law = law;
             string how = l == null ? "What they own, and what may follow." : l.How;
             bool said = say < 2 || say == 2 && strongest;
             row.How.gameObject.SetActive(said);

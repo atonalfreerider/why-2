@@ -97,7 +97,7 @@ namespace Why.Frontier
         int leads;
 
         ChainNet.Node leadsFrom;
-        bool loaded, was, open, pressedHere, shielding, shut, stale = true;
+        bool loaded, was, open, pressedHere, besideCard, shielding, shut, stale = true;
         int chosen = -1, touched = -1, hoveredMark = -1, slid = -1, laidFor = -2, laidVersion = -1, laidRound = -1;
         Vector2 pressed, laidRow;
         float pressedAt, sinceLaw;
@@ -262,6 +262,8 @@ namespace Why.Frontier
             else InputSystem.onEvent -= Overhear;
         }
 
+        static bool Carded => Why.Laws.LawCard.Current != null && Why.Laws.LawCard.Current.Open;
+
         void Overhear(InputEventPtr e, InputDevice device)
         {
             if (!(device is Keyboard kb) || !e.IsA<StateEvent>() && !e.IsA<DeltaStateEvent>() || !kb.escapeKey.ReadValueFromEvent(e, out float down) || down < 0.5f) return;
@@ -273,7 +275,8 @@ namespace Why.Frontier
         {
             bool playing = Playing;
             if (shut) open = shut = false;
-            Shield(playing && open && FrontierHud.Shown && !root.TourActive && !Hud.SheetUp);
+            // the key belongs to a law's card while one stands over the page, and to the search while one types
+            Shield(playing && open && FrontierHud.Shown && !root.TourActive && !Hud.SheetUp && !HudKit.TypingInField() && !Carded);
             if (playing != was)
             {
                 was = playing;
@@ -344,6 +347,7 @@ namespace Why.Frontier
             if (PointerInput.PressedThisFrame)
             {
                 pressedHere = !HudKit.PointerOverUi();
+                besideCard = Carded;
                 pressed = at;
                 pressedAt = Time.unscaledTime;
                 if (pressedHere) ChainLawStage.Take(at);
@@ -360,7 +364,8 @@ namespace Why.Frontier
                 return;
             }
 
-            if (HudKit.PointerOverUi() || FrontierPicks.Hovered != null) return;
+            // (a click beside a law's card closes the card and nothing else)
+            if (besideCard || HudKit.PointerOverUi() || FrontierPicks.Hovered != null) return;
             Vector2 on = at / UiFactory.CanvasScale;
             if (open) open = false;
             else if (Near(headBox, on)) open = true;

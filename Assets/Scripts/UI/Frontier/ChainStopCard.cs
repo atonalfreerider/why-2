@@ -162,7 +162,8 @@ namespace Why.UI
             y += a.y + 1;
             HudKit.PlaceTopLeft(left.rectTransform, Edge, y, new Vector2(wide, b.y));
             y += b.y + 7;
-            HudKit.PlaceTopLeft(why.rectTransform, Edge, y, new Vector2(wide, c.y));
+            // the reason keeps its lines when the numbers make the card broader
+            HudKit.PlaceTopLeft(why.rectTransform, Edge, y, new Vector2(upright ? wide : c.x + 1, c.y));
             y += c.y + 12;
             button.gameObject.SetActive(asks);
             if (asks)

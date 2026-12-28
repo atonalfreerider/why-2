@@ -6,8 +6,9 @@ using Why.UI;
 namespace Why.Matter
 {
     /// <summary>
-    /// The shells of space answer to the pointer. The one under it lights up, or that of the body under it; a pointer that rests on it (or stands on its name)
-    /// gets a small card with its name, its size and one sentence, and a click on it flies there. The labels' own clicks stay the HUD's.
+    /// The blades of space and the icons over them answer to the pointer. What is under it lights up: a blade, an icon with the line that leads from it to our
+    /// own line, and the blade with its icon. A pointer that rests there (or stands on a name) gets a small card with a name, a size and one sentence, and a
+    /// click flies there. The labels' own clicks stay the HUD's.
     /// </summary>
     public sealed class SpacePointer
     {
@@ -20,13 +21,16 @@ namespace Why.Matter
         /// <summary>Farther than this between press and release it was a drag, not a click.</summary>
         const float ClickSlopPx = 6;
 
-        /// <summary>A click comes closer by this share, and no farther off than so many times the shell's own width there; to a body, so many of its radii.</summary>
+        /// <summary>A click comes closer by this share, and no farther off than so many times how far out the place is; to an icon, so many of its radii.</summary>
         const float Closer = 0.45f, Widths = 2.4f, NearestDistance = 0.3f, Radii = 7, FlySeconds = 1.6f;
 
         const float LightSpeed = 7;
 
-        /// <summary>The pointer is on a blade of space, its body or its name.</summary>
-        public static bool OnBlade { get; private set; }
+        /// <summary>The pointer is on a blade of space, an icon, its line or its name.</summary>
+        public static bool OnBlade => Over != null;
+
+        /// <summary>What it is on, or null.</summary>
+        public static SpaceShell Over { get; private set; }
 
         HudTooltip card;
         SpaceShell over, lit;
@@ -40,10 +44,11 @@ namespace Why.Matter
         public void Build(Transform parent) => card = new HudTooltip(UiFactory.CreateCanvas("SpaceCard", CanvasOrder, parent).transform);
 
         /// <summary>Follows the pointer. Returns the blade to light and how much, as Why/SpaceBlade's _Hover takes it.</summary>
-        public Vector4 Tick(CameraRig rig, SpaceSight sight, IReadOnlyList<SpaceShell> shells, SpaceNames names, bool may)
+        public Vector4 Tick(CameraRig rig, SpaceSight sight, IReadOnlyList<SpaceShell> shells, bool may)
         {
             float dt = GraphTime.Delta;
             SpaceShell named = null;
+            bool says = true;
             if (!may || rig == null || rig.Cam == null || !PointerInput.Available || PointerInput.IsXr || CameraRig.InputLocked)
             {
                 over = null;
@@ -56,10 +61,10 @@ namespace Why.Matter
                 bool ui = HudKit.PointerOverUi();
                 Click(rig, at, ui);
                 LabelSpec label = GraphRoot.Instance.Labels.Hovered;
-                named = ui ? null : names.Of(label);
+                named = ui ? null : MatterBodiesLayer.Named(label, out says);
                 bool answers = !ui && label == null && !dragged && rig.Cam.pixelRect.Contains(at);
                 SpaceShell thing = null;
-                onBody = answers && MatterBodiesLayer.Under(rig.Cam.ScreenPointToRay(at), out thing, out body, out bodyRadius);
+                onBody = answers && MatterBodiesLayer.Under(rig, at, out thing, out body, out bodyRadius);
                 if (onBody) over = thing;
                 if (!answers) over = null;
                 else if (!onBody && (!looked || at != last || rig.Version != camera || SpaceLaw.Version != law))
@@ -73,7 +78,7 @@ namespace Why.Matter
             }
 
             SpaceShell now = named ?? over;
-            OnBlade = now != null;
+            Over = now;
             if (now != null && now != lit)
             {
                 lit = now;
@@ -82,7 +87,7 @@ namespace Why.Matter
 
             light = Mathf.MoveTowards(light, now != null ? 1 : 0, LightSpeed * dt);
             if (light <= 0 && now == null) lit = null;
-            Card(now, named != null || still > RestSeconds, dt);
+            Card(says ? now : null, named != null || still > RestSeconds, dt);
             return lit != null ? new Vector4((float)lit.Size, light * light * (3 - 2 * light), 0, 0) : new Vector4(-99, 0, 0, 0);
         }
 
@@ -112,16 +117,33 @@ namespace Why.Matter
             bool click = pressing && !moved && over != null && !rig.DraggedGround;
             pressing = false;
             if (!click) return;
+            if (onBody)
+            {
+                Come(rig, body, bodyRadius);
+                return;
+            }
+
             CameraPose pose = rig.Pose;
-            float near = onBody ? Radii * bodyRadius : Mathf.Min(pose.Distance * Closer, Mathf.Max(Widths * hit.Rho * GraphWarp.Current.RhoScale, NearestDistance));
-            pose.Target = onBody ? body : hit.World;
-            pose.Distance = Mathf.Min(pose.Distance, near);
+            pose.Target = hit.World;
+            pose.Distance = Mathf.Min(pose.Distance * Closer, Mathf.Max(Widths * hit.Outward, NearestDistance));
             rig.FlyTo(pose, FlySeconds);
         }
 
-        /// <summary>On the clock the tree of life lies before the shells inside the Earth's: there the pointer is not on them.</summary>
-        static bool BehindLife(Camera cam, SpaceSight sight, Vector2 at) => SpaceLaw.Now.OnTheClock > 0.5f && sight.Plane(cam, at, out float u, out float rho) &&
-            u < LifeBegins && u > TreeEnds && rho < SpaceLaw.Now.Rho(u, SpaceLaw.EarthSize);
+        /// <summary>The camera comes to an icon of so large a radius.</summary>
+        public static void Come(CameraRig rig, Vector3 at, float radius)
+        {
+            CameraPose pose = rig.Pose;
+            pose.Target = at;
+            pose.Distance = Mathf.Min(pose.Distance, Radii * radius);
+            rig.FlyTo(pose, FlySeconds);
+        }
+
+        /// <summary>On the clock the tree of life lies before the blades close to our line: there the pointer is not on them.</summary>
+        static bool BehindLife(Camera cam, SpaceSight sight, Vector2 at) => GraphWarp.Current.Unroll < 0.5f && sight.Plane(cam, at, out float u, out float outward) &&
+            u < LifeBegins && u > TreeEnds && outward > 0 && outward < TreeReaches;
+
+        /// <summary>As far out as the tree of life reaches on the clock (world units).</summary>
+        const float TreeReaches = 1;
 
         static readonly float LifeBegins = DeepTime.Arc(3.9e9), TreeEnds = DeepTime.Arc(5e6);
     }

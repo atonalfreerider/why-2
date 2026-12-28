@@ -5,40 +5,30 @@ namespace Why.Matter
 {
     /// <summary>
     /// The scale of space of the blade one sees in the middle of the screen, published by <see cref="ExpansionGridLayer"/> (main
-    /// thread, from Tick): how long one facet of it is, as wide a stretch of the sky as the facet covers of its shell. The metres
-    /// are those of that moment. Not published where no blade is seen, in a headset, or while the graph grows from the Big Bang.
+    /// thread, from Tick): how long one facet of it is. Not published where no blade is seen, in a headset, or while the graph grows from the Big Bang.
     /// </summary>
     public static class SpaceLod
     {
         /// <summary>The scale of space at one point of a blade.</summary>
         public struct Reading
         {
-            /// <summary>Where: clock arc, and how far from our own line (data units).</summary>
-            public float U, Rho;
+            /// <summary>Where: the clock arc beside it, and how far outward from our own line (world units).</summary>
+            public float U, Outward;
 
-            /// <summary>log10 of the metres across the blade's shell, at that moment.</summary>
+            /// <summary>The blade there: log10 of the metres across what is as wide as it. Half of that is how far away things are on it.</summary>
             public double Log10Size;
 
             /// <summary>log10 of the length of one facet there in metres.</summary>
             public double Log10Facet;
 
-            /// <summary>Room on screen (px at 1080p) of a facet.</summary>
+            /// <summary>Room on screen (px at 1080p) along a facet, outward.</summary>
             public float FacetPx;
 
             /// <summary>Years ago at that arc.</summary>
             public double YearsAgo;
 
-            /// <summary>log10 of the metres one screen pixel spans on the blade there, at that moment.</summary>
+            /// <summary>log10 of the metres one screen pixel spans on the blade there, outward.</summary>
             public double Log10MetresPerPixel;
-
-            /// <summary>The blade there: log10 of its radius in metres today.</summary>
-            public double ComovingLog10;
-
-            /// <summary>log10 of how much smaller it was then than today: the scale factor, for what no gravity holds.</summary>
-            public double Log10Then;
-
-            /// <summary>The nearest round size (log10 m) of the blade.</summary>
-            public int CrestDecade;
 
             /// <summary>How much of the blade the picture's own fades leave at the point, 0..1.</summary>
             public float Fade;
@@ -62,10 +52,10 @@ namespace Why.Matter
         public static void Clear() => Published = false;
 
         /// <summary>
-        /// log10 of the length in metres of a facet: a blade is a piece of the shell of its size, from its rim down by <see cref="BladeForm.Reaches"/>
-        /// radians in <see cref="BladeForm.Rows"/> facets; one of them spans so much of a shell of this radius (log10 metres).
+        /// log10 of the length in metres of a facet of the blade of a size (log10 metres across): the way outward on it stands for how far away things
+        /// of that size reach, half as far as they are wide, and a facet spans the same share of that wherever it is (<see cref="BladeForm.FacetLong"/>).
         /// </summary>
-        public static double FacetLog10(double log10Radius, float swing) => log10Radius + Math.Log10(BladeForm.Reaches(swing) / BladeForm.Rows);
+        public static double FacetLog10(double log10Size) => log10Size + Math.Log10(0.5 * BladeForm.FacetLong);
 
         // ------------------------------------------------------------------ text
 

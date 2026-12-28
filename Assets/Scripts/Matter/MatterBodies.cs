@@ -7,8 +7,7 @@ namespace Why.Matter
 {
     /// <summary>
     /// What matter became, cut from facets, each in its own space with radius 1: all we can see, the web of galaxies that streams together, the
-    /// Milky Way, the stars around us, the cloud that fell in and became the Sun, the Sun with its planets, the Sun, the Earth young and as it
-    /// is, the Moon, a country and a village. One for every size of space, so that one can be shown as a small spot of the next larger.
+    /// Milky Way, the cloud that fell in and became the Sun, the Sun with its planets, the Sun, the Earth young and as it is, the Moon and a village.
     /// What is solid is a ball of facets; what is loose is shards that lie in its plane. Shapes are drawn by hand and by chance
     /// (seeded), not measured; what is measured is where each body stands on the graph (<see cref="MatterBodiesLayer"/>).
     /// </summary>
@@ -79,17 +78,8 @@ namespace Why.Matter
             }
         }
 
-        /// <summary>How tightly the arms of our galaxy wind, and the turns a second they make; we are on the first arm, this far out from the middle.</summary>
-        const float Wind = 2.3f, ArmTurns = 0.0056f, HomeOut = 0.56f;
-
-        /// <summary>Where we are in the galaxy at a time of the flow clock: on an arm, about half way out, turning with it.</summary>
-        public static Vector3 GalaxyHome(double seconds)
-        {
-            // the shader takes a turning thing's phase so that it does not jump when the clock wraps (WhyFlowCycles)
-            double wrapped = (seconds % FlowClock.WrapSeconds + FlowClock.WrapSeconds) % FlowClock.WrapSeconds;
-            double turns = wrapped * (Math.Floor(ArmTurns * FlowClock.WrapSeconds + 0.5) / FlowClock.WrapSeconds);
-            return Flat(HomeOut, -Wind * Mathf.Log(HomeOut) + (float)(turns - Math.Floor(turns)) * 2 * Mathf.PI, 0.02f);
-        }
+        /// <summary>How tightly the arms of our galaxy wind, and the turns a second they make.</summary>
+        const float Wind = 2.3f, ArmTurns = 0.0056f;
 
         /// <summary>Our galaxy: two arms of facets that turn as one, shards between them that circle, the inner ones faster, and a
         /// bulge of cut facets at the centre.</summary>
@@ -430,8 +420,7 @@ namespace Why.Matter
         /// The great clusters: galaxies, each a splinter, stream down branching threads toward the place that pulls them all, like
         /// rivers to a sea, inside the border beyond which they flow elsewhere.
         /// </summary>
-        /// <returns>Where our galaxy is among them: on one of the threads, far from the middle.</returns>
-        public static Vector3 Web(FacetMesh b, float id, int seed)
+        public static void Web(FacetMesh b, float id, int seed)
         {
             System.Random rnd = new System.Random(seed);
             b.Id = id;
@@ -439,7 +428,6 @@ namespace Why.Matter
             Vector2 sink = new Vector2(-0.12f, 0.04f);
             float[] border = new float[64];
             int branches = 8;
-            Vector3 ours = default;
             for (int k = 0; k < branches; k++)
             {
                 float a = 2 * Mathf.PI * (k + 0.55f * Next(rnd)) / branches;
@@ -464,8 +452,6 @@ namespace Why.Matter
                     int bin = (int)(Mathf.Repeat(Mathf.Atan2(p.y, p.x) / (2 * Mathf.PI), 1) * border.Length) % border.Length;
                     border[bin] = Mathf.Max(border[bin], p.magnitude);
                 }
-
-                if (depth == 1 && ours == default) ours = new Vector3(path[at + steps * 3 / 4].x, 0.02f, path[at + steps * 3 / 4].y);
 
                 int count = Some(depth == 1 ? 54 : depth == 2 ? 17 : 8);
                 float thick = depth == 1 ? 0.014f : depth == 2 ? 0.009f : 0.006f, big = depth == 1 ? 0.048f : depth == 2 ? 0.036f : 0.028f;
@@ -535,7 +521,6 @@ namespace Why.Matter
                 b.Shard(Flat(Edge(t0) - 0.007f, a0, 0), Flat(Edge((t0 + t1) / 2) + 0.009f, (a0 + a1) / 2, 0), Flat(Edge(t1) - 0.007f, a1, 0), Look(rnd, Red, 1.0f), 0.3f);
             }
 
-            return ours;
         }
 
         /// <summary>
@@ -606,8 +591,7 @@ namespace Why.Matter
         /// All we can see: a round field of galaxies, each a splinter, gathered into knots and threads with empty rooms between them,
         /// inside the edge from beyond which no light has arrived.
         /// </summary>
-        /// <returns>Where our supercluster lies in it: a knot of its threads, well away from the middle.</returns>
-        public static Vector3 Sky(FacetMesh b, float id, int seed)
+        public static void Sky(FacetMesh b, float id, int seed)
         {
             System.Random rnd = new System.Random(seed);
             b.Id = id;
@@ -615,12 +599,10 @@ namespace Why.Matter
 
             // galaxies are gathered into knots, some rich, some poor, with wide empty rooms between them: splinters only, no line joins them
             const int knots = 46;
-            Vector2 ours = default;
             for (int i = 0; i < knots; i++)
             {
                 float r = 0.93f * Mathf.Sqrt((i + 0.5f) / knots), a = i * 2.39996323f;
                 Vector2 at = new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * r + new Vector2(Next(rnd, -0.08f, 0.08f), Next(rnd, -0.08f, 0.08f));
-                if (i == knots / 3) ours = at;
                 float rich = Next(rnd);
                 rich *= rich;
                 int n = Some(5 + Mathf.RoundToInt(20 * rich));
@@ -645,124 +627,6 @@ namespace Why.Matter
             }
 
             Dashes(b, rnd, 1.07f, 0.018f, 64, 1.3f);
-            return new Vector3(ours.x, 0.02f, ours.y);
-        }
-
-        /// <summary>The stars around us: a loose ball of cut stars of different sizes, the Sun a small one in the middle.</summary>
-        public static void Stars(FacetMesh b, float id, int seed)
-        {
-            System.Random rnd = new System.Random(seed);
-            b.Id = id;
-            Ground(b, rnd, 1.10f, 0.86f);
-            Dashes(b, rnd, 1.04f, 0.010f, 48, 0.55f);
-            const int stars = 42;
-            for (int i = 0; i < stars; i++)
-            {
-                // evenly round, unevenly far out, and a few much larger than the rest, as stars are
-                Vector3 d = Even(i, stars);
-                float far = 0.26f + 0.70f * Mathf.Pow(Next(rnd), 0.55f), big = Next(rnd);
-                float size = big > 0.90f ? Next(rnd, 0.11f, 0.14f) : big > 0.65f ? Next(rnd, 0.065f, 0.085f) : Next(rnd, 0.034f, 0.052f);
-                Color tone = big > 0.90f ? Color.Lerp(Hot, White, Next(rnd)) : Color.Lerp(Red, Hot, Next(rnd));
-                Vector3 at = Vector3.Scale(d, new Vector3(far, far * 0.8f, far));
-                Star(b, rnd, at, size, tone, big > 0.90f ? 1.9f : 1.5f);
-            }
-
-            Star(b, rnd, Vector3.zero, 0.075f, White, 2.2f);
-        }
-
-        /// <summary>A star: a cut stone, and on each of its six points a short spike.</summary>
-        static void Star(FacetMesh b, System.Random rnd, Vector3 at, float size, Color tone, float light)
-        {
-            FacetMesh.Face face = Look(rnd, tone, light);
-            face.Order = at.magnitude;
-            // a cut stone, a little taller than wide: rays would make a sticker of it
-            Quaternion turn = Quaternion.Euler(Next(rnd, -18, 18), Next(rnd, 0, 90), Next(rnd, -18, 18));
-            b.Stone(at, turn * new Vector3(size, 0, 0), turn * new Vector3(0, size * 1.35f, 0), turn * new Vector3(0, 0, size * 0.7f), face);
-        }
-
-        /// <summary>The coast of a large country that is no country, drawn by hand (x, z, once round): a broad body of land with a long
-        /// neck to the west, two gulfs and a foot to the south, so that it is taken for a land and not for a star.</summary>
-        static readonly float[] Coast =
-        {
-            -1.02f, 0.10f, -0.86f, 0.26f, -0.60f, 0.22f, -0.56f, 0.50f, -0.34f, 0.70f, -0.02f, 0.66f, 0.14f, 0.78f, 0.46f, 0.76f, 0.72f, 0.62f, 0.62f, 0.40f, 0.82f, 0.30f, 0.94f, 0.04f,
-            0.80f, -0.22f, 0.86f, -0.44f, 0.62f, -0.54f, 0.36f, -0.44f, 0.22f, -0.56f, 0.30f, -0.82f, 0.14f, -0.94f, -0.04f, -0.74f, -0.10f, -0.54f, -0.40f, -0.60f, -0.68f, -0.46f,
-            -0.60f, -0.22f, -0.78f, -0.08f
-        };
-
-        /// <summary>Where the village of a country lies, and so where the country is left to open into a village.</summary>
-        public static readonly Vector3 CountryHome = new Vector3(0.16f, 0.13f, -0.10f);
-
-        /// <summary>A large country: a cut piece of land with its coast, hills and rivers, in a dark sea.</summary>
-        public static void Country(FacetMesh b, float id, int seed)
-        {
-            System.Random rnd = new System.Random(seed);
-            b.Id = id;
-            Ground(b, rnd, 1.14f, 0.95f);
-            const float high = 0.085f;
-            int n = Coast.Length / 2;
-            Vector3 Shore(int k, float y) => new Vector3(Coast[2 * ((k + n) % n)], y, Coast[2 * ((k + n) % n) + 1]);
-            Vector3 middle = new Vector3(0.06f, high + 0.13f, 0.06f);
-            Vector3 Inner(int k)
-            {
-                Vector3 p = Vector3.Lerp(middle, (Shore(k, 0) + Shore(k + 1, 0)) / 2, 0.55f);
-                p.y = high + 0.14f * FacetMesh.Chance((k + n) % n, seed);
-                return p;
-            }
-
-            void Land(Vector3 p, Vector3 q, Vector3 r)
-            {
-                FacetMesh.Face face = Look(rnd, Color.Lerp(Deep, Hot, Next(rnd, 0.15f, 1f)), Next(rnd, 0.6f, 1.35f));
-                face.Order = 0.5f * ((p + q + r) / 3).magnitude;
-                b.Shard(p, q, r, face, 0.10f);
-            }
-
-            for (int k = 0; k < n; k++)
-            {
-                Land(Shore(k, high), Shore(k + 1, high), Inner(k));
-                Land(Inner(k - 1), Shore(k, high), Inner(k));
-                Land(Inner(k - 1), Inner(k), middle);
-                // the cliff to the sea, and the coast that is the sign of a land
-                FacetMesh.Face wall = Look(rnd, Deep, 0.9f);
-                b.Shard(Shore(k, 0), Shore(k + 1, 0), Shore(k, high), wall, 0);
-                b.Shard(Shore(k + 1, 0), Shore(k + 1, high), Shore(k, high), wall, 0);
-                Line(b, rnd, Shore(k, high + 0.008f), Shore(k + 1, high + 0.008f), 0.020f, White, 1.3f);
-            }
-
-            // a river to each of two coasts, and a range of hills
-            foreach (int mouth in new[] { 5, 18 })
-            {
-                Vector3 from = new Vector3(-0.08f, high + 0.05f, 0.02f), to = Shore(mouth, high + 0.012f);
-                Vector3 before = from;
-                for (int i = 1; i <= 6; i++)
-                {
-                    Vector3 p = Vector3.Lerp(from, to, i / 6f) + new Vector3(Next(rnd, -0.06f, 0.06f), 0, Next(rnd, -0.06f, 0.06f)) * (i < 6 ? 1 : 0);
-                    p.y = high + 0.045f;
-                    Line(b, rnd, before, p, 0.012f, Deep, 0.5f);
-                    before = p;
-                }
-            }
-
-            for (int i = 0; i < 9; i++)
-            {
-                Vector3 at = new Vector3(-0.42f + 0.085f * i + Next(rnd, -0.03f, 0.03f), high + 0.03f, 0.34f - 0.055f * i + Next(rnd, -0.05f, 0.05f));
-                float s = Next(rnd, 0.055f, 0.085f);
-                b.Stone(at, new Vector3(s, 0, 0), new Vector3(0, s * 1.3f, 0), new Vector3(0, 0, s), Look(rnd, Hot, 1.2f));
-            }
-
-            // two islands off its coasts
-            foreach (Vector3 at in new[] { new Vector3(0.74f, 0, -0.74f), new Vector3(-0.90f, 0, 0.56f) })
-                for (int k = 0; k < 5; k++)
-                {
-                    float a = k * 2 * Mathf.PI / 5, c = (k + 1) * 2 * Mathf.PI / 5;
-                    Land(at + Vector3.up * 0.07f, at + Flat(0.11f + 0.04f * FacetMesh.Chance(k, seed), a, 0.02f), at + Flat(0.11f + 0.04f * FacetMesh.Chance((k + 1) % 5, seed), c, 0.02f));
-                }
-
-            // towns: small bright stones
-            for (int i = 0; i < 11; i++)
-            {
-                float r = Next(rnd, 0.1f, 0.55f), a = Next(rnd, 0, 6.28f);
-                b.Stone(Flat(r, a, high + 0.05f), 0.016f, Look(rnd, White, 1.6f), 0.8f);
-            }
         }
 
         /// <summary>A thin bar between two places of a plane.</summary>

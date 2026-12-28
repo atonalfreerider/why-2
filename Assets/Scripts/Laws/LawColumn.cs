@@ -271,12 +271,10 @@ namespace Why.Laws
         /// <summary>Where the upright sheet stands and how high it may be.</summary>
         void Room(out float foot, out float most)
         {
-            float screen = UiFactory.CanvasSize.y;
             foot = LawCard.SheetFoot(Director.PanelPlacement.LegendTop);
-            HudKit.SafeInsets(UiFactory.CanvasScale, out _, out float safeTop);
-            most = Mathf.Min(0.66f * screen, screen - foot - safeTop - 40);
+            most = LawCard.SheetMost(foot, out float words);
             // in the present it stops under the whole heading
-            if (FrontierHud.Shown) most = Mathf.Min(most, screen - FrontierReadout.HeadFoot - foot - 4);
+            if (words > 0) most = Mathf.Min(most, UiFactory.CanvasSize.y - foot - words);
         }
 
         /// <summary>"all 57 rules of this time ›", the way on from the few to the list; nothing where the view has no times.</summary>

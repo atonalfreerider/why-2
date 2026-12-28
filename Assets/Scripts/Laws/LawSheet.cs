@@ -23,13 +23,15 @@ namespace Why.Laws
         const float Pad = 18f, HeadHigh = 56f, FormulaScale = 0.375f, FormulaHigh = 46f, Rise = 48f, PushAway = 60f, SwitchRow = 32f, WayHigh = 52f;
 
         /// <summary>
-        /// A line of the list of all; the soft end above and below it; a heading; its head with the words that tell how to read it; how wide a
-        /// wide one is, so that most names stand on one line with their equation, and what it leaves at the foot and at the top.
+        /// A line of the list of all, and one with the equation under the name; the soft end above and below it; a heading; its head with the
+        /// words that tell how to read it; how wide a wide one is, so that most names stand on one line with their equation, and what it leaves
+        /// at the foot and at the top.
         /// </summary>
-        const float LineHigh = 40f, Soft = 22f, TimeHigh = 34f, ListHead = 72f, ListWide = 500f, WideFoot = 102f, TopRoom = 70f;
+        const float LineHigh = 40f, TwoHigh = 50f, Soft = 22f, TimeHigh = 34f, ListHead = 72f, ListWide = 500f, WideFoot = 102f, TopRoom = 70f;
 
-        /// <summary>The letters of an equation in the list; in a small window they are larger, since a minus thinner than a pixel is not drawn.</summary>
-        const float Letters = 13f, LeastPixels = 11f;
+        /// <summary>The letters of an equation in the list, and how small they may get where that lets it stand beside its name; in a small window
+        /// they are larger, since a minus thinner than a pixel is not drawn.</summary>
+        const float Letters = 13f, Small = 12f, LeastPixels = 11f;
 
         readonly Canvas canvas;
         readonly RectTransform panel, window, content, grip, way;
@@ -299,7 +301,8 @@ namespace Why.Laws
             }
 
             y += Soft;
-            float high = wide ? screen.y - WideFoot - TopRoom : most;
+            // in the present a row of small words stands right under the heading: a list that scrolls anyway leaves it free
+            float high = wide ? screen.y - WideFoot - TopRoom : FrontierHud.Shown ? most - SwitchRow : most;
             seen = wide ? high - ListHead : Mathf.Min(y, high - ListHead);
             long_ = y;
             grip.gameObject.SetActive(!wide);
@@ -310,7 +313,8 @@ namespace Why.Laws
             Ends();
         }
 
-        /// <summary>One law in one line, its equation only where there is room for it whole, else under its name while it is pointed at; returns its height.</summary>
+        /// <summary>One law in one line, its equation beside its name where there is room for it whole, else under it: wide while it is pointed at,
+        /// upright, where nothing can be pointed at, always, with air before the next name; returns its height.</summary>
         float Line(Law law, bool ours, float y, float inner, Action<Law, bool> point, Action<Law> open)
         {
             Button row = LawUi.Bare(content, "Law", () => open(law));
@@ -319,7 +323,6 @@ namespace Why.Laws
             // all but clear until it is pointed at: a list, not a stack of cards
             ground.color = new Color(1, 1, 1, 0);
             RectTransform r = (RectTransform)row.transform;
-            HudKit.PlaceTopLeft(r, Pad - 8, y, new Vector2(inner + 16, LineHigh));
             if (ours)
             {
                 Image mark = UiFactory.Rect(r, "Mark").gameObject.AddComponent<Image>();
@@ -333,20 +336,31 @@ namespace Why.Laws
             TextMeshProUGUI name = HudKit.Line(r, "Name", LawUi.Rich(law.name), 15, ink);
             name.overflowMode = TextOverflowModes.Ellipsis;
             // on the name's own line of writing, whether it has raised signs or not, and in a room high enough for them: a lower one would cut it short
-            TextMeshProUGUI short_ = HudKit.Line(r, "Equation", LawUi.Rich(law.line), Mathf.Max(Letters, LeastPixels / UiFactory.CanvasScale), ink, FontStyles.Normal,
-                TextAlignmentOptions.BaselineLeft);
+            float letters = Mathf.Max(Letters, LeastPixels / UiFactory.CanvasScale);
+            TextMeshProUGUI short_ = HudKit.Line(r, "Equation", LawUi.Rich(law.line), letters, ink, FontStyles.Normal, TextAlignmentOptions.BaselineLeft);
             short_.overflowMode = TextOverflowModes.Ellipsis;
-            float room = inner - 6, named = Mathf.Min(HudKit.Measure(name, name.text).x + 2, room), written = Mathf.Min(HudKit.Measure(short_, short_.text).x + 2, room);
-            bool beside = named + written + 14 <= room;
-            HudKit.PlaceTopLeft(name.rectTransform, 12, 10, new Vector2(named, 20));
-            HudKit.PlaceTopLeft(short_.rectTransform, beside ? 8 + inner - written : 12, beside ? 4 : 13, new Vector2(written, LineHigh));
-            short_.enabled = beside;
+            float room = inner - 6, named = Mathf.Min(HudKit.Measure(name, name.text).x + 2, room), written = HudKit.Measure(short_, short_.text).x + 2;
+            // where a unit is more than a pixel, one that is a little too long is written a little smaller (3 and 4: what measuring rounds up)
+            float fit = letters * (room - 14 - named - 4) / (written - 3);
+            if (fit < letters && fit >= Mathf.Max(Small, Letters / UiFactory.CanvasScale))
+            {
+                short_.fontSize = fit;
+                written = HudKit.Measure(short_, short_.text).x + 2;
+            }
+
+            bool beside = named + written + 14 <= room, under = !beside && !wide;
+            float high = under ? TwoHigh : LineHigh;
+            written = Mathf.Min(written, room);
+            HudKit.PlaceTopLeft(r, Pad - 8, y, new Vector2(inner + 16, high));
+            HudKit.PlaceTopLeft(name.rectTransform, 12, under ? 6 : 10, new Vector2(named, 20));
+            HudKit.PlaceTopLeft(short_.rectTransform, beside ? 8 + inner - written : 12, beside ? 4 : under ? 17 : 13, new Vector2(written, LineHigh));
+            short_.enabled = beside || under;
 
             LawUi.Hover(r.gameObject, on =>
             {
                 ground.color = new Color(1, 1, 1, on ? 0.1f : 0);
                 name.color = short_.color = on ? Color.white : ink;
-                if (!beside)
+                if (!beside && !under)
                 {
                     short_.enabled = on;
                     name.rectTransform.anchoredPosition = new Vector2(12, on ? -1 : -10);
@@ -354,7 +368,7 @@ namespace Why.Laws
 
                 point(law, on);
             });
-            return LineHigh;
+            return high;
         }
 
         public void Tick(float dt, bool shown)

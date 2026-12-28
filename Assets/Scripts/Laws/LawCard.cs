@@ -428,6 +428,23 @@ namespace Why.Laws
             return FrontierHud.Shown ? FrontierCardPanel.From : Mathf.Max(safe + PortraitFoot, keyTop + 8);
         }
 
+        /// <summary>
+        /// How high upright a sheet from below may be that ends so far over the foot of the screen. In the present a row of small words stands
+        /// right under the heading ("steps of ten"; in "Why", as long as nothing is picked, "Show me how"): it is covered whole or left free.
+        /// </summary>
+        /// <param name="words">Where that row begins, from the top of the screen; 0 on the clock.</param>
+        internal static float SheetMost(float foot, out float words)
+        {
+            float screen = UiFactory.CanvasSize.y;
+            HudKit.SafeInsets(UiFactory.CanvasScale, out _, out float safeTop);
+            float most = Mathf.Min(0.66f * screen, screen - foot - safeTop - 40);
+            words = !FrontierHud.Shown ? 0 : FrontierReadout.HeadFoot + (FrontierMode.Now == Mode.Why && FrontierState.Picked == null ? -8 : 4);
+            return most + Cut(screen - foot - most, words);
+        }
+
+        /// <summary>How much higher an edge that stands so far from the top has to go to cover a row of small words that begins there, if it goes through it.</summary>
+        static float Cut(float top, float words) => words > 0 && top > words && top < words + 20 ? top - words : 0;
+
         /// <summary>How high over the foot of the screen the card ends, in the picture as it stands.</summary>
         static float Low() => ScreenLayout.IsPortrait ? SheetFoot(Director.PanelPlacement.LegendTop) : LandscapeFoot;
 
@@ -447,8 +464,10 @@ namespace Why.Laws
 
             into = head;
             headHigh = Mathf.Ceil(Head(law));
-            HudKit.SafeInsets(UiFactory.CanvasScale, out _, out float safeTop);
-            float most = portrait ? Mathf.Min(0.66f * screen.y, screen.y - low - safeTop - 40) : screen.y - low - TopRoom;
+            float words = 0, most = portrait ? SheetMost(low, out words) : screen.y - low - TopRoom;
+            // in the present it may cover all small words under the heading's sentence, but leaves that whole
+            float sentence = words > 0 ? FrontierReadout.HeadFoot - 22 : 0;
+            if (sentence > 0) most = Mathf.Min(most, screen.y - low - sentence);
 
             into = content;
             if (anew) (plotHigh, formulaHigh) = (PlotHigh, FormulaHigh);
@@ -472,12 +491,15 @@ namespace Why.Laws
             float room = most - headHigh - under;
             // what would not fit is only the air at its foot: then nothing scrolls
             seenHigh = portrait && folded ? 0 : bodyHigh <= room + Pad - 6 ? Mathf.Min(bodyHigh, room) : Between(room);
-            float high = side ? most : headHigh + seenHigh + under;
+            // (the little that is missing to cover a row of words is air over its foot)
+            float top = screen.y - low - headHigh - seenHigh - under, air = Cut(top, sentence);
+            air += Cut(top - air, words);
+            float high = side ? most : headHigh + seenHigh + air + under;
             card.Place(new Vector2(1, 0), new Vector2(1, 0), new Vector2(portrait ? -8 : -HudKit.Margin, low), new Vector2(width, high + 2));
             HudKit.PlaceTopLeft(head, 1, 1, new Vector2(width - 2, headHigh));
             HudKit.PlaceTopLeft(window, 1, 1 + headHigh, new Vector2(width - 2, seenHigh));
             HudKit.PlaceTopLeft(content, 0, 0, new Vector2(width - 2, bodyHigh));
-            HudKit.PlaceTopLeft(foot, 1, 1 + headHigh + seenHigh, new Vector2(width - 2, under));
+            HudKit.PlaceTopLeft(foot, 1, 1 + headHigh + seenHigh + air, new Vector2(width - 2, under));
             scroll.vertical = Longer && !(portrait && folded);
             content.anchoredPosition = new Vector2(0, fromTop ? 0 : Mathf.Clamp(held, 0, Mathf.Max(0, bodyHigh - seenHigh)));
             scroll.velocity = Vector2.zero;

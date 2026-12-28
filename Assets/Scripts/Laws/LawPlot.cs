@@ -568,12 +568,12 @@ namespace Why.Laws
                 }
             }
 
-            // the corner nearest that end which the other name leaves free
+            // the corner nearest that end which the other name leaves free; at the foot the tails of its letters keep off the floor
             Rect found = default;
             float least = float.MaxValue;
             for (int k = 0; k < 4; k++)
             {
-                Rect seat = new Rect(k < 2 ? whole.xMax - size.x : whole.xMin, k % 2 == 0 ? whole.yMax - size.y : whole.yMin, size.x, size.y);
+                Rect seat = new Rect(k < 2 ? whole.xMax - size.x : whole.xMin, k % 2 == 0 ? whole.yMax - size.y : whole.yMin + 2, size.x, size.y);
                 float far = (seat.center - At(r, End(t).x, End(t).y)).sqrMagnitude;
                 if (far < least && !Beside(seat, other)) (found, least) = (seat, far);
             }

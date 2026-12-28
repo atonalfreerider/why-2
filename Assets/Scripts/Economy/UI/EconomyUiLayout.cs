@@ -236,6 +236,9 @@ namespace Why.Economy.UI
         /// runs past its room instead, which <see cref="Check"/> reports).</summary>
         public const float MinScale = 0.6f;
 
+        /// <summary>Below this scale the letters of an inspector are too small to read at 1080p: the short content is drawn larger instead.</summary>
+        const float Readable = 0.85f;
+
         /// <summary>
         /// The last resort below <see cref="MinScale"/>: a panel shrinks this far rather than cover the bowl (text ~8 px at
         /// 1080p, ~13 px on a 1080x1920 phone), where neither side of the bowl has room at <see cref="MinScale"/>.
@@ -555,7 +558,8 @@ namespace Why.Economy.UI
         /// <list type="number">
         /// <item>the full content in the right column under the year controls (<paramref name="width"/> wide), at the
         /// largest scale its room allows (<see cref="InspectorScale"/>) down to <see cref="MinScale"/>;</item>
-        /// <item>the same in the left column under the title (above the social panel and the land legend);</item>
+        /// <item>the same in the left column under the title (above the social panel and the land legend); if it would have to be drawn smaller than
+        /// <see cref="Readable"/> there and the compact content larger, that one;</item>
         /// <item>the compact content in the right column, then in the left one, likewise;</item>
         /// <item>the compact content as a band under the year controls, wider than the column and laid out wider by
         /// 1 / scale (the bowl's top leaves a band above it: a close, low view);</item>
@@ -573,11 +577,21 @@ namespace Why.Economy.UI
             {
                 Box = Anchored(right, top, true, false, width * hi, full * hi), Scale = hi, LayoutWidth = width, Compact = false
             };
-            if (f.Bowl.IsEmpty) return fallback;
+            if (f.Bowl.IsEmpty && hi >= Readable) return fallback;
 
-            if (InColumns(f, above, width, full, false, MinScale, out Placement p)) return p;
+            // too small to read, all of it says less than the half of it that can be read
             float compact = Mathf.Max(1, heightAt(width, true));
-            if (compact < full && InColumns(f, above, width, compact, true, MinScale, out p)) return p;
+            if (f.Bowl.IsEmpty)
+            {
+                float shorter = InspectorScale(f, above, compact);
+                if (compact >= full || shorter < hi + 0.05f) return fallback;
+                return new Placement { Box = Anchored(right, top, true, false, width * shorter, compact * shorter), Scale = shorter, LayoutWidth = width, Compact = true };
+            }
+
+            bool whole = InColumns(f, above, width, full, false, MinScale, out Placement all);
+            if (whole && all.Scale >= Readable) return all;
+            if (compact < full && InColumns(f, above, width, compact, true, MinScale, out Placement p) && (!whole || p.Scale > all.Scale + 0.05f)) return p;
+            if (whole) return all;
             if (InBand(f, above, heightAt, MinScale, out p)) return p;
             if (InColumns(f, above, width, Mathf.Min(compact, full), compact < full, FloorScale, out p)) return p;
             if (InBand(f, above, heightAt, FloorScale, out p)) return p;

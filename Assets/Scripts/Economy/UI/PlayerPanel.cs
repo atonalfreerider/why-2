@@ -168,7 +168,7 @@ namespace Why.Economy.UI
             sheetHeightAt = w => Content(w, true);
             Canvas canvas = UiFactory.CreateCanvas("PlayerPanel", SortingOrder, transform);
             canvasRect = (RectTransform)canvas.transform;
-            panel = HudKit.FramedPanel(canvasRect, "PlayerInspector", 0.985f, true);
+            panel = HudKit.FramedPanel(canvasRect, "PlayerInspector", 1f, true);
             Color dim = GraphStyle.TextDim, text = GraphStyle.Text;
 
             kicker = Heading("Kicker");

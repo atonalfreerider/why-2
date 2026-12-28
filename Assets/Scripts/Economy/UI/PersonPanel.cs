@@ -110,7 +110,7 @@ namespace Why.Economy.UI
 
         public PersonPanel(Transform parent, Action onClose, Action onPlaysAs)
         {
-            Rect = HudKit.FramedPanel(parent, "PersonInspector", 0.985f, true);
+            Rect = HudKit.FramedPanel(parent, "PersonInspector", 1f, true);
             Color dim = GraphStyle.TextDim, text = GraphStyle.Text;
 
             kicker = Heading("Kicker");

@@ -48,11 +48,11 @@ namespace Why.Economy
             {
                 case "group":
                     int n = LandService.Current?.Players?.Players?.Length ?? 1;
-                    int g = v == "next" ? (Mathf.Max(-1, EconomyState.SelectedPlayer) + 1) % n : (int)N(v);
+                    int g = v == "none" ? -1 : v == "next" ? (Mathf.Max(-1, EconomyState.SelectedPlayer) + 1) % n : (int)N(v);
                     EconomyState.SetSelection(g, -1, -1);
                     return true;
                 case "person":
-                    EconomyState.SetPerson((int)N(v));
+                    EconomyState.SetPerson(v == "none" ? -1 : (int)N(v));
                     return true;
                 case "fear":
                 case "reason":

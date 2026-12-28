@@ -24,6 +24,8 @@ namespace Why.Personal
             public CanvasGroup Group;
             public Rect At;
             public bool On;
+            /// <summary>For those a root leads to: the hairline to the root, where the name has no room beside it.</summary>
+            public RectTransform Lead;
         }
 
         static float NameSize => 17 + LifeBits.Extra;
@@ -80,6 +82,10 @@ namespace Why.Personal
                 who[i] = Make("Who " + i, WordSize, Color.Lerp(Pale, Color.white, 0.35f));
                 who[i].Text.text = places[i].who;
                 who[i].Word.text = "";
+                who[i].Lead = UiFactory.Rect(who[i].Rect, "Lead");
+                Image line = who[i].Lead.gameObject.AddComponent<Image>();
+                line.color = new Color(Pale.r, Pale.g, Pale.b, 0.6f);
+                line.raycastTarget = false;
             }
 
             held = FrontierUi.Bare(HudKit.Line(page, "Held", "held by others", WordSize, Color.Lerp(FrontierUi.Quiet, new Color(0.45f, 0.58f, 0.8f), 0.5f),
@@ -719,11 +725,71 @@ namespace Why.Personal
             {
                 Align(n, turn < 0 ? 1 : 0);
                 Keep(n, best);
+                n.Lead.gameObject.SetActive(false);
                 return;
             }
 
+            if (!card.Shows && Aside(cam, scale, i, n)) return;
             n.On = false;
             n.Rect.gameObject.SetActive(false);
+        }
+
+        /// <summary>
+        /// A small screen has no room beside the roots: the name stands in the nearest free place, one no stream runs under if there is one,
+        /// and a hairline leads from it to the middle of its root, past every other root and word.
+        /// </summary>
+        bool Aside(Camera cam, float scale, int i, Name n)
+        {
+            Vector2 on = Anchor(cam, scale, i, true), half = n.At.size * 0.5f, best = Vector2.zero, end = Vector2.zero;
+            float least = float.PositiveInfinity;
+            for (int pass = 0; pass < 2 && float.IsPositiveInfinity(least); pass++)
+            for (float dx = -260; dx <= 260; dx += 10)
+            {
+                for (float dy = -260; dy <= 180; dy += 10)
+                {
+                    Vector2 middle = on + new Vector2(dx, dy);
+                    Vector2 to = new Vector2(Mathf.Clamp(on.x, middle.x - half.x - 3, middle.x + half.x + 3),
+                        Mathf.Clamp(on.y, middle.y - half.y - 1, middle.y + half.y + 1));
+                    float far = (to - on).magnitude;
+                    // nor so near that no line would be seen
+                    if (far >= least || far < 14) continue;
+                    Rect r = new Rect(middle - half, n.At.size);
+                    if (!Free(r) || Crossed(r, root) || pass == 0 && Crossed(r, jet, 14) || !Leads(on, to, i)) continue;
+                    least = far;
+                    best = r.position;
+                    end = to;
+                }
+            }
+
+            if (float.IsPositiveInfinity(least)) return false;
+            Align(n, best.x + half.x < on.x - half.x ? 1 : best.x + half.x > on.x + half.x ? 0 : 0.5f);
+            Keep(n, best);
+            n.Lead.gameObject.SetActive(true);
+            LifeBits.Line(n.Lead, on - best, end - best, 1.5f);
+            return true;
+        }
+
+        /// <summary>Whether a hairline runs from a root to a name without crossing another root, the head or a word.</summary>
+        bool Leads(Vector2 from, Vector2 to, int place)
+        {
+            int steps = Mathf.CeilToInt((to - from).magnitude / 6);
+            for (int s = 1; s <= steps; s++)
+            {
+                Vector2 p = Vector2.Lerp(from, to, s / (float)steps);
+                // near its own root's middle others may run close by
+                if ((p - from).magnitude < 12) continue;
+                for (int i = 0; i < shape.Count; i++)
+                {
+                    if (i != place && shape.Reach[i] && From(p, i) < 7) return false;
+                }
+
+                foreach (Rect t in taken)
+                {
+                    if (t.Contains(p)) return false;
+                }
+            }
+
+            return true;
         }
 
         /// <summary>Whether no other root lies closer to a point than the one of this place.</summary>

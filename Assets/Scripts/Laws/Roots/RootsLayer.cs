@@ -641,8 +641,9 @@ namespace Why.Laws
         }
 
         /// <summary>
-        /// The camera close before the figures of one question. They are set side by side (on a tall screen one under another, or two and two),
-        /// each brought to the same size, with its name and formula right under it; their limbs come down to them from where the root divides.
+        /// The camera close before the figures of one question, each brought to the same size. On a wide screen they are set side by side,
+        /// with name and formula right under each. On a tall one they stand one above the other over the whole height, the words beside
+        /// them; four step aside in turn, so that each is still large. Their limbs come down to them from where the root divides.
         /// </summary>
         CameraPose NearPose(int q, CameraPose whole)
         {
@@ -659,48 +660,58 @@ namespace Why.Laws
             }
 
             mine.Sort((a, b) => data.forms[a].At.x.CompareTo(data.forms[b].At.x));
-            // upright two stand aslant, the second lower and to the other side, so that its root passes beside the first; more stand two
-            // abreast, and the roots to the lower ones pass between
-            int n = mine.Count, across = portrait ? n >= 3 ? 2 : 1 : n, down = (n + across - 1) / across;
-            bool aslant = portrait && n == 2;
+            int n = mine.Count;
             // the heading takes the top of the screen; the key and the time bar its foot
-            float top = portrait ? 170 : 104, foot = portrait ? 196 : 148, side = portrait ? 8 : 20;
-            float cellWide = (free - 2 * side) / across, cellHigh = (high - top - foot) / down;
-            float text = 0;
-            foreach (int f in mine) text = Mathf.Max(text, words.Block(f, portrait, cellWide - 20).y);
-            float room = Mathf.Max(80, Mathf.Min(Mathf.Min(aslant ? cellWide * 0.62f : cellWide - 30, cellHigh - text - 34), portrait ? 620 : 470));
+            float top = portrait ? 92 : 104, foot = portrait ? 172 : 148, side = portrait ? 8 : 20, between = 10;
+            float reach = high - top - foot;
+            // upright: how far every second figure steps aside (in figures), and so how near under each other they may stand
+            float aside = portrait && n > 3 ? 0.55f : 0, under = Mathf.Sqrt(1 - aside * aside);
+            float room, pitch = 0, column = 0, cellWide = (free - 2 * side) / n, text = 0;
+            if (portrait)
+            {
+                // the figures at the left, at least so much for the words at their right
+                const float Words = 196;
+                room = Mathf.Min((free - 2 * side - between - Words) / (1 + aside), (reach - 12 * (n - 1)) / (1 + (n - 1) * under), 270);
+                room = Mathf.Max(80, room);
+                pitch = n > 1 ? Mathf.Min((reach - room) / (n - 1), room * under + 70) : 0;
+                column = side + room * (1 + aside) + between;
+                foreach (int f in mine) words.Block(f, true, free - side - column);
+            }
+            else
+            {
+                foreach (int f in mine) text = Mathf.Max(text, words.Block(f, false, cellWide - 20).y);
+                room = Mathf.Max(80, Mathf.Min(cellWide - 30, reach - text - 34, 470));
+            }
+
             // (every figure is brought to fit a square of two units; so many canvas units are one of the fan's)
             float unit = room / 2;
             float sy = RootsFrame.Stretch(portrait);
-            Vector3 fork = build.Lines[build.MainLimb[q]][build.Lines[build.MainLimb[q]].Length - 2];
-            Vector3 anchor = new Vector3(0, 0, -0.4f);
-            for (int row = 0; row < down; row++)
+            float highest = 0;
+            foreach (int f in mine)
             {
-                float highest = 0;
-                for (int i = row * across; i < Mathf.Min(n, (row + 1) * across); i++)
-                {
-                    int f = mine[i];
-                    goSize[f] = 2 / Mathf.Max(rest[f].width, rest[f].height);
-                    highest = Mathf.Max(highest, rest[f].height * goSize[f] * unit);
-                }
+                goSize[f] = 2 / Mathf.Max(rest[f].width, rest[f].height);
+                highest = Mathf.Max(highest, rest[f].height * goSize[f] * unit);
+            }
 
-                float cellTop = high - top - row * cellHigh;
-                float blockTop = cellTop - Mathf.Max(0, cellHigh - (highest + 16 + text)) * 0.5f;
-                // the root divides a little over the highest figure
-                if (row == 0) anchor = new Vector3(fork.x + (wide - free) * 0.5f / unit, fork.y * sy - 0.45f - (blockTop - high * 0.5f) / unit, anchor.z);
-                int inRow = Mathf.Min(n - row * across, across);
-                for (int i = 0; i < inRow; i++)
-                {
-                    int f = mine[row * across + i];
-                    float x = free * 0.5f + (i - (inRow - 1) * 0.5f) * cellWide;
-                    if (aslant) x += (row == 0 ? -0.5f : 0.5f) * Mathf.Max(0, free - 2 * side - room - 30);
-                    Vector2 cell = new Vector2(x, blockTop - highest * 0.5f);
-                    Vector3 middle = anchor + (Vector3)((cell - new Vector2(wide, high) * 0.5f) / unit);
-                    Vector3 origin = middle - (Vector3)(rest[f].center * goSize[f]);
-                    Vector3 at = data.forms[f].At;
-                    goBy[f] = origin - new Vector3(at.x, at.y * sy, at.z);
-                    wordsAt[f] = new Vector3(rest[f].center.x * goSize[f], rest[f].center.y * goSize[f] - (highest * 0.5f + 16) / unit, 0);
-                }
+            // the top of them all, and where the root divides a little over it
+            float head = portrait ? high - top - Mathf.Max(0, reach - (n - 1) * pitch - room) * 0.5f
+                : high - top - Mathf.Max(0, reach - (highest + 16 + text)) * 0.5f;
+            float forkAt = portrait ? side + room * (1 + aside) * 0.5f : free * 0.5f;
+            Vector3 fork = build.Lines[build.MainLimb[q]][build.Lines[build.MainLimb[q]].Length - 2];
+            Vector3 anchor = new Vector3(fork.x + (wide * 0.5f - forkAt) / unit, fork.y * sy - 0.45f - (head - high * 0.5f) / unit, -0.4f);
+            for (int i = 0; i < n; i++)
+            {
+                int f = mine[i];
+                Vector2 cell = portrait ? new Vector2(side + room * 0.5f + i % 2 * aside * room, head - room * 0.5f - i * pitch)
+                    : new Vector2(free * 0.5f + (i - (n - 1) * 0.5f) * cellWide, head - highest * 0.5f);
+                Vector3 middle = anchor + (Vector3)((cell - new Vector2(wide, high) * 0.5f) / unit);
+                Vector3 origin = middle - (Vector3)(rest[f].center * goSize[f]);
+                Vector3 at = data.forms[f].At;
+                goBy[f] = origin - new Vector3(at.x, at.y * sy, at.z);
+                // (the words hang from the middle of their upper edge)
+                Vector2 word = portrait ? words.Block(f, true, free - side - column) : Vector2.zero;
+                Vector2 from = portrait ? new Vector2(column + word.x * 0.5f - cell.x, word.y * 0.5f) : new Vector2(0, -(highest * 0.5f + 16));
+                wordsAt[f] = (Vector3)(rest[f].center * goSize[f] + from / unit);
             }
 
             float distance = high / (2 * Mathf.Tan(CameraRig.FieldOfView * 0.5f * Mathf.Deg2Rad) * unit);

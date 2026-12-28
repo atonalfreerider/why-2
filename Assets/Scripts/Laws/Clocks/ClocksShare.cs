@@ -11,6 +11,9 @@ namespace Why.Laws
         // Shares: a block of a hundred plates for each group. Those said to fall (to leave office, to die out, to lose votes) are loose; then
         // time runs and those that did fall drop out of the block and lie dark below it.
 
+        /// <summary>How wide the heap beside a block is: ten plates a row, lying over each other.</summary>
+        const float HeapWide = 96;
+
         void Share(Vector2 size)
         {
             bool tall = ScreenLayout.IsPortrait;
@@ -22,17 +25,14 @@ namespace Why.Laws
 
             // one group alone on a phone has the whole width, and stands as on a wide screen
             bool beside = tall && groups > 1;
-            float head = tall ? 290 : 188, step = beside ? 7 : !tall ? 15 : 9;
+            // one or two groups on a phone begin higher up, and their blocks are larger
+            float head = !tall ? 188 : groups < 3 ? 252 : 290, step = beside ? 7 : !tall ? 15 : 11;
             // on a phone the blocks are as large as the words under them leave room for
             float foot = size.y - 215 - lift - 8, each = beside ? Mathf.Min(232, (foot - head - 14) / groups) : Mathf.Min(520, (size.x - (tall ? 20 : 160)) / groups);
-            float cell = !tall ? 30 : groups == 1 ? 19 : groups == 2 ? 18 : 14;
+            float cell = !tall ? 30 : groups == 1 ? 28 : groups == 2 ? 20 : 14;
             if (beside) cell = Mathf.Min(cell, (each - 12) / 10);
-            else if (tall)
-            {
-                // the block, the heap under it and one or two lines of words
-                cell = Mathf.Min(cell, (foot - head - 96 - (one.points != null ? 82 : 58)) / (10 + 90 / 19f));
-                step = cell * 9 / 19;
-            }
+            // one group alone on a phone: the words over its block, what fell out of it in a heap beside it
+            else if (tall) cell = Mathf.Min(cell, (foot - head - 96 - (one.points != null ? 56 : 32)) / 10);
 
             float plate = cell * 0.8f, block = 10 * cell;
             for (int g = 0; g < groups; g++)
@@ -42,6 +42,8 @@ namespace Why.Laws
                 if (!beside)
                 {
                     x = 0.5f * size.x + (g - 0.5f * (groups - 1)) * each - 0.5f * block;
+                    // (on a phone the heap beside it shares the width)
+                    if (tall) x -= 0.5f * (14 + HeapWide);
                     y = head + (tall ? 96 : 112);
                 }
                 else
@@ -91,7 +93,7 @@ namespace Why.Laws
                         // into a heap under the block
                         // stacked from the foot up, ten to a row as in the block
                         float hx = x + (k % 10 + 0.5f) * cell, hy = y + block + 30 + step * (10 - k / 10);
-                        if (beside) (hx, hy) = (x + block + 12 + (k % 10 + 0.5f) * 8f, y + block - 6 - step * (k / 10));
+                        if (tall) (hx, hy) = (x + block + 14 + (k % 10 + 0.5f) * 8f, y + block - 6 - step * (k / 10));
                         s.Move = ClockMesh.Move.Drop;
                         s.At = begins + spread * (float)dice.NextDouble();
                         s.Lasts = drop;
@@ -106,13 +108,13 @@ namespace Why.Laws
                 // over the block what is counted and the two numbers, so that nothing falls across them
                 if (!beside)
                 {
-                    float middle = x + 0.5f * block;
+                    float middle = tall ? 0.5f * size.x : x + 0.5f * block;
                     oneWords.Say(group.name, tall ? 17 : 20, Bright, new Vector2(middle, y - 68), new Vector2(0.5f, 0), tall ? size.x - 24 : 420, TextAlignmentOptions.Bottom);
                     oneWords.Say(one.counted, tall ? 14 : 16, Quietly, new Vector2(middle, y - 52), new Vector2(0.5f, 0.5f)).From = 0.6f;
                     ClockWords.Word first = oneWords.Say(said, tall ? 24 : 30, TierInk[tier], new Vector2(middle - 10, y - 24), new Vector2(1, 0.5f));
                     oneWords.Say(came, tall ? 24 : 30, Bright, new Vector2(middle + 10, y - 24), new Vector2(0, 0.5f)).From = begins + spread + drop * 0.7f;
                     first.From = 0.6f;
-                    oneWords.Say("counted from " + group.n.ToString("N0", plain), tall ? 13 : 15, Quietly, new Vector2(middle, y + block + 38 + step * 10), new Vector2(0.5f, 1));
+                    oneWords.Say("counted from " + group.n.ToString("N0", plain), tall ? 14 : 15, Quietly, new Vector2(middle, y + block + (tall ? 8 : 38 + step * 10)), new Vector2(0.5f, 1));
                 }
                 else
                 {
@@ -134,7 +136,7 @@ namespace Why.Laws
                 TextAlignmentOptions.Center);
             if (one.points != null)
                 oneWords.Say(Capital("said " + one.points.said + ", came " + one.points.came), tall ? 13 : 17, Quietly,
-                    new Vector2(0.5f * size.x, head + (tall ? 96 + 67 : 112 + 70) + block + step * 10), new Vector2(0.5f, 0.5f)).From = begins + spread + drop;
+                    new Vector2(0.5f * size.x, head + (tall ? 96 + 39 : 112 + 70 + step * 10) + block), new Vector2(0.5f, 0.5f)).From = begins + spread + drop;
         }
     }
 }

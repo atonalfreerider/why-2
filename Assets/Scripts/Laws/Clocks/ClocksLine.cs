@@ -349,12 +349,12 @@ namespace Why.Laws
             }
 
             // close beside what came, where no line runs through the word: try along it, above and below. Its own line counts many times as much
-            // as a path, and the curtain is a line too.
+            // as a path. It keeps off the curtain: where the time after the clock is narrow it reaches past the chart rather than back.
             List<Vector2> before = new List<Vector2>();
             foreach (float[] p in r.known) before.Add(P(p));
             if (before.Count > 1) lines.Add(before);
             ClockWords.Word word = oneWords.Say("what came", tall ? 14 : 17, Bright, Vector2.zero, new Vector2(0.5f, 0.5f));
-            float half = 0.5f * word.Size.x + 3, x = came[0].x + half + 8, stands = top;
+            float half = 0.5f * word.Size.x + 3, x = came[0].x + half + 8, stands = top, clear = curtainAt + half + 8;
             int crossed = int.MaxValue;
             Vector2[] beside =
             {
@@ -367,8 +367,8 @@ namespace Why.Laws
                 // above and below it, and, where it is steep, to the sides
                 foreach (Vector2 off in beside)
                 {
-                    float there = Mathf.Clamp(here + off.x, left + half, right - half), middle = at + off.y;
-                    int through = Mathf.Abs(there - X(Clock(r))) < half + 8 ? 40 : 0;
+                    float there = Mathf.Clamp(here + off.x, clear, Mathf.Max(clear, right - half)), middle = at + off.y;
+                    int through = 0;
                     for (int l = 0; l < lines.Count; l++)
                     {
                         List<Vector2> points = lines[l];

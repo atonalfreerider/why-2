@@ -14,6 +14,8 @@ namespace Why.Laws
     /// and in the present's pictures; it unfolds into a column of their formulas with their names under them. The pointer on one
     /// lights the arc where it works, a click opens its card. In the present it takes only room where nothing is written, at the
     /// right or else at the left, or stays away. Closed when the app starts, and nothing of it while a tour, a walk or a film runs.
+    /// On an upright screen it unfolds as a sheet from below (<see cref="LawSheet"/>), and in the present the line, "5 rules ›", stands
+    /// at the right end of the row of "Back to the clock". The sheet is about what one sees: with another picture it goes.
     /// </summary>
     [GraphScenes(GraphScene.Why)]
     public sealed class LawColumn : GraphModule
@@ -21,6 +23,8 @@ namespace Why.Laws
         const int SortingOrder = 43;
 
         const float Wide = 330f, Pad = 14f, FormulaHigh = 40f, FormulaScale = 0.3125f, LineHigh = 30f;
+
+        static readonly Color Framed = new Color(0.8f, 0.83f, 0.9f);
 
         /// <summary>
         /// Seconds the view must stand before room is looked for; longer in the pictures of what next, whose end values come last
@@ -41,6 +45,14 @@ namespace Why.Laws
         RectTransform line, column;
         TextMeshProUGUI lineWords;
         UiFade lineFade, columnFade;
+        /// <summary>The line's frame: the line in the present's top row has none, it is a word like the one beside it.</summary>
+        Image rim, fill, press;
+        LawSheet sheet;
+        Color lineColor = Framed, rimColor;
+        bool lineHovered, pressedBeside;
+        Vector2 pressedAt;
+        /// <summary>What was looked at when the sheet came, and the shape of the screen.</summary>
+        int stood, shape, turned, closeAt = -1;
         readonly EscapeShield escape = new EscapeShield();
         CausesLayer causes;
 
@@ -70,12 +82,14 @@ namespace Why.Laws
             canvas = UiFactory.CreateCanvas("What rules here", SortingOrder, transform);
 
             line = HudKit.FramedPanel(canvas.transform, "Line", 0.93f, true);
-            Button unfold = LawUi.Bare(line, "Unfold", () => Show(true));
+            rim = line.GetComponent<Image>();
+            rimColor = rim.color;
+            fill = line.GetChild(0).GetComponent<Image>();
+            Button unfold = LawUi.Bare(line, "Unfold", () => Show(!open || !ScreenLayout.IsPortrait));
             ((RectTransform)unfold.transform).Fill();
             lineWords = unfold.GetComponentInChildren<TextMeshProUGUI>();
-            lineWords.fontSize = 15;
-            lineWords.color = new Color(0.8f, 0.83f, 0.9f);
-            LawUi.Hover(unfold.gameObject, on => lineWords.color = on ? Color.white : new Color(0.8f, 0.83f, 0.9f));
+            press = (Image)unfold.targetGraphic;
+            LawUi.Hover(unfold.gameObject, on => lineHovered = on);
             lineFade = new UiFade(line.gameObject, 0, 4f, true);
 
             column = HudKit.FramedPanel(canvas.transform, "Column", 1f, true);
@@ -83,6 +97,8 @@ namespace Why.Laws
             LabelSystem.KeepClear(line);
             LabelSystem.KeepClear(column);
             columnFade = new UiFade(column.gameObject, 0, 6f, true);
+            sheet = new LawSheet(transform, () => Show(false));
+            FrontierState.PickedChanged += OnPicked;
 
             // "rulelist=1": unfolded, as the key does; "rulelist=0": folded
             FrontierShots.Setting("rulelist", v =>
@@ -98,10 +114,17 @@ namespace Why.Laws
         {
             if (Current == this) Current = null;
             escape.Drop();
+            FrontierState.PickedChanged -= OnPicked;
         }
 
-        /// <summary>Whether a rect on screen (pixels) meets the line or the column as they stand.</summary>
-        public bool Covers(Rect r) => Meets(line, lineFade, r) || Meets(column, columnFade, r);
+        /// <summary>Something was chosen under the upright sheet: its card takes the place.</summary>
+        void OnPicked(Pick p)
+        {
+            if (p != null && open && ScreenLayout.IsPortrait) Show(false);
+        }
+
+        /// <summary>Whether a rect on screen (pixels) meets the line, the column or the sheet as they stand.</summary>
+        public bool Covers(Rect r) => Meets(line, lineFade, r) || Meets(column, columnFade, r) || sheet.Covers(r);
 
         readonly Vector3[] corners = new Vector3[4];
 
@@ -120,12 +143,70 @@ namespace Why.Laws
             // unfolding: what stands there now is what counts, not what stood when the line was placed
             else if (here != null && here.Count > 0 && root.IsLoaded)
             {
-                due = -1;
-                laid = root.Rig.Pose;
-                Lay();
+                if (ScreenLayout.IsPortrait) Unroll();
+                else
+                {
+                    due = -1;
+                    laid = root.Rig.Pose;
+                    Lay();
+                }
             }
 
+            shape = ScreenLayout.Version;
+            turned = ScreenLayout.OrientationVersion;
+            closeAt = -1;
+            pressedBeside = false;
             HudKit.ReleaseSelection();
+        }
+
+        /// <summary>The upright sheet comes, written for what one sees: as for a law's card, what was chosen is let go of.</summary>
+        void Unroll()
+        {
+            if (FrontierHud.Shown)
+            {
+                if (FrontierMode.Now != Mode.Why) FrontierState.Picked = null;
+                FrontierState.Placing = false;
+            }
+
+            stood = Standing();
+            float screen = UiFactory.CanvasSize.y, foot = LawCard.SheetFoot(Director.PanelPlacement.LegendTop);
+            HudKit.SafeInsets(UiFactory.CanvasScale, out _, out float safeTop);
+            float most = Mathf.Min(0.66f * screen, screen - foot - safeTop - 40);
+            // in the present it stops under the line that brought it
+            if (FrontierHud.Shown && RowMiddle(out float row)) most = Mathf.Min(most, row - 0.5f * LineHigh - foot - 8);
+            sheet.Fill(here, foot, most, (law, on) =>
+            {
+                if (on)
+                {
+                    pointed = law;
+                    LawDesk.Point(law);
+                }
+                else if (pointed == law) Unpoint();
+            });
+            sheet.Open();
+        }
+
+        /// <summary>Which picture stands, in one number: the view of the clock, or the present's mode, lens, tab, scene and person.</summary>
+        int Standing()
+        {
+            if (!FrontierHud.Shown) return root.CurrentPreset?.Id.GetHashCode() ?? 0;
+            int s = 1 + (int)FrontierMode.Now;
+            s = s * 31 + (int)ChainScene.Now;
+            s = s * 31 + (int)FrontierState.Lens;
+            s = s * 31 + (int)NextState.Picture;
+            s = s * 31 + (NextState.Chosen?.GetHashCode() ?? 0);
+            return s * 31 + (PersonState.Self?.GetHashCode() ?? 0);
+        }
+
+        /// <summary>Where the middle of the row of "Back to the clock" lies, from the foot, in canvas units.</summary>
+        bool RowMiddle(out float y)
+        {
+            RectTransform back = FrontierReadout.BackRow;
+            y = 0;
+            if (back == null || !back.gameObject.activeInHierarchy) return false;
+            back.GetWorldCorners(corners);
+            y = 0.5f * (corners[0].y + corners[2].y) / Mathf.Max(canvas.scaleFactor, 1e-3f);
+            return true;
         }
 
         void Unpoint()
@@ -221,7 +302,8 @@ namespace Why.Laws
                     Unpoint();
                 }
 
-                placed = false;
+                // under an open sheet the line stays: it is what closes it
+                placed &= open && ScreenLayout.IsPortrait;
                 due = GraphTime.Now + (FrontierHud.Shown && FrontierMode.Now != Mode.Where && PersonState.Self == null ? SettleNext : Settle);
             }
 
@@ -239,14 +321,25 @@ namespace Why.Laws
                 Lay();
             }
 
-            bool card = Card();
-            lineFade.Show(any && placed && !open && !card);
-            columnFade.Show(any && placed && open && !card);
+            bool card = Card(), upright = ScreenLayout.IsPortrait;
+            // another picture, another shape of the screen, a turning point chosen: the sheet goes, and so does a column that was turned
+            if (open && (upright && (ScreenLayout.Version != shape || Standing() != stood || !any || causes != null && causes.Selected != null)
+                    || ScreenLayout.OrientationVersion != turned))
+                Show(false);
+
+            // upright the line stays while the sheet is up: it is the way back too
+            lineFade.Show(any && placed && (upright || !open) && !card);
+            columnFade.Show(!upright && any && placed && open && !card);
             lineFade.Tick(dt);
             columnFade.Tick(dt);
-            People(any && placed && open && !card, card);
+            bool stands = any && open && !card && (upright || placed);
+            sheet.Tick(dt, upright && stands);
+            Color ink = lineHovered || upright && open ? Color.white : lineColor;
+            if (lineWords.color != ink) lineWords.color = ink;
+            People(stands, card);
+            if (upright) Beside(stands);
 
-            escape.Stand(open && any && placed && !card && !HudKit.TypingInField() && !Hud.SheetUp);
+            escape.Stand(stands && !HudKit.TypingInField() && !Hud.SheetUp);
             if (escape.Pressed)
             {
                 Show(false);
@@ -259,6 +352,37 @@ namespace Why.Laws
                 && root.CurrentPreset?.Id != "lens")
             {
                 Show(!open);
+            }
+        }
+
+        /// <summary>A click beside the upright sheet closes it: not a drag, and not one that opens a card.</summary>
+        void Beside(bool stands)
+        {
+            if (!stands || !PointerInput.Available)
+            {
+                pressedBeside = false;
+                closeAt = -1;
+                return;
+            }
+
+            if (PointerInput.PressedThisFrame)
+            {
+                pressedBeside = !HudKit.PointerOverUi();
+                pressedAt = PointerInput.Position;
+            }
+
+            if (PointerInput.ReleasedThisFrame && pressedBeside)
+            {
+                pressedBeside = false;
+                float slop = 6f * ScreenLayout.UiScale;
+                if ((PointerInput.Position - pressedAt).sqrMagnitude <= slop * slop && !HudKit.PointerOverUi()) closeAt = Time.frameCount + 2;
+            }
+
+            // two frames on: whatever the click opened has spoken by now
+            if (closeAt >= 0 && Time.frameCount >= closeAt)
+            {
+                closeAt = -1;
+                if (LawDesk.Shown == null) Show(false);
             }
         }
 
@@ -301,21 +425,41 @@ namespace Why.Laws
             int n = here.Count;
             // words are measured only while they are there to see; the fade puts away what is not to show
             line.gameObject.SetActive(true);
-            column.gameObject.SetActive(true);
+            bool present = FrontierHud.Shown, portrait = ScreenLayout.IsPortrait;
+            // upright in the present it is a word at the right end of the row of "Back to the clock"
+            bool inRow = present && portrait;
+            rim.color = inRow ? Color.clear : rimColor;
+            fill.enabled = !inRow;
+            // (all but clear: in linear light the least white over black is seen as a grey box)
+            press.color = new Color(1, 1, 1, inRow ? 0 : 0.004f);
+            lineColor = inRow ? FrontierUi.Quiet : Framed;
+            lineWords.fontSize = inRow ? FrontierUi.Small : 15;
+            if (inRow)
+            {
+                placed = RowMiddle(out float row);
+                if (!placed) return;
+                lineWords.text = n + (n == 1 ? " rule \u203A" : " rules \u203A");
+                Vector2 need = new Vector2(Mathf.Ceil(HudKit.Measure(lineWords, lineWords.text).x) + 12, LineHigh);
+                Place(line, UiFactory.CanvasSize.x - HudKit.PortraitMargin - need.x + 6, row - 0.5f * LineHigh, need);
+                // where words stand there already, it stays away
+                Gather();
+                placed = Under(line) == 0;
+                return;
+            }
+
             string words = n + (n == 1 ? " rule at work here \u203A" : " rules at work here \u203A");
             bool keyed = !ScreenLayout.IsPortrait && SystemInfo.deviceType != DeviceType.Handheld && !(FrontierHud.Shown && FrontierMode.Now == Mode.Why);
             lineWords.text = keyed ? words + "  <color=#" + UiFactory.Hex(GraphStyle.TextDim) + ">(L)</color>" : words;
             lineSize = new Vector2(Mathf.Ceil(HudKit.Measure(lineWords, lineWords.text).x) + 24, LineHigh);
 
             Vector2 screen = UiFactory.CanvasSize;
-            bool present = FrontierHud.Shown, portrait = ScreenLayout.IsPortrait;
             // on the clock names make way for a panel, but on an upright screen there is no room to make: there it asks, as in the present
             if (present || portrait) Gather();
 
             // a phone shows less: the first few
             int most = SystemInfo.deviceType == DeviceType.Handheld ? Mathf.Min(n, 4) : n;
-            // upright, the key to the colours stands over the bar of views: the column stays over both
-            float low = !portrait ? 100f : present ? 176f : Mathf.Max(176f, Director.PanelPlacement.LegendTop + 10);
+            // upright, the key to the colours stands over the bar of views: the line stays over both
+            float low = !portrait ? 100f : Mathf.Max(176f, Director.PanelPlacement.LegendTop + 10);
             bool next = present && (key == "next" || key == "next-year") && PersonState.Self == null;
             bool leftFirst = present && (next || key == "stays" || key == "person");
 
@@ -340,22 +484,29 @@ namespace Why.Laws
                 lineLeft = false;
             }
 
+            // upright there is the sheet, and no column
+            if (portrait)
+            {
+                placed = lineFound;
+                return;
+            }
+
+            column.gameObject.SetActive(true);
             // the column: the first shape and place that lies on nothing, on the side where the line stands
             bool found = false;
             // the heads of who stays are no words to mind, yet they are the picture
-            bool heads = present && key == "stays" && !portrait;
-            (int across, bool tight, bool bare)[] shapes = heads ? Small : next && !portrait ? SmallFirst : Shapes;
+            bool heads = present && key == "stays";
+            (int across, bool tight, bool bare)[] shapes = heads ? Small : next ? SmallFirst : Shapes;
             for (int i = 0; i < shapes.Length && !found; i++)
             {
                 (int across, bool tight, bool bare) = shapes[i];
                 int columns = across == 0 ? most : across;
                 float wide = across == 0 ? 250f : Wide;
-                if (columns > 1 && (most < 3 && across != 0 || portrait || columns * wide > screen.x - 2 * HudKit.Margin)) continue;
+                if (columns > 1 && (most < 3 && across != 0 || columns * wide > screen.x - 2 * HudKit.Margin)) continue;
                 if (columns == 1 && across == 0) continue;
                 // without the present's words to mind, the column is what it is, and as wide as its longest formula asks
                 if (!present && i > 0) break;
-                if (portrait) wide = Mathf.Min(present ? Wide : WidestClock, screen.x - 16);
-                else if (!present) wide = Widest(most);
+                if (!present) wide = Widest(most);
                 // beside the year's strands, which begin close by
                 else if (next) wide = Wide - FromStrands;
                 Vector2 size = Fill(most, columns, wide, tight, bare);
@@ -363,8 +514,8 @@ namespace Why.Laws
                 {
                     bool left = side == 0 ? lineFound && lineLeft : !(lineFound && lineLeft);
                     // under the year's head there is room down to the foot
-                    bool head = present && key == "next-year" && left && !portrait;
-                    float from = heads ? 6f : next && left && !portrait ? 12f : low;
+                    bool head = present && key == "next-year" && left;
+                    float from = heads ? 6f : next && left ? 12f : low;
                     for (int up = 0; up < (heads ? 1 : 10) && !found; up++)
                     {
                         float y = from + up * (head ? 4f : 20f);

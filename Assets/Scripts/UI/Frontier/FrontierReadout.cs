@@ -192,6 +192,9 @@ namespace Why.UI
 
         string said, wanted;
 
+        /// <summary>The way back to the clock: at the other end of its row stands what rules here, on an upright screen.</summary>
+        public static RectTransform BackRow { get; private set; }
+
         /// <summary>The headline as it stands on the screen now.</summary>
         public static string Saying { get; private set; }
         Action ask, wantedAsk;
@@ -219,6 +222,7 @@ namespace Why.UI
             shade = FrontierUi.CornerShade(shades);
             head = UiFactory.Rect(parent, "Where");
             back = new FrontierWord(head, "Back", "\u2039  Back to the clock", FrontierUi.Small, FrontierUi.Quiet, () => root.Focus("overview"));
+            BackRow = back.Rect;
 
             sentence = new FrontierWord(head, "Sentence", "", SentenceSize, FrontierUi.Plain, null);
             sentence.Text.textWrappingMode = TextWrappingModes.Normal;

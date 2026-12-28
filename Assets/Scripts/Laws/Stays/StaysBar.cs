@@ -33,8 +33,10 @@ namespace Why.Laws
             public TextMeshProUGUI Number;
             public StaysLayer.Seat Seat;
 
-            /// <summary>The name on two lines; how much of the number is there.</summary>
+            /// <summary>The name on two lines where it stands beside its head (and so written); how much of the number is there.</summary>
             public bool Two;
+
+            public string Long;
 
             public float Told = 1;
         }
@@ -314,8 +316,15 @@ namespace Why.Laws
                 Vector3 p = cam.WorldToScreenPoint(StaysLayer.FootOf(u.Seat));
                 Vector2 at = new Vector2(p.x, p.y) / scale + new Vector2(u.Seat.NameX, u.Seat.NameY);
                 bool beside = u.Seat.Left > 0.5f;
+                // a head shown alone has the width for its seat on one line
+                string seat = beside ? u.Long : u.Seat.Short;
+                if (u.Name.Text.text != seat)
+                {
+                    u.Name.Text.text = seat;
+                    u.Name.Fit();
+                }
                 // the name over the middle of the face and the number under it, farther apart by a name's second line
-                float wide = u.Name.Rect.sizeDelta.x, high = u.Two ? 4 : 0, numberWide = HudKit.Measure(u.Number, u.Number.text).x;
+                float wide = u.Name.Rect.sizeDelta.x, high = u.Two && beside ? 4 : 0, numberWide = HudKit.Measure(u.Number, u.Number.text).x;
                 TextAlignmentOptions aligned = beside ? TextAlignmentOptions.Left : TextAlignmentOptions.Center;
                 if (u.Name.Text.alignment != aligned) u.Name.Text.alignment = u.Number.alignment = aligned;
                 Vector2 name = at + new Vector2(u.Seat.Left * 0.5f * wide, beside ? 9 + high : 0);
@@ -334,7 +343,8 @@ namespace Why.Laws
             u.Number.fontSize = tall ? BesideNumber : NumberSize;
             u.Name.Text.text = s.Short;
             u.Two = tall && HudKit.Measure(u.Name.Text, s.Short).x > Beside && s.Short.IndexOf(' ') > 0;
-            if (u.Two) u.Name.Text.text = Broken(s.Short);
+            u.Long = u.Two ? Broken(s.Short) : s.Short;
+            u.Name.Text.text = u.Long;
             u.Name.Fit();
         }
 

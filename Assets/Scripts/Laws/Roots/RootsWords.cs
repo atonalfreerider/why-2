@@ -194,7 +194,7 @@ namespace Why.Laws
         }
 
         /// <summary>A figure's name with the formula of its kind under it, for a near look on a screen of this shape and no wider than so much;
-        /// returns its size.</summary>
+        /// returns its size. On a tall screen the two begin at one edge: they stand beside their figure.</summary>
         public Vector2 Block(int f, bool portrait, float most)
         {
             figureName[f].fontSize = portrait ? 20 : 23;
@@ -205,8 +205,10 @@ namespace Why.Laws
             Vector2 size = new Vector2(Mathf.Max(name.x, formula.x), name.y + 8 + formula.y);
             figures[f].Size = size;
             figures[f].At.sizeDelta = size;
-            figureName[f].rectTransform.Place(new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, name);
-            figureFormula[f].rectTransform.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, formula);
+            float edge = portrait ? 0 : 0.5f;
+            figureName[f].alignment = portrait ? TextAlignmentOptions.TopLeft : TextAlignmentOptions.Top;
+            figureName[f].rectTransform.Place(new Vector2(edge, 1), new Vector2(edge, 1), Vector2.zero, name);
+            figureFormula[f].rectTransform.Place(new Vector2(edge, 0), new Vector2(edge, 0), Vector2.zero, formula);
             return size;
         }
 

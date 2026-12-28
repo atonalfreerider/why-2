@@ -17,6 +17,12 @@ namespace Why.Laws
             const float first = 2.2f, after = 0.22f, falls = 0.6f;
             float last = first + after * (n - 1) + falls;
             Timing(first - 0.1f, last - first + 0.1f, last + 0.3f, first - 0.3f);
+            // one thing alone on a tall screen: its rail stands upright and has the whole height
+            if (tall && n == 1)
+            {
+                Post(size, first, falls);
+                return;
+            }
 
             float head = tall ? 300 : 206, tail = tall ? size.y - 250 : size.y - 290;
             // where the rows are on different measures, each measure has its name over its rows
@@ -127,19 +133,18 @@ namespace Why.Laws
                 float came = first + after * i + falls * 0.7f;
                 if (alone)
                 {
-                    float near = tall ? 13 : 19, step = plate * 0.95f + (tall ? 12 : 18), reach = UiFactory.CanvasSize.x;
-                    if (!tall) oneWords.Say(r.name, 24, Plainly, new Vector2(a - plate - 22, y), new Vector2(1, 0.5f), 380, TextAlignmentOptions.Right);
-                    else oneWords.Say(r.name, 17, Plainly, new Vector2(0.5f * reach, y - step - 52), new Vector2(0.5f, 0.5f));
+                    float step = plate * 0.95f + 18, reach = UiFactory.CanvasSize.x;
+                    oneWords.Say(r.name, 24, Plainly, new Vector2(a - plate - 22, y), new Vector2(1, 0.5f), 380, TextAlignmentOptions.Right);
                     void At(float share, float dy, string text, Color colour, float from)
                     {
-                        ClockWords.Word w = oneWords.Say(text, near, colour, new Vector2(Mathf.Lerp(a, b, share), y + dy), new Vector2(0.5f, 0.5f));
+                        ClockWords.Word w = oneWords.Say(text, 19, colour, new Vector2(Mathf.Lerp(a, b, share), y + dy), new Vector2(0.5f, 0.5f));
                         w.At.x = Mathf.Clamp(w.At.x, 0.5f * w.Size.x + 8, reach - 0.5f * w.Size.x - 8);
                         w.From = from;
                     }
 
                     if (r.m.HasValue) At(r.m.Value, -step, "measured: " + r.measured, Bright, came);
                     if (r.s.HasValue) At(r.s.Value, step, one.said_name + ": " + r.said, TierInk[tier], when);
-                    if (r.g.HasValue) At(r.g.Value, tall ? step + 20 : step, one.guess_name + ": " + r.guess, Quietly, when);
+                    if (r.g.HasValue) At(r.g.Value, step, one.guess_name + ": " + r.guess, Quietly, when);
                 }
                 else if (!tall)
                 {
@@ -180,8 +185,7 @@ namespace Why.Laws
             if (!string.IsNullOrEmpty(unit))
             {
                 // one thing alone has it under its plates, where its name and numbers leave room
-                if (alone) oneWords.Say(unit, tall ? 13 : 15, Quietly, new Vector2(0.5f * size.x, start + 0.5f * row + (tall ? 92 : 100)), new Vector2(0.5f, 0.5f), tall ? size.x - 28 : 0,
-                    TextAlignmentOptions.Center);
+                if (alone) oneWords.Say(unit, 15, Quietly, new Vector2(0.5f * size.x, start + 0.5f * row + 100), new Vector2(0.5f, 0.5f), 0, TextAlignmentOptions.Center);
                 else if (tall) oneWords.Say(unit, 13, Quietly, new Vector2(14, start - 36), new Vector2(0, 0), size.x - 28);
                 else oneWords.Say(unit, 15, Quietly, new Vector2(a - plate - 22, start - 28), new Vector2(1, 0), Mathf.Min(420, a - plate - 34), TextAlignmentOptions.BottomRight);
             }
@@ -191,6 +195,108 @@ namespace Why.Laws
             if (beneath.Length > 0)
                 oneWords.Say(beneath, tall ? 13 : 15, Quietly, new Vector2(0.5f * size.x, start + n * row + headRoom * groups + (tall ? 8 : 18)), new Vector2(0.5f, 1),
                     tall ? size.x - 24 : 0, TextAlignmentOptions.Center);
+        }
+
+        /// <summary>One thing alone on a tall screen: its rail stands upright from the foot of the picture to its head. What was measured comes
+        /// down it, at the left; what the law said and, dim, the simple guess stand at its right, each with its number beside it.</summary>
+        void Post(Vector2 size, float falls_at, float falls)
+        {
+            ClockRow r = one.rows[0];
+            int tier = one.Tier;
+            const float when = 0.25f, plate = 52, beside = 190;
+            // the law that won over all forecasts has the bright plate, the law itself or the simple guess
+            bool guessed = one.won != null && one.best_simple != null && one.won.id == one.best_simple.id;
+            Color saidInk = guessed ? Color.Lerp(TierInk[tier], Color.black, 0.3f) : TierInk[tier], guessInk = guessed ? new Color(0.76f, 0.85f, 1f) : Quietly;
+            float x = 0.5f * size.x, foot = size.y - 215 - lift - 66, head = 324;
+            float Height(float share) => Mathf.Lerp(foot, head, share);
+
+            oneWords.Say(r.name, 22, Bright, new Vector2(x, head - 54), new Vector2(0.5f, 0.5f), size.x - 24, TextAlignmentOptions.Center);
+
+            // the rail
+            ClockMesh.Style rail = ClockMesh.Style.Of(ClockMesh.Steel, 0.6f);
+            rail.Near = -8;
+            float from = foot + 0.5f * plate, to = head - 0.5f * plate;
+            int parts = Mathf.Max(1, Mathf.RoundToInt((from - to) / 80));
+            for (int k = 0; k < parts; k++)
+                oneMesh.Plank(new Vector2(x, Mathf.Lerp(from, to, k / (float)parts) - 2), new Vector2(x, Mathf.Lerp(from, to, (k + 1f) / parts) + 2), 9, rail);
+
+            void Mark(float share, string text)
+            {
+                float y = Height(share);
+                ClockMesh.Style tick = ClockMesh.Style.Of(ClockMesh.Steel, 1.25f);
+                tick.Near = -7;
+                oneMesh.Slab(new Vector2(x - 0.6f * plate, y), new Vector2(x + 0.6f * plate, y), 5, tick);
+                oneWords.Say(text, 16, Quietly, new Vector2(x - 0.6f * plate - 8, y), new Vector2(1, 0.5f), 0, TextAlignmentOptions.Right);
+            }
+
+            if (r.z.HasValue) Mark(r.z.Value, "0");
+            if (one.ticks != null)
+            {
+                foreach (object[] t in one.ticks) Mark(Convert.ToSingle(t[0], plain), (string)t[1]);
+            }
+
+            // whose it is, small, and the number, large: beside the plate, at the left or at the right of the rail
+            void Name(float y, bool right, string whose, string number, Color ink, float comes)
+            {
+                Vector2 pivot = new Vector2(right ? 0 : 1, 0.5f);
+                float at = x + (right ? 1 : -1) * (0.9f * plate + 10);
+                TextAlignmentOptions aligned = right ? TextAlignmentOptions.Left : TextAlignmentOptions.Right;
+                ClockWords.Word upper = oneWords.Say(whose, 16, ink, Vector2.zero, pivot, beside, aligned);
+                ClockWords.Word lower = oneWords.Say(number, 22, ink, Vector2.zero, pivot, beside, aligned);
+                upper.At = new Vector2(at, y - 0.5f * lower.Size.y - 1);
+                lower.At = new Vector2(at, y + 0.5f * upper.Size.y + 1);
+                upper.From = lower.From = comes;
+            }
+
+            ClockMesh.Style Loose(int colour, float bright, float from_)
+            {
+                ClockMesh.Style s = ClockMesh.Style.Of(colour, bright);
+                s.Move = ClockMesh.Move.Loose;
+                s.At = from_;
+                s.Lasts = 0.4f;
+                return s;
+            }
+
+            float saidAt = r.s.HasValue ? Height(r.s.Value) : -1000;
+            if (r.g.HasValue)
+            {
+                ClockMesh.Style guess = Loose(ClockMesh.Steel, guessed ? 1.45f : 0.85f, when);
+                guess.Near = -2;
+                float y = Height(r.g.Value);
+                oneMesh.Plate(new Vector2(x, y), plate * 0.82f, plate * 0.62f, guess);
+                // the two names at the right stand apart, also where the numbers are nearly the same
+                if (Mathf.Abs(y - saidAt) < 56) y = saidAt + (y < saidAt ? -56 : 56);
+                Name(y, true, one.guess_name, r.guess, guessInk, when);
+            }
+
+            if (r.s.HasValue)
+            {
+                ClockMesh.Style said = Loose(tier, guessed ? 0.7f : 1.2f, when + 0.15f);
+                said.Near = 4;
+                oneMesh.Plate(new Vector2(x + 0.36f * plate, saidAt), plate, plate * 0.7f, said);
+                Name(saidAt, true, one.said_name, r.said, saidInk, when);
+            }
+
+            if (r.m.HasValue)
+            {
+                ClockMesh.Style measured = ClockMesh.Style.Of(ClockMesh.White, 1.05f);
+                // it comes from above; before its time it is not there
+                measured.Move = ClockMesh.Move.Fall;
+                measured.At = falls_at;
+                measured.Lasts = falls;
+                measured.Near = 8;
+                measured.Edge = 1;
+                measured.From = new Vector2(0, -130);
+                measured.Hidden = true;
+                float y = Height(r.m.Value);
+                oneMesh.Plate(new Vector2(x - 0.36f * plate, y), plate, plate * 0.7f, measured);
+                Name(y, false, "measured", r.measured, Bright, falls_at + falls * 0.7f);
+            }
+
+            string unit = Capital(one.unit);
+            if (!string.IsNullOrEmpty(one.scale_note)) unit = string.IsNullOrEmpty(unit) ? one.scale_note : unit + ". " + one.scale_note;
+            if (!string.IsNullOrEmpty(unit))
+                oneWords.Say(unit, 14, Quietly, new Vector2(x, foot + 48), new Vector2(0.5f, 0.5f), size.x - 28, TextAlignmentOptions.Center);
         }
 
         /// <summary>What the three kinds of plate are, on a phone, which has no room for columns.</summary>

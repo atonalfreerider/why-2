@@ -106,7 +106,7 @@ Small jobs need no session of their own: track 1 can hand them to a helper on th
 - One session, one track or package, one worktree. Files that are not yours: ask by an order.
 - To finish: `git fetch`, rebase on `origin/main`, run the checks of your track, push to `main`. If a rebase meets the same lines twice, stop and look at who else is working there.
 - A new worktree starts from what is **pushed**. `.worktreeinclude` brings along what Git leaves out (the font, the voice, the project files of Unity).
-- At most three builds run at once on this computer: `look.py build` waits by itself.
+- At most two builds and six copies of the app run at once on this computer, over all sessions, and none starts while less than 12 GB of memory are free: `look.py` waits by itself. Never start the app or Unity for pictures by other ways: on 27 December 2026 some thirty at once used up the memory, and the system ended other programs of the owner.
 - The Unity Editor may be open on the main folder at any time. Never start a second one there.
 - At the end of a session the page of your track says how things stand. The next session reads that and nothing else.
 

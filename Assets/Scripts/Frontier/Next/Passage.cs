@@ -314,7 +314,14 @@ namespace Why.Frontier
                 return;
             }
 
-            if (FrontierMode.Now != Mode.Next || NextStage.Shown < 0.9f) return;
+            if (FrontierMode.Now != Mode.Next) return;
+            if (NextStage.Shown < 0.9f)
+            {
+                // chosen while the camera was still on its way to the next year: it is sent on, or the river would be seen from there
+                if (!NextState.Away && FrontierRoot.Here) NextStage.Look(GraphRoot.Instance.Rig, NextStage.Opening());
+                return;
+            }
+
             now.End();
             now.came = false;
             if (Still)

@@ -284,7 +284,7 @@ namespace Why.UI
             footTall = size.y;
             lifted = 0;
             foot.Place(Vector2.zero, Vector2.zero, footAt, new Vector2(330, KeyRow));
-            HudKit.PlaceTopLeft(light.rectTransform, 0, 0, new Vector2(330, 20));
+            StandLight(light.text);
             // two lines of the larger size, however long the sentence: the path under it is there to be clicked and must not move with the lens
             sentence.Text.fontSize = portrait ? 20 : OpeningSize;
             block = HudKit.Measure(sentence.Text, "Ag\nAg").y;
@@ -687,14 +687,7 @@ namespace Why.UI
             if (FrontierMode.Now != Mode.Where)
             {
                 string says = Mine?.Light?.Invoke() ?? "";
-                if (light.text != says)
-                {
-                    // a second line grows upward: the colours under it stay where they are
-                    light.text = says;
-                    bool two = says.IndexOf('\n') >= 0;
-                    HudKit.PlaceTopLeft(light.rectTransform, 0, two ? -19 : 0, new Vector2(two ? 430 : 330, two ? 39 : 20));
-                }
-
+                if (light.text != says) StandLight(says);
                 lightLevel = -1;
                 return;
             }
@@ -704,7 +697,7 @@ namespace Why.UI
                 // seen from afar the lights on the walls and off the coasts are what one looks at here
                 if (lightLevel == Soldiers) return;
                 lightLevel = Soldiers;
-                light.text = "One gray light is $1 billion a year for soldiers";
+                StandLight("One gray light is $1 billion a year for soldiers");
                 return;
             }
 
@@ -714,7 +707,15 @@ namespace Why.UI
             if (level == lightLevel && known == workKnown) return;
             lightLevel = level;
             workKnown = known;
-            light.text = "One light is " + (level == 0 ? "one person" : "about " + Rounded(n) + " people") + known;
+            StandLight("One light is " + (level == 0 ? "one person" : "about " + Rounded(n) + " people") + known);
+        }
+
+        /// <summary>The words over the colours. A second line grows upward: the colours under it stay where they are.</summary>
+        void StandLight(string says)
+        {
+            light.text = says;
+            bool two = says != null && says.IndexOf('\n') >= 0;
+            HudKit.PlaceTopLeft(light.rectTransform, 0, two ? -19 : 0, new Vector2(two ? 430 : 330, two ? 39 : 20));
         }
 
         /// <summary>How sure the colors of work are in the year shown, where they are not counted: over a land what is known of it, from afar of all.</summary>

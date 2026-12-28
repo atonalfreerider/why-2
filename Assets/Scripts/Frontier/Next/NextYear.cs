@@ -558,6 +558,7 @@ namespace Why.Frontier
                 if (v == "year") NextState.OpenYear();
                 else if (v == "stays") NextState.OpenPicture(NextPicture.Stays);
                 else if (v == "clocks") NextState.OpenPicture(NextPicture.Clocks);
+                else if (v == "said") NextState.OpenPicture(NextPicture.Said);
                 else NextState.Choose(NextState.Chosen ?? NextState.Group);
             });
             FrontierShots.Setting("line", v =>

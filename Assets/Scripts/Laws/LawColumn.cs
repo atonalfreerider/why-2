@@ -154,6 +154,7 @@ namespace Why.Laws
                             case NextPicture.Year: return "next-year";
                             case NextPicture.Stays: return "stays";
                             case NextPicture.Clocks: return null;
+                            case NextPicture.Said: return null;
                             default: return "next";
                         }
                 }

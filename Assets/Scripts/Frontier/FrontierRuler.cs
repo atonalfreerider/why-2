@@ -929,7 +929,10 @@ namespace Why.Frontier
         }
 
         /// <summary>1 inside the slot, fading out over its ends.</summary>
-        float Edge(float y) => Mathf.Clamp01((y - slot.Top + 12) / 24) * Mathf.Clamp01((slot.Bottom + 14 - y) / 24);
+        float Edge(float y) => Mathf.Clamp01((y - Ceiling + 12) / 24) * Mathf.Clamp01((slot.Bottom + 14 - y) / 24);
+
+        /// <summary>On a phone the walk's row stands over the ruler's upper end, the lower the longer the sentence: what lies under it waits.</summary>
+        float Ceiling => tall && FrontierWalk.Running ? Mathf.Max(slot.Top, FrontierWalk.RowAt.y + 50) : slot.Top;
 
         readonly List<Word> order = new List<Word>();
 

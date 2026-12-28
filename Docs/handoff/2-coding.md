@@ -94,7 +94,6 @@ From the builders' own notes, not checked again. Take one when you are in the fi
 - Words in bold stand too close: `FrontierWalk.cs:194`, `ChainLawPanel.cs:208, 685`, `ChainMoatLayer.cs:127`, `ChainOwners.cs:689`, `PersonWords.cs:198`, `ChainFateWords.cs:46`, `ChainFolkLayer.cs:29`, `ChainGuide.cs:133`, `ChainFateLayer.cs:372`.
 - British spelling here and there: favour, licence, neighbours, aluminium, tyres, centres.
 - The hairdresser's "At work" lands on shops. A card's "more" ("What nobody writes down", `ChainWords.Plain`) was never looked at.
-- Ships' lanes cross the edge of the land on Vulkan (`FrWall.shader`, `Mark`).
 - Flights from the map to the Tree and to a person take six seconds and more. "Show me how" stands close to the golden ring on the phone.
 - Names on the map of 2045 overlap; on the phone the map's headline lies over the clock's blue strands. "Turkey to Central Asia" is called "Rest of Europe" in 1985 and 1990.
 - Search ranks by the beginning of a word, not by importance. A click on Australia from the clock does not open the present. Seven cities share a place on the map.

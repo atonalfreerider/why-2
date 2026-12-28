@@ -281,30 +281,31 @@ namespace Why.Frontier
             }
         };
 
-        /// <summary>The two lands with the most power today, and how much of every hundred each has, as their cards say it.</summary>
+        /// <summary>The lands with the most power today, two, or three where the second shares its number, and how much of every hundred each has, as their cards say it.</summary>
         static string Largest()
         {
             FrontierLand land = FrontierRoot.Land;
-            int first = -1, second = -1;
-            float most = 0, next = 0;
+            int first = -1, second = -1, third = -1;
+            float most = 0, next = 0, after = 0;
             for (int z = 0; z < land.Zones.Count; z++)
             {
                 float share = land.Shares.Share(z, Measure.Power, FrontierState.Today);
                 if (share > most)
                 {
-                    second = first;
-                    next = most;
-                    first = z;
-                    most = share;
+                    (third, after) = (second, next);
+                    (second, next) = (first, most);
+                    (first, most) = (z, share);
                 }
                 else if (share > next)
                 {
-                    second = z;
-                    next = share;
+                    (third, after) = (second, next);
+                    (second, next) = (z, share);
                 }
+                else if (share > after) (third, after) = (z, share);
             }
 
-            return $"{The(land, first)} {PowerShares.Say(most)} of 100, {The(land, second)} {PowerShares.Say(next)}.";
+            string head = $"{The(land, first)} {PowerShares.Say(most)} of 100, {The(land, second)}", both = PowerShares.Say(next);
+            return third >= 0 && PowerShares.Say(after) == both ? $"{head} and {The(land, third)} {both} each." : $"{head} {both}.";
         }
 
         // today's name: the walk may come from a year in which a land was called otherwise

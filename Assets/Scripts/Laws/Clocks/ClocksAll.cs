@@ -118,7 +118,8 @@ namespace Why.Laws
             {
                 string key = t == 0 ? "matter" : t == 1 ? "life" : "mind", name = t == 0 ? "Matter" : t == 1 ? "Life" : "People";
                 if (!book.tiers.TryGetValue(key, out ClockTier tier)) continue;
-                string beat = tier.better.ToString(plain) + " of " + tier.of.ToString(plain) + " laws beat “as before”";
+                // (what is counted are clocks, in each of which several laws speak)
+                string beat = "In " + tier.better.ToString(plain) + " of " + tier.of.ToString(plain) + " a law beat “as before”";
                 if (!tall)
                 {
                     float x = 0.5f * (bands[t].Left + bands[t].Right);

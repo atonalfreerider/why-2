@@ -22,7 +22,8 @@ grows? What reaches what?*), along them the equations of fifteen kinds, and on t
 to the odds that a firm is still there in ten years. Every one has its formula and a function that runs, and all but four a number
 somebody measured, so that the card says how far off the law is ("It says 33,000. Measured 49,000. 33 in 100 too low."). The whiter an
 equation, the better it is proven; the ten that failed are the darkest. Nobody knows whether nature is built on E8: here it stands for all rules. Where the chain of causes runs along the clock, the formula of the law that brought a turning point about stands beside it, and in
-every view one quiet line says how many rules are at work there. The book itself: [Tools/laws](Tools/laws/README.md); what it
+every view one quiet line says how many rules are at work there. On 162 of the cards one number can be turned (the mass of a star, the price of a
+loan, how many share a wall): the curve answers at once. The book itself: [Tools/laws](Tools/laws/README.md); what it
 adds up to: [THEORY-4.md](Docs/theory/THEORY-4.md).
 
 ![The rules: E8, five questions, fifteen kinds of equation, 255 laws](Docs/images/rules.jpg)
@@ -90,7 +91,9 @@ business would.
 | **What may come** | The future is a field of loose plates. A plate is as solid as its chance, counted from what became of 5,900 firms. The card of a firm or a state shows **its coming years**: what was forecast for it on 27 December 2026 and locked. |
 | **The golden ring** | Those who own and steer it all. One person in a hundred owns 42 of every 100 dollars; the gold rises to them and rains back. |
 | **One person** | A nurse, a programmer, a cashier, you: a head that a river of money runs through. What stays makes the mind shine, what protects them lies round the neck as rings, what made them are five roots, and the years ahead are roads that leave the brow, as broad as they are likely. |
-| **The years** | 1900, 1929, 1955, 1980, 2000, 2015, today. In 1900 the longest chain of work had some 5 to 8 steps and stood on farmers; today it has some 10 to 14. |
+| **What if it stops?** | Take TSMC, the electricity or a whole land away. Who stands still at once, who lives on stock and for how long, who climbs up again, told in words: tried on 21 real stops, the rule knew *whether* something falls in 18, and was often far off about how much. |
+| **At home in** | Pick a firm, and one root goes down from its crown to the land it stands on. |
+| **The years** | 1900, 1929, 1955, 1980, 2000, 2015, today. In 1900 the longest chain of work had some 5 to 8 steps and stood on farmers; today it has some 10 to 14. **All years** sets the seven Trees in one row, with the work that is not drawn as dark wood behind each. |
 
 ![The map: land is power, lights are people](Docs/images/frontier.jpg)
 
@@ -105,14 +108,26 @@ like yours walk to where they end up. Nothing you enter leaves the computer.
 the true course runs through it, hits and misses alike. Ten years ahead it beats "nothing changes" for nearly everything that grows; for the wealth of
 the richest hundredth it does not, and only for the number of people is it proven better than the best simple guess. How it was tested is in [PREDICTION.md](Docs/frontier-review/PREDICTION.md).
 
-Two more pictures stand in the same row:
+More pictures stand in the same row:
 
+* **Six months.** What runs, and what stands still? 148 lines that are counted today, from the longest task a machine finishes alone to the buyers of small
+  jobs, run into a head; what may come by 30 June 2027 leaves it as loose plates, with the middle and the room that holds 80 of 100. Beside them 59
+  questions that will be answered with yes or no. Each line is carried on by a law that was tried on its kind at six clocks before. All of it was
+  locked before the new year and will be counted from July on ([RESULT.md](Tools/laws/now/RESULT.md)). The same as one page to open in a browser:
+  [Docs/theory/six-months](Docs/theory/six-months/index.html).
+* **What holds.** Why do firms, states and persons win? 165 ideas that are praised, and how each did when somebody tested it: few are well tested, and some
+  of the best loved lie on the floor ([IDEAS.md](Tools/laws/wins/IDEAS.md)). Beside them whose forecasts came true: 59 forecasters with counted records.
+* **What we said.** Every forecast this project has locked is one plate on a wall. It turns solid when the truth is in, and cracks where a simple guess was nearer.
 * **Old clocks.** The clock is set back 39 times, from one second after the Big Bang to 2025: how warm will the Earth be, seen from 1980? Which empires last?
   How long a task can a machine do alone? Several laws say what will come, each a road of loose planks; then comes what came. Under each stands why that
   one was nearest. What it taught: a law whose numbers were measured somewhere else beats the best simple guess in 67 of 100 clocks, one fitted to the
   curve in 27; what others of its kind did teaches more than a thing's own past, in 13 of 13 kinds ([RESULT.md](Tools/laws/clock/RESULT.md)).
 * **Who stays.** The leaders of 29 states (today, at the end of 2027, 2028 and 2030), the chiefs of 44 large firms (2027 and 2029) and the ten richest (spring 2027 and 2031). A head is as solid as
   its chance: of 100 like it so many stayed. 522 such forecasts were locked on 27 December 2026 and will be counted ([today](Tools/laws/today/README.md)).
+
+![Six months: 148 lines run into a head](Docs/images/six-months.jpg)
+
+![What holds: 165 praised ideas and how they did when tested](Docs/images/what-holds.jpg)
 
 ![Who will still be in office at the end of 2028?](Docs/images/stays.jpg)
 

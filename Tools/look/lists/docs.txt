@@ -14,6 +14,8 @@ next year=1990 then=6
 z2 year=2026 tab=stays date=2 wait=2
 stays date=2 wait=4
 clocks tab=clocks clock=warming run=4 ran=1 wait=6
+six-months clock=none tab=months months=at-a-glance wait=6
+what-holds tab=wins wait=6
 z3 clock=none tab=none mode=why wait=2
 person person=hospital-nurse wait=8
 future person=none node=openai fate=10 wait=8

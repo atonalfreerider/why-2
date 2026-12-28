@@ -77,8 +77,8 @@ namespace Why.Laws
         /// <summary>How far the picture of one clock has drawn in to the left, to leave room for a law's card at the right: 0 not, 1 all the way.</summary>
         float aside;
 
-        /// <summary>So much of its width it then keeps.</summary>
-        const float Beside = 0.79f;
+        /// <summary>So much of its width it then keeps: what the card does not take, on a narrow screen as on a broad one.</summary>
+        static float Beside => 1 - LawCard.SideRoom / Mathf.Max(2 * LawCard.SideRoom, UiFactory.CanvasSize.x);
 
         float Aside => 1 - (1 - Beside) * aside * aside * (3 - 2 * aside);
 

@@ -947,16 +947,19 @@ namespace Why.Frontier
             labels.MarkDirty();
         }
 
-        /// <summary>The southernmost point of a land's largest wall, where its name has room, in the world.</summary>
+        /// <summary>The point of a land's largest wall nearest the foot of the picture, where its name has room, in the world.</summary>
         Vector3 Foot(int zone)
         {
             Shoreline.Loop best = default;
             foreach (Shoreline.Loop l in shore.Loops) if (land.Tiles[l.Tile].Zone == zone && l.Count > best.Count) best = l;
-            Vector2 low = new Vector2(0, float.PositiveInfinity);
+            float yaw = FrontierView.Yaw * Mathf.Deg2Rad, least = float.PositiveInfinity;
+            Vector2 up = new Vector2(Mathf.Sin(yaw), Mathf.Cos(yaw)), low = Vector2.zero;
             for (int i = 0; i < best.Count; i++)
             {
                 Vector2 p = shore.Points[best.Start + i];
-                if (p.y < low.y) low = p;
+                if (Vector2.Dot(p, up) >= least) continue;
+                least = Vector2.Dot(p, up);
+                low = p;
             }
 
             return FrontierRoot.WorldAt(best.Tile, low.x, low.y, 0);

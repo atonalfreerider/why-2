@@ -2,16 +2,11 @@
 State: checked and mended on 27 December 2026 (order S28, and what a second reader found). "Seen": in a picture of the running app. "Read": in the code or data.
 
 ## Open, worst first
-### 1. On a phone the map is still a small strip (serious; seen)
-The lands fill about 920 by 420 pixels of 1080 by 1920. The numbers the finding gave were tried: the pitch of 64 is in use already (Assets/Scripts/Frontier/FrontierView.cs), and at a distance of about 27.5 (`TallWidth` 12.8) the United States loses its name behind the ruler, at 13.2 the gain is hardly to be seen. The old numbers are kept. **Do:** first move the ruler or let it lie over the lands without taking their names, then come nearer.
-
-### 2. In 1990 Japan still looks larger than the Soviet Union (small; seen)
+### 1. In 1990 Japan still looks larger than the Soviet Union (small; seen)
 The numbers say 12 and 14 of 100. The numbers the finding gave (pitch 58, distance 10.6) are in use already (FrontierView.cs); Japan stands in front and is tall, and still reads as larger. **Do:** nothing short of a steeper view of all lands, which changes the first picture of the map.
 
-### 3. On a phone "Britain" stands on the water against the east coast of the United States (small; seen)
-In 2026 and 2045. Britain is too small there to carry its name, so the name goes onto the water (Assets/Scripts/Frontier/FrontierLandNames.cs, `Afloat`), and the nearest free water reads as America's coast. Older than S28. **Do:** decide whether an upright screen leaves such a name out or draws a line from it to its land; both change how the map is named.
-
 ## Repaired since
+- On a phone the map is no longer a strip of 920 by 420: seen from the south-west the lands spread over 920 by 870, and Britain is tied to its island by a line instead of standing against America's coast (seen in 1980, 2026 and 2045, under all five lenses).
 - 2050 is a loose field with no walls, under All and the levers (seen).
 - All is as calm as the single levers from afar (seen).
 - A picked land shows its lit coast and its 1980 outline, not arcs and alliances (seen).
@@ -25,7 +20,7 @@ In 2026 and 2045. Britain is too small there to carry its name, so the name goes
 - Not a fault: the hint covers a name only because the pointer rests on the name.
 - No "0.0 to 0.0", no companies in lever views; "1980" and "2050" can be pressed; the 1991 line ends by 1994 (seen or read).
 - World view: America's ground no longer looks like a crowd of lights (seen).
-- No names on foreign lands in the views tried, wide (seen; not all years and levers). Upright see point 3.
+- No names on foreign lands in the views tried, wide (seen; not all years and levers).
 - "How it is ruled" is offered only near today (read; 1985 cards seen without it).
 - "Rest of Europe" and "Today's EU" before the 1990s, with cards naming Switzerland, Norway and Moscow's alliance; picking the Soviet Union lights its islands (seen, read).
 - Sea roads are kept afloat and go by the Cape only from late 2023 (read).

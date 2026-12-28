@@ -441,7 +441,7 @@ namespace Why.UI
                     pick.U = uv.x;
                     pick.V = uv.y;
                     FrontierState.Picked = FrontierPlaces.Call(pick, name);
-                    FrontierPlaces.Go(pick.World, 1.1f, 1.8f, 38, 0);
+                    FrontierPlaces.Go(pick.World, 1.1f, 1.8f, 38, FrontierView.Yaw);
                     return true;
                 }
             }
@@ -552,7 +552,7 @@ namespace Why.UI
                 pick.U = uv.x;
                 pick.V = uv.y;
                 FrontierState.Picked = FrontierPlaces.Call(pick, e.Name);
-                FrontierPlaces.Go(pick.World, 1.1f, 1.8f, 38, 0);
+                FrontierPlaces.Go(pick.World, 1.1f, 1.8f, 38, FrontierView.Yaw);
             }
             else if (e.Land >= 0 && FrontierMode.Now != Mode.Where)
             {

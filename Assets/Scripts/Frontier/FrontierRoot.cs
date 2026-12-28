@@ -114,9 +114,11 @@ namespace Why.Frontier
 
         /// <summary>
         /// <see cref="Distance"/> as a 16:9 screen would have it for the same width of land: a narrower screen stands further
-        /// back to show as much.
+        /// back to show as much. Over a tall screen's map, which is looked at from the south-west and from nearer, as if it still
+        /// stood where it saw the lands side by side.
         /// </summary>
-        static float Across => Distance * Mathf.Clamp(ScreenLayout.Aspect * 9f / 16f, 0.25f, 1);
+        internal static float Across => Distance * Mathf.Clamp(ScreenLayout.Aspect * 9f / 16f, 0.25f, 1) *
+            (ScreenLayout.IsPortrait && FrontierMode.Now == Mode.Where ? FrontierView.TallNearer : 1);
 
         // it takes the screen from nearer than the first distance and gives it back past the second; in its own view past the third
         const float NearFrom = 13f, FarFrom = 15f, OwnFrom = 22f;
@@ -124,8 +126,9 @@ namespace Why.Frontier
         // the clock starts to step back here and has gone there; a trace of it stays
         const float BackFrom = 9f, BackTo = 4.5f, BackMost = 0.93f;
 
-        // in the present's own view it stands back from the first: its shells and bands would shine through the words before them
-        const float BackLeast = 0.5f;
+        // in the present's own view it stands back from the first: its shells and bands would shine through the words before them.
+        // Seen from the south-west they lie at the left, under the ruler's words: there they stand back further
+        const float BackLeast = 0.5f, BackLeastTall = 0.8f;
 
         // behind the tree of causes nothing of it is left: the tree draws its own sign of where all this comes from
         const float BackWhy = 1f;
@@ -596,7 +599,7 @@ namespace Why.Frontier
             GraphRoot.Instance.Mirror = Presence > 0.02f && True < 0.98f && (Here || Across < 2 * FarFrom) && WaterInSight(cam);
             Between = Mathf.MoveTowards(Between, 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(WholeTo, QuietFrom, Across)), 1.5f * dt);
             bool own = GraphRoot.Instance.CurrentPreset != null && GraphRoot.Instance.CurrentPreset.Id == View;
-            float over = Mathf.Max(own ? BackLeast : 0, BackMost * Mathf.SmoothStep(0, 1, Mathf.InverseLerp(BackFrom, BackTo, Across)));
+            float over = Mathf.Max(!own ? 0 : ScreenLayout.IsPortrait ? BackLeastTall : BackLeast, BackMost * Mathf.SmoothStep(0, 1, Mathf.InverseLerp(BackFrom, BackTo, Across)));
             float back = Here ? Mathf.Lerp(over, BackWhy, Mathf.Clamp01(FrontierMode.Shown(Mode.Why) + FrontierMode.Shown(Mode.Next))) : 0;
             if (back != Back)
             {

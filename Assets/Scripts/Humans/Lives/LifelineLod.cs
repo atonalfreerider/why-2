@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Why.Humans.Lives
@@ -111,36 +112,76 @@ namespace Why.Humans.Lives
 
         /// <summary>
         /// The probe where a stream is widest on the screen and both places beside its middle (<paramref name="side"/> of the way
-        /// to each edge) lie well inside the frame; -1 where no stream is wider than <paramref name="minPx"/>.
+        /// to each edge) lie well inside the frame; -1 where no stream is wider than <paramref name="minPx"/>. A place where both
+        /// words lie wholly between the stream's edges goes before a wider one where they would hang out of it.
         /// </summary>
-        public int Widest(Camera cam, float side, float minPx, LabelSystem labels, int stream = -1)
+        public int Widest(Camera cam, float side, float minPx, LabelSystem labels, int stream = -1, HashSet<int> refused = null)
         {
             WarpState warp = GraphWarp.Current;
             Rect inside = Rect.MinMaxRect(0.05f * Screen.width, 0.14f * Screen.height, 0.95f * Screen.width, 0.88f * Screen.height);
-            int widest = -1;
-            float most = minPx;
+            int widest = -1, whole = -1;
+            float most = minPx, mostWhole = minPx;
             for (int i = 0; i < probes.Length; i++)
             {
                 LodProbe p = probes[i];
-                if (stream >= 0 && p.Stream != stream) continue;
+                if (stream >= 0 && p.Stream != stream || refused != null && refused.Contains(i)) continue;
                 if (GraphWarp.FocusFade(p.Center.x, warp) < MinFocusFade) continue;
                 if (!Project(cam, p.Center, out Vector2 center) || !inside.Contains(center)) continue;
                 if (!Project(cam, p.Inner, out Vector2 inner) || !Project(cam, p.Outer, out Vector2 outer)) continue;
                 float width = Vector2.Distance(inner, outer);
                 Vector2 near = Vector2.Lerp(center, inner, side), far = Vector2.Lerp(center, outer, side);
                 // a word that a panel or a picture would cover takes its pair with it: the next widest stream says both
-                if (width <= most || !inside.Contains(near) || !inside.Contains(far) || labels != null && (labels.UnderHud(Around(near)) || labels.UnderHud(Around(far)))) continue;
-                most = width;
-                widest = i;
+                if (width <= mostWhole || !inside.Contains(near) || !inside.Contains(far) || labels != null && (labels.UnderHud(Around(near)) || labels.UnderHud(Around(far)))) continue;
+                // never where a word would hang over the beginning or the end of the stream
+                if (!Holds(cam, i, -1, near, far, out bool before) || !Holds(cam, i, 1, near, far, out bool after)) continue;
+                if (width > most)
+                {
+                    most = width;
+                    widest = i;
+                }
+
+                if (!before || !after) continue;
+                mostWhole = width;
+                whole = i;
             }
 
-            return widest;
+            return whole >= 0 ? whole : widest;
         }
+
+        /// <summary>
+        /// Whether the stream goes on far enough one way (<paramref name="step"/> along its probes) from a probe for two words
+        /// at <paramref name="a"/> and <paramref name="b"/>; <paramref name="between"/>: and they lie between its edges all that way.
+        /// </summary>
+        bool Holds(Camera cam, int i, int step, Vector2 a, Vector2 b, out bool between)
+        {
+            between = true;
+            if (!Project(cam, probes[i].Center, out Vector2 from)) return false;
+            Vector2 half = WordHalf * LabelSystem.UiScale;
+            for (int j = i + step; j >= 0 && j < probes.Length && probes[j].Stream == probes[i].Stream; j += step)
+            {
+                LodProbe p = probes[j];
+                if (!Project(cam, p.Center, out Vector2 center) || !Project(cam, p.Inner, out Vector2 inner) || !Project(cam, p.Outer, out Vector2 outer)) return false;
+                Vector2 along = center - from, across = outer - inner;
+                float far = along.magnitude, wide = across.magnitude;
+                if (wide < 1) return false;
+                Vector2 n = across / wide;
+                float room = Mathf.Abs(n.x) * half.x + Mathf.Abs(n.y) * half.y;
+                float at = Vector2.Dot(a - inner, n), bt = Vector2.Dot(b - inner, n);
+                if (at < room || at > wide - room || bt < room || bt > wide - room) between = false;
+                // far enough along: the word's own reach that way
+                if (far > 0 && far * far >= Mathf.Abs(along.x) * half.x + Mathf.Abs(along.y) * half.y) return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>Half the room one of the side words takes (px at 1080p).</summary>
+        static readonly Vector2 WordHalf = new Vector2(30, 11);
 
         /// <summary>About the room one of the side words takes.</summary>
         static Rect Around(Vector2 at)
         {
-            Vector2 half = new Vector2(40, 14) * LabelSystem.UiScale;
+            Vector2 half = WordHalf * LabelSystem.UiScale;
             return new Rect(at - half, 2 * half);
         }
 

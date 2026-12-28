@@ -149,6 +149,16 @@ namespace Why.Humans.Bands
             /// <summary>The wars, from close by or when one is pointed at.</summary>
             public readonly List<LabelSpec> Wars = new List<LabelSpec>();
 
+            /// <summary>The first measure's place over the time axis, and over the streams' outer edge for a view with no room there.</summary>
+            public Vector3 MeasureOnAxis, MeasureOverStreams;
+
+            public void PlaceMeasure(bool over)
+            {
+                if (Measure.Count == 0) return;
+                Measure[0].Data = over ? MeasureOverStreams : MeasureOnAxis;
+                Measure[0].PixelOffset = over ? new Vector2(-30, 60) : new Vector2(0, MeasureOverAxis);
+            }
+
             /// <summary>Stands WEST beside its end of the axis, or under it on a tall screen, which ends there.</summary>
             public void PlaceWest(bool tall) => Axis[0].PixelOffset = tall ? UnderWestEnd : ByWestEnd;
         }
@@ -179,7 +189,7 @@ namespace Why.Humans.Bands
             RegisterLineage();
             ViewLabels labels = new ViewLabels();
             foreach (WarInfo w in geometry.Wars) labels.Wars.Add(RegisterWar(ctx, world, w));
-            RegisterPresentEdge(ctx, world, labels.Edge, labels.Measure);
+            RegisterPresentEdge(ctx, world, labels);
             TakeAxis(world, labels);
             foreach (LabelSpec wide in labels.Edge) labels.TallEdge.Add(Tall(ctx, wide));
             RegisterPeople(ctx, world, labels.People);
@@ -208,8 +218,9 @@ namespace Why.Humans.Bands
         /// band (by today's name), the seam where the Histomap hands over to shares of world GDP, and the way on into the
         /// present (<see cref="PresentDoor"/>).
         /// </summary>
-        static void RegisterPresentEdge(GraphContext ctx, HumanWorld world, List<LabelSpec> widthLabels, List<LabelSpec> measure)
+        static void RegisterPresentEdge(GraphContext ctx, HumanWorld world, ViewLabels labels)
         {
+            List<LabelSpec> widthLabels = labels.Edge, measure = labels.Measure;
             double year = world.NowYear - 0.5;
             float u = DeepTime.Arc(world.NowYear - year), outer = HumanWorld.HumanRho0 + world.LayerWidth(year);
             void Add(LabelSpec spec, bool widthViewsOnly)
@@ -279,6 +290,8 @@ namespace Why.Humans.Bands
 
             Measure("width: the Histomap of 1931\nit leaves out most of Africa, the Americas and Oceania", HistomapLastYear, TextAlignmentOptions.Right);
             Measure("width: share of world GDP", GdpFirstYear, TextAlignmentOptions.Left);
+            labels.MeasureOnAxis = measure[0].Data;
+            labels.MeasureOverStreams = new Vector3(measure[0].Data.x, GraphStyle.HumansY, HumanWorld.HumanRho0 + world.LayerWidth(HistomapLastYear));
         }
 
         /// <summary>How many people lived, along the layer's outer edge: the whole layer widens with them.</summary>

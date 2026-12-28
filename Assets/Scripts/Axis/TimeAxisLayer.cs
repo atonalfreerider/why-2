@@ -43,6 +43,9 @@ namespace Why.Axis
         /// <summary>Anchor key of the beacon label ("now" itself is resolved by the core).</summary>
         public const string BeaconAnchor = "now:beacon";
 
+        /// <summary>Anchor key of "You" at the end of the path: a name of the first picture only (FirstGlance).</summary>
+        public const string YouAnchor = "now:you";
+
         // ring sampling: at most ArcStep in u and RingMaxLn in ln(yearsAgo + RingLogOffset), so the ring
         // stays round on the clock and smooth while any preset window unrolls (smallest log offset 400)
         const float ArcStep = 0.0025f;
@@ -122,11 +125,21 @@ namespace Why.Axis
         string[] said;
         int first = -1, last = -1, settle = -1;
         bool verify;
+        readonly HashSet<int> refused = new HashSet<int>(); // marks that found no room with the words, in this view
+        float keyTop, lastKeyTop = -1;                      // the top of the key on an upright screen (px), 0 on a wide one
         readonly Dictionary<LabelSpec, int> mine = new Dictionary<LabelSpec, int>(512);
         readonly List<(LabelSpec spec, Rect letters, float em)> laid = new List<(LabelSpec, Rect, float)>(256);
 
         /// <summary>Frames the labels get to find their places before the words are given out.</summary>
         const int Settle = 8;
+
+        /// <summary>How often the words wait for the marks to come on screen (a view opened at once draws its names later).</summary>
+        const int Waits = 60;
+
+        /// <summary>Frames between looks, while the view rests, whether the marks with the words still stand.</summary>
+        const int Again = 60;
+
+        int waited;
 
         /// <summary>
         /// A scene's dimming of the axis and its ticks (1 = none): the economy's land views set it each frame to the road's
@@ -233,7 +246,13 @@ namespace Why.Axis
                 Plate = BeaconPlate
             });
 
-            // in "Everything", where the beacon's "Now" is not said, the branch ends in the one who looks (FirstGlance)
+            // in "Everything", where the beacon's "Now" is not said, the branch ends in the one who looks (FirstGlance); with a card
+            // of its own, so that the pointer on "You" is not told about "Now"
+            Anchors.Register(new Anchor
+            {
+                Key = YouAnchor, Label = "You", Blurb = "The one who is looking. The path on this clock runs from the Big Bang to this moment.",
+                Level = GraphLevel.None, YearsAgo = 0, EndYearsAgo = 0, Y = GraphStyle.HumansY, Rho = 0, Tier = 1
+            });
             ctx.Labels.Add(new LabelSpec
             {
                 Text = "You",
@@ -243,8 +262,8 @@ namespace Why.Axis
                 Color = Color.white,
                 Align = TextAlignmentOptions.Center,
                 PixelOffset = new Vector2(0, -20),
-                Fallbacks = new[] { new Vector2(-30, 0), new Vector2(0, -38) },
-                AnchorKey = BeaconAnchor,
+                Fallbacks = new[] { new Vector2(-30, 0), new Vector2(0, -38) }, // "The present" often has the place under the tip
+                AnchorKey = YouAnchor,
                 Plate = BeaconPlate,
                 Glance = 10
             });
@@ -373,7 +392,10 @@ namespace Why.Axis
             if (settle >= 0 && settle-- == 0) Words(ctx, rig.Cam);
 
             int width = Screen.width, height = Screen.height;
-            if (rig.Version == lastCam && GraphWarp.Version == lastWarp && SpaceLaw.Version == lastLaw && width == lastWidth && height == lastHeight)
+            // on an upright screen the key and the strip of time take the foot of the picture: no date stands among their words
+            keyTop = ScreenLayout.IsPortrait ? Director.PanelPlacement.LegendTop * height / Mathf.Max(UiFactory.CanvasSize.y, 1) : 0;
+            if (rig.Version == lastCam && GraphWarp.Version == lastWarp && SpaceLaw.Version == lastLaw && width == lastWidth && height == lastHeight &&
+                Mathf.Abs(keyTop - lastKeyTop) < 1)
             {
                 return;
             }
@@ -390,6 +412,7 @@ namespace Why.Axis
             lastLaw = SpaceLaw.Version;
             lastWidth = width;
             lastHeight = height;
+            lastKeyTop = keyTop;
 
             Camera cam = rig.Cam;
             float ui = LabelSystem.UiScale;
@@ -416,9 +439,16 @@ namespace Why.Axis
                 else if (label.Hidden ? fade > LabelShowAbove : fade < LabelHideBelow) label.Hidden = !label.Hidden;
                 if (label.Hidden) continue;
                 PlaceLabel(i, label, cam);
-                if (!first && AtFoot(i, label, ui))
+                if (screen[i].y + (label.PixelOffset.y - 0.6f * label.SizePx) * ui < keyTop)
                 {
-                    // the blades' feet run into the line without a mark
+                    label.Hidden = true;
+                    continue;
+                }
+
+                if (!first && !nudge[i] && AtFoot(i, label, ui))
+                {
+                    // the blades' feet run into the line without a mark (not the Big Bang's: there they all start, and as the camera
+                    // came to rest its date was sometimes taken for standing at a foot and stayed away)
                     label.Hidden = true;
                     tickMesh.SetFade(tickSegment[i], 0);
                     if (gridSegment[i] >= 0) tickMesh.SetFade(gridSegment[i], 0);
@@ -428,6 +458,8 @@ namespace Why.Axis
             // the words are given once the view rests
             settle = Settle;
             verify = false;
+            refused.Clear();
+            waited = 0;
 
             tickMesh.Apply();
             ctx.Labels.MarkDirty();
@@ -449,33 +481,64 @@ namespace Why.Axis
 
         /// <summary>
         /// Gives "years ago" to the oldest and the youngest mark of the deep past that the last layout wrote; a mark that finds no room
-        /// with the words gets its own back.
+        /// with the words gets its own back, and the next one that has room takes them over.
         /// </summary>
         void Words(GraphContext ctx, Camera cam)
         {
             laid.Clear();
             ctx.Labels.Shown(laid);
+            bool drawn = false;
+            foreach (var l in laid) drawn |= mine.ContainsKey(l.spec);
+            if (!drawn && waited++ < Waits)
+            {
+                settle = Settle;
+                return;
+            }
+
             if (verify)
             {
-                verify = false;
-                bool hasFirst = false, hasLast = false;
+                bool hasFirst = false, hasLast = false, late = false;
                 foreach (var l in laid)
                     if (mine.TryGetValue(l.spec, out int i))
                     {
                         hasFirst |= i == first;
                         hasLast |= i == last;
+                        late |= Takes(i) && (first >= 0 && ticks[i].YearsAgo > ticks[first].YearsAgo ||
+                                             last >= 0 && ticks[i].YearsAgo < ticks[last].YearsAgo);
                     }
 
-                if (first >= 0 && !hasFirst) Bare(ctx, first, cam);
-                if (last >= 0 && !hasLast) Bare(ctx, last, cam);
-                ctx.Labels.MarkDirty();
+                bool again = late;
+                if (first >= 0 && !hasFirst)
+                {
+                    Bare(ctx, first, cam);
+                    again |= refused.Add(first);
+                    first = -1;
+                }
+
+                if (last >= 0 && !hasLast)
+                {
+                    Bare(ctx, last, cam);
+                    again |= refused.Add(last);
+                    last = -1;
+                }
+
+                // a mark that lost its words hands them on; while both stand, look again later: a name that comes late takes a place,
+                // and an older or a younger mark that comes late (the Big Bang's date, upright) takes the words
+                if (again)
+                {
+                    verify = false;
+                    settle = Settle;
+                    ctx.Labels.MarkDirty();
+                }
+                else if (first >= 0 || last >= 0) settle = Again;
+
                 return;
             }
 
             int oldest = -1, youngest = -1;
             foreach (var l in laid)
             {
-                if (!mine.TryGetValue(l.spec, out int i) || ticks[i].YearsAgo < 1e4 || !RoomForWords(i)) continue;
+                if (!mine.TryGetValue(l.spec, out int i) || !Takes(i)) continue;
                 if (oldest < 0 || ticks[i].YearsAgo > ticks[oldest].YearsAgo) oldest = i;
                 if (youngest < 0 || ticks[i].YearsAgo < ticks[youngest].YearsAgo) youngest = i;
             }
@@ -499,6 +562,9 @@ namespace Why.Axis
             settle = Settle;
         }
 
+        /// <summary>Whether mark i may carry the words "years ago".</summary>
+        bool Takes(int i) => ticks[i].YearsAgo >= 1e4 && !refused.Contains(i) && RoomForWords(i);
+
         /// <summary>A mark's date without the words, standing where the shorter text belongs: kept where the longer one was centred,
         /// it would hang away from its tick, onto a neighbour.</summary>
         void Bare(GraphContext ctx, int i, Camera cam)
@@ -510,8 +576,10 @@ namespace Why.Axis
         /// <summary>Whether a mark with the words after or under it would still be on the screen.</summary>
         bool RoomForWords(int i)
         {
+            // in two rows, as on an upright screen, a date as long as "years ago" grows no wider: it has room where it stands
+            if (ScreenLayout.IsPortrait && said[i].Length >= 9) return true;
             float ui = LabelSystem.UiScale;
-            int letters = ScreenLayout.IsPortrait ? Mathf.Max(said[i].Length, 9) : said[i].Length + 10;
+            int letters = ScreenLayout.IsPortrait ? 9 : said[i].Length + 10;
             float wide = letters * 0.55f * labels[i].SizePx, side = labels[i].PixelOffset.x, x = screen[i].x;
             float left = side < -1 ? x - (wide + 10) * ui : x - 0.5f * wide * ui, right = side > 1 ? x + (wide + 10) * ui : x + 0.5f * wide * ui;
             return left >= 0 && (side < -1 || right <= Screen.width);
@@ -545,13 +613,19 @@ namespace Why.Axis
             if (label.Glance == 9 && FirstGlance.Here) dir.x = -dir.x;
             float halfW = LabelWidth(label) * 0.5f;
             float halfH = label.SizePx * 0.575f * (label.Text.IndexOf('\n') < 0 ? 1 : 2);
-            Vector2 offset = dir * (halfW * Mathf.Abs(dir.x) + halfH * Mathf.Abs(dir.y) + LabelGapPx);
+            // under or over its tick a mark stays centred on it with "years ago" after its date: only the date's own width
+            // may carry it aside along a slanting tick
+            float aside = Mathf.Abs(dir.y) > Mathf.Abs(dir.x) && said[i] != null ? Mathf.Min(halfW, said[i].Length * 0.275f * label.SizePx) : halfW;
+            Vector2 offset = dir * (aside * Mathf.Abs(dir.x) + halfH * Mathf.Abs(dir.y) + LabelGapPx);
 
             if (nudge[i])
             {
                 // step toward the present so the date keeps clear of the name "Big Bang"
                 Vector3 ahead = cam.WorldToScreenPoint(GraphWarp.ToWorld(d.x - 0.003f, d.y, d.z));
-                if (ahead.z > 0) offset += Direction(end, ahead, Vector2.zero) * (halfW + LabelGapPx);
+                // (by half the date's own width, not the words': a step that grew with them carried them off their point; and half a
+                // row more for two rows, which reach that much further back up)
+                float step = (said[i] != null ? said[i].Length * 0.275f * label.SizePx : halfW) + LabelGapPx + (label.Text.IndexOf('\n') < 0 ? 0 : 0.575f * label.SizePx);
+                if (ahead.z > 0) offset += Direction(end, ahead, Vector2.zero) * step;
             }
 
             label.PixelOffset = offset;

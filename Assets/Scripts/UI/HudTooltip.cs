@@ -141,9 +141,10 @@ namespace Why.UI
         static string TimeSpan(Anchor a)
         {
             double now = DeepTime.NowYear;
-            string start = DeepTime.FormatYearsAgo(a.YearsAgo, now);
-            double span = Math.Abs(a.YearsAgo - a.EndYearsAgo);
-            if (span <= Math.Max(0.5, 0.01 * a.YearsAgo)) return start;
+            double began = a.BeganYearsAgo > 0 ? a.BeganYearsAgo : a.YearsAgo;
+            string start = DeepTime.FormatYearsAgo(began, now);
+            double span = Math.Abs(began - a.EndYearsAgo);
+            if (span <= Math.Max(0.5, 0.01 * began)) return start;
             string end = DeepTime.FormatYearsAgo(a.EndYearsAgo, now);
             return end == start ? start : start + " - " + end;
         }

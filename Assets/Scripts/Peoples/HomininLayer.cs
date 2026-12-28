@@ -272,6 +272,7 @@ namespace Why
             softRenderer.enabled = lineRenderer.enabled = false;
             embers.Upload("Family embers", transform, GraphMaterials.QueueHumans + 5);
             things.Upload(transform, GraphMaterials.QueueHumans + 24);
+            ctx.Labels.Things.Add(Under);
 
             // the mind is what grows along the line: brighter than the face, so that one sees it from afar
             foreach (Kin w in walkers)
@@ -282,6 +283,15 @@ namespace Why
             wayScreen = new Vector2[way.Count];
             foreach (string e in OnOurLine) events.Add(e, ya => new Vector2(data.TrunkHeight(ya), 0));
             Debug.Log($"[Why] HomininLayer: {data.species.Length} species, {walkers.Count} heads, {lines.VertexCount + soft.VertexCount} line vertices");
+        }
+
+        /// <summary>A head under the pointer answers as its name does: the same card opens.</summary>
+        LabelSpec Under(Vector2 at)
+        {
+            if (!shown || opening.Value < 0.5f || stands == null) return null;
+            for (int i = 0; i < stands.Length; i++)
+                if (walkers[i].Head.Shown && stands[i].Contains(at)) return walkers[i].Name;
+            return null;
         }
 
         public override void OnFocus(ViewPreset preset) => events.Move(preset.Id == "hominins");

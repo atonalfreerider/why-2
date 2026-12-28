@@ -124,7 +124,9 @@ namespace Why.Axis
                     rank = k % 5 == 0 ? 3 : 1;
                 }
 
-                Add(list, k * 1e8, rank, nowYear);
+                // the oldest marks keep their ticks without a date: so near the beginning "13 billion" reads as the Big Bang's own
+                if (k <= 120) Add(list, k * 1e8, rank, nowYear);
+                else list.Add(new TimeTick { YearsAgo = k * 1e8, Rank = rank });
             }
 
             // millions of years: 1..9 x 10^k Ma for 1, 10 and 100 Ma, plus the half steps between them

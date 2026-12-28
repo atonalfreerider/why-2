@@ -541,12 +541,23 @@ namespace Why.UI
             WarpState warp = GraphWarp.Current;
             // the strip under the track shows no moment
             float floor = 1 - 2 * lineY / Mathf.Max(UiFactory.CanvasSize.y, 1), best = float.MinValue;
+            // zoomed into the unrolled streams the line of time is far off the frame: a moment also counts where it passes
+            // the depth the camera looks at (round the clock that depth would draw all moments together)
+            float depth = 0;
+            if (warp.Unroll > 0.5f) GraphWarp.Inverse(rig.Pose.Target, out _, out depth);
             for (int i = 0; i <= Samples; i++)
             {
                 Vector3 p = GraphWarp.ToWorld(arcs[i], GraphStyle.MatterY, 0);
                 float inside = Inside(view, p, floor);
                 p.y = GraphStyle.HumansY * warp.YScale;
                 inside = Mathf.Max(inside, Inside(view, p, floor));
+                if (depth > 0)
+                {
+                    p = GraphWarp.ToWorld(arcs[i], GraphStyle.MatterY, depth);
+                    p.y = GraphStyle.HumansY * warp.YScale;
+                    inside = Mathf.Max(inside, Inside(view, p, floor));
+                }
+
                 seen[i] = Mathf.Min(inside, 2 * (GraphWarp.FocusFade(arcs[i], warp) - 0.4f));
                 if (seen[i] <= best) continue;
                 best = seen[i];

@@ -1015,10 +1015,11 @@ namespace Why.Causes
             bool post = false;
             foreach ((LabelSpec spec, Rect _, float _) in onScreen)
             {
-                bool isPost = spec.AnchorKey == Axis.TimeAxisLayer.BeaconAnchor;
+                bool isPost = spec.AnchorKey == Axis.TimeAxisLayer.BeaconAnchor || spec.AnchorKey == Axis.TimeAxisLayer.YouAnchor;
                 post |= isPost;
-                // a name that is no event's may say the same too ("First mammals"); the chain's own are never silenced
-                if (!isPost && !IsEvent(spec.AnchorKey) && labels.Contains(spec)) continue;
+                // a name that is no event's may say the same too ("First mammals"); the chain's own are never silenced, nor the name
+                // of a thing that stands beside the line (the head of "Homo sapiens" over the event of that name)
+                if (!isPost && !IsEvent(spec.AnchorKey) && (labels.Contains(spec) || spec.Fixed)) continue;
                 string by = named.Contains(spec.AnchorKey) ? spec.AnchorKey : spec.Text; // the Great Dying is in both layers' data
                 if (by == null || !named.Contains(by)) continue;
                 if (!twins.TryGetValue(by, out List<LabelSpec> same)) twins[by] = same = new List<LabelSpec>();

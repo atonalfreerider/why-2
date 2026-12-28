@@ -81,6 +81,14 @@ namespace Why.Laws
             return x >= from - 0.02f && x <= to + 0.02f;
         }
 
+        /// <summary>A number of the law that a reader may turn, with the line for each of its values; null where there is none.</summary>
+        public LawTurn turn;
+
+        /// <summary>A second line that belongs to the first (hunter and hunted), and what the two are called; null and none where there is one.</summary>
+        public float[][] second;
+
+        public string[] names;
+
         /// <summary>A share of the picture's height by which something measured stands off the line, from which the miss is drawn.</summary>
         public const float SeenMiss = 0.1f;
 
@@ -98,6 +106,24 @@ namespace Why.Laws
                 return false;
             }
         }
+    }
+
+    /// <summary>One number of a law turned: what it is called and counted in, its values, and for each what the law then forecasts and how its
+    /// line runs. The value <see cref="start"/> is that of the book's own case, the picture as it stands without turning.</summary>
+    public sealed class LawTurn
+    {
+        public string name = "", unit = "", what = "";
+        public string[] values = Array.Empty<string>(), says = Array.Empty<string>();
+        public int start;
+
+        /// <summary>One looks for the value that fits what was measured: the measurements belong to every value, not to the book's case only.</summary>
+        public bool seek;
+
+        public float[][][] lines = Array.Empty<float[][]>(), seconds;
+
+        /// <summary>A value, a sentence and a line for each.</summary>
+        public bool Whole => values != null && says != null && lines != null && values.Length >= 2 && says.Length == values.Length && lines.Length == values.Length
+            && start >= 0 && start < values.Length && (seconds == null || seconds.Length == 0 || seconds.Length == values.Length);
     }
 
     /// <summary>One old clock a law spoke in: how far it missed, where the best simple guess missed by 100; -1 nearer than that, 0 as near, 1 farther.</summary>
@@ -144,6 +170,9 @@ namespace Why.Laws
         public string id = "", name = "", title = "", who = "", era = "", tier = "", grade = "", why = "", says = "", line = "", foretells = "", holds = "", breaks = "", sees = "", ends = "";
         public string[] forms = Array.Empty<string>(), kin = Array.Empty<string>();
         public LawSign[] signs = Array.Empty<LawSign>();
+
+        /// <summary>Words somebody would type who does not know our name for it, parted by "\u00B7".</summary>
+        public string words = "";
 
         /// <summary>When it began to rule: years after the Big Bang (matter), or years before 2026; one of the two is there.</summary>
         public double? from, ago;
@@ -197,6 +226,9 @@ namespace Why.Laws
         public Dictionary<string, string[]> views = new Dictionary<string, string[]>();
         public Dictionary<string, string> steps = new Dictionary<string, string>();
 
+        /// <summary>For each view the times whose laws rule there.</summary>
+        public Dictionary<string, string[]> times = new Dictionary<string, string[]>();
+
         readonly Dictionary<string, Law> byId = new Dictionary<string, Law>(StringComparer.Ordinal);
         readonly Dictionary<string, List<Law>> inView = new Dictionary<string, List<Law>>(StringComparer.Ordinal);
 
@@ -212,6 +244,8 @@ namespace Why.Laws
                 l.Level = l.tier == "matter" ? GraphLevel.Matter : l.tier == "life" ? GraphLevel.Life : GraphLevel.Humans;
                 l.Grade = l.grade == "law" ? LawGrade.Law : l.grade == "rule" ? LawGrade.Rule : l.grade == "model" ? LawGrade.Model : l.grade == "fell" ? LawGrade.Fell : LawGrade.Conjecture;
                 l.Era = Array.Find(book.eras, e => e.id == l.era);
+                l.words ??= "";
+                if (l.curve != null && l.curve.turn != null && !l.curve.turn.Whole) l.curve.turn = null;
                 foreach (string f in l.forms)
                 {
                     if (!kinds.TryGetValue(f, out LawForm kind)) continue;
@@ -240,6 +274,27 @@ namespace Why.Laws
         }
 
         static readonly List<Law> none = new List<Law>();
+
+        /// <summary>The times of a view with their laws, each time's in the book's order; none for a view without a list of its own.</summary>
+        public List<(LawEra era, List<Law> laws)> Times(string view)
+        {
+            var found = new List<(LawEra, List<Law>)>();
+            if (view == null || times == null || !times.TryGetValue(view, out string[] ids)) return found;
+            foreach (string id in ids)
+            {
+                LawEra era = Array.Find(eras, e => e.id == id);
+                if (era == null) continue;
+                var of = new List<Law>();
+                foreach (Law l in laws)
+                {
+                    if (l.era == id) of.Add(l);
+                }
+
+                if (of.Count > 0) found.Add((era, of));
+            }
+
+            return found;
+        }
 
         public Law Of(string id) => id != null && byId.TryGetValue(id, out Law l) ? l : null;
 

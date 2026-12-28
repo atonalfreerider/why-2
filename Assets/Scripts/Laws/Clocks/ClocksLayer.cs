@@ -395,6 +395,9 @@ namespace Why.Laws
             TickFrame(words, tOne, dt);
         }
 
+        /// <summary>A law's card stands: , and . turn its number.</summary>
+        static bool Carded => LawCard.Current != null && LawCard.Current.Open;
+
         void Keys(CameraRig rig)
         {
             Keyboard kb = Keyboard.current;
@@ -410,8 +413,8 @@ namespace Why.Laws
 
             if (kb.leftArrowKey.wasPressedThisFrame) Step(-1);
             else if (kb.rightArrowKey.wasPressedThisFrame) Step(1);
-            else if (kb.upArrowKey.wasPressedThisFrame || kb.periodKey.wasPressedThisFrame) Turn(run + 1);
-            else if (kb.downArrowKey.wasPressedThisFrame || kb.commaKey.wasPressedThisFrame) Turn(run - 1);
+            else if (kb.upArrowKey.wasPressedThisFrame || kb.periodKey.wasPressedThisFrame && !Carded) Turn(run + 1);
+            else if (kb.downArrowKey.wasPressedThisFrame || kb.commaKey.wasPressedThisFrame && !Carded) Turn(run - 1);
         }
 
         Vector2 pressed;

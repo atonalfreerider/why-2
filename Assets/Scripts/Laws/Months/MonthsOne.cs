@@ -116,8 +116,10 @@ namespace Why.Laws
             mesh.Plank(new Vector2(now + 1.5f, ground), new Vector2(right, ground), tall ? 2.4f : 5, line);
             Word("today", word, FrontierUi.Bright, new Vector2(now, under), Centred);
             Word(MonthsNumbers.Day(Book.until), word, FrontierUi.Quiet, new Vector2(tall ? canvas.x - 14 : right, under), tall ? FromRight : Centred);
-            if (l.past.Length > 0)
-                Word("Hollow: where our rule would have pointed, three to six months before.", word, FrontierUi.Quiet, new Vector2(tall ? 14 : left, under + (tall ? 18 : 25)), FromLeft);
+            // what the thin plates and the hollow marks are; upright in the shortest words
+            string key = l.past.Length == 0 ? "" : tall && thins ? "Hollow: where our rule pointed before." : "Hollow: where our rule would have pointed, three to six months before.";
+            if (thins) key = "Thin: not counted. " + key;
+            if (key.Length > 0) Word(key, word, FrontierUi.Quiet, new Vector2(tall ? 14 : left, under + (tall ? 18 : 25)), FromLeft);
         }
 
         static Vector2 Corner(int i) => (i & 3) == 0 ? new Vector2(0, -1) : (i & 3) == 1 ? new Vector2(1, 0) : (i & 3) == 2 ? new Vector2(0, 1) : new Vector2(-1, 0);

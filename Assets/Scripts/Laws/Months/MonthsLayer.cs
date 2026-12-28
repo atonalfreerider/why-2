@@ -282,7 +282,7 @@ namespace Why.Laws
                 string until = MonthsNumbers.Day(Book.until);
                 return score = (Book.trial ? "Trial numbers. " : "") + (now == Page.Asks
                     ? Book.asks.Length + " questions, answered by the middle of " + until.Substring(until.Length - 4) + ". The looser a plate hangs, the less sure it is."
-                    : (now == Page.Glance ? Array.FindAll(roads, r => r.Data.glance > 0).Length + " counts around AI. Today is 1 for each." : "Each on a scale of its own.") + " Solid:\u00A0counted. Loose:\u00A0what may come by " + until + ".");
+                    : (now == Page.Glance ? Array.FindAll(roads, r => r.Data.glance > 0).Length + " counts around AI. Today is 1 for each." : "Each on a scale of its own.") + " Solid:\u00A0counted. Thin:\u00A0not\u00A0counted. Loose:\u00A0what may come by " + until + ".");
             }
         }
 

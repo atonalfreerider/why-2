@@ -44,6 +44,9 @@ namespace Why.Laws
         /// <summary>From this many years between two counts on, what lies between them is not drawn as if it had been counted.</summary>
         const float LongUncounted = 0.8f;
 
+        /// <summary>The road laid last has thin plates, where nothing was counted.</summary>
+        bool thins;
+
         static ClockMesh.Style Solid(Road r, float bright = 1) => ClockMesh.Style.Of(r.Tier, bright * (r.Tier == ClockMesh.White ? 0.66f : r.Tier == ClockMesh.Mind ? 1.18f : 1.1f));
 
         /// <summary>
@@ -70,6 +73,7 @@ namespace Why.Laws
             Vector2 a = At(first, MonthsBook.At(r.Data, first));
             r.Way.Add(a);
             float before = p[0][0];
+            thins = last < today;
             foreach (float[] c in p)
             {
                 float since = c[0] - before;
@@ -120,6 +124,7 @@ namespace Why.Laws
                 Vector2 way = to - from;
                 float long_ = way.magnitude, mark = Mathf.Min(2.4f * thick, 0.2f * long_);
                 way /= long_;
+                thins = true;
                 if (counted) Piece(from, from + way * mark);
                 Piece(to - way * mark, to);
                 from += way * (counted ? mark : 0);

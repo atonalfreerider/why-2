@@ -638,7 +638,9 @@ namespace Why.UI
             bool ground = over != null && over.Kind == "zone" && reach >= Reach.Land && focus >= 0 && FrontierRoot.Land.Tiles[focus].Zone == over.Zone;
             // what is picked already has its card
             bool known = over != null && !ground && picked != null && over.Kind == picked.Kind && over.Name == picked.Name && over.Zone == picked.Zone && reach < Reach.City;
-            bool show = over != null && !known && !FrontierSky.Named(over) && over.Named?.Invoke() != true && !string.IsNullOrEmpty(over.Name) && !PointerInput.Pressed && !FrontierPointer.Mute;
+            // while one person is open the others keep their names: a tip would stay over their rivers
+            bool another = over != null && over.Kind == "person" && FrontierPersonLayer.Shown > 0.5f && over.Data != picked?.Data;
+            bool show = over != null && !known && !another && !FrontierSky.Named(over) && over.Named?.Invoke() != true && !string.IsNullOrEmpty(over.Name) && !PointerInput.Pressed && !FrontierPointer.Mute;
             fade.Show(show);
             if (show) Name(over, ground);
             Point(over != null && !PointerInput.Pressed || FrontierUi.Pointed > 0);

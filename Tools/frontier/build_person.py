@@ -18,7 +18,7 @@ OUT = os.path.join(DATA, "frontier/person.json")
 
 # the desires and fears of the economy scene, named apart so that no dollar is counted twice
 WANTS = [("home", "a nicer home"), ("pleasure", "better food and pleasure"), ("seen", "being seen and belonging"), ("love", "love and family"), ("mastery", "mastery")]
-FEARS = [("without", "going without"), ("ill", "illness and cold"), ("alone", "being alone"), ("harm", "harm"), ("childless", "no children")]
+FEARS = [("without", "going without"), ("ill", "illness and cold"), ("alone", "being alone"), ("harm", "harm"), ("childless", "having no children")]
 DESIRE = {"shelter": "home", "food": "pleasure", "collective": "seen", "law": "seen", "sex": "love"}
 FEAR = {"starvation": "without", "exposure": "ill", "isolation": "alone", "murder": "harm", "childless": "childless"}
 KINDS = ["necessities", "escapism", "jeopardy", "status", "growth", "collective"]

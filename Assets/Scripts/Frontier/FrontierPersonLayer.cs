@@ -695,6 +695,7 @@ namespace Why.Frontier
         float calm = 1;          // 0 while the years run: then only the person stays
         float moved;             // when the year last did
         bool closer;   // which of the two views was asked for last
+        bool dimmed;   // the card says that the camera is at the closer one
         float launch = -1;   // seconds till the camera sets out
         int step;   // of the building: 0 done, 1 to be drawn, 2 to be peopled
         bool rebuild, fresh, anew, published;   // fresh: somebody who has not been shown yet; anew: the scene begins again
@@ -997,6 +998,12 @@ namespace Why.Frontier
             bool still = Mathf.Abs(FrontierRoot.Year - FrontierRoot.WantYear) < 0.01f, you = pick != null && pick.Kind == "you";
             float near = Mathf.InverseLerp(Mathf.Log(Gone), Mathf.Log(Whole), Mathf.Log(FrontierRoot.Distance));
             aimed = Stays(rig);
+            if (dimmed != (closer && aimed))
+            {
+                dimmed = !dimmed;
+                FrontierCards.AskAgain();
+            }
+
             Glide(rig);
             if (flying) flownTo = rig.Pose.Target;
             flying = rig.Flying || glided < 1;
@@ -2286,7 +2293,7 @@ namespace Why.Frontier
             Card c = new Card
             {
                 Title = you ? "You" : char.ToUpperInvariant(f.Who[0]) + f.Who.Substring(1), Subtitle = $"{zone}, {Does[(int)f.Work]}",
-                Text = stands + (you ? "You give first, and return what you get." : "Gives first, returns what it gets."),
+                Text = stands + (you ? "You give first, and return what you get." : "They give first, and return what they get."),
                 Source = (you ? "" : "Simulated: nobody real. ") + "Temper: \u2248 40 to 47% is inherited (solid), life adds the rest (grain).", Accent = you ? FrontierLaw.Attention : f.Wealth >= FrontierTribe.Million ? FrontierLaw.Capital : FrontierTiers.Color(f.Tier)
             };
             c.Row(d.Family ? "Family spends" : f.Work == Work.Retired ? "Lives on" : "Earns", d.Family ? $"\u2248{Amount(d.Dollars)} a day" : $"\u2248{FrontierLaw.Money(f.Income, 2)} a year");
@@ -2300,7 +2307,8 @@ namespace Why.Frontier
             c.Row("Stays", $"\u2248{stay}\u00a2", stays, f.Wealth >= FrontierTribe.Million ? FrontierLaw.Capital : quiet);
             Temper t = f.Temper;
             c.Row("Looks ahead", "", t.Ahead, quiet, facts.inherited.ahead).Row("Bold", "", t.Bold, quiet, facts.inherited.bold).Row("On guard", "", t.Guard, quiet, facts.inherited.guard);
-            c.Button("Closer", Closer);
+            // once there, the button stands dimmed: pressed again it changes nothing
+            c.Button(dimmed ? $"<color=#{ColorUtility.ToHtmlStringRGB(Color.Lerp(quiet, Color.black, 0.2f))}>Closer</color>" : "Closer", Closer);
             if (!you) c.Button("Someone else", Another);
             return c.Button(you ? "Follow your money" : "Follow their money", () => FrontierState.Lens = Lens.Money);
         }

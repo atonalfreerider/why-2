@@ -379,6 +379,14 @@ namespace Why.Frontier
         {
             ChainForm form = ChainForm.Now;
             ChainSpots places = new ChainSpots(net, pose, ChainRoot.Free);
+            // where a whole land stands still its slab lies under the ground, and chains come down to it
+            if (ChainLandLayer.Stops)
+            {
+                Rect slab = ChainLandLayer.Lies(pose, true);
+                slab.yMax += 0.02f;
+                places.Keep(slab.center * ScreenLayout.Height, 0.5f * slab.size * ScreenLayout.Height);
+            }
+
             HashSet<ChainNet.Node> rooted = new HashSet<ChainNet.Node>(told.All());
             rooted.RemoveWhere(n => form.Leaves(n).w <= 0.5f);
             ChainShock shock = ChainState.Shock;
@@ -448,7 +456,7 @@ namespace Why.Frontier
         /// <summary>The line about all that goes on stands under the ground, as near to it and to the middle as roots and names leave it room.</summary>
         void Line(ChainSpots places)
         {
-            const int Aside = 15, Deep = 5;
+            const int Aside = 25, Deep = 5;
             List<(Vector2, float)> ways = new List<(Vector2, float)>();
             List<Vector3> at = new List<Vector3>();
             for (int k = 0; k < Aside * Deep; k++)

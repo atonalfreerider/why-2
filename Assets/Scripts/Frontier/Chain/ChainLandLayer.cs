@@ -78,7 +78,10 @@ namespace Why.Frontier
         /// <summary>How much of it is there, 0 to 1.</summary>
         internal float There => there;
 
-        /// <summary>The middle of the land that is lit, and half its breadth, world.</summary>
+        /// <summary>Changes when the slab is laid anew.</summary>
+        internal int Laid { get; private set; }
+
+        /// <summary>The middle of the land that is lit, world; and half its breadth, chain space.</summary>
         internal Vector3 Land { get; private set; }
 
         internal float LandHalf { get; private set; }
@@ -149,7 +152,7 @@ namespace Why.Frontier
         internal static bool Stops => ChainState.Shock != null && ChainState.Shock.Land && ChainState.Shock.Stopped.Count > 0 && ChainState.Shock.Stopped[0].Zone >= 0;
 
         /// <summary>The year the lands are shown for: that of the Tree.</summary>
-        float Year => Mathf.Clamp(net.Moments[net.Now].year, FrontierRoot.Land.FirstYear, FrontierState.Today);
+        internal static float Year => Mathf.Clamp(ChainState.Net.Moments[ChainState.Net.Now].year, FrontierRoot.Land.FirstYear, FrontierState.Today);
 
         // ---- the slab's size on the screen
 
@@ -182,10 +185,21 @@ namespace Why.Frontier
         /// Below this, in heights from the middle of the screen, the interface has the picture: the slab ends over it. Upright a picked firm's card
         /// comes up from below; a stop has only the lines at the foot.
         /// </summary>
-        static float Floor(bool stop) => !ChainRoot.Upright ? -0.385f : stop ? -0.27f : -0.098f;
+        internal static float Floor(bool stop) => !ChainRoot.Upright ? -0.385f : stop ? -0.27f : 0.502f - ChainReasons.SheetTall;
 
-        /// <summary>Under the ground line; as little of its size as it comes down to where there is not room for all of it.</summary>
-        const float Gap = 0.008f, Least = 0.6f;
+        /// <summary>Under the ground line; as little of its size as it comes down to where there is not room for all of it; and with less room than that it is not laid.</summary>
+        const float Gap = 0.008f, Least = 0.6f, Crumb = 0.05f;
+
+        /// <summary>There is room for the slab between the ground, at this height on the screen, and the interface.</summary>
+        static bool Fits(float ground, bool stop) => ground > Floor(stop) + Crumb;
+
+        /// <summary>Where the slab lies in a view, in heights of the screen from its middle.</summary>
+        internal static Rect Lies(CameraPose pose, bool stop)
+        {
+            Vector2 size = Size(Year);
+            float top = ChainRoot.OnScreen(Vector3.zero, pose).y - Gap, k = Mathf.Clamp((top - Floor(stop)) / size.y, Least, 1);
+            return new Rect(-0.5f * k * size.x, top - k * size.y, k * size.x, k * size.y);
+        }
 
         /// <summary>
         /// The camera looks from there: the ground higher by as much as the slab needs, and from a little further off where the top would be lost.
@@ -193,12 +207,12 @@ namespace Why.Frontier
         /// </summary>
         internal static CameraPose Room(CameraPose pose, IReadOnlyList<Vector3> places, float top, bool stop = false)
         {
-            ChainNet net = ChainState.Net;
-            float need = (stop ? 0.8f : 1) * Size(Mathf.Clamp(net.Moments[net.Now].year, FrontierRoot.Land.FirstYear, FrontierState.Today)).y + Gap;
+            float need = (stop ? 0.8f : 1) * Size(Year).y + Gap;
             float tall = 2 * Mathf.Tan(CameraRig.FieldOfView * Mathf.Deg2Rad * 0.5f);
             Quaternion look = Quaternion.Euler(pose.Pitch, pose.Yaw, 0);
-            // it steps back by a tenth at most
-            float farthest = 1.1f * pose.Distance;
+            CameraPose was = pose;
+            // it steps back by a tenth at most, on a narrow screen by a fifth
+            float farthest = (ChainRoot.Upright ? 1.2f : 1.1f) * pose.Distance;
             for (int round = 0; round < 4; round++)
             {
                 float ground = ChainRoot.OnScreen(Vector3.zero, pose).y, lift = Floor(stop) + need - ground;
@@ -214,7 +228,7 @@ namespace Why.Frontier
                 pose.Target -= look * new Vector3(0, lift * tall * pose.Distance, 0);
             }
 
-            return pose;
+            return Fits(ChainRoot.OnScreen(Vector3.zero, pose).y, stop) ? pose : was;
         }
 
         // ---- where it stands
@@ -285,7 +299,7 @@ namespace Why.Frontier
             bool here = ChainRoot.Shown > 0.97f && FrontierMode.Now == Mode.Why && !ChainScene.Before && !Passage.HoldsTree;
             ChainNet.Node picked = ChainState.Picked;
             int zone = -1;
-            bool stop = false;
+            bool stop = false, mine = false, waits = false;
             if (here && Stops && !ChainState.Returning)
             {
                 zone = ChainState.Shock.Stopped[0].Zone;
@@ -307,11 +321,13 @@ namespace Why.Frontier
                 // the view the camera was last sent to, not where a viewer has turned it since: the slab stays where it is in the world
                 CameraPose pose = rig.Home;
                 var now = (zone, stop ? -1 : picked.Index, ChainRoot.Version, ScreenLayout.Version, net.Now, stop, pose.Target, pose.Distance);
-                if (!laid.Equals(now) && !ChainForm.Now.Busy)
+                // not for the view one comes from; and one of a crown from close by has no ground to lay it under: it stays where it was
+                waits = ChainForm.Now.Busy || !stop && ChainView.Due;
+                if (!laid.Equals(now) && !waits && (stop || !ChainView.Near))
                 {
                     float line = ChainRoot.OnScreen(Vector3.zero, pose).y;
-                    // a view of one crown from close by has no ground to lay it under: it stays where it was
-                    if (line > Floor(stop) + 0.05f)
+                    placed = Fits(line, stop);
+                    if (placed)
                     {
                         laid = now;
                         Lay(pose, line, Year, stop);
@@ -322,10 +338,14 @@ namespace Why.Frontier
                     }
                 }
 
-                if (placed && laid.zone == zone && laid.stop == stop) (Zone, Stopped) = (zone, stop);
+                // the chain is that of the picked one, never that of the one before
+                mine = laid.zone == zone && laid.stop == stop && laid.node == (stop ? -1 : picked.Index);
+                if (placed && mine) (Zone, Stopped) = (zone, stop);
+                if (!mine) hangs.Clear();
             }
 
-            bool want = zone >= 0 && placed && Zone == zone;
+            // for another firm of the same land the slab stays, and the new chain comes down to it
+            bool want = zone >= 0 && placed && Zone == zone && (mine || waits);
             there = Mathf.MoveTowards(there, want ? 1 : 0, GraphTime.Delta / Rises);
             if (there <= 0)
             {
@@ -361,6 +381,7 @@ namespace Why.Frontier
         /// <summary>Who hangs on the land: the picked firm, or of the firms that stand still with their land the largest that have their name on the Tree.</summary>
         void Hang(int zone, bool stop)
         {
+                        Laid++;
             List<int> were = new List<int>(hangs);
             hangs.Clear();
             if (!stop) hangs.Add(ChainState.Picked.Index);

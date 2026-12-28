@@ -62,6 +62,11 @@ of *The rules* on the line of time becomes a small white E8. The silent stop `ru
 place stand the rules that have held ever since: one white drawing, five questions, and at the end of every branch an equation, one for each law, with its
 test. When you look round by yourself, some of them stand beside the moments they rule."
 
+Built on 28 December 2026: the white E8 of 6,720 edges stands in *The rules*, small in *Everything* and smaller in *Cosmos*; five branches, fifteen kinds and
+all 255 laws hang on it, each with its equation in the near look at its question and as many as there is room for in the whole; light, pointer, card, "Go
+there", drag, wheel and Esc work, wide and upright. Left: the white-hot beginning of our line comes with the thread of G2, an upright screen has no E8 in
+*Cosmos* (there is no room beside the first blade), and `Docs/images/rules.jpg` still shows the old picture.
+
 ## G2 The blades, our own thread, the icons
 
 **The blades.** Each is a thousand times wider than the next, as now. New is their way. With `x` the length along the curve of the view and `r` the distance

@@ -1,5 +1,5 @@
 // The equations and the few words of the rules, white on clear. An equation can stand in two places: where it stood in the picture before (round the small
-// E8, or in the whole drawing) and where it stands now; between the two it glides.
+// E8, or in the whole drawing) and where it stands now; it goes out there and comes again here, so that no two cross on the way.
 Shader "Why/LwRootSign"
 {
     Properties
@@ -38,6 +38,8 @@ Shader "Why/LwRootSign"
             float4 _LwGo;       // how far from the place before to the place now (0 to 1), whether that place is the one it comes from
             CBUFFER_END
 
+            #define SEEN 0.12   // the share of its way on which an equation is seen at each end
+
             struct Attributes
             {
                 float3 pos : POSITION;
@@ -64,7 +66,7 @@ Shader "Why/LwRootSign"
                 if (stood)
                 {
                     p.xy = lerp(v.before.xy, v.pos.xy, _LwGo.x);
-                    white = lerp(v.before.z, white, _LwGo.x);
+                    white = _LwGo.x < 0.5 ? v.before.z * saturate(1.0 - _LwGo.x / SEEN) : white * saturate(1.0 - (1.0 - _LwGo.x) / SEEN);
                 }
                 else white *= saturate((_LwLook.y - v.uv.w) / 60.0) * _LwLook.z;
                 float item = floor((v.before.w + 0.5) / 8.0), question = v.before.w - 8.0 * item;

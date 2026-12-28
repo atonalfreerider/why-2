@@ -5,7 +5,7 @@
 
 float3 LwWhite(float white)
 {
-    float seen = pow(saturate(white) * 0.93, 2.2);
+    float seen = pow(saturate(white) * 0.95, 2.2);
     return (seen / (1.0 - 0.77 * pow(seen, 1.6))).xxx;
 }
 #endif

@@ -275,7 +275,7 @@ namespace Why.Laws
                 if (layout.words.TryGetValue(data.questions[q].id, out float[] at)) Asked.Add((Say(letters, say, data.questions[q].text, at, at[5], 40, q, 0.35f), q));
             }
 
-            if (layout.words.TryGetValue("bang", out float[] bang)) Say(letters, say, "Big Bang", bang, bang[5], -100, -1, 0.35f);
+            if (layout.words.TryGetValue("bang", out float[] bang)) Say(letters, say, "Big Bang", bang, bang[5], 0, -1, 0.35f);
 
             whole = new GameObject("Sheet " + layout.name);
             whole.transform.SetParent(parent, false);

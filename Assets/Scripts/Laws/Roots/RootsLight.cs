@@ -14,7 +14,7 @@ namespace Why.Laws
     public sealed partial class RootsLayer
     {
         /// <summary>Lights: a comet of so many, the trace of so many pieces and the glow at its end.</summary>
-        const int Tail = 11, TraceMost = 300, Quads = Tail + TraceMost + 2, PathPoints = 72;
+        const int Tail = 18, TraceMost = 300, Quads = Tail + TraceMost + 2, PathPoints = 72;
 
         /// <summary>A matter law from this short after the Big Bang holds from the beginning: going to it is going to its root.</summary>
         const double Beginning = 1e6;
@@ -27,6 +27,10 @@ namespace Why.Laws
 
         readonly Vector3[] route = new Vector3[TraceMost + 1];
         readonly float[] routeAt = new float[TraceMost + 1];
+
+        /// <summary>The piece of the way that ends at a point lies under an equation: no light is seen there.</summary>
+        readonly bool[] under = new bool[TraceMost + 1];
+
         int routeLength;
         float routeAll;
         float sinceShown;
@@ -70,9 +74,53 @@ namespace Why.Laws
 
         readonly int[] steps = new int[16];
 
-        void Step(Vector3 world)
+        void Step(Vector3 world, bool hidden = false)
         {
-            if (routeLength < TraceMost && (routeLength == 0 || (route[routeLength - 1] - world).sqrMagnitude > 1e-10f)) route[routeLength++] = world;
+            if (routeLength >= TraceMost || routeLength > 0 && (route[routeLength - 1] - world).sqrMagnitude <= 1e-10f) return;
+            under[routeLength] = hidden;
+            route[routeLength++] = world;
+        }
+
+        /// <summary>A piece of a branch from one place of the sheet to the next: where an equation stands across it, the branch is broken off.</summary>
+        void Piece(RootsSheet s, Vector2 a, Vector2 b)
+        {
+            for (float t = 0; t < 1;)
+            {
+                float first = 1, last = 1;
+                foreach (RootItem i in s.Items)
+                {
+                    if (i.Twig != null || !i.Written) continue;
+                    Rect box = i.Box;
+                    if (i.Name.width > 0) box.yMin = Mathf.Min(box.yMin, i.Name.yMin);
+                    if (!Across(box, a, b, out float from, out float to) || to <= t + 1e-4f || from >= first) continue;
+                    (first, last) = (Mathf.Max(from, t), to);
+                }
+
+                if (first > t) Step(World(s, Vector2.Lerp(a, b, first)));
+                if (first >= 1) return;
+                Step(World(s, Vector2.Lerp(a, b, last)), true);
+                t = last;
+            }
+        }
+
+        /// <summary>Between which shares of its way a straight line runs through a box.</summary>
+        static bool Across(Rect box, Vector2 a, Vector2 b, out float from, out float to)
+        {
+            (from, to) = (0, 1);
+            for (int k = 0; k < 2; k++)
+            {
+                float way = b[k] - a[k], lo = box.min[k] - a[k], hi = box.max[k] - a[k];
+                if (Mathf.Abs(way) < 1e-5f)
+                {
+                    if (lo > 0 || hi < 0) return false;
+                    continue;
+                }
+
+                (lo, hi) = way > 0 ? (lo / way, hi / way) : (hi / way, lo / way);
+                (from, to) = (Mathf.Max(from, lo), Mathf.Min(to, hi));
+            }
+
+            return from < to;
         }
 
         /// <summary>From an equation back to E8: along its twig, up its stem and along its branch. Returns the point of E8 the branch leaves.</summary>
@@ -103,8 +151,15 @@ namespace Why.Laws
             }
 
             int n = way.Length / 2;
-            if (i.Twig == null) Step(World(s, new Vector2(way[2 * n - 2], i.Box.yMax)));
-            for (int k = n - 1; k >= 0; k--) Step(World(s, new Vector2(way[2 * k], way[2 * k + 1])));
+            Vector2 last = i.Twig != null ? i.Twig[0] : new Vector2(way[2 * n - 2], i.Box.yMax);
+            if (i.Twig == null) Step(World(s, last));
+            for (int k = n - 1; k >= 0; k--)
+            {
+                Vector2 to = new Vector2(way[2 * k], way[2 * k + 1]);
+                Piece(s, last, to);
+                last = to;
+            }
+
             return data.Outer(new Vector2(way[0], way[1]) - s.Layout.Centre);
         }
 
@@ -150,6 +205,7 @@ namespace Why.Laws
             if (leaves >= 0) InStar(leaves, -1);
             Step(stage.TransformPoint(place.At));
             Array.Reverse(route, 0, routeLength);
+            if (routeLength > 1) Array.Reverse(under, 1, routeLength - 1);
             Measure();
         }
 
@@ -164,17 +220,22 @@ namespace Why.Laws
             }
         }
 
-        Vector3 AlongRoute(float gone)
+        Vector3 AlongRoute(float gone) => AlongRoute(gone, out _);
+
+        Vector3 AlongRoute(float gone, out bool hidden)
         {
+            hidden = false;
             if (routeLength < 2) return routeLength == 1 ? route[0] : Vector3.zero;
             gone = Mathf.Clamp(gone, 0, routeAll);
             int i = 1;
             while (i < routeLength - 1 && routeAt[i] < gone) i++;
+            hidden = under[i];
             float step = routeAt[i] - routeAt[i - 1];
             return Vector3.Lerp(route[i - 1], route[i], step > 1e-6f ? (gone - routeAt[i - 1]) / step : 0);
         }
 
-        void Quad(ref int q, Vector3 a, Vector3 b, float size_, Color c, bool trace)
+        /// <summary>A light at a place, a trace from one place to the next, or a glow between two.</summary>
+        void Quad(ref int q, Vector3 a, Vector3 b, float size_, Color c, bool trace, bool glow = false)
         {
             if (q >= Quads) return;
             int v = q++ * 4;
@@ -184,7 +245,7 @@ namespace Why.Laws
                 at[v + i] = trace && i >= 2 ? b : a;
                 // a trace looks from each end along itself
                 next[v + i] = trace ? (i >= 2 ? b + (b - a) : b) : a;
-                corner[v + i] = new Vector4(x, trace ? 0 : y, size_, trace ? 1 : 0);
+                corner[v + i] = new Vector4(x, trace && !glow ? 0 : y, size_, glow ? 2 : trace ? 1 : 0);
                 hue[v + i] = c;
             }
         }
@@ -232,7 +293,7 @@ namespace Why.Laws
                     {
                         float to = Mathf.Min(routeAt[i], grown);
                         Vector3 a = route[i - 1];
-                        if (to - from_ > 1e-5f) Quad(ref q, a, AlongRoute(to), Pixels(rig.Cam, a, 3.2f), new Color(1, 1, 1, 0.42f), true);
+                        if (!under[i] && to - from_ > 1e-5f) Quad(ref q, a, AlongRoute(to), Pixels(rig.Cam, a, 2.6f), new Color(1, 1, 1, 0.32f), true);
                         from_ = routeAt[i];
                     }
 
@@ -320,8 +381,11 @@ namespace Why.Laws
         /// <summary>A soft light behind an equation, as broad as it is.</summary>
         void Glow(ref int q, Camera cam, RootsSheet s, RootItem i, float k)
         {
-            Vector3 a = World(s, new Vector2(i.Box.xMin, i.Box.center.y)), b = World(s, new Vector2(i.Box.xMax, i.Box.center.y));
-            Quad(ref q, a, b, Pixels(cam, a, 9) + i.Box.height * place.Radius / s.Layout.star[2] * 0.7f, new Color(1, 1, 1, 0.13f * k), true);
+            float wide = i.Box.width * 0.5f + i.Box.height * 0.6f;
+            Vector3 a = World(s, i.Box.center - new Vector2(wide, 0)), b = World(s, i.Box.center + new Vector2(wide, 0));
+            // (the larger it is on the screen, the fainter: a breath of light, never a plate)
+            float high = i.Box.height * place.Radius / s.Layout.star[2], faint = Mathf.Clamp(30 * LabelSystem.UiScale / Mathf.Max(1, high * pixels), 0.35f, 1);
+            Quad(ref q, a, b, high * 1.1f, new Color(1, 1, 1, 0.075f * faint * k), true, true);
         }
 
         bool Next(RootsSheet s)
@@ -345,14 +409,16 @@ namespace Why.Laws
         void Comet(ref int q, Camera cam, float run, float show)
         {
             float gone = run * routeAll;
-            // (so many pixels apart wherever it is: the stones of the light overlap and make a tail)
-            float step = Pixels(cam, AlongRoute(gone), 11);
+            // (so many pixels apart wherever it is: the stones of the light overlap and make a tail;
+            // beside the small E8 it is smaller too)
+            float big = Mathf.Clamp(place.Radius * pixels / Mathf.Max(0.5f, LabelSystem.UiScale) / 190, 0.45f, 1), step = Pixels(cam, AlongRoute(gone), 6.5f * big);
             for (int k = 0; k < Tail; k++)
             {
                 float back = gone - k * step;
                 if (back < 0) break;
-                Vector3 p = AlongRoute(back);
-                Quad(ref q, p, p, Pixels(cam, p, 17 - 1.2f * k), new Color(1, 1, 1, show * (1 - k / (float)Tail)), false);
+                Vector3 p = AlongRoute(back, out bool hidden);
+                if (hidden) continue;
+                Quad(ref q, p, p, Pixels(cam, p, (17 - 0.7f * k) * big), new Color(1, 1, 1, show * (k == 0 ? 1 : 0.6f * (1 - k / (float)Tail))), false);
             }
         }
 

@@ -233,9 +233,9 @@ namespace Why.Laws
         /// <summary>The one white strand from the small E8 up into the Big Bang, both counted from the middle of E8.</summary>
         Vector2[] Strand(float radius, Vector2 bang)
         {
-            // from its topmost point, clear of the equations' lines, and into the Big Bang from below
+            // from its topmost point, clear of the equations' lines, and into the Big Bang from below, to the right of that name
             Vector2 a = data.Points[data.Outer(Vector2.up)] * radius;
-            Vector2 b = a + new Vector2(bang.x * 0.12f, (bang.y - a.y) * 0.62f), c = bang - new Vector2(bang.x * 0.1f, (bang.y - a.y) * 0.7f);
+            Vector2 b = a + new Vector2(bang.x * 0.12f, (bang.y - a.y) * 0.62f), c = bang + new Vector2(Mathf.Max(bang.x * 0.09f, 28), (a.y - bang.y) * 0.78f);
             Vector2[] p = new Vector2[33];
             for (int i = 0; i < p.Length; i++)
             {
@@ -389,7 +389,8 @@ namespace Why.Laws
                 {
                     round.Show = 1;
                     round.Written = whole != null && whole.Show > 0 && whole.Go > 0 ? 0 : 1;
-                    round.Rest = Mathf.MoveTowards(round.Rest, !leading || share > 0.6f ? 1 : 0, dt * 3);
+                    // (its strand ends in the Big Bang only where it stands: it comes when E8 has come to rest)
+                    round.Rest = Mathf.MoveTowards(round.Rest, !leading || share > 0.9f ? 1 : 0, dt * 3);
                 }
                 else if (alpha <= 0) round.Show = 0;
             }
@@ -536,7 +537,7 @@ namespace Why.Laws
             Bloom bloom = GraphRoot.Instance != null ? GraphRoot.Instance.Bloom : null;
             if (shine == 0 && bloom != null) glows = bloom.threshold.value;
             shine = to;
-            if (bloom != null) bloom.threshold.Override(Mathf.Lerp(glows, 2.6f, shine));
+            if (bloom != null) bloom.threshold.Override(Mathf.Lerp(glows, 3, shine));
         }
 
         static readonly Func<LabelSpec, bool> All = _ => true;
@@ -652,7 +653,7 @@ namespace Why.Laws
         {
             if (on)
             {
-                (rig.Body, rig.Keep, rig.BodyTurns, rig.Lowest, rig.BodyMinDistance) = (body, keep, false, -89, 1.2f);
+                (rig.Body, rig.Keep, rig.BodyTurns, rig.Lowest, rig.BodyMinDistance) = (body, keep, true, -89, 1.2f);
                 steering = true;
                 return;
             }
@@ -668,7 +669,7 @@ namespace Why.Laws
         {
             CameraRig rig = GraphRoot.Instance.Rig;
             Transform eye = rig.Cam.transform;
-            // a drag that would turn the view pulls the drawing along instead
+            // a drag, which would turn the view, pulls the drawing along
             Vector2 way = new Vector2(Mathf.DeltaAngle(was.Yaw, now.Yaw), was.Pitch - now.Pitch) / Mathf.Max(rig.OrbitSensitivity, 1e-3f);
             (now.Yaw, now.Pitch) = (was.Yaw, was.Pitch);
             now.Target -= (eye.right * way.x + eye.up * way.y) * (2 * now.Distance * Mathf.Tan(rig.Cam.fieldOfView * 0.5f * Mathf.Deg2Rad) / Mathf.Max(Screen.height, 1));

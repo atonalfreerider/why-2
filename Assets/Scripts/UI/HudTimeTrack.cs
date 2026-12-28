@@ -885,17 +885,18 @@ namespace Why.UI
             Stop rules = stops.Find(s => s.View.Id == Laws.RootsFrame.View);
             if (rules == null) return;
             const int Points = 15;
-            float lit = rules.Word.Lit, r = 11.5f + lit;
+            float lit = rules.Word.Lit, r = 13 + lit;
             Vector2 middle = new Vector2(x0 - StubLong + 13, lineY);
-            Color thin = new Color(1, 1, 1, Mathf.Lerp(0.34f, 0.5f, lit)), dot = new Color(1, 1, 1, Mathf.Lerp(0.85f, 1, lit));
-            Thread(vh, middle + new Vector2(r, 0), new Vector2(x0 - 7, lineY), 0.8f, dot);
+            Color thin = new Color(1, 1, 1, Mathf.Lerp(0.036f, 0.075f, lit)), dot = new Color(1, 1, 1, Mathf.Lerp(0.85f, 1, lit));
+            Thread(vh, middle + new Vector2(r, 0), new Vector2(x0 - 7, lineY), 0.6f, dot);
             for (int i = 0; i < Points; i++)
             {
-                for (int far = 4; far <= 6; far += 2) Thread(vh, On(i), On(i + far), 0.35f, thin);
-                UiStroke.Disc(vh, On(i), 0.9f, dot, 6);
+                for (int far = 5; far <= 7; far += 2) Thread(vh, On(i), On(i + far), 0.25f, thin);
+                UiStroke.Disc(vh, On(i), 0.7f, dot, 6);
+                UiStroke.Disc(vh, On(i + 0.5f, 0.68f), 0.45f, new Color(1, 1, 1, dot.a * 0.6f), 6);
             }
 
-            Vector2 On(int i) => middle + new Vector2(Mathf.Sin(i * 2 * Mathf.PI / Points), Mathf.Cos(i * 2 * Mathf.PI / Points)) * r;
+            Vector2 On(float i, float far = 1) => middle + new Vector2(Mathf.Sin(i * 2 * Mathf.PI / Points), Mathf.Cos(i * 2 * Mathf.PI / Points)) * (r * far);
         }
 
         void Thread(VertexHelper vh, Vector2 a, Vector2 b, float half, Color c)

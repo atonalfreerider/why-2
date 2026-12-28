@@ -240,11 +240,11 @@
     {
       "id": "matter_radiation_equality",
       "name": "Matter-radiation equality",
-      "ya": 13786953000,
-      "afterBigBangYears": 47000,
+      "ya": 13786950000,
+      "afterBigBangYears": 50000,
       "tier": 2,
       "blurb": "About 50,000 years in, matter's gravity began to outweigh radiation. Dark matter, about five times more massive than ordinary matter, could now clump into the scaffolding for galaxies.",
-      "source": "Wikipedia: Chronology of the universe (~47 kyr; Planck 2018 z_eq ~3400)"
+      "source": "Planck 2018 results VI, table 2 (arXiv:1807.06209): space has stretched 3,402 times since; worked out from it and the same table 51,000 years, told as about 50,000. Older tables (Wikipedia: Chronology of the universe) say about 47,000"
     },
     {
       "id": "recombination",

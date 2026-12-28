@@ -215,17 +215,21 @@ namespace Why
                 return new CameraPose { Target = portrait && PortraitTarget.HasValue ? PortraitTarget.Value : FixedTarget.Value, Yaw = FixedYaw, Pitch = Pitch, Distance = distance };
             }
 
+            // how much squarer than 16:9 a flat screen is (0.33 at 4:3)
+            float squarer = flat ? Mathf.Max(0, LandscapeAspect / Mathf.Max(1, ScreenLayout.Aspect) - 1) : 0;
             if (Polar && PolarArc < 0)
             {
                 // the whole graph (clock, human branch and the present it opens into), seen from the south so the clock
                 // reads like a clock face; on a portrait screen the branch hangs down toward the viewer, so only the
-                // width needs room
+                // width needs room: the clock right of the middle and high, for the fan of the blades opens to the left and
+                // the rules stand under it. A squarer screen steps back a little and moves the picture to the right, so that
+                // the land and the rules at the lower left do not meet
                 return new CameraPose
                 {
-                    Target = portrait ? new Vector3(1.6f, targetY, -2.4f) : new Vector3(3.9f, 0.35f, -6.2f),
+                    Target = portrait ? new Vector3(0.1f, targetY, -3.82f) : new Vector3(3.9f - 3.75f * squarer, 0.35f, -6.2f),
                     Yaw = 0 + YawOffset,
                     Pitch = portrait && PortraitPitch > 0 ? PortraitPitch : Pitch,
-                    Distance = portrait ? PolarPortraitDistance() : distance
+                    Distance = portrait ? PolarPortraitDistance() : distance * (1 + 0.35f * squarer)
                 };
             }
 
@@ -235,7 +239,8 @@ namespace Why
             // look outward from inside the path: past on the left, present on the right
             Vector3 n = GraphWarp.NormalAt(u, w);
             float yaw = Mathf.Atan2(n.x, n.z) * Mathf.Rad2Deg + yawOffset;
-            CameraPose pose = new CameraPose { Target = target, Yaw = yaw, Pitch = pitch, Distance = distance };
+            // (what a window of time shows from end to end on 16:9 a squarer screen shows from farther back)
+            CameraPose pose = new CameraPose { Target = target, Yaw = yaw, Pitch = pitch, Distance = distance * (Polar ? 1 : 1 + squarer) };
             if (!portrait) return pose;
 
             if (Polar) PolarArcPortrait(ref pose);
@@ -531,9 +536,10 @@ namespace Why
                 },
                 new ViewPreset
                 {
-                    // under the Big Bang the rules that have held ever since, as roots (Laws/Roots); everything that came later is out of the picture
+                    // under the Big Bang the rules that have held ever since, one white E8 and its branches (Laws/Roots); all that came later, the
+                    // blades too, is out of the picture
                     Id = Laws.RootsFrame.View, Title = "The rules", Subtitle = "There was no before. In its place stand the rules that have held ever since.",
-                    YaOld = 13.8e9, YaNew = 12.4e9, Unrolled = Laws.RootsFrame.Warp(), FitWidth = true, StrataEmphasis = 0,
+                    YaOld = 13.8e9, YaNew = 12.4e9, Unrolled = Laws.RootsFrame.Warp(), FitWidth = true, StrataEmphasis = 0, MatterEmphasis = 0,
                     FixedTarget = Laws.RootsFrame.Target(false), PortraitTarget = Laws.RootsFrame.Target(true), FixedYaw = Laws.RootsFrame.Yaw,
                     Pitch = Laws.RootsFrame.Pitch, Distance = Laws.RootsFrame.Distance, PortraitWidth = Laws.RootsFrame.PortraitWidth
                 },

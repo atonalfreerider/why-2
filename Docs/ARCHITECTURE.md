@@ -345,12 +345,13 @@ about a law is written there. `LawsLayer` reads them and lays them on the **desk
 
 | Part | What it is |
 | --- | --- |
-| `Laws/Roots/` | the roots under the Big Bang: fifteen figures, one plate for each law (`shapes.json`), their motion, their light, the view `rules` with five nearer looks (`root=` in a list of pictures) |
+| `Laws/Roots/` | one white E8 under the Big Bang and the equations that branch off it: the view `rules` with five nearer looks (`root=` in a list of pictures), small in "Everything" and "Cosmos". `RootsData` reads where each equation, twig and stem stands (`shapes.json`; nothing is laid out in C#), `RootsSheet` makes one mesh of each layout, `RootsLayer` moves them, `RootsLight` runs a light from an equation into the Big Bang |
 | `LawCard`, `LawPlot` | the card of a law: formula, sentence, what was said and what was measured, its curve, laws of the same shape, "Go there" |
 | `LawColumn` | "5 rules at work here": what the book lists for this view (`views` in `laws.json`, chosen in `Tools/laws/shown.py`) |
 | `LawUi` | what they share: colours, a formula as a picture (`formulas-0.png`, drawn by `Tools/laws/plates.py`), and `Quiet`, when nothing may show by itself |
 | `Causes/` | beside a turning point on the curve stands the formula of the law at work (`steps` in `laws.json`) |
 | `Laws/Clocks/` | "Old clocks", a picture of "What next": 39 cases, one class for each kind of picture (`ClocksLine`, `ClocksShare`, `ClocksPairs`, `ClocksMiss`) |
+| `Laws/Months/` | "Six months", the first picture of "What next": fourteen lines at a glance, the groups in lanes, one line large, the questions with yes or no; everything from `Resources/Data/frontier/months.json` |
 | `Laws/Stays/` | "Who stays": leaders, chiefs and the richest as heads as solid as their chance to be there still |
 | `Laws/Coming/` | the coming years on the card of a firm or a state |
 

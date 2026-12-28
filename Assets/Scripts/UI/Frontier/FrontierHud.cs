@@ -110,12 +110,17 @@ namespace Why.UI
             // the number keys ask the five questions here; a tour keeps them for itself
             if (!root.TourActive) root.AllowPresetKeys = !here;
             Keyboard kb = Keyboard.current;
-            if (!here || kb == null || FrontierSearch.Typing || HudKit.TypingInField()) return;
+            if (!here || kb == null || FrontierSearch.Listing || HudKit.TypingInField()) return;
             lenses.Keys(kb);
             modes.Keys(kb);
             if (kb.digit0Key.wasPressedThisFrame) FrontierReadout.World();
-            // the pointer lets go of the pick by itself; with no card open the same key stops the placing
-            if (kb.escapeKey.wasPressedThisFrame && !cardWasOpen) FrontierState.Placing = false;
+            // the pointer lets go of the pick by itself; with no card open the same key stops the placing, and after that, near the ground of the
+            // map with nothing picked, it leads back to the whole of it
+            if (!kb.escapeKey.wasPressedThisFrame || cardWasOpen) return;
+            if (FrontierState.Placing) FrontierState.Placing = false;
+            else if (FrontierMode.Now == Mode.Where && FrontierState.Picked == null && !FrontierWalk.Running && !Hud.SheetUp && root.CurrentPreset?.Id == FrontierRoot.View &&
+                     FrontierRoot.Distance < 0.6f * root.CurrentPreset.Pose().Distance)
+                FrontierPlaces.GoWorld();
         }
 
         void LateUpdate()
@@ -572,6 +577,9 @@ namespace Why.UI
 
         internal static float Foot { get; private set; }
 
+        /// <summary>How broad and high what is said under the name is, set by who says it; zero: nothing.</summary>
+        internal static Vector2 Under;
+
         public FrontierPointerName(Transform parent)
         {
             holder = UiFactory.Rect(FrontierUi.Sheet(parent, "Pointer"), "Name");
@@ -624,7 +632,7 @@ namespace Why.UI
             bool ground = over != null && over.Kind == "zone" && reach >= Reach.Land && focus >= 0 && FrontierRoot.Land.Tiles[focus].Zone == over.Zone;
             // what is picked already has its card
             bool known = over != null && !ground && picked != null && over.Kind == picked.Kind && over.Name == picked.Name && over.Zone == picked.Zone && reach < Reach.City;
-            bool show = over != null && !known && !FrontierSky.Named(over) && over.Named?.Invoke() != true && !string.IsNullOrEmpty(over.Name) && !PointerInput.Pressed;
+            bool show = over != null && !known && !FrontierSky.Named(over) && over.Named?.Invoke() != true && !string.IsNullOrEmpty(over.Name) && !PointerInput.Pressed && !FrontierPointer.Mute;
             fade.Show(show);
             if (show) Name(over, ground);
             Point(over != null && !PointerInput.Pressed || FrontierUi.Pointed > 0);
@@ -639,7 +647,24 @@ namespace Why.UI
                 up = 26;
             }
 
+            // not on a name of the picture, neither the line nor what may be said under it: beside the pointer as ever, else under it, else
+            // further off, else all of it on the other side
+            float other = x > at.x ? at.x - 14 - Mathf.Max(size.x, Under.x) : at.x + 20;
+            bool free = false;
+            foreach (float side in new[] { x, other })
+            {
+                if (free || side < HudKit.Gap || side + Mathf.Max(size.x, Under.x) > right - HudKit.Gap && side != x) continue;
+                foreach (float way in new[] { up, -24, up + 24, -48, Under.y + 24, -72, -96, Under.y + 48 })
+                {
+                    float foot = at.y + way - (Under.y > 0 ? 11 + Under.y : 0.5f * size.y), high = at.y + way + 0.5f * size.y - foot;
+                    if (GraphRoot.Instance.Labels.Meets(new Rect(side * scale, foot * scale, Mathf.Max(size.x, Under.x) * scale, high * scale))) continue;
+                    (x, up, free) = (side, way, true);
+                    break;
+                }
+            }
+
             Left = Mathf.Round(x);
+
             Foot = Mathf.Round(at.y + up - 11);
             holder.Place(Vector2.zero, new Vector2(0, 0.5f), new Vector2(Left, Mathf.Round(at.y + up)), size);
         }

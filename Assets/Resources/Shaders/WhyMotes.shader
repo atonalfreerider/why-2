@@ -17,7 +17,6 @@ Shader "Why/Motes"
         _Keep ("Light kept while the tour points elsewhere", Range(0, 1)) = 0
         _Burst ("Grains start fast and hang (share), scale of their way up", Vector) = (0, 1, 0, 0)
         _Sway ("A living body: height of the wave along it, waves per unit, lean at its top, beats per second", Vector) = (0, 0, 0, 0)
-        _BySize ("Radii are sizes (log10 m): the law of space places them", Float) = 0
         _Lift ("An object-space body stands this many of its radii before what is behind it", Float) = 0
     }
 
@@ -42,8 +41,6 @@ Shader "Why/Motes"
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "WhyCommon.hlsl"
-            #include "WhySpace.hlsl"
-            #include "WhyTips.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _Color;
@@ -58,7 +55,6 @@ Shader "Why/Motes"
                 float _Keep;
                 float4 _Burst;
                 float4 _Sway;
-                float _BySize;
                 float _Lift;
             CBUFFER_END
 
@@ -151,13 +147,6 @@ Shader "Why/Motes"
                     pos.x += _Sway.z * sin(beat) * saturate(0.5 + 0.5 * pos.y);
                 }
 
-                float swing = 0;
-                if (_BySize > 0.5)
-                {
-                    swing = max(WhySpaceSwing(pos.x, pos.z), 0);
-                    pos.z = WhySpaceReach(swing);
-                }
-
                 float sLin;
                 float3 w;
                 float3 data = raw ? _At.xyz : pos;
@@ -232,7 +221,7 @@ Shader "Why/Motes"
 
                 if (_Lift > 0)
                 {
-                    // a body on the rim of its shell is not cut by the shells inside it
+                    // a body is not cut by what lies close behind it
                     float4 before = TransformWorldToHClip(w + normalize(_WorldSpaceCameraPos - w) * scale * _Lift);
                     if (before.w > 1e-3) cs.z = before.z / before.w * cs.w;
                 }
@@ -245,8 +234,6 @@ Shader "Why/Motes"
                 if (kind == DISC || kind == FLAT_DISC || kind == SHADE) { glow = 1.0; others = 1.0; }
                 float a = color.a * _Alpha * _Color.a * others * weight * WhyFocusFade(sLin);
                 a *= lerp(1.0, WhyHandoffFade(data.x), _HandoffFade);
-                if (!raw) a *= WhyTip(v.p.w, data.x);
-                if (_BySize > 0.5) a *= WhySpaceThere(w, swing, WhyBaseSigma(data.x, WhyYearsAgo(data.x)));
                 float revealGlow;
                 a *= WhyReveal(data.x, data.z, raw ? 0.0 : v.p.w, 0.0, revealGlow);   // a body lights up when the growing edge comes by
                 o.posCS = cs;

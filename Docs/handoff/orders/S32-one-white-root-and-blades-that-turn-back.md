@@ -62,6 +62,11 @@ of *The rules* on the line of time becomes a small white E8. The silent stop `ru
 place stand the rules that have held ever since: one white drawing, five questions, and at the end of every branch an equation, one for each law, with its
 test. When you look round by yourself, some of them stand beside the moments they rule."
 
+Built on 28 December 2026: the white E8 of 6,720 edges stands in *The rules*, small in *Everything* and smaller in *Cosmos*; five branches, fifteen kinds and
+all 255 laws hang on it, each with its equation in the near look at its question and as many as there is room for in the whole; light, pointer, card, "Go
+there", drag, wheel and Esc work, wide and upright. Left: the white-hot beginning of our line comes with the thread of G2, an upright screen has no E8 in
+*Cosmos* (there is no room beside the first blade), and `Docs/images/rules.jpg` still shows the old picture.
+
 ## G2 The blades, our own thread, the icons
 
 **The blades.** Each is a thousand times wider than the next, as now. New is their way. With `x` the length along the curve of the view and `r` the distance
@@ -101,6 +106,11 @@ up, with the card as now; click flies there. `SpaceChain` may search the places 
 **Mind these:** `SpaceLaw`, `WhySpace.hlsl`, `ExpansionGridLayer`, `SpaceSight`, `SpaceNames`, `SpacePointer`, `MatterScale`, `SpaceLod` all rest on the old law
 "one distance for each time and size". The new one gives a curve in `s`: place a vertex straight from blade and `s`; a look into the picture then finds blade and
 `s`. What the readout says about a distance outward must stay true.
+
+Built on 28 December 2026: the blades run with our line first, turn over and fall back against the clock, in every view and on the way between two; our own thread runs from
+the Big Bang to the present, the cloud, the disc, the Sun and the Earth small on it; the icons float over the middle of the fan, each with a grey line to the moment our matter
+was that, their places found together by `SpaceChain`. Ladders, diamonds and swinging strands are gone. Left: once the white E8 and the curve without arcs are joined, look
+again where "Everything we can see" and the names on the curve stand, make the small pictures on the sheet of views anew, and run the Editor's tests.
 
 ## G3 No arcs
 

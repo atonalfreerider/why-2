@@ -27,7 +27,7 @@ namespace Why.Frontier
         /// <summary>Another picture than the river is open: the river waits behind it.</summary>
         public static bool Away => Picture != NextPicture.River;
 
-        /// <summary>The tab "Next year" (<see cref="NextYear"/>) is open: it is the first.</summary>
+        /// <summary>The tab "Next year" (<see cref="NextYear"/>) is open.</summary>
         public static bool Yearly => Picture == NextPicture.Year;
 
         public static void OpenYear() => OpenPicture(NextPicture.Year);

@@ -163,13 +163,6 @@ namespace Why.UI
         /// <summary>The track's block, the full width of the canvas along its bottom edge.</summary>
         public RectTransform Rect { get; }
 
-        /// <summary>How far the track steps back (0 to 1): at a stop among the sizes of space its line keeps a sixth of its light and its
-        /// words go, until the pointer comes to it.</summary>
-        public float Hush { get; set; }
-
-        CanvasGroup drawnLight;
-        float hushed;
-
         /// <summary>The moment nearest the middle of the screen (0 the Big Bang .. 1 now), and how much of the line is on it.</summary>
         public float Centre { get; private set; } = 0.5f;
 
@@ -191,7 +184,6 @@ namespace Why.UI
             // the lines are redrawn while anything moves: on a canvas of their own, so the words are not laid out again with them
             RectTransform drawn = UiFactory.Rect(Rect, "Drawn").Fill();
             drawn.gameObject.AddComponent<Canvas>();
-            drawnLight = drawn.gameObject.AddComponent<CanvasGroup>();
             line = TrackMesh.Add(drawn, "Line", DrawLine);
             light = TrackMesh.Add(drawn, "Light", DrawLight);
 
@@ -456,23 +448,9 @@ namespace Why.UI
 
             foreach ((string scene, Word word) in scenes) Light(word, 1, hovering && over.Scene == scene ? 1 : 0, SceneColor, dt);
             TickMoment(dt);
-            StepBack(dt);
             if (lineDirty) line.SetVerticesDirty();
             lineDirty = false;
             light.SetVerticesDirty();
-        }
-
-        void StepBack(float dt)
-        {
-            float want = hovering || dragging ? 0 : Hush, now = Mathf.MoveTowards(hushed, want, dt * 4);
-            if (now == hushed && now <= 0) return;
-            hushed = now;
-            drawnLight.alpha = 1 - now * 5 / 6;
-            foreach (Word word in words)
-            {
-                word.Text.canvasRenderer.SetAlpha(1 - now);
-                word.Plate.canvasRenderer.SetAlpha(1 - now);
-            }
         }
 
         void Ease(ref float value, float want, float share)
@@ -878,20 +856,34 @@ namespace Why.UI
 
         const float StubLong = 36;
 
-        /// <summary>Before the beginning a short steel stub that forks like a root: the first stop, "The rules".</summary>
+        /// <summary>Before the beginning a small white E8, as it stands under the Big Bang, and a thread from it to the line: the first stop, "The
+        /// rules".</summary>
         void Stub(VertexHelper vh)
         {
             Stop rules = stops.Find(s => s.View.Id == Laws.RootsFrame.View);
             if (rules == null) return;
-            float lit = rules.Word.Lit, fork = x0 - 19;
-            Color steel = Color.Lerp(new Color(0.58f, 0.64f, 0.72f), Color.white, lit * 0.6f);
-            UiStroke.Triangle(vh, new Vector2(x0 - 7, lineY + 2.6f + lit), new Vector2(fork, lineY + 3.6f + lit), new Vector2(fork, lineY - 3.6f - lit), steel);
-            UiStroke.Triangle(vh, new Vector2(x0 - 7, lineY + 2.6f + lit), new Vector2(fork, lineY - 3.6f - lit), new Vector2(x0 - 7, lineY - 2.6f - lit), steel);
-            for (int k = -1; k <= 1; k++)
+            const int Points = 15;
+            float lit = rules.Word.Lit, r = 13 + lit;
+            Vector2 middle = new Vector2(x0 - StubLong + 13, lineY);
+            Color thin = new Color(1, 1, 1, Mathf.Lerp(0.036f, 0.075f, lit)), dot = new Color(1, 1, 1, Mathf.Lerp(0.85f, 1, lit));
+            Thread(vh, middle + new Vector2(r, 0), new Vector2(x0 - 7, lineY), 0.6f, dot);
+            for (int i = 0; i < Points; i++)
             {
-                Vector2 tip = new Vector2(x0 - StubLong + 3 + Mathf.Abs(k) * 2, lineY + k * 9);
-                UiStroke.Triangle(vh, new Vector2(fork + 1, lineY + k * 1.2f + 2.6f), tip, new Vector2(fork + 1, lineY + k * 1.2f - 2.6f), steel);
+                for (int far = 5; far <= 7; far += 2) Thread(vh, On(i), On(i + far), 0.25f, thin);
+                UiStroke.Disc(vh, On(i), 0.7f, dot, 6);
+                UiStroke.Disc(vh, On(i + 0.5f, 0.68f), 0.45f, new Color(1, 1, 1, dot.a * 0.6f), 6);
             }
+
+            Vector2 On(float i, float far = 1) => middle + new Vector2(Mathf.Sin(i * 2 * Mathf.PI / Points), Mathf.Cos(i * 2 * Mathf.PI / Points)) * (r * far);
+        }
+
+        void Thread(VertexHelper vh, Vector2 a, Vector2 b, float half, Color c)
+        {
+            points.Clear();
+            alphas.Clear();
+            Add(a, 1);
+            Add(b, 1);
+            UiStroke.Polyline(vh, points, alphas, 0, 2, half, c);
         }
 
         /// <summary>A stretch of the line in its tier's colour: thin and dim, thicker and bright inside the window.</summary>

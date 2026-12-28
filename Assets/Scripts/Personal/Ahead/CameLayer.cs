@@ -249,8 +249,9 @@ namespace Why.Personal
                 }
             }
             float last = chapters[chapters.Count - 1].High;
-            float x = nape.x, y = -12;
-            // the road that goes down ends above the words at the foot, on a shorter screen as well
+            // the road goes down from the nape itself, so that every year has the same length
+            float x = nape.x, y = nape.y;
+            // and ends above the words at the foot, on a shorter screen as well
             float down = Mathf.Min(50, (High((float)ScreenLayout.Width / Mathf.Max(1, ScreenLayout.Height)) - HeadUnder - WordsOver) / 10 + y);
             for (int i = chapters.Count - 1; i >= 0; i--)
             {
@@ -440,7 +441,8 @@ namespace Why.Personal
                 c.Title.text = c.Of.Title;
                 bool marked = i == hover || i == picked;
                 c.Title.color = marked ? Color.white : FrontierUi.Plain;
-                c.Title.fontSize = (upright ? 15 : marked ? 17 : 16) + LifeBits.Extra;
+                // one size pointed at or not: a title breaks its lines the same way (colour says which is marked)
+                c.Title.fontSize = (upright ? 15 : 16) + LifeBits.Extra;
                 c.Years.fontSize = FrontierUi.Small + LifeBits.Extra;
                 c.Years.color = marked ? FrontierUi.Plain : LifeBits.Steel;
             }

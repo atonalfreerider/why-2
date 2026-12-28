@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using TMPro;
 using UnityEngine;
+using Why.UI;
 
 namespace Why.Frontier
 {
@@ -1427,6 +1428,9 @@ namespace Why.Frontier
             pose.Target = FrontierRoot.ToWorld(at);
             pose.Distance = distance;
             pose.Pitch = pitch;
+            // on a phone the card stays: the place goes to the middle of what it leaves free, not of the screen
+            if (ScreenLayout.IsPortrait && FrontierCardPanel.Reaches > 0)
+                pose.Target = FrontierPlaces.Lift(rig, pose, pose.Target, 0.5f * (FrontierCardPanel.Reaches - FrontierReadout.HeadFoot) * UiFactory.CanvasScale / FrontierRoot.PixelsAtOne);
             FrontierRoot.Fly(rig, pose, 1.8f);
         }
 

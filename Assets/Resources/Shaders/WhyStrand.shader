@@ -1,6 +1,6 @@
-// The strands of matter and life: the polylines of LineMeshBuilder, laid over one another instead of added up, so that where
-// many run together they keep their hue; each lets go past the body it leads to (WhyTips.hlsl). Light runs along every strand
-// toward the present, each on its own beat, so nothing marches in step.
+// The strands of life, and thin lines of matter: the polylines of LineMeshBuilder, laid over one another instead of added up, so that where
+// many run together they keep their hue. Light runs along every strand toward the present, each on its own beat, so nothing marches
+// in step.
 //
 // A tree of strands (_Room above 0) is thinned to what can be read: a vertex colour then holds (root of the strand's room, last
 // glow, belongs to a branch that ended, alpha), and a strand shows only where its room is wider than _Room pixels, brighter the
@@ -24,8 +24,9 @@ Shader "Why/Strand"
         _Lost ("Tree: colour of what ended", Color) = (1, 1, 1, 1)
         _Heat ("Tree: colour of a last glow", Color) = (1, 0.3, 0.05, 1)
         _BeatRho ("The beat runs with the radius instead of the id", Float) = 0
-        _BySize ("Radii are sizes (log10 m): the law of space places them", Float) = 0
-        _TipSwing ("With sizes: e-folds at which a strand ends, the tip of its blade (0: with its shell)", Float) = 0
+        _Falls ("A point is a share of the way of what falls on us (ImpactorLayer)", Float) = 0
+        _Fall ("That way: where it begins, where it bends to (along the path, outward)", Vector) = (0, 0, 0, 0)
+        _FallTo ("Where it ends (along the path, outward), and the arc of that", Vector) = (0, 0, 0, 0)
         _Leads ("While the graph grows: 1 runs at the very front whatever its highlight id, 2 grows out of the Big Bang in every direction", Float) = 0
     }
 
@@ -50,8 +51,6 @@ Shader "Why/Strand"
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "WhyCommon.hlsl"
-            #include "WhySpace.hlsl"
-            #include "WhyTips.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _Color;
@@ -69,9 +68,10 @@ Shader "Why/Strand"
                 float4 _Lost;
                 float4 _Heat;
                 float _BeatRho;
-                float _BySize;
+                float _Falls;
+                float4 _Fall;
+                float4 _FallTo;
                 float _Leads;
-                float _TipSwing;
             CBUFFER_END
 
             #define WHY_ROOM_MAX 0.6   // LifeLayer.RoomMax
@@ -120,29 +120,41 @@ Shader "Why/Strand"
                 return few;
             }
 
+            // a point of a line in the world; along: how far along the lens it lies
+            float3 Place(float3 pos, out float along)
+            {
+                float3 w = WhyPlace(pos, _Raw, along);
+                if (_Falls > 0.5)
+                {
+                    float t = pos.x, s = 1.0 - t;
+                    float2 p = s * s * _Fall.xy + 2.0 * t * s * _Fall.zw + t * t * _FallTo.xy, on = WhyOnPath(p.x, p.y);
+                    along = p.x;
+                    w = float3(on.x, 0.0, on.y);
+                }
+                return w;
+            }
+
+            float3 Place(float3 pos)
+            {
+                float along;
+                return Place(pos, along);
+            }
+
             Varyings vert(Attributes v)
             {
                 Varyings o = (Varyings)0;
                 UNITY_SETUP_INSTANCE_ID(v);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
 
-                float swing = 0;
-                if (_BySize > 0.5)
-                {
-                    swing = max(WhySpaceSwing(v.pos.x, v.pos.z), 0);
-                    v.pos.z = WhySpaceReach(swing);
-                    v.prev.z = WhySpaceRho(v.prev.x, v.prev.z);
-                    v.next.z = WhySpaceRho(v.next.x, v.next.z);
-                }
-
                 float sLin;
-                float3 world = WhyPlace(v.pos, _Raw, sLin);
+                float3 world = Place(v.pos, sLin);
                 float4 c = TransformWorldToHClip(world);
                 if (c.w < 1e-3) { o.posCS = float4(0, 0, -2, 1); return o; }
-                float4 cp = Near(c, TransformWorldToHClip(WhyPlace(v.prev, _Raw)));
-                float4 cn = Near(c, TransformWorldToHClip(WhyPlace(v.next, _Raw)));
+                float4 cp = Near(c, TransformWorldToHClip(Place(v.prev)));
+                float4 cn = Near(c, TransformWorldToHClip(Place(v.next)));
                 float3 data = v.pos;
                 if (_Raw > 0.5) { data = _At.xyz; WhyToWorld(data, sLin); }
+                if (_Falls > 0.5) data = float3(_FallTo.z, 0, 0);
 
                 float2 scr = _ScreenParams.xy;
                 float2 s = c.xy / c.w * 0.5 * scr;
@@ -189,14 +201,9 @@ Shader "Why/Strand"
                 glow = 1.0 + _GlowShare * (glow - 1.0);
                 float a = v.color.a * _Alpha * _Color.a * WhyFocusFade(sLin) * others * thin;
                 a *= lerp(1.0, WhyHandoffFade(data.x), _HandoffFade);
-                a *= WhyTip(v.p.w, data.x);
-                if (_BySize > 0.5) a *= WhySpaceThere(world, swing, WhyBaseSigma(data.x, WhyYearsAgo(data.x)));   // it ends with its shell
-                if (_BySize > 0.5 && _TipSwing > 0) a *= 1.0 - smoothstep(_TipSwing - 0.06, _TipSwing, swing);
                 float revealGlow;
                 float2 grows = _Leads > 1.5 ? float2(1.0 - length(float2(1.0 - data.x, data.z / _WhyBaseA.y)), 0.0) : data.xz;
-                // a line on a shell grows in step with its rim and ends in the body that rides there, one after another the branches of everything else
-                if (_BySize > 0.5) grows.y = (grows.y * WHY_SPACE_LATE + _WhyReveal.y) / max(_WhyReveal2.x, 1e-3);
-                a *= WhyReveal(grows.x, grows.y, _Leads > 0.5 || _BySize > 0.5 ? 0.0 : v.p.w, 0.0, revealGlow);
+                a *= WhyReveal(grows.x, grows.y, _Leads > 0.5 ? 0.0 : v.p.w, 0.0, revealGlow);
                 float3 tint = v.color.rgb * _Color.rgb;
                 if (_Room > 0)
                 {
@@ -208,8 +215,6 @@ Shader "Why/Strand"
                 }
 
                 o.color = float4(tint * v.q.x * glow * revealGlow, a);
-                // stepped back (WhyReveal), a strand brighter than white would hardly show it: it goes down from white
-                o.color.rgb /= lerp(1.0, max(1.0, max(o.color.r, max(o.color.g, o.color.b))), saturate(_WhyHush * 1.2));
 
                 bool path = v.q.y >= 2.0;
                 float beat = _BeatRho > 0 ? v.pos.z * _BeatRho : frac(v.p.w * 0.6180339887);

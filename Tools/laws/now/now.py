@@ -22,6 +22,7 @@ TODAY, TARGET = datetime.date(2026, 12, 28), datetime.date(2027, 6, 30)
 LAG = {"day": 1, "week": 10, "two weeks": 20, "month": 40, "quarter": 50, "half-year": 75, "year": 150}      # days until a value is known, where nobody noted it
 EVERY = {"day": 1 / 365, "week": 1 / 52, "two weeks": 1 / 26, "month": 1 / 12, "quarter": 1 / 4, "half-year": 1 / 2, "year": 1.0}
 MOST = 5.0
+LEAP = 0.5                                                 # of a jump larger than the range around it, so much is taken as the middle (PLAN.md, change 31)
 TAME = 0.35                                                # ranges: on scales of ratios a usual step counts the less the larger it is (PLAN.md, change 20)
 OLD = 270                                                  # a line whose newest point is older than this serves the test only
 STALE = 45                                                 # and a price that is older than this: it is said to stay where it is today, and nobody knows where that is
@@ -285,37 +286,54 @@ def quantiles(rows):
     return pick(0.5), pick(0.8), len(z)
 
 
-def forecast(line, rows, q50, q80, clock=TODAY, target=TARGET, law=None):
+def leaps(rows, q50, q80):
+    """The past cases in which a law foretold a jump larger than the range around it, each line judged without itself: what share of the jump came?"""
+    found = []
+    for x in rows:
+        law = speaks(x["kind"], rows, x["line"])
+        w = q80 * width(None, x["kind"], law, [y for y in rows if y["line"] != x["line"]], x["unit"])
+        jump, came = x["said"][law] - x["said"]["stays"], x["truth"] - x["said"]["stays"]
+        if abs(jump) > w:
+            came, jump = (came, jump) if jump > 0 else (-came, -jump)
+            found.append({"line": x["line"], "kind": x["kind"], "clock": x["clock"], "share": came / jump, "short": came < jump - w, "short_now": came < -1e-9, "past": came > jump + w})
+    return found
+
+
+def forecast(line, rows, q50, q80, clock=TODAY, target=TARGET, law=None, whole=False, halve=False):
+    """whole: the law as it stands, also where it foretells a jump larger than the range around it. halve: half the jump, also where it is smaller."""
     law = law or speaks(line.kind, rows, line.id)
-    z, s = say(law, line, clock, target), step(line, clock)
+    z, s, z0 = say(law, line, clock, target), step(line, clock), line.seen(clock)[-1][1]
     if s is None:                                          # too young: no range can be made (silent() says so)
         return None
     if z is None:                                          # less than five months of it: nobody can name a pace
         law, z = "stays", say("stays", line, clock, target)
     w = width(line.id, line.kind, law, rows, unit(s, line.scale))
+    border = abs(say(law, line, clock, TARGET if clock == TODAY else target) - z0) / (q80 * w)      # seen for the half-year, the same for a nearer day
+    leap = halve or not whole and border > 1
     if clock == TODAY and target < TARGET:                 # a nearer day is known better, by the root of the time since the newest count (a record: since today)
         start = begins(line, clock)
         w *= math.sqrt(max(at(target) - start, 1 / 365) / (at(TARGET) - start))
-    low = lambda q: z - q * w
-    high = lambda q: z + q * w
-    lo80, hi80, lo50, hi50 = low(q80), high(q80), low(q50), high(q50)
+    below = above = q80 * w
+    if leap:                                               # half of it came in the past: the middle stands there, the near edge at today's value, the far one where it was
+        jump, z = z - z0, z0 + LEAP * (z - z0)
+        near, far = LEAP * abs(jump), (1 - LEAP) * abs(jump) + q80 * w
+        below, above = (near, far) if jump > 0 else (far, near)
+    lo80, hi80, lo50, hi50 = z - below, z + above, z - q50 / q80 * below, z + q50 / q80 * above
     if line.best:                                          # a record is never taken back
-        z0 = line.seen(clock)[-1][1]
         clip = lambda v: line.best * max(line.best * v, line.best * z0)
         lo80, hi80, lo50, hi50, z = clip(lo80), clip(hi80), clip(lo50), clip(hi50), clip(z)
     if line.total:
-        z0 = line.seen(clock)[-1][1]
         lo80, hi80, lo50, hi50, z = (max(v, z0) for v in (lo80, hi80, lo50, hi50, z))
     if line.least is not None:
         lo80, lo50 = max(lo80, line.least), max(lo50, line.least)
     v = lambda a: out(a, line.scale)
-    return {"law": law, "now": v(line.seen(clock)[-1][1]), "middle": v(z), "half": sorted((v(lo50), v(hi50))), "eighty": sorted((v(lo80), v(hi80))), "width": w, "z": z, "q": (q50, q80), "cases": len([x for x in rows if x["kind"] == line.kind])}
+    return {"law": law, "leap": leap, "border": border, "sides": (below, above), "now": v(z0), "middle": v(z), "half": sorted((v(lo50), v(hi50))), "eighty": sorted((v(lo80), v(hi80))), "width": w, "z": z, "q": (q50, q80), "cases": len([x for x in rows if x["kind"] == line.kind])}
 
 
 def beyond(line, f, mark):
     """The chance that the line ends above a mark: from its middle and range, with tails a little fatter than a bell."""
     z, m = f["z"], into(mark, line.scale)
-    s = f["q"][1] * f["width"] / 1.476                     # Student's t with five degrees holds 80 of 100 within 1.476
+    s = f["sides"][m >= z] / 1.476                         # Student's t with five degrees holds 80 of 100 within 1.476; each side of the middle has its own breadth
     x = (z - m) / s
     # its distribution function, in closed form for five degrees
     t = math.atan(x / math.sqrt(5))
@@ -367,6 +385,8 @@ def load():
     kinds = json.loads((HERE / "kinds.json").read_text(encoding="utf-8"))
     raw = {x["id"]: x for p in sorted((HERE / "data").glob("P*.json")) for x in json.loads(p.read_text(encoding="utf-8"))["lines"]}
     home = json.loads(AT_HOME.read_text(encoding="utf-8")) if AT_HOME.exists() else {}
+    if not home:
+        print("closed.json is not here: bitcoin and the shares of chip makers are left out, and all ranges move a little (PLAN.md, change 32)", file=sys.stderr)
     for i in home:
         raw[i] = {**raw[i], "points": home[i]}
     if missing := [i for i in raw if i not in kinds]:
@@ -416,7 +436,12 @@ def report(lines, show=True):
         e80 = quantiles(early)[1]
         held = [abs(x["said"][law] - x["truth"]) <= e80 * width(x["line"], x["kind"], law, early, x["unit"], root=x["root"]) for x in rows if x["clock"] == last for law in [speaks(x["kind"], early, x["line"])]]
         tell(f"N3 was judged by the first way of making ranges (first-run.txt): 81 of 100, stands. The ranges of today, made on 30 June 2026, held {100 * mean(held):.0f} of 100 ({len(held)} lines)")
-    tell(f"ranges: {q50:.2f} and {q80:.2f} widths hold 50 and 80 of 100 ({n} cases)\n")
+    tell(f"ranges: {q50:.2f} and {q80:.2f} widths hold 50 and 80 of 100 ({n} cases)")
+    if big := leaps(rows, q50, q80):
+        part = sorted(b["share"] for b in big)
+        pick = lambda q: part[min(len(part) - 1, max(0, math.ceil(q * len(part)) - 1))]
+        tell(f"jumps larger than the range around them: {len(big)} cases of {len({b['line'] for b in big})} lines; of such a jump came {pick(.1):.2f} {pick(.25):.2f} {statistics.median(part):.2f} {pick(.75):.2f} {pick(.9):.2f} (10, 25, 50, 75, 90 of 100)\n"
+             f"   the law as it stands ended short of its near edge in {100 * mean(b['short'] for b in big):.0f} of 100, with half the jump in {100 * mean(b['short_now'] for b in big):.0f}; beyond the far edge {100 * mean(b['past'] for b in big):.0f}\n")
     return rows, q50, q80
 
 
@@ -464,6 +489,13 @@ def made_up():
     f = forecast(x, rows, q50, q80)
     assert f["eighty"][0] <= f["half"][0] <= f["middle"] <= f["half"][1] <= f["eighty"][1]
     assert abs(beyond(x, f, f["middle"]) - 0.5) < 1e-9 and abs(beyond(x, f, f["eighty"][1]) - 0.1) < 0.002, "the chance and the range must say the same"
+    for sign in (1, -1):                                   # a jump larger than its range, up and down
+        j = Line("jump", "", "cheaper", "log", "month", [{"d": str(d), "v": math.exp(sign * 1.5 * (at(d) - 2021))} for d in months])
+        f, g = forecast(j, rows, q50, q80), forecast(j, rows, q50, q80, whole=True)
+        assert f["leap"] and not g["leap"] and abs(math.log(f["middle"] / f["now"]) - LEAP * math.log(g["middle"] / g["now"])) < 1e-9, "half of the jump"
+        near, far = (0, 1) if sign > 0 else (1, 0)
+        assert abs(f["eighty"][near] / f["now"] - 1) < 1e-9 and abs(f["eighty"][far] / g["eighty"][far] - 1) < 1e-9, "from today's value to the far edge as it was"
+        assert abs(beyond(j, f, f["now"]) - (0.9 if sign > 0 else 0.1)) < 0.002 and abs(beyond(j, f, f["eighty"][1]) - 0.1) < 0.002
     assert day("2026-Q3") == datetime.date(2026, 9, 30) and day("2026-02") == datetime.date(2026, 2, 28) and day("2025") == datetime.date(2025, 12, 31)
     m = {"freq": "month", "points": [{"d": f"{2024 + i // 12}-{i % 12 + 1:02d}", "v": 1 + i} for i in range(24)]}
     assert len(remade("sum12", m)) == 13 and remade("sum12", m)[0]["v"] == 78 and remade("yoy", m)[0]["v"] == 1200, "twelve months, and a year before"

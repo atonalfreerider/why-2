@@ -138,9 +138,10 @@ namespace Why.UI
                 }),
                 Section("The rules, under the Big Bang", new[]
                 {
-                    Row("A question", "a click goes near it, to the shapes that answer it and their formulas"),
+                    Row("A question", "a click goes near it, or near one of its large equations: every law has its equation there, and its name"),
                     Row("Left  Right", "go near a question, then on to the next; Esc or Down: back to the whole"),
-                    Row("A piece", "one law: a click opens its card, with what it said and what was measured"),
+                    Row("An equation", "one law: a click opens its card, with what it said and what was measured"),
+                    Row("Drag   Wheel", "pull the drawing along, come nearer; Esc: back to the whole"),
                     Row("Go there", "on that card: to the place on the clock where the law began to rule"),
                 }),
             });
@@ -157,14 +158,17 @@ namespace Why.UI
             fade = new UiFade(root.gameObject, 0, 7f, true);
         }
 
-        /// <summary>What the red blades and wedges of the clock are.</summary>
-        static (string heading, (string key, string action)[] rows) SpaceSection() => Section("Space inside space (red)", new[]
+        /// <summary>How far the hand of the clock turns while our own matter comes to fill a tenth of the space, until the Earth forms and after it.</summary>
+        public const int DegreesToTheEarth = 6, DegreesAfterIt = 17;
+
+        /// <summary>What the red blades of the clock are, and our own line.</summary>
+        static (string heading, (string key, string action)[] rows) SpaceSection() => Section("Sizes of space (red)", new[]
         {
-            Row("A blade", "space up to a size we know, from all we can see down to you"),
-            Row("A wedge", "the small bright spot on one thing is the whole of the next, enlarged"),
-            Row("A rib", "three across each wedge, each ten times wider: a thousand from blade to blade"),
-            Row("Swings out", "our own zooming in: tenfold every 7 degrees of the clock until the Earth forms, then every 17"),
-            Row("Grows", "space itself: 1,100 times since the first light, now a tenth more every 1.4 billion years"),
+            Row("A blade", "space as wide as something we know, from all we can see down to you; each a thousand times wider than the next"),
+            Row("Its way", "what is far runs with us at first, then falls behind: its light left long ago"),
+            Row("Where it leaves", $"our own matter filled as much space then: ten times less every {DegreesToTheEarth} degrees of the clock until the Earth forms, then every {DegreesAfterIt}"),
+            Row("The red thread", "our own matter, from the Big Bang to the Earth and to you"),
+            Row("A grey line", "from a thing to the moment when our own matter was that thing")
         });
 
         /// <summary>The third column of the universe: the present and its three ways to see.</summary>

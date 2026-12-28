@@ -417,6 +417,7 @@ namespace Why.Frontier
                 x = middle + Mathf.Sign(x - middle) * Mathf.Max(Mathf.Abs(x - middle), reach + 8 + half);
             }
 
+            if (stage.Moat.Any && !ChainRoot.Upright) x = stage.Beside(x, half, y - 6, y + 2 * tall + 6);
             x = Mathf.Max(x, 12 + half);
             for (int n = 0; n < 4; n++)
             {

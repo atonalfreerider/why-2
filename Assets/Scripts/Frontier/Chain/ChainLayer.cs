@@ -29,6 +29,12 @@ namespace Why.Frontier
         /// <summary>How near a click must come on a wide screen, px of one 1080 high; and a finger to a crown that has its name, and to one without: 44 points and less.</summary>
         const float Near = 12, NearNamed = 81, NearNameless = 34;
 
+        /// <summary>Below this light a crown has stepped back: it can still be clicked, but says nothing when pointed at.</summary>
+        const float Dark = 0.2f;
+
+        /// <summary>Whether pointing at a thing says nothing: it stands in the dark.</summary>
+        internal static bool Quiet(int node) => ChainState.Glow[node] < Dark;
+
         /// <summary>Names at the first glance on a screen held upright.</summary>
         const int NamedTall = 6;
 
@@ -76,6 +82,8 @@ namespace Why.Frontier
             {
                 int i = n.Index;
                 picks[i] = Of(n, n.name);
+                // no name calls itself up for a crown that stands in the dark
+                picks[i].Named = () => Quiet(i);
                 FrontierPicks.Add(this, picks[i], Near, 0, float.PositiveInfinity, () => ChainState.Glow[i] > 0.05f, Mode.Why);
                 // a finger takes the nearest that has its name, else the nearest
                 FrontierPicks.Add(this, picks[i], NearNamed, 0, float.PositiveInfinity, () => ChainRoot.Upright && Named(i), Mode.Why);

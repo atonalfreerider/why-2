@@ -111,10 +111,6 @@ namespace Why.UI
 
         Vector2 laidOutSize, brandSize;
         string titleName = "", titleSentence = "", titleWhen;
-        bool atStop;
-
-        /// <summary>At a stop on the way down the sizes of space the title says that, and no time.</summary>
-        const string SizesName = "Sizes of space", SizesSentence = Why.Matter.SpaceNames.HowToRead;
         int laidOutVersion = -1;
         float titleWidth = TitleWidth, sentenceWidth = TitleWidth, titleRow = TitleRowY, titleHeight = 24, subtitleRow = SubtitleRowY, subtitleTwoLines, subtitleThreeLines;
         float legendBottomWithBar = HudKit.Margin, legendBottomAlone = HudKit.Margin;
@@ -158,11 +154,11 @@ namespace Why.UI
             // built while active so every text can be measured; the fades are created afterwards. The track first: its shade
             // lies under the other words
             FrontierShown = false;
-            if (Universe) track = new HudTimeTrack(content, root.Focus, GraphRoot.OpenScene);
+            if (Universe) track = new HudTimeTrack(content, (p, s) => Choose(p, s), GraphRoot.OpenScene);
             BuildTitle(content);
             float stackTop = BuildTopButtons(content);
             legend = new HudLegend(content);
-            if (track == null) presetBar = new HudPresetBar(content, p => root.Focus(p));
+            if (track == null) presetBar = new HudPresetBar(content, p => Choose(p));
             // the graph's labels keep out from under the track or bar while it shows (it fades out for the tour)
             RectTransform way = track != null ? track.Rect : presetBar.Rect;
             LabelSystem.KeepClear(way);
@@ -199,6 +195,14 @@ namespace Why.UI
         }
 
         // ------------------------------------------------------------------ building
+
+        /// <summary>A view chosen on the bar or the track. On an upright screen an open card of a rule would lie over it, the same view
+        /// chosen anew as well: it goes.</summary>
+        void Choose(ViewPreset p, float seconds = 2.2f)
+        {
+            if (ScreenLayout.IsPortrait) Laws.LawDesk.Show(null);
+            root.Focus(p, seconds);
+        }
 
         /// <summary>
         /// The view's title block: brand, title and subtitle on a panel that grows with them (the subtitle in full text color,
@@ -267,7 +271,7 @@ namespace Why.UI
             bool subtitled = presetSubtitle.text.Length > 0;
             float row = subtitleRow - (Universe && titleWhen != null && presetTitle.text == titleName ? WhenRise : 0);
             Vector2 sub = subtitled ? HudKit.Measure(presetSubtitle, presetSubtitle.text, wide) : Vector2.zero;
-            if (!atStop) sub.y = Mathf.Min(sub.y, ScreenLayout.IsPortrait ? subtitleThreeLines : subtitleTwoLines); // at a stop nothing is cut
+            sub.y = Mathf.Min(sub.y, ScreenLayout.IsPortrait ? subtitleThreeLines : subtitleTwoLines);
             HudKit.PlaceTopLeft(presetSubtitle.rectTransform, TitlePad, TitlePad + row, new Vector2(Mathf.Max(sub.x, 1), Mathf.Max(sub.y, 1)));
 
             float width = Mathf.Max(brandSize.x, Mathf.Max(title, sub.x)) + 2 * TitlePad;
@@ -411,21 +415,8 @@ namespace Why.UI
             }
 
             if (track != null) FollowFrontier(tour);
-            FollowStop(tour);
             HandleKeys(tour);
             HandleClicks(tour);
-        }
-
-        /// <summary>The heading follows the camera to a stop among the sizes of space and back, and the line of time steps back there.</summary>
-        void FollowStop(bool tour)
-        {
-            if (track != null) track.Hush = Why.Matter.SpaceStop.Shown;
-            bool stop = Universe && !FrontierShown && !tour && Why.Matter.SpaceStop.Here;
-            if (stop == atStop) return;
-            atStop = stop;
-            if (root.CurrentPreset == null) return;
-            SetTitle(root.CurrentPreset);
-            titleFade.Replay();
         }
 
         /// <summary>
@@ -565,7 +556,7 @@ namespace Why.UI
         void FollowTier()
         {
             if (root.Rig.UserActive) wandered = true;
-            // "The rules" is no moment on the line: all three tiers hang there, however one turns the fan
+            // "The rules" is no moment on the line, and has words of its own there
             if (root.CurrentPreset != null && root.CurrentPreset.Id == Why.Laws.RootsFrame.View)
             {
                 legend.SetTier(-1);
@@ -714,7 +705,6 @@ namespace Why.UI
         {
             (titleName, titleSentence) = Words(preset);
             titleWhen = Universe ? HudTimeTrack.When(preset) : null;
-            if (atStop) (titleName, titleSentence, titleWhen) = (SizesName, SizesSentence, null);
             presetTitle.text = titleName;
             presetSubtitle.text = titleSentence;
             LayoutTitle();
@@ -924,24 +914,21 @@ namespace Why.UI
             if (along <= 0) return false;
             GraphWarp.Inverse(ray.GetPoint(along), out float u, out float rho);
             if (u < MatterLayout.EndArc || rho < -0.15f) return false;
-            float envelope = scale.EnvelopeAt(u);
-            if (rho > 1.25f * envelope) return false;
             rho = Mathf.Max(rho, 0);
+            if (!scale.Holds(u, rho)) return false;
 
             double log10Radius = scale.Log10Radius(u, rho);
-            double log10Scale = Math.Log10(Math.Max(scale.MetresPerUnit(u, rho), 1e-300));
+            double log10Scale = scale.Log10MetresPerUnit(u, rho);
             double log10Years = Math.Log10(Math.Max(MatterScale.YearsPerUnit(u), 1e-300));
-            MatterScale.Knot region = scale.Region(u, rho);
-            bool beyond = log10Radius > scale.Log10UniverseRadius(u);
 
             heading = Power(log10Radius) + " m from our own place";
             string when = DeepTime.FormatYearsAgo(DeepTime.YearsAgo(u), root.Context.NowYear).ToUpperInvariant();
-            metaText = when + "    " + (beyond ? "BEYOND THE OBSERVABLE UNIVERSE" : "INSIDE: " + region.Name.ToUpperInvariant());
+            metaText = when + "    " + "INSIDE: " + scale.Inside(scale.SizeAt(u, rho)).ToUpperInvariant();
 
             body = "1 unit of the graph outward = " + Power(log10Scale) + " m\n" +
                    "1 unit along the clock = " + Power(log10Years) + " years";
 
-            // the blade under the cursor as it is drawn (the matter's collapse into our lineage's bodies included): the area a
+            // the blade under the cursor as it is drawn: the area a
             // pixel covers of it and how long its facets are there, as the legend says it. By the readout's rule: never in a
             // headset or while the graph grows from the Big Bang (Readable), and only where the blade under the cursor shows
             // (Shows: the view, the lens and the blades' own fades there)
@@ -949,11 +936,7 @@ namespace Why.UI
             if (blades != null && blades.Readable && blades.Read(root.Rig.Cam, screen, out SpaceLod.Reading here) && blades.Shows(here))
             {
                 body += "\n" + SpaceLod.Describe(here, false, true) +
-                        "\nmatter here lies " + Power(here.ComovingLog10) + " m from us today, on the blade of 10^" + here.CrestDecade + " m";
-            }
-            else if (beyond)
-            {
-                body += "\nno blades: beyond the observable universe";
+                        "\non the blade of 10^" + here.Log10Size.ToString("0", System.Globalization.CultureInfo.InvariantCulture) + " m";
             }
 
             return true;

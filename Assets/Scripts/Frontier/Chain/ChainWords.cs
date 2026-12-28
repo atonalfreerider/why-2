@@ -84,7 +84,8 @@ namespace Why.Frontier
                 return past;
             }
 
-            if (FrontierState.Lens == Lens.People && !asked) return First;
+            // the line of the people goes with their lights: without them one sees the Tree as one came to it
+            if (FrontierState.Lens == Lens.People && !ChainFolkLayer.Asked) return First;
             return FrontierState.Lens == Lens.Future && ChainRoot.Upright ? Touch : Lines[(int)FrontierState.Lens];
         }
 
@@ -137,15 +138,11 @@ namespace Why.Frontier
         /// <summary>Where the past is known for.</summary>
         internal static string Place(ChainNet net) => net.Moments[net.Now].land == "USA" ? "United States" : "the world";
 
-        /// <summary>Something was picked once: the first sentence has done its work.</summary>
-        static bool asked;
-
         internal static void Forget()
         {
-            asked = Aside = false;
+            Aside = false;
             pastOf = -1;
             Before.Clear();
-            ChainState.PickedChanged += () => asked |= ChainState.Picked != null;
         }
 
         // ---------------------------------------------------------------- names

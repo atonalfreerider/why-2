@@ -120,3 +120,15 @@ Tested with the clock set back ([RESULT.md](../../Tools/laws/clock/RESULT.md)) o
 - Gold on the unlikely roads brighter than the broad road: "it tempts me to the wrong reading".
 - A number that changed without the thing that changed it: "I did not see what she had done".
 - Helpers that seem to make somebody richer: nobody has followed a life with them.
+
+## Trend lines, promises, forecasters and ideas (28 December 2026)
+
+- "Machines' abilities go on at the pace of the last year" as something tested. On the few past cases there are, that rule missed more than "as now" (`Tools/laws/now/first-run.txt`). The fastest lines (longest task, words worked through, income of the youngest firms) carry half of what the law alone foretells, because about half of such jumps came before; even so the middles are probably too high.
+- "A machine works 77 hours by itself in June": 77 is our middle for one test at one half of the tries, with a range from 40, where it stands now, to 357. (146 was the law alone, before the ranges were found too sure: `Tools/laws/now/PLAN.md`, change 31.) Above 16 hours METR itself calls its numbers very uncertain. The older and the harder set of its tests must not be mixed (at four in five tries: 1,320 minutes on the one, 326 on the other).
+- "AI has cost so many jobs" from the count of job cuts that name AI: some of it is a new name for old cuts, and of the firms that use AI 87 of 100 say their headcount did not change.
+- One rate for "how many promises technology firms keep", a ranking of firms or groups by it, anything on promises to go to the stock exchange, or that these are all promises: 68 were read and followed, 31 were there in time (`Tools/laws/now/data/promises.json`).
+- That fame makes a forecaster: the grade follows the counted result only (`Tools/laws/now/FORECASTERS.md`), and what somebody counted at home comes out better than what others count.
+- "The best forecasters saw these machines coming": they gave it less than the experts did, and both gave too little.
+- "The first one wins", "ten thousand hours make the master", "the child who waited for the second sweet", "the pose of power", "from good to great", "debt over 90 of 100 stops growth": tested, and they fell. They may be named only as fallen (`Tools/laws/wins/IDEAS.md`).
+- That an idea with a good grade makes anybody win: most tests show that two things go together, most are American, and many were read only as the authors' own summary.
+- "Our recipe finds the firms that will win": nine praised traits taken together found as many winners as losers (`Tools/laws/wins/RESULT.md`).

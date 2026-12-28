@@ -169,7 +169,7 @@ namespace Why.UI
             first.Reach = last.Reach = portrait ? 8 : 3;
             // on a phone the row runs from margin to margin
             // where years can be stood side by side, the word for that takes the line's end
-            width = portrait ? size.x - 2 * HudKit.PortraitMargin - 118 - (stops != null ? 52 : 0) : 440;
+            width = portrait ? size.x - 2 * HudKit.PortraitMargin - 118 - (stops != null ? 69 : 0) : 440;
             float bottom = portrait ? safeBottom + 6 : 8;
             bar.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(portrait ? -3 : 0, bottom), new Vector2(width + 128, 40));
             const float y = 12;
@@ -317,7 +317,8 @@ namespace Why.UI
             if (ScreenLayout.IsPortrait && where == "United States") where = "U.S.";
             if (place.text != where) place.text = where;
             // a line under the name (a new land) needs room on a phone, or it would lie on the button below
-            if (ScreenLayout.IsPortrait) large.anchoredPosition = new Vector2(large.anchoredPosition.x, foot + (where.IndexOf('\n') >= 0 ? 24 : 0));
+            // (and it goes up over the levers of power with the question, or its note would lie on their last word)
+            if (ScreenLayout.IsPortrait) large.anchoredPosition = new Vector2(large.anchoredPosition.x, foot + FrontierLeverRow.High * Mathf.SmoothStep(0, 1, FrontierLeverRow.Up) + (where.IndexOf('\n') >= 0 ? 24 : 0));
             // today the year is not written over it: the row's own word says it, and a law's way in stands there
             figure.enabled = note.enabled = !now || where.Length == 0;
             // with all years side by side no one year is written large

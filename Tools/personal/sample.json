@@ -195,6 +195,22 @@
         {"name": "Leading chips and memory", "sure": 2027.5, "until": 2029, "stand": "no", "how": "", "text": "A handful of firms; new halls open within a few years."}
       ]
     },
+    "half": {
+      "title": "The next six months",
+      "answer": "**Alex Mercer is made up.** What a machine can do from afar gets cheap first; what needs somebody in the room, with a name under it, lasts longer.",
+      "lead": "What runs and what stands still. The thick mark is the middle, the bar holds 80 of 100.",
+      "lines": [
+        { "id": "metr-50-nov", "by": 0.016666667, "unit": "hours", "name": "Longest task a machine finishes half of the time", "so": "Do not sell hours of making." },
+        { "id": "rli", "name": "Paid remote projects a machine does well enough", "so": "What is judged from a file goes first." },
+        { "id": "us_firms_ai_now", "name": "American firms that use AI", "so": "They follow slowly. The gap is the work." }
+      ],
+      "voices": [ { "who": "Survey of Professional Forecasters", "record": "best tested on the American economy", "says": "Unemployment 4.2 in spring." } ],
+      "worlds": { "title": "Does the plan hold elsewhere?", "lead": "The same plans in other worlds.", "head": "World", "plans": ["two-legs", "job", "product"], "lives": 400,
+        "rows": [ { "name": "As counted so far" }, { "name": "Half as many say yes", "times": { "ways.help.yesWarm": 0.5 } }, { "name": "A slump begins now", "times": { "world.slumpShare": 20 } } ] },
+      "ideas": [ { "id": "habit-of-buyers", "so": "A small fee each month is worth more than one large bill." }, { "id": "first-mover", "so": "Being first protects nobody." } ],
+      "months": [ { "when": "January", "do": "Ask twenty people.", "how": "One sentence, one price.", "sign": "twenty asked." }, { "when": "June", "do": "Read what came.", "how": "Write down where you misjudged." } ],
+      "signs": [ { "id": "paid-projects", "then": "Offer only what needs you there." }, { "id": "jobless-45", "then": "Any steady contract before a better one." } ]
+    },
     "gatesTitle": "Narrow places within reach",
     "gatesLead": "What one person can hold is a seat beside a narrow place, for a time, because they are early, trusted and can show a result.",
     "gates": [

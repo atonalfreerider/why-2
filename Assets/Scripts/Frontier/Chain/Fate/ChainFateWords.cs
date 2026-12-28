@@ -180,7 +180,7 @@ namespace Why.Frontier
             string pace = like.pace ?? "";
             s.Append(pace.StartsWith("very fast", StringComparison.Ordinal) ? "grew very fast" : pace.StartsWith("fast", StringComparison.Ordinal) ? "grew fast" : pace.StartsWith("growing", StringComparison.Ordinal) ? "kept growing" : pace.StartsWith("flat", StringComparison.Ordinal) ? "hardly grew" : "shrank");
             if (like.losses > 0) s.Append(like.losses >= 3 ? ", lost money for years" : ", lost money lately");
-            return s.Append(like.deep ? " and had a deep moat.\n" : " and had no deep moat.\n").ToString();
+            return s.Append(like.deep ? " and had a moat that was \u2248\u00A0deep.\n" : " and had a moat that was \u2248\u00A0not deep, or none.\n").ToString();
         }
 
         /// <summary>Years that were judged: whole ones from two on.</summary>

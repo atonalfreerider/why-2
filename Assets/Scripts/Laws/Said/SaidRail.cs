@@ -34,7 +34,7 @@ namespace Why.Laws
 
         public void Show(SaidBook.Plate p) => plate = p;
 
-        static Image Block(Transform parent, string name, Color color)
+        internal static Image Block(Transform parent, string name, Color color)
         {
             Image image = UiFactory.Rect(parent, name).gameObject.AddComponent<Image>();
             image.color = color;
@@ -42,7 +42,7 @@ namespace Why.Laws
             return image;
         }
 
-        static TextMeshProUGUI Words(Transform parent, string name, float size, Color color)
+        internal static TextMeshProUGUI Words(Transform parent, string name, float size, Color color)
         {
             TextMeshProUGUI t = FrontierUi.Bare(HudKit.Line(parent, name, "", size, color, FontStyles.Normal, TextAlignmentOptions.TopLeft));
             t.textWrappingMode = TextWrappingModes.Normal;
@@ -50,7 +50,7 @@ namespace Why.Laws
         }
 
         /// <summary>A square stood on its corner: the stones of the rail.</summary>
-        static Image Diamond(Transform parent, string name, Color color)
+        internal static Image Diamond(Transform parent, string name, Color color)
         {
             Image image = Block(parent, name, color);
             image.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
@@ -107,7 +107,7 @@ namespace Why.Laws
                 else
                 {
                     float s = 2 * share - 1;
-                    u = Mathf.Clamp01(ours + 0.045f * s);
+                    u = Mathf.Clamp01(ours + 0.012f * s);
                 }
 
                 // loose: a little up and down, each tilted its own way
@@ -158,7 +158,7 @@ namespace Why.Laws
                 h += size.y + 6;
             }
 
-            string verdict = p.came == null ? "" : p.nearer == true ? "We were nearer than the simple guess." : "We were not nearer than the simple guess.";
+            string verdict = p.came == null ? "" : p.nearer == null ? "Neither was nearer than the other." : p.nearer == true ? "We were nearer than the simple guess." : "We were not nearer than the simple guess.";
             h += Line(nearer, verdict, h);
             float Line(TextMeshProUGUI t, string text, float at)
             {

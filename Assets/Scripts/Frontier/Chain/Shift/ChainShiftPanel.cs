@@ -52,6 +52,11 @@ namespace Why.Frontier
         RectTransform canvas, foot, block, column, links, keep;
         UiFade footFade, blockFade, columnFade, linksFade;
         FrontierWord open, way, before, after, leave;
+
+        /// <summary>How high from the foot of the canvas the words at the right reach on a wide screen, whether they stand there yet or not.</summary>
+        internal static float FootTop { get; private set; }
+        /// <summary>How far from the top of the canvas the rows of what pushes a picked thing reach, under its card; 0: none are shown.</summary>
+        internal static float Rows { get; private set; }
         TextMeshProUGUI called, side, pace, moat, count, title, number;
         RectTransform sideMark;
         readonly RectTransform[] sides = new RectTransform[3];
@@ -399,6 +404,7 @@ namespace Why.Frontier
 
             if (span.to == 0 || span.coming || !may || ChainShift.Why == Pushing.Held || ChainShift.Why == Pushing.Step)
             {
+                if (pointed != null && ChainShift.Why == Pushing.Pointed) ChainShift.Hush();
                 pointed = null;
                 left = 0;
                 return;
@@ -704,34 +710,48 @@ namespace Why.Frontier
             for (int i = 0; i < sides.Length; i++) sides[i].Place(new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(x + 6 + 15 * i, -y), new Vector2(12, 12));
             open.Place(x + Marks, y);
             way.Place(upright ? m : size.x - m - way.Fit(), y - 27);
+            FootTop = upright ? 0 : size.y - y + 27 + 14;
         }
 
-        /// <summary>Beside each other, with room between; who does not fit stays away, and the heading with them if nobody does.</summary>
-        static bool Along(Whose w, float x, float y, float end)
+        /// <summary>
+        /// Beside each other, with room between, and how many lines that took: none if nobody fits, and then the heading stays away too.
+        /// Who does not fit goes to a next line, so far below, where there may be more than one; else stays away.
+        /// </summary>
+        static int Along(Whose w, float x, float y, float end, float next = 0)
         {
-            if (!w.Head.gameObject.activeSelf) return false;
+            if (!w.Head.gameObject.activeSelf) return 0;
             float wide = Mathf.Max(42, HudKit.Measure(w.Head, w.Head.text).x);
             HudKit.PlaceTopLeft(w.Head.rectTransform, x, y - 13, new Vector2(wide + 2, 26));
             x += wide + 12;
-            bool any = false;
+            float from = x;
+            int lines = 0;
             foreach (FrontierWord n in w.Names)
             {
                 if (!n.Rect.gameObject.activeSelf) continue;
                 n.Text.fontSize = 15;
                 float to = n.Place(x, y);
-                if (!any && to > end)
+                if (lines > 0 && to > end && next > 0)
+                {
+                    lines++;
+                    y += next;
+                    to = n.Place(from, y);
+                }
+                else if (lines == 0 && to > end)
                 {
                     n.Text.fontSize = FrontierUi.Small;
                     to = n.Place(x, y);
                 }
 
-                if (to > end + (any ? 0 : 10)) n.Show(false);
-                else any = true;
-                x = to + 20;
+                if (to > end + (lines > 0 ? 0 : 10)) n.Show(false);
+                else
+                {
+                    lines = Mathf.Max(lines, 1);
+                    x = to + 20;
+                }
             }
 
-            if (!any) w.Head.gameObject.SetActive(false);
-            return any;
+            if (lines == 0) w.Head.gameObject.SetActive(false);
+            return lines;
         }
 
         void LayWide(Vector2 at)
@@ -755,7 +775,7 @@ namespace Why.Frontier
             y += pace.text.Length > 0 ? box.y + 24 : 14;
             foreach (Whose w in whose)
             {
-                if (Along(w, x, y, x + 520)) y += 26;
+                if (Along(w, x, y, x + 520) > 0) y += 26;
             }
 
             // short lines: beside a long one the tree has no room
@@ -811,9 +831,13 @@ namespace Why.Frontier
             float room = end - (past ? 142 : 0);
             count.gameObject.SetActive(true);
             pace.fontSize = Name;
+            // the names end before the year or the world, which stand large at the right
             for (int k = whose.Length - 1; k >= 0; k--)
             {
-                if (Along(whose[k], m, y, room)) y -= Line;
+                int lines = Along(whose[k], m, y, end - 142, Line);
+                // once more, so much higher as it took further lines
+                if (lines > 1) Along(whose[k], m, y - (lines - 1) * Line, end - 142, Line);
+                y -= lines * Line;
             }
 
             y += 10;
@@ -880,6 +904,7 @@ namespace Why.Frontier
         {
             ChainNet.Node main = FrontierHud.Shown && FrontierMode.Now == Mode.Why && ChainState.Shock == null && ChainScene.Now == Scene.None && !ChainShift.Barred ? ChainState.Main : null;
             linksFade.Show(main != null && pushed.Count > 0 && linked == main && ChainReasons.Foot > 0);
+            Rows = main != null && linked == main && pushedHeads.Count > 0 ? ChainReasons.Foot + (upright ? 12 : 22) + 24 * pushedHeads.Count - 11 : 0;
             if (main == null || main == linked) return;
             linked = main;
             links.gameObject.SetActive(true);
@@ -899,10 +924,17 @@ namespace Why.Frontier
                     if (!net.Today && (p.from < from || p.to > to || from <= 0) || many == 2) continue;
                     ChainShift.Whom(p, k == 0, some);
                     if (!some.Contains(main)) continue;
-                    if (many++ == 0) pushedHeads.Add(head = Text(links, k == 0 ? "Up" : "Down", FrontierUi.Small, FrontierUi.Quiet, TextAlignmentOptions.Left));
+                    if (many++ == 0)
+                    {
+                        pushedHeads.Add(head = Text(links, k == 0 ? "Up" : "Down", FrontierUi.Small, FrontierUi.Quiet, TextAlignmentOptions.Left));
+                        // no name of the tree runs through these rows
+                        LabelSystem.KeepClear(head.rectTransform);
+                    }
+
                     holds &= k == 1 && ChainShift.HoldsBack(p);
                     head.text = k == 0 ? "Pushed up by" : holds ? "Held back by" : "Pushed down by";
                     pushed.Add(new FrontierWord(links, k == 0 ? "Up" : "Down", ChainShiftWords.Call(p) + " ›", FrontierUi.Small, FrontierUi.Plain, () => Hold(p)) { Reach = 4 });
+                    LabelSystem.KeepClear(pushed[pushed.Count - 1].Rect);
                 }
             }
 

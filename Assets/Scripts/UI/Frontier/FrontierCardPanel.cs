@@ -25,6 +25,9 @@ namespace Why.UI
 
         const int MaxRows = 8, MaxActs = 3, MaxWords = 60;
 
+        /// <summary>So far over its card a land's lowest shore stands on a phone; so much farther off the camera steps for a tall one.</summary>
+        const float Clear = 24, StepBack = 1.35f;
+
         /// <summary>Seconds between two askings while the year runs.</summary>
         const float AskEvery = 0.2f;
 
@@ -63,6 +66,9 @@ namespace Why.UI
 
         /// <summary>Where a card starts on a narrow screen: over the row at the foot, which stands higher where it has two lines.</summary>
         float foot => footed + (FrontierMode.Now == Mode.Next ? NextBar.RowExtra : 0);
+
+        /// <summary>The same for whoever else comes up from below on a narrow screen.</summary>
+        public static float From { get; private set; }
 
         int flights;
         Vector2 canvas;
@@ -195,7 +201,14 @@ namespace Why.UI
                 sincePick = 0;
                 framed = unfolded = false;
             };
-            FrontierState.LensChanged += _ => asked = false;
+            FrontierState.LensChanged += _ =>
+            {
+                asked = false;
+                // under another lens the card may be taller: on a phone what it speaks of is looked for anew
+                if (!portrait) return;
+                framed = false;
+                sincePick = 0;
+            };
         }
 
         public void Layout(Vector2 size, bool isPortrait, float safeBottom)
@@ -522,6 +535,7 @@ namespace Why.UI
             open = want && told && asked && ReferenceEquals(pick, FrontierState.Picked);
             shown = Mathf.MoveTowards(shown, open ? 1 : 0, dt * (open ? 4.5f : 7));
             sincePick += dt;
+            From = foot;
             Covers = portrait && shown > 0;
             Reaches = Covers ? foot + height : 0;
             if (flights != FrontierPlaces.Flights)
@@ -617,6 +631,11 @@ namespace Why.UI
                 by = Mathf.Max(by, East(rig, scale, pick.Zone, at, wide) - at.xMin + (wide ? 64 : 24));
                 Aside(rig, scale, Mathf.Min(MostAside + (wide ? Mathf.Max(0, at.width - Width) : 0), by));
             }
+            else if (portrait && FrontierMode.Now == Mode.Where && pick != null && pick.Kind == "zone" && open && !framed && sincePick > 0.9f && still && !PointerInput.Pressed && seen)
+            {
+                framed = true;
+                Uncover(rig, scale, at);
+            }
             else if (open && !clear && !framed && sincePick > 0.9f && still && p.z < 2.5f * rig.Pose.Distance && !PointerInput.Pressed && seen)
             {
                 framed = true;
@@ -626,16 +645,7 @@ namespace Why.UI
                 if (portrait && FrontierMode.Now != Mode.Where) pose.Target += rig.Cam.transform.up * ((thing.y - 0.5f * (at.yMax + canvas.y - Head)) * unit * p.z);
                 else if (portrait) pose.Target = FrontierPlaces.Lift(rig, pose, pick.World, 0.5f * (at.yMax - Head) * unit);
                 else pose.Target += rig.Cam.transform.right * ((thing.x - canvas.x * 0.55f) * unit * p.z);
-                // from far off a tall card would push the look past the last land, and the present would be left altogether
-                Vector3 over = FrontierRoot.ToFrontier(pose.Target);
-                over.z = Mathf.Clamp(over.z, -5.5f, 5.5f);
-                pose.Target = FrontierRoot.ToWorld(over);
-                CameraPose before = rig.Pose, after = FrontierRoot.Fly(rig, pose, 0.9f);
-                if (portrait && FrontierMode.Now == Mode.Where)
-                {
-                    if (down == null || !Still(before, up)) down = before;
-                    up = after;
-                }
+                Draw(rig, pose);
             }
 
             edge.enabled = thread.enabled = ends.enabled = ring.enabled = tie > 0;
@@ -665,6 +675,73 @@ namespace Why.UI
             c.a = tie;
             ring.color = c;
             ring.rectTransform.Place(Vector2.zero, new Vector2(0.5f, 0.5f), thing, ring.rectTransform.sizeDelta);
+        }
+
+        /// <summary>Flies to where the card leaves its thing free, and on a phone's map remembers the way back.</summary>
+        void Draw(CameraRig rig, CameraPose pose)
+        {
+            // from far off a tall card would push the look past the last land, and the present would be left altogether
+            Vector3 over = FrontierRoot.ToFrontier(pose.Target);
+            over.x = Mathf.Clamp(over.x, -7.5f, 8.5f);
+            over.z = Mathf.Clamp(over.z, -5.5f, 5.5f);
+            pose.Target = FrontierRoot.ToWorld(over);
+            CameraPose before = rig.Pose, after = FrontierRoot.Fly(rig, pose, 0.9f);
+            if (!portrait || FrontierMode.Now != Mode.Where) return;
+            if (down == null || !Still(before, up)) down = before;
+            up = after;
+        }
+
+        /// <summary>
+        /// On a phone a land stands wholly between its card and the head of the page. The map is moved no farther than that asks, and the
+        /// camera steps back a little where the land is higher than what the card leaves free.
+        /// </summary>
+        void Uncover(CameraRig rig, float scale, Rect at)
+        {
+            if (!Ends(rig, scale, pick.Zone, out Vector3 south, out float lowest, out float highest)) return;
+            float low = at.yMax + Clear, high = canvas.y - FrontierReadout.HeadFoot, middle = 0.5f * canvas.y;
+            if (lowest >= low && highest <= high) return;
+            float back = Mathf.Clamp((highest - lowest) / Mathf.Max(1, high - low), 1, StepBack);
+            // from farther off everything draws toward the middle of the screen
+            float shore = middle + (lowest - middle) / back, top = middle + (highest - middle) / back;
+            // the foot first: what is under the card is not seen at all, while the head of the page is only words
+            float by = shore < low ? low - shore : -Mathf.Clamp(top - high, 0, shore - low);
+            if (back < 1.01f && Mathf.Abs(by) < 4) return;
+            CameraPose pose = rig.Pose;
+            pose.Distance *= back;
+            pose.Target = FrontierPlaces.Lift(rig, pose, south, (shore + by - middle) * scale / FrontierRoot.PixelsAtOne);
+            Draw(rig, pose);
+        }
+
+        /// <summary>How low and how high on the screen a land reaches (canvas units), and its lowest place in the world.</summary>
+        bool Ends(CameraRig rig, float scale, int zone, out Vector3 south, out float lowest, out float highest)
+        {
+            const int places = 24;
+            FrontierLand land = FrontierRoot.Land;
+            south = default;
+            lowest = float.MaxValue;
+            highest = float.MinValue;
+            for (int i = 0; i < land.Tiles.Count; i++)
+            {
+                if (land.Tiles[i].Zone != zone) continue;
+                float half = land.Tiles[i].half * land.Grow(i);
+                for (int y = 0; y < places; y++)
+                {
+                    for (int x = 0; x < places; x++)
+                    {
+                        Vector2 m = half * new Vector2((x + 0.5f) / places * 2 - 1, (y + 0.5f) / places * 2 - 1);
+                        if (land.Rank(i, m, false).y < 0) continue;
+                        Vector3 world = FrontierRoot.ToWorld(land.Point(i, m)), p = rig.Cam.WorldToScreenPoint(world);
+                        if (p.z <= 0) continue;
+                        float on = p.y / Mathf.Max(scale, 1e-4f);
+                        highest = Mathf.Max(highest, on);
+                        if (on >= lowest) continue;
+                        lowest = on;
+                        south = world;
+                    }
+                }
+            }
+
+            return highest >= lowest;
         }
 
         /// <summary>
@@ -784,9 +861,10 @@ namespace Why.UI
 
             here.Sort((a, b) => b.Steps.CompareTo(a.Steps));
             double first = Followers(here[0]), people = FrontierRoot.Land.Population(pick.Zone, FrontierState.Today) * 1000;
-            int each = Mathf.RoundToInt((float)(people / first));
-            card.Text = here[0].Name + (each < 1 ? " has more followers than this land has people." :
-                each == 1 ? " has about as many followers as this land has people." : " has one follower for every " + each + " people here.");
+            double each = people / first;
+            card.Text = here[0].Name + (each < 0.8 ? " has more followers than this land has people." :
+                each <= 1.25 ? " has about as many followers as this land has people." :
+                " has one follower for every " + each.ToString(each < 2.5 ? "0.0" : "0", CultureInfo.InvariantCulture) + " people here.");
             for (int i = 0; i < Mathf.Min(Most, here.Count); i++)
                 card.Row(here[i].Name, FrontierLaw.Short(Followers(here[i]), 3), (float)(Followers(here[i]) / first), FrontierLaw.Attention);
             card.Source = FrontierCards.For(here[0])?.Source;

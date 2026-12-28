@@ -134,7 +134,7 @@ namespace Why.UI
 
         /// <summary>So long all must have rested before it first comes, and so long it waits for a name that stays away, s.</summary>
         const float Comes = 0.4f, Patience = 2.5f;
-        float whoFoot, sheetTop, nameWide, moreAt, looks, end, endGoal, push, pushTo = -1, pushMost, glide, grabbed, share, filled, levelOn, columnX, stopLit;
+        float whoFoot, sheetTop, moreAt, looks, end, endGoal, push, pushTo = -1, pushMost, glide, grabbed, share, filled, levelOn, columnX, stopLit;
         Reason held, last;
 
         // what the pointer is over, and the one that was picked when the button went down
@@ -1068,8 +1068,6 @@ namespace Why.UI
             ChainNet.Node n = ChainState.Picked;
             levelFits = n != null && ChainState.Chain.Count > 0 && ChainForm.Now != null;
             if (!levelFits) return;
-            // it ends before the name that may stand beside the thing itself
-            nameWide = upright ? 36 : HudKit.Measure(over, Title).x * 24 / over.fontSize;
             Vector2 On(Vector3 at) => ChainRoot.OnScreen(at, pose) * size.y + 0.5f * size;
             Vector3 Stand(ChainNet.Node of) => ChainForm.Now.Stand(of);
             float right = (upright ? HudKit.PortraitMargin : HudKit.Margin) + Mathf.Max(over.rectTransform.sizeDelta.x, under.rectTransform.sizeDelta.x) + 8;
@@ -1285,10 +1283,12 @@ namespace Why.UI
                 Vector3 at = ChainGpu.Now.At[n.Index], p = OnCanvas(at);
                 float reach = ChainGpu.Now.Reach[n.Index] * ChainRoot.PixelsAtOne / Mathf.Max(0.1f, p.z) / Mathf.Max(1e-4f, canvas.scaleFactor);
                 y = levelAt = Mathf.Round(p.y);
-                x1 = p.x - Mathf.Max(reach + nameWide + 28, upright ? 50 : 130);
+                // it comes close to the thing itself; where a name stands at its height, <see cref="Ends"/> stops it before the name
+                x1 = p.x - Mathf.Max(reach + 24, upright ? 50 : 60);
                 float room = Mathf.Max(over.rectTransform.sizeDelta.x, under.rectTransform.sizeDelta.x);
                 x0 = upright ? HudKit.PortraitMargin : HudKit.Margin;
-                if (!upright && size.y - y < whoFoot + 44) x0 = HudKit.Margin + Words + 24;
+                // beside the card and the rows under it, where the line runs at their height
+                if (!upright && size.y - y < CardFoot + 44) x0 = Mathf.Max(HudKit.Margin + Words, PersonDoor.Right) + 24;
                 if (look) endGoal = Ends(x0 + room, x1, y);
                 end = levelOn <= 0 ? endGoal : Mathf.Lerp(end, endGoal, 1 - Mathf.Exp(-7 * dt));
                 x1 = Mathf.Min(x1, end);
@@ -1298,7 +1298,8 @@ namespace Why.UI
             levelOn = Mathf.MoveTowards(levelOn, on && ChainState.Since > 0.2f ? 1 : 0, 3 * dt);
             bool drawn = levelOn > 0;
             if (level.enabled != drawn) level.enabled = drawn;
-            bool a = drawn && above, b = drawn && below;
+            // upright there is no room beside the card, and it may reach down to the line: the words over it give way
+            bool a = drawn && above && (!upright || size.y - levelAt - 6 - over.rectTransform.sizeDelta.y >= CardFoot), b = drawn && below;
             if (over.gameObject.activeSelf != a) over.gameObject.SetActive(a);
             if (under.gameObject.activeSelf != b) under.gameObject.SetActive(b);
             if (!drawn) return;
@@ -1309,6 +1310,9 @@ namespace Why.UI
             over.rectTransform.Place(Vector2.zero, Vector2.zero, new Vector2(x0, y + 6), over.rectTransform.sizeDelta);
             under.rectTransform.Place(Vector2.zero, new Vector2(0, 1), new Vector2(x0, y - 7), under.rectTransform.sizeDelta);
         }
+
+        /// <summary>How far down the card of the picked one reaches, with the rows that others write under it.</summary>
+        float CardFoot => Mathf.Max(whoFoot, ChainShiftPanel.Rows, PersonDoor.Foot);
 
         /// <summary>How far to the right the line runs at this height until it comes to a name, or to something that is lit.</summary>
         float Ends(float from, float to, float y)
@@ -1335,8 +1339,8 @@ namespace Why.UI
         /// <summary>Under the name of what the pointer is over what that does: known without a click.</summary>
         void PointerLine(float dt)
         {
-            Pick on = FrontierMode.Now == Mode.Why && FrontierHud.Shown && ChainState.Net != null && ChainState.Shock == null && !PointerInput.Pressed ? FrontierPicks.Hovered : null;
-            ChainNet.Node n = on != null && !ReferenceEquals(on, FrontierState.Picked) ? on.Data as ChainNet.Node : null;
+            Pick on = FrontierMode.Now == Mode.Why && FrontierHud.Shown && ChainState.Net != null && ChainState.Shock == null && !PointerInput.Pressed && !FrontierPointer.Mute ? FrontierPicks.Hovered : null;
+            ChainNet.Node n = on != null && !ReferenceEquals(on, FrontierState.Picked) && on.Named?.Invoke() != true ? on.Data as ChainNet.Node : null;
             if (n != null && (!ReferenceEquals(on, hovered) || hoveredIn != ChainState.Net.Now))
             {
                 hovered = on;
@@ -1346,6 +1350,7 @@ namespace Why.UI
             }
 
             pointerFade.Show(n != null && pointed.text.Length > 0);
+            FrontierPointerName.Under = n != null && pointed.text.Length > 0 ? pointerSize : default;
             pointerFade.Tick(dt);
             if (pointerFade.Alpha <= 0) return;
             // under the first letter of the name, wherever the interface puts that

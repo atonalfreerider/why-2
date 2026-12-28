@@ -78,7 +78,6 @@ Shader "Why/Cause"
                 // where the picture is drawn upside down into a texture, up is down in clip space
                 float2 up = float2(1, _ProjectionParams.x);
                 OUT.color = IN.color;
-                OUT.color.a *= 1.0 - _WhyHush;   // at a stop among the sizes of space the line of time steps back
                 OUT.along = IN.b;
                 if (c.w < 1e-3)
                 {

@@ -50,7 +50,10 @@ is a picture of the book and no measurement of nature.
 | [reads/](reads/RESULT.md) | does a model that reads know more than the numbers? No, in none of four questions |
 | [today/](today/README.md) | what the tested laws say from today on about states, firms and the people at their head ([plan](today/PLAN.md)) |
 | [ways/](ways/README.md) | what became of others who went each of sixteen ways, what one ask brings, which places are narrow: the usual shares for [one person](../personal/README.md) |
-| [export.py](export.py), [plates.py](plates.py), [shapes.py](shapes.py), [links.py](links.py) | the book as data, formulas and figures for the app |
+| [now/](now/RESULT.md) | **the next six months**: 148 trend lines of technology, money and work and 59 questions with yes or no, set to 30 June 2027 and to be counted in July ([plan](now/PLAN.md), [whose forecasts came true](now/FORECASTERS.md); `settle.py --due` prints what to look up) |
+| [wins/](wins/IDEAS.md) | why firms, states and persons win: the known ideas with their tests, and our own test on firms and states, whose recipe found nobody ([result](wins/RESULT.md), [plan](wins/PLAN.md)) |
+| [export.py](export.py), [plates.py](plates.py), [shapes.py](shapes.py), [links.py](links.py) | the book as data, its formulas as pictures, and where each of them stands round E8 (`shapes.py --draw DIR` shows it), for the app |
+| `@curve(…, turn=…)` in `eras/<era>.py`, [shown.py](shown.py) | which number of a law can be turned, from where to where, and what stands beside its line (162 laws, 20 with a second line), and the words that find a law; which laws stand first in which view, and where one looks for the value that fits (`SEEK`). [see.py](see.py) draws them all (`--turn --era planets`), [find.py](find.py) asks for the owner's own words |
 
 **Not in the book yet:** chemistry: a safeguard stopped the helper that wrote this era on 27 December 2026; whether and how it comes in is for the owner to say.
 

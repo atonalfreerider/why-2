@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { decides, dice, firstYear, kept, learnt, life, plain, robust, times, walk } from "./paths.mjs";
+import { half, worlds } from "./half.mjs";
 import { ahead } from "./ahead.mjs";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, writeFileSync } from "node:fs";
@@ -46,6 +47,13 @@ const tests = {
       assert(Math.abs(w.lives.filter(l => l.g[10] === "1").length - 100 * w.million) <= 1, w.id + ": gold"); assert(w.lines[0].startsWith("≈" + w.said[10] + " of 100"), w.id + ": " + w.lines[0]);
       assert(w.money[0].every(v => v === a.ways[0].money[0][0]), w.id + " does not begin where the others begin"); } },
   "the app's made-up file is up to date": () => { const kept = JSON.parse(readFileSync(new URL("../../Assets/Resources/Data/personal/sample-ahead.json", import.meta.url))); assert.deepEqual(kept, JSON.parse(JSON.stringify(ahead(file)))); },
+  "the six months show only lines, ideas and questions that exist, and every bar stays in its room": () => {
+    const page = file.page, esc = s => String(s), html = half(page, esc, esc, file);
+    for (const l of page.half.lines) assert(html.includes(l.name), l.id);
+    for (const [, left, width] of html.matchAll(/left:([\d.-]+)%;width:([\d.-]+)%/g)) assert(+left >= 0 && +left + +width <= 101, `${left} + ${width}`);
+    for (const r of worlds(file, page.half.worlds, 200)) assert(r.cells.length === page.half.worlds.plans.length && r.cells.every(v => v >= 0 && v <= 100), r.name);
+    for (const wrong of [{ lines: [{ id: "nobody" }] }, { ideas: [{ id: "nobody" }] }, { signs: [{ id: "nobody" }] }]) assert.throws(() => half({ half: wrong }, esc, esc, file), /nobody/);
+  },
   "one's own count moves the usual share, slowly at first": () => { const a = learnt(0.06, 20, 0, 0).mean, b = learnt(0.06, 20, 20, 0).mean, c = learnt(0.06, 20, 20, 5).mean; assert(Math.abs(a - 0.06) < 1e-9); assert(b < a && b > 0.02); assert(c > 0.12); },
 };
 let bad = 0;

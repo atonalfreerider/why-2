@@ -147,7 +147,8 @@ namespace Why.Frontier
         /// <summary>One smooth move in place of the flight there; whoever takes the view in hand, or flies elsewhere, ends it. A headset is not turned round.</summary>
         static void Arrive(CameraRig rig)
         {
-            if (arriving && rig.Flying && FrontierRoot.Here && rig.XrOrigin == null)
+            // the picture of the six months stands flat before the viewer and begins when the camera is there: the swing would only pass over the dark
+            if (arriving && rig.Flying && FrontierRoot.Here && rig.XrOrigin == null && NextState.Picture != NextPicture.Months)
             {
                 from = rig.Pose;
                 swing = 0;

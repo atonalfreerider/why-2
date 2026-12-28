@@ -239,7 +239,7 @@ namespace Why.Frontier
             }
 
             ChainNet net = ChainState.Net;
-            if (mode == Mode.Next && was == Mode.Why && May && net != null && ChainForm.Now != null && FrontierState.Picked == null && stoodSelf == null)
+            if (mode == Mode.Next && was == Mode.Why && May && net != null && ChainForm.Now != null && FrontierState.Picked == null && stoodSelf == null && !Why.Laws.MonthsLayer.Unseen)
             {
                 NextBook.Group work = NextState.Book.Groups.Find(g => g.id == Work);
                 if (work == null) return;

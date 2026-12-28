@@ -1,7 +1,7 @@
 # Track 2: coding
 
 *For Sonnet 5.6 at effort medium, high where a package says so. You repair and build what is written down here or in an order ([orders/](orders/)). You do not redesign: when a task turns out to need a decision about meaning,
-form or theory, stop, write the question into the order or into your report, and take the next task. State of 27 December 2026.*
+form or theory, stop, write the question into the order or into your report, and take the next task. State of 28 December 2026.*
 
 ## 1. Before the first change
 
@@ -77,8 +77,8 @@ In this order of value:
 
 | | What | List | Files | Effort |
 | --- | --- | --- | --- | --- |
-| **1** | **The phone.** The map is a small strip, the present has no list of its rules, the near looks at the rules use only the middle of the screen. Order [S31](orders/S31-ordered-and-never-built.md), packages E and F, **at work since 28 December**. Then an hour with a real one | [land.md](findings/land.md) 1, [new-parts.md](findings/new-parts.md) | `Frontier/FrontierView.cs`, `Laws/LawColumn.cs`, `Laws/Roots/RootsLayer.cs` | high |
-| **2** | **The older economy scene.** Its people are heads now; its ladder, its bedrock, "Where do you stand?" and its overview are still drawn in many lines. Order S30, **at work since 27 December** | [new-parts.md](findings/new-parts.md) | `Economy/Layers/` | high |
+| **1** | **An hour with a real phone.** Upright, the map fills the screen, the present has its list of rules and the near looks at the rules use the whole height since 28 December (order [S31](orders/S31-ordered-and-never-built.md), E and F). All of it was seen in a window on the desktop only: no finger, no pinch | [land.md](findings/land.md), [new-parts.md](findings/new-parts.md) | `Frontier/FrontierView.cs`, `Laws/LawColumn.cs` | high |
+| **2** | **The older economy scene.** All its views are cut from solid stone now (order [S30](orders/S30-economy-solid.md)). Weak still: the thin lines of *Families*; small words in *strategy*, *regimes*, *mobility*; "Where do you stand?" covers the picture upright; the texts of "What if?" are long. **What becomes of this scene is the owner's to say** ([1-theory.md](1-theory.md), part 7) | [new-parts.md](findings/new-parts.md) | `Economy/Layers/`, `UI/YouPanel.cs` | high |
 | **3** | What is left on the clock, the map and the Tree | [clock.md](findings/clock.md), [land.md](findings/land.md), [recolour.md](findings/recolour.md), [fate.md](findings/fate.md), [stop.md](findings/stop.md), [tools.md](findings/tools.md) | as named there | medium |
 | **4** | The headset | below | `Xr/` | high |
 

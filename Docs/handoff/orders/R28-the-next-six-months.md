@@ -1,5 +1,5 @@
 # R28: exact trend lines, what makes firms, states and persons win, who has been right, and the next six months
-From track 1, 28 December 2026 · for track 4 (gathering) and track 1 (weighing, forecasting) · at work
+From track 1, 28 December 2026 · for track 4 (gathering) and track 1 (weighing, forecasting) · done, 28 December 2026: [Tools/laws/now](../../../Tools/laws/now/RESULT.md) (148 lines, 59 questions, 59 forecasters; locked at 11:00) and [Tools/laws/wins](../../../Tools/laws/wins/RESULT.md) (165 ideas, 874 tests). To be settled in July 2027
 
 The owner's words: [direction.md](../direction.md), message 10, second half.
 

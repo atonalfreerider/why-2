@@ -199,15 +199,10 @@ namespace Why.Frontier
             labels = ctx.Labels;
             labels.Replace(this, specs);
             Round();
-            hairs = new Mesh { name = "ChainHairlines" };
-            hairs.MarkDynamic();
-            hair = AddMesh("Hairlines", hairs, new Material(Shader.Find("Why/ChHair")) { name = "ChainHairlines", renderQueue = 3950 });
+            hairs = new ChainHairs((mesh, paint) => AddMesh("Hairlines", mesh, paint));
         }
 
-        void OnDestroy()
-        {
-            if (hairs) Destroy(hairs);
-        }
+        void OnDestroy() => hairs?.Destroy();
 
         /// <summary>A click on a name picks what it names.</summary>
         static void Choose(string id)
@@ -268,6 +263,9 @@ namespace Why.Frontier
 
         // ---- when they look for a place
 
+        /// <summary>Something stood before the tree when it was last looked.</summary>
+        bool before;
+
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
             if (names == null || ChainForm.Now == null || ChainGpu.Now == null) return;
@@ -281,7 +279,8 @@ namespace Why.Frontier
                     n.Line = 0;
                 }
 
-                hair.enabled = false;
+                hairs.Clear();
+                hairs.Show();
                 ctx.Labels.MarkDirty();
                 return;
             }
@@ -308,6 +307,14 @@ namespace Why.Frontier
             // they look for places while something moves and a little longer
             unit = LabelSystem.UiScale;
             bool moves = said || comes || moved != rig.Version || ChainRoot.Shown < 1 || ChainRoot.Turned != turned || stops;
+            // something has come to stand before the tree, or has gone, though nothing of the tree or the eye moved
+            if (before != ChainScene.Before)
+            {
+                before = ChainScene.Before;
+                moves = true;
+                look = 0;
+            }
+
             (moved, turned, shown) = (rig.Version, ChainRoot.Turned, ChainRoot.Shown);
             bool stands = stood >= Stand;
             stood = shown > 0.97f ? stood + Mathf.Min(dt, 0.05f) : 0;
@@ -378,6 +385,8 @@ namespace Why.Frontier
             if (w <= 0.05f) return Vector3.zero;
             return new Vector3(((eye.m00 * p.x + eye.m01 * p.y + eye.m02 * p.z + eye.m03) / w + 1) * 0.5f * screenWide, ((eye.m10 * p.x + eye.m11 * p.y + eye.m12 * p.z + eye.m13) / w + 1) * 0.5f * screenHigh, ChainRoot.PixelsAtOne / w);
         }
+
+        Func<Vector3, Vector3> on;
 
         ChainForm.Body Body(int i)
         {
@@ -485,6 +494,13 @@ namespace Why.Frontier
             {
                 Others();
                 taken.AddRange(others);
+            }
+
+            // on a tall screen the golden ring and all beside it is taken: no name of a firm lies across its rim
+            if (!lit && ChainRoot.Upright && FrontierState.Lens != Lens.Attention)
+            {
+                float rim = ChainRing.Rim(on ??= On);
+                if (rim < screenHigh) taken.Add(new Rect(0, rim, screenWide, screenHigh - rim));
             }
 
             // where the words of the first view stand
@@ -905,9 +921,12 @@ namespace Why.Frontier
         {
             float cost = 0;
             q = new Rect(q.x - Air * unit, q.y - unit, q.width + 2 * Air * unit, q.height + 2 * unit);
-            for (int k = 0; k < leads.Count; k++) cost += Through(leads[k].a, leads[k].b, q) ? 0.8f : 0;
+            for (int k = 0; k < leads.Count; k++) cost += Through(leads[k].a, leads[k].b, q) ? ChainRoot.Upright ? OverWords : 0.8f : 0;
             return cost;
         }
+
+        /// <summary>What a line through words costs on a tall screen, where the names stand close under the ring: nearly any other place is better.</summary>
+        const float OverWords = 3;
 
         float Struck(int of, Vector2 a, Vector2 b, bool lit)
         {
@@ -919,7 +938,7 @@ namespace Why.Frontier
                 if (i != of && Reaches(at, x0, y0, x1, y1) && Through(a, b, at)) cost += (lit ? 0.8f : 1.6f) * part;
             }
 
-            for (int k = 0; k < taken.Count; k++) cost += Reaches(taken[k], x0, y0, x1, y1) && Through(a, b, taken[k]) ? 0.9f : 0;
+            for (int k = 0; k < taken.Count; k++) cost += Reaches(taken[k], x0, y0, x1, y1) && Through(a, b, taken[k]) ? ChainRoot.Upright ? OverWords : 0.9f : 0;
             for (int k = 0; k < leads.Count; k++)
             {
                 (Vector2 c, Vector2 d) = leads[k];
@@ -973,25 +992,24 @@ namespace Why.Frontier
 
         // ---- every frame: they go with their things
 
-        Mesh hairs;
-        MeshRenderer hair;
-        readonly List<Vector3> hairAt = new List<Vector3>();
-        readonly List<Vector4> hairEnds = new List<Vector4>();
-        readonly List<Vector2> hairOf = new List<Vector2>();
-        readonly List<int> hairIndex = new List<int>();
+        ChainHairs hairs;
+        readonly List<(LabelSpec spec, Rect letters, float em)> drawn = new List<(LabelSpec, Rect, float)>(160);
+        readonly HashSet<LabelSpec> onScreen = new HashSet<LabelSpec>();
 
         /// <summary>Every name goes with its thing, and glides where it was given another place; the hairlines go with them. True: something moved.</summary>
         bool Lead(float dt)
         {
             bool changed = false;
             float glide = 1 - Mathf.Exp(-9 * dt);
-            hairAt.Clear();
-            hairEnds.Clear();
-            hairOf.Clear();
-            hairIndex.Clear();
+            hairs.Clear();
+            // a name that found no room after all is not shown, and no line may lead to nothing
+            drawn.Clear();
+            onScreen.Clear();
+            labels.Shown(drawn);
+            foreach ((LabelSpec spec, Rect _, float _) in drawn) onScreen.Add(spec);
             foreach (Name n in names)
             {
-                n.Line = Mathf.MoveTowards(n.Line, n.Want && n.Place == Away ? 1 : 0, 4 * dt);
+                n.Line = Mathf.MoveTowards(n.Line, n.Want && n.Place == Away && onScreen.Contains(n.Spec) ? 1 : 0, 4 * dt);
                 if (!n.Want && n.Line <= 0) continue;
                 Vector3 leaves = ChainGpu.Now.At[n.Of];
                 if (n.Want)
@@ -1013,32 +1031,77 @@ namespace Why.Frontier
                 }
 
                 if (n.Line <= 0) continue;
-                Vector2 shore = Shore(n, n.At), words = n.At + new Vector2(n.At.x < 0 ? 6 : -6, 0) * unit;
-                for (int k = 0; k < 4; k++)
-                {
-                    hairAt.Add(leaves);
-                    hairEnds.Add(new Vector4(shore.x, shore.y, words.x, words.y));
-                    hairOf.Add(new Vector2(k, n.Line * Strong(n)));
-                }
-
-                int v = hairAt.Count - 4;
-                hairIndex.Add(v);
-                hairIndex.Add(v + 1);
-                hairIndex.Add(v + 2);
-                hairIndex.Add(v + 2);
-                hairIndex.Add(v + 1);
-                hairIndex.Add(v + 3);
+                hairs.Add(leaves, Shore(n, n.At), n.At + new Vector2(n.At.x < 0 ? 6 : -6, 0) * unit, n.Line * Strong(n));
             }
 
-            hair.enabled = hairAt.Count > 0;
-            if (!hair.enabled) return changed;
-            hairs.Clear();
-            hairs.SetVertices(hairAt);
-            hairs.SetUVs(0, hairEnds);
-            hairs.SetUVs(1, hairOf);
-            hairs.SetTriangles(hairIndex, 0, false);
-            hairs.bounds = ChainGpu.Stage;
+            hairs.Show();
             return changed;
+        }
+    }
+
+    /// <summary>Hairlines from names to the things they name (Why/ChHair): each goes with its thing, its two ends given in pixels from where that is seen.</summary>
+    internal sealed class ChainHairs
+    {
+        readonly Mesh mesh;
+        readonly MeshRenderer body;
+        readonly List<Vector3> at = new List<Vector3>();
+        readonly List<Vector4> ends = new List<Vector4>();
+        readonly List<Vector2> of = new List<Vector2>();
+        readonly List<int> index = new List<int>();
+
+        /// <param name="add">Makes the renderer, in the layer the lines belong to.</param>
+        public ChainHairs(Func<Mesh, Material, MeshRenderer> add)
+        {
+            mesh = new Mesh { name = "ChainHairlines" };
+            mesh.MarkDynamic();
+            body = add(mesh, new Material(Shader.Find("Why/ChHair")) { name = "ChainHairlines", renderQueue = 3950 });
+            body.enabled = false;
+        }
+
+        public void Destroy() => UnityEngine.Object.Destroy(mesh);
+
+        public void Clear()
+        {
+            at.Clear();
+            ends.Clear();
+            of.Clear();
+            index.Clear();
+        }
+
+        /// <param name="thing">Where the thing is, as the tree is measured.</param>
+        public void Add(Vector3 thing, Vector2 shore, Vector2 words, float light)
+        {
+            int v = at.Count;
+            for (int k = 0; k < 4; k++)
+            {
+                at.Add(thing);
+                ends.Add(new Vector4(shore.x, shore.y, words.x, words.y));
+                of.Add(new Vector2(k, light));
+            }
+
+            index.AddRange(new[] { v, v + 1, v + 2, v + 2, v + 1, v + 3 });
+        }
+
+        /// <summary>A line from the edge of the letters to the oval their thing covers; none where they stand close to it.</summary>
+        public void Tie(Vector3 thing, Rect letters, Vector2 middle, Vector2 half, float close, float light)
+        {
+            Vector2 words = new Vector2(Mathf.Clamp(middle.x, letters.xMin, letters.xMax), Mathf.Clamp(middle.y, letters.yMin, letters.yMax)), way = words - middle;
+            float far = new Vector2(way.x / Mathf.Max(1, half.x), way.y / Mathf.Max(1, half.y)).magnitude;
+            if (far <= 1) return;
+            Vector2 shore = middle + way / far;
+            if ((words - shore).magnitude >= close) Add(thing, shore, words, light);
+        }
+
+        public void Show()
+        {
+            body.enabled = at.Count > 0;
+            if (!body.enabled) return;
+            mesh.Clear();
+            mesh.SetVertices(at);
+            mesh.SetUVs(0, ends);
+            mesh.SetUVs(1, of);
+            mesh.SetTriangles(index, 0, false);
+            mesh.bounds = ChainGpu.Stage;
         }
     }
 }

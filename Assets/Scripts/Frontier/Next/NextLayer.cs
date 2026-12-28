@@ -303,7 +303,7 @@ namespace Why.Frontier
             before = current;
             current = p;
             changedAt = Time.frameCount;
-            if (p?.Kind == NextYear.Kind || p?.Kind == Why.Laws.StaysLayer.Kind || p?.Kind == Why.Laws.SaidLayer.Kind) return; // a road of the next year, a head of who stays, a plate of what we said: that tab tells of it
+            if (p?.Kind == NextYear.Kind || p?.Kind == Why.Laws.StaysLayer.Kind || p?.Kind == Why.Laws.SaidLayer.Kind || Why.Laws.MonthsLayer.Its(p)) return; // a road of the next year, a head of who stays, a plate of what we said, a line of the six months: that tab tells of it
             if (FrontierMode.Now != Mode.Next)
             {
                 // a forecast that was looked up by name on the map or on the chain
@@ -1165,7 +1165,8 @@ namespace Why.Frontier
                 {
                     labels.SetText(scale, gpu.MeasureWord);
                     Size(scale, YearSize);
-                    scale.Data = NextStage.ToWorld(gpu.Measure + new Vector3(0, 0.5f * gpu.MeasureHigh, 0));
+                    // the lowest road comes down beside the middle of the measure: the word stands at its foot
+                    scale.Data = NextStage.ToWorld(gpu.Measure);
                     scale.PixelOffset = new Vector2(9, 0);
                     scale.Hidden = false;
                 }

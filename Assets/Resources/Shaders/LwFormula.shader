@@ -72,7 +72,6 @@ Shader "Why/LwFormula"
                 c.xy += IN.off * float2(1, _ProjectionParams.x) * 2.0 / _ScreenParams.xy * c.w;
                 OUT.posCS = c;
                 OUT.color = IN.color;
-                OUT.color.a *= 1.0 - _WhyHush;
                 OUT.uv = IN.uv;
                 return OUT;
             }

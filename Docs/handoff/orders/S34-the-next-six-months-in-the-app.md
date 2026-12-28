@@ -1,6 +1,6 @@
 # S34: the next six months, a picture of its own
 
-*Track 1, 28 December 2026. Theory: [Tools/laws/now/PLAN.md](../../../Tools/laws/now/PLAN.md). Sketch: `scratch/s34/both.jpg`. Numbers: `Assets/Resources/Data/frontier/months.json`, written by `Tools/laws/now/export.py`.*
+*Track 1, 28 December 2026 · done the same day. Theory: [Tools/laws/now/PLAN.md](../../../Tools/laws/now/PLAN.md), what came out: [RESULT.md](../../../Tools/laws/now/RESULT.md). Numbers: `Assets/Resources/Data/frontier/months.json`, written by `Tools/laws/now/export.py`.*
 
 **What the owner asked.** "It would be useful to first have a very accurate picture of the current trend lines, and then to pull thought leadership, especially people who have had an accurate record of predicting the future, project forward in time and see where we are going to go in the next 6 months."
 
@@ -47,3 +47,7 @@ No new idea of colour, no arrows, no frames around words, no legend except one l
 **Not part of it:** films, voice, the words of the tour.
 
 ## Answer
+
+Built on 28 December 2026: **Six months** is the first word under "What next" and what opens when somebody presses it for the first time; `Assets/Scripts/Laws/Months/`, everything from `months.json`. Near the head the roads run side by side instead of on one another, and so do the ends of what stands still, so that each can be followed to its name; the stretch after the last count is laid in thin plates; upright only the four questions that matter are named. For lists: `tab=months`, `months=machines`, `sheet=2`, `trend=metr-50-nov`, `question=le-pen`.
+
+After two reviews, the same day: a line that only holds records (`"record": true` in the file: the best mark, the longest task, the lowest price) is drawn as steps, because between two records the old one stands; hollow marks and their hairlines end on it. What is said at a mark stands at the nearest place where it covers neither the road, the blade of today nor the scale; on a very jagged road upright it may lie over the road. Times from two hours on are said in hours, sums under a dollar in cents, a forecast never as "100 of 100" but "nearly 100", and where a range ends at today's record it is written as today's number is. The unit stands once over the scale. Under a pointed plate of "Yes or no" nothing covers the pile: its question stands in the empty band above, joined by a thin line. Which four questions matter comes from the file (`matters`, set in `words.MATTERS`), not from the program. Upright, "more" turns the card over. The file is tested as it is read: a line that cannot be drawn is left out and named in the log. `python3 Tools/laws/now/export.py --words` puts new words into the file without touching a number; the exporter refuses texts that name files or folders.

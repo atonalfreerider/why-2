@@ -127,10 +127,19 @@ namespace Why.Frontier
         /// <summary>Closer than this (camera distance) single people can be picked.</summary>
         public const float PeopleFrom = 0.012f;
 
+        /// <summary>
+        /// Whatever lies under the pointer says nothing: after a press or a flight until the pointer has moved, for what came to lie under
+        /// it was not pointed at, and where the words of a panel stand. A click still picks it.
+        /// </summary>
+        internal static bool Mute { get; private set; }
+
+        /// <summary>The camera has flown or a button was pressed, and the pointer has not moved since.</summary>
+        bool carried;
+
         GraphRoot root;
         float lastClick = -1;
         Pick lastPick;
-        Vector2 pressed;
+        Vector2 pressed, rested;
         /// <summary>The button went down in the picture; and a law's card stood open then: a click beside it only closes the card.</summary>
         bool down, beside;
 
@@ -161,6 +170,9 @@ namespace Why.Frontier
             }
 
             Vector2 at = mouse.position.ReadValue();
+            if (root.Rig.Flying || mouse.leftButton.isPressed || mouse.leftButton.wasPressedThisFrame || mouse.leftButton.wasReleasedThisFrame) (carried, rested) = (true, at);
+            else if (carried && (at - rested).sqrMagnitude > 16) carried = false;
+            Mute = carried || root.Labels.UnderHud(new Rect(at, Vector2.one));
             bool overUi = HudKit.PointerOverUi();
             FrontierPicks.Hovered = !FrontierRoot.Here || overUi || mouse.rightButton.isPressed ? null : Under(at);
             if (mouse.leftButton.wasPressedThisFrame)
@@ -194,8 +206,8 @@ namespace Why.Frontier
             }
 
             FrontierState.Picked = pick;
-            // "Who stays" and "What we said" are pages: their camera stays where it is
-            if (twice && pick.Kind != Why.Laws.StaysLayer.Kind && pick.Kind != Why.Laws.SaidLayer.Kind) FrontierState.FlyTo(pick.World, Mathf.Max(rigClosest, FrontierRoot.Distance * (FrontierMode.Now == Mode.Where ? 0.3f : 0.45f)));
+            // "Who stays", "What we said" and "Six months" are pages: their camera stays where it is
+            if (twice && pick.Kind != Why.Laws.StaysLayer.Kind && pick.Kind != Why.Laws.SaidLayer.Kind && !Why.Laws.MonthsLayer.Its(pick)) FrontierState.FlyTo(pick.World, Mathf.Max(rigClosest, FrontierRoot.Distance * (FrontierMode.Now == Mode.Where ? 0.3f : 0.45f)));
         }
 
         const float rigClosest = 0.0022f;

@@ -36,7 +36,7 @@ namespace Why.Laws
             /// <summary>What came, in words; null while nothing has.</summary>
             public string came;
 
-            /// <summary>Whether we were nearer than the simple guess; null while nothing has come.</summary>
+            /// <summary>Whether we were nearer than the simple guess; null while nothing has come, and where neither was nearer.</summary>
             public bool? nearer;
 
             public Rail rail = new Rail();
@@ -45,9 +45,15 @@ namespace Why.Laws
         public sealed class Group
         {
             public string id = "", word = "";
+
+            /// <summary>The two lines over the wall while this group is shown: how many forecasts, and how they stand.</summary>
+            public string count = "", state = "";
         }
 
-        public string count = "", state = "", about = "";
+        public string about = "";
+
+        /// <summary>The year the months are counted from.</summary>
+        public int first;
 
         /// <summary>The last month before today, counted from January 2027: the curtain stands after it.</summary>
         public int asof;

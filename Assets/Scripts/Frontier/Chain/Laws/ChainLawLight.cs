@@ -43,6 +43,7 @@ namespace Why.Frontier
         readonly Vector3[] last = new Vector3[3];
 
         MeshRenderer body;
+        LabelSystem labels;
 
         internal static MeshRenderer Body { get; private set; }
 
@@ -59,6 +60,7 @@ namespace Why.Frontier
         public override void Upload(GraphContext ctx)
         {
             Told = default;
+            labels = ctx.Labels;
             if (!ChainRoot.Ready || ChainField.Now == null || ChainState.Net == null) return;
             List<int[]> seen = new List<int[]>();
             for (int i = 0; i < ChainField.Now.Laws.Count; i++)
@@ -144,7 +146,7 @@ namespace Why.Frontier
                 Vector4 p = stands[now][k];
                 float far = Far;
                 for (int j = 0; j < Mathf.Min(hung, last.Length); j++) far = Mathf.Min(far, ((Vector2)p - (Vector2)last[j]).magnitude);
-                far -= Later * k + 9 * Mathf.Max(0, Dark - p.w);
+                far -= Later * k + 9 * Mathf.Max(0, Dark - p.w) + (Named(p) ? 100 : 0);
                 if (far > most) (best, most) = (k, far);
             }
 
@@ -155,6 +157,15 @@ namespace Why.Frontier
             // it comes from the side of the screen that is nearer, and goes there
             Vector3 on = GraphRoot.Instance.Rig.Cam.WorldToViewportPoint(ChainRoot.ToWorld(stand));
             side = on.x < 0.5f ? -1 : 1;
+        }
+
+        /// <summary>Whether a name would stand on the stone, or under it, if it hung there.</summary>
+        bool Named(Vector3 place)
+        {
+            Vector2 on = GraphRoot.Instance.Rig.Cam.WorldToScreenPoint(ChainRoot.ToWorld(place));
+            // as large as Why/ChLawLight draws it, the point below further than the top above
+            float r = (ScreenLayout.IsPortrait ? 29 : 17) * Mathf.Max(1, Mathf.Min(Screen.width, Screen.height) / 1080f);
+            return labels.Meets(new Rect(on.x - 1.3f * r, on.y - 1.7f * r, 2.6f * r, 3 * r));
         }
 
         public override void Tick(GraphContext ctx, CameraRig rig)
@@ -189,8 +200,12 @@ namespace Why.Frontier
                 if (since >= 0 && !chosen) Choose();
             }
 
+            // a name was there first, or comes to stand there: the stone gives way, and the next law has its turn
+            bool crossed = chosen && held <= 0 && Named(stand);
+            if (rests && crossed && light <= 0) (now, since, chosen) = ((now + 1) % places.Count, 0, false);
+
             // it comes out of the dark, and goes into it
-            float want = !rests || since < 0 || since > gone ? 0 : since < Sails ? Mathf.SmoothStep(0, 1, since / (0.6f * Sails)) : since > stays ? 1 - Mathf.SmoothStep(0, 1, (since - stays) / (0.9f * Sails)) : 1;
+            float want = !rests || crossed || since < 0 || since > gone ? 0 : since < Sails ? Mathf.SmoothStep(0, 1, since / (0.6f * Sails)) : since > stays ? 1 - Mathf.SmoothStep(0, 1, (since - stays) / (0.9f * Sails)) : 1;
             light = Mathf.MoveTowards(light, want, 4 * dt);
             if (body.enabled != light > 0) body.enabled = light > 0;
             if (light <= 0)

@@ -86,11 +86,11 @@ def v883_ori():
     return snow_line(200 * Lsun) / AU                # V883 Ori in outburst, about 200 Suns (as quoted by Tobin et al. 2023)
 
 
-@curve("snow-line", turn=dict(name="warmth at which the stuff freezes (water: 170)", unit="kelvin", values=(70, 90, 170, 700, 1400), start=170,
+@curve("snow-line", turn=dict(name="warmth at which the stuff freezes (water: 170)", unit="kelvin", values=(20, 47, 135, 170, 1500), start=170,
                               tell=lambda T: ("round our Sun the stuff is frozen beyond", snow_line(Lsun, T) / AU, "times the Earth-Sun distance")))
 def lines(T=170):
-    """In the thin gas of a disk carbon dioxide freezes at about 70 kelvin, ammonia at 90, water at 170; iron turns to sulphide near 700,
-    and rock sets near 1400."""
+    """In the thin gas of a disk carbon monoxide freezes at about 20 kelvin, carbon dioxide at 47, water at 120 to 150, and rock sets near 1500
+    (Oeberg, Murray-Clay and Bergin 2011, ApJ 743, L16, table 1); 170 is Hayashi's rounder figure for water, by which the law is told."""
     return dict(x="brightness of the star", xunit="Suns", y="frozen beyond", yunit="AU", logx=True, logy=True,
                 line=[(l, snow_line(l * Lsun, T) / AU) for l in logspace(0.1, 1000, 40)],
                 points=[(200.0, 80.0)], source="Tobin et al. 2023, Nature 615, 227 (V883 Ori)")
@@ -280,7 +280,8 @@ def age_at_brightness(b):
                               tell=lambda far: ("oceans there begin to go when the Sun is about",
                                                 age_at_brightness(1.1 * far**2) / Gyr, "billion years old")))
 def brightening(far=1):
-    """The oceans begin to go at about 1.1 times the sunlight we have today (Kasting 1988; Leconte and others 2013)."""
+    """The oceans begin to go at about 375 watts of sunlight on each square metre of the Earth (Leconte and others 2013, Nature 504, 268), 1.1 times
+    today's 340."""
     return dict(x="age of the Sun", xunit="billion years", y="sunlight that arrives", yunit="times ours today",
                 line=[(t, sun_brightness(t * Gyr) / far**2) for t in linspace(0.2, 6.0, 40)],
                 points=[(0.6, 0.851), (4.57, 1.0)], source="Ribas et al. 2010 (kappa1 Ceti, a little heavier than the Sun); the Sun today")
@@ -428,7 +429,8 @@ WOBBLE = ARCSEC_ROUND / P_AXIS / 1000               # thousand years for one rou
                                    tell=lambda round_: ("the tilt then swings once in",
                                                         beat_period(ARCSEC_ROUND / round_ / 1000, S3) / 1000, "thousand years")))
 def beats(round_=WOBBLE):
-    """A nearer Moon made the axis wobble faster: about 15 thousand years a round 1.4 billion years ago, 12 thousand 2.5 billion years ago."""
+    """A nearer Moon made the axis wobble faster: 85.79 arcsec a year, a round in about 15 thousand years, 1.4 billion years ago (Meyers and Malinverno
+    2018, PNAS 115, 6363), 108.6, about 12 thousand, 2.46 billion years ago (Lantink and others 2022, PNAS 119, e2117146119)."""
     p = P_AXIS if round_ == WOBBLE else ARCSEC_ROUND / round_ / 1000
     return dict(x="slow swing of the orbit", xunit="arcsec per year", y="length of the climate cycle", yunit="thousand years",
                 line=[(f, beat_period(p, f) / 1000) for f in linspace(-22, 20, 43)],

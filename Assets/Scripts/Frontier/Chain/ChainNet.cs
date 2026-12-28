@@ -44,6 +44,12 @@ namespace Why.Frontier
             /// <summary>Of <see cref="usd"/> what stays with it, as pay, profit and the wear of its machines, instead of going on to suppliers (-1: not known).</summary>
             public double stays = -1;
 
+            /// <summary>Of what stays with it, the part that is counted at the things inside it, which have places of their own (grain on the farms).</summary>
+            public double apart;
+
+            /// <summary>Where <see cref="stays"/> comes from: "measured", "derived", "estimate", "judged" or "assumed"; null where nobody looked it up.</summary>
+            public string staysBasis;
+
             /// <summary>How many people work in it, and what one is paid in the middle, dollars a year (0: not known).</summary>
             public double people, pay;
 
@@ -152,6 +158,7 @@ namespace Why.Frontier
             {
                 (name, kind, does, why, zone, period, basis, source, inside, kindOf) = (of.name, of.kind, of.does, of.why, of.zone, of.period, of.basis, of.source, of.inside, of.kindOf);
                 (chain, step, level, under, works, usd, kept, gold, value, stays) = (of.chain, of.step, of.level, of.under, of.works, of.usd, of.kept, of.gold, of.value, of.stays);
+                (apart, staysBasis) = (of.apart, of.staysBasis);
                 (people, pay, growth, gate, rank, loss, fromAll) = (of.people, of.pay, of.growth, of.gate, of.rank, of.loss, of.fromAll);
                 (Zone, Inside, Size, Tint, Needs, Feeds, Daily) = (of.Zone, of.Inside, of.Size, of.Tint, of.Needs, of.Feeds, of.Daily);
                 said = null;

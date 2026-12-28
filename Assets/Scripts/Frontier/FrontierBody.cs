@@ -46,9 +46,16 @@ namespace Why.Frontier
             if (root == null || root.Rig == null) return;
             CameraRig rig = root.Rig;
             Stands = FrontierRoot.Ready && FrontierRoot.Here && FrontierMode.Now != Mode.Where && !root.TourActive;
-            rig.Body = Stands ? meets : null;
-            rig.Keep = Stands ? keeps : null;
-            if (!Stands) return;
+            if (!Stands)
+            {
+                // (only its own: "The rules" is a flat drawing before the eye and has a hand of its own)
+                if (rig.Body == meets) rig.Body = null;
+                if (rig.Keep == keeps) rig.Keep = null;
+                return;
+            }
+
+            rig.Body = meets;
+            rig.Keep = keeps;
             if (Own || FrontierState.Picked != null || ChainState.Shock != null || FrontierState.Placing || FrontierWalk.Running || ChainScene.Now != Scene.None ||
                 PersonState.Self != null || HudKit.TypingInField() || NextState.Picked != null || NextState.Example != null || NextState.Stop != null) busy = Time.frameCount;
             // a law is pulled aside like a picture, and somebody in the river has handles of their own
@@ -94,8 +101,8 @@ namespace Why.Frontier
         /// <summary>What becomes of a pose the hand has just made, so that nobody loses what they look at.</summary>
         CameraPose Keep(CameraPose was, CameraPose now)
         {
-            // "Who stays" and "What we said" are pages: a drag or the wheel does not take their forms over the words
-            if ((NextState.Picture == NextPicture.Stays || NextState.Picture == NextPicture.Said) && FrontierMode.Now == Mode.Next) return root.Rig.Home;
+            // "Who stays", "What we said" and "Six months" are pages: a drag or the wheel does not take their forms over the words
+            if ((NextState.Picture == NextPicture.Stays || NextState.Picture == NextPicture.Said || NextState.Picture == NextPicture.Months) && FrontierMode.Now == Mode.Next) return root.Rig.Home;
             bool own = Own;
             CameraPose home = own ? root.Rig.Home : FrontierMode.Opening[(int)FrontierMode.Now]?.Invoke() ?? root.Rig.Home;
             float high = Mathf.Tan(CameraRig.FieldOfView * Mathf.Deg2Rad * 0.5f), wide = high * Mathf.Max(0.3f, ScreenLayout.Aspect);

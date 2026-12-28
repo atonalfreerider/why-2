@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The next six months</title>
+<meta name="claude:search" content="Interactive forecast for 30 June 2027, locked on 28 December 2026: 148 trend lines around AI, money, building, work, states and prices, each with what was counted and the range of what may come; 59 yes-or-no questions with a chance for each; 59 forecasters and how often they were right; 165 well-known ideas on why firms, states and persons win, sorted by how they stood their tests. A person picks a line, a question or an idea. Solid bars for the past, loose plates for the future, in blue, red and grey.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#07080c);--panel:light-dark(#f1f1f4,#10131b);--ink:light-dark(#14151a,#f1f2f6);--soft:light-dark(#555a66,#a3a9b8);--rule:light-dark(#d5d7de,#262b38);
+--matter:light-dark(#d3231f,#ff4b3e);--life:light-dark(#14862f,#35c75a);--mind:light-dark(#2457d6,#5b93ff);--money:light-dark(#6d7485,#99a2b6);--hush:light-dark(#a9aebc,#4d566b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:28px 18px 90px}
+h1{font-size:clamp(33px,5vw,52px);line-height:1.05;margin:0 0 12px;font-weight:600;letter-spacing:-.02em;max-width:29ch}
+h2{font-size:clamp(25px,3.2vw,34px);line-height:1.15;margin:76px 0 10px;font-weight:600;max-width:32ch}
+h3{font-size:clamp(20px,2.4vw,25px);line-height:1.2;margin:0 0 6px;font-weight:600;max-width:34ch}
+p{max-width:66ch;margin:0 0 14px}.lead{font-size:19px;color:var(--soft);max-width:64ch}.small{font-size:14px;color:var(--soft)}
+a{color:inherit;text-underline-offset:3px}
+svg{display:block;width:100%}svg text{font:13.5px "Space Grotesk",system-ui,sans-serif;fill:var(--soft);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}svg .ink{fill:var(--ink)}svg .strong{font-weight:600;fill:var(--ink)}
+button,input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:8px;min-height:44px;padding:8px 13px;max-width:100%}
+button{cursor:pointer}button[aria-pressed=true]{border-color:var(--ink);background:var(--bg)}
+input[type=search]{width:min(100%,340px)}
+:focus-visible{outline:2px solid var(--mind);outline-offset:2px}
+nav{display:flex;gap:4px 22px;overflow-x:auto;margin:0 0 26px;font-size:15px}nav a{flex:none;color:var(--soft);text-decoration:none;padding:8px 0}nav a:hover{color:var(--ink)}
+.pick{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 12px;align-items:center}
+.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 34px;margin:24px 0}.big b{display:block;font-size:clamp(34px,4vw,46px);line-height:1.05;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
+.big div{border-top:2px solid var(--ink);padding-top:12px;font-size:15.5px;line-height:1.45}.big .fell{border-color:var(--matter)}
+.two{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:22px 40px;align-items:start}
+.row{display:grid;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:9px 6px;gap:2px 16px;align-items:center;font-size:15px;line-height:1.35}
+.row:hover,.row[aria-pressed=true]{background:var(--panel)}.row b{font-weight:600}.row small{color:var(--soft);font-size:13.5px}
+#lines .row{grid-template-columns:minmax(0,1.25fr) minmax(90px,.9fr) minmax(0,1fr)}#lines svg{height:34px}
+#asks .row{grid-template-columns:3.1rem minmax(0,1fr) minmax(120px,300px)}#asks .row>b{font-size:21px;font-variant-numeric:tabular-nums}
+.rail{position:relative;height:20px;background:linear-gradient(var(--rule),var(--rule)) 0 9px/100% 2px no-repeat}
+.rail i{position:absolute;top:3px;width:14px;height:14px;margin-left:-7px;transform:rotate(45deg) scale(.78)}.rail .is{background:var(--now)}.rail .an{border:2px solid var(--soft);background:var(--bg)}
+#voices .row,#ideas .row{grid-template-columns:minmax(0,14rem) minmax(0,1fr) auto}
+#practice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 34px}#practice p{margin:0 0 4px;font-size:16.5px;line-height:1.42}#practice div>div{padding:12px 0;border-top:1px solid var(--rule)}#practice button{min-height:32px;padding:2px 0;border:0;background:none;color:var(--soft);font-size:14px;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.votes{display:flex;gap:3px;flex-wrap:wrap;max-width:150px;justify-content:flex-end}.votes i{width:9px;height:14px;background:var(--ink)}.votes .no{background:none;border:1.5px solid var(--hush)}.votes .half{background:var(--hush)}
+.open{padding:16px 6px 24px;border-bottom:1px solid var(--rule)}.open p{margin-bottom:9px}.open ul{padding-left:19px;margin:6px 0 12px}
+.now{font-size:21px;font-weight:600;line-height:1.35;margin:4px 0 12px}
+#one{border-top:3px solid var(--now);padding-top:18px;margin:22px 0 10px;min-height:420px}
+.head{font-size:17px;font-weight:600;margin:26px 0 4px}
+details{margin:10px 0;color:var(--soft);font-size:15px;max-width:76ch}summary{cursor:pointer;min-height:32px;color:var(--ink)}
+li{margin:0 0 7px;max-width:72ch}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13.5px;line-height:1.4;padding:7px 10px;border-radius:7px;max-width:270px;display:none;z-index:5;white-space:pre-line}
+.names{display:none}.narrow .names{display:block;columns:330px;column-gap:34px}.names .row{break-inside:avoid;grid-template-columns:minmax(0,1fr) auto}.stack{cursor:pointer}.stack:hover path{fill:var(--ink)}.road{cursor:pointer}
+@media(max-width:900px){#practice{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.big{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#lines .row{grid-template-columns:minmax(0,1fr) 92px}#lines .row span:last-child{grid-column:1/-1}#asks .row{grid-template-columns:2.7rem minmax(0,1fr)}#asks .rail{grid-column:2}
+#voices .row,#ideas .row{grid-template-columns:minmax(0,1fr) auto}#voices .row>span:nth-child(2),#ideas .row>span:nth-child(2){grid-column:1/-1;grid-row:2}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap">
+</head>
+<body>
+<main>
+<nav aria-label="Parts of this page"><a href="#lines-all">Every line</a><a href="#questions">Yes or no</a><a href="#tried">What fell in the trial</a><a href="#foresaw">Whose word came true</a><a href="#change">In times of change</a><a href="#holds">What holds</a><a href="#limits">What this does not show</a></nav>
+<h1>What machines do may double by June. Jobs and electricity hardly move.</h1>
+<p class="lead">Fourteen counts around AI, today as 1 for each. Solid is counted. Loose is what may come by 30 June 2027, eight times of ten inside the numbers in brackets. Written down and locked on 28 December 2026.</p>
+<div id="glance"></div>
+<div id="glanceNames" class="names"></div>
+
+<section id="lines-all">
+<h2>148 lines, each with its range</h2>
+<p>Press one to see what was counted, what our rule says and what others say.</p>
+<div class="pick" id="groups"></div>
+<div id="one" aria-live="polite"></div>
+<div id="lines"></div>
+</section>
+
+<section id="questions">
+<h2>59 questions, from no to yes</h2>
+<p>Each plate is one question, and the further right it lies the likelier. If the chances are honest, about <span id="sum"></span> of them come true. Press a pile or a question.</p>
+<div id="piles"></div>
+<div class="pick" id="askGroups"></div>
+<div id="asks"></div>
+</section>
+
+<section id="tried">
+<h2>The rules were tried on the past first</h2>
+<p>One rule for each kind of line, named before the first score, then set back to dates when we know what came next: 565 cases on 140 lines.</p>
+<div class="big">
+<div class="fell"><b>174 of 100</b>"What machines can do goes on at its usual pace" missed far more than "it stays as it is". I had given it 65 of 100. Only eight cases, six of them one line: it says little either way, but I may not lean on it.</div>
+<div class="fell"><b>29 of 100</b>My ranges were too sure where a line runs fast: so often the truth ended short of the near edge, where 10 were meant. Of such jumps about half came, so half is what we say now.</div>
+<div><b>91 of 100</b>is what the rules missed where the better of the two plainest guesses missed 100. A small gain, and it had to be 95 or less to count.</div>
+<div><b>80 of 100</b>of what came lay inside the ranges as they would have been made half a year ago. That is what they promise.</div>
+</div>
+<p>For tests with a ceiling, half is probably too careful: in the twelve past cases nine tenths of the jump came. The number by the whole jump stands beside each. And the middles of all other lines are probably still a little high, because lines are picked when people speak of them, and people speak of what has grown.</p>
+</section>
+
+<section id="foresaw">
+<h2>Whose word came true</h2>
+<p>59 forecasters whose old forecasts could be counted. Press one for who counted, and for what they say about the first half of 2027.</p>
+<div class="pick" id="records"></div>
+<div id="voices"></div>
+</section>
+
+<section id="change">
+<h2>What one would do while everything changes</h2>
+<p>From the ideas below, only those that hold at least in part, also while techniques, markets and rules change. The best tested stand first; press a name for its tests.</p>
+<div id="practice"></div>
+</section>
+
+<section id="holds">
+<h2>165 praised ideas on who wins. 25 are well tested, 7 fell</h2>
+<p>Why some firms, states and persons win, in the words of researchers, business people and investors, and how each idea stood its tests. A full mark is a test that spoke for it, an empty one a test that spoke against it.</p>
+<div id="sieve"></div>
+<div class="pick" id="abouts"></div>
+<div class="pick"><input type="search" id="seek" placeholder="Search the ideas" aria-label="Search the ideas"></div>
+<div id="ideas"></div>
+</section>
+
+<section id="limits">
+<h2>What this does not show</h2>
+<ul>
+<li>Half a year is short. Most lines will end close to where they stand, and the few large jumps decide whether these chances were good. In July 2027 every line and question is counted, the misses first.</li>
+<li>Many numbers on firms are floors: what a firm said last, not what it has today. Each line names its last count and its source.</li>
+<li>A chance is a count of the past, not a promise. The word of the reading model stands beside it and has no weight: on 1,281 older cases it added nothing.</li>
+<li>Most tests of the ideas are American, and many were read only as a summary. How well an idea is tested was counted; when it holds was judged by a reading model.</li>
+<li>All this was worked out by Claude, a model made by Anthropic, and some lines and questions are about Anthropic. They go by the same rules as all others.</li>
+<li>These are counts and ideas, not advice on what to buy or sell.</li>
+</ul>
+<p class="small">Every number comes from <code>Tools/laws/now</code> and <code>Tools/laws/wins</code> of the project; the sources stand with each line, question, forecaster and idea.</p>
+</section>
+</main>
+<div id="tip" role="status"></div>
+<script src="data.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

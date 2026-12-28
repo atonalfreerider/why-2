@@ -57,12 +57,23 @@ namespace Why.Frontier
                 Name(now);
             }
 
-            fade.Show(now != null && names.Count > 0 && ChainReasons.Foot > 0);
+            bool shown = now != null && names.Count > 0 && ChainReasons.Foot > 0;
+            fade.Show(shown);
+            Foot = shown ? Line(now) + 13 : 0;
+            Right = shown ? line.anchoredPosition.x + line.sizeDelta.x : 0;
             fade.Tick(GraphTime.Delta);
             if (fade.Alpha <= 0) return;
             Lay();
             foreach (FrontierWord w in names) w.Tick(GraphTime.Delta);
         }
+
+        /// <summary>How far from the top of the canvas this line reaches, under the card of the thing; 0: it is not shown.</summary>
+        internal static float Foot { get; private set; }
+
+        /// <summary>How far from the left of the canvas it reaches; 0: it is not shown.</summary>
+        internal static float Right { get; private set; }
+
+        static float Line(ChainNet.Node node) => ChainReasons.Foot + (PersonRoot.Upright ? UnderUpright : Under) + High * Between(node);
 
         /// <summary>Those who work at this crown, the best known first.</summary>
         void Name(ChainNet.Node node)
@@ -112,7 +123,7 @@ namespace Why.Frontier
             laid = now;
             // on a tall screen the crown stands right of the line, and it has room for fewer
             head.text = tall ? "At work" : "Who works there";
-            float m = tall ? HudKit.PortraitMargin : HudKit.Margin, y = ChainReasons.Foot + (tall ? UnderUpright : Under) + High * Between(of), x = HudKit.Measure(head, head.text).x;
+            float m = tall ? HudKit.PortraitMargin : HudKit.Margin, y = Line(of), x = HudKit.Measure(head, head.text).x;
             HudKit.PlaceTopLeft(head.rectTransform, 0, 0, new Vector2(x + 4, 26));
             x += 12;
             foreach (FrontierWord w in names)

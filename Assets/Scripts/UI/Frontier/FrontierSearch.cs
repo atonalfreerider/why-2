@@ -59,8 +59,8 @@ namespace Why.UI
 
         public bool Open { get; private set; }
 
-        /// <summary>The box holds the keys.</summary>
-        public static bool Typing { get; private set; }
+        /// <summary>The box holds the keys, and its list of hits comes down: what stands in its place steps back.</summary>
+        public static bool Listing { get; private set; }
 
         /// <summary>The box is on screen and a slash may open it.</summary>
         public bool Usable { get; set; }
@@ -84,6 +84,7 @@ namespace Why.UI
 
         public FrontierSearch(RectTransform parent)
         {
+            Listing = false;
             box = FrontierUi.Glass(parent, "Search");
             RectTransform area = UiFactory.Rect(box, "Text area").Fill(16, 2, 40, 2);
             area.gameObject.AddComponent<RectMask2D>();
@@ -194,7 +195,7 @@ namespace Why.UI
         void Begin()
         {
             if (Open) return;
-            Open = Typing = true;
+            Open = Listing = true;
             openedFrame = Time.frameCount;
             count = 0;
             found.Clear();
@@ -205,7 +206,7 @@ namespace Why.UI
         void End()
         {
             if (!Open) return;
-            Open = Typing = false;
+            Open = Listing = false;
             closed = Time.unscaledTime;
             field.SetTextWithoutNotify("");
             // the hits stay good: a press on one takes the focus from the field, which ends here, before the hit hears of it
@@ -510,13 +511,18 @@ namespace Why.UI
             Size();
         }
 
-        /// <summary>A law's name is longer than a place's: the list grows for it on a wide screen.</summary>
+        /// <summary>A law's name, or a line of the next six months, is longer than a place's: the list grows for it on a wide screen.</summary>
         void Fit()
         {
             if (count == 0) return;
-            bool laws = false;
-            for (int i = 0; i < count; i++) laws |= ((Target)found[i].Tag).Law != null;
-            if (!tall) Widen(laws ? Mathf.Max(wideNow, WideHits) : Width);
+            bool grows = false;
+            for (int i = 0; i < count; i++)
+            {
+                Target t = (Target)found[i].Tag;
+                grows |= t.Law != null || t.Pick?.Kind == MonthsLayer.Kind;
+            }
+
+            if (!tall) Widen(grows ? Mathf.Max(wideNow, WideHits) : Width);
         }
 
         /// <summary>The hits grow to the left: their right edge stays where it is.</summary>

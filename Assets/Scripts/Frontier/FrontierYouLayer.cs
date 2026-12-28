@@ -1197,7 +1197,7 @@ namespace Why.Frontier
                 own = framed > 0;
                 framed = 0;
                 pitch = Mathf.Lerp(30, Pitch, Mathf.InverseLerp(0.1f, 0.4f, away));
-                yaw = 0;
+                yaw = FrontierView.Yaw;
                 steer = mine = true;
                 goingFrom = rig.Pose;
                 goingTo = There(rig);

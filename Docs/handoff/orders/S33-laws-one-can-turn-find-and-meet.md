@@ -62,3 +62,13 @@ Knobs for their own sake; a number outside what the law holds for; colour; a sec
 ## Answer
 
 Part B built on 28 December 2026: a law with a number is turned on its card by a row of cut plates (keys "," and ".", as the arrows already move time), and what rules here ends in the list of all laws of the time. One search, its finder a class of its own with a test, stands on every view of the clock and of the present; the picture words turn=, lawall= and find= are in Docs/FRONTIER.md, as Tools/look/README.md does not exist.
+
+### For whoever finishes part B (28 December 2026, noon)
+
+The main line was joined into this branch after the second readers had begun: their pictures and line numbers are of the state before it. New from there: the drawing of the rules and of the matter (order S32), the picture "Six months" (S34), mended cards and tabs (S35). Four files had to be brought together by hand, and nobody has seen them in a picture yet:
+
+- `LawCard.cs`: after "Go there" an upright card is drawn down to its head ("Read the card ›"). The place for the plates is worked out as before.
+- `LawColumn.cs` and `LawSheet.cs`: both sheets are made when first asked for, not at the start of the app. The short sheet sets its rules closer where they do not all fit, ends between two of them and has a thumb; the line "all 57 of this time ›" counts as its last row. The long list has the thumb too. What was chosen when the sheet came stands again when the sheet, or the list opened from it, closes and no rule was followed.
+- `FrontierSearch.cs`: the flag that the list of hits is down has one name now, `Listing`. The list also grows for the lines of the next six months, which it finds ("six months").
+
+To look at again besides the readers' findings: the line "5 rules at work here ›" in the views of the clock as they are drawn now, the list of all laws at 1080x2160 in the present and on the clock, and `find=longest task`.

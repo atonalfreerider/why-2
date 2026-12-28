@@ -39,9 +39,6 @@ float4 _WhyReveal2;
 // How far the clock steps back while the camera is down among the frontier's lands (FrontierRoot.Back; 0: not at all).
 float _WhyBack;
 
-// How much of its light the line of time and all that lives along it gives up at a stop among the sizes of space (SpaceStop).
-float _WhyHush;
-
 #define WHY_TWO_PI 6.28318530718
 
 float WhyYearsAgo(float u)
@@ -65,37 +62,32 @@ float WhyUnrolledS(float u)
     return _WhyWarpB.z * (_WhyWarpB.y - log(WhyYearsAgo(u) + _WhyWarpB.x));
 }
 
+// A place beside the path: so far along it (units from the focus, positive toward the present), so far out from it (world units).
+float2 WhyOnPath(float along, float outward)
+{
+    float sH = _WhyWarpC.w;
+    float2 pj = _WhyJ.xy;
+    float2 tj = _WhyJ.zw;
+    float2 nj = float2(-tj.y, tj.x);
+
+    // straight human branch
+    if (along >= sH) return pj + tj * (along - sH) + nj * outward;
+
+    // circle (radius grows toward infinity as the lens unrolls)
+    float R = _WhyBaseB.z;
+    float phi = (along - sH) / R;
+    float sh = sin(phi * 0.5);
+    float2 c = pj + tj * (R * sin(phi)) - nj * (2.0 * R * sh * sh);
+    return c + (nj * cos(phi) + tj * sin(phi)) * outward;
+}
+
 // data = (u, y, rho) -> world position. Mirrors GraphWarp.ToWorld.
 float3 WhyToWorld(float3 data, out float sLin)
 {
     float u = max(data.x, 1e-4);
     float ya = WhyYearsAgo(u);
     sLin = _WhyWarpB.z * (_WhyWarpB.y - log(ya + _WhyWarpB.x));
-    float s = lerp(WhyBaseSigma(u, ya) - _WhyWarpA.x, sLin, saturate(_WhyWarpA.z));
-
-    float sH = _WhyWarpC.w;
-    float2 pj = _WhyJ.xy;
-    float2 tj = _WhyJ.zw;
-    float2 nj = float2(-tj.y, tj.x);
-    float rhoW = data.z * _WhyWarpB.w;
-
-    float2 p;
-    if (s >= sH)
-    {
-        // straight human branch
-        p = pj + tj * (s - sH) + nj * rhoW;
-    }
-    else
-    {
-        // circle (radius grows toward infinity as the lens unrolls)
-        float R = _WhyBaseB.z;
-        float phi = (s - sH) / R;
-        float sh = sin(phi * 0.5);
-        float2 c = pj + tj * (R * sin(phi)) - nj * (2.0 * R * sh * sh);
-        float2 n = nj * cos(phi) + tj * sin(phi);
-        p = c + n * rhoW;
-    }
-
+    float2 p = WhyOnPath(lerp(WhyBaseSigma(u, ya) - _WhyWarpA.x, sLin, saturate(_WhyWarpA.z)), data.z * _WhyWarpB.w);
     return float3(p.x, data.y * _WhyWarpA.w, p.y);
 }
 
@@ -149,7 +141,7 @@ float WhyReveal(float u, float rho, float id, float raw, out float glow)
 {
     glow = 1.0;
     if (raw > 0.5) return 1.0;
-    if (_WhyReveal.w < 0.5) return (1.0 - _WhyBack) * (1.0 - _WhyHush);
+    if (_WhyReveal.w < 0.5) return 1.0 - _WhyBack;
     float uu = max(u, 1e-4);
     float branch = frac(fmod(max(id, 0.0), 1024.0) * 0.6180339887);  // golden-ratio spread, exact for integer ids
     float lag = _WhyReveal2.x * max(rho, 0.0) + _WhyReveal2.y * (id > 0.5 ? branch : 0.0);

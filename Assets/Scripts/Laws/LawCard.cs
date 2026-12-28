@@ -23,7 +23,7 @@ namespace Why.Laws
         const int SortingOrder = 46;
 
         /// <summary>As wide as the card of a turning point; its foot over the bar of views; what the buttons at the top take.</summary>
-        const float Wide = 380f, Pad = 16f, LandscapeFoot = 102f, TopRoom = 70f, PortraitFoot = 108f, PresentPortraitFoot = 140f;
+        const float Wide = 380f, Pad = 16f, LandscapeFoot = 102f, TopRoom = 70f, PortraitFoot = 108f;
 
         /// <summary>So much of a wide screen it takes at the right, its margin with it: what must not stand under it keeps left of this.</summary>
         internal const float SideRoom = Wide + HudKit.Margin;
@@ -62,6 +62,8 @@ namespace Why.Laws
 
         /// <summary>"Go there" was pressed in this very moment; the flight it began is still under way; the view the card stands in.</summary>
         bool leads, flies;
+        /// <summary>Upright, after "Go there": the card is drawn down to its head, so that what one went to is seen.</summary>
+        bool folded;
         string view;
 
         /// <summary>The value the open law's number is turned to; what its picture and words are; until when the line's one swing lasts.</summary>
@@ -247,7 +249,7 @@ namespace Why.Laws
 
             flies = false;
             view = root.CurrentPreset?.Id;
-            unfolded = allClocks = false;
+            unfolded = allClocks = folded = false;
             fade.Show(true);
             Fill(true);
         }
@@ -414,12 +416,12 @@ namespace Why.Laws
 
         /// <summary>
         /// Where a sheet from below ends on an upright screen: over the bar of views, and on the clock over the key to the colours, which
-        /// stands over that bar and is never cut across.
+        /// stands over that bar and is never cut across. In the present where its cards end: over the highest row at the foot.
         /// </summary>
         internal static float SheetFoot(float keyTop)
         {
             HudKit.SafeInsets(UiFactory.CanvasScale, out float safe, out _);
-            return FrontierHud.Shown ? safe + PresentPortraitFoot : Mathf.Max(safe + PortraitFoot, keyTop + 8);
+            return FrontierHud.Shown ? FrontierCardPanel.From : Mathf.Max(safe + PortraitFoot, keyTop + 8);
         }
 
         /// <summary>Writes the card anew for what is shown and the screen as it is.</summary>
@@ -453,19 +455,19 @@ namespace Why.Laws
                 bodyHigh = Write(law, !portrait);
             }
 
-            float under = portrait ? Ways() : 0;
+            float under = portrait ? folded ? Unfold() : Ways() : 0;
             // over a firm's picture the card takes the whole side: what stands there is covered, never cut in half
             bool side = !portrait && FrontierHud.Shown && FrontierMode.Now == Mode.Why && FrontierState.Picked != null;
             float room = most - headHigh - under;
             // what would not fit is only the air at its foot: then nothing scrolls
-            seenHigh = bodyHigh <= room + Pad - 6 ? Mathf.Min(bodyHigh, room) : Between(room);
+            seenHigh = portrait && folded ? 0 : bodyHigh <= room + Pad - 6 ? Mathf.Min(bodyHigh, room) : Between(room);
             float high = side ? most : headHigh + seenHigh + under;
             card.Place(new Vector2(1, 0), new Vector2(1, 0), new Vector2(portrait ? -8 : -HudKit.Margin, low), new Vector2(width, high + 2));
             HudKit.PlaceTopLeft(head, 1, 1, new Vector2(width - 2, headHigh));
             HudKit.PlaceTopLeft(window, 1, 1 + headHigh, new Vector2(width - 2, seenHigh));
             HudKit.PlaceTopLeft(content, 0, 0, new Vector2(width - 2, bodyHigh));
             HudKit.PlaceTopLeft(foot, 1, 1 + headHigh + seenHigh, new Vector2(width - 2, under));
-            scroll.vertical = Longer;
+            scroll.vertical = Longer && !(portrait && folded);
             content.anchoredPosition = new Vector2(0, fromTop ? 0 : Mathf.Clamp(held, 0, Mathf.Max(0, bodyHigh - seenHigh)));
             scroll.velocity = Vector2.zero;
             Thumb();
@@ -524,8 +526,8 @@ namespace Why.Laws
         /// <summary>Where one is in a card that is longer than its window.</summary>
         void Thumb()
         {
-            thumb.enabled = Longer;
-            if (!Longer) return;
+            thumb.enabled = Longer && !(folded && ScreenLayout.IsPortrait);
+            if (!thumb.enabled) return;
             float high = Mathf.Max(24, seenHigh * seenHigh / bodyHigh), along = Mathf.Clamp01(content.anchoredPosition.y / (bodyHigh - seenHigh));
             HudKit.PlaceTopLeft(thumb.rectTransform, width - 7, 1 + headHigh + along * (seenHigh - high), new Vector2(4, high));
         }
@@ -638,6 +640,21 @@ namespace Why.Laws
             return High;
         }
 
+        /// <summary>Under a card drawn down to its head, the word that brings the rest back.</summary>
+        float Unfold()
+        {
+            const float High = 40;
+            into = foot;
+            float inner = width - 2 * Pad - 2;
+            Bar(Pad, 0, inner, 1.5f, new Color(LawUi.Steel.r, LawUi.Steel.g, LawUi.Steel.b, 0.28f));
+            Link("Open", "Read the card\u00A0\u203A", Pad, 11, inner, 15, Quietly, () =>
+            {
+                folded = false;
+                Fill(true);
+            });
+            return High;
+        }
+
         /// <summary>The word that unfolds signs, limits and sources; returns its height.</summary>
         float More(float x, float y, float wide) =>
             Link("More", unfolded ? "Hide signs, limits, sources" : "Signs, limits, sources\u00A0\u203A", x, y, wide, 15, Quietly, () =>
@@ -658,6 +675,9 @@ namespace Why.Laws
                 LawDesk.Go?.Invoke(l);
                 leads = false;
                 view = root.CurrentPreset?.Id;
+                if (!ScreenLayout.IsPortrait) return;
+                folded = true;
+                Fill(false);
             });
             HudKit.PlaceTopLeft((RectTransform)go.transform, x, y, new Vector2(wide, 36));
         }

@@ -36,24 +36,8 @@ namespace Why.Matter
     }
 
     /// <summary>
-    /// The way from one blade to the next larger one, counted in tens: every blade is a thousand times wider than the next smaller, so a
-    /// wedge between two of them has three ribs, one for each ten times.
-    /// </summary>
-    public sealed class SpaceGap
-    {
-        public SpaceShell Smaller, Larger;
-
-        /// <summary>The smaller blade's place among the blades, from the smallest.</summary>
-        public int Rank;
-
-        /// <summary>The zeros of how many times wider the larger is.</summary>
-        public int Ribs;
-    }
-
-    /// <summary>
     /// The blades of space from everything we can see down to one person: marks on a ruler of sizes, each a thousand times wider than
-    /// the next. A body stands where its own true size puts it, on a blade or close to it; what lies between two blades (the Solar
-    /// System, the Earth, the Moon) has a name and no blade.
+    /// the next. What lies between two of them (the Solar System, the Earth, the Moon) has a name and no blade.
     /// </summary>
     public static class SpaceShells
     {
@@ -122,49 +106,46 @@ namespace Why.Matter
             return all;
         }
 
-        /// <summary>The ways between each blade and the next, from the smallest.</summary>
-        public static List<SpaceGap> Gaps(IReadOnlyList<SpaceShell> blades)
-        {
-            List<SpaceGap> gaps = new List<SpaceGap>();
-            for (int i = 0; i + 1 < blades.Count; i++)
-                gaps.Add(new SpaceGap { Smaller = blades[i], Larger = blades[i + 1], Rank = i, Ribs = (int)Math.Round(blades[i + 1].Size - blades[i].Size) });
-
-            return gaps;
-        }
-
         static int IdOf(double size) => Ids.Min + (int)Math.Round(size);
     }
 
-    /// <summary>The measures of a blade, written once: the mesh, the shader (which takes them as its properties) and <see cref="SpaceSight"/> use them.</summary>
+    /// <summary>The measures of a sail, written once: the mesh, the shader (which takes them as its properties) and <see cref="SpaceSight"/> use them.</summary>
     public static class BladeForm
     {
         /// <summary>Facets along a blade (they run outward, so one more waits at its root), and rows of them from its rim down to its foot (ROWS of Why/SpaceBlade).</summary>
-        public const int Along = 30, Rows = 3;
+        public const int Along = 15, Rows = 3;
 
-        /// <summary>E-folds a facet is long.</summary>
-        public const float FacetLong = 0.3f;
+        /// <summary>E-folds a facet is long: it spans this share of how far away things are on its blade.</summary>
+        public const float FacetLong = 0.25f;
 
-        /// <summary>E-folds after which a blade ends: on the clock, and in the three views of cosmic time.</summary>
-        public const float EndsOnClock = 2.3f, EndsInLens = 3.4f;
+        /// <summary>How deep a sail hangs at its root (depths of the law): a narrow blade, so that the black between two roots stays. The law says how much deeper it
+        /// hangs farther out (<see cref="SpaceLaw.Hangs"/>): as the distance grows, so does its breadth, all the way to its end, where it fades. A foot that lies
+        /// behind its rim takes up at most this share of the way back to the Big Bang: there was nothing before.</summary>
+        public const float RootDeep = 0.2f, FootStays = 0.9f;
 
-        /// <summary>Angle a blade reaches down at its root and at its tip (radians), and the e-folds over which it narrows.</summary>
-        public const float RootAngle = 1.35f, TipAngle = 0.40f, Narrows = 1.9f;
+        /// <summary>The ridge stands out by this share of how deep the sail hangs there; the lip outside the rim is so broad a share of how far out it is.</summary>
+        public const float Ridge = 0.14f, Lip = 0.05f;
 
-        /// <summary>The lip outside the rim and the ridge along the blade stand out by these shares of how far out they are.</summary>
-        public const float Lip = 0.07f, Ridge = 0.07f;
+        /// <summary>The share of its light a sail keeps at its foot, and the share of its length from which on it fades toward its tip.</summary>
+        public const float FootLight = 0.11f, FadesFrom = 0.55f;
 
-        /// <summary>E-folds the foot of a blade lies behind its rim; its tip ends <see cref="RakeAtTip"/> times as much behind.</summary>
-        public const float Rake = 0.6f, RakeAtTip = 1.3f;
-
-        /// <summary>The angle a blade reaches down where it has swung so many e-folds (the shader's Reaches).</summary>
-        public static float Reaches(float swing) => Mathf.Lerp(RootAngle, TipAngle, Mathf.SmoothStep(0, 1, swing / Narrows));
-
-        /// <summary>The growth from which a blade stands and up to which it reaches when it is all open. The greatest stand from the start of the picture.</summary>
-        public static void Stretch(SpaceLaw law, double size, float ends, out double from, out double full)
+        /// <summary>A place of a sail: along the path, outward from it, and how high, after s e-folds of the blade of a size, so many rows down from its rim
+        /// (-1: the edge of its lip). The shader's Corner; bend: the radius of the path there.</summary>
+        public static void Corner(SpaceLaw law, double size, float s, int row, float open, double bend, out double along, out double outward, out float high)
         {
-            double born = law.Born(size);
-            from = size > SpaceLaw.Bound ? law.TableFrom : Math.Max(born, law.TableFrom);
-            full = Math.Min(born + ends, law.TableTo);
+            float t = Mathf.Max(row, 0) / (float)Rows, q = s / (float)law.Ends;
+            double out0 = law.Outward(s), rim = law.Along(size, s);
+            double deep = (law.Depth * RootDeep * Soft(0, 0.12f, q) + law.Hangs * out0) * open;
+            double lip = row < 0 ? Lip * (out0 + 0.6 * law.Depth * Soft(0, 0.1f, q)) : 0;
+            along = rim + Math.Max(law.Leans(size) * deep * t / (1 + out0 / bend), -FootStays * Math.Max(rim - law.First, 0));
+            outward = out0 + lip + (row == 1 ? Ridge * deep : 0);
+            high = (float)(-deep * t - 0.35 * lip);
+        }
+
+        static float Soft(float from, float to, float x)
+        {
+            float t = Mathf.Clamp01((x - from) / (to - from));
+            return t * t * (3 - 2 * t);
         }
     }
 }

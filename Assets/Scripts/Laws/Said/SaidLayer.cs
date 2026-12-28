@@ -197,6 +197,8 @@ namespace Why.Laws
         {
             if (Now == this) Now = null;
             FrontierState.PickedChanged -= Picked;
+            if (cut != null) Destroy(cut);
+            if (look != null) Destroy(look);
         }
 
         /// <summary>The mesh and its material: made when the picture is first opened.</summary>
@@ -620,7 +622,7 @@ namespace Why.Laws
         {
             HudKit.SafeInsets(UiFactory.CanvasScale, out float below, out float above);
             const float Left = 62, Right = 14;
-            float top = 236 + above, foot = page.y - (150 + below + extra + 100);
+            float top = 240 + above, foot = page.y - (150 + below + extra + 100);
             if (e > 0 && cardTop > 0) foot = Mathf.Lerp(foot, Mathf.Min(foot, page.y - cardTop - 10), e);
             float room = Mathf.Max(80, foot - top), wide = page.x - Left - Right;
 
@@ -689,8 +691,9 @@ namespace Why.Laws
                 // the curtain of today: over the first row while nothing is read, else behind the last that is
                 if (!drawn && Book.asof < 0)
                 {
-                    Curtain(new Vector2(Left - 2, top - 9), new Vector2(page.x - Right, top - 9));
-                    Marks.Add(new Mark { Text = "today", At = new Vector2(14, top - 9), Left = true });
+                    // high enough that the plate asked about, cut larger, stays under it
+                    Curtain(new Vector2(Left - 2, top - 13), new Vector2(page.x - Right, top - 13));
+                    Marks.Add(new Mark { Text = "today", At = new Vector2(14, top - 13), Left = true });
                     drawn = true;
                 }
                 else if (here)

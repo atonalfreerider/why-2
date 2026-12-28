@@ -62,7 +62,7 @@ namespace Why.Economy.Layers
         readonly Bands roads = new Bands(), suppliersRoads = new Bands(), cascade = new Bands();
         /// <summary>The roads that leave the hills: forward into the future, to the lip of the cut face and down it. They are
         /// filled apart, since they stand before the crest, where no ground is to be cleared.</summary>
-        readonly Bands forward = new Bands(), lip = new Bands(), down = new Bands();
+        readonly Bands forward = new Bands(), lip = new Bands(), down = new Bands(), home = new Bands();
         readonly HillStateTips tips = new HillStateTips();
         readonly List<HillLabel> names = new List<HillLabel>(), tip = new List<HillLabel>(1);
         readonly List<UnityEngine.Object> owned = new List<UnityEngine.Object>();
@@ -211,7 +211,7 @@ namespace Why.Economy.Layers
                 names.Add(buildOut);
                 tips.Add(buildOutAt - new Vector3(4, 3, 0), buildOutAt + new Vector3(4, 3, 0), buildOutTold);
             }
-            roads.Clear(); suppliersRoads.Clear(); forward.Clear(); lip.Clear(); down.Clear(); cut.Clear(); cut.Fill = .3f;
+            roads.Clear(); suppliersRoads.Clear(); forward.Clear(); lip.Clear(); down.Clear(); home.Clear(); cut.Clear(); cut.Fill = .3f;
             if (p == null)
             {
                 FocusText = HistoryText = "";
@@ -249,7 +249,7 @@ namespace Why.Economy.Layers
             Vector3 staff = Vector3.zero; int folk = 0;
             for (int i = 0; i < land.People.Length; i++) if (land.IndustryOf[i] == p.Industry && !land.Cloud[i]) { staff += land.People[i]; folk++; }
             if (folk > 0) staff /= folk; else if (p.Industry >= 0) staff = land.Market(p.Industry);
-            if (workers > 0 && p.Industry >= 0) roads.Add(Bands.Pair(2, 0), 0, stone, staff + Vector3.up * .8f, workers, Blue);
+            if (workers > 0 && p.Industry >= 0) home.Add(Bands.Pair(2, 0), 0, stone, staff + Vector3.up * .8f, workers, Blue);
 
             double future = p.Invest + p.Research;
             Vector3 ahead = new Vector3(stone.x + 8, stone.y + 2, land.CrestZ + 30);
@@ -278,12 +278,15 @@ namespace Why.Economy.Layers
             var level = look; level.Rise = 3; level.Arch = .08f;
             var join = look; join.Points = false;
             var fall = look; fall.Rise = 0; fall.Arch = 0;
+            // its workers stand on its own hill: a high arch, so that so short a road is seen beside the stone
+            var high = look; high.Rise = 9; high.Arch = 0;
             roads.Fill(cut, land, look);
             suppliersRoads.Fill(cut, land, few);
             shown = suppliersRoads.Drawn;
             forward.Fill(cut, null, level);
             lip.Fill(cut, null, join);
             down.Fill(cut, null, fall);
+            home.Fill(cut, null, high);
             Piece(Part.Streams);
             Key = HillPresets.StrategyKey(suppliersRoads.Count, (float)shown);
 
@@ -366,8 +369,8 @@ namespace Why.Economy.Layers
                     Vector3 way = Way(d, stone, snapshot.Year); way.z = 0;
                     if (way == Vector3.zero) { cut.Ring(stone, size + 1, size + 1.8f + 1.4f * w, 14, 0, Mathf.PI * 2, .08f, .5f, colour); continue; }
                     way.Normalize();
-                    Vector3 side = new Vector3(-way.y, way.x, 0), from = stone + way * (size + .8f) + new Vector3(0, 0, .6f);
-                    float length = 5 + 12 * w, half = .45f + .9f * w, head = 2.2f + 1.5f * w;
+                    Vector3 side = new Vector3(-way.y, way.x, 0), from = stone + way * (size + .8f) + new Vector3(0, 3, 3);
+                    float length = 9 + 15 * w, half = .7f + 1.4f * w, head = 4 + 2.5f * w;
                     Vector3 neck = from + way * (length - head), tip = from + way * length;
                     cut.Plate(from - side * half, neck - side * half, neck + side * half, from + side * half, .3f, colour, .9f);
                     cut.Tri(neck - side * (half * 2.4f), tip, neck + side * (half * 2.4f), colour, Vector3.one * .9f);

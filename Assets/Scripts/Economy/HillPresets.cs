@@ -51,7 +51,7 @@ namespace Why.Economy
             // again if it changes.
             Add("y1972", "The economy in 1972", Subtitle1972(), KeyCode.None, new Vector3(60, 22, y1972 - 30), 140, 24, 190);
             Add("strategy", "Companies spend too", "Where one large company's money went in its latest year: to suppliers, workers, the future, its owners and the state.",
-                KeyCode.None, new Vector3(114, 18, crest - 8), 162, 32, 250);
+                KeyCode.None, new Vector3(120, 24, crest - 8), 162, 32, 235);
             // The price of money and the edge of trade stand beyond the far side of the wave (HillMoneyLayer), seen from
             // beyond them so time runs left to right with the wave behind. The chart ends at the year on screen.
             float first = HillLandscape.Z(1950);

@@ -77,8 +77,8 @@ In this order of value:
 
 | | What | List | Files | Effort |
 | --- | --- | --- | --- | --- |
-| **1** | **The phone.** The map is a small strip, the present has no list of its rules, the near looks at the rules use only the middle of the screen. Then an hour with a real one | [land.md](findings/land.md) 1, [new-parts.md](findings/new-parts.md) | `Frontier/FrontierView.cs`, `Laws/LawColumn.cs`, `Laws/Roots/RootsLayer.cs` | high |
-| **2** | **The older economy scene.** Its people are heads now; its ladder, its bedrock, "Where do you stand?" and its overview are still drawn in many lines. It needs an order first ([1-theory.md](1-theory.md)), then hands | [new-parts.md](findings/new-parts.md) | `Economy/Layers/` | high |
+| **1** | **The phone.** The map is a small strip, the present has no list of its rules, the near looks at the rules use only the middle of the screen. Order [S31](orders/S31-ordered-and-never-built.md), packages E and F, **at work since 28 December**. Then an hour with a real one | [land.md](findings/land.md) 1, [new-parts.md](findings/new-parts.md) | `Frontier/FrontierView.cs`, `Laws/LawColumn.cs`, `Laws/Roots/RootsLayer.cs` | high |
+| **2** | **The older economy scene.** Its people are heads now; its ladder, its bedrock, "Where do you stand?" and its overview are still drawn in many lines. Order S30, **at work since 27 December** | [new-parts.md](findings/new-parts.md) | `Economy/Layers/` | high |
 | **3** | What is left on the clock, the map and the Tree | [clock.md](findings/clock.md), [land.md](findings/land.md), [recolour.md](findings/recolour.md), [fate.md](findings/fate.md), [stop.md](findings/stop.md), [tools.md](findings/tools.md) | as named there | medium |
 | **4** | The headset | below | `Xr/` | high |
 

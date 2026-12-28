@@ -324,7 +324,7 @@ bar and the tour reach them; focused views keep the wave as faint ground and qui
   accounts), investment and research forward over the crest split into fear and desire lanes, advertising up to the
   attention platforms, deals across, buybacks and dividends up to the owners, taxes and lobbying into the state; white
   arrows for which way Jev judged the money moves each firm (climb into AI, reach down into its own supply, spread across,
-  lean on the state, harvest); the hyperscalers' AI build-out ($449B in 2025, guided $805B for 2026) pouring down into
+  lean on the state, harvest); the hyperscalers' AI build-out ($449B in 2025 as each firm counts it, some with leased halls and some without; guided $805B for 2026) pouring down into
   computers and data centers; a panel steps through the firms with the US totals beside them. Behind the crest each
   firm's trail runs along its lifeline through its fiscal years 2015-2025 (XBRL data of its 10-Ks on SEC EDGAR, each year
   judged by Jev on its numbers alone): a lane split into fear and desire for the year's investment and research, a gold

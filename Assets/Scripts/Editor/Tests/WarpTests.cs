@@ -34,6 +34,40 @@ namespace Why.Tests
             }
         }
 
+        /// <summary>A card says a year as history does: 431 BCE is told as 431 BCE, though the clock has a year 0 between the eras.</summary>
+        [Test]
+        public void Years_AreToldAsHistoryCountsThem()
+        {
+            const double now = 2026.99;
+            string Told(double year) => DeepTime.FormatYearsAgo(DeepTime.YearsAgoFromCalendar(year, now), now);
+            Assert.AreEqual("431 BCE", Told(-431));
+            Assert.AreEqual("1 BCE", Told(-1));
+            Assert.AreEqual("1", Told(1));
+            Assert.AreEqual("1453", Told(1453));
+        }
+
+        /// <summary>What a source knows only in steps is told in round years with "about", never with a year that nobody read there.</summary>
+        [Test]
+        public void Years_KnownInSteps_AreToldRound()
+        {
+            double now = DeepTime.NowYear;
+            string Stream(double year, double step) => new Anchor { Step = step }.When(now - year);
+            Assert.AreEqual("about 2000 BCE", Stream(-1976, 50));
+            Assert.AreEqual("about 750 BCE", Stream(-726, 50));
+            Assert.AreEqual("about 1450", Stream(1474, 50));
+            Assert.AreEqual("about 1775", Stream(1774, 25));
+            Assert.AreEqual("1774", Stream(1774, 0));
+            foreach (double year in new[] { -9999.4, -2999.6, -100.2, -3, 0.4, 7, 1474, 2026.99 })
+            {
+                foreach (double step in new[] { 1.0, 10, 50, 100 })
+                {
+                    double told = DeepTime.RoundYear(year, step);
+                    Assert.LessOrEqual(Math.Abs(told - year), step, $"{year} in steps of {step}");
+                    Assert.AreEqual(told, Math.Round(told), 1e-9);
+                }
+            }
+        }
+
         [Test]
         public void Normal_StandsSquareOnThePath()
         {

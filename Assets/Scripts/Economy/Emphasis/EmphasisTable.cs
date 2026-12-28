@@ -123,21 +123,16 @@ namespace Why.Economy.Emphasis
             Row("capture.taxes",              .1f,     0,     0,   .9f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .1f),
             Row("capture.selected",             1,     0,     1,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     1),
 
-            // HillFoundationLayer.Emphasis (its content hidden in the mind and section views). The benefits fan out to every
-            // household: in the bedrock's own view a weave under the block, not its brightest mark. The regimes view draws the
-            // foundation of the regime it shows: the US block (and its seats) steps back to a trace. In the focused views the
-            // bedrock stays as the ground; in the companies' spending view their lobbying meets the seats and the rule-making. The
-            // regulation and capture strands run from the bedrock up into every hill: the bedrock's story and close up; elsewhere,
-            // who keeps the money included, a trace, or two strands per industry curtain the whole crest face. State:
-            // FoundationDetail
-            Row("foundation.block",         .55f,     0,     0,     0,     0,     0,     0,     0,   .8f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .55f),
-            Row("foundation.strata",        .45f,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .7f),
-            Row("foundation.pillars",        .1f,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .35f),
-            Row("foundation.benefits",       .5f,     0,     0,     0,     0,     0,     0,     0,   .4f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .5f),
-            Row("foundation.taxes",         .45f,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .45f),
-            Row("foundation.regulation",    .45f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .45f),
-            Row("foundation.seats",            1,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
-            Row("foundation.selected",         1,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
+            // HillFoundationLayer: the slabs of federal spending under the hills, the programmes' pillars, the roads of taxes and
+            // programmes and the plates of the rules stand in the bedrock's own view alone; the other views have the plain ground
+            Row("foundation.block",            0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
+            Row("foundation.strata",           0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
+            Row("foundation.pillars",          0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
+            Row("foundation.benefits",         0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
+            Row("foundation.taxes",            0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
+            Row("foundation.regulation",       0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
+            Row("foundation.seats",            0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
+            Row("foundation.selected",         0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
 
             // HillSocialLayer.Emphasis (its content hidden in the views at 0 below, and before Instagram outside its own view):
             // outside its own view the cloud is context, named but no longer the brightest thing on screen. State: SocialDetail,
@@ -192,7 +187,6 @@ namespace Why.Economy.Emphasis
             Row("regime.bedrock",              0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0),
             Row("regime.strata",               0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0),
             Row("regime.summits",              0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0),
-            Row("regime.beams",                0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0),
             Row("regime.strands",              0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0),
             Row("regime.taxes",                0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0),
             Row("regime.votes",                0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0),
@@ -247,10 +241,6 @@ namespace Why.Economy.Emphasis
             view == "society" || view == "betrayal" || Person(view) || view == "roots" || view == "foundation" || view == "mobility" ||
             view == "regimes" || view == "strategy" || view == "you";
 
-        /// <summary>The views the government layer's switch draws by its last branch, where its level of detail counts.</summary>
-        static bool FoundationLastBranch(string view) =>
-            view != "foundation" && view != "society" && view != "betrayal" && !Person(view) && view != "regimes" && !Focused(view);
-
         // ------------------------------------------------------------------ the state multipliers (each at most 1)
 
         /// <summary>
@@ -274,25 +264,6 @@ namespace Why.Economy.Emphasis
                 case "capture.climb": return view == "capture" ? 1 : .35f;
                 case "capture.wages":
                 case "capture.taxes": return .35f;
-                default: return 1;
-            }
-        }
-
-        /// <summary>
-        /// "level of detail" on foundation.benefits, .taxes and .regulation (HillFoundationLayer's lod: 2 in its own view and
-        /// within 35 units of the camera's target, 1 within 100, 0 beyond): in the views of the switch's last branch, short
-        /// of close up the benefits fall from .5 to .06 (not in the people view, where they stay at .12), the households'
-        /// taxes from .45 to .05 (.3 in the rivers view) and the regulation strands from .45 to .05 (not in the capture view,
-        /// where they stay at .03).
-        /// </summary>
-        public static float FoundationDetail(string key, string view, int lod)
-        {
-            if (lod >= 2 || !FoundationLastBranch(view)) return 1;
-            switch (key)
-            {
-                case "foundation.benefits": return view == "people" ? 1 : .06f / .5f;
-                case "foundation.taxes": return (view == "rivers" ? .3f : .05f) / .45f;
-                case "foundation.regulation": return view == "capture" ? 1 : .05f / .45f;
                 default: return 1;
             }
         }

@@ -111,7 +111,7 @@ namespace Why.Economy.Layers
             // (whose own cloud comes with its figures, and which the wave's cloud stood behind at full strength); before Instagram only its
             // own view shows it, as a ghost. The present as a contest keeps it: people inhabit the hill and the cloud above it there.
             bool early = land.Year < PlatformYear, social = view == "social";
-            bool hidden = view == "mind" || view == "section" || PersonFocus.IsView(view) || view == "mobility" || view == "you" || view == "money" || view == "regimes"
+            bool hidden = view == "mind" || view == "section" || PersonFocus.IsView(view) || view == "mobility" || view == "you" || view == "money" || view == "regimes" || view == "strategy"
                 || view == "capture" || view == "rivers" || view == "foundation" || view == "roots" || view == "companies" || view == "society" || view == "betrayal" || view == "present" || view == "history" || view == "politics" || early && !social
                 || view == HillSweepLayer.View && HillSweepLayer.On;
             content.SetActive(!hidden); if (hidden) { HoverPerson = -1; return; }

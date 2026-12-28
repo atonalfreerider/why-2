@@ -1,0 +1,1601 @@
+{
+ "order": "R29",
+ "read": "2026-12-28",
+ "kept": {
+  "tesla": [
+   6,
+   15
+  ],
+  "lab": [
+   6,
+   15
+  ],
+  "chip": [
+   10,
+   15
+  ],
+  "scale": [
+   7,
+   15
+  ],
+  "power": [
+   2,
+   8
+  ],
+  "listing": [
+   0,
+   0
+  ]
+ },
+ "middle_months_late_of_those_late_that_came": {
+  "tesla": 6.5,
+  "lab": 2,
+  "chip": 1,
+  "scale": 11,
+  "power": 2.5,
+  "listing": null
+ },
+ "sources": [
+  {
+   "url": "https://www.fool.com/earnings/call-transcripts/2022/01/27/tesla-tsla-q4-2021-earnings-call-transcript/",
+   "what": "Tesla Q4 2021 call transcript (Motley Fool)",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.fool.com/earnings/call-transcripts/2022/07/21/tesla-tsla-q2-2022-earnings-call-transcript/",
+   "what": "Tesla Q2 2022 call transcript (Motley Fool)",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.fool.com/earnings/call-transcripts/2023/01/26/tesla-tsla-q4-2022-earnings-call-transcript/",
+   "what": "Tesla Q4 2022 call transcript (Motley Fool)",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Tesla_Autopilot",
+   "what": "outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Tesla_Cybertruck",
+   "what": "outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Tesla_Semi",
+   "what": "outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Tesla_Roadster_(second_generation)",
+   "what": "outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.fool.com/earnings/call-transcripts/2026/10/22/tesla-tsla-q3-2026-earnings-call-transcript/",
+   "what": "outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Tesla_Dojo",
+   "what": "outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Gigafactory_Mexico",
+   "what": "outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Gigafactory_Texas",
+   "what": "outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/History_of_Tesla,_Inc.",
+   "what": "outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Gigafactory_Berlin-Brandenburg",
+   "what": "outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.fool.com/earnings/call-transcripts/2024/07/24/tesla-tsla-q2-2024-earnings-call-transcript/",
+   "what": "outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Tesla_Megapack",
+   "what": "outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://openai.com/index/gpt-4-api-general-availability/",
+   "what": "promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://openai.com/index/new-models-and-developer-products-announced-at-devday/",
+   "what": "outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://deepmind.google/blog/2023-a-year-of-groundbreaking-advances-in-ai-and-computing/",
+   "what": "promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Gemini_(language_model)",
+   "what": "outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.anthropic.com/news/claude-3-5-sonnet",
+   "what": "promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/release-notes/api",
+   "what": "outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://x.ai/news/grok-2",
+   "what": "promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/XAI_(company)",
+   "what": "outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://ai.meta.com/blog/ai-rsc/",
+   "what": "promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://about.fb.com/news/2023/05/metas-infrastructure-for-ai/",
+   "what": "outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://deepmind.google/blog/watermarking-ai-generated-text-and-video-with-synthid/",
+   "what": "promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://huggingface.co/blog/synthid-text",
+   "what": "outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Claude_(language_model)",
+   "what": "outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://about.fb.com/news/2024/09/building-ai-technology-for-the-uk-in-a-responsible-and-transparent-way/",
+   "what": "promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://about.fb.com/news/2024/07/meta-ai-is-now-multilingual-more-creative-and-smarter/",
+   "what": "outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://openai.com/index/gpt-3-5-turbo-fine-tuning-and-api-updates/",
+   "what": "promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://deepmind.google/blog/empowering-youtube-creators-with-generative-ai/",
+   "what": "promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://blog.youtube/news-and-events/veo-2-shorts/",
+   "what": "outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.anthropic.com/news/3-5-models-and-computer-use",
+   "what": "promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://openai.com/index/introducing-gpts/",
+   "what": "promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/ChatGPT",
+   "what": "outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://openai.com/index/approach-to-data-and-ai/",
+   "what": "promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://techcrunch.com/2025/01/01/openai-failed-to-deliver-the-opt-out-tool-it-promised-by-2025/",
+   "what": "outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://ir.aurora.tech/news-events/press-releases",
+   "what": "Aurora press releases",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.aboutamazon.com/news",
+   "what": "Amazon news (aboutamazon.com)",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.agilityrobotics.com/press-releases",
+   "what": "Agility Robotics press releases",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.kbtx.com",
+   "what": "KBTX",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Amazon_Prime_Air",
+   "what": "Wikipedia, Amazon Leo and Prime Air (CC BY-SA)",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086322000006/q421_earningsrelease.htm",
+   "what": "Intel, promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Self-driving_car",
+   "what": "Intel, outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/50863/000119312522045883/d302059dex992.htm",
+   "what": "Intel, promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086323000005/q422_earningsrelease.htm",
+   "what": "Intel, outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.intc.com/news-events/press-releases/detail/1672/intel-reports-fourth-quarter-and-full-year-2023-financial",
+   "what": "Intel, outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/2_nm_process",
+   "what": "Intel, outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.intc.com/news-events/press-releases/detail/1752/intel-unveils-panther-lake-architecture-first-ai-pc",
+   "what": "Intel, outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/50863/000119312522045883/d302059dex993.htm",
+   "what": "Intel, promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Sapphire_Rapids",
+   "what": "Intel, outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Emerald_Rapids",
+   "what": "Intel, outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Granite_Rapids",
+   "what": "Intel, outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Sierra_Forest",
+   "what": "Intel, outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/50863/000119312522045883/d302059dex994.htm",
+   "what": "Intel, promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Alder_Lake",
+   "what": "Intel, outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Raptor_Lake",
+   "what": "Intel, outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Arrow_Lake_(microprocessor)",
+   "what": "Intel, outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Meteor_Lake",
+   "what": "Intel, outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://nvidianews.nvidia.com/news/nvidia-announces-hopper-architecture-the-next-generation-of-accelerated-computing",
+   "what": "NVIDIA, promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://nvidianews.nvidia.com/news/nvidia-hopper-in-full-production",
+   "what": "NVIDIA, outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://ir.aurora.tech/news-events/press-releases/detail/29/aurora-outlines-product-milestones-on-path-to-commercial-launch",
+   "what": "Aurora, promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://ir.aurora.tech/news-events/press-releases/detail/36/aurora-releases-aurora-driver-beta-2-0",
+   "what": "Aurora, outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://ir.aurora.tech/news-events/press-releases/detail/46/aurora-achieves-product-milestone-demonstrates-autonomous-vehicles-safely-navigating-on-road-system-issues",
+   "what": "Aurora, outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://ir.aurora.tech/news-events/press-releases/detail/119/aurora-begins-commercial-driverless-trucking-in-texas-ushering-in-a-new-era-of-freight",
+   "what": "Aurora, outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://ir.aurora.tech/news-events/press-releases/detail/152/aurora-outlines-2030-vision-to-scale-to-30000-driverless-trucks-at-analyst-and-investor-day",
+   "what": "Aurora, outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.aboutamazon.com/news/transportation/amazon-prime-air-prepares-for-drone-deliveries",
+   "what": "Amazon, promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.kbtx.com/2022/12/23/prime-air-launches-service-college-station/",
+   "what": "Amazon, outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://ir.aurora.tech/news-events/press-releases/detail/51/aurora-shares-progress-toward-commercial-launch-of-aurora-horizon-at-2022-analyst-investor-day",
+   "what": "Aurora, promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://ir.aurora.tech/news-events/press-releases/detail/64/aurora-introduces-final-capabilities-to-advance-toward-commercial-launch-of-the-aurora-driver",
+   "what": "Aurora, outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.aboutamazon.com/news/innovation-at-amazon/amazons-project-kuiper-satellites-will-fly-on-the-new-vulcan-centaur-rocket-in-early-2023",
+   "what": "Amazon, promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Amazon_Leo",
+   "what": "Amazon, outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://ir.aurora.tech/news-events/press-releases/detail/53/aurora-announces-third-quarter-2022-results",
+   "what": "Aurora, promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.aboutamazon.com/news/transportation/amazon-prime-air-delivery-drone-reveal-photos",
+   "what": "Amazon, promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.aboutamazon.com/news/transportation/amazon-drone-delivery-arizona",
+   "what": "Amazon, outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.aboutamazon.com/news/innovation-at-amazon/heres-your-first-look-at-project-kuipers-low-cost-customer-terminals",
+   "what": "Amazon, promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.aboutamazon.com/news/innovation-at-amazon/project-kuiper-satellite-rocket-launch-progress-updates",
+   "what": "Amazon, outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-satellite-internet-ultra-pro",
+   "what": "Amazon, outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.agilityrobotics.com/content/opening-robofab-worlds-first-factory-for-humanoid-robots",
+   "what": "Agility, promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.agilityrobotics.com/content/agility-robotics-highlights-commercial-momentum-and-growing-enterprise-demand-for-digit-humanoid-robot",
+   "what": "Agility, outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.aboutamazon.com/news/transportation/amazon-prime-air-drone-delivery-mk30-photos",
+   "what": "Amazon, promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.aboutamazon.com/news/transportation/amazon-drone-prime-air-uk",
+   "what": "Amazon, outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.neimagazine.com/news/newsvogtle-npp-faces-more-possible-delays-9897168",
+   "what": "Georgia Power (Southern), promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Vogtle_Electric_Generating_Plant",
+   "what": "Georgia Power (Southern), outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.world-nuclear-news.org/Articles/Revised-in-service-dates-for-Vogtle-units",
+   "what": "Georgia Power (Southern), promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.neimagazine.com/news/newsmore-delays-for-vogtle-4-11494303",
+   "what": "Georgia Power (Southern), promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.canarymedia.com/articles/nuclear/americas-first-nuclear-plant-restart",
+   "what": "Holtec, promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.michiganpublic.org/transportation-infrastructure/2026-10-14/regulators-approve-plan-to-remove-damaged-fuel-assembly-at-palisades",
+   "what": "Holtec, outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.crusoe.ai/resources/newsroom/crusoe-blue-owl-capital-and-primary-digital-infrastructure-enter-joint-venture",
+   "what": "Crusoe, promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://www.crusoe.ai/resources/newsroom/crusoe-announces-flagship-abilene-data-center-is-live",
+   "what": "Crusoe, outcome",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://blogs.microsoft.com/on-the-issues/2025/09/18/made-in-wisconsin-the-worlds-most-powerful-ai-datacenter/",
+   "what": "Microsoft, promise",
+   "read": "2026-12-28"
+  },
+  {
+   "url": "https://news.microsoft.com/source/2026/06/23/microsoft-completes-construction-on-first-datacenter-facility-in-mount-pleasant-wisconsin/",
+   "what": "Microsoft, outcome",
+   "read": "2026-12-28"
+  }
+ ],
+ "reading_notes": [
+  {
+   "group": "chip",
+   "read": "2026-12-28",
+   "rule": "Documents oldest first; every dated promise readable with a clear thing-date pairing, in exhibit and slide order.",
+   "documents_read": [
+    "Intel Q4 2021 results release, 26 Jan 2022",
+    "Intel investor meeting exhibits 99.1-99.5, 17 Feb 2022 (text of slides only)",
+    "NVIDIA Hopper press release, 22 Mar 2022"
+   ],
+   "documents_missed": [
+    "TSMC Q4 2021 call, 13 Jan 2022 (PDF only, not opened: downloads need a yes)",
+    "Samsung Q4 2021 results, 27 Jan 2022 (newsroom did not answer)",
+    "SK hynix Q4 2021 results (address not found, search budget spent)",
+    "Intel status slides 40-41 (columns lost in the text)"
+   ]
+  },
+  {
+   "group": "power",
+   "read": "2026-12-28",
+   "rule": "Named subjects, statements in order of date; only opening dates that had fallen due by 30 Nov 2026; a new date for the same thing is a new promise. Holtec and Vogtle statements partly through trade press quoting the firm.",
+   "documents_read": [
+    "NEI 3 Aug 2022 (Southern Q2 2022)",
+    "Form Energy release with Xcel, 26 Jan 2023",
+    "World Nuclear News 17 Feb 2023 and 9 Oct 2023; NEI 22 Feb 2023",
+    "Canary Media on Palisades; World Nuclear News 21 Oct 2025",
+    "Crusoe joint venture release",
+    "Microsoft post 18 Sep 2025"
+   ],
+   "documents_missed": [
+    "Southern filings of 2022 (10-K over the size limit, 10-Q cut off before the dates): February and May 2022 targets, and the February 2024 one, left out",
+    "Holtec own releases (addresses not found)",
+    "Helion and Commonwealth Fusion: no firm sentence from 2022 on with a date due by 30 Nov 2026 could be read",
+    "Kairos, TerraPower, NuScale: not read; targets known to lie later were not checked",
+    "Form Energy Weirton factory making batteries in 2024 (New Atlas, 9 Jan 2023): outcome not settled, left out",
+    "Crusoe Abilene second phase energised mid-2026: outcome not found, left out"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "group": "tesla",
+   "firm": "Tesla",
+   "promise": "Full self-driving achieved in 2022, safer than a human (head's 'personal guess')",
+   "made": "2022-01-26",
+   "due": "2022-12-31",
+   "kept": false,
+   "came": null,
+   "late_months": null,
+   "note": "Customers' cars still need a driver watching (Level 2) in December 2026. Repeated in July 2022, counted once.",
+   "src_made": "https://www.fool.com/earnings/call-transcripts/2022/01/27/tesla-tsla-q4-2021-earnings-call-transcript/",
+   "src_came": "https://en.wikipedia.org/wiki/Tesla_Autopilot"
+  },
+  {
+   "group": "tesla",
+   "firm": "Tesla",
+   "promise": "Cybertruck ready to go into production in 2023 ('hopefully')",
+   "made": "2022-01-26",
+   "due": "2023-12-31",
+   "kept": true,
+   "came": "2023-07-15",
+   "late_months": 0,
+   "note": "First unit built July 2023; first handovers 30 November 2023.",
+   "src_made": "https://www.fool.com/earnings/call-transcripts/2022/01/27/tesla-tsla-q4-2021-earnings-call-transcript/",
+   "src_came": "https://en.wikipedia.org/wiki/Tesla_Cybertruck"
+  },
+  {
+   "group": "tesla",
+   "firm": "Tesla",
+   "promise": "Semi ready to go into production in 2023 ('hopefully')",
+   "made": "2022-01-26",
+   "due": "2023-12-31",
+   "kept": true,
+   "came": "2022-12-01",
+   "late_months": 0,
+   "note": "Early; first handovers December 2022 (month from page, day nominal) but small numbers only; the high-volume line came in April 2026. Doubtful: serial production was announced only in April 2026; read as volume production this is not kept.",
+   "src_made": "https://www.fool.com/earnings/call-transcripts/2022/01/27/tesla-tsla-q4-2021-earnings-call-transcript/",
+   "src_came": "https://en.wikipedia.org/wiki/Tesla_Semi"
+  },
+  {
+   "group": "tesla",
+   "firm": "Tesla",
+   "promise": "Roadster ready to go into production in 2023 ('hopefully')",
+   "made": "2022-01-26",
+   "due": "2023-12-31",
+   "kept": false,
+   "came": null,
+   "late_months": null,
+   "note": "Redesign shown 15 October 2026, production planned for 2028.",
+   "src_made": "https://www.fool.com/earnings/call-transcripts/2022/01/27/tesla-tsla-q4-2021-earnings-call-transcript/",
+   "src_came": "https://en.wikipedia.org/wiki/Tesla_Roadster_(second_generation)"
+  },
+  {
+   "group": "tesla",
+   "firm": "Tesla",
+   "promise": "Optimus robot ready to go into production in 2023 ('hopefully')",
+   "made": "2022-01-26",
+   "due": "2023-12-31",
+   "kept": false,
+   "came": "2026-10-21",
+   "late_months": 34,
+   "note": "Head said on 21 October 2026 that early production had started; that is the latest possible day.",
+   "src_made": "https://www.fool.com/earnings/call-transcripts/2022/01/27/tesla-tsla-q4-2021-earnings-call-transcript/",
+   "src_came": "https://www.fool.com/earnings/call-transcripts/2026/10/22/tesla-tsla-q3-2026-earnings-call-transcript/"
+  },
+  {
+   "group": "tesla",
+   "firm": "Tesla",
+   "promise": "Dojo computer doing something useful in summer 2022",
+   "made": "2022-01-26",
+   "due": "2022-09-30",
+   "kept": false,
+   "came": "2023-07-31",
+   "late_months": 10,
+   "note": "Wikipedia: in production July 2023 (month only, day nominal).",
+   "src_made": "https://www.fool.com/earnings/call-transcripts/2022/01/27/tesla-tsla-q4-2021-earnings-call-transcript/",
+   "src_came": "https://en.wikipedia.org/wiki/Tesla_Dojo"
+  },
+  {
+   "group": "tesla",
+   "firm": "Tesla",
+   "promise": "New factory locations announced toward the end of 2022 ('probably')",
+   "made": "2022-01-26",
+   "due": "2022-12-31",
+   "kept": false,
+   "came": "2023-02-28",
+   "late_months": 2,
+   "note": "Mexico plant announced 28 February 2023.",
+   "src_made": "https://www.fool.com/earnings/call-transcripts/2022/01/27/tesla-tsla-q4-2021-earnings-call-transcript/",
+   "src_came": "https://en.wikipedia.org/wiki/Gigafactory_Mexico"
+  },
+  {
+   "group": "tesla",
+   "firm": "Tesla",
+   "promise": "Giga Texas above 1,000 vehicles a week 'in the next few months'",
+   "made": "2022-07-20",
+   "due": "2022-12-31",
+   "kept": true,
+   "came": "2022-12-15",
+   "late_months": 0,
+   "note": "3,000 a week reached 15 December 2022. The same page puts 1,000 in late June, before the call. Due date is our reading of 'few months'.",
+   "src_made": "https://www.fool.com/earnings/call-transcripts/2022/07/21/tesla-tsla-q2-2022-earnings-call-transcript/",
+   "src_came": "https://en.wikipedia.org/wiki/Gigafactory_Texas"
+  },
+  {
+   "group": "tesla",
+   "firm": "Tesla",
+   "promise": "Cybertruck in production in the middle of 2023",
+   "made": "2022-07-20",
+   "due": "2023-08-31",
+   "kept": true,
+   "came": "2023-07-15",
+   "late_months": 0,
+   "note": "Only first units; counted kept on the word 'production'.",
+   "src_made": "https://www.fool.com/earnings/call-transcripts/2022/07/21/tesla-tsla-q2-2022-earnings-call-transcript/",
+   "src_came": "https://en.wikipedia.org/wiki/Tesla_Cybertruck"
+  },
+  {
+   "group": "tesla",
+   "firm": "Tesla",
+   "promise": "FSD Beta released to all North American customers before the end of 2022",
+   "made": "2022-07-20",
+   "due": "2022-12-31",
+   "kept": true,
+   "came": "2022-11-30",
+   "late_months": 0,
+   "note": "Opened to all North American buyers of the option in November 2022 (day nominal). Europe was only a hope and did not come then.",
+   "src_made": "https://www.fool.com/earnings/call-transcripts/2022/07/21/tesla-tsla-q2-2022-earnings-call-transcript/",
+   "src_came": "https://en.wikipedia.org/wiki/Tesla_Autopilot"
+  },
+  {
+   "group": "tesla",
+   "firm": "Tesla",
+   "promise": "Cybertruck deliveries starting in the middle of 2023 ('hoping')",
+   "made": "2022-07-20",
+   "due": "2023-08-31",
+   "kept": false,
+   "came": "2023-11-30",
+   "late_months": 3,
+   "note": "About a dozen trucks handed over.",
+   "src_made": "https://www.fool.com/earnings/call-transcripts/2022/07/21/tesla-tsla-q2-2022-earnings-call-transcript/",
+   "src_came": "https://en.wikipedia.org/wiki/Tesla_Cybertruck"
+  },
+  {
+   "group": "tesla",
+   "firm": "Tesla",
+   "promise": "Making 40,000 vehicles a week by the end of 2022 ('good chance')",
+   "made": "2022-07-20",
+   "due": "2022-12-31",
+   "kept": false,
+   "came": null,
+   "late_months": null,
+   "note": "Q4 2022 made 439,701 (about 34,000 a week); no quarter to Q3 2026 passed 494,989 (about 38,000). Weekly peaks are not ruled out by quarterly counts.",
+   "src_made": "https://www.fool.com/earnings/call-transcripts/2022/07/21/tesla-tsla-q2-2022-earnings-call-transcript/",
+   "src_came": "https://en.wikipedia.org/wiki/History_of_Tesla,_Inc."
+  },
+  {
+   "group": "tesla",
+   "firm": "Tesla",
+   "promise": "Austin and Berlin each at 5,000 cars a week by the end of 2022 or early 2023 (head: 'I'm confident')",
+   "made": "2022-07-20",
+   "due": "2023-04-30",
+   "kept": false,
+   "came": null,
+   "late_months": null,
+   "note": "Added by the second reader. Berlin reached 5,000 on 25 March 2023; no page read shows Austin there (3,000 on 15 December 2022 is the last figure on its page). Not kept because both were promised; rests partly on absence.",
+   "src_made": "https://www.fool.com/earnings/call-transcripts/2022/07/21/tesla-tsla-q2-2022-earnings-call-transcript/",
+   "src_came": "https://en.wikipedia.org/wiki/Gigafactory_Berlin-Brandenburg"
+  },
+  {
+   "group": "tesla",
+   "firm": "Tesla",
+   "promise": "Austin and Berlin each at 10,000 cars a week by the end of 2023 ('probably but not certainly')",
+   "made": "2022-07-20",
+   "due": "2023-12-31",
+   "kept": false,
+   "came": null,
+   "late_months": null,
+   "note": "Berlin's target was lowered to 4,350 a week in mid-2023.",
+   "src_made": "https://www.fool.com/earnings/call-transcripts/2022/07/21/tesla-tsla-q2-2022-earnings-call-transcript/",
+   "src_came": "https://en.wikipedia.org/wiki/Gigafactory_Berlin-Brandenburg"
+  },
+  {
+   "group": "tesla",
+   "firm": "Tesla",
+   "promise": "Cybertruck in volume production in 2024",
+   "made": "2023-01-25",
+   "due": "2024-12-31",
+   "kept": true,
+   "came": "2024-07-24",
+   "late_months": 0,
+   "note": "Executive on the Q2 2024 call: cells for over 1,400 trucks a week; freely on sale by August 2024. Came on or before this day.",
+   "src_made": "https://www.fool.com/earnings/call-transcripts/2023/01/26/tesla-tsla-q4-2022-earnings-call-transcript/",
+   "src_came": "https://www.fool.com/earnings/call-transcripts/2024/07/24/tesla-tsla-q2-2024-earnings-call-transcript/"
+  },
+  {
+   "group": "lab",
+   "firm": "OpenAI",
+   "promise": "GPT-4 API opened to new developers by the end of the month",
+   "made": "2023-07-06",
+   "due": "2023-07-31",
+   "kept": true,
+   "came": "2023-07-31",
+   "late_months": 0,
+   "note": "The later page says general availability to all developers came in July (day nominal). Second source is again OpenAI's own.",
+   "src_made": "https://openai.com/index/gpt-4-api-general-availability/",
+   "src_came": "https://openai.com/index/new-models-and-developer-products-announced-at-devday/"
+  },
+  {
+   "group": "lab",
+   "firm": "Google DeepMind",
+   "promise": "Gemini Ultra to come to Bard 'early next year' through Bard Advanced",
+   "made": "2023-12-22",
+   "due": "2024-04-30",
+   "kept": true,
+   "came": "2024-02-08",
+   "late_months": 0,
+   "note": "",
+   "src_made": "https://deepmind.google/blog/2023-a-year-of-groundbreaking-advances-in-ai-and-computing/",
+   "src_came": "https://en.wikipedia.org/wiki/Gemini_(language_model)"
+  },
+  {
+   "group": "lab",
+   "firm": "Anthropic",
+   "promise": "Claude 3.5 Haiku released later in 2024",
+   "made": "2024-06-21",
+   "due": "2024-12-31",
+   "kept": true,
+   "came": "2024-11-04",
+   "late_months": 0,
+   "note": "Release notes: on the API from 4 November, text only.",
+   "src_made": "https://www.anthropic.com/news/claude-3-5-sonnet",
+   "src_came": "https://platform.claude.com/docs/en/release-notes/api"
+  },
+  {
+   "group": "lab",
+   "firm": "xAI",
+   "promise": "Grok-2 and Grok-2 mini through the enterprise API later in August 2024",
+   "made": "2024-08-13",
+   "due": "2024-08-31",
+   "kept": false,
+   "came": "2024-10-21",
+   "late_months": 2,
+   "note": "Wikipedia dates the API's release 21 October; xAI's public beta page is of 4 November.",
+   "src_made": "https://x.ai/news/grok-2",
+   "src_came": "https://en.wikipedia.org/wiki/XAI_(company)"
+  },
+  {
+   "group": "lab",
+   "firm": "Meta",
+   "promise": "AI Research SuperCluster fully built out (16,000 GPUs) in mid-2022",
+   "made": "2022-01-24",
+   "due": "2022-08-31",
+   "kept": false,
+   "came": "2023-05-18",
+   "late_months": 9,
+   "note": "First statement found that it has 16,000 GPUs (second phase); it may have been full earlier and not said so.",
+   "src_made": "https://ai.meta.com/blog/ai-rsc/",
+   "src_came": "https://about.fb.com/news/2023/05/metas-infrastructure-for-ai/"
+  },
+  {
+   "group": "lab",
+   "firm": "OpenAI",
+   "promise": "Fine-tuning for GPT-4 and GPT-3.5 Turbo available later in 2023",
+   "made": "2023-07-06",
+   "due": "2023-12-31",
+   "kept": false,
+   "came": null,
+   "late_months": null,
+   "note": "GPT-3.5 Turbo came 22 August; GPT-4 only as an experimental access programme on 6 November.",
+   "src_made": "https://openai.com/index/gpt-4-api-general-availability/",
+   "src_came": "https://openai.com/index/new-models-and-developer-products-announced-at-devday/"
+  },
+  {
+   "group": "lab",
+   "firm": "Google DeepMind",
+   "promise": "SynthID text watermarking open-sourced 'later this summer'",
+   "made": "2024-05-14",
+   "due": "2024-09-22",
+   "kept": false,
+   "came": "2024-10-23",
+   "late_months": 1,
+   "note": "Summer read as ending 22 September.",
+   "src_made": "https://deepmind.google/blog/watermarking-ai-generated-text-and-video-with-synthid/",
+   "src_came": "https://huggingface.co/blog/synthid-text"
+  },
+  {
+   "group": "lab",
+   "firm": "Anthropic",
+   "promise": "Claude 3.5 Opus released later in 2024",
+   "made": "2024-06-21",
+   "due": "2024-12-31",
+   "kept": false,
+   "came": null,
+   "late_months": null,
+   "note": "No model of that name was released; the list of Claude models goes on to Claude 4.",
+   "src_made": "https://www.anthropic.com/news/claude-3-5-sonnet",
+   "src_came": "https://en.wikipedia.org/wiki/Claude_(language_model)"
+  },
+  {
+   "group": "lab",
+   "firm": "Meta",
+   "promise": "Meta AI in more countries and languages later in 2024",
+   "made": "2024-09-13",
+   "due": "2024-12-31",
+   "kept": true,
+   "came": "2024-10-09",
+   "late_months": 0,
+   "note": "Update of 9 October on an older Meta page: 21 further locales, the United Kingdom among them.",
+   "src_made": "https://about.fb.com/news/2024/09/building-ai-technology-for-the-uk-in-a-responsible-and-transparent-way/",
+   "src_came": "https://about.fb.com/news/2024/07/meta-ai-is-now-multilingual-more-creative-and-smarter/"
+  },
+  {
+   "group": "lab",
+   "firm": "OpenAI",
+   "promise": "Fine-tuning for GPT-4 coming 'this fall'",
+   "made": "2023-08-22",
+   "due": "2023-12-21",
+   "kept": false,
+   "came": null,
+   "late_months": null,
+   "note": "Only an experimental access programme (6 November 2023): a smaller version.",
+   "src_made": "https://openai.com/index/gpt-3-5-turbo-fine-tuning-and-api-updates/",
+   "src_came": "https://openai.com/index/new-models-and-developer-products-announced-at-devday/"
+  },
+  {
+   "group": "lab",
+   "firm": "Google DeepMind",
+   "promise": "Dream Screen makes 6-second standalone clips for YouTube Shorts in 2025",
+   "made": "2024-09-18",
+   "due": "2025-12-31",
+   "kept": true,
+   "came": "2025-02-13",
+   "late_months": 0,
+   "note": "",
+   "src_made": "https://deepmind.google/blog/empowering-youtube-creators-with-generative-ai/",
+   "src_came": "https://blog.youtube/news-and-events/veo-2-shorts/"
+  },
+  {
+   "group": "lab",
+   "firm": "Anthropic",
+   "promise": "Claude 3.5 Haiku released later in October 2024",
+   "made": "2024-10-22",
+   "due": "2024-10-31",
+   "kept": false,
+   "came": "2024-11-04",
+   "late_months": 1,
+   "note": "Four days after the month ended.",
+   "src_made": "https://www.anthropic.com/news/3-5-models-and-computer-use",
+   "src_came": "https://platform.claude.com/docs/en/release-notes/api"
+  },
+  {
+   "group": "lab",
+   "firm": "OpenAI",
+   "promise": "Fine-tuning with function calling and on gpt-3.5-turbo-16k 'later this fall'",
+   "made": "2023-08-22",
+   "due": "2023-12-21",
+   "kept": true,
+   "came": "2023-11-06",
+   "late_months": 0,
+   "note": "The later page states 16K fine-tuning; function calling is not named there.",
+   "src_made": "https://openai.com/index/gpt-3-5-turbo-fine-tuning-and-api-updates/",
+   "src_came": "https://openai.com/index/new-models-and-developer-products-announced-at-devday/"
+  },
+  {
+   "group": "lab",
+   "firm": "OpenAI",
+   "promise": "GPT Store launched later in November 2023",
+   "made": "2023-11-06",
+   "due": "2023-11-30",
+   "kept": false,
+   "came": "2024-01-10",
+   "late_months": 2,
+   "note": "",
+   "src_made": "https://openai.com/index/introducing-gpts/",
+   "src_came": "https://en.wikipedia.org/wiki/ChatGPT"
+  },
+  {
+   "group": "lab",
+   "firm": "OpenAI",
+   "promise": "Media Manager, a tool for creators to say how their works may be used, in place by 2025",
+   "made": "2024-05-07",
+   "due": "2025-12-31",
+   "kept": false,
+   "came": null,
+   "late_months": null,
+   "note": "Page of 1 January 2025 says not delivered and not mentioned since; nothing later found. 'By 2025' read generously as by the end of 2025.",
+   "src_made": "https://openai.com/index/approach-to-data-and-ai/",
+   "src_came": "https://techcrunch.com/2025/01/01/openai-failed-to-deliver-the-opt-out-tool-it-promised-by-2025/"
+  },
+  {
+   "group": "chip",
+   "firm": "Intel",
+   "promise": "Mobileye and Zeekr deliver a level 4 self-driving vehicle for consumers in 2024",
+   "made": "2022-01-26",
+   "due": "2024-12-31",
+   "kept": false,
+   "came": null,
+   "late_months": null,
+   "note": "Not come: only level 3 cars sold to private buyers on the page read; Zeekr page records the target and no delivery.",
+   "src_made": "https://www.sec.gov/Archives/edgar/data/50863/000005086322000006/q421_earningsrelease.htm",
+   "src_came": "https://en.wikipedia.org/wiki/Self-driving_car"
+  },
+  {
+   "group": "chip",
+   "firm": "Intel",
+   "promise": "Intel 4 process manufacturing-ready in the second half of 2022",
+   "made": "2022-02-17",
+   "due": "2022-12-31",
+   "kept": true,
+   "came": null,
+   "late_months": 0,
+   "note": "Firm reported it ready; day is that of the report. Self-reported; volume ramp followed in 2023. The day it became ready is not stated; firm's report read is dated 2023-01-26.",
+   "src_made": "https://www.sec.gov/Archives/edgar/data/50863/000119312522045883/d302059dex992.htm",
+   "src_came": "https://www.sec.gov/Archives/edgar/data/50863/000005086323000005/q422_earningsrelease.htm"
+  },
+  {
+   "group": "chip",
+   "firm": "Intel",
+   "promise": "Intel 3 process manufacturing-ready in the second half of 2023",
+   "made": "2022-02-17",
+   "due": "2023-12-31",
+   "kept": true,
+   "came": null,
+   "late_months": 0,
+   "note": "Thin: the 25 Jan 2024 release says Intel 3 was offered to foundry customers, not in words that it was ready; volume production reported June 2024. The day it became ready is not stated; firm's report read is dated 2024-01-25.",
+   "src_made": "https://www.sec.gov/Archives/edgar/data/50863/000119312522045883/d302059dex992.htm",
+   "src_came": "https://www.intc.com/news-events/press-releases/detail/1672/intel-reports-fourth-quarter-and-full-year-2023-financial"
+  },
+  {
+   "group": "chip",
+   "firm": "Intel",
+   "promise": "Intel 20A process manufacturing-ready in the first half of 2024",
+   "made": "2022-02-17",
+   "due": "2024-06-30",
+   "kept": false,
+   "came": null,
+   "late_months": null,
+   "note": "Cancelled in September 2024.",
+   "src_made": "https://www.sec.gov/Archives/edgar/data/50863/000119312522045883/d302059dex992.htm",
+   "src_came": "https://en.wikipedia.org/wiki/2_nm_process"
+  },
+  {
+   "group": "chip",
+   "firm": "Intel",
+   "promise": "Intel 18A process manufacturing-ready in the second half of 2024",
+   "made": "2022-02-17",
+   "due": "2024-12-31",
+   "kept": false,
+   "came": "2025-10-09",
+   "late_months": 10,
+   "note": "On 9 Oct 2025 high-volume production was still said to be coming later that year.",
+   "src_made": "https://www.sec.gov/Archives/edgar/data/50863/000119312522045883/d302059dex992.htm",
+   "src_came": "https://www.intc.com/news-events/press-releases/detail/1752/intel-unveils-panther-lake-architecture-first-ai-pc"
+  },
+  {
+   "group": "chip",
+   "firm": "Intel",
+   "promise": "Sapphire Rapids server processor in 2022",
+   "made": "2022-02-17",
+   "due": "2022-12-31",
+   "kept": false,
+   "came": "2023-01-10",
+   "late_months": 1,
+   "note": "Launched 10 Jan 2023. Ten days late; early shipments to some customers in 2022 not checked.",
+   "src_made": "https://www.sec.gov/Archives/edgar/data/50863/000119312522045883/d302059dex993.htm",
+   "src_came": "https://en.wikipedia.org/wiki/Sapphire_Rapids"
+  },
+  {
+   "group": "chip",
+   "firm": "Intel",
+   "promise": "Emerald Rapids server processor in 2023",
+   "made": "2022-02-17",
+   "due": "2023-12-31",
+   "kept": true,
+   "came": "2023-12-14",
+   "late_months": 0,
+   "note": "",
+   "src_made": "https://www.sec.gov/Archives/edgar/data/50863/000119312522045883/d302059dex993.htm",
+   "src_came": "https://en.wikipedia.org/wiki/Emerald_Rapids"
+  },
+  {
+   "group": "chip",
+   "firm": "Intel",
+   "promise": "Granite Rapids server processor in 2024",
+   "made": "2022-02-17",
+   "due": "2024-12-31",
+   "kept": true,
+   "came": "2024-09-24",
+   "late_months": 0,
+   "note": "",
+   "src_made": "https://www.sec.gov/Archives/edgar/data/50863/000119312522045883/d302059dex993.htm",
+   "src_came": "https://en.wikipedia.org/wiki/Granite_Rapids"
+  },
+  {
+   "group": "chip",
+   "firm": "Intel",
+   "promise": "Sierra Forest server processor in 2024",
+   "made": "2022-02-17",
+   "due": "2024-12-31",
+   "kept": true,
+   "came": "2024-06-04",
+   "late_months": 0,
+   "note": "",
+   "src_made": "https://www.sec.gov/Archives/edgar/data/50863/000119312522045883/d302059dex993.htm",
+   "src_came": "https://en.wikipedia.org/wiki/Sierra_Forest"
+  },
+  {
+   "group": "chip",
+   "firm": "Intel",
+   "promise": "Four new families of mobile and desktop processors shipping in 2022",
+   "made": "2022-02-17",
+   "due": "2022-12-31",
+   "kept": true,
+   "came": "2022-05-10",
+   "late_months": 0,
+   "note": "Last of the families found announced 10 May 2022 (announcement, not a count of shipments).",
+   "src_made": "https://www.sec.gov/Archives/edgar/data/50863/000119312522045883/d302059dex994.htm",
+   "src_came": "https://en.wikipedia.org/wiki/Alder_Lake"
+  },
+  {
+   "group": "chip",
+   "firm": "Intel",
+   "promise": "Raptor Lake by 2022 (hybrid roadmap, 2021-2022)",
+   "made": "2022-02-17",
+   "due": "2022-12-31",
+   "kept": true,
+   "came": "2022-10-20",
+   "late_months": 0,
+   "note": "",
+   "src_made": "https://www.sec.gov/Archives/edgar/data/50863/000119312522045883/d302059dex994.htm",
+   "src_came": "https://en.wikipedia.org/wiki/Raptor_Lake"
+  },
+  {
+   "group": "chip",
+   "firm": "Intel",
+   "promise": "Arrow Lake in 2023-2024",
+   "made": "2022-02-17",
+   "due": "2024-12-31",
+   "kept": true,
+   "came": "2024-10-24",
+   "late_months": 0,
+   "note": "Came, but with its compute tile made by TSMC and not on 20A.",
+   "src_made": "https://www.sec.gov/Archives/edgar/data/50863/000119312522045883/d302059dex994.htm",
+   "src_came": "https://en.wikipedia.org/wiki/Arrow_Lake_(microprocessor)"
+  },
+  {
+   "group": "chip",
+   "firm": "Intel",
+   "promise": "Meteor Lake powers on in the second quarter of 2022",
+   "made": "2022-02-17",
+   "due": "2022-06-30",
+   "kept": true,
+   "came": "2022-04",
+   "late_months": 0,
+   "note": "First power-on of the assembled processor announced April 2022.",
+   "src_made": "https://www.sec.gov/Archives/edgar/data/50863/000119312522045883/d302059dex994.htm",
+   "src_came": "https://en.wikipedia.org/wiki/Meteor_Lake"
+  },
+  {
+   "group": "chip",
+   "firm": "Intel",
+   "promise": "Meteor Lake shipping in 2023",
+   "made": "2022-02-17",
+   "due": "2023-12-31",
+   "kept": true,
+   "came": "2023-12-14",
+   "late_months": 0,
+   "note": "",
+   "src_made": "https://www.sec.gov/Archives/edgar/data/50863/000119312522045883/d302059dex994.htm",
+   "src_came": "https://en.wikipedia.org/wiki/Meteor_Lake"
+  },
+  {
+   "group": "chip",
+   "firm": "NVIDIA",
+   "promise": "H100 available starting in the third quarter of 2022",
+   "made": "2022-03-22",
+   "due": "2022-09-30",
+   "kept": false,
+   "came": "2022-10",
+   "late_months": 1,
+   "note": "On 20 Sep 2022 the firm said availability begins next month; partners planned first products for October. Second source is the firm itself.",
+   "src_made": "https://nvidianews.nvidia.com/news/nvidia-announces-hopper-architecture-the-next-generation-of-accelerated-computing",
+   "src_came": "https://nvidianews.nvidia.com/news/nvidia-hopper-in-full-production"
+  },
+  {
+   "group": "scale",
+   "firm": "Aurora",
+   "promise": "Aurora Driver Beta 2.0 with a first test fleet of Toyota Siennas and trucks at the end of Q1 2022",
+   "made": "2022-01-19",
+   "due": "2022-03-31",
+   "kept": true,
+   "came": "2022-03-31",
+   "late_months": 0,
+   "note": "Software milestone, not a number of machines. Outcome is from a later release of the firm itself.",
+   "src_made": "https://ir.aurora.tech/news-events/press-releases/detail/29/aurora-outlines-product-milestones-on-path-to-commercial-launch",
+   "src_came": "https://ir.aurora.tech/news-events/press-releases/detail/36/aurora-releases-aurora-driver-beta-2-0"
+  },
+  {
+   "group": "scale",
+   "firm": "Aurora",
+   "promise": "Show in Q3 2022 that the truck can pull over safely by itself after a system fault",
+   "made": "2022-01-19",
+   "due": "2022-09-30",
+   "kept": true,
+   "came": "2022-07-14",
+   "late_months": 0,
+   "note": "A demonstration was what was promised. Outcome from the firm only.",
+   "src_made": "https://ir.aurora.tech/news-events/press-releases/detail/29/aurora-outlines-product-milestones-on-path-to-commercial-launch",
+   "src_came": "https://ir.aurora.tech/news-events/press-releases/detail/46/aurora-achieves-product-milestone-demonstrates-autonomous-vehicles-safely-navigating-on-road-system-issues"
+  },
+  {
+   "group": "scale",
+   "firm": "Aurora",
+   "promise": "Trucking business launched in late 2023",
+   "made": "2022-01-19",
+   "due": "2023-12-31",
+   "kept": false,
+   "came": "2025-04-30",
+   "late_months": 16,
+   "note": "Restated later as end of 2024. Announced 1 May 2025; driverless runs began late April (day set to month end). Outcome from the firm.",
+   "src_made": "https://ir.aurora.tech/news-events/press-releases/detail/29/aurora-outlines-product-milestones-on-path-to-commercial-launch",
+   "src_came": "https://ir.aurora.tech/news-events/press-releases/detail/119/aurora-begins-commercial-driverless-trucking-in-texas-ushering-in-a-new-era-of-freight"
+  },
+  {
+   "group": "scale",
+   "firm": "Aurora",
+   "promise": "Ride-hailing business launched in late 2024",
+   "made": "2022-01-19",
+   "due": "2024-12-31",
+   "kept": false,
+   "came": null,
+   "late_months": null,
+   "note": "Not come by 28 December 2026. The September 2026 investor day speaks of trucks (and rides for attendees) and no ride-hailing service.",
+   "src_made": "https://ir.aurora.tech/news-events/press-releases/detail/29/aurora-outlines-product-milestones-on-path-to-commercial-launch",
+   "src_came": "https://ir.aurora.tech/news-events/press-releases/detail/152/aurora-outlines-2030-vision-to-scale-to-30000-driverless-trucks-at-analyst-and-investor-day"
+  },
+  {
+   "group": "scale",
+   "firm": "Amazon",
+   "promise": "First Prime Air drone deliveries to customers in Lockeford, California, in 2022",
+   "made": "2022-06-13",
+   "due": "2022-12-31",
+   "kept": true,
+   "came": "2022-12-23",
+   "late_months": 0,
+   "note": "Day the local station reported the spokesperson saying deliveries had started; first delivery day not given.",
+   "src_made": "https://www.aboutamazon.com/news/transportation/amazon-prime-air-prepares-for-drone-deliveries",
+   "src_came": "https://www.kbtx.com/2022/12/23/prime-air-launches-service-college-station/"
+  },
+  {
+   "group": "scale",
+   "firm": "Aurora",
+   "promise": "Feature Complete milestone by the end of Q1 2023",
+   "made": "2022-09-28",
+   "due": "2023-03-31",
+   "kept": true,
+   "came": "2023-03-31",
+   "late_months": 0,
+   "note": "Announced 3 April 2023 as reached in Q1; exact day not given. Outcome from the firm only.",
+   "src_made": "https://ir.aurora.tech/news-events/press-releases/detail/51/aurora-shares-progress-toward-commercial-launch-of-aurora-horizon-at-2022-analyst-investor-day",
+   "src_came": "https://ir.aurora.tech/news-events/press-releases/detail/64/aurora-introduces-final-capabilities-to-advance-toward-commercial-launch-of-the-aurora-driver"
+  },
+  {
+   "group": "scale",
+   "firm": "Amazon",
+   "promise": "Two Kuiper prototype satellites on the first Vulcan Centaur flight in early 2023",
+   "made": "2022-10-12",
+   "due": "2023-04-30",
+   "kept": false,
+   "came": "2023-10-06",
+   "late_months": 6,
+   "note": "Added by the second reader. Launched 6 October 2023, on an Atlas V instead.",
+   "src_made": "https://www.aboutamazon.com/news/innovation-at-amazon/amazons-project-kuiper-satellites-will-fly-on-the-new-vulcan-centaur-rocket-in-early-2023",
+   "src_came": "https://en.wikipedia.org/wiki/Amazon_Leo"
+  },
+  {
+   "group": "scale",
+   "firm": "Aurora",
+   "promise": "Launch Aurora Horizon, the driverless trucking service, by the end of 2024",
+   "made": "2022-11-02",
+   "due": "2024-12-31",
+   "kept": false,
+   "came": "2025-04-30",
+   "late_months": 4,
+   "note": "A new date for row 3, counted as its own promise. Announced 1 May 2025; day set to 30 April.",
+   "src_made": "https://ir.aurora.tech/news-events/press-releases/detail/53/aurora-announces-third-quarter-2022-results",
+   "src_came": "https://ir.aurora.tech/news-events/press-releases/detail/119/aurora-begins-commercial-driverless-trucking-in-texas-ushering-in-a-new-era-of-freight"
+  },
+  {
+   "group": "scale",
+   "firm": "Amazon",
+   "promise": "New MK30 delivery drone in service in 2024",
+   "made": "2022-11-10",
+   "due": "2024-12-31",
+   "kept": true,
+   "came": "2024-11-05",
+   "late_months": 0,
+   "note": "Delivering from Tolleson, Arizona, and College Station. Outcome from the firm only.",
+   "src_made": "https://www.aboutamazon.com/news/transportation/amazon-prime-air-delivery-drone-reveal-photos",
+   "src_came": "https://www.aboutamazon.com/news/transportation/amazon-drone-delivery-arizona"
+  },
+  {
+   "group": "scale",
+   "firm": "Amazon",
+   "promise": "First Prime Air deliveries in College Station, Texas, later in 2022",
+   "made": "2022-11-10",
+   "due": "2022-12-31",
+   "kept": true,
+   "came": "2022-12-23",
+   "late_months": 0,
+   "note": "Same sentence as Lockeford, counted as a second place; Lockeford not counted again.",
+   "src_made": "https://www.aboutamazon.com/news/transportation/amazon-prime-air-delivery-drone-reveal-photos",
+   "src_came": "https://www.kbtx.com/2022/12/23/prime-air-launches-service-college-station/"
+  },
+  {
+   "group": "scale",
+   "firm": "Amazon",
+   "promise": "First production Kuiper satellites launched in the first half of 2024",
+   "made": "2023-03-14",
+   "due": "2024-06-30",
+   "kept": false,
+   "came": "2025-04-28",
+   "late_months": 10,
+   "note": "",
+   "src_made": "https://www.aboutamazon.com/news/innovation-at-amazon/heres-your-first-look-at-project-kuipers-low-cost-customer-terminals",
+   "src_came": "https://www.aboutamazon.com/news/innovation-at-amazon/project-kuiper-satellite-rocket-launch-progress-updates"
+  },
+  {
+   "group": "scale",
+   "firm": "Amazon",
+   "promise": "Kuiper service to the earliest customers later in 2024",
+   "made": "2023-03-14",
+   "due": "2024-12-31",
+   "kept": false,
+   "came": "2025-11-24",
+   "late_months": 11,
+   "note": "What came in November 2025 was an enterprise preview for chosen businesses, smaller than full service; later service not looked at. Outcome from the firm only.",
+   "src_made": "https://www.aboutamazon.com/news/innovation-at-amazon/heres-your-first-look-at-project-kuipers-low-cost-customer-terminals",
+   "src_came": "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-satellite-internet-ultra-pro"
+  },
+  {
+   "group": "scale",
+   "firm": "Aurora",
+   "promise": "Safety case for driverless trucks on the Dallas-Houston lane closed (Aurora Driver Ready) in 2023",
+   "made": "2023-04-03",
+   "due": "2023-12-31",
+   "kept": false,
+   "came": "2025-04-30",
+   "late_months": 16,
+   "note": "93% complete on 14 March 2024 (release 92), still open on 25 March 2025 (release 117), closed before the launch. Exact closing day not found. Outcome from the firm.",
+   "src_made": "https://ir.aurora.tech/news-events/press-releases/detail/64/aurora-introduces-final-capabilities-to-advance-toward-commercial-launch-of-the-aurora-driver",
+   "src_came": "https://ir.aurora.tech/news-events/press-releases/detail/119/aurora-begins-commercial-driverless-trucking-in-texas-ushering-in-a-new-era-of-freight"
+  },
+  {
+   "group": "scale",
+   "firm": "Agility",
+   "promise": "First Digit robots with partner-programme customers in 2024",
+   "made": "2023-09-18",
+   "due": "2024-12-31",
+   "kept": true,
+   "came": "2024-06-30",
+   "late_months": 0,
+   "note": "Outcome: a 2026 release of the firm says Digit has worked at GXO since June 2024 (day set to month end).",
+   "src_made": "https://www.agilityrobotics.com/content/opening-robofab-worlds-first-factory-for-humanoid-robots",
+   "src_came": "https://www.agilityrobotics.com/content/agility-robotics-highlights-commercial-momentum-and-growing-enterprise-demand-for-digit-humanoid-robot"
+  },
+  {
+   "group": "scale",
+   "firm": "Amazon",
+   "promise": "New drones delivering in a third US place and in Italy and the UK by the end of 2024",
+   "made": "2023-10-18",
+   "due": "2024-12-31",
+   "kept": false,
+   "came": "2026-02-28",
+   "late_months": 14,
+   "note": "Tolleson, Arizona, came November 2024. UK deliveries began February 2026 (day set to month end). Italy announced first deliveries December 2024 and stopped in December 2025 (Wikipedia; the pages behind it not opened).",
+   "src_made": "https://www.aboutamazon.com/news/transportation/amazon-prime-air-drone-delivery-mk30-photos",
+   "src_came": "https://www.aboutamazon.com/news/transportation/amazon-drone-prime-air-uk"
+  },
+  {
+   "group": "power",
+   "firm": "Georgia Power (Southern)",
+   "promise": "Vogtle unit 3 in service in the first quarter of 2023",
+   "made": "2022-08-03",
+   "due": "2023-03-31",
+   "kept": false,
+   "came": "2023-07-31",
+   "late_months": 4,
+   "note": "Firm's words as told by a trade journal; the filing itself could not be read.",
+   "src_made": "https://www.neimagazine.com/news/newsvogtle-npp-faces-more-possible-delays-9897168",
+   "src_came": "https://en.wikipedia.org/wiki/Vogtle_Electric_Generating_Plant"
+  },
+  {
+   "group": "power",
+   "firm": "Georgia Power (Southern)",
+   "promise": "Vogtle unit 4 in service in the fourth quarter of 2023",
+   "made": "2022-08-03",
+   "due": "2023-12-31",
+   "kept": false,
+   "came": "2024-04-29",
+   "late_months": 4,
+   "note": "As above.",
+   "src_made": "https://www.neimagazine.com/news/newsvogtle-npp-faces-more-possible-delays-9897168",
+   "src_came": "https://en.wikipedia.org/wiki/Vogtle_Electric_Generating_Plant"
+  },
+  {
+   "group": "power",
+   "firm": "Georgia Power (Southern)",
+   "promise": "Vogtle unit 3 in service in May or June 2023",
+   "made": "2023-02-17",
+   "due": "2023-06-30",
+   "kept": false,
+   "came": "2023-07-31",
+   "late_months": 1,
+   "note": "",
+   "src_made": "https://www.world-nuclear-news.org/Articles/Revised-in-service-dates-for-Vogtle-units",
+   "src_came": "https://en.wikipedia.org/wiki/Vogtle_Electric_Generating_Plant"
+  },
+  {
+   "group": "power",
+   "firm": "Georgia Power (Southern)",
+   "promise": "Vogtle unit 4 in service between November 2023 and March 2024",
+   "made": "2023-02-17",
+   "due": "2024-03-31",
+   "kept": false,
+   "came": "2024-04-29",
+   "late_months": 1,
+   "note": "",
+   "src_made": "https://www.neimagazine.com/news/newsmore-delays-for-vogtle-4-11494303",
+   "src_came": "https://en.wikipedia.org/wiki/Vogtle_Electric_Generating_Plant"
+  },
+  {
+   "group": "power",
+   "firm": "Holtec",
+   "promise": "Palisades reactor restarted in 2025",
+   "made": "2023",
+   "due": "2025-12-31",
+   "kept": false,
+   "came": null,
+   "late_months": null,
+   "note": "First target; day of the statement not found, reported by a second hand. Not restarted by 14 Oct 2026; fuel loading halted in August 2026.",
+   "src_made": "https://www.canarymedia.com/articles/nuclear/americas-first-nuclear-plant-restart",
+   "src_came": "https://www.michiganpublic.org/transportation-infrastructure/2026-10-14/regulators-approve-plan-to-remove-damaged-fuel-assembly-at-palisades"
+  },
+  {
+   "group": "power",
+   "firm": "Crusoe",
+   "promise": "Abilene data centre, first phase (two buildings) energised in the first half of 2025",
+   "made": "2025-05-21",
+   "due": "2025-06-30",
+   "kept": true,
+   "came": "2025-06",
+   "late_months": 0,
+   "note": "Second source is the firm itself (30 Sep 2025: energised within a year of June 2024). The date on the promise page may be later than the first statement.",
+   "src_made": "https://www.crusoe.ai/resources/newsroom/crusoe-blue-owl-capital-and-primary-digital-infrastructure-enter-joint-venture",
+   "src_came": "https://www.crusoe.ai/resources/newsroom/crusoe-announces-flagship-abilene-data-center-is-live"
+  },
+  {
+   "group": "power",
+   "firm": "Microsoft",
+   "promise": "Fairwater data centre in Wisconsin built and online in early 2026",
+   "made": "2025-09-18",
+   "due": "2026-04-30",
+   "kept": true,
+   "came": "2026-04",
+   "late_months": 0,
+   "note": "Equipment brought online April 2026, full operation announced 23 Jun 2026. Second source is the firm itself.",
+   "src_made": "https://blogs.microsoft.com/on-the-issues/2025/09/18/made-in-wisconsin-the-worlds-most-powerful-ai-datacenter/",
+   "src_came": "https://news.microsoft.com/source/2026/06/23/microsoft-completes-construction-on-first-datacenter-facility-in-mount-pleasant-wisconsin/"
+  },
+  {
+   "group": "power",
+   "firm": "Holtec",
+   "promise": "Palisades reactor restarted in early 2026",
+   "made": "2026-03",
+   "due": "2026-04-30",
+   "kept": false,
+   "came": null,
+   "late_months": null,
+   "note": "Spokesperson to a trade paper, as told by Canary Media; day not found. Month taken from the address of the linked trade-paper article ('late March'), not from an opened page.",
+   "src_made": "https://www.canarymedia.com/articles/nuclear/americas-first-nuclear-plant-restart",
+   "src_came": "https://www.michiganpublic.org/transportation-infrastructure/2026-10-14/regulators-approve-plan-to-remove-damaged-fuel-assembly-at-palisades"
+  }
+ ],
+ "left_out": [
+  {
+   "group": "tesla",
+   "firm": "Tesla",
+   "promise": "Announcements on new Megapack factory capacity 'later this year and next'",
+   "made": "2023-01-25",
+   "due": "2024-12-31",
+   "kept": true,
+   "came": "2023-04-09",
+   "late_months": 0,
+   "note": "Shanghai Megafactory announced April 2023. A promise of announcements, not of a plant.",
+   "src_made": "https://www.fool.com/earnings/call-transcripts/2023/01/26/tesla-tsla-q4-2022-earnings-call-transcript/",
+   "src_came": "https://en.wikipedia.org/wiki/Tesla_Megapack",
+   "why": "now the 16th in order"
+  },
+  {
+   "group": "tesla",
+   "promise": "Dojo used operationally later in 2023 (Q4 2022 call)",
+   "why": "after the 15th in order"
+  },
+  {
+   "group": "tesla",
+   "promise": "Dojo competitive with NVIDIA H100 at the end of 2023 (Q4 2022 call)",
+   "why": "after the 15th in order"
+  },
+  {
+   "group": "tesla",
+   "promise": "One vector space for static and moving objects by end 2022; FSD price rise later in 2022",
+   "why": "the first cannot be judged from outside, the second is a price, not a thing"
+  },
+  {
+   "group": "power",
+   "firm": "Form Energy and Xcel Energy",
+   "promise": "10 MW iron-air battery at Becker, Minnesota, online as early as 2025",
+   "made": "2023-01-26",
+   "due": "2025-12-31",
+   "kept": false,
+   "came": null,
+   "late_months": null,
+   "note": "Subject to state approval. Inferred: the first commercial batteries of the maker only began going in at another site in October 2025. No page on this site itself was found.",
+   "src_made": "https://formenergy.com/form-energy-partners-with-xcel-energy-on-two-multi-day-energy-storage-projects/",
+   "src_came": "https://www.latitudemedia.com/news/forms-first-100-hour-batteries-are-hitting-the-grid/",
+   "why": "'as early as 2025' names no time by which; not a promise under the rule"
+  },
+  {
+   "group": "power",
+   "firm": "Form Energy and Xcel Energy",
+   "promise": "10 MW iron-air battery at Pueblo, Colorado, online as early as 2025",
+   "made": "2023-01-26",
+   "due": "2025-12-31",
+   "kept": false,
+   "came": null,
+   "late_months": null,
+   "note": "As above.",
+   "src_made": "https://formenergy.com/form-energy-partners-with-xcel-energy-on-two-multi-day-energy-storage-projects/",
+   "src_came": "https://www.latitudemedia.com/news/forms-first-100-hour-batteries-are-hitting-the-grid/",
+   "why": "'as early as 2025' names no time by which; not a promise under the rule"
+  },
+  {
+   "group": "power",
+   "firm": "Georgia Power (Southern)",
+   "promise": "Vogtle unit 4 in service in the first quarter of 2024",
+   "made": "2023-10-09",
+   "due": "2024-03-31",
+   "kept": false,
+   "came": "2024-04-29",
+   "late_months": 1,
+   "note": "",
+   "src_made": "https://www.world-nuclear-news.org/Articles/Vogtle-4-start-up-moved-to-2024",
+   "src_came": "https://en.wikipedia.org/wiki/Vogtle_Electric_Generating_Plant",
+   "why": "same thing, same due day as the February 2023 window: counted once"
+  },
+  {
+   "group": "power",
+   "firm": "Holtec",
+   "promise": "Palisades reactor restarted in the fourth quarter of 2025",
+   "made": "2025-10-21",
+   "due": "2025-12-31",
+   "kept": false,
+   "came": null,
+   "late_months": null,
+   "note": "Same day as the first target, said again.",
+   "src_made": "https://world-nuclear-news.org/articles/palisades-receives-fuel-ahead-of-restart",
+   "src_came": "https://www.michiganpublic.org/transportation-infrastructure/2026-10-14/regulators-approve-plan-to-remove-damaged-fuel-assembly-at-palisades",
+   "why": "same thing, same due day as 'in 2025': counted once"
+  },
+  {
+   "group": "scale",
+   "firm": "Amazon",
+   "promise": "First of three Falcon 9 launches of Kuiper satellites in mid-2025",
+   "made": "2023-12-01",
+   "due": "2025-08-31",
+   "kept": true,
+   "came": "2025-07-16",
+   "late_months": 0,
+   "note": "",
+   "src_made": "https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-spacex-launch",
+   "src_came": "https://www.aboutamazon.com/news/innovation-at-amazon/project-kuiper-satellite-rocket-launch-progress-updates",
+   "why": "now the 16th in order"
+  }
+ ],
+ "unsettled": [
+  {
+   "firm": "Amazon",
+   "promise": "Begin mass-producing Kuiper satellites by the end of 2023",
+   "made": "2023-03-14",
+   "why": "no source found for the day mass production began",
+   "src_made": "https://www.aboutamazon.com/news/innovation-at-amazon/heres-your-first-look-at-project-kuipers-low-cost-customer-terminals"
+  },
+  {
+   "firm": "Aurora",
+   "promise": "100 pilot loads a week by the end of 2023",
+   "made": "2023-04-03",
+   "why": "results releases give no figure; shareholder letters are PDFs, not downloaded",
+   "src_made": "https://ir.aurora.tech/news-events/press-releases/detail/64/aurora-introduces-final-capabilities-to-advance-toward-commercial-launch-of-the-aurora-driver"
+  },
+  {
+   "firm": "Agility",
+   "promise": "RoboFab factory in Salem open later in 2023",
+   "made": "2023-09-18",
+   "why": "no second source could be opened (GeekWire and Axios refused)",
+   "src_made": "https://www.agilityrobotics.com/content/opening-robofab-worlds-first-factory-for-humanoid-robots"
+  },
+  {
+   "firm": "Agility",
+   "promise": "Digit on general sale in 2025",
+   "made": "2023-09-18",
+   "why": "releases call Digit commercially deployed, none says generally available",
+   "src_made": "https://www.agilityrobotics.com/content/opening-robofab-worlds-first-factory-for-humanoid-robots"
+  },
+  {
+   "group": "power",
+   "firm": "Crusoe",
+   "promise": "Abilene second phase energised mid-2026",
+   "why": "outcome not found by either reader",
+   "src_made": "https://www.crusoe.ai/resources/newsroom/crusoe-blue-owl-capital-and-primary-digital-infrastructure-enter-joint-venture"
+  },
+  {
+   "group": "power",
+   "firm": "Form Energy",
+   "promise": "Weirton factory making batteries in 2024",
+   "why": "day production began not found"
+  },
+  {
+   "group": "chip",
+   "firm": "Intel",
+   "promise": "Foveros Direct packaging available in the second half of 2023 (investor day, exhibit 99.2, slides 31-33)",
+   "why": "Missed by the first reader; it comes before the H100 row. No page read says when it first shipped. If settled it takes the 15th place from H100 (not kept): chip would be 11 of 15 if kept, 10 of 15 if not.",
+   "src_made": "https://www.sec.gov/Archives/edgar/data/50863/000119312522045883/d302059dex992.htm"
+  },
+  {
+   "group": "scale",
+   "firm": "Amazon",
+   "promise": "New drones replace the current US delivery drones by the end of 2024",
+   "why": "no page read says the old drones were retired",
+   "src_made": "https://www.aboutamazon.com/news/transportation/amazon-prime-air-drone-delivery-mk30-photos"
+  }
+ ],
+ "not_found": [
+  "listing: no list read, no rows. Web search budget used up; CNBC robots.txt disallows anthropic-ai and ClaudeBot; Renaissance Capital answered 403 after a run of article-number requests; no Reuters list address known.",
+  "scale: no dated promises read for 2022-2023 from Waymo, Zoox, Zipline, Wing, Starship or Figure (archives not reachable or not shown); Aurora and Amazon shareholder documents not read (PDF; SEC archive refused). The order of dates is therefore only that of the Aurora, Amazon and Agility pages that could be read, and Amazon pages were found by known address and tag page, not the whole archive."
+ ],
+ "thin": [
+  "tesla: letters to owners unread (refused); calls only",
+  "lab: found by phrase scan; 'in the coming weeks' and 'soon' not counted; several promises dropped for want of a second source (Meta AI stickers, Edit with AI, Meta AI on Quest, OpenAI builder revenue, Windows app)",
+  "chip: 14 of 15 rows are Intel, January and February 2022; TSMC, Samsung, SK hynix, Micron not in",
+  "scale: only Aurora, Amazon, Agility",
+  "power: 8 rows, under the ten asked, about 5 things",
+  "listing: no list read, no rows",
+  "second reader: no web search left; saw the first verdicts before judging; pages read through a tool that returns a small model's extract"
+ ]
+}

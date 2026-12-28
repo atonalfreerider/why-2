@@ -62,7 +62,7 @@ def book(tried=None):
     if tried:
         said, asks = {}, []
         for i, x in lines.items():
-            if (now.TODAY - x.rows[-1][0]).days > now.OLD:
+            if now.silent(x):
                 continue
             z = x.seen(now.TODAY)[-1][1]
             s = now.step(x, now.TODAY) or 0.05
@@ -86,7 +86,7 @@ def book(tried=None):
         before = now.when(x.seen(now.TODAY), now.at(now.TODAY) - BACK)
         if before is not None and pts and pts[0][0] > now.at(now.TODAY) - BACK + 0.02:
             pts = [(now.at(now.TODAY) - BACK, before if not x.best else [z for t, z in x.seen(now.TODAY) if t <= now.at(now.TODAY) - BACK][-1])] + pts
-        full = where.get(i) or {"name": x.name, "source": where.get("capex-msft", {}).get("source", ""), "url": where.get("capex-msft", {}).get("url", "")}
+        full = where.get(i) or {"name": x.name, "source": where.get("capex-msft-cash", {}).get("source", ""), "url": where.get("capex-msft-cash", {}).get("url", "")}
         out.append({"id": i, "name": short, "full": full["name"], "unit": unit, "group": group, "made": made, "glance": words.GLANCE.index(i) + 1 if i in words.GLANCE else 0, "scale": x.scale, "record": bool(x.best),
                     "say": say, "law": f["law"], "of": f["of"], "now": f["now"], "middle": f["middle"], "half": f["half"], "eighty": f["eighty"],
                     "points": [[round(t, 3), r4(now.out(z, x.scale))] for t, z in pts], "past": past(x, f["law"]),

@@ -61,10 +61,10 @@ ask("anthropic-150", G, "Anthropic takes in at a pace of 150 billion dollars a y
 ask("openai-75", G, "OpenAI takes in at a pace of 75 billion dollars a year or more.", "OpenAI, or Epoch AI's collection of reports", odd=SAID, line="rev-openai", over=75)
 ask("openai-listed", G, "Shares of OpenAI are traded on an exchange.", "The exchange", odd="A first day of trading. The market's own rule goes before this.", promise="listing", market=["openai-poly"])
 ask("nvidia-140", G, "NVIDIA sells 140 billion dollars or more to data centres in the quarter that ends in April 2027.", "NVIDIA's results in May 2027", by="2027-04-25", odd=FIRST, line="nvda-dc", over=140)
-ask("builders-250", G, "Microsoft, Alphabet, Amazon and Meta spend 250 billion dollars or more on building in January to March 2027.", "Their results in April 2027, counted as in the line", by="2027-03-31", odd=FIRST, line="capex-four", over=250)
+ask("builders-250", G, "Microsoft, Alphabet, Amazon and Meta spend 250 billion dollars or more on building in January to March 2027.", "Their results in April 2027, counted as in the line", by="2027-03-31", odd=FIRST + " Money paid for land, halls and machines, leases not in; Meta with what it pays on its leases, as it prints it.", line="capex-four", over=250)
 ask("builders-less", G, "The four spend less in January to March 2027 than in July to September 2026.", "The same", by="2027-03-31", odd=FIRST, line="capex-four", under="2026-09-30")
 ask("tsmc-600", G, "TSMC sells for 600 billion Taiwan dollars or more in May 2027.", "TSMC's monthly report of about 10 June", by="2027-05-31", odd=FIRST, line="tsmc-monthly", over=600)
-ask("memory-cheaper", G, "Memory chips get cheaper: contract prices fall in April to June 2027 against January to March.", "TrendForce, conventional DRAM", odd="The middle of the range TrendForce gives.", line="dram-contract-qoq", under=0)
+ask("memory-cheaper", G, "Memory chips get cheaper: contract prices fall in April to June 2027 against January to March.", "TrendForce, conventional DRAM", odd="The middle of the range TrendForce gives; what it says once the quarter is over goes before its forecast.", share=(2, 8, "times since 2023 that prices fell two quarters after one in which they rose"))
 ask("ai-venture", G, "Sixty of 100 venture dollars or more go into AI in April to June 2027.", "Crunchbase, first count", odd=FIRST, line="vc-ai-share", over=60)
 ask("turbines", G, "GE Vernova has orders for 230 billion dollars or more in its books at the end of March 2027.", "GE Vernova's results in April 2027", by="2027-03-31", odd=FIRST, line="gev-backlog", over=230)
 
@@ -172,7 +172,7 @@ class Chances:
             return self.line(q)[0]
         if "promise" in q:
             k, n = self.promises["kept"][q["promise"]]
-            return (k + 1) / (n + 2)
+            return (k + 1) / (n + 2) if n else None        # nothing counted: then only the others speak
         if "share" in q:
             k, n, _ = q["share"]
             return (k + 1) / (n + 2)
@@ -233,7 +233,7 @@ def main():
             sys.exit("Locked. It is never written again.")
         lines = {}
         for x in c.lines.values():
-            if (now.TODAY - x.rows[-1][0]).days <= now.OLD and (f := now.forecast(x, c.rows, c.q50, c.q80)):
+            if not now.silent(x) and (f := now.forecast(x, c.rows, c.q50, c.q80)):
                 r4 = lambda v: float(f"{v:.4g}")
                 lines[x.id] = {"name": x.name, "unit": x.unit, "kind": x.kind, "law": f["law"], "of": str(x.rows[-1][0]), "now": r4(f["now"]), "middle": r4(f["middle"]), "half": [r4(v) for v in f["half"]], "eighty": [r4(v) for v in f["eighty"]]}
         book = {"made": "2026-12-28", "for": END, "lines": lines, "questions": done}

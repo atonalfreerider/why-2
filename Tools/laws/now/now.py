@@ -22,6 +22,7 @@ LAG = {"day": 1, "week": 10, "two weeks": 20, "month": 40, "quarter": 50, "half-
 EVERY = {"day": 1 / 365, "week": 1 / 52, "two weeks": 1 / 26, "month": 1 / 12, "quarter": 1 / 4, "half-year": 1 / 2, "year": 1.0}
 MOST = 5.0
 OLD = 270                                                  # a line whose newest point is older than this serves the test only
+FULL = 97.0                                                # a test with a ceiling that is as full as this gets no forecast: there is nothing left to foretell
 
 
 def day(s):
@@ -58,9 +59,10 @@ def out(z, scale):
 class Line:
     """points: (time, value on its scale, when known), in order of time; best: +1 the highest so far counts, -1 the lowest, 0 each value for itself."""
 
-    def __init__(self, id, name, kind, scale, freq, points, best=0, unit="", until=None):
+    def __init__(self, id, name, kind, scale, freq, points, best=0, unit="", until=None, rests=""):
         self.id, self.name, self.kind, self.scale, self.best, self.unit = id, name, kind, scale, best, unit
         self.until = day(until) if until else None         # the day on which this way of counting ended: no truth after it
+        self.rests = rests                                 # why it serves the test at past clocks but gets no forecast from today
         self.freq = next((k for k in EVERY if k in str(freq)), None)
         rows = []
         for p in points:
@@ -99,6 +101,15 @@ class Line:
             (a, y), (b, z) = r[i - 1], r[i]
             return y + (z - y) * (t - a) / (b - a)
         return r[-1][1] if i == len(r) and t - r[-1][0] <= max(gap * 0.6, 0.12) else None
+
+
+def silent(x):
+    """Why a line gets no forecast from today; empty if it gets one."""
+    if x.until or x.rests:
+        return x.rests or f"counted another way since {x.until}"
+    if (TODAY - x.rows[-1][0]).days > OLD:
+        return f"nobody has counted since {x.rows[-1][0]}"
+    return "the test is full" if x.best > 0 and x.scale == "share" and out(x.seen(TODAY)[-1][1], x.scale) >= FULL else ""
 
 
 def when(r, t):
@@ -302,6 +313,14 @@ def remade(how, x):
     return out_
 
 
+def bridged(k, points):
+    """A count that was changed on a day, on its new footing: moved by the difference of whoever was counted both ways, on the line's own scale."""
+    if "bridge" not in k:
+        return points
+    move = mean(into(new, k["scale"]) - into(old, k["scale"]) for old, new in k["bridge"]["pairs"])
+    return [{**p, "v": out(into(p["v"], k["scale"]) + move, k["scale"])} if day(p["d"]) < day(k["bridge"]["before"]) else p for p in points]
+
+
 def together(xs):
     """The sum of several lines on the days that all of them have."""
     by = [{day(p["d"]): (p["v"], known(x, p)) for p in x["points"]} for x in xs]
@@ -324,7 +343,7 @@ def load():
         else:
             sys.exit(f"{i}: has a kind but no points")
         if len(x["points"]) >= 2:
-            lines.append(Line(i, x["name"], k["kind"], k["scale"], x["freq"], x["points"], k.get("best", 0), x["unit"], k.get("until")))
+            lines.append(Line(i, x["name"], k["kind"], k["scale"], x["freq"], bridged(k, x["points"]), k.get("best", 0), x["unit"], k.get("until"), k.get("rests", "")))
     return lines
 
 
@@ -369,8 +388,8 @@ def main():
     rows, q50, q80 = report(lines)
     out_, short = {}, lambda v: f"{v:,.3g}" if abs(v) < 1000 else f"{v:,.0f}"
     for x in lines:
-        if (TODAY - x.rows[-1][0]).days > OLD or x.until:
-            print(f"{x.id:<28} no forecast: " + (f"counted another way since {x.until}" if x.until else f"nobody has counted since {x.rows[-1][0]}"))
+        if why := silent(x):
+            print(f"{x.id:<28} no forecast: {why}")
             continue
         f = forecast(x, rows, q50, q80)
         if f:
@@ -414,6 +433,10 @@ def made_up():
     m = {"freq": "month", "points": [{"d": f"{2024 + i // 12}-{i % 12 + 1:02d}", "v": 1 + i} for i in range(24)]}
     assert len(remade("sum12", m)) == 13 and remade("sum12", m)[0]["v"] == 78 and remade("yoy", m)[0]["v"] == 1200, "twelve months, and a year before"
     assert together([m, m])[3] == {"d": "2024-04-30", "known": "2024-06-09", "v": 8}
+    b = bridged({"scale": "share", "bridge": {"before": "2026-09-01", "pairs": [[31.43, 44.3]]}}, [{"d": "2026-07-24", "v": 31.43}, {"d": "2026-09-22", "v": 48.7}])
+    assert abs(b[0]["v"] - 44.3) < 1e-9 and b[1]["v"] == 48.7, "what was counted both ways joins the two ways"
+    ended = Line("ended", "", "score", "share", "by model", [{"d": "2025-01-31", "v": 10}, {"d": "2025-04-30", "v": 20}], best=1, until="2025-05-31")
+    assert ended.truth(datetime.date(2025, 5, 1)) is not None and ended.truth(datetime.date(2025, 6, 30)) is None and silent(ended), "no truth after a count has ended"
     late = Line("late", "", "money", "log", "quarter", [{"d": "2025-03-31", "v": 1}, {"d": "2025-06-30", "v": 2, "known": "2025-08-01"}])
     assert len(late.seen(datetime.date(2025, 7, 1))) == 1, "nothing may be seen before it was known"
     print("made-up lines: every law wins where it should, nothing is seen too early")

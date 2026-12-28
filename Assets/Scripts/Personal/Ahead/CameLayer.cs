@@ -12,14 +12,17 @@ namespace Why.Personal
     /// <summary>
     /// "How you came here": the solid road behind the one head. One plate for each chapter of the life, whole and closed, as long as it lasted
     /// and as high as it was judged to be well off; only a thin cut parts two chapters, and the last one ends at the nape, so that past and ways
-    /// ahead are one road through one mind. A chapter whose level is not told keeps the height of the next one towards today, in steel.
+    /// ahead are one road through one mind. On a wide screen the road climbs from the lower left to the head, which stands large in the right
+    /// third. A chapter whose level is not told keeps the height of the next one towards today, in steel.
     /// While the ways ahead are open its last plates stand dark behind the head; opened itself they light
     /// up, and on an upright screen they swing down below it. Words of a picture list: <c>chapter=N</c> (from 1, the oldest) or <c>none</c>.
     /// </summary>
     [GraphScenes(GraphScene.Personal)]
     public sealed class CameLayer : GraphLayer, ILifeView, ILifeCard, ILifeChecked
     {
-        const float Long = 70, Least = 2.4f, Cut = 0.22f, Rise = 18, InWays = 0.13f;
+        /// <summary>How long the whole road is: on a wide screen as much as fits it at the left of the head, on a tall one (where it goes
+        /// down, in the same proportions) the measure its parts are taken from.</summary>
+        const float WideLong = 26, Long = 70, Least = 2.4f, Cut = 0.22f, Rise = 18, InWays = 0.13f;
 
         sealed class Chapter
         {
@@ -99,7 +102,8 @@ namespace Why.Personal
                 return new CameraPose { Target = new Vector3(13, (HeadUnder - high * 0.5f) / 10, 0), Yaw = 0, Pitch = 6, Distance = high / (10 * 0.8284f) };
             }
 
-            return new CameraPose { Target = new Vector3(-35, -3, 0), Yaw = 6, Pitch = 9, Distance = 58 * Mathf.Max(1, 1.7778f / shape) };
+            // near enough that the head is large, and so far to its left that it stands in the right third with the road before it
+            return new CameraPose { Target = new Vector3(-11, -4.8f, 0), Yaw = 6, Pitch = 9, Distance = 29 * Mathf.Max(1, 1.7778f / shape) };
         }
 
         public void Open()
@@ -230,7 +234,7 @@ namespace Why.Personal
             float sum = 0;
             foreach (Chapter c in chapters) sum += Years(c.Of);
             // a short chapter keeps a plate that can be seen and pointed at; every other is as long as its years
-            float least = Mathf.Min(Least, Long / chapters.Count), rest = Long, years = sum;
+            float whole = upright ? Long : WideLong, least = Mathf.Min(Least, whole / chapters.Count), rest = whole, years = sum;
             var small = new bool[chapters.Count];
             for (bool more = true; more;)
             {
@@ -259,7 +263,7 @@ namespace Why.Personal
                 if (i == chapters.Count - 1) c.B = nape;
 
                 // on an upright screen the past goes down below the head; better off stands farther to the right
-                float tall = length * down / Long, across = -12.5f + Mathf.Clamp01(c.High) * 11;
+                float tall = length * down / whole, across = -12.5f + Mathf.Clamp01(c.High) * 11;
                 // the latest leaves the nape itself, as it does lying down
                 c.DownB = i == chapters.Count - 1 ? nape : new Vector3(across, y, 0);
                 y -= tall;
@@ -445,17 +449,27 @@ namespace Why.Personal
             else Along(cam, size, scale);
         }
 
+        /// <summary>From the middle of a plate that lies along to where its title stands over it, and to its years under it.</summary>
+        static readonly Vector3 Over = new Vector3(0, 0.9f, 1.4f), Below = new Vector3(0, -2.0f, -2.4f);
+
         /// <summary>Along the road: titles over the plates long enough to carry them, the years under them.</summary>
         void Along(Camera cam, Vector2 size, float scale)
         {
-            float taken = float.MinValue;
+            float taken = float.MinValue, back = BackOfHead(cam);
+            // an open card lies over the road: a title it would cut through is left out
+            Rect covered = default;
+            if (card.Open)
+            {
+                card.Panel.GetWorldCorners(corners);
+                covered = Rect.MinMaxRect(corners[0].x / scale, corners[0].y / scale, corners[2].x / scale, corners[2].y / scale);
+            }
             for (int i = 0; i < chapters.Count; i++)
             {
                 Chapter c = chapters[i];
                 Vector2 a = LifeBits.OnCanvas(cam, canvas, c.A), b = LifeBits.OnCanvas(cam, canvas, c.B);
                 float wide = b.x - a.x;
-                Vector2 over = LifeBits.OnCanvas(cam, canvas, (c.A + c.B) * 0.5f + new Vector3(0, 0.9f, 1.4f));
-                Vector2 under = LifeBits.OnCanvas(cam, canvas, (c.A + c.B) * 0.5f + new Vector3(0, -2.0f, -2.4f));
+                Vector2 over = LifeBits.OnCanvas(cam, canvas, (c.A + c.B) * 0.5f + Over);
+                Vector2 under = LifeBits.OnCanvas(cam, canvas, (c.A + c.B) * 0.5f + Below);
                 bool marked = i == hover || i == picked;
                 bool titled = wide >= 92 || marked;
                 c.Title.enabled = titled;
@@ -465,8 +479,11 @@ namespace Why.Personal
                     // a title breaks to the breadth of its plate, and is wider only where one word needs it
                     float room = wide - 10;
                     foreach (string word in c.Of.Title.Split(' ')) room = Mathf.Max(room, Mathf.Min(260, HudKit.Measure(c.Title, word).x + 8));
-                    float high = Mathf.Min(HudKit.Measure(c.Title, c.Title.text, room).y, c.Title.fontSize * 5);
+                    Vector2 words = HudKit.Measure(c.Title, c.Title.text, room);
+                    float high = Mathf.Min(words.y, c.Title.fontSize * 5);
                     float x = Mathf.Clamp(over.x, room * 0.5f + 8, size.x - room * 0.5f - 8);
+                    // the words of the latest stop short of the head: no word on a face
+                    if (i == chapters.Count - 1) x = Mathf.Min(x, back - words.x * 0.5f - 6);
                     float y = over.y + 4;
                     // a title wider than its plate that reaches over a neighbour's stands clear above that one
                     for (int j = i - 1; j <= i + 1; j += 2)
@@ -474,10 +491,11 @@ namespace Why.Personal
                         if (j < 0 || j >= chapters.Count || wide - 8 >= room) continue;
                         Vector2 from = LifeBits.OnCanvas(cam, canvas, chapters[j].A), to = LifeBits.OnCanvas(cam, canvas, chapters[j].B);
                         if (x - room * 0.5f + 4 > to.x || x + room * 0.5f - 4 < from.x) continue;
-                        y = Mathf.Max(y, LifeBits.OnCanvas(cam, canvas, (chapters[j].A + chapters[j].B) * 0.5f + new Vector3(0, 0.9f, 1.4f)).y + 4);
+                        y = Mathf.Max(y, LifeBits.OnCanvas(cam, canvas, (chapters[j].A + chapters[j].B) * 0.5f + Over).y + 4);
                     }
 
                     LifeBits.Put(c.Title, new Vector2(0.5f, 0), new Vector2(x, y), new Vector2(room, high));
+                    if (card.Open && covered.Overlaps(new Rect(x - words.x * 0.5f, y, words.x, high))) c.Title.enabled = false;
                 }
 
                 Vector2 box = HudKit.Measure(c.Years, c.Years.text);
@@ -503,6 +521,25 @@ namespace Why.Personal
             {
                 if (i != top && chapters[i].Title.enabled && Meet(chapters[top].Title, chapters[i].Title)) chapters[i].Title.enabled = false;
             }
+        }
+
+        readonly Vector3[] corners = new Vector3[4];
+
+        /// <summary>Where the back of the head begins on the canvas; with no head, nowhere.</summary>
+        float BackOfHead(Camera cam)
+        {
+            Head head = LifeDesk.Head;
+            if (head?.Shape?.Mesh == null) return float.MaxValue;
+            Bounds b = head.Shape.Mesh.bounds;
+            float least = float.MaxValue;
+            for (int k = 0; k < 4; k++)
+            {
+                var corner = new Vector3(b.min.x, (k & 1) == 0 ? b.min.y : b.max.y, (k & 2) == 0 ? b.min.z : b.max.z);
+                // the skull is round: its outline, not the corner of its box
+                least = Mathf.Min(least, LifeBits.OnCanvas(cam, canvas, head.Root.TransformPoint(Vector3.Lerp(corner, new Vector3(b.min.x, b.center.y, b.center.z), 0.5f))).x);
+            }
+
+            return least;
         }
 
         /// <summary>Whether the words of two titles lie over each other: a box is as broad as its plate, its words often far narrower.</summary>
@@ -587,14 +624,22 @@ namespace Why.Personal
         int Under(Camera cam, Vector2 screen)
         {
             int best = -1;
-            float nearest = 30 * LabelSystem.UiScale;
+            float nearest = float.MaxValue;
+            // along, a plate is taken on all of its face, from where its title stands down to its years
+            Vector3 middle = upright ? Vector3.zero : (Over + Below) * 0.5f;
             for (int i = 0; i < chapters.Count; i++)
             {
                 Chapter c = chapters[i];
-                Vector2 a = cam.WorldToScreenPoint(upright ? c.ShownA : c.A), b = cam.WorldToScreenPoint(upright ? c.ShownB : c.B), along = b - a;
+                Vector2 a = cam.WorldToScreenPoint(upright ? c.ShownA : c.A + middle), b = cam.WorldToScreenPoint(upright ? c.ShownB : c.B + middle), along = b - a;
                 float t = Mathf.Clamp01(Vector2.Dot(screen - a, along) / Mathf.Max(1, along.sqrMagnitude));
-                float far = (screen - a - along * t).magnitude;
-                if (far >= nearest) continue;
+                float far = (screen - a - along * t).magnitude, reach = 30 * LabelSystem.UiScale;
+                if (!upright)
+                {
+                    Vector3 mid = (c.A + c.B) * 0.5f;
+                    reach = Mathf.Max(reach, 0.4f * Vector2.Distance(cam.WorldToScreenPoint(mid + Over), cam.WorldToScreenPoint(mid + Below)));
+                }
+
+                if (far >= reach || far >= nearest) continue;
                 nearest = far;
                 best = i;
             }

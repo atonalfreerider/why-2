@@ -14,6 +14,7 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 LAWS = ("stays", "goes-on", "half", "fades", "usual", "level")
+SMALL = "fades"                                            # who speaks for a kind with fewer than four other lines, since N2 fell (PLAN.md, change 21)
 NAMED = {"ability": "usual", "score": "goes-on", "cheaper": "usual", "money": "fades", "use": "fades", "price": "stays", "rate": "stays", "count": "level", "jobs": "fades"}
 CLOCKS = [(datetime.date(y, m, d), datetime.date(y2, m2, d2)) for y, m, d, y2, m2, d2 in (
     (2023, 12, 31, 2024, 6, 30), (2024, 6, 30, 2024, 12, 31), (2024, 12, 31, 2025, 6, 30), (2025, 6, 30, 2025, 12, 31), (2025, 12, 31, 2026, 6, 30), (2026, 6, 30, 2026, 12, 28))]
@@ -61,11 +62,13 @@ def out(z, scale):
 class Line:
     """points: (time, value on its scale, when known), in order of time; best: +1 the highest so far counts, -1 the lowest, 0 each value for itself."""
 
-    def __init__(self, id, name, kind, scale, freq, points, best=0, unit="", until=None, rests="", closed=False):
+    def __init__(self, id, name, kind, scale, freq, points, best=0, unit="", until=None, rests="", closed=False, total=False, least=None):
         self.id, self.name, self.kind, self.scale, self.best, self.unit = id, name, kind, scale, best, unit
         self.until = day(until) if until else None         # the day on which this way of counting ended: no truth after it
         self.rests = rests                                 # why it serves the test at past clocks but gets no forecast from today
         self.closed = closed                               # only two single facts of it may be shown
+        self.total = total                                 # a running total: it never falls
+        self.least = None if least is None else into(least, scale)      # what it cannot fall below
         self.freq = next((k for k in EVERY if k in str(freq)), None)
         rows = []
         least = min((p["v"] for p in points if p["v"] > 0), default=1) / 2 if scale == "log" else None
@@ -192,9 +195,9 @@ def step(line, clock):
     return max(statistics.median(ends), 1e-4) if len(ends) >= 2 else None
 
 
-def unit(s, scale, first=False):
-    """In what a miss is measured when a range is made. At first it was the usual step itself; then whatever runs fast looks as unsure as it is fast."""
-    return s if first or scale == "plain" else s / (1 + s / TAME)
+def unit(s, scale):
+    """In what the misses of other lines are measured when a range is made: the usual step, which on scales of ratios counts the less the larger it is."""
+    return s if scale == "plain" else s / (1 + s / TAME)
 
 
 def cases(lines):
@@ -231,7 +234,7 @@ def speaks(kind, rows, leave=None):
     named = NAMED[kind]
     r = [x for x in rows if x["kind"] == kind and x["line"] != leave]
     if len({x["line"] for x in r}) < 4:
-        return named
+        return SMALL
     base, clocks = mean(miss(x, named) for x in r), sorted({x["clock"] for x in r})
     best = named
     for law in LAWS:
@@ -244,24 +247,25 @@ def speaks(kind, rows, leave=None):
     return best
 
 
-def width(line_id, kind, law, rows, clock=None, by="unit"):
-    """How far this law misses for this line, in units: its own misses, drawn toward those of its kind. clock: only what was known before it."""
+def width(line_id, kind, law, rows, now_, clock=None):
+    """How far this law misses for this line, on its own scale: its own misses as they were, and three more like those of its kind, for which now_ is the
+    line's unit today. clock: only what was known before it."""
     r = [x for x in rows if x["kind"] == kind and (clock is None or x["clock"] < clock)]
-    own = [(x["said"][law] - x["truth"]) / x[by] for x in r if x["line"] == line_id]
-    other = [(x["said"][law] - x["truth"]) / x[by] for x in r if x["line"] != line_id]
+    own = [x["said"][law] - x["truth"] for x in r if x["line"] == line_id]
+    other = [(x["said"][law] - x["truth"]) / x["unit"] for x in r if x["line"] != line_id]
     if len({x["line"] for x in r if x["line"] != line_id}) < 4:       # too few of its kind: those of all lines, as in speaks()
-        other = [(x["said"][law] - x["truth"]) / x[by] for x in rows if x["line"] != line_id and (clock is None or x["clock"] < clock)]
+        other = [(x["said"][law] - x["truth"]) / x["unit"] for x in rows if x["line"] != line_id and (clock is None or x["clock"] < clock)]
     clip = lambda v: max(-MOST, min(MOST, v))
     kind_ms = mean(clip(v) ** 2 for v in other) if other else 1.0
-    return math.sqrt((sum(clip(v) ** 2 for v in own) + 3 * kind_ms) / (len(own) + 3))
+    return math.sqrt((sum(v ** 2 for v in own) + 3 * kind_ms * now_ ** 2) / (len(own) + 3))
 
 
-def quantiles(rows, by="unit"):
+def quantiles(rows):
     """How many widths hold 50 and 80 of 100 truths, each line judged without itself."""
     z = []
     for x in rows:
         law = speaks(x["kind"], rows, x["line"])
-        z.append(abs(x["said"][law] - x["truth"]) / x[by] / width(None, x["kind"], law, [y for y in rows if y["line"] != x["line"]], by=by))
+        z.append(abs(x["said"][law] - x["truth"]) / width(None, x["kind"], law, [y for y in rows if y["line"] != x["line"]], x["unit"]))
     z.sort()
     pick = lambda q: z[min(len(z) - 1, max(0, math.ceil(q * len(z)) - 1))]
     return pick(0.5), pick(0.8), len(z)
@@ -275,7 +279,7 @@ def forecast(line, rows, q50, q80, clock=TODAY, target=TARGET, law=None):
         if z is None:
             return None
         s = s or mean(x["step"] for x in rows if x["kind"] == line.kind)
-    w = width(line.id, line.kind, law, rows) * unit(s, line.scale)
+    w = width(line.id, line.kind, law, rows, unit(s, line.scale))
     if clock == TODAY and target < TARGET:                 # a nearer day is known better, by the root of the time since the newest count (a record: since today)
         start = at(clock) if line.best else line.seen(clock)[-1][0]
         w *= math.sqrt(max(at(target) - start, 1 / 365) / (at(TARGET) - start))
@@ -286,8 +290,13 @@ def forecast(line, rows, q50, q80, clock=TODAY, target=TARGET, law=None):
         z0 = line.seen(clock)[-1][1]
         clip = lambda v: line.best * max(line.best * v, line.best * z0)
         lo80, hi80, lo50, hi50, z = clip(lo80), clip(hi80), clip(lo50), clip(hi50), clip(z)
+    if line.total:
+        z0 = line.seen(clock)[-1][1]
+        lo80, hi80, lo50, hi50, z = (max(v, z0) for v in (lo80, hi80, lo50, hi50, z))
+    if line.least is not None:
+        lo80, lo50 = max(lo80, line.least), max(lo50, line.least)
     v = lambda a: out(a, line.scale)
-    return {"law": law, "now": v(line.seen(clock)[-1][1]), "middle": v(z), "half": sorted((v(lo50), v(hi50))), "eighty": sorted((v(lo80), v(hi80))), "width": w, "z": z, "q": (q50, q80)}
+    return {"law": law, "now": v(line.seen(clock)[-1][1]), "middle": v(z), "half": sorted((v(lo50), v(hi50))), "eighty": sorted((v(lo80), v(hi80))), "width": w, "z": z, "q": (q50, q80), "cases": len([x for x in rows if x["kind"] == line.kind])}
 
 
 def beyond(line, f, mark):
@@ -298,7 +307,8 @@ def beyond(line, f, mark):
     # its distribution function, in closed form for five degrees
     t = math.atan(x / math.sqrt(5))
     p = 0.5 + (t + math.sin(t) * math.cos(t) * (1 + 2 / 3 * math.cos(t) ** 2)) / math.pi
-    return min(max(p, 0.01), 0.99)
+    sure = 1 / (max(f.get("cases", 0), 8) + 2)             # never surer than the past cases of its kind allow: after fifteen, one in seventeen is left open
+    return min(max(p, sure), 1 - sure)
 
 
 def known(x, p):
@@ -358,7 +368,7 @@ def load():
         if x.get("closed") and i not in home:
             continue
         if len(x["points"]) >= 2:
-            lines.append(Line(i, x["name"], k["kind"], k["scale"], x["freq"], bridged(k, x["points"]), k.get("best", 0), x["unit"], k.get("until"), k.get("rests", ""), bool(x.get("closed"))))
+            lines.append(Line(i, x["name"], k["kind"], k["scale"], x["freq"], bridged(k, x["points"]), k.get("best", 0), x["unit"], k.get("until"), k.get("rests", ""), bool(x.get("closed")), bool(k.get("total")), k.get("least")))
     return lines
 
 
@@ -387,10 +397,9 @@ def report(lines, show=True):
     last = CLOCKS[-1][0]
     early = [x for x in rows if x["clock"] < last]
     if early and len({x["clock"] for x in early}) > 1:
-        for by, name in (("step", "N3"), ("unit", "   in the second way:")):
-            e80 = quantiles(early, by)[1]
-            held = [abs(x["said"][law] - x["truth"]) <= e80 * width(x["line"], x["kind"], law, early, by=by) * x[by] for x in rows if x["clock"] == last for law in [speaks(x["kind"], early, x["line"])]]
-            tell(f"{name} ranges made on 30 June 2026 held {100 * mean(held):.0f} of 100 ({len(held)} lines)" + (f" -> {'stands' if 0.7 <= mean(held) <= 0.9 else 'falls'}" if by == "step" else ""))
+        e80 = quantiles(early)[1]
+        held = [abs(x["said"][law] - x["truth"]) <= e80 * width(x["line"], x["kind"], law, early, x["unit"]) for x in rows if x["clock"] == last for law in [speaks(x["kind"], early, x["line"])]]
+        tell(f"N3 was judged by the first way of making ranges (first-run.txt): 81 of 100, stands. The ranges of today, made on 30 June 2026, held {100 * mean(held):.0f} of 100 ({len(held)} lines)")
     tell(f"ranges: {q50:.2f} and {q80:.2f} widths hold 50 and 80 of 100 ({n} cases)\n")
     return rows, q50, q80
 

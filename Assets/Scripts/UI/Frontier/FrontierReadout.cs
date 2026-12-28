@@ -224,9 +224,11 @@ namespace Why.UI
         public FrontierReadout(RectTransform parent, RectTransform shades, GraphRoot graphRoot)
         {
             root = graphRoot;
+            footBand = FrontierUi.Band(shades, false);
+            headBand = FrontierUi.Band(shades, true);
             shade = FrontierUi.CornerShade(shades);
             head = UiFactory.Rect(parent, "Where");
-            back = new FrontierWord(head, "Back", "\u2039  Back to the clock", FrontierUi.Small, FrontierUi.Quiet, () => root.Focus("overview"));
+            back = new FrontierWord(head, "Back", "\u2039  Back to the clock", FrontierUi.Small, FrontierUi.Quiet, () => root.Back());
             BackRow = back.Rect;
 
             sentence = new FrontierWord(head, "Sentence", "", SentenceSize, FrontierUi.Plain, null);

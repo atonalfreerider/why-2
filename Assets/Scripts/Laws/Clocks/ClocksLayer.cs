@@ -400,7 +400,13 @@ namespace Why.Laws
             Keyboard kb = Keyboard.current;
             // an Escape that closes the help or the sheet of views closes nothing here
             if (kb == null || HudKit.TypingInField() || Hud.SheetUp) return;
-            if (!inside) return;
+            if (!inside)
+            {
+                // on all of them one more step back leads where one came from
+                if (kb.escapeKey.wasPressedThisFrame && FrontierState.Picked == null) root.Back();
+                return;
+            }
+
             if (kb.escapeKey.wasPressedThisFrame)
             {
                 if (unfolded) Unfold(false);

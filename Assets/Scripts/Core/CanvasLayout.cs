@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,7 +14,11 @@ namespace Why
     public sealed class CanvasLayout : MonoBehaviour
     {
         CanvasScaler scaler;
+        Canvas canvas;
         int appliedVersion = -1;
+
+        /// <summary>The scale its letters were last cut for.</summary>
+        float cutFor;
 
         void OnEnable() => Apply();
 
@@ -21,6 +26,22 @@ namespace Why
         {
             ScreenLayout.Refresh();
             if (appliedVersion != ScreenLayout.OrientationVersion) Apply();
+        }
+
+        /// <summary>
+        /// Letters keep their edge when the window becomes another size. TextMesh Pro multiplies the sharpness of a text that stands by the change
+        /// of scale, which is wrong for a canvas laid over the screen: every word that is not written anew stays too fat, or too ragged. So
+        /// all of them are cut again, after the scaler has done its work and before the canvas is drawn.
+        /// </summary>
+        void LateUpdate()
+        {
+            if (canvas == null) canvas = GetComponent<Canvas>();
+            float scale = canvas.scaleFactor;
+            if (cutFor > 0 && Mathf.Abs(scale / cutFor - 1) < 0.1f) return;
+            bool first = cutFor <= 0;
+            cutFor = scale;
+            if (first) return;
+            foreach (TMP_Text t in GetComponentsInChildren<TMP_Text>(false)) t.SetAllDirty();
         }
 
         void Apply()

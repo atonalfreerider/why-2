@@ -193,7 +193,7 @@ def checked():
     """
     Every stake of a holder typed into this file, drawn (STATE, RING) or said (CHIEF, RING), against control.json: prints each one that is not
     there. A figure is there if it is one holder's shares or votes there, the sum of two, or the sum of what all states hold (Airbus: three).
-    "over 84%" and "more than 84%" (SpaceX) hold, for the words and for the ring, where the file has more.
+    "over 84%" and "more than 84%" (SpaceX) hold, for the words and for the ring, where one holder has that or up to three more.
     """
     held, states = collections.defaultdict(list), collections.defaultdict(float)
     same = {"google": "alphabet", "eli-lilly": "lilly", "exxon-mobil": "exxon", "johnson-and-johnson": "jnj"}
@@ -217,7 +217,7 @@ def checked():
         for more, part in re.findall(r"(over |more than )?([0-9.]+)%", words):
             typed.append(("said", float(part), .51 * (10 ** -len(part.split(".")[1]) if "." in part else 1), bool(more)))
         for where, figure, off, least in typed:
-            if not any(abs(v - figure) <= off or (least and v >= figure) for v in there):
+            if not (any(0 <= v - figure <= 3 for v in own) if least else any(abs(v - figure) <= off for v in there)):
                 m = f"not in control.json: {c} {where} {round(figure, 2):g}%" + ("" if own else " (no holder of it there)")
                 if m not in missing: missing.append(m)
     for m in missing: print(m)

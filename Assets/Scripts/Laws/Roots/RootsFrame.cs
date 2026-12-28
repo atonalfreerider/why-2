@@ -15,7 +15,7 @@ namespace Why.Laws
         public const float Yaw = 180, Pitch = 8, Distance = 11.6f, PortraitWidth = 9.6f;
 
         /// <summary>The screens the two layouts were made for, and where the Big Bang stands on them, from the upper left.</summary>
-        public static readonly Vector2 Wide = new Vector2(1920, 1080), WideBang = new Vector2(812, 160), Tall = new Vector2(500, 889), TallBang = new Vector2(250, 122);
+        public static readonly Vector2 Wide = new Vector2(1920, 1080), WideBang = new Vector2(812, 160), Tall = new Vector2(500, 889), TallBang = new Vector2(250, 136);
 
         static float Tan => Mathf.Tan(CameraRig.FieldOfView * 0.5f * Mathf.Deg2Rad);
 

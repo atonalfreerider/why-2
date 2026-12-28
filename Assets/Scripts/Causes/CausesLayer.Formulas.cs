@@ -1,17 +1,20 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Why.Laws;
+using Why.Matter;
 using Why.UI;
 
 namespace Why.Causes
 {
     /// <summary>
-    /// The law at work at a moment of the chain, as its formula: white, beside its bead on the inner side of the curve (under the
-    /// axis where a view unrolls time) and joined to it by a short grey line. Only at a bead that says its name in the view, never
-    /// over a name, a date, a panel, a bead or the curve, and rather smaller than not at all; three in a view at most. It comes and
-    /// goes with its bead; the pointer on it says the law's name, a click opens its card.
+    /// The law at work at a moment of the chain, as its formula, and under it in words what it says: white, beside its bead on the inner side of the curve
+    /// (under the axis where a view unrolls time) and joined to it by a short grey line. Never over a name, a date, a panel, a bead, the curve, an icon of the
+    /// sizes or the line of one (<see cref="MatterBodiesLayer.Covers"/>), and rather smaller than not at all, or in one row with its words; three in a view at
+    /// most, and where a view has no room for one, it waits until somebody comes nearer. A place found once is taken again the next time. It comes and goes with
+    /// its bead; a click opens the law's card.
     /// </summary>
     public sealed partial class CausesLayer
     {
@@ -20,20 +23,40 @@ namespace Why.Causes
         /// <summary>A letter of a formula on screen, at least and at most, and how high a whole one aims to be (px at 1080p).</summary>
         const float LeastEm = 14f, MostEm = 20f, FormulaHeight = 40f, WidestFormula = 380f;
 
-        /// <summary>The dark ground round the letters (px at 1080p).</summary>
-        const float GroundReach = 7f;
+        /// <summary>So far round a formula and its words reaches their dark ground, soft at its rim (px at 1080p).</summary>
+        const float GroundReach = 9f;
 
         /// <summary>
-        /// How far a name or a date stays from a formula, so that it is never read as its caption (px at 1080p: about a line), how far
-        /// its line may run through the name of its own bead, how short that line may be seen, and its width.
+        /// How far everything else stays from a formula and its words, so that nothing is read as part of it (px at 1080p), how short its line may be seen,
+        /// and its width.
         /// </summary>
-        const float NameRoom = 16f, LeastStem = 10f, StemWide = 1.6f;
+        const float NameRoom = 24f, LeastStem = 10f, StemWide = 1.6f;
+
+        /// <summary>How far everything over it and under it stays from one that is written in one row: that is read as a line of its own.</summary>
+        const float RowRoom = 14f;
+
+        /// <summary>The words under a formula: their letters, about how broad one is, a line of them, and how far they keep from the signs (px at 1080p).</summary>
+        const float WordsPx = 15f, WordsLetter = 7.2f, WordsLine = 18f, WordsGap = 5f;
+
+        /// <summary>This near its bead a formula's line may meet the lines that come down to our own there (px at 1080p).</summary>
+        const float AtBead = 30f;
 
         /// <summary>
-        /// The ways from the bead a formula is tried: near ones first, and of these the inner side before the turned (degrees); how far
-        /// from the bead its near edge stands (px at 1080p).
+        /// The ways from the bead a formula is tried: near ones first, and of these the inner side before the turned (degrees); how far from the bead its near edge
+        /// stands (px at 1080p), among the blades of space where time runs up the screen past the names, which stand between there.
         /// </summary>
-        static readonly float[] Turns = { 0, 30, -30, 55, -55, 78, -78 }, Away = { 40, 58, 78, 100, 126 };
+        static readonly float[] Turns = { 0, 30, -30, 55, -55, 78, -78 }, Away = { 40, 58, 78, 100, 126 }, AwayUpright = { 40, 78, 126, 160, 200, 245 };
+
+        /// <summary>The same on the clock, whose face is dark and empty past the dates.</summary>
+        static readonly float[] TurnsOnFace = { 0, 15, -15, 30, -30, 45, -45 }, AwayOnFace = { 78, 100, 126, 160, 200, 245 };
+
+        /// <summary>
+        /// A formula in one row with its words: how far under its bead its upper edge is tried, from where to where and in what steps, how far aside, and the gap
+        /// between the signs and the words (px at 1080p).
+        /// </summary>
+        const float RowFrom = 56f, RowTo = 136f, RowStep = 8f, RowGap = 18f;
+
+        static readonly float[] RowAside = { 0, 50, -50, 110, -110 };
 
         /// <summary>The names on screen, asked once a search: a line may end at the name of its own bead.</summary>
         readonly List<(LabelSpec spec, Rect letters, float em)> shownNames = new List<(LabelSpec, Rect, float)>(128);
@@ -41,10 +64,46 @@ namespace Why.Causes
         /// <summary>The curve on screen, to keep off it (pixels from the bottom left).</summary>
         readonly Vector2[] curveWay = new Vector2[401];
 
+        /// <summary>The lanes of the peoples on screen, piece by piece, where time runs up it: they lie where the formulas and the names would.</summary>
+        readonly List<(Vector2 a, Vector2 b)> lanes = new List<(Vector2, Vector2)>(512);
+
+        /// <summary>Time runs up the screen among the blades of space, or among strands of life and of people.</summary>
+        bool amongBlades, amongStrands;
+
+        /// <summary>
+        /// Where the words of a formula stand: under it; over it where its line comes from below; after it in one row, where there is no room for two between the
+        /// names under the axis and the key.
+        /// </summary>
+        enum Say : byte { Under, Over, After }
+
+        /// <summary>Where a formula stands: half its size and the size of its words, where its middle stands from the bead, and the ends of its line from there (px).</summary>
+        struct Spot : IEquatable<Spot>
+        {
+            public Vector2 Half, Words, Off, Near, Far;
+            public Say Say;
+
+            /// <summary>What it takes of the screen, its words with it.</summary>
+            public Rect Rect(Vector2 bead)
+            {
+                Vector2 at = bead + Off;
+                if (Say == Say.After)
+                {
+                    float high = Mathf.Max(Half.y, 0.5f * Words.y);
+                    return UnityEngine.Rect.MinMaxRect(at.x - Half.x, at.y - high, at.x + Half.x + Words.x, at.y + high);
+                }
+
+                float wide = Mathf.Max(Half.x, 0.5f * Words.x);
+                return UnityEngine.Rect.MinMaxRect(at.x - wide, at.y - Half.y - (Say == Say.Under ? Words.y : 0), at.x + wide, at.y + Half.y + (Say == Say.Over ? Words.y : 0));
+            }
+
+            public bool Equals(Spot s) => Half == s.Half && Words == s.Words && Off == s.Off && Near == s.Near && Far == s.Far && Say == s.Say;
+        }
+
         sealed class Formula
         {
             public Law Law;
             public TurningPoint At;
+            public Spot Spot;
             public float Fade;
             public bool Want;
 
@@ -54,14 +113,17 @@ namespace Why.Causes
             public MeshRenderer View, StemView;
             public Material Material;
 
-            /// <summary>Half its size on screen, where its middle stands from the bead, and the ends of its line from there (px).</summary>
-            public Vector2 Half, Off, Near, Far;
+            /// <summary>What it says, in words under it.</summary>
+            public TextMeshProUGUI Words;
 
             /// <summary>What its meshes were last made of: they are uploaded again only when that changes.</summary>
-            public (Vector3 at, Vector2 half, Vector2 off, Vector2 near, Color ink) Drawn;
-
-            public Rect Rect(Vector2 bead) => new Rect(bead + Off - Half, 2 * Half);
+            public (Vector3 at, Spot spot, Color ink) Drawn;
         }
+
+        /// <summary>The places found in the views at rest, by view and bead: taken again as long as they are free. They hold for one size of the screen.</summary>
+        readonly Dictionary<(string view, int bead), (Law law, Spot spot)> found = new Dictionary<(string, int), (Law, Spot)>();
+
+        int foundOn = -1;
 
         readonly Formula[] formulas = new Formula[MaxFormulas];
         readonly Vector3[] quad = new Vector3[4];
@@ -69,20 +131,24 @@ namespace Why.Causes
         readonly Color[] quadColor = new Color[4];
         readonly Vector4[] stemA = new Vector4[4], stemB = new Vector4[4];
         float nextSeek;
+
+        /// <summary>What the last search that found nothing more saw, and when: it is not made again while nothing on the screen moves.</summary>
+        (int camera, int warp, int names, int standing) searched;
+        float searchedAt;
+        const float SearchAgain = 4f;
+
         ViewPreset formulaView;
         Formula pointedFormula, pressedFormula;
-        RectTransform nameTag;
-        TextMeshProUGUI nameWords;
-        float nameWide;
+        Canvas wordsCanvas;
 
         static readonly int CutId = Shader.PropertyToID("_Cut");
-        static readonly int GroundId = Shader.PropertyToID("_Ground");
+        static readonly int GroundId = Shader.PropertyToID("_Ground"), RimId = Shader.PropertyToID("_Rim");
 
         /// <summary>
-        /// The law that brought a moment about: on the chain the step into it, or the latest step with a law where the beads before
-        /// stand for several; beside the chain one of its causes'.
+        /// The law a moment is about: the one that brought it about, on the chain in the step into it, or in the latest step with a law where the beads before stand
+        /// for several, beside the chain in one of its causes'; else one that speaks of this moment itself and not of what came of it (<see cref="LawBook.OfCause"/>).
         /// </summary>
-        Law LawInto(TurningPoint p)
+        Law LawAt(TurningPoint p)
         {
             LawBook book = LawDesk.Book;
             if (book == null) return null;
@@ -94,20 +160,29 @@ namespace Why.Causes
                     if (q.Step < p.Step && q.Step > before) before = q.Step;
                 }
 
-                for (int k = p.Step; k > before && k > 0; k--)
+                // (what lies beyond the edge of the picture is not this one's to say)
+                for (int k = p.Step; k > before && k > 0 && (k == p.Step || dots[Web.Chain[k].Index].InView); k--)
                 {
-                    Law law = book.Between(Web.Chain[k - 1].Id, Web.Chain[k].Id);
+                    Law law = Of(Web.Chain[k - 1], Web.Chain[k], false);
                     if (law != null) return law;
                 }
             }
 
             foreach (CauseLink l in p.Causes)
             {
-                Law law = book.Between(l.From.Id, l.To.Id);
+                Law law = Of(l.From, l.To, false);
+                if (law != null) return law;
+            }
+
+            foreach (CauseLink l in p.Effects)
+            {
+                Law law = Of(l.From, l.To, true);
                 if (law != null) return law;
             }
 
             return null;
+
+            Law Of(TurningPoint from, TurningPoint to, bool ofCause) => book.OfCause(from.Id, to.Id) == ofCause ? book.Between(from.Id, to.Id) : null;
         }
 
         /// <summary>The link of a chosen turning point on which a law is at work; null if none, or no law.</summary>
@@ -207,7 +282,7 @@ namespace Why.Causes
             else if (GraphTime.Now >= nextSeek)
             {
                 nextSeek = GraphTime.Now + 0.3f;
-                Seek(rig.Cam);
+                Seek(rig);
             }
 
             foreach (Formula f in formulas)
@@ -229,42 +304,60 @@ namespace Why.Causes
                 else Hide(f);
             }
 
-            PointFormulas(rig.Cam);
+            PointFormulas();
         }
 
         static void Hide(Formula f)
         {
             f.View.enabled = false;
             f.StemView.enabled = false;
+            if (f.Words != null && f.Words.enabled) f.Words.enabled = false;
         }
 
         /// <summary>Gives the formulas their beads: those that stand keep theirs while there is room.</summary>
-        void Seek(Camera cam)
+        void Seek(CameraRig rig)
         {
+            Camera cam = rig.Cam;
             int most = SystemInfo.deviceType == DeviceType.Handheld ? 2 : MaxFormulas;
             SeeCurve(cam);
             shownNames.Clear();
             root.Labels.Shown(shownNames);
+            if (foundOn != ScreenLayout.Version)
+            {
+                foundOn = ScreenLayout.Version;
+                found.Clear();
+            }
+
+            // places are kept only of a view as it opens: nearer, every bead stands elsewhere
+            ViewPreset view = root.CurrentPreset;
+            bool up = upright && GraphWarp.Current.Unroll > 0.5f;
+            amongBlades = up && Array.IndexOf(MatterBodiesLayer.Views, view.Id) >= 0;
+            amongStrands = up && !amongBlades;
+            SeeLanes();
+            CameraPose own = view.Pose(), now = rig.Pose;
+            bool rests = (own.Target - now.Target).sqrMagnitude < 1e-3f && Mathf.Abs(own.Distance - now.Distance) < 0.01f * own.Distance;
 
             for (int i = 0; i < formulas.Length; i++)
             {
                 Formula f = formulas[i];
                 f.Want = false;
                 if (f.Law == null || i >= most) continue;
+                Vector2 bead = dots[f.At.Index].Screen;
                 // where it stands if that is still free, else another place by its bead
-                f.Want = (kept.Contains(f.At) || beside.Contains(f.At)) && LawInto(f.At) == f.Law && dots[f.At.Index].InView
-                    && !Covered(dots[f.At.Index].Screen) && Vector2.Dot(f.Off.normalized, InsideOnScreen(f.At)) > 0.15f && Free(cam, Padded(f.Rect(dots[f.At.Index].Screen)), f) && Stem(f.At, f.Off, f.Half, f, out f.Near, out f.Far);
+                f.Want = (kept.Contains(f.At) || beside.Contains(f.At)) && LawAt(f.At) == f.Law && dots[f.At.Index].InView && !Covered(bead)
+                    && Vector2.Dot(f.Spot.Off.normalized, InsideOnScreen(f.At)) > 0.15f && Free(cam, f.Spot, bead, f) && Stem(f.At, f, ref f.Spot);
                 // (one that finds none fades where it stands)
-                if (f.Want || f.Fade > 0 || !Place(cam, f.At, f.Law, f, out Vector2 half, out Vector2 off, out Vector2 near, out Vector2 far)) continue;
-                f.Half = half;
-                f.Off = off;
-                f.Near = near;
-                f.Far = far;
+                if (f.Want || f.Fade > 0 || !Place(cam, f.At, f.Law, f, out Spot spot)) continue;
+                bool other = f.Spot.Say != spot.Say;
+                f.Spot = spot;
                 f.Want = true;
+                if (other) Write(f);
             }
 
             int standing = 0;
             foreach (Formula f in formulas) standing += f.Want ? 1 : 0;
+            (int, int, int, int) seen = (rig.Version, GraphWarp.Version, root.Labels.Layouts, standing);
+            if (standing < most && seen.Equals(searched) && GraphTime.Now < searchedAt + SearchAgain) return;
             while (standing < most)
             {
                 Formula free = null;
@@ -276,47 +369,59 @@ namespace Why.Causes
                 if (free == null) return;
                 TurningPoint best = null;
                 Law bestLaw = null;
-                Vector2 bestHalf = default, bestOff = default, bestNear = default, bestFar = default;
+                Spot bestSpot = default;
                 float score = float.MinValue;
                 for (int k = 0; k < kept.Count + beside.Count; k++)
                 {
                     TurningPoint p = k < kept.Count ? kept[k] : beside[k - kept.Count];
                     if (!dots[p.Index].InView || dots[p.Index].Alpha < 0.5f || Covered(dots[p.Index].Screen)) continue;
-                    // apart from those that stand, and of the turns everyone can name first
-                    float apart = 900 * ScreenLayout.UiScale;
+                    // apart from those that stand, and of the turns everyone can name first; but before all, those that stood here the last time
+                    bool stood = rests && found.ContainsKey((view.Id, p.Index));
+                    float apart = (stood ? 9000 : 900) * ScreenLayout.UiScale;
                     foreach (Formula f in formulas)
                     {
-                        if (f.Law != null && f.Want) apart = Mathf.Min(apart, (dots[f.At.Index].Screen - dots[p.Index].Screen).magnitude);
+                        if (f.Law != null && f.Want && !stood) apart = Mathf.Min(apart, (dots[f.At.Index].Screen - dots[p.Index].Screen).magnitude);
                     }
 
                     float s = apart - 6f * p.Rank * ScreenLayout.UiScale;
                     if (s <= score) continue;
-                    Law law = LawInto(p);
-                    if (law == null || Hung(law) || !Place(cam, p, law, null, out Vector2 half, out Vector2 off, out Vector2 near, out Vector2 far)) continue;
+                    Law law = LawAt(p);
+                    if (law == null || Hung(law)) continue;
+                    (Law law, Spot spot) was = stood ? found[(view.Id, p.Index)] : default;
+                    Spot spot = was.spot;
+                    if ((was.law != law || !Free(cam, spot, dots[p.Index].Screen, null) || !Stem(p, null, ref spot)) && !Place(cam, p, law, null, out spot)) continue;
                     best = p;
                     bestLaw = law;
-                    bestHalf = half;
-                    bestOff = off;
-                    bestNear = near;
-                    bestFar = far;
+                    bestSpot = spot;
                     score = s;
                 }
 
-                if (best == null) return;
-                Texture2D picture = LawDesk.Picture(bestLaw.formula);
-                if (picture == null) return;
+                Texture2D picture = best != null ? LawDesk.Picture(bestLaw.formula) : null;
+                if (picture == null)
+                {
+                    searched = (rig.Version, GraphWarp.Version, root.Labels.Layouts, standing);
+                    searchedAt = GraphTime.Now;
+                    return;
+                }
+
+                if (rests) found[(view.Id, best.Index)] = (bestLaw, bestSpot);
                 free.At = best;
                 free.Law = bestLaw;
-                free.Half = bestHalf;
-                free.Off = bestOff;
-                free.Near = bestNear;
-                free.Far = bestFar;
+                free.Spot = bestSpot;
                 free.Want = true;
                 free.Fade = 0;
                 free.Drawn = default;
                 free.Material.mainTexture = picture;
+                Write(free);
                 standing++;
             }
+        }
+
+        /// <summary>The lanes of the peoples as the view shows them, where time runs up the screen.</summary>
+        void SeeLanes()
+        {
+            lanes.Clear();
+            if (upright) MigrationLayer.LanesOn(root.Rig.Cam, lanes);
         }
 
         /// <summary>The curve as the view shows it, in as many points as keep them close.</summary>
@@ -352,74 +457,121 @@ namespace Why.Causes
         }
 
         /// <summary>
-        /// The size of a law's formula and a free place for it by its bead, with the line that joins them: on the inner side of the
-        /// curve first, then turned from there; the same once more with the least letters. False where nowhere is free.
+        /// The size of a law's formula and a free place for it and its words by its bead, with the line that joins them: on the inner side of the
+        /// curve first, then turned from there; the same once more with the least letters, and last in one row with its words. False where nowhere is free.
         /// </summary>
-        bool Place(Camera cam, TurningPoint p, Law law, Formula self, out Vector2 half, out Vector2 off, out Vector2 near, out Vector2 far)
+        bool Place(Camera cam, TurningPoint p, Law law, Formula self, out Spot spot)
         {
             LawFormula f = law.formula;
             const float least = LeastEm / LawFormula.Letter;
             float s = Mathf.Clamp(FormulaHeight / Mathf.Max(f.h, 1), least, MostEm / LawFormula.Letter);
             if (f.w * s > WidestFormula) s = Mathf.Max(least, WidestFormula / f.w);
-            return Place(cam, p, f, s, self, out half, out off, out near, out far)
-                || s > 1.1f * least && Place(cam, p, f, least, self, out half, out off, out near, out far);
+            Vector2 words = SizeOf(WordsOf(p, law));
+            bool smaller = s > 1.1f * least;
+            if (Place(cam, p, f, s, words, self, out spot) || smaller && Place(cam, p, f, least, words, self, out spot)) return true;
+            if (upright || GraphWarp.Current.Unroll < 0.5f) return false;
+            words = new Vector2(RowGap + law.name.Length * WordsLetter, WordsLine) * ScreenLayout.LabelScale;
+            return Row(cam, p, f, s, words, self, out spot) || smaller && Row(cam, p, f, least, words, self, out spot);
         }
 
-        bool Place(Camera cam, TurningPoint p, LawFormula f, float s, Formula self, out Vector2 half, out Vector2 off, out Vector2 near, out Vector2 far)
+        /// <summary>One row under the axis: the signs, and after them the words.</summary>
+        bool Row(Camera cam, TurningPoint p, LawFormula f, float s, Vector2 words, Formula self, out Spot spot)
         {
             float px = ScreenLayout.LabelScale;
-            half = new Vector2(f.w * s, f.h * s) * (0.5f * px);
-            off = near = far = default;
-            if (2 * half.x > WidestFormula * px * 1.02f) return false;
-            float pad = GroundReach * px;
-            Vector2 all = half + new Vector2(pad, pad), bead = dots[p.Index].Screen, inside = InsideOnScreen(p);
-            foreach (float away in Away)
+            spot = new Spot { Half = new Vector2(f.w * s, f.h * s) * (0.5f * px), Words = words, Say = Say.After };
+            if (2 * spot.Half.x > WidestFormula * px * 1.02f) return false;
+            Vector2 bead = dots[p.Index].Screen;
+            float high = Mathf.Max(spot.Half.y, 0.5f * words.y);
+            for (float down = RowFrom; down <= RowTo; down += RowStep)
             {
-                foreach (float turn in Turns)
+                foreach (float aside in RowAside)
                 {
-                    Vector2 way = Quaternion.Euler(0, 0, turn) * inside;
-                    off = way * (away * px + Mathf.Abs(way.x) * all.x + Mathf.Abs(way.y) * all.y);
-                    if (Free(cam, new Rect(bead + off - all, 2 * all), self) && Stem(p, off, half, self, out near, out far)) return true;
+                    spot.Off = new Vector2(aside * px, -down * px - high);
+                    if (Free(cam, spot, bead, self) && Stem(p, self, ref spot)) return true;
                 }
             }
 
             return false;
         }
 
-        /// <summary>
-        /// The short line from a formula to its bead: from just off its letters to the bead, or to the bead's own name where that
-        /// stands between them. It passes no other name and no formula.
-        /// </summary>
-        bool Stem(TurningPoint p, Vector2 off, Vector2 half, Formula self, out Vector2 near, out Vector2 far)
+        bool Place(Camera cam, TurningPoint p, LawFormula f, float s, Vector2 words, Formula self, out Spot spot)
         {
             float px = ScreenLayout.LabelScale;
-            Vector2 bead = dots[p.Index].Screen, back = -off;
-            float out_ = Mathf.Min((half.x + 5 * px) / Mathf.Max(Mathf.Abs(back.x), 1e-3f), (half.y + 4 * px) / Mathf.Max(Mathf.Abs(back.y), 1e-3f));
-            far = off + back * Mathf.Min(out_, 1);
-            near = back.normalized * -9f * px;
-            float length = (far - near).magnitude;
+            spot = new Spot { Half = new Vector2(f.w * s, f.h * s) * (0.5f * px), Words = words };
+            if (2 * spot.Half.x > WidestFormula * px * 1.02f) return false;
+            float pad = GroundReach * px;
+            Vector2 bead = dots[p.Index].Screen, inside = InsideOnScreen(p);
+            Vector2 all = new Vector2(Mathf.Max(spot.Half.x, 0.5f * words.x) + pad, spot.Half.y + 0.5f * words.y + pad);
+            bool face = GraphWarp.Current.Unroll < 0.5f;
+            foreach (float away in face ? AwayOnFace : amongBlades ? AwayUpright : Away)
+            {
+                foreach (float turn in face ? TurnsOnFace : Turns)
+                {
+                    Vector2 way = Quaternion.Euler(0, 0, turn) * inside;
+                    spot.Off = way * (away * px + Mathf.Abs(way.x) * all.x + Mathf.Abs(way.y) * all.y);
+                    // (its words hang on one side of it: the middle of both stands there)
+                    spot.Say = spot.Off.y > 0 && spot.Off.y * all.x > Mathf.Abs(spot.Off.x) * all.y ? Say.Over : Say.Under;
+                    spot.Off.y += spot.Say == Say.Over ? -0.5f * words.y : 0.5f * words.y;
+                    if (Free(cam, spot, bead, self) && Stem(p, self, ref spot)) return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>What a law says at a bead, in words: where the beads have no names, the bead's own first.</summary>
+        static string WordsOf(TurningPoint p, Law law) => GraphWarp.Current.Unroll > 0.5f ? Wrap(law.name, 30) : p.Name + "\n" + Wrap(law.name, 30);
+
+        /// <summary>About how much room words take on the screen (px).</summary>
+        static Vector2 SizeOf(string words)
+        {
+            int lines = 1, longest = 0, letters = 0;
+            foreach (char c in words)
+            {
+                lines += c == '\n' ? 1 : 0;
+                letters = c == '\n' ? 0 : letters + 1;
+                longest = Mathf.Max(longest, letters);
+            }
+
+            return new Vector2(longest * WordsLetter, WordsGap + lines * WordsLine + 4) * ScreenLayout.LabelScale;
+        }
+
+        /// <summary>
+        /// The short line from a formula to its bead: from just off its letters to the bead, or to the bead's own name where that
+        /// stands between them. It passes no other name, no formula, no icon and no line of one.
+        /// </summary>
+        bool Stem(TurningPoint p, Formula self, ref Spot spot)
+        {
+            float px = ScreenLayout.LabelScale;
+            Vector2 bead = dots[p.Index].Screen, off = spot.Off, back = -off;
+            float out_ = Mathf.Min((spot.Half.x + 5 * px) / Mathf.Max(Mathf.Abs(back.x), 1e-3f), (spot.Half.y + 4 * px) / Mathf.Max(Mathf.Abs(back.y), 1e-3f));
+            spot.Far = off + back * Mathf.Min(out_, 1);
+            spot.Near = back.normalized * -9f * px;
+            float length = (spot.Far - spot.Near).magnitude;
             if (length < LeastStem * px) return false;
-            Vector2 step = (near - far) / length;
+            Vector2 step = (spot.Near - spot.Far) / length;
             Rect own = OwnName(p);
             for (float t = 0; t <= length; t += 2 * px)
             {
-                Vector2 at = bead + far + step * t;
+                Vector2 at = bead + spot.Far + step * t;
                 if (own.Contains(at))
                 {
-                    near = far + step * Mathf.Max(t - 3 * px, 0);
+                    spot.Near = spot.Far + step * Mathf.Max(t - 3 * px, 0);
                     return t - 3 * px >= LeastStem * px;
                 }
 
                 Rect dot = new Rect(at.x - px, at.y - px, 2 * px, 2 * px);
                 foreach (Formula f in formulas)
                 {
-                    if (f != self && f.Law != null && f.Want && f.Rect(dots[f.At.Index].Screen).Overlaps(dot)) return false;
+                    if (f != self && f.Law != null && f.Want && f.Spot.Rect(dots[f.At.Index].Screen).Overlaps(dot)) return false;
                 }
 
                 foreach ((LabelSpec spec, Rect letters, float _) in shownNames)
                 {
                     if (spec.Color.a > 0 && spec.Soft != 0 && letters.Overlaps(dot)) return false;
                 }
+
+                if ((at - bead).sqrMagnitude > AtBead * AtBead * px * px && MatterBodiesLayer.Covers(dot)) return false;
             }
 
             return true;
@@ -453,16 +605,17 @@ namespace Why.Causes
         }
 
         /// <summary>Nothing that says something stands there, and neither a bead nor the curve.</summary>
-        bool Free(Camera cam, Rect r, Formula self)
+        bool Free(Camera cam, in Spot spot, Vector2 bead, Formula self)
         {
+            Rect r = Padded(spot.Rect(bead));
             float ui = ScreenLayout.UiScale, w = cam.pixelWidth, h = cam.pixelHeight, canvas = UiFactory.CanvasScale;
             if (r.xMin < 8 * ui || r.xMax > w - 8 * ui || r.yMax > h - 8 * ui) return false;
             // over the bar of views, and over the whole line of the key: what stands in it reads as part of it
             if (r.yMin < Mathf.Max(98f, Director.PanelPlacement.LegendTop + 6) * canvas) return false;
             // the title at the top left, and the buttons at the top right
             if (r.yMax > h - 110 * canvas && (r.xMin < 640 * canvas || r.xMax > w - 390 * canvas)) return false;
-            float room = NameRoom * ScreenLayout.LabelScale;
-            Rect wide = Rect.MinMaxRect(r.xMin - room, r.yMin - room, r.xMax + room, r.yMax + room);
+            Vector2 room = new Vector2(NameRoom, spot.Say == Say.After ? RowRoom : NameRoom) * ScreenLayout.LabelScale;
+            Rect wide = new Rect(r.position - room, r.size + 2 * room);
             if (root.Labels.Meets(wide)) return false;
             // what names keep out from under, it does too: the mark where a law began to rule among it
             if (root.Labels.UnderHud(r)) return false;
@@ -481,18 +634,25 @@ namespace Why.Causes
 
             foreach (Formula f in formulas)
             {
-                if (f != self && f.Law != null && f.Want && f.Rect(dots[f.At.Index].Screen).Overlaps(wide)) return false;
+                if (f != self && f.Law != null && f.Want && f.Spot.Rect(dots[f.At.Index].Screen).Overlaps(wide)) return false;
             }
 
-            return true;
+            // beside a line that runs up the screen lie the strands of life, or the peoples: only between or beyond the lanes of the first is room
+            if (amongStrands && lanes.Count == 0) return false;
+            foreach ((Vector2 a, Vector2 b) in lanes)
+            {
+                if (Crosses(r, a, b)) return false;
+            }
+
+            return !MatterBodiesLayer.Covers(r);
         }
 
-        /// <summary>Whether a formula stands there: the note of the light that passes keeps off it.</summary>
-        public bool Written(Rect r)
+        /// <summary>A formula or its words stand somewhere in a part of the screen (pixels from the bottom left).</summary>
+        public bool FormulaIn(Rect r)
         {
             foreach (Formula f in formulas)
             {
-                if (f != null && f.Law != null && f.Want && Padded(f.Rect(dots[f.At.Index].Screen)).Overlaps(r)) return true;
+                if (f != null && f.Law != null && f.Fade > 0.1f && f.Spot.Rect(dots[f.At.Index].Screen).Overlaps(r)) return true;
             }
 
             return false;
@@ -518,28 +678,28 @@ namespace Why.Causes
 
         static readonly Color FormulaInk = new Color(0.93f, 0.94f, 0.96f), StemInk = new Color(0.55f, 0.57f, 0.62f);
 
-        /// <summary>One quad about the bead, a little wider than the letters for their ground, and the line to it.</summary>
+        /// <summary>One quad about the bead, over the formula, its words and their ground, the line to it, and the words under it.</summary>
         void Draw(Formula f)
         {
             float alpha = f.Fade * Shown * dots[f.At.Index].Fade;
             Color ink = (f == pointedFormula ? Color.white : FormulaInk).linear;
             ink.a = alpha;
             f.View.enabled = f.StemView.enabled = alpha > 0.004f;
+            PlaceWords(f, alpha);
             Vector3 world = dots[f.At.Index].World;
-            (Vector3, Vector2, Vector2, Vector2, Color) now = (world, f.Half, f.Off, f.Near, ink);
+            Spot spot = f.Spot;
+            (Vector3, Spot, Color) now = (world, spot, ink);
             if (now.Equals(f.Drawn)) return;
             f.Drawn = now;
 
             LawFormula at = f.Law.formula;
-            Rect cut = at.Place;
-            float pad = GroundReach * ScreenLayout.LabelScale, perPx = at.h / (2 * f.Half.y) / LawFormula.Size;
-            Vector2 grow = new Vector2(pad, pad), uvGrow = grow * perPx;
+            Rect cut = at.Place, all = spot.Rect(Vector2.zero), ground = Padded(all);
+            float perPx = at.h / (2 * spot.Half.y) / LawFormula.Size;
             for (int i = 0; i < 4; i++)
             {
-                float x = i == 1 || i == 2 ? 1 : -1, y = i >= 2 ? 1 : -1;
                 quad[i] = world;
-                quadOff[i] = f.Off + Vector2.Scale(f.Half + grow, new Vector2(x, y));
-                quadUv[i] = new Vector2(x < 0 ? cut.xMin - uvGrow.x : cut.xMax + uvGrow.x, y < 0 ? cut.yMin - uvGrow.y : cut.yMax + uvGrow.y);
+                quadOff[i] = new Vector2(i == 1 || i == 2 ? ground.xMax : ground.xMin, i >= 2 ? ground.yMax : ground.yMin);
+                quadUv[i] = cut.center + (quadOff[i] - spot.Off) * perPx;
                 quadColor[i] = ink;
             }
 
@@ -550,17 +710,18 @@ namespace Why.Causes
             if (f.Mesh.GetIndexCount(0) == 0) f.Mesh.SetTriangles(Triangles, 0, false);
             f.Mesh.bounds = new Bounds(Vector3.zero, Vector3.one * 1e4f);
             f.Material.SetVector(CutId, new Vector4(cut.xMin, cut.yMin, cut.xMax, cut.yMax));
-            f.Material.SetVector(GroundId, new Vector4(uvGrow.x * 0.85f, uvGrow.y * 0.85f, 0.94f, 0));
+            f.Material.SetVector(GroundId, new Vector4(all.xMin, all.yMin, all.xMax, all.yMax));
+            f.Material.SetFloat(RimId, GroundReach * ScreenLayout.LabelScale);
 
             // the line: a narrow quad in pixels about the bead's point
             float half = StemWide * 0.5f * ScreenLayout.UiScale + 1;
-            Vector2 along = (f.Far - f.Near).normalized, across = new Vector2(-along.y, along.x) * half;
+            Vector2 along = (spot.Far - spot.Near).normalized, across = new Vector2(-along.y, along.x) * half;
             Color grey = StemInk.linear;
             grey.a = alpha;
             for (int i = 0; i < 4; i++)
             {
                 float side = i == 0 || i == 3 ? -1 : 1;
-                Vector2 offset = (i < 2 ? f.Near : f.Far) + across * side;
+                Vector2 offset = (i < 2 ? spot.Near : spot.Far) + across * side;
                 stemA[i] = new Vector4(side, StemWide * ScreenLayout.UiScale, 2, 0);
                 stemB[i] = new Vector4(offset.x, offset.y, -1, 0);
                 quadColor[i] = grey;
@@ -578,18 +739,30 @@ namespace Why.Causes
 
         static readonly int[] Triangles = { 0, 2, 1, 0, 3, 2 };
 
-        /// <summary>The pointer on a formula: the law's name under it; a click opens its card.</summary>
-        void PointFormulas(Camera cam)
+        /// <summary>A finger is broader than a pointer: this much round a formula is still its own (px at 1080p).</summary>
+        const float FingerRoom = 10f;
+
+        Formula Under()
         {
-            Formula under = null;
-            if (PointerInput.Available && Hovered == null && !HudKit.PointerOverUi())
+            if (!PointerInput.Available || Hovered != null || HudKit.PointerOverUi()) return null;
+            float room = ScreenLayout.IsPortrait ? FingerRoom * ScreenLayout.LabelScale : 0;
+            foreach (Formula f in formulas)
             {
-                foreach (Formula f in formulas)
-                {
-                    if (f.Law != null && f.Fade > 0.5f && f.Rect(dots[f.At.Index].Screen).Contains(PointerInput.Position)) under = f;
-                }
+                if (f == null || f.Law == null || f.Fade <= 0.5f) continue;
+                Rect r = f.Spot.Rect(dots[f.At.Index].Screen);
+                if (Rect.MinMaxRect(r.xMin - room, r.yMin - room, r.xMax + room, r.yMax + room).Contains(PointerInput.Position)) return f;
             }
 
+            return null;
+        }
+
+        /// <summary>The pointer is on a formula: what lies behind it does not answer.</summary>
+        public static bool OnFormula => Current != null && Current.Under() != null;
+
+        /// <summary>The pointer on a formula lights it and its words; a click opens the law's card.</summary>
+        void PointFormulas()
+        {
+            Formula under = Under();
             if (under != pointedFormula)
             {
                 Law was = pointedFormula?.Shows;
@@ -602,7 +775,6 @@ namespace Why.Causes
                 }
             }
 
-            Name(under, cam);
             if (!PointerInput.Available) return;
             if (PointerInput.PressedThisFrame)
             {
@@ -616,40 +788,48 @@ namespace Why.Causes
             pressedFormula = null;
         }
 
-        void Name(Formula f, Camera cam)
+        static readonly Color WordsInk = new Color(0.78f, 0.80f, 0.84f);
+
+        /// <summary>Gives a formula its words.</summary>
+        void Write(Formula f)
         {
-            if (f == null)
+            if (wordsCanvas == null) wordsCanvas = UiFactory.CreateCanvas("Law names", 39, transform);
+            if (f.Words == null)
             {
-                if (nameTag != null && nameTag.gameObject.activeSelf) nameTag.gameObject.SetActive(false);
+                f.Words = HudKit.Line(wordsCanvas.transform, "Words", "", WordsPx, Color.white);
+                f.Words.enabled = false;
+            }
+
+            string words = f.Spot.Say == Say.After ? f.Law.name : WordsOf(f.At, f.Law);
+            int first = GraphWarp.Current.Unroll > 0.5f ? -1 : words.IndexOf('\n');
+            f.Words.text = first < 0 ? LawUi.Rich(words) : "<color=#FFFFFF>" + words.Substring(0, first) + "</color>" + LawUi.Rich(words.Substring(first));
+            f.Words.fontSize = WordsPx * ScreenLayout.LabelScale / UiFactory.CanvasScale;
+        }
+
+        /// <summary>The words go with their formula (<see cref="Say"/>).</summary>
+        static void PlaceWords(Formula f, float alpha)
+        {
+            bool shown = alpha > 0.02f;
+            if (f.Words.enabled != shown) f.Words.enabled = shown;
+            if (!shown) return;
+            Color ink = f == Current.pointedFormula ? Color.white : WordsInk;
+            ink.a = alpha;
+            if (f.Words.color != ink) f.Words.color = ink;
+            float px = ScreenLayout.LabelScale, k = 1 / UiFactory.CanvasScale;
+            Rect all = f.Spot.Rect(Current.dots[f.At.Index].Screen);
+            if (f.Spot.Say == Say.After)
+            {
+                Vector2 room = new Vector2(f.Spot.Words.x + (40 - RowGap) * px, f.Spot.Words.y), from = new Vector2(all.xMax - f.Spot.Words.x + RowGap * px, all.center.y);
+                f.Words.alignment = TextAlignmentOptions.Left;
+                f.Words.rectTransform.Place(Vector2.zero, new Vector2(0, 0.5f), from * k, room * k);
                 return;
             }
 
-            if (nameTag == null)
-            {
-                Canvas canvas = UiFactory.CreateCanvas("Law names", 39, transform);
-                nameTag = HudKit.FramedPanel(canvas.transform, "Name", 0.97f);
-                nameWords = HudKit.Line(nameTag, "Words", "", 16, Color.white);
-                nameWords.alignment = TextAlignmentOptions.Center;
-                nameWords.rectTransform.Fill();
-                nameTag.gameObject.SetActive(false);
-            }
-
-            float k = UiFactory.CanvasScale;
-            nameTag.gameObject.SetActive(true); // before its words are measured
-            Vector2 size = UiFactory.CanvasSize;
-            string words = LawUi.Rich(f.Law.name);
-            if (nameWords.text != words)
-            {
-                nameWords.text = words;
-                nameWide = HudKit.Measure(nameWords, words).x + 22;
-            }
-
-            float wide = nameWide;
-            Rect r = f.Rect(dots[f.At.Index].Screen);
-            float x = Mathf.Clamp(r.center.x / k - wide * 0.5f, 8, size.x - wide - 8), y = size.y - r.yMin / k + 8;
-            // over the formula where the name would reach into the bar of views or the key
-            if (y + 30 > size.y - Mathf.Max(132, Director.PanelPlacement.LegendTop + 6)) y = size.y - r.yMax / k - 38;
-            HudKit.PlaceTopLeft(nameTag, x, y, new Vector2(wide, 30));
+            bool over = f.Spot.Say == Say.Over;
+            float high = f.Spot.Words.y - WordsGap * px;
+            Vector2 size = new Vector2(f.Spot.Words.x + 40, high) * k, at = new Vector2(all.center.x, over ? all.yMax : all.yMin + high) * k;
+            f.Words.alignment = over ? TextAlignmentOptions.Bottom : TextAlignmentOptions.Top;
+            f.Words.rectTransform.Place(Vector2.zero, new Vector2(0.5f, 1), at, size);
         }
     }
 }

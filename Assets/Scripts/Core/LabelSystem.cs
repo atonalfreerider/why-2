@@ -42,6 +42,9 @@ namespace Why
         public float SizePx = 13;         // on-screen text height (a role label's is clamped to 12-22 px, LabelSystem.RolePx by default)
         public Color Color = GraphStyle.Text;
         public Vector2 PixelOffset;       // screen-space offset from the point
+        public float Beside;              // a name keeps its letters so far (px at 1080p) from the line that runs round the clock through its point, on the outer side of that (less than 0: on the inner), whatever way it runs on the screen: each layout sets PixelOffset by it; 0: PixelOffset as it is given
+        public float LineHalf;            // half the breadth of that line about the path itself (world units), which such a name keeps off as well
+        public float Along;               // so far (px at 1080p) such a name stands further along that line, to the right on the screen (less than 0: to the left)
         public TextAlignmentOptions Align = TextAlignmentOptions.Left;
         public string AnchorKey;          // tooltip/blurb source, optional
         public IdRange Ids = IdRange.Empty; // label brightens when these ids are highlighted
@@ -63,6 +66,7 @@ namespace Why
         public bool Candidates;           // tries the four candidate places, with a leader, before it is dropped (role labels always do)
         public bool Led;                  // draws the leader back to its point from its own place too (a note set well off what it names)
         public bool OnTop;                // drawn over the scene's depth (ZTest Always), for a view whose marks write depth; off: as before
+        public bool Mark;                 // a number at a line of a drawing, not a name (FirstGlance does not count it)
         public byte Glance;               // a name of the first glance in "Everything", by its weight (1 the first); 0: none (FirstGlance)
         public GlanceTier Tier;           // what brings it back there when pointed at
 
@@ -86,6 +90,19 @@ namespace Why
         internal Vector3 DataSeen, World;
         internal bool HandoffSeen;
         internal float Fade;
+    }
+
+    /// <summary>
+    /// Something of the picture no name lies on, though it is neither a name nor a panel: a line, from one end to the other, or a thing (then both ends are its
+    /// middle), and how far it reaches to the sides and up and down (px from the bottom left). Its own name may touch it.
+    /// </summary>
+    public struct Obstacle
+    {
+        public Vector2 From, To, Half;
+        public LabelSpec Of;
+
+        /// <summary>A name in its way moves aside, as from the ring of the tour (<see cref="LabelSystem.MoveAside"/>), before it is dropped.</summary>
+        public bool MovesAside;
     }
 
     /// <summary>
@@ -392,7 +409,7 @@ namespace Why
 
         CameraRig rig;
         int lastCam = -1, lastWarp = -1, lastHighlightHash, frame;
-        bool dirty = true, dataLabelsHidden;
+        bool dirty = true, dataLabelsHidden, unsorted;
 
         /// <summary>The TextMeshPro that measures texts (never drawn), and the role labels' halo material, made when first needed.</summary>
         TextMeshPro measure;
@@ -448,6 +465,11 @@ namespace Why
         /// (screen px), or null. Asked where no name is under the pointer.</summary>
         public readonly List<Func<Vector2, LabelSpec>> Things = new List<Func<Vector2, LabelSpec>>();
 
+        /// <summary>Who has something on the screen no name may lie on: each adds what it has there now, asked before every layout.</summary>
+        public readonly List<Action<List<Obstacle>>> Obstacles = new List<Action<List<Obstacle>>>();
+
+        readonly List<Obstacle> obstacles = new List<Obstacle>(32);
+
         /// <summary>
         /// The emphasis of a part (spec 3.1) for labels bound to one (<see cref="LabelSpec.Part"/>): its alpha, 0 to 1, read on
         /// the main thread every frame. The label's alpha follows it, it is hidden below <see cref="PartHiddenBelow"/>, and a
@@ -458,17 +480,6 @@ namespace Why
 
         /// <summary>Labels that may not stand just now (FastFlight). Null: all may.</summary>
         public static Func<LabelSpec, bool> Silenced { get; set; }
-
-        string saidKey, saidWords;
-
-        /// <summary>Something else names this anchor in these words just now (the tour's arrow): a label of the anchor that
-        /// says no more than they do gives way. Null: nothing does.</summary>
-        public void SaidElsewhere(string anchorKey, string words)
-        {
-            if (saidKey == anchorKey && saidWords == words) return;
-            (saidKey, saidWords) = (anchorKey, words);
-            dirty = true;
-        }
 
         HashSet<string> onlyNames, hiddenNames;
 
@@ -485,9 +496,6 @@ namespace Why
         bool Narrowed(LabelSpec s) => onlyNames != null && (s.AnchorKey == null || !onlyNames.Contains(s.AnchorKey)) ||
                                       hiddenNames != null && s.AnchorKey != null && hiddenNames.Contains(s.AnchorKey);
 
-        bool Doubles(LabelSpec s) => saidKey != null && s.AnchorKey == saidKey && !string.IsNullOrEmpty(s.Text) &&
-                                     saidWords.IndexOf(s.Text, StringComparison.OrdinalIgnoreCase) >= 0;
-
         /// <summary>
         /// Main thread: adds the screen rects (pixels, origin bottom-left, as the camera projects) of the HUD's blocks shown now
         /// to a list, every frame; role labels keep their letters out from under them, as from the blocks of
@@ -501,6 +509,9 @@ namespace Why
 
         /// <summary>Every label the system holds (added for good, or in a group), after the last flush.</summary>
         public int Count => specs.Count;
+
+        /// <summary>How often the names were laid out: it stands still while none of them comes, goes or moves.</summary>
+        public int Layouts { get; private set; }
 
         public void Init(CameraRig cameraRig) => rig = cameraRig;
 
@@ -751,6 +762,23 @@ namespace Why
             spec.Width = em * spec.SizePx;
             spec.TextVersion++;
             dirty = true;
+        }
+
+        /// <summary>Main thread: gives a label that was already added another height on the screen (px at 1080p).</summary>
+        public void Resize(LabelSpec spec, float sizePx)
+        {
+            if (spec.SizePx == sizePx) return;
+            spec.SizePx = sizePx;
+            spec.Width = spec.WidthEm * sizePx;
+            dirty = true;
+        }
+
+        /// <summary>Main thread: gives a label that was already added another priority.</summary>
+        public void Prefer(LabelSpec spec, float priority)
+        {
+            if (spec.Priority == priority) return;
+            spec.Priority = priority;
+            unsorted = true;
         }
 
         void FlushPending()
@@ -1080,6 +1108,13 @@ namespace Why
         {
             if (rig == null) return;
             FlushPending();
+            if (unsorted)
+            {
+                Sort();
+                dirty = true;
+                unsorted = false;
+            }
+
             frame++;
 
             bool partsChanged = UpdateParts();
@@ -1094,6 +1129,7 @@ namespace Why
             if (changed)
             {
                 Layout();
+                Layouts++;
                 lastCam = rig.Version;
                 lastWarp = GraphWarp.Version;
                 lastHighlightHash = hiHash;
@@ -1149,6 +1185,8 @@ namespace Why
             placed.Clear();
             takenCount = 0;
             leaders.Clear();
+            obstacles.Clear();
+            foreach (Action<List<Obstacle>> has in Obstacles) has(obstacles);
             roleCulled = roleHidden = 0;
             WarpState warp = GraphWarp.Current;
             int version = GraphWarp.Version;
@@ -1180,7 +1218,7 @@ namespace Why
                     continue;
                 }
 
-                if (s.Hidden || s.Twin || s.Soft == 0 || (dataLabelsHidden && !s.Fixed) || (Silenced != null && Silenced(s)) || Doubles(s) || Narrowed(s)) continue;
+                if (s.Hidden || s.Twin || s.Soft == 0 || (dataLabelsHidden && !s.Fixed) || (Silenced != null && Silenced(s)) || Narrowed(s)) continue;
                 if (s.Fixed && s.FixedRange > 0 && (rig.Pose.Target - s.Data).sqrMagnitude > s.FixedRange * s.FixedRange) continue;
                 // not said twice: asked before it takes any room, so that a name which would not show pushes no other one out
                 if (s.SaidBy != null && s.SaidBy.Text == s.Text && Stands(s.SaidBy)) continue;
@@ -1208,6 +1246,7 @@ namespace Why
                     continue;
                 }
 
+                if (s.Beside != 0) s.PixelOffset = BesideLine(s, sp, map, warp);
                 if (!role && Beyond(s, sp, w, h)) continue;
                 if (Place(s, role, world, sp, fade, w, h, xr, eye))
                 {
@@ -1220,12 +1259,35 @@ namespace Why
                 }
             }
 
-            // both or neither: a word whose other half found no room does not stand alone
-            for (int i = placed.Count - 1; i >= 0; i--)
+            // both or neither: a word whose other half found no room does not stand alone (of three that hang together one takes both others along)
+            for (bool again = true; again;)
             {
-                LabelSpec with = placed[i].Spec.With;
-                if (with != null && !Stands(with)) placed.RemoveAt(i);
+                again = false;
+                for (int i = placed.Count - 1; i >= 0; i--)
+                {
+                    LabelSpec with = placed[i].Spec.With;
+                    if (with == null || Stands(with)) continue;
+                    placed.RemoveAt(i);
+                    again = true;
+                }
             }
+        }
+
+        /// <summary>Where a name keeps off the line that runs round the clock through its point (<see cref="LabelSpec.Beside"/>): out along the line's normal on the
+        /// screen, as far as the nearest corner of its letters asks, and slid along so that it stays by its point: to the right or the left of that where the line stands,
+        /// where the line lies over the middle, or with the end that is aligned (px at 1080p).</summary>
+        static Vector2 BesideLine(LabelSpec s, Vector3 sp, in ScreenMap map, in WarpState warp)
+        {
+            const float step = 0.0015f, outward = 0.05f;
+            Vector2 along = map.Point(GraphWarp.ToWorld(s.Data.x + step, s.Data.y, s.Data.z)) - map.Point(GraphWarp.ToWorld(s.Data.x - step, s.Data.y, s.Data.z)),
+                away = map.Point(s.World + GraphWarp.NormalAt(s.Data.x, warp) * outward) - sp, normal = new Vector2(-along.y, along.x).normalized;
+            if (normal == Vector2.zero) normal = Vector2.up;
+            float half = 0.5f * s.Width, end = s.Align == TextAlignmentOptions.Left ? 1 : s.Align == TextAlignmentOptions.Right ? -1 : 0, line = 0;
+            if (s.LineHalf > 0) line = Mathf.Max(0, s.LineHalf - Mathf.Abs(s.Data.z) * warp.RhoScale) / outward * Mathf.Abs(Vector2.Dot(normal, away)) / UiScale;
+            if (Vector2.Dot(normal, away) * s.Beside < 0) normal = -normal;
+            float slide = Mathf.Clamp(end + 3 * normal.x, -1, 1) * half;
+            float off = Mathf.Abs(s.Beside) + line + Mathf.Abs(normal.x) * half + Mathf.Abs(normal.y) * (CapEm + 0.5f * LineEm * (s.Lines - 1)) * s.SizePx - slide * normal.x;
+            return normal * off + new Vector2(slide - end * half, 0) + (along.x < 0 ? -s.Along : s.Along) * along.normalized;
         }
 
         bool Stands(LabelSpec s)
@@ -1338,7 +1400,7 @@ namespace Why
             line = est.Line(x, y);
             letters = est.Letters(x, y);
             if (Taken(new Rect(line.x - Padding, line.y - Padding, line.width + Padding * 2, line.height + Padding * 2))) return NoRoom;
-            int fit = Fits(role, est, x, y, w, h, letters);
+            int fit = Fits(s, role, est, x, y, w, h, letters);
             if (fit == Free || role) return fit;
             if (truState == 0)
             {
@@ -1354,18 +1416,28 @@ namespace Why
 
             if (truState != 1) return fit;
             letters = tru.Letters(x, y);
-            return Fits(false, tru, x, y, w, h, letters);
+            return Fits(s, false, tru, x, y, w, h, letters);
         }
 
         /// <summary>
         /// The text and icon wholly on screen and the letters clear of the keep-out blocks (and, for a role label, of a
-        /// headset's panels and the HUD's blocks); <see cref="Aside"/> when only a block that moves labels aside is in the way.
+        /// headset's panels and the HUD's blocks) and of what else no name lies on; <see cref="Aside"/> when only something
+        /// that moves labels aside is in the way.
         /// </summary>
-        int Fits(bool role, in Box b, float x, float y, float w, float h, Rect letters)
+        int Fits(LabelSpec s, bool role, in Box b, float x, float y, float w, float h, Rect letters)
         {
             if (!b.OnScreen(x, y, w, h) || Under(blockRects, letters)) return NoRoom;
             if (role && (Under(worldRects, letters) || Under(hudRects, letters))) return NoRoom;
-            return Under(asideRects, letters) ? Aside : Free;
+            int fit = Under(asideRects, letters) ? Aside : Free;
+            for (int i = 0; i < obstacles.Count; i++)
+            {
+                Obstacle o = obstacles[i];
+                if (o.Of == s || !SegmentMeets(o.From, o.To, new Rect(letters.position - o.Half, letters.size + 2 * o.Half))) continue;
+                if (!o.MovesAside) return NoRoom;
+                fit = Aside;
+            }
+
+            return fit;
         }
 
         /// <summary>A role label's boxes at <paramref name="size"/> times <paramref name="unit"/> px per em, from its measured text (all its lines).</summary>
@@ -2174,6 +2246,40 @@ namespace Why
             }
 
             return false;
+        }
+
+        /// <summary>Main thread: the room a label without a role takes with its point at a place of the screen (px): its line box, as wide as the layout reckons it, and the
+        /// padding round it.</summary>
+        public Rect Room(LabelSpec s, Vector2 at)
+        {
+            Rect line = Box.Of(s, s.Width * UiScale, s.SizePx, UiScale, LineEm * s.Lines, CapEm + 0.5f * LineEm * (s.Lines - 1)).Line(at.x, at.y);
+            return new Rect(line.x - Padding, line.y - Padding, line.width + Padding * 2, line.height + Padding * 2);
+        }
+
+        /// <summary>Main thread: whether a room (<see cref="Room"/>) is clear of what the last layout placed, of its leaders and of the HUD. Labels of one kind may be left
+        /// out: a layer that looks for new places for all its own.</summary>
+        public bool HasRoom(Rect room, Predicate<LabelSpec> but)
+        {
+            for (int j = 0; j < placed.Count; j++)
+            {
+                if (placed[j].Rect.Overlaps(room) && !but(placed[j].Spec)) return false;
+            }
+
+            for (int j = 0; j < leaders.Count; j++)
+            {
+                if (SegmentMeets(leaders[j].from, leaders[j].to, room)) return false;
+            }
+
+            return !UnderHud(room);
+        }
+
+        /// <summary>Main thread: what a label takes of the screen (pixels, as the camera projects); nothing where the last layout did not place it.</summary>
+        public Rect Where(LabelSpec spec)
+        {
+            for (int j = 0; j < placed.Count; j++)
+                if (placed[j].Spec == spec) return placed[j].Rect;
+
+            return default;
         }
 
         /// <summary>

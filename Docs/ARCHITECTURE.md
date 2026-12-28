@@ -70,17 +70,28 @@ years ago and the handoff. Labels opt in with `LabelSpec.HandoffFade`.
   `widthPx + widthWorld * pixelsPerUnit`, so lines never vanish at huge scale and thicken close up.
   Additive blending, HDR color -> bloom.
 * `Why/Surface` - filled bands (alpha blended) with radial dissipation and optional nebula noise.
-* `Why/SpaceShell` - space opening inside space in the red layer (`Matter/ExpansionGridLayer.cs`): one mesh of shells and
-  one of their rims for every view. A vertex only says which shell it is on, how far along it and how far round it; the
-  law (`WhySpace.hlsl`) places it, so the shells of one view turn into those of the next without a jump. The walls are
-  opaque and hide one another; the fragment shader weaves cells and points of matter into them, which run outward on
-  `FlowClock` and split where they have room on screen. `Why/SpaceDepth` then sets the depth back, so that bodies,
-  strands and names lie over the shells they stand on. `Why/SpaceFlash` is the point of light the opening begins with.
+* `Why/SpaceBlade` - space as the wheel of a radial compressor in the red layer (`Matter/ExpansionGridLayer.cs`): ten
+  blades, each a thousand times wider than the next. One mesh of faces and one of lines serve every view. A vertex only
+  says which blade it is on, how many panels along it and how deep under its rim; the law (`WhySpace.hlsl`) places it, so
+  the blades of one view turn into those of the next without a jump. A blade is a folded wall: from its bright rim flat
+  panels hang straight down and have no end. Their light falls off with depth and is gone 110 units down (one unit of
+  the scene is one of Unity's metres), while the mesh goes on to 200, so nobody sees a wall end (`BladeForm` in
+  `Matter/SpaceShells.cs`: the same numbers for the mesh, the shader and the code). Between two rims lie the lines of
+  the sizes between them as on logarithmic paper: two clear ones at ten and at a hundred times, finer ones at two to
+  nine times where the next one is far enough away on screen, and others across. The walls are drawn twice: first what
+  stands whole and hides what is behind it, then what is about to go, which hides nothing (`_Part`). `Why/SpaceDepth`
+  then sets the depth back, so that bodies, strands and names lie over the blades they stand on. `Why/SpaceThread` is our own matter along our own line, `Why/SpaceLead` the thin line from an icon to its moment
+  there, `Why/SpaceFlash` the point of light the opening begins with. The powers of ten at the rims and the three times
+  ten in one gap are names like all others (`Matter/SpaceTens.cs`, `LabelSpec.Mark`), but they look for their places
+  together: the cheapest row over all blades (steps in from the tip, bends, icons of another size beside it), else over
+  every second or third, among the places the label system and the icons leave free.
 * The law of space is written twice, in `Matter/SpaceLaw.cs` and in `WhySpace.hlsl`:
-  `rho(u, size) = reach (exp(growth(u) - born(size)) - 1)`. `growth` runs along the path as the picture lays it out,
-  `born` is the growth at which our own line had that size. The smoke check `space-law` draws the shader's answers and
-  compares them with the code's in every view; `space-sight` compares the shell read out at a point of the screen
-  (`Matter/SpaceSight.cs`) with the one drawn there; `scale-of-space` wants a reading in the three views of cosmic time.
+  with `s` from the root of a blade to its tip, in e-folds, `along(s) = start + a (1 - exp(-s / c)) - b s` and
+  `outward(s) = depth (exp(s) - 1)`. `start` is where our own line had the size of the blade; it runs with the line at
+  first, then turns over and bends back, ever farther out. No two blades cross. The smoke check `space-law` draws the
+  shader's answers and compares them with the code's in every view; `space-sight` compares the blade read out at a point
+  of the screen (`Matter/SpaceSight.cs`), its room and its light with what is drawn there; `scale-of-space` wants a reading in the three views of
+  cosmic time; `space-tens` lists the blades whose number found no room and fails if a name pushed one out that had a place.
 * `Why/Packets` - the things that move along paths (money, goods, capital, people, promises: `PacketKind`) as small
   marks marching from each lane's source to its sink (`PacketMeshBuilder`). Lanes are expanded on screen as `Why/Line`'s
   polylines are, optionally kept a few pixels to the right of their travel so the two directions of a two-way lane pass;
@@ -128,20 +139,19 @@ is one half.
 | TEXCOORD4 | float4 | cycles from the source, cycles to the sink, packets a second (`FlowClock.SeamlessRate`), seed |
 | COLOR | unorm8 x4 | tint rgb, alpha |
 
-### Shell vertex layout (`ExpansionGridLayer`)
+### Blade vertex layout (`ExpansionGridLayer`)
 
 | Attribute | Format | Content |
 | --- | --- | --- |
-| POSITION | float3 | the shell's size (log10 of its diameter in metres), along it 0 .. 1, round it 0 .. 1 |
-| TEXCOORD0 | float3 | 1 for a bright shell, 0 for one between; highlight id; side of a rim's line (+-1) |
+| POSITION | float3 | the size (log10 of the metres across: a blade's, or that of a line between two), panels along it, units under the rim (below 0: the outer edge of its lip) |
+| TEXCOORD0 | float4 | the blade's rank; highlight id; which corner of the facet, or the side of the line (+-1); the facet's number, or the end of the line's piece (0, 1) |
+| TEXCOORD1 | float4 | of a facet: its row. Of a line: its other end (panels along, units under the rim), its strength, and between two blades the powers of ten to the next line (below 0: it runs across) |
 
-`SpaceLod` (`Matter/SpaceLod.cs`) holds the rule by which the cells split: a quarter of a shell has 6 cells, one splits
-into four as it gets 26 px of room on screen, those into four again, at most 9 levels. The material takes the numbers
-from it, so its readings name the cells that are drawn. The grid publishes a reading of the middle of the screen from
-`Tick`; the pointer (`SpacePointer`), the HUD's key and the probe (G) read any other point through
-`ExpansionGridLayer.Read`, which follows the look to the first shell it meets. A reading is shown only where the shell
-there has at least a tenth of its light (`ExpansionGridLayer.Shows`), never in a headset or while the graph grows from
-the Big Bang.
+`SpaceLod` (`Matter/SpaceLod.cs`) says what a point of a blade stands for: a panel spans a quarter of how far away things
+are on its blade, wherever it is. The grid publishes a reading of the middle of the screen from `Tick`; the pointer
+(`SpacePointer`), the HUD's key and the probe (G) read any other point through `ExpansionGridLayer.Read`, which follows
+the look to the first blade it meets. A reading is shown only where the blade there has at least a tenth of its light
+(`ExpansionGridLayer.Shows`), never in a headset or while the graph grows from the Big Bang.
 
 ## Highlight ids
 

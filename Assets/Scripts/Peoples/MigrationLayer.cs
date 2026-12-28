@@ -65,6 +65,9 @@ namespace Why
             public TextAlignmentOptions WideAlign, TallAlign;
             public bool WideOnly, TallOnly;
 
+            /// <summary>On a tall screen the lanes lie so close that no name finds room between them: these pass behind it.</summary>
+            public bool OverLanes;
+
             public Word(LabelSpec label)
             {
                 Label = label;
@@ -105,6 +108,32 @@ namespace Why
             public float Phase;
         }
 
+        /// <summary>The lanes and the lines beside them, a place every little way along each (data space).</summary>
+        readonly List<Vector3[]> ways = new List<Vector3[]>();
+
+        static MigrationLayer current;
+
+        /// <summary>The lanes as a camera sees them now, piece by piece (pixels from the bottom left); none while they are not there.</summary>
+        public static void LanesOn(Camera cam, List<(Vector2 a, Vector2 b)> into)
+        {
+            if (current == null || !current.shown) return;
+            foreach (Vector3[] way in current.ways)
+            {
+                Vector3 before = default;
+                for (int i = 0; i < way.Length; i++)
+                {
+                    Vector3 at = cam.WorldToScreenPoint(GraphWarp.ToWorld(way[i]));
+                    if (i > 0 && at.z > 0 && before.z > 0) into.Add((before, at));
+                    before = at;
+                }
+            }
+        }
+
+        void OnDestroy()
+        {
+            if (current == this) current = null;
+        }
+
         public override int Order => 43;
         public override IEnumerable<string> RequiredTexts => new[] { PeoplesData.Resource };
 
@@ -133,9 +162,14 @@ namespace Why
                 int on = fan.Find(m.on);
                 if (on < 0) continue;
                 Vector3 at = Place(on, m.at);
-                var w = new Word(things.Add(m, data.ShapeOf(m.id), at, 0.20f, PeoplesData.Blue, PeoplesData.MarkIdBase + i, true));
-                if (m.id == "burial") w.OnTall(at, new Vector2(-24, 10), TextAlignmentOptions.Right);   // time runs beside it there
-                else if (m.on == "africa") w.OnTall(at, new Vector2(24, 14), TextAlignmentOptions.Left);
+                LabelSpec name = things.Add(m, data.ShapeOf(m.id), at, 0.20f, PeoplesData.Blue, PeoplesData.MarkIdBase + i, true);
+                // (a lane rises close to the left of the hand)
+                if (m.id == "painted_hand") name.PixelOffset += new Vector2(9, 0);
+                var w = new Word(name);
+                // time runs beside them there: between its dates; the other side is the Neanderthals'
+                if (m.id == "burial") w.OnTall(at, new Vector2(-24, 10), TextAlignmentOptions.Right);
+                else if (m.on == "africa") w.OnTall(at, new Vector2(-16, -7), TextAlignmentOptions.Right);
+                else w.OverLanes = true;
                 words.Add(w);
             }
 
@@ -165,6 +199,7 @@ namespace Why
                     return new LinePoint(default, Fade(c, light * Ending(ya)), Mathf.Lerp(line == 0 ? 2.4f : 1.35f, 4.4f, one), 0, 1.5f);
                 });
                 Commit(lines, id, line == 0 ? 1 : 0);
+                if (line == 0 || line >= n - 2) Keep();
             }
 
             foreach ((float px, float alpha) in Halo.Bands(30, 0.20f, phone ? 3 : 8))
@@ -246,6 +281,7 @@ namespace Why
             }
 
             Commit(lines, id, 1);
+            Keep();
             embers.Add(Where(s.end, false), PeoplesData.Green, 6f, id * 0.381f);
             if (met >= 0) embers.Add(Where(s.meetsAt, false), PeoplesData.Green, 5f, id * 0.7f, 9);
 
@@ -259,7 +295,7 @@ namespace Why
             float share = s.id == "neanderthal" ? data.peoples[met].neander : data.peoples[met].denisova;
             bool top = s.meets == "australia";
             Text(share.ToString("0") + "% " + (top ? "Denisovan" : "Neanderthal"), Place(met, top ? 3.0e4 : 3.4e4), new Vector2(0, top ? 17 : -14), TextAlignmentOptions.Center, 14.5f, 7, GreenText, id, "hominin:" + s.id)
-                .OnTall(Place(met, 3.0e4), new Vector2(9, 0), TextAlignmentOptions.Left);
+                .OnTall(Place(met, 3.0e4), new Vector2(9, 0), TextAlignmentOptions.Left).OverLanes = !top;
         }
 
         /// <summary>People who left and did not last: a short line off ours, and its ember.</summary>
@@ -290,13 +326,15 @@ namespace Why
             Stand("Homo sapiens (woman)", "woman", Place(africa, 2.23e5), ourId);
             Stand("Homo sapiens (child)", "child", Place(africa, 1.99e5), ourId);
             Portrait other = Stand("Neanderthal", "neanderthal", At(1.42e5, data.HeightOf(theirs.brain), fan.Middle(africa, 1.42e5) + theirs.aside), theirId);
-            Word theirName = Text("Neanderthal", other.Data, new Vector2(0, 14), TextAlignmentOptions.Center, 15.5f, 8, GreenText, theirId, "hominin:" + theirs.id);
+            // (beside the head: over it runs the line of Homo erectus)
+            Word theirName = Text("Neanderthal", other.Data, new Vector2(36, -34), TextAlignmentOptions.Left, 15.5f, 8, GreenText, theirId, "hominin:" + theirs.id);
             theirName.WideOnly = true;
             other.Label = theirName.Label;
             other.Label.Fixed = true;
             Vector3 start = At(2.78e5, GraphStyle.HumansY, 0);
             Text("Our species in Africa", start, new Vector2(0, -17), TextAlignmentOptions.Left, 16.5f, 9, NameText, ourId, "hominin:sapiens").WideOnly = true;
-            Text("Our species", At(2.35e5, GraphStyle.HumansY, 0), new Vector2(12, 0), TextAlignmentOptions.Left, 16.5f, 9, NameText, ourId, "hominin:sapiens").TallOnly = true;
+            // (to the left of our line, between two dates: on its other side the Neanderthals' runs close by)
+            Text("Our species", At(2.35e5, GraphStyle.HumansY, 0), new Vector2(-14, 5), TextAlignmentOptions.Right, 16.5f, 9, NameText, ourId, "hominin:sapiens").TallOnly = true;
             Text("EAST", Place(data.peoples.Length - 1, PeoplesFan.End), new Vector2(9, 39), TextAlignmentOptions.Left, 14.5f, 8, SideText, ourId, null).WideOnly = true;
             Text("WEST", Place(0, PeoplesFan.End), new Vector2(9, -28), TextAlignmentOptions.Left, 14.5f, 8, SideText, ourId, null).WideOnly = true;
 
@@ -367,6 +405,15 @@ namespace Why
 
         void Commit(FoldingLines into, float id, float flow = 0) => into.Add(points, closed, id, flow);
 
+        /// <summary>Remembers the line just laid, thinned out, for those who keep off it.</summary>
+        void Keep()
+        {
+            const int every = 8;
+            var way = new Vector3[(points.Count - 1) / every + 2];
+            for (int i = 0; i < way.Length; i++) way[i] = points[Mathf.Min(i * every, points.Count - 1)].Data;
+            ways.Add(way);
+        }
+
         static IEnumerable<double> Steps(double from, double to)
         {
             double a = PeoplesFan.X(from), b = PeoplesFan.X(to);
@@ -406,6 +453,7 @@ namespace Why
         public override void Upload(GraphContext ctx)
         {
             if (data == null) return;
+            current = this;
             softMat = GraphMaterials.Line(Color.white, 1, GraphMaterials.QueueHumans + 3);
             lineMat = GraphMaterials.Line(Color.white, 1, GraphMaterials.QueueHumans + 4, true, 0, 1);
             lineMat.SetFloat("_FlowFreq", 95);
@@ -521,6 +569,7 @@ namespace Why
                 l.Data = tall ? w.Tall : w.Wide;
                 l.PixelOffset = tall ? w.TallOffset : w.WideOffset;
                 l.Align = tall ? w.TallAlign : w.WideAlign;
+                l.Plate = tall && w.OverLanes ? Axis.TimeAxisLayer.Behind : default;
             }
 
             ctx.Labels.MarkDirty();

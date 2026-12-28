@@ -6,6 +6,7 @@
       "title": "In the beginning, a flash",
       "text": "13.8 billion years ago, everything we can observe was packed into a space far smaller than an atom - and then it expanded. Every branch of this graph grows from that moment: matter first, then life, then us.",
       "focus": "overview",
+      "side": "right",
       "anchor": "",
       "highlight": [],
       "hold": 16,
@@ -65,6 +66,7 @@
       "names": ["civ:romans", "civ:egyptians", "clade:placentals", "clade:animals", "matter:earth", "matter:milky_way"],
       "tall": {"distance": 1.25, "down": 0.16, "right": 0.14, "picture": 170},
       "anchor": "matter:universe",
+      "caption": "Matter begins",
       "highlight": [
         "clade:life",
         "civ:egyptians"
@@ -103,7 +105,8 @@
       "title": "Zoom into any era",
       "text": "Because no single scale fits everything, the graph can be re-scaled: focusing on a period straightens that part of the path into a timeline of its own, so a billion years or a single lifetime can fill the screen. The tour will do this as we go; afterwards press U or the number keys.",
       "focus": "overview",
-      "anchor": "time:66e6",
+      "anchor": "epoch:chicxulub",
+      "caption": "The asteroid strikes",
       "highlight": [],
       "hold": 14,
       "pictures": [

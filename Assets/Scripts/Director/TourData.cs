@@ -76,7 +76,7 @@ namespace Why.Director
         [JsonProperty("judged")] public string Judged;
         [JsonProperty("assumed")] public string Assumed;
 
-        /// <summary>The arrow's caption instead of the anchor's own name.</summary>
+        /// <summary>What the arrow's caption calls the anchor instead of its own name.</summary>
         [JsonProperty("caption")] public string Caption;
 
         /// <summary>

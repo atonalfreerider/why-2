@@ -256,6 +256,9 @@ namespace Why.Laws
         /// <summary>For each view the times whose laws rule there.</summary>
         public Dictionary<string, string[]> times = new Dictionary<string, string[]>();
 
+        /// <summary>The steps whose law speaks of the cause itself, and not of what came of it.</summary>
+        public HashSet<string> causes = new HashSet<string>();
+
         readonly Dictionary<string, Law> byId = new Dictionary<string, Law>(StringComparer.Ordinal);
         readonly Dictionary<string, List<Law>> inView = new Dictionary<string, List<Law>>(StringComparer.Ordinal);
 
@@ -339,5 +342,8 @@ namespace Why.Laws
 
         /// <summary>The law at work between two turning points (their ids); null where none is known.</summary>
         public Law Between(string cause, string effect) => steps.TryGetValue(cause + " > " + effect, out string id) ? Of(id) : null;
+
+        /// <summary>That law speaks of the cause itself, and not of what came of it.</summary>
+        public bool OfCause(string cause, string effect) => causes.Contains(cause + " > " + effect);
     }
 }

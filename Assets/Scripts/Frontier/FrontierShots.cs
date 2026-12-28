@@ -162,7 +162,7 @@ namespace Why.Frontier
                 Vector3 at = FrontierRoot.ToFrontier(pose.Target);
                 float wait = 0.9f;
                 FrontierLand.City home = null;
-                bool ground = false, placed = false, whole = false, say = false, cost = true;
+                bool ground = false, placed = false, whole = false, opened = false, say = false, cost = true;
                 string zone = null, pick = null, film = null;
                 List<(float At, string What, string Value)> cues = new List<(float, string, string)>();
                 float then = -1;
@@ -197,6 +197,7 @@ namespace Why.Frontier
                             break;
                         case "bare": Bare(root, Number(v) > 0); break;
                         case "view":
+                            opened = true;
                             root.Focus(v, 0);
                             pose = root.Rig.Pose;
                             FrontierRoot.Pretend(0, pose.Distance); // its middle is that of the whole map, not of lands drawn together round someone
@@ -276,6 +277,10 @@ namespace Why.Frontier
                     Debug.Log($"[Why] frontier shots: '{parts[0]}' picked {FrontierState.Picked?.Kind ?? "nothing"} {FrontierState.Picked?.Name}");
                     yield return new WaitForSecondsRealtime(0.8f);
                 }
+
+                // what was picked in one view is let go in the next: nothing of it stays lit there, and nothing else dim
+                if (opened && Highlighter.HasHighlight && !root.TourActive && UnityEngine.Object.FindAnyObjectByType<Figures.FigureTracker>()?.Following == null)
+                    Debug.LogError($"[Why] smoke problem: '{parts[0]}' opens with what was picked in the view before still lit, and all else dim");
 
                 foreach ((string what, string value) in hands) yield return FrontierHands.Do(what, value);
                 if (hands.Count > 0 || then > 0) yield return new WaitForSecondsRealtime(then >= 0 ? then : 1.2f);

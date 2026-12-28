@@ -42,7 +42,7 @@ own is modelled in most lands, not measured (see below).
 
 ### The first minute
 
-1. Every land is dry. Twelve words: *Land is power. Lights are people. Height is money. Drag the sea.*
+1. Every land is dry. Nine words at the top: *Land is power. Lights are people. Height is money.* And three at the ring: *Drag the sea.*
 2. **Where do you stand?** A ring waits on the ruler at the left. Dragging it raises the sea to an amount of money. The
    amount stands on the waterline, and under each land's name the share of its adults who own more. Drag it to your own
    money and the map has answered.
@@ -454,7 +454,7 @@ is the end), `point=lynx` (the pointer rests on it) and `unfold=1` (the reason a
 state open with `coming=nvidia` or `coming=CHN`; `side=2` turns to their second side, `about=1` says how they were found.
 
 The rules under the Big Bang take `root=stays` (`cheapest`, `likely`, `grows`, `reaches`: near one of the five questions), `rule=light-cone` (the pointer
-rests on this law's piece) and `shown=light-cone` (it is chosen). A law's card opens anywhere with `lawcard=light-cone` (`lawmore=1` unfolds it,
+rests on this law's equation) and `shown=light-cone` (it is chosen). A law's card opens anywhere with `lawcard=light-cone` (`lawmore=1` unfolds it,
 `lawscroll=.5` moves it, `turn=2` turns its number to the value with that place in the row, from 0), the column of what rules here with `rulelist=1`, the
 list of all laws of this time with `lawall=1`, the search box with a word typed in it with `find=war` (`_` for a blank), `cause=` opens a turning point of the clock by its id, and `figure=isaac_newton` follows one life (`none` lets go).
 

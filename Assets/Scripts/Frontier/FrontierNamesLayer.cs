@@ -121,7 +121,7 @@ namespace Why.Frontier
             Land l = new Land { Zone = w.Zone, Word = w, Pick = pick };
             l.Name = w.Label = new LabelSpec { Text = z.name, Role = LabelRole.Name, SizePx = 16, Align = TextAlignmentOptions.Center, Fallbacks = new Vector2[4], OnClick = () => FrontierState.Picked = pick };
             l.Name.Tier = GlanceTier.Lands;
-            l.Name.Glance = (byte)(z.id == "USA" ? 11 : z.id == "EU27" ? 12 : z.id == "CHN" ? 13 : 0);
+            l.Name.Glance = FirstGlance.Rank(z.name);
             Call(l);
             FrontierLabels.Add(this, l.Name, pick.Tile, 0, 0, 0, when: () => l.Clear && naming.Reads(w, FrontierRoot.Distance));
             lands.Add(l);
@@ -1342,13 +1342,13 @@ namespace Why.Frontier
                 Source = (measured ? "Work: ILO, 2025" : "Work: " + (year > FrontierLand.BaseYear ? "a projection" : FrontierTiers.Now.Assumed(z.Index, year) ? "assumed for this year" : "ILO, but how services divide is assumed")) + "; which work is which was judged by AI. "
                     + (measured ? "Wealth: WID.world. Billionaires: Forbes, March 2026." : "Fortunes are assumed to grow with income per person; how wealth is shared stays as in 2025.")
             };
-            // the card wears the colour its land has: what the middle adult owns. What its people live from has its own three hues, here only
+            // the card wears the colour its land has: what the middle adult owns. What its people live from is one of the three things all is made of: said in words, and in their hues here only
             Vector3 live = FrontierTiers.Now.TiersOf(z.Index, year);
             PowerWords.Row(card, z.Index);
             card.Accent = FrontierLaw.Wealth(FrontierLaw.Money(middle));
-            card.Row("Feeds and cares", $"≈{100 * live.y:0} of 100", live.y, FrontierTiers.Color(Tier.Life));
-            card.Row("Makes and moves", $"≈{100 * live.x:0} of 100", live.x, FrontierTiers.Color(Tier.Matter));
-            card.Row("Knows", $"≈{100 * live.z:0} of 100", live.z, FrontierTiers.Color(Tier.Mind));
+            card.Row("Feeds and cares \u00B7 life", $"≈{100 * live.y:0} of 100", live.y, FrontierTiers.Color(Tier.Life));
+            card.Row("Makes and moves \u00B7 matter", $"≈{100 * live.x:0} of 100", live.x, FrontierTiers.Color(Tier.Matter));
+            card.Row("Knows \u00B7 mind", $"≈{100 * live.z:0} of 100", live.z, FrontierTiers.Color(Tier.Mind));
             card.Row("The middle adult owns", about + FrontierRuler.Say(middle, 2));
             card.Row("The average", about + FrontierRuler.Say(mean, 2));
             card.Row("The richest hundredth holds", Mathf.RoundToInt(z.top1) + "%", z.top1 / 100, FrontierLaw.Capital);

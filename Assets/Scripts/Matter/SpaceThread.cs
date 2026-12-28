@@ -24,11 +24,21 @@ namespace Why.Matter
         /// <summary>HOMES of Why/SpaceThread.</summary>
         const int Homes = 8;
 
+        /// <summary>Half its breadth (world units): from the Earth on, how much more at the Big Bang, on the human road; and how fast it narrows (_Wide of Why/SpaceThread).</summary>
+        static readonly Vector4 Wide = new Vector4(0.13f, 0.19f, 0.032f, 2.6f);
+
         static readonly int RunId = Shader.PropertyToID("_Run"), HomesId = Shader.PropertyToID("_Homes"), AlphaId = Shader.PropertyToID("_Alpha");
 
         readonly Vector4[] homes = new Vector4[Homes];
         Material material;
         Mesh mesh;
+
+        /// <summary>Half the breadth of the thread at a time, out to the corners of its plates (world units): what stands beside our line keeps off that.</summary>
+        public static float HalfBreadth(float u)
+        {
+            float t = GraphWarp.BasePath.Sigma(u, (float)DeepTime.YearsAgo(u)) / (float)SpaceLaw.EarthOnClock;
+            return 1.05f * Mathf.Lerp(Wide.x + Wide.y * Mathf.Exp(-Wide.w * t), Wide.z, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(1, 1.9f, t)));
+        }
 
         /// <summary>From which arc on our matter was in which body, for the light of a highlight: the universe, the galaxy, the cloud, the Sun, the Earth.</summary>
         public void Prepare(MatterLayout layout)
@@ -82,6 +92,7 @@ namespace Why.Matter
             material = new Material(shader) { renderQueue = GraphMaterials.QueueMatter + 1 };
             material.SetVectorArray(HomesId, homes);
             material.SetFloat("_Spacing", Spacing);
+            material.SetVector("_Wide", Wide);
             material.SetFloat("_Earth", (float)SpaceLaw.EarthOnClock);
             add("Our thread", mesh, material);
         }

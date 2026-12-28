@@ -5,6 +5,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Why.Laws;
+using Why.Life;
+using Why.Matter;
 using Why.UI;
 
 namespace Why.Causes
@@ -86,6 +88,9 @@ namespace Why.Causes
         /// <summary>Closest the chain's points stand on screen before the lesser of two is left out (px at 1080p): on the clock and unrolled.</summary>
         const float GapClock = 18f, GapUnrolled = 40f;
 
+        /// <summary>One that is named stays so until another is this much nearer.</summary>
+        const float StaysBy = 0.85f;
+
         /// <summary>A bead's half width (px at 1080p): of the chain, beside it, of one not named, of a cause or effect of the touched one, of that one.</summary>
         const float ChainBead = 6f, BesideBead = 5.4f, FaintBead = 4f, LitBead = 6.4f, TouchedBead = 9f;
 
@@ -142,8 +147,14 @@ namespace Why.Causes
         /// <summary>Pieces a stretch is drawn in at most.</summary>
         int segments = MaxSegments;
 
-        int warpVersion = -1, camVersion = -1, screenVersion = -1;
+        int warpVersion = -1, camVersion = -1, screenVersion = -1, iconsVersion = -1;
         bool dirty = true, labelsDirty = true;
+
+        /// <summary>When the picture will have been at rest for a moment; 0: it has been.</summary>
+        float restsAt;
+
+        /// <summary>Time is unrolled and our line runs up the screen, as on a tall one: what belongs to it stands to the right of it, where else it hangs under it.</summary>
+        bool upright;
 
         // the light on the chain: the stretch of the route it is on, how far along it, and its rest at the end
         int lightStretch;
@@ -173,14 +184,14 @@ namespace Why.Causes
             Current = this;
             root = GraphRoot.Instance;
             if (SystemInfo.deviceType == DeviceType.Handheld) segments = MaxSegments / 3;
-            int verts = MaxStretches * (MaxSegments + 1) * 2 + Web.Points.Count * 4;
+            int verts = MaxStretches * (MaxSegments + 1) * 2 + Web.Points.Count * 4 + 4;
             pos = new Vector3[verts];
             prev = new Vector3[verts];
             next = new Vector3[verts];
             a = new Vector4[verts];
             b = new Vector4[verts];
             col = new Color[verts];
-            tris = new ushort[MaxStretches * MaxSegments * 6 + Web.Points.Count * 6];
+            tris = new ushort[MaxStretches * MaxSegments * 6 + Web.Points.Count * 6 + 6];
             mesh = new Mesh { name = "Causes", indexFormat = IndexFormat.UInt16 };
             mesh.MarkDynamic();
             material = new Material(Shader.Find("Why/Cause")) { renderQueue = GraphMaterials.QueueOverlay };
@@ -248,6 +259,15 @@ namespace Why.Causes
             warpVersion = GraphWarp.Version;
             camVersion = rig.Version;
             screenVersion = ScreenLayout.Version;
+            // the names beside our line keep off what stands there: looked for again once that and the picture rest
+            if (moved || iconsVersion != MatterBodiesLayer.Version) restsAt = GraphTime.Now + 0.25f;
+            iconsVersion = MatterBodiesLayer.Version;
+            if (restsAt > 0 && GraphTime.Now >= restsAt && !rig.Flying)
+            {
+                restsAt = 0;
+                labelsDirty |= upright;
+            }
+
             Touch();
             if (litTo < Web.Chain.Count)
             {
@@ -287,12 +307,54 @@ namespace Why.Causes
             Matrix4x4 m = cam.projectionMatrix * cam.worldToCameraMatrix;
             float w = cam.pixelWidth, h = cam.pixelHeight, half = GraphWarp.Current.FadeHalfLength * 1.03f;
             bool unrolled = GraphWarp.Current.Unroll > 0.5f;
+            Screen(m, GraphWarp.OnPath(-1, 0, 0), w, h, out Vector2 before);
+            Screen(m, GraphWarp.OnPath(1, 0, 0), w, h, out Vector2 after);
+            upright = unrolled && RunsUp(before, after);
             for (int i = 0; i < dots.Length; i++)
             {
                 bool ahead = Screen(m, dots[i].World, w, h, out Vector2 at);
                 dots[i].Screen = at;
                 dots[i].InView = ahead && at.x > 4 && at.x < w - 4 && at.y > 4 && at.y < h - 4 && (!unrolled || Mathf.Abs(dots[i].S) <= half);
             }
+        }
+
+        /// <summary>Whether our line, between two of its places on the screen, runs more up it than across.</summary>
+        static bool RunsUp(Vector2 a, Vector2 b) => Mathf.Abs(b.y - a.y) > Mathf.Abs(b.x - a.x);
+
+        /// <summary>The names that will stand beside our line in a view whose line runs up the screen (none where it lies across), each as the room it takes there (pixels
+        /// from the bottom left), off what is <paramref name="taken"/>: for those who place something else in that view.</summary>
+        public void NamesIn(in WarpState warp, in CameraPose pose, float wide, float high, Predicate<Rect> taken, List<Rect> into)
+        {
+            if (warp.Unroll < 0.5f || !RunsUp(SpaceChain.Project(GraphWarp.OnPath(-1, 0, 0, warp), pose, wide, high), SpaceChain.Project(GraphWarp.OnPath(1, 0, 0, warp), pose, wide, high))) return;
+            // (all that may stand there, whichever view one comes from)
+            float gap = StaysBy * GapUnrolled * ScreenLayout.UiScale, half = warp.FadeHalfLength * 1.03f;
+            List<Vector2> at = new List<Vector2>();
+            foreach (TurningPoint p in chainByRank)
+            {
+                Vector3 s = SpaceChain.Project(GraphWarp.ToWorld(p.Arc, 0, 0, warp), pose, wide, high);
+                if (s.z <= 0 || s.x < 4 || s.x > wide - 4 || s.y < 4 || s.y > high - 4 || Mathf.Abs(GraphWarp.UnrolledS(p.Arc, warp)) > half) continue;
+                if (at.Exists(o => (o - (Vector2)s).sqrMagnitude < gap * gap)) continue;
+                at.Add(s);
+                Rect at_ = Aside(p, s, BesideTheLine[0]);
+                foreach (Vector2 offset in BesideTheLine)
+                {
+                    if (taken(Aside(p, s, offset))) continue;
+                    at_ = Aside(p, s, offset);
+                    break;
+                }
+
+                into.Add(at_);
+            }
+        }
+
+        /// <summary>Where a name stands beside our line where that runs up the screen, the first of these that is free (px at 1080p).</summary>
+        static readonly Vector2[] BesideTheLine = { new Vector2(20, -15), new Vector2(20, 15), new Vector2(20, -34), new Vector2(20, 34) };
+
+        /// <summary>The room a turning point's name takes beside our line, so far from its light.</summary>
+        Rect Aside(TurningPoint p, Vector2 light, Vector2 offset)
+        {
+            float px = ScreenLayout.LabelScale;
+            return new Rect(light.x + offset.x * px, light.y + (offset.y - 10) * px, NameWidth(p), 20 * px);
         }
 
         static bool Screen(in Matrix4x4 m, Vector3 p, float w, float h, out Vector2 at)
@@ -382,7 +444,7 @@ namespace Why.Causes
             {
                 ref Dot d = ref dots[p.Index];
                 bool free = d.InView;
-                float need = d.Kept ? gap * 0.85f : gap;
+                float need = d.Kept ? gap * StaysBy : gap;
                 for (int k = 0; k < kept.Count && free; k++) free = (dots[kept[k].Index].Screen - d.Screen).sqrMagnitude >= need * need;
                 d.Kept = free;
                 if (free) kept.Add(p);
@@ -673,26 +735,12 @@ namespace Why.Causes
             for (int i = 0; i < dots.Length; i++)
             {
                 float alpha = dots[i].Alpha * dots[i].Fade * Shown;
-                if (alpha <= 0.004f) continue;
-                Color c = Hue(Web.Points[i].Level);
-                c.a = alpha;
-                Vector4 along = new Vector4(0, 0, dots[i].Place, Web.Points[i] == Touched ? 3 : 0);
-                for (int k = 0; k < 4; k++)
-                {
-                    pos[v + k] = prev[v + k] = next[v + k] = dots[i].World;
-                    a[v + k] = new Vector4(k == 0 || k == 3 ? -1 : 1, dots[i].Size, 1, k < 2 ? -1 : 1);
-                    b[v + k] = along;
-                    col[v + k] = c;
-                }
-
-                tris[t++] = (ushort)v;
-                tris[t++] = (ushort)(v + 2);
-                tris[t++] = (ushort)(v + 1);
-                tris[t++] = (ushort)v;
-                tris[t++] = (ushort)(v + 3);
-                tris[t++] = (ushort)(v + 2);
-                v += 4;
+                if (alpha > 0.004f) Bead(dots[i].World, Web.Points[i].Level, alpha, dots[i].Size, dots[i].Place, Web.Points[i] == Touched ? 3 : 0, ref v, ref t);
             }
+
+            // in Early Earth the green line begins with a light of its own
+            if (LifeNames.Begins is Vector3 begins && root.CurrentPreset?.Id == "earth" && !root.Rig.Flying)
+                Bead(GraphWarp.ToWorld(begins), GraphLevel.Life, (Touched == null ? 1 : 0.45f) * Shown, ChainBead, -1, 0, ref v, ref t);
 
             material.SetFloat(UnitId, unit);
             mesh.Clear(true);
@@ -704,6 +752,28 @@ namespace Why.Causes
             mesh.SetColors(col, 0, v);
             mesh.SetIndices(tris, 0, t, MeshTopology.Triangles, 0, false);
             mesh.bounds = new Bounds(Vector3.zero, Vector3.one * 1e4f);
+        }
+
+        /// <summary>One light: four corners about its point.</summary>
+        void Bead(Vector3 at, GraphLevel level, float alpha, float size, float place, float role, ref int v, ref int t)
+        {
+            Color c = Hue(level);
+            c.a = alpha;
+            for (int k = 0; k < 4; k++)
+            {
+                pos[v + k] = prev[v + k] = next[v + k] = at;
+                a[v + k] = new Vector4(k == 0 || k == 3 ? -1 : 1, size, 1, k < 2 ? -1 : 1);
+                b[v + k] = new Vector4(0, 0, place, role);
+                col[v + k] = c;
+            }
+
+            tris[t++] = (ushort)v;
+            tris[t++] = (ushort)(v + 2);
+            tris[t++] = (ushort)(v + 1);
+            tris[t++] = (ushort)v;
+            tris[t++] = (ushort)(v + 3);
+            tris[t++] = (ushort)(v + 2);
+            v += 4;
         }
 
         /// <summary>The part of the path a stretch covers that the view shows: its two times, and how many pieces to draw it in.</summary>
@@ -874,6 +944,7 @@ namespace Why.Causes
             TurningPoint touched = Touched;
             if (Shown > 0.5f)
             {
+                SeeLanes();
                 if (touched != null)
                 {
                     if (unrolled) AddName(touched, 400); // else the clock's face says it (CausePanel)
@@ -991,6 +1062,8 @@ namespace Why.Causes
         {
             if (!dots[p.Index].InView || labelPoints.Contains(p)) return;
             bool touched = p == Touched;
+            // (in Early Earth the beginning of the green line says it: LifeNames)
+            if (Touched == null && p.Id == "life" && root.CurrentPreset?.Id == "earth") return;
             LabelSpec label = new LabelSpec
             {
                 Text = touched && p.YearsAgo > 0 ? p.Name + "  <color=#" + UiFactory.Hex(GraphStyle.TextDim) + ">" + p.When + "</color>" : p.Name,
@@ -1010,16 +1083,30 @@ namespace Why.Causes
             else if (!clock && inside.y < -0.7f)
             {
                 // under the axis, on the first row that has room, a little aside before one row lower; at the screen's edge it
-                // leans away from it
+                // leans away from it, and where the line runs aslant a long name slides along until neither end meets that
                 int edge = Edge(p);
-                float x = edge == 1 ? -9 : edge == 2 ? 9 : 0;
                 if (edge > 0) label.Align = edge == 1 ? TextAlignmentOptions.Left : TextAlignmentOptions.Right;
-                label.PixelOffset = new Vector2(x, -52);
-                label.Fallbacks = new[]
+                Vector2 At(float row, float aside)
                 {
-                    new Vector2(x - 22, -52), new Vector2(x + 22, -52), new Vector2(x, -74), new Vector2(x - 22, -74), new Vector2(x + 22, -74),
-                    new Vector2(x, -96), new Vector2(x, -118)
-                };
+                    float x = edge == 1 ? -9 : edge == 2 ? 9 : Slide(p, row);
+                    return new Vector2(edge > 0 || x == 0 ? x + aside : x + Mathf.Sign(x) * (aside + Mathf.Abs(aside)), row);
+                }
+
+                label.PixelOffset = At(-52, 0);
+                label.Fallbacks = new[] { At(-52, -22), At(-52, 22), At(-74, 0), At(-74, -22), At(-74, 22), At(-96, 0), At(-118, 0) };
+            }
+            else if (upright && !touched)
+            {
+                // to the right of the line that runs up the screen, clear of what comes to it or stands there (no plate, for nothing lies behind it); where an icon's
+                // line, a figure of life or the lanes of the peoples leave no place, the name comes with the pointer
+                label.Align = TextAlignmentOptions.Left;
+                label.Plate = default;
+                List<Vector2> places = new List<Vector2>();
+                foreach (Vector2 offset in BesideTheLine)
+                    if (!Taken(Aside(p, dots[p.Index].Screen, offset))) places.Add(offset);
+                if (places.Count == 0) return;
+                label.PixelOffset = places[0];
+                label.Fallbacks = places.GetRange(1, places.Count - 1).ToArray();
             }
             else
             {
@@ -1037,10 +1124,35 @@ namespace Why.Causes
             Put(label, p);
         }
 
-        /// <summary>The way into the empty inside at a turning point, on screen; under the axis where the path lies flat.</summary>
+        /// <summary>How far aside of its light (px at 1080p) the middle of a name stands in a row so far under that, so that our line, which may run aslant over it, keeps off both its ends.</summary>
+        float Slide(TurningPoint p, float row)
+        {
+            Camera cam = root.Rig.Cam;
+            float px = ScreenLayout.LabelScale;
+            Vector2 light = dots[p.Index].Screen, older = cam.WorldToScreenPoint(GraphWarp.ToWorld(p.Arc + 0.004f, 0, 0)), younger = cam.WorldToScreenPoint(GraphWarp.ToWorld(p.Arc - 0.004f, 0, 0)),
+                rim = cam.WorldToScreenPoint(dots[p.Index].World + GraphWarp.NormalAt(p.Arc, GraphWarp.Current) * SpaceThread.HalfBreadth(p.Arc));
+            float across = younger.x - older.x, half = 0.5f * NameWidth(p) / px;
+            if (Mathf.Abs(across) < 1) return 0;
+            // between the upper edge of its letters and the lower edge of the line, at the light
+            float slope = (younger.y - older.y) / across, room = Mathf.Max(0, -row - 15 - (rim - light).magnitude / px);
+            return Mathf.Abs(slope) * half <= room ? 0 : Mathf.Sign(slope) * (half - room / Mathf.Abs(slope));
+        }
+
+        /// <summary>Whether something of the picture stands where a name beside our line would (pixels from the bottom left).</summary>
+        bool Taken(Rect r)
+        {
+            foreach ((Vector2 a, Vector2 b) in lanes)
+            {
+                if (Crosses(r, a, b)) return true;
+            }
+
+            return MatterBodiesLayer.Covers(r) || Life.LifeFiguresLayer.Covers(r);
+        }
+
+        /// <summary>The way into the empty inside at a turning point, on screen; under the axis where the path lies across it, to the right where it runs up.</summary>
         public Vector2 InsideOnScreen(TurningPoint p)
         {
-            if (GraphWarp.Current.Unroll > 0.5f) return Vector2.down;
+            if (GraphWarp.Current.Unroll > 0.5f) return upright ? Vector2.right : Vector2.down;
             Camera cam = root.Rig.Cam;
             Matrix4x4 m = cam.projectionMatrix * cam.worldToCameraMatrix;
             Vector3 inward = -GraphWarp.NormalAt(p.Arc, GraphWarp.Current);
@@ -1048,10 +1160,12 @@ namespace Why.Causes
             return (at - dots[p.Index].Screen).normalized;
         }
 
-        /// <summary>How the one led to the other, under the name of a bead: on the inner side of the curve, or under the axis.</summary>
+        /// <summary>How the one led to the other, where no card says it, past the name of a bead: under the axis, or to the right of the line that runs up the
+        /// screen.</summary>
         void AddSentence(CauseLink l, TurningPoint at)
         {
             if (said.Count >= MaxSentences || GraphWarp.Current.Unroll < 0.5f || !dots[at.Index].InView || said.Contains(l)) return;
+            if (CausePanel.Current != null && CausePanel.Current.Says(l)) return;
             said.Add(l);
             string text = Wrap(l.How, 30);
             int lines = 1, longest = 0, letters = 0;
@@ -1064,7 +1178,7 @@ namespace Why.Causes
 
             // from its bead the way the name went, past the name
             Vector2 half = new Vector2(3.6f * longest + 8, 9.5f * lines + 4), inside = InsideOnScreen(at);
-            float out_ = 68f + Mathf.Abs(inside.x) * half.x + Mathf.Abs(inside.y) * half.y;
+            float out_ = (upright ? BesideTheLine[0].x + NameWidth(at) / ScreenLayout.LabelScale + 10 : 68f) + Mathf.Abs(inside.x) * half.x + Mathf.Abs(inside.y) * half.y;
             Vector2 here = inside * out_, along = new Vector2(-inside.y, inside.x);
             Put(new LabelSpec
             {
@@ -1078,29 +1192,45 @@ namespace Why.Causes
             }, null);
         }
 
-        /// <summary>Breaks a sentence into lines of about so many letters.</summary>
+        /// <summary>Breaks a sentence into as few lines of at most so many letters as it takes, and these as even as they can be: no word stands alone on the last.</summary>
         internal static string Wrap(string s, int letters)
         {
-            StringBuilder sb = new StringBuilder(s.Length + 4);
-            int line = 0;
-            foreach (string word in s.Split(' '))
+            string[] words = s.Split(' ');
+            string best = Lines(letters, out int lines);
+            for (int less = letters - 1; lines > 1 && less > 0; less--)
             {
-                if (line > 0 && line + 1 + word.Length > letters)
-                {
-                    sb.Append('\n');
-                    line = 0;
-                }
-                else if (line > 0)
-                {
-                    sb.Append(' ');
-                    line++;
-                }
-
-                sb.Append(word);
-                line += word.Length;
+                string next = Lines(less, out int more);
+                if (more > lines) break;
+                best = next;
             }
 
-            return sb.ToString();
+            return best;
+
+            string Lines(int most, out int count)
+            {
+                StringBuilder sb = new StringBuilder(s.Length + 4);
+                int line = 0;
+                count = 1;
+                foreach (string word in words)
+                {
+                    if (line > 0 && line + 1 + word.Length > most)
+                    {
+                        sb.Append('\n');
+                        line = 0;
+                        count++;
+                    }
+                    else if (line > 0)
+                    {
+                        sb.Append(' ');
+                        line++;
+                    }
+
+                    sb.Append(word);
+                    line += word.Length;
+                }
+
+                return sb.ToString();
+            }
         }
     }
 }

@@ -6,7 +6,8 @@ using UnityEngine.Rendering;
 
 namespace Why.Laws
 {
-    /// <summary>One equation on a sheet of the rules: a law's or a kind's, and where it stands. A law without room for it has only its bare twig.</summary>
+    /// <summary>One equation on a sheet of the rules: a law's or a kind's, and where it stands. A law without room for it stands where the words say how many more there are of
+    /// its kind.</summary>
     internal sealed class RootItem
     {
         public string Id = "";
@@ -27,7 +28,7 @@ namespace Why.Laws
         /// <summary>What the shaders know it by: its question and its number in one.</summary>
         public float Mark => Question + 8 * Number;
 
-        /// <summary>From the stem to the equation, or a bare twig to its end; null for what stands on the stem itself.</summary>
+        /// <summary>From the stem to the equation; null for what stands on the stem itself.</summary>
         public Vector2[] Twig;
 
         /// <summary>The equation, and its name under it (empty where none is written).</summary>
@@ -68,7 +69,8 @@ namespace Why.Laws
         }
 
         /// <summary>A line through points, as broad and as white as said at both ends.</summary>
-        public void Line(IReadOnlyList<Vector2> p, Vector2 broad, Vector2 white, float far, float mark)
+        /// <param name="most">Half its breadth at most, in units of the app's words, however near one comes; 0: it grows with the rest.</param>
+        public void Line(IReadOnlyList<Vector2> p, Vector2 broad, Vector2 white, float far, float mark, float most = 0)
         {
             float all = 0, run = 0;
             for (int i = 1; i < p.Count; i++) all += (p[i] - p[i - 1]).magnitude;
@@ -80,7 +82,7 @@ namespace Why.Laws
                 float k = all > 0 ? run / all : 0;
                 int v = at.Count;
                 for (int side = -1; side <= 1; side += 2)
-                    Point(p[i], new Vector4(across.x, across.y, side, Mathf.Lerp(broad.x, broad.y, k) * 0.5f), new Vector4(far + run, Mathf.Lerp(white.x, white.y, k), mark, 0));
+                    Point(p[i], new Vector4(across.x, across.y, side, Mathf.Lerp(broad.x, broad.y, k) * 0.5f), new Vector4(far + run, Mathf.Lerp(white.x, white.y, k), mark, most));
                 if (i > 0) Close(v - 2);
             }
         }
@@ -159,13 +161,38 @@ namespace Why.Laws
         /// <summary>The lines of the root that belong to a question, for the pointer.</summary>
         public readonly List<(Vector2[] Points, int Question)> Limbs = new List<(Vector2[], int)>();
 
-        /// <summary>The questions' words and where they stand.</summary>
-        public readonly List<(Rect Box, int Question)> Asked = new List<(Rect, int)>();
+        /// <summary>The questions, across their branches, and where they stand; and with a kind the words that say how many more of its laws there are.</summary>
+        public readonly List<(Rect Box, int Question, string Kind)> Asked = new List<(Rect, int, string)>();
 
         readonly Dictionary<string, RootItem> byId = new Dictionary<string, RootItem>(StringComparer.Ordinal);
 
         /// <summary>What its equations take to the left and to the right of E8, counted from its middle in its radius.</summary>
-        public readonly Rect[] Beside = new Rect[2];
+        public readonly Rect[] Beside;
+
+        static Rect[] Sides(RootsData.Layout layout, LawBook book)
+        {
+            Rect[] sides = new Rect[2];
+            foreach (Rect e in Equations(layout, book))
+            {
+                ref Rect side = ref sides[e.center.x < 0 ? 0 : 1];
+                side = side.width <= 0 ? e : Rect.MinMaxRect(Mathf.Min(e.xMin, side.xMin), Mathf.Min(e.yMin, side.yMin), Mathf.Max(e.xMax, side.xMax), Mathf.Max(e.yMax, side.yMax));
+            }
+
+            return sides;
+        }
+
+        /// <summary>What each equation of a layout takes, counted from the middle of E8 in its radius.</summary>
+        public static IEnumerable<Rect> Equations(RootsData.Layout layout, LawBook book)
+        {
+            foreach (KeyValuePair<string, float[]> e in layout.eqs)
+            {
+                bool kind = e.Key.StartsWith(RootsData.KindKey, StringComparison.Ordinal);
+                LawFormula f = kind ? Array.Find(book.forms, x => x.id == e.Key.Substring(RootsData.KindKey.Length))?.formula : book.Of(e.Key)?.formula;
+                if (f == null) continue;
+                Vector2 middle = (new Vector2(e.Value[0], e.Value[1]) - layout.Centre) / layout.star[2], size = new Vector2(f.w, f.h) * (e.Value[2] / layout.star[2]);
+                yield return new Rect(middle - 0.5f * size, size);
+            }
+        }
 
         /// <summary>How far from E8 its last twig is.</summary>
         public readonly float Reach;
@@ -202,17 +229,13 @@ namespace Why.Laws
         public RootsSheet(RootsData data, RootsData.Layout layout, RootsSheet before, LawBook book, RootLetters letters, Transform parent, Vector2[] strand)
         {
             Layout = layout;
-            foreach (KeyValuePair<string, float[]> e in layout.eqs) Item(data, book, e.Key, true);
-            foreach (string law in layout.twigs.Keys) Item(data, book, law, false);
-
-            foreach (RootItem i in Items)
+            foreach (KeyValuePair<string, float[]> e in layout.eqs) Item(data, book, e.Key);
+            if (layout.more.Count > 0)
             {
-                if (!i.Written) continue;
-                int k = i.At.x < layout.Centre.x ? 0 : 1;
-                Vector2 lo = (i.Box.min - layout.Centre) / layout.star[2], hi = (i.Box.max - layout.Centre) / layout.star[2];
-                Beside[k] = Beside[k].width <= 0 ? Rect.MinMaxRect(lo.x, lo.y, hi.x, hi.y)
-                    : Rect.MinMaxRect(Mathf.Min(lo.x, Beside[k].xMin), Mathf.Min(lo.y, Beside[k].yMin), Mathf.Max(hi.x, Beside[k].xMax), Mathf.Max(hi.y, Beside[k].yMax));
+                foreach (string law in data.laws) Item(data, book, law);
             }
+
+            Beside = Sides(layout, book);
 
             RootQuads draw = new RootQuads();
             foreach (float[] l in layout.lines)
@@ -224,7 +247,7 @@ namespace Why.Laws
                 Reach = Mathf.Max(Reach, l[1]);
             }
 
-            if (strand != null) draw.Line(strand, new Vector2(1.6f, 2.6f), new Vector2(0.85f, 1), 0, -1);
+            if (strand != null) draw.Line(strand, new Vector2(1.6f, 2.6f), new Vector2(0.85f, 1), 0, -1, 1.5f);
             foreach (RootItem i in Items)
             {
                 if (i.Twig == null) continue;
@@ -272,7 +295,14 @@ namespace Why.Laws
 
             for (int q = 0; q < data.questions.Length; q++)
             {
-                if (layout.words.TryGetValue(data.questions[q].id, out float[] at)) Asked.Add((Say(letters, say, data.questions[q].text, at, at[5], 40, q, 0.35f), q));
+                if (layout.words.TryGetValue(data.questions[q].id, out float[] at)) Asked.Add((Say(letters, say, data.questions[q].text, at, at[5], 40, q, 0.35f), q, null));
+            }
+
+            foreach (KeyValuePair<string, float[]> m in layout.more)
+            {
+                int q = data.QuestionOf(m.Key);
+                Asked.Add((Say(letters, say, "+" + (int)m.Value[5] + " more \u203a", m.Value, MoreWhite, m.Value[6], q, 0.35f), q, m.Key));
+                Reach = Mathf.Max(Reach, m.Value[6]);
             }
 
             if (layout.words.TryGetValue("bang", out float[] bang)) Say(letters, say, "Big Bang", bang, bang[5], 0, -1, 0.35f);
@@ -324,10 +354,12 @@ namespace Why.Laws
 
         public RootItem Of(string id) => id != null && byId.TryGetValue(id, out RootItem i) ? i : null;
 
-        void Item(RootsData data, LawBook book, string id, bool written)
+        const float MoreWhite = 0.6f;
+
+        void Item(RootsData data, LawBook book, string id)
         {
             if (byId.ContainsKey(id)) return;
-            RootItem i = new RootItem { Id = id, Written = written };
+            RootItem i = new RootItem { Id = id };
             if (id.StartsWith(RootsData.KindKey, StringComparison.Ordinal))
             {
                 string kind = id.Substring(RootsData.KindKey.Length);
@@ -344,22 +376,20 @@ namespace Why.Laws
                 i.Formula = i.Law.formula;
             }
 
-            if (Layout.twigs.TryGetValue(id, out float[] t))
-            {
-                i.Twig = Places(t, 4);
-                i.Far = t[2];
-                i.Way = (int)t[3];
-                i.At = i.Twig[i.Twig.Length - 1];
-                i.White = t[1];
-                i.Box = new Rect(i.At, Vector2.zero);
-            }
-
             if (Layout.eqs.TryGetValue(id, out float[] e))
             {
+                i.Written = true;
+                if (Layout.twigs.TryGetValue(id, out float[] t)) i.Twig = Places(t, 4);
                 (i.At, i.Size, i.White, i.Far, i.Way) = (new Vector2(e[0], e[1]), e[2], e[3], e[4], (int)e[5]);
                 Vector2 size = i.Formula != null ? new Vector2(i.Formula.w, i.Formula.h) * i.Size : Vector2.zero;
                 i.Box = new Rect(i.At - size * 0.5f, size);
             }
+            else if (i.Law != null && Layout.more.TryGetValue(i.Law.forms[0], out float[] m))
+            {
+                (i.At, i.White, i.Far, i.Way) = (new Vector2(m[0], m[1]), MoreWhite, m[6], (int)m[7]);
+                i.Box = new Rect(i.At, Vector2.zero);
+            }
+            else return;
 
             byId[id] = i;
             Items.Add(i);

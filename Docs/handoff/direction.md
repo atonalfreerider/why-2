@@ -30,7 +30,7 @@ The owner's own words, newest first. When a document, a design note or a model d
 23. **Set the clock back, foresee, compare, and say why one way of foreseeing beats another** (27 December 2026), then the same from today for single people, organisations and states, with equations, data and judging machines together.
 
 24. **The rules are one white drawing** (28 December 2026): a single line drawing of E8 in white and greys, from which everything branches, and what branches off are equations, nothing else. No colours of the tiers there, no figures that stand for a kind of law. This replaces the coloured roots and the fifteen figures of 27 December.
-25. **The inner curve is our own matter** (28 December 2026): what became the Sun's cloud, the Solar System, the Earth and us stays on it and is not spread out into the blades. **The blades are matter that is far from where we are at that moment.** Each begins along the curve, clockwise and a little further out, then turns its slope round and opens outward in a counterclockwise spiral that grows exponentially.
+25. **The inner curve is our own matter** (28 December 2026): what became the Sun's cloud, the Solar System, the Earth and us stays on it and is not spread out into the blades. **The blades are matter that is far from where we are at that moment.** Each begins along the curve, clockwise and a little further out, then turns its slope round and opens outward in a counterclockwise spiral that grows exponentially. **Downward they have no end** (negative y) **and fade**, so that about the first 100 metres are seen, and **the lines of the grid show that three orders of magnitude lie between one blade and the next** (28 December, about noon).
     The small pictures of the sizes float at a middle distance over the blades, and what they point to is the inner curve.
 26. **No line of arcs inside the curve** (28 December 2026): what leapt from the Big Bang to the other great moments is "a redundant visual".
 27. **Red, green and blue say what a thing is made of: matter, living matter, intelligence, and nothing else** (28 December 2026). On the map of the Earth people stand from gold (the most powerful and the most visible) down to greys. A human head is blue, everywhere.
@@ -55,6 +55,10 @@ Likes: clouds of points with outlines and real occlusion; strong metaphors from 
 - **Jev** is there for classification; since 27 December 2026 also "to be able to make predictive assessments" about public people, organisations and states. **Git**: "You have full Git control of main."
 
 ## The messages
+
+### 11. On 28 December 2026, about noon
+
+> let's make the fan blades extend to infinity in the negative y dimension but also fade out so that they are only apparent for maybe 100m. from the grid lines it should be clear that there are 3 orders of magnitude between each layer
 
 ### 10. On 28 December 2026, a little after eight in the morning
 

@@ -33,20 +33,20 @@ namespace Why.Tests
             return layout;
         }
 
-        static IEnumerable<(string view, SpaceLaw law, WarpState warp)> Laws(bool tall = false)
+        static IEnumerable<(string view, SpaceLaw law, WarpState warp)> Laws()
         {
             foreach (string id in Views)
             {
                 ViewPreset preset = ViewPresets.All.FirstOrDefault(p => p.Id == id);
                 Assert.IsNotNull(preset, id);
-                yield return (id, SpaceLaw.For(id, preset.Warp(), tall), preset.Warp());
+                yield return (id, SpaceLaw.For(id, preset.Warp()), preset.Warp());
             }
         }
 
         /// <summary>The laws of the views, and those on the way between two of them, there and back.</summary>
-        static IEnumerable<(string view, SpaceLaw law, WarpState warp)> AllLaws(bool tall = false)
+        static IEnumerable<(string view, SpaceLaw law, WarpState warp)> AllLaws()
         {
-            foreach ((string view, SpaceLaw law, WarpState warp) in Laws(tall)) yield return (view, law, warp);
+            foreach ((string view, SpaceLaw law, WarpState warp) in Laws()) yield return (view, law, warp);
             foreach ((string a, string b) in Ways)
             foreach ((string from, string to) in new[] { (a, b), (b, a) })
             {
@@ -54,7 +54,7 @@ namespace Why.Tests
                 for (int i = 1; i < 10; i++)
                 {
                     WarpState now = WarpState.Lerp(start, end, i / 10f);
-                    yield return ($"{from} to {to}, {i * 10} %", SpaceLaw.Between(from, start, to, end, now, tall), now);
+                    yield return ($"{from} to {to}, {i * 10} %", SpaceLaw.Between(from, start, to, end, now), now);
                 }
             }
         }
@@ -76,7 +76,7 @@ namespace Why.Tests
                 }
             }
 
-            SpaceLaw clock = SpaceLaw.For("overview", WarpState.Polar, false);
+            SpaceLaw clock = SpaceLaw.For("overview", WarpState.Polar);
             Assert.That(clock.Start(SpaceLaw.GreatestSize), Is.EqualTo(clock.First).Within(1e-6), "everything we can see: at the Big Bang itself");
             Assert.That(clock.HomeAt(DeepTime.ArcD(MatterLayout.AgeYears)), Is.EqualTo(SpaceLaw.GreatestSize).Within(1e-6));
             Assert.That(clock.HomeAt(DeepTime.ArcD(SpaceLaw.PeopleYa)), Is.EqualTo(SpaceLaw.PersonSize).Within(1e-3), "the last blade is as wide as one of us, when people begin");
@@ -93,7 +93,7 @@ namespace Why.Tests
         [Test]
         public void ThePaceOfZoomingInIsWhatTheHelpSays()
         {
-            SpaceLaw clock = SpaceLaw.For("overview", WarpState.Polar, false);
+            SpaceLaw clock = SpaceLaw.For("overview", WarpState.Polar);
             double Degrees(double large, double small) => (clock.Start(small) - clock.Start(large)) / GraphStyle.R0 * Mathf.Rad2Deg / (large - small);
             Assert.That(Degrees(27, 8), Is.EqualTo(UI.HudHelp.DegreesToTheEarth).Within(0.5), "until the Earth forms");
             Assert.That(Degrees(7, 1), Is.EqualTo(UI.HudHelp.DegreesAfterIt).Within(0.5), "after it");
@@ -135,19 +135,19 @@ namespace Why.Tests
         public void NoTwoBladesEverCross()
         {
             double[] blades = SpaceShells.All(Load()).Select(b => b.Size).OrderByDescending(s => s).ToArray();
-            foreach ((string view, SpaceLaw law, WarpState _) in AllLaws().Concat(AllLaws(true)))
+            foreach ((string view, SpaceLaw law, WarpState _) in AllLaws())
             {
-                for (int row = -1; row <= BladeForm.Rows; row++)
+                foreach (float deep in BladeForm.Cuts)
                 for (int k = 0; k <= 60; k++)
                 {
                     float s = (float)(law.Ends * k / 60);
                     double before = double.NegativeInfinity, outward = double.NaN;
                     foreach (double size in blades)
                     {
-                        BladeForm.Corner(law, size, s, row, 1, 1e4, out double along, out double out1, out float _);
+                        BladeForm.Corner(law, size, s, deep, 1, out double along, out double out1, out float _);
                         // at the same distance from our line, the smaller always on the same side of the larger
                         if (!double.IsNaN(outward)) Assert.That(out1, Is.EqualTo(outward).Within(1e-9), view);
-                        Assert.That(along, Is.GreaterThan(before), $"{view}: 10^{size} m crosses the next larger, {s:0.0} e-folds out, row {row}");
+                        Assert.That(along, Is.GreaterThan(before), $"{view}: 10^{size} m crosses the next larger, {s:0.0} e-folds out, {deep} units down");
                         before = along;
                         outward = out1;
                     }
@@ -160,15 +160,15 @@ namespace Why.Tests
         public void NothingLiesBeforeTheBigBang()
         {
             double[] blades = SpaceShells.All(Load()).Select(b => b.Size).ToArray();
-            foreach ((string view, SpaceLaw law, WarpState _) in Laws().Concat(Laws(true)))
+            foreach ((string view, SpaceLaw law, WarpState _) in Laws())
             {
                 if (view is not ("overview" or "cosmos")) continue; // the other two begin later
                 foreach (double size in blades)
-                for (int row = -1; row <= BladeForm.Rows; row++)
+                foreach (float deep in BladeForm.Cuts)
                 for (int k = 0; k <= 200; k++)
                 {
-                    BladeForm.Corner(law, size, (float)(law.Ends * k / 200), row, 1, view == "overview" ? GraphStyle.R0 : 1e4, out double along, out double _, out float _);
-                    Assert.That(along, Is.GreaterThan(law.First - 0.02), $"{view}: 10^{size} m, row {row}");
+                    BladeForm.Corner(law, size, (float)(law.Ends * k / 200), deep, 1, out double along, out double _, out float _);
+                    Assert.That(along, Is.GreaterThan(law.First - 0.02), $"{view}: 10^{size} m, {deep} units down");
                 }
             }
         }
@@ -215,7 +215,8 @@ namespace Why.Tests
             Assert.That(wrong, Is.Empty, string.Join("\n", wrong));
         }
 
-        /// <summary>The line of each icon ends on our own line at the moment the data says our matter was that thing: within two pixels, from the view's own camera.</summary>
+        /// <summary>The line of each icon ends on our own line at the moment the data says our matter was that thing: within two pixels, from the view's own camera. In Early Earth
+        /// that of the Earth ends at the first Earth, which stands there where Theia strikes it.</summary>
         [Test]
         public void TheLineOfEachIconEndsAtItsTrueTime()
         {
@@ -232,10 +233,17 @@ namespace Why.Tests
             foreach ((string view, string thing, float u) in MatterBodiesLayer.Ends(file))
             {
                 lines++;
-                Assert.That(DeepTime.YearsAgo(u), Is.EqualTo(want[thing]).Within(0.01).Percent, $"{view}: {thing}");
+                double ya = want[thing];
+                if (view == "earth" && thing == "earth")
+                {
+                    Assert.That(MatterBodiesLayer.StruckYa, Is.LessThan(ya).And.GreaterThan(0.99 * ya), "Theia strikes the young Earth");
+                    ya = MatterBodiesLayer.StruckYa;
+                }
+
+                Assert.That(DeepTime.YearsAgo(u), Is.EqualTo(ya).Within(0.01).Percent, $"{view}: {thing}");
                 ViewPreset preset = ViewPresets.Get(view);
                 WarpState warp = preset.Warp();
-                Vector3 drawn = GraphWarp.ToWorld(u, GraphStyle.MatterY, 0, warp), true1 = GraphWarp.OnPath(SpaceLaw.For(view, warp, false).PathAt(DeepTime.ArcD(want[thing])), 0, GraphStyle.MatterY, warp);
+                Vector3 drawn = GraphWarp.ToWorld(u, GraphStyle.MatterY, 0, warp), true1 = GraphWarp.OnPath(SpaceLaw.For(view, warp).PathAt(DeepTime.ArcD(ya)), 0, GraphStyle.MatterY, warp);
                 Vector2 a = SpaceChain.Project(drawn, preset.Pose(), 1920, 1080), b = SpaceChain.Project(true1, preset.Pose(), 1920, 1080);
                 Assert.That((a - b).magnitude, Is.LessThan(2), $"{view}: the line of {thing} ends {(a - b).magnitude:0.0} px from its moment");
             }
@@ -247,6 +255,68 @@ namespace Why.Tests
         [Test]
         public void EveryBladeIsAThousandTimesWiderThanTheNext() =>
             Assert.That(SpaceShells.All(Load()).Select(b => b.Size), Is.EqualTo(Enumerable.Range(0, 10).Select(i => 3.0 * i)));
+
+        /// <summary>
+        /// The lines between two blades count the way from one to the next: as on logarithmic paper, two bright ones at ten and at a hundred times, so that three equal
+        /// steps lie between; each says how far it is to the one after it, and the last ends at the next blade.
+        /// </summary>
+        [Test]
+        public void BetweenTwoBladesOneCountsThreeStepsOfTen()
+        {
+            List<(double above, double next)> lines = BladeForm.Between().ToList();
+            double[] bright = lines.Where(l => l.next == 1).Select(l => l.above).ToArray();
+            Assert.That(bright, Is.EqualTo(new double[] { 1, 2 }), "the bright lines, in powers of ten above the smaller blade");
+            Assert.That(SpaceShells.Step, Is.EqualTo(bright.Length + 1), "so many steps from one blade to the next");
+            foreach (double ten in new double[] { 0, 1, 2 })
+            for (int times = 2; times < 10; times++)
+                Assert.That(lines.Count(l => Math.Abs(l.above - ten - Math.Log10(times)) < 1e-9), Is.EqualTo(1), $"{times} times 10^{ten}");
+            Assert.That(lines.Count, Is.EqualTo(26), "and no others");
+            double at = Math.Log10(2);
+            foreach ((double above, double next) in lines)
+            {
+                Assert.That(above, Is.EqualTo(at).Within(1e-9), "one after the other");
+                at = above + (next == 1 ? Math.Log10(2) : next);
+            }
+
+            Assert.That(at, Is.EqualTo(3).Within(1e-9), "the last ends at the next blade");
+            // and where they are drawn the three steps are equally far apart along our line, wherever its pace is even
+            SpaceLaw clock = SpaceLaw.For("overview", WarpState.Polar);
+            double Step(double small) => clock.Along(small, 1.5) - clock.Along(small + 1, 1.5);
+            Assert.That(Step(16), Is.EqualTo(Step(15)).Within(1).Percent);
+            Assert.That(Step(17), Is.EqualTo(Step(15)).Within(1).Percent);
+        }
+
+        /// <summary>A blade hangs straight down from its rim and has no end: what ends is its light, and the mesh reaches far below the last of it.</summary>
+        [Test]
+        public void ABladeHangsStraightDownAndOnlyItsLightEnds()
+        {
+            SpaceLaw law = SpaceLaw.For("overview", WarpState.Polar);
+            foreach (float s in new[] { 0.2f, 1, 2, 3 })
+            {
+                BladeForm.Corner(law, 21, s, 0, 1, out double along, out double outward, out float rim);
+                Assert.That(rim, Is.EqualTo(0), "the rim lies at the height of our own line");
+                foreach (float deep in BladeForm.Cuts.Where(d => d > 0))
+                {
+                    BladeForm.Corner(law, 21, s, deep, 1, out double a, out double o, out float high);
+                    Assert.That((a, o), Is.EqualTo((along, outward)), $"{deep} units down it stands under its rim");
+                    Assert.That(high, Is.EqualTo(-deep).Within(1e-6f));
+                }
+            }
+
+            float before = 2;
+            for (float deep = 0; deep <= BladeForm.Gone; deep += 1)
+            {
+                float light = BladeForm.Light(deep) * BladeForm.There(deep);
+                Assert.That(light, Is.LessThan(before), $"darker all the way down, {deep} units");
+                before = light;
+            }
+
+            Assert.That(BladeForm.Light(0) * BladeForm.There(0), Is.EqualTo(1));
+            Assert.That(BladeForm.There(30), Is.EqualTo(1), "all of it still stands thirty units down");
+            Assert.That(BladeForm.There(100), Is.GreaterThan(0).And.LessThan(0.1f), "about a hundred units down the last of it goes");
+            Assert.That(BladeForm.There(BladeForm.Gone), Is.EqualTo(0));
+            Assert.That(BladeForm.Cuts.Last(), Is.GreaterThan(1.5f * BladeForm.Gone), "nobody sees a blade end");
+        }
 
         /// <summary>What a place says of itself: half the size of the blade that runs through it is how far away things are there.</summary>
         [Test]
@@ -271,7 +341,7 @@ namespace Why.Tests
             // of what is 1 km across, 500 m away
             Assert.That(Math.Pow(10, SpaceLod.FacetLog10(3)), Is.EqualTo(500 * BladeForm.FacetLong).Within(1e-3).Percent);
             // from one end of a facet to the other the distance outward, counted from the depth of the law, grows by so much
-            SpaceLaw law = SpaceLaw.For("overview", WarpState.Polar, false);
+            SpaceLaw law = SpaceLaw.For("overview", WarpState.Polar);
             Assert.That((law.Outward(1.5 + BladeForm.FacetLong) + law.Depth) / (law.Outward(1.5) + law.Depth), Is.EqualTo(Math.Exp(BladeForm.FacetLong)).Within(1e-6));
             Assert.That(BladeForm.Along * BladeForm.FacetLong, Is.GreaterThanOrEqualTo(law.Ends + BladeForm.FacetLong), "the facets reach the tip");
             SpaceLod.Reading reading = new SpaceLod.Reading { Log10Facet = Math.Log10(4.2e20) };

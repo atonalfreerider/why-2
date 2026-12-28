@@ -161,6 +161,10 @@ namespace Why.UI
         bool hovering, dragging, portrait, looked, lineDirty = true;
         float x0 = 150, x1 = 1575, nowX = 1625, lineY = LineY;
         float from, to = 1, wantFrom, wantTo = 1, grab, grabOffset, nextStep, toldAt = -1, momentWidth;
+
+        /// <summary>How far the window has left the line for the sign of "The rules" (0..1): they hold before any time.</summary>
+        float ruled;
+
         string told;
         Stop current, dragStop;
         readonly float lifeAt, humansAt; // where the two later tiers begin along the line
@@ -429,6 +433,7 @@ namespace Why.UI
             looked = true;
             Ease(ref from, wantFrom, ease);
             Ease(ref to, wantTo, ease);
+            Ease(ref ruled, current?.View.Id == Laws.RootsFrame.View ? 1 : 0, ease);
 
             if (dragging && dragStop != null && dragStop != current && Time.unscaledTime >= nextStep)
             {
@@ -796,8 +801,9 @@ namespace Why.UI
         {
             // the window, never narrower than a finger can find; with all of time in it, it has no edge and the line is calmer
             float a = X(from), b = X(to), widen = Mathf.Max(0, 16 - (b - a)) * 0.5f, part = Smooth((0.985f - (to - from)) / 0.08f);
-            a -= widen;
-            b += widen;
+            a = Mathf.Lerp(a - widen, SignX - SignRing + 7, ruled);
+            b = Mathf.Lerp(b + widen, SignX + SignRing - 7, ruled);
+            part = Mathf.Max(part, ruled);
             Halo(vh, a, b, Mathf.Lerp(0.5f, 1, part));
             for (int c = 0; c < NowChapter; c++)
             {
@@ -816,7 +822,7 @@ namespace Why.UI
                 UiStroke.Disc(vh, new Vector2(x, lineY), 2.1f + 2f * lit, dot, 12);
             }
 
-            if (part > 0.01f) Capsule(vh, a - 7, b + 7, 8.5f, new Color(1, 1, 1, 0.42f * part));
+            if (part > 0.01f) Capsule(vh, a - 7, b + 7, Mathf.Lerp(8.5f, SignRing, ruled), new Color(1, 1, 1, 0.42f * part));
             if (dragging) Capsule(vh, grab - 15, grab + 15, 8.5f, new Color(1, 1, 1, 0.85f));
             else if (hovering && over.Moment)
             {
@@ -845,6 +851,7 @@ namespace Why.UI
         {
             const float reach = 12;
             float xa = Mathf.Max(x0 - 4, a - 8), xb = Mathf.Min(x1 + 4, b + 8);
+            if (xb <= xa) return;
             int start = vh.currentVertCount, last = Fall.Length - 1;
             Bends(xa, xb, xa, xb, 16);
             foreach (float x in bends)
@@ -863,6 +870,11 @@ namespace Why.UI
 
         const float StubLong = 36;
 
+        /// <summary>Where the sign of "The rules" stands before the line, and the ring that marks it while they are open.</summary>
+        float SignX => x0 - StubLong + 13;
+
+        const float SignRing = 16.5f;
+
         /// <summary>Before the beginning a small white E8, as it stands under the Big Bang, and a thread from it to the line: the first stop, "The
         /// rules".</summary>
         void Stub(VertexHelper vh)
@@ -871,7 +883,7 @@ namespace Why.UI
             if (rules == null) return;
             const int Points = 15;
             float lit = rules.Word.Lit, r = 13 + lit;
-            Vector2 middle = new Vector2(x0 - StubLong + 13, lineY);
+            Vector2 middle = new Vector2(SignX, lineY);
             Color thin = new Color(1, 1, 1, Mathf.Lerp(0.036f, 0.075f, lit)), dot = new Color(1, 1, 1, Mathf.Lerp(0.85f, 1, lit));
             Thread(vh, middle + new Vector2(r, 0), new Vector2(x0 - 7, lineY), 0.6f, dot);
             for (int i = 0; i < Points; i++)
@@ -1120,7 +1132,8 @@ namespace Why.UI
         /// How far a plate reaches past a block, and past a single word: most of its softness lies outside the letters. Little
         /// over and under a block: the years of the graph's axis stand close over the key.
         /// </summary>
-        const float SpillX = 18f, SpillY = 8f, WordSpillX = 26f, WordSpillY = 17f;
+        public const float SpillX = 18f, SpillY = 8f;
+        const float WordSpillX = 26f, WordSpillY = 17f;
 
         /// <summary>How much of the picture a plate hides: blended in linear light, less lets the graph's lines through the letters.</summary>
         const float Cover = 0.96f;

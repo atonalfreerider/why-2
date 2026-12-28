@@ -95,6 +95,9 @@ namespace Why.Humans.Lives
         /// <summary>Pixels per coarse line across the population around the camera target (0 when not in view).</summary>
         public float SpacingPx { get; private set; }
 
+        /// <summary>How far the stream nearest the camera target passes by the middle of the picture, in halves of its height (0: the middle lies on the stream).</summary>
+        public float Aside { get; private set; }
+
         /// <summary>How close the human layer is: 0 while a lifetime is a speck, 1 once it spans tens of pixels.</summary>
         public float Near => SmoothStep(LifeFromPx, LifeFullPx, LifePx);
 
@@ -204,6 +207,7 @@ namespace Why.Humans.Lives
             // still tell the scale
             int n = Measure(rig.Cam, found, true);
             if (n == 0) n = Measure(rig.Cam, found, false);
+            Aside = NearestIndex < 0 ? float.MaxValue : Passes(rig.Pose.Target) / (rig.Pose.Distance * Mathf.Tan(CameraRig.FieldOfView * 0.5f * Mathf.Deg2Rad));
             if (n == 0) return;
             Sort(lifeSamples, n);
             Sort(spacingSamples, n);
@@ -239,6 +243,23 @@ namespace Why.Humans.Lives
             }
 
             return n;
+        }
+
+        /// <summary>How far the nearest stream runs from a world point (world units, 0 between its edges).</summary>
+        float Passes(Vector3 target)
+        {
+            int i = NearestIndex;
+            float near = (centres[i] - target).magnitude;
+            for (int step = -1; step <= 1; step += 2)
+            {
+                int j = i + step;
+                if (j < 0 || j >= probes.Length || probes[j].Stream != probes[i].Stream) continue;
+                Vector3 along = centres[j] - centres[i];
+                float share = Mathf.Clamp01(Vector3.Dot(target - centres[i], along) / Mathf.Max(along.sqrMagnitude, 1e-9f));
+                near = Mathf.Min(near, (centres[i] + along * share - target).magnitude);
+            }
+
+            return Mathf.Max(0, near - 0.5f * (GraphWarp.ToWorld(probes[i].Outer) - GraphWarp.ToWorld(probes[i].Inner)).magnitude);
         }
 
         /// <summary>Fills <see cref="nearest"/> with the probes nearest to a world point, closest first.</summary>

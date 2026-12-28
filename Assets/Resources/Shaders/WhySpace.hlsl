@@ -11,10 +11,10 @@
 float4 _WhySpace;                         // a (units of the path), c (e-folds), depth (world units), ends (e-folds)
 float4 _WhySpaceHome;                     // where our line has the Earth's size (units of the path from the focus), how much farther on a larger decade, a smaller one; the Earth's size
 float4 _WhySpaceTurn;                     // where the picture begins (units of the path), the share a tip comes back, 1 - exp(-ends / c), the last place of our line
-float4 _WhySpaceSail;                     // how far the foot of a sail lies ahead of its rim (a share of how deep it hangs) where the picture begins, how much more by the Earth, 1 / the way there; how much deeper it hangs by how far out it is
 float4 _WhySpaceRange;                    // first and last place of the table of arcs, its steps a unit of the path, a blade's fade begins here (share of its length)
 float _WhySpaceArc[WHY_SPACE_ARCS];       // arcs at equal steps of the path
 float4 _WhySpaceBranch;                   // where the human branch begins (world x, z), which way it runs (x, z)
+float4 _WhySpaceRibbon;                   // how long that is and how far out its streams reach (world units); how much of a blade behind it goes out, and how softly (units)
 float4 _WhySpaceFade;                     // the fade before it: world units, more a unit further out; dimming an e-fold, e-folds in which a blade comes out of our line
 
 // where along the path our own line has a size (log10 of the metres across)
@@ -22,12 +22,6 @@ float WhySpaceStart(float size)
 {
     float d = size - _WhySpaceHome.w;
     return _WhySpaceHome.x + d * (d > 0 ? _WhySpaceHome.y : _WhySpaceHome.z);
-}
-
-// how far the foot of the sail of a size lies ahead of its rim, as a share of how deep it hangs there
-float WhySpaceLeans(float size)
-{
-    return _WhySpaceSail.x + _WhySpaceSail.y * saturate((WhySpaceStart(size) - _WhySpaceTurn.x) * _WhySpaceSail.z);
 }
 
 // a point of the blade of a size: along the path, outward from it (world units)
@@ -46,17 +40,29 @@ float WhySpaceArcAt(float along)
     return lerp(_WhySpaceArc[i], _WhySpaceArc[i + 1], x - i);
 }
 
-// The blades and all that stands on them dissolve before the human branch: by the place on the red tier's plane that the eye sees through a
-// point, so all that lies behind one another there dims as one, and no dark blade stands before a lit one.
+// how far a place of the plane lies before the beginning of the human branch, and how far outward beside it
+float2 WhySpaceBeside(float2 at)
+{
+    float2 off = at - _WhySpaceBranch.xy;
+    return float2(-dot(off, _WhySpaceBranch.zw), dot(off, float2(-_WhySpaceBranch.w, _WhySpaceBranch.z)));
+}
+
+// The blades and all that stands on them dissolve before the human branch: by their own place, so that a blade ends upright there however deep it hangs. And
+// what hangs behind the branch, as the eye sees it, goes out as far as that is long and broad: its streams lie on black. SpaceSight.BeforeBranch.
 float WhySpaceBefore(float3 w)
 {
+    float2 own = WhySpaceBeside(w.xz);
+    float left = smoothstep(0.0, _WhySpaceFade.x + _WhySpaceFade.y * max(own.y, 0.0), own.x);
+    // the far side of the clock is not before it: what is left there draws back from the branch the farther that has run
+    float run = saturate(-own.x / 2.0), to = -1.3 * run;
+    left = lerp(1.0, left, smoothstep(to - 0.3 - 0.7 * run, to, own.y));
     float3 eye = _WorldSpaceCameraPos;
-    float2 seen = w.xz;
-    if (w.y < 0 && eye.y > 1e-3) seen = eye.xz + (w.xz - eye.xz) * (eye.y / (eye.y - w.y));
-    float2 off = seen - _WhySpaceBranch.xy;
-    float before = -dot(off, _WhySpaceBranch.zw), out1 = dot(off, float2(-_WhySpaceBranch.w, _WhySpaceBranch.z));
-    float left = smoothstep(0.0, _WhySpaceFade.x + _WhySpaceFade.y * max(out1, 0.0), before);
-    return lerp(1.0, left, smoothstep(-2.2, -1.2, out1));   // the far side of the clock is not before it
+    if (w.y >= 0.0 || eye.y <= 1e-3) return left;
+    float2 seen = WhySpaceBeside(eye.xz + (w.xz - eye.xz) * (eye.y / (eye.y - w.y)));
+    // (toward its beginning it is half as broad, and on its open side the dusk ends far more softly)
+    float broad = _WhySpaceRibbon.y * lerp(0.5, 1.0, saturate(-seen.x / _WhySpaceRibbon.x));
+    float2 past = max(max(float2(seen.x, -seen.y), float2(-_WhySpaceRibbon.x - seen.x, (seen.y - broad) * 0.4)), 0.0);
+    return left * (1.0 - _WhySpaceRibbon.z * (1.0 - smoothstep(0.0, _WhySpaceRibbon.w, length(past))));
 }
 
 // While the graph grows (Genesis) the farther out on a blade, the later: units of the path an e-fold (SpaceSight.Late).

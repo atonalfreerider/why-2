@@ -4,7 +4,7 @@ Shader "Why/SpaceDepth"
 {
     SubShader
     {
-        Tags { "RenderPipeline" = "UniversalPipeline" "Queue" = "Transparent-298" "RenderType" = "Transparent" "IgnoreProjector" = "True" }
+        Tags { "RenderPipeline" = "UniversalPipeline" "Queue" = "Transparent-297" "RenderType" = "Transparent" "IgnoreProjector" = "True" }
 
         Pass
         {

@@ -42,18 +42,13 @@ namespace Why.Matter
             public double Larger, Smaller, Before;
             public double Runs, Turns, Depth, Long, Back;
 
-            /// <summary>The sail that hangs on the way: how far its foot lies ahead of its rim (a share of how deep it hangs; below 0: behind) where the picture begins
-            /// and where our line has the Earth's size, and how much deeper it hangs by how far out it is. So it is seen broad from where each view's camera stands.</summary>
-            public double Leans, LeansLate, Hangs;
-
             public static Way Mix(in Way a, in Way b, double m)
             {
                 double n = 1 - m;
                 return new Way
                 {
                     Larger = a.Larger * n + b.Larger * m, Smaller = a.Smaller * n + b.Smaller * m, Before = a.Before * n + b.Before * m, Runs = a.Runs * n + b.Runs * m,
-                    Turns = a.Turns * n + b.Turns * m, Depth = a.Depth * n + b.Depth * m, Long = a.Long * n + b.Long * m, Back = a.Back * n + b.Back * m,
-                    Leans = a.Leans * n + b.Leans * m, LeansLate = a.LeansLate * n + b.LeansLate * m, Hangs = a.Hangs * n + b.Hangs * m
+                    Turns = a.Turns * n + b.Turns * m, Depth = a.Depth * n + b.Depth * m, Long = a.Long * n + b.Long * m, Back = a.Back * n + b.Back * m
                 };
             }
         }
@@ -80,12 +75,6 @@ namespace Why.Matter
 
         /// <summary>E-folds a blade goes in while our line goes on by one unit, as long as it runs with us.</summary>
         public double Keeps => way.Turns / way.Runs;
-
-        /// <summary>How much deeper a sail hangs by how far out it is.</summary>
-        public double Hangs => way.Hangs;
-
-        /// <summary>How far the foot of the sail of a size lies ahead of its rim (a share of how deep it hangs there; below 0: behind it).</summary>
-        public double Leans(double size) => way.Leans + (way.LeansLate - way.Leans) * Math.Min(Math.Max((Start(size) - first) / (earth - first), 0), 1);
 
         /// <summary>Where along the path the picture begins: no blade reaches back before it.</summary>
         public double First => first;
@@ -172,22 +161,22 @@ namespace Why.Matter
 
         // ------------------------------------------------------------------ the views
 
-        /// <summary>The law of one view, by its name and how it lays time out, on a wide screen or a tall one.</summary>
-        public static SpaceLaw For(string view, WarpState warp, bool tall)
+        /// <summary>The law of one view, by its name and how it lays time out.</summary>
+        public static SpaceLaw For(string view, WarpState warp)
         {
             SpaceLaw law = new SpaceLaw();
             law.Lay(warp);
-            law.Take(law.Of(view, tall));
+            law.Take(law.Of(view));
             law.Tabulate(warp);
             return law;
         }
 
         /// <summary>The law on the way from one view to another, as the picture then lays time out.</summary>
-        public static SpaceLaw Between(string from, WarpState fromWarp, string to, WarpState toWarp, WarpState now, bool tall)
+        public static SpaceLaw Between(string from, WarpState fromWarp, string to, WarpState toWarp, WarpState now)
         {
             SpaceLaw law = new SpaceLaw();
             law.Lay(now);
-            law.Take(Way.Mix(For(from, fromWarp, tall).way, For(to, toWarp, tall).way, Share(fromWarp, toWarp, now)));
+            law.Take(Way.Mix(For(from, fromWarp).way, For(to, toWarp).way, Share(fromWarp, toWarp, now)));
             law.Tabulate(now);
             return law;
         }
@@ -197,25 +186,25 @@ namespace Why.Matter
         /// <summary>
         /// The clock's own way, and those of the three views of cosmic time: the whole story from the Big Bang on, how the Sun's cloud fell together, how
         /// the Earth formed. Two moments say when our line has which size in them besides the Earth's own; these are the picture's choice, the sizes and
-        /// the Earth's date are measured. The camera of a tall screen stands elsewhere, and sees the sails broad only with their feet ahead.
+        /// the Earth's date are measured.
         /// </summary>
-        Way Of(string view, bool tall) => view switch
+        Way Of(string view) => view switch
         {
             "cosmos" => With(MatterLayout.AgeYears, GreatestSize, 3.6e9, 4.8, new Way
             {
-                Runs = 12, Turns = 1.1, Depth = 0.55, Long = 2.75, Back = 0.5, Leans = tall ? 0.6 : -1.2, LeansLate = tall ? 0.6 : -0.8, Hangs = 0.2
+                Runs = 12, Turns = 1.1, Depth = 0.55, Long = 2.75, Back = 0.5
             }),
             "stars" => With(4.71e9, 18, 4.42e9, 2, new Way
             {
-                Runs = 8, Turns = 1.1, Depth = 0.36, Long = 2.75, Back = 0.7, Leans = tall ? 0.7 : -0.2, LeansLate = tall ? 0.7 : -0.5, Hangs = 0.2
+                Runs = 8, Turns = 1.1, Depth = 0.36, Long = 2.75, Back = 0.7
             }),
             "earth" => With(4.63e9, 11, 3.8e9, PersonSize, new Way
             {
-                Runs = 7, Turns = 1.1, Depth = 0.32, Long = 2.75, Back = 0.7, Leans = tall ? 0.8 : -0.3, LeansLate = tall ? 0.8 : -0.5, Hangs = 0.2
+                Runs = 7, Turns = 1.1, Depth = 0.32, Long = 2.75, Back = 0.7
             }),
             _ => With(MatterLayout.AgeYears, GreatestSize, PeopleYa, PersonSize, new Way
             {
-                Runs = GraphStyle.R0 * 190 * Mathf.Deg2Rad, Turns = 1.1, Depth = 0.36, Long = 3.2, Back = 0.28, Leans = -0.5, LeansLate = -0.5, Hangs = 0.2
+                Runs = GraphStyle.R0 * 190 * Mathf.Deg2Rad, Turns = 1.1, Depth = 0.36, Long = 3.2, Back = 0.28
             })
         };
 
@@ -249,16 +238,16 @@ namespace Why.Matter
         // ------------------------------------------------------------------ now
 
         /// <summary>The law as this frame draws it.</summary>
-        public static SpaceLaw Now { get; } = For("", WarpState.Polar, false);
+        public static SpaceLaw Now { get; } = For("", WarpState.Polar);
 
         /// <summary>The law of the view the picture is on its way to.</summary>
-        public static SpaceLaw Ahead { get; } = For("", WarpState.Polar, false);
+        public static SpaceLaw Ahead { get; } = For("", WarpState.Polar);
 
         /// <summary>Grows whenever <see cref="Now"/> changes.</summary>
         public static int Version { get; private set; } = 1;
 
         static readonly int SpaceId = Shader.PropertyToID("_WhySpace"), HomeId = Shader.PropertyToID("_WhySpaceHome"), TurnId = Shader.PropertyToID("_WhySpaceTurn"),
-            RangeId = Shader.PropertyToID("_WhySpaceRange"), SailId = Shader.PropertyToID("_WhySpaceSail"), ArcId = Shader.PropertyToID("_WhySpaceArc");
+            RangeId = Shader.PropertyToID("_WhySpaceRange"), ArcId = Shader.PropertyToID("_WhySpaceArc");
 
         // the table of times, over what the picture shows
         readonly float[] arcData = new float[Arcs];
@@ -281,20 +270,18 @@ namespace Why.Matter
         static WarpState aheadWarp, fromWarp, lastWarp;
         static Way had;
         static int tickedAt = -1, warpVersion = -1;
-        static bool mixing, headedTall;
+        static bool mixing;
 
         /// <summary>Turns toward a view's law (from any layer's OnFocus; the same view twice changes nothing).</summary>
         public static void Head(ViewPreset preset)
         {
             if (preset == null) return;
             WarpState warp = GraphWarp.Target;
-            bool tall = ScreenLayout.IsPortrait;
-            if (preset == headedFor && tall == headedTall && Same(warp, aheadWarp)) return;
+            if (preset == headedFor && Same(warp, aheadWarp)) return;
             headedFor = preset;
-            headedTall = tall;
             aheadWarp = warp;
             Ahead.Lay(warp);
-            Ahead.Take(Ahead.Of(ViewNames.Like(preset), tall));
+            Ahead.Take(Ahead.Of(ViewNames.Like(preset)));
             Ahead.Tabulate(warp);
 
             // what is drawn now is where the mix starts from
@@ -378,7 +365,6 @@ namespace Why.Matter
             Shader.SetGlobalVector(HomeId, new Vector4((float)earth, (float)-way.Larger, (float)-way.Smaller, (float)EarthSize));
             Shader.SetGlobalVector(TurnId, new Vector4((float)first, (float)way.Back, (float)turned, (float)TableTo));
             Shader.SetGlobalVector(RangeId, new Vector4((float)tableFrom, (float)TableTo, (float)(1 / tableStep), BladeForm.FadesFrom));
-            Shader.SetGlobalVector(SailId, new Vector4((float)way.Leans, (float)(way.LeansLate - way.Leans), (float)(1 / (earth - first)), (float)way.Hangs));
             Shader.SetGlobalFloatArray(ArcId, arcData);
         }
     }

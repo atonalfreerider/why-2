@@ -66,7 +66,7 @@ namespace Why
         readonly List<(Vector3 at, LabelSpec name, float wide)> stones = new List<(Vector3 at, LabelSpec name, float wide)>();
 
         /// <summary>Points along the splinters' lines and whether a line joins each to the one before it: in the data, in the world and on screen.</summary>
-        readonly List<(Vector3 at, bool joined)> way = new List<(Vector3, bool)>(512);
+        readonly List<(Vector3 at, bool joined, bool ours)> way = new List<(Vector3, bool, bool)>(512);
         Vector3[] wayWorld;
         Vector2[] wayScreen;
         int seen, warped = -1;
@@ -104,16 +104,20 @@ namespace Why
                 PeoplesData.Mark m = data.marks[i];
                 if (m.on != "trunk") continue;
                 Vector3 at = At(m.at, data.TrunkHeight(m.at), 0);
-                LabelSpec name = things.Add(m, at, (m.id == "hearth" ? 0.44f : 0.36f) * ThingSize, PeoplesData.Green, PeoplesData.MarkIdBase + i);
-                // the flame stands higher than the stone: its name over the tips of it
+                // (made by a mind: blue)
+                LabelSpec name = things.Add(m, at, (m.id == "hearth" ? 0.44f : 0.36f) * ThingSize, PeoplesData.Blue, PeoplesData.MarkIdBase + i);
+                // the flame stands higher than the stone: its name over the tips of it; the stone's beside it, clear of the face before it
                 if (m.id == "hearth") name.PixelOffset += new Vector2(0, 14);
+                else
+                {
+                    name.PixelOffset = new Vector2(12, -3);
+                    name.Align = TextAlignmentOptions.Left;
+                }
+
                 labels.Add(name);
                 stones.Add((at, name, m.id == "hearth" ? 1.2f : 0.6f));
-                // the axe's name stands to its right, clear of the head beside it
-                if (m.id != "hearth") (name.PixelOffset, name.Align) = (new Vector2(12, -26), TextAlignmentOptions.Left);
                 // where heads stand close, it goes under our line, clear of them
-                tallPlaces.Add((name, m.id == "hearth" ? new Vector2(27, -74) : new Vector2(38, -60), m.id == "hearth" ? TextAlignmentOptions.Left : TextAlignmentOptions.Center,
-                    name.PixelOffset, name.Align));
+                tallPlaces.Add((name, m.id == "hearth" ? new Vector2(27, -74) : new Vector2(34, -57), TextAlignmentOptions.Left, name.PixelOffset, name.Align));
             }
 
             foreach (LabelSpec l in labels) ctx.Labels.Add(l);
@@ -125,7 +129,13 @@ namespace Why
         void Trunk()
         {
             var level = new List<LinePoint>();
-            foreach (double ya in Steps(SplitYearsAgo, 0, 60)) level.Add(new LinePoint(At(ya, GraphStyle.LifeY, 0), Fade(PeoplesData.Green, 0.42f), 1.8f, 0, 0.7f));
+            foreach (double ya in Steps(SplitYearsAgo, 0, 60))
+            {
+                Vector3 p = At(ya, GraphStyle.LifeY, 0);
+                if (level.Count % 4 == 0) way.Add((p, level.Count > 0, false));
+                level.Add(new LinePoint(p, Fade(PeoplesData.Green, 0.42f), 1.8f, 0, 0.7f));
+            }
+
             lines.AddPolyline(level, PeoplesData.IdBase, 1);
             labels.Add(Text("Chimpanzees and bonobos", At(8.6e5, GraphStyle.LifeY, 0), new Vector2(0, 11), TextAlignmentOptions.Left, 14, 5, DimGreenText));
 
@@ -133,6 +143,7 @@ namespace Why
             foreach (double ya in Steps(WindowOld, 0, 320))
             {
                 Vector3 p = At(ya, data.TrunkHeight(ya), 0);
+                if (core.Count % 8 == 0) way.Add((p, core.Count > 0, true));
                 Color c = PeoplesData.TierColor(ya);
                 core.Add(new LinePoint(p, Fade(Color.Lerp(c, Color.white, 0.10f), 1), 4.6f, 0, 1.3f));
             }
@@ -166,8 +177,11 @@ namespace Why
                 volume.With = name; // a size does not stand alone, without whose it is
                 Sign(name, s, id, labels);
                 Sign(volume, s, id, labels);
-                // on a tall screen the last two stand side by side at the frame's edge, and lines end over the first of Homo
-                float right = ours ? 34 : s.id == "neanderthal" ? 22 : s.id == "floresiensis" ? 30 : s.id == "habilis" ? -30 : 0;
+                // over its crown the splinters run: the name stands above them, to the left of where they rise; beside another one two of them end
+                if (s.id == "habilis") name.PixelOffset = new Vector2(-44, 42);
+                if (s.id == "erectus") name.PixelOffset = new Vector2(14, 15);
+                // on a tall screen the last two stand side by side at the frame's edge, and lines rise over the first of Homo
+                float right = ours ? 34 : s.id == "neanderthal" ? 22 : s.id == "floresiensis" ? 30 : s.id == "habilis" ? -25 : 0;
                 if (right != 0) tallPlaces.Add((name, new Vector2(right, 15), TextAlignmentOptions.Right, name.PixelOffset, name.Align));
                 // over their crowns the splinters run: the name stands clear above them
                 if (s.id == "erectus") tallPlaces.Add((name, new Vector2(26, 42), TextAlignmentOptions.Right, name.PixelOffset, name.Align));
@@ -188,8 +202,9 @@ namespace Why
                 }
                 else if (s.label == "above")
                 {
-                    name.Align = TextAlignmentOptions.Center;
-                    name.PixelOffset = new Vector2(6, 16);
+                    // (away from the face before it)
+                    name.Align = TextAlignmentOptions.Left;
+                    name.PixelOffset = new Vector2(-4, 16);
                 }
 
                 Sign(name, s, id, s.small > 0 ? closeLabels : lineNames);
@@ -236,7 +251,7 @@ namespace Why
                 Vector3 p = At(ya, Mathf.Lerp(from.x, y, e), Mathf.Lerp(from.y, s.lane, e));
                 bool known = ya <= s.start;
                 var faint = new LinePoint(p, Fade(PeoplesData.Green, 0.34f), 1.5f, 0, 0.8f);
-                if (i % 4 == 0) way.Add((p, i > 0));
+                if (i % 4 == 0) way.Add((p, i > 0, false));
                 if (!known || life.Count == 0) link.Add(faint);
                 if (known) life.Add(new LinePoint(p, Fade(PeoplesData.Green, 0.85f), 2.4f, 0, 0.95f));
             }
@@ -518,7 +533,7 @@ namespace Why
             }
         }
 
-        /// <summary>Where the splinters' lines run on screen.</summary>
+        /// <summary>Where our line and the splinters' run on screen.</summary>
         void LayWay(Camera cam)
         {
             if (warped != GraphWarp.Version)
@@ -536,13 +551,24 @@ namespace Why
             }
         }
 
-        /// <summary>Whether a line runs through letters.</summary>
+        /// <summary>Whether a line runs through letters or close by them, or ends at them with its ember.</summary>
         bool Struck(Rect letters)
         {
+            float px = LabelSystem.UiScale;
+            Rect near = Around(letters, LineAirPx * px), off = Around(letters, OursAirPx * px), at = Around(letters, EmberAirPx * px);
             for (int i = 1; i < wayScreen.Length; i++)
-                if (way[i].joined && Meet(wayScreen[i - 1], wayScreen[i], letters)) return true;
+            {
+                if (way[i].joined && Meet(wayScreen[i - 1], wayScreen[i], way[i].ours ? off : near)) return true;
+                if (way[i].joined && (i + 1 == wayScreen.Length || !way[i + 1].joined) && at.Contains(wayScreen[i])) return true;
+            }
+
             return false;
+
+            static Rect Around(Rect r, float by) => new Rect(r.x - by, r.y - by, r.width + 2 * by, r.height + 2 * by);
         }
+
+        /// <summary>So far letters keep from a line, from our own broad one, and from the ember at the end of one (px at 1080p).</summary>
+        const float LineAirPx = 2, OursAirPx = 10, EmberAirPx = 9;
 
         /// <summary>Whether a straight piece of line runs through a box: their extents overlap, and the box has corners on both sides of it.</summary>
         static bool Meet(Vector2 a, Vector2 b, Rect r)

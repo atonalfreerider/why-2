@@ -49,12 +49,15 @@ namespace Why.Laws
             /// <summary>Equations by law, or by "form:" and kind: middle, size, whiteness, how far along the root, which way leads there.</summary>
             public Dictionary<string, float[]> eqs = new Dictionary<string, float[]>();
 
-            /// <summary>The twig of every law that is not on the stem itself: whiteness at both ends, how far along the root, which way, its points.
-            /// A law with a twig and no equation is a bare one.</summary>
+            /// <summary>The twig of every written law that is not on the stem itself: whiteness at both ends, how far along the root, which way, its points.</summary>
             public Dictionary<string, float[]> twigs = new Dictionary<string, float[]>();
 
             /// <summary>Names under the equations: place, size, side (-1 ends there, 0 middle, 1 begins there), words on the first of two lines.</summary>
             public Dictionary<string, float[]> names = new Dictionary<string, float[]>();
+
+            /// <summary>By kind, where more of its laws are known than the picture has room for, the words that say so: the same, then how many, how far along the
+            /// root, and which way leads there.</summary>
+            public Dictionary<string, float[]> more = new Dictionary<string, float[]>();
 
             /// <summary>The questions and "bang": the same, and whiteness.</summary>
             public Dictionary<string, float[]> words = new Dictionary<string, float[]>();

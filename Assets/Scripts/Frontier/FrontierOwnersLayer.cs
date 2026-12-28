@@ -49,7 +49,7 @@ namespace Why.Frontier
         Pick hovered;
 
         /// <summary>How bright the lights are and will be, their billions round them, the thread of a pick, and how much of today is left in the year shown.</summary>
-        float shown, goal, dust, thread, today = 1;
+        float shown, goal, dust, thread, grey, today = 1;
 
         /// <summary>
         /// The lights without a name share two picks: one goes to the light nearest the pointer, the other stands by, for the one
@@ -414,6 +414,8 @@ namespace Why.Frontier
                 for (int i = 0; i < sky.Owners.Count; i++) Light(i);
             }
 
+            // gold is for what the question asks about: under power, attention and the future who owns most fades to grey, but for those who are watched as well
+            grey = Mathf.MoveTowards(grey, FrontierState.Lens is Lens.People or Lens.Money ? 0 : 1 - real, step);
             float want = Mathf.Lerp(Bright[(int)FrontierState.Lens], 1, real) * today * FrontierSky.Near;
             if (goal != want) sky.Dark.Stale();
             goal = want;
@@ -445,6 +447,8 @@ namespace Why.Frontier
             glowMaterial.SetFloat(FrontierSky.AlphaId, shown);
             speckMaterial.SetFloat(FrontierSky.DustId, dust);
             glowMaterial.SetFloat(FrontierSky.DustId, dust);
+            speckMaterial.SetFloat(FrontierSky.GreyId, grey);
+            glowMaterial.SetFloat(FrontierSky.GreyId, grey);
             FrontierFlows.SetAlpha(needleMaterial, shown * real);
             FrontierFlows.SetAlpha(threadMaterial, thread * (1 - real));
         }
@@ -1015,7 +1019,7 @@ namespace Why.Frontier
             (twice, sent) = (false, null);
         }
 
-        public static readonly int AlphaId = Shader.PropertyToID("_Alpha"), DustId = Shader.PropertyToID("_Dust");
+        public static readonly int AlphaId = Shader.PropertyToID("_Alpha"), DustId = Shader.PropertyToID("_Dust"), GreyId = Shader.PropertyToID("_Grey");
 
         /// <summary>A material of FrStars.shader: 0 specks, 1 glows, 2 mist.</summary>
         public static Material Material(string name, int kind, Color color, Lights lights, bool followers = false)

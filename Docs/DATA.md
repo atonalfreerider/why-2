@@ -17,7 +17,7 @@ modeled, not measured; the graph is an education tool about cause and effect, no
 * `items` are the bands of the red layer. `rank` orders them radially (0 = innermost = Earth). Bands with
   `inPath` form our lineage, nested through `parent`: universe -> Laniakea Supercluster -> Virgo
   Supercluster -> Local Group -> Milky Way -> solar nebula -> Sun -> Earth.
-* `sizeM` (diameter, metres) says on which shell of space a body stands, and with `massKg` its density: its matter minus
+* `sizeM` (diameter, metres) says at which size of space a body stands, and with `massKg` its density: its matter minus
   what formed out of it, over its volume minus theirs, from about 3x10^30 atoms/m^3 for Earth to 2x10^5 between the
   stars and ~0.3 between the galaxies. The bodies' cards quote it.
 * `bound: false` marks structures gravity does not hold together (superclusters, the universe). In the picture gravity
@@ -26,12 +26,14 @@ modeled, not measured; the graph is an education tool about cause and effect, no
 * Where a size stands at a time is the law of space (`Scripts/Matter/SpaceLaw.cs`). Our own line always has the size of
   our own place: everything we can see at the first light (380,000 years after the Big Bang), the Earth (1.27x10^7 m
   across) when it forms 4.54 billion years ago, a person when people begin 2.8 million years ago, evenly along the clock
-  between them. The shell of a size leaves the line when the line has that size and then swings outward exponentially.
+  between them. The blade of a size leaves the line when the line has that size, runs with it at first, then turns over
+  and bends outward and back, exponentially.
 * What gravity does not hold also grows by the measured scale factor: a flat Lambda-CDM universe (Omega_Lambda 0.69,
   1/H0 = 14.4 Gyr). It leaves out radiation, which still counted at the first light: by it space has grown 1,275 times
   since, measured are about 1,090 (0.07 powers of ten apart). The texts say 1,100.
 * **Measured:** the sizes, masses and dates in this file and the scale factor. **Chosen for the picture:** how fast it
-  closes in on us between those moments, how far a shell swings, the sizes our line has at the ends of the views Cosmos,
+  closes in on us between those moments, how far a blade runs with us and how far it bends back, the sizes our line has at
+  the ends of the views Cosmos,
   Stars and Early Earth (`SpaceLaw.Of`), and how large the bodies are drawn (`MatterBodiesLayer.Spots`).
 * `epochs` are cosmic and geologic markers (Big Bang ... Chicxulub impact).
 * Sources: Planck 2018; Tully et al. 2014 (*The Laniakea supercluster of galaxies*, Nature);
@@ -262,7 +264,7 @@ Written by scripts in `Tools/laws` as finished text and finished places: the app
 |---|---|---|---|
 | `laws.json` | `export.py` | 255 laws: name, formula, one sentence, how surely it holds (law, rule, model, conjecture, fell), what it was asked, what it said and what was measured, its curve, its kin of the same shape, how it did when the clock was set back (`clocks`); which rule in which view (`views`), which works on which arc (`steps`) | `eras/*.py`: every law is a function that runs; 251 have a number somebody measured, with its source ([laws/README.md](../Tools/laws/README.md)). How surely a law holds and what shape it has: **judged** |
 | `formulas-0.png`, `formulas-1.png`, `formulas.json` | `plates.py` | Every formula as a picture, and where on it each one lies | Drawn from the TeX in `eras/*.py`; run it again when a formula changes, before `export.py` |
-| `shapes.json` | `shapes.py` | E8 as its Coxeter plane shows it (eight rings of thirty points, 6,720 edges), and seventeen layouts, for wide and tall screens: where the equation of each kind and law stands, its twig, its stem, its name | E8 **computed**; the layouts worked out from the size of every equation (`formulas.json`): nothing touches anything (`--check`), `--draw` draws them |
+| `shapes.json` | `shapes.py` | E8 as its Coxeter plane shows it (eight rings of thirty points, 6,720 edges), and eighteen layouts, for wide and tall screens: where the equation of each kind stands and the plain words under it, the equations of its laws as far as there is room and the words that count the rest, their twigs, stems and names | E8 **computed**; the layouts worked out from the size of every equation (`formulas.json`): nothing touches anything (`--check`), `--draw` draws them |
 | `clocks.json` | `clock/export.py` | 39 cases in which the clock was set back: what was known, what each law and the simple guesses said, what came, why the nearest was the nearest; which law of the book each voice is (`book`), from where `laws.json` takes its `clocks`: write this file first | Scores **measured** ([clock/RESULT.md](../Tools/laws/clock/RESULT.md)); the reasons are ours |
 | `today.json` | `today/export.py` | 522 forecasts locked on 27 December 2026: 29 leaders, 44 firms and their chiefs, the ten richest, 29 states | Counted from past cases ([today/README.md](../Tools/laws/today/README.md)); the word of a reading model stands beside it and has no weight. Its China is the UN's, without Hong Kong and Macao; "What next" and the map count these with it |
 

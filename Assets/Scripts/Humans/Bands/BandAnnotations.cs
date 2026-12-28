@@ -156,19 +156,21 @@ namespace Why.Humans.Bands
             /// <summary>The first measure's place over the time axis, and over the streams' outer edge for a view with no room there.</summary>
             public Vector3 MeasureOnAxis, MeasureOverStreams;
 
-            public void PlaceMeasure(bool over)
+            public void PlaceMeasure(bool tall, string view)
             {
                 if (Measure.Count == 0) return;
+                bool all = view == "civilizations", over = tall && all;
                 Measure[0].Data = over ? MeasureOverStreams : MeasureOnAxis;
-                Measure[0].PixelOffset = over ? new Vector2(-30, 60) : new Vector2(0, MeasureOverAxis);
+                // (with all streams in view the one of the United States dips toward the axis just there)
+                Measure[0].PixelOffset = over ? new Vector2(-30, 60) : new Vector2(all ? -46 : 0, MeasureOverAxis);
             }
 
-            /// <summary>Stands WEST beside its end of the axis, or under it on a tall screen, which ends there.</summary>
-            public void PlaceWest(bool tall) => Axis[0].PixelOffset = tall ? UnderWestEnd : ByWestEnd;
+            /// <summary>Stands WEST beside its end of the axis, or under it on a tall screen, which ends there: in the modern era under time's own line as well, which runs close to that end.</summary>
+            public void PlaceWest(bool tall, string view) => Axis[0].PixelOffset = !tall ? ByWestEnd : view == "modern" ? UnderTime : view == "present" ? ByThePost : UnderWestEnd;
         }
 
         /// <summary>WEST's places at its end of the axis (px at 1080p): clear of the time axis, which ends right there.</summary>
-        static readonly Vector2 ByWestEnd = new Vector2(47, -10), UnderWestEnd = new Vector2(-20, -40);
+        static readonly Vector2 ByWestEnd = new Vector2(47, -10), UnderWestEnd = new Vector2(-20, -40), UnderTime = new Vector2(-20, -63), ByThePost = new Vector2(26, -70);
 
         const double Tier1Share = 0.12;
 
@@ -293,7 +295,7 @@ namespace Why.Humans.Bands
                         Align = TextAlignmentOptions.Left,
                         PixelOffset = DoorMark,
                         Fallbacks = DoorFallbacks,
-                        Glance = 3,
+                        Glance = FirstGlance.Rank("The present"),
                         OnClick = () => GraphRoot.Instance.Focus("frontier")
                     }, false);
                 }
@@ -370,7 +372,7 @@ namespace Why.Humans.Bands
             }
 
             labels.Edge.RemoveRange(0, ends.Length);
-            labels.PlaceWest(false);
+            labels.PlaceWest(false, null);
         }
 
         /// <summary>A state's name for a tall screen: on the end of its band.</summary>

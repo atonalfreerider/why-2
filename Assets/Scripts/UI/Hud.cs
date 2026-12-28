@@ -95,18 +95,53 @@ namespace Why.UI
         HudHelp help;
         HudViews views;
 
-        static string said;
+        static Hud current;
+        static object speaker;
+        static string said, leadsTo;
+        static Action leads;
         static int sheetFrame = -9;
         readonly EscapeShield escape = new EscapeShield();
 
-        /// <summary>A sentence that stands under the view's name in place of its own, while a part of the view is looked at more closely
-        /// (null: the view's own).</summary>
-        public static void Say(string sentence) => said = sentence;
+        /// <summary>While a part of a view is looked at more closely: a sentence that stands under the view's name in place of its own, and under that a word that leads
+        /// back to the whole. Without either, who spoke falls silent (and only who spoke last does).</summary>
+        public static void Say(object who, string sentence, string to = null, Action back = null)
+        {
+            if (sentence == null && to == null)
+            {
+                if (speaker != who) return;
+                speaker = null;
+            }
+            else speaker = who;
+
+            said = sentence;
+            leadsTo = to;
+            leads = back;
+        }
+
+        /// <summary>The camera has come near to one thing of the open view, by a click on it: what it is stands under the view's name, and the word there, Escape and
+        /// Backspace lead back to the whole view.</summary>
+        public static void Near(string sentence)
+        {
+            Hud hud = current;
+            if (hud == null || !Universe || FrontierShown || hud.aside) return;
+            hud.near = true;
+            Say(hud, sentence, hud.titleName, hud.goBack);
+        }
+
+        bool near;
+        Action goBack;
+        FrontierWord back;
+
+        void GoBack()
+        {
+            if (!near || root.CurrentPreset == null) return;
+            root.Focus(root.CurrentPreset);
+        }
 
         /// <summary>A sheet (the help, the ways to see) is open, or was closed just now: the keys and clicks are its own.</summary>
         public static bool SheetUp => Time.frameCount - sheetFrame <= 1;
 
-        string saidShown;
+        string saidShown, leadsShown;
         HudStats stats;
 
         Vector2 laidOutSize, brandSize;
@@ -147,6 +182,8 @@ namespace Why.UI
         public override void Init(GraphRoot graphRoot)
         {
             root = graphRoot;
+            current = this;
+            goBack = GoBack;
             hudCanvas = UiFactory.CreateCanvas("Hud", SortingOrder, transform);
             canvasRect = (RectTransform)hudCanvas.transform;
             RectTransform content = UiFactory.Rect(canvasRect, "Content").Fill();
@@ -192,6 +229,8 @@ namespace Why.UI
             escape.Drop();
             if (root != null) root.FocusChanged -= OnFocusChanged;
             HelpOpen = false;
+            if (current == this) current = null;
+            Say(this, null);
         }
 
         // ------------------------------------------------------------------ building
@@ -230,10 +269,11 @@ namespace Why.UI
 
             presetSubtitle = UiFactory.Text(block, "Subtitle", "", HudKit.SizeBody, GraphStyle.Text);
             presetSubtitle.overflowMode = TextOverflowModes.Ellipsis;
+            if (Universe) back = new FrontierWord(block, "Back", "", SentenceSize, Color.Lerp(GraphStyle.TextDim, GraphStyle.Text, 0.4f), () => leads?.Invoke()) { Reach = 8 };
             SizeTitle();
             LayoutTitle();
 
-            titleFade = new UiFade(block.gameObject, 0, 2.5f, false);
+            titleFade = new UiFade(block.gameObject, 0, 2.5f, true);
         }
 
         /// <summary>The economy's scene on an upright screen: its names are longer than the room beside the buttons, so the name may
@@ -293,8 +333,22 @@ namespace Why.UI
 
             float width = Mathf.Max(brandSize.x, Mathf.Max(title, sub.x)) + 2 * TitlePad;
             float height = TitlePad + (subtitled ? row + sub.y : titleRow + titleHeight + titleExtra) + TitlePad;
+            if (back != null)
+            {
+                back.Show(leadsTo != null);
+                if (leadsTo != null)
+                {
+                    back.Text.text = "\u2039  " + leadsTo;
+                    back.Place(TitlePad, height + 0.5f * BackHigh - TitlePad + 2);
+                    height += BackHigh;
+                }
+            }
+
             titleBlock.sizeDelta = new Vector2(Mathf.Ceil(Mathf.Min(width, wide + 2 * TitlePad)), Mathf.Ceil(height));
         }
+
+        /// <summary>The room of the word that leads back to the whole view.</summary>
+        const float BackHigh = 28;
 
         /// <summary>A line of its own for the view's time stands this much closer to the name, and this far over the sentence.</summary>
         const int WhenRise = 3, WhenRow = 21;
@@ -548,11 +602,14 @@ namespace Why.UI
                 FollowTier();
             }
 
-            if (said != saidShown)
+            if (said != saidShown || leadsTo != leadsShown)
             {
                 saidShown = said;
+                leadsShown = leadsTo;
                 LayoutTitle();
             }
+
+            back?.Tick(dt);
 
             titleFade.Tick(dt);
             presetFade.Tick(dt);
@@ -606,10 +663,13 @@ namespace Why.UI
             if (!tour && (kb.hKey.wasPressedThisFrame || (kb.slashKey.wasPressedThisFrame && (!Universe || kb.shiftKey.isPressed)))) help.Toggle();
             if (kb.f3Key.wasPressedThisFrame) stats.Toggle();
             if (kb.gKey.wasPressedThisFrame && !GraphScene.IsEconomy && !GraphScene.IsPersonal) probing = !probing;
-            if (kb.escapeKey.wasPressedThisFrame)
+            if (kb.escapeKey.wasPressedThisFrame || near && kb.backspaceKey.wasPressedThisFrame)
             {
+                // one step back at a time: the sheet, the card a tap holds, the thing one has come near to
                 if (help.Open) help.Show(false);
-                else if (!tour)
+                else if (tour || SpacePointer.LetGo()) return;
+                else if (near) GoBack();
+                else
                 {
                     ClearFocus();
                     Frontier.FrontierBody.Whole();
@@ -671,6 +731,8 @@ namespace Why.UI
                 : GraphWarp.ToWorld(data.x, data.y, data.z, GraphWarp.Target);
             pose.Distance = Mathf.Max(pose.Distance * FocusZoom, Mathf.Min(pose.Distance, FocusMinDistance));
             root.Rig.FlyTo(pose, FocusSeconds);
+            SpacePointer.LetGo();
+            Near(hasAnchor && !string.IsNullOrEmpty(anchor.Blurb) ? anchor.Blurb : null);
         }
 
         /// <summary>
@@ -687,6 +749,10 @@ namespace Why.UI
         void OnFocusChanged(ViewPreset preset)
         {
             if (preset != null && preset.Id != GraphRoot.Frontier) views?.Forget();
+            // what was picked in one view is let go in the next, and on the way back to the whole of the same one
+            ClearFocus();
+            near = false;
+            Say(this, null);
             if (!loaded || preset == null) return;
             EaseIntoFrontier(preset);
             presetBar?.SetActive(preset);
@@ -876,6 +942,7 @@ namespace Why.UI
                     canvasSize.y / Mathf.Max(root.Rig.Cam.pixelHeight, 1)))
                 : screen / Mathf.Max(overlay.scaleFactor, 1e-4f);
 
+            Rect thing = default;
             ViewPreset preset = presetBar != null && presetFade.Shown ? presetBar.HoveredPreset : null;
             if (preset != null)
             {
@@ -897,6 +964,7 @@ namespace Why.UI
             else if (!help.Open && !root.TourActive && !(Universe && Underway) && TryHoveredAnchor(out LabelSpec label, out Anchor anchor))
             {
                 tooltip.ShowAnchor(label, anchor, label.Text);
+                if (!PointerInput.IsXr) thing = root.Labels.Where(label);
             }
             else if (probing && !help.Open && TryProbe(screen, out string heading, out string metaText, out string body))
             {
@@ -907,7 +975,8 @@ namespace Why.UI
                 tooltip.Hide();
             }
 
-            tooltip.Tick(pointer, canvasSize, dt);
+            float unit = Mathf.Max(overlay.scaleFactor, 1e-4f);
+            tooltip.Tick(pointer, canvasSize, dt, new Rect(thing.position / unit, thing.size / unit));
         }
 
         /// <summary>

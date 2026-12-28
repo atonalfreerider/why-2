@@ -26,8 +26,10 @@ namespace Why.Director
     /// the viewer to do something waits for them. A stop's cues step its view through states of its own as
     /// the narration names them. The tour is loaded and validated one frame after the graph has loaded.
     ///
-    /// On a portrait screen the popup is a full-width sheet docked at the bottom (or at the top when the
-    /// anchor sits low), and anchors are framed a little above the middle so the sheet rarely has to move.
+    /// On a portrait screen the popup is a full-width sheet docked at the bottom (at the top only where the
+    /// anchor would lie under it), and anchors are framed a little above the middle. The whole graph stands
+    /// still there from stop to stop, between the pictures at the top and the sheet, and the arrow is a short
+    /// one out of the dark beside its goal.
     /// When the screen flips orientation mid-tour, the current stop is re-framed and the panel re-placed.
     /// </summary>
     [GraphScenes(GraphScene.Why, GraphScene.Economy)]
@@ -105,16 +107,14 @@ namespace Why.Director
         string captionLine, captionBroken; // in one line, and in two for where one has no room beside the ring
         bool captionTwo;
 
-        /// <summary>The ring at the arrow's tip as a block that moves the graph's labels aside (LabelSystem.MoveAside) while it shows.</summary>
+        /// <summary>The ring at the arrow's tip as a block that moves the graph's labels aside (LabelSystem.MoveAside) while it shows; the arrow itself does so by <see cref="ArrowInTheWay"/>.</summary>
         RectTransform ringKeepOut;
 
-        /// <summary>Blocks along the arrow and on its small rings that move names aside, where the step asks it: on a tall
-        /// screen, and where the arrow bends over the picture (<see cref="TourStep.Arrow"/>).</summary>
-        readonly List<RectTransform> clears = new List<RectTransform>();
+        /// <summary>How broad the arrow is with its head, and a little (canvas units).</summary>
+        const float ArrowBreadth = 16f;
 
-        readonly List<Vector2> arrowLine = new List<Vector2>();
+        /// <summary>The arrow leaves its card over the top of it, where a straight one would run through what the stop shows (<see cref="TourStep.Arrow"/>).</summary>
         bool targetOverTop, arrowOverTop;
-        int cleared;
 
         // the step's own arrow caption, and the one the arrow shows (switched with the target while it is invisible)
         string targetCaption, arrowCaption;
@@ -354,6 +354,7 @@ namespace Why.Director
             ringKeepOut.sizeDelta = Vector2.one * 2f * (AttentionArrow.RingRadius + 2f);
             ringKeepOut.gameObject.SetActive(false);
             LabelSystem.MoveAside(ringKeepOut);
+            root.Labels.Obstacles.Add(ArrowInTheWay);
             caption = UiFactory.Text(layer, "Caption", "", CaptionSize, GraphStyle.Text, TextAlignmentOptions.MidlineLeft);
             caption.textWrappingMode = TextWrappingModes.NoWrap;
             caption.rectTransform.anchorMin = caption.rectTransform.anchorMax = Vector2.zero;
@@ -416,11 +417,14 @@ namespace Why.Director
             GoTo(-1);
         }
 
-        /// <summary>Leaves the tour where it is; the viewer keeps the current view.</summary>
+        /// <summary>Leaves the tour where it is; the viewer keeps the current view. The whole graph, which had moved over for the card, goes back to its own
+        /// place.</summary>
         public void ExitTour()
         {
             if (!active) return;
             active = false;
+            if (stoodAside) root.Rig.FlyTo(root.CurrentPreset.Pose(), 0.8f);
+            stoodAside = false;
             root.TourActive = false;
             root.AllowPresetKeys = savedPresetKeys;
             Highlighter.Clear();
@@ -545,17 +549,20 @@ namespace Why.Director
 
         void RefreshTransport()
         {
-            string status = autoplay ? (Waits ? "Take your time  \u00B7  Next to go on" : "Autoplay  \u00B7  P to pause")
-                : pausedByViewer ? "Exploring  \u00B7  P to resume"
-                : "Paused  \u00B7  P to resume";
-            if (narrator != null && narrator.Muted) status += "  \u00B7  muted (M)";
+            // (a screen for fingers has no keys to name)
+            bool keys = !ScreenLayout.IsPortrait;
+            string status = autoplay ? Waits ? "Take your time  \u00B7  Next to go on" : keys ? "Autoplay  \u00B7  P to pause" : "Plays by itself"
+                : (pausedByViewer ? "Exploring" : "Paused") + (keys ? "  \u00B7  P to resume" : "");
+            if (narrator != null && narrator.Muted) status += keys ? "  \u00B7  muted (M)" : "  \u00B7  muted";
             panel.SetTransport(autoplay, status);
         }
 
         void OnFocusChanged(ViewPreset preset)
         {
             // someone else re-scaled the graph while the tour runs: let the viewer look around
-            if (active && !focusing && autoplay) SetAutoplay(false, true);
+            if (!active || focusing) return;
+            stoodAside = false;
+            if (autoplay) SetAutoplay(false, true);
         }
 
         /// <summary>
@@ -656,7 +663,7 @@ namespace Why.Director
                            ? $"{steps.Count} stops through the economy of the United States, from 1946 to this year, about {minutes} minutes. "
                            : $"{steps.Count} stops through 13.8 billion years of cause and effect, about {minutes} minutes. ") +
                        "The narration moves on by itself; move the camera at any time to pause and look around.",
-                Footnote = GraphScene.IsEconomy
+                Footnote = ScreenLayout.IsPortrait ? null : GraphScene.IsEconomy
                     ? "Space or \u2192 next      \u2190 back      P pause      Esc leave"
                     : "Space or \u2192 next      \u2190 back      P pause      M mute      Esc leave",
                 PrimaryLabel = "Begin",
@@ -816,6 +823,7 @@ namespace Why.Director
                     ? explore + ": scroll to zoom, right-drag to orbit, the number keys to change the " +
                       "view. Comma and period change the year the land opens; click a player or a lifeline to look " +
                       "inside it. H lists every control; T takes the tour again."
+                    : ScreenLayout.IsPortrait ? explore + ": tap what you want to know."
                     : explore + ": scroll to come closer, right-drag to turn, C for every view, H for every key."),
                 PrimaryLabel = economy ? "Explore" : "Into the present",
                 Primary = economy ? (System.Action)ExitTour : ContinueIntoPresent,
@@ -833,6 +841,7 @@ namespace Why.Director
         {
             canvasPoint = Vector2.zero;
             aboveSheet = false;
+            stoodAside = false;
             focusing = true;
             root.Focus(preset, TransitionSeconds);
             focusing = false;
@@ -863,8 +872,11 @@ namespace Why.Director
             }
 
             Vector3 world = anchor.WorldUnder(preset.Warp());
-            bool wholeGraph = preset.Polar && preset.PolarArc < 0;
-            if (preset.Polar || preset.FixedTarget.HasValue || ScreenLayout.IsPortrait)
+            // a stop that comes close, turns the picture or has a framing of its own keeps it; else the whole graph stands upright by one rule
+            bool wholeGraph = preset.Polar && preset.PolarArc < 0, close = step != null && (step.Closer > 0 || !string.IsNullOrEmpty(step.CloseOnKey)),
+                stands = wholeGraph && ScreenLayout.IsPortrait && !close && !turned && tall == null;
+            if (stands) pose = Upright(preset, pose);
+            else if (preset.Polar || preset.FixedTarget.HasValue || ScreenLayout.IsPortrait)
             {
                 pose.Target = Vector3.Lerp(pose.Target, world, wholeGraph ? WholeGraphFraming : AnchorFraming);
             }
@@ -875,15 +887,16 @@ namespace Why.Director
                 pose.Target += along * (AnchorFraming * Vector3.Dot(world - pose.Target, along));
             }
 
-            if (step != null && (step.Closer > 0 || !string.IsNullOrEmpty(step.CloseOnKey)))
+            if (close)
             {
                 // the view's own framing would keep it too small to read, or look past it: centre on it, and come close
                 pose.Target = Anchors.TryGet(step.CloseOnKey, out Anchor on) ? on.WorldUnder(preset.Warp()) : world;
                 if (step.Closer > 0) pose.Distance *= step.Closer;
             }
 
+            stoodAside = wholeGraph && !close;
             Camera cam = root.Rig.Cam;
-            if (ScreenLayout.IsPortrait) pose.Target += PortraitLift(pose, cam.fieldOfView, PortraitAnchorLift);
+            if (ScreenLayout.IsPortrait && !stands) pose.Target += PortraitLift(pose, cam.fieldOfView, PortraitAnchorLift);
             if (tall != null) Stand(ref pose, tall);
             root.Rig.FlyTo(pose, TransitionSeconds);
 
@@ -910,6 +923,21 @@ namespace Why.Director
             if (step.Pitch.HasValue) pose.Pitch = step.Pitch.Value;
             if (step.Distance.HasValue) pose.Distance *= step.Distance.Value / preset.Distance;
             return step.Yaw.HasValue || step.Pitch.HasValue || step.Distance.HasValue;
+        }
+
+        /// <summary>The stop shows the whole graph, moved over for its card, and no hand has moved it since.</summary>
+        bool stoodAside;
+
+        /// <summary>The highest thing the stops speak of in the whole graph on a portrait screen, as the view's own pose has it: so far over the middle, in halves of the screen's width.</summary>
+        const float WholeGraphTop = 1.2f;
+
+        /// <summary>The whole graph on a portrait screen: from now up to its highest icon between the sheet and the pictures.</summary>
+        static CameraPose Upright(ViewPreset preset, CameraPose pose)
+        {
+            float high = UiFactory.CanvasSize.y;
+            PanelPlacement.ViewportUnderPose(pose, CameraRig.FieldOfView, ScreenLayout.Aspect, GraphWarp.ToWorld(DeepTime.NowArc, 0, 0, preset.Warp()), out Vector2 now);
+            (float from, float to) = PanelPlacement.PortraitBand(high);
+            return ViewPreset.Refit(pose, new Vector2(2 * now.y - 1, WholeGraphTop * ScreenLayout.Aspect), new Vector2(2 * from / high - 1, 2 * to / high - 1));
         }
 
         /// <summary>
@@ -1000,6 +1028,7 @@ namespace Why.Director
         void TickAutoplay(float dt)
         {
             stepAge += dt;
+            if (root.Rig.UserActive) stoodAside = false;
             // on a screen, steering the camera or working another panel (a picker, a form) pauses the tour to explore;
             // in a headset you move all the time (the world is in your hands), so only the menu's pause stops it
             if (autoplay && !Xr.XrSession.Active && (root.Rig.UserActive || ClickedOtherPanel())) SetAutoplay(false, true);
@@ -1107,7 +1136,15 @@ namespace Why.Director
                 tip = Project(cam, arrowTarget.World, scale, size, out bool clamped, out Vector2 offscreenDir);
                 Rect panelRect = panel.CanvasRect(scale);
                 Vector2 start = PanelPlacement.EdgePoint(panelRect, tip, 10f, out Vector2 outward);
-                if (arrowOverTop && !ScreenLayout.IsPortrait)
+                if (ScreenLayout.IsPortrait)
+                {
+                    if (!clamped)
+                    {
+                        outward = -FromTheDark(cam, arrowTarget);
+                        start = tip - outward * PanelPlacement.PortraitArrow;
+                    }
+                }
+                else if (arrowOverTop)
                 {
                     start = new Vector2(Mathf.Clamp(tip.x, panelRect.xMin + 28, panelRect.xMax - 28), panelRect.yMax + 10);
                     outward = Vector2.up;
@@ -1120,14 +1157,12 @@ namespace Why.Director
                 ringKeepOut.anchoredPosition = tip;
                 if (ringKeepOut.gameObject.activeSelf == clamped) ringKeepOut.gameObject.SetActive(!clamped);
                 float captionAlpha = alpha * Smooth(Mathf.InverseLerp(0.5f, 1f, arrowReveal));
-                PlaceCaption(tip, clamped, offscreenDir, captionAlpha, size);
+                PlaceCaption(start, outward, tip, clamped, offscreenDir, captionAlpha, size);
+                if (captionAlpha > 0.5f && captionWidth > 0) Said(true);
                 KeepPanelClear(panelRect, tip, clamped, size);
-                // the picture's own name steps aside while the arrow says it
-                root.Labels.SaidElsewhere(arrowTarget.Key, captionLine);
             }
             else
             {
-                root.Labels.SaidElsewhere(null, null);
                 arrow.ClearArrow(alpha);
                 if (ringKeepOut.gameObject.activeSelf) ringKeepOut.gameObject.SetActive(false);
                 SetCaptionAlpha(0);
@@ -1155,7 +1190,6 @@ namespace Why.Director
             }
 
             arrow.Animate(dt);
-            ClearNames();
         }
 
         static Rect Grown(Rect r, float by) => Rect.MinMaxRect(r.xMin - by, r.yMin - by, r.xMax + by, r.yMax + by);
@@ -1166,48 +1200,10 @@ namespace Why.Director
             return new Rect(rt.anchoredPosition - Vector2.Scale(rt.pivot, rt.sizeDelta), rt.sizeDelta);
         }
 
-        /// <summary>Once the arrow has grown out and the camera stands, the names under it and under its small rings move
-        /// aside (LabelSystem.MoveAside), on a tall screen or where the step bends it over the picture.</summary>
-        void ClearNames()
-        {
-            int n = 0;
-            if ((ScreenLayout.IsPortrait || arrowOverTop) && arrowReveal >= 1 && !root.Rig.Flying)
-            {
-                arrow.Path(arrowLine);
-                foreach (Vector2 p in arrowLine) Clear(n++, p);
-                foreach (Vector3 m in arrow.Markers) Clear(n++, m);
-            }
-
-            // under the last card of a tall screen a country's name must not end against the screen's side
-            if (ScreenLayout.IsPortrait && index >= steps.Count && !root.Rig.Flying)
-            {
-                Vector2 on = CanvasSize;
-                Clear(n++, new Vector2(on.x - 6, on.y / 2), 12, on.y);
-            }
-
-            for (int i = n; i < cleared; i++) clears[i].gameObject.SetActive(false);
-            cleared = n;
-        }
-
-        void Clear(int i, Vector2 at, float width = 18, float height = 18)
-        {
-            if (i == clears.Count)
-            {
-                RectTransform made = UiFactory.Rect(ringKeepOut.parent, "Clear");
-                made.anchorMin = made.anchorMax = Vector2.zero;
-                made.pivot = new Vector2(0.5f, 0.5f);
-                LabelSystem.MoveAside(made);
-                clears.Add(made);
-            }
-
-            clears[i].anchoredPosition = at;
-            clears[i].sizeDelta = new Vector2(width, height);
-            if (!clears[i].gameObject.activeSelf) clears[i].gameObject.SetActive(true);
-        }
-
         /// <summary>Switches the arrow to the current step's anchor while it is invisible.</summary>
         void AdoptStepTarget()
         {
+            Said(false);
             arrowVersion = stepVersion;
             arrowTarget = target;
             arrowCaption = targetCaption;
@@ -1216,8 +1212,11 @@ namespace Why.Director
             arrowMarkers.AddRange(markers);
             arrowReveal = 0;
             if (arrowTarget == null) return;
-            captionLine = string.IsNullOrEmpty(arrowCaption) ? CaptionText(arrowTarget) : arrowCaption;
+            captionLine = CaptionText(arrowTarget, arrowCaption);
             captionBroken = Broken(captionLine);
+            captionDate = captionLine.Contains(DateGap) ? arrowTarget.When(arrowTarget.YearsAgo) : null;
+            const string ago = " years ago";
+            captionYears = captionDate != null && captionDate.EndsWith(ago, System.StringComparison.Ordinal) ? captionDate.Substring(0, captionDate.Length - ago.Length) : null;
             captionWidth = caption.GetPreferredValues(captionLine).x;
             brokenWidth = caption.GetPreferredValues(captionBroken).x;
             captionTwo = false;
@@ -1241,13 +1240,87 @@ namespace Why.Director
         void HideAttention(float dt)
         {
             attentionShown = false;
-            root.Labels.SaidElsewhere(null, null);
             arrow.ClearArrow(0);
             if (ringKeepOut.gameObject.activeSelf) ringKeepOut.gameObject.SetActive(false);
             arrow.Markers.Clear();
             arrow.Animate(dt);
             SetCaptionAlpha(0);
-            ClearNames();
+            Said(false);
+        }
+
+        /// <summary>No name stands across the arrow or on its small rings.</summary>
+        void ArrowInTheWay(List<Obstacle> into)
+        {
+            float scale = canvas.scaleFactor;
+            // under the last card of a tall screen a country's name must not end against the screen's side
+            if (ScreenLayout.IsPortrait && steps != null && index >= steps.Count && !root.Rig.Flying)
+            {
+                Vector2 on = CanvasSize;
+                into.Add(new Obstacle { From = new Vector2(on.x - 6, 0) * scale, To = new Vector2(on.x - 6, on.y) * scale, Half = 6 * scale * Vector2.one, MovesAside = true });
+            }
+
+            if (!attentionShown || arrowTarget == null) return;
+            foreach (Vector3 m in arrow.Markers) into.Add(new Obstacle { From = (Vector2)m * scale, To = (Vector2)m * scale, Half = 9 * scale * Vector2.one, MovesAside = true });
+            const int pieces = 10;
+            Vector2 last = arrow.On(0) * scale;
+            for (int i = 1; i <= pieces; i++)
+            {
+                Vector2 next = arrow.On(i / (float)pieces) * scale;
+                into.Add(new Obstacle { From = last, To = next, Half = 0.5f * ArrowBreadth * scale * Vector2.one, MovesAside = true });
+                last = next;
+            }
+        }
+
+        /// <summary>
+        /// The way on the screen from a place toward the dark beside it: on the clock into its empty face; where time runs up the screen down to the right, off
+        /// our line and its dates.
+        /// </summary>
+        static Vector2 FromTheDark(Camera cam, Anchor a)
+        {
+            WarpState w = GraphWarp.Current;
+            if (w.Unroll > 0.5f) return new Vector2(0.7f, -0.7f);
+            Vector3 at = GraphWarp.ToWorld(a.U, 0, 0), inward = a.U < DeepTime.NowArc ? Vector3.left : -GraphWarp.NormalAt(a.U, w);
+            Vector2 way = cam.WorldToScreenPoint(at + 0.1f * inward) - cam.WorldToScreenPoint(at);
+            return way.sqrMagnitude > 1e-6f ? way.normalized : Vector2.down;
+        }
+
+        /// <summary>The graph's own names and dates that say what stands beside the ring: they rest while it does.</summary>
+        readonly List<LabelSpec> saidTwice = new List<LabelSpec>();
+        readonly List<(LabelSpec spec, Rect letters, float em)> onScreen = new List<(LabelSpec, Rect, float)>();
+        float nextSaid;
+        string captionDate, captionYears; // as a caption has it, and as a mark of the axis
+
+        void Said(bool beside)
+        {
+            if (!beside)
+            {
+                foreach (LabelSpec s in saidTwice) s.Twin = false;
+                if (saidTwice.Count > 0) root.Labels.MarkDirty();
+                saidTwice.Clear();
+                nextSaid = 0;
+                return;
+            }
+
+            if (GraphTime.Now < nextSaid) return;
+            nextSaid = GraphTime.Now + 0.3f;
+            onScreen.Clear();
+            root.Labels.Shown(onScreen);
+            foreach ((LabelSpec s, Rect _, float _) in onScreen)
+            {
+                if (s.Twin || s.AnchorKey != arrowTarget.Key && !SameWords(s.Text, captionDate) && !SameWords(s.Text, captionYears)) continue;
+                s.Twin = true;
+                saidTwice.Add(s);
+                root.Labels.MarkDirty();
+            }
+        }
+
+        /// <summary>Whether two texts are the same but for where their lines break.</summary>
+        static bool SameWords(string a, string b)
+        {
+            if (string.IsNullOrEmpty(a) || string.IsNullOrEmpty(b) || a.Length != b.Length) return false;
+            for (int i = 0; i < a.Length; i++)
+                if ((a[i] == '\n' ? ' ' : a[i]) != (b[i] == '\n' ? ' ' : b[i])) return false;
+            return true;
         }
 
         /// <summary>Canvas position of a world point, clamped to the screen edge when off screen or behind.</summary>
@@ -1262,31 +1335,35 @@ namespace Why.Director
 
         /// <summary>
         /// Names the target beside its ring, on the far side from the incoming arrow so the line never
-        /// crosses the text (for clamped targets: inward from the screen edge).
+        /// crosses the text (for clamped targets: inward from the screen edge). On the clock, where all that
+        /// surrounds a ring is full, a wide screen has it at the arrow's other end, on the dark beside the card.
         /// </summary>
-        void PlaceCaption(Vector2 tip, bool clamped, Vector2 offscreenDir, float alpha, Vector2 size)
+        void PlaceCaption(Vector2 start, Vector2 outward, Vector2 tip, bool clamped, Vector2 offscreenDir, float alpha, Vector2 size)
         {
             SetCaptionAlpha(alpha);
             if (alpha <= 0.001f) return;
 
-            float gap = clamped ? 20f : AttentionArrow.RingRadius + 10f;
+            float gap = clamped ? 20f : AttentionArrow.RingRadius + 10f, along = Mathf.Abs(tip.x - start.x) - 2 * gap;
+            bool atCard = !clamped && !ScreenLayout.IsPortrait && !GraphScene.IsEconomy && GraphWarp.Current.Unroll < 0.5f && Mathf.Abs(outward.x) > 0.5f && along > brokenWidth;
             float toLeft = tip.x - gap - 12f, toRight = size.x - 12f - tip.x - gap;
             // in a narrow window neither side may hold one line: then the date goes under the name (and stays there while the picture drifts)
-            bool two = captionWidth > Mathf.Max(toLeft, toRight) - (captionTwo ? 24f : 0f);
+            bool two = captionWidth > (atCard ? along : Mathf.Max(toLeft, toRight)) - (captionTwo ? 24f : 0f);
             if (two != captionTwo)
             {
                 captionTwo = two;
                 caption.text = two ? captionBroken : captionLine;
             }
 
-            float width = two ? brokenWidth : captionWidth, high = (two ? 2 : 1) * CaptionSize * 1.35f;
-            bool left = clamped ? offscreenDir.x > 0.3f : arrow.TipDirection.x < -0.3f;
-            if (width > (left ? toLeft : toRight)) left = toLeft > toRight;
+            float width = two ? brokenWidth : captionWidth, high = (two ? 2 : 1) * CaptionSize * 1.35f, edge = 0.5f * high + 7f;
+            bool left = atCard ? outward.x < 0 : clamped ? offscreenDir.x > 0.3f : arrow.TipDirection.x < -0.3f;
+            if (!atCard && width > (left ? toLeft : toRight)) left = toLeft > toRight;
 
-            float y = clamped ? tip.y - offscreenDir.y * 24f : tip.y, edge = 0.5f * high + 7f;
+            float y = clamped ? tip.y - offscreenDir.y * 24f : tip.y;
             // a name too long even so keeps inside the window
             float over = Mathf.Max(0, width - (left ? toLeft : toRight));
-            Vector2 pos = new Vector2(tip.x + (left ? over - gap : gap - over), Mathf.Clamp(y, edge, size.y - edge));
+            // (at the card on that side of the arrow which it does not bend to)
+            Vector2 pos = atCard ? new Vector2(start.x, start.y + (tip.y > start.y ? -1 : 1) * (0.5f * high + 9f)) : new Vector2(tip.x + (left ? over - gap : gap - over), y);
+            pos.y = Mathf.Clamp(pos.y, edge, size.y - edge);
             RectTransform rt = caption.rectTransform;
             rt.pivot = new Vector2(left ? 1 : 0, 0.5f);
             rt.anchoredPosition = pos;
@@ -1325,12 +1402,12 @@ namespace Why.Director
             relocateTimer = RelocateCooldown;
         }
 
-        /// <summary>The anchor's label and, unless the label already carries a date, when it happened (dim).</summary>
-        static string CaptionText(Anchor a)
+        /// <summary>What the stop calls its anchor, else the anchor's label, and unless that already carries a date, when it happened (dim).</summary>
+        static string CaptionText(Anchor a, string called)
         {
             // the beacon names the present itself: a caption beside its ring printed "Now" a second time
-            if (a.Key == "now") return "";
-            string label = string.IsNullOrEmpty(a.Label) ? a.Key : a.Label;
+            if (a.Key == "now" && string.IsNullOrEmpty(called)) return "";
+            string label = !string.IsNullOrEmpty(called) ? called : string.IsNullOrEmpty(a.Label) ? a.Key : a.Label;
             // "time:" and figures ("Name (born-died)") are labeled with their dates already; the economy's anchors are
             // all in its own recent years, where a deep-time age ("22 months ago") reads as noise
             if (a.Key.StartsWith("time:", System.StringComparison.Ordinal) || GraphScene.IsEconomy) return label;

@@ -218,17 +218,16 @@ namespace Why.Frontier
             order.Sort((a, b) => b.share.CompareTo(a.share));
             foreach ((float share, int m) in order)
             {
-                Color c = m == (int)Measure.Make ? FrontierTiers.Color(Tier.Matter) : m == (int)Measure.Know ? FrontierTiers.Color(Tier.Mind) : FrontierLaw.State;
                 string lever = shares.measures[m].word;
                 // a bar is as long as its number: the whole track is all of the world's
                 if (!later)
                 {
-                    card.Row(lever, share < None ? "none" : (m == (int)Measure.Bombs ? "\u2248" : "") + PowerShares.Say(share) + " of 100", share < None ? 0 : share, c);
+                    card.Row(lever, share < None ? "none" : (m == (int)Measure.Bombs ? "\u2248" : "") + PowerShares.Say(share) + " of 100", share < None ? 0 : share, FrontierLaw.State);
                     continue;
                 }
 
                 Vector2 r = shares.Range(z, (Measure)m, year);
-                card.Row(lever, r.y < None ? "none now" : "\u2248" + Between(r) + " of 100", r.y < None ? 0 : r.y, c, r.y < None ? 1 : r.x / r.y);
+                card.Row(lever, r.y < None ? "none now" : "\u2248" + Between(r) + " of 100", r.y < None ? 0 : r.y, FrontierLaw.State, r.y < None ? 1 : r.x / r.y);
             }
 
             if (Holding) card.Button("How it is ruled", () => Turn(pick, true));

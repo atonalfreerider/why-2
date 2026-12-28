@@ -8,6 +8,7 @@ Shader "Why/FrStars"
     Properties
     {
         _Color ("Colour", Color) = (1, 1, 1, 1)
+        _Grey ("How far it has faded to grey, but for who is ahead of the others", Range(0, 1)) = 0
         _Alpha ("Alpha", Range(0, 1)) = 1
         _Dust ("What is left of the specks round the hearts, and of the halos", Range(0, 1)) = 1
         _Kind ("0 specks of a cluster, 1 its glow, 2 mist", Float) = 0
@@ -52,6 +53,7 @@ Shader "Why/FrStars"
                 float _Kind;
                 float _Glitter;
                 float _Follow;
+                float _Grey;
             CBUFFER_END
 
             struct Attributes
@@ -150,7 +152,7 @@ Shader "Why/FrStars"
                 #endif
                 o.posCS = cs;
                 // the followed have the colour of their number, never so dark that their speck is lost, and no brighter than keeps it gold
-                float3 base = _Follow > 0.5 ? FrSeen(max(v.at.w, 7.1)) : _Color.rgb;   // 7.1: a grey that still shows
+                float3 base = _Follow > 0.5 ? FrSeen(max(v.at.w, 7.1)) : lerp(_Color.rgb, FrWealth(1.3), _Grey * saturate(1 - 2 * light.y));   // 7.1: a grey that still shows
                 if (_Follow > 0.5) power = min(power, 1.1);
                 // so dim the grading takes gold for orange: elsewhere a halo is paler than its specks
                 o.color = float4(lerp(base, 1, kind == 1 && _Follow <= 0.5 ? 0.3 : 0) * power, alpha * (1 - FrHaze(p)));

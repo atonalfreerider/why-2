@@ -60,7 +60,7 @@ namespace Why.Axis
         const float FadeFullPx = 16;
         const float LabelHideBelow = 0.08f;
         const float LabelShowAbove = 0.14f;
-        const float LabelGapPx = 3;
+        const float LabelGapPx = 3, LeastGapPx = 4;
 
         /// <summary>
         /// A label's one fallback place, tried when its own is taken or a UI block keeps it out, is its own moved toward its
@@ -111,9 +111,6 @@ namespace Why.Axis
         /// <summary>How much of the beacon there is: on the map, which looks down on the lands from above, none (it would lie over them as a loose stroke).</summary>
         float beaconAlpha = 1;
 
-        /// <summary>The end of the whole path is seen from above, as on a clock: "Now" stands under it and not at the top of the beacon, which lies over an earlier year there.</summary>
-        bool nowBelow;
-
         TimeTick[] ticks;
         int[] tickSegment;       // tick -> segment in tickMesh
         int[] gridSegment;       // tick -> vertical grid segment, or -1
@@ -124,10 +121,11 @@ namespace Why.Axis
 
         int lastCam = -1, lastWarp = -1, lastLaw = -1, lastWidth, lastHeight;
         bool lastTour, lastHere;
+        int lastBodies = -1;
         GlanceTier lastPointed;
 
-        /// <summary>No date stands so near a place where a blade of space leaves the line (px at 1080p).</summary>
-        const float FootClear = 40;
+        /// <summary>No date stands so near a place where a blade of space leaves the line, nor so near the edge of the screen (px at 1080p).</summary>
+        const float FootClear = 40, EdgeClear = 8;
 
         readonly List<Vector2> feet = new List<Vector2>(16);
 
@@ -276,7 +274,7 @@ namespace Why.Axis
                 Fallbacks = new[] { new Vector2(-30, 0), new Vector2(0, -38) }, // "The present" often has the place under the tip
                 AnchorKey = YouAnchor,
                 Plate = BeaconPlate,
-                Glance = 10
+                Glance = FirstGlance.Rank("You")
             });
         }
 
@@ -336,8 +334,8 @@ namespace Why.Axis
             return labelCount;
         }
 
-        /// <summary>The dark ground of a year: the arcs of the causes run behind it, not through its figures.</summary>
-        static readonly Color Behind = new Color(0.008f, 0.009f, 0.013f, 0.82f);
+        /// <summary>The dark ground of a year, and of a name that may lie on the crystals of our own line: neither these nor the strands of the causes run through its letters.</summary>
+        public static readonly Color Behind = new Color(0.008f, 0.009f, 0.013f, 0.82f);
 
         static TickStyle Style(TickClass c)
         {
@@ -412,11 +410,12 @@ namespace Why.Axis
             }
 
             bool below = GraphWarp.Target.Unroll < 0.5f;
-            if (below != nowBelow)
+            // (beside its post, on a wide screen: the axis across the streams ends just before it)
+            Vector2 nowAt = new Vector2(below || ScreenLayout.IsPortrait ? 0 : 6, below ? -20 : 13);
+            if (now.PixelOffset != nowAt)
             {
-                nowBelow = below;
                 now.Data = new Vector3(DeepTime.NowArc, below ? AxisY : BeaconTop, 0);
-                now.PixelOffset = new Vector2(0, below ? -20 : 13);
+                now.PixelOffset = nowAt;
                 ctx.Labels.MarkDirty();
             }
 
@@ -429,7 +428,7 @@ namespace Why.Axis
             // (a tour that begins or ends changes what stands beside the Big Bang's date, though nothing moves)
             bool tour = GraphRoot.Instance != null && GraphRoot.Instance.TourActive;
             // (nor does it when the pointer on the line brings its dates: one of them has to carry "years ago" then)
-            bool sameNames = tour == lastTour && FirstGlance.Pointed == lastPointed && FirstGlance.Here == lastHere;
+            bool sameNames = tour == lastTour && FirstGlance.Pointed == lastPointed && FirstGlance.Here == lastHere && MatterBodiesLayer.Version == lastBodies;
             if (rig.Version == lastCam && GraphWarp.Version == lastWarp && SpaceLaw.Version == lastLaw && width == lastWidth && height == lastHeight &&
                 Mathf.Abs(keyTop - lastKeyTop) < 1 && sameNames)
             {
@@ -452,6 +451,7 @@ namespace Why.Axis
             lastTour = tour;
             lastPointed = FirstGlance.Pointed;
             lastHere = FirstGlance.Here;
+            lastBodies = MatterBodiesLayer.Version;
 
             Camera cam = rig.Cam;
             float ui = LabelSystem.UiScale;
@@ -474,8 +474,8 @@ namespace Why.Axis
                 if (label == null) continue;
                 if (label.Hidden ? fade > LabelShowAbove : fade < LabelHideBelow) label.Hidden = !label.Hidden;
                 if (label.Hidden) continue;
-                PlaceLabel(i, label, cam);
-                if (screen[i].y + (label.PixelOffset.y - 0.6f * label.SizePx) * ui < keyTop)
+                Rect letters = PlaceLabel(i, label, cam);
+                if (letters.yMin < keyTop || letters.xMin < EdgeClear * ui || letters.xMax > width - EdgeClear * ui)
                 {
                     label.Hidden = true;
                     continue;
@@ -618,7 +618,7 @@ namespace Why.Axis
             int letters = ScreenLayout.IsPortrait ? 9 : said[i].Length + 10;
             float wide = letters * 0.55f * labels[i].SizePx, side = labels[i].PixelOffset.x, x = screen[i].x;
             float left = side < -1 ? x - (wide + 10) * ui : x - 0.5f * wide * ui, right = side > 1 ? x + (wide + 10) * ui : x + 0.5f * wide * ui;
-            return left >= 0 && (side < -1 || right <= Screen.width);
+            return left >= EdgeClear * ui && (side < -1 || right <= Screen.width - EdgeClear * ui);
         }
 
         /// <summary>Screen distance to the nearest tick of equal or higher rank (pixels).</summary>
@@ -636,16 +636,16 @@ namespace Why.Axis
         /// Centers the label just past the inner end of its tick, along the tick's on-screen direction, so
         /// it never covers the ring or the content outside it: beside the tick at 3 and 9 o'clock, under it
         /// at 12 o'clock and in unrolled views, above it at 6 o'clock, left of it along the human branch.
-        /// Its fallback is the same place right against the tick (<see cref="FallbackOverlapPx"/>).
+        /// Its fallback is the same place right against the tick (<see cref="FallbackOverlapPx"/>). Returns what its letters take of the screen (px).
         /// </summary>
-        void PlaceLabel(int i, LabelSpec label, Camera cam)
+        Rect PlaceLabel(int i, LabelSpec label, Camera cam)
         {
             // round the clock all dates stand in one row, as far in as the longest marks reach: a second row under a first would
             // look like dates of something else
             label.Data.z = TickRho - (GraphWarp.Target.Unroll < 0.5f ? LongestTick : Style(ticks[i].Class).Length);
             Vector3 d = label.Data;
             Vector3 end = cam.WorldToScreenPoint(GraphWarp.ToWorld(d));
-            if (end.z <= 0) return;
+            if (end.z <= 0) return default;
 
             Vector2 dir = Direction(screen[i], end, new Vector2(0, -1));
             float halfW = LabelWidth(label) * 0.5f;
@@ -654,6 +654,24 @@ namespace Why.Axis
             // may carry it aside along a slanting tick
             float aside = Mathf.Abs(dir.y) > Mathf.Abs(dir.x) && said[i] != null ? Mathf.Min(halfW, said[i].Length * 0.275f * label.SizePx) : halfW;
             Vector2 offset = dir * (aside * Mathf.Abs(dir.x) + halfH * Mathf.Abs(dir.y) + LabelGapPx);
+            // off our own thread, which a near view shows broader than the marks are long, and off the line where that runs aslant: as far as the date's nearest corner asks
+            Vector2 along = cam.WorldToScreenPoint(GraphWarp.ToWorld(d.x + 0.001f, d.y, TickRho)) - cam.WorldToScreenPoint(GraphWarp.ToWorld(d.x - 0.001f, d.y, TickRho));
+            Vector2 normal = new Vector2(-along.y, along.x).normalized;
+            if (Vector2.Dot(normal, dir) < 0) normal = -normal;
+            Vector2 edge = cam.WorldToScreenPoint(GraphWarp.ToWorld(d.x, d.y, 0) - GraphWarp.NormalAt(d.x, GraphWarp.Current) * SpaceThread.HalfBreadth(d.x));
+            float thread = Mathf.Max(0, Vector2.Dot(normal, edge - (Vector2)end)) / LabelSystem.UiScale;
+            float needs = Mathf.Abs(normal.x) * halfW + Mathf.Abs(normal.y) * halfH + thread;
+            offset += normal * Mathf.Max(0, needs + LabelGapPx - Vector2.Dot(normal, offset));
+            if (ScreenLayout.IsPortrait)
+            {
+                // where a narrow screen would cut it, it comes in as far as our line leaves room
+                float cut = EdgeClear + 1 + halfW - end.x / LabelSystem.UiScale - offset.x;
+                if (cut > 0 && cut * Mathf.Abs(normal.x) <= Vector2.Dot(normal, offset) - needs - LeastGapPx) offset.x += cut;
+            }
+
+            // and off the small pictures of what our matter was that lie on it
+            Vector2 half = new Vector2(halfW, halfH) * LabelSystem.UiScale;
+            for (int k = 0; k < 8 && MatterBodiesLayer.LiesOn(new Rect((Vector2)end + offset * LabelSystem.UiScale - half, 2 * half)); k++) offset += 6 * normal;
 
             if (nudge[i])
             {
@@ -663,22 +681,53 @@ namespace Why.Axis
                 // row more for two rows, which reach that much further back up)
                 float step = (said[i] != null ? said[i].Length * 0.275f * label.SizePx : halfW) + LabelGapPx + (label.Text.IndexOf('\n') < 0 ? 0 : 0.575f * label.SizePx);
                 if (ahead.z > 0) offset += Direction(end, ahead, Vector2.zero) * step;
+                // our line is at its broadest there, and bends: on along its normal until the date is clear of it
+                SeeBeginning(cam);
+                for (int k = 0; k < 20 && OnBeginning(new Rect((Vector2)end + offset * LabelSystem.UiScale - half, 2 * half)); k++) offset += 6 * normal;
             }
 
+            float ui = LabelSystem.UiScale;
             label.PixelOffset = offset;
             label.Fallbacks[0] = offset - dir * (LabelGapPx + FallbackOverlapPx * Mathf.Abs(dir.y));
-            if (!nudge[i]) return;
+            Rect letters = new Rect((Vector2)end + offset * ui - half, 2 * half);
+            if (!nudge[i]) return letters;
 
             // the roots, small beside the clock, grow out of the Big Bang: its date keeps off their wood
-            float ui = LabelSystem.UiScale;
-            Vector2 half = new Vector2(halfW, halfH) * ui;
             float Off(Vector2 at) => Laws.RootsLayer.ClearOfWood(cam, new Rect((Vector2)screen[i] + at * ui - half, 2 * half), 8 * ui) / ui;
             float off = Off(offset);
-            if (off <= 0) return;
+            if (off <= 0) return letters;
             label.PixelOffset = offset + new Vector2(off, 0);
             // a name on the arc beside it may want the same room: then the date stands a line higher up the wood
             Vector2 high = offset + new Vector2(0, 2 * halfH);
             label.Fallbacks[0] = high + new Vector2(Off(high), 0);
+            letters.x += off * ui;
+            return letters;
+        }
+
+        /// <summary>The first stretch of our own line on the screen, from the Big Bang on: its middle, and half its breadth there (px; less than nothing: behind the camera).</summary>
+        readonly Vector3[] beginning = new Vector3[16];
+
+        void SeeBeginning(Camera cam)
+        {
+            const float step = 0.004f;
+            for (int k = 0; k < beginning.Length; k++)
+            {
+                float u = 1 - k * step;
+                Vector3 path = GraphWarp.ToWorld(u, AxisY, 0), on = cam.WorldToScreenPoint(path);
+                Vector2 rim = cam.WorldToScreenPoint(path + GraphWarp.NormalAt(u, GraphWarp.Current) * SpaceThread.HalfBreadth(u));
+                beginning[k] = new Vector3(on.x, on.y, on.z > 0 ? (rim - (Vector2)on).magnitude : -1);
+            }
+        }
+
+        bool OnBeginning(Rect r)
+        {
+            foreach (Vector3 p in beginning)
+            {
+                Vector2 off = new Vector2(Mathf.Max(0, Mathf.Max(r.xMin - p.x, p.x - r.xMax)), Mathf.Max(0, Mathf.Max(r.yMin - p.y, p.y - r.yMax)));
+                if (p.z > 0 && off.sqrMagnitude < p.z * p.z) return true;
+            }
+
+            return false;
         }
 
         /// <summary>Label width in reference pixels (the label system's own estimate once it has seen the label).</summary>

@@ -110,7 +110,7 @@ namespace Why
             foreach (Entry e in entries) e.InTour |= e.Label == label;
         }
 
-        /// <summary>A name that belongs to the view's own pose: it goes when the camera has left that.</summary>
+        /// <summary>A name that belongs to the view's own pose: it goes when the camera has left that, and in the tour, which has words of its own.</summary>
         public void Still(LabelSpec label)
         {
             foreach (Entry e in entries) e.Still |= e.Label == label;
@@ -176,12 +176,13 @@ namespace Why
             since += GraphTime.Delta;
             There = rig == null || !rig.Flying || since > OnTheWay;
             float away = rig != null ? rig.Pose.Distance / distance : 1;
-            bool any = Highlighter.HasHighlight, still = rig == null || Stands(rig.Pose), changed = false;
+            // (while the graph grows from the Big Bang a name fixed in the world would stand there before the thing it names)
+            bool any = Highlighter.HasHighlight, still = rig == null || Stands(rig.Pose) && !GraphRoot.Instance.TourActive, grows = GraphReveal.On, changed = false;
             for (int i = 0; i < entries.Count; i++)
             {
                 Entry e = entries[i];
                 if (e.Watched) continue;
-                bool show = (e.Here && (There || !e.Label.Hidden) && (still || !e.Still)) || (!e.Barred && (away < e.Near || (any && PointedAt(e.Label.Ids))));
+                bool show = !(grows && e.Label.Fixed) && ((e.Here && (There || !e.Label.Hidden) && (still || !e.Still)) || (!e.Barred && (away < e.Near || (any && PointedAt(e.Label.Ids)))));
                 if (e.Label.Hidden != show) continue;
                 e.Label.Hidden = !show;
                 changed = true;

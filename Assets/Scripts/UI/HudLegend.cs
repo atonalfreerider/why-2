@@ -111,7 +111,7 @@ namespace Why.UI
         bool beside;
 
         // where the scale of space was last read: the pointer, the camera and the warp then, and whether the pointer was on it
-        Vector2 readAt;
+        Vector2 readAt, flownAt = new Vector2(-1, -1);
         int readCam = -1, readWarp = -1;
         bool underPointer;
         SpaceLod.Reading pointed;
@@ -183,8 +183,9 @@ namespace Why.UI
 
             // the graph's labels keep out from under the key and the readouts (a label there showed through the panel)
             LabelSystem.KeepClear(why ? HudSoft.Words(legend, HudKit.Pad, HudKit.Pad) : legend);
-            LabelSystem.KeepClear(why ? HudSoft.Words(readout, HudKit.Pad, ReadoutPad) : readout);
-            LabelSystem.KeepClear(why ? HudSoft.Words(space, HudKit.Pad, ReadoutPad) : space);
+            // (over a readout, on a tall screen, names of moments come down to it: off the rim of its plate too, which would dim them)
+            LabelSystem.KeepClear(why ? HudSoft.Words(readout, HudKit.Pad, ReadoutPad - HudSoft.SpillY) : readout);
+            LabelSystem.KeepClear(why ? HudSoft.Words(space, HudKit.Pad, ReadoutPad - HudSoft.SpillY) : space);
         }
 
         /// <summary>The words stand on the picture itself, over a soft plate.</summary>
@@ -514,12 +515,15 @@ namespace Why.UI
             if (show || moved) ApplyBottom();
         }
 
-        /// <summary>The scale of space under the pointer (<see cref="pointed"/>), read again when it, the camera or the warp moved.</summary>
+        /// <summary>The scale of space under the pointer (<see cref="pointed"/>), read again when it, the camera or the warp moved. An icon and a name say their own size,
+        /// a finger rests on nothing, and what a flight brings under a pointer that has not moved since was not asked for.</summary>
         bool UnderPointer(CameraRig rig)
         {
             ExpansionGridLayer grid = ExpansionGridLayer.Current;
-            if (grid == null || !grid.Readable || !PointerInput.Available || SystemInfo.deviceType == DeviceType.Handheld) return false;
+            if (grid == null || !grid.Readable || !PointerInput.Available || SystemInfo.deviceType == DeviceType.Handheld || ScreenLayout.IsPortrait) return false;
             Vector2 at = PointerInput.Position;
+            if (rig.Flying) flownAt = at;
+            if (at == flownAt || GraphRoot.Instance.Labels.Hovered != null || MatterBodiesLayer.Under(rig, at, out _)) return false;
             if (at == readAt && readCam == rig.Version && readWarp == GraphWarp.Version) return underPointer;
             readAt = at;
             readCam = rig.Version;

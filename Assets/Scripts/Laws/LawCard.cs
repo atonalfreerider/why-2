@@ -37,9 +37,9 @@ namespace Why.Laws
         GraphRoot root;
         Canvas canvas, people;
         /// <summary>The name with what stands over it keeps its place at the top; the rest scrolls under it, and a thumb says that it does.</summary>
-        RectTransform card, head, window, content, into;
+        RectTransform card, head, window, content, foot, into;
         Image thumb;
-        float headHigh, seenHigh, bodyHigh, keyTop;
+        float headHigh, seenHigh, bodyHigh, keyTop, restAt;
         int stood;
         ScrollRect scroll;
         UiFade fade;
@@ -93,6 +93,7 @@ namespace Why.Laws
             window.gameObject.AddComponent<RectMask2D>();
             window.gameObject.AddComponent<Image>().color = Color.clear; // so that wheel and finger move the card between its lines too
             content = UiFactory.Rect(window, "Content");
+            foot = UiFactory.Rect(card, "Foot");
             scroll = window.gameObject.AddComponent<ScrollRect>();
             scroll.viewport = window;
             scroll.content = content;
@@ -370,25 +371,28 @@ namespace Why.Laws
             float held = content.anchoredPosition.y;
             Clear(head);
             Clear(content);
+            Clear(foot);
 
             into = head;
             headHigh = Mathf.Ceil(Head(law));
             into = content;
-            bodyHigh = Write(law);
+            bodyHigh = Write(law, !portrait);
+            float under = portrait ? Ways() : 0;
 
             HudKit.SafeInsets(UiFactory.CanvasScale, out _, out float safeTop);
-            float foot = portrait ? SheetFoot(keyTop) : LandscapeFoot;
-            float most = portrait ? Mathf.Min(0.66f * screen.y, screen.y - foot - safeTop - 40) : screen.y - foot - TopRoom;
+            float low = portrait ? SheetFoot(keyTop) : LandscapeFoot;
+            float most = portrait ? Mathf.Min(0.66f * screen.y, screen.y - low - safeTop - 40) : screen.y - low - TopRoom;
             // over a firm's picture the card takes the whole side: what stands there is covered, never cut in half
             bool side = !portrait && FrontierHud.Shown && FrontierMode.Now == Mode.Why && FrontierState.Picked != null;
-            float room = most - headHigh;
+            float room = most - headHigh - under;
             // what would not fit is only the air at its foot: then nothing scrolls
             seenHigh = bodyHigh <= room + Pad - 6 ? Mathf.Min(bodyHigh, room) : Between(room);
-            float high = side ? most : headHigh + seenHigh;
-            card.Place(new Vector2(1, 0), new Vector2(1, 0), new Vector2(portrait ? -8 : -HudKit.Margin, foot), new Vector2(width, high + 2));
+            float high = side ? most : headHigh + seenHigh + under;
+            card.Place(new Vector2(1, 0), new Vector2(1, 0), new Vector2(portrait ? -8 : -HudKit.Margin, low), new Vector2(width, high + 2));
             HudKit.PlaceTopLeft(head, 1, 1, new Vector2(width - 2, headHigh));
             HudKit.PlaceTopLeft(window, 1, 1 + headHigh, new Vector2(width - 2, seenHigh));
             HudKit.PlaceTopLeft(content, 0, 0, new Vector2(width - 2, bodyHigh));
+            HudKit.PlaceTopLeft(foot, 1, 1 + headHigh + seenHigh, new Vector2(width - 2, under));
             scroll.vertical = Longer;
             content.anchoredPosition = new Vector2(0, fromTop ? 0 : Mathf.Clamp(held, 0, Mathf.Max(0, bodyHigh - seenHigh)));
             scroll.velocity = Vector2.zero;
@@ -500,8 +504,8 @@ namespace Why.Laws
             return y + Para(name, Pad, y, inner) + 6;
         }
 
-        /// <summary>What scrolls under the name.</summary>
-        float Write(Law l)
+        /// <summary>What scrolls under the name; with the two ways on from the card at its end, where they do not stand under it.</summary>
+        float Write(Law l, bool ways)
         {
             float inner = width - 2 * Pad - 2, y = 8;
             Color hue = LawUi.Hue(l.Level), ink = LawUi.Ink(l.Level);
@@ -526,22 +530,56 @@ namespace Why.Laws
                 Fill(false);
             });
             y = Kin(l, y, inner);
-            y = Rest(l, y, inner);
             offered = LawDesk.CanGo?.Invoke(l) == true;
-            if (offered)
+            if (ways) y += More(Pad, y, inner) + 8;
+            restAt = y;
+            y = Rest(l, y, inner);
+            if (ways && offered)
             {
-                Button go = HudKit.Button(into, "Go", "Go there", 16, () =>
-                {
-                    leads = flies = true;
-                    LawDesk.Go?.Invoke(l);
-                    leads = false;
-                    view = root.CurrentPreset?.Id;
-                });
-                HudKit.PlaceTopLeft((RectTransform)go.transform, Pad, y + 4, new Vector2(inner, 36));
+                Go(l, Pad, y + 4, inner);
                 y += 46;
             }
 
             return Mathf.Ceil(y + Pad - 6);
+        }
+
+        /// <summary>
+        /// Upright the two ways on from a card, to its signs, limits and sources and to its law's time, stand under what scrolls, always in
+        /// sight. Returns their height.
+        /// </summary>
+        float Ways()
+        {
+            const float High = 50, GoWide = 170;
+            into = foot;
+            float inner = width - 2 * Pad - 2;
+            Bar(Pad, 0, inner, 1.5f, new Color(LawUi.Steel.r, LawUi.Steel.g, LawUi.Steel.b, 0.28f));
+            More(Pad, 16, offered ? inner - GoWide - 8 : inner);
+            if (offered) Go(law, Pad + inner - GoWide, 8, GoWide);
+            return High;
+        }
+
+        /// <summary>The word that unfolds signs, limits and sources; returns its height.</summary>
+        float More(float x, float y, float wide) =>
+            Link("More", unfolded ? "Hide signs, limits, sources" : "Signs, limits, sources\u00A0\u203A", x, y, wide, 15, Quietly, () =>
+            {
+                unfolded = !unfolded;
+                Fill(false);
+                // where the word stands under the card, what it unfolds is brought up into the window
+                if (!unfolded || !ScreenLayout.IsPortrait) return;
+                content.anchoredPosition = new Vector2(0, Mathf.Clamp(restAt - 8, 0, Mathf.Max(0, bodyHigh - seenHigh)));
+                Thumb();
+            });
+
+        void Go(Law l, float x, float y, float wide)
+        {
+            Button go = HudKit.Button(into, "Go", "Go there", 16, () =>
+            {
+                leads = flies = true;
+                LawDesk.Go?.Invoke(l);
+                leads = false;
+                view = root.CurrentPreset?.Id;
+            });
+            HudKit.PlaceTopLeft((RectTransform)go.transform, x, y, new Vector2(wide, 36));
         }
 
         /// <summary>The one question it was asked: what it said, what was measured, and how far apart in words.</summary>
@@ -669,11 +707,6 @@ namespace Why.Laws
         /// <summary>Signs, limits and sources, folded away until asked.</summary>
         float Rest(Law l, float y, float inner)
         {
-            y += Link("More", unfolded ? "Hide signs, limits, sources" : "Signs, limits, sources\u00A0\u203A", Pad, y, inner, 15, Quietly, () =>
-            {
-                unfolded = !unfolded;
-                Fill(false);
-            }) + 8;
             if (!unfolded) return y;
 
             if (l.signs.Length > 0)

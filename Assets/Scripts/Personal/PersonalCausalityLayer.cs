@@ -126,7 +126,7 @@ namespace Why.Personal
         {
             if (profile == null) return;
             // the pictures round the head are not built anew: the frame says that they still show the first
-            LifeDesk.Other = profile.SourcePath != LifeDesk.Past?.SourcePath;
+            LifeDesk.Other = LifeDesk.Past != null && !profile.Same(LifeDesk.Past);
             ActiveProfile = profile;
             Rebuild();
             ProfileChanged?.Invoke(profile);
@@ -168,8 +168,9 @@ namespace Why.Personal
 
             foreach (TextMeshPro t in worldLabels) labelAlpha.Add(t.alpha);
             Fade();
-            // never a name, not even where a file calls itself made up
-            Debug.Log($"[Why] PersonalCausalityLayer built: {(p.IsSample ? "the made-up person" : "an own file")} (sample={p.IsSample}, chapters={p.Timeline.Count}, rivers={p.Rivers.Count}, bridges={p.Fame.CloudBridges.Count})");
+            // of an own file neither a name nor a count
+            Debug.Log("[Why] PersonalCausalityLayer built: " + (p.IsSample
+                ? $"the made-up person (chapters={p.Timeline.Count}, rivers={p.Rivers.Count}, bridges={p.Fame.CloudBridges.Count})" : "an own file"));
         }
 
         /// <summary>The place in time of a chapter's point on the line.</summary>
@@ -374,7 +375,7 @@ namespace Why.Personal
                 float lift = 2.4f + (i % 3) * 2.1f;
                 string shortTitle = ch.Title.Length > 34 ? ch.Title.Substring(0, 32) + "…" : ch.Title;
                 string said = role ? ch.JevCausalRole.Replace('_', ' ') : "";
-                if (level && ch.Happiness.HasValue) said += (said.Length > 0 ? " · " : "") + $"happy {Mathf.RoundToInt(ch.Happiness.Value * 100)}%";
+                if (level && ch.Happiness.HasValue) said += (said.Length > 0 ? " · " : "") + $"happy \u2248{Mathf.RoundToInt(ch.Happiness.Value * 100)}%";
                 string text = $"<b>{ch.Year}</b>";
                 if (shortTitle.Length > 0) text += " · " + shortTitle;
                 if (said.Length > 0) text += $"\n<size=80%>{said}</size>";
@@ -425,13 +426,13 @@ namespace Why.Personal
             {
                 Vector3 fearEnd = nowPos + new Vector3(-6.5f * fear - 1.5f, -3.5f * fear, -4f);
                 DrawArc(glow, nowPos, fearEnd, Ice, 2.6f, 1.2f);
-                Label($"FEAR ({Mathf.RoundToInt(fear * 100)}%)" + Named(p.Motives.DominantFears), fearEnd + Vector3.down * 1.4f, .19f, Ice, true);
+                Label($"FEAR (≈{Mathf.RoundToInt(fear * 100)}%)" + Named(p.Motives.DominantFears), fearEnd + Vector3.down * 1.4f, .19f, Ice, true);
             }
             if (p.Motives.DesireShare is float wish)
             {
                 Vector3 desireEnd = nowPos + new Vector3(7.5f * wish + 1.5f, 4.5f * wish, 4f);
                 DrawArc(glow, nowPos, desireEnd, Rose, 2.6f, 1.4f);
-                Label($"DESIRE ({Mathf.RoundToInt(wish * 100)}%)" + Named(p.Motives.DominantDesires), desireEnd + Vector3.up * 1.4f, .19f, Rose, true);
+                Label($"DESIRE (≈{Mathf.RoundToInt(wish * 100)}%)" + Named(p.Motives.DominantDesires), desireEnd + Vector3.up * 1.4f, .19f, Rose, true);
             }
         }
 
@@ -504,9 +505,9 @@ namespace Why.Personal
                 DrawRing(glow, endPos, 1.3f, col, 2.8f, 1.7f);
 
                 var said = new List<string>();
-                if (sc.Probability is float odds) said.Add($"p={Mathf.RoundToInt(odds * 100)}%");
-                if (sc.EndEconomicLevel is float econ) said.Add($"Econ {Mathf.RoundToInt(econ * 100)}%");
-                if (sc.EndHappiness is float joy) said.Add($"Happy {Mathf.RoundToInt(joy * 100)}%");
+                if (sc.Probability is float odds) said.Add($"p \u2248{Mathf.RoundToInt(odds * 100)}%");
+                if (sc.EndEconomicLevel is float econ) said.Add($"Econ \u2248{Mathf.RoundToInt(econ * 100)}%");
+                if (sc.EndHappiness is float joy) said.Add($"Happy \u2248{Mathf.RoundToInt(joy * 100)}%");
                 string title = $"<b>2027+: {(sc.Name.Length > 0 ? sc.Name : "a future")}</b>";
                 if (said.Count > 0) title += $"\n<size=82%>{string.Join(" · ", said)}</size>";
                 Label(title, endPos + new Vector3(1.2f, 2.6f, 0f), .22f, Color.Lerp(col, White, .4f), true);

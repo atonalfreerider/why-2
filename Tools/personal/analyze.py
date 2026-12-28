@@ -343,8 +343,107 @@ def parse_instagram(ig_dir):
     return {k: v for k, v in out.items() if v is not None} or None
 
 
+YEAR = r"\b(?:19\d\d|20[0-2]\d)\b"
+LEADING = "(?:in|since|by|around|from|between|during|until|till)"
+
+
+def is_year(text, m):
+    """A number of four places that stands for a year, not for money, followers, people or a house in a street."""
+    before, after = text[:m.start()].rstrip(), text[m.end():]
+    if before.endswith(("$", "\u00a3", "\u20ac")) or \
+            re.match(r"\s?(?:[$\u00a3\u20ac](?!\s?\d)|(?:dollars?|euros?|pounds?|bucks|usd|eur|gbp)\b)", after, re.I):
+        return False
+    # "in 2012 people left" is a year, "had 2000 followers" is not
+    if re.search(r"\b(?:in|since|during|until|till|year)$", before, re.I):
+        return True
+    return not re.match(r"\s+(?:(?i:followers|subscribers|people|(?:a|per)\s+(?:day|week|month|year))\b|(?:[A-Z]\w*\s+){0,2}(?:Street|Road|Avenue|Lane)\b)", after)
+
+
+def words(text, most):
+    """The first words of a text, at most so many letters, cut at a word."""
+    if len(text) <= most:
+        return text
+    cut = text.rfind(" ", 0, most + 1)
+    return text[:cut if cut > 0 else most].rstrip(",;:. ")
+
+
+def born(story):
+    """The year of one's own birth where the story tells it: right behind "I was born" (or "Born" as its first word), or behind a place if no
+    "and" lies between and the year closes its words. A child's birth, or what came after one's own, is not taken for it (as in the app)."""
+    who, year = r"(?:\bI(?:\s+was|\s+am|'m)\s+|^\W*)born\b", r"(19\d\d|20[01]\d)"
+    month = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?"
+    m = re.search(who + r"\s+(?:(?:in|on|around|about)\s+)?(?:(?:the\s+)?\d{1,2}(?:st|nd|rd|th)?\s+(?:of\s+)?)?(?:" + month +
+                  r"\s+)?(?:\d{1,2}(?:st|nd|rd|th)?,?\s+)?(?:of\s+)?" + year + r"\b", story, re.I) or \
+        re.search(who + r"(?:(?!\b(?:and|then|but|so|when)\b)[^.!?;]){0,40}?\b" + year + r"(?=\s*(?:[.,;!?]|$|and\b))", story, re.I)
+    return int(m.group(1)) if m else None
+
+
+def name_of(own):
+    """A chapter's name: its first words without the year they begin with, for that stands before the name; "…" where they go on."""
+    year = r"(?:19\d\d|20[0-2]\d)\b"
+    rest = re.sub(r"^(?:(?:in|from|between|during)\s+)?" + year + r"(?:\s*(?:[-/\u2013\u2014]|to|and|until|till|through)\s*" + year +
+                  r")?[,:]?\s+(?=\S+\s+\S)", "", own, flags=re.I)
+    rest = rest[:1].upper() + rest[1:]
+    name = words(rest, 43)
+    return name + "…" if len(name) < len(rest) else name
+
+
+def chapters(text, birth, this_year):
+    """One chapter for each year or span of years a story names, under the first words about it; how it is cut stands in the app's
+    PersonalProfile.BuildFromNarrative, which does the same (Assets/Scripts/Editor/Tests/PersonalProfileTests.cs tries both kinds of story)."""
+    text = re.sub(r"\s+", " ", text).strip()
+    found = [m for m in re.finditer(YEAR, text) if is_year(text, m)]
+    named, i = [], 0                                         # where it stands, where it ends, the year, the last year of a span
+    while i < len(found):
+        at, stop, year, until = found[i].start(), found[i].end(), int(found[i].group()), None
+        if i + 1 < len(found):
+            last = found[i + 1]
+            between = text[stop:last.start()]
+            span = re.match(r"^\s*(?:[-/\u2013\u2014]|to|until|till|through)\s*$", between, re.I) or \
+                re.match(r"^\s+and\s+$", between, re.I) and re.search(r"\bbetween\s+$", text[:at], re.I)
+            if span and int(last.group()) > year:
+                until, stop, i = int(last.group()), last.end(), i + 1
+        named.append((at, stop, year, until))
+        i += 1
+
+    starts, heads = [], False
+    for i, (at, stop, year, until) in enumerate(named):
+        since = named[i - 1][1] if i else 0
+        before = text[since:at]
+        lead = re.search(r"(?:^\s*|[.!?,;]\s*|\b(?:and|then|but|so)\s+)((?:" + LEADING + r"\s+)?)$", before, re.I)
+        if not lead and heads and re.match(r"\s+(?:i|i'm|i've|we|my|our|he|she|they|it|the|there)\b", text[stop:], re.I):
+            lead = re.match(r"[^.!?,;]*\s(" + LEADING + r"\s+)$", before, re.I)
+        if lead:
+            starts.append(since + lead.start(1))
+        elif heads:
+            last = re.match(r".*[.!?]\s+", before) or re.match(r".*[,;]\s+", before) or re.match(r".*\s(?:and|then|but|so)\s+", before, re.I)
+            starts.append(since + last.end() if last else starts[-1])
+        else:
+            start = max(since, at - 45)
+            if start > 0 and text[start - 1] != " " and text.find(" ", start, at) >= 0:
+                start = text.find(" ", start, at) + 1
+            stops = max(text.rfind(c, start, at) for c in ".!?")
+            starts.append(stops + 1 if stops >= 0 else start)
+        heads = bool(lead)
+
+    told = {}
+    for i, (at, stop, year, until) in enumerate(named):
+        if year > this_year or birth and year < birth:
+            continue
+        end = next((starts[k] for k in range(i + 1, len(named)) if starts[k] > starts[i] and named[k][2] != year), len(text))
+        own = re.sub(r"(?:[\s,;]*\b(?:and|then|but|so))+$", "", text[starts[i]:end].strip(), flags=re.I)
+        own = words(own.rstrip(" ,;"), 180)
+        if year not in told:
+            told[year] = {"year": year, "title": name_of(own), "category": "milestone", "summary": own}
+        elif own not in told[year]["summary"]:
+            told[year]["summary"] = words(told[year]["summary"] + " " + own, 180)
+        if until and until <= this_year:
+            told[year]["endYear"] = until                     # an end only where one is told, and has come
+    return [told[y] for y in sorted(told)]
+
+
 def extract_basic_from_transcripts(folder):
-    """What raw transcripts say when there is no structured blueprint: the years they name, each with its sentence. Nothing else is
+    """What raw transcripts say when there is no structured blueprint: the years they name, each with its words. Nothing else is
     known from them, so nothing else is written: no money, no motives, no place, no trade. What is missing here the app calls not told."""
     txts = sorted(glob.glob(os.path.join(folder, "*.txt")) + glob.glob(os.path.join(folder, "*.md")))
     combined = []
@@ -352,38 +451,11 @@ def extract_basic_from_transcripts(folder):
         combined.append(clean_transcript(open(p, encoding="utf-8", errors="replace").read()))
     full = "\n\n".join(combined)
     this_year = datetime.date.today().year
-    born = re.search(r"\bborn\b[^.]{0,40}?\b(19\d\d|20[01]\d)\b", full, re.I)
-    birth = int(born.group(1)) if born else None
-    timeline = []
-    for yr in sorted({int(y) for y in re.findall(r"\b(19[5-9]\d|20[0-2]\d)\b", full)}):
-        if yr > this_year or birth and yr < birth + 14:
-            continue
-        m = re.search(rf"[^.]*\b{yr}\b[^.]*\.?", full)
-        timeline.append({
-            "year": yr,
-            "endYear": yr,
-            "title": f"Chapter ({yr})",
-            "category": "milestone",
-            "summary": m.group(0).strip()[:220],
-            "causalEffects": [],
-        })
-    identity = {
-        "displayName": "Personal Profile",
-        "bio": full[:380] if full else "Offline personal narrative profile.",
-        "skills": [],
-        "networkAnchors": [],
-        "healthNotes": "",
-        "isSample": False,
-    }
+    birth = born(full)
+    identity = {"displayName": "Personal Profile", "bio": words(re.sub(r"\s+", " ", full).strip(), 380), "isSample": False}
     if birth:
-        identity.update({"birthYear": birth, "age": this_year - birth})
-    return {
-        "identity": identity,
-        "timeline": timeline[:12],
-        "projectsAndRivers": [],
-        "decisionsSeed": [],
-        "scenarioPaths": [],
-    }
+        identity["birthYear"] = birth                         # not the age: that depends on the day
+    return {"identity": identity, "timeline": chapters(full, birth, this_year), "projectsAndRivers": [], "decisionsSeed": [], "scenarioPaths": []}
 
 
 # --------------------------------------------------------------------------------------------------- Jev enrichment
@@ -593,6 +665,24 @@ def build_sample_profile():
     }
 
 
+def write_beside(path, text):
+    """Writes a file whole or not at all; one that lies there and says something else is kept beside it, as the app does. A new file is for its
+    owner's eyes only, an old one keeps the rights it had, and where a link lies the text goes where the link points."""
+    path = os.path.realpath(path)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    there = os.path.exists(path)
+    if there and open(path, encoding="utf-8", errors="replace").read() != text:
+        kept = path + ".before-" + datetime.datetime.now().strftime("%Y%m%d-%H%M%S-%f")[:-3]
+        shutil.copy2(path, kept)
+        print(f"The file that lay there is kept: {kept}")
+    fresh = path + ".new"
+    with open(os.open(fresh, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w", encoding="utf-8") as f:
+        f.write(text)
+    if there:
+        shutil.copymode(path, fresh)
+    os.replace(fresh, path)
+
+
 def main():
     ap = argparse.ArgumentParser(description="Analyze a personal life-story folder into a standardized why-2 PersonalProfile JSON.")
     ap.add_argument("--input", help="Folder containing transcripts (.txt/.md), optional .ics calendar, and optional ig-analysis/")
@@ -615,6 +705,11 @@ def main():
 
     if not args.input and not args.blueprint:
         ap.error("Provide --input <folder> and/or --blueprint <json>, or use --sample")
+    if args.input and not os.path.isdir(args.input):
+        ap.error(f"--input is no folder: {args.input}. Nothing was written.")
+    if args.input and not args.blueprint and not any(
+            glob.glob(os.path.join(args.input, what)) for what in ("*.txt", "*.md", "*.ics", os.path.join("ig-analysis", "*"))):
+        ap.error(f"nothing to read in {args.input}: no *.txt, *.md, *.ics and no ig-analysis folder. Nothing was written.")
 
     if args.blueprint:
         profile = json.load(open(args.blueprint, encoding="utf-8"))
@@ -643,15 +738,11 @@ def main():
     else:
         profile.setdefault("jevMeta", {"used": False, "note": "Nothing was sent anywhere; --ask-jev asks for scores."})   # a blueprint may bring its own
 
-    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
-    with open(args.out, "w", encoding="utf-8") as f:
-        json.dump(profile, f, indent=1)
-        f.write("\n")
+    write_beside(args.out, json.dumps(profile, indent=1) + "\n")
     print(f"Wrote offline personal profile -> {args.out} (chapters={len(profile.get('timeline', []))}, calendar_years={len(profile.get('calendarActivity', []))}, rivers={len(profile.get('projectsAndRivers', []))}, jev={profile.get('jevMeta')})")
 
     if args.also_copy:
-        os.makedirs(os.path.dirname(os.path.abspath(args.also_copy)), exist_ok=True)
-        shutil.copyfile(args.out, args.also_copy)
+        write_beside(args.also_copy, open(args.out, encoding="utf-8").read())
         print(f"Copied to gitignored local path -> {args.also_copy}")
 
 

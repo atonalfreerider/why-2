@@ -324,7 +324,7 @@ def shots(args):
             [player, "-logFile", os.path.join(out, f"player-{k}.log"), "-screen-width", wide, "-screen-height", high, "-screen-fullscreen", "0",
              "-smoketest", "-screenshots", own, "-smokeonly", "none", "-smokescene", args.scene, *listing, *more],
             env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)))
-    end, bad = time.time() + args.limit, 0
+    end, bad, thrown = time.time() + args.limit, 0, []
     for k, own, run in runs:
         try:
             code = run.wait(max(1, end - time.time()))
@@ -335,7 +335,9 @@ def shots(args):
         log = open(os.path.join(out, f"player-{k}.log"), encoding="utf-8", errors="replace").read()
         if personal and "[Why] your life: the made-up person, the made-up years ahead" not in log:
             shutil.rmtree(own, ignore_errors=True)
-            sys.exit(f"group {k}: the player does not say that it showed the made-up person, so its pictures were thrown away. Build it anew.")
+            thrown.append(k)
+            print(f"group {k}: exit {code}; the player does not say that it showed the made-up person, so its pictures were thrown away. Build it anew.")
+            continue
         for picture in glob.glob(os.path.join(own, "*.png")):
             shutil.move(picture, os.path.join(out, os.path.basename(picture)))
         shutil.rmtree(own, ignore_errors=True)
@@ -350,7 +352,7 @@ def shots(args):
     print(f"{len(pictures)} pictures in {out}")
     if pictures and args.wide:
         sheet(pictures, os.path.join(out, "sheet.jpg"), args.wide, args.columns)
-    return 1 if bad else 0
+    return 1 if bad or thrown else 0
 
 
 def sheet(pictures, path, wide, columns):

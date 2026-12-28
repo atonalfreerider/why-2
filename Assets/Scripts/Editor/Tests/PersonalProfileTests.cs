@@ -49,16 +49,16 @@ namespace Why.Tests
             string overview = PersonalPanel.OverviewText(p), decisions = PersonalPanel.DecisionsText(p);
             string ways = PersonalPanel.WaysText(p), story = PersonalPanel.StoryText(p);
             StringAssert.Contains("</b> · age 35 · Austin, Texas", overview);
-            StringAssert.Contains("Value Capture <b>72/100</b> · Happiness <b>79/100</b> · Autonomy <b>74/100</b>", overview);
+            StringAssert.Contains("Value Capture <b>≈72/100</b> · Happiness <b>≈79/100</b> · Autonomy <b>≈74/100</b>", overview);
             StringAssert.Contains("Income <b>68%ile</b> · NW <b>$140K</b> · Target Burn <b>$5,200/mo</b>", overview);
             StringAssert.Contains("<b>14.2K</b> followers (domain specialist) · 95 mutuals · <b>4</b> global cloud bridges", overview);
-            StringAssert.Contains("(p=52%): Econ 84%, Happy 86%", overview);
+            StringAssert.Contains("(p ≈52%): Econ ≈84%, Happy ≈86%", overview);
             StringAssert.DoesNotContain("not told", overview + decisions + ways + story);
             StringAssert.Contains("Scored by Jev", decisions);
             StringAssert.Contains("Jev Priority 3.8/4 · Happiness 3.4/4", decisions);
             StringAssert.Contains("Scored by Jev", ways);
             StringAssert.Contains("Jev composite <b>3.40/4</b> (Cash 3.7, Pareto 3.1, Auto 3.2)", ways);
-            StringAssert.Contains("Econ 22% · Happy 68% · Jev Leverage 3.1/4", story);
+            StringAssert.Contains("Econ ≈22% · Happy ≈68% · Jev Leverage 3.1/4", story);
         }
 
         [Test]
@@ -85,7 +85,7 @@ namespace Why.Tests
             foreach (PersonalProfile.LifeChapter c in p.Timeline)
             {
                 Assert.LessOrEqual(c.Title.Length, 44);
-                StringAssert.StartsWith(c.Title, c.Summary);
+                StringAssert.Contains(c.Title.TrimEnd('…').Substring(1), c.Summary);
                 StringAssert.Contains(c.Summary, rawTranscript);
                 Assert.AreEqual("milestone", c.Category);
                 Assert.IsNull(c.EconomicLevel);
@@ -98,6 +98,19 @@ namespace Why.Tests
             Assert.AreEqual("in 2013 i graduated college and moved to chicago for an engineering job", p.Timeline[1].Summary);
             Assert.AreEqual("in 2019 i founded a small automation software consultancy and lost my savings", p.Timeline[2].Summary);
             Assert.AreEqual("in 2024 i got really tired of client churn and started building an AI workflow tool", p.Timeline[3].Summary);
+            // the year stands before a chapter's name, so the name begins behind it
+            Assert.AreEqual("I graduated college and moved to chicago…", p.Timeline[1].Title);
+            // a birth that is told counts where no year is typed; a child's is not one's own
+            PersonalProfile Told(int? typed, string story) => PersonalProfile.BuildFromNarrative("", typed, null, null, null, null, story);
+            Assert.AreEqual(1960, Told(null, "I was born in 1960. In 1978 I went to sea.").Identity.BirthYear);
+            Assert.AreEqual(1961, Told(1961, "I was born in 1960. In 1978 I went to sea.").Identity.BirthYear);
+            foreach (string another in new[] { "In 2003 our first child was born. In 2009 we moved.", "We had a daughter. Born in 2010, she was early.",
+                         "so i was born in ohio and in 1998 i finished school", "I was born in Ohio, my sister in 1985 in Texas." })
+                Assert.IsNull(Told(null, another).Identity.BirthYear, another);
+            foreach (string own in new[] { "i was born in march 1980 and moved in 1999", "I was born in Ohio in 1980.", "Born 3 May 1980 in Lodz.",
+                         "my brother was born in 1978 and i was born in 1980" })
+                Assert.AreEqual(1980, Told(null, own).Identity.BirthYear, own);
+            Assert.AreEqual("I sat on the town council.", Told(null, "From 2010 to 2014 I sat on the town council.").Timeline[0].Title);
             var written = PersonalProfile.BuildFromNarrative("", null, null, null, null, null,
                 "I moved to Boston in 2012. It was cold. Sara and I opened a shop in 2018.");
             Assert.AreEqual("I moved to Boston in 2012. It was cold.", written.Timeline[0].Summary);
@@ -110,6 +123,10 @@ namespace Why.Tests
             Assert.AreEqual("in 2019 i lost the lease", bare.Timeline[3].Summary);
             var mixed = PersonalProfile.BuildFromNarrative("", null, null, null, null, null, "In 2010 I opened a shop. I met Kim in 2012 the year of the flood");
             Assert.AreEqual("I met Kim in 2012 the year of the flood", mixed.Timeline[1].Summary);
+            // a sentence with two years and no word between them is told under both
+            var shared = PersonalProfile.BuildFromNarrative("", null, null, null, null, null, "In 2010 I opened a shop that closed in 2012.");
+            Assert.AreEqual("In 2010 I opened a shop that closed in 2012.", shared.Timeline[0].Summary);
+            Assert.AreEqual(shared.Timeline[0].Summary, shared.Timeline[1].Summary);
             Assert.AreEqual(0, p.Rivers.Count + p.Intelligence.Decisions.Count + p.Intelligence.Scenarios.Count);
             Assert.IsNull(p.Intelligence.HappinessScore);
             Assert.AreEqual(PersonalPanel.NothingWorkedOut, PersonalPanel.WaysText(p));
@@ -132,6 +149,46 @@ namespace Why.Tests
             Assert.IsNull(p.Financial.MonthlyTargetBurn);
             Assert.IsNull(p.Fame.Followers);
             Assert.AreEqual("Jane Doe", PersonalPanel.BoxTexts(p)[0]);
+        }
+
+        [Test]
+        public void ASpanOfYearsIsOneChapterWithItsEnd()
+        {
+            foreach ((string story, string said) in new[]
+                     {
+                         ("In 2010 I finished school and then worked as a nurse 2014-2018.", "2010- In 2010 I finished school | 2014-2018 worked as a nurse 2014-2018."),
+                         ("I was born in Ohio in 1991. I studied biology from 2010-2014. I was a nurse from 2014-2018.",
+                             "1991- I was born in Ohio in 1991. | 2010-2014 I studied biology from 2010-2014. | 2014-2018 I was a nurse from 2014-2018."),
+                         ("I worked at a bank 2014-2018", "2014-2018 I worked at a bank 2014-2018"),
+                         ("From 1998 to 2002 I studied. From 2002 to 2010 I worked at a bank.",
+                             "1998-2002 From 1998 to 2002 I studied. | 2002-2010 From 2002 to 2010 I worked at a bank."),
+                         ("Between 1998 and 2002 I studied and in 2005 I left", "1998-2002 Between 1998 and 2002 I studied | 2005- in 2005 I left"),
+                         ("2015-2010 was a mistake", "2010- 2015-2010 was a mistake | 2015- 2015-2010 was a mistake"),
+                         ("2014", "2014- 2014"),
+                     })
+                Assert.AreEqual(said, Chapters(story), story);
+        }
+
+        static string Chapters(string story) => string.Join(" | ", PersonalProfile.BuildFromNarrative("", null, null, null, null, null, story)
+            .Timeline.ConvertAll(c => c.Year + "-" + c.EndYear + " " + c.Summary));
+
+        [Test]
+        public void NoStoryStopsTheReading()
+        {
+            string[] parts =
+            {
+                "1991", "2004", "2010", "2010", "2012", "2018", "2026", "2029", "in", "from", "to", "and", "then", "between", "until", "-", "–", "/", ",", ".", "!", " ", "  ",
+                "I", "we", "moved", "to Boston", "the shop", "$", "2000 euros", "Oak Street", "it was cold", "Sara and I", "3.5", "",
+            };
+            var dice = new System.Random(7);
+            for (int n = 0; n < 4000; n++)
+            {
+                var story = new System.Text.StringBuilder();
+                for (int k = dice.Next(14); k >= 0; k--) story.Append(parts[dice.Next(parts.Length)]).Append(dice.Next(4) == 0 ? "" : " ");
+                PersonalProfile p = null;
+                Assert.DoesNotThrow(() => p = PersonalProfile.BuildFromNarrative("", dice.Next(3) == 0 ? 1995 : (int?)null, null, null, null, null, story.ToString()), story.ToString());
+                foreach (PersonalProfile.LifeChapter c in p.Timeline) Assert.IsNotEmpty(c.Summary, story.ToString());
+            }
         }
 
         [Test]
@@ -191,6 +248,10 @@ namespace Why.Tests
                 string saved = File.ReadAllText(file);
                 foreach (string held in new[] { "being alone", "a garden", "bread", "calendarActivity", "jevMeta", "ofMyOwn", "\"2020-01-02\"" })
                     StringAssert.Contains(held, saved);
+                // read again it is the same life; another's is not, and a typed one is no file's
+                PersonalProfile again = PersonalProfile.TryLoadFile(file), typed = PersonalProfile.BuildFromNarrative("Nobody Atall", null, null, null, null, null, "In 2010 I moved.");
+                Assert.IsTrue(p.Same(again) && again.Same(p) && p.Same(p));
+                Assert.IsFalse(p.Same(PersonalProfile.Parse(BareFile)) || p.Same(typed) || typed.Same(p) || p.Same(null));
             }
             finally
             {

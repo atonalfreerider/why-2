@@ -447,15 +447,19 @@ namespace Why.Personal
             }
 
             int end = book.dates.Length - 1;
-            foreach (AheadBook.Way way in book.ways)
+            for (int w = 0; w < book.ways.Length; w++)
             {
+                AheadBook.Way way = book.ways[w];
+                // what is found here goes into the log: of an own file neither a name nor a number
+                string name = book.sample ? "'" + way.id + "'" : "way " + (w + 1).ToString(CultureInfo.InvariantCulture);
                 if (way.lines.Length > 0 && !way.lines[0].StartsWith(way.Said(end) + " of 100", StringComparison.Ordinal))
-                    yield return "the card of '" + way.id + "' does not say what its road end says";
+                    yield return "the card of " + name + " does not say what its road end says";
                 for (int day = 0; way.lives.Length == Hundred && day <= end; day++)
                 {
                     int bright = 0;
                     foreach (AheadBook.Life life in way.lives) bright += life.Feet(day) ? 1 : 0;
-                    if (Mathf.Abs(bright - way.Said(day)) > 1) yield return $"of the hundred on '{way.id}' {bright} are bright at date {day}, and {way.Said(day)} are said";
+                    if (Mathf.Abs(bright - way.Said(day)) <= 1) continue;
+                    yield return "the hundred on " + name + " do not show what is said of them" + (book.sample ? $" at date {day}: {bright} are bright, {way.Said(day)} are said" : "");
                 }
             }
         }

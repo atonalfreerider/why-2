@@ -32,12 +32,18 @@ namespace Why.Personal
         RectTransform panel, chip;
         TextMeshProUGUI headerText, badgeText, bodyText, statusText;
         RectTransform readContainer, narrateContainer;
+        ScrollRect read;
+        Image thumb;
         TMP_InputField nameInput, birthInput, incomeInput, netWorthInput, burnInput, followersInput, narrativeInput, pathInput;
         readonly TextMeshProUGUI[] tabLabels = new TextMeshProUGUI[5];
 
         int activeTab; // 0 Overview, 1 Decisions, 2 Rivers, 3 Timeline, 4 Narrate/Load
         /// <summary>The profile the boxes were last filled from: what is typed stays until another one comes.</summary>
         PersonalProfile filledFrom;
+
+        /// <summary>The boxes, and what stood in them when they were last filled or mapped.</summary>
+        TMP_InputField[] boxes;
+        string filled = "";
         bool expanded = true;
 
         Canvas canvas;
@@ -79,8 +85,24 @@ namespace Why.Personal
             // Readout container (tabs 0..3)
             readContainer = UiFactory.Rect(panel, "ReadContainer");
             Place(readContainer, 14, 90, PanelWidth - 28, PanelHeight - 104);
+            readContainer.gameObject.AddComponent<RectMask2D>();
+            readContainer.gameObject.AddComponent<Image>().color = Color.clear; // so that the wheel moves it between its lines too
             bodyText = UiFactory.Text(readContainer, "Body", "", 11.5f, GraphStyle.Text);
-            bodyText.rectTransform.Fill(0, 0, 0, 0);
+            RectTransform body = bodyText.rectTransform;
+            body.anchorMin = new Vector2(0, 1);
+            body.anchorMax = body.pivot = Vector2.one;
+            body.offsetMin = body.offsetMax = Vector2.zero;
+            bodyText.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            read = readContainer.gameObject.AddComponent<ScrollRect>();
+            read.viewport = readContainer;
+            read.content = body;
+            read.horizontal = false;
+            read.scrollSensitivity = 30;
+            read.movementType = ScrollRect.MovementType.Clamped;
+            thumb = UiFactory.Rect(panel, "Thumb").gameObject.AddComponent<Image>();
+            thumb.color = new Color(.55f, .65f, .78f, .6f);
+            thumb.raycastTarget = false;
+            read.onValueChanged.AddListener(_ => Thumb());
             bodyText.textWrappingMode = TextWrappingModes.Normal;
             bodyText.overflowMode = TextOverflowModes.Overflow;
             bodyText.richText = true;
@@ -152,6 +174,7 @@ namespace Why.Personal
                 tabLabels[i].fontStyle = i == tab ? FontStyles.Bold : FontStyles.Normal;
             readContainer.gameObject.SetActive(tab < 4);
             narrateContainer.gameObject.SetActive(tab == 4);
+            thumb.gameObject.SetActive(tab < 4);
             RefreshView();
             if (tab == 1 || tab == 2) root?.Focus("mobility");
             else if (tab == 3) root?.Focus("timeline");
@@ -164,7 +187,7 @@ namespace Why.Personal
 
             badgeText.text = p.IsSample
                 ? "<color=#E6A23C>● FICTIONAL SAMPLE PROFILE</color>  <color=#8EA0B5>(" +
-                  (p.Unreadable ? "your profile.json could not be read" : p.NotFound ? "no ~/.why-personal/profile.json found" : "made up, not yours") +
+                  (p.Unreadable ? "your profile.json could not be read" : p.NotFound ? "no profile.json of your own found" : "made up, not yours") +
                   ")</color>"
                 : "<color=#38D98A>● OFFLINE PRIVATE PROFILE</color>  <color=#8EA0B5>(local only · gitignored · never in Git)</color>";
 
@@ -173,6 +196,21 @@ namespace Why.Personal
             else if (activeTab == 2) bodyText.text = WaysText(p);
             else if (activeTab == 3) bodyText.text = StoryText(p);
             else PopulateNarrateFields(p);
+            if (activeTab == 4) return;
+            // every text begins at its top
+            LayoutRebuilder.ForceRebuildLayoutImmediate(bodyText.rectTransform);
+            read.verticalNormalizedPosition = 1;
+            Thumb();
+        }
+
+        /// <summary>How much of the text is seen, and where: a short bar at the drawer's edge while there is more than fits.</summary>
+        void Thumb()
+        {
+            float seen = readContainer.rect.height, all = bodyText.rectTransform.rect.height;
+            thumb.enabled = all > seen + 1;
+            if (!thumb.enabled) return;
+            float high = Mathf.Max(24, seen * seen / all), along = Mathf.Clamp01(bodyText.rectTransform.anchoredPosition.y / (all - seen));
+            Place(thumb.rectTransform, PanelWidth - 7, 90 + along * (seen - high), 3, high);
         }
 
         // ------------------------------------------------------------------ the words of the tabs
@@ -185,7 +223,8 @@ namespace Why.Personal
 
         const string ScoredByJev = "<size=88%><color=#9AB0C8>Scored by Jev</color></size>\n";
 
-        static string Percent(float share) => Mathf.RoundToInt(share * 100).ToString(Ci) + "%";
+        /// <summary>A share somebody or something judged.</summary>
+        static string Percent(float share) => "\u2248" + Mathf.RoundToInt(share * 100).ToString(Ci) + "%";
 
         static string Dollars(double v) => "$" + v.ToString("N0", Ci);
 
@@ -212,13 +251,13 @@ namespace Why.Personal
             PersonalProfile.StrategicIntelligence ahead = p.Intelligence;
             if (ahead.ValueCaptureScore.HasValue || ahead.HappinessScore.HasValue || ahead.AutonomyScore.HasValue)
             {
-                Func<float, string> of = v => "<b>" + v.ToString("0", Ci) + "/100</b>";
+                Func<float, string> of = v => "<b>\u2248" + v.ToString("0", Ci) + "/100</b>";
                 sb.Append("<b>2026–2027 CAUSAL SCORES</b>\n• Value Capture ").Append(Or(ahead.ValueCaptureScore, of))
                   .Append(" · Happiness ").Append(Or(ahead.HappinessScore, of))
                   .Append(" · Autonomy ").Append(Or(ahead.AutonomyScore, of)).Append('\n');
             }
             else if (ahead.ProsperityScore is float prosperity)
-                sb.Append("• Scores: Prosperity <b>").Append(prosperity.ToString("0", Ci)).Append("/100</b>\n");
+                sb.Append("• Scores: Prosperity <b>\u2248").Append(prosperity.ToString("0", Ci)).Append("/100</b>\n");
             else sb.Append("Scores: not told.\n");
 
             PersonalProfile.FinancialInfo money = p.Financial;
@@ -270,7 +309,7 @@ namespace Why.Personal
                 foreach (var sc in ahead.Scenarios)
                 {
                     sb.Append("• <b>").Append(sc.Name.Length > 0 ? sc.Name : "A future").Append("</b>");
-                    if (sc.Probability.HasValue) sb.Append(" (p=").Append(Percent(sc.Probability.Value)).Append(')');
+                    if (sc.Probability.HasValue) sb.Append(" (p ").Append(Percent(sc.Probability.Value)).Append(')');
                     if (sc.EndEconomicLevel.HasValue || sc.EndHappiness.HasValue)
                         sb.Append(": Econ ").Append(Or(sc.EndEconomicLevel, Percent)).Append(", Happy ").Append(Or(sc.EndHappiness, Percent));
                     sb.Append('\n');
@@ -477,6 +516,8 @@ namespace Why.Personal
             Text(parent, "StoryLbl", "Life Narrative (unpunctuated transcripts OK — include years like 2016, 2023, 2026):", 10.5f, 0, y, 422, 18);
             y += 20;
             narrativeInput = CreateMultilineInput(parent, 0, y, 422, 210);
+            boxes = new[] { nameInput, birthInput, incomeInput, netWorthInput, burnInput, followersInput, narrativeInput };
+            filled = Typed();
             y += 218;
 
             var applyBtn = UiFactory.Button(parent, "ApplyStory", "Analyze & Map to 3D", 11.5f, ApplyLiveNarrative);
@@ -495,7 +536,7 @@ namespace Why.Personal
             var loadSampleBtn = UiFactory.Button(parent, "LoadSample", "Load Fictional Sample", 11, () =>
             {
                 PersonalCausalityLayer.Instance?.SetProfile(PersonalProfile.LoadActive(forceSample: true));
-                statusText.text = "Loaded fictional sample profile." + Elsewhere();
+                statusText.text = "Loaded fictional sample profile." + (Unmapped ? " The boxes keep what you typed." : "") + Elsewhere();
             });
             Place((RectTransform)loadSampleBtn.transform, 216, y, 206, 26);
             y += 34;
@@ -535,14 +576,21 @@ namespace Why.Personal
                 Box(p.Financial.MonthlyTargetBurn), Box(p.Fame.Followers), p.Identity.Bio,
             };
 
+        string Typed() => string.Join("\n", Array.ConvertAll(boxes, box => box.text));
+
+        /// <summary>Somebody typed something that is neither drawn nor saved yet.</summary>
+        bool Unmapped => Typed() != filled;
+
         void PopulateNarrateFields(PersonalProfile p)
         {
             if (nameInput == null || p == filledFrom) return;
             filledFrom = p;
-            TMP_InputField[] boxes = { nameInput, birthInput, incomeInput, netWorthInput, burnInput, followersInput, narrativeInput };
+            if (!p.IsSample && Path.IsPathRooted(p.SourcePath) && File.Exists(p.SourcePath)) pathInput.text = p.SourcePath;
+            // another life was opened over what somebody was typing: that is not thrown away
+            if (Unmapped) return;
             string[] texts = BoxTexts(p);
             for (int i = 0; i < boxes.Length; i++) boxes[i].text = texts[i];
-            if (!p.IsSample && Path.IsPathRooted(p.SourcePath) && File.Exists(p.SourcePath)) pathInput.text = p.SourcePath;
+            filled = Typed();
         }
 
         void ApplyLiveNarrative()
@@ -570,17 +618,26 @@ namespace Why.Personal
                 narrativeInput.text);
             // the boxes keep what was typed into them
             filledFrom = p;
+            filled = Typed();
             PersonalCausalityLayer.Instance?.SetProfile(p);
             string whose = p.Identity.DisplayName.Length > 0 ? $"'{p.Identity.DisplayName}'" : "your story";
             statusText.text = $"Mapped {whose} ({p.Timeline.Count} chapters) into 3D!" +
-                              (unread.Count > 0 ? " Not read: " + string.Join(", ", unread) + "." : "") + Elsewhere();
-            SelectTab(0);
+                              (unread.Count > 0 ? " Not read: " + string.Join(", ", unread) + ". Write 95000, 95k or 1.2m." : "") + Elsewhere();
+            // what could not be read is said here, beside its box
+            if (unread.Count == 0) SelectTab(0);
         }
 
         void SaveActiveOffline()
         {
             PersonalProfile p = PersonalCausalityLayer.ActiveProfile;
             if (p == null) return;
+            // the life that is drawn is saved, never something that only looks saved
+            if (Unmapped)
+            {
+                statusText.text = "Not saved: what you typed is not mapped yet. Press \"Analyze & Map to 3D\" first.";
+                return;
+            }
+
             try
             {
                 // the field's made-up default of a picture run is no path
@@ -607,7 +664,8 @@ namespace Why.Personal
                 return;
             }
             PersonalCausalityLayer.Instance?.SetProfile(loaded);
-            statusText.text = (loaded.Identity.DisplayName.Length > 0 ? "Loaded offline profile: " + loaded.Identity.DisplayName + "." : "Loaded the offline profile.") + Elsewhere();
+            statusText.text = (loaded.Identity.DisplayName.Length > 0 ? "Loaded offline profile: " + loaded.Identity.DisplayName + "." : "Loaded the offline profile.") +
+                              (Unmapped ? " The boxes keep what you typed." : "") + Elsewhere();
             SelectTab(0);
         }
 
@@ -617,10 +675,12 @@ namespace Why.Personal
             Image bg = UiFactory.Panel(parent, label + "Bg", new Color(.05f, .07f, .11f, .96f));
             Place(bg.rectTransform, x, y + 16, w, 24);
             RectTransform area = UiFactory.Rect(bg.transform, "Area").Fill(6, 2, 6, 2);
+            area.gameObject.AddComponent<RectMask2D>();
             TextMeshProUGUI txt = UiFactory.Text(area, "Text", def, 11.5f, GraphStyle.Text, TextAlignmentOptions.MidlineLeft);
             txt.rectTransform.Fill(); txt.textWrappingMode = TextWrappingModes.NoWrap;
             TMP_InputField input = bg.gameObject.AddComponent<TMP_InputField>();
             input.textViewport = area; input.textComponent = txt; input.fontAsset = txt.font; input.pointSize = 11.5f; input.text = def;
+            input.restoreOriginalTextOnEscape = false; // Escape leaves the box and keeps what was typed
             return input;
         }
 
@@ -629,11 +689,13 @@ namespace Why.Personal
             Image bg = UiFactory.Panel(parent, "NarrativeBg", new Color(.05f, .07f, .11f, .96f));
             Place(bg.rectTransform, x, y, w, h);
             RectTransform area = UiFactory.Rect(bg.transform, "Area").Fill(8, 6, 8, 6);
+            area.gameObject.AddComponent<RectMask2D>(); // a long story moves under the box's edge, with the wheel or as one types
             TextMeshProUGUI txt = UiFactory.Text(area, "Text", "", 11f, GraphStyle.Text, TextAlignmentOptions.TopLeft);
             txt.rectTransform.Fill(); txt.textWrappingMode = TextWrappingModes.Normal;
             TMP_InputField input = bg.gameObject.AddComponent<TMP_InputField>();
             input.lineType = TMP_InputField.LineType.MultiLineNewline;
             input.textViewport = area; input.textComponent = txt; input.fontAsset = txt.font; input.pointSize = 11f;
+            input.restoreOriginalTextOnEscape = false;
             return input;
         }
 

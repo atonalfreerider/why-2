@@ -15,7 +15,7 @@ namespace Why.Personal
     /// PRIVACY &amp; GIT ISOLATION: Private user profiles are NEVER stored inside <c>Assets/Resources/</c> or tracked in Git.
     /// <see cref="LoadActive"/> checks offline local locations first:
     /// <list type="number">
-    /// <item>Command-line <c>-personalprofile PATH</c></item>
+    /// <item>Command-line <c>-personalprofile PATH</c>; where it is given, only that file</item>
     /// <item><c>~/.why-personal/profile.json</c> (outside the repository)</item>
     /// <item><c>&lt;ProjectRoot&gt;/LocalPersonal/profile.json</c> or <c>&lt;AppDir&gt;/LocalPersonal/profile.json</c> (gitignored)</item>
     /// <item>Fallback: fictional tracked <c>Assets/Resources/Data/personal/sample-profile.json</c></item>
@@ -54,6 +54,19 @@ namespace Why.Personal
 
         /// <summary>It was typed in the scene: a saved file holds only that.</summary>
         public bool Typed => source == null;
+
+        /// <summary>Both hold the same life, wherever their files lie; a typed one is no file's.</summary>
+        public bool Same(PersonalProfile other) =>
+            other == this || other?.source != null && IsSample == other.IsSample && source != null && JToken.DeepEquals(Life(source), Life(other.source));
+
+        /// <summary>What a file tells of a life: not when and by what it was written, nor what stands there empty (a saved copy leaves that out).</summary>
+        static JObject Life(JObject source)
+        {
+            var told = (JObject)source.DeepClone();
+            foreach (string of in new[] { "generatedAt", "isSample", "schemaVersion" }) told.Remove(of);
+            Prune(told);
+            return told;
+        }
 
         public IdentityInfo Identity = new IdentityInfo();
         public FinancialInfo Financial = new FinancialInfo();
@@ -238,21 +251,27 @@ namespace Why.Personal
             return Path.Combine(home, ".why-personal", "profile.json");
         }
 
+        const string ProfileWord = "-personalprofile";
+
         /// <summary>
         /// Where an own file of this name may lie, in the order they are tried (all outside Git or gitignored); none while pictures are
         /// taken. Main thread: Unity names its folders only there.
         /// </summary>
-        public static string[] LocalCandidatePaths(string file = "profile.json", string word = "-personalprofile")
+        public static string[] LocalCandidatePaths(string file = "profile.json", string word = ProfileWord)
         {
             if (Pictured) return Array.Empty<string>();
-            var paths = new List<string>();
             string[] args = Environment.GetCommandLineArgs();
             int idx = Array.IndexOf(args, word);
-            if (idx >= 0 && idx + 1 < args.Length && !string.IsNullOrWhiteSpace(args[idx + 1])) paths.Add(args[idx + 1]);
-            paths.Add(Path.Combine(Path.GetDirectoryName(DefaultOfflinePath()) ?? "", file));
-            paths.Add(Path.GetFullPath(Path.Combine(Application.dataPath, "..", "LocalPersonal", file)));
-            paths.Add(Path.Combine(Application.persistentDataPath, "why-personal", file));
-            return paths.ToArray();
+            // a file that was named is the only one: another life never opens in its place
+            if (idx >= 0 && idx + 1 < args.Length && !string.IsNullOrWhiteSpace(args[idx + 1])) return new[] { args[idx + 1] };
+            // nor do the years ahead of whoever lives here stand beside a life that was named
+            if (word != ProfileWord && Array.IndexOf(args, ProfileWord) >= 0) return Array.Empty<string>();
+            return new[]
+            {
+                Path.Combine(Path.GetDirectoryName(DefaultOfflinePath()) ?? "", file),
+                Path.GetFullPath(Path.Combine(Application.dataPath, "..", "LocalPersonal", file)),
+                Path.Combine(Application.persistentDataPath, "why-personal", file),
+            };
         }
 
         /// <summary>The first own profile that can be read, or the made-up one (<paramref name="sample"/>, the text of its file). Any thread.</summary>
@@ -268,8 +287,9 @@ namespace Why.Personal
             }
 
             PersonalProfile p = Parse(sample) ?? new PersonalProfile();
-            p.Unreadable = unreadable;
-            p.NotFound = !unreadable && paths.Length > 0;
+            // a single path is one that was named: that nothing lies there is said as plainly as that it cannot be read
+            p.Unreadable = unreadable || paths.Length == 1;
+            p.NotFound = !p.Unreadable && paths.Length > 0;
             p.IsSample = true;
             p.SourcePath = "Resources/" + SampleResourcePath + " (fictional sample)";
             return p;
@@ -586,8 +606,8 @@ namespace Why.Personal
 
         /// <summary>
         /// A profile from what was typed in the scene, and nothing more: name, birth year, income, worth, monthly cost, followers, and one
-        /// chapter for each year the story names, under the first words about it. An empty box stays not told; nothing is worked out here.
-        /// No end of a chapter is told, so none is written.
+        /// chapter for each year or span of years the story names, under the first words about it. An empty box stays not told; nothing is
+        /// worked out here, and no end of a chapter is written where none is told. Tools/personal/analyze.py (chapters) does the same.
         /// </summary>
         public static PersonalProfile BuildFromNarrative(string displayName, int? birthYear, double? annualIncome, double? netWorth,
             double? monthlyTargetBurn, double? followers, string rawNarrative)
@@ -603,6 +623,7 @@ namespace Why.Personal
                 PrivacyNote = "Created locally in-scene. Save offline to ~/.why-personal/profile.json (never committed to Git)."
             };
             p.Identity.DisplayName = (displayName ?? "").Trim();
+            birthYear ??= Born(rawNarrative ?? "");
             if (birthYear >= 1900 && birthYear <= ThisYear) p.Identity.BirthYear = birthYear;
             // the whole story: it is shortened only where it is shown
             p.Identity.Bio = cleaned;
@@ -611,57 +632,117 @@ namespace Why.Personal
             p.Financial.MonthlyTargetBurn = monthlyTargetBurn;
             p.Fame.Followers = followers;
 
-            // where the words about each year begin: at its own clause ("... and in 2019 i ..."), also where a story told year by year has no
-            // word between ("in 2010 i opened a shop in 2019 i lost it"), else at a whole word at most 45 letters before it, but never
-            // before the year or the sentence that came before
-            var years = new List<Match>();
+            // the years it names; a span of them ("2014-2018", "from 2010 to 2014", "between 1998 and 2002") is one chapter
+            var found = new List<Match>();
             foreach (Match m in Regex.Matches(cleaned, @"\b(19\d\d|20[0-2]\d)\b"))
             {
-                if (IsYear(cleaned, m)) years.Add(m);
+                if (IsYear(cleaned, m)) found.Add(m);
             }
 
-            var starts = new int[years.Count];
-            bool headed = false; // the year before stands at the head of its own words
-            for (int i = 0; i < years.Count; i++)
+            var named = new List<(int At, int Stop, int Year, int? Until)>();
+            for (int i = 0; i < found.Count; i++)
             {
-                int at = years[i].Index, from = i > 0 ? years[i - 1].Index + years[i - 1].Length : 0;
-                Match lead = Regex.Match(cleaned.Substring(from, at - from),
-                    @"(?:^\s*|[.!?,;]\s*|\b(?:and|then|but|so)\s+)((?:(?:in|since|by|around)\s+)?)$", RegexOptions.IgnoreCase);
-                if (!lead.Success && headed && Regex.IsMatch(cleaned.Substring(at + years[i].Length),
+                int at = found[i].Index, stop = at + found[i].Length, year = int.Parse(found[i].Value, Ci);
+                int? until = null;
+                if (i + 1 < found.Count)
+                {
+                    Match last = found[i + 1];
+                    string between = cleaned.Substring(stop, last.Index - stop);
+                    bool span = Regex.IsMatch(between, @"^\s*(?:[-/\u2013\u2014]|to|until|till|through)\s*$", RegexOptions.IgnoreCase) ||
+                                Regex.IsMatch(between, @"^\s+and\s+$", RegexOptions.IgnoreCase) &&
+                                Regex.IsMatch(cleaned.Substring(0, at), @"\bbetween\s+$", RegexOptions.IgnoreCase);
+                    if (span && int.Parse(last.Value, Ci) > year)
+                    {
+                        until = int.Parse(last.Value, Ci);
+                        stop = last.Index + last.Length;
+                        i++;
+                    }
+                }
+
+                named.Add((at, stop, year, until));
+            }
+
+            // Where the words about each begin. A story told year by year says what follows its year: there they begin at the year ("... and in
+            // 2019 i ...", also with no word between: "in 2010 i opened a shop in 2019 i lost it"). Else the year closes its own words: behind a
+            // year of the first kind they begin after the last stop, comma or "and", and where there is none both share one sentence ("in 2010 i
+            // opened a shop that closed in 2012"); otherwise at a whole word at most 45 letters before the year.
+            const string Leading = "(?:in|since|by|around|from|between|during|until|till)";
+            var starts = new int[named.Count];
+            bool heads = false;
+            for (int i = 0; i < named.Count; i++)
+            {
+                int from = i > 0 ? named[i - 1].Stop : 0, at = named[i].At;
+                string before = cleaned.Substring(from, at - from);
+                Match lead = Regex.Match(before, @"(?:^\s*|[.!?,;]\s*|\b(?:and|then|but|so)\s+)((?:" + Leading + @"\s+)?)$", RegexOptions.IgnoreCase);
+                if (!lead.Success && heads && Regex.IsMatch(cleaned.Substring(named[i].Stop),
                         @"^\s+(?:i|i'm|i've|we|my|our|he|she|they|it|the|there)\b", RegexOptions.IgnoreCase))
+                    lead = Regex.Match(before, @"^[^.!?,;]*\s(" + Leading + @"\s+)$", RegexOptions.IgnoreCase);
+                if (lead.Success) starts[i] = from + lead.Groups[1].Index;
+                else if (heads)
                 {
-                    lead = Regex.Match(cleaned.Substring(from, at - from), @"^[^.!?,;]*\s((?:in|since|by|around)\s+)$", RegexOptions.IgnoreCase);
+                    Match last = Regex.Match(before, @"^.*[.!?]\s+");
+                    if (!last.Success) last = Regex.Match(before, @"^.*[,;]\s+");
+                    if (!last.Success) last = Regex.Match(before, @"^.*\s(?:and|then|but|so)\s+", RegexOptions.IgnoreCase);
+                    starts[i] = last.Success ? from + last.Length : starts[i - 1];
+                }
+                else
+                {
+                    int start = Math.Max(from, at - 45);
+                    if (start > 0 && cleaned[start - 1] != ' ')
+                    {
+                        int gap = cleaned.IndexOf(' ', start, at - start);
+                        if (gap >= 0) start = gap + 1;
+                    }
+
+                    int stop = at > start ? cleaned.LastIndexOfAny(new[] { '.', '!', '?' }, at - 1, at - start) : -1;
+                    starts[i] = stop >= 0 ? stop + 1 : start;
                 }
 
-                headed = lead.Success;
-                if (headed)
-                {
-                    starts[i] = from + lead.Groups[1].Index;
-                    continue;
-                }
-
-                int start = Math.Max(from, at - 45);
-                if (start > 0 && cleaned[start - 1] != ' ') start = cleaned.IndexOf(' ', start) + 1;
-                int stop = cleaned.LastIndexOfAny(new[] { '.', '!', '?' }, at);
-                starts[i] = stop >= start ? stop + 1 : start;
+                heads = lead.Success;
             }
 
-            var seenYears = new HashSet<int>();
-            for (int i = 0; i < years.Count; i++)
+            var chapters = new Dictionary<int, LifeChapter>();
+            for (int i = 0; i < named.Count; i++)
             {
-                int yr = int.Parse(years[i].Value, Ci);
-                if (yr < p.Identity.BirthYear || yr > ThisYear || !seenYears.Add(yr)) continue;
+                (_, _, int year, int? until) = named[i];
+                if (year < p.Identity.BirthYear || year > ThisYear) continue;
                 // its own words end where those of another year begin
-                int next = i + 1;
-                while (next < years.Count && years[next].Value == years[i].Value) next++;
-                int end = next < years.Count ? starts[next] : cleaned.Length;
-                string own = Regex.Replace(cleaned.Substring(starts[i], end - starts[i]).Trim(), @"[\s,;]*\b(?:and|then|but|so)$", "", RegexOptions.IgnoreCase);
+                int end = cleaned.Length;
+                for (int k = i + 1; k < named.Count; k++)
+                {
+                    if (starts[k] <= starts[i] || named[k].Year == year) continue;
+                    end = starts[k];
+                    break;
+                }
+
+                string own = Regex.Replace(cleaned.Substring(starts[i], end - starts[i]).Trim(), @"(?:[\s,;]*\b(?:and|then|but|so))+$", "", RegexOptions.IgnoreCase);
                 string snippet = Words(own.TrimEnd(' ', ',', ';'), 180);
-                p.Timeline.Add(new LifeChapter { Year = yr, Title = Words(snippet, 44), Category = "milestone", Summary = snippet });
+                if (!chapters.TryGetValue(year, out LifeChapter told))
+                {
+                    chapters[year] = told = new LifeChapter { Year = year, Title = Named(snippet), Category = "milestone", Summary = snippet };
+                    p.Timeline.Add(told);
+                }
+                // told of once more later on
+                else if (!told.Summary.Contains(snippet)) told.Summary = Words(told.Summary + " " + snippet, 180);
+                // an end is written only where one is told, and has come
+                if (until <= ThisYear) told.EndYear = until;
             }
 
             p.Timeline.Sort((a, b) => a.Year.CompareTo(b.Year));
             return p;
+        }
+
+        /// <summary>The year of one's own birth where the story tells it: right behind "I was born" (or "Born" as its first word), or behind a place
+        /// if no "and" lies between and the year closes its words. A child's birth, or what came after one's own, is not taken for it.</summary>
+        static int? Born(string story)
+        {
+            const string Who = @"(?:\bI(?:\s+was|\s+am|'m)\s+|^\W*)born\b", Year = @"(19\d\d|20[01]\d)", Of = @"(?:\d{1,2}(?:st|nd|rd|th)?",
+                Month = @"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?";
+            Match m = Regex.Match(story, Who + @"\s+(?:(?:in|on|around|about)\s+)?(?:(?:the\s+)?\d{1,2}(?:st|nd|rd|th)?\s+(?:of\s+)?)?(?:" + Month + @"\s+)?" +
+                                         Of + @",?\s+)?(?:of\s+)?" + Year + @"\b", RegexOptions.IgnoreCase);
+            if (!m.Success)
+                m = Regex.Match(story, Who + @"(?:(?!\b(?:and|then|but|so|when)\b)[^.!?;]){0,40}?\b" + Year + @"(?=\s*(?:[.,;!?]|$|and\b))", RegexOptions.IgnoreCase);
+            return m.Success ? int.Parse(m.Groups[1].Value, Ci) : null;
         }
 
         /// <summary>A number of four places that stands for a year, not for money, followers, people or a house in a street.</summary>
@@ -673,6 +754,17 @@ namespace Why.Personal
             // "in 2012 people left" is a year, "had 2000 followers" is not
             if (Regex.IsMatch(before, @"\b(?:in|since|during|until|till|year)$", RegexOptions.IgnoreCase)) return true;
             return !Regex.IsMatch(after, @"^\s+(?:(?i:followers|subscribers|people|(?:a|per)\s+(?:day|week|month|year))\b|(?:[A-Z]\w*\s+){0,2}(?:Street|Road|Avenue|Lane)\b)");
+        }
+
+        /// <summary>A chapter's name: its first words without the year they begin with, for that stands before the name; "…" where they go on.</summary>
+        static string Named(string own)
+        {
+            const string Year = @"(?:19\d\d|20[0-2]\d)\b";
+            string rest = Regex.Replace(own, @"^(?:(?:in|from|between|during)\s+)?" + Year + @"(?:\s*(?:[-/\u2013\u2014]|to|and|until|till|through)\s*" + Year + @")?[,:]?\s+(?=\S+\s+\S)",
+                "", RegexOptions.IgnoreCase);
+            if (rest.Length > 0) rest = char.ToUpperInvariant(rest[0]) + rest.Substring(1);
+            string name = Words(rest, 43);
+            return name.Length < rest.Length ? name + "…" : name;
         }
 
         /// <summary>The first words of a text, at most so many letters, cut at a word.</summary>

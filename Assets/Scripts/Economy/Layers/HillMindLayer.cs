@@ -55,12 +55,12 @@ namespace Why.Economy.Layers
         {
             Size = P(1920, 1080), Title = P(960, 174), Small = P(960, 211), TitleWide = 1000, SentenceWide = 1100,
             FearHead = P(250, 250), WantHead = P(1690, 250),
-            Head = P(950, 795), HeadHigh = 500, Bowl = 1, Blade = 1, Words = 1,
+            Head = P(950, 795), HeadHigh = 500, Bowl = 1.35f, Blade = 1.3f, Words = 1,
             // food, company, law, shelter, sex
             Want = new[] { P(1630, 660), P(1735, 500), P(1460, 800), P(1580, 345), P(1340, 290) },
             // hunger, being alone, murder, cold and illness, no child
             Tip = new[] { P(748, 626), P(800, 392), P(778, 674), P(768, 462), P(796, 778) },
-            Toward = new[] { Way(-9), Way(40), Way(-27), Way(19), Way(-44) },
+            Toward = new[] { Way(-9), Way(31), Way(-27), Way(16), Way(-44) },
             Stream = 74, StreamAt = 537,
             Spend = new[] { P(815, 537), P(930, 590), P(1070, 700), P(1215, 790), P(1320, 885), P(1372, 975) },
             Saved = new[] { P(815, 560), P(808, 700), P(840, 790), P(940, 800), P(975, 824) },
@@ -73,11 +73,11 @@ namespace Why.Economy.Layers
         static readonly Layout Tall = new Layout
         {
             Size = P(1080, 2160), Title = P(540, 455), Small = P(540, 500), TitleWide = 1030, SentenceWide = 1030,
-            FearHead = P(170, 522), WantHead = P(905, 522),
-            Head = P(535, 1055), HeadHigh = 390, Bowl = .74f, Blade = .72f, Words = 1,
+            FearHead = P(170, 512), WantHead = P(905, 512),
+            Head = P(535, 1055), HeadHigh = 390, Bowl = .9f, Blade = .9f, Words = 1,
             Want = new[] { P(930, 985), P(950, 850), P(840, 1100), P(905, 715), P(775, 640) },
-            Tip = new[] { P(378, 940), P(420, 705), P(398, 1005), P(392, 790), P(440, 1062) },
-            Toward = new[] { Way(-12), Way(44), Way(-31), Way(17), Way(-50) },
+            Tip = new[] { P(378, 940), P(420, 705), P(386, 982), P(392, 790), P(418, 1050) },
+            Toward = new[] { Way(-12), Way(33), Way(-31), Way(15), Way(-50) },
             Stream = 70, StreamAt = 852,
             Spend = new[] { P(430, 852), P(520, 890), P(630, 975), P(700, 1075), P(738, 1190), P(755, 1350) },
             Saved = new[] { P(430, 870), P(422, 990), P(428, 1070), P(455, 1112), P(472, 1135) },

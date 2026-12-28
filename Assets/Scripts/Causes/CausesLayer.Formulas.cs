@@ -416,7 +416,10 @@ namespace Why.Causes
                     if (f != self && f.Law != null && f.Want && f.Rect(dots[f.At.Index].Screen).Overlaps(dot)) return false;
                 }
 
-                if (root.Labels.Meets(dot)) return false;
+                foreach ((LabelSpec spec, Rect letters, float _) in shownNames)
+                {
+                    if (spec.Color.a > 0 && spec.Soft != 0 && letters.Overlaps(dot)) return false;
+                }
             }
 
             return true;
@@ -425,17 +428,20 @@ namespace Why.Causes
         /// <summary>Where the name of a bead stands on screen, a little wider than its letters; nothing where it says none.</summary>
         Rect OwnName(TurningPoint p)
         {
+            Rect all = default;
+            float room = 6 * ScreenLayout.LabelScale;
             for (int i = 0; i < labels.Count; i++)
             {
                 if (labelPoints[i] != p) continue;
                 foreach ((LabelSpec spec, Rect letters, float _) in shownNames)
                 {
-                    float room = 5 * ScreenLayout.LabelScale;
-                    if (spec == labels[i]) return Rect.MinMaxRect(letters.xMin - room, letters.yMin - room, letters.xMax + room, letters.yMax + room);
+                    if (spec != labels[i]) continue;
+                    Rect r = Rect.MinMaxRect(letters.xMin - room, letters.yMin - room, letters.xMax + room, letters.yMax + room);
+                    all = all.width > 0 ? Rect.MinMaxRect(Mathf.Min(all.xMin, r.xMin), Mathf.Min(all.yMin, r.yMin), Mathf.Max(all.xMax, r.xMax), Mathf.Max(all.yMax, r.yMax)) : r;
                 }
             }
 
-            return default;
+            return all;
         }
 
         /// <summary>A bead behind a card or the column: nothing can be joined to it.</summary>

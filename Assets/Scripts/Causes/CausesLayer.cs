@@ -1026,9 +1026,10 @@ namespace Why.Causes
             Put(label, p);
         }
 
-        /// <summary>The way into the empty inside at a turning point, on screen.</summary>
+        /// <summary>The way into the empty inside at a turning point, on screen; under the axis where the path lies flat.</summary>
         public Vector2 InsideOnScreen(TurningPoint p)
         {
+            if (GraphWarp.Current.Unroll > 0.5f) return Vector2.down;
             Camera cam = root.Rig.Cam;
             Matrix4x4 m = cam.projectionMatrix * cam.worldToCameraMatrix;
             Vector3 inward = -GraphWarp.NormalAt(p.Arc, GraphWarp.Current);

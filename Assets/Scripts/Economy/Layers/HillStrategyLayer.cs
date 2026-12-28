@@ -387,15 +387,13 @@ namespace Why.Economy.Layers
         /// The chosen firm's years behind the crest along its lifeline (past the line's end at its tower, carried on at the
         /// tower's height): a plate over each year's stretch of the time axis (the crest's year up to the crest), as wide as
         /// its investment and research, split into the fear side (ice) and the desire side (rose) by that year's judgment,
-        /// and over its fiscal year's midpoint a gold stone as large as what its owners were paid. The first year and the
-        /// last turn of direction are named; the panel has every year.
+        /// and over its fiscal year's midpoint a gold stone as large as what its owners were paid. One name says from
+        /// which year on; the pointer and the panel tell every year.
         /// </summary>
         void Trail(CorporatePrograms.Firm p)
         {
             cut.Clear(); cut.Fill = .24f;
-            int life = LifeOf(focused), turned = -1;
-            for (int k = 1; k < p.History.Length; k++)
-                if (p.History[k].Judged && p.History[k - 1].Judged && p.History[k].Main != p.History[k - 1].Main) turned = k;
+            int life = LifeOf(focused);
             for (int k = 0; k < p.History.Length; k++)
             {
                 var y = p.History[k];
@@ -422,7 +420,7 @@ namespace Why.Economy.Layers
                 string words = "<b>" + y.Year + "</b>" + (y.Judged ? " " + CorporatePrograms.DirectionShort[y.Main] : "");
                 tips.Add(c - new Vector3(width * .5f, .5f, .5f), c + new Vector3(width * .5f, 2 * gold + 1.5f, .5f), words + "\ninvests " + LandFacts.Money(future) +
                     " · owners " + LandFacts.Money(y.Owners) + (y.Judged ? "\n≈ defensive " + LandFacts.Percent(y.Defensive) + " · AI " + LandFacts.Percent(y.Ai) + " (Jev)" : ""));
-                if (k == 0 || k == turned) Name(words, c + Vector3.up * (2 * gold + 1), Color.Lerp(White, Steel, .3f), 14, 14, 50 - k);
+                if (k == 0) Name("its years since " + y.Year, c + Vector3.up * (2 * gold + 1), Color.Lerp(White, Steel, .3f), 14, 14, 50);
             }
             Piece(Part.Trail);
         }

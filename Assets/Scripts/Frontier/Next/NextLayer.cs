@@ -529,6 +529,8 @@ namespace Why.Frontier
                 foreach (LabelSpec l in specs) l.Hidden = true;
                 labels.MarkDirty();
                 came = false;
+                // the river comes back to its own first view: an arm asked about again is brought over its card again
+                framed = null;
             }
 
             return waits;

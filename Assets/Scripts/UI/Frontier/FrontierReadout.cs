@@ -847,6 +847,14 @@ namespace Why.UI
                     return;
                 }
 
+                // a trade stands in the tree alone, and the tree flies by itself to what is picked there
+                if (pick.Stand != null && (pick.Data is ChainNet.Node || pick.Data is ChainNet.Holder))
+                {
+                    FrontierMode.Now = Mode.Why;
+                    FrontierState.Picked = pick;
+                    return;
+                }
+
                 FrontierMode.Now = Mode.Where; // it has a place only on the map
             }
 

@@ -161,7 +161,8 @@ namespace Why.UI
         /// <summary>What the red blades of the clock are, and our own line.</summary>
         static (string heading, (string key, string action)[] rows) SpaceSection() => Section("Sizes of space (red)", new[]
         {
-            Row("A blade", "space as wide as something we know, from all we can see down to you; each a thousand times wider than the next"),
+            Row("A blade", "space as wide as something we know, from all we can see down to you; downward it has no end, it only fades"),
+            Row("From blade to blade", "a thousand times: the two brighter lines between them are ten and a hundred times, and at the tips stand the powers of ten"),
             Row("Its way", "what is far runs with us at first, then falls behind: its light left long ago"),
             Row("Where it leaves", $"our own matter filled as much space then: ten times less every {DegreesToTheEarth} degrees of the clock until the Earth forms, then every {DegreesAfterIt}"),
             Row("The red thread", "our own matter, from the Big Bang to the Earth and to you"),

@@ -92,6 +92,8 @@ namespace Why.Director
 
         public override void OnLoaded(GraphRoot graphRoot)
         {
+            // a list of pictures can let the graph grow again, over so many seconds, into the view it shows
+            Frontier.FrontierShots.Setting("grow", v => Play(float.Parse(v, System.Globalization.CultureInfo.InvariantCulture), root.CurrentPreset, false));
             if (Disabled) return;
             DirectorMode director = root.Modules.OfType<DirectorMode>().FirstOrDefault();
             if (director != null && director.TourRunning) return; // the tour's first stop plays it

@@ -109,37 +109,60 @@ namespace Why.Matter
         static int IdOf(double size) => Ids.Min + (int)Math.Round(size);
     }
 
-    /// <summary>The measures of a sail, written once: the mesh, the shader (which takes them as its properties) and <see cref="SpaceSight"/> use them.</summary>
+    /// <summary>
+    /// The measures of a blade, written once: the mesh, the shader (which takes them as its properties) and <see cref="SpaceSight"/> use them. A blade is a
+    /// folded wall: a bright rim on the law's way, at the height of our own line, a narrow lip outside it, and flat panels that hang straight down from it and
+    /// have no end. What ends is their light: a hundred units down the last of it is gone.
+    /// </summary>
     public static class BladeForm
     {
-        /// <summary>Facets along a blade (they run outward, so one more waits at its root), and rows of them from its rim down to its foot (ROWS of Why/SpaceBlade).</summary>
-        public const int Along = 15, Rows = 3;
+        /// <summary>Panels along a blade, from fold to fold (they run outward, so one more waits at its root).</summary>
+        public const int Along = 15;
 
-        /// <summary>E-folds a facet is long: it spans this share of how far away things are on its blade.</summary>
+        /// <summary>E-folds a panel is long: it spans this share of how far away things are on its blade.</summary>
         public const float FacetLong = 0.25f;
 
-        /// <summary>How deep a sail hangs at its root (depths of the law): a narrow blade, so that the black between two roots stays. The law says how much deeper it
-        /// hangs farther out (<see cref="SpaceLaw.Hangs"/>): as the distance grows, so does its breadth, all the way to its end, where it fades. A foot that lies
-        /// behind its rim takes up at most this share of the way back to the Big Bang: there was nothing before.</summary>
-        public const float RootDeep = 0.2f, FootStays = 0.9f;
+        /// <summary>How deep under its rim a panel is cut into facets (world units): from the outer edge of the lip (below 0) and the rim ever farther down. The last cut
+        /// lies far below the last of the light, so nobody sees a blade end.</summary>
+        public static readonly float[] Cuts = { -1, 0, 0.4f, 1.4f, 4, 11, 30, 80, 200 };
 
-        /// <summary>The ridge stands out by this share of how deep the sail hangs there; the lip outside the rim is so broad a share of how far out it is.</summary>
-        public const float Ridge = 0.14f, Lip = 0.05f;
+        /// <summary>Which way the cut across a panel goes in a row of facets: from its lower fold up to the next one, or down.</summary>
+        public static bool Rises(int panel, int row) => ((panel + row) & 1) == 0;
 
-        /// <summary>The share of its light a sail keeps at its foot, and the share of its length from which on it fades toward its tip.</summary>
-        public const float FootLight = 0.11f, FadesFrom = 0.55f;
+        /// <summary>The lip outside the rim is so broad a share of how far out it is.</summary>
+        public const float Lip = 0.05f;
 
-        /// <summary>A place of a sail: along the path, outward from it, and how high, after s e-folds of the blade of a size, so many rows down from its rim
-        /// (-1: the edge of its lip). The shader's Corner; bend: the radius of the path there.</summary>
-        public static void Corner(SpaceLaw law, double size, float s, int row, float open, double bend, out double along, out double outward, out float high)
+        /// <summary>How the light falls off below the rim: over so many units at first, then ever more slowly by this power; from one depth on it goes out, and at the
+        /// other it is gone (world units).</summary>
+        public const float Falls = 1.3f, Slowly = 0.6f, GoesOut = 45, Gone = 110;
+
+        /// <summary>The share of its length from which on a blade fades toward its tip.</summary>
+        public const float FadesFrom = 0.55f;
+
+        /// <summary>
+        /// The lines between a blade and the next larger one, as on logarithmic paper: how many powers of ten above the smaller blade each lies, and how many more to the
+        /// line after it. Those a whole power of ten above it are the bright ones: two of them, so that one counts three steps from blade to blade.
+        /// </summary>
+        public static IEnumerable<(double above, double next)> Between()
         {
-            float t = Mathf.Max(row, 0) / (float)Rows, q = s / (float)law.Ends;
-            double out0 = law.Outward(s), rim = law.Along(size, s);
-            double deep = (law.Depth * RootDeep * Soft(0, 0.12f, q) + law.Hangs * out0) * open;
-            double lip = row < 0 ? Lip * (out0 + 0.6 * law.Depth * Soft(0, 0.1f, q)) : 0;
-            along = rim + Math.Max(law.Leans(size) * deep * t / (1 + out0 / bend), -FootStays * Math.Max(rim - law.First, 0));
-            outward = out0 + lip + (row == 1 ? Ridge * deep : 0);
-            high = (float)(-deep * t - 0.35 * lip);
+            for (int ten = 0; ten < SpaceShells.Step; ten++)
+                for (int times = ten == 0 ? 2 : 1; times < 10; times++) yield return (ten + Math.Log10(times), times == 1 ? 1 : Math.Log10((times + 1.0) / times));
+        }
+
+        /// <summary>The share of its light a blade keeps so deep under its rim (world units).</summary>
+        public static float Light(float deep) => Mathf.Pow(1 + Mathf.Max(deep, 0) / Falls, -Slowly);
+
+        /// <summary>How much of a blade is there so deep under its rim: all of it at first, nothing where the last of its light is gone.</summary>
+        public static float There(float deep) => 1 - Soft(GoesOut, Gone, deep);
+
+        /// <summary>A place of a blade: along the path, outward from it, and how high, after s e-folds of the blade of a size, so deep under its rim (below 0: on the
+        /// outer edge of its lip). The shader's Corner.</summary>
+        public static void Corner(SpaceLaw law, double size, float s, float deep, float open, out double along, out double outward, out float high)
+        {
+            double out0 = law.Outward(s), lip = deep < 0 ? Lip * (out0 + 0.6 * law.Depth * Soft(0, 0.1f, s / (float)law.Ends)) : 0;
+            along = law.Along(size, s);
+            outward = out0 + lip;
+            high = (float)(-Mathf.Max(deep, 0) * open * open - 0.35 * lip);
         }
 
         static float Soft(float from, float to, float x)

@@ -44,7 +44,7 @@ namespace Why.Laws
         Quaternion lastLook;
         Vector2Int lastScreen;
         int lastNear = -2;
-        float lastScale, settled, whole, close;
+        float lastScale, lastFree, settled, whole, close;
         bool laid, tallNow;
         int step;
         RootPart carded;
@@ -198,7 +198,9 @@ namespace Why.Laws
         public Vector2 Block(int f, bool portrait, float most)
         {
             figureName[f].fontSize = portrait ? 20 : 23;
-            Vector2 name = HudKit.Measure(figureName[f], data.forms[f].name);
+            // (a name wider than its room takes two lines, so that it never runs into the next one; with room again it is one line)
+            Vector2 name = Say(figureName[f], data.forms[f].name);
+            if (name.x > most) name = Say(figureName[f], Broken(data.forms[f].name));
             Vector2 formula = Set(figureFormula[f], FormulaOf(f), portrait ? 21 : 24, Mathf.Min(most, 500));
             Vector2 size = new Vector2(Mathf.Max(name.x, formula.x), name.y + 8 + formula.y);
             figures[f].Size = size;
@@ -219,8 +221,10 @@ namespace Why.Laws
             Vector2Int screen = new Vector2Int(cam.pixelWidth, cam.pixelHeight);
             // (a far corner of the fan tells whether the roots themselves are still on their way)
             Vector3 probe = layer.World(layer.Placed(new Vector3(-6, -5, 0)));
+            // (the names of a near look keep left of a law's card: when it comes or goes they are placed anew, also in a view moved by hand)
+            float free = look >= 0 ? layer.FreeRight() : 0;
             bool moved = layer.Spreading || (cam.transform.position - lastEye).sqrMagnitude > 1e-6f || Quaternion.Angle(cam.transform.rotation, lastLook) > 0.05f ||
-                         (probe - lastProbe).sqrMagnitude > 1e-4f || screen != lastScreen || look != lastNear || !Mathf.Approximately(scale, lastScale);
+                         (probe - lastProbe).sqrMagnitude > 1e-4f || screen != lastScreen || look != lastNear || !Mathf.Approximately(scale, lastScale) || Mathf.Abs(free - lastFree) > 1;
             if (moved)
             {
                 lastProbe = probe;
@@ -229,6 +233,7 @@ namespace Why.Laws
                 lastScreen = screen;
                 lastNear = look;
                 lastScale = scale;
+                lastFree = free;
                 laid = false;
                 step = 0;
                 settled = 0;
@@ -292,9 +297,9 @@ namespace Why.Laws
             room.Take(portrait ? new Rect(0, screen.y - 150, screen.x, 150) : new Rect(0, screen.y - 110, 600, 110));
             // the buttons at the upper right
             if (!portrait) room.Take(new Rect(screen.x - 250, screen.y - 66, 250, 66));
-            // the card of the tour's stop: the fan stands beside it (RootsLayer.BesideTheTour), and no name stands under it. On a tall screen the
-            // card lies over the foot of the fan, and the names keep their places by their roots
-            if (!portrait && Director.DirectorMode.Current != null && Director.DirectorMode.Current.TryGetCardRect(out Rect told)) room.Take(told);
+            // the card of the tour's stop: the fan stands beside it, on a tall screen above it (RootsLayer.BesideTheTour), and no name stands
+            // under it
+            if (Director.DirectorMode.Current != null && Director.DirectorMode.Current.TryGetCardRect(out Rect told)) room.Take(told);
 
             // the limbs: no name stands on them
             for (int l = 0; l < layer.LimbCount; l++)
@@ -515,22 +520,27 @@ namespace Why.Laws
         static void Shape(Word w, string text, float size, bool two)
         {
             TextMeshProUGUI t = w.At.GetComponentInChildren<TextMeshProUGUI>(true);
-            if (two && text.Length > 13)
-            {
-                // the break nearest the middle
-                int cut = -1;
-                for (int i = text.IndexOf(' '); i >= 0; i = text.IndexOf(' ', i + 1))
-                {
-                    if (cut < 0 || Mathf.Abs(i - text.Length / 2) < Mathf.Abs(cut - text.Length / 2)) cut = i;
-                }
+            t.fontSize = size;
+            w.Size = Say(t, two && text.Length > 13 ? Broken(text) : text);
+            w.At.sizeDelta = w.Size;
+        }
 
-                if (cut > 0) text = text.Substring(0, cut) + "\n" + text.Substring(cut + 1);
+        static Vector2 Say(TextMeshProUGUI t, string text)
+        {
+            t.text = text;
+            return HudKit.Measure(t, text);
+        }
+
+        /// <summary>The words on two lines, broken at the space nearest the middle.</summary>
+        static string Broken(string text)
+        {
+            int cut = -1;
+            for (int i = text.IndexOf(' '); i >= 0; i = text.IndexOf(' ', i + 1))
+            {
+                if (cut < 0 || Mathf.Abs(i - text.Length / 2) < Mathf.Abs(cut - text.Length / 2)) cut = i;
             }
 
-            t.fontSize = size;
-            t.text = text;
-            w.Size = HudKit.Measure(t, text);
-            w.At.sizeDelta = w.Size;
+            return cut > 0 ? text.Substring(0, cut) + "\n" + text.Substring(cut + 1) : text;
         }
 
         /// <summary>Under each figure of the near look its name and the formula of its kind: the figures have been set so far apart that each
@@ -545,7 +555,13 @@ namespace Why.Laws
                 if (data.forms[f].question != look) continue;
                 if (w.Size.x > screen.x - 20) Block(f, portrait, cell - 20);
                 Vector2 under = On(cam, layer.World(layer.WordsAt(f)), scale);
-                Put(w, new Vector2(Mathf.Clamp(under.x - w.Size.x * 0.5f, 8, Mathf.Max(8, free - w.Size.x - 8)), under.y - w.Size.y));
+                Vector2 at = new Vector2(Mathf.Clamp(under.x - w.Size.x * 0.5f, 8, Mathf.Max(8, free - w.Size.x - 8)), under.y - w.Size.y);
+                // zoomed in by hand a figure may leave the picture, or its words come to lie on the bar of time or the key at the lower left:
+                // then they are away, not held at an edge where nobody can read them
+                // (the same room as the whole fan leaves them; a near look is laid out above it, so only a hand brings a name down there)
+                float low = portrait ? 188 : at.x < 400 ? 138 : 88;
+                if (under.x < 0 || under.x > screen.x || under.y > screen.y || at.y < low) w.Stands = false;
+                else Put(w, at);
             }
         }
 

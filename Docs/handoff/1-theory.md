@@ -71,9 +71,16 @@ Tested means: against what really happened, by a rule fixed before the scores. T
 | A law whose numbers were measured somewhere else beats the best simple guess in 67 of 100 clocks, one fitted to the curve in 27 ([RESULT.md](../../Tools/laws/clock/RESULT.md), Q1) | proven on 39 clocks that I chose, in all three tiers |
 | What the others of its kind did teaches more than a thing's own past: a miss of 0.86 against 0.97, 3,893 lines, 13 of 13 kinds (Q4) | proven, on lines that nobody chose |
 | The calendar of elections and the rules of the office tell who is still there: 83 of 100 of the next best count in democracies | counted, 11,279 cases since 1980; nothing gained elsewhere. So it stands since the calendar was told two more things, after its first score had been seen; at the first trial it was 87 |
+| Half a year ahead, one named law for each kind of line misses 91 of 100 of the better of the two plainest guesses ([now](../../Tools/laws/now/RESULT.md), N1) | counted, 565 past cases of 173 lines of technology, money and work; tried on the future in July 2027 |
+| Where a law foretells a jump larger than the range around it, about half of the jump comes (0.52; at five of six clocks between 0.41 and 0.66) | found on the same 55 cases, after the forecasts had been seen: a hint until July 2027 |
+| A high margin lasts: 63 of 100 firms of the best fifth are still in it five years later ([wins](../../Tools/laws/wins/RESULT.md)) | counted, 24,539 firm-years of 4,367 American firms |
+| Among countries equally rich, the best fifth by seven traits grew 1.8 points a year faster over ten years than the worst; 0.9 inside one part of the world | counted at five clocks; turned round once, in 1990, with the former Soviet lands |
 
 | Fell | What the past said |
 | --- | --- |
+| A recipe of nine praised traits finds the firms that will win | 23 of 100 in its best tenth, 23 in its worst, 20 by luck ([wins](../../Tools/laws/wins/RESULT.md)) |
+| Winners win again | 24 of 100, luck gives 20 |
+| What machines can do goes on at its usual pace | missed more than "it stays as it is" in the eight cases there are; six of them are one line, so it says little either way ([now](../../Tools/laws/now/RESULT.md)) |
 | The laws of competition make forecasts better | one helps by a hair (*replace*, homes, 0.7%); *big* was in from the start; seven fail or cannot be told |
 | The average of several guesses beats the engine | passed in none of 13 groups; three of the four voices are one opinion |
 | Big grows on big | the lead of the largest shrinks by 2.2% a year |
@@ -115,12 +122,13 @@ The weak points:
 
 1. **Everything judged by a language model has seen the end of history.** Needs, months, moats, gates and the stop rule cannot be tested on the past: whoever judged them
    knows how it went. Only the future is free of that. **The clock started on 22 December 2026**: 106 questions are locked ([register](../../Tools/frontier/predict/register/README.md)). Five can be read in 2027, three of four not before 2031. Since 27 December a second set
-   is locked that is settled sooner: 522 forecasts of 29 states, 44 firms and their heads, 338 of them with a reading model's word beside the count ([today](../../Tools/laws/today/README.md)); many are due at the end of 2027.
+   is locked that is settled sooner: 522 forecasts of 29 states, 44 firms and their heads, 338 of them with a reading model's word beside the count ([today](../../Tools/laws/today/README.md)); many are due at the end of 2027. Since 28 December
+   a third set: 148 lines and 59 questions for 30 June 2027 ([now](../../Tools/laws/now/RESULT.md)); it is counted from July 2027 on and says first whether any of this is worth its room.
 2. **The engine cannot see a turn.** Every voice looks at the last years and draws them on. Of 38 falling things, 20 stood higher ten years later; we cannot say which.
 3. **It cannot see a newcomer.** It forecasts only what already exists. The crown of 2036 may be something that has no name today.
 4. **What travels along a need?** The stop rule knows quantities only: what is missing, how long the stock lasts, who steps in. In 22 real disruptions a small engine of the same kind told harm from no harm 19 times, but only 12 times once every guess made by
    somebody who knew the ending was taken out. It missed 1973 and 1979 altogether (price, fear and dear loans did the harm, not the missing oil) and said far too much for planes in 2020 and magnets in 2025 (thrift, old orders, larger stocks). The Tree's own rule was never put to that test.
-   **Since then it was** (experiment 3): level with the money rule, no better. So "What if it stops?" may show who and when, and tells how much in words ([order](orders/C-stop-in-words.md)).
+   **Since then it was** (experiment 3): level with the money rule, no better. So "What if it stops?" shows who and when, and tells how much in words (built on 28 December 2026, [order](orders/C-stop-in-words.md)).
 5. **Futures do not know of one another.** Each firm, trade and land is thrown on its own. They do not add up, and a fall of one does not pull the others.
 6. **The person's law is a pattern over 42 kinds of work**, never tried on others or over time. The ways that lead up are judged, not counted.
 7. **Tribes, tempers and give and take are told, not modelled.** They were central to the first idea (genetic and mimetic tribes, personality, tit for tat → hierarchies) and are
@@ -132,12 +140,14 @@ The weak points:
 
 | | state on 22 December 2026 | what is next |
 | --- | --- | --- |
-| 1 The register | **locked and public** | "What we said" in the app ([order](orders/C-what-we-said.md)); second edition in March 2027 |
+| 1 The register | **locked and public** | "What we said" stands in the app since 28 December ([order](orders/C-what-we-said.md)); second edition in March 2027 |
 | 2 How long a pace lasts | **done: no law** | done as 2b |
 | 2b Lasting part and luck | **done, one year ahead: yes**, but one number does as well as our forty-four | the same for five and ten years, with one number, on lines nobody has looked at |
 | 15 The arrows between the tiers | **done: yes by its own measure, gone when output is known** | nothing, before somebody has a better question |
 | 16 Who climbs when everybody has a machine that thinks | **simulated**, [LADDER.md](../../Tools/frontier/predict/ladder/LADDER.md) | feed it with counted numbers as they come |
 | 17 The year 2027 | **written down on 22 December 2026**, by the pace, by one number, by professionals, by judgement | `year/` read again in January and in December 2028 |
+| 18 The next six months | **written down on 28 December 2026**: 148 trend lines, 59 questions, 59 forecasters with their records ([now](../../Tools/laws/now/RESULT.md)) | counted in July and August 2027 (`python3 Tools/laws/now/settle.py --due`) |
+| 19 Who wins, and what was there before | **done: for firms no recipe, for states a little** ([wins](../../Tools/laws/wins/RESULT.md)); the known ideas and their tests ([IDEAS](../../Tools/laws/wins/IDEAS.md)) | nothing before somebody has a better idea |
 | 3 The stop rule | **done: thrift no, price no, level with the money rule** | **3b**: do orders fall more, the fuller the shelves? (orders R13, R1) |
 | 5a Market and moats | **done: no** | 5b, as soon as each firm has its trade (order R3) |
 | 7 Peak and floor | **done: not proven** | once more when the missing margins are there (order R11) |
@@ -317,8 +327,8 @@ Test every new picture like this before the owner sees it. It takes two minutes;
 **What the sketch showed** (22 December 2026, [design/avenue.md](design/avenue.md), with pictures): the avenue does not win, so the three modes stay. From today one sees 3 of 100 leaves of 1929, for the Trees hide each other; turned to the side they become posts; and "each taller than the last" is not true.
 Two viewers who were not told what we hoped for both put the app first. What the sketch does better belongs *into* "Why", and is ordered:
 
-- **Time stands beside the Tree.** Step back, and the older Trees stand in a straight row, true years apart ([order](orders/C-step-back.md)). Near is a moment, far is time: one movement instead of a switch.
-- **Place lies beneath the Tree, when asked.** Pick a firm, and one root goes down to its land ([order](orders/C-root-to-the-land.md)).
+- **Time stands beside the Tree** (built on 28 December, "All years"). Step back, and the older Trees stand in a straight row, true years apart ([order](orders/C-step-back.md)). Near is a moment, far is time: one movement instead of a switch.
+- **Place lies beneath the Tree, when asked** (built on 28 December). Pick a firm, and one root goes down to its land ([order](orders/C-root-to-the-land.md)).
 - **The future stays in "What next"** until the thousand Trees (experiment 4) can say how sure they are.
 
 Still open: the round about the viewer, in a headset and open at the back; whether the *movement* between the forms is worth more than still pictures showed (nobody has judged it: look at the sketch for two minutes); and fewer names on the Tree at first sight, for both viewers gave the app 4 of 10 for calm.
@@ -367,6 +377,8 @@ with the accounts of others, and a wrong conclusion about the chain; all mended,
 
 **Done in the third session (27 December 2026):** 255 equations from before the Big Bang to this year, each with a function that runs, and all but four with a number that somebody measured ([book of laws](../../Tools/laws/README.md)); the clock set back 39 times and tried on 3,893 lines ([clock](../../Tools/laws/clock/RESULT.md)); a reading model tried on 1,281 hidden cases ([reads](../../Tools/laws/reads/RESULT.md)); 522 forecasts of leaders, firms, chiefs and the richest, locked ([today](../../Tools/laws/today/README.md)); what became of others who went each of sixteen ways ([ways](../../Tools/laws/ways/README.md)) and an engine for one person's next sixty months ([personal](../../Tools/personal/README.md)); people as heads only, the Tree more abstract, blades of space a thousand times apart; the open lists of the second session worked off, and every finished part read by somebody who had not built it; orders S20 to S29 and R20 to R27.
 
+**Done in the fourth session (28 December 2026):** the clock drawn anew after the owner's word: one white line drawing of E8 with equations only, blades that run along and bend back, our own matter on the inner curve, icons that point to it, the map from gold to grey, heads blue everywhere (order [S32](orders/S32-one-white-root-and-blades-that-turn-back.md)); the next six months: trend lines read twice, 59 forecasters with their records, 148 lines and 59 questions locked ([now](../../Tools/laws/now/RESULT.md)); why firms, states and persons win: what is known and how well it was tested, and a test of our own ([wins](../../Tools/laws/wins/IDEAS.md)); 162 laws with a number one can turn (order [S33](orders/S33-laws-one-can-turn-find-and-meet.md)); the four orders of 22 December that nobody had built, the phone, and the older economy scene in solid stone (orders [S30](orders/S30-economy-solid.md), [S31](orders/S31-ordered-and-never-built.md)); 57 faults found by a walk through the whole app (order [S35](orders/S35-what-the-walk-found.md)).
+
 **Next session, in this order:**
 
 1. Read this page, then [THEORY-4.md](../theory/THEORY-4.md), then [THEORY-3.md](../theory/THEORY-3.md), parts 3 and 6.
@@ -376,4 +388,4 @@ with the accounts of others, and a wrong conclusion about the chain; all mended,
 5. **The hint about causes**: they helped for unemployment, output and jobs in building, and were picked out afterwards. A new plan, other countries' data, the same signs.
 6. Look at what research has brought in [orders/](orders/): R3 opens 5b, R12 the chain, R11 the peak, R13 the shelves.
 7. **Experiment 4**, the thousand Trees: a pace is now four fifths of the usual one.
-8. In January 2028 `python3 Tools/laws/today/settle.py --due 2027` counts the first of the 522. Every quarter a new edition of the register (the next in March 2027), and `python3 Tools/frontier/predict/register/score.py 2026-12 due`.
+8. **From July 2027** `python3 Tools/laws/now/settle.py --due` says what to look up for the half-year. In January 2028 `python3 Tools/laws/today/settle.py --due 2027` counts the first of the 522. Every quarter a new edition of the register (the next in March 2027), and `python3 Tools/frontier/predict/register/score.py 2026-12 due`.

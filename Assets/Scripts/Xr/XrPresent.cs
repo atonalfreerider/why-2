@@ -74,6 +74,7 @@ namespace Why.Xr
             else if (FrontierMode.Now == Mode.Next && NextState.Book != null)
             {
                 List<(string, Action, Func<bool>)> first = new List<(string, Action, Func<bool>)> { ("Next year", NextState.OpenYear, () => NextState.Yearly) };
+                if (NextPictures.Ready(NextPicture.Holds)) first.Insert(0, ("What holds", () => NextState.OpenPicture(NextPicture.Holds), () => NextState.Picture == NextPicture.Holds));
                 if (NextPictures.Ready(NextPicture.Months)) first.Insert(0, ("Six months", () => NextState.OpenPicture(NextPicture.Months), () => NextState.Picture == NextPicture.Months));
                 y = Cells(panel, y, pad, wide, first.ToArray());
                 List<NextBook.Group> rivers = NextState.Book.Row;

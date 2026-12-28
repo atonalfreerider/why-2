@@ -274,6 +274,7 @@ namespace Why.Laws
                             case NextPicture.Clocks: return null;
                             case NextPicture.Said: return null;
                             case NextPicture.Months: return null;
+                            case NextPicture.Holds: return null;
                             default: return "next";
                         }
                 }

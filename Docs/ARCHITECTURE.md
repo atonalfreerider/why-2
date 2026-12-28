@@ -352,6 +352,7 @@ about a law is written there. `LawsLayer` reads them and lays them on the **desk
 | `Causes/` | beside a turning point on the curve stands the formula of the law at work (`steps` in `laws.json`) |
 | `Laws/Clocks/` | "Old clocks", a picture of "What next": 39 cases, one class for each kind of picture (`ClocksLine`, `ClocksShare`, `ClocksPairs`, `ClocksMiss`) |
 | `Laws/Months/` | "Six months", the first picture of "What next": fourteen lines at a glance, the groups in lanes, one line large, the questions with yes or no; everything from `Resources/Data/frontier/months.json` |
+| `Laws/Wins/` | "What holds", the second: 165 ideas on why states, firms and persons win go through a sieve of three gates, the groups in rows with their tests, what one would do in times of change, those who foretell with their records; everything from `Resources/Data/laws/wins.json`, the words and the frame of the card from `Laws/Months/` |
 | `Laws/Stays/` | "Who stays": leaders, chiefs and the richest as heads as solid as their chance to be there still |
 | `Laws/Coming/` | the coming years on the card of a firm or a state |
 

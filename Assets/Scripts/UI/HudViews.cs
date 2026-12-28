@@ -160,6 +160,7 @@ namespace Why.UI
             ("What could come", new[]
             {
                 Next("months", "Six months", "What runs, and what stands still?", NextPicture.Months),
+                Next("wins", "What holds", "What is praised, and what holds?", NextPicture.Holds),
                 Next("next", "Next year", "What would we have foreseen, and what came?", NextPicture.Year), Next("clocks", "Old clocks", "Which law saw it coming, and why?", NextPicture.Clocks),
                 Next("stays", "Who stays", "Who will still be there in 2030?", NextPicture.Stays), Tree("futures", "Futures", "Who may be gone in ten years?", Subject.Future),
                 Present("me", "Your ways up", "Where could you stand in ten years?", Mode.Where, Subject.People, () => FrontierState.Placing = true),

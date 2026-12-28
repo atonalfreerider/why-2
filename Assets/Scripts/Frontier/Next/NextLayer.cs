@@ -303,7 +303,7 @@ namespace Why.Frontier
             before = current;
             current = p;
             changedAt = Time.frameCount;
-            if (p?.Kind == NextYear.Kind || p?.Kind == Why.Laws.StaysLayer.Kind || p?.Kind == Why.Laws.SaidLayer.Kind || Why.Laws.MonthsLayer.Its(p)) return; // a road of the next year, a head of who stays, a plate of what we said, a line of the six months: that tab tells of it
+            if (p?.Kind == NextYear.Kind || p?.Kind == Why.Laws.StaysLayer.Kind || p?.Kind == Why.Laws.SaidLayer.Kind || Why.Laws.MonthsLayer.Its(p) || Why.Laws.WinsLayer.Its(p)) return; // a road of the next year, a head of who stays, a plate of what we said, a line of the six months, an idea of what holds: that tab tells of it
             if (FrontierMode.Now != Mode.Next)
             {
                 // a forecast that was looked up by name on the map or on the chain

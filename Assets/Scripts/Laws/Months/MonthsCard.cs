@@ -13,13 +13,10 @@ namespace Why.Laws
     /// with a rail in the manner of "What we said" (<see cref="SaidRail"/>); what hangs on what; and behind "more" the small print. Made once,
     /// laid out for the one that is shown.
     /// </summary>
-    internal sealed class MonthsCard : ICardPart
+    internal sealed class MonthsCard : CardSheet
     {
         const int Grains = 40;
         const float RailHigh = 34, Large = 20, Usual = 15.5f, Small = 14;
-
-        /// <summary>Its width on a wide screen's card.</summary>
-        public float Wide => 420;
 
         MonthsBook book;
         MonthsLayer.Road road;
@@ -31,13 +28,8 @@ namespace Why.Laws
         /// <summary>On a phone the picture needs the room: there the card has two sides, and "more" turns it over instead of making it longer.</summary>
         bool Turned => more && ScreenLayout.IsPortrait;
 
-        // what is thin lies under the stones, and the one white line over them
-        RectTransform box, thin, thick;
+        /// <summary>The one white line over the stones.</summary>
         Image line;
-        readonly List<TextMeshProUGUI> texts = new List<TextMeshProUGUI>();
-        readonly List<FrontierWord> links = new List<FrontierWord>();
-        readonly List<Image> stones = new List<Image>(), bars = new List<Image>();
-        int text, link, stone, bar;
 
         public Card Line(MonthsBook of, MonthsLayer.Road r)
         {
@@ -58,78 +50,6 @@ namespace Why.Laws
 
         // ------------------------------------------------------------------ its pieces
 
-        TextMeshProUGUI Text(string says, float size, Color color, bool bold = false)
-        {
-            if (text == texts.Count) texts.Add(SaidRail.Words(box, "Text", size, color));
-            TextMeshProUGUI t = texts[text++];
-            t.gameObject.SetActive(true);
-            t.fontSize = size;
-            t.color = color;
-            t.fontStyle = bold ? FontStyles.Bold : FontStyles.Normal;
-            t.alignment = TextAlignmentOptions.TopLeft;
-            t.text = says;
-            return t;
-        }
-
-        /// <summary>A line or a few of text; returns how far down it reaches.</summary>
-        float Put(string says, float size, Color color, float y, float width, float x = 0, bool bold = false)
-        {
-            if (string.IsNullOrEmpty(says)) return y;
-            TextMeshProUGUI t = Text(says, size, color, bold);
-            Vector2 whole = FrontierUi.Balanced(t, width - x);
-            HudKit.PlaceTopLeft(t.rectTransform, x, y, whole);
-            return y + whole.y;
-        }
-
-        /// <summary>Words that lead on.</summary>
-        float Link(string says, float size, Color color, float y, float width, Action act, float x = 0)
-        {
-            if (link == links.Count)
-            {
-                FrontierWord made = new FrontierWord(box, "Link", "Link", size, color, null);
-                FrontierUi.Bare(made.Text);
-                links.Add(made);
-            }
-
-            FrontierWord w = links[link++];
-            w.Rect.gameObject.SetActive(true);
-            w.Text.textWrappingMode = TextWrappingModes.Normal;
-            w.Text.alignment = TextAlignmentOptions.TopLeft;
-            w.Text.fontSize = size;
-            w.Text.text = says;
-            w.Text.color = w.Rest = color;
-            w.Act = act;
-            w.Reach = 2;
-            Vector2 whole = FrontierUi.Balanced(w.Text, width - x);
-            HudKit.PlaceTopLeft(w.Rect, x, y, whole);
-            return y + whole.y;
-        }
-
-        /// <summary>A square on its corner, with its middle there.</summary>
-        void Stone(float x, float y, float size, Color color, float turn = 45, bool hollow = false)
-        {
-            if (stone == stones.Count) stones.Add(SaidRail.Diamond(thick, "Stone", color));
-            Image i = stones[stone++];
-            i.gameObject.SetActive(true);
-            i.color = color;
-            RectTransform r = i.rectTransform;
-            r.anchorMin = r.anchorMax = new Vector2(0, 1);
-            r.pivot = new Vector2(0.5f, 0.5f);
-            r.anchoredPosition = new Vector2(x, -y);
-            r.sizeDelta = new Vector2(size, size);
-            r.localRotation = Quaternion.Euler(0, 0, turn);
-            if (hollow) Stone(x, y, size - 4.5f, new Color(0.075f, 0.075f, 0.082f));
-        }
-
-        void Bar(float x, float y, float wide, float high, Color color)
-        {
-            if (bar == bars.Count) bars.Add(SaidRail.Block(thin, "Bar", color));
-            Image i = bars[bar++];
-            i.gameObject.SetActive(true);
-            i.color = color;
-            HudKit.PlaceTopLeft(i.rectTransform, x, y, new Vector2(wide, high));
-        }
-
         /// <summary>The one upright white line over a rail: where it stands now, or what all voices say together.</summary>
         void Stroke(float x, float mid)
         {
@@ -141,23 +61,10 @@ namespace Why.Laws
 
         // ------------------------------------------------------------------ laid out
 
-        public float Build(RectTransform card, float x, float y, float width)
+        public override float Build(RectTransform card, float x, float y, float width)
         {
-            if (box == null)
-            {
-                box = UiFactory.Rect(card, "Six months");
-                thin = UiFactory.Rect(box, "Thin").Fill();
-                thick = UiFactory.Rect(box, "Stones").Fill();
-                line = SaidRail.Block(box, "Line", Color.white);
-            }
-
-            if (box.parent != card) box.SetParent(card, false);
-            box.gameObject.SetActive(true);
-            text = link = stone = bar = 0;
-            foreach (TextMeshProUGUI t in texts) t.gameObject.SetActive(false);
-            foreach (FrontierWord w in links) w.Rect.gameObject.SetActive(false);
-            foreach (Image i in stones) i.gameObject.SetActive(false);
-            foreach (Image i in bars) i.gameObject.SetActive(false);
+            Begin(card, "Six months");
+            if (line == null) line = SaidRail.Block(box, "Line", Color.white);
             line.gameObject.SetActive(false);
             float high = road != null ? OfLine(width) : plate != null ? OfQuestion(width) : 0;
             HudKit.PlaceTopLeft(box, x, y, new Vector2(width, high));
@@ -336,16 +243,6 @@ namespace Why.Laws
             left.gameObject.SetActive(both);
             right.gameObject.SetActive(both);
             return h + na.y;
-        }
-
-        public void Hide()
-        {
-            if (box != null) box.gameObject.SetActive(false);
-        }
-
-        public void Tick(float dt)
-        {
-            for (int i = 0; i < link; i++) links[i].Tick(dt);
         }
     }
 }

@@ -74,7 +74,7 @@ SHORT = {
     "five-forces": "The trade decides the profit", "cheap-or-different": "Cheapest or different", "disruption": "Cheap at first, it topples the leader",
     "skill-destroying-change": "Change that makes old skill worthless", "heritage-and-shakeout": "Newcomers from next door win", "network-effects": "The winner takes all",
     "data-moat": "More data, better product", "intangibles": "Things one cannot touch", "explore-and-exploit": "Run today, search for tomorrow",
-    "absorptive-capacity": "It takes knowledge to take in knowledge", "listing-dulls-invention": "The stock market dulls invention", "simple-rules": "A few simple rules, no thick plan",
+    "absorptive-capacity": "Know some to learn more", "listing-dulls-invention": "The stock market dulls invention", "simple-rules": "A few simple rules, no thick plan",
     "move-money": "Move money between businesses", "cash-and-low-debt": "Cash in hand when the storm comes", "rivalry": "Hard rivals make strong firms", "learning-curve": "The more made, the cheaper",
     "buying-firms": "Buying firms seldom pays the buyer", "capital-cycle": "Much money in, little profit out", "j-curve": "First worse, then better", "rebuild-the-work": "The gain goes to who rebuilds the work",
     "weakest-link": "The slowest step sets the pace", "machine-strategists": "A machine judges a plan like experts",

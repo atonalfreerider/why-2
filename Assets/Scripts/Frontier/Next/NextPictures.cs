@@ -1,7 +1,7 @@
 namespace Why.Frontier
 {
     /// <summary>The pictures of "What next": the river of one forecast, or one of those that stand beside the rivers in the row.</summary>
-    public enum NextPicture { River, Year, Stays, Clocks, Said, Months }
+    public enum NextPicture { River, Year, Stays, Clocks, Said, Months, Holds }
 
     /// <summary>
     /// A picture of "What next" that is no river. It stands on the river's stage (<see cref="NextStage"/>) while it is open
@@ -36,10 +36,10 @@ namespace Why.Frontier
     /// <summary>Who shows which picture. Written by the layers in Upload, read each frame. Main thread.</summary>
     public static class NextPictures
     {
-        static readonly INextView[] views = new INextView[6];
+        static readonly INextView[] views = new INextView[7];
 
         /// <summary>In the order of the row: these stand before the rivers, those after them.</summary>
-        public static readonly NextPicture[] Before = { NextPicture.Months, NextPicture.Year }, After = { NextPicture.Stays, NextPicture.Clocks, NextPicture.Said };
+        public static readonly NextPicture[] Before = { NextPicture.Months, NextPicture.Holds, NextPicture.Year }, After = { NextPicture.Stays, NextPicture.Clocks, NextPicture.Said };
 
         public static void Stand(NextPicture which, INextView view) => views[(int)which] = view;
 

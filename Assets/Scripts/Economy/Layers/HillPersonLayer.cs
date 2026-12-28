@@ -109,7 +109,9 @@ namespace Why.Economy.Layers
 
         void Walk(CameraRig rig)
         {
-            if (walker == null || path == null || path.Length < 2) return;
+            if (walker == null || path == null) return;
+            walking.Tick();
+            if (path.Length < 2) return;
             float total = pathLength[pathLength.Length - 1], period = Mathf.Clamp(total / 9f, 10, 22);
             float d = Mathf.Repeat(clock / period, 1.08f) / 1.0f * total;   // a short rest at the end before it repeats
             d = Mathf.Min(d, total);
@@ -121,7 +123,6 @@ namespace Why.Economy.Layers
             float near = Mathf.Max(1, Vector3.Distance(rig.Cam.transform.position, walker.transform.position) / 55f);
             walker.transform.localScale = new Vector3(near, near, near);
             Turn(path[k + 1] - path[k]);
-            walking.Tick();
             if (walkerLabel)
             {
                 // The caption keeps the size it has from the nearest ladder pose (36 units) however far the walker is: a long
@@ -239,7 +240,8 @@ namespace Why.Economy.Layers
             walking = new Head(walker.transform, HeadShapes.Anyone, PeoplesData.Blue, 3300, "Ladder walker") { Run = .6f, MindBright = .6f };
             walking.Shown = true;
             walkingYaw = float.NaN;
-            Turn(path[1] - path[0]);
+            // (a life of one year has nowhere to go yet)
+            Turn(path.Length > 1 ? path[1] - path[0] : Vector3.zero);
             underfoot = new CutPiece(walker.transform, "Ring underfoot");
             owned.Add(underfoot.Mesh);
             var ring = new Cut();

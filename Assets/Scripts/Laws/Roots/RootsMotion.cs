@@ -186,18 +186,20 @@ namespace Why.Laws
             for (int i = 0; i < parts_; i++)
             {
                 RootPart p = build.Parts[i];
-                if (p.Figure >= 0) shown[i] *= near[p.Figure] * lay.Figures;
                 // (the stone, the cone and the other universes are the whole view's: close to a root they are out of the picture)
-                else shown[i] *= lay.Above * (1 - nearer);
+                float here = p.Figure >= 0 ? near[p.Figure] * lay.Figures : lay.Above * (1 - nearer);
+                shown[i] *= here;
                 if (p.Law != null)
                 {
+                    // what the picture has put away stays as it is, its law open or pointed at or not: no lone lit stone
+                    if (here < 0.01f) continue;
                     if (open != null && open.id == p.Law)
                     {
                         // it comes forward and stands out
                         offset[i] += new Vector3(0, 0, -0.28f);
                         size[i] *= 1.5f + 0.06f * Mathf.Sin(t * 3);
                         lit[i] = Mathf.Max(lit[i], 1.3f);
-                        shown[i] = 1;
+                        shown[i] = here;
                     }
                     else if (pointed != null && pointed.id == p.Law)
                     {

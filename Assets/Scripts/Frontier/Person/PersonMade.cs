@@ -60,7 +60,7 @@ namespace Why.Frontier
                 case "capital": return "Savings put to work.";
                 case "money-lent": return "Savings lent out.";
                 case "business": return "A firm with others in it.";
-                case "founder-share": return "A slice of a young firm.";
+                case "founder-share": return "A share of a young firm.";
                 case "teaching": return "One thing, taught to others.";
                 case "kin-care": return "Care for one's own.";
                 case "content": return "Posts that others see.";

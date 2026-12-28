@@ -49,6 +49,7 @@ namespace Why.Laws
         bool stepping, unfolded, allClocks, pressedBeside, wasQuiet;
         Vector2 pressedAt;
         int shownAt, closeAt = -1, going, layoutVersion = -1;
+        bool offered;
         float width;
 
         public override int Order => 62;
@@ -293,7 +294,8 @@ namespace Why.Laws
                 return;
             }
 
-            if (layoutVersion != ScreenLayout.Version || Mathf.Abs(Director.PanelPlacement.LegendTop - keyTop) > 1) Fill(false);
+            // (the button to a law's time goes once that time is what one looks at)
+            if (layoutVersion != ScreenLayout.Version || Mathf.Abs(Director.PanelPlacement.LegendTop - keyTop) > 1 || offered != (LawDesk.CanGo?.Invoke(law) == true)) Fill(false);
             if (FrontierState.Placing)
             {
                 LawDesk.Show(null);
@@ -502,7 +504,8 @@ namespace Why.Laws
             });
             y = Kin(l, y, inner);
             y = Rest(l, y, inner);
-            if (LawDesk.CanGo?.Invoke(l) == true)
+            offered = LawDesk.CanGo?.Invoke(l) == true;
+            if (offered)
             {
                 Button go = HudKit.Button(into, "Go", "Go there", 16, () =>
                 {

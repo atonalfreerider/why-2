@@ -173,7 +173,7 @@ namespace Why.Frontier
             double keeps = o.Self != null ? o.Keeps : 0;
             int n = PersonLaw.Points(keeps);
             // near the owner of a giant, on a wide screen, the ring reaches behind the sentence at the top: less of its light there
-            // where somebody's slice is shown that is the one thing: the ring of their money waits until one asks about the money
+            // where somebody's crown is shown that is the one thing: the ring of their money waits until one asks about the money
             bool sliced = o.Self != null && o.Self.Work.Parts > 0;
             float near = 1, door = PersonRoot.At(sliced ? 0 : 1, !PersonRoot.Upright && o.Self != null && o.Self.Owns && PersonLaw.Breadth(o.Self.Flows) > 3.3f ? 0.5f : 1, sliced ? 0 : 0.55f, sliced ? 0 : 0.12f, sliced ? 0 : n < 60 ? 0.8f * (1 - PersonRoot.Two) : 0.8f);
             shown[which] = Mathf.MoveTowards(shown[which], n > 0 && o.There > 0.5f ? 1 : 0, dt / 1.6f);

@@ -20,7 +20,7 @@ namespace Why.Frontier
         /// <summary>The crown: how far their plates stand out of it (parts of its radius), how far its top leans back and how far it sways (degrees).</summary>
         const float Pulled = 1f / 6, Leans = 33, Sways = 4;
 
-        /// <summary>The gold band into the head: its strands, and its breadth where it leaves the slice and where it goes in, metres.</summary>
+        /// <summary>The gold band into the head: its strands, and its breadth where it leaves their plates and where it goes in, metres.</summary>
         const int Banded = 8;
 
         static readonly Color BandGold = new Color(1.0f, 0.60f, 0.08f);
@@ -58,7 +58,7 @@ namespace Why.Frontier
         }
 
         /// <summary>
-        /// Stands with its middle at this place of the stage, so large. here: how much of it is there, 0 to 1; of: what the work it is a slice
+        /// Stands with its middle at this place of the stage, so large. here: how much of it is there, 0 to 1; of: what the work it is a share
         /// of is made of; river: the one that runs through it, whose caught strands light their blades.
         /// </summary>
         public void Stand(Vector3 middle, float radius, float here, float[] of, PersonRiver river)
@@ -301,7 +301,7 @@ namespace Why.Frontier
         // ---------------------------------------------------------------- a band of light
 
         /// <summary>
-        /// A band of so many strands side by side along a bent way (PnBand.shader): the gold from a slice into a head, a line from one place of
+        /// A band of so many strands side by side along a bent way (PnBand.shader): the gold from somebody's plates into their head, a line from one place of
         /// a chart to another. Its two ends and the two places that bend it are told each time; no corner of its mesh ever changes.
         /// </summary>
         public sealed class Band

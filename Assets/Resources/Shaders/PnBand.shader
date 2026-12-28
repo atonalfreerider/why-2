@@ -1,5 +1,5 @@
 // A band of light (PersonWheel.Band): so many strands side by side along a bent way, each a solid strip turned to the eye, with packets of light
-// that run toward its end. The gold from somebody's slice of a firm into their head; a line on the chart of all work from one place to another.
+// that run toward its end. The gold from somebody's plates of a firm's crown into their head; a line on the chart of all work from one place to another.
 // With no strands it is a dark veil: what stands behind the chart goes to nothing.
 Shader "Why/PnBand"
 {

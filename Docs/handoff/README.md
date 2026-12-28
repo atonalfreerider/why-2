@@ -42,7 +42,7 @@ Half an hour, in this order. **New since 22 December** is marked with a star. Th
 - *Famous lives* follow a typical curve for the age, not that person's own story.
 - *Map:* past years show the gates of today; a press on a person sometimes picks the neighbour. Upright, as on a phone, the map is small and picking a land loses the panel.
 - *Tree:* upright, the wood behind is a thicket; some steel collars beside the open rings are left over; upright, words overlap under "What may come?".
-- *A person:* the near hand's small slabs lie loose; on a phone the child stands far off, and the founder's cake hides some of those who work.
+- *A person:* the near hand's small slabs lie loose; on a phone the child stands far off, and the founder's crown hides some of those who work.
 - *What next:* on the way from "Next year" to another tab the edge glides a little to the left instead of standing still; in tests of the past the steepest roads run under the search box.
 - *Headset:* not tried on a device since the redesign.
 - *Voice:* none for the present yet. The tour's words are the recorded ones and no longer fit in five places.

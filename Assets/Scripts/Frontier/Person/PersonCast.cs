@@ -39,15 +39,15 @@ namespace Why.Frontier
             /// <summary>The middle of their mind, on the stage: their river runs through it.</summary>
             public Vector3 Head => Up.Place;
 
-            /// <summary>The middle of what they own, if they own something: the ring of blades round their river, or the round of a hundred beside them; and its radius.</summary>
+            /// <summary>The middle of what they own, if they own something: the ring of blades round their river, or the crown of a hundred beside them; and its radius.</summary>
             public Vector3 Ring => Sliced ? Disc : PersonRiver.Ring(Head, PersonLaw.Breadth(Self.Flows));
 
             public float RingRadius => Sliced ? DiscRadius : PersonRiver.RingRadius(PersonLaw.Breadth(Self.Flows));
 
-            /// <summary>It is said of how many parts in a hundred of their firm they own: a round with their slice says it (<see cref="PersonWheel.Cake"/>).</summary>
+            /// <summary>It is said of how many parts in a hundred of their firm they own: a crown with their plates in gold says it (<see cref="PersonWheel.Cake"/>).</summary>
             public bool Sliced => Self != null && Self.Work.Parts > 0;
 
-            /// <summary>The middle and the radius of that round as it stands now, metres of the stage.</summary>
+            /// <summary>The middle and the radius of that crown as it stands now, metres of the stage.</summary>
             public Vector3 Disc;
 
             public float DiscRadius = 0.4f;
@@ -415,8 +415,8 @@ namespace Why.Frontier
         }
 
         /// <summary>
-        /// The round of a hundred beside the head of whoever owns so many of them: toward those who work, a fifth of the picture high wherever
-        /// the camera has gone, their slice pointing back at them.
+        /// The crown of a hundred beside the head of whoever owns so many of them: toward those who work, a fifth of the picture high wherever
+        /// the camera has gone, their gold plates turned back to them.
         /// </summary>
         void Cuts(One o, PersonWheel wheel, float on, float dt)
         {
@@ -500,7 +500,7 @@ namespace Why.Frontier
         {
             PersonSelf s = PersonState.Self ?? Two[0].Self;
             PersonNet.Output o = PersonState.Net?.Out("kin-care");
-            // beside the round of somebody's slice nobody else stands: that picture says one thing
+            // beside the crown of somebody's firm nobody else stands: that picture says one thing
             bool has = s != null && o != null && s.Does[o.Index] && PersonState.Beside == null && s.Work.Parts == 0;
             float broad = s != null ? PersonLaw.Breadth(s.Flows) : 1.66f;
             kid = Mathf.MoveTowards(kid, has ? 1 : 0, dt / 0.9f);

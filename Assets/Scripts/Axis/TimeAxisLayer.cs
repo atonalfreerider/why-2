@@ -533,6 +533,14 @@ namespace Why.Axis
 
             label.PixelOffset = offset;
             label.Fallbacks[0] = offset - dir * (LabelGapPx + FallbackOverlapPx * Mathf.Abs(dir.y));
+            if (!nudge[i]) return;
+
+            // the roots, small beside the clock, grow out of the Big Bang: its date keeps off their wood
+            float ui = LabelSystem.UiScale;
+            Vector2 half = new Vector2(halfW, halfH) * ui, middle = (Vector2)screen[i] + offset * ui;
+            float off = Laws.RootsLayer.ClearOfWood(cam, new Rect(middle - half, 2 * half), 8 * ui);
+            if (off <= 0) return;
+            label.PixelOffset = label.Fallbacks[0] = offset + new Vector2(off / ui, 0);
         }
 
         /// <summary>Label width in reference pixels (the label system's own estimate once it has seen the label).</summary>

@@ -97,7 +97,7 @@ Shader "Why/PnRiver"
                 gold = 0;
                 if (ring < -0.5)
                 {
-                    // past somebody who owns a slice of the firm it only runs by: its way says where (PersonRiverLayer), nothing is drawn together
+                    // past somebody who owns a share of the firm it only runs by: its way says where (PersonRiverLayer), nothing is drawn together
                     cord = 0;
                 }
                 else if (p >= 0)

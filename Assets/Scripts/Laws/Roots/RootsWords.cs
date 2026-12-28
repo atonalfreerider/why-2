@@ -274,7 +274,7 @@ namespace Why.Laws
         bool Lay(RootsLayer layer, Camera cam, float scale, int look, int step)
         {
             Vector2 screen = new Vector2(cam.pixelWidth, cam.pixelHeight) / scale;
-            bool portrait = screen.y > screen.x;
+            bool portrait = ScreenLayout.IsPortrait;
             if (step == 0) Shape(portrait);
             if (look >= 0)
             {
@@ -292,6 +292,8 @@ namespace Why.Laws
             room.Take(portrait ? new Rect(0, screen.y - 150, screen.x, 150) : new Rect(0, screen.y - 110, 600, 110));
             // the buttons at the upper right
             if (!portrait) room.Take(new Rect(screen.x - 250, screen.y - 66, 250, 66));
+            // the card of the tour's stop: no name stands under it
+            if (Director.DirectorMode.Current != null && Director.DirectorMode.Current.TryGetCardRect(out Rect told)) room.Take(told);
 
             // the limbs: no name stands on them
             for (int l = 0; l < layer.LimbCount; l++)
@@ -534,15 +536,15 @@ namespace Why.Laws
         /// block has its own room (RootsLayer.NearPose).</summary>
         void Near(RootsLayer layer, Camera cam, float scale, int look, Vector2 screen)
         {
-            bool portrait = screen.y > screen.x;
-            float cell = screen.x / (portrait ? 1 : 4);
+            bool portrait = ScreenLayout.IsPortrait;
+            float cell = screen.x / (portrait ? 1 : 4), free = layer.FreeRight();
             for (int f = 0; f < figures.Length; f++)
             {
                 Word w = figures[f];
                 if (data.forms[f].question != look) continue;
                 if (w.Size.x > screen.x - 20) Block(f, portrait, cell - 20);
                 Vector2 under = On(cam, layer.World(layer.WordsAt(f)), scale);
-                Put(w, new Vector2(Mathf.Clamp(under.x - w.Size.x * 0.5f, 8, Mathf.Max(8, screen.x - w.Size.x - 8)), under.y - w.Size.y));
+                Put(w, new Vector2(Mathf.Clamp(under.x - w.Size.x * 0.5f, 8, Mathf.Max(8, free - w.Size.x - 8)), under.y - w.Size.y));
             }
         }
 

@@ -43,7 +43,7 @@ namespace Why.Frontier
             /// <summary>Where its name lies on the screen while nothing points at it: a click on the word chooses as its light does.</summary>
             public Rect Box;
             public LabelSpec Name;
-            public string Short, Long;
+            public string Short, Long, Away;
         }
 
         readonly List<Spot> spots = new List<Spot>();
@@ -70,7 +70,7 @@ namespace Why.Frontier
             "member-of-congress", "financial-adviser", "mobile-money-agent", "asml", "saudi-oil", "house-agent", "us-farmer", "fast-food-worker", "call-centre-agent", "video-maker-100k"
         };
 
-        static readonly Color bright = new Color(0.94f, 0.95f, 0.98f), plain = new Color(0.76f, 0.79f, 0.85f), quiet = new Color(0.56f, 0.59f, 0.66f), steel = new Color(0.62f, 0.68f, 0.76f);
+        static readonly Color bright = new Color(0.94f, 0.95f, 0.98f), plain = new Color(0.76f, 0.79f, 0.85f), quiet = new Color(0.56f, 0.59f, 0.66f), steel = new Color(0.62f, 0.68f, 0.76f), dim = new Color(0.44f, 0.46f, 0.52f);
 
         public override void Prepare(GraphContext ctx) { }
 
@@ -243,7 +243,9 @@ namespace Why.Frontier
                 bool o = s == over, marked = s == from || s == to, seen = words && (s.Named || o || marked || s.Work == PersonState.Self?.Work);
                 s.Name.Hidden = !seen;
                 if (!seen) continue;
-                string text = o ? s.Long ??= Says(s) : s.Short;
+                // beside somebody only a pair of hands can stand: what nobody's hands hold is dim there, and says where it leads
+                bool away = Dim(s);
+                string text = !o ? s.Short : away ? s.Away ??= Says(s) + "\nopens in the Tree" : s.Long ??= Says(s);
                 if (s.Name.Text != text) labels.SetText(s.Name, text);
                 // a name one points at stays where it is and grows there; only where the longer words would leave the picture they change sides
                 bool left = !s.Named ? s.At.x > 0.72f * wide : !o ? s.Left : s.Left ? s.At.x >= 0.28f * wide : s.At.x > 0.72f * wide;
@@ -254,7 +256,7 @@ namespace Why.Frontier
                 float r = s.Size / Unit + 9 + (ringed ? 14 : 0);
                 s.Name.PixelOffset = !s.Named || left != s.Left ? new Vector2(left ? -r : r, 0) : s.Off + (ringed && s.Off.y == 0 ? new Vector2(left ? -14 : 14, 0) : Vector2.zero);
                 s.Name.Priority = o ? 60 : 20;
-                s.Name.Color = ringed ? bright : plain;
+                s.Name.Color = ringed ? bright : away ? dim : plain;
             }
 
             for (int i = 0; i < 9; i++)
@@ -347,7 +349,7 @@ namespace Why.Frontier
                 Spot s = spots[i];
                 Vector3 at = stage.InverseTransformPoint(At(s.At));
                 float px = Mathf.Max(1e-3f, PersonRoot.PixelsPerMetre(at)), more = s == over ? 1.35f : 1;
-                if (s.Ring) cast.Light(PersonGlow.Loop, at, s.Size / px, s.Work.kind == "state" ? steel : FrontierLaw.Capital, 0.95f * on * more, 0, 0, i);
+                if (s.Ring) cast.Light(PersonGlow.Loop, at, s.Size / px, s.Work.kind == "state" ? steel : FrontierLaw.Capital, (Dim(s) ? 0.35f : 0.95f) * on * more, 0, 0, i);
                 else
                 {
                     double k = s.Work.keeps;
@@ -360,6 +362,8 @@ namespace Why.Frontier
         }
 
         // ---------------------------------------------------------------- choosing
+
+        static bool Dim(Spot s) => PersonState.ChoosingBeside && !s.Work.Person;
 
         /// <summary>What lies under a point of the screen, if anything; a click takes it.</summary>
         public bool Hit(Vector2 screen, bool act)

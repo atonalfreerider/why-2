@@ -2,7 +2,9 @@
 // middle it turns and shrinks about, and the share of the chance at which it leaves. A head is as solid as its chance: a
 // facet whose share is under what is gone has come off and hangs loose, the farther the longer ago, smaller and dimmer.
 // Where the heads stand, how they are turned and how much of each is gone is told by uniforms; the rest is done here.
-// Light as in WhyFacet.hlsl, edges as in WhyHead.shader.
+// Light as in WhyFacet.hlsl, edges as in WhyHead.shader, colours as WhyHeadLight.hlsl: every head is blue. What is in place is
+// firm, in four blues, with a pale light on its edges; what has come off is one deep blue, thin, with hardly a rim: told apart
+// by that at a glance. Round the neck of a head of state lies a ring of steel, of one of the richest a ring of gold.
 Shader "Why/LwStays"
 {
     Properties
@@ -32,18 +34,20 @@ Shader "Why/LwStays"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "WhyCommon.hlsl"
             #include "WhyFacet.hlsl"
+            #include "WhyHeadLight.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
                 float _Part, _ZWrite;
             CBUFFER_END
 
             #define ST_MOST 48
-            #define ST_MIND float3(0.035, 0.24, 1.0)
+            #define ST_MIND float3(0.30, 0.60, 1.6)
 
             float4 _StPlace[ST_MOST];  // the foot of the neck (object space), units of the object for one height of a head
             float4 _StTurn[ST_MOST];   // turned about its neck (radians), the share that is gone, dim (behind), lit (pointed at)
             float4 _StTint[ST_MOST];   // the tier's colour, how much of it is there
-            float4 _StMore[ST_MOST];   // the share in which a facet leaves, how much lighter the mind is, how much the near glass covers
+            float4 _StMore[ST_MOST];   // the share in which a facet leaves
+            float4 _StRing;            // the colour of the rings
             float4 _StLight;           // the slow light: the middle of its way, how wide it is, how strong, half its way
 
             struct Attributes
@@ -71,7 +75,7 @@ Shader "Why/LwStays"
                 nointerpolation float4 outline : TEXCOORD4; // per side whether it turns away; whether one sees its front
                 nointerpolation float4 face : TEXCOORD5;    // kind, how loose, how far (0 to 1), alpha
                 nointerpolation float4 tint : TEXCOORD6;    // the tier's colour, the light of this head
-                nointerpolation float4 more : TEXCOORD7;    // the slow light here, pointed at, the mind's lightness, the near glass
+                nointerpolation float2 more : TEXCOORD7;    // the slow light here, pointed at
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -104,7 +108,7 @@ Shader "Why/LwStays"
                 float slow = WHY_TWO_PI * (WhyFlowCycles(0.045) + r3), slower = WHY_TWO_PI * (WhyFlowCycles(0.029) + r2);
                 float3 axis = normalize(float3(r1 - 0.5, r2 - 0.5, r3 - 0.5) + 0.001);
                 float angle = k * (0.5 + 1.8 * r2 + 0.30 * sin(slower + r1 * 6.0));
-                float shrink = 1.0 - k * (0.34 + 0.46 * saturate(far / 0.30));
+                float shrink = 1.0 - k * (0.42 + 0.44 * saturate(far / 0.30));
 
                 float3 way = v.drift * float3(1.0, 0.55, 1.0);
                 float3 mid = v.middle.xyz + way * far;
@@ -131,10 +135,11 @@ Shader "Why/LwStays"
                     dot(normalize(TransformObjectToWorldNormal(n)), eye) > 0 ? 1 : 0);
                 float alpha = saturate(tint.a);
                 o.face = float4(kind, k, saturate(far / 0.32), alpha);
-                float light = lerp(1.0, 0.34, turn.z);
+                // (the heads behind are dimmer, not gone: blue gives the eye little light)
+                float light = lerp(1.0, 0.48, turn.z);
                 o.tint = float4(tint.rgb, light);
                 float x = (obj.x - _StLight.x - (WhyFlowCycles(0.06) * 2.0 - 1.0) * _StLight.w) / max(_StLight.y, 1e-3);
-                o.more = float4(exp(-x * x) * _StLight.z * (1.0 - 0.6 * turn.z), turn.w, _StMore[h].yz);
+                o.more = float2(exp(-x * x) * _StLight.z * (1.0 - 0.6 * turn.z), turn.w);
                 if (alpha <= 0.002) o.positionCS = float4(0, 0, -10, 1);
                 return o;
             }
@@ -157,46 +162,53 @@ Shader "Why/LwStays"
                 edge = max(edge, max(kept.x, max(kept.y, kept.z)));
 
                 float3 tier = i.tint.rgb;
-                // blue gives the eye less light than green
-                float give = lerp(1.0, 1.7, saturate(tier.b - tier.g - 0.1));
-                float breath = 1.0 + 0.06 * sin(WHY_TWO_PI * (WhyFlowCycles(0.09) + tier.r));
-                // farther off, fainter
-                // the light of the mind, lighter where the head round it is blue itself
-                float3 glow = lerp(ST_MIND, float3(0.16, 0.36, 1.9), i.more.z);
-                // what is off is faint
-                // the one pointed at shows also what is off of it, else a head at 2 in 100 could not be found
-                float bright = i.tint.w * lerp(1.0, lerp(lerp(0.44, 0.13, far), 0.75, i.more.y), k) * (1.0 + 0.35 * i.more.y);
-                float lit = i.more.x * (1.0 - 0.7 * k);
-                // a facet in place is firm and lit even where it looks away
-                float3 solid = WhyFacetLight(tier * give, (0.20 + 1.25 * side) * bright, edge * 1.15 * bright, lit) * breath;
+                float breath = 1.0 + 0.06 * sin(WHY_TWO_PI * WhyFlowCycles(0.09));
+                float lit = i.more.x * (1.0 - 0.7 * k), pointed = i.more.y;
+                // farther off (behind), fainter; the one pointed at is brighter, and shows what is off of it too
+                float shine = i.tint.w * (1.0 + 0.30 * pointed);
+
+                if (kind > 5.5)
+                {
+                    // the ring round the neck, the seat: steel of a state, gold of one of the richest
+                    float3 ring = WhyFacetLight(_StRing.rgb, (0.12 + 0.62 * side) * shine, edge * 0.8 * shine, lit);
+                    return half4(ring * a, a);
+                }
+
+                // a facet in place is firm, one of four blues by how the lamp finds it, with a pale light where the form turns
+                float3 solid = WhyHeadFace(tier, (0.14 + 1.15 * side) * shine, edge * shine, lit) * breath;
+                // one that has come off: one deep blue, the farther the thinner, hardly a rim; pointed at, lighter, to be found
+                float3 loose = lerp(float3(0.014, 0.036, 0.150), float3(0.008, 0.018, 0.080), far) * (0.55 + 0.9 * side) + lerp(tier, WhyHeadPale(tier), 0.5) * edge * 0.20;
+                loose = lerp(loose, solid, 0.6 * pointed) * i.tint.w;
+                float off = smoothstep(0.05, 0.45, k), thin = lerp(1.0, lerp(0.85, 0.55, far), off);
+                float3 facet = lerp(solid, loose, off);
 
                 if (kind > 4.5)
                 {
-                    // the mind: in the vault, dimmer than the shell; one shard after another lights
-                    float quiet = pow(saturate(sin(WHY_TWO_PI * (WhyFlowCycles(0.07) + chance * 7.3 + tier.g))), 10);
-                    float3 m = glow * (0.08 + 0.22 * i.more.z + 0.28 * side + 0.30 * quiet) * bright + float3(0.0, 0.008, 0.035) * bright;
-                    return half4(m * a, a);
+                    // the mind: in the vault, paler than the face round it; one shard after another lights
+                    float quiet = pow(saturate(sin(WHY_TWO_PI * (WhyFlowCycles(0.07) + chance * 7.3))), 10);
+                    float3 m = ST_MIND * (0.04 + 0.62 * side * side + 0.30 * quiet) * shine + float3(0.0, 0.010, 0.060) * shine;
+                    return half4(lerp(m, loose, off) * a * thin, a * thin);
                 }
 
                 if (_Part > 0.5)
                 {
-                    // the glass of the vault: its near panes half clear, so that the mind shows; loose, a pane is as any facet
-                    float there = front > 0.5 ? lerp(i.more.w, 1.0, k) : lerp(0.22, 1.0, k);
-                    float3 pane = front > 0.5 ? solid : lerp(tier * 0.03 * bright, solid, k);
-                    there *= a;
-                    return half4(pane * there, there);
+                    // the glass of the vault, paler than the face: the mind shows through it; loose, a pane is as any facet
+                    float3 pale = WhyHeadPale(tier);
+                    float3 near = pale * (0.07 + 0.17 * side) * shine + pale * edge * 0.6 * shine;
+                    float3 pane = lerp(front > 0.5 ? near : tier * 0.05 * shine, loose, off);
+                    return half4(pane * a, lerp(front > 0.5 ? 0.24 : 0.22, thin, off) * a);
                 }
 
                 if (kind > 1.5 && kind < 2.5)
                 {
-                    // the eyes: the light of the mind, never white; one that leaves turns to the tier by degrees
-                    float3 e = glow * (0.14 + 0.8 * side * side + 0.3 * chance) * bright + tier * 0.04;
-                    return half4(lerp(e, solid, smoothstep(0.2, 0.8, k)) * a, a);
+                    // the eyes: the light of the mind, pale on a blue face, never white
+                    float3 e = float3(0.45, 0.74, 1.0) * (0.30 + 0.8 * side * side + 0.35 * chance) * shine;
+                    return half4(lerp(e, loose, off) * a * thin, a * thin);
                 }
 
                 // seen from inside, through where facets have left: dark
-                if (front < 0.5) return half4(lerp(tier * (0.010 + 0.045 * side) * bright, solid, smoothstep(0.2, 0.8, k)) * a, a);
-                return half4(solid * a, a);
+                if (front < 0.5) return half4(lerp(tier * (0.012 + 0.05 * side) * shine, loose, off) * a * thin, a * thin);
+                return half4(facet * a * thin, a * thin);
             }
             ENDHLSL
         }

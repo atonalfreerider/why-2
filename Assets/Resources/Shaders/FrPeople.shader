@@ -172,21 +172,31 @@ Shader "Why/FrPeople"
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 float2 p = i.uv.xy;
                 float dotMark = saturate(1.35 - 1.35 * length(p) * length(p));
-                // close up a light is a person: a head from the side that looks the way time runs, the mind in it. Who makes and moves has
-                // a full face, who feeds and cares a lit rim, who knows the brighter mind: told apart without their colours
+                // close up a light is a person: a head from the side that looks the way time runs, the mind in it, and every head is blue;
+                // the light's own colour (what they hold) lies only round it, as a rim. Who makes and moves has a full face, who feeds
+                // and cares a broader rim, who knows the brighter mind
                 float edge = 1.4 / max(i.uv.z, 1), makes = i.kind.x < 0.5 ? 1 : 0, feeds = i.kind.x < 1.5 ? 1 - makes : 0, knows = 1 - makes - feeds;
                 const float high = 1.45, foot = -0.94;
                 float2 q = (p - float2(0, foot)) / high;
                 float outline = WhyHeadSide(q) * high;
                 float headIn = 1 - smoothstep(-edge, edge, outline), mindIn = 1 - smoothstep(-edge, edge, WhyHeadMind(q) * high);
-                float face = lerp(0.34, 0.78, saturate(q.y)) * (1 + 0.45 * makes);
-                float rim = headIn * feeds * exp(-pow(outline / max(0.07, 1.5 * edge), 2));
-                float person = headIn * face + 0.55 * rim;
+                float bright = max(i.color.r, max(i.color.g, i.color.b));
+                // four blues from the deep shade at the neck and the back to the pale one where the lamp falls, upper left
+                float lamp = saturate(0.20 + 0.90 * q.y - 0.55 * q.x);
+                float3 skin = lerp(float3(0.012, 0.035, 0.20), float3(0.045, 0.14, 0.72), smoothstep(0.0, 0.45, lamp));
+                skin = lerp(skin, float3(0.11, 0.34, 1.0), smoothstep(0.42, 0.72, lamp));
+                skin = lerp(skin, float3(0.45, 0.70, 1.0), smoothstep(0.75, 1.0, lamp));
+                float face = 1 + 0.30 * makes;
+                float around = exp(-pow(outline / max(0.045 + 0.04 * feeds, 1.5 * edge), 2));
+                // the edge of the head pale, and just outside it the light of what they hold
+                float lip = headIn * around, hold = (1 - headIn) * around;
+                float person = max(headIn, hold);
                 float glow = 0.16 * (1 - i.kind.y) * saturate(1 - length(p * float2(1.25, 0.95)));
                 float a = lerp(dotMark, person + glow, i.uv.w), shape = lerp(dotMark, headIn, i.uv.w);
-                float3 mind = float3(0.30, 0.58, 1.0) * max(i.color.r, max(i.color.g, i.color.b));
+                float3 head = skin * face * bright * headIn + float3(0.36, 0.66, 1.0) * bright * lip * 0.9 + i.color.rgb * (hold * (0.75 + 0.35 * feeds) + glow);
+                float3 mind = float3(0.16, 0.45, 1.0) * bright;
                 float within = mindIn * headIn * i.uv.w;
-                float3 light = lerp(i.color.rgb * a, mind * (1.0 + 0.45 * knows), within);
+                float3 light = lerp(lerp(i.color.rgb * dotMark, head, i.uv.w), mind * (1.0 + 0.45 * knows), within);
                 a = max(a, within);
                 clip(a - 0.004);
                 return float4(light * i.color.a, saturate(i.kind.y * shape));

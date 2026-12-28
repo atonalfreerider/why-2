@@ -528,7 +528,7 @@ namespace Why.Frontier
             ray.MarkDynamic();
             roadsR = Under(AddMesh("Year lanes", roads, solid));
             rayR = Under(AddMesh("Year beam", ray, beam));
-            head = new Head(picture, "sapiens", PeoplesData.Blue, 3100, "Year head") { Bright = 1.1f };
+            head = new Head(picture, "sapiens", PeoplesData.Blue, 3100, "Year head") { Bright = 1.35f };
 
             names = new LabelSpec[lines.Length];
             picks = new Pick[lines.Length];

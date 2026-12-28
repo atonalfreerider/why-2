@@ -14,6 +14,9 @@ namespace Why.Frontier
         /// <summary>The radius the light of what stays was measured against (PersonLaw.Pool): it keeps its share of the mind.</summary>
         const float Stone = 0.080f;
 
+        /// <summary>The widest the gold in the middle of the mind gets, in units of the mind.</summary>
+        const float GoldHeart = 0.5f;
+
         public readonly Head Head;
 
         /// <summary>The middle of the mind, metres of the stage.</summary>
@@ -76,7 +79,8 @@ namespace Why.Frontier
             Head.Bright = Light * Mathf.Lerp(1, 0.42f, Asleep) * show;
             Head.MindBright = Light * Mathf.Lerp(1, 0.7f + 0.3f * Mathf.Sin(FlowClock.Wrapped * Mathf.PI * 0.25f), Asleep) * show;
             Head.Awake = 1 - Asleep;
-            Head.Keep(Mathf.Min(1.3f, Pool / Stone), Mathf.Min(1.3f, Gold / Stone), Inner);
+            // gold is a heart in the mind, however much there is: the mind round it stays blue
+            Head.Keep(Mathf.Min(1.3f, Pool / Stone), Mathf.Min(GoldHeart, Gold / Stone), Inner);
             Head.Tick();
         }
     }

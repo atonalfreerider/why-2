@@ -11,11 +11,20 @@ namespace Why.Laws
     /// each by a seed from its id. The same seed says in which order its facets come off, so that one head always crumbles
     /// the same way; the face (eyes, nose, mouth) is never among the first, so that at 60 in 100 it still looks at one.
     /// In heights of the head: y 0 at the foot of the neck, 1 at the crown, the middle of front and back on the axis, z ahead.
+    /// Round the foot of the neck may lie a ring of plates, the seat: what stays when the one who holds it goes.
     /// </summary>
     internal sealed class StaysMesh
     {
         /// <summary>Share of the shell that leaves before the first facet of the face does.</summary>
         const float FaceHolds = 0.42f;
+
+        /// <summary>What a facet of the ring is (LwStays.shader), after the kinds of <see cref="HeadShapes"/>.</summary>
+        const int Ring = 6;
+
+        /// <summary>Plates round the ring, how far out its upper and lower edge stand, and how high these are (heights of a head).</summary>
+        const int Plates = 14;
+
+        const float Inner = 0.215f, Outer = 0.285f, High = 0f, Low = -0.04f;
 
         struct Facet
         {
@@ -142,9 +151,9 @@ namespace Why.Laws
         /// The mesh of so many heads, in three parts: the shell, the glass of its vault, and the mind, which may be drawn after
         /// the glass. A head's place in the list is the one it has in the uniforms.
         /// </summary>
-        public Mesh Make(string name, IReadOnlyList<string> ids, Bounds bounds)
+        public Mesh Make(string name, IReadOnlyList<string> ids, Bounds bounds, bool ring)
         {
-            int perHead = FacetsPerHead, corners = 3 * perHead * ids.Count;
+            int perHead = FacetsPerHead, corners = 3 * (perHead + (ring ? 2 * Plates : 0)) * ids.Count;
             var pos = new List<Vector3>(corners);
             var normal = new List<Vector3>(corners);
             var middle = new List<Vector4>(corners);
@@ -263,6 +272,37 @@ namespace Why.Laws
                         b.Add(n2);
                         c.Add(n3);
                         drift.Add(way);
+                    }
+                }
+
+                // the ring: two facets a plate, a share no chance reaches, so none of it ever leaves
+                if (!ring) continue;
+                for (int i = 0; i < 2 * Plates; i++)
+                {
+                    int plate = i / 2;
+                    float from = 2 * Mathf.PI * (plate + 0.06f) / Plates, to = 2 * Mathf.PI * (plate + 0.94f) / Plates;
+                    Vector3 At(float a, float r, float y) => new Vector3(r * Mathf.Sin(a), y, r * Mathf.Cos(a));
+                    Vector3 u0 = At(from, Inner, High), u1 = At(to, Inner, High), l0 = At(from, Outer, Low), l1 = At(to, Outer, Low);
+                    Vector3 v0 = u0, v1 = i % 2 == 0 ? l0 : l1, v2 = i % 2 == 0 ? l1 : u1;
+                    Vector3 n = Vector3.Cross(v1 - v0, v2 - v0).normalized;
+                    Vector3 m = (v0 + v1 + v2) / 3;
+                    if (Vector3.Dot(n, new Vector3(m.x, 0.4f, m.z)) < 0) n = -n;
+                    float chance = Mathf.Repeat(plate * 0.6180339f, 1);
+                    // the side that splits a plate is no edge of it
+                    Vector3 sides = i % 2 == 0 ? new Vector3(1, 0, 1) : new Vector3(1, 1, 0);
+                    for (int k = 0; k < 3; k++)
+                    {
+                        solid.Add(pos.Count);
+                        pos.Add(k == 0 ? v0 : k == 1 ? v1 : v2);
+                        normal.Add(n);
+                        middle.Add(new Vector4(m.x, m.y, m.z, 2));
+                        corner.Add(new Vector4(k == 0 ? 1 : 0, k == 1 ? 1 : 0, k == 2 ? 1 : 0, Ring));
+                        hards.Add(new Vector4(sides.x, sides.y, sides.z, chance));
+                        own.Add(new Vector4(h, 0.5f, 0.5f, 0.5f));
+                        a.Add(n);
+                        b.Add(n);
+                        c.Add(n);
+                        drift.Add(Vector3.zero);
                     }
                 }
             }

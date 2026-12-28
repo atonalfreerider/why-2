@@ -39,7 +39,7 @@ namespace Why.Laws
         const float Middle = 3.7f;
 
         static readonly int PlaceId = Shader.PropertyToID("_StPlace"), TurnId = Shader.PropertyToID("_StTurn"), TintId = Shader.PropertyToID("_StTint"),
-            MoreId = Shader.PropertyToID("_StMore"), LightId = Shader.PropertyToID("_StLight");
+            MoreId = Shader.PropertyToID("_StMore"), LightId = Shader.PropertyToID("_StLight"), RingId = Shader.PropertyToID("_StRing");
 
         /// <summary>After the river, whose stage this stands on, and the next year.</summary>
         public override int Order => 58;
@@ -87,15 +87,16 @@ namespace Why.Laws
             public Seat[] Seats;
 
             public int Front;
-            public Color Tier;
 
             /// <summary>
-            /// How much lighter the mind is than in grey and gold heads, how much the near panes cover, and whether the mind is
-            /// drawn after them, in its own colour alone.
+            /// The colour of what the heads of this group hold: steel a state's seat, gold one of the ten richest places, and
+            /// the blue of a person where it is neither. It is the colour of the ring round the neck and of the card, never of
+            /// the head: that is blue.
             /// </summary>
-            public float Mind, Pane;
+            public Color Tier;
 
-            public bool Over;
+            /// <summary>Whether a ring lies round the neck of each.</summary>
+            public bool Ringed;
 
             public string Score;
             public MeshRenderer Heads;
@@ -142,7 +143,7 @@ namespace Why.Laws
         static readonly CultureInfo plain = CultureInfo.InvariantCulture;
 
         StaysMesh shape;
-        Material solid, glass, after;
+        Material solid, glass;
         MaterialPropertyBlock block;
         TodayBook book;
         float goal, waited, run = -1, carded, carding, since, cardTop, topped, extra;
@@ -182,7 +183,6 @@ namespace Why.Laws
             glass = new Material(shader) { name = "Stays glass", renderQueue = 3101 };
             glass.SetFloat("_Part", 1);
             glass.SetFloat("_ZWrite", 0);
-            after = new Material(solid) { name = "Stays mind", renderQueue = 3102 };
             block = new MaterialPropertyBlock();
 
             List<Kin> kins = new List<Kin>();
@@ -260,8 +260,8 @@ namespace Why.Laws
 
         static Color Light(Color shown) => Color.Lerp(shown, shown.linear, 0.6f);
 
-        /// <summary>The steel of states, a little more blue than in words, so that a lit facet does not read as grey.</summary>
-        static readonly Color Steel = Light(new Color(0.52f, 0.66f, 0.86f));
+        /// <summary>The steel of states, a little more blue than in words, so that a lit facet does not read as dull.</summary>
+        static readonly Color Steel = Light(new Color(0.60f, 0.68f, 0.80f));
 
         Kin Make(TodayBook.Group g)
         {
@@ -290,10 +290,7 @@ namespace Why.Laws
             {
                 Data = g,
                 Tier = g.steel ? Steel : rich ? Light(FrontierLaw.Capital) : PeoplesData.Blue,
-                // the mind would sink into blue facets, and turn violet behind gold ones
-                Mind = g.steel || rich ? 0 : 1,
-                Pane = rich ? 0.75f : g.steel ? 0.64f : 0.4f,
-                Over = rich,
+                Ringed = g.steel || rich,
                 Score = (book.title + " " + g.counted).Trim() + "\n" + g.foot,
                 Seats = new Seat[all.Length]
             };
@@ -670,9 +667,9 @@ namespace Why.Laws
         {
             string[] ids = Array.ConvertAll(kin.Seats, s => s.Who.id);
             // the heads are placed by the shader: the mesh reaches over all of the stage
-            Mesh mesh = shape.Make("Stays " + kin.Data.id, ids, new Bounds(new Vector3(0, Middle, 0), new Vector3(60, 30, 20)));
+            Mesh mesh = shape.Make("Stays " + kin.Data.id, ids, new Bounds(new Vector3(0, Middle, 0), new Vector3(60, 30, 20)), kin.Ringed);
             MeshRenderer r = AddMesh("Stays " + kin.Data.id, mesh, solid);
-            r.sharedMaterials = new[] { solid, glass, kin.Over ? after : solid };
+            r.sharedMaterials = new[] { solid, glass, solid };
             r.transform.SetParent(NextStage.Transform, false);
             r.enabled = false;
             kin.Heads = r;
@@ -694,8 +691,8 @@ namespace Why.Laws
                 if (this_ || pointed) behind = 0;
                 kin.Place[i] = new Vector4(s.Foot.x, s.Foot.y, s.Foot.z, s.High);
                 kin.Turn[i] = new Vector4(s.Yaw, s.Gone, behind, lit);
-                kin.Tint[i] = new Vector4(kin.Tier.r, kin.Tier.g, kin.Tier.b, s.Stands ? shown * s.Shows : 0);
-                kin.More[i] = new Vector4(s.Wide, kin.Mind, kin.Pane, 0);
+                kin.Tint[i] = new Vector4(PeoplesData.Blue.r, PeoplesData.Blue.g, PeoplesData.Blue.b, s.Stands ? shown * s.Shows : 0);
+                kin.More[i] = new Vector4(s.Wide, 0, 0, 0);
             }
 
             block.SetVectorArray(PlaceId, kin.Place);
@@ -703,6 +700,7 @@ namespace Why.Laws
             block.SetVectorArray(TintId, kin.Tint);
             block.SetVectorArray(MoreId, kin.More);
             float half = 0.5f * UiFactory.CanvasSize.x * World();
+            block.SetVector(RingId, kin.Tier);
             block.SetVector(LightId, new Vector4(0, 0.16f * half, 0.55f, 1.5f * half));
             kin.Heads.SetPropertyBlock(block);
         }
@@ -728,9 +726,9 @@ namespace Why.Laws
             {
                 s.Stands = false;
                 s.Shows = 1;
-                // under the neck
+                // under the neck, and under the ring round it where one lies
                 s.NameX = s.Left = 0;
-                s.NameY = tall ? -13 : -25;
+                s.NameY = (tall ? -13 : -25) - (kin.Ringed ? 15 : 0);
             }
 
             if (alone != null)
@@ -809,7 +807,7 @@ namespace Why.Laws
                     y = Mathf.Lerp(footAt, y, t);
                     h = Mathf.Lerp(high, h, t);
                     s.NameX = Mathf.Lerp(0.38f * high, 0, t);
-                    s.NameY = Mathf.Lerp(0.55f * high, -13, t);
+                    s.NameY = Mathf.Lerp(0.55f * high, kin.Ringed ? -26 : -13, t);
                     s.Left = 1 - t;
                 }
 

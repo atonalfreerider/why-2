@@ -557,7 +557,7 @@ namespace Why.Frontier
     }
 
     /// <summary>
-    /// The viewer on the land, from the moment they place themselves. Today: one white head, its mind blue, under a thin beam with the lantern of those who
+    /// The viewer on the land, from the moment they place themselves. Today: one head, blue as every head, under a thin beam with the lantern of those who
     /// follow them, their life so far behind them and three ways up before them, each shaped by its price. When the year is ahead: a hundred
     /// of them gone their ways over the real ground of that year (<see cref="FrontierLife"/>), each as high as what it owns. The sea stands at
     /// the figure's feet, so who fares better stands dry.
@@ -1062,11 +1062,11 @@ namespace Why.Frontier
             float depth = Mathf.Max(1e-5f, Vector3.Dot(feet - eye.position, look)), px = depth / FrontierRoot.PixelsAtOne * LabelSystem.UiScale;
             Quaternion facing = Quaternion.LookRotation(look, eye.up);
             float far = Mathf.InverseLerp(1.5f, 5, FrontierRoot.Distance), tall = Mathf.Max((42 + 4 * far) * px, 1.8f * land.PersonSide), breath = Mathf.Sin((float)(FlowClock.Seconds % 1000) * 1.7f);
-            // among people the part that draws the one picked draws the viewer too, in the middle of their rivers: one white figure is enough
+            // among people the part that draws the one picked draws the viewer too, in the middle of their rivers: one figure of the viewer is enough
             FrontierState.Ease(ref bare, !Embodied(), 0, 3.5f);
             figure.SetPositionAndRotation(feet + 0.5f * tall * eye.up, facing);
             figure.localScale = new Vector3(2 * tall, 2 * tall, 1);
-            figureLight.color = new Color(1.25f + 0.3f * far, 1.25f + 0.3f * far, 1.29f + 0.3f * far, shown * bare);
+            figureLight.color = new Color(1.0f + 0.15f * far, 1.0f + 0.15f * far, 1.15f + 0.2f * far, shown * bare);
 
             // the beam goes on over the lantern and thins out; over that body, which stands on a stage of its own up to four patches above the land,
             // it begins softly
@@ -2284,7 +2284,7 @@ namespace Why.Frontier
             return (r.transform, r, light);
         }
 
-        static Texture2D Picture(string name, int w, int h, Func<float, float, float> alpha, Func<float, float, float> shade = null, Func<float, float, float> blue = null)
+        static Texture2D Picture(string name, int w, int h, Func<float, float, float> alpha, Func<float, float, Color> colour = null)
         {
             Texture2D t = new Texture2D(w, h, TextureFormat.RGBA32, true) { name = name, wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear };
             Color32[] px = new Color32[w * h];
@@ -2294,9 +2294,9 @@ namespace Why.Frontier
                 for (int x = 0; x < w; x++)
                 {
                     float at = (x + 0.5f) / w, up = (y + 0.5f) / h;
-                    float light = Mathf.Clamp01(1 - (shade?.Invoke(at, up) ?? 0)), mind = blue?.Invoke(at, up) ?? 0;
-                    px[y * w + x] = new Color32((byte)(255 * light * (1 - 0.82f * mind) + 0.5f), (byte)(255 * light * (1 - 0.52f * mind) + 0.5f), (byte)(255 * light + 0.5f),
-                        (byte)(255 * Mathf.Clamp01(alpha(at, up)) + 0.5f));
+                    Color c = colour?.Invoke(at, up) ?? Color.white;
+                    c.a = Mathf.Clamp01(alpha(at, up));
+                    px[y * w + x] = c;
                 }
             });
 
@@ -2305,7 +2305,10 @@ namespace Why.Frontier
             return t;
         }
 
-        /// <summary>Someone standing: a body of fine points inside a bright outline, in a glow of its own. The body fills the middle half of the square.</summary>
+        /// <summary>
+        /// The viewer's head, from the side, in a glow of its own: blue as every head, cut in facets of four blues, deep at the back
+        /// and pale toward the lamp at the upper left, inside a pale outline; the mind the palest in it. It fills the middle half of the square.
+        /// </summary>
         static Texture2D FigurePicture()
         {
             // the viewer's head from the side, looking the way time runs, the mind in it; its neck's cut where the card holds the feet
@@ -2343,9 +2346,8 @@ namespace Why.Frontier
             }
 
             bool InMind(float x, float y) => new Vector2(((x - 0.5f) / High - mind.x) / half.x, ((y - Foot) / High - mind.y) / half.y).sqrMagnitude < 1;
-            // how blue a point of it is: the mind alone
             Vector2 eye = new Vector2((head.EyeL.z - 0.5f * (head.Front + head.Back)) / (head.Crown.y - head.Neck.y) - 0.04f, (head.EyeL.y - head.Neck.y) / (head.Crown.y - head.Neck.y));
-            float Deep(float x, float y) => InMind(x, y) && Off(x, y) < -0.03f || (new Vector2((x - 0.5f) / High, (y - Foot) / High) - eye).sqrMagnitude < 0.04f * 0.04f ? 1 : 0;
+            bool Palest(float x, float y) => InMind(x, y) && Off(x, y) < -0.03f || (new Vector2((x - 0.5f) / High, (y - Foot) / High) - eye).sqrMagnitude < 0.04f * 0.04f;
 
             // a dark rim sets it off from gold and from the shore's light
             float Rim(float d) => d < 0.02f ? 0 : 0.85f * Mathf.Exp(-Mathf.Pow((d - 0.08f) / 0.06f, 2));
@@ -2355,16 +2357,33 @@ namespace Why.Frontier
                 return (0.34f * Mathf.Exp(-Mathf.Max(d, 0) / 0.14f) + 0.10f * Mathf.Exp(-Mathf.Max(d, 0) / 0.4f)) * (1 - Mathf.SmoothStep(1.3f, 1.98f, away));
             }
 
+            // the four blues of a head, from the deep to the pale; the edge paler still
+            Color[] blues = { new Color32(24, 44, 132, 255), new Color32(40, 82, 196, 255), new Color32(66, 126, 255, 255), new Color32(112, 168, 255, 255) };
+            Color pale = new Color32(164, 202, 255, 255), heart = new Color32(132, 184, 255, 255);
+
+            // one tone for each facet of a net of triangles, more of the light ones toward the lamp
+            Color Face(float x, float y)
+            {
+                Vector2 p = new Vector2((x - 0.5f) / High, (y - Foot) / High);
+                float u = 6.5f * p.x + 3.25f * p.y, v = 6.5f * p.y;
+                int i = Mathf.FloorToInt(u), j = Mathf.FloorToInt(v), half = u - i > v - j ? 1 : 0;
+                float lamp = 0.15f + 0.85f * p.y - 0.75f * p.x + 0.50f * (FrontierLand.Hash(i * 2 + half + 64, j + 64, 9u) - 0.5f);
+                return blues[Mathf.Clamp((int)(lamp * 4), 0, 3)];
+            }
+
             return Picture("YouFigure", 256, 256, (x, y) =>
             {
                 float d = Off(x, y), edge = Mathf.Exp(-Mathf.Pow(d / 0.022f, 2));
-                if (d < 0) return InMind(x, y) ? 1 : Mathf.Max(edge, FrontierLand.Hash((int)(x * 128), (int)(y * 128), 9u) < 0.6f ? 0.86f : 0.66f);
+                if (d < 0) return 1;
                 return Mathf.Max(edge, 1 - (1 - Glow(x, y, d)) * (1 - Rim(d)));
             }, (x, y) =>
             {
-                float d = Off(x, y), rim = Rim(d);
-                return d < 0 ? 0 : rim / Mathf.Max(1e-3f, rim + 0.5f * Glow(x, y, d) + Mathf.Exp(-Mathf.Pow(d / 0.022f, 2)));
-            }, Deep);
+                float d = Off(x, y), edge = Mathf.Exp(-Mathf.Pow(d / 0.022f, 2)), rim = Rim(d);
+                if (d < 0) return Color.Lerp(Palest(x, y) ? heart : Face(x, y), pale, edge);
+                // outside: a dark rim that sets it off, in a blue glow
+                float glow = 0.5f * Glow(x, y, d) + edge;
+                return Color.Lerp(Color.Lerp(blues[2], pale, edge), Color.black, rim / Mathf.Max(1e-3f, rim + glow));
+            });
         }
 
         /// <summary>A thread of light that thins out upward.</summary>

@@ -20,8 +20,9 @@
 | --- | --- | --- |
 | **A person** | a head: a face, solid and dark with light on its hard sides, and a vault of glass, full of **the mind**, a stone of 28 shards. It looks about by itself, eyes first. Nobody's portrait. `Why.Head`, one mesh for everybody; `HeadShapes.Anyone` for whoever the viewer is | [S21](orders/S21-heads.md) |
 | **What made them** | five cut roots from below into the neck, as thick as their share | S21 |
-| **The forebears** | the same net of a head, in green, each with its own mind at its true size | S21 |
-| **Who will still be there** | a head as solid as its chance: at 73 of 100, 73 of 100 facets sit in place, the others hang loose round it | [S25](orders/S25-set-the-clock.md) |
+| **The forebears** | the same net of a head, each with its own mind at its true size; the face turns from green to blue with the brain, from the mind outward: all green at a third of a litre, all blue from 1.35 litres, our own species all blue | S21, S32 |
+| **The colour of a head** | every head that stands for a person is blue, four blues from deep to pale with a pale edge, the glass of the vault paler than the face, the mind the palest. Gold lies round it (a ring, a rim), a state as a steel ring, never as the head's own colour; what somebody keeps beyond pay is a gold heart at most half as wide as the mind | S32 |
+| **Who will still be there** | a head as solid as its chance: at 73 of 100, 73 of 100 facets sit in place, the others hang loose round it, one deep thin blue; round the neck a steel ring for a head of state, a gold one for one of the richest, which stays when the head goes | [S25](orders/S25-set-the-clock.md) |
 | **A moat** | flat rings lying level, round a crown or a neck, one for each year a rival would need. No moat, no ring | [S22](orders/S22-plates-and-rings.md) |
 | **The Tree** | roots, trunk and branches cut like crystals, each long face in the colour of one tier; a crown is a thin shell of triangles that its forks hold up, one plate for each billion dollars that stayed | S22 |
 | **The work that is not drawn** | a dark wood behind the Tree: bare forks with a few dark plates | S22 |

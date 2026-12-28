@@ -284,6 +284,7 @@ Shader "Why/FrWall"
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 float2 q = i.uv.xy;
                 float r2 = dot(q, q), a = saturate(1.35 - 1.35 * r2), kind = i.uv.z, near = i.uv.w, body = 0;
+                float3 col = i.color.rgb;
                 if (kind > 1.5 && kind < 2.5) a = exp(-r2 * 30) + 0.05 * saturate(1 - r2) * saturate(1 - r2);
                 else if (kind > 0.5 && kind < 1.5)
                 {
@@ -300,9 +301,11 @@ Shader "Why/FrWall"
                     // the guard on the wall carries a lance
                     float lance = kind < 0.5 ? 0.7 * saturate(1.2 - abs(q.x - 0.37) * i.more.x) * step(-0.94, q.y) * step(q.y, 0.98) : 0;
                     a = lerp(a, max(Person(q, i.more.x), lance), near);
+                    // the head of whoever passes a gate is blue, as every head
+                    if (kind > 2.5) col = lerp(col, float3(0.10, 0.30, 1.0) * max(col.r, max(col.g, col.b)), near * step(0.45, q.y));
                 }
                 clip(a + body - 0.004);
-                return float4(i.color.rgb * i.color.a * a, i.color.a * body);
+                return float4(col * i.color.a * a, i.color.a * body);
             }
 
             #elif defined(FR_SHIP)

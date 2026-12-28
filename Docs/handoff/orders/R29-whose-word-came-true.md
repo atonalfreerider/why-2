@@ -1,6 +1,6 @@
 # R29: whose word came true? Dated promises of technology firms, counted
 
-From track 1, 28 December 2026, a little before nine · for track 4 · at work
+From track 1, 28 December 2026, a little before nine · for track 4 · done, 28 December 2026: of 68 dated promises that could be followed up, 31 were kept in time ([promises.json](../../../Tools/laws/now/data/promises.json))
 
 **Question.** When a firm says that something will be there by a day, how often is it there by that day?
 

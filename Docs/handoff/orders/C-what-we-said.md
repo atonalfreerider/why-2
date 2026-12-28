@@ -1,5 +1,5 @@
 # C: "What we said", the third button under What next
-From track 1, 22 December 2026 · for track 2 · open (the owner said yes on 22 December 2026)
+From track 1, 22 December 2026 · for track 2 · done, 28 December 2026 (package C of [S31](S31-ordered-and-never-built.md); the owner had said yes on 22 December). Since then the half-year of [S34](S34-the-next-six-months-in-the-app.md) hangs there as edition 2
 
 **Question.** Can a viewer see what we said on 22 December 2026, what the best simple guess said, and what came?
 

@@ -1,6 +1,6 @@
 # S34: the next six months, a picture of its own
 
-*Track 1, 28 December 2026. Theory: [Tools/laws/now/PLAN.md](../../../Tools/laws/now/PLAN.md). Sketch: `scratch/s34/both.jpg`. Numbers: `Assets/Resources/Data/frontier/months.json`, written by `Tools/laws/now/export.py`.*
+*Track 1, 28 December 2026 · done the same day. Theory: [Tools/laws/now/PLAN.md](../../../Tools/laws/now/PLAN.md), what came out: [RESULT.md](../../../Tools/laws/now/RESULT.md). Numbers: `Assets/Resources/Data/frontier/months.json`, written by `Tools/laws/now/export.py`.*
 
 **What the owner asked.** "It would be useful to first have a very accurate picture of the current trend lines, and then to pull thought leadership, especially people who have had an accurate record of predicting the future, project forward in time and see where we are going to go in the next 6 months."
 

@@ -1,5 +1,5 @@
 # C, package D: step back from the Tree, and the years stand beside it
-From track 1, 22 December 2026 · for track 2 · open · after the findings of package D
+From track 1, 22 December 2026 · for track 2 · done, 28 December 2026 (package D of [S31](S31-ordered-and-never-built.md))
 
 **Question.** Can a viewer see at one glance how the Tree of 1955 differs from that of today, without having to remember one while looking at the other?
 

@@ -120,12 +120,14 @@ namespace Why.Frontier
         }
 
         /// <summary>One or two by their names, for the head of a sentence, and whether one says "need" of them; what is called by two words comes last: "Supermarkets, meat and milk".</summary>
-        internal static (string names, bool many) Both(IReadOnlyList<ChainNet.Node> of)
+        internal static (string names, bool many) Both(IReadOnlyList<ChainNet.Node> of, bool inside = false)
         {
             const string And = " and ";
             string first = Call(of[0]), next = of.Count > 1 ? Call(of[1]) : null;
             if (next != null && first.Contains(And)) (first, next) = (next, first);
-            return (Upper(next == null ? first : first + (next.Contains(And) ? ", " : And) + next), next != null || Many(of[0]));
+            string both = next == null ? first : first + (next.Contains(And) ? ", " : And) + next;
+            // inside a sentence each name stays as one says it there: "Even now NVIDIA"
+            return (inside ? both : Upper(both), next != null || Many(of[0]));
         }
     }
 
@@ -645,8 +647,7 @@ namespace Why.Frontier
                 return Short(Said(first), ChainWords.Many(first), Step(first), of) + $" {other}: {ChainWords.StopAmount(Step(last))} left.";
             }
 
-            (string names, bool many) = ChainWords.Both(of.Of);
-            if (inside) names = char.ToLowerInvariant(names[0]) + names.Substring(1);
+            (string names, bool many) = ChainWords.Both(of.Of, inside);
             return Short(names, many, Step(first), of);
 
             string Said(ChainNet.Node n) => inside ? ChainWords.Call(n) : ChainWords.Titled(ChainWords.Call(n));

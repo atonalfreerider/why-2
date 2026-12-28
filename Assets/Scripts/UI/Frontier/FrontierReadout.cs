@@ -689,8 +689,15 @@ namespace Why.UI
             held = picked;
             Pick crown = under != null ? PersonRoot.CrownPick : null;
             Crumb(0, w == null ? null : "All", World, false);
-            Crumb(1, crown != null ? crown.Name : w, () => FrontierState.Picked = crown, crown == null);
-            Crumb(2, crown != null ? w : null, null, true);
+            // a person looked up from a past year of the Tree is one of today, and the path says so
+            string named = w != null && picked.Kind == PersonState.Kind && !float.IsNaN(FrontierSearch.CameFrom) ? w + ", today" : w;
+            Crumb(1, crown != null ? crown.Name : named, () =>
+            {
+                // to the trade as it is today, not back to the year they were looked up from
+                FrontierSearch.Stay();
+                FrontierState.Picked = crown;
+            }, crown == null);
+            Crumb(2, crown != null ? named : null, null, true);
             Crumb(3, null, null, true);
             crowd.text = "";
             crowdKey = -1;

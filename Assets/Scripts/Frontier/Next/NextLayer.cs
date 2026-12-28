@@ -182,7 +182,7 @@ namespace Why.Frontier
             HashSet<string> known = new HashSet<string>();
             NextState.PickOf = s => picks[s];
 
-            // names that several rivers have say which one is meant
+            // names that several rivers have say which one is meant, and so do names of a single word ("Sun: energy" is not the star)
             Dictionary<string, int> often = new Dictionary<string, int>();
             foreach (NextBook.Group g in book.Groups)
             {
@@ -202,7 +202,8 @@ namespace Why.Frontier
                         Reach = () => NextState.Group == strand.Group ? gpu.Thick(strand.Index, 0.6f * NextState.Told, NextState.Happened) : 0.1f
                     };
                     picks[s] = Of(s.Word);
-                    if (g.Ways[0] == g) (g.aside ? last : sought).Add(Of(often.TryGetValue(s.name, out int many) && many > 1 || g.aside ? s.name + ": " + (g.of ?? g.Word.ToLowerInvariant()) : s.name));
+                    bool meant = g.aside || s.name.IndexOf(' ') < 0 || often.TryGetValue(s.name, out int many) && many > 1;
+                    if (g.Ways[0] == g) (g.aside ? last : sought).Add(Of(meant ? s.name + ": " + (g.of ?? g.Word.ToLowerInvariant()) : s.name));
                     FrontierPicks.Add(this, spots[s] = Of(s.Word, true), Touch, 0, float.PositiveInfinity, () => !NextState.Away && NextState.Of(strand) != null && NextState.Stop == null && NextState.Come > 0.8f && !NextState.Held, Mode.Next);
                 }
             }

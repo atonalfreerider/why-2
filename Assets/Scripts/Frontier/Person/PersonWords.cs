@@ -899,7 +899,9 @@ namespace Why.Frontier
         {
             PersonNet net = PersonState.Net;
             float size = PersonRoot.Larger;
-            whoText = Wrapped(NameOf(s), tall ? 17 : 28) + (s.Own != null ? Small + Wrapped(DoesWhat(s), tall ? 20 : 34) : "");
+            whoText = Wrapped(NameOf(s), tall ? 17 : 28) + (s.Own != null ? Small + Wrapped(DoesWhat(s), tall ? 20 : 34) : "")
+                // looked up from a past year of the Tree
+                + (float.IsNaN(UI.FrontierSearch.CameFrom) ? "" : Small + "today");
             string sum = $"\u2248{Dollars(s.Keeps)} a year";
             sliceText = s.Work.Parts > 0 ? $"{(s.You ? "Your" : "Their")} share" : null;
             stayText = s.Asleep && !s.Owns

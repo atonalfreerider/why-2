@@ -71,7 +71,7 @@ namespace Why.Causes
         Image startRim;
         UiFade cardFade, walkFade, startFade, captionFade;
         TurningPoint captionOf;
-        bool captionDated;
+        bool captionDated, settles;
         Canvas people;
         ViewPreset from;
         readonly List<Row> rows = new List<Row>();
@@ -381,8 +381,11 @@ namespace Why.Causes
 
         string Footer => judgedLaw ? Judgment : JudgedNeed;
 
-        /// <summary>Whether a rect on screen (pixels) meets what this has standing: the card, its buttons, the start, the note.</summary>
-        public bool Covers(Rect r) => Meets(card, r) || Meets(walk, r) || Meets(start, r) || Meets(caption, r);
+        /// <summary>
+        /// Whether a rect on screen (pixels) meets what this has standing: the card, its buttons, the start, and the note where that does
+        /// not look for a place of its own.
+        /// </summary>
+        public bool Covers(Rect r) => Meets(card, r) || Meets(walk, r) || Meets(start, r) || !settles && Meets(caption, r);
 
         static readonly Vector3[] corners = new Vector3[4];
 
@@ -683,6 +686,7 @@ namespace Why.Causes
             captionFade.Tick(dt);
             FirstGlance.Note = default;
             if (captionFade.Alpha <= 0 || captionOf == null) return;
+            settles = !asked && (FirstGlance.Held || OnClock(captionOf) && !face);
             caption.anchorMin = caption.anchorMax = Vector2.zero;
             if (FirstGlance.Held && !asked)
             {
@@ -714,7 +718,7 @@ namespace Why.Causes
             }
 
             if (asked) captionRoom.Place(Vector2.zero, caption.pivot, caption.anchoredPosition, caption.sizeDelta);
-            else if (FirstGlance.Held) Settle();
+            else if (settles) Settle();
         }
 
         /// <summary>Where the passing note may stand beside its own place, in its own heights and widths.</summary>
@@ -724,8 +728,9 @@ namespace Why.Causes
         readonly List<(LabelSpec spec, Rect letters, float em)> standing = new List<(LabelSpec, Rect, float)>(64);
 
         /// <summary>
-        /// In "Everything" the note never lies on a name: it keeps the place it has while that is free, else takes another, and waits
-        /// unseen while there is none, or while it would only say again what a name there says ("Big Bang").
+        /// In "Everything" and close to the ring the note never lies on a name, a year, a formula or the mark of a law: it keeps the place it
+        /// has while that is free, else takes another, and waits unseen while there is none, or while it would only say again what a name
+        /// there says ("Big Bang").
         /// </summary>
         void Settle()
         {
@@ -745,7 +750,7 @@ namespace Why.Causes
                 int i = k < 0 ? noteShift : k;
                 Vector2 at = own + Vector2.Scale(NoteShifts[i], size);
                 Rect box = new Rect((at - Vector2.Scale(caption.pivot, size)) * scale, size * scale);
-                if (root.Labels.Meets(box) || box.Overlaps(FirstGlance.Kept) || Meets(start, box)) continue;
+                if (root.Labels.Meets(box) || root.Labels.UnderHud(box) || layer.Written(box) || box.Overlaps(FirstGlance.Kept) || Meets(start, box)) continue;
                 noteShift = i;
                 caption.anchoredPosition = at;
                 if (captionFade.Alpha > 0.5f) FirstGlance.Note = box;

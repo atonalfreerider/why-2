@@ -46,7 +46,7 @@ def _speed(a, far=1):
     return far * FRONT[a]
 
 
-@curve("farming-wave", turn=dict(name="how far children settle from their parents", unit="times as far as counted",
+@curve("farming-wave", turn=dict(name="how far off children settle", unit="times as far as counted",
                                  values=(0.6, 0.8, 1, 1.25, 1.5), start=1,
                                  tell=lambda far: ("time for farming to cross 3,000 km", 3000 / _speed(0.028, far), "years")))
 def farming_speeds(far=1):
@@ -287,11 +287,15 @@ def density_power():
     return 1 - log(share_at_least(1e7) / share_at_least(1e6)) / log(10)
 
 
-@curve("war-sizes", turn=dict(name="how fast large wars thin out (the power)", unit="", values=(1.4, 1.46, 1.53, 1.6, 1.67), start=1.53,
-                              tell=lambda a: ("wars of 7,000 dead or more that reach ten million", 100 * share_at_least(1e7, a), "of 100")))
-def war_tail(a=1.53):
+# said as what it means: with the power 1.53 a war of ten times the dead is 10^0.53 = 3.39 times as rare
+RARER = {round(10 ** (a - 1), 2): a for a in (1.4, 1.46, 1.53, 1.6, 1.67)}
+
+
+@curve("war-sizes", turn=dict(name="how much rarer wars of ten times the dead are", unit="times", values=tuple(RARER), start=3.39,
+                              tell=lambda rarer: ("wars of 7,000 dead or more that reach ten million", 100 * share_at_least(1e7, RARER[rarer]), "of 100")))
+def war_tail(rarer=3.39):
     return dict(x="battle deaths", xunit="", y="share of wars at least so large", yunit="share", logx=True, logy=True,
-                line=[(d, share_at_least(d, a)) for d in logspace(7061, 1e8, 30)])
+                line=[(d, share_at_least(d, RARER[rarer])) for d in logspace(7061, 1e8, 30)])
 
 
 # ---------------------------------------------------------------------------------------------- arms-race

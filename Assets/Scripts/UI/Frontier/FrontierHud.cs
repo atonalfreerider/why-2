@@ -10,7 +10,7 @@ namespace Why.UI
 {
     /// <summary>
     /// The frontier's interface. Top left: what one is looking at, in one sentence, and the way back up. Bottom: five questions,
-    /// the year, and the one white button that places the viewer. Right: the card of what is picked. Top: a box to look things up.
+    /// the year, and the one white button that places the viewer. Right: the card of what is picked. The box that finds things is <see cref="FindBox"/>'s.
     /// It takes the screen while the camera is at the frontier and gives it back to the clock's own HUD when it leaves. The sea's
     /// ruler (left edge) and the panel for placing oneself (right edge) belong to other parts.
     /// </summary>
@@ -42,7 +42,6 @@ namespace Why.UI
         FrontierModeBar modes;
         FrontierYearBar years;
         FrontierCardPanel card;
-        FrontierSearch search;
         FrontierPointerName pointerName;
         int layoutVersion = -1;
         Vector2 laidOut;
@@ -65,7 +64,6 @@ namespace Why.UI
             levers = new FrontierLeverRow(content);
             modes = new FrontierModeBar(content);
             years = new FrontierYearBar(content);
-            search = new FrontierSearch(content);
             pointerName = new FrontierPointerName(content);
             fade = new UiFade(content.gameObject, 0, 2.2f, true);
             shadeFade = new UiFade(shade.gameObject, 0, 2.2f, false);
@@ -86,7 +84,6 @@ namespace Why.UI
         void OnDestroy()
         {
             Shown = false;
-            search?.Leave();
             Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
         }
 
@@ -105,7 +102,6 @@ namespace Why.UI
                 shadeFade.Show(here && !PointerInput.IsXr);
                 if (!here)
                 {
-                    search.Leave();
                     FrontierState.Picked = null;
                     FrontierState.Placing = false;
                 }
@@ -114,7 +110,7 @@ namespace Why.UI
             // the number keys ask the five questions here; a tour keeps them for itself
             if (!root.TourActive) root.AllowPresetKeys = !here;
             Keyboard kb = Keyboard.current;
-            if (!here || kb == null || search.Open || HudKit.TypingInField()) return;
+            if (!here || kb == null || FrontierSearch.Listing || HudKit.TypingInField()) return;
             lenses.Keys(kb);
             modes.Keys(kb);
             if (kb.digit0Key.wasPressedThisFrame) FrontierReadout.World();
@@ -154,7 +150,6 @@ namespace Why.UI
             lenses.Tick(dt);
             modes.Tick(dt);
             years.Tick(dt, card.Edge);
-            search.Tick(dt);
             card.Tick(dt, root.Rig, canvas.scaleFactor);
             // no name is written over the card or the panel for placing
             float free = ScreenLayout.IsPortrait || !card.Open && !FrontierState.Placing ? size.x : size.x - RightColumn;
@@ -174,7 +169,6 @@ namespace Why.UI
             levers.Layout(size, portrait, bottom);
             modes.Layout(size, portrait, top);
             years.Layout(size, portrait, bottom);
-            search.Layout(size, portrait, top);
             card.Layout(size, portrait, bottom + taken);
         }
     }

@@ -345,8 +345,8 @@ def neon_at_boiling():
     return gas_entropy(20.180, 27.2) - pull
 
 
-@curve("entropy", turn=dict(name="room for the gas", unit="times the room at 1 atmosphere", values=(1, 2, 5, 10, 30), start=1,
-                            tell=lambda room: ("looks needed to find ten of its atoms all in the old room", room ** 10, "")))
+@curve("entropy", turn=dict(name="room for the gas", unit="times the old room", values=(1, 2, 5, 10, 30), start=1,
+                            tell=lambda room: ("to find ten of its atoms all back in the old room one must look", room ** 10, "times")))
 def neon_gas(room=1):
     return dict(x="temperature", xunit="K", y="entropy of one mole of neon", yunit="J/(mol K)",
                 line=[(T, gas_entropy(20.180, T, 101325.0 / room)) for T in linspace(25, 320, 40)],

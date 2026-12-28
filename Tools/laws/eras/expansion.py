@@ -98,7 +98,7 @@ def rate_foretold():
     return 100 * h_from_first_light()
 
 
-@curve("hubble-lemaitre", turn=dict(name="how fast space grows today", unit="km a second for each Mpc", values=(50, 60, 67, 73.5, 80, 100), start=73.5,
+@curve("hubble-lemaitre", turn=dict(name="how fast space grows today", unit="km a second per Mpc", values=(50, 60, 67, 73.5, 80, 100), start=73.5,
                                     tell=lambda H0: ("age of it all, had space always grown at this pace",
                                                      Mpc / recession_speed(1, H0) / 1e3 / Gyr, "billion years")))
 def farther_faster(H0=73.5):
@@ -236,7 +236,7 @@ def event_horizon(h=H_P, Om=OM_P, far=200.0):
     return total + c / (far * rate_far)
 
 
-@curve("event-horizon", turn=dict(name="how fast space grows today", unit="km a second for each Mpc", values=(50, 60, 67.36, 75, 85, 100), start=67.36,
+@curve("event-horizon", turn=dict(name="how fast space grows today", unit="km a second per Mpc", values=(50, 60, 67.36, 75, 85, 100), start=67.36,
                                   tell=lambda H0: ("light sent today never reaches what is now farther than", event_horizon(H0 / 100) / ly / 1e9, "billion light-years")))
 def shrinking_reach(H0=67.36):
     def reach(a):

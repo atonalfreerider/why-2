@@ -229,6 +229,11 @@ let go of it brings the whole back.
 **All ways to see (key C)** is one sheet with a picture of each: how it came to be (the clock's best views), how it is now, what may come
 (`HudViews`). **Help (key H)** says in three columns what the hand, the keys and the colours do where one is (`HudHelp`).
 
+**Find anything (key /)** stands in every view of the clock and of the present, upright at the top of the sheet of all ways to see (`FindBox` places it,
+`FrontierSearch` is the box and goes where a hit leads). What fits a word, and in which order, is `Finder`'s: a class without a screen, tested by
+`FinderTests`. In the present people and trades come first, on the clock views, moments, lives and laws. A person found from a past year of the
+Tree is one of today; Escape leads back to that year.
+
 **In the headset** nothing to press floats in the room. The left palm holds a small menu with the three ways, the five questions, the
 year and what the picked thing offers (`XrMenu`, `XrPresent`); the right hand points.
 
@@ -450,7 +455,8 @@ state open with `coming=nvidia` or `coming=CHN`; `side=2` turns to their second 
 
 The rules under the Big Bang take `root=stays` (`cheapest`, `likely`, `grows`, `reaches`: near one of the five questions), `rule=light-cone` (the pointer
 rests on this law's piece) and `shown=light-cone` (it is chosen). A law's card opens anywhere with `lawcard=light-cone` (`lawmore=1` unfolds it,
-`lawscroll=.5` moves it), the column of what rules here with `rulelist=1`, `cause=` opens a turning point of the clock by its id, and `figure=isaac_newton` follows one life (`none` lets go).
+`lawscroll=.5` moves it, `turn=2` turns its number to the value with that place in the row, from 0), the column of what rules here with `rulelist=1`, the
+list of all laws of this time with `lawall=1`, the search box with a word typed in it with `find=war` (`_` for a blank), `cause=` opens a turning point of the clock by its id, and `figure=isaac_newton` follows one life (`none` lets go).
 
 The scene "Your life" is photographed only with `look.py shots LIST --scene personal`, and then only with the made-up person: a run that takes pictures never
 opens anybody's own file. Its pictures are `view=ways`, `narrow`, `came` and `before`. The ways ahead take `way=product` (one of the ways, by its id),

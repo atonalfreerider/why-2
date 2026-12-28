@@ -79,7 +79,35 @@ namespace Why.UI
 
         static HudViews current;
 
-        /// <summary>Goes to one of the ways from another part of the app, and does one thing more as soon as one is there.</summary>
+        /// <summary>All the ways there are, by id and name, and the views on the line of time by their words there: what the search finds them by.</summary>
+        internal static IEnumerable<(string id, string name)> Named()
+        {
+            if (current == null) yield break;
+            foreach ((string _, View[] views) in current.Ways())
+            {
+                foreach (View v in views)
+                {
+                    if (v.There()) yield return (v.Id, v.Name);
+                }
+            }
+
+            foreach ((string id, string name) in HudTimeTrack.Words())
+            {
+                if (ViewPresets.Get(id) != null) yield return (id, name);
+            }
+        }
+
+        /// <summary>The sheet is open.</summary>
+        internal static bool Up => current != null && current.Open;
+
+        internal static void Close() => current?.Show(false);
+
+        internal static void Unfold() => current?.Show(true);
+
+        /// <summary>On an upright screen the field of the search stands at the top of the sheet: this far from the top, so far in from the sides.</summary>
+        internal static Vector2 SearchPlace { get; private set; }
+
+        /// <summary>Goes to one of the ways, or to a view of the line of time, from another part of the app, and does one thing more as soon as one is there.</summary>
         public static void Lead(string id, Action more)
         {
             HudViews me = current;
@@ -91,21 +119,23 @@ namespace Why.UI
                     if (v.Id != id || !v.There()) continue;
                     me.then = null;
                     v.Go();
-                    if (me.then == null)
-                    {
-                        more?.Invoke();
-                        return;
-                    }
-
                     Action first = me.then;
-                    me.then = () =>
+                    if (first != null)
                     {
-                        first();
-                        more?.Invoke();
-                    };
+                        me.then = () =>
+                        {
+                            first();
+                            more?.Invoke();
+                        };
+                    }
+                    // on the way into the present it waits, and is forgotten if one turns elsewhere
+                    else if (me.root.CurrentPreset?.Id == GraphRoot.Frontier && (!FrontierRoot.Here || me.root.Rig.Flying)) me.then = more;
+                    else more?.Invoke();
                     return;
                 }
             }
+
+            if (ViewPresets.Get(id) != null) me.root.Focus(id);
         }
 
         public HudViews(Transform parent, GraphRoot graphRoot)
@@ -352,11 +382,13 @@ namespace Why.UI
             tall = portrait;
             HudKit.SafeInsets(UiFactory.CanvasScale, out float below, out float above);
             float side = tall ? TallSide : Side, top = (tall ? 14 : 44) + above, inner = size.x - 2 * side;
+            SearchPlace = new Vector2(side, top + 44);
+            float finding = tall ? 46 : 0; // the field of the search, over the sheet
             hint.gameObject.SetActive(!tall);
             HudKit.PlaceTopLeft(title.rectTransform, side, top, HudKit.FitText(title));
             close.Place(Vector2.one, Vector2.one, new Vector2(-side, -top), new Vector2(CloseSize, CloseSize));
             hint.rectTransform.Place(Vector2.one, Vector2.one, new Vector2(-side - CloseSize - 14, -top - 9), HudKit.FitText(hint));
-            scroll.viewport.Fill(0, below, 0, top + (tall ? 44 : 62));
+            scroll.viewport.Fill(0, below, 0, top + (tall ? 44 : 62) + finding);
 
             float y = 0, room = size.y - below - top - 62;
             foreach ((float least, float most) in Widths)

@@ -16,7 +16,7 @@ def fly_egg():
 
 
 @curve("cell-doubling", turn=dict(name="cells at the start", unit="", values=(1, 3, 10, 30, 100, 300, 1000), start=1,
-                                  tell=lambda n0: ("time until there are a million", log2(1e6 / n0), "rounds")))
+                                  tell=lambda n0: ("time until there are 5,000", log2(5000 / n0), "rounds")))
 def doubling(n0=1):
     return dict(x="rounds of division", xunit="rounds", y="nuclei or cells", yunit="count", logy=True,
                 line=[(n, cells_after(n0, n, 1)) for n in linspace(0, 13, 27)],
@@ -93,7 +93,7 @@ def half_way(times, K, r, t0):
     return t0 + log((times * K - first) / (K - first)) / r
 
 
-@curve("logistic-yeast", turn=dict(name="what the flask can hold", unit="times Carlson's flask", values=(0.25, 0.5, 1, 1.5, 2), start=1,
+@curve("logistic-yeast", turn=dict(name="what the flask can hold", unit="times as much", values=(0.25, 0.5, 1, 1.5, 2), start=1,
                                    tell=lambda times: ("half full after", half_way(times, *fit_logistic(10)), "hours")))
 def yeast(times=1):
     K, r, t0 = fit_logistic(10)

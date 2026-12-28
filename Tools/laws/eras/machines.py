@@ -20,7 +20,7 @@ def rubin():
 
 
 @curve("moore", turn=dict(name="time for one doubling", unit="years", values=(1.5, 1.75, 2, 2.5, 3), start=2,
-                          tell=lambda T: ("parts on the largest chip of 2026 (336 came)", transistors(2026.0, T=T) / 1e9, "billion")))
+                          tell=lambda T: ("parts on the largest chip of 2026 (in truth: 336 billion)", transistors(2026.0, T=T) / 1e9, "billion")))
 def transistors_curve(T=2):
     return dict(x="year", xunit="year", y="parts on the largest chips", yunit="transistors", logy=True,
                 line=[(t, transistors(t, T=T)) for t in linspace(1971, 2028, 30)],
@@ -72,7 +72,7 @@ def opus_4_6():
 
 
 @curve("task-length", turn=dict(name="time for one doubling", unit="months", values=(3, 4, 5, 7, 10), start=7,
-                                tell=lambda doubling: ("task done half of the time in February 2026 (12 hours came)",
+                                tell=lambda doubling: ("task done half of the time in February 2026 (in truth: 12 hours)",
                                                        horizon(11.37, doubling=doubling) / 60, "hours of human work")))
 def horizon_curve(doubling=7):
     start = 2025.15                                        # Claude 3.7 Sonnet
@@ -302,7 +302,7 @@ def green500_2026():
 
 
 @curve("koomey", turn=dict(name="time for one doubling", unit="years", values=(1.57, 2, 2.6, 3, 4), start=1.57,
-                           tell=lambda T: ("the most frugal large computer of November 2026 (73 came)",
+                           tell=lambda T: ("the most frugal large computer of November 2026 (in truth: 73 billion)",
                                            per_joule(16, 1.684, T), "billion operations a second per watt")))
 def green_curve(T=1.57):
     return dict(x="year", xunit="year", y="most frugal large computer", yunit="GFlop/s per W", logy=True,
@@ -325,7 +325,7 @@ def gpt_6_astra():
 
 
 @curve("compute-growth", turn=dict(name="growth of the largest run", unit="times a year", values=(2, 3, 4.5, 7, 10), start=4.5,
-                                   tell=lambda factor: ("the largest run of September 2026, against December 2023 (19 came)",
+                                   tell=lambda factor: ("the largest run of September 2026, against December 2023 (in truth: 19 times)",
                                                         training_compute(2.74, 1, factor), "times")))
 def compute_curve(factor=4.5):
     return dict(x="year", xunit="year", y="largest training run", yunit="FLOP", logy=True,

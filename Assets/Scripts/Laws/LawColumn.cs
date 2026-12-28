@@ -13,7 +13,8 @@ namespace Why.Laws
     /// What rules here: one quiet line at the right above the bar ("5 rules at work here ›", key L) in every view the book names,
     /// and in the present's pictures; it unfolds into a column of their formulas with their names under them. The pointer on one
     /// lights the stretch of the curve where it works, a click opens its card. In the present it takes only room where nothing is written, at the
-    /// right or else at the left, or stays away. Closed when the app starts, and nothing of it while a tour, a walk or a film runs.
+    /// right or else at the left; where the column finds none, the line opens the list of all laws of the time, which stands over the picture as a
+    /// card does. Closed when the app starts, and nothing of it while a tour, a walk or a film runs.
     /// On an upright screen it unfolds as a sheet from below (<see cref="LawSheet"/>), and in the present the line, "5 rules ›", stands
     /// at the right end of the row of "Back to the clock". The sheet is about what one sees: with another picture it goes.
     /// </summary>
@@ -52,7 +53,13 @@ namespace Why.Laws
         UiFade lineFade, columnFade;
         /// <summary>The line's frame: the line in the present's top row has none, it is a word like the one beside it.</summary>
         Image rim, fill, press;
-        LawSheet sheet;
+        LawSheet sheet, whole;
+        /// <summary>The list of all laws of a time is open; it waits behind a card opened from it. What it was written for.</summary>
+        bool all;
+        int allShape, allStood;
+        float allTop;
+        string allKey;
+        List<(LawEra era, List<Law> laws)> times = new List<(LawEra, List<Law>)>();
         Color lineColor = Framed, rimColor;
         bool lineHovered, pressedBeside;
         Vector2 pressedAt;
@@ -60,7 +67,7 @@ namespace Why.Laws
         int stood, shape, turned, closeAt = -1;
         readonly EscapeShield escape = new EscapeShield();
         CausesLayer causes;
-        /// <summary>What the upright sheet let go of as it came, to be given back if one only looked; and whether a rule was followed.</summary>
+        /// <summary>What a sheet let go of as it came, to be given back if one only looked; and whether a rule was followed.</summary>
         Pick heldPick;
         bool heldPlacing, followed;
         /// <summary>How often room is still looked for where none was found, and the shape of the screen the line was placed on.</summary>
@@ -70,7 +77,9 @@ namespace Why.Laws
         readonly List<Rect> taken = new List<Rect>(256);
         IReadOnlyList<Law> here;
         string key;
-        bool open, placed, forced, wasQuiet, lineLeft, hidPeople, sought;
+        bool open, forced, wasQuiet, lineLeft, hidPeople, sought;
+        /// <summary>The line has a place, and the column has room.</summary>
+        bool placed, roomy;
         CameraPose last;
         string seen;
         Canvas people;
@@ -84,6 +93,12 @@ namespace Why.Laws
 
         /// <summary>The column stands unfolded.</summary>
         public bool Open => open;
+
+        /// <summary>Something of it still stands or is on its way out: a law's card, which takes its place, waits for that.</summary>
+        internal bool Leaves => columnFade != null && columnFade.Alpha > 0 || sheet != null && sheet.Light > 0 || whole != null && whole.Light > 0;
+
+        /// <summary>A list of pictures asked for the list of all: it opens as soon as this view's laws are known.</summary>
+        bool wanted;
 
         public override void Init(GraphRoot graphRoot)
         {
@@ -115,6 +130,13 @@ namespace Why.Laws
                 forced = true;
                 Show(v != "0");
             });
+            // "lawall=1": the list of all laws of this time; "lawall=0": closed
+            FrontierShots.Setting("lawall", v =>
+            {
+                forced = true;
+                wanted = v != "0";
+                if (!wanted) All(false);
+            });
         }
 
         public override void OnLoaded(GraphRoot graphRoot) => causes = CausesLayer.Current;
@@ -126,14 +148,16 @@ namespace Why.Laws
             FrontierState.PickedChanged -= OnPicked;
         }
 
-        /// <summary>Something was chosen under the upright sheet: its card takes the place.</summary>
+        /// <summary>Something was chosen beside the list of all or under the upright sheet: its card takes the place.</summary>
         void OnPicked(Pick p)
         {
-            if (p != null && open && ScreenLayout.IsPortrait) Show(false);
+            if (p == null) return;
+            if (open && ScreenLayout.IsPortrait) Show(false);
+            if (all) All(false);
         }
 
         /// <summary>Whether a rect on screen (pixels) meets the line, the column or the sheet as they stand.</summary>
-        public bool Covers(Rect r) => Meets(line, lineFade, r) || Meets(column, columnFade, r) || sheet != null && sheet.Covers(r);
+        public bool Covers(Rect r) => Meets(line, lineFade, r) || Meets(column, columnFade, r) || sheet != null && sheet.Covers(r) || whole != null && whole.Covers(r);
 
         readonly Vector3[] corners = new Vector3[4];
 
@@ -146,6 +170,8 @@ namespace Why.Laws
 
         void Show(bool wanted)
         {
+            // the column, or the sheet, takes the place of the list of all
+            if (wanted && all) All(false);
             if (open == wanted) return;
             open = wanted;
             if (!open)
@@ -162,6 +188,11 @@ namespace Why.Laws
                     due = -1;
                     laid = root.Rig.Pose;
                     Lay();
+                    if (!roomy)
+                    {
+                        open = false;
+                        All(true);
+                    }
                 }
             }
 
@@ -172,6 +203,88 @@ namespace Why.Laws
             HudKit.ReleaseSelection();
         }
 
+        /// <summary>Opens or closes the list of all laws of this time, where the view has times of its own.</summary>
+        void All(bool opened)
+        {
+            if (!opened)
+            {
+                // nothing to close: whoever is typing keeps the keys
+                if (!all) return;
+                all = false;
+                Unpoint();
+                GiveBack();
+                HudKit.ReleaseSelection();
+                // what it lay on counts again for the place of the line
+                if (due < 0) due = GraphTime.Now + Settle;
+                return;
+            }
+
+            times = LawDesk.Book.Times(key);
+            if (times.Count == 0) return;
+            if (open && ScreenLayout.IsPortrait)
+            {
+                // it takes the sheet's place: what the sheet let go of comes back when this closes, not under it
+                Pick pick = heldPick;
+                bool placing = heldPlacing;
+                heldPick = null;
+                heldPlacing = false;
+                Show(false);
+                heldPick = pick;
+                heldPlacing = placing;
+            }
+            else
+            {
+                Show(false);
+                LetGo();
+            }
+
+            all = true;
+            allKey = key;
+            allStood = Standing();
+            Written();
+            whole.ToTop();
+            whole.Open();
+        }
+
+        void Written()
+        {
+            allShape = ScreenLayout.Version;
+            allTop = Director.PanelPlacement.LegendTop;
+            float foot = 0, most = 0;
+            if (ScreenLayout.IsPortrait) Room(out foot, out most);
+            // made when first asked for, as the sheet is
+            whole ??= new LawSheet(transform, () => All(false));
+            whole.FillAll(times, here, foot, most, Pointing, law => LawDesk.Show(law));
+        }
+
+        /// <summary>Pointing at a law of a list lights where it works.</summary>
+        void Pointing(Law law, bool on)
+        {
+            if (on)
+            {
+                pointed = law;
+                LawDesk.Point(law);
+            }
+            else if (pointed == law) Unpoint();
+        }
+
+        /// <summary>Where the upright sheet stands and how high it may be.</summary>
+        void Room(out float foot, out float most)
+        {
+            foot = LawCard.SheetFoot(Director.PanelPlacement.LegendTop);
+            most = LawCard.SheetMost(foot, out float words);
+            // in the present it stops under the whole heading
+            if (words > 0) most = Mathf.Min(most, UiFactory.CanvasSize.y - foot - words);
+        }
+
+        /// <summary>"all 57 rules of this time ›", the way on from the few to the list; nothing where the view has no times.</summary>
+        string AllWords()
+        {
+            int n = 0;
+            foreach ((LawEra _, List<Law> laws) in LawDesk.Book.Times(key)) n += laws.Count;
+            return n == 0 ? null : "all " + n + " rules of this time\u00A0\u203A";
+        }
+
         /// <summary>One only looked at the rules: what was chosen or asked as the sheet came stands again.</summary>
         void GiveBack()
         {
@@ -179,14 +292,14 @@ namespace Why.Laws
             bool placing = heldPlacing;
             heldPick = null;
             heldPlacing = false;
-            // not where a rule was followed, another picture stands, or something else was chosen meanwhile
-            if (followed || LawUi.Quiet || Standing() != stood || FrontierState.Picked != null) return;
+            // not where a rule was followed, another picture stands, or something else was chosen or asked meanwhile
+            if (followed || LawUi.Quiet || Standing() != stood || FrontierState.Picked != null || FrontierState.Placing) return;
             if (placing) FrontierState.Placing = true;
             else if (pick != null) FrontierState.Picked = pick;
         }
 
-        /// <summary>The upright sheet comes, written for what one sees: as for a law's card, what was chosen is let go of.</summary>
-        void Unroll()
+        /// <summary>A sheet comes over what stands there: as for a law's card, what was chosen or asked is let go of, and held.</summary>
+        void LetGo()
         {
             followed = false;
             if (FrontierHud.Shown)
@@ -202,22 +315,16 @@ namespace Why.Laws
             }
 
             stood = Standing();
-            float screen = UiFactory.CanvasSize.y, foot = LawCard.SheetFoot(Director.PanelPlacement.LegendTop);
-            HudKit.SafeInsets(UiFactory.CanvasScale, out _, out float safeTop);
-            float most = Mathf.Min(0.66f * screen, screen - foot - safeTop - 40);
-            // in the present it stops under the whole heading
-            if (FrontierHud.Shown) most = Mathf.Min(most, screen - FrontierReadout.HeadFoot - foot - 4);
+        }
+
+        /// <summary>The upright sheet comes, written for what one sees.</summary>
+        void Unroll()
+        {
+            LetGo();
+            Room(out float foot, out float most);
             // made when first asked for: a wide screen never has it, and no screen has it at the start
             sheet ??= new LawSheet(transform, () => Show(false));
-            sheet.Fill(here, foot, most, (law, on) =>
-            {
-                if (on)
-                {
-                    pointed = law;
-                    LawDesk.Point(law);
-                }
-                else if (pointed == law) Unpoint();
-            });
+            sheet.Fill(here, foot, most, Pointing, (AllWords(), () => All(true)));
             sheet.Open();
         }
 
@@ -337,6 +444,7 @@ namespace Why.Laws
                 signature = sign;
                 if (now != key)
                 {
+                    All(false);
                     key = now;
                     here = now == null ? null : LawDesk.Book.In(now);
                     Unpoint();
@@ -369,39 +477,57 @@ namespace Why.Laws
                 laid = root.Rig.Pose;
                 Lay();
                 placedOn = ScreenLayout.Version;
+                // an open column that lost its room folds up into its line
+                if (open && !roomy) Show(false);
                 // what stood in the way may be on its way out: a few more looks
-                if (!placed && tries > 0)
+                if (!(placed && roomy) && tries > 0)
                 {
                     tries--;
                     due = GraphTime.Now + LookAgain;
                 }
             }
 
-            followed |= open && LawDesk.Shown != null;
+            followed |= (open || all) && LawDesk.Shown != null;
 
             bool card = Card(), upright = ScreenLayout.IsPortrait;
             // another picture, another shape of the screen, a turning point chosen: the sheet goes, and so does a column that was turned
+            // the list of all goes with its view; it is written anew for another shape of the screen, and where the key under it has grown
+            if (all && (key != allKey || Standing() != allStood && !card || !any || FrontierState.Placing)) All(false);
+            else if (all && (ScreenLayout.Version != allShape || upright && Mathf.Abs(Director.PanelPlacement.LegendTop - allTop) > 1)) Written();
+            // once the picture stands: on the way there the view may still change its laws
+            if (wanted && any && due < 0)
+            {
+                wanted = false;
+                All(true);
+            }
+
             if (open && (upright && (ScreenLayout.Version != shape || Standing() != stood || !any || causes != null && causes.Selected != null)
                     || ScreenLayout.OrientationVersion != turned))
                 Show(false);
 
             // upright the line stays while the sheet is up: it is the way back too
-            // the search's list of hits comes down over the row: it has its place, and its press
-            lineFade.Show(any && placed && (upright || !open) && !card && !(InRow && FrontierSearch.Listing));
-            columnFade.Show(!upright && any && placed && open && !card);
+            // the search's list of hits comes down over the row, and upright over its place: there the line steps aside
+            lineFade.Show(any && placed && (upright || !open && !all) && !card && !(upright && FrontierSearch.Listing));
+            columnFade.Show(!upright && any && placed && roomy && open && !card);
             lineFade.Tick(dt);
-            columnFade.Tick(dt);
-            bool stands = any && open && !card && (upright || placed);
-            sheet?.Tick(dt, upright && stands);
+            // what comes back to where a law's card stood waits until that has gone
+            float back = LawCard.Current != null && LawCard.Current.Leaves ? 0 : dt;
+            columnFade.Tick(back);
+            bool stands = any && open && !card && (upright || placed && roomy);
+            sheet?.Tick(back, upright && stands);
+            bool listed = all && any && !card && !quiet;
+            if (all && quiet && !forced) All(false);
+            whole?.Tick(back, listed);
             Color ink = lineHovered || upright && open ? Color.white : lineColor;
             if (lineWords.color != ink) lineWords.color = ink;
-            People(stands, card);
-            if (upright) Beside(stands);
+            People(stands || listed, card);
+            if (upright) Beside(stands || listed);
 
-            escape.Stand(stands && !HudKit.TypingInField() && !Hud.SheetUp);
+            escape.Stand((stands || listed) && !HudKit.TypingInField() && !Hud.SheetUp);
             if (escape.Pressed)
             {
-                Show(false);
+                if (listed) All(false);
+                else Show(false);
                 return;
             }
 
@@ -410,7 +536,9 @@ namespace Why.Laws
             if (any && placed && !card && !quiet && kb != null && !HudKit.TypingInField() && kb.lKey.wasPressedThisFrame && !(FrontierHud.Shown && FrontierMode.Now == Mode.Why)
                 && root.CurrentPreset?.Id != "lens")
             {
-                Show(!open);
+                // (where the column has no room the key opened the list, and closes it)
+                if (all && !upright && !roomy) All(false);
+                else Show(!open);
             }
         }
 
@@ -441,7 +569,11 @@ namespace Why.Laws
             if (closeAt >= 0 && Time.frameCount >= closeAt)
             {
                 closeAt = -1;
-                if (LawDesk.Shown == null) Show(false);
+                if (LawDesk.Shown == null)
+                {
+                    Show(false);
+                    All(false);
+                }
             }
         }
 
@@ -495,6 +627,7 @@ namespace Why.Laws
             press.color = new Color(1, 1, 1, inRow ? 0 : 0.004f);
             lineColor = inRow ? FrontierUi.Quiet : Framed;
             lineWords.fontSize = inRow ? FrontierUi.Small : 15;
+            roomy = true;
             if (inRow)
             {
                 placed = RowMiddle(out float row);
@@ -520,21 +653,10 @@ namespace Why.Laws
             // in the Tree's picture words come at the right foot, some a little later than this line: it stands over their place from the start
             float low = !portrait ? present && FrontierMode.Now == Mode.Why && PersonState.Self == null ? TreeTop - LineHigh : 100 : Mathf.Max(176f, Director.PanelPlacement.LegendTop + 10);
             bool next = present && (key == "next" || key == "next-year") && PersonState.Self == null;
-            bool leftFirst = present && (next || key == "stays" || key == "person");
+            bool leftFirst = present && (next || key == "stays");
 
             // the line: at the right over the bar, a little higher where words stand there, else at the left
-            bool lineFound = false;
-            for (int side = 0; side < 2 && !lineFound; side++)
-            {
-                bool left = side == 0 ? leftFirst : !leftFirst;
-                for (int up = 0; up < 9 && !lineFound; up++)
-                {
-                    Place(line, left ? HudKit.Margin : screen.x - HudKit.Margin - lineSize.x, low + up * 18f, lineSize);
-                    lineFound = !(present || portrait) || Under(line) == 0;
-                    if (lineFound) lineLeft = left;
-                }
-            }
-
+            bool lineFound = Stand(leftFirst) || Stand(!leftFirst);
             // on the clock it always stands somewhere
             if (!lineFound && !present)
             {
@@ -552,7 +674,7 @@ namespace Why.Laws
 
             column.gameObject.SetActive(true);
             // the column: the first shape and place that lies on nothing, on the side where the line stands
-            bool found = false;
+            bool found = false, there = lineLeft;
             // the heads of who stays are no words to mind, yet they are the picture
             bool heads = present && key == "stays";
             (int across, bool tight, bool bare)[] shapes = heads ? Small : next ? SmallFirst : Shapes;
@@ -583,12 +705,29 @@ namespace Why.Laws
                         if (head && y + size.y > 0.31f * screen.y) break;
                         Place(column, left ? HudKit.Margin : screen.x - HudKit.Margin - size.x, y, size);
                         found = !present || Under(column) == 0;
+                        there = left;
                     }
                 }
             }
 
-            // in the present it does not lie on what stands there: no room, no line
-            placed = found && lineFound;
+            // it unfolds where one clicked: the line stands on the side on which the column has found its room, if it is free there
+            if (found && lineFound && there != lineLeft && !Stand(there)) Stand(!there);
+            // where the column has none the line leads to the list of all, which stands over the picture; without a list there is no line
+            roomy = found;
+            placed = lineFound && (found || AllWords() != null);
+
+            bool Stand(bool left)
+            {
+                for (int up = 0; up < 9; up++)
+                {
+                    Place(line, left ? HudKit.Margin : screen.x - HudKit.Margin - lineSize.x, low + up * 18f, lineSize);
+                    if ((present || portrait) && Under(line) > 0) continue;
+                    lineLeft = left;
+                    return true;
+                }
+
+                return false;
+            }
         }
 
         /// <summary>A width in which every formula of this view keeps its letters large enough.</summary>
@@ -607,7 +746,10 @@ namespace Why.Laws
 
         static readonly Color Quietly = new Color(0.66f, 0.69f, 0.76f);
 
-        /// <summary>The column's rows in so many columns; returns its size. In each: how sure the law is, its formula, its name.</summary>
+        /// <summary>
+        /// The column's rows in so many columns; returns its size. In each: how sure the law is, its formula, its name; bare the name and under
+        /// it how sure it is. The way on to all rules stands at the foot, with several columns in the row of the head: there every line counts.
+        /// </summary>
         Vector2 Fill(int count, int columns, float wide, bool tight, bool bare)
         {
             rows.Clear();
@@ -623,6 +765,12 @@ namespace Why.Laws
             HudKit.PlaceTopLeft(head.rectTransform, Pad, tight ? 6 : 10, new Vector2(total - 2 * Pad - 34, 24));
             Button close = HudKit.Button(column, "Close", "\u00D7", 18, () => Show(false));
             ((RectTransform)close.transform).Place(Vector2.one, Vector2.one, new Vector2(-6, tight ? -4 : -8), new Vector2(28, 28));
+            string every = AllWords();
+            if (every != null && columns > 1)
+            {
+                RectTransform on = Every(every, tight, out float need);
+                HudKit.PlaceTopLeft(on, total - 46 - need, tight ? 5 : 9, new Vector2(need, 26));
+            }
 
             int per = (count + columns - 1) / columns;
             float tall = top, y = top;
@@ -639,8 +787,11 @@ namespace Why.Laws
                 float inner = wide - 2 * Pad, under = tight ? 2 : 5;
 
                 TextMeshProUGUI grade = HudKit.Line(r, "Grade", law.GradeWords, 14, Quietly);
-                HudKit.PlaceTopLeft(grade.rectTransform, Pad - 8, under, new Vector2(inner + 8, 18));
-                under += 17;
+                if (!bare)
+                {
+                    HudKit.PlaceTopLeft(grade.rectTransform, Pad - 8, under, new Vector2(inner + 8, 18));
+                    under += 17;
+                }
 
                 // as large as asked and as fits, never with letters too small to read: then it is left to the card
                 float room = inner + 8, least = LeastEm / LawFormula.Letter;
@@ -661,6 +812,12 @@ namespace Why.Laws
                 float h = HudKit.Measure(name, name.text, inner - 8).y;
                 HudKit.PlaceTopLeft(dot.rectTransform, Pad - 8, under + 5, new Vector2(9, 9));
                 HudKit.PlaceTopLeft(name.rectTransform, Pad + 8, under, new Vector2(inner - 8, h));
+                if (bare)
+                {
+                    HudKit.PlaceTopLeft(grade.rectTransform, Pad + 8, under + h - 1, new Vector2(inner - 8, 18));
+                    h += 17;
+                }
+
                 float high = under + h + (tight ? 2 : 6);
                 HudKit.PlaceTopLeft(r, x + 4, y, new Vector2(wide - 8, high));
                 LawUi.Hover(r.gameObject, on =>
@@ -681,7 +838,30 @@ namespace Why.Laws
                 tall = Mathf.Max(tall, y);
             }
 
+            if (every != null && columns == 1)
+            {
+                Image bar = UiFactory.Rect(column, "Bar").gameObject.AddComponent<Image>();
+                bar.color = new Color(LawUi.Steel.r, LawUi.Steel.g, LawUi.Steel.b, 0.28f);
+                bar.raycastTarget = false;
+                HudKit.PlaceTopLeft(bar.rectTransform, Pad, tall, new Vector2(total - 2 * Pad, 1.5f));
+                float high = tight ? 26 : 32;
+                HudKit.PlaceTopLeft(Every(every, tight, out _), 4, tall + 3, new Vector2(total - 8, high));
+                tall += high + 3;
+            }
+
             return new Vector2(total, tall + (tight ? 4 : 8));
+        }
+
+        /// <summary>The words that lead on to the list of all, and the width they need.</summary>
+        RectTransform Every(string says, bool tight, out float wide)
+        {
+            Button b = LawUi.Bare(column, "All", () => All(true));
+            TextMeshProUGUI words = b.GetComponentInChildren<TextMeshProUGUI>();
+            words.text = says;
+            words.fontSize = tight ? 14 : 15;
+            words.color = Framed;
+            wide = Mathf.Ceil(HudKit.Measure(words, says).x) + 20;
+            return (RectTransform)b.transform;
         }
 
         // ------------------------------------------------------------------ what is written there already
@@ -693,7 +873,7 @@ namespace Why.Laws
             Camera cam = root.Rig.Cam;
             foreach (TMP_Text t in FindObjectsByType<TMP_Text>(FindObjectsInactive.Exclude))
             {
-                if (!t.enabled || t.alpha < 0.05f || string.IsNullOrWhiteSpace(t.text) || t.transform.IsChildOf(canvas.transform)) continue;
+                if (!t.enabled || t.alpha < 0.05f || string.IsNullOrWhiteSpace(t.text) || t.transform.IsChildOf(transform)) continue;
                 bool world = t is TextMeshPro;
                 if (t is TextMeshProUGUI ui && (ui.canvas == null || !ui.canvas.enabled || ui.canvasRenderer.GetInheritedAlpha() < 0.05f)) continue;
                 Bounds b = t.textBounds;

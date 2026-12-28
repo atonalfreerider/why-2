@@ -108,6 +108,10 @@ AXIS_NAMES.update({(i, "x"): ("stretch of space since the light left, less one (
 AXIS_NAMES.update({("coup-risk", "x"): ("middle of the decade", ""), ("sound-horizon", "y"): ("distance in ripple lengths (D_M / r_d)", "")})
 AXIS_ENDS = {("weak-ties", "x"): ("often", "rarely")}
 AXIS_TIMES = {("gompertz-ageing", "y"): (100, "in 100")}
+# a share is counted on the axis as the sentence below the picture counts it
+AXIS_TIMES.update({(i, "y"): (100, "in 100") for i in ("helium-fraction", "ph-growth", "fixation", "drift-coalescent", "sex-cost-red-queen", "reciprocity")})
+AXIS_TIMES.update({(i, "y"): (100, "of 100") for i in ("sex-ratio", "signal-detection", "tribal-copying", "empire-lifetime", "war-sizes", "moral-equilibrium")})
+AXIS_TIMES.update({("signal-detection", "x"): (100, "in 100"), ("agent-bargain", "y"): (100, "per cent")})
 
 # in this order: the longer words first
 TIDY = [("ten thousand million million", "ten million billion"), ("tens of thousands of millions", "tens of billions"), ("thousands of millions", "billions"),
@@ -449,6 +453,21 @@ def bare_number(v):
     return re.sub(r"(\.\d*?)0+(?=\D|$)", lambda m: m.group(1).rstrip("."), t)
 
 
+def one_of(unit):
+    """The unit behind a single one: "1 Sun", not "1 Suns"."""
+    return re.sub(r"^(Sun|Earth|deal|day|hour|year|month|round|trial|generation|gram|kilogram|metre|stripe|case|cent)s\b", r"\1", unit)
+
+
+def said_of(v, unit):
+    """What a law says for one value, as the card's sentence ends: "1,160 days", and for a single one "just as much" or "the same as ours"."""
+    t = bare_number(v)
+    if t != "1":
+        return f"{t} {unit}".rstrip()
+    if unit == "times":
+        return "once"
+    return re.sub(r"^1 times (?=as )", "just ", re.sub(r"^1 times (?!as )", "the same as ", f"1 {one_of(unit)}".rstrip()))
+
+
 def ends_of(i, low, high, log, counted):
     """The two ends of an axis as text, both written the same way."""
     def bare(t):
@@ -543,6 +562,8 @@ def curve_of(i):
         if turn and axis == 1:
             turned = [r[1] for o in others for r in list(o["line"]) + list(o.get("second") or [])]
             low, high = wider(low, high, min(turned + every), max(turned + every), log)
+        if axis == 1 and "ground" in k:
+            low = k["ground"]
         scale.append((low, high, log))
         a, b = (math.log10(low), math.log10(high)) if log else (low, high)
         placed.append([[round(((math.log10(r[axis]) if log else r[axis]) - a) / (b - a or 1), 4) for r in rows] for rows in (line, points)])
@@ -576,7 +597,9 @@ def curve_of(i):
     if turn:
         tells = [turn["tell"](v) for v in turn["values"]]
         out["turn"] = dict(name=screen(turn["name"]), unit=screen(turn["unit"]), values=[bare_number(v) for v in turn["values"]], start=list(turn["values"]).index(turn["start"]),
-                           what=screen(tells[0][0]), says=[" ".join(filter(None, (bare_number(n), screen(u)))) for _, n, u in tells], lines=[lay(o["line"]) for o in others])
+                           what=screen(tells[0][0]), says=[said_of(n, screen(u)) for _, n, u in tells], lines=[lay(o["line"]) for o in others])
+        if "1" in out["turn"]["values"] and one_of(out["turn"]["unit"]) != out["turn"]["unit"]:
+            out["turn"]["one"] = one_of(out["turn"]["unit"])
         if any(o.get("second") for o in others):
             out["turn"]["seconds"] = [lay(o["second"]) for o in others]
         if i in shown.SEEK and points:

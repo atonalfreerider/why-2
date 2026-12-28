@@ -126,6 +126,11 @@ namespace Why.Figures
         Figure following;
         ViewPreset returnPreset, followPreset;
 
+        /// <summary>The one that follows lives, and whose lives it can follow: what the search finds them by.</summary>
+        public static FigureTracker Current { get; private set; }
+
+        public IReadOnlyList<Figure> Drawn => figures;
+
         /// <summary>The figure whose life is followed; null while none is.</summary>
         public Figure Following => following;
 
@@ -133,6 +138,7 @@ namespace Why.Figures
 
         public override void Init(GraphRoot graphRoot)
         {
+            Current = this;
             root = graphRoot;
             root.FocusChanged += OnFocusChanged;
             root.OrientationChanged += OnOrientationChanged;
@@ -141,6 +147,7 @@ namespace Why.Figures
 
         void OnDestroy()
         {
+            if (Current == this) Current = null;
             if (root == null) return;
             root.FocusChanged -= OnFocusChanged;
             root.OrientationChanged -= OnOrientationChanged;
@@ -445,6 +452,13 @@ namespace Why.Figures
 
             if (own != null) return own;
             return world != null && world.ById.TryGetValue(f.civ, out Civ c) ? StreamNames.NameIn(c, year, DeepTime.NowYear) : f.civ;
+        }
+
+        /// <summary>Among whom somebody lived, in the middle of their life ("Romans"), and their stream by its whole name ("Amorites (Babylon)").</summary>
+        internal string[] Home(Figure f)
+        {
+            string then = StateAt(f, 0.5 * (f.born + f.End(DeepTime.NowYear)));
+            return world != null && world.ById.TryGetValue(f.civ, out Civ c) && c.Name != then ? new[] { then, c.Name } : new[] { then };
         }
 
         /// <summary>The card's line under the name: the years, the role and the state of the year the light has reached.</summary>

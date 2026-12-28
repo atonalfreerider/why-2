@@ -309,9 +309,9 @@ def balance_warmth(p):
 @curve("rock-thermostat", turn=dict(name="carbon dioxide in the air", unit="times today's", values=(0.5, 1, 2, 5, 10, 20), start=1,
                                     tell=lambda p: ("rocks keep pace with the volcanoes at", balance_warmth(p) - 273.15, "°C")))
 def thermostat(p=1.0):
-    warmths = linspace(270, 305, 36)
-    return dict(x="mean warmth of the ground", xunit="K", y="carbon dioxide on its way", yunit="today = 1", logy=True,
-                names=("into rocks", "out of volcanoes"), line=[(T, weathering(T, p)) for T in warmths], second=[(T, 1.0) for T in warmths])
+    warmths = linspace(-3, 32, 36)
+    return dict(x="mean warmth of the ground", xunit="°C", y="carbon dioxide on its way", yunit="today = 1", logy=True,
+                names=("into rocks", "out of volcanoes"), line=[(t, weathering(t + 273.15, p)) for t in warmths], second=[(t, 1.0) for t in warmths])
 
 
 # --- air-escape -----------------------------------------------------------------------------------------------------------------

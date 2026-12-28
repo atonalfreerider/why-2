@@ -124,9 +124,15 @@ namespace Why.UI
             }
         }
 
-        /// <summary>True while a text input field has keyboard focus (keys must not drive the graph).</summary>
+        static int takenFrame = -1;
+
+        /// <summary>The key pressed in this frame opens a field: it is meant for that and drives nothing else.</summary>
+        public static void TakeKeys() => takenFrame = Time.frameCount;
+
+        /// <summary>True while a text input field has keyboard focus (keys must not drive the graph), and in the frame whose key opens one.</summary>
         public static bool TypingInField()
         {
+            if (takenFrame == Time.frameCount) return true;
             EventSystem es = EventSystem.current;
             GameObject selected = es != null ? es.currentSelectedGameObject : null;
             if (selected == null) return false;

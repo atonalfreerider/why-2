@@ -682,7 +682,7 @@ def gain_of_four():
 
 
 @curve("crowd-forecast", turn=dict(name="how alike two forecasters err (1: the same)", unit="", values=(0.3, 0.5, RHO, 0.8, 0.9), start=RHO,
-                                   tell=lambda rho: ("error taken off by averaging four", 100 * (1 - error_left(4, rho)), "per cent")))
+                                   tell=lambda rho: ("error left when four are averaged", 100 * error_left(4, rho), "per cent")))
 def floor(rho=RHO):
     return dict(x="forecasts averaged", xunit="number", y="error left, against one forecaster", yunit="percent", logx=True,
-                line=[(k, 100 * error_left(k, rho)) for k in logspace(1, 100, 40)])
+                line=[(k, 100 * error_left(k, rho)) for k in logspace(1, 100, 40)], ground=50)

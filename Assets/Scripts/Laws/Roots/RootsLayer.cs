@@ -540,7 +540,7 @@ namespace Why.Laws
         Vector2 canvas;
 
         /// <summary>How far down the title reaches on an upright screen, with two lines under the name (canvas units).</summary>
-        const float TitleFoot = 88;
+        internal const float TitleFoot = 88;
 
         void KeepRoom()
         {

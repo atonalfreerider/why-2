@@ -186,7 +186,7 @@ def lab_players():
 
 # two who meet both fight in p x p of all meetings
 @curve("hawk-dove", turn=dict(name="worth of the prize", unit="times the plain one", values=(0.5, 1, 1.5, 2, 3), start=1,
-                              tell=lambda prize: ("meetings that end in a real fight, where losing costs four plain prizes", 100 * share_of_hawks(prize, 4.0) ** 2, "in 100")))
+                              tell=lambda prize: ("share that fights, where losing costs four plain prizes", 100 * share_of_hawks(prize, 4.0), "of 100")))
 def hawks_against_cost(prize=1.0):
     return dict(x="cost of a lost fight", xunit="times the plain prize", y="share that fights", yunit="per 100",
                 line=[(k, 100 * share_of_hawks(prize, k)) for k in linspace(0.5, 8, 60)],

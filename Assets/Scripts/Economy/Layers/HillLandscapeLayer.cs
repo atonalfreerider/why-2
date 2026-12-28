@@ -36,15 +36,12 @@ namespace Why.Economy.Layers
         LandSnapshot snapshot;
         GameObject content;
         int selected = -2, roundVersion = -1;
-        int programVersion = -1, mindPerson=-2;
         /// <summary>How far a flow's pulse brightens a line (1 = the shader's fourfold): a sheen, under the bloom (a pulse four
         /// times as bright would bloom the hues of the roots, the clouds, the ties and the mind's drives to white).</summary>
         const float Pulse=.2f;
         /// <summary>The gold pool's name, shown beside the white cloud of attention (Tick), not by its group's rule, its font
         /// material drawn after the hills and its plate's material.</summary>
         TextMeshPro capital; Material capitalText, capitalPlate;
-        /// <summary>The mind view's words, drawn after its threads (queue 3252, as the capital's name).</summary>
-        Material mindText;
         /// <summary>How far toward the past (world units) the pool's name stands in the companies view: that view looks across
         /// the wave with the pool under the title block's corner, and 10 units move the name about 55 px right, clear of it.</summary>
         const float CapitalShift = 10;
@@ -92,7 +89,7 @@ namespace Why.Economy.Layers
             if (next?.Players?.Players == null) return;
             Current = new HillLandscape(next);
             content = new GameObject("Hill landscape"); content.transform.SetParent(transform, false);
-            Terrain(); Owners(); Inhabitants(); Money(); Mind();
+            Terrain(); Owners(); Inhabitants(); Money();
             // the ties (seen in the society views) are drawn by Tick in the next free frame (HillRebuilds): with them the
             // swap's frame was the longest of the landscape's; until then Shown is still the last season (readers check its year)
             roundVersion=-1;
@@ -305,42 +302,6 @@ namespace Why.Economy.Layers
             capitalPlate = GraphMaterials.Raw(GraphMaterials.Surface(Color.white, 1, 3251)); capitalPlate.SetFloat("_EdgeSoft", 0);
             AddMesh("Capital plate", mesh, capitalPlate).transform.SetParent(capital.transform, false);
         }
-        /// <summary>The 3D mind view (key 7): the selected individual's or cohort's drives, deliberation, choice and memory
-        /// (<see cref="MindDiagram"/>, shared with the atom view); with nobody selected, the cohort of the person the person
-        /// views follow, so the mind the tour shows belongs to the household of the person it has just met. A cohort shows
-        /// its adults' mean drives with the scenario ledger's fear, reason and balance sheet, so the Inspect / simulate
-        /// controls move it.</summary>
-        void Mind()
-        {
-            var lines = new LineMeshBuilder();
-            int index = Mathf.Clamp(EconomyState.SelectedPlayer>=0?EconomyState.SelectedPlayer:FollowedCohort(),0,snapshot.Players.Players.Length-1);
-            Player p = snapshot.Players.Players[index];
-            var scenario=PlayerMindProgram.Active;
-            var state=scenario!=null&&scenario.Players.Length==snapshot.Players.Players.Length?scenario.Players[index]:null;
-            programVersion=scenario?.Revision??-1;mindPerson=EconomyState.Person;
-            var lives=LandService.Model.Lives;
-            MindState m=EconomyState.Person>=0?MindState.Of(lives,EconomyState.Person,snapshot.Year):null;
-            if(m!=null){m.Title="Synthetic person #"+EconomyState.Person+" · "+snapshot.Year;m.Note="historical simulated individual · one line = 100,000 people · drives are model assumptions";}
-            else
-            {
-                m=MindState.Of(lives,p,snapshot.Year,state);
-                m.Title=PlayerTitle(p)+" · "+snapshot.Year;
-                m.Note=(state==null?"census":scenario.Steps>0?"scenario "+scenario.Year:"baseline")+" · mean drives of the cohort's adults · fear "+PersonLife.Pct(m.FearShare)+" · behavioral assumptions";
-            }
-            // its words over its threads: the near drives' threads to the gate cross the farthest drives' names under their
-            // spheres, and the choice's thread to the memory crosses CHOICE, in the words' own hues
-            MindDiagram.Build(lines,MindOrigin+Vector3.up*.6f,m,(t,at,size,c)=>{var l=Label(t,at,LandGroup.Mirages,size,c);if(mindText==null&&l.fontSharedMaterial!=null)mindText=new Material(l.fontSharedMaterial){renderQueue=3252};if(mindText!=null)l.fontSharedMaterial=mindText;},.95f);
-            Lines(lines,LandGroup.Mirages,true);
-        }
-        /// <summary>The cohort (player) of the person the person views follow in this land; -1 when nobody can be followed.
-        /// Chosen here as HillPersonLayer chooses them (<see cref="PersonLife.Choose"/>, the shown year, the inspected person),
-        /// because that layer places them only after the land is built: the mind is drawn for them once, and entering the
-        /// mind view rebuilds nothing.</summary>
-        int FollowedCohort()
-        {
-            int person=PersonLife.Choose(LandService.Model?.Lives,snapshot.Year,EconomyState.Person,out _);var of=snapshot.Players.PlayerOfPerson;
-            return person>=0&&of!=null&&person<of.Length?of[person]:-1;
-        }
         void Social()
         {
             if (socialRenderer)
@@ -365,7 +326,7 @@ namespace Why.Economy.Layers
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
             if (Current == null || snapshot == null) return;
-            if (mindPerson != EconomyState.Person || selected != EconomyState.SelectedPlayer || programVersion != (PlayerMindProgram.Active?.Revision??-1)) { Rebuild(snapshot); return; }
+            if (selected != EconomyState.SelectedPlayer) { Rebuild(snapshot); return; }
             if (roundVersion != LandView.RoundVersion && HillRebuilds.Take()) Social();
             int incident=EconomyState.TakeIncident();
             if(incident>=0&&incident<snapshot.Society.PairA.Length)
@@ -381,7 +342,7 @@ namespace Why.Economy.Layers
             string view=LandView.PresetId;
             foreach (var entry in labels)
             {
-                bool show=entry.group==LandGroup.Mirages?mind:!mind && !social && (entry.group==LandGroup.Crown ? view=="capture"
+                bool show=!mind && !social && (entry.group==LandGroup.Crown ? view=="capture"
                     : entry.group==LandGroup.Glyphs ? view=="people" : entry.group==LandGroup.CapitalFlows ? view=="rivers"
                     : entry.text.text=="GOVERNMENT" || view=="landscape" || view=="capture");
                 entry.text.gameObject.SetActive(show);
@@ -512,10 +473,9 @@ namespace Why.Economy.Layers
             if(socialRenderer)Destroy(socialRenderer.sharedMaterial);
             if(capitalText)Destroy(capitalText);
             if(capitalPlate)Destroy(capitalPlate);
-            if(mindText)Destroy(mindText);
             foreach(var mesh in meshes)if(mesh)Destroy(mesh);
             if(content)Destroy(content);
-            meshes.Clear();renderers.Clear();labels.Clear();crowns.Clear();socialRenderer=null;capital=null;capitalText=null;capitalPlate=null;mindText=null;
+            meshes.Clear();renderers.Clear();labels.Clear();crowns.Clear();socialRenderer=null;capital=null;capitalText=null;capitalPlate=null;
         }
         void OnDestroy(){LandService.Changed-=Rebuild;Clear();Current=null;Shown=null;HoverIndustry=HoverPlayer=-1;HoverOwner=null;}
     }

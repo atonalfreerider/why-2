@@ -346,7 +346,7 @@ namespace Why.Economy.Model
             FameTierPrior fameTier = priors.FameTier(fameId);
 
             // Dominant fear & desire from MindState when available
-            Layers.MindState mind = Layers.MindState.Of(lives, personId, year);
+            MindState mind = MindState.Of(lives, personId, year);
             string domDesire = "status & growth", domFear = "job or income loss";
             if (mind != null)
             {
@@ -356,8 +356,8 @@ namespace Why.Economy.Model
                     if (mind.Desire[k] > mind.Desire[bestD]) bestD = k;
                     if (mind.Fear[k] > mind.Fear[bestF]) bestF = k;
                 }
-                domDesire = Layers.MindDiagram.Name(false, bestD);
-                domFear = Layers.MindDiagram.Name(true, bestF);
+                domDesire = Layers.Drives.Name(false, bestD);
+                domFear = Layers.Drives.Name(true, bestF);
             }
 
             // Resources & connections normalized 0..1 for river-channel fit

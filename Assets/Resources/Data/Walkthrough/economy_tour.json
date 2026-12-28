@@ -461,7 +461,7 @@
           "label": "from government"
         }
       ],
-      "reading": "The figure stands on its household's hill, at the rung of its income.",
+      "reading": "The head stands on its household's hill, at the rung of its income.",
       "assumed": "a synthetic person who stands for 100,000 people, and their drives",
       "focus": "atom",
       "anchor": "atom:person",
@@ -484,7 +484,7 @@
         },
         {
           "color": "gold",
-          "label": "memory: what is owned and owed"
+          "label": "what is saved and owned"
         }
       ],
       "reading": "Each drive's size is its share of the motive; reason weighs them into spending and saving.",
@@ -513,7 +513,7 @@
           "label": "payoff"
         }
       ],
-      "reading": "Each pulse between two seats is a move in one round.",
+      "reading": "Each plate that flies from head to head is a move in one round.",
       "assumed": "the strategies, the payoffs and their worth in dollars",
       "focus": "dilemma",
       "anchor": "dilemma:arena",

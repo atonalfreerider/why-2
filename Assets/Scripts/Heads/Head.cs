@@ -153,6 +153,15 @@ namespace Why
             glows = true;
         }
 
+        /// <summary>A shard takes a colour at once and keeps it until it is painted again (the mind that decides: rose and ice).</summary>
+        public void Paint(int shard, Color tier, float much)
+        {
+            Vector4 to = new Vector4(tier.r, tier.g, tier.b, much);
+            if (lit[shard] == to) return;
+            lit[shard] = asked[shard] = to;
+            told = false;
+        }
+
         /// <summary>The same for the shard that lies this way from the middle of the mind, a direction of the world.</summary>
         public void Light(Vector3 way, Color tier, float much)
         {

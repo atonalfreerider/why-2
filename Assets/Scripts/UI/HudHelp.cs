@@ -34,6 +34,7 @@ namespace Why.UI
         readonly TextMeshProUGUI hint;
         readonly Vector2 hintSize;
         readonly RectTransform closer;
+        readonly TextMeshProUGUI more;   // under the last whole row: the sheet goes on below
         readonly float columnsTop, leftHeight, rightHeight, thirdHeight;
         Vector2 canvas;
         bool upright;
@@ -74,6 +75,8 @@ namespace Why.UI
             // the way out in the corner, as the cards have
             closer = (RectTransform)HudKit.Button(panel, "Close", "\u00D7", 20, () => Show(false)).transform;
 
+            more = HudKit.Line(panel, "More", "\u203A", 24, GraphStyle.TextDim, FontStyles.Normal, TextAlignmentOptions.Center);
+            more.rectTransform.localEulerAngles = new Vector3(0, 0, -90);
             columnsTop = PanelPad + titleSize.y + 18;
             window = UiFactory.Rect(panel, "Window");
             window.gameObject.AddComponent<RectMask2D>();
@@ -351,7 +354,11 @@ namespace Why.UI
 
         public void Toggle() => Show(!fade.Shown);
 
-        public void Tick(float dt) => fade.Tick(dt);
+        public void Tick(float dt)
+        {
+            fade.Tick(dt);
+            more.gameObject.SetActive(scroll.vertical && content.anchoredPosition.y < content.sizeDelta.y - window.sizeDelta.y - 1);
+        }
 
         /// <summary>
         /// Its columns side by side, shrunk to fit a canvas that is too short for them; or on a portrait screen one above the
@@ -411,6 +418,9 @@ namespace Why.UI
             }
 
             float seen = Mathf.Min(tall, (canvasSize.y - 2 * HudKit.Gap) / fit - columnsTop - PanelPad);
+            // no line is cut in half where the screen ends
+            if (seen < tall - 1) seen = WholeRows(seen);
+            more.rectTransform.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, 0.5f * PanelPad), new Vector2(24, 24));
             HudKit.PlaceTopLeft(window, PanelPad, columnsTop, new Vector2(width, seen));
             HudKit.PlaceTopLeft(content, 0, 0, new Vector2(width, tall));
             scroll.vertical = seen < tall - 1;
@@ -418,6 +428,30 @@ namespace Why.UI
             HudKit.PlaceTopLeft(closer, width + 2 * PanelPad - CloseSize - 14, 14, new Vector2(CloseSize, CloseSize));
             HudKit.PlaceTopLeft(hint.rectTransform, width + 2 * PanelPad - CloseSize - 26 - hintSize.x, 14 + 0.5f * (CloseSize - hintSize.y), hintSize);
             panel.localScale = new Vector3(fit, fit, 1);
+        }
+
+        /// <summary>The most of the columns that fits in this height and ends under a whole row, not under a heading.</summary>
+        float WholeRows(float room)
+        {
+            List<(float top, float bottom, bool heading)> lines = new List<(float, float, bool)>();
+            foreach (RectTransform column in content)
+            {
+                if (!column.gameObject.activeSelf) continue;
+                foreach (RectTransform line in column)
+                {
+                    float top = -column.anchoredPosition.y - line.anchoredPosition.y;
+                    lines.Add((top, top + line.sizeDelta.y, line.GetComponent<TextMeshProUGUI>().fontStyle == FontStyles.Bold));
+                }
+            }
+
+            float best = 0;
+            foreach ((float _, float bottom, bool heading) in lines)
+            {
+                if (heading || bottom <= best || bottom > room) continue;
+                if (!lines.Exists(l => l.top < bottom - 0.5f && l.bottom > bottom + 0.5f)) best = bottom;
+            }
+
+            return best > 0 ? best + 0.5f * RowGap : room;
         }
 
         RectTransform ColumnRect(string name)

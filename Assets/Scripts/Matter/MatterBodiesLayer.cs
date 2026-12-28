@@ -767,9 +767,7 @@ namespace Why.Matter
             return chains[(view, wide, high)] = Task.Run(() =>
             {
                 SpaceChain.Place[] places = new SpaceChain.Place[all.Count], byLook = new SpaceChain.Place[Enum.GetValues(typeof(Look)).Length];
-                Stopwatch sw = Stopwatch.StartNew();
                 SpaceChain.Solve(all, SpaceLaw.For(view, warp, high > wide), warp, pose, wide, high, keep, clear, words, places);
-                Debug.Log($"[Why] places of the icons in {view}: {sw.Elapsed.TotalMilliseconds:0} ms");
                 for (int i = 0; i < places.Length; i++) byLook[(int)looks[i]] = places[i];
                 return byLook;
             });

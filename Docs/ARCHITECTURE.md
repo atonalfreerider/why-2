@@ -346,8 +346,8 @@ about a law is written there. `LawsLayer` reads them and lays them on the **desk
 | Part | What it is |
 | --- | --- |
 | `Laws/Roots/` | one white E8 under the Big Bang and the equations that branch off it: the view `rules` with five nearer looks (`root=` in a list of pictures), small in "Everything" and "Cosmos". `RootsData` reads where each equation, twig and stem stands (`shapes.json`; nothing is laid out in C#), `RootsSheet` makes one mesh of each layout, `RootsLayer` moves them, `RootsLight` runs a light from an equation into the Big Bang |
-| `LawCard`, `LawPlot` | the card of a law: formula, sentence, what was said and what was measured, its curve, laws of the same shape, "Go there" |
-| `LawColumn` | "5 rules at work here": what the book lists for this view (`views` in `laws.json`, chosen in `Tools/laws/shown.py`) |
+| `LawCard`, `LawPlot`, `LawPlates` | the card of a law: formula, sentence, what was said and what was measured, its curve, laws of the same shape, "Go there"; where a law has a number to turn (`turn` in `laws.json`), a row of plates under the curve turns it, and every line it can take is already in the file |
+| `LawColumn`, `LawSheet` | "5 rules at work here": what the book lists for this view (`views` in `laws.json`, chosen in `Tools/laws/shown.py`), and from there the list of all laws of the times one looks at (`times`). Wide the few unfold as a column; upright they, and in both the long list, are a sheet |
 | `LawUi` | what they share: colours, a formula as a picture (`formulas-0.png`, drawn by `Tools/laws/plates.py`), and `Quiet`, when nothing may show by itself |
 | `Causes/` | beside a turning point on the curve stands the formula of the law at work (`steps` in `laws.json`) |
 | `Laws/Clocks/` | "Old clocks", a picture of "What next": 39 cases, one class for each kind of picture (`ClocksLine`, `ClocksShare`, `ClocksPairs`, `ClocksMiss`) |

@@ -168,6 +168,8 @@ their own life, on their own computer only: nothing is sent anywhere, and a run 
 | U | unroll the timeline around what you are looking at (again to roll back up) |
 | [ / ] | widen / narrow the unrolled time window |
 | L | what rules here: the laws at work in the view, each a click from its card (in the unrolled window, after [ or ]: log, mixed, linear time; in the Tree: the laws of competition) |
+| , / . | on a law's card: turn its number down or up |
+| / | find anything by name: a law, a moment, a view, a life, a person or a firm of today |
 | T | guided tour (director mode): Space / Right next, Left back, P pause, M mute the narration, Esc exit; it ends by continuing into the present, where you are shown around |
 | Tab | down into the present and back up to the clock |
 | R | in the economy: replay the wave - the crest advances a year at a time from 1950 to the latest year with what changed in each (again to pause, Shift + R from the start; also the play button on the year chip) |
@@ -184,7 +186,6 @@ In the present (0 or Tab), which opens in the Tree:
 | Space | the next of its three ways: where, why, what next |
 | 1 - 5 | one question each: people, money, power, attention, the future |
 | Click | who or what it is, what it stands on and what stands on it; click nothing or press Esc to go back |
-| / | find a trade, a company, a land, a city, a kind of work, a name |
 | L | in the Tree: the laws of competition, one after the other |
 | Drag the year | in the Tree seven years from 1900 to today, on the map 1980 to 2050, in What next the year the forecast starts from |
 | Drag the ring at the left | on the map: raise the sea to an amount of money; whoever is still dry owns more |

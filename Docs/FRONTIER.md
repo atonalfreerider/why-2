@@ -229,6 +229,11 @@ let go of it brings the whole back.
 **All ways to see (key C)** is one sheet with a picture of each: how it came to be (the clock's best views), how it is now, what may come
 (`HudViews`). **Help (key H)** says in three columns what the hand, the keys and the colours do where one is (`HudHelp`).
 
+**Find anything (key /)** stands in every view of the clock and of the present, upright at the top of the sheet of all ways to see (`FindBox` places it,
+`FrontierSearch` is the box and goes where a hit leads). What fits a word, and in which order, is `Finder`'s: a class without a screen, tested by
+`FinderTests`. In the present people and trades come first, on the clock views, moments, lives and laws. A person found from a past year of the
+Tree is one of today; Escape leads back to that year.
+
 **In the headset** nothing to press floats in the room. The left palm holds a small menu with the three ways, the five questions, the
 year and what the picked thing offers (`XrMenu`, `XrPresent`); the right hand points.
 

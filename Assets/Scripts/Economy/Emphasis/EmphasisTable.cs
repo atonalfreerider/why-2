@@ -105,53 +105,24 @@ namespace Why.Economy.Emphasis
             Row("hills.mind",                  0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
             Row("hills.ties",                  0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
 
-            // HillActivityLayer's inline alpha (its content hidden in the mind and section views, its rivers, their sparks and the
-            // summit's ring in the money chart's too: seen edge-on behind the chart's panel they added up to the series' own
-            // brightness): markers and halos are the markers' and the firms' halos' intensity (a halo .lit when chosen or of the
-            // focused sector: HDR only for those; who keeps the money draws the industries' owners' halos instead of the firms'; in
-            // a focused view other than the companies' own the firms' halos step back to landmarks, in a person's further). A
-            // firm's beam and organization take the largest of the states it is in (.near: lod >= 1 and near or of the focused
-            // sector for a beam, lod >= 2 and near for an organization; .related: of the focused sector, the selected or hovered
-            // household's or the explored or hovered industry, at lod >= 1; .chosen: the explored firm; .employer: the followed
-            // person's). trips and trunks are the rivers' water, baked into their lanes. The regimes view draws its own summits
-            // (steel where the state owns them), so none of the firms' halos, beams, organizations and owner rings: under the
-            // Soviet state their gold read as private ones. State: EvidenceOnly
-            Row("activity.markers",            1,     0,     0,     0,     1,     0,     0,     1,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
-            Row("activity.halos",              1,     0,   .8f,     0,     0,     0,     0,     0,     0,     0,   .5f,     0,     0,   .8f,   .5f,     0,     0,     0,     0,     0,     0,     0,  .25f,     1),
-            Row("activity.halos.lit",          1,     0,     1,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     1,     1,     0,     0,     0,     0,     0,     0,     0,  .25f,     1),
-            Row("activity.beams",           .22f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .22f),
-            Row("activity.beams.near",      .95f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .95f),
-            Row("activity.beams.chosen",    .95f,     0,  .95f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .95f),
-            Row("activity.orgs",               0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
-            Row("activity.orgs.near",        .9f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .9f),
-            Row("activity.orgs.related",     .3f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .3f),
-            Row("activity.orgs.chosen",      .9f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .9f),
-            Row("activity.orgs.employer",      0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
-            Row("activity.supply",         .018f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .35f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0, .018f),
-            Row("activity.rivalry",         .07f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .07f),
-            Row("activity.circles",         .75f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .45f),
-            Row("activity.threads",         .08f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .08f),
-            Row("activity.trips",          .035f,     0,     0,     0,     0,   .5f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0, .035f),
-            Row("activity.trunks",           .2f,     0,     0,     0,     0,   .8f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .2f),
-            Row("activity.rivers",             1,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
-            Row("activity.sparks",             1,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
-            Row("activity.focus",              1,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
+            // HillActivityLayer: how bright its stones and roads stand. The groups of households (markers) where they are the view's
+            // people: class, the encounters, and as a faint crowd where wages run back to them; the companies' stones (halos) in the
+            // layers of the economy, the companies' spending and under the attention cloud (.lit: the chosen company and the sector
+            // looked at); the spending's roads (rivers) and the ring round the sector looked at (focus) in the rivers' view
+            Row("activity.markers",             1,     0,     0,     0,     1,     0,     0,     1,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
+            Row("activity.halos",               1,     0,   .9f,     0,     0,     0,     0,     0,     0,     0,   .5f,     0,     0,     0,   .8f,     0,     0,     0,     0,     0,     0,     0,     0,     1),
+            Row("activity.halos.lit",           1,     0,     1,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     1),
+            Row("activity.rivers",              1,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
+            Row("activity.focus",               1,     0,     1,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
 
-            // HillCaptureLayer.Emphasis (its content hidden in the mind, section and money chart's views). Who keeps the money
-            // draws every part of the dollar at its weight: wages (41¢ in 2025) as strong as the owners' climb (27¢), production
-            // taxes (7¢) near it, the owners' ascent to their holders no stronger. In the focused views the halos stay as landmarks
-            // (brighter where the story is the money's destination); the regimes view draws its own summits (steel where the state
-            // owns them); in the rivers view, whose story is desire and fear, where their money goes next steps back under them.
-            // State: CaptureSelection, CaptureDetail
-            Row("capture.climb",             .8f,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .8f),
-            Row("capture.halo",                1,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
-            Row("capture.glow",              .8f,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .8f),
-            Row("capture.ascent",           .07f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .07f),
-            Row("capture.wages",            .16f,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .16f),
-            Row("capture.taxes",             .1f,     0,     0,   .8f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .1f),
-            Row("capture.ledger",            .7f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .7f),
-            Row("capture.roots",            .04f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
-            Row("capture.selected",            1,     0,     1,     1,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     1),
+            // HillCaptureLayer: who keeps the money draws every part of the dollar at its weight (the owners' roads and rings,
+            // wages, the taxes on production); a selected household's own roads (selected) also where its money is followed in
+            // other views, but not in the class view, where gold and rose mean who climbed and who fell. State: CaptureSelection
+            Row("capture.climb",              .8f,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .8f),
+            Row("capture.halo",                 1,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
+            Row("capture.wages",             .16f,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .16f),
+            Row("capture.taxes",              .1f,     0,     0,   .9f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .1f),
+            Row("capture.selected",             1,     0,     1,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     1),
 
             // HillFoundationLayer.Emphasis (its content hidden in the mind and section views). The benefits fan out to every
             // household: in the bedrock's own view a weave under the block, not its brightest mark. The regimes view draws the
@@ -272,8 +243,8 @@ namespace Why.Economy.Emphasis
         public static bool Focused(string view) =>
             view == "mobility" || view == "strategy" || view == "you" || view == "money" || view == "regimes" || view == "present" || view == "advantage";
 
-        /// <summary>The views the capture layer's switch gave rules of their own; the selection's dimming and the ledger's
-        /// level of detail belong to the rest (its last branch) and, for the dimming, to the rivers view.</summary>
+        /// <summary>The views the capture layer's switch gave rules of their own; the selection's dimming belongs to the rest (its
+        /// last branch) and to the rivers view.</summary>
         static bool CaptureOwnRule(string view) =>
             view == "society" || view == "betrayal" || Person(view) || view == "roots" || view == "foundation" || view == "mobility" ||
             view == "regimes" || view == "strategy" || view == "you";
@@ -292,8 +263,8 @@ namespace Why.Economy.Emphasis
         public static float WaveSelection(string view, bool selected) => selected && !Person(view) && !Focused(view) ? .4f : 1;
 
         /// <summary>
-        /// "a household selected" on capture.climb, .ascent, .wages and .taxes (HillCaptureLayer): while a household is
-        /// selected the dollar's other flows dim to .35 of their rows, so its own arcs (capture.selected) read: in the views
+        /// "a household selected" on capture.climb, .wages and .taxes (HillCaptureLayer): while a household is
+        /// selected the dollar's other flows dim to .35 of their rows, so its own roads (capture.selected) read: in the views
         /// of the switch's last branch (the owners' climb not in the capture view, where it is the story) and in the rivers
         /// view, not in the views with rules of their own.
         /// </summary>
@@ -303,22 +274,10 @@ namespace Why.Economy.Emphasis
             switch (key)
             {
                 case "capture.climb": return view == "capture" ? 1 : .35f;
-                case "capture.ascent":
                 case "capture.wages":
                 case "capture.taxes": return .35f;
                 default: return 1;
             }
-        }
-
-        /// <summary>
-        /// "level of detail" on capture.ledger (HillCaptureLayer's lod: 2 within 35 units of the camera's target, 1 within
-        /// 100, 0 beyond): in the views of the switch's last branch but the capture and people views, the households' ledger
-        /// rings stand at .7 from mid distance and .2 beyond.
-        /// </summary>
-        public static float CaptureDetail(string key, string view, int lod)
-        {
-            if (key != "capture.ledger" || lod >= 1 || CaptureOwnRule(view) || view == "rivers" || view == "capture" || view == "people") return 1;
-            return .2f / .7f;
         }
 
         /// <summary>
@@ -363,10 +322,6 @@ namespace Why.Economy.Emphasis
         /// <summary>"before Instagram" on every social key: before the platform whose follows place the stars (2010), the
         /// cloud is a faint ghost (.3) in its own view (and not drawn elsewhere).</summary>
         public static float SocialEarly(bool early) => early ? .3f : 1;
-
-        /// <summary>"evidence only" on activity.supply, .rivalry and every activity.orgs state (HillExplorer.EvidenceOnly):
-        /// the inferred supply allocations, the scenario's rivalry and the schematic organizations are not evidence.</summary>
-        public static float EvidenceOnly(bool evidenceOnly) => evidenceOnly ? 0 : 1;
 
         /// <summary>"the tour's card" on regime.trade (HillRegimeLayer): the tour docks its card over the far border, where
         /// the trade gauge's words would read as the card's own, so the gauge steps aside while the tour runs.</summary>

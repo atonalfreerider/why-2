@@ -31,6 +31,10 @@ namespace Why.Economy.Draw
             /// <summary>Whether it leads somewhere: dark where it begins, a point where it ends.</summary>
             public bool Points;
 
+            /// <summary>The amount that takes the breadth of the widest (0: the largest of this picture's). Pictures of roads that are filled apart and stand
+            /// side by side give the same here, so that a road is as broad as what it carries in all of them.</summary>
+            public double Of;
+
             /// <summary>What most pictures take: at most 30 roads, the largest 4 units broad.</summary>
             public static Look Usual => new Look { Most = 30, Widest = 4, Narrowest = .35f, Rise = 1.2f, Arch = .1f, Speed = .25f, Light = .8f, Points = true };
         }
@@ -103,7 +107,7 @@ namespace Why.Economy.Draw
         {
             sorted.Sort((x, y) => y.Amount.CompareTo(x.Amount));
             Count = Mathf.Min(look.Most, sorted.Count);
-            double most = Count > 0 ? sorted[0].Amount : 1, shown = 0;
+            double most = look.Of > 0 ? look.Of : Count > 0 ? sorted[0].Amount : 1, shown = 0;
             for (int i = 0; i < Count; i++)
             {
                 Road r = sorted[i];

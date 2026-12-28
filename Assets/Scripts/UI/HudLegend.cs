@@ -40,7 +40,7 @@ namespace Why.UI
         /// two lines of the reading. The landscape view's key adds a line on its fences to these (HillPresets.Key).
         /// </summary>
         internal const string EconomyGrammar =
-            "Road and ribs: time, one rib a year; the bright crest is the year shown, the past behind it.\nEach ridge is an industry, as wide as its share of what the economy produces.\nHigher layers depend on lower ones; the heights are a drawing choice, not measured.\nGold lines are companies, rising with their market value (compressed).\nEach moving dot is a fifth of a group of households.\nThe arrow beyond the crest points to later years.";
+            "Road and ribs: time, one rib a year; the bright crest is the year shown, the past behind it.\nEach ridge is an industry, as wide as its share of what the economy produces.\nHigher layers depend on lower ones; the heights are a drawing choice, not measured.\nGold stones are companies, larger with their market value.\nEach small stone is a group of households.\nThe arrow beyond the crest points to later years.";
 
         /// <summary>The attention cloud's swatch: its stars are the most-followed Americans.</summary>
         const string Attention = "The most-followed Americans";

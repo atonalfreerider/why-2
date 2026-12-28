@@ -3,6 +3,7 @@
 // Numbers come from two public files: the forecasts for 30 June 2027 (Tools/laws/now/forecasts-2027-06.json) and the graded ideas (Tools/laws/wins/data/ideas.json).
 // The person's file only names them (page.half.lines, ideas, signs) and says what follows from each for this one person ("so", "then").
 import { existsSync, readFileSync } from "node:fs";
+import { plain, times, walk } from "./paths.mjs";
 
 const read = path => { const f = new URL(path, import.meta.url); return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : null; };
 const TESTED = { strong: "well tested", fair: "more for it than against", weak: "hardly tested", fell: "tested, and it failed" };
@@ -17,7 +18,13 @@ export function row(r, now) {
   return { ...r, share, name: r.name ?? l.name, unit: r.unit ?? (share ? "of 100" : l.unit), at: { now: of(l.now), mid: of(l.middle), lo: of(l.eighty[0]), hi: of(l.eighty[1]) }, now: figure(l.now * by), mid: figure(l.middle * by), lo: figure(l.eighty[0] * by), hi: figure(l.eighty[1] * by), factor: l.middle / l.now };
 }
 
-export function half(page, esc, text) {
+/** The same plans lived in other worlds: of 100 lives, how many stand on their own feet at the end. */
+export function worlds(file, w, lives) {
+  const set = plain(file);
+  return w.rows.map(r => ({ ...r, cells: w.plans.map(p => Math.round(100 * walk(times(set, r.times ?? {}), plain(file.plans[p]), { lives }).free.at(-1))) }));
+}
+
+export function half(page, esc, text, file) {
   const h = page.half; if (!h) return "";
   const now = read("../laws/now/forecasts-2027-06.json"), known = read("../laws/wins/data/ideas.json"), rows = (h.lines ?? []).map(r => row(r, now));
   // left and right end of a bar in per cent of its room; the scale of "times" goes from a quarter to sixteen times
@@ -30,7 +37,10 @@ export function half(page, esc, text) {
   const months = (h.months ?? []).map(m => `<li class="cut"><div class="when">${esc(m.when)}</div><div><b>${text(m.do)}</b><p>${text(m.how)}</p>${m.sign ? `<p class="stop">Done if: ${text(m.sign)}</p>` : ""}</div></li>`).join("");
   const asked = Object.fromEntries((now?.questions ?? []).map(q => [q.id, q]));
   const signs = (h.signs ?? []).map(s => { const q = s.id && asked[s.id]; if (s.id && !q) throw new Error(`no question “${s.id}”`); const p = q ? q.said : s.chance; return `<tr><td>${text(s.if ?? q.text)}</td><td class="n">${p == null ? "" : `≈ ${Math.round(100 * p)} of 100`}</td><td>${text(s.then)}</td></tr>`; }).join("");
-  return `${lines}${h.linesNote ? `<p class="lead">${text(h.linesNote)}</p>` : ""}${ideas ? `<h3 class="hh">${esc(h.ideasTitle ?? "What has been tested")}</h3>${h.ideasLead ? `<p class="lead">${text(h.ideasLead)}</p>` : ""}<div class="ideas">${ideas}</div>` : ""}${months ? `<h3 class="hh">${esc(h.monthsTitle ?? "Month by month")}</h3><ol class="steps">${months}</ol>` : ""}${signs ? `<h3 class="hh">${esc(h.signsTitle ?? "What would change the plan")}</h3><div class="wide"><table><thead><tr><th>If</th><th class="n">Chance until the end of June</th><th>Then</th></tr></thead><tbody>${signs}</tbody></table></div>` : ""}`;
+  const w = h.worlds, seen = w && worlds(file, w, w.lives ?? page.lives ?? 2000);
+  const other = w ? `<h3 class="hh">${esc(w.title)}</h3><p class="lead">${text(w.lead)}</p><div class="wide"><table class="other"><thead><tr><th>${esc(w.head)}</th>${w.plans.map(p => `<th class="n${p === page.chosen ? " mine" : ""}">${esc(file.plans[p].short ?? file.plans[p].name)}</th>`).join("")}</tr></thead><tbody>${seen.map(r => `<tr><td><b>${esc(r.name)}</b>${r.text ? `<br><small>${esc(r.text)}</small>` : ""}</td>${r.cells.map((v, i) => `<td class="n${w.plans[i] === page.chosen ? " mine" : ""}">${v}<i style="width:${v}%"></i></td>`).join("")}</tr>`).join("")}</tbody></table></div>${w.after ? `<p>${text(typeof w.after === "function" ? w.after(seen) : w.after)}</p>` : ""}` : "";
+  const voices = h.voices ? `<h3 class="hh">${esc(h.voicesTitle ?? "Who has been right before, and what they say now")}</h3>${h.voicesLead ? `<p class="lead">${text(h.voicesLead)}</p>` : ""}<div class="ideas">${h.voices.map(v => `<div class="idea"><div><b>${esc(v.who)}</b><br><small>${esc(v.record)}</small></div><p class="two">${text(v.says)}</p></div>`).join("")}</div>${h.voicesAfter ? `<p>${text(h.voicesAfter)}</p>` : ""}` : "";
+  return `${lines}${voices}${other}${h.linesNote ? `<p class="lead">${text(h.linesNote)}</p>` : ""}${ideas ? `<h3 class="hh">${esc(h.ideasTitle ?? "What has been tested")}</h3>${h.ideasLead ? `<p class="lead">${text(h.ideasLead)}</p>` : ""}<div class="ideas">${ideas}</div>` : ""}${months ? `<h3 class="hh">${esc(h.monthsTitle ?? "Month by month")}</h3><ol class="steps">${months}</ol>` : ""}${signs ? `<h3 class="hh">${esc(h.signsTitle ?? "What would change the plan")}</h3><div class="wide"><table><thead><tr><th>If</th><th class="n">Chance until the end of June</th><th>Then</th></tr></thead><tbody>${signs}</tbody></table></div>` : ""}`;
 }
 
 export const HALF_STYLE = `
@@ -38,4 +48,5 @@ export const HALF_STYLE = `
 .hbar{position:relative;height:30px}.hbar em{position:absolute;transform:translateX(-50%);font-style:normal;white-space:nowrap;bottom:0}.hbar u{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}.hbar i{position:absolute}
 .hbar .span{top:9px;height:12px;background:var(--steel);opacity:.55;clip-path:polygon(0 0,calc(100% - 5px) 0,100% 5px,100% 100%,5px 100%,0 calc(100% - 5px))}.hbar .mid{top:4px;height:22px;width:5px;margin-left:-2px;background:var(--ink)}.hbar .was{top:9px;height:12px;width:2px;margin-left:-1px;background:var(--faint)}
 .so{grid-column:1/-1;color:var(--dim);margin:0}.hh{margin:44px 0 6px}.ideas{margin:14px 0}.idea{display:grid;grid-template-columns:minmax(190px,1.1fr) 120px 2fr;gap:4px 20px;padding:12px 0;border-bottom:1px solid var(--line)}.idea p{margin:0}.idea .grade{color:var(--ink);font-size:15px}.idea.fair .grade{color:var(--dim)}.idea.weak .grade,.idea.fell .grade{color:var(--faint)}.idea .so{grid-column:3}
-@media(max-width:860px){.hrow{grid-template-columns:1fr}.hhead span{display:none}.idea{grid-template-columns:1fr}.idea .so{grid-column:1}}`;
+.idea .two{grid-column:2/-1}.other td{position:relative;min-width:84px;padding-bottom:13px}.other td.n,.other th.n{text-align:right}.other small{color:var(--faint);font-size:14px}.other td i{position:absolute;right:12px;bottom:7px;height:3px;background:var(--steel);opacity:.5;max-width:calc(100% - 12px)}.other .mine{color:var(--ink);font-weight:640}.other .mine i{background:var(--mind);opacity:1}
+@media(max-width:860px){.hrow{grid-template-columns:1fr}.hhead span{display:none}.idea{grid-template-columns:1fr}.idea .so,.idea .two{grid-column:1}}`;

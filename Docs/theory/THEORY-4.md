@@ -48,6 +48,8 @@ What the 39 clocks teach. The first point was fixed as a question before the sco
 
 **A good fit to the past tells little.** The growth curve that fits the whole past of the seas best foretells it worst. Twice the ceiling law fitted the bacteria better than the law without a ceiling; both times they went past the ceiling.
 
+*Tried afterwards on 5,801 lines of thirteen kinds ([knobs.py](../../Tools/laws/clock/knobs.py)), with curves of one to eight numbers to set:* eight always lay nearest to the 20 years that set them, and always foretold the next ten worst; one or two did best in 12 kinds of 13. Akaike's rule, that every number must pay for itself, keeps its word for years *between* the known ones: on rivers a curve of six numbers missed them 1.30 times as far as those that set it, 1.36 was said. For the years *after* it takes too many numbers, because later years are not drawn from the same pot.
+
 **Near by, memory; far ahead, limits and classes.** The lead of laws that remember melts with distance: spots on the Sun, lynx. The lead of laws that know a wall, a balance or a class grows with it: the Earth's warmth (up to thirty years), things in every home, the income of lands, who stays in office, which democracies last. Against it: ice ages, where the known path of the Earth helps most near by, because how the ice answers is only half known.
 
 **What is used up turns a curve round.** Only a law that keeps count of what is gone could foretell a turn: boys who had the fever, children who had measles, sugar in the flask. A curve cannot see it. The reindeer starved because the lichen was gone, and nobody had counted lichen.

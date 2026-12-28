@@ -1,4 +1,4 @@
-"""The data of the page "39 old clocks" (Docs/theory/clocks), taken from what the app shows: nothing is reckoned here.
+"""The data of the page "39 old clocks" (Docs/theory/clocks), taken from what the app shows and from knobs.json: nothing is reckoned here.
 
     python3 Tools/laws/clock/page.py            writes Docs/theory/clocks/data.js
     python3 Tools/laws/clock/page.py --check    says whether it is as it would be written
@@ -35,7 +35,8 @@ def text():
     row = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
     lines = ["// written by Tools/laws/clock/page.py", "window.TIERS = %s;" % row(clocks["tiers"]), "window.CLOCKS = ["]
     lines += [row(clock(c)) + "," for c in clocks["cases"]]
-    lines += ["];", "window.TODAY = {"]
+    knobs = json.loads((pathlib.Path(__file__).resolve().parent / "knobs.json").read_text(encoding="utf-8"))
+    lines += ["];", "window.KNOBS = %s;" % row(knobs["middle"]), "window.TODAY = {"]
     lines += ["%s: %s," % (k, row(v)) for k, v in today.items() if not isinstance(v, list)]
     for k, v in today.items():
         if isinstance(v, list):

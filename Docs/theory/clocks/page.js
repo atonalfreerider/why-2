@@ -147,6 +147,32 @@ const share = c => `<p class="small">${esc(c.counted)} ${esc(c.after)}, of a hun
 /** How far off each law was, by how far it looked ahead. */
 const miss = c => { const top = Math.max(...c.rows.flatMap(r => r.at.map(a => a[2]))); return `<p class="small">How far off, by how far ahead one asks (${esc(c.unit)})</p>` + c.rows[0].at.map((a, k) => `<div class="pair"><b>${esc(a[0])} ahead</b>${[...c.rows].sort((p, q) => p.at[k][2] - q.at[k][2]).map((r, n) => `<div class="of${n ? '' : ' said'}" style="grid-template-columns:minmax(7rem,13rem) minmax(0,1fr) 6.5rem"><span>${esc(r.name)}</span><i style="width:${r.at[k][2] / top * 100}%;${n ? 'background:var(--hush)' : ''}"></i><small>${esc(r.at[k][1])}</small></div>`).join('')}</div>`).join(''); };
 
+// ------------------------------------------------------------------ what one more number costs
+
+/** The same curves on the years that set them, and on the ten years after. */
+function knobs() {
+  const box = $('knobs'), W = Math.min(box.clientWidth, 860), small = W < 560, H = small ? 280 : 330, right = small ? 14 : 214, left = 46;
+  const X = k => left + 14 + k * (W - right - left - 28) / 7, Y = v => 22 + (3 - Math.log10(v)) * (H - 66) / 3.7;
+  const rows = [['later', 'the ten years after', 'var(--ink)', 3.2], ['set', 'the 20 years that set it', 'var(--hush)', 3.2]];
+  let s = [1, 10, 100, 1000].map(v => `<line x1="${left}" x2="${W - right}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${left - 8}" y="${Y(v) + 4}" text-anchor="end">${v.toLocaleString('en-GB')}</text>`).join('');
+  s += KNOBS.set.map((_, k) => `<text x="${X(k)}" y="${H - 24}" text-anchor="middle">${k + 1}</text>`).join('') + `<text x="${X(0) - 6}" y="${H - 5}">numbers that may be set</text>`;
+  for (const [key, name, colour, width] of rows) {
+    const at = KNOBS[key];
+    s += `<path d="${at.map((v, k) => `${k ? 'L' : 'M'}${X(k).toFixed(1)} ${Y(v).toFixed(1)}`).join('')}" fill="none" stroke="${colour}" stroke-width="${width}" stroke-linejoin="round"/>`;
+    s += small ? '' : `<text class="${key === 'later' ? 'strong' : 'ink'}" x="${W - right + 8}" y="${Y(at[7]) + 4}">${name}</text>`;
+  }
+  s += `<line id="pin" y1="16" y2="${H - 40}" stroke="var(--hush)" stroke-dasharray="3 4" visibility="hidden"/>`;
+  box.innerHTML = `<svg height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:${W}px" role="img" aria-label="With one number a curve misses the ten years after by ${KNOBS.later[0].toFixed(1)}, with two by ${KNOBS.later[1].toFixed(1)}, with eight by ${Math.round(KNOBS.later[7])}; the 20 years that set it by ${KNOBS.set[0].toFixed(1)}, ${KNOBS.set[1].toFixed(1)} and ${KNOBS.set[7].toFixed(1)}">${s}</svg>`
+    + (small ? `<div class="key">${rows.map(r => `<span><i style="background:${r[2]}"></i>${r[1]}</span>`).join('')}</div>` : '');
+  const svg = box.firstChild, pin = svg.querySelector('#pin'), n = v => v < 10 ? v.toFixed(1) : Math.round(v);
+  svg.onpointermove = e => {
+    const k = Math.max(0, Math.min(7, Math.round((e.clientX - svg.getBoundingClientRect().left - left - 14) / ((W - right - left - 28) / 7))));
+    pin.setAttribute('x1', X(k)), pin.setAttribute('x2', X(k)), pin.setAttribute('visibility', 'visible');
+    say(e, `${k + 1} ${k ? 'numbers' : 'number'} to set\nthe 20 years that set it: ${n(KNOBS.set[k])}\nthe ten years after: ${n(KNOBS.later[k])}`);
+  };
+  svg.onpointerleave = () => { hush(); pin.setAttribute('visibility', 'hidden'); };
+}
+
 // ------------------------------------------------------------------ the clock at today
 
 let group = 0, date = 1, who = null;
@@ -190,7 +216,7 @@ table('firms', ['Firm', 'Sales now', 'One year on', 'Three years on', 'Keeps of 
 const fromHash = () => CLOCKS.findIndex(c => c.id === location.hash.slice(1));
 addEventListener('hashchange', () => { const i = fromHash(); if (i >= 0 && i !== picked) open(i); });
 let width = 0;
-new ResizeObserver(() => { const w = $('shelves').clientWidth; if (w !== width) { width = w; shelves(); plot(); } }).observe($('shelves'));
+new ResizeObserver(() => { const w = $('shelves').clientWidth; if (w !== width) { width = w; shelves(); plot(); knobs(); } }).observe($('shelves'));
 const asked = fromHash();
 open(asked >= 0 ? asked : picked);
 date = TODAY.groups[0].dates.length - 1;

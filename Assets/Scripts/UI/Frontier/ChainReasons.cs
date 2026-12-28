@@ -1335,8 +1335,8 @@ namespace Why.UI
         /// <summary>Under the name of what the pointer is over what that does: known without a click.</summary>
         void PointerLine(float dt)
         {
-            Pick on = FrontierMode.Now == Mode.Why && FrontierHud.Shown && ChainState.Net != null && ChainState.Shock == null && !PointerInput.Pressed ? FrontierPicks.Hovered : null;
-            ChainNet.Node n = on != null && !ReferenceEquals(on, FrontierState.Picked) ? on.Data as ChainNet.Node : null;
+            Pick on = FrontierMode.Now == Mode.Why && FrontierHud.Shown && ChainState.Net != null && ChainState.Shock == null && !PointerInput.Pressed && !FrontierPointer.Carried ? FrontierPicks.Hovered : null;
+            ChainNet.Node n = on != null && !ReferenceEquals(on, FrontierState.Picked) && on.Named?.Invoke() != true ? on.Data as ChainNet.Node : null;
             if (n != null && (!ReferenceEquals(on, hovered) || hoveredIn != ChainState.Net.Now))
             {
                 hovered = on;

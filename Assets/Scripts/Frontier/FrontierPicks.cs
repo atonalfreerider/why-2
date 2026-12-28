@@ -127,10 +127,16 @@ namespace Why.Frontier
         /// <summary>Closer than this (camera distance) single people can be picked.</summary>
         public const float PeopleFrom = 0.012f;
 
+        /// <summary>
+        /// The camera has flown and the pointer has not moved since: whatever came to lie under it was not pointed at, and says nothing.
+        /// A click still picks it.
+        /// </summary>
+        internal static bool Carried { get; private set; }
+
         GraphRoot root;
         float lastClick = -1;
         Pick lastPick;
-        Vector2 pressed;
+        Vector2 pressed, rested;
         /// <summary>The button went down in the picture; and a law's card stood open then: a click beside it only closes the card.</summary>
         bool down, beside;
 
@@ -161,6 +167,8 @@ namespace Why.Frontier
             }
 
             Vector2 at = mouse.position.ReadValue();
+            if (root.Rig.Flying) (Carried, rested) = (true, at);
+            else if (Carried && (at - rested).sqrMagnitude > 16) Carried = false;
             bool overUi = HudKit.PointerOverUi();
             FrontierPicks.Hovered = !FrontierRoot.Here || overUi || mouse.rightButton.isPressed ? null : Under(at);
             if (mouse.leftButton.wasPressedThisFrame)

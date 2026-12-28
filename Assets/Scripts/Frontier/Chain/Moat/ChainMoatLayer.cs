@@ -75,7 +75,7 @@ namespace Why.Frontier
                 if (Mathf.Abs(seen - c.Rows) > 0.01f) Debug.LogError($"[Why] {n.id} has a moat of {c.Rows} years and {seen} rings");
                 c.Pick = new Pick
                 {
-                    Kind = ChainMoat.Kind, Id = n.id, Name = n.name, Data = n, Reach = () => 0.5f * (MoatRings.Outer(c.Form) - c.Form.Inner) + c.Form.Step,
+                    Kind = ChainMoat.Kind, Id = n.id, Name = n.name, Data = n, Reach = () => 0.5f * (MoatRings.Outer(c.Form) - c.Form.Inner) + c.Form.Step, Named = () => ChainLayer.Quiet(n.Index),
                     Stand = () => ChainRoot.ToWorld(MoatRings.Place(c.Form, 0.5f * (MoatRings.Rings(c.Form.Years) - 1), -0.5f * Mathf.PI))
                 };
                 c.Form = new MoatRings.Shape

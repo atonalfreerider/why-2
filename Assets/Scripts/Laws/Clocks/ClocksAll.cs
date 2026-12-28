@@ -206,10 +206,11 @@ namespace Why.Laws
         List<Rect> Names(Band[] bands, bool tall)
         {
             List<Rect> named = new List<Rect>();
-            List<Rect> taken = new List<Rect>();
+            List<Rect> taken = new List<Rect>(), said = new List<Rect>();
             float w = plateSize.x, h = plateSize.y;
             foreach (Vector2 p in plates) taken.Add(new Rect(p.x - 0.5f * w, p.y - 0.5f * h, w, h));
-            for (int i = 0; i < allWords.Count; i++) taken.Add(ClockWords.Box(allWords[i]));
+            for (int i = 0; i < allWords.Count; i++) said.Add(ClockWords.Box(allWords[i]));
+            taken.AddRange(said);
             float across = UiFactory.CanvasSize.x;
             foreach (Band b in bands)
             {
@@ -271,13 +272,13 @@ namespace Why.Laws
                         }
                         else
                         {
-                            // the line to it runs through no other plate and no name
+                            // the line to it runs through no other plate, no name and no other words
                             bool clear = true;
                             for (int s = 1; s < 20 && clear; s++)
                             {
                                 Vector2 q = Vector2.Lerp(p, end, s / 20f);
                                 if (Mathf.Abs(q.x - p.x) <= 0.5f * w && Mathf.Abs(q.y - p.y) <= 0.5f * h) continue;
-                                clear = !named.Exists(r => r.Contains(q));
+                                clear = !named.Exists(r => r.Contains(q)) && !said.Exists(r => r.Contains(q));
                                 for (int k = 0; k < plates.Count && clear; k++)
                                     clear = k == at || Mathf.Abs(q.x - plates[k].x) > 0.5f * w || Mathf.Abs(q.y - plates[k].y) > 0.5f * h;
                             }

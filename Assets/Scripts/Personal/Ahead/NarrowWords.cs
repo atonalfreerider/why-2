@@ -115,6 +115,9 @@ namespace Why.Personal
             }
         }
 
+        /// <summary>Their picture is taken away.</summary>
+        public void Drop() => UnityEngine.Object.Destroy(canvas.gameObject);
+
         /// <summary>How much of the words is seen, 0 to 1.</summary>
         public float Seen => seen.alpha;
 

@@ -20,6 +20,8 @@ node Tools/personal/test.mjs                                               24 te
 | `analyze.py` | older, for the picture "How you came here": reads a folder of one's own texts into `~/.why-personal/profile.json`. It writes only what is told there, keeps a file that lay there beside the new one, and sends nothing to anyone unless it is started with `--ask-jev` |
 | `ahead.mjs` | what the app draws: each way with a hundred single lives at eleven dates, and the ring of narrow places (`page.ring`). `Assets/Resources/Data/personal/sample-ahead.json` is made with it from `sample.json` |
 
+**In the app** the scene "Your life" opens `~/.why-personal/profile.json` and the `ahead.json` beside it by itself. Under "Earlier drawing", tab "Narrate", another file can be opened while the scene runs, or a story typed in: all four pictures then show that life. An `ahead.json` in the same folder comes with a file that is called `profile.json`; without one the ways ahead say that nothing is worked out yet.
+
 The counted numbers come from [what became of those who tried](../laws/ways/README.md). Two were set so that lives come out as others' did: how far products lie apart (17 of 100 above 1,000 dollars a month, 5 above 10,000) and how many new people one meets in an hour (at most 20 of 100 who help firms full time take in 100,000 dollars a year). `test.mjs` holds the engine to both.
 
 **What it cannot do.** It knows nothing of joy, family or meaning; it leaves out shares, houses and coins; nobody has counted how many of those who know one say yes. It is no advice on investments, law or health.

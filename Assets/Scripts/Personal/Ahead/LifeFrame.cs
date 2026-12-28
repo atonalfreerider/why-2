@@ -134,11 +134,10 @@ namespace Why.Personal
                 LifeDesk.Ahead = null;
                 shown = (LifePicture)(-1);
             });
-            // for pictures of what is said when an own file is there and cannot be read, or the earlier drawing was given another
+            // for pictures of what is said when an own file is there and cannot be read
             FrontierShots.Setting("unread", word =>
             {
                 if (word == "profile") LifeDesk.Past.Unreadable = true;
-                else if (word == "other") LifeDesk.Other = true;
                 else
                 {
                     LifeDesk.Ahead = null;
@@ -151,9 +150,7 @@ namespace Why.Personal
             FrontierShots.Setting("told", word =>
             {
                 if (word != "bare" || !PersonalProfile.Pictured || !LifeDesk.Past.IsSample) return;
-                LifeDesk.Past = LifeDesk.Past.Bare();
-                PersonalCausalityLayer.Instance?.SetProfile(LifeDesk.Past);
-                shown = (LifePicture)(-1);
+                PersonalCausalityLayer.Instance?.SetProfile(LifeDesk.Past.Bare());
             });
             FrontierShots.Setting("card", word =>
             {
@@ -259,7 +256,7 @@ namespace Why.Personal
             bool ready = view != null && view.Ready;
             string[] now = ready ? view.Dates : null;
             Vector2 size = ((RectTransform)canvas.transform).rect.size;
-            if (picture != shown || layout != ScreenLayout.Version || now != dates || size.x != laidOutWide)
+            if (picture != shown || layout != ScreenLayout.Version || now != dates || size.x != laidOutWide || whose != LifeDesk.Past || worked != LifeDesk.Ahead)
             {
                 bool first = shown < 0 || layout != ScreenLayout.Version;
                 // another picture: its heading and its line come up anew, the rest of the frame stays
@@ -267,6 +264,8 @@ namespace Why.Personal
                 shown = picture;
                 layout = ScreenLayout.Version;
                 dates = now;
+                whose = LifeDesk.Past;
+                worked = LifeDesk.Ahead;
                 Lay(size, view, mine, ready);
                 if (first) underline.anchoredPosition = new Vector2(underlineX, underline.anchoredPosition.y);
             }
@@ -295,6 +294,10 @@ namespace Why.Personal
         }
 
         float laidOutWide, knobShown, fresh = 1;
+
+        /// <summary>The life it was laid out for: with another one every word may be another.</summary>
+        PersonalProfile whose;
+        AheadBook worked;
 
         void Lay(Vector2 size, ILifeView view, bool mine, bool ready)
         {
@@ -378,7 +381,8 @@ namespace Why.Personal
 
             // where nothing is worked out, or an own file is there that cannot be read: one sentence in place of the roads
             nothing.text = LifeDesk.AheadUnreadable ? "Your ahead.json could not be read."
-                : LifeDesk.Ahead != null && LifeDesk.Picture == LifePicture.Narrow ? "This file names no narrow places." : "Nothing is worked out yet for this file.";
+                : LifeDesk.Ahead != null && LifeDesk.Picture == LifePicture.Narrow ? "This file names no narrow places."
+                : LifeDesk.Past != null && LifeDesk.Past.Typed ? "Nothing is worked out yet for this story." : "Nothing is worked out yet for this file.";
             how.text = "Tools/personal/README.md says how.";
             bool bare = !ready && (LifeDesk.Picture == LifePicture.Ways || LifeDesk.Picture == LifePicture.Narrow);
             nothing.enabled = how.enabled = bare;
@@ -438,7 +442,6 @@ namespace Why.Personal
                 text = past.Unreadable ? "Your profile.json could not be read.\n" + name + ", shown instead, does not exist." : name + " does not exist.";
             }
 
-            if (LifeDesk.Other) text += (text.Length > 0 ? "\n" : "") + "Another file changes the earlier drawing only.";
             return text;
         }
 

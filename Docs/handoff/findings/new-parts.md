@@ -52,11 +52,10 @@ Nobody has tried these: a real phone, a finger, a headset, a stranger. Upright w
 
 Your life:
 
-1. **Another file while the scene runs** (read): only the earlier drawing follows; the three new pictures keep the life the scene began with, and the drawer says so. **Do:** build the three layers anew when the file changes. **Where:** `PersonalCausalityLayer.SetProfile`, `LifeDesk.Other`.
-2. Two names, "old colleagues" and "the climbing hall", have no room upright and at 1024 x 768 (small; seen).
-3. "How you came here" leaves the upper half of a wide screen empty (small; seen).
-4. While one way changes into another, words lie over a plate for less than a second (small; seen).
-5. **No hand has pressed "Save", "Load" and "Analyze"** since they were mended. A list of pictures pressed them, with a made-up story typed in, and the tests say that they keep the whole file. With a life of one's own the scene was run, but no picture was taken, by the rule.
+1. Two names, "old colleagues" and "the climbing hall", have no room upright and at 1024 x 768 (small; seen).
+2. "How you came here" leaves the upper half of a wide screen empty (small; seen).
+3. While one way changes into another, words lie over a plate for less than a second (small; seen).
+4. **No hand has pressed "Save", "Load" and "Analyze"** since they were mended. A list of pictures pressed them, with a made-up story typed in, and the tests say that they keep the whole file. With a life of one's own the scene was run, but no picture was taken, by the rule.
 
 The older economy scene has heads and plates now where bodies stood; its other views are as they were:
 

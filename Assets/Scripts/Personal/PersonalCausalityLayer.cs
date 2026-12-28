@@ -121,12 +121,11 @@ namespace Why.Personal
             }
         }
 
-        /// <summary>Swaps the active personal profile at runtime (e.g. from the Narrate / Load UI) and rebuilds the 3D scene.</summary>
+        /// <summary>Opens another life while the scene runs (the drawer's Narrate tab): this drawing is built anew, and the pictures round the head when they are next seen.</summary>
         public void SetProfile(PersonalProfile profile)
         {
             if (profile == null) return;
-            // the pictures round the head are not built anew: the frame says that they still show the first
-            LifeDesk.Other = LifeDesk.Past != null && !profile.Same(LifeDesk.Past);
+            LifeStage.Instance?.Take(profile);
             ActiveProfile = profile;
             Rebuild();
             ProfileChanged?.Invoke(profile);

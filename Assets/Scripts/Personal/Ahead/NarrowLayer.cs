@@ -22,6 +22,7 @@ namespace Why.Personal
         static readonly int PlaceId = Shader.PropertyToID("_NwPlace"), NowId = Shader.PropertyToID("_NwNow"), RingId = Shader.PropertyToID("_NwRing"),
             ThereId = Shader.PropertyToID("_NwThere"), FootId = Shader.PropertyToID("_NwFoot");
 
+        AheadBook book;
         AheadBook.Place[] places;
         NarrowShape shape;
         NarrowMesh.Blades blades;
@@ -79,6 +80,7 @@ namespace Why.Personal
         public void Open()
         {
             isOpen = true;
+            Look();
             if (!Ready) return;
             if (built == null) Build();
             built.gameObject.SetActive(true);
@@ -141,21 +143,54 @@ namespace Why.Personal
         public override void Upload(GraphContext ctx)
         {
             LifeDesk.Stand(LifePicture.Narrow, this);
-            if (Ready)
-            {
-                places = LifeDesk.Ahead.narrow;
-                int years = 0;
-                foreach (AheadBook.Place p in places) years = Mathf.Max(years, p.open.Length);
-                dates = new string[Mathf.Max(1, years)];
-                for (int i = 0; i < dates.Length; i++) dates[i] = (LifeDesk.Ahead.start + i).ToString(CultureInfo.InvariantCulture);
-            }
-
+            Look();
             FrontierShots.Setting("year", v => Snap(float.Parse(v, CultureInfo.InvariantCulture)));
             FrontierShots.Setting("place", v => Pick(v == "none" ? -1 : int.Parse(v, CultureInfo.InvariantCulture)));
             FrontierShots.Setting("unfold", v => words?.Unfold(v != "0"));
             FrontierShots.Setting("rerun", v => Restart());
             FrontierShots.Setting("throat", v => Near(int.Parse(v, CultureInfo.InvariantCulture)));
         }
+
+        /// <summary>Whose narrow places these are: with another life those of the last one go, and its own are built when they are next seen.</summary>
+        void Look()
+        {
+            if (book == LifeDesk.Ahead) return;
+            Drop();
+            book = LifeDesk.Ahead;
+            places = Ready ? book.narrow : null;
+            dates = null;
+            if (places == null) return;
+            int years = 0;
+            foreach (AheadBook.Place p in places) years = Mathf.Max(years, p.open.Length);
+            dates = new string[Mathf.Max(1, years)];
+            for (int i = 0; i < dates.Length; i++) dates[i] = (book.start + i).ToString(CultureInfo.InvariantCulture);
+        }
+
+        void Drop()
+        {
+            if (built == null) return;
+            foreach (MeshRenderer r in built.GetComponentsInChildren<MeshRenderer>(true))
+            {
+                Destroy(r.GetComponent<MeshFilter>().sharedMesh);
+                Destroy(r.sharedMaterial);
+            }
+
+            Destroy(built.gameObject);
+            words.Drop();
+            built = null;
+            words = null;
+            shape = null;
+            picked = hovered = -1;
+            leaned = arriving = running = pressed = false;
+            at = goal = clock = there = 0;
+            calm = 1;
+            System.Array.Clear(phase, 0, phase.Length);
+            System.Array.Clear(lift, 0, lift.Length);
+            System.Array.Clear(arrived, 0, arrived.Length);
+            if (LifeDesk.Head != null) LifeDesk.Head.Bright = LifeDesk.Head.MindBright = 1;
+        }
+
+        void OnDestroy() => Drop();
 
         void Build()
         {
@@ -176,7 +211,7 @@ namespace Why.Personal
             Stand("Jets", NarrowMesh.Jets(shape.Count, phone ? 12 : 18), "Why/LfNarrowJet");
             Vector3 neck = head != null && head.Shape != null ? head.World(head.Shape.Neck) : new Vector3(0, -9, 0);
             Stand("Roots", NarrowMesh.Roots(shape, places, neck), "Why/LfNarrowRoot");
-            words = new NarrowWords(transform, shape, places, LifeDesk.Ahead.start, Pick, neck);
+            words = new NarrowWords(transform, shape, places, book.start, Pick, neck);
         }
 
         void Stand(string name, Mesh mesh, string shader)
@@ -307,6 +342,8 @@ namespace Why.Personal
 
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
+            Look();
+            if (isOpen && built == null && Ready) Open();
             if (built == null || !built.gameObject.activeSelf) return;
             float dt = GraphTime.Delta;
             there = Mathf.MoveTowards(there, isOpen ? 1 : 0, dt / (isOpen ? 1.6f : 0.8f));

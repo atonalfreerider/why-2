@@ -359,7 +359,7 @@ A picture of "What next" that is no river stands on the river's stage: it implem
 ## One's own life (`Assets/Scripts/Personal/Ahead`)
 
 The scene `personal` shows four pictures (`LifePicture`: ways ahead, narrow places, how one came here, and the drawing of November 2026). `LifeStage` reads whose
-life it is and lays it on `LifeDesk`; one layer for each picture draws from there. The sixty months ahead are computed outside the app
+life it is and lays it on `LifeDesk`; one layer for each picture draws from there. When another life is opened while the scene runs, `LifeStage.Take` lays that one there, and each layer builds itself anew. The sixty months ahead are computed outside the app
 ([Tools/personal](../Tools/personal/README.md)) into `~/.why-personal/ahead.json`, or shown for a person who does not exist (`Data/personal/sample-ahead.json`).
 **`PersonalProfile.Pictured` decides whether a file of one's own may be opened at all**: never in a run that takes pictures. Every new reader of such a file asks there first.
 

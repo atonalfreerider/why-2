@@ -58,17 +58,14 @@ namespace Why.Personal
 
         static readonly ILifeView[] views = new ILifeView[4];
 
-        /// <summary>The coming years; null while there is an own profile and nothing was worked out for it.</summary>
+        /// <summary>The coming years; null while there is an own profile and nothing was worked out for it. With another life there is another book: a picture that still shows the last one builds itself anew.</summary>
         public static AheadBook Ahead { get; internal set; }
 
-        /// <summary>The chapters behind it.</summary>
+        /// <summary>The chapters behind it, of the life that is open now.</summary>
         public static PersonalProfile Past { get; internal set; }
 
         /// <summary>An own book of the years ahead was there and could not be read.</summary>
         public static bool AheadUnreadable { get; internal set; }
-
-        /// <summary>The earlier drawing was given another life since; the three pictures still show the one they started with.</summary>
-        public static bool Other { get; internal set; }
 
         /// <summary>The one head all pictures stand round: its brow, its mind and its neck are places in the world.</summary>
         public static Head Head { get; internal set; }
@@ -108,7 +105,7 @@ namespace Why.Personal
             // nobody's life stays in memory after its scene was left
             Past = null;
             Ahead = null;
-            AheadUnreadable = Other = false;
+            AheadUnreadable = false;
             Picture = LifePicture.Ways;
             Changed = null;
         }

@@ -171,6 +171,23 @@ namespace Why.Personal
         public static string[] Paths() => PersonalProfile.LocalCandidatePaths("ahead.json", "-personalahead");
 
         /// <summary>
+        /// Where the book of a life may lie that is opened while the scene runs: beside it, where a folder holds one life (profile.json and
+        /// ahead.json); for the life the app finds by itself also where it looks for the book by itself. One typed in has none. Any thread.
+        /// </summary>
+        /// <param name="lives">Where the app looks for a life by itself, and <paramref name="books"/> for its book.</param>
+        public static string[] PathsFor(PersonalProfile life, string[] lives, string[] books)
+        {
+            if (life.IsSample || life.Typed || string.IsNullOrEmpty(life.SourcePath)) return Array.Empty<string>();
+            string at = Path.GetFullPath(life.SourcePath);
+            string[] own = Array.Exists(lives, path => Path.GetFullPath(path) == at) ? books : Array.Empty<string>();
+            if (Path.GetFileName(at) != "profile.json") return own;
+            var all = new string[own.Length + 1];
+            all[0] = Path.Combine(Path.GetDirectoryName(at) ?? "", "ahead.json");
+            own.CopyTo(all, 1);
+            return all;
+        }
+
+        /// <summary>
         /// The person's own book beside an own profile, the made-up one beside the made-up profile, for a made-up life never stands beside a
         /// real one; null for an own profile without a book. Where a file lies says whose it is, not what it says of itself. Any thread.
         /// </summary>

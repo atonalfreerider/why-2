@@ -536,7 +536,7 @@ namespace Why.Personal
             var loadSampleBtn = UiFactory.Button(parent, "LoadSample", "Load Fictional Sample", 11, () =>
             {
                 PersonalCausalityLayer.Instance?.SetProfile(PersonalProfile.LoadActive(forceSample: true));
-                statusText.text = "Loaded fictional sample profile." + (Unmapped ? " The boxes keep what you typed." : "") + Elsewhere();
+                statusText.text = "Loaded fictional sample profile." + (Unmapped ? " The boxes keep what you typed." : "") + YearsAhead();
             });
             Place((RectTransform)loadSampleBtn.transform, 216, y, 206, 26);
             y += 34;
@@ -622,7 +622,7 @@ namespace Why.Personal
             PersonalCausalityLayer.Instance?.SetProfile(p);
             string whose = p.Identity.DisplayName.Length > 0 ? $"'{p.Identity.DisplayName}'" : "your story";
             statusText.text = $"Mapped {whose} ({p.Timeline.Count} chapters) into 3D!" +
-                              (unread.Count > 0 ? " Not read: " + string.Join(", ", unread) + ". Write 95000, 95k or 1.2m." : "") + Elsewhere();
+                              (unread.Count > 0 ? " Not read: " + string.Join(", ", unread) + ". Write 95000, 95k or 1.2m." : "") + YearsAhead();
             // what could not be read is said here, beside its box
             if (unread.Count == 0) SelectTab(0);
         }
@@ -651,8 +651,9 @@ namespace Why.Personal
             }
         }
 
-        /// <summary>The three pictures round the head keep the life the scene started with; the drawer says so.</summary>
-        static string Elsewhere() => LifeDesk.Other ? " Only this earlier drawing changes." : "";
+        /// <summary>Of a life without a book of the years ahead two of the pictures have nothing to show: that is said where it is opened.</summary>
+        static string YearsAhead() => LifeDesk.AheadUnreadable ? " Its ahead.json could not be read."
+            : LifeDesk.Ahead == null ? " Its years ahead are not worked out yet." : "";
 
         void LoadFromCustomPath()
         {
@@ -665,7 +666,7 @@ namespace Why.Personal
             }
             PersonalCausalityLayer.Instance?.SetProfile(loaded);
             statusText.text = (loaded.Identity.DisplayName.Length > 0 ? "Loaded offline profile: " + loaded.Identity.DisplayName + "." : "Loaded the offline profile.") +
-                              (Unmapped ? " The boxes keep what you typed." : "") + Elsewhere();
+                              (Unmapped ? " The boxes keep what you typed." : "") + YearsAhead();
             SelectTab(0);
         }
 

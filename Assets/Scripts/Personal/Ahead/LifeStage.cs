@@ -12,7 +12,11 @@ namespace Why.Personal
     [GraphScenes(GraphScene.Personal)]
     public sealed class LifeStage : GraphLayer
     {
+        public static LifeStage Instance { get; private set; }
+
         string[] pastPaths, aheadPaths;
+        /// <summary>The text of the made-up person's years ahead.</summary>
+        string madeUp;
         Head head;
         bool begun;
 
@@ -23,6 +27,7 @@ namespace Why.Personal
 
         void Awake()
         {
+            Instance = this;
             LifeDesk.Clear();
             pastPaths = PersonalProfile.LocalCandidatePaths();
             aheadPaths = AheadBook.Paths();
@@ -52,9 +57,18 @@ namespace Why.Personal
 
         public override void Prepare(GraphContext ctx)
         {
+            madeUp = ctx.Text(AheadBook.SamplePath);
             LifeDesk.Past = PersonalProfile.LoadActive(pastPaths, ctx.Text(PersonalProfile.SampleResourcePath));
-            LifeDesk.Ahead = AheadBook.Load(aheadPaths, LifeDesk.Past.IsSample, ctx.Text(AheadBook.SamplePath), out bool unreadable);
+            LifeDesk.Ahead = AheadBook.Load(aheadPaths, LifeDesk.Past.IsSample, madeUp, out bool unreadable);
             LifeDesk.AheadUnreadable = unreadable;
+        }
+
+        /// <summary>Another life is opened while the scene runs (the drawer's Narrate tab), with its own years ahead or none: from now on every picture shows it. Main thread.</summary>
+        public void Take(PersonalProfile life)
+        {
+            LifeDesk.Ahead = AheadBook.Load(AheadBook.PathsFor(life, pastPaths, aheadPaths), life.IsSample, madeUp, out bool unreadable);
+            LifeDesk.AheadUnreadable = unreadable;
+            LifeDesk.Past = life;
         }
 
         public override void Upload(GraphContext ctx)
@@ -102,6 +116,7 @@ namespace Why.Personal
         void OnDestroy()
         {
             if (hushed) Hush(false);
+            if (Instance == this) Instance = null;
             LifeDesk.Clear();
         }
     }

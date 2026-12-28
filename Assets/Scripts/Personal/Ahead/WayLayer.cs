@@ -118,6 +118,7 @@ namespace Why.Personal
         public void Open()
         {
             open = true;
+            if (built && book != LifeDesk.Ahead) Drop();
             if (!Ready) return;
             if (!built) Build();
             reveal = 0;
@@ -216,6 +217,25 @@ namespace Why.Personal
             BuildWords();
             Arrange();
             Launch();
+        }
+
+        /// <summary>Another life is open: these roads go, and its own are built when they are next seen.</summary>
+        void Drop()
+        {
+            Destroy(stage.gameObject);
+            Destroy(canvas.gameObject);
+            OnDestroy();
+            stage = null;
+            canvas = null;
+            card = null;
+            map = null;
+            built = going = swinging = false;
+            mix = 1;
+            date = emerge = rest = gone = heldFor = swung = swungFrom = aside = lifted = 0;
+            held = float.NaN;
+            highest = float.MinValue;
+            hover = labelHover = writtenDate = writtenWay = seenCamera = layout = -1;
+            wordsDirty = true;
         }
 
         /// <summary>The screen has another shape: everything is laid anew.</summary>
@@ -324,6 +344,7 @@ namespace Why.Personal
 
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
+            if (built && book != LifeDesk.Ahead) Drop();
             if (!open)
             {
                 Leave(GraphTime.Delta);

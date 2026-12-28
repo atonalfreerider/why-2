@@ -230,6 +230,31 @@ namespace Why.Tests
             ""motives"":{""dominantFears"":[""being alone""],""dominantDesires"":[""a garden""]},
             ""calendarActivity"":[{""year"":2019,""eventCount"":3}],""jevMeta"":{""model"":""m""},""ofMyOwn"":{""kept"":true}}";
 
+        /// <summary>A life opened while the scene runs finds its own years ahead, never those of another.</summary>
+        [Test]
+        public void AnOpenedLifeFindsOnlyItsOwnYearsAhead()
+        {
+            string home = Path.Combine(Path.GetTempPath(), "why-home"), other = Path.Combine(Path.GetTempPath(), "why-other");
+            string[] lives = { Path.Combine(home, "profile.json") }, books = { Path.Combine(home, "ahead.json"), Path.Combine(home, "more", "ahead.json") };
+            PersonalProfile At(string folder, string file, bool madeUp = false)
+            {
+                PersonalProfile p = PersonalProfile.Parse(BareFile);
+                p.IsSample = madeUp;
+                p.SourcePath = Path.Combine(folder, file);
+                return p;
+            }
+
+            CollectionAssert.AreEqual(new[] { Path.Combine(other, "ahead.json") }, AheadBook.PathsFor(At(other, "profile.json"), lives, books));
+            // the life the app finds by itself: beside it first, then wherever the app looks
+            string[] own = AheadBook.PathsFor(At(home, "profile.json"), lives, books);
+            Assert.AreEqual(3, own.Length);
+            Assert.AreEqual(Path.Combine(home, "ahead.json"), own[0]);
+            // a second life in the same folder: the book there is not its own
+            CollectionAssert.IsEmpty(AheadBook.PathsFor(At(home, "friend.json"), lives, books));
+            CollectionAssert.IsEmpty(AheadBook.PathsFor(At(home, "profile.json", true), lives, books));
+            CollectionAssert.IsEmpty(AheadBook.PathsFor(PersonalProfile.BuildFromNarrative("Nobody Atall", null, null, null, null, null, "In 2010 I moved."), lives, books));
+        }
+
         [Test]
         public void NothingToldIsCalledNotToldAndSavingLosesNothing()
         {

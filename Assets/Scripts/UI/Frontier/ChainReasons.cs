@@ -1287,7 +1287,9 @@ namespace Why.UI
                 y = levelAt = Mathf.Round(p.y);
                 // where its words would lie on the line that says who works there, they begin under that line
                 float door = size.y - PersonDoor.Foot;
-                if (!upright && PersonDoor.Foot > 0 && y + 6 + over.rectTransform.sizeDelta.y > door && y - 7 - under.rectTransform.sizeDelta.y < door + 26) y = Mathf.Round(door - over.rectTransform.sizeDelta.y - 10);
+                // upright that line runs from the left edge as this one does: there the rule itself keeps out from under it too
+                float stands = !upright || above ? over.rectTransform.sizeDelta.y : 0;
+                if (PersonDoor.Foot > 0 && y + 6 + stands > door && y - 7 - under.rectTransform.sizeDelta.y < door + 26) y = Mathf.Round(door - stands - 10);
                 x1 = p.x - Mathf.Max(reach + nameWide + 28, upright ? 50 : 130);
                 float room = Mathf.Max(over.rectTransform.sizeDelta.x, under.rectTransform.sizeDelta.x);
                 x0 = upright ? HudKit.PortraitMargin : HudKit.Margin;

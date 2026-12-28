@@ -248,6 +248,8 @@ namespace Why.Frontier
             pointed = Add(17, 8.8f, TextAlignmentOptions.Center, Bright, null);
             other = Add(15, 8.0f, TextAlignmentOptions.Center, Quiet, null);
             together = Add(15, 8.1f, TextAlignmentOptions.Center, Bright, null);
+            // these two lie over what else is in the picture, the river, the golden ring, the roads: a dark ground keeps them read
+            say.Plate = helpers.Plate = together.Plate = new Color(0.012f, 0.016f, 0.028f, 0.86f);
             madeOne = Add(16, 8.3f, TextAlignmentOptions.Center, Bright, null);
             madeMany = Add(15, 8.0f, TextAlignmentOptions.Center, Quiet, null);
             labels.Replace(this, all);
@@ -297,7 +299,9 @@ namespace Why.Frontier
 
             float size = s.SizePx, wide = PersonWords.Broad(text, size), out_ = reach * PersonRoot.PixelsPerMetre(of) / LabelSystem.UiScale;
             Vector2 p = PersonRoot.Seen(of);
-            Vector2 at = PersonRoot.Upright ? new Vector2(p.x - 0.22f * wide, p.y - out_ - 1.1f * size) : new Vector2(p.x + out_ + 0.5f * wide + 22, p.y + lower);
+            // upright over it, or under it where a face is over it
+            bool under = s == together;
+            Vector2 at = PersonRoot.Upright ? new Vector2(p.x - 0.22f * wide, under ? p.y + out_ + 1.3f * size : p.y - out_ - 1.1f * size) : new Vector2(p.x + out_ + 0.5f * wide + 22, p.y + lower);
             at.x = Mathf.Clamp(at.x, 0.5f * wide + 16, Mathf.Max(0.5f * wide + 16, PersonRoot.Width - 0.5f * wide - 16));
             Put(s, true, text, PersonRoot.Spot(at.x, at.y), Vector2.zero);
         }

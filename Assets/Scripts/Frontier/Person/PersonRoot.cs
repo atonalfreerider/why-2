@@ -553,6 +553,13 @@ namespace Why.Frontier
 
                         // wide, the money stands a little higher: its rings end above the question at the foot
                         if (!Upright && door == Lens.Money) over.At.y -= 0.15f;
+                        // upright on a short screen the key of the strands lies on the rings: a step back and a little higher
+                        if (Upright && door == Lens.Money && s != null && !s.Owns)
+                        {
+                            float cramped = Mathf.InverseLerp(1440, 1280, High);
+                            over.Distance *= 1 + 0.2f * cramped;
+                            over.At.y -= 0.12f * cramped;
+                        }
                         l = Near <= 1 ? Look.Mix(first, over, Near) : Look.Mix(over, of[2], Near - 1);
                         break;
                 }
@@ -566,8 +573,11 @@ namespace Why.Frontier
             if (aside > 0)
             {
                 // while the viewer places themselves the panel takes the right edge, on a screen held upright the lower half: they stand in the middle of the rest
+                // upright they are to stand whole between the heading and the panel: a step back, the more the shorter the screen
+                float roomy = Mathf.InverseLerp(1280, 1440, High);
+                if (Upright) l.Distance *= Mathf.Lerp(1, Mathf.Lerp(1.26f, 1.07f, roomy), Mathf.SmoothStep(0, 1, aside));
                 float part = Mathf.SmoothStep(0, 1, aside) * 2 * Mathf.Tan(0.5f * 45 * Mathf.Deg2Rad) * l.Distance;
-                l.At += Quaternion.Euler(l.Pitch, l.Yaw, 0) * (Upright ? new Vector3(-0.032f * part, -0.205f * part, 0) : new Vector3(190 * LabelSystem.UiScale / Screen.height * part, 0, 0));
+                l.At += Quaternion.Euler(l.Pitch, l.Yaw, 0) * (Upright ? new Vector3(-0.078f * part, -Mathf.Lerp(0.115f, 0.095f, roomy) * part, 0) : new Vector3(190 * LabelSystem.UiScale / Screen.height * part, 0, 0));
             }
 
             return l;
@@ -607,12 +617,21 @@ namespace Why.Frontier
                     edge = Mathf.Min(edge, p.x);
                 }
 
+                // on a tall screen the rings round them are not to be cut off at the right either
+                float rim = edge;
+                if (Upright && cast.Moat.Stands(0))
+                {
+                    float outer = cast.Moat.Outer(0, out Vector3 middle);
+                    for (int i = 0; i < 16; i++) rim = Mathf.Max(rim, See(middle + outer * new Vector3(Mathf.Cos(Mathf.PI / 8 * i), 0, Mathf.Sin(Mathf.PI / 8 * i))).x);
+                }
+
                 // everything draws together about the middle of the picture, then moves as far as it still must
-                float far = Mathf.Max(1, (foot - top) / (floor - ceiling));
-                float right = left - (0.5f * wide + (edge - 0.5f * wide) / far), up = 0.5f * high + (foot - 0.5f * high) / far - floor;
+                float far = Mathf.Max(1, (foot - top) / (floor - ceiling), (rim - edge) / (wide - 12 - left));
+                float shift = left - (0.5f * wide + (edge - 0.5f * wide) / far);
+                float right = Upright ? Mathf.Min(shift, wide - 12 - (0.5f * wide + (rim - 0.5f * wide) / far)) : Mathf.Max(0, shift), up = 0.5f * high + (foot - 0.5f * high) / far - floor;
                 to.Distance *= far;
                 float metre = 2 * tan * to.Distance / high;
-                to.At -= turned * new Vector3(Mathf.Max(0, right) * metre, Mathf.Max(0, up) * metre, 0);
+                to.At -= turned * new Vector3(right * metre, Mathf.Max(0, up) * metre, 0);
             }
 
             return Look.Mix(l, to, Mathf.SmoothStep(0, 1, roots.Asked));
@@ -808,7 +827,7 @@ namespace Why.Frontier
             Quaternion round = Quaternion.Euler(0, swung, 0), looks = round * Quaternion.Euler(0, facing, 0);
             // at Power a tall screen has the words at the head right where its top would be: it stands lower there. Where the heading is three
             // lines and the way to them stands under it, the golden ring begins under both
-            float low = !Upright || PersonState.Self == null ? 0 : door == Lens.People && PersonState.Beside == null ? 0.8f : door == Lens.People ? 0.7f * Mathf.InverseLerp(1400, 1280, High) : door != Lens.Power ? 0 : PersonState.Beside != null ? 0.9f * Mathf.InverseLerp(1400, 1280, High) : PersonState.Self.Owns ? 0.8f : 0;
+            float low = !Upright || PersonState.Self == null ? 0 : door == Lens.People && PersonState.Beside == null ? 0.8f : door == Lens.People ? 0.7f * Mathf.InverseLerp(1400, 1280, High) : door != Lens.Power ? PersonState.Beside != null ? 0.7f * Mathf.InverseLerp(1400, 1280, High) : 0 : PersonState.Beside != null ? 0.9f * Mathf.InverseLerp(1400, 1280, High) : PersonState.Self.Owns ? 0.8f : 0;
             lowered = drawn <= 0 ? low : Mathf.Lerp(lowered, low, 1 - Mathf.Exp(-3 * dt));
             // behind two it stands in the middle, over both
             if (PersonState.Self != null && PersonState.Beside != null)

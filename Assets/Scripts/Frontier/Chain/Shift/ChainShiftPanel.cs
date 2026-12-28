@@ -49,7 +49,7 @@ namespace Why.Frontier
 
         GraphRoot root;
         ChainNet net;
-        RectTransform canvas, foot, block, column, links, keep;
+        RectTransform canvas, foot, block, column, links, keep, shelf;
         UiFade footFade, blockFade, columnFade, linksFade;
         FrontierWord open, way, before, after, leave;
         TextMeshProUGUI called, side, pace, moat, count, title, number;
@@ -125,6 +125,9 @@ namespace Why.Frontier
             number = Text(column, "Number", FrontierUi.Small, FrontierUi.Plain);
             foreach (TextMeshProUGUI t in new[] { called, pace, moat, number }) t.textWrappingMode = TextWrappingModes.Normal;
             links = UiFactory.Rect(canvas, "Links").Fill();
+            // upright the Tree stands right behind these rows: its names keep off them
+            shelf = UiFactory.Rect(links, "Rows");
+            LabelSystem.KeepClear(shelf);
             footFade = new UiFade(foot.gameObject, 0, 4, true);
             blockFade = new UiFade(block.gameObject, 0, 5, true);
             columnFade = new UiFade(column.gameObject, 0, 4, true);
@@ -925,6 +928,9 @@ namespace Why.Frontier
 
                 y += 24;
             }
+
+            float from = ChainReasons.Foot + 12 - 13;
+            if (upright) HudKit.PlaceTopLeft(shelf, m, from, new Vector2(520, Mathf.Max(0, y - 11 - from)));
         }
     }
 }

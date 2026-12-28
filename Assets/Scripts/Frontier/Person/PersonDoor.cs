@@ -89,7 +89,7 @@ namespace Why.Frontier
                     if (reach <= most) continue;
                     // the words stand at its middle, or, when that is out of the picture, on whatever of it is still in it
                     Vector3 q = new Vector3(Mathf.Clamp(p.x, 0.25f * w, 0.75f * w), Mathf.Clamp(p.y, 0.3f * h, 0.7f * h), p.z);
-                    if (((Vector2)(q - p)).sqrMagnitude > 0.25f * reach * reach) continue;
+                    if (((Vector2)(q - p)).sqrMagnitude > 0.81f * reach * reach) continue;
                     (best, most, stands) = (i, reach, q);
                 }
             }
@@ -115,7 +115,8 @@ namespace Why.Frontier
         {
             if (!loaded) return;
             bool on = FrontierHud.Shown && FrontierMode.Now == Mode.Why && PersonState.Self == null && !FrontierState.Placing && !root.TourActive && ChainState.Net.Today && ChainState.Shock == null && ChainScene.Now == Scene.None;
-            Near(on);
+            // once a crown is open its own line says who works there
+            Near(on && ChainState.Main == null);
             ChainNet.Node now = on ? ChainState.Main : null;
             if (now != null && now != of)
             {

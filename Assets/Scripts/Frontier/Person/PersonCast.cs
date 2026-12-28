@@ -548,6 +548,15 @@ namespace Why.Frontier
             return f != null && f.Shown;
         }
 
+        /// <summary>From where to where the head of one who stands by reaches, down to the foot of the neck.</summary>
+        internal bool Reaches(int i, out Vector3 top, out Vector3 neck)
+        {
+            PersonHead f = i < Payers ? payers[i] : i < Payers + Waiting ? waiting[i - Payers] : working[i - Payers - Waiting];
+            bool there = f != null && f.Shown;
+            (top, neck) = there ? (f.Top, f.Neck) : default((Vector3, Vector3));
+            return there;
+        }
+
         public int Line { get; private set; }
 
         /// <summary>The head of each who waits; false for one who does not stand there.</summary>
@@ -563,6 +572,10 @@ namespace Why.Frontier
 
         /// <summary>The head of the child.</summary>
         public Vector3 Small => child.Place;
+
+        /// <summary>The crown of the child's head and the foot of its neck.</summary>
+        internal Vector3 SmallTop => child.Top;
+        internal Vector3 SmallNeck => child.Neck;
 
         void OnDestroy()
         {

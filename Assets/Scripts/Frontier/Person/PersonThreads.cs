@@ -34,6 +34,9 @@ namespace Why.Frontier
         /// <summary>Where each root ends, on the stage, for its name; and for words that must not lie on them, how brightly they show.</summary>
         internal readonly Vector3[] End = new Vector3[Causes];
 
+        /// <summary>Where the side twig of each ends: names keep off these too.</summary>
+        internal readonly Vector3[] Twig = new Vector3[Causes];
+
         internal float Shows { get; private set; }
 
         /// <summary>How far the one who stands there has been asked about, 0 to 1.</summary>
@@ -126,7 +129,8 @@ namespace Why.Frontier
                 Limb(far, middle, near, end, 0.8f * thick, 0.25f * thick, 9, i);
                 // one rootlet off each
                 Vector3 off = Vector3.Lerp(far, middle, 0.75f);
-                Limb(off + new Vector3(0, -0.13f, 0) + 0.22f * Back, off + new Vector3(0, -0.08f, 0) + 0.12f * Back, off + new Vector3(0, -0.03f, 0), off, 0.50f * thick, 0.10f * thick, 5, i + 11);
+                Twig[i] = off + new Vector3(0, -0.13f, 0) + 0.22f * Back;
+                Limb(Twig[i], off + new Vector3(0, -0.08f, 0) + 0.12f * Back, off + new Vector3(0, -0.03f, 0), off, 0.50f * thick, 0.10f * thick, 5, i + 11);
                 End[i] = far;
                 lit[i] = -1;
             }
@@ -232,7 +236,8 @@ namespace Why.Frontier
             for (int i = 0; i < Causes; i++)
             {
                 // they light one after the other as they are asked for
-                float asks = Mathf.SmoothStep(0, 1, Mathf.Clamp01(shown * 1.6f - 0.12f * i));
+                // upright their names have room only where one looks at who stands here: elsewhere they stay quiet
+                float asks = PersonRoot.Upright && FrontierState.Lens != Lens.People ? 0 : Mathf.SmoothStep(0, 1, Mathf.Clamp01(shown * 1.6f - 0.12f * i));
                 float light = Mathf.Round(on * Mathf.Lerp(quiet, 1, asks) * 128) / 128;
                 if (lit[i] == light) continue;
                 lit[i] = light;

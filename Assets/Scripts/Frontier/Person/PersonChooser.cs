@@ -43,7 +43,7 @@ namespace Why.Frontier
             /// <summary>Where its name lies on the screen while nothing points at it: a click on the word chooses as its light does.</summary>
             public Rect Box;
             public LabelSpec Name;
-            public string Short, Long, Away;
+            public string Short, Long;
         }
 
         readonly List<Spot> spots = new List<Spot>();
@@ -51,6 +51,10 @@ namespace Why.Frontier
         readonly Vector2[] edgeAt = new Vector2[9];
         readonly List<LabelSpec> all = new List<LabelSpec>();
         readonly List<float> sizes = new List<float>();
+        /// <summary>The words of the one pointed at: of their own, so that they are placed before every name and none can take their room.</summary>
+        LabelSpec told;
+
+        readonly Vector2[] elsewhere = new Vector2[2];
         float larger = 1;
         Spot over, from, to;
         float since;
@@ -59,6 +63,7 @@ namespace Why.Frontier
         Material dark;
         PersonWheel.Band way;
         int wide, high;
+        bool laidBeside;
         bool written;
         LabelSystem labels;
         CameraRig rig;
@@ -100,6 +105,10 @@ namespace Why.Frontier
             string[] words = { "anyone", "many", "few", "a few thousand", "nobody else" }, sums = { "$1,000", "$1 million", "$1 billion", "$1 trillion" };
             for (int i = 0; i < 9; i++) edge[i] = Add(i < 5 ? words[i] : sums[i - 5], 15, 12, quiet);
             for (int i = 0; i < 5; i++) edge[i].Align = TextAlignmentOptions.Center;
+            // a label with no words at all is not taken in
+            told = Add(" ", 15, 60, bright);
+            told.Plate = new Color(0.012f, 0.016f, 0.028f, 0.94f);
+            told.Fallbacks = elsewhere;
             labels.Replace(this, all);
             Veil(PersonRoot.Stage);
             way = new PersonWheel.Band(PersonRoot.Stage, "Choice", 1, Veiled + 2, false);
@@ -154,7 +163,7 @@ namespace Why.Frontier
             wide = w;
             high = h;
             bool tall = h > w;
-            float x0 = tall ? 0.13f : 0.12f, x1 = tall ? 0.90f : 0.895f, y0 = tall ? 0.27f : 0.215f, y1 = tall ? 0.80f : 0.865f;
+            float x0 = tall ? 0.13f : 0.12f, x1 = tall ? 0.90f : 0.895f, y0 = tall ? 0.27f : 0.215f, y1 = tall ? PersonState.ChoosingBeside ? 0.755f : 0.80f : 0.865f;
             // on a tall screen the words under the chart stay over the legend, however short the screen is
             if (tall) y0 = Mathf.Max(y0, 0.035f + 330 * Unit / h);
             foreach (Spot s in spots)
@@ -246,8 +255,14 @@ namespace Why.Frontier
                 PersonRoot.Size(labels, all, sizes);
             }
 
-            if (rig.Cam.pixelWidth != wide || rig.Cam.pixelHeight != high) Lay(rig.Cam.pixelWidth, rig.Cam.pixelHeight);
+            if (rig.Cam.pixelWidth != wide || rig.Cam.pixelHeight != high || laidBeside != PersonState.ChoosingBeside)
+            {
+                // the question whom to stand beside takes a line more over the chart
+                laidBeside = PersonState.ChoosingBeside;
+                Lay(rig.Cam.pixelWidth, rig.Cam.pixelHeight);
+            }
             bool words = on && Shown > 0.5f;
+            if (!words || over == null) told.Hidden = true;
             foreach (Spot s in spots)
             {
                 bool o = s == over, marked = s == from || s == to, seen = words && (s.Named || o || marked || s.Work == PersonState.Self?.Work);
@@ -255,18 +270,34 @@ namespace Why.Frontier
                 if (!seen) continue;
                 // beside somebody only a pair of hands can stand: what nobody's hands hold is dim there, and says where it leads
                 bool away = Dim(s);
-                string text = !o ? s.Short : away ? s.Away ??= Says(s) + "\nopens in the Tree" : s.Long ??= Says(s);
-                if (s.Name.Text != text) labels.SetText(s.Name, text);
+                LabelSpec name = s.Name;
+                if (o)
+                {
+                    // what is no pair of hands opens in the Tree, wherever one chooses from
+                    s.Long ??= s.Work.Person ? Says(s) : Says(s) + Opens(s.Work);
+                    name.Hidden = true;
+                    name = told;
+                    name.Hidden = false;
+                }
+
+                string text = o ? s.Long : s.Short;
+                if (name.Text != text) labels.SetText(name, text);
                 // a name one points at stays where it is and grows there; only where the longer words would leave the picture they change sides
-                bool left = !s.Named ? s.At.x > 0.72f * wide : !o ? s.Left : s.Left ? s.At.x >= 0.28f * wide : s.At.x > 0.72f * wide;
-                s.Name.Align = left ? TextAlignmentOptions.Right : TextAlignmentOptions.Left;
-                s.Name.Data = At(s.At);
+                // the longer words are a good part of a tall screen wide: there they take whichever side has more room
+                float keeps = high > wide ? 0.5f : 0.28f;
+                bool left = !s.Named ? s.At.x > (o ? 1 - keeps : 0.72f) * wide : !o ? s.Left : s.Left ? s.At.x >= keeps * wide : s.At.x > (1 - keeps) * wide;
+                name.Align = left ? TextAlignmentOptions.Right : TextAlignmentOptions.Left;
+                name.Data = At(s.At);
                 // round the one that is pointed at, and the one who stands there now, lies a ring: their words begin beyond it
                 bool ringed = o || marked || s.Work == PersonState.Self?.Work;
                 float r = s.Size / Unit + 9 + (ringed ? 14 : 0);
-                s.Name.PixelOffset = !s.Named || left != s.Left ? new Vector2(left ? -r : r, 0) : s.Off + (ringed && s.Off.y == 0 ? new Vector2(left ? -14 : 14, 0) : Vector2.zero);
-                s.Name.Priority = o ? 60 : 20;
-                s.Name.Color = ringed ? bright : away ? dim : plain;
+                name.PixelOffset = !s.Named || left != s.Left ? new Vector2(left ? -r : r, 0) : s.Off + (ringed && s.Off.y == 0 ? new Vector2(left ? -14 : 14, 0) : Vector2.zero);
+                name.Color = ringed ? bright : away ? dim : plain;
+                if (!o) continue;
+                // near the head or the foot of the picture, where the interface lies, its words step down or up
+                float step = 46 * PersonRoot.Larger;
+                elsewhere[0] = name.PixelOffset + new Vector2(0, s.At.y > 0.5f * high ? -step : step);
+                elsewhere[1] = name.PixelOffset + new Vector2(0, s.At.y > 0.5f * high ? -2 * step : 2 * step);
             }
 
             for (int i = 0; i < 9; i++)
@@ -343,6 +374,13 @@ namespace Why.Frontier
             int n = PersonLaw.Stay(w.share);
             string stays = n > 0 ? $"{n} of 100 {(n == 1 ? "stays" : "stay")}" : "less than 1 of 100 stays", moat = PersonWords.Moat(w.Moat.word, w.Moat.years);
             return $"{w.Title ?? w.Short}\n<size=84%><alpha=#B4>{stays}: \u2248{PersonWords.Dollars(w.keeps)} a year\n{moat}";
+        }
+
+        /// <summary>What a click on what is no pair of hands leads to, by the crown's own name: what is counted there is that of all of its kind.</summary>
+        static string Opens(PersonNet.Work w)
+        {
+            ChainNet.Node node = ChainState.Net.Of(w.at);
+            return node == null ? "\nopens in the Tree" : $"\nopens {ChainWords.Call(node)} in the Tree";
         }
 
         /// <summary>A place before the stage that is seen at this point of the screen.</summary>

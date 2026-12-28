@@ -663,7 +663,7 @@ namespace Why.Frontier
                 Vector3 world = PersonRoot.Stage.TransformPoint(stands);
                 // at the far end of their road, beside the last plate
                 // (over the broad road they clear the walker who stands at its end)
-                Vector2 off = tall ? i == 0 ? new Vector2(12, 14) : i == 1 ? new Vector2(12, -6) : new Vector2(0, i == 2 ? -34 : 24) : i == 0 ? new Vector2(14, 4) : i == 1 ? new Vector2(34, 8) : i == 2 ? new Vector2(16, -6) : new Vector2(14, 4);
+                Vector2 off = tall ? i == 0 ? new Vector2(12, 14) : i == 1 ? new Vector2(30, -6) : new Vector2(0, i == 2 ? -34 : 24) : i == 0 ? new Vector2(14, 4) : i == 1 ? new Vector2(34, 8) : i == 2 ? new Vector2(16, -6) : new Vector2(14, 4);
                 if ((s.Data - world).sqrMagnitude > 1e-12f || s.PixelOffset != off)
                 {
                     s.Data = world;

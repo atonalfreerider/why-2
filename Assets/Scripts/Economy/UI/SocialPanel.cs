@@ -20,9 +20,9 @@ namespace Why.Economy.UI
     /// ("Round 96 · cooperation 0.73 (opened at 0.33) · in-group 0.74 / out-group 0.73 · co-partisan 0.74 / cross 0.69 ·
     /// 4 coalitions") with the help line on why tit for tat wins.
     /// <para>Landscape: a framed panel at the bottom-left, above the land legend and the HUD's legend
-    /// (<see cref="EconomyUiLayout.SocialBox"/>). Portrait: a bottom sheet covering the preset bar while it is up, at most
-    /// <see cref="EconomyUiLayout.SheetShare"/> of the height and never over the bowl, the help line included
-    /// (<see cref="EconomyUiLayout.SheetBox"/>). The box it takes is <see cref="Occupied"/> (canvas units, empty while
+    /// (<see cref="EconomyUiLayout.SocialBox"/>). Portrait: a sheet that ends above the key, so that the key and the views'
+    /// names stay open: folded to the four buttons and the round's cooperation; one button unfolds the settings, one a line,
+    /// the readout and the help. The box it takes is <see cref="Occupied"/> (canvas units, empty while
     /// hidden), read by the economy UI's layout (<see cref="HudBlocks"/>).</para>
     /// </summary>
     [GraphScenes(GraphScene.Economy)]
@@ -76,8 +76,11 @@ namespace Why.Economy.UI
         GraphRoot root;
         RectTransform canvasRect, panel;
         TextMeshProUGUI title, readout, help;
-        Button play, step, replay, betray;
-        TextMeshProUGUI playLabel;
+        Button play, step, replay, betray, unfold;
+        TextMeshProUGUI playLabel, unfoldLabel;
+        Image fill;
+        /// <summary>Upright: the settings, the whole readout and the help are unfolded.</summary>
+        bool more, shownPortrait;
         Stepper[] steppers;
         UiFade fade;
         HudBlocks hud;
@@ -89,16 +92,13 @@ namespace Why.Economy.UI
         string loggedProblems = "";
         readonly List<string> problems = new List<string>();
 
-        /// <summary>The portrait sheet's content height at a layout width (made once).</summary>
-        Func<float, float> sheetHeightAt;
-
         public override void Init(GraphRoot graphRoot)
         {
             root = graphRoot;
-            sheetHeightAt = w => Content(w - 2 * HudKit.Pad, false);
             Canvas canvas = UiFactory.CreateCanvas("SocialPanel", SortingOrder, transform);
             canvasRect = (RectTransform)canvas.transform;
             panel = HudKit.FramedPanel(canvasRect, "Social", 1f, true);
+            fill = panel.Find("Fill").GetComponent<Image>();
 
             title = HudKit.Line(panel, "Title", "A SEASON OF TIT FOR TAT", HudKit.SizeSmall, GraphStyle.TextDim, FontStyles.Bold);
             title.characterSpacing = 12;
@@ -118,6 +118,9 @@ namespace Why.Economy.UI
             readout = UiFactory.Text(panel, "Readout", "", HudKit.SizeSmall, GraphStyle.Text);
             help = UiFactory.Text(panel, "Help", Help, HudKit.SizeSmall - 1, HudKit.TextFaint);
 
+            unfold = HudKit.Button(panel, "Unfold", "", HudKit.SizeSmall, () => { more = !more; seenRound = -1; laidOutVersion = -1; });
+            unfoldLabel = unfold.GetComponentInChildren<TextMeshProUGUI>();
+
             fade = new UiFade(panel.gameObject, 0, FadeSpeed, true);
             root.FocusChanged += OnFocusChanged;
         }
@@ -136,7 +139,11 @@ namespace Why.Economy.UI
             Occupied = UiBox.Empty;
         }
 
-        void OnFocusChanged(ViewPreset preset) => inView = preset != null && Array.IndexOf(Views, preset.Id) >= 0;
+        void OnFocusChanged(ViewPreset preset)
+        {
+            inView = preset != null && Array.IndexOf(Views, preset.Id) >= 0;
+            if (more) { more = false; seenRound = -1; laidOutVersion = -1; }
+        }
 
         Stepper AddStepper(string name, Setting setting)
         {
@@ -242,6 +249,14 @@ namespace Why.Economy.UI
             return line;
         }
 
+        /// <summary>The folded sheet's one line.</summary>
+        static string Brief(SocialSeasonResult s, int round)
+        {
+            if (s?.Cooperation == null || s.Cooperation.Length == 0) return "The season is not computed yet.";
+            int t = Mathf.Clamp(round, 0, s.Cooperation.Length - 1);
+            return "Round " + t.ToString(Ci) + " · cooperation " + Num(s.Cooperation[t]) + " (simulated)";
+        }
+
         static string Num(float v) => v.ToString("0.00", Ci);
 
         static string Percent(float v)
@@ -270,14 +285,16 @@ namespace Why.Economy.UI
             }
 
             SocialSeasonResult season = SocialLayer.Shown;
+            if (ScreenLayout.IsPortrait != shownPortrait) { shownPortrait = ScreenLayout.IsPortrait; seenRound = -1; }
             if (LandView.Round != seenRound || !ReferenceEquals(season, seenSeason))
             {
                 seenRound = LandView.Round;
                 seenSeason = season;
-                string text = Readout(season, seenRound);
+                string text = shownPortrait && !more ? Brief(season, seenRound) : Readout(season, seenRound);
                 if (readout.text != text)
                 {
-                    bool lines = readout.text.Contains("\n") != text.Contains("\n");
+                    // another number of lines, or the folded line for the full readout: the sheet is laid out again
+                    bool lines = readout.text.Contains("\n") != text.Contains("\n") || readout.text.Contains("opened at") != text.Contains("opened at");
                     readout.text = text;
                     if (lines) laidOutVersion = -1;
                 }
@@ -300,14 +317,18 @@ namespace Why.Economy.UI
             laidOutVersion = ScreenLayout.Version;
             laidOutFrame = f;
             bool portrait = f.Portrait;
+            // unfolded it stands over the land's foot, which must not show through
+            Color body = UiFactory.PanelColor;
+            body.a = portrait && !more ? .94f : 1;
+            fill.color = body;
             if (portrait)
             {
-                // a bottom sheet in the lower part of the frame (over the preset bar), never over the bowl (above it, under the
-                // title, where the bowl reaches low): laid out wider by 1 / scale so it still spans the screen when it shrinks
-                EconomyUiLayout.Placement p = EconomyUiLayout.SheetPlace(f, EconomyControls.Occupied, sheetHeightAt);
-                float h = Content(p.LayoutWidth - 2 * HudKit.Pad, false);
-                Occupied = p.Box;
-                Apply(Occupied, p.LayoutWidth, h, p.Scale);
+                // above the key, so that the views' names stay open: the way out of the view
+                float width = Mathf.Min(440, f.Canvas.x - 16), h = Content(width - 2 * HudKit.Pad, false);
+                float foot = f.Legend.IsEmpty ? f.Canvas.y - 8 : f.Legend.Y - f.Gap;
+                float scale = Mathf.Min(1, (foot - f.Title.Bottom - f.Gap) / h);
+                Occupied = new UiBox((f.Canvas.x - width * scale) * .5f, foot - h * scale, width * scale, h * scale);
+                Apply(Occupied, width, h, scale);
             }
             else
             {
@@ -317,7 +338,8 @@ namespace Why.Economy.UI
             }
 
             problems.Clear();
-            EconomyUiLayout.Check(f, "social panel", Occupied, problems, portrait);
+            // upright it stands over the land's foot by design: only the wide panel is checked against the bowl and the blocks
+            if (!portrait) EconomyUiLayout.Check(f, "social panel", Occupied, problems, false);
             string text = string.Join("; ", problems);
             if (text == loggedProblems) return;
             loggedProblems = text;
@@ -351,28 +373,28 @@ namespace Why.Economy.UI
             }
 
             y += RowHeight + RowGap + 2;
-            if (landscape)
+            bool open = landscape || more;
+            foreach (Stepper s in steppers)
             {
-                foreach (Stepper s in steppers)
-                {
-                    PlaceStepper(s, HudKit.Pad, y, inner, NameWidth);
-                    y += RowHeight + RowGap;
-                }
-            }
-            else
-            {
-                float half = (inner - HudKit.Gap) * 0.5f;
-                for (int i = 0; i < steppers.Length; i++)
-                {
-                    float x = HudKit.Pad + (i % 2) * (half + HudKit.Gap);
-                    PlaceStepper(steppers[i], x, y, half, Mathf.Min(NameWidth, half * 0.42f));
-                    if (i % 2 == 1 || i == steppers.Length - 1) y += RowHeight + RowGap;
-                }
+                s.Rect.gameObject.SetActive(open);
+                if (!open) continue;
+                PlaceStepper(s, HudKit.Pad, y, inner, NameWidth);
+                y += RowHeight + RowGap;
             }
 
             y += RowGap;
             y = Wrapped(readout, y, inner) + RowGap;
-            y = Wrapped(help, y, inner);
+            help.gameObject.SetActive(open);
+            if (open) y = Wrapped(help, y, inner);
+            unfold.gameObject.SetActive(!landscape);
+            if (!landscape)
+            {
+                unfoldLabel.text = more ? "Show less" : "Change the season";
+                y += RowGap;
+                HudKit.PlaceTopLeft((RectTransform)unfold.transform, HudKit.Pad, y, new Vector2(inner, RowHeight));
+                y += RowHeight;
+            }
+
             return y + HudKit.Pad - 2;
         }
 

@@ -63,6 +63,8 @@ namespace Why.Economy.Layers
         string namedIn; int nearHill=-1, extraHill=-1;
         Vector2 pressed;
         SocialSeasonResult userSeason;
+        /// <summary>The season the roads show: the one a betrayal here ran, else the view's.</summary>
+        SocialSeasonResult Season => userSeason ?? (LandView.ShowBetrayal ? LandService.Betrayal(false) ?? snapshot.Society : snapshot.Society);
         int hoverTie=-1;
         LandFrame frame;
         static readonly Color Gold = new Color(1, .73f, .22f), Blue = new Color(.36f, .72f, 1),
@@ -116,13 +118,7 @@ namespace Why.Economy.Layers
         void Terrain()
         {
             // The wave's terrain (strata, ridges along time, the crest's cut face) is drawn by HillWaveLayer; this layer
-            // names the hills at the crest and lays the measured input-output purchases over them.
-            foreach(var h in Current.Hills)
-            {
-                var account=snapshot.Land.Sectors[h.Industry];
-                if(h.Tier>0&&account.ValueAdded/snapshot.Land.Gdp>.035)
-                    Label(LandService.Model.Data.Industries[h.Industry].Name,h.Summit+Vector3.up*.6f,LandGroup.Sectors,.23f,Color.white);
-            }
+            // lays the measured input-output purchases over it.
             SupplyRoads();
         }
         /// <summary>The widest purchases of one industry from another, as roads over the land from the buyer's summit to the
@@ -197,6 +193,7 @@ namespace Why.Economy.Layers
                 {
                     Text="VALLEY FLOOR · paid by government: public servants,\nSocial Security retirees, the safety net",
                     At=new Vector3(HillLandscape.FootX-7,2.2f,Current.CrestZ-7),OnTop=true,
+                    PixelOffset=new Vector2(-230,0),Fallbacks=new[]{Vector2.zero},   // left of the retirees' road where there is room
                     Plate=EconomyStyle.Roles.Encoded(EconomyStyle.Roles.InkBacking),
                 });
             else
@@ -402,10 +399,11 @@ namespace Why.Economy.Layers
         readonly Dictionary<int,int> tieOf=new Dictionary<int,int>();
         /// <summary>How much of all the meetings between hills the roads carry, of 100, and in how many roads.</summary>
         public static (int roads,int of100) Ties { get; private set; }
+        readonly List<HillLabel> tieNames=new List<HillLabel>(1); (int,int) namedTie=(-1,0); string tieView;
         readonly List<HillLabel> cheatNames=new List<HillLabel>(2); Vector3 cheats,cheated; int cheatFrom=-1,cheatTo=-1; int namedCheat=-1;
         void Social()
         {
-            var season = userSeason ?? (LandView.ShowBetrayal ? LandService.Betrayal(false) ?? snapshot.Society : snapshot.Society);
+            var season = Season;
             Shown=season;
             if (season == null) return;
             int round = Mathf.Clamp(LandView.Round,0,season.Rounds);
@@ -413,12 +411,15 @@ namespace Why.Economy.Layers
             tieRoads.Clear();cheatRoad.Clear();tieOf.Clear();
             markedTie=EconomyState.SelectedTie;
             int marked=markedTie>=0&&markedTie<season.PairA.Length?Bands.Pair(Current.IndustryOf[season.PairA[markedTie]],Current.IndustryOf[season.PairB[markedTie]],false):-1;
+            // each road joins the two groups that meet most between its two hills, so that it begins and ends at a stone
+            for (int pass=0;pass<2;pass++)
             for (int e=0;e<season.PairA.Length;e++)
             {
                 int a=season.PairA[e],b=season.PairB[e];
                 float c=(season.CoopAB[round][e]+season.CoopBA[round][e])*.5f;
                 if (cheat is Incident pair && (a==pair.From&&b==pair.To || a==pair.To&&b==pair.From))
                 {
+                    if(pass==0)continue;
                     // rose as long as either of the two cheats
                     float least=Mathf.Min(season.CoopAB[round][e],season.CoopBA[round][e]);
                     cheatRoad.Add(CheatRoad,0,Current.People[pair.From],Current.People[pair.To],1,Color.Lerp(Rose,Blue,least*least).linear);
@@ -427,14 +428,20 @@ namespace Why.Economy.Layers
                 }
                 if (EconomyState.SelectedPlayer >= 0 && a != EconomyState.SelectedPlayer && b != EconomyState.SelectedPlayer) continue;
                 if (season.Exposure[round][e] < .08f) continue;
-                int from=Current.IndustryOf[a],to=Current.IndustryOf[b];if(from==to)continue;if(from>to){int swap=a;a=b;b=swap;}
+                int from=Current.IndustryOf[a],to=Current.IndustryOf[b];if(from==to)continue;
+                int road=Bands.Pair(from,to,false);
+                if(pass==0)
+                {
+                    if(!tieOf.TryGetValue(road,out int most)||season.Exposure[round][e]>season.Exposure[round][most])tieOf[road]=e;
+                    continue;
+                }
+                int top=tieOf[road];a=season.PairA[top];b=season.PairB[top];
+                if(Current.IndustryOf[a]>Current.IndustryOf[b]){int swap=a;a=b;b=swap;}
                 Color colour=Color.Lerp(Rose,Blue,c).linear;
                 // beside a betrayal the roads that still cooperate step back, so that the cheated pair is found first and
                 // a road that turns rose is still seen
-                int road=Bands.Pair(from,to,false);
                 if(road==marked)colour=Color.Lerp(colour,HillPresets.White.linear,.55f);
                 else if(cheat.HasValue)colour*=Mathf.Lerp(.6f,.25f,Mathf.InverseLerp(.3f,.7f,c));
-                if(!tieOf.TryGetValue(road,out int most)||season.Exposure[round][e]>season.Exposure[round][most])tieOf[road]=e;
                 tieRoads.Add(road,0,Current.People[a],Current.People[b],season.Exposure[round][e],colour);
             }
             var look=Bands.Look.Usual;look.Most=24;look.Widest=3.2f;look.Points=false;look.Rise=2;look.Arch=.16f;
@@ -471,13 +478,9 @@ namespace Why.Economy.Layers
             HillLabels.Set(cheatNames,cheatNames);
             HillLabel Named(string what,int player,Vector3 at,int side,int rank)
             {
-                Player p=snapshot.Players.Players[player];
-                var data=LandService.Model.Data;
-                int party=SocialSeason.Majority(p);
-                string who=data.GroupsFile.Groups[(int)p.Group].Name+(party==0?", Democrats":party==1?", Republicans":"")+(p.Anchor>=0?"\n"+data.Industries[p.Anchor].Name:"");
                 return new HillLabel
                 {
-                    Text="<b>"+what+"</b>\n"+who,At=at,Role=LabelRole.Name,Rank=3000+rank,OnTop=true,Part="hills.ties",
+                    Text="<b>"+what+"</b> in the simulation\n"+Who(player),At=at,Role=LabelRole.Name,Rank=3000+rank,OnTop=true,Part="hills.ties",
                     Plate=EconomyStyle.Roles.Encoded(EconomyStyle.Roles.InkBacking),PixelOffset=new Vector2(side*190,0),
                     // the last three turn it inward, for a narrow screen whose edge the stone stands near
                     Fallbacks=new[]{new Vector2(side*190,56),new Vector2(side*190,-56),new Vector2(0,side*70),new Vector2(-side*190,0),new Vector2(-side*190,56),new Vector2(-side*190,-56)},
@@ -504,31 +507,68 @@ namespace Why.Economy.Layers
             string view=LandView.PresetId;
             foreach (var entry in labels)
             {
-                bool show=!mind && !social && (entry.group==LandGroup.Crown ? view=="capture"
-                    : entry.group==LandGroup.CapitalFlows ? view=="rivers"
-                    : view=="capture");
+                // a word stands only where the part it names is drawn
+                bool show=!mind && !social && (entry.group==LandGroup.Crown ? view=="capture" : view=="rivers")
+                    && EconomyEmphasis.Get(Keys[(int)entry.group])>.05f;
                 entry.text.gameObject.SetActive(show);
                 if (show) entry.text.transform.rotation=rig.Cam.transform.rotation;
             }
-            // The gold pool is named where the white cloud of attention can float beside it (HillSocialLayer) and where the
-            // pool is the money's destination (capture, people), at about 11 px capitals from any distance.
+            // The top 1% are named where their stones are seen, in the class view, at about 11 px capitals from any distance.
             if (capital)
             {
-                bool show=!mind && !social && view!=NamedView && view!="section" && view!="rivers" && view!="roots" && view!="foundation" && view!="companies" && view!="y1972" && !PersonFocus.IsView(view) && !EconomyViews.Focused(view);
+                bool show=view==ClassView;
                 capital.gameObject.SetActive(show);
                 if (show)
                 {
-                    // in the attention view the stones hang where the name would stand: it stands under them, to the screen's right,
-                    // and larger, so that its second line can be read from there
-                    capital.transform.localPosition=Current.CloudCenter+(view=="social"?new Vector3(-62,-4,-30):Vector3.up*8);
+                    capital.transform.localPosition=Current.CloudCenter+Vector3.up*8;
                     capital.transform.rotation=rig.Cam.transform.rotation;
-                    capital.transform.localScale=Vector3.one*Mathf.Max(.45f,Vector3.Distance(rig.Cam.transform.position,capital.transform.position)*(view=="social"?.0064f:.005f));
+                    capital.transform.localScale=Vector3.one*Mathf.Max(.45f,Vector3.Distance(rig.Cam.transform.position,capital.transform.position)*.005f);
                 }
             }
             Pick(rig.Cam,mind);
             NameRoad();
             NameHills(view);
             NameCheat(social,rig);
+            NameTie(social,view);
+        }
+        /// <summary>The road clicked says which two groups it joins and how often they cooperate; Escape lets it go, and so
+        /// does leaving the view it was clicked in.</summary>
+        void NameTie(bool social,string view)
+        {
+            var season=Season;
+            int tie=EconomyState.SelectedTie;
+            if(tie>=0&&tieView!=null&&view!=tieView||tie>=0&&social&&UnityEngine.InputSystem.Keyboard.current is { } keys&&keys.escapeKey.wasPressedThisFrame&&!Why.UI.HudKit.TypingInField())
+            {
+                EconomyState.SetSelection(EconomyState.SelectedPlayer,EconomyState.SelectedTower,-1);
+                tie=-1;
+            }
+            tieView=social?view:null;
+            bool show=social&&tie>=0&&season!=null&&tie<season.PairA.Length;
+            (int,int) of=show?(tie,LandView.RoundVersion):(-1,0);
+            if(of==namedTie)return;
+            namedTie=of;
+            if(!show){HillLabels.Clear(tieNames);return;}
+            int a=season.PairA[tie],b=season.PairB[tie],round=Mathf.Clamp(LandView.Round,0,season.Rounds);
+            float often=(season.CoopAB[round][tie]+season.CoopBA[round][tie])*.5f;
+            Vector3 from=Current.People[a],to=Current.People[b];
+            tieNames.Clear();
+            tieNames.Add(new HillLabel
+            {
+                Text=Who(a).Replace("\n"," · ")+"\n"+Who(b).Replace("\n"," · ")+"\n<b>cooperate in "+Mathf.RoundToInt(100*often)+" of 100 meetings</b> (simulated)",
+                At=(from+to)*.5f+Vector3.up*(2+.16f*Vector3.Distance(from,to)),Role=LabelRole.Name,Rank=3002,OnTop=true,Part="hills.ties",
+                Plate=EconomyStyle.Roles.Encoded(EconomyStyle.Roles.InkBacking),
+                Fallbacks=new[]{new Vector2(0,56),new Vector2(0,-56),new Vector2(220,0),new Vector2(-220,0)},
+            });
+            HillLabels.Set(tieNames,tieNames);
+        }
+        /// <summary>A group of households as a plate names it: its kind, its party where one holds it, and the industry that
+        /// pays it.</summary>
+        string Who(int player)
+        {
+            Player p=snapshot.Players.Players[player];
+            var data=LandService.Model.Data;
+            int party=SocialSeason.Majority(p);
+            return data.GroupsFile.Groups[(int)p.Group].Name+(party==0?", Democrats":party==1?", Republicans":"")+(p.Anchor>=0?"\n"+data.Industries[p.Anchor].Name:"");
         }
         void Pick(Camera camera,bool mind)
         {
@@ -573,7 +613,9 @@ namespace Why.Economy.Layers
                 }
             }
             if(PointerInput.PressedThisFrame)pressed=pointer;
-            if(PointerInput.ReleasedThisFrame&&Vector2.Distance(pressed,pointer)<5&&HoverPlayer>=0)
+            // a person of the attention cloud pointed at is not the group under them: a click there chooses nothing
+            if(LandView.PresetId=="social"&&HillSocialLayer.HoverPerson>=0){HoverPlayer=-1;hoverTie=-1;}
+            else if(PointerInput.ReleasedThisFrame&&Vector2.Distance(pressed,pointer)<5&&HoverPlayer>=0)
                 {
                 EconomyState.SetSelection(HoverPlayer,-1,-1);
                 if(lastPlayer==HoverPlayer&&GraphTime.Now-lastClick<.35f)UI.HillExplorer.Instance?.EnterGroup(HoverPlayer);
@@ -647,7 +689,7 @@ namespace Why.Economy.Layers
             if(capitalPlate)Destroy(capitalPlate);
             foreach(var mesh in meshes)if(mesh)Destroy(mesh);
             if(content)Destroy(content);
-            meshes.Clear();renderers.Clear();labels.Clear();crowns.Clear();bySize.Clear();HillLabels.Clear(this);HillLabels.Clear(roadNames);namedIn=null;nearHill=extraHill=roadUnder=roadNamed=-1;HillLabels.Clear(cheatNames);namedCheat=cheatFrom=cheatTo=-1;capital=null;capitalText=null;capitalPlate=null;
+            meshes.Clear();renderers.Clear();labels.Clear();crowns.Clear();bySize.Clear();HillLabels.Clear(this);HillLabels.Clear(roadNames);namedIn=null;nearHill=extraHill=roadUnder=roadNamed=-1;HillLabels.Clear(cheatNames);namedCheat=cheatFrom=cheatTo=-1;HillLabels.Clear(tieNames);namedTie=(-1,0);capital=null;capitalText=null;capitalPlate=null;
         }
         void OnDestroy(){LandService.Changed-=Rebuild;Clear();Current=null;Shown=null;HoverIndustry=HoverPlayer=-1;HoverOwner=null;}
     }

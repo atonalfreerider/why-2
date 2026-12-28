@@ -70,8 +70,8 @@ namespace Why.Economy.Emphasis
             // The ladder runs across the wake: its ribs and ridges are the ground the life climbs over. The money chart stands in
             // front of the wave on the same time axis: a bright crest would climb past its 20% rule like a fifth series, so only
             // the ribs remain, the ground of the years. The wave is the faint ground of a focused view; the companies' spending
-            // view keeps their lives. The rivers tell desire and fear: the gold face and the crest step back below them, and so do
-            // the saving (gold) and the debts arriving from the future (most households' mix of motives, near white). The front
+            // view keeps their lives. The rivers tell desire and fear: the gold face and the crest step back below them; the saving
+            // (gold) and the debts arriving from the future (white) are two roads of their own over the crest there. The front
             // breaking forward (spray) is the wave's own image: full in its views, a trace where another story leads. The families'
             // view names the fan and steps it back so the family links read. State: WaveSelection
             Row("wave.ribs",                .55f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .22f),
@@ -82,11 +82,11 @@ namespace Why.Economy.Emphasis
             Row("wave.lives",               .75f,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .1f),
             Row("wave.focus",                  1,     1,     1,     1,     1,     1,     0,     1,     1,     1,     1,     1,     1,     1,     1,     0,     1,     1,     0,     1,     1,     1,     1,     1),
             Row("wave.fan",                 .14f,  .35f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
-            Row("wave.future",              .12f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
-            Row("wave.saving",              .12f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
+            Row("wave.future",              .12f,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
+            Row("wave.saving",              .12f,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
             Row("wave.arrow",               .85f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .85f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
             Row("wave.ghost",                  0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .6f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
-            Row("wave.plate",                  1,     0,     1,     0,     1,     0,     0,     1,     1,     1,     0,     0,     1,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
+            Row("wave.plate",                  1,     0,     1,     0,     1,     1,     0,     1,     1,     1,     0,     0,     1,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
 
             // HillLandscapeLayer.Emphasis by group, with its Tick's rule for the mind view (.035, its own mind 1) and the season's
             // ties (1 in the encounters' views): roots Roots, towers Towers (its builder is
@@ -98,7 +98,7 @@ namespace Why.Economy.Emphasis
             Row("hills.roots",             .055f,     0,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0, .055f),
             Row("hills.towers",             .12f,     0,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .12f),
             Row("hills.crown",               .1f,     0,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .1f),
-            Row("hills.family",                1,     1,     0,     0,     1,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
+            Row("hills.family",                1,     1,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
             Row("hills.investment",            0,     0,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
             Row("hills.pool",                  0,     0,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
             Row("hills.mind",                  0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
@@ -116,12 +116,13 @@ namespace Why.Economy.Emphasis
 
             // HillCaptureLayer: who keeps the money draws every part of the dollar at its weight (the owners' roads and rings,
             // wages, the taxes on production); a selected household's own roads (selected) also where its money is followed in
-            // other views, but not in the class view, where gold and rose mean who climbed and who fell. State: CaptureSelection
+            // other views, but not in the class view, where gold and rose mean who climbed and who fell, nor in "you", which shows
+            // the viewer's own money. State: CaptureSelection
             Row("capture.climb",              .8f,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .8f),
             Row("capture.halo",                 1,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
             Row("capture.wages",             .16f,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .16f),
             Row("capture.taxes",              .1f,     0,     0,   .9f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .1f),
-            Row("capture.selected",             1,     0,     1,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     1),
+            Row("capture.selected",             1,     0,     1,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
 
             // HillFoundationLayer: the slabs of federal spending under the hills, the programmes' pillars, the roads of taxes and
             // programmes and the plates of the rules stand in the bedrock's own view alone; the other views have the plain ground

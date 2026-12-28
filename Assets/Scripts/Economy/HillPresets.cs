@@ -171,11 +171,13 @@ namespace Why.Economy
         {
             var f = EconomyStage.Land();
             var preset = new ViewPreset { Id = id, Title = title, Subtitle = subtitle, Key = key, FixedTarget = f.World(target), FixedYaw = f.Yaw + yaw,
-                Pitch = pitch, Distance = distance, PortraitWidth = id == "foundation" ? 275 : id == "companies" || id == "social" ? 215 : id == "y1972" ? 245 : id == "mind" ? 12 : id == "atom" || id == "dilemma" ? 24 : id == "you" ? 44 : id == "mobility" ? 70 : id == "strategy" ? 270 : id == HillRegimeLayer.View ? 305 : id == HillPoliticsLayer.View ? 330 : id == HillPresentLayer.View || id == HillAdvantageLayer.View ? 600 : id == "landscape" ? 275 : 165,
+                Pitch = pitch, Distance = distance, PortraitWidth = id == "foundation" ? 275 : id == "companies" || id == "social" ? 215 : id == "y1972" ? 245 : id == "mind" ? 12 : id == "atom" || id == "dilemma" ? 24 : id == "you" ? 44 : id == "mobility" ? HillMobilityLayer.UprightWidth : id == "strategy" ? 270 : id == HillRegimeLayer.View ? 305 : id == HillPoliticsLayer.View ? 330 : id == HillPresentLayer.View || id == HillAdvantageLayer.View ? 600 : id == "landscape" ? 275 : 165,
                 YaOld = DeepTime.NowYear - EconomyStyle.FirstYear, YaNew = 0, LogOffset = EconomyStyle.WindowLogOffset, Length = EconomyStyle.WindowLength,
                 RhoScale = EconomyStyle.RhoScale, YScale = EconomyStyle.YScale };
             // upright there is no panel beside the land: it stands in the middle, and above the panel folded at the foot
-            if (id == "foundation")
+            if (id == "mobility") preset.PortraitTarget = f.World(new Vector3(HillMobilityLayer.LadderX, 18,
+                HillMobilityLayer.Middle(EconomyState.Year - Model.Mobility.DefaultWindow, EconomyState.Year)));
+            else if (id == "foundation")
             {
                 preset.PortraitTarget = f.World(target + new Vector3(41, -18, -6));
                 preset.PortraitYaw = f.Yaw + yaw + 30; preset.PortraitPitch = 24;
@@ -209,7 +211,7 @@ namespace Why.Economy
                     ViewPreset atom = Make(id, "One person, up close", who + ": the wants that pull their spending, the fears that push it, and where their income comes from.",
                         KeyCode.None, mind, 150, 12, 24);
                     // upright the card or the bar takes the lower third: the head stands higher
-                    atom.PortraitTarget = EconomyStage.Land().World(mind + Vector3.down * 5.5f);
+                    atom.PortraitTarget = EconomyStage.Land().World(mind + Vector3.down * 2);
                     return atom;
                 case "dilemma":
                     return Make(id, "Cooperate or cheat?", name + ": each round both sides choose, blue to cooperate, red to cheat.",
@@ -218,7 +220,13 @@ namespace Why.Economy
                     ViewPreset ladder = Make("ladder", "The economic ladder", who + ", year by year: the higher their household's income, the higher they stand on the hill that pays them.",
                         KeyCode.None, ready ? PersonFocus.LadderCenter : new Vector3(60, 12, crest - 30), PersonFocus.LadderYaw, PersonFocus.LadderPitch,
                         ready ? PersonFocus.LadderDistance : 90);
-                    if (ready) ladder.PortraitWidth = PersonFocus.LadderWidth;
+                    if (ready)
+                    {
+                        ladder.PortraitWidth = PersonFocus.LadderWidth;
+                        // upright the key takes the foot: the life stands higher, clear of it
+                        Vector3 up = Quaternion.Euler(PersonFocus.LadderPitch, PersonFocus.LadderYaw, 0) * Vector3.up;
+                        ladder.PortraitTarget = EconomyStage.Land().World(PersonFocus.LadderCenter - up * (Mathf.Max(PersonFocus.LadderDistance, PersonFocus.LadderWidth * 2.2f) * .07f));
+                    }
                     return ladder;
             }
         }
@@ -229,8 +237,12 @@ namespace Why.Economy
         public static ViewPreset You()
         {
             Vector3 place = YouFocus.Ready ? YouFocus.Place : new Vector3(60, 14, HillLandscape.Z(EconomyState.Year) - 6);
-            return Make("you", "Where do you stand?", "Enter your household's age, income, savings and work in the panel to see your place among simulated Americans and where your spending goes.",
-                KeyCode.None, place + new Vector3(-5, 4, 2), 166, 19, 46);
+            Vector3 target = place + new Vector3(-5, 4, 2);
+            ViewPreset you = Make("you", "Where do you stand?", "Enter your household's age, income, savings and work in the panel to see your place among simulated Americans and where your spending goes.",
+                KeyCode.None, target, 166, 19, 46);
+            // upright the panel takes the lower part: the head stands higher
+            you.PortraitTarget = EconomyStage.Land().World(target + Vector3.down * 15);
+            return you;
         }
 
         /// <summary>The 1972 view's caption: real growth since then and the services tier's share then and now, read off the
@@ -330,7 +342,7 @@ namespace Why.Economy
         public static ViewKey Key(string id) => id == HillSweepLayer.View && HillSweepLayer.On ? HillSweepLayer.Key :
             id == "foundation" ? HillFoundationLayer.Key : id == HillRegimeLayer.View ? HillRegimeLayer.Key : id == "strategy" ? HillStrategyLayer.Key :
             id == HillPresentLayer.View ? HillPresentLayer.Key : id == HillAdvantageLayer.View ? HillAdvantageLayer.Key : id == HillHistoryLayer.View ? HillHistoryLayer.Key :
-            id == HillPoliticsLayer.View ? HillPoliticsLayer.Key : id == "society" || id == "betrayal" ? Encounters() : id == "roots" ? SupplyKey() : id == "companies" ? HillWaveLayer.CompaniesKey : id != null && Keys.TryGetValue(id, out ViewKey k) ? k : null;
+            id == HillPoliticsLayer.View ? HillPoliticsLayer.Key : id == "society" || id == "betrayal" ? Encounters() : id == "roots" ? SupplyKey() : id == "companies" ? HillWaveLayer.CompaniesKey : id == "social" ? AttentionKey() : id != null && Keys.TryGetValue(id, out ViewKey k) ? k : null;
 
         /// <summary>The first year the attention cloud is drawn on the wave: Instagram's, whose follows place its stars (the
         /// cloud's own gate, HillSocialLayer's PlatformYear, is set from it).</summary>
@@ -341,16 +353,31 @@ namespace Why.Economy
         public static bool AttentionDrawn => (HillLandscapeLayer.Current?.Year ?? EconomyState.Year) >= AttentionFirstYear;
 
         /// <summary>The key of the encounters' two views, worded again only when the share its roads carry changes.</summary>
+        /// <summary>The attention view's key: before the year the companies' towers stand, the view draws no loop of money
+        /// and attention, so the key names none.</summary>
+        static ViewKey AttentionKey()
+        {
+            int loop = EconomyState.Year >= LandStyle.TowersFromYear ? 1 : 0;
+            if (attention[loop] != null) return attention[loop];
+            var swatches = new List<(string, Color)> { ("The most-followed Americans", White), (loop > 0 ? "Money paid · owns a company" : "Owns a company", EconomyStyle.Capital), ("In office", EconomyStyle.Government) };
+            if (loop > 0) swatches.Add(("Attention, then spending", EconomyStyle.Desire));
+            return attention[loop] = new ViewKey(swatches.ToArray(),
+                "A larger stone has more followers (Instagram, TikTok, YouTube and X, 2025), placed by who follows whom on Instagram. White rings and numbers: how many of the 1,139 most-followed accounts follow them." +
+                (loop > 0 ? " The loop: companies pay platforms (IAB/PwC), platforms pay creators (IAB 2025), people give attention (eMarketer 2025), then spend. Point at a road for its sum." : ""));
+        }
+        static readonly ViewKey[] attention = new ViewKey[2];
+
         static ViewKey Encounters()
         {
             var ties = HillLandscapeLayer.Ties;
-            if (encounters == null || ties != encountersOf)
+            bool one = EconomyState.SelectedPlayer >= 0;
+            if (encounters == null || ties != encountersOf || one != encountersOne)
                 encounters = new ViewKey(new (string, Color)[] { ("Cooperate", EconomyStyle.Wages), ("Cheat", EconomyStyle.Desire) },
-                    "Roads join groups on two hills that keep meeting: the wider, the more often; rose where they cheat, blue where they cooperate. " +
-                    "The " + (encountersOf = ties).roads + " widest, " + ties.of100 + " of 100 meetings.");
+                    "Roads join groups on two hills that keep meeting: the wider, the more often; blue where they cooperate, rose where they cheat, violet where about half the time. " +
+                    "The " + (encountersOf = ties).roads + " widest, " + ties.of100 + " of " + ((encountersOne = one) ? "100 of this group's meetings" : "100 meetings") + ". Click a road for its two groups.");
             return encounters;
         }
-        static ViewKey encounters; static (int roads, int of100) encountersOf;
+        static ViewKey encounters; static (int roads, int of100) encountersOf; static bool encountersOne;
 
         /// <summary>The key of the supply chains: the count, share and year are the drawn roads' own.</summary>
         static ViewKey SupplyKey()
@@ -379,23 +406,21 @@ namespace Why.Economy
             ["capture"] = new ViewKey(new (string, Color)[] { ("To owners", EconomyStyle.Capital), ("To wages", EconomyStyle.Wages), ("To taxes", EconomyStyle.Government) },
                 "At each market the dollar splits: gold climbs to a ring over the hill as wide as the owners' share, blue runs back to the workers, steel falls into the bedrock as taxes. Small industries go with their layer. A chosen group: rose is what it pays into the rings, gold what comes back."),
             ["people"] = new ViewKey(new (string, Color)[] { ("Climbed", EconomyStyle.Capital), ("Fell", EconomyStyle.Desire) },
-                "Height: each group's income rank on the hill that pays it; the top 1% float above. Roads: each hill's groups that climbed or fell, from where they stood ten years ago; the wider, the more people (simulated)."),
+                "Height: each group's income rank on the hill that pays it; the top 1% float above. A blue stone: a group of households; gold: one that lives by owning, or the top 1%. Roads: each hill's groups that climbed or fell, from where they stood ten years ago; the wider, the more people (simulated)."),
             ["rivers"] = new ViewKey(new (string, Color)[] { ("Spent toward a want", EconomyStyle.Desire), ("Spent away from a fear", EconomyStyle.Fear) },
                 "Each road carries a year of spending from where people live to the market that sells to them; the broader, the more money. Which purchases are driven by fear was judged item by item by an AI model."),
             ["mind"] = new ViewKey(new (string, Color)[] { ("Wants", EconomyStyle.Desire), ("Fears", EconomyStyle.Fear), ("Saved", EconomyStyle.Capital) },
                 "Bowls and blades are as large as their share of the motive. Money comes in at the nape."),
-            ["social"] = new ViewKey(new (string, Color)[] { ("The most-followed Americans", White), ("Money paid · owns a company", EconomyStyle.Capital), ("In office", EconomyStyle.Government), ("Attention, then spending", EconomyStyle.Desire) },
-                "A larger stone has more followers (Instagram, TikTok, YouTube and X, 2025), placed by who follows whom on Instagram. White rings and numbers: how many of the 1,139 most-followed accounts follow them. The loop: companies pay platforms (IAB/PwC), platforms pay creators (IAB 2025), people give attention (eMarketer 2025), then spend."),
             ["money"] = new ViewKey(new (string, Color)[] { ("Central bank rate", EconomyStyle.Capital), ("Mortgage rate", EconomyStyle.Desire), ("Government borrowing rate", EconomyStyle.Fear), ("Tariff on imports", EconomyStyle.Government) },
                 "Each line shows percent a year, left to right up to the year shown, starting with the first year of its data (some start later). The strip below: exports above its line, imports below, as shares of GDP on its own scale; hatched, the gap between them, a deficit financed from abroad or a surplus lent abroad. Moving squares are goods, dots the money paid for them."),
             ["mobility"] = new ViewKey(new (string, Color)[] { ("Climbed", EconomyStyle.Capital), ("Fell", EconomyStyle.Desire), ("Stayed", EconomyStyle.Government) },
                 "Left: a household's income level ten years ago; right: now. Stream width: number of people. Life events go with the moves in the simulation; they are not shown to cause them. The ladder counts simulated adults 25 and older, ranked as the tax records rank people; dashed outlines: the US tax records (the panel switches to every adult)."),
             ["atom"] = new ViewKey(new (string, Color)[] { ("Wants", EconomyStyle.Desire), ("Fears", EconomyStyle.Fear), ("Pay from work", EconomyStyle.Wages), ("Income from owning", EconomyStyle.Capital), ("Help from the state", EconomyStyle.Government) },
-                "Rose lines pull toward what the person buys; ice lines push away from threats."),
+                "Rose lines pull toward what the person buys; ice lines push away from threats. A number beside a want or a fear: its parts of 100 of what moves them."),
             ["dilemma"] = new ViewKey(new (string, Color)[] { ("Cooperates", EconomyStyle.Wages), ("Cheats", EconomyStyle.Defect) },
                 "In each round both sides choose. The two rings: the groups play the same game. A gold arc shows how often a party cooperates among its own."),
             ["ladder"] = new ViewKey(new (string, Color)[] { ("Living on wages", EconomyStyle.Wages), ("Living on savings and investments", EconomyStyle.Capital), ("Their parents' level", White) },
-                "One life, year by year, on a road of plates: higher, more income than others on its hill; broader, more net worth. The thin white rail: the level of their parents. A stone for each event, the eight that weigh most named."),
+                "One life, year by year, on a road of plates: higher, more income than others on its hill; broader, more net worth. The thin white rail: the level of their parents. A stone for each event, the five that weigh most named."),
             ["you"] = new ViewKey(new (string, Color)[] { ("Your spending on wants", EconomyStyle.Desire), ("Your spending on fears", EconomyStyle.Fear), ("Income that goes to people ranked above you", EconomyStyle.Capital) },
                 "You stand at your income rank on the hill you work in. Gold, up: the share of all wages and owners' income that goes to people ranked above you (the population's, not traced from your purchases). The gold ring under your head is your cushion; one turn is ten years. Beside you: where people like you were ten years later, one step per fifth."),
         };

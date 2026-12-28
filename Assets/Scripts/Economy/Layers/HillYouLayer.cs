@@ -125,6 +125,9 @@ namespace Why.Economy.Layers
             Arrange(EconomyStage.Land().Local(pose.Target) - look * Vector3.forward * pose.Distance);
         }
 
+        /// <summary>How high the viewer's head stands (land units); the cushion ring under it is as wide.</summary>
+        const float HeadHigh = 6;
+
         /// <summary>The cushion ring's full turn, in years of spending.</summary>
         const int CushionYears = 10;
 
@@ -134,7 +137,7 @@ namespace Why.Economy.Layers
         {
             // a head, looking toward the ruler of what may come, a little toward whoever looks
             HeadShape shape = HeadShapes.Get(HeadShapes.Anyone);
-            float size = 3.2f / (shape.Top - shape.Foot);
+            float size = HeadHigh / (shape.Top - shape.Foot);
             Vector3 faces = right * .85f + Vector3.Cross(Vector3.up, right) * .55f;
             viewer = new Head(content.transform, HeadShapes.Anyone, PeoplesData.Blue, 3300, "You") { Run = .6f, MindBright = .6f };
             viewer.Place(at + Vector3.up * (.2f - shape.Foot * size), Quaternion.LookRotation(faces), size);
@@ -148,8 +151,8 @@ namespace Why.Economy.Layers
             {
                 float a = -Mathf.PI * .5f + k * Mathf.PI * 2 / CushionYears, step = Mathf.PI * 2 / CushionYears;
                 float full = Mathf.Clamp01(share * CushionYears - k);
-                cut.Ring(on, 1.45f, 1.95f, 1, a, a + step, .06f, .08f, new Color(.06f, .09f, .13f));
-                if (full > 0) cut.Ring(on + Vector3.up * .05f, 1.45f, 1.95f, 1, a + .06f * step, a + step * (.06f + .88f * full), 0, .12f, new Color(.62f, .34f, .03f));
+                cut.Ring(on, HeadHigh * .4f, HeadHigh * .5f, 1, a, a + step, .06f, .08f, new Color(.17f, .22f, .30f));
+                if (full > 0) cut.Ring(on + Vector3.up * .05f, HeadHigh * .4f, HeadHigh * .5f, 1, a + .06f * step, a + step * (.06f + .88f * full), 0, .12f, new Color(.62f, .34f, .03f));
             }
 
             feet = new CutPiece(content.transform, "Cushion");
@@ -161,7 +164,7 @@ namespace Why.Economy.Layers
                   "\n<size=90%>" + Rung(r.IncomeRank, onHill, owner) + " · cushion: " + r.Cushion.ToString("0.0", LandFacts.Ci) + " years of spending, home included" +
                   "\nthe gold ring under your head: one turn is ten years" +
                   "\nindependence: " + PersonLife.Money(r.Independence) + ", " + years + "</size>",
-                  at + Vector3.down * 6, .25f, White);
+                  at + Vector3.down * 7, .25f, White);
         }
 
         /// <summary>The viewer's brow, where what leaves their mind begins.</summary>
@@ -208,7 +211,9 @@ namespace Why.Economy.Layers
 
                 if (k < 3)
                     Label(PersonLife.Money(spend[j]) + " a year → " + data.Industries[j].Name + " · " + LandFacts.Percent(f) + " sold by fear" + (capture.Judged ? " (Jev)" : ""),
-                        On(.45f) + Vector3.up * 1.1f, .22f, Color.Lerp(Color.Lerp(Rose, Ice, f), White, .4f));
+                        // past the road's point, on the side it runs to: the words lie on no road
+                        end + (end - start).normalized * .8f, .22f, Color.Lerp(Color.Lerp(Rose, Ice, f), White, .4f),
+                        Vector3.Dot(end - start, look * Vector3.right) >= 0 ? 1 : -1);
             }
             Piece(cut, Part.Rivers);
         }
@@ -348,13 +353,20 @@ namespace Why.Economy.Layers
             // the panel stands over the right of a wide screen: no word reaches under it
             float tall = Mathf.Tan(CameraRig.FieldOfView * .5f * Mathf.Deg2Rad);
             float right = ScreenLayout.IsPortrait ? float.PositiveInfinity : tall * ScreenLayout.Aspect * .55f;
+            Vector3 head = YouFocus.Place + Vector3.up * (HeadHigh * .5f) - eye; float far = Mathf.Max(1, Vector3.Dot(head, ahead));
+            Vector2 face = new Vector2(Vector3.Dot(head, across), Vector3.Dot(head, up)) / far, broad = new Vector2(HeadHigh * .35f, HeadHigh * .55f) / far;
             foreach (var (t, side) in labels)
             {
                 Vector3 at = t.transform.localPosition, v = at - eye; float depth = Mathf.Max(1, Vector3.Dot(v, ahead));
                 Vector3 half = WorldLabelPlates.PlateSize(t) * (t.transform.localScale.x * .5f / depth);
                 float stands = Vector3.Dot(v, across) / depth, x = Mathf.Min(stands + side * half.x, right - half.x);
                 // nor under the title above or the key and the bar below
-                float aimed = Vector3.Dot(v, up) / depth, start = Mathf.Clamp(aimed, -tall * .6f, tall * .68f);
+                float aimed = Vector3.Dot(v, up) / depth, start = Mathf.Clamp(aimed, -tall * .6f, ScreenLayout.IsPortrait ? tall * (1 - .72f * ScreenLayout.Aspect) - half.y : tall * .68f);
+                // a word that would lie over the head steps aside at its own height (up or down it met the roads)
+                if (Mathf.Abs(x - face.x) < half.x + broad.x && Mathf.Abs(start - face.y) < half.y + broad.y)
+                    x = face.x + (side != 0 ? side : stands < face.x ? -1 : 1) * (half.x + broad.x);
+                // upright no word runs out at the left of the screen
+                if (ScreenLayout.IsPortrait) x = Mathf.Max(x, half.x - tall * ScreenLayout.Aspect * .99f);
                 float Free(float way)
                 {
                     float y = start;

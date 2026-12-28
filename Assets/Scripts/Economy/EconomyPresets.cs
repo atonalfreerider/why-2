@@ -210,7 +210,7 @@ namespace Why.Economy
             if (from == null || to == null || ReferenceEquals(from, to)) return false;
             bool moved = to.FixedTarget != from.FixedTarget || to.FixedYaw != from.FixedYaw || to.Pitch != from.Pitch ||
                          to.Distance != from.Distance || to.PortraitWidth != from.PortraitWidth ||
-                         !to.PortraitYaw.Equals(from.PortraitYaw) || to.PortraitPitch != from.PortraitPitch;
+                         !to.PortraitYaw.Equals(from.PortraitYaw) || to.PortraitPitch != from.PortraitPitch || to.PortraitTarget != from.PortraitTarget;
             to.FixedTarget = from.FixedTarget;
             to.PortraitTarget = from.PortraitTarget;
             to.PortraitYaw = from.PortraitYaw;

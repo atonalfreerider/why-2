@@ -17,7 +17,8 @@ namespace Why.Economy.UI
     {
         const float Width = 300, Height = 84;
         GraphRoot root;
-        RectTransform panel;
+        RectTransform panel, canvasRect;
+        HudBlocks hud;
         Image like, all;
         TextMeshProUGUI likeLabel, allLabel;
         int shownState = -1;
@@ -26,6 +27,7 @@ namespace Why.Economy.UI
         {
             root = graphRoot;
             Canvas canvas = UiFactory.CreateCanvas("Who the ladder counts", 47, transform);
+            canvasRect = (RectTransform)canvas.transform;
             panel = UiFactory.Panel(canvas.transform, "Mobility", new Color(.02f, .03f, .05f, .94f)).rectTransform;
             var title = UiFactory.Text(panel, "Title", "<b>WHO THE LADDER COUNTS</b>", 11, GraphStyle.Text);
             Place(title.rectTransform, 12, 7, Width - 24, 18);
@@ -43,8 +45,12 @@ namespace Why.Economy.UI
             bool show = LandView.PresetId == "mobility" && !root.TourActive;
             panel.gameObject.SetActive(show);
             if (!show) return;
-            // portrait: above the preset bar in the middle; landscape: the bottom right corner, below the ladder's labels
-            if (ScreenLayout.IsPortrait) { panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, 0); panel.anchoredPosition = new Vector2(0, 64); }
+            // portrait: above the key in the middle; landscape: the bottom right corner, below the ladder's labels
+            if (ScreenLayout.IsPortrait)
+            {
+                hud ??= new HudBlocks(root);
+                panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, 0); panel.anchoredPosition = new Vector2(0, hud.AboveKey(canvasRect, UiFactory.CanvasSize));
+            }
             else { panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(1, 0); panel.anchoredPosition = new Vector2(-18, 100); }
             panel.sizeDelta = new Vector2(Width, Height);
             int state = HillMobilityLayer.AllAdults ? 1 : 0;

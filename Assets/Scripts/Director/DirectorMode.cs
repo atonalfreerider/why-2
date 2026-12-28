@@ -76,6 +76,11 @@ namespace Why.Director
         /// height), so a bottom sheet of up to ~45% of the height stays clear of them.
         /// </summary>
         const float PortraitAnchorLift = 0.16f;
+        /// <summary>The economy's views whose stops name no anchor and whose picture lay under the upright card, and how far
+        /// (normalized device y) their middle is raised, each by what brings it over the card without its top leaving the
+        /// screen. (The mobility ladder's upright sheet fits itself over the card instead.)</summary>
+        static readonly (string View, float Lift)[] UnderTheCard =
+            { ("money", .4f), ("companies", .3f), ("social", .4f), ("people", .3f), ("rivers", .12f) };
 
         /// <summary>Portrait: views pitched at least this much (degrees) lift their anchor by sliding along the ground.</summary>
         const float LiftAlongGroundPitch = 45f;
@@ -815,6 +820,15 @@ namespace Why.Director
             if (anchor == null || ScreenLayout.IsPortrait && preset.Id == "section")
             {
                 if (ScreenLayout.IsPortrait && preset.FixedTarget.HasValue && System.Array.IndexOf(OverSheet, preset.Id) >= 0) FlyAboveSheet(preset);
+                else if (step != null && ScreenLayout.IsPortrait)
+                    foreach (var under in UnderTheCard)
+                    {
+                        if (under.View != preset.Id) continue;
+                        CameraPose raised = preset.Pose();
+                        raised.Target += PortraitLift(raised, root.Rig.Cam.fieldOfView, under.Lift);
+                        root.Rig.FlyTo(raised, TransitionSeconds);
+                    }
+
                 return false;
             }
 
@@ -840,7 +854,7 @@ namespace Why.Director
             }
 
             Camera cam = root.Rig.Cam;
-            if (ScreenLayout.IsPortrait) pose.Target += PortraitLift(pose, cam.fieldOfView);
+            if (ScreenLayout.IsPortrait) pose.Target += PortraitLift(pose, cam.fieldOfView, PortraitAnchorLift);
             root.Rig.FlyTo(pose, TransitionSeconds);
 
             // the screen's aspect and canvas size, not the camera's and the canvas rect's: right after an orientation
@@ -852,7 +866,7 @@ namespace Why.Director
         }
 
         /// <summary>
-        /// Moves a pose's target so what was at the middle of the screen shows exactly <see cref="PortraitAnchorLift"/>
+        /// Moves a pose's target so what was at the middle of the screen shows exactly <paramref name="lift"/>
         /// higher (normalized device y). Steep views slide back along the ground, toward the camera: the old middle
         /// is then d sin(pitch) / ((distance + d cos(pitch)) tan(fov / 2)) above the new one, solved for d. Shallow
         /// views (below <see cref="LiftAlongGroundPitch"/>, where that slide would be long and change the depth a lot)

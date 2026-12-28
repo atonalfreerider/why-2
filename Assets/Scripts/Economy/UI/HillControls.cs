@@ -67,6 +67,7 @@ namespace Why.Economy.UI
         public override void OnLoaded(GraphRoot graphRoot){snapshot=LandService.Current;Reset();}
         void Reset(){playing=false;clock=0;PlayerMindProgram.Active=snapshot==null?null:new PlayerMindProgram(snapshot);}
         LandSnapshot followedIn;
+        string shownIn;
         int followed=-1,followedOf=-2;
         /// <summary>The group the panel speaks of and changes: the one picked, else the one that "Inside one decision" shows.</summary>
         int Group()
@@ -115,8 +116,10 @@ namespace Why.Economy.UI
             if(!show){Occupied=UiBox.Empty;Beside=0;return;}
             if(Program==null||snapshot==null)return;
             if(foldRequested){foldRequested=false;expanded=false;}
+            // "you" asks about the viewer: a scenario left open in another view is folded on the way in
+            if(shownIn!=LandView.PresetId){shownIn=LandView.PresetId;if(shownIn=="you")expanded=false;}
             // a group picked on the land opens the scenario on it; one picked inside the explorer leaves the explorer open
-            if(selected!=EconomyState.SelectedPlayer){selected=EconomyState.SelectedPlayer;if(selected>=0&&HillExplorer.Depth==0&&!(LandView.PresetId is "mind" or "atom" or "dilemma")){expanded=true;HillExplorer.Instance?.Fold();}}
+            if(selected!=EconomyState.SelectedPlayer){selected=EconomyState.SelectedPlayer;if(selected>=0&&HillExplorer.Depth==0&&!(LandView.PresetId is "mind" or "atom" or "dilemma" or "you")){expanded=true;HillExplorer.Instance?.Fold();}}
             int i=Group();if(i<0||i>=Program.Players.Length)return;
             var p=Program.Players[i];
             string summary="<b>WHAT IF? · "+snapshot.Year+"</b>"+(LandService.Model.Data.IsEstimate(snapshot.Year)?" · an estimate":" · measured accounts")+

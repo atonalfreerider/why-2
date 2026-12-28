@@ -204,7 +204,7 @@
         }
       ],
       "reading": "Height above a ridge is market value on a compressed scale: a $3 trillion company stands 2.3 times as tall as a $10 billion one.",
-      "measured": "market values, births and fates of 75 companies",
+      "measured": "market values, births and fates of 75 companies (drawn: the 30 most valuable and the 26 that ended)",
       "judged": "how each company sells: to needs, wants or fears",
       "focus": "companies",
       "anchor": "",
@@ -311,7 +311,7 @@
       ],
       "reading": "Of each household dollar in 2025, before income taxes, the model gives wages about 41¢, owners 27¢ and sales and property taxes 7¢; upkeep and imports take the rest.",
       "measured": "how each industry's dollar splits (BEA input-output accounts)",
-      "assumed": "who owns each firm: the top 1%'s share of all stock times the firm's value (two rings name real owners)",
+      "assumed": "who owns each firm: the top 1%'s share of all stock times the firm's value",
       "focus": "capture",
       "anchor": "",
       "highlight": [],
@@ -355,11 +355,11 @@
       "key": [
         {
           "color": "gold",
-          "label": "arrow: climbed in ten years"
+          "label": "road: climbed in ten years"
         },
         {
           "color": "rose",
-          "label": "arrow: fell"
+          "label": "road: fell"
         }
       ],
       "reading": "Altitude is the rung on the hill that pays you; across hills, height is the industry's assumed tier.",

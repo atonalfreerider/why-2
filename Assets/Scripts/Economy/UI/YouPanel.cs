@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 using Why.Economy.Land;
 using Why.Economy.Layers;
 using Why.Economy.Model;
@@ -30,8 +31,16 @@ namespace Why.Economy.UI
         static readonly double[] Savings = { double.NaN, -.2, -.1, -.05, 0, .03, .05, .08, .1, .15, .2, .25, .3, .4, .5 };
 
         GraphRoot root;
-        RectTransform panel;
-        TextMeshProUGUI title, reading;
+        RectTransform canvasRect, panel, inputs, window;
+        TextMeshProUGUI title, reading, note;
+        Button median, unfold;
+        TextMeshProUGUI unfoldLabel;
+        HudBlocks hud;
+        RectTransform tourCard;
+        /// <summary>Upright the panel is folded to what one enters until the reading is asked for.</summary>
+        bool more;
+        /// <summary>The inputs' width and the height of the rows above the reading, in the panel's own units.</summary>
+        const float InputsWidth = 390, ReadingTop = 272;
         readonly List<(TextMeshProUGUI value, Func<string> text)> values = new List<(TextMeshProUGUI, Func<string>)>();
         readonly List<int> industries = new List<int>();
         /// <summary>The reading on screen: the panel redraws whenever the layer publishes a new one (a reading always
@@ -43,14 +52,17 @@ namespace Why.Economy.UI
         {
             root = graphRoot;
             Canvas canvas = UiFactory.CreateCanvas("Where you stand", 47, transform);
+            canvasRect = (RectTransform)canvas.transform;
             panel = UiFactory.Panel(canvas.transform, "You", new Color(.02f, .03f, .05f, .94f)).rectTransform;
             panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(1, 1);
             panel.anchoredPosition = new Vector2(-18, -176); panel.sizeDelta = new Vector2(392, 700);
             title = Text("Title", 15, 12, 10, 368, 22); title.text = "<b>WHERE YOU STAND</b>";
-            var note = Text("Note", 10.5f, 12, 32, 368, 30);
+            note = Text("Note", 10.5f, 12, 32, 368, 30);
             note.text = "Tell the model about your household. Nothing you enter is stored or sent: it places you among the year's simulated population.";
             note.textWrappingMode = TextWrappingModes.Normal; note.color = new Color(.7f, .76f, .84f);
             rowY = 68;
+            inputs = UiFactory.Rect(panel, "Inputs");
+            Place(inputs, 0, 0, InputsWidth, ReadingTop);
             Stepper("Age", () => YouState.Inputs.Age.ToString(LandFacts.Ci), d => Change(i => { i.Age = Step(Ages, i.Age, d); return i; }));
             Stepper("Household income", () => Dollars(YouState.Inputs.Income) + " a year", d => Change(i => { i.Income = Step(Incomes, i.Income, d); return i; }));
             Stepper("Net worth", () => Dollars(YouState.Inputs.NetWorth), d => Change(i => { i.NetWorth = Step(Worths, i.NetWorth, d); return i; }));
@@ -61,11 +73,19 @@ namespace Why.Economy.UI
             Toggle("Partner", 12, () => YouState.Inputs.Partnered ? "with a partner" : "single", () => Change(i => { i.Partnered = !i.Partnered; return i; }));
             Toggle("Home", 136, () => YouState.Inputs.Homeowner ? "owns a home" : "rents", () => Change(i => { i.Homeowner = !i.Homeowner; return i; }));
             Toggle("Business", 260, () => YouState.Inputs.Owner ? "owns a business" : "no business", () => Change(i => { i.Owner = !i.Owner; return i; }));
-            rowY += 30;
-            reading = Text("Reading", 12, 12, rowY, 368, 700 - rowY - 44);
+            // the reading scrolls inside its window where the panel has not room for all of it
+            window = UiFactory.Rect(panel, "Window");
+            window.gameObject.AddComponent<RectMask2D>();
+            window.gameObject.AddComponent<Image>().color = Color.clear; // so that wheel and finger move it between its lines too
+            reading = Text("Reading", 12, 0, 0, 368, 100);
+            reading.transform.SetParent(window, false);
             reading.textWrappingMode = TextWrappingModes.Normal; reading.overflowMode = TextOverflowModes.Overflow;
-            var median = UiFactory.Button(panel, "Median", "Start from the median household", 11, Seed);
-            Place((RectTransform)median.transform, 12, 700 - 34, 368, 24);
+            var scroll = window.gameObject.AddComponent<ScrollRect>();
+            scroll.viewport = window; scroll.content = reading.rectTransform; scroll.horizontal = false;
+            scroll.scrollSensitivity = 30; scroll.movementType = ScrollRect.MovementType.Clamped;
+            median = UiFactory.Button(panel, "Median", "Start from the median household", 11, Seed);
+            unfold = UiFactory.Button(panel, "Unfold", "", 11, () => more = !more);
+            unfoldLabel = unfold.GetComponentInChildren<TextMeshProUGUI>();
         }
 
         public override void OnLoaded(GraphRoot graphRoot)
@@ -82,31 +102,80 @@ namespace Why.Economy.UI
             if (!root || !root.IsLoaded) return;
             bool show = LandView.PresetId == "you";   // also during the tour: its "you" stop asks the viewer to use it
             panel.gameObject.SetActive(show);
-            if (!show) return;
+            if (!show) { more = false; return; }
             var r = YouState.Reading;
             if (!seeded && r != null && !YouState.Entered) Seed();
-            // portrait: a bottom sheet over the preset bar; landscape: the right column under the year
             Vector2 canvas = UiFactory.CanvasSize;
-            // portrait: a bottom sheet over the preset bar, its reading in a smaller face; landscape: the right column under the year
             bool portrait = ScreenLayout.IsPortrait;
-            if (portrait) { panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, 0); panel.anchoredPosition = new Vector2(0, 8); panel.sizeDelta = new Vector2(Mathf.Min(420, canvas.x - 16), Mathf.Min(700, canvas.y * .62f)); }
-            else { float top = EconomyUiLayout.SideColumnTop; panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(1, 1); panel.anchoredPosition = new Vector2(-18, -top); panel.sizeDelta = new Vector2(392, Mathf.Min(700, canvas.y - top - 54)); }
-            reading.fontSize = portrait ? 9.5f : 12;
             foreach (var v in values) v.value.text = v.text();
-            if (r == null || ReferenceEquals(r, shownReading)) return;
-            shownReading = r;
-            title.text = "<b>WHERE YOU STAND</b> · " + r.Year;
-            reading.text = Describe(r, YouState.ReadingInputs);
+            if (r != null && !ReferenceEquals(r, shownReading))
+            {
+                shownReading = r;
+                title.text = "<b>WHERE YOU STAND</b> · " + r.Year;
+                reading.text = Describe(r, YouState.ReadingInputs);
+                reading.rectTransform.sizeDelta = new Vector2(368, reading.GetPreferredValues(reading.text, 368, 10000).y);
+            }
+            Layout(canvas, portrait);
         }
 
-        /// <summary>Starts from the year's median household (the model's medians: household income, net worth per adult
-        /// doubled for a couple).</summary>
+        /// <summary>Wide, the right column under the year, everything open. Upright, a sheet that ends above the key, so that
+        /// the views' names stay open (during the tour above its card): folded to what one enters, or with the reading.</summary>
+        void Layout(Vector2 canvas, bool portrait)
+        {
+            bool open = !portrait || more;
+            float lift = open ? 0 : 30, width, height, x = 0;
+            if (portrait)
+            {
+                hud ??= new HudBlocks(root);
+                HudFrame f = hud.Measure(canvasRect, canvas);
+                float bottom = hud.AboveKey(canvasRect, canvas), top = Mathf.Max(f.Title.Bottom, EconomyControls.Occupied.Bottom) + f.Gap;
+                if (root.TourActive)
+                {
+                    foreach (var m in root.Modules)
+                        if (tourCard == null && m != null) tourCard = m.transform.Find("DirectorCanvas/NarrationPanel") as RectTransform;
+                    UiBox card = hud.Box(canvasRect, tourCard);
+                    if (!card.IsEmpty) bottom = Mathf.Max(bottom, canvas.y - card.Y + f.Gap);
+                }
+                width = Mathf.Min(420, canvas.x - 16);
+                height = Mathf.Min(open ? 700 : ReadingTop - lift + 40, canvas.y - bottom - top);
+                x = Mathf.Max(0, (width - InputsWidth) * .5f);
+                panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, 0); panel.anchoredPosition = new Vector2(0, bottom);
+            }
+            else
+            {
+                float top = EconomyUiLayout.SideColumnTop; width = 392; height = Mathf.Min(700, canvas.y - top - 54);
+                panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(1, 1); panel.anchoredPosition = new Vector2(-18, -top);
+            }
+            panel.sizeDelta = new Vector2(width, height);
+            // upright it stands over the picture, whose words must not show through
+            panel.GetComponent<Image>().color = new Color(.02f, .03f, .05f, portrait ? 1 : .94f);
+            title.rectTransform.anchoredPosition = new Vector2(12 + x, -10);
+            note.gameObject.SetActive(open); note.rectTransform.anchoredPosition = new Vector2(12 + x, -32);
+            inputs.anchoredPosition = new Vector2(x, lift);
+            window.gameObject.SetActive(open);
+            if (open) Place(window, 12 + x, ReadingTop, 368, Mathf.Max(0, height - ReadingTop - 40));
+            unfold.gameObject.SetActive(portrait);
+            unfoldLabel.text = more ? "Show less" : "Show the reading";
+            median.gameObject.SetActive(open);
+            float foot = height - 32;
+            if (portrait)
+            {
+                Place((RectTransform)median.transform, 12 + x, foot, 240, 24);
+                Place((RectTransform)unfold.transform, open ? 258 + x : 12 + x, foot, open ? 122 : 368, 24);
+            }
+            else Place((RectTransform)median.transform, 12, foot, 368, 24);
+        }
+
+        /// <summary>Starts from the year's median household (the model's medians: household income, net worth per adult and
+        /// the middle income's debt per adult, both doubled for a couple).</summary>
         void Seed()
         {
             var r = YouState.Reading; seeded = true;
             if (r == null) return;
             var i = YouState.Inputs;
             i.Income = Round(r.MedianIncome); i.NetWorth = Round(r.MedianWealth * (i.Partnered ? 2 : 1)); i.Saving = double.NaN;
+            // the year's own debt too, else an early year stood with today's
+            i.Debt = Round(r.MedianDebt * (i.Partnered ? 2 : 1));
             if (r.ModalIndustry >= 0) i.Industry = r.ModalIndustry;
             YouState.Set(i, false);
         }
@@ -162,15 +231,16 @@ namespace Why.Economy.UI
         void Stepper(string label, Func<string> text, Action<int> step)
         {
             var name = Text(label, 12, 12, rowY + 3, 118, 20); name.text = label; name.color = new Color(.72f, .78f, .86f);
-            var minus = UiFactory.Button(panel, label + " -", "−", 14, () => step(-1)); Place((RectTransform)minus.transform, 132, rowY, 26, 24);
-            var value = Text(label + " value", 12.5f, 162, rowY + 3, 182, 20); value.alignment = TextAlignmentOptions.Center;
-            var plus = UiFactory.Button(panel, label + " +", "+", 14, () => step(1)); Place((RectTransform)plus.transform, 348, rowY, 26, 24);
+            name.transform.SetParent(inputs, false);
+            var minus = UiFactory.Button(inputs, label + " -", "−", 14, () => step(-1)); Place((RectTransform)minus.transform, 132, rowY, 26, 24);
+            var value = Text(label + " value", 12.5f, 162, rowY + 3, 182, 20); value.alignment = TextAlignmentOptions.Center; value.transform.SetParent(inputs, false);
+            var plus = UiFactory.Button(inputs, label + " +", "+", 14, () => step(1)); Place((RectTransform)plus.transform, 348, rowY, 26, 24);
             values.Add((value, text)); rowY += 29;
         }
 
         void Toggle(string name, float x, Func<string> text, Action flip)
         {
-            var b = UiFactory.Button(panel, name, text(), 11, flip); Place((RectTransform)b.transform, x, rowY + 2, 118, 24);
+            var b = UiFactory.Button(inputs, name, text(), 11, flip); Place((RectTransform)b.transform, x, rowY + 2, 118, 24);
             values.Add((b.GetComponentInChildren<TextMeshProUGUI>(), text));
         }
 

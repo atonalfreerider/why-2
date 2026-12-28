@@ -65,7 +65,7 @@ namespace Why.Economy.Layers
         MeshRenderer lines;
         CutPiece veil, plate;
         readonly CutPiece[] blade = new CutPiece[MostThreats];
-        readonly TextMeshPro[] name = new TextMeshPro[MostNames], own = new TextMeshPro[3];
+        readonly TextMeshPro[] titles = new TextMeshPro[MostNames], own = new TextMeshPro[3];
         readonly List<Way> ways = new List<Way>(), fan = new List<Way>(), byWeight = new List<Way>();
         readonly Rect[] taken = new Rect[MostNames + MostThreats + 30];
         readonly Cut cut = new Cut();
@@ -193,7 +193,7 @@ namespace Why.Economy.Layers
 
             float pixel = Mathf.Max(.2f, Mathf.Min(Screen.width, Screen.height) / 1080f);
             over.Over(cam, 2, pixel);
-            for (int i = 0; i < MostNames; i++) name[i].alpha = words;
+            for (int i = 0; i < MostNames; i++) titles[i].alpha = words;
             for (int i = 0; i < own.Length; i++) own[i].alpha = words;
             plate.Look(words, 1, Cut.Undimmed);
             for (int i = 0; i < MostThreats; i++) blade[i].Look(pulls, 1.1f, Cut.Undimmed);
@@ -370,9 +370,9 @@ namespace Why.Economy.Layers
             for (int i = 0; i < MostThreats; i++) blade[i] = new CutPiece(over.At, "Threat", bladeMesh);
             for (int i = 0; i < MostNames; i++)
             {
-                name[i] = over.Label("Name", 23, Words);
-                name[i].text = i < named.Count ? named[i].Name : "";
-                if (i < named.Count) name[i].color = named[i].Words;
+                titles[i] = over.Label("Name", 23, Words);
+                titles[i].text = i < named.Count ? named[i].Name : "";
+                if (i < named.Count) titles[i].color = named[i].Words;
             }
 
             string who = "Synthetic person #" + life.Person + ", " + (int)now.Age + " years old, by our model";
@@ -388,10 +388,10 @@ namespace Why.Economy.Layers
             }
 
             come = 0;
-            foreach (var t in name) t.transform.localRotation = Quaternion.identity;
+            foreach (var t in titles) t.transform.localRotation = Quaternion.identity;
             panelsAt = -1;
             nextPanels = 0;
-            for (int i = 0; i < MostNames; i++) sizes[i] = name[i].GetPreferredValues(name[i].text);
+            for (int i = 0; i < MostNames; i++) sizes[i] = titles[i].GetPreferredValues(titles[i].text);
             for (int i = 0; i < own.Length; i++) sizes[MostNames + i] = own[i].GetPreferredValues(own[i].text);
             laid = false;
         }
@@ -623,7 +623,7 @@ namespace Why.Economy.Layers
             if (!there)
             {
                 for (int i = 0; i < MostThreats; i++) blade[i].Shown = false;
-                for (int i = 0; i < MostNames; i++) name[i].gameObject.SetActive(false);
+                for (int i = 0; i < MostNames; i++) titles[i].gameObject.SetActive(false);
                 return;
             }
 
@@ -661,7 +661,7 @@ namespace Why.Economy.Layers
                 if (n >= MostNames || way.Count < 2) continue;
                 int slot = -1;
                 for (int i = 0; i < MostNames; i++)
-                    if (name[i].text == way.Name) slot = i;
+                    if (titles[i].text == way.Name) slot = i;
                 if (slot < 0) continue;
                 n++;
                 Vector2 need = sizes[slot], end = way.Seen[way.Count - 1], on = (end - way.Seen[Mathf.Max(0, way.Count - 4)]).normalized,
@@ -690,11 +690,11 @@ namespace Why.Economy.Layers
                 stands[slot] = placed;
                 if (!placed) continue;
                 Take(box);
-                name[slot].transform.localPosition = ScreenStage.V(box.center);
+                titles[slot].transform.localPosition = ScreenStage.V(box.center);
             }
 
             // a name whose line does not reach the picture has no place
-            for (int i = 0; i < MostNames; i++) name[i].gameObject.SetActive(stands[i]);
+            for (int i = 0; i < MostNames; i++) titles[i].gameObject.SetActive(stands[i]);
 
             // who they are: under the chin where no line runs, or else lower, or beside the head
             float wide = 0;

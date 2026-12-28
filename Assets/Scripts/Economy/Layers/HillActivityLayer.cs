@@ -89,6 +89,10 @@ namespace Why.Economy.Layers
         readonly Dictionary<int, (Vector3 At, double Weight)> homes = new Dictionary<int, (Vector3, double)>();
         readonly List<HillLabel> firmNames = new List<HillLabel>(), marketNames = new List<HillLabel>();
         readonly object marketOwner = new object();
+        readonly List<HillLabel> groupNames = new List<HillLabel>(3);
+        readonly object groupOwner = new object();
+        /// <summary>The group whose markets are named now (-1: none).</summary>
+        int groupNamed = -1;
         Transform caption;
         TextMeshPro captionText, captionNote;
         Material captionMaterial;
@@ -160,8 +164,11 @@ namespace Why.Economy.Layers
             bool own = view == "rivers";
             eye = rig;
             caption.gameObject.SetActive(own);
+            // every large market's name, or, with a group chosen, the three it spends most at
             bool named = own && focusPlayer < 0;
             if (named != marketsShown) { marketsShown = named; if (named) HillLabels.Set(marketOwner, marketNames); else HillLabels.Clear(marketOwner); }
+            int of = own && selection >= 0 ? selection : -1;
+            if (of != groupNamed) { groupNamed = of; NameGroupMarkets(of); }
             NameFirms(view, rig, focusIndustry);
         }
 
@@ -169,8 +176,9 @@ namespace Why.Economy.Layers
         void LateUpdate()
         {
             if (eye == null || caption == null || !caption.gameObject.activeSelf) return;
-            // with a group chosen it steps left, out from under the group's panel
-            Stand(caption, eye, EconomyState.SelectedPlayer >= 0 ? .61f : .715f, .65f, .78f, CaptionDistance);
+            // with a group chosen it stands under the top edge, between the panels and clear of that group's roads
+            bool one = EconomyState.SelectedPlayer >= 0;
+            Stand(caption, eye, one ? .56f : .715f, one ? .84f : .65f, .78f, CaptionDistance);
         }
 
         /// <summary>
@@ -220,6 +228,8 @@ namespace Why.Economy.Layers
             namedFull = namedTicker = -1;
             HillLabels.Clear(this);
             HillLabels.Clear(marketOwner);
+            HillLabels.Clear(groupOwner);
+            groupNamed = -1;
             marketsShown = false;
         }
 
@@ -358,22 +368,48 @@ namespace Why.Economy.Layers
             for (int k = 0; k < largest.Count && k < NamedMarkets; k++)
             {
                 int h = largest[k];
-                marketNames.Add(new HillLabel
-                {
-                    Text = data.Industries[h].Name + "\n<color=#FF6A9A>" + LandFacts.Money(marketSpent[h] - marketFear[h]) + " want</color> · <color=#6FD0FF>" +
-                        LandFacts.Money(marketFear[h]) + " fear</color>",
-                    At = land.Market(h) + Vector3.up * 1.2f,
-                    Role = LabelRole.Name,
-                    Rank = 100 - k,
-                    OnTop = true,
-                    Plate = Roles.Encoded(Roles.InkBacking),
-                    PixelOffset = new Vector2(0, -34),
-                    Fallbacks = new[] { new Vector2(0, 40), new Vector2(0, -74), new Vector2(0, 80), new Vector2(110, 0), new Vector2(-110, 0) }
-                });
+                marketNames.Add(MarketName(h, data.Industries[h].Name, marketSpent[h] - marketFear[h], marketFear[h], k));
             }
             marketsShown = false;
             HillLabels.Clear(marketOwner);
+            groupNamed = -1;
+            HillLabels.Clear(groupOwner);
         }
+
+        /// <summary>The names of the three markets a chosen group spends most at, away from its own hill, with what it spends
+        /// there toward a want and from a fear; none for no group (-1).</summary>
+        void NameGroupMarkets(int group)
+        {
+            groupNames.Clear();
+            if (group >= 0 && group < spent.Length)
+            {
+                var data = LandService.Model.Data;
+                int home = land.Cloud[group] ? Above : land.IndustryOf[group];
+                var order = new List<int>();
+                for (int h = 0; h < land.Hills.Length; h++) if (h != home && land.Hills[h].Tier > 0 && spent[group][h] > 0) order.Add(h);
+                order.Sort((a, b) => spent[group][b].CompareTo(spent[group][a]));
+                for (int k = 0; k < order.Count && k < 3; k++)
+                {
+                    int h = order[k];
+                    double fear = spent[group][h] * feared[group][h];
+                    groupNames.Add(MarketName(h, data.Industries[h].Name, spent[group][h] - fear, fear, k));
+                }
+            }
+            if (groupNames.Count > 0) HillLabels.Set(groupOwner, groupNames);
+            else HillLabels.Clear(groupOwner);
+        }
+
+        HillLabel MarketName(int h, string name, double want, double fear, int k) => new HillLabel
+        {
+            Text = name + "\n<color=#FF6A9A>" + LandFacts.Money(want) + " want</color> · <color=#6FD0FF>" + LandFacts.Money(fear) + " fear</color>",
+            At = land.Market(h) + Vector3.up * 1.2f,
+            Role = LabelRole.Name,
+            Rank = 100 - k,
+            OnTop = true,
+            Plate = Roles.Encoded(Roles.InkBacking),
+            PixelOffset = new Vector2(0, -34),
+            Fallbacks = new[] { new Vector2(0, 40), new Vector2(0, -74), new Vector2(0, 80), new Vector2(110, 0), new Vector2(-110, 0) }
+        };
 
         /// <summary>Where a group's roads begin. The top 1% float so high that their roads would leave the picture: theirs
         /// begin lower, still above every hill.</summary>
@@ -541,6 +577,8 @@ namespace Why.Economy.Layers
         {
             HillLabels.Clear(this);
             HillLabels.Clear(marketOwner);
+            HillLabels.Clear(groupOwner);
+            groupNamed = -1;
             foreach (var piece in new[] { people, stones, lit, ring, rivers, bar })
                 if (piece != null) Destroy(piece.Mesh);
             if (captionMaterial) Destroy(captionMaterial);

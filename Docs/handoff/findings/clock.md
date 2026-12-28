@@ -1,17 +1,16 @@
 # The clock: what is still open
 From one critic who used the whole clock on 22 December 2026 as a stranger would, and one reader of its code; a second reader tried to refute the code findings, and only those that held are here.
-"Seen": in a picture of the running app. "Read": in the code. Kept as it is, because it works: the opening film, "Why are you here?", the walking human family, following one famous life, the streams that pour into the lands.
+"Seen": in a picture of the running app. "Read": in the code. Kept as it is, because it works: the opening film, "Why are you here?", following one famous life, the streams that pour into the lands.
 
 State, 27 December 2026: the words, names, small things and the flights of the tour are done and seen; a second reader's faults in them are mended and seen at 1920 x 1080, 1280 x 720 and upright (the Big Bang's date and the blue head's name had been lost, and both are back). Open is what follows.
+
+**Since 28 December 2026** space, its blades, its icons, the inner curve, the rules under the Big Bang and the formulas are a new drawing (order [S32](../orders/S32-one-white-root-and-blades-that-turn-back.md)), and people are heads. Where the list of repairs below speaks of wedges of glass, of arcs or of a walking family, it speaks of the picture before.
 
 ## Open, worst first
 
 ### 22. Six portraits are cut off at the head (serious; seen; needs the owner)
 **Where:** `Docs/research/pictures/plan.json`: `popcurve-hatshepsut`, `axial-confucius`, `axial-buddha`, `rome-augustus`, `isaac-newton-kneller`, `einstein-vienna-1921`. **Do:** `"focus": "top"` or a `"box"` round head and shoulders, then `Tools/images/pictures.py` for these six.
 **Still so on 27 December** (all six cards looked at). The six have no `focus` in the plan, so each is cut about the middle. **Why open:** the originals are not on this computer; the six thumbnails of 960 pixels would have to be downloaded again, which needs the owner's yes.
-
-### 13. The curve's top is the model's, not the person's (the "later" half; read)
-The card and the height note now say so. **Do later**, when research has delivered a peak year for each person (order R7): put the top of the curve there (`Humans/Lives/FigureLines.cs:211`).
 
 ### 21. Stops 32, 33 and 55 still describe what cannot be seen (seen)
 The spoken words of `mammals_radiate` and `calorie_flow` are unchanged; the new ones stand as a proposal in [3-video.md](../3-video.md) and wait for the owner.

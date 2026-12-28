@@ -155,6 +155,7 @@ namespace Why.Frontier
         {
             net = of;
             now = null;
+            waits = null;
             Why = Pushing.None;
             Changed = null;
             Frozen = -1;
@@ -322,11 +323,29 @@ namespace Why.Frontier
         /// <summary>Somebody wants to see this one: the tree is its alone until another is wanted, or none.</summary>
         public static void Hold(ChainField.Push push)
         {
+            // whoever comes from another year meets the tree still turning, and a turn ends every push: it waits until the tree is there
+            bool early = net != null && !net.Today && FrontierState.Year == FrontierState.Today && (push == Year || OfNow(push));
+            waits = early ? push : null;
+            if (early) return;
             if (Why != Pushing.Held) kept = (FrontierState.Picked, FrontierState.Lens);
             FrontierState.Picked = null;
             FrontierState.Lens = Lens.People;
             ChainScene.Begin(Scene.Push);
             Show(push, Pushing.Held);
+        }
+
+        /// <summary>One of today's that was asked for while the tree still stood in another year; null: none.</summary>
+        static ChainField.Push waits;
+
+        /// <summary>Nobody waits for one any more.</summary>
+        internal static void Drop() => waits = null;
+
+        /// <summary>The one that waits comes when the tree of today stands, unless somebody is somewhere else by then.</summary>
+        static void Wait()
+        {
+            if (waits == null) return;
+            if (FrontierMode.Now != Mode.Why || FrontierState.Year != FrontierState.Today || FrontierState.Picked != null || ChainScene.Now != Scene.None && ChainScene.Now != Scene.Push) waits = null;
+            else if (net.Today && stage == Stage.None) Hold(waits);
         }
 
         /// <summary>Whoever held a push is somewhere else by now: nothing is given back.</summary>
@@ -857,6 +876,7 @@ namespace Why.Frontier
 
         internal static void Tick(float dt)
         {
+            Wait();
             foreach (Blow b in Blows)
             {
                 if (b.Time < 0) continue;

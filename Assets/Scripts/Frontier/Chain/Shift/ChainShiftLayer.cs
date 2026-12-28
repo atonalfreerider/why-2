@@ -159,6 +159,7 @@ namespace Why.Frontier
                 ChainShift.Soon = v == "auto";
                 if (v == "none" || v == "auto")
                 {
+                    ChainShift.Drop();
                     ChainShift.Hush();
                     ChainScene.End(Scene.Push);
                     return;

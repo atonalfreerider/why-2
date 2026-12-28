@@ -145,6 +145,7 @@ namespace Why.Frontier
         {
             FrontierShots.Do("person", "none");
             ChainLaws.Close();
+            ChainShift.Drop();
             ChainScene.Begin(Scene.None);
             FrontierState.Picked = null;
             FrontierState.Year = FrontierState.Today;

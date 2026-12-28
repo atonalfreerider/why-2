@@ -42,6 +42,15 @@ def kinds(named, sure):
 def word(depth, kinds, none=NONE): return "none" if depth < none or not kinds else "deep" if depth >= DEEP else "shallow"
 
 
+def marked(text, share):
+    """A share nobody counted gets its sign where a sentence states it: the same number of 100, or "half" or "two thirds" said bare (with "nearly" or
+    "more than" before them they say it themselves)."""
+    text = re.sub(r"(?<![\d.])\d+(?:\.\d+)?(?=%| of (?:every )?100\b)", lambda n: "≈ " + n[0] if abs(float(n[0]) - 100 * share) < .5 else n[0], text)
+    for word, part in (("half", .5), ("two thirds", 2 / 3)):
+        if abs(part - share) < .04: text = re.sub(rf"(?<!than )(?<!nearly )(?<!about )(?<!almost )\b{word} of\b", "≈ " + word + " of", text)
+    return text
+
+
 def margin(text):
     """("operating, of UMC") -> how what is kept was counted (work: from the work itself; tax: before tax; net; other), and whose it is where a trade
     has none of its own (for a firm: a remark)."""
@@ -70,6 +79,9 @@ def moats():
                 m["margin"] = [[y, round(x, 3)] for y, x in r["margin"]]; m["keptIs"], whose = margin(r.get("marginIs"))
                 if whose: m["keptBy"] = whose
             if w.get("what"): m["by"], m["wears"] = w["by"], w["what"]
+            if m.get("shareIs") in ("estimate", "derived"):
+                for key in ("says", "tried", "wears"):
+                    if key in m: m[key] = marked(m[key], m["share"])
             m["wear"], m["price"], m["trend"] = round(j["wear"], 2), round(j["price"], 2), r.get("trend") or 0
             m["basis"], m["source"], m["url"] = r["basis"], r["source"], r.get("url") or ""
             out.append(m)

@@ -2166,8 +2166,8 @@ namespace Why.Frontier
             string Small(string s) => $"<size=78%><color=#{ColorUtility.ToHtmlStringRGB(FrontierLaw.People)}>{s}</color></size>";
             string About(double share) => $"\u2248{Amount(day.Dollars * share)} a day\n";
             Word(About(day.Want) + Small(wants + plate), Mathf.Max(wants.Length, plate.Length), view.Me + (upright ? new Vector2(0.13f, 0.045f) * h : new Vector2(Mathf.Max(0.104f * w, 0.09f * h), -0.004f * h)), TextAlignmentOptions.Left, ready);
-            Word(About(day.Fear) + Small(fears), fears.Length, new Vector2(Mathf.Clamp(wallEnd + 90 * LabelSystem.UiScale, view.Me.x - 0.146f * w, view.Me.x - 0.118f * w), Mathf.Min(foot, view.Me.y + 0.114f * h)), TextAlignmentOptions.Center, ready);
-            if (cents < 1) Word(Small(none), none.Length, view.Me + new Vector2(upright ? 0.06f * w : 0, 0.056f * h), TextAlignmentOptions.Center, ready);
+            Word(About(day.Fear) + Small(fears), fears.Length, new Vector2(Mathf.Clamp(wallEnd + 90 * LabelSystem.UiScale, view.Me.x - 0.146f * w, view.Me.x - 0.118f * w) - (upright ? 14 * LabelSystem.UiScale : 0), Mathf.Min(foot, view.Me.y + 0.114f * h)), TextAlignmentOptions.Center, ready);
+            if (cents < 1) Word(Small(none), none.Length, view.Me + new Vector2(upright ? 0.06f * w : 0, 0.056f * h), TextAlignmentOptions.Center, ready, false);
             else Word($"\u2248{cents}\u00a2 stays\n{Small(lifts)}", lifts.Length, new Vector2(view.Me.x + (upright ? 0.16f * w : 0), Mathf.Min(foot, view.Me.y + (0.040f + 0.094f * Depth) * h)), TextAlignmentOptions.Center, ready);
 
             // the ten names: each at the pointer, or close up all of them, where those of the fears stand over their wall as its courses lie in it
@@ -2224,10 +2224,13 @@ namespace Why.Frontier
         }
 
         /// <summary>A label where the composed view shows a point of the screen, <paramref name="letters"/> long, and room for it in the crowd.</summary>
-        void Word(string text, int letters, Vector2 px, TextAlignmentOptions align, Func<bool> when)
+        void Word(string text, int letters, Vector2 px, TextAlignmentOptions align, Func<bool> when, bool dark = true)
         {
             if (!view.Under(px, out Vector2 at)) return;
-            Add(new LabelSpec { Text = text, SizePx = 18, Role = LabelRole.Title, Color = GraphStyle.Text, Align = align, Priority = 60 }, ground.On(at), when);
+            var spec = new LabelSpec { Text = text, SizePx = 18, Role = LabelRole.Title, Color = GraphStyle.Text, Align = align, Priority = 60 };
+            // a phone has no room beside the rivers and the wall: the words lie on dark there
+            if (dark && PersonView.Upright) spec.Plate = new Color(0.008f, 0.016f, 0.05f, 0.75f);
+            Add(spec, ground.On(at), when);
             float wide = 7.2f * letters * LabelSystem.UiScale, high = 24 * LabelSystem.UiScale;
             Rect box = new Rect(px - new Vector2(align == TextAlignmentOptions.Left ? 10 : 0.5f * wide, high), new Vector2(wide + 10, 2 * high));
             room.Box(box.min, box.max, Crowding.Scene);

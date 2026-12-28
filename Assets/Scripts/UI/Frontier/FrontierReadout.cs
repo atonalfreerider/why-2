@@ -356,6 +356,8 @@ namespace Why.UI
             shade.enabled = !(FrontierMode.Now == Mode.Next && NextState.Away); // nothing lies under the words there, and the top lane runs through the corner
             // under a card or the panel for placing the map is drawn up into the upper half: the deep shade would lie on it
             float deep = FrontierMode.Now == Mode.Where && !cardOpen && !FrontierState.Placing ? MapShade : PortraitShade;
+            // among the heads the sentence and the path lie on bright faces: the shade reaches a little past them
+            if (FrontierMode.Now == Mode.Where && cardOpen && FrontierRoot.HeadsStand) deep = PortraitShade + 60;
             Vector2 cover = shade.rectTransform.sizeDelta;
             if (portrait && cover.y != deep) shade.rectTransform.sizeDelta = new Vector2(cover.x, deep);
             back.Tick(dt);

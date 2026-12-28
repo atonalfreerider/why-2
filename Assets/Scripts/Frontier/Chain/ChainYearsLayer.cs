@@ -385,9 +385,9 @@ namespace Why.Frontier
             labels.MarkDirty();
         }
 
-        /// <summary>Money as few words: "$2.1", "40 cents".</summary>
+        /// <summary>Money as few words: "$9", "$4.60", "40 cents".</summary>
         static string Of(double each) =>
-            each >= 0.995 ? "$" + each.ToString(each >= 9.95 ? "0" : "0.#", CultureInfo.InvariantCulture)
+            each >= 0.995 ? "$" + each.ToString(each >= 9.95 || Math.Abs(each - Math.Round(each)) < 0.05 ? "0" : "0.00", CultureInfo.InvariantCulture)
             : each >= 0.01 ? Math.Round(100 * each).ToString("0", CultureInfo.InvariantCulture) + (Math.Round(100 * each) == 1 ? " cent" : " cents")
             : "under a cent";
 

@@ -132,6 +132,8 @@ namespace Why
         /// <summary>Incremented whenever the camera moves; label layout caches against it.</summary>
         public int Version { get; private set; }
 
+        int widthSeen, heightSeen;
+
         /// <summary>
         /// Set while a recording plays the walkthrough (Why > Capture): the mouse and keyboard do not steer, and nothing
         /// counts as the viewer taking over.
@@ -490,9 +492,12 @@ namespace Why
 
             Quaternion rot = Quaternion.Euler(pose.Pitch, pose.Yaw, 0);
             Vector3 pos = pose.Target - rot * Vector3.forward * pose.Distance;
-            if (pos != transform.position || rot != transform.rotation)
+            // a resized window counts as a move: every name chooses its place anew
+            if (pos != transform.position || rot != transform.rotation || Cam.pixelWidth != widthSeen || Cam.pixelHeight != heightSeen)
             {
                 transform.SetPositionAndRotation(pos, rot);
+                widthSeen = Cam.pixelWidth;
+                heightSeen = Cam.pixelHeight;
                 Version++;
             }
 

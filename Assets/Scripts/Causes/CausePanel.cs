@@ -728,7 +728,7 @@ namespace Why.Causes
                 int i = k < 0 ? noteShift : k;
                 Vector2 at = own + Vector2.Scale(NoteShifts[i], size);
                 Rect box = new Rect((at - Vector2.Scale(caption.pivot, size)) * scale, size * scale);
-                if (root.Labels.Meets(box) || box.Overlaps(FirstGlance.Kept)) continue;
+                if (root.Labels.Meets(box) || box.Overlaps(FirstGlance.Kept) || Meets(start, box)) continue;
                 noteShift = i;
                 caption.anchoredPosition = at;
                 if (captionFade.Alpha > 0.5f) FirstGlance.Note = box;

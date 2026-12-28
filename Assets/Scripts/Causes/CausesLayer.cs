@@ -190,6 +190,7 @@ namespace Why.Causes
 
         public override void Upload(GraphContext ctx)
         {
+            if (Web == null) return; // without causes.json there is no chain, and the rest of the graph goes on
             Current = this;
             root = GraphRoot.Instance;
             if (SystemInfo.deviceType == DeviceType.Handheld) segments = MaxSegments / 3;
@@ -295,6 +296,7 @@ namespace Why.Causes
 
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
+            if (view == null) return;
             float dt = GraphTime.Delta;
             bool show = !root.TourActive && !GraphReveal.On && !AtFrontier(rig) && root.CurrentPreset?.Id != Laws.RootsFrame.View;
             float shown = Mathf.MoveTowards(Shown, show ? 1 : 0, dt * (show ? 1.8f : 4f));
@@ -1015,7 +1017,8 @@ namespace Why.Causes
             {
                 bool isPost = spec.AnchorKey == Axis.TimeAxisLayer.BeaconAnchor;
                 post |= isPost;
-                if (!isPost && !IsEvent(spec.AnchorKey)) continue;
+                // a name that is no event's may say the same too ("First mammals"); the chain's own are never silenced
+                if (!isPost && !IsEvent(spec.AnchorKey) && labels.Contains(spec)) continue;
                 string by = named.Contains(spec.AnchorKey) ? spec.AnchorKey : spec.Text; // the Great Dying is in both layers' data
                 if (by == null || !named.Contains(by)) continue;
                 if (!twins.TryGetValue(by, out List<LabelSpec> same)) twins[by] = same = new List<LabelSpec>();
@@ -1034,8 +1037,8 @@ namespace Why.Causes
                 bool hide = named.Contains(twin.Key);
                 foreach (LabelSpec spec in twin.Value)
                 {
-                    if (spec.Hidden == hide) continue;
-                    spec.Hidden = hide;
+                    if (spec.Twin == hide) continue;
+                    spec.Twin = hide; // not Hidden, which its own layer sets again every frame
                     root.Labels.MarkDirty();
                 }
             }

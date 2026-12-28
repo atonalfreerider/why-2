@@ -112,7 +112,7 @@ namespace Why
             if (ya >= 1e9) return (ya / 1e9).ToString(ya >= 1e10 ? "0.0" : "0.##", c) + " billion years ago";
             if (ya >= 1e6) return (ya / 1e6).ToString(ya >= 1e8 ? "0" : "0.#", c) + " million years ago";
             if (ya >= 1e4) return (ya / 1e3).ToString("0", c) + ",000 years ago";
-            if (ya >= 5000) return (ya / 1e3).ToString("0.#", c) + "k years ago";
+            if (ya >= 5000) return (Math.Round(ya / 100) * 100).ToString("#,0", c) + " years ago";
             if (ya >= 30)
             {
                 double year = Math.Round(nowYear - ya);
@@ -138,14 +138,14 @@ namespace Why
             return "now";
         }
 
-        /// <summary>Short axis label, e.g. "13.8 bn", "66 m", "300 k", "1492", "5 y", "3 d", "now". The first and the last mark of an axis say
+        /// <summary>Short axis label, e.g. "13.8 billion", "66 million", "300,000", "1492", "5 y", "3 d", "now". The first and the last mark of an axis say
         /// "years ago" after it (TimeAxisLayer).</summary>
         public static string FormatShort(double ya, double nowYear)
         {
             CultureInfo c = CultureInfo.InvariantCulture;
-            if (ya >= 1e9) return (ya / 1e9).ToString("0.##", c) + " bn";
+            if (ya >= 1e9) return (ya / 1e9).ToString("0.##", c) + " billion";
             if (ya >= 1e6) return (ya / 1e6).ToString(ya >= 1e7 ? "0" : "0.#", c) + " million";
-            if (ya >= 1e4) return (ya / 1e3).ToString("0", c) + " k";
+            if (ya >= 1e4) return (ya / 1e3).ToString("0", c) + ",000";
             if (ya >= 30)
             {
                 double year = Math.Round(nowYear - ya);

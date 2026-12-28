@@ -655,6 +655,7 @@ namespace Why.Matter
                 foreach (GraphModule module in GraphRoot.Instance.Modules)
                     if (module is DirectorMode found) director = found;
             eyeRight = Quaternion.Euler(0, pose.Yaw, 0) * Vector3.right;
+            Body before = earth;
             earth = null;
 
             Camera cam = GraphRoot.Instance != null && GraphRoot.Instance.Rig != null ? GraphRoot.Instance.Rig.Cam : null;
@@ -723,6 +724,7 @@ namespace Why.Matter
             }
 
             if (moon?.Now != null && earth != null) moon.ToRadius = earth.ToRadius * moon.Now.Value.Px / earth.Now.Value.Px;
+            earth ??= before; // a view without an Earth: the old one carries the Moon while both go out
             Sides(wide, high, SpaceChain.Line(SpaceLaw.Ahead, warp, pose, wide, high));
         }
 

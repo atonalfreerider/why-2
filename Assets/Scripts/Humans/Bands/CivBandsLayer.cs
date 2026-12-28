@@ -148,6 +148,8 @@ namespace Why.Humans.Bands
                 Show(labels.TallEdge, named && tall);
                 Show(labels.People, StreamViews.Peopled(view));
                 Show(labels.Measure, StreamViews.Measured(view));
+                // the first measure also says whom it leaves out, which the view of all civilizations has to say
+                if (view == "civilizations" && labels.Measure.Count > 0) labels.Measure[0].Hidden = false;
                 ctx.Labels?.MarkDirty();
             }
 

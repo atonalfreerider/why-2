@@ -46,6 +46,9 @@ namespace Why
         public string AnchorKey;          // tooltip/blurb source, optional
         public IdRange Ids = IdRange.Empty; // label brightens when these ids are highlighted
         public bool Hidden;               // toggled by layers for level of detail
+        public bool Twin;                 // another name on screen says the same (CausesLayer): not shown, whatever Hidden says
+        public LabelSpec With;            // stands only while this one does too ("Women" with "Men")
+        public LabelSpec SaidBy;          // stands only while this one does not stand with the same text (a stream's two names)
         public bool HandoffFade;          // life/matter labels dissolve before the human branch
         public string Icon;               // optional icon id (see Icons), drawn left of the text; Text may then be empty
         public bool Fixed;                // Data is a world position (a diagram beside the timeline), not data space
@@ -436,6 +439,10 @@ namespace Why
 
         /// <summary>The label under the mouse, if any (for tooltips).</summary>
         public LabelSpec Hovered { get; private set; }
+
+        /// <summary>Things of the graph that answer the pointer as their names do: each gives the label of what lies under a point
+        /// (screen px), or null. Asked where no name is under the pointer.</summary>
+        public readonly List<Func<Vector2, LabelSpec>> Things = new List<Func<Vector2, LabelSpec>>();
 
         /// <summary>
         /// The emphasis of a part (spec 3.1) for labels bound to one (<see cref="LabelSpec.Part"/>): its alpha, 0 to 1, read on
@@ -1140,8 +1147,10 @@ namespace Why
                     continue;
                 }
 
-                if (s.Hidden || s.Soft == 0 || (dataLabelsHidden && !s.Fixed) || (Silenced != null && Silenced(s))) continue;
+                if (s.Hidden || s.Twin || s.Soft == 0 || (dataLabelsHidden && !s.Fixed) || (Silenced != null && Silenced(s))) continue;
                 if (s.Fixed && s.FixedRange > 0 && (rig.Pose.Target - s.Data).sqrMagnitude > s.FixedRange * s.FixedRange) continue;
+                // not said twice: asked before it takes any room, so that a name which would not show pushes no other one out
+                if (s.SaidBy != null && s.SaidBy.Text == s.Text && Stands(s.SaidBy)) continue;
                 Vector3 world = s.Data;
                 float fade = 1f;
                 if (!s.Fixed)
@@ -1177,6 +1186,20 @@ namespace Why
                     roleCulled++;
                 }
             }
+
+            // both or neither: a word whose other half found no room does not stand alone
+            for (int i = placed.Count - 1; i >= 0; i--)
+            {
+                LabelSpec with = placed[i].Spec.With;
+                if (with != null && !Stands(with)) placed.RemoveAt(i);
+            }
+        }
+
+        bool Stands(LabelSpec s)
+        {
+            for (int i = 0; i < placed.Count; i++)
+                if (placed[i].Spec == s) return true;
+            return false;
         }
 
         /// <summary>
@@ -1954,6 +1977,9 @@ namespace Why
                     return;
                 }
             }
+
+            if (Things.Count == 0 || EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
+            for (int i = 0; i < Things.Count && Hovered == null; i++) Hovered = Things[i](m);
         }
 
         /// <summary>

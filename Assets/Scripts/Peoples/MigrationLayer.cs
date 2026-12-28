@@ -86,7 +86,6 @@ namespace Why
         sealed class Portrait
         {
             public string Name, Id;
-            public bool Theirs;
             public int Highlight;
             public Head Head;
             public Vector3 Data;
@@ -287,10 +286,10 @@ namespace Why
             int africa = fan.Find("africa"), ourId = PeoplesData.PeopleIdBase + africa, theirId = PeoplesData.IdBase + 1 + Array.IndexOf(data.species, theirs);
 
             // a man, a woman and a child, as they are (Data/frontier/heads.json)
-            Stand("Homo sapiens", "man", Place(africa, 2.55e5), false, ourId);
-            Stand("Homo sapiens (woman)", "woman", Place(africa, 2.23e5), false, ourId);
-            Stand("Homo sapiens (child)", "child", Place(africa, 1.99e5), false, ourId);
-            Portrait other = Stand("Neanderthal", "neanderthal", At(1.42e5, data.HeightOf(theirs.brain), fan.Middle(africa, 1.42e5) + theirs.aside), true, theirId);
+            Stand("Homo sapiens", "man", Place(africa, 2.55e5), ourId);
+            Stand("Homo sapiens (woman)", "woman", Place(africa, 2.23e5), ourId);
+            Stand("Homo sapiens (child)", "child", Place(africa, 1.99e5), ourId);
+            Portrait other = Stand("Neanderthal", "neanderthal", At(1.42e5, data.HeightOf(theirs.brain), fan.Middle(africa, 1.42e5) + theirs.aside), theirId);
             Word theirName = Text("Neanderthal", other.Data, new Vector2(0, 14), TextAlignmentOptions.Center, 15.5f, 8, GreenText, theirId, "hominin:" + theirs.id);
             theirName.WideOnly = true;
             other.Label = theirName.Label;
@@ -311,9 +310,9 @@ namespace Why
                 });
             }
 
-            Portrait Stand(string name, string head, Vector3 at, bool theirs1, int id)
+            Portrait Stand(string name, string head, Vector3 at, int id)
             {
-                var p = new Portrait { Name = name, Id = head, Data = at, Theirs = theirs1, Highlight = id };
+                var p = new Portrait { Name = name, Id = head, Data = at, Highlight = id };
                 portraits.Add(p);
                 return p;
             }
@@ -419,7 +418,7 @@ namespace Why
             things.Upload(transform, GraphMaterials.QueueHumans + 14);
 
             foreach (Portrait p in portraits)
-                p.Head = new Head(transform, p.Id, p.Theirs ? PeoplesData.Green : PeoplesData.Blue, GraphMaterials.QueueHumans + 20, p.Name) { Id = p.Highlight };
+                p.Head = new Head(transform, p.Id, PeoplesData.Blue, GraphMaterials.QueueHumans + 20, p.Name) { Id = p.Highlight };
             foreach (Traveller t in travellers)
                 t.Head = new Head(transform, t.Id, PeoplesData.Blue, GraphMaterials.QueueHumans + 16, "Traveller") { Id = t.Highlight, Lives = false, Bright = 1.35f };
             events.Add("out_of_africa", ya => new Vector2(GraphStyle.HumansY, fan.Middle(fan.Find("africa"), ya)));

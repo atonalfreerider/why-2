@@ -274,9 +274,13 @@ namespace Why
             things.Upload(transform, GraphMaterials.QueueHumans + 24);
             ctx.Labels.Things.Add(Under);
 
-            // the mind is what grows along the line: brighter than the face, so that one sees it from afar
+            // the mind is what grows along the line: brighter than the face, so that one sees it from afar, and as it grows the face round
+            // it turns from living matter to mind, green to blue
             foreach (Kin w in walkers)
-                w.Head = new Head(transform, w.Id, w.Ours ? PeoplesData.Blue : PeoplesData.Green, GraphMaterials.QueueHumans + 20, w.Species) { Id = w.Highlight, MindBright = 1.7f };
+            {
+                w.Head = new Head(transform, w.Id, PeoplesData.Blue, GraphMaterials.QueueHumans + 20, w.Species) { Id = w.Highlight, MindBright = 1.7f };
+                if (w.Head.Shape != null) w.Head.Life = Head.LifeOf(w.Head.Shape.Litres);
+            }
 
             stands = new Rect[walkers.Count];
             wayWorld = new Vector3[way.Count];

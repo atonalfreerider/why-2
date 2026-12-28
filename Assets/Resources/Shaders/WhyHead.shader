@@ -31,6 +31,7 @@ Shader "Why/Head"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "WhyCommon.hlsl"
             #include "WhyFacet.hlsl"
+            #include "WhyHeadLight.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
                 float _Part, _ZWrite;
@@ -40,7 +41,7 @@ Shader "Why/Head"
             float4 _HdTier;        // the tier's colour, a chance of the head's own
             float4 _HdLook;        // how much of it is there, the light of the face, of the mind, awake
             float4 _HdKept;        // what stays: its radius and that of its gold (parts of the mind's), how much it shines; the light that climbs
-            float4 _HdGaze;        // where the pupils go, metres of the head; how much smoother it is than a grown one (0 not)
+            float4 _HdGaze;        // where the pupils go, metres of the head; how much of the face is still living matter; how much smoother it is than a grown one (0 not)
             float _HdId;
             float4 _HdShards[28];  // colour of what passes through, how brightly
 
@@ -58,7 +59,7 @@ Shader "Why/Head"
                 float3 beyondA : TEXCOORD2; // the normal of the facet beyond each side
                 float3 beyondB : TEXCOORD3;
                 float3 beyondC : TEXCOORD4;
-                float4 about : TEXCOORD5;   // shard, wall of it, pupil
+                float4 about : TEXCOORD5;   // shard, wall of it, pupil; of the face and glass, how far from the mind among its facets
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -85,7 +86,7 @@ Shader "Why/Head"
                 WhyHighlight(_HdId, glow, others);
                 float alpha = saturate(_HdLook.x * others);
                 float3 pos = v.pos;
-                if (v.about.z > 0.5) pos += _HdGaze.xyz;
+                if (v.about.z > 0.5) pos.xy += _HdGaze.xy;
                 float3 w = TransformObjectToWorld(pos);
                 float3 eye = normalize(_WorldSpaceCameraPos - w);
                 float3 view = TransformWorldToView(w);
@@ -96,7 +97,8 @@ Shader "Why/Head"
                 o.hard = v.hard;
                 o.outline = float4(Away(v.beyondA, eye), Away(v.beyondB, eye), Away(v.beyondC, eye),
                     dot(normalize(TransformObjectToWorldNormal(v.normal)), eye) > 0 ? 1 : 0);
-                o.face = float4(v.corner.w, v.about.x, v.about.y, alpha);
+                // of the mind the shard; of everything else how far it lies from the mind
+                o.face = float4(v.corner.w, v.corner.w > 4.5 ? v.about.x : v.about.w, v.about.y, alpha);
                 if (alpha <= 0.002) o.positionCS = float4(0, 0, -10, 1);
                 return o;
             }
@@ -118,9 +120,8 @@ Shader "Why/Head"
                 float edge = WhyFacetEdge(i.corner, turns, 1.15, 0.07);
                 float3 kept = near3 * max(outline, hard * 0.50 * (1.0 - smoother));
                 edge = max(edge, max(kept.x, max(kept.y, kept.z)));
-                float3 tier = _HdTier.rgb;
-                // blue gives the eye less light than green
-                float give = lerp(1.0, 1.8, saturate(tier.b - tier.g));
+                // a forebear's face: blue as far from the mind as the mind has grown, living matter beyond
+                float3 tier = kind != 5 && i.face.y > 1.0 - _HdGaze.z ? HD_LIFE : _HdTier.rgb;
 
                 // it breathes light
                 float breath = 1.0 + 0.07 * sin(WHY_TWO_PI * (WhyFlowCycles(0.11) + _HdTier.w));
@@ -166,13 +167,15 @@ Shader "Why/Head"
                 if (_Part > 0.5)
                 {
                     // the glass of the vault: its near panes about a tenth, their edges lit; the far side faint behind the mind
+                    // the vault is paler than the face: one sees into it
+                    float3 pale = WhyHeadPale(tier);
                     if (front > 0.5)
                     {
-                        float3 c = tier * give * (0.02 + 0.08 * tone) + WhyFacetLight(tier * give, 0, edge, lit) * 0.9;
-                        return half4(c * _HdLook.y * breath * a, 0.05 * a);
+                        float3 c = pale * (0.045 + 0.13 * tone) + pale * edge * (0.60 + 0.5 * lit);
+                        return half4(c * _HdLook.y * breath * a, 0.10 * a);
                     }
 
-                    float3 behind = tier * give * (0.012 + 0.045 * tone) + tier * edge * 0.12;
+                    float3 behind = tier * (0.02 + 0.08 * tone) + tier * edge * 0.12;
                     return half4(behind * _HdLook.y * a, 0);
                 }
 
@@ -186,11 +189,11 @@ Shader "Why/Head"
                 float quietness = kind == 3 ? 0.78 : kind == 4 ? 0.7 : 1.0;
                 // facets that look different ways must read as different: the dark ones darker, the lit ones clearly lit
                 float side = lerp(WhyFacetTone(n, i.at, float3(0, 0, 0), chance, 0.7), 0.5, 0.6 * smoother);
-                float3 col = WhyFacetLight(tier * give * quietness, (0.05 + 0.95 * side) * _HdLook.y, edge * 1.25 * _HdLook.y, lit) * breath;
+                float3 col = WhyHeadFace(tier, (0.04 + 0.96 * side) * _HdLook.y * quietness, edge * _HdLook.y * quietness, lit) * breath;
                 if (kind == 2)
                 {
-                    // the eyes: the light of the mind, never white; asleep the lids are closed over them, as the face
-                    float3 open = HD_MIND * (0.12 + 0.9 * tone * tone + 0.35 * chance) * breath + HD_PALE * edge * 0.3 + tier * 0.05;
+                    // the eyes: the light of the mind, pale on a blue face, never white; asleep the lids are closed over them, as the face
+                    float3 open = HD_PALE * (0.45 + 0.8 * tone * tone + 0.35 * chance) * breath + HD_PALE * edge * 0.3;
                     col = lerp(col * 1.1, open, _HdLook.w);
                 }
 

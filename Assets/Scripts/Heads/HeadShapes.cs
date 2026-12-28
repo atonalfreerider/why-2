@@ -195,6 +195,7 @@ namespace Why
                 }
             }
 
+            float[] far = FromMind(s, facets);
             Builder mesh = new Builder();
             List<int> solid = new List<int>(n * 3), glass = new List<int>(n * 3);
             for (int t = 0; t < n; t++)
@@ -218,7 +219,7 @@ namespace Why
                 for (int k = 0; k < 3; k++)
                 {
                     bool pupil = file.names[f[k]].StartsWith("e0", StringComparison.Ordinal);
-                    into.Add(mesh.Corner(s.Points[f[k]], normals[t], k, kind, hard, chance, beyond, new Vector4(0, 0, pupil ? 1 : 0, 0)));
+                    into.Add(mesh.Corner(s.Points[f[k]], normals[t], k, kind, hard, chance, beyond, new Vector4(0, 0, pupil ? 1 : 0, far[t])));
                 }
             }
 
@@ -226,6 +227,28 @@ namespace Why
             s.Mesh.bounds = new Bounds(new Vector3(0, 0.5f * (s.Top + s.Foot), 0.5f * (s.Front + s.Back)),
                 new Vector3(3 * s.Side, 1.3f * (s.Top - s.Foot), 1.3f * (s.Front - s.Back) + 0.05f));
             return s;
+        }
+
+        /// <summary>
+        /// Where each facet stands among all of them by how far it lies from the mind, 0 the nearest to 1 the farthest, a little unevenly:
+        /// of a forebear's face so much is blue, from the mind outward, as its mind has grown (<see cref="Head.Life"/>).
+        /// </summary>
+        static float[] FromMind(HeadShape s, int[][] facets)
+        {
+            int n = facets.Length;
+            float[] key = new float[n], far = new float[n];
+            int[] order = new int[n];
+            for (int t = 0; t < n; t++)
+            {
+                int[] f = facets[t];
+                Vector3 d = (s.Points[f[0]] + s.Points[f[1]] + s.Points[f[2]]) / 3 - s.MindAt;
+                key[t] = new Vector3(d.x / s.MindHalf.x, d.y / s.MindHalf.y, d.z / s.MindHalf.z).magnitude * (0.85f + 0.3f * Mathf.Repeat(t * 0.7548777f, 1));
+                order[t] = t;
+            }
+
+            Array.Sort(order, (a, b) => key[a].CompareTo(key[b]));
+            for (int i = 0; i < n; i++) far[order[i]] = (i + 0.5f) / n;
+            return far;
         }
 
         /// <summary>The facets of the file, and a fan over the open foot of the neck.</summary>

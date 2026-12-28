@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { plain, times, walk } from "./paths.mjs";
 
 const read = path => { const f = new URL(path, import.meta.url); return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : null; };
-const TESTED = { strong: "well tested", fair: "holds in part", weak: "hardly tested", fell: "tested, and it failed" };
+const TESTED = { strong: "well tested", fair: "holds in part", weak: "weak so far", fell: "tested, and it failed" };
 
 /** 1,234 · 82 · 2.4 · 0.055: three figures at most, and no idle noughts. */
 // a chance as the locked pages print it: a half goes to the even number, so 0.485 is 48 and not 49

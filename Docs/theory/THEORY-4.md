@@ -183,7 +183,7 @@ Ability runs in months, money follows it, use takes years, and work as a whole d
 
 *165 ideas on why firms (71), states (40) and persons (54) win, with 874 tests ([list](../../Tools/laws/wins/IDEAS.md)), and two tests of our own, on 4,367 American firms and on 146 countries since 1970 ([result](../../Tools/laws/wins/RESULT.md)).*
 
-**25 are well tested, 91 have more for them than against, 42 are hardly tested, 7 fell**, some of the best loved among them: the first one wins, "Good to Great", ten thousand hours, the child who waits for the second sweet.
+**25 are well tested, 91 hold in part, 42 are weak so far (few tests, or tests that point both ways), 7 fell**, some of the best loved among these seven: the first one wins, "Good to Great", ten thousand hours, the child who waits for the second sweet.
 
 **Our own recipe found nobody.** Nine praised traits taken together picked as many later winners as losers (23 and 23 of 100, where luck gives 20). Winning hardly repeats. What did carry over was a *place* and not a manner: a high margin (63 of 100 kept it five years later), and size where research is heavy.
 
@@ -193,7 +193,7 @@ Ability runs in months, money follows it, use takes years, and work as a whole d
 - *States:* save, school, and keep many hands at work.
 - *Persons:* write down one's tasks, not one's trade, and move hours to those the machine does not do; change the firm for the raise; think in odds and keep score.
 
-With only more for them than against, and of use while things change fast: spreading a technique beats inventing it (states); build when others hold back (firms); a direct line to the people one serves, and many small tries from a safe base (persons). One well tested idea helps the firm and not the country: friends in government.
+Of those that hold in part, these are of use while things change fast: spreading a technique beats inventing it (states); build when others hold back (firms); a direct line to the people one serves, and many small tries from a safe base (persons). One well tested idea helps the firm and not the country: friends in government.
 
 **This and part 3 are one sentence.** What others of its kind did says more than a thing's own story: that holds for glaciers, for forecasts of growth, and for the firm whose book about itself one is reading.
 

@@ -15,7 +15,7 @@ def main():
     read = lambda name: json.loads((DATA / name).read_text(encoding="utf-8"))
     months, wins = read("frontier/months.json"), read("laws/wins.json")
     text = "// Written by Tools/laws/now/site.py from the files the app reads. Not to be changed by hand.\n"
-    for name, value in (("MONTHS", months), ("IDEAS", wins["ideas"]), ("VOICES", wins["forecasters"])):
+    for name, value in (("MONTHS", months), ("GRADES", wins["grades"]), ("IDEAS", wins["ideas"]), ("VOICES", wins["forecasters"])):
         rows = json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
         text += f"const {name} = {rows};\n"
     if "--check" in sys.argv:

@@ -31,6 +31,12 @@ namespace Why.Laws
             /// <summary>What one would do by it.</summary>
             [JsonProperty("do")] public string deed = "";
 
+            /// <summary>How it is called elsewhere ("five forces"), where a name is in common use; the search finds it by these too.</summary>
+            [JsonProperty("known_as")] public string[] known = Array.Empty<string>();
+
+            /// <summary>Words by which people look for it though they are not its name ("mergers and acquisitions"): for the search only, the card does not say them.</summary>
+            [JsonProperty("sought_as")] public string[] sought = Array.Empty<string>();
+
             /// <summary>In the order of their years.</summary>
             public Test[] tests = Array.Empty<Test>();
 
@@ -39,6 +45,18 @@ namespace Why.Laws
 
             /// <summary>Its place among those of its kind that hold also, or most, while things change; 0 where it is none of them.</summary>
             public int change;
+
+            /// <summary>All but its name by which the search finds it, with " | " between them: how it is called elsewhere, its subject, whose it is.</summary>
+            [JsonIgnore] public string Also
+            {
+                get
+                {
+                    List<string> all = new List<string>(known);
+                    all.AddRange(sought);
+                    all.Add(who);
+                    return string.Join(" | ", all);
+                }
+            }
 
             public int For => Array.FindAll(tests, t => t.speaks > 0).Length;
             public int Against => Array.FindAll(tests, t => t.speaks < 0).Length;
@@ -51,11 +69,11 @@ namespace Why.Laws
             /// <summary>Counted by those it is about.</summary>
             public bool home;
 
-            /// <summary>By what its number is counted, in the words of those who count; not for the screen, but see <see cref="Miss"/>.</summary>
-            public string measure = "";
+            /// <summary>What its number says ("miss: 0 is best"); empty where the result says so itself.</summary>
+            [JsonProperty("says_what")] public string saysWhat = "";
 
-            /// <summary>Its number says how far off the forecasts were, 0 being none: a bare number that needs a word. One that is set against others says so itself.</summary>
-            [JsonIgnore] public bool Miss => measure.Contains("Brier") && !measure.Contains("against");
+            /// <summary>Counted by us, neither by them nor by others.</summary>
+            [JsonIgnore] public bool Ours => by.StartsWith("our own ", StringComparison.Ordinal);
         }
 
         public sealed class Said

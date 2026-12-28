@@ -144,8 +144,8 @@ namespace Why.Laws
                 Thing t = new Thing { Index = i, Idea = own < 0 ? Book.ideas[i] : null, Voice = own < 0 ? null : Book.voices[own] };
                 string kind = own < 0 ? Kind : VoiceKind, id = "holds:" + (own < 0 ? t.Idea.id : t.Voice.id);
                 t.Pick = new Pick { Kind = kind, Id = id, Name = t.Name, Data = t, Stand = () => World(Under(t)), Named = () => true, AtName = Nowhere };
-                // found by its name it opens this picture first, from wherever one is
-                t.Found = new Pick { Kind = kind, Name = t.Name, Also = t.Idea?.who, Clicked = () => Go(t) };
+                // found by its name, by how it is called elsewhere, by its subject or by whose it is, it opens this picture first, from wherever one is
+                t.Found = new Pick { Kind = kind, Name = t.Name, Also = t.Idea?.Also, Clicked = () => Go(t) };
                 things[i] = t;
                 FrontierPicks.Add(this, t.Pick, 3, 0, float.PositiveInfinity, () => Open && t.Stands && NextStage.Alone, Mode.Next);
             }

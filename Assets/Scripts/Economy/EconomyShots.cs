@@ -17,7 +17,7 @@ namespace Why.Economy
     /// <c>name view=mind wait=2</c>. <c>view=ID</c> goes there; a line without it stays. <c>tour=16</c> shows that stop of
     /// the tour, its card complete (<c>tour=0</c> leaves it). <c>group=7</c> or <c>group=next</c> picks a group of
     /// households, <c>person=12</c> a simulated person, <c>fear=.3</c> and <c>reason=.3</c> change the picked group's
-    /// scenario. <c>turn=20 tilt=10 closer=.5</c> move the camera from the view's pose. <c>mouse=x,y</c> and
+    /// scenario, <c>regime=cn</c> sets the hills on that government (<c>none</c>: all in turn). <c>turn=20 tilt=10 closer=.5</c> move the camera from the view's pose. <c>mouse=x,y</c> and
     /// <c>press=x,y</c> (shares of the screen), <c>wait=</c>, <c>film=12,.5</c> (so many pictures, that far apart),
     /// <c>cue=1:group=next</c> (at that second of the film), <c>cost=0</c> (no measuring of the frame), <c>bare=1</c> (no words).
     /// </summary>
@@ -53,6 +53,10 @@ namespace Why.Economy
                     return true;
                 case "person":
                     EconomyState.SetPerson(v == "none" ? -1 : (int)N(v));
+                    return true;
+                case "regime":
+                    Model.Regimes.Regime[] all = Model.Regimes.Get()?.All;
+                    Layers.HillRegimeLayer.Pinned = all == null ? -1 : Array.FindIndex(all, r => r.Id == v);
                     return true;
                 case "bare":
                     FrontierShots.Bare(root, N(v) > 0);

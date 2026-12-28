@@ -4,14 +4,12 @@
     python3 Tools/look/docs.py --player ... --only stays,clocks            these alone
     python3 Tools/look/docs.py --player ... --try DIR                      into DIR, to look at them first
 
-The lists are lists/docs.txt and lists/docs-life.txt (the scene "Your life", with the made-up person: a run that takes pictures never
-opens anybody's own file). "vertical" is laid together from three upright pictures; the economy's come from its own scene, one for
-each view named below.
+The lists are lists/docs.txt, lists/docs-economy.txt (the first drawing) and lists/docs-life.txt (the scene "Your life", with the made-up
+person: a run that takes pictures never opens anybody's own file). "vertical" is laid together from three upright pictures.
 """
 import argparse
 import concurrent.futures
 import pathlib
-import subprocess
 import sys
 import tempfile
 
@@ -22,15 +20,13 @@ from tiles import HERE, shoot
 
 IMAGES = HERE.parents[1] / "Docs/images"
 SIZE = (1600, 900)
-ECONOMY = ("mobility", "you", "strategy", "money")
+LISTS = (("docs.txt", ()), ("docs-economy.txt", ("--scene", "economy")), ("docs-life.txt", ("--scene", "personal")))
 
 
-def economy(player, out):
-    out.mkdir(parents=True)
-    subprocess.run([str(player), "-logFile", str(out / "player.log"), "-screen-width", str(SIZE[0]), "-screen-height", str(SIZE[1]), "-screen-fullscreen", "0", "-smoketest",
-                    "-screenshots", str(out), "-smokescene", "economy", "-smokenotour", "-smokeonly", ",".join(ECONOMY)],
-                   env=look.display(), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300, check=False)
-    return {"economy-" + v: out / f"economy-view-{v}.png" for v in ECONOMY if (out / f"economy-view-{v}.png").exists()}
+def named(name):
+    """The pictures of a list that go into the pages: not the steps on the way."""
+    lines = [l.split()[0] for l in (HERE / "lists" / name).read_text().splitlines() if l.strip() and l[0] not in "@#z"]
+    return {"vertical" if n.startswith("vertical-") else n for n in lines}
 
 
 def main():
@@ -43,17 +39,13 @@ def main():
     player = pathlib.Path(args.player).resolve()
     to = pathlib.Path(args.there) if args.there else IMAGES
     to.mkdir(parents=True, exist_ok=True)
-    listed = {l.split()[0] for l in (HERE / "lists/docs.txt").read_text().splitlines() if l.strip() and l[0] not in "@#z"}
-    asked = {("vertical" if n.startswith("vertical-") else n) for n in listed} | {"ways"} | {"economy-" + v for v in ECONOMY}
+    asked = set().union(*(named(n) for n, _ in LISTS))
     with tempfile.TemporaryDirectory(prefix="docs-", dir=pathlib.Path.home() / ".cache") as tmp:
         tmp, runs = pathlib.Path(tmp), []
         look.display()  # one screen for all of them
-        if not only or only - {"ways"} - {"economy-" + v for v in ECONOMY}:
-            runs.append(lambda: shoot("docs.txt", player, tmp / "why"))
-        if not only or "ways" in only:
-            runs.append(lambda: shoot("docs-life.txt", player, tmp / "life", "--scene", "personal"))
-        if not only or any(n.startswith("economy-") for n in only):
-            runs.append(lambda: economy(player, tmp / "economy"))
+        for name, more in LISTS:
+            if not only or only & named(name):
+                runs.append(lambda name=name, more=more: shoot(name, player, tmp / name[:-4], *more))
         shots = {}
         with concurrent.futures.ThreadPoolExecutor() as pool:
             for taken in pool.map(lambda run: run(), runs):

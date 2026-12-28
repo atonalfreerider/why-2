@@ -1,0 +1,9 @@
+# The pictures of the first drawing in README.md, each under the name of its file.
+@1600x900
+z0 view=overview wait=9 cost=0
+economy-mobility view=mobility wait=6 cost=0
+economy-you view=you wait=6 cost=0
+economy-strategy view=strategy wait=6 cost=0
+economy-money view=money wait=6 cost=0
+economy-regimes-china view=regimes regime=cn wait=8 cost=0
+economy-regimes-saudi regime=sa wait=6 cost=0

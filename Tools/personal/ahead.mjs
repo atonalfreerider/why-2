@@ -12,7 +12,7 @@ const KNOTS = [-1, 5, 11, 17, 23, 29, 35, 41, 47, 53, 59];
 const of100 = v => Math.round(100 * v);
 
 // Which of all the lives stand for them on the screen: a few that together say what all say, at every date. Lives are exchanged one by one
-// until as many of them live on their own, own a million at the end, and lie in each part of the money as among all.
+// until as many of them stand on their own feet, own a million at the end, and lie in each part of the money as among all.
 function stand(marks, weight, want, shown) {
   const pick = Array.from({ length: shown }, (_, i) => i), used = new Set(pick), sum = want.map((_, i) => pick.reduce((a, n) => a + marks[n][i], 0));
   const miss = s => s.reduce((a, v, i) => a + weight[i] * (v - want[i]) ** 2, 0), luck = dice(1), next = new Float64Array(want.length);
@@ -31,7 +31,7 @@ function lived(set, plan, { lives, shown, own }) {
   const all = Array.from({ length: lives }, (_, n) => life(mine, plan, n, 60, 3));
   const money = (x, t) => t < 0 ? start.money : x.money[t], free = (x, t) => t < 0 ? start.free : x.free[t], rich = (x, t) => t < 0 ? 0 : x.money[t] + x.worth[t] >= 1e6 ? 1 : 0;
   const feet = KNOTS.map(t => t < 0 ? start.free : w.free[t]), quantiles = KNOTS.map(t => t < 0 ? Array(5).fill(start.money) : w.money[t]);
-  // of those who live on their own at the end, the share whose last year did not bring in what such a year costs
+  // of those who stand on their own feet at the end, the share whose last year did not bring in what such a year costs
   const saved = all.filter(x => x.free[59] && x.net.slice(48).reduce((a, b) => a + b, 0) < 12 * own).length / lives;
   const marks = all.map(x => Uint8Array.from([rich(x, 59), ...KNOTS.slice(1).flatMap((t, i) => [free(x, t), ...[0, 2, 4].map(q => x.money[t] < quantiles[i + 1][q] ? 1 : 0)])]));
   const share = Array.from(marks[0], (_, j) => marks.reduce((a, m) => a + m[j], 0) / lives), weight = share.map((_, j) => j === 0 || (j - 1) % 4 === 0 ? 30 : 1);
@@ -44,7 +44,7 @@ function said(x, last, lives) {
   const q = x.w.money[59], saved = of100(x.saved), million = x.w.million, back = of100(x.w.back);
   const sum = v => usd(Math.abs(v)), has = (v, than) => v < 0 ? `owe ${than === "less" ? "more" : "less"} than ${sum(v)}` : `have kept ${than} than ${sum(v)}`, owns = n => typeof n === "string" || n === 1 ? "owns" : "own";
   const some = of100(million) || "Fewer than 1";
-  return [`${of100(x.w.free[59])} of 100 such lives live on their own at the end of ${last}.` + (saved > 0 ? ` Of those, ${saved} earned less in the last year than it costs and ${saved === 1 ? "lives" : "live"} on savings.` : ""),
+  return [`${of100(x.w.free[59])} of 100 such lives stand on their own feet at the end of ${last}.` + (saved > 0 ? ` Of those, ${saved} earned less in the last year than it costs and ${saved === 1 ? "lives" : "live"} on savings.` : ""),
     `The middle one ${q[2] < 0 ? "then owes" : "has then kept"} ${sum(q[2])}. The worst tenth ${has(q[0], "less")}, the best tenth ${has(q[4], "more")}.`,
     million > 0 ? `${some} of 100 ${owns(some)} a million then, what they made included.` : `Not one of ${lives.toLocaleString("en-GB")} owns a million.`,
     back > 0 ? `${back} of 100 moved out and then ran out of money at least once.` : "Hardly one who moved out ran out of money again."];

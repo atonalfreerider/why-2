@@ -147,7 +147,7 @@ Tree) and [DATA.md](Docs/DATA.md); how the forms were chosen, with the ones that
 ## Your life
 
 The last word on the time bar opens a scene about one person: **your next five years** as roads from the brow, one for each way of going, as high as what is
-kept and as broad as the share that pays its own way, with a hundred lives walking along the chosen one; **the narrow places**, where few can pass and many
+kept and as broad as the share that stands on its own feet, with a hundred lives walking along the chosen one; **the narrow places**, where few can pass and many
 want through, how long each stays narrow and what tests it; and **how you came here**, one plate for each chapter, as long as it lasted. The app comes with a
 person who does not exist (Alex Mercer). Whoever writes a file of their own (`~/.why-personal/`, made by [Tools/personal](Tools/personal/README.md)) sees
 their own life, on their own computer only: nothing is sent anywhere, and a run that takes pictures never opens such a file.

@@ -30,7 +30,7 @@
 | **A law at work** | its formula on the arc from cause to effect, and one quiet line in every view: "5 rules at work here" | S24 |
 | **A clock set back** | what was known in cut planks up to a curtain of steel; behind it loose planks, one road for each law; what came grows on, solid, with white edges | S25 |
 | **The years ahead of one person** | roads of loose plates from the brow, as broad as they are likely; a splinter of the mind runs along them | S21 |
-| **One's own next years** | roads as high as what is kept and as broad as the share that pays its own way; a hundred shards, each a life, walk along the chosen one | [S26](orders/S26-your-ways.md) |
+| **One's own next years** | roads as high as what is kept and as broad as the share that stands on its own feet; a hundred shards, each a life, walk along the chosen one | [S26](orders/S26-your-ways.md) |
 | **A narrow place** | the throat between two blades in a ring round the head: a flood presses from outside, and where few can pass it runs fast and bright | S26 |
 | **The year to come** | fifteen roads that end at a cut edge; behind it a gate for each, as high as the range. What came flies through it or past it | S8, S11 |
 | **Lands, trades** | strands of three bands lying on each other along their whole length; at most fourteen have a road ahead, the rest is one dark bed. Higher up means: grows faster than the rest | S4, S10 |

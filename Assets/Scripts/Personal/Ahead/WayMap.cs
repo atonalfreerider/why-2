@@ -6,7 +6,7 @@ namespace Why.Personal
     /// <summary>
     /// Where things stand in "Ways ahead". Time runs to the right from in front of the brow, one step for each date of the book; up is the money
     /// kept, on a scale that has room for debt and for a million (asinh of money in twenty thousands, the same for all); breadth is the share of
-    /// lives that lives on its own; other ways lie in depth behind the chosen one. A road farther back is drawn so that it stands on the screen,
+    /// lives that stands on its own feet; other ways lie in depth behind the chosen one. A road farther back is drawn so that it stands on the screen,
     /// as seen from the first view, where the chosen one would: its heights can be read against the same lines. Every plate is turned to meet
     /// the eye at one angle and is broadened by as much as distance would thin it, so that breadth on the screen is the share and nothing else.
     /// On a phone held upright the head stands at the lower left and the roads leave its brow to the right.
@@ -83,7 +83,7 @@ namespace Why.Personal
             return y > top ? top + 1.2f * (1 - Mathf.Exp((top - y) / 8)) : y;
         }
 
-        /// <summary>Half the breadth of a road on which this share lives on its own, at the distance of the middle of the picture.</summary>
+        /// <summary>Half the breadth of a road on which this share stands on its own feet, at the distance of the middle of the picture.</summary>
         public float Half(float share) => 0.5f * (Narrow + Broad * share);
 
         /// <summary>How much of its own depth a way has at a date: all begin at one point in front of the brow.</summary>

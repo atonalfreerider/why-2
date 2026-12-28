@@ -8,7 +8,7 @@ using Why.UI;
 namespace Why.Personal
 {
     /// <summary>
-    /// The words of "Ways ahead": each way's name at the far end of its road with how many of a hundred live on their own there (on an upright
+    /// The words of "Ways ahead": each way's name at the far end of its road with how many of a hundred stand on their own feet there (on an upright
     /// screen a list below the roads, tied to the road ends by numbers), the names of the lines of height, the date and the count over the
     /// light that goes with the hundred, and the card of the chosen way. Placed anew only when the camera or the ways move.
     /// </summary>
@@ -54,7 +54,7 @@ namespace Why.Personal
             // what the counts at the far ends are counts of, and of which day
             endWord = LifeBits.Words(root, "At the end", FrontierUi.Small, LifeBits.Steel, TextAlignmentOptions.BottomLeft);
             string last = book.dates[book.dates.Length - 1];
-            endWord.text = "On their own at the " + char.ToLower(last[0], CultureInfo.InvariantCulture) + last.Substring(1);
+            endWord.text = "On their own feet at the " + char.ToLower(last[0], CultureInfo.InvariantCulture) + last.Substring(1);
             dateLead = UiFactory.Rect(root, "Light line");
             var thread = dateLead.gameObject.AddComponent<Image>();
             thread.color = new Color(0.55f, 0.66f, 0.9f, 0.45f);
@@ -363,7 +363,7 @@ namespace Why.Personal
                 writtenDate = day;
                 writtenWay = chosen;
                 dateWord.text = book.dates[day];
-                countWord.text = book.ways[chosen].Said(day).ToString(CultureInfo.InvariantCulture) + " of 100 live on their own";
+                countWord.text = book.ways[chosen].Said(day).ToString(CultureInfo.InvariantCulture) + " of 100 on their own feet";
                 dateBox = HudKit.Measure(dateWord, dateWord.text);
                 countBox = HudKit.Measure(countWord, countWord.text);
             }

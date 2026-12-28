@@ -23,7 +23,7 @@ namespace Why.Personal
         }
 
         /// <summary>
-        /// One of the hundred: its money at each date, and a sign for each, 1 where it lives on its own (f) and where it owns a million, what
+        /// One of the hundred: its money at each date, and a sign for each, 1 where it stands on its own feet (f) and where it owns a million, what
         /// it made included (g).
         /// </summary>
         public sealed class Life
@@ -40,7 +40,7 @@ namespace Why.Personal
         {
             public string id = "", name = "", @short = "", what = "";
 
-            /// <summary>The share of all lives that lives on its own, at each date.</summary>
+            /// <summary>The share of all lives that stands on its own feet, at each date.</summary>
             public float[] feet = Array.Empty<float>();
 
             /// <summary>The same as whole numbers of a hundred, rounded once: what every word and the card say.</summary>

@@ -9,9 +9,9 @@ namespace Why.Personal
 {
     /// <summary>
     /// "Ways ahead", the first picture round the one head: from its brow the ways leave, one road of cut plates each (<see cref="WayMap"/>:
-    /// time to the right, height the money the middle life has kept, breadth the share that pays its own way); the chosen one in front, whole
+    /// time to the right, height the money the middle life has kept, breadth the share that stands on its own feet); the chosen one in front, whole
     /// and bright. A hundred lives, small splinters, leave the mind together and walk it, each at the height of its own money, bright while it
-    /// pays its own way; a light goes with them with the date and the count over it. A date can be held, a way chosen by its name, its road or
+    /// stands on its own feet; a light goes with them with the date and the count over it. A date can be held, a way chosen by its name, its road or
     /// the up and down keys. Words of a picture list: <c>way=ID</c>, and the frame's <c>date= card=</c>.
     /// </summary>
     [GraphScenes(GraphScene.Personal)]
@@ -58,7 +58,7 @@ namespace Why.Personal
 
         public string Heading => "Your next five years";
 
-        public string Sentence => Ready ? "The higher, the more is kept. The broader, the more of a hundred live on their own." : "";
+        public string Sentence => Ready ? "The higher, the more is kept. The broader, the more of a hundred stand on their own feet." : "";
 
         public string Small => "";
 

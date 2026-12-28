@@ -592,10 +592,10 @@ namespace Why.UI
             Keyboard kb = Keyboard.current;
             if (kb == null || HudKit.TypingInField()) return;
 
-            // during the tour Esc belongs to the director (it would close the sheet and exit the tour at once); at the
-            // frontier "/" is its search
+            // during the tour Esc belongs to the director (it would close the sheet and exit the tour at once)
             if (!tour && views != null && views.Keys(kb)) return;
-            if (!tour && (kb.hKey.wasPressedThisFrame || (kb.slashKey.wasPressedThisFrame && !FrontierShown))) help.Toggle();
+            // "/" is the search's in the universe; "?" opens the help there, and either elsewhere
+            if (!tour && (kb.hKey.wasPressedThisFrame || (kb.slashKey.wasPressedThisFrame && (!Universe || kb.shiftKey.isPressed)))) help.Toggle();
             if (kb.f3Key.wasPressedThisFrame) stats.Toggle();
             if (kb.gKey.wasPressedThisFrame && !GraphScene.IsEconomy && !GraphScene.IsPersonal) probing = !probing;
             if (kb.escapeKey.wasPressedThisFrame)

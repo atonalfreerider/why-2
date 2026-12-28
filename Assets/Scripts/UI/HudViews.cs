@@ -77,6 +77,29 @@ namespace Why.UI
 
         static HudViews current;
 
+        /// <summary>All the ways there are, by id and name: what the search finds them by.</summary>
+        internal static IEnumerable<(string id, string name)> Named()
+        {
+            if (current == null) yield break;
+            foreach ((string _, View[] views) in current.Ways())
+            {
+                foreach (View v in views)
+                {
+                    if (v.There()) yield return (v.Id, v.Name);
+                }
+            }
+        }
+
+        /// <summary>The sheet is open.</summary>
+        internal static bool Up => current != null && current.Open;
+
+        internal static void Close() => current?.Show(false);
+
+        internal static void Unfold() => current?.Show(true);
+
+        /// <summary>On an upright screen the field of the search stands at the top of the sheet: this far from the top, so far in from the sides.</summary>
+        internal static Vector2 SearchPlace { get; private set; }
+
         /// <summary>Goes to one of the ways from another part of the app, and does one thing more as soon as one is there.</summary>
         public static void Lead(string id, Action more)
         {
@@ -346,10 +369,12 @@ namespace Why.UI
             tall = portrait;
             HudKit.SafeInsets(UiFactory.CanvasScale, out float below, out float above);
             float side = tall ? TallSide : Side, top = (tall ? 14 : 44) + above, inner = size.x - 2 * side;
+            SearchPlace = new Vector2(side, top + 44);
+            float finding = tall ? 46 : 0; // the field of the search, over the sheet
             hint.gameObject.SetActive(!tall);
             HudKit.PlaceTopLeft(title.rectTransform, side, top, HudKit.FitText(title));
             hint.rectTransform.Place(Vector2.one, Vector2.one, new Vector2(-side, -top - 10), HudKit.FitText(hint));
-            scroll.viewport.Fill(0, below, 0, top + (tall ? 44 : 62));
+            scroll.viewport.Fill(0, below, 0, top + (tall ? 44 : 62) + finding);
 
             float y = 0, room = size.y - below - top - 62;
             foreach ((float least, float most) in Widths)

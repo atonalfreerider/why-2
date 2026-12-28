@@ -5,7 +5,8 @@
 
 The data keep the words of those who counted. On the way out they are put into words for readers who never had lessons in statistics: piece by
 piece from words.SAY, then by one rule for all (our own codes go, an inner name becomes the name on the screen, a t says how sure a number is, our
-counts of states read alike). No number changes on the way. Whatever words of the workshop are left stop the program, with where they stand.
+counts of states read alike, and where "clearly" stands for one step of a count its cases say how much that is). No number changes on the way.
+Whatever words of the workshop are left stop the program, with where they stand.
 """
 import collections
 import json
@@ -35,7 +36,9 @@ STRANGE = {"a code of our own": r"\bP\d\b|\bpackage P",
            "a pointer by an inner name": r"\(see (?!\")",
            "a word of the workshop": r"\bthis file\b|own_test|under 'says'|\b(next|last) (entry|line)\b|what was opened",
            "a word of statisticians": r"\bt (\d|below)|\bp 0?\.\d|[Cc]orrelat|standard (deviation|step|error)|\blog\b|\(error |\bBrier\b|[Mm]edian|control group|elasticit|squared? error|mean square"
-                                      r"|95 ?% range|usual spread|held equal|base rate|calibrat|\b[Oo]ne step (more|of)\b|usual step|firm-year|coefficient|percentile",
+                                      r"|95 ?% range|usual spread|held equal|base rate|calibrat|\b[Oo]ne step (more|of)\b|usual step|firm-year|coefficient|percentile"
+                                      r"|\brange \d|\b\d\dth place\b|\b(nothing|never|no longer|not|less|as|but|moderately|neither|stays?) firm\b|\b(not|go|goes|went) firmly\b",
+           "a mark that only export.py reads": r"learly\[",
            "a person's sex": r"\b([Hh]e|[Hh]im|[Hh]is|[Hh]imself|[Ss]he|[Hh]er|[Hh]ers|[Hh]erself)\b|\b(lay|chair)m[ae]n\b"}
 
 # one of our own counts of states, as the data have it
@@ -44,6 +47,7 @@ WENT = re.compile(r"one standard step more(?: even)?( \([^)]*\))? went with ([+-
                   r"set on 2000 to 2012 and tried on 2012 to 2025, its guesses correlate (\d\.\d\d) with what came \(income alone (\d\.\d\d)\)(?:; (.+))?")
 
 NUMBER = re.compile(r"\d+(?:,\d{3})*(?:\.\d+)?")
+STEP = re.compile(r"(?<=learly)\[([^\]]+)\]")               # "clearly[states]": one step of a count, as much as states usually lie from the average
 
 found = collections.Counter()                              # how often each piece of words.py was met
 names = {}                                                 # id: the name an idea has on the screen
@@ -91,14 +95,17 @@ def counted(cases, result):
     found["sign", sign] += 1
     if tail and not tail[0].isupper():
         sys.exit(f"words.SAY has no sentence for the rest of a count of states: {tail}")
+    times = "(log" in sign
     sign, where = words.SIGNS[sign]
+    if times and "how many times" not in sign + (tail or ""):
+        sys.exit(f"nothing says that this is counted by how many times more, and not by how many more: {sign}")
     more, sure = float(points), chance(float(t))
     went = f"grew {abs(more):.2f} points a year {'faster' if more > 0 else 'more slowly'}, {'which ' if sure.startswith('may') else ''}{sure}" if float(t) else f"grew just as fast ({points} points of difference)"
     than = f"income alone for {alone}%" if alone != both else "no more than income alone"
     ahead = round(100 * float(foretold)) - round(100 * float(income))
     better = "better" if ahead > 4 else "hardly better" if ahead > 0 else "no better"
-    return (f"{states} states with a million people or more: {sign}, and growth of output a head from 2000 to 2025, allowing for how rich each was in 2000. 'Clearly' means by as much as states usually lie from the average",
-            f"{where}{size or ''}, output a head {went}. Together with income this accounts for {both}% of the differences in growth between states, {than}. "
+    return (f"{states} states with a million people or more: {sign}, and growth of output a head from 2000 to 2025, allowing for how rich each was in 2000",
+            f"{where.replace('clearly', 'clearly[states]')}{size or ''}, output a head {went}. Together with income this accounts for {both}% of the differences in growth between states, {than}. "
             f"A rule drawn from 2000 to 2012 and tried on 2012 to 2025 foretold growth {better} than income alone: {foretold} against {income} {words.SCALE}{'. ' + tail if tail else ''}")
 
 
@@ -119,6 +126,11 @@ def test(i, t):
     cases, result = said(i, t.get("cases")), said(i, t["result"])
     if COUNT.fullmatch(cases):
         cases, result = counted(cases, result)
+    whose = sorted(set(STEP.findall(result)))
+    if len(whose) > 1:
+        sys.exit(f"{i}: one 'clearly' cannot stand for {' and '.join(whose)}: {result}")
+    if whose:
+        cases, result = f"{cases}{'. ' if cases else ''}'Clearly' means by as much as {whose[0]} usually lie from the average", STEP.sub("", result)
     return {"who": tester(plain(i, t.get("who"))), "year": t.get("year"), "cases": ruled(cases), "result": ruled(result), "for": {True: 1, False: -1}.get(t.get("for"), 0), "url": t["url"]}
 
 
@@ -141,7 +153,7 @@ def surplus(r):
 def ideas():
     rows = json.loads((HERE / "data/ideas.json").read_text(encoding="utf-8"))
     ids = {r["id"] for r in rows}
-    lost = [i for i in [*words.FIRST, *words.SHORT, *words.KNOWN] if i not in ids]
+    lost = [i for i in [*words.FIRST, *words.SHORT, *words.KNOWN, *words.SOUGHT] if i not in ids]
     if lost:
         sys.exit(f"words.py names ideas that are not there: {lost}")
     names.update({r["id"]: words.SHORT.get(r["id"], clean(r["name"])) for r in rows})
@@ -160,8 +172,8 @@ def ideas():
         i, name = r["id"], names[r["id"]]
         if len(name) > 40:
             sys.exit(f"{i}: a shorter name for the picture, please, in words.SHORT ({len(name)}: {name})")
-        out.append({"id": i, "about": r["about"], "name": name, "known_as": words.KNOWN.get(i, []), "who": plain(i, r["who"]), "year": r["year"], "grade": r["grade"], "claim": plain(i, r["claim"]),
-                    "tests": sorted((test(i, t) for t in r["tests"]), key=lambda t: str(t["year"])), "against": plain(i, r.get("against")), "do": deed(plain(i, r.get("practice"))), "when": plain(i, r.get("holds_when")),
+        out.append({"id": i, "about": r["about"], "name": name, "known_as": words.KNOWN.get(i, []), "sought_as": words.SOUGHT.get(i, []), "who": plain(i, r["who"]), "year": r["year"], "grade": r["grade"],
+                    "claim": plain(i, r["claim"]), "tests": sorted((test(i, t) for t in r["tests"]), key=lambda t: str(t["year"])), "against": plain(i, r.get("against")), "do": deed(plain(i, r.get("practice"))), "when": plain(i, r.get("holds_when")),
                     "now": plain(i, r.get("now")), "watch": plain(i, r.get("sign")), "url": r["url"], "first": i in words.FIRST, "change": change.get(i, 0)})
     return out
 
@@ -197,7 +209,7 @@ def forecasters():
 
 
 def texts(b):
-    """Every sentence of the book with its place, but for the names that others gave an idea."""
+    """Every sentence of the book with its place, but for the names that others gave an idea and the words by which it is looked for."""
     for r in b["ideas"]:
         yield from ((f"{r['id']}.{k}", r[k]) for k in ("name", "who", "claim", "against", "do", "when", "now", "watch"))
         yield from ((f"{r['id']}.tests[{n}].{k}", t[k]) for n, t in enumerate(r["tests"]) for k in ("who", "cases", "result"))
@@ -218,7 +230,7 @@ def strange(b):
 
 
 def loose():
-    """Pieces of words.py that meet nothing, meet twice, or bring a number that the data do not have there."""
+    """Pieces of words.py that meet nothing, meet twice, bring a number that the data do not have there, or say "clearly" for a step and not for whose."""
     for i, some in words.SAY.items():
         for n, (old, new) in enumerate(some):
             if found[i, n] != 1:
@@ -227,9 +239,13 @@ def loose():
             own = set(NUMBER.findall(new)) - set(NUMBER.findall(old)) - {"0", "1"} - {k for j, k in words.RECKONED if j == i}
             if own:
                 yield f"words.SAY[{i!r}] brings {', '.join(sorted(own))}, which the data do not have there: {new}"
+            if re.search(r"\bstep\b", old) and re.search(r"learly(?!\[)", new):
+                yield f"words.SAY[{i!r}] says 'clearly' for one step and not for whose, as in clearly[states]: {new}"
     yield from (f"words.SIGNS: met {found['sign', s]} times, not once: {s}" for s in words.SIGNS if found["sign", s] != 1)
     yield from (f"words.MEASURES: never met: {m}" for m in words.MEASURES if not found["measure", m])
-    yield from (f"words.KNOWN[{i!r}]: its name on the screen says so already: {k}" for i, some in words.KNOWN.items() for k in some if k.lower() in names[i].lower())
+    for i in {**words.KNOWN, **words.SOUGHT}:
+        some = [k.lower() for k in (names[i], *words.KNOWN.get(i, []), *words.SOUGHT.get(i, []))]
+        yield from (f"words.KNOWN or words.SOUGHT, {i!r}: its name or a word before it says so already: {k}" for n, k in enumerate(some) if any(k in before for before in some[:n]))
 
 
 def book():

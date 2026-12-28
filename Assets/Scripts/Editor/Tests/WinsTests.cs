@@ -56,7 +56,14 @@ namespace Why.Tests
             WinsBook b = Book;
             foreach (string name in new[] { "five forces", "blue ocean strategy", "marshmallow test", "10,000 hours", "resource curse", "creative destruction" })
                 Assert.AreEqual(1, b.ideas.Count(i => i.known.Contains(name)), name);
-            Assert.IsTrue(b.ideas.SelectMany(i => i.known).All(k => k.Trim().Length > 0 && !k.Contains("|")));
+            // the name of its subject, or of something near it, leads there too, but the card does not say that the idea is known by it
+            foreach (string subject in new[] { "mergers and acquisitions", "regulatory capture", "salary negotiation" })
+            {
+                Assert.AreEqual(1, b.ideas.Count(i => i.Also.Contains(subject)), subject);
+                Assert.AreEqual(0, b.ideas.Count(i => i.known.Contains(subject)), subject);
+            }
+
+            Assert.IsTrue(b.ideas.SelectMany(i => i.known.Concat(i.sought)).All(k => k.Trim().Length > 0 && !k.Contains("|")));
         }
 
         [Test]
@@ -84,14 +91,14 @@ namespace Why.Tests
         public void WhatIsNullInTheFileIsAsIfItWereNotThere()
         {
             const string Text = "{\"grades\":{\"strong\":\"a\",\"fair\":\"b\",\"weak\":\"c\",\"fell\":\"d\"},\"records\":{\"good\":\"g\",\"mixed\":\"m\",\"poor\":\"p\",\"not scored\":\"n\"},\"kinds\":{\"state\":\"S\",\"firm\":\"F\",\"person\":\"P\"},"
-                + "\"ideas\":[{\"id\":\"x\",\"about\":\"firm\",\"name\":\"X\",\"grade\":\"fair\",\"when\":null,\"url\":null,\"known_as\":null,\"tests\":[{\"who\":\"A\",\"year\":2020,\"cases\":null,\"result\":\"r\",\"url\":null,\"for\":1},null]}],"
+                + "\"ideas\":[{\"id\":\"x\",\"about\":\"firm\",\"name\":\"X\",\"grade\":\"fair\",\"when\":null,\"url\":null,\"known_as\":null,\"sought_as\":null,\"tests\":[{\"who\":\"A\",\"year\":2020,\"cases\":null,\"result\":\"r\",\"url\":null,\"for\":1},null]}],"
                 + "\"forecasters\":[{\"id\":\"y\",\"name\":\"Y\",\"grade\":\"good\",\"says\":null,\"counts\":[{\"by\":null,\"result\":\"r\",\"against\":null,\"says_what\":null,\"url\":null}]}]}";
             WinsBook b = WinsBook.Load(Text);
             Assert.AreEqual("", b.ideas[0].when);
             Assert.AreEqual("", b.ideas[0].tests.Single().cases);
             Assert.AreEqual("", b.voices[0].counts.Single().against);
             Assert.AreEqual("", b.voices[0].counts.Single().saysWhat);
-            Assert.AreEqual(0, b.ideas[0].known.Length);
+            Assert.AreEqual(0, b.ideas[0].known.Length + b.ideas[0].sought.Length);
             Assert.AreEqual(0, b.voices[0].says.Length);
         }
 

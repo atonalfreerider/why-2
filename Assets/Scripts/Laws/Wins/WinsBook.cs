@@ -34,6 +34,9 @@ namespace Why.Laws
             /// <summary>How it is called elsewhere ("five forces"), where a name is in common use; the search finds it by these too.</summary>
             [JsonProperty("known_as")] public string[] known = Array.Empty<string>();
 
+            /// <summary>Words by which people look for it though they are not its name ("mergers and acquisitions"): for the search only, the card does not say them.</summary>
+            [JsonProperty("sought_as")] public string[] sought = Array.Empty<string>();
+
             /// <summary>In the order of their years.</summary>
             public Test[] tests = Array.Empty<Test>();
 
@@ -42,6 +45,18 @@ namespace Why.Laws
 
             /// <summary>Its place among those of its kind that hold also, or most, while things change; 0 where it is none of them.</summary>
             public int change;
+
+            /// <summary>All but its name by which the search finds it, with " | " between them: how it is called elsewhere, its subject, whose it is.</summary>
+            [JsonIgnore] public string Also
+            {
+                get
+                {
+                    List<string> all = new List<string>(known);
+                    all.AddRange(sought);
+                    all.Add(who);
+                    return string.Join(" | ", all);
+                }
+            }
 
             public int For => Array.FindAll(tests, t => t.speaks > 0).Length;
             public int Against => Array.FindAll(tests, t => t.speaks < 0).Length;

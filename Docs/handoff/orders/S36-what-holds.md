@@ -46,5 +46,5 @@ What was open, all of it words in the data, was mended the same day. It happens 
 - **The grades** are called "well tested", "holds in part", "weak so far" (few tests, or tests that point both ways) and "tested, and it fell". The old word for the third was "hardly tested", though 23 of its 42 ideas have five tests or more.
 - **Our own counts of states** all read alike: what grew faster where, whether that may be chance, how much of the differences in growth it accounts for, how near the guess came in later years. Codes of our own work, internal names of ideas and words like t, p, correlation and Brier are gone, and `export.py --check` fails if one comes back.
 - **A number of a forecaster** says what it measures (`says_what`), and the line of the Superforecasters speaks of them and not of their whole project.
-- **The names people know** ("five forces", "marshmallow test") stand on the card of 101 ideas (`known_as`), and the search finds them.
+- **The names people know** ("five forces", "marshmallow test") stand on the card of 99 ideas (`known_as`), and the search finds them. Words that name its subject or something near it, and not the idea itself ("mergers and acquisitions", "regulatory capture"), serve the search only (`sought_as`).
 - **"In times of change"** goes by grade, then by how many more tests speak for an idea than against it.

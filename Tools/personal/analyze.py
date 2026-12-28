@@ -234,7 +234,15 @@ def parse_instagram(ig_dir):
         return None
     summary_p = os.path.join(ig_dir, "summary.json")
     summary = json.load(open(summary_p, encoding="utf-8")) if os.path.exists(summary_p) else {}
-    followers = int(summary.get("followers_known", 0))
+
+    def told(key):
+        """A count the summary holds, or None: what is not there is not told, and never 0."""
+        try:
+            return int(summary[key])
+        except (KeyError, TypeError, ValueError):
+            return None
+
+    followers = told("followers_known")
 
     # Load global fame cloud (Assets/Resources/Data/social/people.json) for exact relative percentile & bridge matching
     cloud_handles = {}
@@ -250,8 +258,9 @@ def parse_instagram(ig_dir):
 
     # Relative fame percentile vs global social cloud (and general population)
     cloud_fols.sort()
-    below = sum(1 for v in cloud_fols if v <= followers)
-    cloud_pct = round(below / max(1, len(cloud_fols)), 4)
+    cloud_pct = None
+    if followers is not None and cloud_fols:
+        cloud_pct = round(sum(1 for v in cloud_fols if v <= followers) / len(cloud_fols), 4)
 
     bridges = []
     top_ties = []
@@ -303,10 +312,12 @@ def parse_instagram(ig_dir):
                         "cloudIndex": cidx,
                     })
 
+    ties_told = any(os.path.exists(os.path.join(ig_dir, f)) for f in ("first_degree.csv", "second_degree.csv"))
     bridges.sort(key=lambda b: (b["degree"], -b["sharedNetworkCount"], -b["cloudFollowers"]))
     top_ties.sort(key=lambda t: (-t["tieStrength"], -t["followers"]))
 
     fame_tier = (
+        None if followers is None else
         "global_icon" if followers >= 20_000_000 else
         "major_figure" if followers >= 500_000 else
         "niche_creator" if followers >= 25_000 else
@@ -314,21 +325,22 @@ def parse_instagram(ig_dir):
         "private"
     )
 
-    return {
-        "handle": summary.get("me", ""),
+    out = {
+        "handle": summary.get("me") or None,
         "followers": followers,
-        "following": int(summary.get("following", 0)),
-        "mutuals": int(summary.get("mutuals", 0)),
-        "secondDegreeReach": int(summary.get("second_degree_accounts", 0)),
-        "communities": int(summary.get("communities", 0)),
-        "dmThreads": int(summary.get("dm_threads", 0)),
-        "interactionEvents": int(summary.get("interaction_events", 0)),
+        "following": told("following"),
+        "mutuals": told("mutuals"),
+        "secondDegreeReach": told("second_degree_accounts"),
+        "communities": told("communities"),
+        "dmThreads": told("dm_threads"),
+        "interactionEvents": told("interaction_events"),
         "fameTierId": fame_tier,
         "famePercentileInCloud": cloud_pct,
-        "cloudOverlapCount": len(bridges),
-        "cloudBridges": bridges[:14],
-        "topTies": top_ties[:10],
+        "cloudOverlapCount": len(bridges) if cloud_handles and ties_told else None,
+        "cloudBridges": bridges[:14] or None,
+        "topTies": top_ties[:10] or None,
     }
+    return {k: v for k, v in out.items() if v is not None} or None
 
 
 def extract_basic_from_transcripts(folder):

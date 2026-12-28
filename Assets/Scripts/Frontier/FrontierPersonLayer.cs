@@ -1541,9 +1541,10 @@ namespace Why.Frontier
         static Color Tint(float h)
         {
             float S(float a, float b) => Mathf.SmoothStep(0, 1, Mathf.InverseLerp(a, b, h));
-            Color c = Color.Lerp(new Color(0.004f, 0.005f, 0.010f), new Color(0.007f, 0.009f, 0.018f), S(-0.2f, 1.2f));
-            c = Color.Lerp(c, new Color(0.021f, 0.026f, 0.044f), S(1.2f, 2.9f));
+            Color c = Color.Lerp(new Color(0.0088f, 0.0090f, 0.0098f), new Color(0.0140f, 0.0145f, 0.0156f), S(-0.2f, 1.2f));
+            c = Color.Lerp(c, new Color(0.030f, 0.031f, 0.034f), S(1.2f, 2.9f));
             c = Color.Lerp(c, new Color(0.130f, 0.080f, 0.028f), S(2.95f, 3.35f));
+            c = Color.Lerp(c, new Color(0.300f, 0.190f, 0.056f), S(3.5f, 5.0f));
             // quieter than the land itself, and never far from the night: the light belongs to the people and their rivers
             return 0.6f * Color.Lerp(c, new Color(0.012f, 0.015f, 0.026f), 0.5f);
         }

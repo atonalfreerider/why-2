@@ -31,7 +31,7 @@
     "who": "Microsoft, Google; Walmart in the shop",
     "share": 0.26,
     "shareOf": "rented computers (cloud), third quarter 2026",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 8,
    "tried": "HP opened a cloud against it and closed it in 2016; Google went from 13% to 16% in a year",
@@ -178,7 +178,7 @@
     "who": "Samsung, Huawei, Xiaomi, Google's Android",
     "share": 0.5,
     "shareOf": "the world's money for phones, third quarter 2026",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 15,
    "tried": "Microsoft and Nokia tried with Windows phones; Microsoft wrote off $7.6bn in 2015 and gave up",
@@ -262,7 +262,7 @@
     "who": "SK hynix, Micron, CXMT",
     "share": 0.378,
     "shareOf": "main memory, third quarter 2026",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 10,
    "tried": "Qimonda of Germany went broke in 2009, Elpida of Japan in 2012, owing $5.5bn",
@@ -346,7 +346,7 @@
     "who": "OpenAI, Microsoft (Bing), Meta, Amazon",
     "share": 0.911,
     "shareOf": "web searches, November 2026",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 12,
    "tried": "Microsoft has run Bing since 2009 and still gets under 5% of searches",
@@ -442,7 +442,7 @@
     "who": "Google, Amazon, AMD, Huawei",
     "share": 0.63,
     "shareOf": "AI computing power shipped, second quarter 2026",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 8,
    "tried": "Intel dropped its AI chip in 2025; Google's own, after ten years, make up a quarter of AI computing",
@@ -574,7 +574,7 @@
     "who": "Google, Amazon, Apple",
     "share": 0.76,
     "shareOf": "desktop computers that run Windows, November 2026",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 12,
    "tried": "Munich's city hall moved 15,000 computers off Windows from 2004, then voted in 2017 to go back",
@@ -778,7 +778,7 @@
     "who": "Equinix, Digital Realty, NTT, and the clouds' own halls",
     "share": 0.12,
     "shareOf": "rented halls, held by the biggest, Equinix, third quarter 2026",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 3,
    "tried": "Verizon sold 29 halls in 2016, CenturyLink its own in 2017; the firm that bought those went broke in 2023",
@@ -936,7 +936,7 @@
     "who": "Samsung, Micron",
     "share": 0.44,
     "shareOf": "stacked memory for AI chips, third quarter 2026",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 10,
    "tried": "In the year to September 2026 Samsung went from 23% to 35% of stacked memory, SK hynix fell to 44%",
@@ -1081,7 +1081,7 @@
     "who": "Samsung, SK hynix, CXMT",
     "share": 0.206,
     "shareOf": "main memory, third quarter 2026",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 10,
    "tried": "Elpida of Japan went broke in 2012 owing $5.5bn; Micron bought what was left",
@@ -1157,7 +1157,7 @@
     "who": "Supermicro, HPE, Lenovo, the builders in Taiwan",
     "share": 0.14,
     "shareOf": "servers sold, third quarter 2026",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 2,
    "tried": "Supermicro's sales of servers grew by 302% in the year to September 2026, its own by 244%: places change fast",
@@ -1375,7 +1375,7 @@
     "who": "Samsung, Intel",
     "share": 0.74,
     "shareOf": "chips made to order, third quarter 2026",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 10,
    "tried": "Intel put $118bn into factories since 2021; its factory arm still lost $6.4bn from January to September 2026",
@@ -1533,7 +1533,7 @@
     "who": "Ericsson, Nokia, ZTE, NVIDIA",
     "share": 0.41,
     "shareOf": "phone-network gear outside North America, 2025",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 8,
    "tried": "America cut it off from chips in 2020; its sales fell by 29% in 2021, then it built its own",
@@ -1944,7 +1944,7 @@
     "who": "AMD, Arm's family, NVIDIA",
     "share": 0.645,
     "shareOf": "server chips of Intel's kind, third quarter 2026",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 5,
    "tried": "AMD came back in 2017 with a new server chip and holds 35.5% of that market today",
@@ -2093,7 +2093,7 @@
     "who": "Samsung, SK hynix, Micron",
     "share": 0.095,
     "shareOf": "main memory, second quarter 2026",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 5,
    "tried": "It lost nearly two dollars for each dollar sold in 2023, and kept 79 cents three years later",
@@ -2175,7 +2175,7 @@
     "who": "Google, Anthropic, Meta, xAI",
     "share": 0.556,
     "shareOf": "visits to AI chat sites, November 2026",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 1,
    "tried": "Google's Gemini went from under 9% of visits to over a quarter in the year to May 2026",
@@ -2254,7 +2254,7 @@
     "who": "Innolight, Eoptolink, Coherent, Lumentum",
     "share": 0.6,
     "shareOf": "sales of such parts, by Chinese makers, 2025",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 3,
    "tried": "Western makers could not replace the Chinese ones within one to two years, says Counterpoint (2026)",
@@ -2366,7 +2366,7 @@
     "who": "NVIDIA, Intel, Arm's family",
     "share": 0.355,
     "shareOf": "server chips of Intel's kind, third quarter 2026",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 5,
    "tried": "In AI chips it is itself the one who tries: 4% of the computing power in mid-2026",
@@ -2449,7 +2449,7 @@
     "who": "nobody; China has one test machine",
     "share": 1.0,
     "shareOf": "machines that print with extreme light, 2026",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 15,
    "tried": "Nikon gave up in 2008; China has a test machine, yet UBS expects none ready within ten years",
@@ -2923,7 +2923,7 @@
     "who": "Applied Materials, Lam Research, SCREEN, NAURA",
     "share": 1.0,
     "shareOf": "coating machines beside the finest printing machines, by its own estimate, 2026",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 8,
    "tried": "Nearly all coating machines beside ASML's finest are its own; China's Kingsemi tries, and lost money in summer 2026",
@@ -3007,7 +3007,7 @@
     "who": "Synopsys, Cadence, Siemens; Empyrean in China",
     "share": 0.85,
     "shareOf": "software for drawing chips, held by three firms, 2025",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 12,
    "tried": "China's Empyrean, begun in 2009 with state money, held 6% of China's own market in 2024",
@@ -3094,7 +3094,7 @@
     "who": "Applied Materials, Hitachi, Onto, Lasertec",
     "share": 0.738,
     "shareOf": "machines that check chips, 2025",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 10,
    "tried": "Its next rival, Applied Materials, holds 9.8%; China made only a quarter of its own checking machines in 2025",
@@ -3252,7 +3252,7 @@
     "who": "TSMC, Samsung, UMC, Hua Hong",
     "share": 0.051,
     "shareOf": "chips made to order, third quarter 2026",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 5,
    "tried": "Barred from ASML's finest machine, it still trails TSMC by years and throws away far more chips",
@@ -3389,7 +3389,7 @@
     "who": "nobody; an institute in Changchun tries",
     "share": 1.0,
     "shareOf": "mirrors for machines with extreme light, 2026",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 18,
    "tried": "China's test machine of 2025 lags mostly because nobody there can make such mirrors",
@@ -3517,7 +3517,7 @@
     "who": "Applied Materials, Lam, Tokyo Electron, AMEC, Piotech",
     "share": 0.6,
     "shareOf": "heat furnaces on SMIC's lines for 28-nanometre chips, 2025",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 5,
    "tried": "China's own machines went from 25% to 35% of its purchases in 2025; another count says 21%",
@@ -3654,7 +3654,7 @@
     "who": "JSR, Tokyo Ohka, Shin-Etsu; Dongjin in Korea",
     "share": 0.9,
     "shareOf": "light-sensitive paint for the finest chips, 2025",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 8,
    "tried": "Korea began after Japan's limits of 2019, and still buys the finest from Japan",
@@ -3720,7 +3720,7 @@
     "who": "nobody in use; start-ups in America and China try",
     "share": 1.0,
     "shareOf": "lasers inside machines with extreme light, 2026",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 10,
    "tried": "It took from 2005 to 2018 to reach factory strength; a Chinese start-up shows 15 watts of the 250 needed",
@@ -3791,7 +3791,7 @@
     "who": "Intel's kind of chip, the free RISC-V",
     "share": 0.99,
     "shareOf": "main chips in smartphones, by its own report, 2026",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 12,
    "tried": "Intel tried phone chips for about ten years, lost $4.2bn in 2014 alone, and gave up in 2016",
@@ -3962,7 +3962,7 @@
     "who": "Arista, NVIDIA, Huawei, HPE with Juniper",
     "share": 0.276,
     "shareOf": "network switches, third quarter 2026",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 6,
    "tried": "Arista, started in 2004, has passed it in the halls of computers: 18.5% to 17.6%",
@@ -4027,7 +4027,7 @@
     "who": "NVIDIA, Cisco, Celestica, unbranded boxes",
     "share": 0.185,
     "shareOf": "switches for halls of computers, third quarter 2026",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 3,
    "tried": "NVIDIA tripled its sales of network boxes in one year and passed it in 2026, 20.3% to 18.5%",
@@ -4160,7 +4160,7 @@
     "who": "Samsung, Apple, OPPO, vivo, Transsion",
     "share": 0.12,
     "shareOf": "phones sold, third quarter 2026",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 3,
    "tried": "When memory grew dear in 2026, it sold 29% fewer phones than the year before",
@@ -4215,7 +4215,7 @@
     "who": "Qualcomm, Apple, UNISOC, Samsung",
     "share": 0.28,
     "shareOf": "main chips in phones, by number, third quarter 2026",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 5,
    "tried": "Since early 2024 it fell from 41% to 28% of phones, while China's UNISOC rose from 9% to 12%",
@@ -4270,7 +4270,7 @@
     "who": "OmniVision, Samsung; Nintendo in games",
     "share": 0.536,
     "shareOf": "camera chips by sales, 2025",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 8,
    "tried": "Samsung, with all its money, holds 13.2%, less than China's OmniVision; Sony gained again in 2025",

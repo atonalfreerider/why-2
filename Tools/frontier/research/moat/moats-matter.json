@@ -96,7 +96,7 @@
     "who": "every power plant, wind park and roof",
     "share": 0.173,
     "shareOf": "the world's electricity from sun and wind, 2025",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 2,
    "tried": "Sun and wind rose from half a unit in 100 in 2005 to 17 in 2025",
@@ -633,7 +633,7 @@
     "who": "Lockheed, RTX, Northrop, BAE, China's Avic",
     "share": 0.46,
     "shareOf": "the top hundred's arms sales by US firms, 2025",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 10,
    "tried": "Anduril, founded in 2017, more than doubled its arms sales in 2025",
@@ -694,7 +694,7 @@
     "who": "China, India, Indonesia, Australia, United States",
     "share": 0.33,
     "shareOf": "the world's electricity still made from coal, 2025",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 3,
    "tried": "Britain made 39 of 100 units from coal in 2012, and none since 2024",
@@ -755,7 +755,7 @@
     "who": "LONGi, Jinko, Trina, Goldwind, First Solar, Vestas",
     "share": 0.8,
     "shareOf": "the world's solar panel factories stand in China, 2024, over",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 4,
    "tried": "Europe's Meyer Burger went bankrupt in June 2025; over 90% of China's big makers lose money too",
@@ -817,7 +817,7 @@
     "who": "nobody: each area has one grid",
     "share": 1.0,
     "shareOf": "the homes in its own area, by law",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 30,
    "tried": "Pakistanis bought 17 gigawatts of sun panels in 2024; the grid sold 3% less",
@@ -871,7 +871,7 @@
     "who": "the dollar, bitcoin",
     "share": 0.27,
     "shareOf": "all that states keep in reserve, end of 2025; the euro is 15",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 30,
    "tried": "Bitcoin, born in 2009, is worth $0.9 trillion; all gold is worth $25 trillion",
@@ -1044,7 +1044,7 @@
     "who": "Samsung, Xiaomi, Oppo, Vivo, Lenovo, HP, Dell, Asus",
     "share": 0.224,
     "shareOf": "the world's phones: Samsung, the biggest, July to September 2026",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 2,
    "tried": "LG lost $4.4bn on phones and stopped making them in April 2021",
@@ -1336,7 +1336,7 @@
     "who": "CATL, BYD, LG, CALB, Gotion, SK, Panasonic",
     "share": 0.736,
     "shareOf": "electric car batteries: China's seven big makers, January to October 2026",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 7,
    "tried": "Europe's Northvolt went bankrupt in 2024, owing $5.8bn",
@@ -1393,7 +1393,7 @@
     "who": "BYD, LG, CALB",
     "share": 0.384,
     "shareOf": "the world's electric car batteries, January to October 2026",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 8,
    "tried": "Korea's three makers together fell from 16 to 12 of 100 in the year to October 2026",
@@ -1443,7 +1443,7 @@
     "who": "GE Vernova, Siemens Energy, Mitsubishi Heavy",
     "share": 0.66,
     "shareOf": "the world's factories for them: these three, 2026",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 12,
    "tried": "Korea's Doosan began in 2013; its first big one ran for money in 2023",
@@ -1826,7 +1826,7 @@
     "who": "China, Lynas in Australia, MP in America",
     "share": 0.84,
     "shareOf": "the world's magnet rare earths refined in China, 2025",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 10,
    "tried": "America's Molycorp reopened its mine and went bankrupt in June 2015, with $1.4bn of bonds unpaid",
@@ -2120,7 +2120,7 @@
     "who": "nobody: each area has one waterworks",
     "share": 1.0,
     "shareOf": "the homes in its own area, by law",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 30,
    "tried": "Thames Water has had no rival since 1989, and still nearly went bankrupt under £20bn of debt",
@@ -2169,7 +2169,7 @@
     "who": "MSC, Maersk, CMA CGM, Cosco, Hapag-Lloyd",
     "share": 0.718,
     "shareOf": "the container room on offer in the world: ten lines, spring 2026",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 6,
    "tried": "MSC began with one ship in 1970, bought old ships, and is now the biggest",
@@ -2501,7 +2501,7 @@
     "who": "DJI, Baykar, AeroVironment and hundreds in Ukraine",
     "share": 0.9,
     "shareOf": "the world's hobby drones: DJI, 2024",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 1,
    "tried": "Ukraine had ten drone makers in 2022 and over 500 in 2025; only DJI's hobby drones stay unmatched",
@@ -2706,7 +2706,7 @@
     "who": "the way round the Cape",
     "share": 0.164,
     "shareOf": "sea trade by value in a normal year, 2022",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 8,
    "tried": "Rockets sent ships round Africa in 2024; the canal's income fell to $3.9bn from over $9bn",
@@ -2748,7 +2748,7 @@
     "who": "the open sea east of Taiwan",
     "share": 0.21,
     "shareOf": "the world's sea trade by value, 2024",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 0.5,
    "tried": "In August 2022 ships went round the east side, up to three days longer",
@@ -2791,7 +2791,7 @@
     "who": "in each region one or two",
     "share": 0.38,
     "shareOf": "the world's freight on land, 2023",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 30,
    "tried": "California voted for a fast railway in 2008; no train runs yet",
@@ -2847,7 +2847,7 @@
     "who": "TC Energy, Kinder Morgan, Trans Mountain",
     "share": 0.3,
     "shareOf": "North America's crude oil runs through its pipes, 2025",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 14,
    "tried": "Keystone XL lost its permit in 2021; Trans Mountain's cost grew fourfold",
@@ -2910,7 +2910,7 @@
     "who": "China's state rockets, Blue Origin",
     "share": 0.8,
     "shareOf": "all mass put into orbit, 2025, over",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 10,
    "tried": "Blue Origin, two years older and with $1bn a year, reached orbit in 2025",
@@ -3258,7 +3258,7 @@
     "who": "Komatsu, XCMG, Deere, Liebherr, Sany",
     "share": 0.157,
     "shareOf": "the sales of the fifty biggest makers, 2025",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 15,
    "tried": "Japan's Komatsu came to America in 1967 to encircle it, and is still second",
@@ -3437,7 +3437,7 @@
     "who": "Albemarle, Ganfeng, Tianqi, Pilbara, Rio Tinto",
     "share": 0.14,
     "shareOf": "the world's lithium for batteries, 2025, its own count",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 10,
    "tried": "Nobody got in beside it; the state itself took half in December 2025",
@@ -3617,7 +3617,7 @@
     "who": "TotalEnergies, Qatar, Exxon, BP, Cheniere",
     "share": 0.2,
     "shareOf": "the world's frozen gas, nearly, 2025, its own count",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 12,
    "tried": "Cheniere lost money in every year from 2001 to 2016 before its frozen gas paid",
@@ -3912,7 +3912,7 @@
     "who": "Aker BP, Shell, TotalEnergies, gas by ship",
     "share": 0.2,
     "shareOf": "Europe's gas, with the Norwegian state's part, 2025",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 15,
    "tried": "Britain's own gas fell by half since 2010; Norway's grew by 15 of 100",

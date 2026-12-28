@@ -59,6 +59,9 @@ namespace Why.Personal
         ActorPredictor.Priors actorPriors;
         GameObject content;
         bool shown;
+        float seen;
+        readonly List<(Material Material, float Full)> fading = new List<(Material, float)>();
+        readonly List<float> labelAlpha = new List<float>();
 
         public override void Prepare(GraphContext ctx)
         {
@@ -78,12 +81,20 @@ namespace Why.Personal
         public override void OnFocus(ViewPreset preset)
         {
             shown = PersonalPresets.PictureOf(preset) == LifePicture.Before;
-            if (content != null) content.SetActive(shown);
+            if (shown && content != null) content.SetActive(true);
         }
 
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
-            if (!shown || rig == null || rig.Cam == null) return;
+            // it comes and goes while the camera is on its way, not from one frame to the next
+            float to = Mathf.MoveTowards(seen, shown ? 1 : 0, GraphTime.Delta / (shown ? 1.8f : 0.8f));
+            if (to != seen)
+            {
+                seen = to;
+                Fade();
+            }
+
+            if (content == null || !content.activeSelf || rig == null || rig.Cam == null) return;
             Quaternion rot = rig.Cam.transform.rotation;
             for (int i = 0; i < worldLabels.Count; i++)
             {
@@ -92,10 +103,25 @@ namespace Why.Personal
             }
         }
 
+        /// <summary>As much of the drawing as <see cref="seen"/> says; none of it, and nothing drawn, while the other pictures are open.</summary>
+        void Fade()
+        {
+            if (content == null) return;
+            content.SetActive(seen > 0 || shown);
+            float e = seen * seen;
+            foreach ((Material material, float full) in fading) GraphMaterials.SetAlpha(material, full * e);
+            for (int i = 0; i < worldLabels.Count && i < labelAlpha.Count; i++)
+            {
+                if (worldLabels[i] != null) worldLabels[i].alpha = labelAlpha[i] * e;
+            }
+        }
+
         /// <summary>Swaps the active personal profile at runtime (e.g. from the Narrate / Load UI) and rebuilds the 3D scene.</summary>
         public void SetProfile(PersonalProfile profile)
         {
             if (profile == null) return;
+            // the pictures round the head are not built anew: the frame says that they still show the first
+            LifeDesk.Other = profile.SourcePath != LifeDesk.Past?.SourcePath;
             ActiveProfile = profile;
             Rebuild();
             ProfileChanged?.Invoke(profile);
@@ -126,8 +152,18 @@ namespace Why.Personal
             AddSurfaces("PersonalSurfaces", surfaces, 3100);
             AddPackets("PersonalPackets", packets, 3220);
 
-            content.SetActive(shown);
-            Debug.Log($"[Why] PersonalCausalityLayer built: {(p.IsSample ? p.Identity.DisplayName : "an own file")} (sample={p.IsSample}, chapters={p.Timeline.Count}, rivers={p.Rivers.Count}, bridges={p.Fame.CloudBridges.Count})");
+            fading.Clear();
+            labelAlpha.Clear();
+            foreach (Renderer r in content.GetComponentsInChildren<Renderer>(true))
+            {
+                Material m = r.sharedMaterial;
+                if (m != null && m.HasProperty("_Alpha") && !fading.Exists(f => f.Material == m)) fading.Add((m, m.GetFloat("_Alpha")));
+            }
+
+            foreach (TextMeshPro t in worldLabels) labelAlpha.Add(t.alpha);
+            Fade();
+            // never a name, not even where a file calls itself made up
+            Debug.Log($"[Why] PersonalCausalityLayer built: {(p.IsSample ? "the made-up person" : "an own file")} (sample={p.IsSample}, chapters={p.Timeline.Count}, rivers={p.Rivers.Count}, bridges={p.Fame.CloudBridges.Count})");
         }
 
         // ------------------------------------------------------------------ 1. Deep-Time 3-Tier Causal Spine

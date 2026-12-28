@@ -133,6 +133,18 @@ namespace Why.UI
 
         static bool Universe => !GraphScene.IsEconomy && !GraphScene.IsPersonal;
 
+        /// <summary>The help sheet is up: the key that closes it does nothing else.</summary>
+        public static bool HelpOpen { get; private set; }
+
+        /// <summary>
+        /// "Your life" shows one of its new pictures, which have a frame of their own (<see cref="Personal.LifeFrame"/>): none of this
+        /// interface is seen but the help.
+        /// </summary>
+        bool aside;
+
+        /// <summary>What the earlier drawing's bar and key leave free at the foot for the four words.</summary>
+        static float Lift => GraphScene.IsPersonal ? ScreenLayout.IsPortrait ? 58 : 40 : 0;
+
         public override void Init(GraphRoot graphRoot)
         {
             root = graphRoot;
@@ -169,12 +181,18 @@ namespace Why.UI
             loaded = true;
             hudFade.Show(true);
             OnFocusChanged(root.CurrentPreset);
+            if (!aside) return;
+            // a new picture of "Your life" from the start: nothing of this is seen even while the screen fades in
+            titleFade.Snap(0);
+            presetFade.Snap(0);
+            topButtonsFade.Snap(0);
         }
 
         void OnDestroy()
         {
             escape.Drop();
             if (root != null) root.FocusChanged -= OnFocusChanged;
+            HelpOpen = false;
         }
 
         // ------------------------------------------------------------------ building
@@ -375,7 +393,7 @@ namespace Why.UI
                     views?.Show(false);
                 }
 
-                topButtonsFade.Show(!tour);
+                topButtonsFade.Show(!tour && !aside);
                 StepAside();
             }
 
@@ -403,10 +421,10 @@ namespace Why.UI
         /// </summary>
         void StepAside()
         {
-            bool show = !root.TourActive && !FrontierShown;
+            bool show = !root.TourActive && !FrontierShown && !aside;
             titleFade.Show(show && !(track != null && root.CurrentPreset?.Id == GraphRoot.Frontier && Underway));
             presetFade.Show(show);
-            legend.Show(root.TourActive || !FrontierShown);
+            legend.Show(!aside && (root.TourActive || !FrontierShown));
             legend.SetBottom(LegendBottom, false);
         }
 
@@ -520,6 +538,7 @@ namespace Why.UI
             topButtonsFade.Tick(dt);
             legend.Tick(dt, root.Rig);
             help.Tick(dt);
+            HelpOpen = help.Open;
             views?.Tick(dt);
             stats.Tick(dt, root);
             UpdateTooltip(size, dt);
@@ -651,6 +670,16 @@ namespace Why.UI
             track?.SetActive(preset);
             wandered = false;
             legend.SetView(preset);
+            bool away = GraphScene.IsPersonal && Personal.PersonalPresets.PictureOf(preset) != Personal.LifePicture.Before;
+            if (away != aside)
+            {
+                aside = away;
+                help.Show(false);
+                topButtonsFade.Show(!away && !root.TourActive);
+                StepAside();
+            }
+
+            if (aside) return;
 
             if (track != null && preset.Id == GraphRoot.Frontier && !root.TourActive)
             {
@@ -719,8 +748,8 @@ namespace Why.UI
             legend.SetLeft(HudKit.Margin);
             legend.SetMaxWidth(HudLegend.MaxWidth, 0);
             legend.SetReadoutsBeside(track != null);
-            legendBottomAlone = HudKit.Margin;
-            legendBottomWithBar = HudKit.Margin;
+            legendBottomAlone = HudKit.Margin + Lift;
+            legendBottomWithBar = HudKit.Margin + Lift;
             if (track != null)
             {
                 legendBottomWithBar = track.Layout(size, false, 0);
@@ -734,20 +763,20 @@ namespace Why.UI
             float left = Mathf.Max((size.x - barWidth) * 0.5f, clearOfLegend);
             if (left + barWidth <= size.x - HudKit.Margin)
             {
-                presetBar.Place(left, HudKit.Margin, 1);
+                presetBar.Place(left, HudKit.Margin + Lift, 1);
                 return;
             }
 
             presetBar.Flow(size.x - HudKit.Margin - clearOfLegend);
             if (presetBar.Rows <= 2)
             {
-                presetBar.Place(clearOfLegend, HudKit.Margin, 1);
+                presetBar.Place(clearOfLegend, HudKit.Margin + Lift, 1);
                 return;
             }
 
             float barHeight = presetBar.Flow(size.x - 2 * HudKit.Margin);
-            presetBar.Place(HudKit.Margin, HudKit.Margin, 1);
-            legendBottomWithBar = HudKit.Margin + barHeight + HudKit.Gap;
+            presetBar.Place(HudKit.Margin, HudKit.Margin + Lift, 1);
+            legendBottomWithBar = HudKit.Margin + Lift + barHeight + HudKit.Gap;
         }
 
         /// <summary>
@@ -770,7 +799,7 @@ namespace Why.UI
             legend.SetMaxWidth(size.x - 2 * m, 2);
             legend.SetReadoutsBeside(false);
 
-            float bottom = m + safeBottom;
+            float bottom = m + safeBottom + Lift;
             legendBottomAlone = bottom;
             if (track != null)
             {

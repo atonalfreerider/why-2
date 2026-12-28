@@ -61,6 +61,12 @@ namespace Why.Personal
         /// <summary>The chapters behind it.</summary>
         public static PersonalProfile Past { get; internal set; }
 
+        /// <summary>An own book of the years ahead was there and could not be read.</summary>
+        public static bool AheadUnreadable { get; internal set; }
+
+        /// <summary>The earlier drawing was given another life since; the three pictures still show the one they started with.</summary>
+        public static bool Other { get; internal set; }
+
         /// <summary>The one head all pictures stand round: its brow, its mind and its neck are places in the world.</summary>
         public static Head Head { get; internal set; }
 
@@ -77,7 +83,7 @@ namespace Why.Personal
         public static ILifeView Now => views[(int)Picture];
 
         /// <summary>Opens a picture: the app goes to its view (<see cref="GraphRoot.Focus(string, float)"/>), as with its key.</summary>
-        public static void Open(LifePicture which, float seconds = 1.8f)
+        public static void Open(LifePicture which, float seconds = 2.2f)
         {
             if (GraphRoot.Instance != null) GraphRoot.Instance.Focus(PersonalPresets.IdOf(which), seconds);
         }
@@ -96,6 +102,10 @@ namespace Why.Personal
         {
             Array.Clear(views, 0, views.Length);
             Head = null;
+            // nobody's life stays in memory after its scene was left
+            Past = null;
+            Ahead = null;
+            AheadUnreadable = Other = false;
             Picture = LifePicture.Ways;
             Changed = null;
         }

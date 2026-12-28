@@ -36,7 +36,7 @@ namespace Why.Laws
             canvas = UiFactory.CreateCanvas("RootWords", 30, parent);
             canvas.GetComponent<GraphicRaycaster>().enabled = false;
             card = Make("Card");
-            UiFactory.Panel(card.At, "Plate", new Color(0.03f, 0.03f, 0.034f, 0.97f), false).rectTransform.Fill();
+            UiFactory.Panel(card.At, "Plate", new Color(0.03f, 0.03f, 0.034f, 1), false).rectTransform.Fill();
             name = HudKit.Line(card.At, "Name", "", 19, GraphStyle.Text);
             says = HudKit.Line(card.At, "Says", "", 16, Quiet);
             says.textWrappingMode = TextWrappingModes.Normal;

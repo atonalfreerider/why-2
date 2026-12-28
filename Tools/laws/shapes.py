@@ -422,7 +422,7 @@ NEAR = dict(
               cheapest=((812, 880), .55, 180, [((520,), ["least"], 330), ((1400,), ["game"], 330)], 19, 12),
               likely=((640, 870), .55, 204, [((258, 726), ["chance"], 234), ((1194,), ["disorder"], 234), ((1662,), ["information"], 234)], 16.5, 9),
               grows=((1010, 870), .55, 156, [((345,), ["growth"], 312), ((960,), ["limit"], 304), ((1576,), ["selection", "chase"], 304)], 15.5, 7),
-              reaches=((1570, 660), .55, 84, [((252,), ["pull"], 236), ((650,), ["spread"], 160), ((956,), ["network"], 146), ((1304, 1704), ["scaling"], 199)], 14.5, 6)),
+              reaches=((1570, 660), .55, 84, [((252,), ["pull"], 236), ((658,), ["spread"], 169), ((974,), ["network"], 146), ((1316, 1707), ["scaling"], 194)], 14.5, 6)),
     tall=dict(stays=((120, 580), .6, 240), cheapest=((250, 580), .6, 180), likely=((170, 580), .6, 204), grows=((380, 580), .6, 120), reaches=((330, 580), .6, 156)))
 
 
@@ -531,6 +531,8 @@ def check(name, s):
         x, y, r = s.star
         if math.hypot(max(A[0] - x, x - A[2], 0), max(A[1] - y, y - A[3], 0)) < r + 2:
             bad.append(f"{a} touches E8")
+    if name.startswith("near"):
+        bad += [f"{key} has no equation" for key in s.twigs if key not in s.eqs]
     lines = [(f"line {i}", p, max(w) / 2) for i, (p, w, _, _) in enumerate(s.lines)] + [("twig of " + k, p, .5) for k, (p, _) in s.twigs.items()]
     for key, p, half in lines:
         q = np.concatenate([p[:-1] + (p[1:] - p[:-1]) * i / 24 for i in range(24)] + [p[-1:]])

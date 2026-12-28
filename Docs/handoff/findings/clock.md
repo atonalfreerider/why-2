@@ -6,23 +6,15 @@ State, 27 December 2026: the words, names, small things and the flights of the t
 
 ## Open, worst first
 
-### 12. Cosmos at rest: one does not see space inside space (serious; seen)
-**Where:** `Matter/SpaceNames.cs`, `Director/Genesis.cs`. **Do:** put every name on the rim of its own shell, with its width under it (the card under the pointer has both); when Cosmos opens, play the shell-by-shell opening once for this view (`Genesis.Play(seconds, end, skippable)` exists); over a body let the key use that body's own scale. The law behind it: [design/space.md](../design/space.md).
-
-### 22. Six portraits are cut off at the head (serious; seen)
+### 22. Six portraits are cut off at the head (serious; seen; needs the owner)
 **Where:** `Docs/research/pictures/plan.json`: `popcurve-hatshepsut`, `axial-confucius`, `axial-buddha`, `rome-augustus`, `isaac-newton-kneller`, `einstein-vienna-1921`. **Do:** `"focus": "top"` or a `"box"` round head and shoulders, then `Tools/images/pictures.py` for these six.
-**Still so on 27 December** (all six cards looked at). The six have no `focus` in the plan, so each is cut about the middle. **Why open:** the originals are not on this computer; the six thumbnails of 960 pixels would have to be downloaded again, which needs the owner's yes.
-
 **Still so on 27 December** (all six cards looked at). The six have no `focus` in the plan, so each is cut about the middle. **Why open:** the originals are not on this computer; the six thumbnails of 960 pixels would have to be downloaded again, which needs the owner's yes.
 
 ### 13. The curve's top is the model's, not the person's (the "later" half; read)
 The card and the height note now say so. **Do later**, when research has delivered a peak year for each person (order R7): put the top of the curve there (`Humans/Lives/FigureLines.cs:211`).
 
 ### 21. Stops 32, 33 and 55 still describe what cannot be seen (seen)
-The spoken words of `mammals_radiate` and `calorie_flow` are unchanged; the new ones stand as a proposal in [3-video.md](../3-video.md) and wait for the owner. Stop `world_wars` speaks of the same halves as 43 and 44 and does not fly close yet: give it `closer` and `closeOn` in `tour.json`.
-
-### 18 and the second half of 19 (small; read)
-Both are changes to `Core/GraphRoot.cs`, which the planner keeps: `HumansLod.Publish(0, "")` in `Awake`, and a layer whose Prepare or Upload failed is left out. `Causes/CausesLayer.cs` no longer breaks the keys without its file.
+The spoken words of `mammals_radiate` and `calorie_flow` are unchanged; the new ones stand as a proposal in [3-video.md](../3-video.md) and wait for the owner.
 
 ### 3, rest. Where famous names fill every place, the halves of a stream go unnamed (small; seen)
 **Where:** `Humans/Lives/LifelinesLayer.cs` (`PlaceSideLabels`). "Women" and "Men" are missing upright in the Modern era, and at 1280 x 720 when the Modern era is reached from another view. **Why open:** they now give way to famous people's names; to have them there, some name must go, and which one is a choice of meaning.
@@ -61,6 +53,9 @@ Both are changes to `Core/GraphRoot.cs`, which the planner keeps: `HumansLod.Pub
 - 14, again: the cards of lost branches give the dates their branch has, the figures without a written name and the heads of the walking family answer, the horns' cards use the picture's words, and no card of theirs appears while the camera flies (seen).
 - 15, again: "Our ancestors" is clear of the pointer's ring at its stop and of the plates upright (seen).
 - 16, seen now: the Moon keeps its place while it goes out with the rest (one film).
+- 12: in Cosmos every body carries its name and its width, and from the small bright spot on each a wedge of glass opens to the next, a thousand times narrower, with two sentences that say so: one sees what lies in what (seen, `view=cosmos`). Not taken over: playing the opening shell by shell each time Cosmos opens.
+- 18 and 19, whole now: what one line stands for is said anew in every scene, and a layer whose data fail is left out while all others go on (tried with a damaged file).
+- 21, the last flight: the stop on the world wars comes close to the streams it speaks of (seen).
 
 ## Not looked at
 How the narration sounds with the pictures; the headset; dragging the strip of time; the whole tour upright.

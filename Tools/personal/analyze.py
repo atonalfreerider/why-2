@@ -430,16 +430,17 @@ def chapters(text, birth, this_year):
     for i, (at, stop, year, until) in enumerate(named):
         if year > this_year or birth and year < birth:
             continue
-        end = next((starts[k] for k in range(i + 1, len(named)) if starts[k] > starts[i] and named[k][2] != year), len(text))
+        end = next((starts[k] for k in range(i + 1, len(named)) if starts[k] > starts[i] and named[k][2:] != (year, until)), len(text))
         own = re.sub(r"(?:[\s,;]*\b(?:and|then|but|so))+$", "", text[starts[i]:end].strip(), flags=re.I)
         own = words(own.rstrip(" ,;"), 180)
-        if year not in told:
-            told[year] = {"year": year, "title": name_of(own), "category": "milestone", "summary": own}
-        elif own not in told[year]["summary"]:
-            told[year]["summary"] = words(told[year]["summary"] + " " + own, 180)
+        when = (year, until)                                  # a span is a chapter of its own
+        if when not in told:
+            told[when] = {"year": year, "title": name_of(own), "category": "milestone", "summary": own}
+        elif own not in told[when]["summary"]:
+            told[when]["summary"] = words(told[when]["summary"] + " " + own, 180)
         if until and until <= this_year:
-            told[year]["endYear"] = until                     # an end only where one is told, and has come
-    return [told[y] for y in sorted(told)]
+            told[when]["endYear"] = until                     # an end only where one is told, and has come
+    return sorted(told.values(), key=lambda c: (c["year"], c.get("endYear", c["year"])))
 
 
 def extract_basic_from_transcripts(folder):

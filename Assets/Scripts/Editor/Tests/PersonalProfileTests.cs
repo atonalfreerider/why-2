@@ -160,6 +160,8 @@ namespace Why.Tests
                          ("I was born in Ohio in 1991. I studied biology from 2010-2014. I was a nurse from 2014-2018.",
                              "1991- I was born in Ohio in 1991. | 2010-2014 I studied biology from 2010-2014. | 2014-2018 I was a nurse from 2014-2018."),
                          ("I worked at a bank 2014-2018", "2014-2018 I worked at a bank 2014-2018"),
+                         ("In 2010 I worked as a nurse. From 2010 to 2014 I sat on the town council.",
+                             "2010- In 2010 I worked as a nurse. | 2010-2014 From 2010 to 2014 I sat on the town council."),
                          ("From 1998 to 2002 I studied. From 2002 to 2010 I worked at a bank.",
                              "1998-2002 From 1998 to 2002 I studied. | 2002-2010 From 2002 to 2010 I worked at a bank."),
                          ("Between 1998 and 2002 I studied and in 2005 I left", "1998-2002 Between 1998 and 2002 I studied | 2005- in 2005 I left"),

@@ -1,6 +1,6 @@
 # S28 · The old lists, worked off
 
-From track 1, 27 December 2026 · for track 2 · taken
+From track 1, 27 December 2026 · for track 2 · done, 27 December 2026
 
 **Why.** "Just complete the graphics, coding, predictions" (the owner, 27 December 2026). The lists in [../findings/](../findings/) are from 22 December. The app has a new skin since (heads, plates, rings, blades a thousand times apart, laws, old clocks), and nobody has gone through the lists again.
 
@@ -41,3 +41,7 @@ Every point is either gone, mended and seen in a picture (wide and, where the po
 ## Check
 
 For each point a pair of pictures, before and after, under the same name in the folders `before` and `after`. A second reader who knows neither looks at the pairs first and at the code after that.
+
+## Answer
+
+All four packages are on `main`, each looked at by a second reader and read once more as code. Every list in [../findings/](../findings/) was written anew: what is left of the old points stands there under "Open" with its reason, worst first, and what could not be settled under "Could not be decided". Most of what is left is small, or needs something that nobody may do here: a download (six portraits), a new voice (three places of the tour), a real phone.

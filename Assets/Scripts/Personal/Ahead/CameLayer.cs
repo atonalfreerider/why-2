@@ -45,7 +45,8 @@ namespace Why.Personal
         LifeCard card;
         bool built, open, upright;
         int hover = -1, picked = -1, layout = -1, seenCamera = -1;
-        float came, there, laidCame = -1, laidThere = -1, past = 1, fold, laidFold = -1;
+        float came, there, laidCame = -1, laidThere = -1, past = 1, fold, laidFold = -1, above = 1, sheet = -1;
+        int sheetLayout = -1;
         Vector3 nape;
         CameraPose home;
         bool dirty = true;
@@ -82,13 +83,20 @@ namespace Why.Personal
         {
         }
 
+        /// <summary>On an upright screen, in units of its canvas: where the head hangs, counted from the top, and where the words at the foot begin.</summary>
+        const float HeadUnder = 210, WordsOver = 116;
+
+        /// <summary>How high the canvas of an upright screen of this shape is.</summary>
+        static float High(float shape) => Mathf.Max(UiFactory.PortraitReference.y, UiFactory.PortraitReference.x / shape);
+
         public CameraPose Pose(float shape)
         {
             // as the road is laid (Arrange), also in a window that is nearly square
             if (ScreenLayout.IsPortrait)
             {
-                float high = Mathf.Max(UiFactory.PortraitReference.y, UiFactory.PortraitReference.x / shape);
-                return new CameraPose { Target = new Vector3(13, -29, 0), Yaw = 0, Pitch = 6, Distance = high / (10 * 0.8284f) };
+                // ten units of the canvas for one of the world; the head hangs so far under the top edge that the heading stands clear of it
+                float high = High(shape);
+                return new CameraPose { Target = new Vector3(13, (HeadUnder - high * 0.5f) / 10, 0), Yaw = 0, Pitch = 6, Distance = high / (10 * 0.8284f) };
             }
 
             return new CameraPose { Target = new Vector3(-35, -3, 0), Yaw = 6, Pitch = 9, Distance = 58 * Mathf.Max(1, 1.7778f / shape) };
@@ -238,6 +246,8 @@ namespace Why.Personal
             }
             float last = chapters[chapters.Count - 1].High;
             float x = nape.x, y = -12;
+            // the road that goes down ends above the words at the foot, on a shorter screen as well
+            float down = Mathf.Min(50, (High((float)ScreenLayout.Width / Mathf.Max(1, ScreenLayout.Height)) - HeadUnder - WordsOver) / 10 + y);
             for (int i = chapters.Count - 1; i >= 0; i--)
             {
                 Chapter c = chapters[i];
@@ -249,7 +259,7 @@ namespace Why.Personal
                 if (i == chapters.Count - 1) c.B = nape;
 
                 // on an upright screen the past goes down below the head; better off stands farther to the right
-                float tall = length * 50 / Long, across = -12.5f + Mathf.Clamp01(c.High) * 11;
+                float tall = length * down / Long, across = -12.5f + Mathf.Clamp01(c.High) * 11;
                 // the latest leaves the nape itself, as it does lying down
                 c.DownB = i == chapters.Count - 1 ? nape : new Vector3(across, y, 0);
                 y -= tall;
@@ -350,11 +360,20 @@ namespace Why.Personal
                 c.Glow = glow;
             }
 
+            // a sheet that has come or changed, a window that was turned: how short the road folds is measured anew
+            if (fold > 0 && (sheet != card.Panel.sizeDelta.y || sheetLayout != layout))
+            {
+                sheet = card.Panel.sizeDelta.y;
+                sheetLayout = layout;
+                above = Above(GraphRoot.Instance.Rig.Goal);
+                moved = true;
+            }
+
             if (!moved) return;
             laidCame = came;
             laidThere = there;
             laidFold = fold;
-            float squeeze = fold > 0 ? Mathf.Lerp(1, Above(GraphRoot.Instance.Rig.Cam), LifeBits.Smooth(fold)) : 1;
+            float squeeze = fold > 0 ? Mathf.Lerp(1, above, LifeBits.Smooth(fold)) : 1;
             float short_ = Mathf.Lerp(past, 1, LifeBits.Smooth(came));
             float out_ = LifeBits.Smooth(there);
             float swing = upright ? LifeBits.Smooth(came) : 0;
@@ -390,11 +409,15 @@ namespace Why.Personal
             dirty = true;
         }
 
-        /// <summary>How much of its height the road that goes down may keep so that all of it stands above the card's sheet.</summary>
-        float Above(Camera cam)
+        /// <summary>
+        /// How much of its height the road that goes down may keep so that all of it stands above the card's sheet, seen from where the camera
+        /// rests or is flying to, never from a place on its way.
+        /// </summary>
+        float Above(CameraPose from)
         {
-            float lowest = chapters[0].DownA.y;
-            float top = LifeBits.OnCanvas(cam, canvas, nape).y, foot = LifeBits.OnCanvas(cam, canvas, new Vector3(nape.x, lowest, 0)).y;
+            Vector2 size = UiFactory.CanvasSize;
+            float top = Matter.SpaceChain.Project(nape, from, size.x, size.y).y;
+            float foot = Matter.SpaceChain.Project(new Vector3(nape.x, chapters[0].DownA.y, 0), from, size.x, size.y).y;
             float room = LifeFrame.SheetFoot + card.Panel.sizeDelta.y + 14;
             return foot >= room ? 1 : Mathf.Clamp((top - room) / Mathf.Max(1, top - foot), 0.12f, 1);
         }
@@ -583,6 +606,7 @@ namespace Why.Personal
         {
             picked = i;
             dirty = true;
+            sheet = -1;
             PersonalProfile.LifeChapter c = chapters[i].Of;
             // a list asks for it in the same frame in which the picture opens
             canvas.gameObject.SetActive(true);

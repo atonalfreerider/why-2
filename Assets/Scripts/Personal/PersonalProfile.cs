@@ -701,7 +701,8 @@ namespace Why.Personal
                 heads = lead.Success;
             }
 
-            var chapters = new Dictionary<int, LifeChapter>();
+            // a span is a chapter of its own: who worked as a nurse in 2010 and sat on a council from 2010 to 2014 was no nurse until 2014
+            var chapters = new Dictionary<(int, int?), LifeChapter>();
             for (int i = 0; i < named.Count; i++)
             {
                 (_, _, int year, int? until) = named[i];
@@ -710,16 +711,16 @@ namespace Why.Personal
                 int end = cleaned.Length;
                 for (int k = i + 1; k < named.Count; k++)
                 {
-                    if (starts[k] <= starts[i] || named[k].Year == year) continue;
+                    if (starts[k] <= starts[i] || named[k].Year == year && named[k].Until == until) continue;
                     end = starts[k];
                     break;
                 }
 
                 string own = Regex.Replace(cleaned.Substring(starts[i], end - starts[i]).Trim(), @"(?:[\s,;]*\b(?:and|then|but|so))+$", "", RegexOptions.IgnoreCase);
                 string snippet = Words(own.TrimEnd(' ', ',', ';'), 180);
-                if (!chapters.TryGetValue(year, out LifeChapter told))
+                if (!chapters.TryGetValue((year, until), out LifeChapter told))
                 {
-                    chapters[year] = told = new LifeChapter { Year = year, Title = Named(snippet), Category = "milestone", Summary = snippet };
+                    chapters[(year, until)] = told = new LifeChapter { Year = year, Title = Named(snippet), Category = "milestone", Summary = snippet };
                     p.Timeline.Add(told);
                 }
                 // told of once more later on
@@ -728,7 +729,7 @@ namespace Why.Personal
                 if (until <= ThisYear) told.EndYear = until;
             }
 
-            p.Timeline.Sort((a, b) => a.Year.CompareTo(b.Year));
+            p.Timeline.Sort((a, b) => a.Year != b.Year ? a.Year.CompareTo(b.Year) : a.Last().CompareTo(b.Last()));
             return p;
         }
 

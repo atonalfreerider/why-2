@@ -26,7 +26,7 @@ namespace Why.Laws
         readonly Color[] hue = new Color[Quads * 4];
 
         readonly Vector3[] route = new Vector3[TraceMost + 1];
-        readonly float[] routeAt = new float[TraceMost + 1];
+        readonly float[] routeAt = new float[TraceMost + 1], routeSeen = new float[TraceMost + 1];
         int routeLength, onLimbs;
         float routeAll;
         float sinceShown;
@@ -63,6 +63,9 @@ namespace Why.Laws
             if (root != null) root.Labels.MarkDirty();
         }
 
+        /// <summary>How much of a root is drawn at a place of the fan (LwShown in LwRoot.hlsl): where it has faded out no light runs on nothing.</summary>
+        float Seen(Vector3 c) => 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(lay.FadeFrom, lay.FadeTo, new Vector2(c.x * lay.Side, Mathf.Max(-c.y, 0)).magnitude));
+
         /// <summary>The way of a light in the world: from a figure or plate down its limbs to the Big Bang, then along our line to so long ago.</summary>
         void Route(int f, Vector3 from, bool limbsToo, double yearsAgo)
         {
@@ -70,6 +73,7 @@ namespace Why.Laws
             onLimbs = 0;
             if (limbsToo)
             {
+                routeSeen[n] = Seen(data.forms[f].At);
                 route[n++] = World(from);
                 int side = build.SideLimb[f], main = build.MainLimb[data.forms[f].question];
                 for (int l = 0; l < 2; l++)
@@ -81,6 +85,7 @@ namespace Why.Laws
                         Vector3 q = LimbPoint(limb, i);
                         // a little before the limb, so that it is seen on it
                         q.z -= 0.16f;
+                        routeSeen[n] = Seen(build.Lines[limb][i]);
                         route[n++] = World(q);
                     }
                 }
@@ -88,6 +93,7 @@ namespace Why.Laws
                 onLimbs = n;
             }
 
+            routeSeen[n] = 1;
             route[n++] = World(Vector3.zero);
             float first = DeepTime.Arc(DeepTime.AgeU), last = yearsAgo >= DeepTime.AgeU * 0.99999 ? first : DeepTime.Arc(Math.Max(yearsAgo, 1));
             if (first - last > 1e-6f)
@@ -95,6 +101,7 @@ namespace Why.Laws
                 for (int i = 0; i <= PathPoints && n < TraceMost; i++)
                 {
                     float u = Mathf.Lerp(first, last, i / (float)PathPoints);
+                    routeSeen[n] = 1;
                     route[n++] = GraphWarp.ToWorld(u, TimeAxisLayer.AxisY, TimeAxisLayer.RingRho);
                 }
             }
@@ -109,16 +116,18 @@ namespace Why.Laws
             }
         }
 
-        Vector3 AlongRoute(float gone, out int piece)
+        Vector3 AlongRoute(float gone, out int piece, out float seen)
         {
             piece = 0;
+            seen = 1;
             if (routeLength < 2) return routeLength == 1 ? route[0] : Vector3.zero;
             gone = Mathf.Clamp(gone, 0, routeAll);
             int i = 1;
             while (i < routeLength - 1 && routeAt[i] < gone) i++;
             piece = i;
-            float step = routeAt[i] - routeAt[i - 1];
-            return Vector3.Lerp(route[i - 1], route[i], step > 1e-6f ? (gone - routeAt[i - 1]) / step : 0);
+            float step = routeAt[i] - routeAt[i - 1], part = step > 1e-6f ? (gone - routeAt[i - 1]) / step : 0;
+            seen = Mathf.Lerp(routeSeen[i - 1], routeSeen[i], part);
+            return Vector3.Lerp(route[i - 1], route[i], part);
         }
 
         void Quad(ref int q, Vector3 a, Vector3 b, float size_, Color c, bool trace)
@@ -185,8 +194,9 @@ namespace Why.Laws
                 for (int i = 1; i < routeLength && from < grown; i++)
                 {
                     float to = Mathf.Min(routeAt[i], grown);
-                    Vector3 a = route[i - 1], b = AlongRoute(to, out int _);
-                    if (to - from > 1e-4f) Quad(ref q, a, b, Pixels(rig.Cam, a, 4.5f), new Color(c.r, c.g, c.b, 0.55f), true);
+                    Vector3 a = route[i - 1], b = AlongRoute(to, out int _, out float seen);
+                    seen = 0.5f * (seen + routeSeen[i - 1]);
+                    if (to - from > 1e-4f && seen > 0.01f) Quad(ref q, a, b, Pixels(rig.Cam, a, 4.5f), new Color(c.r, c.g, c.b, 0.55f * seen), true);
                     from = routeAt[i];
                 }
 
@@ -244,16 +254,17 @@ namespace Why.Laws
         {
             float gone = run * routeAll;
             // (so many pixels apart wherever it is: the stones of the light overlap and make a tail)
-            float step = Pixels(cam, AlongRoute(gone, out int _), 12);
+            float step = Pixels(cam, AlongRoute(gone, out int _, out float _), 12);
             for (int k = 0; k < Tail; k++)
             {
                 float back = gone - k * step;
                 if (back < 0) break;
-                Vector3 p = AlongRoute(back, out int piece);
-                Quad(ref q, p, p, Pixels(cam, p, 21 - 1.5f * k), new Color(c.r, c.g, c.b, show * (1 - k / (float)Tail)), false);
+                Vector3 p = AlongRoute(back, out int piece, out float seen);
+                if (seen <= 0.01f) continue;
+                Quad(ref q, p, p, Pixels(cam, p, 21 - 1.5f * k), new Color(c.r, c.g, c.b, show * seen * (1 - k / (float)Tail)), false);
                 if (k != 0 || piece >= onLimbs) continue;
                 glintAt = stage.InverseTransformPoint(p);
-                glint = 0.42f;
+                glint = 0.42f * seen;
             }
         }
 

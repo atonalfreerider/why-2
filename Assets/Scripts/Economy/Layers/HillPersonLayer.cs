@@ -289,8 +289,9 @@ namespace Why.Economy.Layers
             Put("atom:person", "Synthetic person #" + life.Person, "A synthetic person (" + life.Why + ") at age " + (int)now.Age + " on the hillside: household income rank " + PersonLife.Pct(now.IncomeRank) + ".", PersonFocus.Place + Vector3.down * 1.2f);
             Put("atom:mind", "The mind · " + life.Year, "Five wants and five fears, weighed with reason (" + PersonLife.Pct(now.Reason) + "); fear is " + PersonLife.Pct(now.FearShare) + " of the motive.", PersonFocus.Mind);
             Put("ladder:path", "The ladder · " + life.Years[0] + "-" + life.Year, life.Records.Length + " adult years across the wave, " + life.Events.Count + " events.", PersonFocus.LadderCenter);
-            // (the dilemma view moves this to a free place of its own picture once it stands)
-            Put("dilemma:arena", "Tit for tat · " + life.Year, "Repeated encounters with five counterparts.", PersonFocus.Arena);
+            // the dilemma view moves this to a free place of its own picture, and the tour keeps the anchor it found: made once
+            if (!Anchors.TryGet("dilemma:arena", out _))
+                Put("dilemma:arena", "Tit for tat · " + life.Year, "Repeated encounters with five counterparts.", PersonFocus.Arena);
         }
 
         // ------------------------------------------------------------------ plumbing

@@ -88,18 +88,18 @@ namespace Why.Economy.Layers
             Size = P(1080, 2160), Bounds = Rect.MinMaxRect(20, 400, 1060, 1305), Beside = true,
             Head = new[]
             {
-                At(180, 940, 130, 112, -8, -60, 188, 978, 98),
-                At(882, 690, 124, 248, 8, 60, 882, 728, 946),
-                At(198, 690, 124, 112, 8, 60, 198, 728, 100),
+                At(180, 940, 130, 112, -8, -60, 188, 988, 98),
+                At(882, 690, 124, 248, 8, 60, 882, 735, 946),
+                At(198, 690, 124, 112, 8, 60, 198, 735, 100),
                 At(470, 636, 118, 165, 12, 110, 566, 548, 386, TextAlignmentOptions.Left),
-                At(902, 940, 130, 248, -8, -60, 892, 978, 968),
-                At(540, 930, 192, 180, 4, -110, 540, 974, 630),
+                At(902, 940, 130, 248, -8, -60, 892, 988, 968),
+                At(540, 930, 192, 180, 4, -110, 540, 998, 630),
             },
             Round = P(540, 414), Slip = P(540, 446), Answer = P(540, 474),
-            Pays = P(540, 1068), Gain = P(540, 1096), Unit = P(540, 1124),
-            GroupHead = P(540, 1158), GroupRound = P(540, 1184), Mine = P(225, 1208), MineWords = P(250, 1272), Across = P(540, 1222),
-            AcrossWords = P(540, 1256), Theirs = P(855, 1208), TheirsWords = P(830, 1272), Classes = P(540, 1294), RingWide = 92,
-            Pointer = P(360, 1042), GroupPointer = P(70, 1150)
+            Pays = P(540, 1076), Gain = P(540, 1104), Unit = P(540, 1131),
+            GroupHead = P(540, 1158), GroupRound = P(540, 1184), Mine = P(225, 1208), MineWords = P(250, 1282), Across = P(540, 1222),
+            AcrossWords = P(540, 1256), Theirs = P(855, 1208), TheirsWords = P(830, 1282), Classes = P(540, 1290), RingWide = 92,
+            Pointer = P(100, 515), GroupPointer = P(70, 1150)
         };
 
         // ------------------------------------------------------------------ colours (linear)
@@ -689,6 +689,7 @@ namespace Why.Economy.Layers
             }
 
             pointer = Get("dilemma:arena", "Tit for tat · " + life.Year, "Repeated encounters with five counterparts.");
+            pointer.Label = "Tit for tat · " + life.Year;
             groupPointer = Get("dilemma:groups", "Groups", "Cooperation within and across tribes, the season's mean field.");
         }
 

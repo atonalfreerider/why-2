@@ -513,7 +513,7 @@
           "label": "payoff"
         }
       ],
-      "reading": "Each pulse between two seats is a move in one round.",
+      "reading": "Each plate that flies from head to head is a move in one round.",
       "assumed": "the strategies, the payoffs and their worth in dollars",
       "focus": "dilemma",
       "anchor": "dilemma:arena",

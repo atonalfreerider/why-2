@@ -1,6 +1,8 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using Why.Director;
+using Why.Economy.UI;
 
 namespace Why.Economy.Draw
 {
@@ -14,6 +16,8 @@ namespace Why.Economy.Draw
         public readonly GameObject Root;
         public Transform At => Root.transform;
 
+        readonly List<Rect> shown = new List<Rect>(24);
+        HudBlocks blocks;
         float fit = -1;
         Vector2 offset;
         Material ink;
@@ -38,21 +42,39 @@ namespace Why.Economy.Draw
             float scale = Mathf.Min(wide / size.x, high / size.y);
             var shift = new Vector2(.5f * (wide - scale * size.x), .5f * (high - scale * size.y));
 
+            // tall panels at a side (the player's card, "What if?") and the tour's card leave less of the screen
+            var free = new Rect(0, 0, wide, high);
+            var root = GraphRoot.Instance;
+            if (root != null)
+            {
+                blocks ??= new HudBlocks(root);
+                shown.Clear();
+                blocks.ScreenRects(shown, root.Rig.Cam);
+                foreach (Rect panel in shown)
+                {
+                    if (panel.height < .3f * high || panel.width > .45f * wide) continue;
+                    if (panel.center.x < .5f * wide) free.xMin = Mathf.Max(free.xMin, panel.xMax + 12);
+                    else free.xMax = Mathf.Min(free.xMax, panel.xMin - 12);
+                }
+            }
+
             var director = DirectorMode.Current;
             if (director != null && director.TourRunning && director.TryGetCardRect(out Rect card))
             {
                 float k = UiFactory.CanvasScale;
                 // in pixels from the top left
                 Rect held = Rect.MinMaxRect(card.xMin * k, high - card.yMax * k, card.xMax * k, high - card.yMin * k);
-                var free = new Rect(0, 0, wide, high);
                 if (held.width < .7f * wide)
                 {
-                    if (held.center.x < .5f * wide) free.xMin = held.xMax + 12 * scale;
-                    else free.xMax = held.xMin - 12 * scale;
+                    if (held.center.x < .5f * wide) free.xMin = Mathf.Max(free.xMin, held.xMax + 12 * scale);
+                    else free.xMax = Mathf.Min(free.xMax, held.xMin - 12 * scale);
                 }
                 else if (held.center.y > .5f * high) free.yMax = held.yMin - 8 * scale;
                 else free.yMin = held.yMax + 8 * scale;
+            }
 
+            if (free.width < wide - .5f || free.height < high - .5f)
+            {
                 scale = Mathf.Min(scale, free.width / bounds.width, free.height / bounds.height);
                 shift = free.center - scale * bounds.center;
             }

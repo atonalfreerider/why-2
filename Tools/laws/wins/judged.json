@@ -1,0 +1,2152 @@
+{
+ "model": [
+  "jev-1.14.0"
+ ],
+ "ideas": {
+  "five-forces": {
+   "when": {
+    "changing_times": 0.0,
+    "calm_times": 1.0,
+    "both_alike": 0.0
+   },
+   "act": 0.59,
+   "more": {
+    "counts_more": 0.17,
+    "counts_less": 0.58,
+    "says_neither": 0.25
+   }
+  },
+  "cheap-or-different": {
+   "when": {
+    "changing_times": 0.39,
+    "calm_times": 0.11,
+    "both_alike": 0.5
+   },
+   "act": 0.92,
+   "more": {
+    "counts_more": 0.72,
+    "counts_less": 0.07,
+    "says_neither": 0.21
+   }
+  },
+  "rare-resources": {
+   "when": {
+    "changing_times": 0.0,
+    "calm_times": 1.0,
+    "both_alike": 0.0
+   },
+   "act": 0.35,
+   "more": {
+    "counts_more": 0.54,
+    "counts_less": 0.43,
+    "says_neither": 0.03
+   }
+  },
+  "core-competence": {
+   "when": {
+    "changing_times": 0.03,
+    "calm_times": 0.46,
+    "both_alike": 0.51
+   },
+   "act": 0.97,
+   "more": {
+    "counts_more": 0.0,
+    "counts_less": 1.0,
+    "says_neither": 0.0
+   }
+  },
+  "dynamic-capabilities": {
+   "when": {
+    "changing_times": 0.25,
+    "calm_times": 0.12,
+    "both_alike": 0.63
+   },
+   "act": 0.92,
+   "more": {
+    "counts_more": 0.03,
+    "counts_less": 0.84,
+    "says_neither": 0.13
+   }
+  },
+  "disruption": {
+   "when": {
+    "changing_times": 1.0,
+    "calm_times": 0.0,
+    "both_alike": 0.0
+   },
+   "act": 0.67,
+   "more": {
+    "counts_more": 0.86,
+    "counts_less": 0.01,
+    "says_neither": 0.13
+   }
+  },
+  "skill-destroying-change": {
+   "when": {
+    "changing_times": 0.99,
+    "calm_times": 0.01,
+    "both_alike": 0.0
+   },
+   "act": 0.13,
+   "more": {
+    "counts_more": 0.46,
+    "counts_less": 0.08,
+    "says_neither": 0.46
+   }
+  },
+  "complementary-assets": {
+   "when": {
+    "changing_times": 0.98,
+    "calm_times": 0.02,
+    "both_alike": 0.0
+   },
+   "act": 0.74,
+   "more": {
+    "counts_more": 0.96,
+    "counts_less": 0.03,
+    "says_neither": 0.01
+   }
+  },
+  "heritage-and-shakeout": {
+   "when": {
+    "changing_times": 0.76,
+    "calm_times": 0.02,
+    "both_alike": 0.22
+   },
+   "act": 0.83,
+   "more": {
+    "counts_more": 0.74,
+    "counts_less": 0.04,
+    "says_neither": 0.22
+   }
+  },
+  "born-in-a-boom": {
+   "when": {
+    "changing_times": 0.42,
+    "calm_times": 0.09,
+    "both_alike": 0.49
+   },
+   "act": 0.15,
+   "more": {
+    "counts_more": 0.68,
+    "counts_less": 0.03,
+    "says_neither": 0.29
+   }
+  },
+  "first-mover": {
+   "when": {
+    "changing_times": 0.0,
+    "calm_times": 0.99,
+    "both_alike": 0.01
+   },
+   "act": 0.52,
+   "more": {
+    "counts_more": 0.01,
+    "counts_less": 0.99,
+    "says_neither": 0.0
+   }
+  },
+  "network-effects": {
+   "when": {
+    "changing_times": 0.04,
+    "calm_times": 0.22,
+    "both_alike": 0.74
+   },
+   "act": 0.11,
+   "more": {
+    "counts_more": 0.08,
+    "counts_less": 0.75,
+    "says_neither": 0.17
+   }
+  },
+  "lock-in": {
+   "when": {
+    "changing_times": 0.59,
+    "calm_times": 0.15,
+    "both_alike": 0.26
+   },
+   "act": 0.27,
+   "more": {
+    "counts_more": 0.95,
+    "counts_less": 0.0,
+    "says_neither": 0.05
+   }
+  },
+  "habit-of-buyers": {
+   "when": {
+    "changing_times": 0.0,
+    "calm_times": 1.0,
+    "both_alike": 0.0
+   },
+   "act": 0.41,
+   "more": {
+    "counts_more": 0.22,
+    "counts_less": 0.74,
+    "says_neither": 0.04
+   }
+  },
+  "data-moat": {
+   "when": {
+    "changing_times": 0.88,
+    "calm_times": 0.01,
+    "both_alike": 0.11
+   },
+   "act": 0.57,
+   "more": {
+    "counts_more": 0.12,
+    "counts_less": 0.87,
+    "says_neither": 0.01
+   }
+  },
+  "superstar-firms": {
+   "when": {
+    "changing_times": 0.86,
+    "calm_times": 0.05,
+    "both_alike": 0.09
+   },
+   "act": 0.54,
+   "more": {
+    "counts_more": 0.99,
+    "counts_less": 0.0,
+    "says_neither": 0.01
+   }
+  },
+  "best-versus-rest": {
+   "when": {
+    "changing_times": 0.96,
+    "calm_times": 0.02,
+    "both_alike": 0.02
+   },
+   "act": 0.63,
+   "more": {
+    "counts_more": 0.01,
+    "counts_less": 0.01,
+    "says_neither": 0.98
+   }
+  },
+  "intangibles": {
+   "when": {
+    "changing_times": 0.17,
+    "calm_times": 0.34,
+    "both_alike": 0.49
+   },
+   "act": 0.83,
+   "more": {
+    "counts_more": 0.21,
+    "counts_less": 0.71,
+    "says_neither": 0.08
+   }
+  },
+  "transient-advantage": {
+   "when": {
+    "changing_times": 0.97,
+    "calm_times": 0.01,
+    "both_alike": 0.02
+   },
+   "act": 0.17,
+   "more": {
+    "counts_more": 1.0,
+    "counts_less": 0.0,
+    "says_neither": 0.0
+   }
+  },
+  "explore-and-exploit": {
+   "when": {
+    "changing_times": 0.41,
+    "calm_times": 0.01,
+    "both_alike": 0.58
+   },
+   "act": 0.98,
+   "more": {
+    "counts_more": 0.27,
+    "counts_less": 0.01,
+    "says_neither": 0.72
+   }
+  },
+  "absorptive-capacity": {
+   "when": {
+    "changing_times": 0.56,
+    "calm_times": 0.05,
+    "both_alike": 0.39
+   },
+   "act": 0.57,
+   "more": {
+    "counts_more": 0.95,
+    "counts_less": 0.03,
+    "says_neither": 0.02
+   }
+  },
+  "management-practices": {
+   "when": {
+    "changing_times": 0.01,
+    "calm_times": 0.02,
+    "both_alike": 0.97
+   },
+   "act": 0.97,
+   "more": {
+    "counts_more": 0.98,
+    "counts_less": 0.0,
+    "says_neither": 0.02
+   }
+  },
+  "people-and-trust": {
+   "when": {
+    "changing_times": 0.03,
+    "calm_times": 0.09,
+    "both_alike": 0.88
+   },
+   "act": 0.9,
+   "more": {
+    "counts_more": 0.91,
+    "counts_less": 0.0,
+    "says_neither": 0.09
+   }
+  },
+  "days-at-home": {
+   "when": {
+    "changing_times": 0.0,
+    "calm_times": 0.91,
+    "both_alike": 0.09
+   },
+   "act": 0.96,
+   "more": {
+    "counts_more": 0.57,
+    "counts_less": 0.41,
+    "says_neither": 0.02
+   }
+  },
+  "boss-matters": {
+   "when": {
+    "changing_times": 0.87,
+    "calm_times": 0.06,
+    "both_alike": 0.07
+   },
+   "act": 0.65,
+   "more": {
+    "counts_more": 0.91,
+    "counts_less": 0.02,
+    "says_neither": 0.07
+   }
+  },
+  "founders-stay": {
+   "when": {
+    "changing_times": 0.21,
+    "calm_times": 0.22,
+    "both_alike": 0.57
+   },
+   "act": 0.63,
+   "more": {
+    "counts_more": 0.6,
+    "counts_less": 0.03,
+    "says_neither": 0.37
+   }
+  },
+  "listing-dulls-invention": {
+   "when": {
+    "changing_times": 0.23,
+    "calm_times": 0.34,
+    "both_alike": 0.43
+   },
+   "act": 0.8,
+   "more": {
+    "counts_more": 0.02,
+    "counts_less": 0.94,
+    "says_neither": 0.04
+   }
+  },
+  "local-say": {
+   "when": {
+    "changing_times": 1.0,
+    "calm_times": 0.0,
+    "both_alike": 0.0
+   },
+   "act": 0.96,
+   "more": {
+    "counts_more": 0.01,
+    "counts_less": 0.03,
+    "says_neither": 0.96
+   }
+  },
+  "small-teams": {
+   "when": {
+    "changing_times": 1.0,
+    "calm_times": 0.0,
+    "both_alike": 0.0
+   },
+   "act": 0.81,
+   "more": {
+    "counts_more": 0.97,
+    "counts_less": 0.03,
+    "says_neither": 0.0
+   }
+  },
+  "fast-decisions": {
+   "when": {
+    "changing_times": 1.0,
+    "calm_times": 0.0,
+    "both_alike": 0.0
+   },
+   "act": 0.79,
+   "more": {
+    "counts_more": 0.42,
+    "counts_less": 0.01,
+    "says_neither": 0.57
+   }
+  },
+  "simple-rules": {
+   "when": {
+    "changing_times": 1.0,
+    "calm_times": 0.0,
+    "both_alike": 0.0
+   },
+   "act": 0.95,
+   "more": {
+    "counts_more": 0.97,
+    "counts_less": 0.0,
+    "says_neither": 0.03
+   }
+  },
+  "test-before-building": {
+   "when": {
+    "changing_times": 1.0,
+    "calm_times": 0.0,
+    "both_alike": 0.0
+   },
+   "act": 0.96,
+   "more": {
+    "counts_more": 0.81,
+    "counts_less": 0.12,
+    "says_neither": 0.07
+   }
+  },
+  "short-rounds": {
+   "when": {
+    "changing_times": 0.99,
+    "calm_times": 0.0,
+    "both_alike": 0.01
+   },
+   "act": 0.97,
+   "more": {
+    "counts_more": 0.91,
+    "counts_less": 0.02,
+    "says_neither": 0.07
+   }
+  },
+  "grow-at-any-price": {
+   "when": {
+    "changing_times": 0.78,
+    "calm_times": 0.02,
+    "both_alike": 0.2
+   },
+   "act": 0.95,
+   "more": {
+    "counts_more": 0.74,
+    "counts_less": 0.01,
+    "says_neither": 0.25
+   }
+  },
+  "move-money": {
+   "when": {
+    "changing_times": 1.0,
+    "calm_times": 0.0,
+    "both_alike": 0.0
+   },
+   "act": 0.98,
+   "more": {
+    "counts_more": 0.95,
+    "counts_less": 0.0,
+    "says_neither": 0.05
+   }
+  },
+  "planning": {
+   "when": {
+    "changing_times": 0.05,
+    "calm_times": 0.02,
+    "both_alike": 0.93
+   },
+   "act": 0.98,
+   "more": {
+    "counts_more": 0.08,
+    "counts_less": 0.73,
+    "says_neither": 0.19
+   }
+  },
+  "inner-markets": {
+   "when": {
+    "changing_times": 0.91,
+    "calm_times": 0.02,
+    "both_alike": 0.07
+   },
+   "act": 0.97,
+   "more": {
+    "counts_more": 0.52,
+    "counts_less": 0.01,
+    "says_neither": 0.47
+   }
+  },
+  "cutting-staff": {
+   "when": {
+    "changing_times": 0.22,
+    "calm_times": 0.39,
+    "both_alike": 0.39
+   },
+   "act": 0.98,
+   "more": {
+    "counts_more": 0.04,
+    "counts_less": 0.68,
+    "says_neither": 0.28
+   }
+  },
+  "cash-and-low-debt": {
+   "when": {
+    "changing_times": 1.0,
+    "calm_times": 0.0,
+    "both_alike": 0.0
+   },
+   "act": 0.91,
+   "more": {
+    "counts_more": 0.95,
+    "counts_less": 0.01,
+    "says_neither": 0.04
+   }
+  },
+  "long-view": {
+   "when": {
+    "changing_times": 0.36,
+    "calm_times": 0.27,
+    "both_alike": 0.37
+   },
+   "act": 0.92,
+   "more": {
+    "counts_more": 0.25,
+    "counts_less": 0.01,
+    "says_neither": 0.74
+   }
+  },
+  "content-customers": {
+   "when": {
+    "changing_times": 0.0,
+    "calm_times": 0.03,
+    "both_alike": 0.97
+   },
+   "act": 0.84,
+   "more": {
+    "counts_more": 0.98,
+    "counts_less": 0.01,
+    "says_neither": 0.01
+   }
+  },
+  "advertising": {
+   "when": {
+    "changing_times": 0.8,
+    "calm_times": 0.02,
+    "both_alike": 0.18
+   },
+   "act": 0.84,
+   "more": {
+    "counts_more": 0.13,
+    "counts_less": 0.7,
+    "says_neither": 0.17
+   }
+  },
+  "research-pays": {
+   "when": {
+    "changing_times": 0.18,
+    "calm_times": 0.07,
+    "both_alike": 0.75
+   },
+   "act": 0.95,
+   "more": {
+    "counts_more": 0.99,
+    "counts_less": 0.0,
+    "says_neither": 0.01
+   }
+  },
+  "patents-a-weak-wall": {
+   "when": {
+    "changing_times": 0.76,
+    "calm_times": 0.03,
+    "both_alike": 0.21
+   },
+   "act": 0.75,
+   "more": {
+    "counts_more": 0.82,
+    "counts_less": 0.15,
+    "says_neither": 0.03
+   }
+  },
+  "rivalry": {
+   "when": {
+    "changing_times": 0.91,
+    "calm_times": 0.0,
+    "both_alike": 0.09
+   },
+   "act": 0.68,
+   "more": {
+    "counts_more": 0.94,
+    "counts_less": 0.01,
+    "says_neither": 0.05
+   }
+  },
+  "rivals-overlooked": {
+   "when": {
+    "changing_times": 0.85,
+    "calm_times": 0.09,
+    "both_alike": 0.06
+   },
+   "act": 0.77,
+   "more": {
+    "counts_more": 0.91,
+    "counts_less": 0.07,
+    "says_neither": 0.02
+   }
+  },
+  "learning-curve": {
+   "when": {
+    "changing_times": 0.04,
+    "calm_times": 0.11,
+    "both_alike": 0.85
+   },
+   "act": 0.25,
+   "more": {
+    "counts_more": 0.98,
+    "counts_less": 0.0,
+    "says_neither": 0.02
+   }
+  },
+  "market-share": {
+   "when": {
+    "changing_times": 0.57,
+    "calm_times": 0.07,
+    "both_alike": 0.36
+   },
+   "act": 0.17,
+   "more": {
+    "counts_more": 0.0,
+    "counts_less": 0.99,
+    "says_neither": 0.01
+   }
+  },
+  "focus": {
+   "when": {
+    "changing_times": 0.0,
+    "calm_times": 1.0,
+    "both_alike": 0.0
+   },
+   "act": 0.91,
+   "more": {
+    "counts_more": 0.01,
+    "counts_less": 0.73,
+    "says_neither": 0.26
+   }
+  },
+  "buying-firms": {
+   "when": {
+    "changing_times": 0.02,
+    "calm_times": 0.29,
+    "both_alike": 0.69
+   },
+   "act": 0.82,
+   "more": {
+    "counts_more": 0.89,
+    "counts_less": 0.02,
+    "says_neither": 0.09
+   }
+  },
+  "make-or-buy": {
+   "when": {
+    "changing_times": 0.07,
+    "calm_times": 0.04,
+    "both_alike": 0.89
+   },
+   "act": 0.96,
+   "more": {
+    "counts_more": 0.05,
+    "counts_less": 0.15,
+    "says_neither": 0.8
+   }
+  },
+  "luck": {
+   "when": {
+    "changing_times": 0.07,
+    "calm_times": 0.05,
+    "both_alike": 0.88
+   },
+   "act": 0.12,
+   "more": {
+    "counts_more": 0.27,
+    "counts_less": 0.0,
+    "says_neither": 0.73
+   }
+  },
+  "profits-fade": {
+   "when": {
+    "changing_times": 0.11,
+    "calm_times": 0.33,
+    "both_alike": 0.56
+   },
+   "act": 0.19,
+   "more": {
+    "counts_more": 0.06,
+    "counts_less": 0.01,
+    "says_neither": 0.93
+   }
+  },
+  "growth-rarely-lasts": {
+   "when": {
+    "changing_times": 0.0,
+    "calm_times": 0.0,
+    "both_alike": 1.0
+   },
+   "act": 0.19,
+   "more": {
+    "counts_more": 0.14,
+    "counts_less": 0.01,
+    "says_neither": 0.85
+   }
+  },
+  "old-firms-do-not-change": {
+   "when": {
+    "changing_times": 1.0,
+    "calm_times": 0.0,
+    "both_alike": 0.0
+   },
+   "act": 0.25,
+   "more": {
+    "counts_more": 0.28,
+    "counts_less": 0.66,
+    "says_neither": 0.06
+   }
+  },
+  "capital-cycle": {
+   "when": {
+    "changing_times": 0.28,
+    "calm_times": 0.06,
+    "both_alike": 0.66
+   },
+   "act": 0.58,
+   "more": {
+    "counts_more": 0.85,
+    "counts_less": 0.09,
+    "says_neither": 0.06
+   }
+  },
+  "j-curve": {
+   "when": {
+    "changing_times": 1.0,
+    "calm_times": 0.0,
+    "both_alike": 0.0
+   },
+   "act": 0.46,
+   "more": {
+    "counts_more": 0.1,
+    "counts_less": 0.01,
+    "says_neither": 0.89
+   }
+  },
+  "rebuild-the-work": {
+   "when": {
+    "changing_times": 1.0,
+    "calm_times": 0.0,
+    "both_alike": 0.0
+   },
+   "act": 0.89,
+   "more": {
+    "counts_more": 0.98,
+    "counts_less": 0.0,
+    "says_neither": 0.02
+   }
+  },
+  "weakest-link": {
+   "when": {
+    "changing_times": 0.2,
+    "calm_times": 0.04,
+    "both_alike": 0.76
+   },
+   "act": 0.9,
+   "more": {
+    "counts_more": 0.91,
+    "counts_less": 0.03,
+    "says_neither": 0.06
+   }
+  },
+  "early-with-ai": {
+   "when": {
+    "changing_times": 0.46,
+    "calm_times": 0.02,
+    "both_alike": 0.52
+   },
+   "act": 0.8,
+   "more": {
+    "counts_more": 0.02,
+    "counts_less": 0.83,
+    "says_neither": 0.15
+   }
+  },
+  "robots-first": {
+   "when": {
+    "changing_times": 0.08,
+    "calm_times": 0.38,
+    "both_alike": 0.54
+   },
+   "act": 0.94,
+   "more": {
+    "counts_more": 0.82,
+    "counts_less": 0.03,
+    "says_neither": 0.15
+   }
+  },
+  "ai-lifts-whom": {
+   "when": {
+    "changing_times": 0.08,
+    "calm_times": 0.13,
+    "both_alike": 0.79
+   },
+   "act": 0.28,
+   "more": {
+    "counts_more": 0.14,
+    "counts_less": 0.39,
+    "says_neither": 0.47
+   }
+  },
+  "machine-strategists": {
+   "when": {
+    "changing_times": 0.0,
+    "calm_times": 0.75,
+    "both_alike": 0.25
+   },
+   "act": 0.69,
+   "more": {
+    "counts_more": 0.85,
+    "counts_less": 0.05,
+    "says_neither": 0.1
+   }
+  },
+  "what-all-can-buy": {
+   "when": {
+    "changing_times": 0.14,
+    "calm_times": 0.6,
+    "both_alike": 0.26
+   },
+   "act": 0.67,
+   "more": {
+    "counts_more": 1.0,
+    "counts_less": 0.0,
+    "says_neither": 0.0
+   }
+  },
+  "pricing-machines": {
+   "when": {
+    "changing_times": 0.01,
+    "calm_times": 0.23,
+    "both_alike": 0.76
+   },
+   "act": 0.92,
+   "more": {
+    "counts_more": 0.34,
+    "counts_less": 0.17,
+    "says_neither": 0.49
+   }
+  },
+  "makers-keep-little": {
+   "when": {
+    "changing_times": 1.0,
+    "calm_times": 0.0,
+    "both_alike": 0.0
+   },
+   "act": 0.64,
+   "more": {
+    "counts_more": 0.89,
+    "counts_less": 0.01,
+    "says_neither": 0.1
+   }
+  },
+  "friends-in-government": {
+   "when": {
+    "changing_times": 0.01,
+    "calm_times": 0.11,
+    "both_alike": 0.88
+   },
+   "act": 0.72,
+   "more": {
+    "counts_more": 0.79,
+    "counts_less": 0.0,
+    "says_neither": 0.21
+   }
+  },
+  "rules-protect-the-large": {
+   "when": {
+    "changing_times": 0.09,
+    "calm_times": 0.26,
+    "both_alike": 0.65
+   },
+   "act": 0.34,
+   "more": {
+    "counts_more": 0.54,
+    "counts_less": 0.23,
+    "says_neither": 0.23
+   }
+  },
+  "seven-powers": {
+   "when": {
+    "changing_times": 0.02,
+    "calm_times": 0.02,
+    "both_alike": 0.96
+   },
+   "act": 0.72,
+   "more": {
+    "counts_more": 0.81,
+    "counts_less": 0.1,
+    "says_neither": 0.09
+   }
+  },
+  "good-to-great": {
+   "when": {
+    "changing_times": 0.01,
+    "calm_times": 0.19,
+    "both_alike": 0.8
+   },
+   "act": 0.51,
+   "more": {
+    "counts_more": 0.04,
+    "counts_less": 0.48,
+    "says_neither": 0.48
+   }
+  },
+  "blue-ocean": {
+   "when": {
+    "changing_times": 0.27,
+    "calm_times": 0.14,
+    "both_alike": 0.59
+   },
+   "act": 0.75,
+   "more": {
+    "counts_more": 0.05,
+    "counts_less": 0.93,
+    "says_neither": 0.02
+   }
+  },
+  "institutions": {
+   "when": {
+    "changing_times": 0.02,
+    "calm_times": 0.81,
+    "both_alike": 0.17
+   },
+   "act": 0.93,
+   "more": {
+    "counts_more": 0.96,
+    "counts_less": 0.01,
+    "says_neither": 0.03
+   }
+  },
+  "diamond": {
+   "when": {
+    "changing_times": 0.0,
+    "calm_times": 1.0,
+    "both_alike": 0.0
+   },
+   "act": 0.51,
+   "more": {
+    "counts_more": 0.75,
+    "counts_less": 0.01,
+    "says_neither": 0.24
+   }
+  },
+  "complexity": {
+   "when": {
+    "changing_times": 0.0,
+    "calm_times": 1.0,
+    "both_alike": 0.0
+   },
+   "act": 0.75,
+   "more": {
+    "counts_more": 0.07,
+    "counts_less": 0.92,
+    "says_neither": 0.01
+   }
+  },
+  "pupils": {
+   "when": {
+    "changing_times": 0.01,
+    "calm_times": 0.98,
+    "both_alike": 0.01
+   },
+   "act": 0.55,
+   "more": {
+    "counts_more": 0.02,
+    "counts_less": 0.93,
+    "says_neither": 0.05
+   }
+  },
+  "industrial-policy": {
+   "when": {
+    "changing_times": 0.31,
+    "calm_times": 0.22,
+    "both_alike": 0.47
+   },
+   "act": 0.96,
+   "more": {
+    "counts_more": 0.05,
+    "counts_less": 0.89,
+    "says_neither": 0.06
+   }
+  },
+  "research": {
+   "when": {
+    "changing_times": 0.33,
+    "calm_times": 0.02,
+    "both_alike": 0.65
+   },
+   "act": 0.95,
+   "more": {
+    "counts_more": 0.05,
+    "counts_less": 0.0,
+    "says_neither": 0.95
+   }
+  },
+  "diffusion": {
+   "when": {
+    "changing_times": 0.99,
+    "calm_times": 0.0,
+    "both_alike": 0.01
+   },
+   "act": 0.95,
+   "more": {
+    "counts_more": 0.73,
+    "counts_less": 0.1,
+    "says_neither": 0.17
+   }
+  },
+  "overstretch": {
+   "when": {
+    "changing_times": 0.97,
+    "calm_times": 0.02,
+    "both_alike": 0.01
+   },
+   "act": 0.74,
+   "more": {
+    "counts_more": 0.03,
+    "counts_less": 0.01,
+    "says_neither": 0.96
+   }
+  },
+  "power-transition": {
+   "when": {
+    "changing_times": 0.92,
+    "calm_times": 0.01,
+    "both_alike": 0.07
+   },
+   "act": 0.22,
+   "more": {
+    "counts_more": 0.0,
+    "counts_less": 0.02,
+    "says_neither": 0.98
+   }
+  },
+  "choke-points": {
+   "when": {
+    "changing_times": 0.54,
+    "calm_times": 0.14,
+    "both_alike": 0.32
+   },
+   "act": 0.85,
+   "more": {
+    "counts_more": 0.39,
+    "counts_less": 0.03,
+    "says_neither": 0.58
+   }
+  },
+  "working-age": {
+   "when": {
+    "changing_times": 0.0,
+    "calm_times": 0.03,
+    "both_alike": 0.97
+   },
+   "act": 0.26,
+   "more": {
+    "counts_more": 0.02,
+    "counts_less": 0.55,
+    "says_neither": 0.43
+   }
+  },
+  "catching-up": {
+   "when": {
+    "changing_times": 0.0,
+    "calm_times": 1.0,
+    "both_alike": 0.0
+   },
+   "act": 0.5,
+   "more": {
+    "counts_more": 0.0,
+    "counts_less": 1.0,
+    "says_neither": 0.0
+   }
+  },
+  "middle-income-trap": {
+   "when": {
+    "changing_times": 0.3,
+    "calm_times": 0.07,
+    "both_alike": 0.63
+   },
+   "act": 0.06,
+   "more": {
+    "counts_more": 0.02,
+    "counts_less": 0.61,
+    "says_neither": 0.37
+   }
+  },
+  "return-to-average": {
+   "when": {
+    "changing_times": 0.0,
+    "calm_times": 0.01,
+    "both_alike": 0.99
+   },
+   "act": 0.37,
+   "more": {
+    "counts_more": 0.02,
+    "counts_less": 0.02,
+    "says_neither": 0.96
+   }
+  },
+  "open-trade": {
+   "when": {
+    "changing_times": 0.04,
+    "calm_times": 0.07,
+    "both_alike": 0.89
+   },
+   "act": 0.93,
+   "more": {
+    "counts_more": 0.97,
+    "counts_less": 0.0,
+    "says_neither": 0.03
+   }
+  },
+  "trust": {
+   "when": {
+    "changing_times": 0.0,
+    "calm_times": 1.0,
+    "both_alike": 0.0
+   },
+   "act": 0.19,
+   "more": {
+    "counts_more": 0.7,
+    "counts_less": 0.01,
+    "says_neither": 0.29
+   }
+  },
+  "state-capacity": {
+   "when": {
+    "changing_times": 0.03,
+    "calm_times": 0.38,
+    "both_alike": 0.59
+   },
+   "act": 0.6,
+   "more": {
+    "counts_more": 0.08,
+    "counts_less": 0.65,
+    "says_neither": 0.27
+   }
+  },
+  "cheap-energy": {
+   "when": {
+    "changing_times": 1.0,
+    "calm_times": 0.0,
+    "both_alike": 0.0
+   },
+   "act": 0.39,
+   "more": {
+    "counts_more": 0.04,
+    "counts_less": 0.96,
+    "says_neither": 0.0
+   }
+  },
+  "newcomers": {
+   "when": {
+    "changing_times": 1.0,
+    "calm_times": 0.0,
+    "both_alike": 0.0
+   },
+   "act": 0.88,
+   "more": {
+    "counts_more": 0.27,
+    "counts_less": 0.45,
+    "says_neither": 0.28
+   }
+  },
+  "democracy": {
+   "when": {
+    "changing_times": 0.03,
+    "calm_times": 0.78,
+    "both_alike": 0.19
+   },
+   "act": 0.93,
+   "more": {
+    "counts_more": 0.0,
+    "counts_less": 0.06,
+    "says_neither": 0.94
+   }
+  },
+  "small-open-states": {
+   "when": {
+    "changing_times": 0.0,
+    "calm_times": 1.0,
+    "both_alike": 0.0
+   },
+   "act": 0.91,
+   "more": {
+    "counts_more": 0.0,
+    "counts_less": 0.01,
+    "says_neither": 0.99
+   }
+  },
+  "computing-power": {
+   "when": {
+    "changing_times": 1.0,
+    "calm_times": 0.0,
+    "both_alike": 0.0
+   },
+   "act": 0.5,
+   "more": {
+    "counts_more": 0.14,
+    "counts_less": 0.62,
+    "says_neither": 0.24
+   }
+  },
+  "hands-heads-capital": {
+   "when": {
+    "changing_times": 0.0,
+    "calm_times": 1.0,
+    "both_alike": 0.0
+   },
+   "act": 0.9,
+   "more": {
+    "counts_more": 0.52,
+    "counts_less": 0.07,
+    "says_neither": 0.41
+   }
+  },
+  "tariffs": {
+   "when": {
+    "changing_times": 0.06,
+    "calm_times": 0.02,
+    "both_alike": 0.92
+   },
+   "act": 0.96,
+   "more": {
+    "counts_more": 0.0,
+    "counts_less": 0.03,
+    "says_neither": 0.97
+   }
+  },
+  "reforms": {
+   "when": {
+    "changing_times": 0.97,
+    "calm_times": 0.01,
+    "both_alike": 0.02
+   },
+   "act": 0.98,
+   "more": {
+    "counts_more": 0.03,
+    "counts_less": 0.27,
+    "says_neither": 0.7
+   }
+  },
+  "cheap-currency": {
+   "when": {
+    "changing_times": 0.0,
+    "calm_times": 1.0,
+    "both_alike": 0.0
+   },
+   "act": 0.91,
+   "more": {
+    "counts_more": 0.0,
+    "counts_less": 0.0,
+    "says_neither": 1.0
+   }
+  },
+  "net-means": {
+   "when": {
+    "changing_times": 0.06,
+    "calm_times": 0.18,
+    "both_alike": 0.76
+   },
+   "act": 0.33,
+   "more": {
+    "counts_more": 0.34,
+    "counts_less": 0.03,
+    "says_neither": 0.63
+   }
+  },
+  "debt-service": {
+   "when": {
+    "changing_times": 0.97,
+    "calm_times": 0.01,
+    "both_alike": 0.02
+   },
+   "act": 0.6,
+   "more": {
+    "counts_more": 0.02,
+    "counts_less": 0.01,
+    "says_neither": 0.97
+   }
+  },
+  "debt-line": {
+   "when": {
+    "changing_times": 0.07,
+    "calm_times": 0.12,
+    "both_alike": 0.81
+   },
+   "act": 0.1,
+   "more": {
+    "counts_more": 0.01,
+    "counts_less": 0.0,
+    "says_neither": 0.99
+   }
+  },
+  "world-money": {
+   "when": {
+    "changing_times": 0.01,
+    "calm_times": 0.55,
+    "both_alike": 0.44
+   },
+   "act": 0.09,
+   "more": {
+    "counts_more": 0.0,
+    "counts_less": 0.0,
+    "says_neither": 1.0
+   }
+  },
+  "resource-curse": {
+   "when": {
+    "changing_times": 0.92,
+    "calm_times": 0.03,
+    "both_alike": 0.05
+   },
+   "act": 0.21,
+   "more": {
+    "counts_more": 0.43,
+    "counts_less": 0.01,
+    "says_neither": 0.56
+   }
+  },
+  "leaders": {
+   "when": {
+    "changing_times": 0.09,
+    "calm_times": 0.03,
+    "both_alike": 0.88
+   },
+   "act": 0.57,
+   "more": {
+    "counts_more": 0.04,
+    "counts_less": 0.0,
+    "says_neither": 0.96
+   }
+  },
+  "old-interests": {
+   "when": {
+    "changing_times": 0.0,
+    "calm_times": 1.0,
+    "both_alike": 0.0
+   },
+   "act": 0.23,
+   "more": {
+    "counts_more": 0.83,
+    "counts_less": 0.05,
+    "says_neither": 0.12
+   }
+  },
+  "deep-roots": {
+   "when": {
+    "changing_times": 0.01,
+    "calm_times": 0.74,
+    "both_alike": 0.25
+   },
+   "act": 0.03,
+   "more": {
+    "counts_more": 0.64,
+    "counts_less": 0.11,
+    "says_neither": 0.25
+   }
+  },
+  "scorecards": {
+   "when": {
+    "changing_times": 0.0,
+    "calm_times": 1.0,
+    "both_alike": 0.0
+   },
+   "act": 0.15,
+   "more": {
+    "counts_more": 0.0,
+    "counts_less": 0.23,
+    "says_neither": 0.77
+   }
+  },
+  "next-giants": {
+   "when": {
+    "changing_times": 0.13,
+    "calm_times": 0.46,
+    "both_alike": 0.41
+   },
+   "act": 0.8,
+   "more": {
+    "counts_more": 0.0,
+    "counts_less": 0.01,
+    "says_neither": 0.99
+   }
+  },
+  "factories": {
+   "when": {
+    "changing_times": 0.71,
+    "calm_times": 0.08,
+    "both_alike": 0.21
+   },
+   "act": 0.8,
+   "more": {
+    "counts_more": 0.01,
+    "counts_less": 0.58,
+    "says_neither": 0.41
+   }
+  },
+  "geography": {
+   "when": {
+    "changing_times": 0.01,
+    "calm_times": 0.98,
+    "both_alike": 0.01
+   },
+   "act": 0.38,
+   "more": {
+    "counts_more": 0.46,
+    "counts_less": 0.35,
+    "says_neither": 0.19
+   }
+  },
+  "equality": {
+   "when": {
+    "changing_times": 0.04,
+    "calm_times": 0.03,
+    "both_alike": 0.93
+   },
+   "act": 0.78,
+   "more": {
+    "counts_more": 0.67,
+    "counts_less": 0.2,
+    "says_neither": 0.13
+   }
+  },
+  "health": {
+   "when": {
+    "changing_times": 0.08,
+    "calm_times": 0.56,
+    "both_alike": 0.36
+   },
+   "act": 0.17,
+   "more": {
+    "counts_more": 0.0,
+    "counts_less": 0.02,
+    "says_neither": 0.98
+   }
+  },
+  "where-one-begins": {
+   "when": {
+    "changing_times": 0.04,
+    "calm_times": 0.83,
+    "both_alike": 0.13
+   },
+   "act": 0.06,
+   "more": {
+    "counts_more": 0.04,
+    "counts_less": 0.0,
+    "says_neither": 0.96
+   }
+  },
+  "schooling": {
+   "when": {
+    "changing_times": 0.5,
+    "calm_times": 0.05,
+    "both_alike": 0.45
+   },
+   "act": 0.71,
+   "more": {
+    "counts_more": 0.01,
+    "counts_less": 0.39,
+    "says_neither": 0.6
+   }
+  },
+  "coping-with-change": {
+   "when": {
+    "changing_times": 1.0,
+    "calm_times": 0.0,
+    "both_alike": 0.0
+   },
+   "act": 0.77,
+   "more": {
+    "counts_more": 0.53,
+    "counts_less": 0.0,
+    "says_neither": 0.47
+   }
+  },
+  "race-education-technology": {
+   "when": {
+    "changing_times": 0.69,
+    "calm_times": 0.26,
+    "both_alike": 0.05
+   },
+   "act": 0.74,
+   "more": {
+    "counts_more": 0.04,
+    "counts_less": 0.95,
+    "says_neither": 0.01
+   }
+  },
+  "tasks-not-jobs": {
+   "when": {
+    "changing_times": 0.99,
+    "calm_times": 0.0,
+    "both_alike": 0.01
+   },
+   "act": 0.6,
+   "more": {
+    "counts_more": 0.41,
+    "counts_less": 0.09,
+    "says_neither": 0.5
+   }
+  },
+  "skills-age": {
+   "when": {
+    "changing_times": 1.0,
+    "calm_times": 0.0,
+    "both_alike": 0.0
+   },
+   "act": 0.76,
+   "more": {
+    "counts_more": 0.83,
+    "counts_less": 0.01,
+    "says_neither": 0.16
+   }
+  },
+  "social-skills": {
+   "when": {
+    "changing_times": 0.99,
+    "calm_times": 0.0,
+    "both_alike": 0.01
+   },
+   "act": 0.81,
+   "more": {
+    "counts_more": 0.17,
+    "counts_less": 0.76,
+    "says_neither": 0.07
+   }
+  },
+  "superstars": {
+   "when": {
+    "changing_times": 1.0,
+    "calm_times": 0.0,
+    "both_alike": 0.0
+   },
+   "act": 0.32,
+   "more": {
+    "counts_more": 1.0,
+    "counts_less": 0.0,
+    "says_neither": 0.0
+   }
+  },
+  "weak-ties": {
+   "when": {
+    "changing_times": 1.0,
+    "calm_times": 0.0,
+    "both_alike": 0.0
+   },
+   "act": 0.36,
+   "more": {
+    "counts_more": 0.91,
+    "counts_less": 0.02,
+    "says_neither": 0.07
+   }
+  },
+  "holes-between-groups": {
+   "when": {
+    "changing_times": 0.6,
+    "calm_times": 0.06,
+    "both_alike": 0.34
+   },
+   "act": 0.79,
+   "more": {
+    "counts_more": 0.32,
+    "counts_less": 0.66,
+    "says_neither": 0.02
+   }
+  },
+  "practice": {
+   "when": {
+    "changing_times": 0.0,
+    "calm_times": 1.0,
+    "both_alike": 0.0
+   },
+   "act": 0.95,
+   "more": {
+    "counts_more": 0.0,
+    "counts_less": 0.88,
+    "says_neither": 0.12
+   }
+  },
+  "grit": {
+   "when": {
+    "changing_times": 0.0,
+    "calm_times": 1.0,
+    "both_alike": 0.0
+   },
+   "act": 0.94,
+   "more": {
+    "counts_more": 0.0,
+    "counts_less": 0.91,
+    "says_neither": 0.09
+   }
+  },
+  "growth-mindset": {
+   "when": {
+    "changing_times": 0.12,
+    "calm_times": 0.67,
+    "both_alike": 0.21
+   },
+   "act": 0.52,
+   "more": {
+    "counts_more": 0.17,
+    "counts_less": 0.58,
+    "says_neither": 0.25
+   }
+  },
+  "ability-and-diligence": {
+   "when": {
+    "changing_times": 0.12,
+    "calm_times": 0.51,
+    "both_alike": 0.37
+   },
+   "act": 0.8,
+   "more": {
+    "counts_more": 0.0,
+    "counts_less": 0.27,
+    "says_neither": 0.73
+   }
+  },
+  "luck-and-being-seen": {
+   "when": {
+    "changing_times": 0.12,
+    "calm_times": 0.01,
+    "both_alike": 0.87
+   },
+   "act": 0.17,
+   "more": {
+    "counts_more": 1.0,
+    "counts_less": 0.0,
+    "says_neither": 0.0
+   }
+  },
+  "start-in-a-bad-year": {
+   "when": {
+    "changing_times": 0.96,
+    "calm_times": 0.02,
+    "both_alike": 0.02
+   },
+   "act": 0.21,
+   "more": {
+    "counts_more": 0.25,
+    "counts_less": 0.04,
+    "says_neither": 0.71
+   }
+  },
+  "changing-firms": {
+   "when": {
+    "changing_times": 0.7,
+    "calm_times": 0.09,
+    "both_alike": 0.21
+   },
+   "act": 0.94,
+   "more": {
+    "counts_more": 0.01,
+    "counts_less": 0.94,
+    "says_neither": 0.05
+   }
+  },
+  "a-good-boss": {
+   "when": {
+    "changing_times": 0.12,
+    "calm_times": 0.1,
+    "both_alike": 0.78
+   },
+   "act": 0.17,
+   "more": {
+    "counts_more": 0.03,
+    "counts_less": 0.51,
+    "says_neither": 0.46
+   }
+  },
+  "asking-for-more": {
+   "when": {
+    "changing_times": 0.01,
+    "calm_times": 0.5,
+    "both_alike": 0.49
+   },
+   "act": 0.78,
+   "more": {
+    "counts_more": 0.03,
+    "counts_less": 0.17,
+    "says_neither": 0.8
+   }
+  },
+  "big-city": {
+   "when": {
+    "changing_times": 1.0,
+    "calm_times": 0.0,
+    "both_alike": 0.0
+   },
+   "act": 0.86,
+   "more": {
+    "counts_more": 0.89,
+    "counts_less": 0.01,
+    "says_neither": 0.1
+   }
+  },
+  "founding-a-firm": {
+   "when": {
+    "changing_times": 0.77,
+    "calm_times": 0.02,
+    "both_alike": 0.21
+   },
+   "act": 0.91,
+   "more": {
+    "counts_more": 0.24,
+    "counts_less": 0.11,
+    "says_neither": 0.65
+   }
+  },
+  "age-of-founders": {
+   "when": {
+    "changing_times": 0.0,
+    "calm_times": 1.0,
+    "both_alike": 0.0
+   },
+   "act": 0.24,
+   "more": {
+    "counts_more": 0.03,
+    "counts_less": 0.79,
+    "says_neither": 0.18
+   }
+  },
+  "broad-or-narrow": {
+   "when": {
+    "changing_times": 0.32,
+    "calm_times": 0.07,
+    "both_alike": 0.61
+   },
+   "act": 0.55,
+   "more": {
+    "counts_more": 0.02,
+    "counts_less": 0.97,
+    "says_neither": 0.01
+   }
+  },
+  "owning-against-selling-work": {
+   "when": {
+    "changing_times": 0.75,
+    "calm_times": 0.0,
+    "both_alike": 0.25
+   },
+   "act": 0.74,
+   "more": {
+    "counts_more": 0.47,
+    "counts_less": 0.02,
+    "says_neither": 0.51
+   }
+  },
+  "small-bets": {
+   "when": {
+    "changing_times": 1.0,
+    "calm_times": 0.0,
+    "both_alike": 0.0
+   },
+   "act": 0.96,
+   "more": {
+    "counts_more": 0.39,
+    "counts_less": 0.31,
+    "says_neither": 0.3
+   }
+  },
+  "test-it-first": {
+   "when": {
+    "changing_times": 1.0,
+    "calm_times": 0.0,
+    "both_alike": 0.0
+   },
+   "act": 0.97,
+   "more": {
+    "counts_more": 0.93,
+    "counts_less": 0.05,
+    "says_neither": 0.02
+   }
+  },
+  "starting-by-oneself": {
+   "when": {
+    "changing_times": 0.19,
+    "calm_times": 0.01,
+    "both_alike": 0.8
+   },
+   "act": 0.97,
+   "more": {
+    "counts_more": 0.99,
+    "counts_less": 0.0,
+    "says_neither": 0.01
+   }
+  },
+  "thousand-true-fans": {
+   "when": {
+    "changing_times": 0.26,
+    "calm_times": 0.37,
+    "both_alike": 0.37
+   },
+   "act": 0.78,
+   "more": {
+    "counts_more": 0.98,
+    "counts_less": 0.02,
+    "says_neither": 0.0
+   }
+  },
+  "a-firm-of-one": {
+   "when": {
+    "changing_times": 0.99,
+    "calm_times": 0.0,
+    "both_alike": 0.01
+   },
+   "act": 0.91,
+   "more": {
+    "counts_more": 0.28,
+    "counts_less": 0.3,
+    "says_neither": 0.42
+   }
+  },
+  "saving": {
+   "when": {
+    "changing_times": 0.09,
+    "calm_times": 0.43,
+    "both_alike": 0.48
+   },
+   "act": 0.82,
+   "more": {
+    "counts_more": 0.35,
+    "counts_less": 0.0,
+    "says_neither": 0.65
+   }
+  },
+  "judging-in-odds": {
+   "when": {
+    "changing_times": 1.0,
+    "calm_times": 0.0,
+    "both_alike": 0.0
+   },
+   "act": 0.97,
+   "more": {
+    "counts_more": 0.07,
+    "counts_less": 0.84,
+    "says_neither": 0.09
+   }
+  },
+  "one-person-with-a-machine": {
+   "when": {
+    "changing_times": 0.98,
+    "calm_times": 0.01,
+    "both_alike": 0.01
+   },
+   "act": 0.7,
+   "more": {
+    "counts_more": 0.04,
+    "counts_less": 0.94,
+    "says_neither": 0.02
+   }
+  },
+  "find-where-it-fits": {
+   "when": {
+    "changing_times": 1.0,
+    "calm_times": 0.0,
+    "both_alike": 0.0
+   },
+   "act": 0.67,
+   "more": {
+    "counts_more": 0.94,
+    "counts_less": 0.03,
+    "says_neither": 0.03
+   }
+  },
+  "first-to-the-new-tool": {
+   "when": {
+    "changing_times": 1.0,
+    "calm_times": 0.0,
+    "both_alike": 0.0
+   },
+   "act": 0.7,
+   "more": {
+    "counts_more": 0.0,
+    "counts_less": 0.96,
+    "says_neither": 0.04
+   }
+  },
+  "what-you-hand-over-you-lose": {
+   "when": {
+    "changing_times": 0.32,
+    "calm_times": 0.03,
+    "both_alike": 0.65
+   },
+   "act": 0.9,
+   "more": {
+    "counts_more": 0.85,
+    "counts_less": 0.01,
+    "says_neither": 0.14
+   }
+  },
+  "who-loses-first": {
+   "when": {
+    "changing_times": 1.0,
+    "calm_times": 0.0,
+    "both_alike": 0.0
+   },
+   "act": 0.41,
+   "more": {
+    "counts_more": 0.88,
+    "counts_less": 0.08,
+    "says_neither": 0.04
+   }
+  },
+  "losing-ones-trade": {
+   "when": {
+    "changing_times": 1.0,
+    "calm_times": 0.0,
+    "both_alike": 0.0
+   },
+   "act": 0.47,
+   "more": {
+    "counts_more": 0.73,
+    "counts_less": 0.04,
+    "says_neither": 0.23
+   }
+  },
+  "learning-a-new-trade": {
+   "when": {
+    "changing_times": 0.51,
+    "calm_times": 0.07,
+    "both_alike": 0.42
+   },
+   "act": 0.94,
+   "more": {
+    "counts_more": 0.01,
+    "counts_less": 0.59,
+    "says_neither": 0.4
+   }
+  },
+  "being-vouched-for": {
+   "when": {
+    "changing_times": 0.98,
+    "calm_times": 0.01,
+    "both_alike": 0.01
+   },
+   "act": 0.41,
+   "more": {
+    "counts_more": 0.53,
+    "counts_less": 0.46,
+    "says_neither": 0.01
+   }
+  },
+  "licences": {
+   "when": {
+    "changing_times": 0.0,
+    "calm_times": 1.0,
+    "both_alike": 0.0
+   },
+   "act": 0.26,
+   "more": {
+    "counts_more": 0.03,
+    "counts_less": 0.11,
+    "says_neither": 0.86
+   }
+  },
+  "being-answerable": {
+   "when": {
+    "changing_times": 0.27,
+    "calm_times": 0.39,
+    "both_alike": 0.34
+   },
+   "act": 0.28,
+   "more": {
+    "counts_more": 0.79,
+    "counts_less": 0.05,
+    "says_neither": 0.16
+   }
+  },
+  "being-there": {
+   "when": {
+    "changing_times": 0.93,
+    "calm_times": 0.0,
+    "both_alike": 0.07
+   },
+   "act": 0.15,
+   "more": {
+    "counts_more": 0.23,
+    "counts_less": 0.35,
+    "says_neither": 0.42
+   }
+  },
+  "made-by-a-person": {
+   "when": {
+    "changing_times": 0.11,
+    "calm_times": 0.09,
+    "both_alike": 0.8
+   },
+   "act": 0.22,
+   "more": {
+    "counts_more": 0.86,
+    "counts_less": 0.03,
+    "says_neither": 0.11
+   }
+  },
+  "choosing-well": {
+   "when": {
+    "changing_times": 1.0,
+    "calm_times": 0.0,
+    "both_alike": 0.0
+   },
+   "act": 0.9,
+   "more": {
+    "counts_more": 0.74,
+    "counts_less": 0.02,
+    "says_neither": 0.24
+   }
+  },
+  "owning-the-customer": {
+   "when": {
+    "changing_times": 0.09,
+    "calm_times": 0.12,
+    "both_alike": 0.79
+   },
+   "act": 0.62,
+   "more": {
+    "counts_more": 0.72,
+    "counts_less": 0.03,
+    "says_neither": 0.25
+   }
+  },
+  "scarce-places": {
+   "when": {
+    "changing_times": 0.01,
+    "calm_times": 0.98,
+    "both_alike": 0.01
+   },
+   "act": 0.22,
+   "more": {
+    "counts_more": 0.12,
+    "counts_less": 0.17,
+    "says_neither": 0.71
+   }
+  },
+  "country-one-works-in": {
+   "when": {
+    "changing_times": 0.01,
+    "calm_times": 0.93,
+    "both_alike": 0.06
+   },
+   "act": 0.09,
+   "more": {
+    "counts_more": 0.17,
+    "counts_less": 0.53,
+    "says_neither": 0.3
+   }
+  },
+  "a-teacher-of-ones-own": {
+   "when": {
+    "changing_times": 0.0,
+    "calm_times": 0.41,
+    "both_alike": 0.59
+   },
+   "act": 0.56,
+   "more": {
+    "counts_more": 0.95,
+    "counts_less": 0.02,
+    "says_neither": 0.03
+   }
+  },
+  "waiting-for-the-second-sweet": {
+   "when": {
+    "changing_times": 0.0,
+    "calm_times": 0.03,
+    "both_alike": 0.97
+   },
+   "act": 0.82,
+   "more": {
+    "counts_more": 0.0,
+    "counts_less": 0.14,
+    "says_neither": 0.86
+   }
+  },
+  "emotional-intelligence": {
+   "when": {
+    "changing_times": 0.01,
+    "calm_times": 0.34,
+    "both_alike": 0.65
+   },
+   "act": 0.47,
+   "more": {
+    "counts_more": 0.05,
+    "counts_less": 0.1,
+    "says_neither": 0.85
+   }
+  },
+  "the-name-on-the-paper": {
+   "when": {
+    "changing_times": 0.05,
+    "calm_times": 0.08,
+    "both_alike": 0.87
+   },
+   "act": 0.24,
+   "more": {
+    "counts_more": 0.39,
+    "counts_less": 0.09,
+    "says_neither": 0.52
+   }
+  },
+  "what-children-cost": {
+   "when": {
+    "changing_times": 0.02,
+    "calm_times": 0.06,
+    "both_alike": 0.92
+   },
+   "act": 0.4,
+   "more": {
+    "counts_more": 0.01,
+    "counts_less": 0.01,
+    "says_neither": 0.98
+   }
+  },
+  "somebody-to-ask": {
+   "when": {
+    "changing_times": 0.03,
+    "calm_times": 0.04,
+    "both_alike": 0.93
+   },
+   "act": 0.87,
+   "more": {
+    "counts_more": 0.16,
+    "counts_less": 0.01,
+    "says_neither": 0.83
+   }
+  },
+  "the-pose-of-power": {
+   "when": {
+    "changing_times": 0.0,
+    "calm_times": 0.02,
+    "both_alike": 0.98
+   },
+   "act": 0.96,
+   "more": {
+    "counts_more": 0.0,
+    "counts_less": 0.07,
+    "says_neither": 0.93
+   }
+  }
+ }
+}

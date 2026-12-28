@@ -77,6 +77,7 @@ SHORT = {
     "absorptive-capacity": "It takes knowledge to take in knowledge", "listing-dulls-invention": "The stock market dulls invention", "simple-rules": "A few simple rules, no thick plan",
     "move-money": "Move money between businesses", "cash-and-low-debt": "Cash in hand when the storm comes", "rivalry": "Hard rivals make strong firms", "learning-curve": "The more made, the cheaper",
     "buying-firms": "Buying firms seldom pays the buyer", "capital-cycle": "Much money in, little profit out", "j-curve": "First worse, then better", "rebuild-the-work": "The gain goes to who rebuilds the work",
+    "weakest-link": "The slowest step sets the pace", "machine-strategists": "A machine judges a plan like experts",
     "ai-lifts-whom": "AI lifts the strong more than the weak", "what-all-can-buy": "What all can buy gives nobody a lead", "pricing-machines": "Machines that set prices", "blue-ocean": "Open a market without rivals",
     "good-to-great": "From good to great", "research": "Money for research", "computing-power": "Computers and power plants", "reforms": "Free prices and open trade", "debt-line": "Debt over 90 of 100 stops growth",
     "race-education-technology": "Schooling races with machines", "skills-age": "New skills pay first, age fastest", "social-skills": "Working well with others", "superstars": "Wider reach, more for the best",

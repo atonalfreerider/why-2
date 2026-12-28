@@ -155,3 +155,46 @@ The recipe was tried on past clocks first, and most of what I hoped to add fell 
 - **The machine that reads** gave its word beside every yes-or-no question. In 27 of 338 it is 25 points or more away from the count. From the end of 2027 on we see who was nearer.
 
 **One person** is the same recipe once more. What became of others who went [each of sixteen ways](../../Tools/laws/ways/README.md) is the class; one's own counts move it, slowly at first; [the engine](../../Tools/personal/README.md) lives five years a few thousand times. Two things I did not expect. Of twelve narrow places looked at for one person none is shown to be kept for anybody by law or custom: what one can hold is a seat beside it, for a time. And whether a place is narrow can be asked for cheaply, though not surely: if ten in a hundred say yes instead of five, four or more of forty do so in 58 of 100 tries, at the usual place in 14 (plain counting of chances). How well the engine foretells a life nobody has tested; it is held to counts, not to lives followed.
+
+## 11. Six months, while everything runs
+
+*148 lines and 59 yes-or-no questions for 30 June 2027, locked on 28 December 2026 ([what they say](../../Tools/laws/now/RESULT.md), [plan](../../Tools/laws/now/PLAN.md), [whose forecasts came true](../../Tools/laws/now/FORECASTERS.md)). Counted from July 2027 on.*
+
+The owner's question: machines take over work of the head and of the hand; where does that stand in half a year, and who has been right about such things before?
+
+**What fell first.** I had named the law "what machines can do goes on at its usual pace" and given it 65 of 100. On the few past cases there are, it missed more than "as now". And my ranges were honest on average, 80 of 100, and false for one group: where a law foretold a jump larger than the range around it, 29 of 100 ended short where 10 were meant. *Honest on average can hide a group for which one is wrong.* One finds it only by asking for a group that is known beforehand.
+
+**What came out of it is the old lesson once more**: of a jump larger than what one usually misses by, about half comes (0.52 in the middle; for tests with a ceiling 0.90). It is the same drawing back to the usual that holds for the growth of states (part 10) and the profits of firms, only within half a year.
+
+**Four speeds.** Laid side by side the lines run at four speeds, and most of what people quarrel about is the gap between them:
+
+| | A year ago | Now | June 2027, in the middle |
+| --- | ---: | ---: | ---: |
+| What a machine can do: the longest task it finishes half of the time | 4.6 hours | 40 | 77 (40 to 357) |
+| What is paid for it: the income of the two young firms together, a year | 30 billion | 131 | about 235 |
+| Who has taken it up: American firms that use it | 18 of 100 | 25 | 29 |
+| What has become of work as a whole: unemployment in the United States | 4.4 of 100 | 4.0 | 4.0 |
+
+Ability runs in months, money follows it, use takes years, and work as a whole does not show it yet. At single places it shows already: on Fiverr 2.4 million people still buy small jobs, 3.1 a year ago; call centres and offices that write software shrink a little each month. Of the American firms that use such machines 87 of 100 say that their headcount did not change.
+
+**Who has been right.** Of 59 forecasters whose words were counted by somebody 17 have a good record, 29 a mixed and 9 a poor one. The good ones have little in common but this: they put a number and a day to it, and they keep count. Those near the machines were right about what they can do and nearly always too early about who uses them; the best forecasters of politics were too slow about the machines. Fame does not go with it.
+
+## 12. What is praised, and what holds
+
+*165 ideas on why firms (71), states (40) and persons (54) win, with 874 tests ([list](../../Tools/laws/wins/IDEAS.md)), and two tests of our own, on 4,367 American firms and on 146 countries since 1970 ([result](../../Tools/laws/wins/RESULT.md)).*
+
+**25 are well tested, 91 have more for them than against, 42 are hardly tested, 7 fell**, some of the best loved among them: the first one wins, "Good to Great", ten thousand hours, the child who waits for the second sweet.
+
+**Our own recipe found nobody.** Nine praised traits taken together picked as many later winners as losers (23 and 23 of 100, where luck gives 20). Winning hardly repeats. What did carry over was a *place* and not a manner: a high margin (63 of 100 kept it five years later), and size where research is heavy.
+
+**What is well tested falls into two halves.** One half says where one stands, and can be chosen only in part: where and with whom one grows up, the country one works in, the year of the first job, many hands and few mouths, habits of buyers. The other half says what one can do, and it is plain:
+
+- *Firms:* set a few clear targets and look at them each week; take one whole piece of work and draw it anew with the machine in it before buying more; keep cash and unused credit for the day when others must sell; keep a few people who understand the new field, also while you buy it in; mostly leave other firms unbought.
+- *States:* save, school, and keep many hands at work.
+- *Persons:* write down one's tasks, not one's trade, and move hours to those the machine does not do; change the firm for the raise; think in odds and keep score.
+
+With only more for them than against, and of use while things change fast: spreading a technique beats inventing it (states); build when others hold back (firms); a direct line to the people one serves, and many small tries from a safe base (persons). One well tested idea helps the firm and not the country: friends in government.
+
+**This and part 3 are one sentence.** What others of its kind did says more than a thing's own story: that holds for glaciers, for forecasts of growth, and for the firm whose book about itself one is reading.
+
+What is thin: most tests are American, most show that two things go together, and many were read only as their authors' own summary.

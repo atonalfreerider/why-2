@@ -48,14 +48,21 @@ namespace Why.Economy.Model
 
         /// <summary>
         /// The person to follow in a year: the inspected person (<see cref="EconomyState.Person"/>) when they are an adult
-        /// then; else the first notable of <see cref="Roles"/> who is; else the adult whose household income rank rose the
+        /// then, their mother or father while they are a child; else the first notable of <see cref="Roles"/> who is; else the adult whose household income rank rose the
         /// most over the ten years before (ties: the lower index). -1 when the lives were not simulated.
         /// </summary>
         public static int Choose(EconomicLives lives, int year, int selected, out string why)
         {
             why = "";
             if (lives == null || !lives.Ready || lives.Sim == null) return -1;
-            if (selected >= 0 && lives.TryGet(selected, year, out PersonYear s) && s.Adult) { why = "the selected person"; return selected; }
+            if (selected >= 0 && lives.TryGet(selected, year, out PersonYear s))
+            {
+                if (s.Adult) { why = "the selected person"; return selected; }
+                SmvPerson child = lives.Sim.People[selected];
+                foreach (int parent in new[] { s.SupportParent, child.Mother, child.Father })
+                    if (parent >= 0 && lives.TryGet(parent, year, out PersonYear p) && p.Adult) { why = "a parent of the child picked"; return parent; }
+            }
+
             foreach (string role in Roles)
                 foreach (Notable n in lives.Notables)
                     if (n.Role == role && lives.TryGet(n.Person, year, out PersonYear r) && r.Adult) { why = "the " + role; return n.Person; }

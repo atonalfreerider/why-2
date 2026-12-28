@@ -25,6 +25,8 @@ namespace Why.Economy.Model
             /// <summary>Spending by the six categories; interest on scenario borrowing; this year's capture ledger.</summary>
             public readonly double[] Category = new double[6];
             public double Interest, CapturePaid, CaptureReceived, WagesFromSpending;
+            /// <summary>What the last step's debt grew by, the part of its spending that neither income nor savings covered (-1 before the first).</summary>
+            public double Borrowed = -1;
             public float Reason, Fear, Fantasy;
             /// <summary>The disposition fear and reason relax toward without stress (the census means, moved by the
             /// controls), and the values the last step left (a change since then is a control's adjustment).</summary>
@@ -86,6 +88,12 @@ namespace Why.Economy.Model
                 if(from>=0&&to>=0)support.Add((from,to));
             }
         }
+        /// <summary>Whether a group's mind is no longer the measured one: years were run, or its fear or its reason was changed.</summary>
+        public bool Tried(int i)
+        {
+            Player p=baseline.Players.Players[i];State s=Players[i];
+            return Steps>0||Math.Abs(s.Fear-p.Fear)>.001f||Math.Abs(s.Reason-p.Reason)>.001f;
+        }
         /// <summary>Sets the seller pressure (0..1) for the following years.</summary>
         public void SetPressure(float pressure){Pressure=Math.Max(0,Math.Min(1,pressure));Changed();}
         void Book(ValueCapture.Ledger l)
@@ -144,9 +152,9 @@ namespace Why.Economy.Model
                 Mix(i,p,fear,fantasy);
                 p.Saving=disposable-p.Spending;
                 if(p.Saving>=0)
-                {double repay=Math.Min(p.Debt,p.Saving);p.Debt-=repay;p.Assets+=p.Saving-repay;}
+                {double repay=Math.Min(p.Debt,p.Saving);p.Debt-=repay;p.Assets+=p.Saving-repay;p.Borrowed=0;}
                 else
-                {double draw=Math.Min(p.Assets,-p.Saving);p.Assets-=draw;p.Debt+=-p.Saving-draw;}
+                {double draw=Math.Min(p.Assets,-p.Saving);p.Assets-=draw;p.Borrowed=-p.Saving-draw;p.Debt+=p.Borrowed;}
                 // Within-player child support is an internal transfer; it must not create income in aggregate.
                 double support=Math.Min(disposable*.1,dependents[i]*.2); // assumed $2,000 per representative child
                 p.AllowanceOut=p.AllowanceIn=support;

@@ -160,6 +160,7 @@ namespace Why.Economy.Layers
                 {
                     // on the way out: what stands fades, nothing new is played
                     Alpha(alpha, false);
+                    Heads();
                     return;
                 }
 
@@ -213,10 +214,16 @@ namespace Why.Economy.Layers
 
             Fly(cam, clock / FlightSeconds);
             Alpha(alpha, turned);
-            for (int k = 0; k <= Seats; k++)
-                if (heads[k].Shown) heads[k].Tick();
+            Heads();
             Quaternion facing = cam.transform.rotation;
             for (int i = 0; i < texts.Length; i++) texts[i].rotation = facing;
+        }
+
+        /// <summary>The heads turn, and take on how much of them the view has.</summary>
+        void Heads()
+        {
+            for (int k = 0; k <= Seats; k++)
+                if (heads[k].Shown) heads[k].Tick();
         }
 
         /// <summary>The five counterparts of the person now followed, at the start of a match.</summary>
@@ -443,8 +450,10 @@ namespace Why.Economy.Layers
             var pay = arena.Pay;
             pays.text = "Both cooperate " + Whole(pay.R) + " each · both cheat " + Whole(pay.P) + " each · one cheats: " + Whole(pay.T) + " and " + Whole(pay.S);
             double perPoint = DilemmaArena.PointValue * Math.Max(1000, life.Now.Disposable);
-            gain.text = "You: " + Whole(Math.Abs(arena.Dividend)) + (arena.Dividend >= 0 ? " points more" : " points fewer") +
-                        " than if all had always cheated, about " + PersonLife.Money(Math.Abs(arena.Dividend) * perPoint) + " (assumed)";
+            // of this match, as the points and the piles beside it
+            double more = arena.Score - arena.Pay.P * arena.Round * arena.Seats.Length;
+            gain.text = "You: " + Whole(Math.Abs(more)) + (more >= 0 ? " points more" : " points fewer") +
+                        " than if all had always cheated, about " + PersonLife.Money(Math.Abs(more) * perPoint) + " (assumed)";
             unit.text = "a gold plate is " + Whole(PlatePoints) + " points";
             Stripes();
             Piles();

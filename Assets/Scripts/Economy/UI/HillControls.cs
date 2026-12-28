@@ -51,7 +51,7 @@ namespace Why.Economy.UI
             text.rectTransform.sizeDelta=new Vector2(276,232);
             Add("Next group",()=>Select(1)); Add("Its mind",()=>root.Focus("mind"));
             Add("Reason +",()=>Adjust(true)); Add("Fear +",()=>Adjust(false));
-            Add("Next year",Step); Add("Play / pause",()=>playing=!playing); Add("Reset",Reset);
+            Add("Next year",()=>{Bring(false);Step();}); Add("Play / pause",()=>{playing=!playing;if(playing)Bring(false);}); Add("Reset",Reset);
             Add("Sellers push +",Pressure);
             Add("Sources",()=>dataBasis=!dataBasis);
             toggle=UiFactory.Button(panel,"Inspect","What if? ►",12,()=>{expanded=!expanded;if(expanded)HillExplorer.Instance?.Fold();});
@@ -66,24 +66,40 @@ namespace Why.Economy.UI
         }
         public override void OnLoaded(GraphRoot graphRoot){snapshot=LandService.Current;Reset();}
         void Reset(){playing=false;clock=0;PlayerMindProgram.Active=snapshot==null?null:new PlayerMindProgram(snapshot);}
+        LandSnapshot followedIn;
+        int followed=-1,followedOf=-2;
+        /// <summary>The group the panel speaks of and changes: the one picked, else the one that "Inside one decision" shows.</summary>
+        int Group()
+        {
+            int n=snapshot?.Players.Players.Length??0;if(n==0)return -1;
+            if(EconomyState.SelectedPlayer>=0)return Mathf.Min(EconomyState.SelectedPlayer,n-1);
+            if(followedIn!=snapshot||followedOf!=EconomyState.Person){followedIn=snapshot;followedOf=EconomyState.Person;followed=Mathf.Clamp(HillMindLayer.Group(snapshot),0,n-1);}
+            return followed;
+        }
+        /// <summary>What is changed here is a group's: it is picked, and stands before a person picked earlier.</summary>
+        void Bring(bool pick)
+        {
+            int i=Group();if(i<0||!pick&&EconomyState.Person<0)return;
+            if(EconomyState.SelectedPlayer!=i)EconomyState.SetSelection(i,-1,-1);
+            PlayerPanel.BringToFront();
+        }
         void Select(int delta)
         {
             int n=snapshot?.Players.Players.Length??0;if(n==0)return;
-            EconomyState.SetSelection((Math.Max(-1,EconomyState.SelectedPlayer)+delta+n)%n,-1,-1);
+            EconomyState.SetSelection((Group()+delta+n)%n,-1,-1);
         }
         void Adjust(bool reason)
         {
-            if(Program==null)return;
-            int i=Mathf.Clamp(EconomyState.SelectedPlayer,0,Program.Players.Length-1);
-            if(EconomyState.SelectedPlayer<0)EconomyState.SetSelection(i,-1,-1);
-            var p=Program.Players[i];
+            if(Program==null||Group()<0)return;
+            Bring(true);
+            var p=Program.Players[Group()];
             if(reason)p.Reason=p.Reason>.95f?0:Mathf.Min(1,p.Reason+.1f);
             else p.Fear=p.Fear>.95f?0:Mathf.Min(1,p.Fear+.1f);
             Program.Changed();
         }
         void Step(){if(Program!=null)Program.Step();}
         /// <summary>Raises the scenario's seller pressure by a quarter (wrapping to zero): more manufactured want and sold fear.</summary>
-        void Pressure(){if(Program!=null)Program.SetPressure(Program.Pressure>.99f?0:Program.Pressure+.25f);}
+        void Pressure(){if(Program==null)return;Bring(false);Program.SetPressure(Program.Pressure>.99f?0:Program.Pressure+.25f);}
         void Update()
         {
             if(!root||!root.IsLoaded)return;
@@ -101,7 +117,7 @@ namespace Why.Economy.UI
             if(foldRequested){foldRequested=false;expanded=false;}
             // a group picked on the land opens the scenario on it; one picked inside the explorer leaves the explorer open
             if(selected!=EconomyState.SelectedPlayer){selected=EconomyState.SelectedPlayer;if(selected>=0&&HillExplorer.Depth==0&&!(LandView.PresetId is "mind" or "atom" or "dilemma")){expanded=true;HillExplorer.Instance?.Fold();}}
-            int i=Mathf.Clamp(EconomyState.SelectedPlayer,0,Program.Players.Length-1);
+            int i=Group();if(i<0||i>=Program.Players.Length)return;
             var p=Program.Players[i];
             string summary="<b>WHAT IF? · "+snapshot.Year+"</b>"+(LandService.Model.Data.IsEstimate(snapshot.Year)?" · an estimate":" · measured accounts")+
                 "\nTry a change for one group of households; Reset undoes it.\n";

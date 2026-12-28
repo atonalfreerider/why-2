@@ -142,6 +142,9 @@ namespace Why.UI
         /// </summary>
         bool aside;
 
+        /// <summary>A card lies over the foot of the screen, where the key stands.</summary>
+        bool sheeted;
+
         /// <summary>What the earlier drawing's bar and key leave free at the foot for the four words.</summary>
         static float Lift => GraphScene.IsPersonal ? ScreenLayout.IsPortrait ? 58 : 40 : 0;
 
@@ -398,6 +401,14 @@ namespace Why.UI
                 StepAside();
             }
 
+            // on an upright screen the card of a person or a group is a sheet at the foot: the key does not look out behind it
+            bool sheet = GraphScene.IsEconomy && (Economy.UI.PersonInspector.SheetShown || Economy.UI.PlayerPanel.SheetShown);
+            if (sheet != sheeted)
+            {
+                sheeted = sheet;
+                StepAside();
+            }
+
             if (track != null) FollowFrontier(tour);
             FollowStop(tour);
             HandleKeys(tour);
@@ -425,7 +436,7 @@ namespace Why.UI
             bool show = !root.TourActive && !FrontierShown && !aside;
             titleFade.Show(show && !(track != null && root.CurrentPreset?.Id == GraphRoot.Frontier && Underway));
             presetFade.Show(show);
-            legend.Show(!aside && (root.TourActive || !FrontierShown));
+            legend.Show(!aside && !sheeted && (root.TourActive || !FrontierShown));
             legend.SetBottom(LegendBottom, false);
         }
 

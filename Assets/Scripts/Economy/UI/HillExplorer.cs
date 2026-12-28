@@ -209,7 +209,8 @@ namespace Why.Economy.UI
             {
                 int person=EconomyState.Person;
                 details.text="Simulated person #"+person+" · "+source.Year+"\nBalances come from the simulation; motives are assumed.\nA what-if for the group does not change this person's past.";
-                items.Add(("See inside their mind",EnterMind));
+                // a child's mind is not drawn
+                if(LandService.Model.Lives.TryGet(person,source.Year,out PersonYear now)&&now.Adult)items.Add(("See inside their mind",EnterMind));
                 var p=LandService.Population.Sim.People[person];
                 if(p.Mother>=0){int id=p.Mother;items.Add(("Mother: person #"+id,()=>VisitFamily(id)));}
                 if(p.Father>=0){int id=p.Father;items.Add(("Father: person #"+id,()=>VisitFamily(id)));}

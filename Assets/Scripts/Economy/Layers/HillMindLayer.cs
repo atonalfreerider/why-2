@@ -7,6 +7,7 @@ using Why.Economy.Draw;
 using Why.Economy.Emphasis;
 using Why.Economy.Land;
 using Why.Economy.Model;
+using Why.Economy.UI;
 
 namespace Why.Economy.Layers
 {
@@ -16,7 +17,8 @@ namespace Why.Economy.Layers
     /// cut plates from the brow as broad as the share; what they fear presses from behind, five blades in ice as large as
     /// theirs. Half the mind belongs to each pole, as fear has of the motive (the only place where the shards take these
     /// two colours). Money comes in at the nape as a flat stream and runs on under the chin (spent); what is saved bends
-    /// down at the neck, in gold, to the pile of what they own; what is borrowed comes from ahead, in rose. Two piles of
+    /// down at the neck, in gold, to the pile of what they own; what they take out of it comes up the same way, and what is
+    /// borrowed comes from ahead, in rose. Two piles of
     /// plates on one scale say what is owned and owed.
     /// <para>The picture is laid out in the pixels of a 1920 x 1080 screen (upright: 1080 x 2160) on a stage that faces the
     /// view's pose, fitted beside the tour's card when that is up. Nothing is built while the view is closed; while it is
@@ -73,7 +75,7 @@ namespace Why.Economy.Layers
         static readonly Layout Tall = new Layout
         {
             Size = P(1080, 2160), Title = P(540, 455), Small = P(540, 500), TitleWide = 1030, SentenceWide = 1030,
-            FearHead = P(170, 512), WantHead = P(905, 512),
+            FearHead = P(119, 512), WantHead = P(955, 512),
             Head = P(535, 1055), HeadHigh = 390, Bowl = .9f, Blade = .9f, Words = 1,
             Want = new[] { P(930, 985), P(950, 850), P(840, 1100), P(905, 715), P(775, 640) },
             Tip = new[] { P(378, 940), P(420, 705), P(386, 982), P(392, 790), P(418, 1050) },
@@ -173,6 +175,7 @@ namespace Why.Economy.Layers
         // what the picture was made from
         LandSnapshot seenLand;
         int seenPerson = -2, seenPlayer = -2, seenRevision = -2, iceShown = -1;
+        bool seenFront;
         float seenAlpha = -1;
         int hover = -1, hoverShown = -2, lastEvent = -1, event_ = -1;
 
@@ -200,9 +203,12 @@ namespace Why.Economy.Layers
             cam = rig.Cam;
 
             int revision = PlayerMindProgram.Active?.Revision ?? -1;
-            if (snapshot != seenLand || seenPerson != EconomyState.Person || seenPlayer != EconomyState.SelectedPlayer || seenRevision != revision)
+            PlayerPanel.TrackFront();
+            bool front = PlayerPanel.Covers;
+            if (snapshot != seenLand || seenPerson != EconomyState.Person || seenPlayer != EconomyState.SelectedPlayer || seenFront != front || seenRevision != revision)
             {
                 seenLand = snapshot;
+                seenFront = front;
                 seenPerson = EconomyState.Person;
                 seenPlayer = EconomyState.SelectedPlayer;
                 seenRevision = revision;
@@ -259,20 +265,21 @@ namespace Why.Economy.Layers
         {
             var lives = LandService.Model.Lives;
             var players = snapshot.Players.Players;
-            MindState m = EconomyState.Person >= 0 ? MindState.Of(lives, EconomyState.Person, snapshot.Year) : null;
+            // a person and a group are both picked: the one picked last, as their two cards stand
+            MindState m = EconomyState.Person >= 0 && !PlayerPanel.Covers ? MindState.Of(lives, EconomyState.Person, snapshot.Year) : null;
             bool running = false;
             int player = -1;
             if (m != null) m.Title = "Synthetic person #" + EconomyState.Person + ", " + snapshot.Year;
             else
             {
-                int index = Mathf.Clamp(EconomyState.SelectedPlayer >= 0 ? EconomyState.SelectedPlayer : Followed(snapshot), 0, players.Length - 1);
+                int index = Mathf.Clamp(Group(snapshot), 0, players.Length - 1);
                 Player p = players[index];
                 var scenario = PlayerMindProgram.Active;
                 var state = scenario != null && scenario.Players.Length == players.Length ? scenario.Players[index] : null;
                 m = MindState.Of(lives, p, snapshot.Year, state);
                 running = state != null && scenario.Steps > 0;
                 // a fear or a reason tried but not yet run is already not what was measured
-                bool tried = running || state != null && (Mathf.Abs(state.Fear - p.Fear) > .001f || Mathf.Abs(state.Reason - p.Reason) > .001f);
+                bool tried = state != null && scenario.Tried(index);
                 m.Title = Who(p) + ", " + (tried ? "what if, " : "") + (running ? scenario.Year : snapshot.Year).ToString(CultureInfo.InvariantCulture);
                 player = index;
             }
@@ -287,7 +294,8 @@ namespace Why.Economy.Layers
 
             to[10] = m.FearShare;
             to[11] = m.Spend;
-            to[12] = m.Save;
+            // below zero: it comes out of the pile
+            to[12] = m.Save - m.Draw;
             to[13] = m.Borrow;
             // while the same group's scenario runs, a plate keeps its worth: a second pile stands beside the first
             double most = Math.Max(m.Assets, m.Debt), per = PerPlate(most);
@@ -303,25 +311,28 @@ namespace Why.Economy.Layers
 
             title.text = m.Title;
             Fit(title, 32, layout ?? Wide);
-            small.text = "reason " + Of100(m.Reason) + " · the future " + Of100(m.Future) + " · dreams " + Of100(m.Fantasy) + ", of 100";
+            small.text = "reason ≈" + Of100(m.Reason) + " · the future ≈" + Of100(m.Future) + " · dreams ≈" + Of100(m.Fantasy) + ", of 100";
             Drives.Parts(m, parts);
             for (int k = 0; k < 10; k++) item[k].text = Drives.Word(k >= 5, k % 5) + " " + parts[k].ToString(CultureInfo.InvariantCulture);
-            spends.text = "Spends " + Money(m, m.Spending) + " a year";
-            saves.text = m.Saving <= 0 ? "" : (paysBack ? "Pays back " : "Saves ") + Money(m, m.Saving);
-            borrows.text = m.Saving >= 0 ? "" : "Borrows " + Money(m, -m.Saving);
-            owns.text = "Owns " + Money(m, m.Assets);
-            owes.text = "Owes " + Money(m, m.Debt);
+            spends.text = "Spends ≈" + Money(m, m.Spending) + " a year";
+            borrows.text = m.Borrowed > 0 ? "Borrows ≈" + Money(m, m.Borrowed) : "";
+            owns.text = "Owns ≈" + Money(m, m.Assets);
+            owes.text = "Owes ≈" + Money(m, m.Debt);
             unit.text = most > 0 ? "one plate is " + Money(m, per) : "";
             if (layout != null) PlaceWords();
             hoverShown = -2;
         }
 
-        /// <summary>The group of the person the person views follow, chosen as they choose them.</summary>
+        /// <summary>The group this view and the scenario's panel speak of: the one picked, else that of the person the person views follow.</summary>
+        internal static int Group(LandSnapshot snapshot) => EconomyState.SelectedPlayer >= 0 ? EconomyState.SelectedPlayer : Followed(snapshot);
+
+        /// <summary>The group of the person picked (of a child: that of the household it lives in), else of the one the person views follow.</summary>
         static int Followed(LandSnapshot snapshot)
         {
-            int person = PersonLife.Choose(LandService.Model?.Lives, snapshot.Year, EconomyState.Person, out _);
             var of = snapshot.Players.PlayerOfPerson;
-            return person >= 0 && of != null && person < of.Length ? of[person] : 0;
+            int Of(int person) => person >= 0 && of != null && person < of.Length ? of[person] : -1;
+            int group = Of(EconomyState.Person);
+            return group >= 0 ? group : Mathf.Max(0, Of(PersonLife.Choose(LandService.Model?.Lives, snapshot.Year, -1, out _)));
         }
 
         /// <summary>Who a group is, in words: "Public servants in health care &amp; social assistance".</summary>
@@ -393,7 +404,7 @@ namespace Why.Economy.Layers
             title = stage.Label("Who", 32, Words, TextAlignmentOptions.Center);
             small = stage.Label("Reason", 23, Grey, TextAlignmentOptions.Center);
             what = stage.Label("What the numbers are", 21, Grey, TextAlignmentOptions.Center);
-            what.text = "wants and fears: parts of 100 of what moves them";
+            what.text = "wants and fears in parts of 100: by our model, not measured";
             sentence = stage.Label("Sentence", 22, Words, TextAlignmentOptions.Top);
             sentence.textWrappingMode = TextWrappingModes.Normal;
             sentence.rectTransform.pivot = new Vector2(.5f, 1);
@@ -485,6 +496,10 @@ namespace Why.Economy.Layers
 
         void PlaceWords()
         {
+            // upright there is little room between the pile and what is spent
+            if (mind != null)
+                saves.text = mind.Saving > 0 ? (paysBack ? "Pays back" : "Saves") + (layout == Tall ? "\n≈" : " ≈") + Money(mind, mind.Saving) :
+                    mind.Drawn > 0 ? "From savings\n≈" + Money(mind, mind.Drawn) : "";
             Put(title, layout.Title);
             Put(small, layout.Small);
             Put(what, layout.Small + new Vector2(0, 30));
@@ -678,8 +693,10 @@ namespace Why.Economy.Layers
             savedWay[3] = new Vector2(Mathf.Lerp(savedWay[2].x, onTop.x, .7f), Mathf.Min(onTop.y - 26, savedWay[2].y + 16));
             savedWay[4] = onTop;
             Sample(savedWay);
+            // taken out of what they own: the same way up, a strand at least where there is any
+            if (save < 0) Array.Reverse(path);
             cut.Fill = .35f;
-            Strands(w * save, 0, Gold, 0);
+            Strands(save < -.0005f ? Mathf.Max(5, -w * save) : w * save, 0, Gold, 0);
             cut.Fill = .1f;
             // borrowed: from ahead, a strand at least where there is any
             Array.Copy(layout.Borrowed, savedWay, savedWay.Length);

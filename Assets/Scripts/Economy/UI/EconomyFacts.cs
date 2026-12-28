@@ -844,10 +844,10 @@ namespace Why.Economy.UI
             double inflow = p.Wages + p.Business + p.Capital + p.Transfers + borrow;
             double outflow = p.Taxes + Spending + Math.Max(0, p.Saving);
             Identity = "in " + M(inflow) + " = spending " + M(Spending) + (p.Saving > 0 ? " + saving " + M(p.Saving) : "") + " + taxes " +
-                       M(p.Taxes) + (borrow > 0 ? " (borrowing " + M(borrow) + " of it)" : "") + Dot + "gap " +
+                       M(p.Taxes) + (borrow > 0 ? " (" + M(borrow) + " of it from savings and loans)" : "") + Dot + "gap " +
                        Land.LandFacts.Money(Math.Abs(inflow - outflow) < 0.05 ? 0 : inflow - outflow);
             double adults = Math.Max(1, p.Adults.Length * 1e5);
-            Balance = (p.Saving >= 0 ? "Saves " + M(p.Saving) : "Borrows " + M(-p.Saving)) + Dot + "wealth " + M(p.Wealth) + " ($" +
+            Balance = (p.Saving >= 0 ? "Saves " + M(p.Saving) : "Spends " + M(-p.Saving) + " more than comes in") + Dot + "wealth " + M(p.Wealth) + " ($" +
                       Thousands(p.Wealth * 1e9 / adults) + " per adult)" + Dot + "debt " + M(p.Debt);
         }
 
@@ -907,13 +907,10 @@ namespace Why.Economy.UI
                 return count>0?(float)(value/count):0;
             }
 
-            // the strongest desires and fears, as the group's mind is drawn
+            // the strongest desires and fears of the measured year, as all of this card; what "What if?" tries stands only in the picture
             if (lives != null && lives.Ready)
             {
-                var scenario = PlayerMindProgram.Active;
-                int index = Array.IndexOf(all, p);
-                var state = scenario != null && index >= 0 && scenario.Players.Length == all.Length ? scenario.Players[index] : null;
-                MindState mind = MindState.Of(lives, p, year, state);
+                MindState mind = MindState.Of(lives, p, year, null);
                 Wants = Drives.Top(mind, false, PersonFacts.TopDrives);
                 Fears = Drives.Top(mind, true, PersonFacts.TopDrives);
             }

@@ -80,7 +80,10 @@ namespace Why.Economy.Layers
         int version = -1, shardsFor = -1, takenCount;
         int[] shards;
         float fear, nextLook, nextPanels, panelsAt;
+        /// <summary>How much of the lines, blades and words is there: they come when the camera stands, and go before it moves on.</summary>
+        float come;
         readonly Vector2[] seenAt = new Vector2[3], sizes = new Vector2[MostNames + 3];
+        readonly bool[] stands = new bool[MostNames];
         bool laid;
         Rect seenCard, held;
         Vector2 seenScreen;
@@ -100,7 +103,12 @@ namespace Why.Economy.Layers
                 if (content == null || !content.activeSelf) return;
                 // on the way out it fades, down to what the game of encounters keeps of the head (the table's .22), and is not
                 // laid out anew
-                if (head != null && EconomyEmphasis.Get(HeadKey) > .25f) Looks(rig.Cam);
+                if (head != null && EconomyEmphasis.Get(HeadKey) > .25f)
+                {
+                    come = Mathf.MoveTowards(come, 0, GraphTime.Delta * 10);
+                    Looks(rig.Cam);
+                    head.Tick();
+                }
                 else content.SetActive(false);
                 return;
             }
@@ -116,6 +124,8 @@ namespace Why.Economy.Layers
             if (content == null) return;
             content.SetActive(true);
             Camera cam = rig.Cam;
+            // on a flight the head runs away from what is laid out round it: that waits until the camera stands
+            come = Mathf.MoveTowards(come, rig.Flying ? 0 : 1, GraphTime.Delta * (rig.Flying ? 10 : 4));
             float pixel = Looks(cam);
             Rect card = default;
             var director = DirectorMode.Current;
@@ -145,7 +155,8 @@ namespace Why.Economy.Layers
                 if (moved) seenAt[i] = at;
             }
 
-            if (moved)
+            if (moved && come <= 0) laid = false;
+            else if (moved)
             {
                 laid = true;
                 seenCard = card;
@@ -170,14 +181,15 @@ namespace Why.Economy.Layers
         /// <summary>What is drawn, as much of it as the view has, before the camera; the overlay's pixel.</summary>
         float Looks(Camera cam)
         {
-            float alpha = EconomyEmphasis.Get(HeadKey), pulls = EconomyEmphasis.Get(LineKey), words = Mathf.Min(alpha, pulls);
+            float alpha = EconomyEmphasis.Get(HeadKey), pulls = EconomyEmphasis.Get(LineKey), words = Mathf.Min(alpha, pulls) * come;
             head.Alpha = alpha;
-            if (lines != null) EconomyEmphasis.Apply(lines, LineKey);
 
             float far = 600, tall = far * Mathf.Tan(cam.fieldOfView * .5f * Mathf.Deg2Rad);
             veil.At.SetPositionAndRotation(cam.transform.position + cam.transform.forward * far, cam.transform.rotation);
             veil.At.localScale = new Vector3(tall * Mathf.Max(1, cam.aspect) / 2.5f, tall / 2.5f, 1);
             veil.Look(pulls, 1, Cut.Undimmed);
+            pulls *= come;
+            if (lines != null) EconomyEmphasis.Set(lines, pulls);
 
             float pixel = Mathf.Max(.2f, Mathf.Min(Screen.width, Screen.height) / 1080f);
             over.Over(cam, 2, pixel);
@@ -227,6 +239,10 @@ namespace Why.Economy.Layers
 
             Vector3 MarketOf(int i) => i >= 0 && i < land.Hills.Length ? land.Market(i) : land.ValleyFloor(.4f, place.z - 6);
 
+            // the same whole parts as on the person's card and in "Inside one decision"
+            var part = new int[10];
+            Drives.Parts(mind, part);
+            string Named(bool fear, int k) => Drives.Word(fear, k) + " " + part[(fear ? 5 : 0) + k].ToString(System.Globalization.CultureInfo.InvariantCulture);
             var wants = new List<Way>();
             var fears = new List<Way>();
             var incomes = new List<Way>();
@@ -243,7 +259,7 @@ namespace Why.Economy.Layers
             for (int k = 0; k < 5; k++)
             {
                 float w = Drives.Share(mind, false, k);
-                if (w >= .015f) Add(Wanted, Market(DesireMarkets[k]), Rose, 1 + 22 * w, Drives.Word(false, k) + " " + Of100(w), RoseWords, w, wants);
+                if (w >= .015f) Add(Wanted, Market(DesireMarkets[k]), Rose, 1 + 22 * w, Named(false, k), RoseWords, w, wants);
             }
 
             // fears: ice, from where each threatens to the back of the head
@@ -253,7 +269,7 @@ namespace Why.Economy.Layers
                 float w = Drives.Share(mind, true, k);
                 if (w < .015f) continue;
                 Vector3 from = k == 0 ? employed ? MarketOf(now.Industry) + Vector3.up * 1.6f : land.ValleyFloor(0, place.z - 4) : Market(FearMarkets[k]);
-                Add(Feared, from, Ice, 1 + 16 * w, Drives.Word(true, k) + " " + Of100(w), IceWords, w, fears);
+                Add(Feared, from, Ice, 1 + 16 * w, Named(true, k), IceWords, w, fears);
             }
 
             // debt arrives from the future (spending drawn on income not yet earned); a thin buffer is the valley below
@@ -291,7 +307,8 @@ namespace Why.Economy.Layers
                 Vector3 from = new Vector3(place.x, HillLandscape.Bedrock, place.z);
                 foreach (var p in HillFoundationLayer.Pillars)
                     if (p.Name == pillar) from = p.Base;
-                Income(from, Steel, Grey, now.Transfers / income, (now.SocialSecurity > 0 ? "Social Security " : "Government ") + PersonLife.Money(now.Transfers));
+                // all of it: pension, health care and other help
+                Income(from, Steel, Grey, now.Transfers / income, "From the state " + PersonLife.Money(now.Transfers));
             }
 
             if (now.CapitalIncome > 100)
@@ -358,9 +375,10 @@ namespace Why.Economy.Layers
                 if (i < named.Count) name[i].color = named[i].Words;
             }
 
-            string who = "Synthetic person #" + life.Person + ", " + (int)now.Age + " years old";
+            string who = "Synthetic person #" + life.Person + ", " + (int)now.Age + " years old, by our model";
             string money = "takes home " + PersonLife.Money(now.Disposable) + " · spends " + PersonLife.Money(now.Spending) +
-                           (now.Saving >= 0 ? " · saves " + PersonLife.Money(now.Saving) : " · borrows " + PersonLife.Money(-now.Saving));
+                           (now.Saving >= 0 ? " · saves " + PersonLife.Money(now.Saving) : "") +
+                           (mind.Drawn > 0 ? " · from savings " + PersonLife.Money(mind.Drawn) : "") + (mind.Borrowed > 0 ? " · borrows " + PersonLife.Money(mind.Borrowed) : "");
             string memory = "owns " + PersonLife.Money(Math.Max(0, now.Wealth + now.Debt)) + " · owes " + PersonLife.Money(now.Debt);
             string[] said = { who, money, memory };
             for (int i = 0; i < own.Length; i++)
@@ -369,6 +387,7 @@ namespace Why.Economy.Layers
                 own[i].text = said[i];
             }
 
+            come = 0;
             foreach (var t in name) t.transform.localRotation = Quaternion.identity;
             panelsAt = -1;
             nextPanels = 0;
@@ -376,8 +395,6 @@ namespace Why.Economy.Layers
             for (int i = 0; i < own.Length; i++) sizes[MostNames + i] = own[i].GetPreferredValues(own[i].text);
             laid = false;
         }
-
-        static string Of100(float share) => Mathf.RoundToInt(100 * share).ToString(System.Globalization.CultureInfo.InvariantCulture);
 
         /// <summary>The employer: the nearest named firm seat on the industry's hill, else its market.</summary>
         Vector3 Employer(HillLandscape land, int industry, Vector3 place)
@@ -591,13 +608,25 @@ namespace Why.Economy.Layers
                 high = Vector2.Max(high, at);
             }
 
-            if (low.x > high.x) low = high = screen * .5f;
             Rect of = Rect.MinMaxRect(low.x - 8, low.y - 8, high.x + 8, high.y + 8);
 
             // the roots lie just inside the outline: the head is drawn over the lines, so they come out from under it
-            Seen(cam, transform.InverseTransformPoint(head.World(shape.Brow)), pixel, out Vector2 brow);
-            Seen(cam, transform.InverseTransformPoint(head.World(new Vector3(0, .12f, -.095f))), pixel, out Vector2 back);
-            Seen(cam, transform.InverseTransformPoint(head.World(new Vector3(0, shape.Foot + .04f, -.035f))), pixel, out Vector2 nape);
+            bool ahead = Seen(cam, transform.InverseTransformPoint(head.World(shape.Brow)), pixel, out Vector2 brow) &
+                         Seen(cam, transform.InverseTransformPoint(head.World(new Vector3(0, .12f, -.095f))), pixel, out Vector2 back) &
+                         Seen(cam, transform.InverseTransformPoint(head.World(new Vector3(0, shape.Foot + .04f, -.035f))), pixel, out Vector2 nape);
+            // lines, blades and words belong to a head: while it is behind the camera or beside the picture there are none
+            bool there = ahead && of.Overlaps(new Rect(0, 0, screen.x, screen.y));
+            if (lines != null) lines.gameObject.SetActive(there);
+            plate.Shown = there;
+            for (int i = 0; i < own.Length; i++) own[i].gameObject.SetActive(there);
+            Array.Clear(stands, 0, stands.Length);
+            if (!there)
+            {
+                for (int i = 0; i < MostThreats; i++) blade[i].Shown = false;
+                for (int i = 0; i < MostNames; i++) name[i].gameObject.SetActive(false);
+                return;
+            }
+
             float face = brow.x >= back.x ? 1 : -1;
             float longer = tall ? Long * .9f : Long;
             Fan(cam, pixel, screen, Wanted, brow + new Vector2(-9 * face, 2), face, 62, -24, longer);
@@ -658,11 +687,14 @@ namespace Why.Economy.Layers
                     placed = Free(box, screen) && !Crossed(box);
                 }
 
-                name[slot].gameObject.SetActive(placed);
+                stands[slot] = placed;
                 if (!placed) continue;
                 Take(box);
                 name[slot].transform.localPosition = ScreenStage.V(box.center);
             }
+
+            // a name whose line does not reach the picture has no place
+            for (int i = 0; i < MostNames; i++) name[i].gameObject.SetActive(stands[i]);
 
             // who they are: under the chin where no line runs, or else lower, or beside the head
             float wide = 0;

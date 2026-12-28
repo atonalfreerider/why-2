@@ -42,9 +42,6 @@ namespace Why.Economy.Model
         public int Round { get; private set; }
         public int Matches { get; private set; }
         public int Total { get; private set; }
-        /// <summary>The person's payoff points over the matches, against mutual defection (P a round with everyone).</summary>
-        public double Points { get; private set; }
-        public double Dividend { get; private set; }
         /// <summary>Whether the slip is one mistake in a peace: both cooperated with each other in the round before it.</summary>
         public readonly bool Mistake;
         readonly int seed;
@@ -59,7 +56,6 @@ namespace Why.Economy.Model
             for (int r = 0; r < SlipRound; r++) Step();
             Seat slip = seats[SlipSeat];
             Mistake = slip.MyMoves[SlipRound - 1] == PdMove.Cooperate && slip.TheirMoves[SlipRound - 1] == PdMove.Cooperate;
-            Points = Dividend = 0;
             Total = 0;
             Reset();
         }
@@ -127,7 +123,6 @@ namespace Why.Economy.Model
                 float a = Pay.Pay(mine, theirs), b = Pay.Pay(theirs, mine);
                 s.Mine.Record(mine, theirs, a); s.Theirs.Record(theirs, mine, b);
                 s.MyMoves.Add(mine); s.TheirMoves.Add(theirs); s.MyScore += a; s.TheirScore += b;
-                Points += a; Dividend += a - Pay.P;
             }
             Round++; Total++;
         }

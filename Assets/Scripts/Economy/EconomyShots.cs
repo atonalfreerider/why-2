@@ -58,7 +58,7 @@ namespace Why.Economy
                 case "reason":
                     var program = Model.PlayerMindProgram.Active;
                     if (program == null) return true;
-                    int at = Mathf.Clamp(EconomyState.SelectedPlayer, 0, program.Players.Length - 1);
+                    int at = Mathf.Clamp(Layers.HillMindLayer.Group(LandService.Current), 0, program.Players.Length - 1);
                     var p = program.Players[at];
                     if (key == "fear") p.Fear = Mathf.Clamp01(p.Fear + N(v));
                     else p.Reason = Mathf.Clamp01(p.Reason + N(v));

@@ -24,7 +24,7 @@ namespace Why.Personal
             public CanvasGroup Group;
             public Rect At;
             public bool On;
-            /// <summary>For those a root leads to: the hairline to the root, where the name has no room beside it.</summary>
+            /// <summary>The hairline to the thing named, where the name has no room beside it: to a gate, or to a root.</summary>
             public RectTransform Lead;
         }
 
@@ -78,14 +78,12 @@ namespace Why.Personal
                 names[i] = Make("Name " + i, NameSize, FrontierUi.Bright);
                 names[i].Text.text = places[i].name;
                 names[i].Word.text = places[i].word;
+                Lead(names[i]);
                 if (places[i].tie < 0.6f || string.IsNullOrEmpty(places[i].who)) continue;
                 who[i] = Make("Who " + i, WordSize, Color.Lerp(Pale, Color.white, 0.35f));
                 who[i].Text.text = places[i].who;
                 who[i].Word.text = "";
-                who[i].Lead = UiFactory.Rect(who[i].Rect, "Lead");
-                Image line = who[i].Lead.gameObject.AddComponent<Image>();
-                line.color = new Color(Pale.r, Pale.g, Pale.b, 0.6f);
-                line.raycastTarget = false;
+                Lead(who[i]);
             }
 
             held = FrontierUi.Bare(HudKit.Line(page, "Held", "held by others", WordSize, Color.Lerp(FrontierUi.Quiet, new Color(0.45f, 0.58f, 0.8f), 0.5f),
@@ -96,6 +94,14 @@ namespace Why.Personal
             tip.Rect.gameObject.SetActive(false);
             card = new NarrowCard((RectTransform)canvas.transform, () => pick(-1), () => version = -1);
             Shown = false;
+        }
+
+        static void Lead(Name n)
+        {
+            n.Lead = UiFactory.Rect(n.Rect, "Lead");
+            Image line = n.Lead.gameObject.AddComponent<Image>();
+            line.color = new Color(Pale.r, Pale.g, Pale.b, 0.6f);
+            line.raycastTarget = false;
         }
 
         Name Make(string id, float size_, Color color)
@@ -546,6 +552,12 @@ namespace Why.Personal
                 if (who[i] != null) LayWho(cam, scale, i);
             }
 
+            // once every word has its place: a hairline from a gate to its name, where the two stand apart
+            for (int i = 0; i < shape.Count; i++)
+            {
+                if (names[i] != null && names[i].On) Tie(cam, scale, i);
+            }
+
             for (int i = 0; i < shape.Count; i++)
             {
                 if (names[i] != null) offset[i] = names[i].At.position - Anchor(cam, scale, i, false);
@@ -652,6 +664,28 @@ namespace Why.Personal
             float off = best.x + w / 2 - foot.x;
             Align(n, off > w * 0.25f ? 0 : off < -w * 0.25f ? 1 : 0.5f);
             Keep(n, best);
+        }
+
+        /// <summary>
+        /// A name with room between it and its gate is tied to it, unless the line would run through another word. Upright the names stand in
+        /// columns under the ring, where such lines would cross one another: there a name keeps only the side of its gate.
+        /// </summary>
+        void Tie(Camera cam, float scale, int i)
+        {
+            Name n = names[i];
+            // half way in from the mouth to where it is narrowest: there the two walls of this gate stand on either side
+            Vector2 gate = Vector2.Lerp(Project(cam, scale, NarrowShape.Polar(NarrowShape.Outer, shape.At[i], LifeDesk.Ground)), Project(cam, scale, shape.ThroatAt(i)), 0.5f);
+            Vector2 from = new Vector2(Mathf.Clamp(gate.x, n.At.xMin, n.At.xMax), Mathf.Clamp(gate.y, n.At.yMin, n.At.yMax));
+            float apart = (gate - from).magnitude;
+            bool tie = size.y <= size.x && apart > 30;
+            for (float s = 6; tie && s < apart; s += 6)
+            {
+                Vector2 p = Vector2.Lerp(from, gate, s / apart);
+                foreach (Rect t in taken) tie &= t == n.At || !t.Contains(p);
+            }
+
+            n.Lead.gameObject.SetActive(tie);
+            if (tie) LifeBits.Line(n.Lead, Vector2.Lerp(from, gate, 5 / apart) - n.At.position, gate - n.At.position, 1.5f);
         }
 
         void Keep(Name n, Vector2 at)

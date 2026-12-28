@@ -52,6 +52,9 @@ namespace Why.Frontier
         RectTransform canvas, foot, block, column, links, keep;
         UiFade footFade, blockFade, columnFade, linksFade;
         FrontierWord open, way, before, after, leave;
+
+        /// <summary>How high from the foot of the canvas the words at the right reach on a wide screen, whether they stand there yet or not.</summary>
+        internal static float FootTop { get; private set; }
         TextMeshProUGUI called, side, pace, moat, count, title, number;
         RectTransform sideMark;
         readonly RectTransform[] sides = new RectTransform[3];
@@ -704,34 +707,48 @@ namespace Why.Frontier
             for (int i = 0; i < sides.Length; i++) sides[i].Place(new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(x + 6 + 15 * i, -y), new Vector2(12, 12));
             open.Place(x + Marks, y);
             way.Place(upright ? m : size.x - m - way.Fit(), y - 27);
+            FootTop = upright ? 0 : size.y - y + 27 + 14;
         }
 
-        /// <summary>Beside each other, with room between; who does not fit stays away, and the heading with them if nobody does.</summary>
-        static bool Along(Whose w, float x, float y, float end)
+        /// <summary>
+        /// Beside each other, with room between, and how many lines that took: none if nobody fits, and then the heading stays away too.
+        /// Who does not fit goes to a next line, so far below, where there may be more than one; else stays away.
+        /// </summary>
+        static int Along(Whose w, float x, float y, float end, float next = 0)
         {
-            if (!w.Head.gameObject.activeSelf) return false;
+            if (!w.Head.gameObject.activeSelf) return 0;
             float wide = Mathf.Max(42, HudKit.Measure(w.Head, w.Head.text).x);
             HudKit.PlaceTopLeft(w.Head.rectTransform, x, y - 13, new Vector2(wide + 2, 26));
             x += wide + 12;
-            bool any = false;
+            float from = x;
+            int lines = 0;
             foreach (FrontierWord n in w.Names)
             {
                 if (!n.Rect.gameObject.activeSelf) continue;
                 n.Text.fontSize = 15;
                 float to = n.Place(x, y);
-                if (!any && to > end)
+                if (lines > 0 && to > end && next > 0)
+                {
+                    lines++;
+                    y += next;
+                    to = n.Place(from, y);
+                }
+                else if (lines == 0 && to > end)
                 {
                     n.Text.fontSize = FrontierUi.Small;
                     to = n.Place(x, y);
                 }
 
-                if (to > end + (any ? 0 : 10)) n.Show(false);
-                else any = true;
-                x = to + 20;
+                if (to > end + (lines > 0 ? 0 : 10)) n.Show(false);
+                else
+                {
+                    lines = Mathf.Max(lines, 1);
+                    x = to + 20;
+                }
             }
 
-            if (!any) w.Head.gameObject.SetActive(false);
-            return any;
+            if (lines == 0) w.Head.gameObject.SetActive(false);
+            return lines;
         }
 
         void LayWide(Vector2 at)

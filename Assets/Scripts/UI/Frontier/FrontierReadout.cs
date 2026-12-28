@@ -98,10 +98,6 @@ namespace Why.UI
         /// <summary>What stands there once the first words have been read: who is gold.</summary>
         static readonly string Colors = Gold + " owns most,\nor is watched by millions.";
 
-        /// <summary>The same two on a phone while a card lies over the ruler and its ring: no hand is asked for what cannot be seen.</summary>
-        static readonly string FirstUnder = First.Substring(0, First.IndexOf("<b>", System.StringComparison.Ordinal) - 1),
-            ColorsUnder = Colors.Substring(0, Colors.IndexOf("<b>", System.StringComparison.Ordinal) - 1);
-
         /// <summary>So long the first words stand alone.</summary>
         const float FirstSeconds = 6f;
 
@@ -450,7 +446,6 @@ namespace Why.UI
         {
             string now = Words(out Action act);
             if (now == First && opened > FirstSeconds) now = Colors;
-            if (portrait && carded) now = now == First ? FirstUnder : now == Colors ? ColorsUnder : now;
             if (now != wanted)
             {
                 wanted = now;

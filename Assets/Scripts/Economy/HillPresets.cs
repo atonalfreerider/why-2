@@ -42,8 +42,8 @@ namespace Why.Economy
             Add("foundation", "Government, the bedrock", "Federal spending as the bedrock under every hill, in layers by what it pays for; taxes flow in, and programs flow out to people.", KeyCode.Alpha9, new Vector3(100, -6, crest - 16), 168, 9, 205);
             Add("companies", "Companies live and die", "Each line is a company's life on its industry's ridge, rising with its market value; × marks a failure, ○ a takeover.", KeyCode.Alpha0, new Vector3(95, 16, axis - 78), 104, 14, 235);
             Add("social", "Attention above capital", "The most-followed Americans (followers across platforms, 2025) float above the economy, placed by who follows whom on Instagram.", KeyCode.None, new Vector3(95, 70, crest - 10), 150, 18, 175);
-            Add("roots", "Industries depend on each other", "Lines under the hills join each industry to the ones it buys from; the wider the line, the more money a year.", KeyCode.None, new Vector3(100, 10, crest - 16), 150, 34, 190);
-            Add("betrayal", "One betrayal", "One group cheats a partner that trusted it. Play the rounds: lines turn rose where others strike back and blue again where they forgive.", KeyCode.None, new Vector3(90, 20, crest - 14), 150, 46, 150);
+            Add("roots", "Industries depend on each other", "Roads join the industries that buy the most from one another; the wider the road, the more money a year.", KeyCode.None, new Vector3(100, 10, crest - 16), 150, 34, 190);
+            Add("betrayal", "One betrayal", "One group cheats a partner that trusted it. Play the rounds: roads turn rose where others strike back and blue again where they forgive.", KeyCode.None, new Vector3(90, 20, crest - 14), 150, 46, 150);
             // Aimed high enough that today's crest, outlined over 1972's (HillWaveLayer), stays below the title: its tech end,
             // highest and furthest up the hillside, stands about 150 px down at 1920x1080, right of the What if? chip (aimed 10
             // units lower, it stood behind the title). From 190 units the comparison's labels keep the size they were made for.
@@ -285,43 +285,10 @@ namespace Why.Economy
         public static readonly Color White = new Color(1f, .97f, .92f), Amber = new Color(1f, .80f, .52f);
 
         /// <summary>The key of a view, or null for the views of the whole wave (the legend's own key); the present's carries its
-        /// year's area scale (HillPresentLayer), and the landscape's is the legend's own with a line on its fences
-        /// (<see cref="LandscapeKey"/>).</summary>
+        /// year's area scale (HillPresentLayer).</summary>
         public static ViewKey Key(string id) => id == HillSweepLayer.View && HillSweepLayer.On ? HillSweepLayer.Key :
             id == HillPresentLayer.View ? HillPresentLayer.Key : id == HillAdvantageLayer.View ? HillAdvantageLayer.Key : id == HillHistoryLayer.View ? HillHistoryLayer.Key :
-            id == HillPoliticsLayer.View ? HillPoliticsLayer.Key : id == HillMomentsLayer.View ? LandscapeKey() : id != null && Keys.TryGetValue(id, out ViewKey k) ? k : null;
-
-        /// <summary>
-        /// The line the landscape view's key adds to the wave's own: what its fences are (HillMomentsLayer) and whose judgment
-        /// sets their heights. A rail is dashed where Jev's answer was uncertain (its confidence under 0.15, its probability spread
-        /// over the levels), the history view's word for its walls.
-        /// </summary>
-        const string FencesReading =
-            "Fences: the government's key moments, on the industries Jev (TypeSafe's model) judged each touched at 2 or more of 4, as tall as that score (dashed: uncertain).";
-
-        /// <summary>The landscape view's key with and without the attention cloud's swatch, made at the first call: the
-        /// legend's own swatches name the hills' colours (Why.UI.HudLegend), whose static fields read this class's.</summary>
-        static ViewKey landscapeKey, landscapeKeyNoAttention;
-
-        /// <summary>
-        /// The landscape view's key ("Layers of the economy"): the wave's own, the hills' hues (the attention cloud's swatch only
-        /// where the cloud is drawn, as the legend's own key does) and their grammar, with the fences' line after the ridges'
-        /// (a portrait screen, which shows the first two lines of a reading, reads the same as in the other views of the wave).
-        /// The same object is returned until the cloud comes or goes, so the legend lays it out once.
-        /// </summary>
-        static ViewKey LandscapeKey()
-        {
-            if (AttentionDrawn) return landscapeKey ??= new ViewKey(Why.UI.HudLegend.EconomySwatches, LandscapeReading());
-            return landscapeKeyNoAttention ??= new ViewKey(Why.UI.HudLegend.EconomySwatchesNoAttention, LandscapeReading());
-        }
-
-        /// <summary>The wave's grammar with the fences' line after the ridges' line, or last where that line is not found.</summary>
-        static string LandscapeReading()
-        {
-            string grammar = Why.UI.HudLegend.EconomyGrammar;
-            int ridge = grammar.IndexOf("Each ridge", StringComparison.Ordinal), end = ridge >= 0 ? grammar.IndexOf('\n', ridge) : -1;
-            return end >= 0 ? grammar.Substring(0, end + 1) + FencesReading + grammar.Substring(end) : grammar + "\n" + FencesReading;
-        }
+            id == HillPoliticsLayer.View ? HillPoliticsLayer.Key : id == "society" || id == "betrayal" ? Encounters() : id == "roots" ? SupplyKey() : id != null && Keys.TryGetValue(id, out ViewKey k) ? k : null;
 
         /// <summary>The first year the attention cloud is drawn on the wave: Instagram's, whose follows place its stars (the
         /// cloud's own gate, HillSocialLayer's PlatformYear, is set from it).</summary>
@@ -331,31 +298,51 @@ namespace Why.Economy
         /// in an earlier year of the slider or the replay, where the legend's key leaves the cloud's swatch out.</summary>
         public static bool AttentionDrawn => (HillLandscapeLayer.Current?.Year ?? EconomyState.Year) >= AttentionFirstYear;
 
-        static readonly ViewKey Encounters = new ViewKey(new (string, Color)[] { ("Cooperate", EconomyStyle.Wages), ("Cheat", EconomyStyle.Desire) },
-            "Each line joins two groups of households that keep meeting; its color runs from rose (they cheat each other) to blue (they cooperate). The panel replays the rounds.");
+        /// <summary>The key of the encounters' two views, worded again only when the share its roads carry changes.</summary>
+        static ViewKey Encounters()
+        {
+            var ties = HillLandscapeLayer.Ties;
+            if (encounters == null || ties != encountersOf)
+                encounters = new ViewKey(new (string, Color)[] { ("Cooperate", EconomyStyle.Wages), ("Cheat", EconomyStyle.Desire) },
+                    "Roads join groups on two hills that keep meeting: the wider, the more often; rose where they cheat, blue where they cooperate. " +
+                    "The " + (encountersOf = ties).roads + " widest, " + ties.of100 + " of 100 meetings.");
+            return encounters;
+        }
+        static ViewKey encounters; static (int roads, int of100) encountersOf;
+
+        /// <summary>The key of the supply chains: the count, share and year are the drawn roads' own.</summary>
+        static ViewKey SupplyKey()
+        {
+            var of = HillLandscapeLayer.Supplies;
+            if (supplyKey == null || of != supplyOf)
+                supplyKey = new ViewKey(Array.Empty<(string, Color)>(),
+                    "Roads: the " + of.roads + " widest purchases of one industry from another (US accounts, " + of.year + "), " + of.of100 +
+                    " of 100 dollars; the wider, the more a year. The light runs from buyer to seller.");
+            supplyOf = of;
+            return supplyKey;
+        }
+        static ViewKey supplyKey; static (int roads, int of100, int year) supplyOf;
 
         static readonly Dictionary<string, ViewKey> Keys = new Dictionary<string, ViewKey>
         {
+            [HillMomentsLayer.View] = new ViewKey(new (string, Color)[] { ("Government, the bedrock", EconomyStyle.Government), ("Raw materials", EconomyStyle.Matter) },
+                "Each ridge is an industry, as wide as its share of what the economy produces; the past runs back. Plates: the government's key moments, in the colour of their kind, as high as Jev (an AI model) judged each touched the industry, 2 to 4 (dim: unsure)."),
             ["section"] = new ViewKey(new (string, Color)[] { ("One simulated American life", EconomyStyle.People) },
                 "Each line is a life through time. Where two lines meet, partners join; where a new line starts at a junction, their child is born."),
             ["capture"] = new ViewKey(new (string, Color)[] { ("To owners", EconomyStyle.Capital), ("To wages", EconomyStyle.Wages), ("To taxes", EconomyStyle.Government) },
                 "At each market the dollar splits: gold climbs to a ring over the hill as wide as the owners' share, blue runs back to the workers, steel falls into the bedrock as taxes. Small industries go with their layer. A chosen group: rose is what it pays into the rings, gold what comes back."),
             ["people"] = new ViewKey(new (string, Color)[] { ("Climbed", EconomyStyle.Capital), ("Fell", EconomyStyle.Desire) },
-                "Height: each group's income rank on the hill that pays it; the top 1% float in the clouds. Arrows: where the group's members stood ten years ago. Each moving dot is a fifth of a group."),
+                "Height: each group's income rank on the hill that pays it; the top 1% float above. Roads: each hill's groups that climbed or fell, from where they stood ten years ago; the wider, the more people (simulated)."),
             ["rivers"] = new ViewKey(new (string, Color)[] { ("Spent toward a want", EconomyStyle.Desire), ("Spent away from a fear", EconomyStyle.Fear) },
                 "Each road carries a year of spending from where people live to the market that sells to them; the broader, the more money. Which purchases are driven by fear was judged item by item by an AI model."),
             ["mind"] = new ViewKey(new (string, Color)[] { ("Wants", EconomyStyle.Desire), ("Fears", EconomyStyle.Fear), ("Saved", EconomyStyle.Capital) },
                 "Bowls and blades are as large as their share of the motive. Money comes in at the nape."),
-            ["society"] = Encounters,
-            ["betrayal"] = Encounters,
             ["foundation"] = new ViewKey(new (string, Color)[] { ("Taxes", EconomyStyle.Government), ("Pensions and health", EconomyStyle.Fear), ("Schools, police, roads", EconomyStyle.Wages), ("Interest on the debt", EconomyStyle.Capital) },
                 "The deeper the block, the more the federal government spends. Grey lines up: rules; gold lines down: industries shaping those rules (judged by an AI model)."),
             ["companies"] = new ViewKey(new (string, Color)[] { ("Sells a need", EconomyStyle.Capital), ("Sells a want", EconomyStyle.Desire), ("Sells safety from a fear", EconomyStyle.Fear) },
                 "Each line is one company over time, rising with its market value (compressed scale); its color is what it mostly sells, as judged by an AI model (Jev). × failed · ○ bought."),
             ["social"] = new ViewKey(new (string, Color)[] { ("The most-followed Americans", White), ("Their companies", EconomyStyle.Capital), ("In office", EconomyStyle.Government) },
                 "Size: followers across Instagram, TikTok, YouTube and X (2025). Placed by who follows whom on Instagram. Rings: how many of the 1,139 most-followed accounts follow them. The loop: companies pay platforms, platforms pay creators, people give their attention."),
-            ["roots"] = new ViewKey(Array.Empty<(string, Color)>(),
-                "Lines under the hills: what each industry buys from the others (US accounts, 2024); the wider the line, the more money a year."),
             ["strategy"] = new ViewKey(new (string, Color)[] { ("Suppliers", Amber), ("Workers", EconomyStyle.Wages), ("Investing so as not to fall behind", EconomyStyle.Fear),
                     ("Investing and advertising for new demand", EconomyStyle.Desire), ("Owners", EconomyStyle.Capital), ("Taxes and lobbying", EconomyStyle.Government) },
                 "White arrows: which way the money moves the company, as judged by an AI model (Jev)."),

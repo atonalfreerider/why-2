@@ -29,10 +29,10 @@ namespace Why.Economy.Emphasis
         public const string Other = "*";
 
         /// <summary>
-        /// Every key and its value in each of <see cref="Views"/>. A part whose layer applies it as its markers' or halos'
-        /// intensity (activity.markers, activity.halos) or bakes it into its geometry (activity.trips, activity.trunks)
-        /// keeps doing so; the rest are each renderer's alpha. Keys with a third segment are the states one part's items
-        /// take (a firm's beam at rest, near the camera or chosen): the layer picks the state, the row gives its value.
+        /// Every key and its value in each of <see cref="Views"/>. A layer that draws stones takes the row as how bright they
+        /// stand (activity.markers, activity.halos); the rest are each renderer's alpha. Keys with a third segment are the
+        /// states one part's items take (a company's stone at rest, or .lit when chosen): the layer picks the state, the row
+        /// gives its value.
         /// </summary>
         public static readonly (string Key, float[] Values)[] Rows =
         {
@@ -84,21 +84,20 @@ namespace Why.Economy.Emphasis
             Row("wave.fan",                 .14f,  .35f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
             Row("wave.future",              .12f,  .04f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
             Row("wave.saving",              .12f,  .04f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
-            Row("wave.arrow",               .85f,     0,  .85f,     0,     0,     0,     0,     0,     0,  .85f,     0,     0,     0,  .85f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
+            Row("wave.arrow",               .85f,     0,     0,     0,     0,     0,     0,     0,     0,  .85f,     0,     0,     0,  .85f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
             Row("wave.ghost",                  0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .6f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
             Row("wave.plate",                  1,     0,     1,     0,     1,     0,     0,     1,     1,     1,     0,     0,     1,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
 
             // HillLandscapeLayer.Emphasis by group, with its Tick's rule for the mind view (.035, its own mind 1) and the season's
-            // ties (1 in the encounters' views): roots Roots, rungs Glyphs (the class rungs' legend), towers Towers (its builder is
+            // ties (1 in the encounters' views): roots Roots, towers Towers (its builder is
             // empty today), crown Crown (the owners' crowns and the top 1%'s clouds), family Dots (a selected household's family),
             // investment CapitalFlows, pool Pools, mind Mirages, ties the season's renderer. The followed person's views keep the
             // hills' names and the clouds faintly; the rest steps back. The owners' investment and their pool are a trace under the
             // rivers of desire and fear; in who keeps the money the pool stays (the owners' surplus rises into it) and the
             // investment falling back out of it does not
-            Row("hills.roots",             .055f, .055f,     0,     0,     0,     0, .035f,     0,     0,     0,     0,  .75f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0, .055f),
-            Row("hills.rungs",                 0,     0,     0,     0,   .9f,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
+            Row("hills.roots",             .055f, .055f,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0, .055f),
             Row("hills.towers",             .12f,  .12f,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .12f),
-            Row("hills.crown",               .1f,   .1f,     0,     0,  .35f,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .1f),
+            Row("hills.crown",               .1f,   .1f,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .1f),
             Row("hills.family",                1,     1,     0,     0,     1,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
             Row("hills.investment",            0,     0,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
             Row("hills.pool",                  0,     0,     0,     0,     0,     0, .035f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
@@ -219,12 +218,11 @@ namespace Why.Economy.Emphasis
             Row("present.flows",               0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0),
             Row("present.capital",             0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0),
 
-            // HillMomentsLayer (drawn in the landscape view only, at full alpha; its names show there only): the government's key
-            // moments as fences on the ridges of the industries Jev judged they touched, the walls (fill and pickets) and their
-            // rails. The other views of the wave tell other stories on the same ridges, where a hundred fences would be noise. Last,
-            // so the keys before keep their part ids
-            Row("moments.fences",              0,     0,   .5f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
-            Row("moments.rails",               0,     0,   .6f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
+            // HillMomentsLayer (drawn in the landscape view only): the government's key moments as solid plates across the ridges
+            // of the industries Jev judged they touched, and their names. The other views of the wave tell other stories on the
+            // same ridges. Last, so the keys before keep their part ids
+            Row("moments.plates",              0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
+            Row("moments.names",               0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
 
             // the solid ground of the hills (HillGround): how bright it stands, 0 where a view has none
             Row("wave.land",                   0,     0,     1,   .8f,  .85f,   .7f,     0,   .7f,   .9f,   .9f,  .75f,   .7f,   .7f,     1,   .6f,     0,   .8f,     0,     0,     0,     0,  .85f,  .65f,     1),

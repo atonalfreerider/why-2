@@ -45,6 +45,9 @@ namespace Why.Economy.Draw
             public Vector3 From, To, Colour;
             public double Amount;
             public float Width, Offset;
+            /// <summary>The middle line as it was last cut, for pointing at it (<see cref="Nearest"/>).</summary>
+            public readonly Vector3[] Line = new Vector3[42];
+            public int Plates;
         }
 
         /// <summary>Length of a plate of the broadest road and of a narrow one, the gap between two, and how far a road stays over the ground.</summary>
@@ -87,6 +90,7 @@ namespace Why.Economy.Draw
                 r.Kind = kind;
                 r.From = r.To = r.Colour = Vector3.zero;
                 r.Amount = 0;
+                r.Plates = 0;
                 roads[(pair, kind)] = r;
                 sorted.Add(r);
             }
@@ -196,6 +200,40 @@ namespace Why.Economy.Draw
                 cut.Tri(b1, a1, m, c, end, new Vector3(r1, r1, rm), look.Speed, look.Light);
                 cut.Tri(a1, a0, m, c, edge, new Vector3(r1, r0, rm), look.Speed, look.Light);
             }
+
+            System.Array.Copy(at, r.Line, plates + 1);
+            r.Plates = plates;
+        }
+
+        /// <summary>The drawn road under a point of the screen, as its pair: the one whose middle line passes nearest, within
+        /// <paramref name="within"/> pixels of it; -1 where none does.</summary>
+        public int Nearest(Camera camera, in Why.Economy.Land.LandFrame frame, Vector2 pointer, float within)
+        {
+            int found = -1;
+            for (int i = 0; i < Count && i < sorted.Count; i++)
+            {
+                Road r = sorted[i];
+                Vector3 before = default;
+                for (int k = 0; k <= r.Plates && r.Plates > 0; k++)
+                {
+                    Vector3 here = camera.WorldToScreenPoint(frame.World(r.Line[k]));
+                    if (k > 0 && here.z > 0 && before.z > 0)
+                    {
+                        Vector2 along = (Vector2)here - (Vector2)before;
+                        float t = along.sqrMagnitude > 0 ? Mathf.Clamp01(Vector2.Dot(pointer - (Vector2)before, along) / along.sqrMagnitude) : 0;
+                        float d = Vector2.Distance(pointer, (Vector2)before + along * t);
+                        if (d < within)
+                        {
+                            within = d;
+                            found = r.Pair;
+                        }
+                    }
+
+                    before = here;
+                }
+            }
+
+            return found;
         }
     }
 }

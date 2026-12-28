@@ -60,3 +60,5 @@ Words for the pictures (`Tools/look/README.md`): `lawcard=ID`, `turn=2` (new: th
 Knobs for their own sake; a number outside what the law holds for; colour; a second row of buttons.
 
 ## Answer
+
+Part B built on 28 December 2026: a law with a number is turned on its card by a row of cut plates (keys "," and ".", as the arrows already move time), and what rules here ends in the list of all laws of the time. One search, its finder a class of its own with a test, stands on every view of the clock and of the present; the picture words turn=, lawall= and find= are in Docs/FRONTIER.md, as Tools/look/README.md does not exist.

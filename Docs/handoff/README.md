@@ -7,7 +7,7 @@ The next phase has four tracks. The first gets the deep thinking; the other thre
 | Track | Page | Model, effort | What it owns |
 | --- | --- | --- | --- |
 | **1. Theory, prediction, the design as a whole** | [1-theory.md](1-theory.md) | Opus 5.6, xhigh | `Docs/theory/`, `Tools/frontier/predict/`, the orders for the others |
-| **2. Coding** | [2-coding.md](2-coding.md) | Sonnet 5.6, medium; high for packages C, E, F | `Assets/`, `Tools/` without `predict/` and `research/`; seven packages with files of their own |
+| **2. Coding** | [2-coding.md](2-coding.md) | Sonnet 5.6, medium; high for the phone and the headset | `Assets/`, `Tools/` without `predict/` and `research/`; what is still open stands in lists, worst first |
 | **3. Scripts for voice and films** (rests: "don't re-record any videos or audio", the owner, 27 December 2026) | [3-video.md](3-video.md) | Sonnet 5.6, medium | `Docs/handoff/scripts/` |
 | **4. Research** | [4-research.md](4-research.md) | Sonnet 5.6, medium | `Tools/frontier/research/` |
 
@@ -24,7 +24,7 @@ What the owner asked for, word for word, and what is allowed: [direction.md](dir
 Half an hour, in this order. **New since 22 December** is marked with a star. The seven silent films in `Captures/films/` are from before and show the old look; none was made anew.
 
 1. ★ **The rules.** Let the opening run, or press any key to skip it. Under the Big Bang hang roots. Press "The rules" at the beginning of the bar of time: five questions, fifteen figures, every piece a law. Click a question and come close; point at a piece for its formula; click it for its card: what it says, what was measured, how far off it is, and which laws in the other tiers have the same shape. What you named is there: E8, the holofractal sum, the light cones, universes that could have been. What failed lies on the ground.
-2. ★ **The same rules at work.** Fly on with "Cosmos", "Life", "Humans". On the arcs from cause to effect hangs the formula of the law between them. "5 rules at work here" (**L**) opens the list for wherever you are.
+2. ★ **The same rules at work.** Go on along the bar of time: "Cosmos", "Complex life" and "Mammals", "Hominins" and "Prehistory". On the arcs from cause to effect hangs the formula of the law between them. "5 rules at work here" (**L**) opens the list for wherever you are; a law's card leads on to the old clocks that tested it.
 3. ★ **Space**: every blade is exactly a thousand times wider than the next; three ribs between two, ten times each.
 4. ★ **People are heads**: the forebears in "Hominins", each with a mind of its true size, and later everybody else. Do you still miss a body anywhere?
 5. Press **Tab**: the present. ★ The Tree has crowns of plates now, held up by forks; a moat is a set of rings, one for each year a rival would need. Press **1 to 5**; click **NVIDIA**, then **TSMC**; try "What if it stops?".
@@ -50,7 +50,7 @@ Half an hour, in this order. **New since 22 December** is marked with a star. Th
 ### What helps most to hear
 
 - Where did you not understand what you saw? Which sentence did you read twice?
-- Does the new cut (facets, blades, planks) say more than the old look, or only something else? Where has it gone too far?
+- Does the new cut (heads, facets, blades, roads of plates) say more than the old look, or only something else? Where has it gone too far?
 - Which picture would you show a friend first? Which one would you leave out?
 - Is anything on the screen *wrong*, as far as you know the subject?
 - The decisions that are yours stand in [1-theory.md](1-theory.md), part 7.
@@ -104,7 +104,7 @@ Small jobs need no session of their own: track 1 can hand them to a helper on th
 - One session, one track or package, one worktree. Files that are not yours: ask by an order.
 - To finish: `git fetch`, rebase on `origin/main`, run the checks of your track, push to `main`. If a rebase meets the same lines twice, stop and look at who else is working there.
 - A new worktree starts from what is **pushed**. `.worktreeinclude` brings along what Git leaves out (the font, the voice, the project files of Unity).
-- Only one build at a time: `look.py build` waits by itself.
+- At most three builds run at once on this computer: `look.py build` waits by itself.
 - The Unity Editor may be open on the main folder at any time. Never start a second one there.
 - At the end of a session the page of your track says how things stand. The next session reads that and nothing else.
 
@@ -151,7 +151,7 @@ Write down the first click, the first question, every place where somebody stops
 | 39 old clocks and the forecasts from 27 December 2026, as a page: every clock can be pulled, every head pressed | [clocks/index.html](../theory/clocks/index.html), `python3 Tools/laws/clock/page.py` writes its data |
 | One year ahead: 46 old years forecast from older data, then 2027 | [YEAR.md](../theory/YEAR.md), [year/index.html](../theory/year/index.html), `Tools/frontier/predict/year/` |
 | What the forecasts can and cannot do | [PREDICTION.md](../frontier-review/PREDICTION.md) |
-| The language of forms: facets, blades, planks, where a river may run | [forms.md](forms.md), orders S1 to S26; what strangers read in it: [1-theory.md](1-theory.md), part 6 |
+| The language of forms: facets, blades, planks, where a river may run | [forms.md](forms.md), orders S1 to S29; what strangers read in it: [1-theory.md](1-theory.md), part 6 |
 | Why the present looks as it does, and what was tried | [REVIEW.md](../frontier-review/REVIEW.md), [design/](design/) |
 | What is still wrong, part by part | [findings/](findings/) |
 | The eye of every session: check, build, pictures, test | `python3 Tools/look/look.py --help` |

@@ -112,7 +112,7 @@
     "who": "Walmart, Costco, Kroger, Albertsons, Aldi",
     "share": 0.199,
     "shareOf": "the largest chain's (Walmart's) part of US grocery sales, year to March 2026",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 10,
    "tried": "Amazon ran its own food shops for ten years, then closed all 72 in January 2026",
@@ -288,7 +288,7 @@
     "who": "often only one other group in town",
     "share": 0.47,
     "shareOf": "US city areas where one or two groups hold all hospital care, 2024; mostly small ones, 12% of city people",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 15,
    "tried": "Walmart opened health centres from 2019 and shut all 51 in 2024: no way to earn",
@@ -861,7 +861,7 @@
     "who": "McKesson, Cencora, Cardinal",
     "share": 0.9,
     "shareOf": "the three together, medicines sold wholesale in the USA (over 90%), 2025",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 15,
    "tried": "Amazon looked into supplying hospitals in 2017 and dropped the plan in 2018",
@@ -995,7 +995,7 @@
     "who": "Costco, Kroger, Amazon, Aldi",
     "share": 0.199,
     "shareOf": "US grocery sales, year to March 2026",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 15,
    "tried": "Amazon paid $13.7bn for Whole Foods in 2017, yet closed its own food shops in 2026",
@@ -1435,7 +1435,7 @@
     "who": "Nutrien, Mosaic, Yara, OCP, and state firms in Russia, Belarus, China",
     "share": 0.19,
     "shareOf": "the four largest makers, part of world sales, 2024",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 12,
    "tried": "BHP's potash mine: over ten years in the making, first tonnes mid-2027, cost up from $5.7bn to $7bn",
@@ -1508,7 +1508,7 @@
     "who": "Brazil, USA, Argentina",
     "share": 0.592,
     "shareOf": "Brazil's part of world soybean exports, 2025/26",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 3,
    "tried": "From 2016 to 2026 Brazil went from 39% to 59% of exports, America fell from 40% to 23%",
@@ -1866,7 +1866,7 @@
     "who": "Novo Nordisk; Pfizer, Amgen and Roche still testing",
     "share": 0.6,
     "shareOf": "US prescriptions against obesity, autumn 2026",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 8,
    "tried": "Pfizer gave up its own slimming pill in 2025, then agreed to pay up to $10bn for another firm",
@@ -2308,7 +2308,7 @@
     "who": "thousands of banks and lenders",
     "share": 0.43,
     "shareOf": "the ten largest lenders together, US home loans, January to September 2025",
-    "shareBasis": "measured",
+    "shareBasis": "estimate",
     "countless": true,
     "nHow": "more than anyone can count; 1000 only stands in for that"
    },
@@ -2448,7 +2448,7 @@
     "who": "State Farm, Progressive, Union Pacific, Blackstone",
     "share": 0.116,
     "shareOf": "US car insurance (its insurer GEICO, third largest), 2024",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 25,
    "tried": "Greenlight founded an insurer in 2004 to do the same; by 2025 it held about $1bn, not $176bn",
@@ -2675,7 +2675,7 @@
     "who": "Sam's Club, BJ's",
     "share": 0.082,
     "shareOf": "US grocery sales, year to March 2026",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 20,
    "tried": "Walmart's copy, Sam's Club, began the same year, 1983, and sells about a third as much",
@@ -2756,7 +2756,7 @@
     "who": "Unilever, Kimberly-Clark, Colgate, shops' own brands",
     "share": 0.528,
     "shareOf": "Gillette's part of men's razors in the USA, 2018",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 10,
    "tried": "Razors by mail cut Gillette's US part from 70% in 2010 to 53% in 2018",
@@ -2823,7 +2823,7 @@
     "who": "PepsiCo, Dr Pepper, Red Bull",
     "share": 0.185,
     "shareOf": "one drink, classic Coke, of all US fizzy drinks sold in 2025",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 25,
    "tried": "Virgin Cola began in 1994 with a famous name, reached America in 1998 and left in 2001",
@@ -2985,7 +2985,7 @@
     "who": "Lowe's, Amazon",
     "share": 0.28,
     "shareOf": "US spending on home improvement, average of 2025",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 15,
    "tried": "Australia's Masters copied the idea, lost A$3.2bn in seven years and closed in 2016",
@@ -3051,7 +3051,7 @@
     "who": "CVS, Elevance, Cigna, Humana",
     "share": 0.15,
     "shareOf": "private US health insurance, 2025",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 15,
    "tried": "Amazon, Berkshire and JPMorgan tried to do it cheaper with Haven from 2018 and gave up in 2021",
@@ -3123,7 +3123,7 @@
     "who": "British American Tobacco, Japan Tobacco, Imperial",
     "share": 0.292,
     "shareOf": "cigarettes and heated sticks sold outside the USA and China, 2025",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 15,
    "tried": "British American and Japan Tobacco copied its heated stick; it still sells three of four (2026)",
@@ -4086,7 +4086,7 @@
     "who": "Bharti Airtel, Vodafone Idea",
     "share": 0.393,
     "shareOf": "mobile phone users in India (Jio), October 2026",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 10,
    "tried": "Jio gave data away from 2016; within three years seven other networks closed or merged",

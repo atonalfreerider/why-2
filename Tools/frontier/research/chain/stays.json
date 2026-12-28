@@ -18,7 +18,7 @@
    "draw": 0.375,
    "how": "World table: building keeps 0.375 of its output; the rest buys steel, wood, machines and other trades' work.",
    "of": "building part of the world's investment, at full price, 2025",
-   "basis": "measured",
+   "basis": "estimate",
    "source": "OECD, trade in value added (TiVA), world by industry, 2024",
    "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
    "year": 2024
@@ -84,7 +84,7 @@
    "draw": 0.7754,
    "how": "World table, education: 0.775; nearly all of it is teachers' pay.",
    "of": "what states and homes spend on schools, 2025",
-   "basis": "measured",
+   "basis": "estimate",
    "source": "OECD, trade in value added (TiVA), world by industry, 2024",
    "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
    "year": 2024
@@ -150,7 +150,7 @@
    "draw": 0.2347,
    "how": "World table, refineries: 0.235; the rest is crude oil. US refineries kept 0.18 in 2017.",
    "of": "fuel at the refinery gate, before tax, 2025",
-   "basis": "measured",
+   "basis": "estimate",
    "source": "OECD, trade in value added (TiVA), world by industry, 2024",
    "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
    "year": 2024
@@ -227,7 +227,7 @@
    "draw": 0.373,
    "how": "World table, flying: 0.373; fuel and planes' upkeep take most of the rest.",
    "of": "what airlines take in, 2026",
-   "basis": "measured",
+   "basis": "estimate",
    "source": "OECD, trade in value added (TiVA), world by industry, 2024",
    "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
    "year": 2024
@@ -238,7 +238,7 @@
    "draw": 0.239,
    "how": "World table, iron and steel: 0.239. ArcelorMittal kept 0.22 in 2025.",
    "of": "finished steel at about $700 a tonne, 2025",
-   "basis": "measured",
+   "basis": "estimate",
    "source": "OECD, trade in value added (TiVA), world by industry, 2024",
    "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
    "year": 2024
@@ -361,7 +361,7 @@
    "draw": 0.5121,
    "how": "World table, coal mines: 0.512.",
    "of": "coal at the market price, 2025",
-   "basis": "measured",
+   "basis": "estimate",
    "source": "OECD, trade in value added (TiVA), world by industry, 2024",
    "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
    "year": 2024

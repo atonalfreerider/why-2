@@ -64,7 +64,7 @@ def moats():
             m = {"id": r["id"], "word": word(d, k), "years": d, "kinds": k, "says": r["says"]}
             if v.get("who"): m["rivals"] = v["who"]
             if v.get("n") is not None: m["n"] = v["n"]
-            if v.get("share") is not None and v.get("shareOf"): m["share"], m["shareOf"], m["shareIs"] = round(v["share"], 3), v["shareOf"], v.get("shareBasis") or r["basis"]
+            if v.get("share") is not None and v.get("shareOf"): m["share"], m["shareOf"], m["shareIs"] = round(v["share"], 3), v["shareOf"], v.get("shareBasis") or ("estimate" if r["basis"] == "measured" else r["basis"])
             if r.get("tried"): m["tried"] = r["tried"]
             if r.get("margin"):
                 m["margin"] = [[y, round(x, 3)] for y, x in r["margin"]]; m["keptIs"], whose = margin(r.get("marginIs"))

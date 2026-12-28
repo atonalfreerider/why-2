@@ -8866,17 +8866,16 @@
   }
  ],
  "truce": {
-  "state": "In force until 10 January 2027. Both governments say it will be extended again. A search on 21 December 2026 found no new end date and no text.",
+  "state": "In force until 10 July 2027: the US announced a six-month extension on 23 December 2026 and China's Ministry of Commerce confirmed it on 24 December. How it is carried out is still to be announced (read 28 December 2026).",
   "inForceUntil": {
-   "value": "2027-01-10",
+   "value": "2027-07-10",
    "unit": "date",
-   "date": "2026-12-17",
-   "source": "Reuters via US News, 17 December 2026",
-   "url": "https://www.usnews.com/news/world/articles/2026-12-17/china-and-us-will-work-to-extend-trade-truce-chinese-ministry-says",
-   "quote": "expire on January 10",
-   "quote2": "from rising above the 20% agreed rate",
+   "date": "2026-12-24",
+   "source": "China Daily, 24 December 2026",
+   "url": "https://www.chinadaily.com.cn/a/202612/24/WS6b2cc1dfe4b03ebf851a435a.html",
+   "quote": "from Jan 10 to July 10, 2027",
    "basis": "press report",
-   "checked": "2026-12-21"
+   "checked": "2026-12-28"
   },
   "timeline": [
    {
@@ -8971,6 +8970,26 @@
     "quote": "will work to further extend their tariff truce",
     "basis": "press report",
     "checked": "2026-12-21"
+   },
+   {
+    "value": "The United States announces the extension by six months, to 10 July 2027",
+    "unit": "event",
+    "date": "2026-12-23",
+    "source": "Asia Times, December 2026",
+    "url": "https://asiatimes.com/2026/12/us-china-trade-truce-extension-dispels-fears-of-rare-earth-ban/",
+    "quote": "extended their trade truce by six months to July 10, 2027",
+    "basis": "press report",
+    "checked": "2026-12-28"
+   },
+   {
+    "value": "China's Ministry of Commerce confirms: the joint arrangements run to 10 July 2027",
+    "unit": "event",
+    "date": "2026-12-24",
+    "source": "China Daily, 24 December 2026",
+    "url": "https://www.chinadaily.com.cn/a/202612/24/WS6b2cc1dfe4b03ebf851a435a.html",
+    "quote": "from Jan 10 to July 10, 2027",
+    "basis": "press report",
+    "checked": "2026-12-28"
    }
   ],
   "averageTariffs": {

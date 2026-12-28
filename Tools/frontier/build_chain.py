@@ -252,6 +252,7 @@ def streams(links):
     for ls in pairs.values():
         first = max(ls, key=lambda l: (number(l.get("need")) * min(1, number(l.get("months"), 12) / 36 + 0.15), bool(l.get("why")), number(l.get("usd"))))
         out.append(dict(first, usd=sum(number(l.get("usd")) for l in ls), need=max(number(l.get("need")) for l in ls)))
+        if first.get("basis") == "measured" and any(number(l.get("usd")) and l.get("basis") != "measured" for l in ls): out[-1]["basis"] = "estimate"
         if len(ls) > 1: out[-1].update(ofSeller=None, ofBuyer=None)
     return out
 
@@ -525,7 +526,7 @@ def build(files, ask, year=None, part=None):
         s = steps[step_at[(n["chain"], words(n["step"]).lower())]]
         usd, keeps = money(n), kept(n)
         rows.append(dict(id=k, name=words(n["name"], 60), kind=n["kind"], does=words(n.get("does")), why=words(n.get("why")), zone=n.get("zone") or "world",
-                         period=words(n.get("revenueNowPeriod") or n.get("period"), 80), basis=n.get("basis") or "measured", source=words(n.get("source")), inside=None,
+                         period=words(n.get("revenueNowPeriod") or n.get("period"), 80), basis=n.get("basis") or "estimate", source=words(n.get("source")), inside=None,
                          kindOf=n["kindOf"], chain=s["chain"], step=steps.index(s), level=round(float(lev[i]), 3), works=works[k], usd=round(usd, 3), kept=round(keeps, 3),
                          gold=round(max(0.0, keeps - ORDINARY * usd), 3), value=round(number(n.get("value")), 2), people=round(number(n.get("people"))), pay=round(number(n.get("pay"))),
                          growth=round(number(n.get("growth")), 3), gate=0.0, loss=0.0, rank=rank[s["id"]]))

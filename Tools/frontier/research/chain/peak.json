@@ -145,7 +145,8 @@
    "ofIndustryHow": "50 of 217",
    "source": "Wall Street Journal on the third quarter (Unite.AI); value from the November 2026 share sale",
    "url": "https://unite.ai/openai-quarterly-revenue-rises-about-50-as-operating-loss-widens",
-   "date": "2026-11-10"
+   "date": "2026-11-10",
+   "basis": "reported"
   },
   {
    "id": "anthropic",
@@ -194,7 +195,8 @@
    "ofIndustryHow": "81 of 217",
    "source": "Anthropic prospectus; value on the stock exchange 2026-12-21",
    "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
-   "date": "2026-11"
+   "date": "2026-11",
+   "basis": "estimate"
   },
   {
    "id": "google",
@@ -235,7 +237,8 @@
    "source": "Alphabet 10-K and 10-Q",
    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
    "date": "2026-10-29",
-   "growth12": 0.222
+   "growth12": 0.222,
+   "basis": "measured"
   },
   {
    "id": "meta",
@@ -270,7 +273,8 @@
    "date": "2026-10-22",
    "growth12": 0.275,
    "peopleUrl": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
-   "peopleNote": "30 September 2026, 15 in 100 fewer than a year before"
+   "peopleNote": "30 September 2026, 15 in 100 fewer than a year before",
+   "basis": "measured"
   },
   {
    "id": "xai",
@@ -327,7 +331,8 @@
     "ofIndustry",
     "alsoIn",
     "revenueNow"
-   ]
+   ],
+   "basis": "estimate"
   },
   {
    "id": "deepseek",
@@ -348,7 +353,8 @@
    "ofWhole": 0.005,
    "source": "StockAnalysis private company page",
    "url": "https://stockanalysis.com/private/deepseek/",
-   "date": "2026-11-17"
+   "date": "2026-11-17",
+   "basis": "reported"
   },
   {
    "id": "alibaba",
@@ -382,7 +388,8 @@
     "period": "year to 2026-03-31",
     "revenue": 148.48,
     "netIncome": 14.81
-   }
+   },
+   "basis": "measured"
   },
   {
    "id": "bytedance",
@@ -403,7 +410,8 @@
    "ofIndustryHow": "judged; the rest is adverts and shops",
    "source": "Sacra estimate of 2025 sales; value November 2026",
    "url": "https://sacra.com/c/bytedance/",
-   "date": "2026-11-13"
+   "date": "2026-11-13",
+   "basis": "estimate"
   },
   {
    "id": "mistral",
@@ -425,7 +433,8 @@
    "ofWhole": 0.002,
    "source": "StockAnalysis; TechCrunch on the September 2026 round",
    "url": "https://stockanalysis.com/private/mistral-ai/",
-   "date": "2026-09-08"
+   "date": "2026-09-08",
+   "basis": "estimate"
   },
   {
    "id": "microsoft",
@@ -459,7 +468,8 @@
    "source": "Microsoft 10-K and 10-Q",
    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
    "date": "2026-10-28",
-   "growth12": 0.179
+   "growth12": 0.179,
+   "basis": "measured"
   },
   {
    "id": "amazon",
@@ -497,7 +507,8 @@
    "source": "Amazon 10-K and 10-Q",
    "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
    "date": "2026-10-29",
-   "growth12": 0.154
+   "growth12": 0.154,
+   "basis": "measured"
   },
   {
    "id": "oracle",
@@ -531,7 +542,8 @@
    "source": "Oracle 10-K and 10-Q",
    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
    "date": "2026-12",
-   "growth12": 0.275
+   "growth12": 0.275,
+   "basis": "measured"
   },
   {
    "id": "coreweave",
@@ -559,7 +571,8 @@
    "ofIndustryHow": "9.9 of 558",
    "source": "CoreWeave 10-K and 10-Q",
    "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
-   "date": "2026-11-12"
+   "date": "2026-11-12",
+   "basis": "measured"
   },
   {
    "id": "nvidia",
@@ -605,7 +618,8 @@
     "what": "shares in firms that are not on the stock exchange",
     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
    },
-   "growth12": 0.933
+   "growth12": 0.933,
+   "basis": "measured"
   },
   {
    "id": "broadcom",
@@ -635,7 +649,8 @@
    "ofIndustryHow": "AI chips 58.2 of 106.5; the rest programs and other chips, split judged",
    "source": "Broadcom 10-K",
    "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
-   "date": "2026-12"
+   "date": "2026-12",
+   "basis": "measured"
   },
   {
    "id": "amd",
@@ -671,7 +686,8 @@
    "source": "AMD 10-K and 10-Q",
    "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
    "date": "2026-11",
-   "growth12": 0.419
+   "growth12": 0.419,
+   "basis": "measured"
   },
   {
    "id": "huawei",
@@ -700,7 +716,8 @@
    "ofIndustryHow": "AI chips 12 of 126; phones judged",
    "source": "Huawei annual report 2025",
    "url": "https://www.huawei.com/en/news/2026/3/annual-report-2025",
-   "date": "2026-03"
+   "date": "2026-03",
+   "basis": "measured"
   },
   {
    "id": "apple",
@@ -727,7 +744,8 @@
    "ofIndustryHow": "iPhones 254.1 and Macs 37.9 = 292 of 478.8; tablets, watches and earphones 63.5 and services 123.3 are not in this count",
    "source": "Apple 10-K",
    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
-   "date": "2026-10-30"
+   "date": "2026-10-30",
+   "basis": "measured"
   },
   {
    "id": "foxconn",
@@ -766,7 +784,8 @@
    ],
    "source": "Foxconn accounts (StockAnalysis)",
    "url": "https://stockanalysis.com/quote/tpe/2317/financials/",
-   "date": "2026-11"
+   "date": "2026-11",
+   "basis": "measured"
   },
   {
    "id": "dell",
@@ -797,7 +816,8 @@
    "ofIndustryHow": "server arm 60.8 - 41.2 + 102.8 = 122.4 of 179.1, and of the world's 757",
    "source": "Dell 10-K and 10-Q",
    "url": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000054/dell-20261030.htm",
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "basis": "measured"
   },
   {
    "id": "sk-hynix",
@@ -832,7 +852,8 @@
    "revenueNowHow": "sales 52.6 + 79.3 + 104.6 x 2 = 341.1 and profit 37.6 + 60.5 + 83.3 x 2 = 264.7 trillion won, at 1,454 won a dollar",
    "source": "SK hynix quarterly results (Korea Times)",
    "url": "https://www.koreatimes.co.kr/business/companies/20261028/sk-hynix-logs-record-q3-operating-profit-of-628-bil",
-   "date": "2026-10-28"
+   "date": "2026-10-28",
+   "basis": "estimate"
   },
   {
    "id": "samsung",
@@ -870,7 +891,8 @@
    "revenueNowHow": "sales 133.9 + 171.5 + 195.3 x 2 = 696.0 and profit 57.2 + 89.5 + 107.4 x 2 = 361.5 trillion won, at 1,454 won a dollar",
    "source": "Samsung results for Q4 2025 to Q3 2026",
    "url": "https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2026-results",
-   "date": "2026-10-29"
+   "date": "2026-10-29",
+   "basis": "estimate"
   },
   {
    "id": "micron",
@@ -902,7 +924,8 @@
    "source": "Micron 10-K and 10-Q",
    "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm",
    "date": "2026-12",
-   "growth12": 3.329
+   "growth12": 3.329,
+   "basis": "measured"
   },
   {
    "id": "cxmt",
@@ -934,7 +957,8 @@
    "revenueNowUrl": "https://en.sedaily.com/international/2026/07/09/chinas-cxmt-nears-ipo-but-threat-to-samsung-sk-hynix-may-be",
    "source": "StockAnalysis, CXMT accounts",
    "url": "https://stockanalysis.com/quote/sha/688825/financials/",
-   "date": "2026-11"
+   "date": "2026-11",
+   "basis": "estimate"
   },
   {
    "id": "tsmc",
@@ -968,7 +992,8 @@
    "ofWhole": 0.74,
    "source": "TSMC results and 20-F",
    "url": "https://pr.tsmc.com/english/news/3346",
-   "date": "2026-10-15"
+   "date": "2026-10-15",
+   "basis": "measured"
   },
   {
    "id": "smic",
@@ -981,19 +1006,20 @@
    "inside": "fabs",
    "revenue": 9.32,
    "operatingIncome": 1.44,
-   "value": 53.78,
+   "value": 82.27,
    "people": 19952,
    "period": "2025",
    "growth": 0.162,
    "how": "profit: pre-tax profit 1.07 plus interest 0.37",
    "revenueNow": 11.18,
    "revenueNowPeriod": "12 months to 2026-09-30",
-   "valueUrl": "https://companiesmarketcap.com/smic/marketcap/",
+   "valueUrl": "https://stockanalysis.com/quote/hkg/0981/market-cap/",
    "ofIndustry": 1,
    "ofWhole": 0.05,
    "source": "SMIC annual report through CompaniesMarketCap",
    "url": "https://companiesmarketcap.com/smic/revenue/",
-   "date": "2026-12-21"
+   "date": "2026-12-21",
+   "basis": "measured"
   },
   {
    "id": "intel",
@@ -1027,7 +1053,8 @@
    "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm",
    "date": "2026-10",
    "growth12": 0.121,
-   "peopleUrl": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000188/q326earningsrelease.htm"
+   "peopleUrl": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000188/q326earningsrelease.htm",
+   "basis": "measured"
   },
   {
    "id": "asml",
@@ -1059,7 +1086,8 @@
    "source": "ASML annual report 2025 (20-F); third quarter 2026 release",
    "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/asml-20251231.htm",
    "date": "2026-10-14",
-   "peopleUrl": "https://stockanalysis.com/stocks/asml/employees/"
+   "peopleUrl": "https://stockanalysis.com/stocks/asml/employees/",
+   "basis": "measured"
   },
   {
    "id": "applied-materials",
@@ -1086,7 +1114,8 @@
    "ofIndustryHow": "machines alone, 26.1 of 182; the rest of its 34.5 is service, parts and screens",
    "source": "Applied Materials 10-K",
    "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/amat-20261025.htm",
-   "date": "2026-12-11"
+   "date": "2026-12-11",
+   "basis": "measured"
   },
   {
    "id": "lam-research",
@@ -1120,7 +1149,8 @@
    "url": "https://www.sec.gov/Archives/edgar/data/707549/000070754926000037/lrcx-20260628.htm",
    "date": "2026-10-22",
    "growth12": 0.334,
-   "peopleUrl": "https://stockanalysis.com/stocks/lrcx/employees/"
+   "peopleUrl": "https://stockanalysis.com/stocks/lrcx/employees/",
+   "basis": "measured"
   },
   {
    "id": "tokyo-electron",
@@ -1146,7 +1176,8 @@
    "ofIndustryHow": "18.5 of 182, service included, so a little too high",
    "source": "Tokyo Electron results through CompaniesMarketCap",
    "url": "https://companiesmarketcap.com/tokyo-electron/revenue/",
-   "date": "2026-12-21"
+   "date": "2026-12-21",
+   "basis": "measured"
   },
   {
    "id": "kla",
@@ -1177,7 +1208,8 @@
    "source": "KLA 10-K",
    "url": "https://www.sec.gov/Archives/edgar/data/319201/000031920126000027/klac-20260630.htm",
    "date": "2026-08-06",
-   "growth12": 0.158
+   "growth12": 0.158,
+   "basis": "measured"
   },
   {
    "id": "naura",
@@ -1204,7 +1236,8 @@
    "peopleUrl": "https://companiesmarketcap.com/naura-technology-group/employees/",
    "source": "NAURA results through CompaniesMarketCap",
    "url": "https://companiesmarketcap.com/naura-technology-group/revenue/",
-   "date": "2026-12-21"
+   "date": "2026-12-21",
+   "basis": "measured"
   },
   {
    "id": "arm",
@@ -1229,7 +1262,8 @@
    "ofIndustryHow": "4.9 of 22.8",
    "source": "Arm annual report (10-K)",
    "url": "https://www.sec.gov/Archives/edgar/data/1973239/000197323926000097/arm-20260331.htm",
-   "date": "2026-05"
+   "date": "2026-05",
+   "basis": "measured"
   },
   {
    "id": "zeiss-smt",
@@ -1255,7 +1289,8 @@
    "peopleUrl": "https://en.wikipedia.org/wiki/Carl_Zeiss_SMT",
    "source": "Zeiss annual results 2025/26",
    "url": "https://www.zeiss.com/corporate/en/about-zeiss/present/newsroom/press-releases/2026/end-of-year.html",
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "basis": "reported"
   },
   {
    "id": "trumpf",
@@ -1274,7 +1309,8 @@
    "how": "4.34 and 0.476 billion euros at about 1.163 dollars; whole company, the share for chip machines is not published",
    "source": "Trumpf preliminary and annual figures 2025/26",
    "url": "https://www.trumpf.com/en_GB/newsroom/fiscal-year-figures-2025-26/",
-   "date": "2026-10-15"
+   "date": "2026-10-15",
+   "basis": "reported"
   },
   {
    "id": "ai-models",
@@ -1319,7 +1355,8 @@
    "source": "Menlo Ventures, November 2026 (firms) and September 2026 (people)",
    "url": "https://menlovc.com/wp-content/uploads/2026/11/menlo_ventures_enterprise_ai_report-2026-110326.pdf",
    "date": "2026-11-03",
-   "secondUrl": "https://epoch.ai/gradient-updates/an-update-on-ais-most-important-number"
+   "secondUrl": "https://epoch.ai/gradient-updates/an-update-on-ais-most-important-number",
+   "basis": "estimate"
   },
   {
    "id": "clouds",
@@ -1385,7 +1422,8 @@
    "source": "Synergy Research Group, 29 October 2026",
    "url": "https://www.srgresearch.com/articles/cloud-market-growth-rate-surges-to-well-over-50-per-year-q3-revenues-reach-168-billion",
    "date": "2026-10-29",
-   "shareNote": "Synergy names the first three; Oracle, Alibaba, SpaceX and CoreWeave are their own sales in the summer quarter against its 168, SpaceX's judged"
+   "shareNote": "Synergy names the first three; Oracle, Alibaba, SpaceX and CoreWeave are their own sales in the summer quarter against its 168, SpaceX's judged",
+   "basis": "estimate"
   },
   {
    "id": "data-centres",
@@ -1434,7 +1472,8 @@
    "peopleUrl": "https://uptimeinstitute.com/about-ui/press-releases/uptime-institute-announces-industrys-first-global-data-center-staffing-forecast-report",
    "source": "Dell'Oro, Epoch AI and Synergy Research",
    "url": "https://www.delloro.com/newsroom/data-center-capex-surges-ai-infrastructure-investments/",
-   "date": "2026-12-10"
+   "date": "2026-12-10",
+   "basis": "estimate"
   },
   {
    "id": "cooling-and-power-gear",
@@ -1480,7 +1519,8 @@
    "date": "2026-12-17",
    "judged": [
     "people"
-   ]
+   ],
+   "basis": "estimate"
   },
   {
    "id": "servers",
@@ -1550,7 +1590,8 @@
    "source": "TrendForce, 14 October 2026",
    "url": "https://www.trendforce.com/presscenter/news/20261014-13269.html",
    "date": "2026-10-14",
-   "shareNote": "Foxconn judged; Dell with its storage boxes and network gear, 122.4 of 757; IDC gives Dell 14.0 in 100 of servers alone"
+   "shareNote": "Foxconn judged; Dell with its storage boxes and network gear, 122.4 of 757; IDC gives Dell 14.0 in 100 of servers alone",
+   "basis": "estimate"
   },
   {
    "id": "chips-advanced",
@@ -1663,7 +1704,8 @@
    "peopleUrl": "https://www.deloitte.com/global/en/Industries/tmt/perspectives/global-semiconductor-talent-shortage.html",
    "source": "WSTS world chip sales (AnySilicon); Deloitte for workers",
    "url": "https://anysilicon.com/news/global-semiconductor-market-more-than-doubles-to-usd-1-8-trillion-in-2026-projected-to-reach-usd-2-6-trillion-in-2027/",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "basis": "estimate"
   },
   {
    "id": "phones-and-pcs",
@@ -1729,7 +1771,8 @@
    "peopleNote": "not counted; Foxconn alone, which puts many of them together, has 610,000 workers",
    "source": "IDC, 2 December 2026, for phones; IDC through Tom's Hardware for PCs",
    "url": "https://idc.com/resource-center/blog/smartphones-and-pcs-forecast-to-drop-by-double-digits-in-2027",
-   "date": "2026-12-02"
+   "date": "2026-12-02",
+   "basis": "estimate"
   },
   {
    "id": "memory",
@@ -1779,7 +1822,8 @@
    "growthNote": "WSTS: up 345 in 100 in 2026",
    "source": "TrendForce, 25 November 2026; WSTS says over 1,000",
    "url": "https://www.trendforce.com/presscenter/news/20261125-13321.html",
-   "date": "2026-11-25"
+   "date": "2026-11-25",
+   "basis": "estimate"
   },
   {
    "id": "fabs",
@@ -1832,7 +1876,8 @@
    ],
    "source": "TrendForce, 10 December 2026",
    "url": "https://www.trendforce.com/presscenter/news/20261210-13349.html",
-   "date": "2026-12-10"
+   "date": "2026-12-10",
+   "basis": "estimate"
   },
   {
    "id": "chip-packing",
@@ -1903,7 +1948,8 @@
    "peopleUrl": "https://stockanalysis.com/quote/sha/600584/company/",
    "source": "Accounts of nine packers; TrendForce for the list of the ten biggest",
    "url": "https://www.sec.gov/Archives/edgar/data/1122411/000095010326016324/dp255760_6k.htm",
-   "date": "2026-10-29"
+   "date": "2026-10-29",
+   "basis": "estimate"
   },
   {
    "id": "chip-tools",
@@ -1948,7 +1994,8 @@
    ],
    "source": "SEMI, 8 December 2026",
    "url": "https://technode.global/prnasia/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-279-billion-in-2028-semi-reports/",
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "basis": "estimate"
   },
   {
    "id": "design-software",
@@ -1999,7 +2046,8 @@
    "shareUrl": "https://newsletter.semianalysis.com/p/eda-market-primer",
    "source": "SEMI, ESD Alliance, 19 October 2026",
    "url": "https://technode.global/prnasia/electronic-system-design-industry-posts-5-7-billion-in-revenue-in-q2-2026-esd-alliance-reports/",
-   "date": "2026-10-19"
+   "date": "2026-10-19",
+   "basis": "estimate"
   },
   {
    "id": "photomasks",
@@ -2037,7 +2085,8 @@
    ],
    "source": "Mordor Intelligence; Photronics accounts for the profit",
    "url": "https://www.mordorintelligence.com/industry-reports/photomask-market",
-   "date": "2026"
+   "date": "2026",
+   "basis": "estimate"
   },
   {
    "id": "photoresist",
@@ -2076,7 +2125,8 @@
    "source": "TECHCET (Semiconductor Digest)",
    "url": "https://www.semiconductor-digest.com/?p=30935",
    "date": "2025",
-   "how": "a forecast of May 2025 for 2025; it counts all the liquids used with light, not the coating alone"
+   "how": "a forecast of May 2025 for 2025; it counts all the liquids used with light, not the coating alone",
+   "basis": "estimate"
   },
   {
    "id": "chip-substrates",
@@ -2116,7 +2166,8 @@
    ],
    "source": "IConnect007, quoting the Taiwan circuit board association",
    "url": "https://iconnect007.com/article/151541/ai-drives-high-end-ic-substrate-growth-to-us1951b-in-2026/151538/pcb",
-   "date": "2026-09-10"
+   "date": "2026-09-10",
+   "basis": "estimate"
   },
   {
    "id": "optical-links",
@@ -2170,7 +2221,8 @@
    "peopleUrl": "https://companiesmarketcap.com/zhongji-innolight/employees/",
    "source": "TrendForce, 2 November 2026",
    "url": "https://www.trendforce.com/presscenter/news/20261102-13291.html",
-   "date": "2026-11-02"
+   "date": "2026-11-02",
+   "basis": "estimate"
   },
   {
    "id": "silicon-wafers",
@@ -2227,7 +2279,8 @@
    "date": "2026-02-10",
    "judged": [
     "people"
-   ]
+   ],
+   "basis": "reported"
   },
   {
    "id": "chip-gases",
@@ -2268,7 +2321,8 @@
    ],
    "source": "TechInsights",
    "url": "https://www.techinsights.com/blog/electronic-gases-market-reach-681b-2026-driven-advanced-node-demand",
-   "date": "2026"
+   "date": "2026",
+   "basis": "estimate"
   },
   {
    "id": "high-purity-quartz",
@@ -2292,7 +2346,8 @@
    "place": "two firms at Spruce Pine, North Carolina",
    "source": "US Geological Survey",
    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-quartz.pdf",
-   "date": "2026-02"
+   "date": "2026-02",
+   "basis": "measured"
   },
   {
    "id": "helium",
@@ -2321,7 +2376,8 @@
     "what": "Iran's strikes of March 2026 stopped Qatar's plants at Ras Laffan, a third of the world's helium; repairs may take three to five years",
     "url": "https://en.wikipedia.org/wiki/Ras_Laffan_Industrial_City",
     "date": "2026-12"
-   }
+   },
+   "basis": "estimate"
   },
   {
    "id": "neon",
@@ -2341,7 +2397,8 @@
    "usedForChipsUSA": 0.32,
    "source": "US Geological Survey",
    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-helium.pdf",
-   "date": "2026-02"
+   "date": "2026-02",
+   "basis": "measured"
   },
   {
    "id": "copper",
@@ -2390,7 +2447,8 @@
    ],
    "source": "US Geological Survey; World Bank prices",
    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-copper.pdf",
-   "date": "2026-12"
+   "date": "2026-12",
+   "basis": "estimate"
   },
   {
    "id": "silicon-metal",
@@ -2413,7 +2471,8 @@
    },
    "source": "US Geological Survey",
    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-silicon.pdf",
-   "date": "2026-02"
+   "date": "2026-02",
+   "basis": "estimate"
   },
   {
    "id": "gallium",
@@ -2445,7 +2504,8 @@
    },
    "source": "US Geological Survey",
    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gallium.pdf",
-   "date": "2026-02"
+   "date": "2026-02",
+   "basis": "estimate"
   },
   {
    "id": "germanium",
@@ -2471,7 +2531,8 @@
    },
    "source": "US Geological Survey; Benchmark Minerals",
    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-germanium.pdf",
-   "date": "2026-11-26"
+   "date": "2026-11-26",
+   "basis": "reported"
   },
   {
    "id": "rare-earths",
@@ -2500,7 +2561,8 @@
    "refiningUrl": "https://aa.com.tr/en/economy/international-energy-agency-warns-rare-earth-supply-diversification-lags-rising-global-demand/3898514",
    "source": "US Geological Survey",
    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf",
-   "date": "2026-02"
+   "date": "2026-02",
+   "basis": "estimate"
   },
   {
    "id": "tungsten",
@@ -2530,7 +2592,8 @@
    },
    "source": "US Geological Survey",
    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-tungsten.pdf",
-   "date": "2026-02"
+   "date": "2026-02",
+   "basis": "estimate"
   },
   {
    "id": "tantalum",
@@ -2554,7 +2617,8 @@
    "makersNote": "Congo digs 1,300 of 2,500 tonnes",
    "source": "US Geological Survey",
    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-tantalum.pdf",
-   "date": "2026-02"
+   "date": "2026-02",
+   "basis": "estimate"
   },
   {
    "id": "aluminium",
@@ -2578,7 +2642,8 @@
    },
    "source": "US Geological Survey; World Bank prices",
    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf",
-   "date": "2026-12"
+   "date": "2026-12",
+   "basis": "estimate"
   },
   {
    "id": "gold",
@@ -2599,7 +2664,8 @@
    "tonnes": 3300,
    "source": "US Geological Survey; World Bank prices",
    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gold.pdf",
-   "date": "2026-12"
+   "date": "2026-12",
+   "basis": "estimate"
   },
   {
    "id": "electricity",
@@ -2632,7 +2698,8 @@
    "terawattHours": 31779,
    "source": "Ember for use; GlobalPetrolPrices for prices; IEA for jobs",
    "url": "https://ember-energy.org/latest-insights/global-electricity-review-2026/electricity-demand-and-supply-trends/",
-   "date": "2026-04"
+   "date": "2026-04",
+   "basis": "estimate"
   },
   {
    "id": "grid",
@@ -2652,7 +2719,8 @@
    "peopleNote": "not counted apart; the 24.3 million of electricity seem to include them",
    "source": "IEA World Energy Investment 2026 (GreentechLead)",
    "url": "https://greentechlead.com/renewable-energy/global-energy-jobs-2026-renewable-energy-employment-57075",
-   "date": "2026-12-15"
+   "date": "2026-12-15",
+   "basis": "estimate"
   },
   {
    "id": "natural-gas",
@@ -2687,7 +2755,8 @@
    "peopleNoteUrl": "https://theprint.in/economy/global-energy-sector-has-a-problem-more-jobs-but-not-enough-skilled-workers/3128054/",
    "source": "IEA Global Energy Review 2026; International Gas Union prices",
    "url": "https://adiconsum.it/wp-content/uploads/2026/04/GlobalEnergyReview2026.pdf",
-   "date": "2026-05"
+   "date": "2026-05",
+   "basis": "estimate"
   },
   {
    "id": "uranium",
@@ -2728,7 +2797,8 @@
    ],
    "source": "World Nuclear Association; price series of Cameco",
    "url": "https://meltvalue.com/uranium-statistics.md",
-   "date": "2026-12"
+   "date": "2026-12",
+   "basis": "estimate"
   },
   {
    "id": "coal",
@@ -2759,7 +2829,8 @@
    "peopleUrl": "https://globalenergymonitor.org/press-release/100-miners-a-day-face-job-cuts-as-industry-winds-down-coal",
    "source": "IEA Global Energy Review 2026",
    "url": "https://adiconsum.it/wp-content/uploads/2026/04/GlobalEnergyReview2026.pdf",
-   "date": "2026-04"
+   "date": "2026-04",
+   "basis": "estimate"
   },
   {
    "id": "sun-and-wind",
@@ -2791,7 +2862,8 @@
    "peopleUrl": "https://greentechlead.com/renewable-energy/global-energy-jobs-2026-renewable-energy-employment-57075",
    "source": "IEA World Energy Investment 2026 (Down To Earth); Ember for the power made",
    "url": "https://www.downtoearth.org.in/amp/story/energy/clean-energy-investment-saved-fuel-importers-260-billion-in-2025-iea",
-   "date": "2026-05"
+   "date": "2026-05",
+   "basis": "estimate"
   },
   {
    "id": "gas-turbines",
@@ -2833,7 +2905,8 @@
    ],
    "source": "GE Vernova 10-K; Siemens Energy results",
    "url": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000015/gev-20251231.htm",
-   "date": "2026-11-13"
+   "date": "2026-11-13",
+   "basis": "estimate"
   },
   {
    "id": "transformers",
@@ -2868,7 +2941,8 @@
    ],
    "source": "Mordor Intelligence; POWER magazine for waits",
    "url": "https://www.mordorintelligence.com/industry-reports/power-transformers-market",
-   "date": "2026"
+   "date": "2026",
+   "basis": "estimate"
   },
   {
    "id": "water",
@@ -2887,7 +2961,8 @@
    "usedForCoolingLitres": 222000000000.0,
    "source": "Rystad Energy (Down To Earth)",
    "url": "https://www.downtoearth.org.in/science-technology/data-centre-water-consumption-could-triple-to-644-billion-litres-by-2030",
-   "date": "2026"
+   "date": "2026",
+   "basis": "reported"
   },
   {
    "id": "ai-researchers",
@@ -2915,7 +2990,8 @@
    "peopleNote": "all who work with AI by trade; true researchers are far fewer",
    "source": "Interface, \"Talent in, talent out\", from Revelio Labs data",
    "url": "https://www.interface-eu.org/publications/talent-in-talent-out",
-   "date": "2026-04-29"
+   "date": "2026-04-29",
+   "basis": "estimate"
   },
   {
    "id": "writing-and-pictures",
@@ -2934,7 +3010,8 @@
    "peopleNote": "people online, who write, post and film",
    "source": "International Telecommunication Union, people online",
    "url": "https://www.itu.int/itu-d/reports/statistics/2025/10/15/ff25-internet-use/",
-   "date": "2025-10-15"
+   "date": "2025-10-15",
+   "basis": "measured"
   },
   {
    "id": "code",
@@ -2954,7 +3031,8 @@
    "machinesNote": "share of proposed changes that software agents start",
    "source": "GitHub Octoverse 2026",
    "url": "https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/",
-   "date": "2026-10-28"
+   "date": "2026-10-28",
+   "basis": "reported"
   }
  ],
  "links": [
@@ -3192,7 +3270,7 @@
    "what": "pumps, chillers, switches and batteries",
    "usd": 70,
    "period": "yearly pace, summer 2026",
-   "basis": "measured",
+   "basis": "estimate",
    "ofSeller": 1.0,
    "ofBuyer": 0.26,
    "need": 1.0,
@@ -3864,7 +3942,7 @@
    "what": "machines that print, coat, carve and check",
    "usd": 80.4,
    "period": "2026",
-   "basis": "measured",
+   "basis": "estimate",
    "ofSeller": 0.44,
    "ofBuyer": 0.4,
    "need": 1.0,
@@ -4295,7 +4373,7 @@
    "what": "very pure water to rinse each disc",
    "usd": null,
    "period": "2025",
-   "basis": "measured",
+   "basis": "reported",
    "ofSeller": null,
    "ofBuyer": null,
    "need": 1.0,
@@ -4368,7 +4446,7 @@
    "what": "machines that print, coat and carve memory",
    "usd": 62.7,
    "period": "2026",
-   "basis": "measured",
+   "basis": "estimate",
    "how": "46.1 for working memory and 16.6 for storage; share of the buyer: 62.7 of the 276 that memory costs to make",
    "ofSeller": 0.34,
    "ofBuyer": 0.23,
@@ -4757,7 +4835,7 @@
    "what": "the wires that bring it to every plug",
    "usd": 550,
    "period": "2026",
-   "basis": "measured",
+   "basis": "estimate",
    "ofSeller": 1.0,
    "ofBuyer": 0.14,
    "need": 1.0,
@@ -4881,7 +4959,7 @@
    "what": "falling water for turbines",
    "usd": null,
    "period": "2025",
-   "basis": "measured",
+   "basis": "reported",
    "ofSeller": null,
    "ofBuyer": null,
    "need": 0.14,
@@ -5445,7 +5523,7 @@
    "what": "grants to build chip factories at home",
    "usd": 34.1,
    "period": "granted by December 2026, paid over years",
-   "basis": "measured",
+   "basis": "reported",
    "how": "American grants only, 34.08 to 36 companies, and up to 7.15 of loans besides; it includes 5.7 of the 8.9 that became a tenth of Intel; TSMC's part for Arizona is 6.6",
    "ofSeller": null,
    "ofBuyer": null,
@@ -5987,7 +6065,7 @@
    "what": "AI computers drawing as much power as four big power stations",
    "usd": null,
    "period": "2026; the big contract starts in 2027",
-   "basis": "measured",
+   "basis": "reported",
    "how": "4.5 gigawatts, promised for five years; what flows today is not published",
    "ofSeller": null,
    "ofBuyer": 0.5,
@@ -6953,7 +7031,7 @@
    "what": "money to pay for computers",
    "usd": 122,
    "period": "2026, one round",
-   "basis": "measured",
+   "basis": "reported",
    "ofSeller": null,
    "ofBuyer": null,
    "need": 0.7,
@@ -7009,7 +7087,7 @@
    "what": "a state's purchase of a tenth of the firm",
    "usd": 8.9,
    "period": "August 2025",
-   "basis": "measured",
+   "basis": "reported",
    "ofSeller": null,
    "ofBuyer": null,
    "need": 0.1,
@@ -7115,7 +7193,7 @@
    "what": "halls full of NVIDIA chips, for rent",
    "usd": null,
    "period": "three contracts of 2025, the last until May 2031",
-   "basis": "measured",
+   "basis": "reported",
    "how": "what flows today is not published",
    "ofSeller": null,
    "ofBuyer": null,
@@ -7175,7 +7253,7 @@
    "what": "money from its own chip seller",
    "usd": 30,
    "period": "2026, part of the round of 122",
-   "basis": "measured",
+   "basis": "reported",
    "how": "besides, NVIDIA vouches for up to 105 of rent and power bills that OpenAI will owe over 20 years for halls in Ohio that may hold only NVIDIA gear",
    "guarantee": {
     "usd": 105,
@@ -7317,7 +7395,7 @@
    "what": "computers to run its models",
    "usd": null,
    "period": "until 2026",
-   "basis": "measured",
+   "basis": "reported",
    "how": "what flows is not published",
    "ofSeller": null,
    "ofBuyer": null,
@@ -7343,7 +7421,7 @@
    "what": "computers to run its models",
    "usd": null,
    "period": "until 2026",
-   "basis": "measured",
+   "basis": "reported",
    "how": "what flows is not published",
    "ofSeller": null,
    "ofBuyer": null,
@@ -7369,7 +7447,7 @@
    "what": "computers to run its models",
    "usd": null,
    "period": "until 2026",
-   "basis": "measured",
+   "basis": "reported",
    "how": "what flows is not published",
    "ofSeller": null,
    "ofBuyer": null,
@@ -7395,7 +7473,7 @@
    "what": "halls full of NVIDIA chips, for rent",
    "usd": null,
    "period": "two contracts of 2025 and 2026, until December 2032",
-   "basis": "measured",
+   "basis": "reported",
    "how": "what flows today is not published",
    "ofSeller": null,
    "ofBuyer": null,

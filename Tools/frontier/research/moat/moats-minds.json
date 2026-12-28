@@ -708,7 +708,7 @@
     "who": "Mastercard, UnionPay, American Express, state systems such as Pix",
     "share": 0.408,
     "shareOf": "purchases on the six worldwide card networks, 2025",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 15,
    "tried": "America's biggest shops built their own payment app, CurrentC; it died in 2016 before opening everywhere",
@@ -1140,7 +1140,7 @@
     "who": "satellites; among makers SubCom, ASN, NEC and HMN Tech",
     "share": 0.95,
     "shareOf": "the data that travels between countries, 2024",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 12,
    "tried": "France bought 80% of Europe's cable maker ASN in 2024 to keep it at home, valued at only €350m",
@@ -1304,7 +1304,7 @@
     "who": "Amazon, WooCommerce, Wix, Salesforce",
     "share": 0.14,
     "shareOf": "online shopping in America, 2025",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 6,
    "tried": "Amazon ran its own shop builder, closed it in 2015 and sent the shops to Shopify",
@@ -1370,7 +1370,7 @@
     "who": "Bank of America, Wells Fargo, Citigroup",
     "share": 0.111,
     "shareOf": "savings kept in American banks by ordinary people, 2025",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 20,
    "tried": "Goldman Sachs lost $3bn trying to be such a bank; from 2026 JPMorgan takes over its Apple card",
@@ -1937,7 +1937,7 @@
     "who": "YouTube, Disney, Amazon, Paramount",
     "share": 0.077,
     "shareOf": "the time Americans spend at the TV set, August 2026",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 5,
    "tried": "Disney lost over $11bn on streaming from 2019 to 2024 before its first small profit",
@@ -2108,7 +2108,7 @@
     "who": "Bait (Walmart), the new owners of AT&T Mexico and Movistar",
     "share": 0.591,
     "shareOf": "mobile phone lines in Mexico, March 2026",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 15,
    "tried": "AT&T paid $4.4bn for two Mexican networks in 2015 and sells them in 2026 for $2bn",
@@ -2253,7 +2253,7 @@
     "who": "Caixa, Banco do Brasil, Bradesco, Nubank",
     "share": 0.112,
     "shareOf": "all lending in Brazil, 2025",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 12,
    "tried": "Nubank won 143 million customers in twelve years; Itaú still earned three times as much in 2025",
@@ -2343,7 +2343,7 @@
     "who": "Itaú, Mercado Pago, PicPay, Inter",
     "share": 0.65,
     "shareOf": "grown-up Brazilians who are its customers, 2026",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 8,
    "tried": "N26, Germany's app bank, opened in Brazil in May 2023 and gave up that November",
@@ -2427,7 +2427,7 @@
     "who": "Bank of China (Hong Kong), Standard Chartered, Citibank",
     "share": 0.25,
     "shareOf": "the savings in Hong Kong banks, 2025",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 20,
    "tried": "Eight app-only banks opened there from 2020; three years later they held 0.3% of savings",
@@ -2655,7 +2655,7 @@
     "who": "Uber, Meituan, DoorDash, Rappi",
     "share": 0.8,
     "shareOf": "meals ordered by app in Brazil, by its iFood, before Meituan came in October 2025",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 3,
    "tried": "Its own firms kept 3 cents of each dollar in 2026; its Tencent slice brought more than all their sales",
@@ -2719,7 +2719,7 @@
     "who": "Amazon, Shein, Temu",
     "share": 0.353,
     "shareOf": "South Africa's online shoppers who use its Takealot, 2026",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 3,
    "tried": "Amazon opened in South Africa in 2024; its Takealot still has nearly three times Amazon's shoppers",
@@ -2792,7 +2792,7 @@
     "who": "Airtel, Globacom",
     "share": 0.518,
     "shareOf": "mobile phone lines in Nigeria, July 2026",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 12,
    "tried": "Etisalat of the Gulf left Nigeria in 2017 with $1.2bn of debt; its network keeps under 2%",
@@ -2857,7 +2857,7 @@
     "who": "Banque Populaire, Bank of Africa, CIH",
     "share": 0.273,
     "shareOf": "loans in Morocco, 2025",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 20,
    "tried": "Crédit Agricole, Société Générale and BNP Paribas have sold, or agreed to sell, their Moroccan banks since 2022",
@@ -2940,7 +2940,7 @@
     "who": "Airtel",
     "share": 0.883,
     "shareOf": "Kenya's money accounts on phones, September 2026",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 10,
    "tried": "From 2023 to 2026 Airtel's rival money service grew from 3 to 12 of 100 accounts",
@@ -3006,7 +3006,7 @@
     "who": "Vodafone Ukraine, lifecell",
     "share": 0.47,
     "shareOf": "mobile phone lines in Ukraine, June 2025",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 10,
    "tried": "Russian hackers wrecked its network in December 2023; it came back and still leads",
@@ -3077,7 +3077,7 @@
     "who": "Qatar Islamic Bank, Commercial Bank of Qatar",
     "share": 0.55,
     "shareOf": "bank loans in Qatar, March 2025",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 20,
    "tried": "No other bank there comes near it: more than half of all loans are its own",
@@ -3153,7 +3153,7 @@
     "who": "Saudi National Bank, Alinma, Riyad Bank",
     "share": 0.228,
     "shareOf": "bank loans in Saudi Arabia, end of 2025",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 12,
    "tried": "65 of 100 riyals saved here cost it almost nothing (2026); at its rival Saudi Fransi under 43",
@@ -3237,7 +3237,7 @@
     "who": "VTB, Alfa-Bank, T-Bank",
     "share": 0.5,
     "shareOf": "bank loans to Russian households, 2026",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 20,
    "tried": "T-Bank, begun in 2006 without branches, has 55 million customers; Sber still gives half of all family loans",
@@ -3329,7 +3329,7 @@
     "who": "State Bank of India, ICICI Bank, Axis Bank",
     "share": 0.11,
     "shareOf": "bank savings in India, 2025",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 15,
    "tried": "Paytm, India's payment app, opened a bank in 2017; the central bank took its licence in 2026",
@@ -3405,7 +3405,7 @@
     "who": "Jio, Vodafone Idea, BSNL",
     "share": 0.381,
     "shareOf": "mobile phone lines in India, October 2026",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 8,
    "tried": "Jio gave calls away from 2016: rivals went broke or merged, Airtel nearly bled out but lived",
@@ -3993,7 +3993,7 @@
     "who": "TikTok Shop, Lazada",
     "share": 0.53,
     "shareOf": "online shopping on platforms in South-East Asia, 2025",
-    "shareBasis": "measured"
+    "shareBasis": "estimate"
    },
    "years": 4,
    "tried": "TikTok Shop, with the Tokopedia it bought, sold two thirds as much in 2025",
@@ -4134,7 +4134,7 @@
     "who": "Westpac, NAB, ANZ, Macquarie",
     "share": 0.254,
     "shareOf": "home loans in Australia, December 2025",
-    "shareBasis": "measured"
+    "shareBasis": "reported"
    },
    "years": 10,
    "tried": "Two new banks gave up within four years; Macquarie, with more money, took 7% of home loans in ten",

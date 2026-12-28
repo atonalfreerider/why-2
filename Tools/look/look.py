@@ -184,15 +184,19 @@ def desktop(stop):
         except (OSError, ValueError):
             return None
 
-    if stop:
+    def end():
         pid = alive()
         if pid:
             subprocess.call(["pkill", "-TERM", "-P", str(pid)])
             if alive() == pid:
                 os.kill(pid, 15)
+
+    if stop:
+        end()
         shutil.rmtree(RUN, ignore_errors=True)
         return None
     if not alive() or not os.path.exists(env_file):
+        end()                                                          # one that never said where it is
         os.makedirs(RUN, exist_ok=True)
         keys = lambda: set(glob.glob(os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), ".mutter-Xwaylandauth.*")))
         before, log = keys(), os.path.join(RUN, "log")
@@ -207,6 +211,7 @@ def desktop(stop):
                 open(env_file, "w").write(f"{shown.group(1)}\n{max(new, key=os.path.getmtime)}\n")
                 break
         else:
+            end()                                                      # or it lives on, and the next run opens a second one
             sys.exit(f"no display came up; read {log}. It needs gnome-shell 46 or newer.")
     name, key = open(env_file).read().split("\n")[:2]
     env = dict(os.environ, DISPLAY=name, XAUTHORITY=key, XDG_CONFIG_HOME=os.path.join(CACHE, "config"))

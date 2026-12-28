@@ -520,12 +520,23 @@ def chain(job):
     return measure, np.array([o[0] for o in out]), said
 
 
+def starts(tiles, now, old):
+    """Where each land begins on the map of people: where it lay; a new one goes with the three lands that lie nearest to it on the map of power."""
+    P, known = np.array(now, float), [i for i, q in enumerate(tiles) if q["id"] in old]
+    for i in known: P[i] = old[tiles[i]["id"]]
+    for i, q in enumerate(tiles):
+        if q["id"] in old: continue
+        near = sorted(known, key=lambda j: np.hypot(*(now[j] - now[i])))[:3]
+        P[i] = now[i] + np.mean([P[j] - now[j] for j in near], axis=0)
+    return P
+
+
 def layout(tiles, power, old=None):
     """Where the lands lie, for every measure and step: neighbours stay neighbours at their true borders, none overlaps, the whole stays as wide as it was."""
     from multiprocessing import Pool
     first = chain((tiles, power, "power", None))
     now = first[1][power.now]
-    people = now if old is None else np.array([old[q["id"]] for q in tiles])
+    people = now if old is None else starts(tiles, now, old)
     with Pool() as pool: rest = pool.map(chain, [(tiles, power, m, people if m == "people" else now) for m in power.measures[1:]])
     for m, _, said in [first] + rest: print(m, *said, sep="\n")
     return {m: P for m, P, _ in [first] + rest}
@@ -613,12 +624,19 @@ def reached(tiles, pos, power):
     return deepest
 
 
+def same(order, power):
+    """land.json, if it has these tiles and the years and measures of the data; else the run ends."""
+    d = json.load(open(os.path.join(OUT, "land.json"), encoding="utf-8"))
+    if sorted(t["id"] for t in d["tiles"]) != sorted(order) or d["years"] != power.years + LATER or sorted(m["id"] for m in d["maps"]) != sorted(power.measures):
+        sys.exit("land.json has other tiles, years or measures than the data now: run land.py --layout for new places")
+    return d
+
+
 def placed(tiles, power):
     """Where the lands lie, as land.json has it, for every measure and step. Stops where they no longer fit there."""
-    d = json.load(open(os.path.join(OUT, "land.json"), encoding="utf-8"))
-    ids, order = [t["id"] for t in d["tiles"]], [q["id"] for q in tiles]
-    if sorted(ids) != sorted(order) or d["years"] != power.years + LATER or sorted(m["id"] for m in d["maps"]) != sorted(power.measures):
-        sys.exit("land.json has other tiles, years or measures than the data now: run land.py --layout for new places")
+    order = [q["id"] for q in tiles]
+    d = same(order, power)
+    ids = [t["id"] for t in d["tiles"]]
     of = [ids.index(t) for t in order]
     pos = {m["id"]: np.array(m["at"])[of].transpose(1, 0, 2) + (WEST if m["id"] == "people" else 0, 0) for m in d["maps"]}
     deep, measure, k, a, b = reached(tiles, pos, power)
@@ -646,8 +664,10 @@ if __name__ == "__main__":
         fields(tiles)
         pos = placed(tiles, power)
     else:                              # new shapes and ranks, never the cached ones: they may be of other tiles or sizes; new places with --layout
+        anew = "--layout" in sys.argv
+        if not anew: same([t[0] for t in TILES], power)                # before the minutes that the shapes take
         tiles = build(power)
-        pos = layout(tiles, power, was) if "--layout" in sys.argv else placed(tiles, power)
+        pos = layout(tiles, power, was) if anew else placed(tiles, power)
         keep(tiles, pos, CACHE)
     np.savez_compressed(os.path.join(HERE, "land-ranks.npz"), **{q["id"]: q["t"] for q in tiles})
     os.makedirs(OUT, exist_ok=True)

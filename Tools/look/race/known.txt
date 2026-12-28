@@ -77,6 +77,8 @@ STATIC Why.GraphWarp.solved
 STATIC Why.Highlighter.active
 STATIC Why.Humans.Bands.BandAnnotations.periods
 STATIC Why.Icons.warming
+STATIC Why.Personal.LifeDesk.<Ahead>k__BackingField
+STATIC Why.Personal.LifeDesk.<Past>k__BackingField
 STATIC Why.ScreenLayout.<Aspect>k__BackingField
 STATIC Why.ScreenLayout.<IsPortrait>k__BackingField
 STATIC Why.ScreenLayout.<OrientationVersion>k__BackingField

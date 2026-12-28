@@ -40,11 +40,11 @@ namespace Why.Economy.Emphasis
 
             // the land's groups: EconomyViews' table (its 12 columns; WP6's legibility: each view's own story at full strength, the
             // rest near-invisible) and the copies its Get made of the overview's for the other views: one person in front and the
-            // population behind, so the person views' road recedes to .2 (the ladder's to .4: the time axis its life runs along); a
+            // population behind, so the dilemma's road recedes to .2 and one person's to .05 (the ladder's to .4: the time axis its life runs along); a
             // focused view's structure stands in front of the road, a trace there (.12, the cut .2); the money chart's low pose
             // sees the road edge-on, where its thousands of faint lines added up to a bright bar across the rates (0). LandView
             // eases them for the road of lives (TimeAxisLayer, SmvLayer)
-            Row("land.road",                   1,   .3f,  .35f,  .35f,  .35f,  .35f,  .35f,  .35f,  .35f,     1,     1,  .35f,  .35f,  .35f,  .12f,     0,  .12f,  .12f,  .06f,   .2f,   .2f,   .4f,  .12f,     1),
+            Row("land.road",                   1,   .3f,  .35f,  .35f,  .35f,  .35f,  .35f,  .35f,  .35f,     1,     1,  .35f,  .35f,  .35f,  .12f,     0,  .12f,  .12f,  .06f,  .05f,   .2f,   .4f,  .12f,     1),
             Row("land.cut",                    1,     1,   .6f,   .6f,   .6f,   .6f,   .6f,   .6f,   .6f,     1,     1,   .6f,   .6f,   .6f,   .2f,   .2f,   .2f,   .2f,     0,     1,     1,     1,   .2f,     1),
             Row("land.terraces",             .8f,     0,     1,  .32f,  .35f,   .4f,  .25f,   .2f,   .8f,   .8f,   .8f,  .35f,   .2f,     1,   .8f,   .8f,   .8f,   .8f,     0,   .8f,   .8f,   .8f,   .8f,   .8f),
             Row("land.sectors",              .8f,     0,     1,     1,  .35f,  .25f,   .2f,  .12f,   .8f,   .8f,   .8f,  .45f,  .12f,     1,   .8f,   .8f,   .8f,   .8f,     0,   .8f,   .8f,   .8f,   .8f,   .8f),

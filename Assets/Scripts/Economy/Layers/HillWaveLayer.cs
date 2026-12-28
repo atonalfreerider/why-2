@@ -243,8 +243,9 @@ namespace Why.Economy.Layers
             // each year as it stands until it lands (a new wave or view decides at once) and a hidden year needs Spare px of
             // room to show again, so none blinks at an edge as the camera moves past; in a headset, whose eye moves every frame,
             // every year shows. None in the regimes view: it shows one year's economy on another state's foundation and fades the
-            // ribs the years name, and they stood small beside its oil hill, crossed by the wave's ridges.
-            bool years = view != "money" && view != "section" && view != HillRegimeLayer.View, decide = view != stackedView || !rig.Flying;
+            // ribs the years name, and they stood small beside its oil hill, crossed by the wave's ridges. None close to one person:
+            // as tall as the head there, they stood among the names of what moves it.
+            bool years = view != "money" && view != "section" && view != "atom" && view != HillRegimeLayer.View, decide = view != stackedView || !rig.Flying;
             Rect screen = rig.Cam.pixelRect;
             foreach (var d in decades)
             {

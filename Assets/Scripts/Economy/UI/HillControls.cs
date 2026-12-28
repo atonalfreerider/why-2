@@ -132,13 +132,13 @@ namespace Why.Economy.UI
             text.text=expanded?summary:"";
             text.gameObject.SetActive(expanded);
             foreach(var button in buttons)button.gameObject.SetActive(expanded);
-            toggle.GetComponentInChildren<TextMeshProUGUI>().text=expanded?"What if? ▼":"What if? ►";
+            toggle.GetComponentInChildren<TextMeshProUGUI>().text=expanded?"×":"What if? ►";
             // Closed, the chip is just its button; open, the panel keeps proportional on portrait screens. It stands under the
             // HUD's title, whose panel grows with the view's subtitle.
             hud??=new HudBlocks(root);
             HudFrame f=hud.Measure(canvasRect,UiFactory.CanvasSize);
             float width=expanded?Mathf.Min(PanelWidth,UiFactory.CanvasSize.x-2*HudKit.Margin):f.Portrait?ChipTall:ChipWidth;panel.sizeDelta=new Vector2(width,expanded?PanelHeight:ChipHeight);
-            ((RectTransform)toggle.transform).sizeDelta=new Vector2(Mathf.Min(116,width-16),23);
+            ((RectTransform)toggle.transform).sizeDelta=new Vector2(expanded?26:Mathf.Min(116,width-16),23); // open, its heading says what it is
             float top=Mathf.Round(EconomyUiLayout.TitleBottom(f)+f.Gap);
             // upright the closed chip stands left of the year's numbers; open, the panel hangs beneath them
             Beside=f.Portrait&&!expanded?width+f.Gap:0;

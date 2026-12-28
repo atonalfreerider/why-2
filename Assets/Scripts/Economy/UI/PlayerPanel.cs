@@ -467,6 +467,8 @@ namespace Why.Economy.UI
             PlayerFacts f = facts;
             if (f == null) return 0;
             float inner = width - 2 * Pad, x = Pad, y = Pad - 2, gap = compact ? CompactGap : SectionGap;
+            // the short card in two columns only where both hold their words (a sheet across the screen, not a column beside the picture)
+            bool two = compact && inner > 360;
             HudKit.PlaceTopLeft(close, width - Pad - CloseSize + 4, Pad - 6, new Vector2(CloseSize, CloseSize));
             if (Show(kicker, !compact)) y = Line(kicker, x, y, inner - CloseSize - 6) + 2;
             title.fontSize = compact ? HudKit.SizeTitle - 3 : HudKit.SizeTitle;
@@ -504,7 +506,7 @@ namespace Why.Economy.UI
             y = Line(spendingHeading, x, y, inner) + 2;
             double most = 0;
             for (int c = 0; c < 6; c++) most = Math.Max(most, f.Category[c]);
-            int columns = compact ? 2 : 1, rows = (6 + columns - 1) / columns;
+            int columns = two ? 2 : 1, rows = (6 + columns - 1) / columns;
             float cell = (inner - (columns - 1) * ColumnGap) / columns, rowStep = compact ? Row : Row + 13;
             for (int c = 0; c < 6; c++)
             {
@@ -521,7 +523,7 @@ namespace Why.Economy.UI
             // the mind: gauges against the population
             y += gap;
             y = Line(mindHeading, x, y, inner) + 2;
-            int gcols = compact ? 2 : 1, grows = (gauges.Length + gcols - 1) / gcols;
+            int gcols = two ? 2 : 1, grows = (gauges.Length + gcols - 1) / gcols;
             float gcell = (inner - (gcols - 1) * ColumnGap) / gcols;
             for (int g = 0; g < gauges.Length; g++)
             {
@@ -548,9 +550,9 @@ namespace Why.Economy.UI
             Show(hint, f.MedianMember >= 0);
             if (f.MedianMember >= 0)
             {
-                float bw = compact ? inner * 0.5f : inner;
+                float bw = two ? inner * 0.5f : inner;
                 HudKit.PlaceTopLeft((RectTransform)member.transform, x, y, new Vector2(bw, ButtonHeight));
-                if (compact)
+                if (two)
                 {
                     // the hint beside the button
                     HudKit.PlaceTopLeft(hint.rectTransform, x + bw + 8, y + 5, new Vector2(inner - bw - 8, ButtonHeight));

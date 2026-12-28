@@ -95,8 +95,8 @@ namespace Why.Economy.Layers
                 At(540, 930, 192, 180, 4, -110, 540, 998, 630),
             },
             Round = P(540, 414), Slip = P(540, 446), Answer = P(540, 474),
-            Pays = P(540, 1066), Gain = P(540, 1092), Unit = P(540, 1118),
-            GroupHead = P(540, 1160), GroupRound = P(540, 1188), Classes = P(540, 1214), AcrossWords = P(540, 1246), Across = P(540, 1274),
+            Pays = P(540, 1086), Gain = P(540, 1111), Unit = P(540, 1136), // clear of the lowest two rows of moves
+            GroupHead = P(540, 1172), GroupRound = P(540, 1198), Classes = P(540, 1221), AcrossWords = P(540, 1249), Across = P(540, 1276),
             Mine = P(225, 1268), MineWords = P(250, 1342), Theirs = P(855, 1268), TheirsWords = P(830, 1342), RingWide = 92
         };
 

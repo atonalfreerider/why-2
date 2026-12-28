@@ -55,7 +55,7 @@ namespace Why.Frontier
 
         /// <summary>How high from the foot of the canvas the words at the right reach on a wide screen, whether they stand there yet or not.</summary>
         internal static float FootTop { get; private set; }
-        /// <summary>How far under the card of a thing the rows of what pushes it reach; 0: none are shown.</summary>
+        /// <summary>How far from the top of the canvas the rows of what pushes a picked thing reach, under its card; 0: none are shown.</summary>
         internal static float Rows { get; private set; }
         TextMeshProUGUI called, side, pace, moat, count, title, number;
         RectTransform sideMark;
@@ -903,7 +903,7 @@ namespace Why.Frontier
         {
             ChainNet.Node main = FrontierHud.Shown && FrontierMode.Now == Mode.Why && ChainState.Shock == null && ChainScene.Now == Scene.None && !ChainShift.Barred ? ChainState.Main : null;
             linksFade.Show(main != null && pushed.Count > 0 && linked == main && ChainReasons.Foot > 0);
-            Rows = main != null && linked == main && pushedHeads.Count > 0 ? 24 * pushedHeads.Count - 4 : 0;
+            Rows = main != null && linked == main && pushedHeads.Count > 0 ? ChainReasons.Foot + (upright ? 12 : 22) + 24 * pushedHeads.Count - 11 : 0;
             if (main == null || main == linked) return;
             linked = main;
             links.gameObject.SetActive(true);
@@ -923,10 +923,17 @@ namespace Why.Frontier
                     if (!net.Today && (p.from < from || p.to > to || from <= 0) || many == 2) continue;
                     ChainShift.Whom(p, k == 0, some);
                     if (!some.Contains(main)) continue;
-                    if (many++ == 0) pushedHeads.Add(head = Text(links, k == 0 ? "Up" : "Down", FrontierUi.Small, FrontierUi.Quiet, TextAlignmentOptions.Left));
+                    if (many++ == 0)
+                    {
+                        pushedHeads.Add(head = Text(links, k == 0 ? "Up" : "Down", FrontierUi.Small, FrontierUi.Quiet, TextAlignmentOptions.Left));
+                        // no name of the tree runs through these rows
+                        LabelSystem.KeepClear(head.rectTransform);
+                    }
+
                     holds &= k == 1 && ChainShift.HoldsBack(p);
                     head.text = k == 0 ? "Pushed up by" : holds ? "Held back by" : "Pushed down by";
                     pushed.Add(new FrontierWord(links, k == 0 ? "Up" : "Down", ChainShiftWords.Call(p) + " ›", FrontierUi.Small, FrontierUi.Plain, () => Hold(p)) { Reach = 4 });
+                    LabelSystem.KeepClear(pushed[pushed.Count - 1].Rect);
                 }
             }
 

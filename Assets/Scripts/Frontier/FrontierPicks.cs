@@ -128,10 +128,13 @@ namespace Why.Frontier
         public const float PeopleFrom = 0.012f;
 
         /// <summary>
-        /// The camera has flown and the pointer has not moved since: whatever came to lie under it was not pointed at, and says nothing.
-        /// A click still picks it.
+        /// Whatever lies under the pointer says nothing: after a press or a flight until the pointer has moved, for what came to lie under
+        /// it was not pointed at, and where the words of a panel stand. A click still picks it.
         /// </summary>
-        internal static bool Carried { get; private set; }
+        internal static bool Mute { get; private set; }
+
+        /// <summary>The camera has flown or a button was pressed, and the pointer has not moved since.</summary>
+        bool carried;
 
         GraphRoot root;
         float lastClick = -1;
@@ -167,8 +170,9 @@ namespace Why.Frontier
             }
 
             Vector2 at = mouse.position.ReadValue();
-            if (root.Rig.Flying) (Carried, rested) = (true, at);
-            else if (Carried && (at - rested).sqrMagnitude > 16) Carried = false;
+            if (root.Rig.Flying || mouse.leftButton.isPressed || mouse.leftButton.wasPressedThisFrame || mouse.leftButton.wasReleasedThisFrame) (carried, rested) = (true, at);
+            else if (carried && (at - rested).sqrMagnitude > 16) carried = false;
+            Mute = carried || root.Labels.UnderHud(new Rect(at, Vector2.one));
             bool overUi = HudKit.PointerOverUi();
             FrontierPicks.Hovered = !FrontierRoot.Here || overUi || mouse.rightButton.isPressed ? null : Under(at);
             if (mouse.leftButton.wasPressedThisFrame)

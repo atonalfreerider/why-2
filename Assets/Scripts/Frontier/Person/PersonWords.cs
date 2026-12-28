@@ -817,6 +817,44 @@ namespace Why.Frontier
             return off.x + Mathf.Max(right - first, -150);
         }
 
+        /// <summary>How high on the picture the river comes between these two places across it, in units from the top; far below where it does not pass.</summary>
+        static float RiverTop(PersonCast.One o, float broad, float from, float to)
+        {
+            float top = 1e5f;
+            Vector2 left = default, right = default;
+            bool was = false;
+            for (int k = 0; k <= 48; k++)
+            {
+                float u = Mathf.Lerp(0, PersonRoot.Show.z, k / 48f);
+                PersonRiverLayer.Way(u, o.Shift.x, 1, out Vector3 way, out Vector3 side, out float wide, out float light);
+                way = PersonRiverLayer.OnStage(way, u, o.Shift.z);
+                Vector3 half = new Vector3(side.x, side.y, -side.z) * (0.5f * broad * wide);
+                Vector2 a = PersonRoot.Seen(way - half), b = PersonRoot.Seen(way + half);
+                if (was && light > 0.15f)
+                {
+                    Edge(left, a);
+                    Edge(right, b);
+                }
+
+                (left, right, was) = (a, b, true);
+            }
+
+            return top;
+
+            void Edge(Vector2 p, Vector2 q)
+            {
+                if (Mathf.Max(p.x, q.x) < from || Mathf.Min(p.x, q.x) > to) return;
+                float run = q.x - p.x, first = 0, last = 1;
+                if (Mathf.Abs(run) > 0.01f)
+                {
+                    float a = Mathf.Clamp01((from - p.x) / run), b = Mathf.Clamp01((to - p.x) / run);
+                    (first, last) = (Mathf.Min(a, b), Mathf.Max(a, b));
+                }
+
+                top = Mathf.Min(top, Mathf.Min(Mathf.Lerp(p.y, q.y, first), Mathf.Lerp(p.y, q.y, last)));
+            }
+        }
+
         /// <summary>The three places that draw most among those their work and outputs reach.</summary>
         void Places(PersonSelf s)
         {
@@ -917,6 +955,13 @@ namespace Why.Frontier
                 float to = Leafless(PersonRoot.Seen(crown), apart) - apart.x;
                 aloof = two[0].Crown.Hidden ? to : Mathf.Lerp(aloof, to, 1 - Mathf.Exp(-4 * GraphTime.Delta));
                 apart.x += aloof;
+                if (cast?.Two[0].Self != null && alone)
+                {
+                    // and they stand over the river, however high it comes there
+                    Vector2 by = PersonRoot.Seen(crown);
+                    float bank = RiverTop(cast.Two[0], wide, by.x + apart.x - crownWide, by.x + apart.x);
+                    apart.y = Mathf.Max(apart.y, by.y - bank + 8 + crownHigh / 2);
+                }
             }
 
             Put(two[0].Crown, names, tall ? crownName : crownText, crown, apart);

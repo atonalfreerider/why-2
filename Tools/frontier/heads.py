@@ -108,27 +108,35 @@ def woman(P):
 
 
 def child(P):
-    """A small face under a large vault."""
+    """A small round face under a large vault: the eyes large and below the middle, full cheeks, hardly a brow, a short nose, a small chin."""
+    # what is not a matter of proportion alone: added to a point once the face has been made small
+    own = {
+        # the forehead stands over the face in one round, without a ridge
+        'm2': (0, 0, .55), 'f1': (0, 0, .5), 'm3': (0, 0, .35), 'f3': (.1, 0, .45), 'f2': (.1, 0, .35), 'f4': (.2, 0, .5),
+        'm4': (0, .35, 0), 'br1': (0, .55, 0), 'br2': (.05, .7, 0), 'br3': (.15, .55, .35),
+        # large eyes, level
+        'e1': (-.05, .1, 0), 'e2': (0, .4, .45), 'e3': (.3, 0, .1), 'e4': (0, -.4, .1), 'e0': (0, 0, .25),
+        # a short nose with hardly a bridge, its tip up
+        'm5': (0, 0, -.25), 'm6': (0, -.1, -.55), 'm7': (0, .25, -.8), 'm8': (0, .2, -.6), 'm9': (0, 0, -.2),
+        'n1': (0, 0, -.1), 'n2': (0, 0, -.35), 'n3': (-.15, 0, -.25), 'n4': (-.3, .1, -.15), 'n5': (-.1, .2, -.5), 'n6': (-.1, .2, -.7),
+        # a small mouth with full lips
+        'm10': (0, .12, .05), 'l1': (0, .12, .05), 'l2': (-.2, .05, .05), 'l3': (-.4, .2, .1), 'l4': (-.1, -.12, .05), 'm12': (0, -.12, .05), 'l5': (-.3, 0, .15),
+        # full cheeks, low; no bone shows
+        'c1': (0, 0, .1), 'c2': (.1, -.2, .3), 'c3': (.1, -.2, .5), 'c4': (0, -.2, .3), 'c5': (.8, -.2, 1.0), 'c6': (.3, 0, .45),
+        'j1': (.45, .25, .6), 'j2': (.4, .1, .55), 'j3': (.2, .1, .2),
+        # a small chin that stands back
+        'm14': (0, .1, -.4), 'm15': (0, .25, -.5), 'ch2': (.05, .1, -.3), 'ch3': (0, .2, -.35),
+    }
     out = {}
     for k, p in P.items():
         q = p.copy()
         if p[1] < 13:
-            q[1], q[0] = 13 - (13 - p[1]) * .74, q[0] * .90
-            if p[2] > 4:
-                q[2] = 4 + (p[2] - 4) * .84
-        if k in ('m7', 'm8', 'n6', 'n5', 'm6'):
-            q += [0, .1, -.9]
-        if k in ('br1', 'br2', 'br3', 'm4'):
-            q[2] -= .5
-        if k in ('m2', 'f1', 'm3', 'f3'):
-            q[2] += .7
-        if k in ('e2', 'e0'):
-            q[1] += .28
-        if k == 'e4':
-            q[1] -= .1
+            q[1], q[0] = 13 - (13 - p[1]) * .77, q[0] * .95
+        if p[2] > 4:
+            q[2] = 4 + (p[2] - 4) * (1 - .12 * min(max((15 - p[1]) / 4, 0), 1))
         if k[0] == 'k' or k in ('m17', 'm18', 'b6', 'b7'):
-            q[0], q[2] = q[0] * .74, q[2] * .78
-        out[k] = q * .90
+            q[0], q[2] = q[0] * .72, q[2] * .78
+        out[k] = (q + own.get(k, (0, 0, 0))) * .90
     return out
 
 

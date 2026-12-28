@@ -66,6 +66,7 @@ namespace Why.Frontier
         readonly List<int[]> sides = new List<int[]>();
         readonly List<(ChainNet.Node node, Rect box)> crowns = new List<(ChainNet.Node, Rect)>();
         readonly List<Rect> taken = new List<Rect>();
+        readonly List<(ChainNet.Node node, Rect oval)> rings = new List<(ChainNet.Node, Rect)>();
         readonly float[] costs = new float[Sides];
         Vector3 seenFrom;
         float gone, looked;
@@ -311,6 +312,18 @@ namespace Why.Frontier
                 if (ChainShift.Stands(n) || of.Contains(n)) crowns.Add((n, Crown(cam, n)));
             }
 
+            // on a tall screen the crowns stand so close that a name beside its own lies on the rings of the next: it says whose it is over
+            // its crown or to the left of it
+            bool tall = ChainRoot.Upright;
+            rings.Clear();
+            for (int i = 0; tall && i < net.Nodes.Count; i++)
+            {
+                if (ChainMoatLayer.Seen(i) is not MoatRings.Shape r) continue;
+                Vector3 middle = cam.WorldToScreenPoint(ChainRoot.ToWorld(r.Middle)) / LabelSystem.UiScale;
+                float wide = Mathf.Abs(cam.WorldToScreenPoint(ChainRoot.ToWorld(r.Middle + new Vector3(MoatRings.Outer(r), 0, 0))).x / LabelSystem.UiScale - middle.x), high = wide * Mathf.Max(0.3f, r.Rise);
+                rings.Add((net.Nodes[i], new Rect(middle.x - wide, middle.y - high, 2 * wide, 2 * high)));
+            }
+
             static float Shared(Rect a, Rect b) => Mathf.Max(0, Mathf.Min(a.xMax, b.xMax) - Mathf.Max(a.xMin, b.xMin)) * Mathf.Max(0, Mathf.Min(a.yMax, b.yMax) - Mathf.Max(a.yMin, b.yMin));
 
             for (int k = 0; k < labels.Count; k++)
@@ -327,8 +340,9 @@ namespace Why.Frontier
                 {
                     Rect box = At(i, 0);
                     // while the tree is turned a name stays on its side until another is clearly better
-                    float cost = (i == 0 ? 0 : i < 3 ? 0.16f : 0.30f) - (!anew && i == sides[k][0] ? 0.25f : 0);
+                    float cost = (i == 0 ? 0 : tall ? i == 2 ? 0.1f : i == 4 ? 0.3f : 0.6f : i < 3 ? 0.16f : 0.30f) - (!anew && i == sides[k][0] ? 0.25f : 0);
                     foreach ((ChainNet.Node node, Rect crown) in crowns) cost += node == of[k] ? 0 : Shared(box, crown) / (box.width * box.height);
+                    foreach ((ChainNet.Node node, Rect oval) in rings) cost += node == of[k] ? 0 : 3 * Shared(box, oval) / (box.width * box.height);
                     foreach (Rect other in taken) cost += Shared(At(i, Round), other) > 0 ? 3 : 0;
                     costs[i] = cost;
                 }

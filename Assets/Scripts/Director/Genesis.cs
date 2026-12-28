@@ -140,8 +140,17 @@ namespace Why.Director
             if (root.Bloom != null) bloomBase = root.Bloom.intensity.value;
 
             float t = 0, growStart = FlashSeconds * OpensAfter, letGo = -1;
+            int turned = ScreenLayout.OrientationVersion;
             while (t < seconds)
             {
+                if (turned != ScreenLayout.OrientationVersion)
+                {
+                    // the screen turned under the film: the view it ends on stands elsewhere now
+                    turned = ScreenLayout.OrientationVersion;
+                    to = end.Pose();
+                    from.Yaw = to.Yaw + FirstYaw;
+                }
+
                 float step = Mathf.Min(GraphTime.Delta, MaxStep);
                 t += step;
                 if (skippable && (root.CurrentPreset != end || t > 0.3f && SkipPressed())) break;          // another view asked for has the camera at once

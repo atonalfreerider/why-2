@@ -61,8 +61,9 @@ namespace Why
 
         /// <summary>Whether a name may stand now.</summary>
         public static bool Allows(LabelSpec s) =>
-            // (in "Everything" "The present" names the present: the beacon's "Now" beside it would say it a second time)
-            !(Here && s.AnchorKey == Axis.TimeAxisLayer.BeaconAnchor) &&
+            // (in "Everything" "The present" names the present: the beacon's "Now" beside it would say it a second time, and the end
+            // of the branch says "You" instead, the one name of the beacon that has a place in the first glance)
+            !(s.AnchorKey == Axis.TimeAxisLayer.BeaconAnchor && Here != (s.Glance > 0)) &&
             (!Held || s.Glance > 0 || s.Tier == GlanceTier.Pointed || s.Tier != GlanceTier.None && s.Tier == Pointed || PointedAt(s.Ids));
 
         /// <summary>The thing itself is pointed at (the same rule as <see cref="ViewNames"/> has for its finer names).</summary>

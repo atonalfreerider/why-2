@@ -97,7 +97,7 @@ namespace Why.UI
             { "civilizations", ("Civilizations", 4000, "the last 5,000 years") },
             { "footprint", ("Human footprint", 1300, "the last 5,000 years") },
             { "modern", ("Modern era", 250, "the last 250 years") },
-            { "smv", ("United States", 76, "since 1950") },
+            { "smv", ("Women and men", 76, "United States, since 1950") },
             { "present", ("Lives today", 0, "the last 70 years") },
             { "frontier", ("The present", 0, "everyone alive today") },
         };
@@ -565,6 +565,15 @@ namespace Why.UI
                 longest = b - a;
                 wantFrom = a / Samples;
                 wantTo = b / Samples;
+            }
+
+            if (best <= 0)
+            {
+                // zoomed in beside the line of time, no moment of it is on screen: the one the camera looks at
+                GraphWarp.Inverse(rig.Pose.Target, out float u, out _);
+                Centre = Along(DeepTime.YearsAgo(u));
+                wantFrom = Mathf.Max(0, Centre - 0.5f / Samples);
+                wantTo = Mathf.Min(1, Centre + 0.5f / Samples);
             }
 
             // while the graph grows from the Big Bang the window grows with it

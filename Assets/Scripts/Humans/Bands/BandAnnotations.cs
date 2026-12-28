@@ -164,7 +164,7 @@ namespace Why.Humans.Bands
         const float PeoplePriority = 58f;
 
         /// <summary>How far over the time axis the measure of the widths stands (px at 1080p): between the axis and the streams.</summary>
-        const float MeasureOverAxis = 17f;
+        const float MeasureOverAxis = 26f;
 
         // wars: priority around 6, a little higher for deadlier wars
         const float WarPriorityBase = 4f;
@@ -277,7 +277,7 @@ namespace Why.Humans.Bands
                 measure.Add(spec);
             }
 
-            Measure("width: the Histomap of 1931", HistomapLastYear, TextAlignmentOptions.Right);
+            Measure("width: the Histomap of 1931\nit leaves out most of Africa, the Americas and Oceania", HistomapLastYear, TextAlignmentOptions.Right);
             Measure("width: share of world GDP", GdpFirstYear, TextAlignmentOptions.Left);
         }
 

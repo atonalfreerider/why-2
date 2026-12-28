@@ -706,6 +706,8 @@
       "text": "Look inside a stream: a population curve split by sex, men on one side and women on the other. Each thin line is a lifespan that rises and falls with modeled social market value, and each stands for N people - the count is on screen. Famous people, like Hatshepsut and Hammurabi, glow.",
       "focus": "civilizations",
       "anchor": "civ:egyptians",
+      "closer": 0.3,
+      "closeOn": "figure:hatshepsut",
       "highlight": [
         "figure:hatshepsut",
         "figure:hammurabi"
@@ -722,6 +724,8 @@
       "text": "Why are so many lines short? Ancient life expectancy at birth was only about 26 years, mostly because so many children died; adults who reached 15 often lived into their 40s to 60s. Compare the two halves too: women's small edge in lifespan grew as childbirth became safer, to about five years today.",
       "focus": "civilizations",
       "anchor": "civ:greeks",
+      "closer": 0.3,
+      "closeOn": "figure:pericles",
       "highlight": [
         "civ:romans"
       ],

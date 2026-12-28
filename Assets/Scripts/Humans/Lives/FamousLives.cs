@@ -368,7 +368,7 @@ namespace Why.Humans.Lives
                 if (key != toldKey)
                 {
                     toldKey = key;
-                    told = key == null ? -1 : lives.FindIndex(life => life.Label != null && life.Label.AnchorKey == key);
+                    told = IndexOf(key);
                     again = moving = true;
                 }
 
@@ -429,6 +429,9 @@ namespace Why.Humans.Lives
 
             if (moving) Stand(step * 1.6f);
         }
+
+        /// <summary>The life whose name has this anchor, -1 if none. A method of its own: a closure in Tick would be made every frame.</summary>
+        int IndexOf(string key) => key == null ? -1 : lives.FindIndex(life => life.Label != null && life.Label.AnchorKey == key);
 
         /// <summary>
         /// The label system has the last word on what stands on the screen: a life stands out only while its name does, and one

@@ -560,7 +560,7 @@ namespace Why.Director
                 card = false;
             }
 
-            bool hasTarget = Frame(preset, anchor, out Vector2 placeAt);
+            bool hasTarget = Frame(preset, anchor, out Vector2 placeAt, card ? null : steps[index].Step);
             stepHasTarget = !card && hasTarget;
             stepTargetPoint = placeAt;
             PanelSlot? side = PreferredSlot;
@@ -661,7 +661,7 @@ namespace Why.Director
             }
             else
             {
-                hasTarget = Frame(preset, s.Target, out placeAt);
+                hasTarget = Frame(preset, s.Target, out placeAt, s.Step);
             }
 
             stepHasTarget = hasTarget;
@@ -798,7 +798,7 @@ namespace Why.Director
         /// under the preset's final warp (the view keeps some of the preset's context). Returns false
         /// without an anchor; otherwise canvasPoint is where the anchor will be when the flight ends.
         /// </summary>
-        bool Frame(ViewPreset preset, Anchor anchor, out Vector2 canvasPoint)
+        bool Frame(ViewPreset preset, Anchor anchor, out Vector2 canvasPoint, TourStep step = null)
         {
             canvasPoint = Vector2.zero;
             focusing = true;
@@ -818,6 +818,13 @@ namespace Why.Director
                 // along the timeline only: across it the view keeps its own framing, the axis in the lower third and the fan above it
                 Vector3 along = Quaternion.Euler(0, pose.Yaw, 0) * Vector3.right;
                 pose.Target += along * (AnchorFraming * Vector3.Dot(world - pose.Target, along));
+            }
+
+            if (step != null && step.Closer > 0)
+            {
+                // the view's own framing would keep it too small to read: come close and centre on it
+                pose.Target = Anchors.TryGet(step.CloseOnKey, out Anchor on) ? on.WorldUnder(preset.Warp()) : world;
+                pose.Distance *= step.Closer;
             }
 
             Camera cam = root.Rig.Cam;

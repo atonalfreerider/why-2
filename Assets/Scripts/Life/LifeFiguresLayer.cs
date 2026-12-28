@@ -88,7 +88,25 @@ namespace Why.Life
                 kind.Facets = null;
             }
 
+            ctx.Labels?.Things.Add(Under);
             Frontier.FrontierShots.Setting("specimen", v => specimen = v == "none" ? null : v);
+        }
+
+        /// <summary>A figure under the pointer answers as its name does: the same card opens.</summary>
+        LabelSpec Under(Vector2 at)
+        {
+            CameraRig rig = GraphRoot.Instance != null ? GraphRoot.Instance.Rig : null;
+            if (rig == null) return null;
+            foreach (Kind kind in kinds)
+            {
+                Standing s = kind.Standing;
+                if (s == null || s.Alpha < 0.5f || kind.Now?.Name == null) continue;
+                Vector3 place = s.Place, middle = rig.Cam.WorldToScreenPoint(place);
+                float radius = s.Radius * rig.PixelsPerUnit(place);
+                if (middle.z > 0 && ((Vector2)middle - at).sqrMagnitude < radius * radius) return kind.Now.Value.Name;
+            }
+
+            return null;
         }
 
         static Material Cut(int queue, float beats, float start)

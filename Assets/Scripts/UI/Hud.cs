@@ -69,7 +69,7 @@ namespace Why.UI
             { "civilizations", (null, "Each stream is a people. The wider it runs, the more power it holds.") },
             { "modern", (null, "With machines, people and wealth multiply, and the streams widen.") },
             { "footprint", (null, "People above the life they farm, above the matter they dig.") },
-            { "smv", ("United States", "Each line is a life. It rises while others seek that person out.") },
+            { "smv", ("Women and men", "Each line is a life. It rises while others seek that person out.") },
             { "present", (null, "Every line that has not ended arrives here.") },
             { "frontier", (null, "Why it is as it is, where everyone stands, what may come.") },
         };

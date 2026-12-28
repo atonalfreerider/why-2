@@ -14,8 +14,7 @@ namespace Why.Axis
     /// path: around the clock from the Big Bang (6 o'clock) to 3 o'clock, then down the straight human
     /// branch to the present. Tick marks name "nice" moments at every scale (13.8 bn ... 1 CE ... 2000 ...
     /// 1 second ago) so the super-logarithmic clock and the near-linear branch stay legible; a glowing "Now"
-    /// beacon rises through all three levels at the tip of the branch, and a faint post marks where time
-    /// begins at the Big Bang.
+    /// beacon rises through all three levels at the tip of the branch.
     ///
     /// Scaffolding only: no hue, low intensity, highlight id 0. Everything lives in data space, so the
     /// same geometry reads as a clock face in polar views and as a ruler in unrolled ones. The base line is
@@ -108,7 +107,7 @@ namespace Why.Axis
         int[] tickSegment;       // tick -> segment in tickMesh
         int[] gridSegment;       // tick -> vertical grid segment, or -1
         LabelSpec[] labels;      // tick -> label, or null
-        bool[] nudge;            // tick -> label shifted toward the present (the Big Bang tick, beside its post)
+        bool[] nudge;            // tick -> label shifted toward the present (the Big Bang tick, clear of the name)
         Vector3[] world;         // tick -> where its base stands, per warp
         Vector3[] screen;        // tick -> screen position of its base, per view
 
@@ -151,7 +150,7 @@ namespace Why.Axis
                       $"({ticks.Length} ticks, {labelCount} labels, {lines.VertexCount + tickMesh.SegmentCount * 4} vertices)");
         }
 
-        // --- base line, Big Bang post and beacon (static) --------------------------------------------------
+        // --- base line and beacon (static) --------------------------------------------------
 
         /// <summary>The base line from the Big Bang to now, handing over from the clock to the human branch.</summary>
         void BuildRing()
@@ -232,6 +231,22 @@ namespace Why.Axis
                 PixelOffset = new Vector2(0, 13),
                 AnchorKey = BeaconAnchor,
                 Plate = BeaconPlate
+            });
+
+            // in "Everything", where the beacon's "Now" is not said, the branch ends in the one who looks (FirstGlance)
+            ctx.Labels.Add(new LabelSpec
+            {
+                Text = "You",
+                Data = new Vector3(u, GraphStyle.HumansY, 0),
+                Priority = 100,
+                SizePx = 16,
+                Color = Color.white,
+                Align = TextAlignmentOptions.Center,
+                PixelOffset = new Vector2(0, -20),
+                Fallbacks = new[] { new Vector2(-30, 0), new Vector2(0, -38) },
+                AnchorKey = BeaconAnchor,
+                Plate = BeaconPlate,
+                Glance = 10
             });
         }
 
@@ -451,8 +466,8 @@ namespace Why.Axis
                         hasLast |= i == last;
                     }
 
-                if (first >= 0 && !hasFirst) ctx.Labels.SetText(labels[first], said[first]);
-                if (last >= 0 && !hasLast) ctx.Labels.SetText(labels[last], said[last]);
+                if (first >= 0 && !hasFirst) Bare(ctx, first, cam);
+                if (last >= 0 && !hasLast) Bare(ctx, last, cam);
                 ctx.Labels.MarkDirty();
                 return;
             }
@@ -465,8 +480,8 @@ namespace Why.Axis
                 if (youngest < 0 || ticks[i].YearsAgo < ticks[youngest].YearsAgo) youngest = i;
             }
 
-            if (first >= 0 && first != oldest && first != youngest) ctx.Labels.SetText(labels[first], said[first]);
-            if (last >= 0 && last != oldest && last != youngest) ctx.Labels.SetText(labels[last], said[last]);
+            if (first >= 0 && first != oldest && first != youngest) Bare(ctx, first, cam);
+            if (last >= 0 && last != oldest && last != youngest) Bare(ctx, last, cam);
             first = oldest;
             last = youngest;
             // upright screens have no room beside the line for the words in one row
@@ -482,6 +497,14 @@ namespace Why.Axis
             ctx.Labels.MarkDirty();
             verify = true;
             settle = Settle;
+        }
+
+        /// <summary>A mark's date without the words, standing where the shorter text belongs: kept where the longer one was centred,
+        /// it would hang away from its tick, onto a neighbour.</summary>
+        void Bare(GraphContext ctx, int i, Camera cam)
+        {
+            ctx.Labels.SetText(labels[i], said[i]);
+            PlaceLabel(i, labels[i], cam);
         }
 
         /// <summary>Whether a mark with the words after or under it would still be on the screen.</summary>
@@ -526,7 +549,7 @@ namespace Why.Axis
 
             if (nudge[i])
             {
-                // step toward the present so the label sits beside the Big Bang post, not across it
+                // step toward the present so the date keeps clear of the name "Big Bang"
                 Vector3 ahead = cam.WorldToScreenPoint(GraphWarp.ToWorld(d.x - 0.003f, d.y, d.z));
                 if (ahead.z > 0) offset += Direction(end, ahead, Vector2.zero) * (halfW + LabelGapPx);
             }

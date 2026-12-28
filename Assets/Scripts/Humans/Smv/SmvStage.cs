@@ -409,8 +409,11 @@ namespace Why.Humans.Smv
                 Text = text, Data = On(false, EraStart, at), Priority = 94, SizePx = NoteSize, Color = new Color(0.92f, 0.95f, 1f), Align = align,
                 PixelOffset = offset, AnchorKey = "smv:us"
             });
-            heightNote = Height("Height: how much\nothers seek them out", 0.80f, TextAlignmentOptions.Right, new Vector2(-16, 0));
-            tallHeightNote = Height("Height: how much others seek them out", 1f, TextAlignmentOptions.Left, new Vector2(0, 16));
+            // every line here is a woman's or a man's by the data, and its height the model's curve for that: nobody's own story
+            heightNote = Height("Height: how much\nothers seek them out,\nby the model's curve for\na woman or man of that\nage, not a person's\nown story", 0.80f,
+                TextAlignmentOptions.Right, new Vector2(-16, 0));
+            tallHeightNote = Height("Height: how much others seek them out,\nby the model's curve for a woman or man\nof that age, not a person's own story", 1f,
+                TextAlignmentOptions.Left, new Vector2(0, 36));
             CultureInfo c = CultureInfo.InvariantCulture;
             void Typical(SmvPerson p, int peak, string word)
             {
@@ -641,7 +644,7 @@ namespace Why.Humans.Smv
                 sides[i].Data = words >= 2
                     ? new Vector3(population.U(year), GraphStyle.HumansY, InStream(sim.Center[k] + (woman ? -SideInStream : SideInStream) * sim.Envelope[k]))
                     : On(woman, year, tall ? 0 : begins ? 0.24f : 0.3f);
-                if (tall) sides[i].PixelOffset = new Vector2(0, words == 1 ? -TallSideDrop : 0);
+                if (tall && i >= 4) sides[i].PixelOffset = new Vector2(0, words == 1 ? -TallSideDrop : 0);
             }
 
             heightNote.Hidden = words != 1 || tall;

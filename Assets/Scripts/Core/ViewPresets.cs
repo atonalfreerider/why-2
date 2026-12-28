@@ -505,7 +505,7 @@ namespace Why
                 new ViewPreset
                 {
                     // two bands of lives, women near and men far, that lean back to face this very camera (SmvStage)
-                    Id = "smv", Title = "United States 1950 - now",
+                    Id = "smv", Title = "Women and men",
                     Subtitle = "Women and men \u00B7 each line is a life, rising and falling with its social market value",
                     Key = KeyCode.Alpha7, YaOld = Ya(1938), YaNew = 0, LogOffset = 600, Length = 10.735f, PopulationDetail = true,
                     RhoScale = 4f, YScale = 0.5f, StrataEmphasis = 0f,

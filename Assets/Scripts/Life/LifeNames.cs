@@ -110,7 +110,7 @@ namespace Why.Life
             new Name("earth", On.Clade, "life", 4100, "Life begins"),
 
             new Name("life", On.Clade, "life", 4000, "Life begins"),
-            new Name("life", On.Clade, Ours, 900, "Our ancestors", 15),
+            new Name("life", On.Clade, Ours, 2500, "Our ancestors", 15),
             new Name("life", On.Clade, "bacteria", 1500, "Bacteria", 16, "bacterium", 32, 2, narrow: Narrow.Left),
             new Name("life", On.Lost, "trilobites", 330, "", 0, "trilobite", 25),
             new Name("life", On.Event, "end_permian_extinction", 251.9, "The Great Dying"),
@@ -436,6 +436,9 @@ namespace Why.Life
         /// <summary>Our own ancestors, named along the bright line.</summary>
         static readonly Dictionary<string, string[]> AncestorsIn = new Dictionary<string, string[]>
         {
+            // the stations of our line, small, each where its branch begins (life_clades.json)
+            ["eukaryotes"] = new[] { "life" }, ["animals"] = new[] { "life", "complex_life" }, ["vertebrates"] = new[] { "life", "complex_life" },
+            ["tetrapods"] = new[] { "life", "complex_life" }, ["anthropoids"] = new[] { "mammals" },
             ["hominidae"] = new[] { "life", "complex_life", "mammals" }
         };
 

@@ -83,6 +83,12 @@ namespace Why.Domination
         ExtractionLayer mineralLayer;
         float people = -1;
         LabelSpec mineralsThen;
+
+        // what the pointer finds on a body: the body and the year under it, each made when first pointed at
+        const int HitSamples = 96;
+        readonly Dictionary<(int stratum, int year), LabelSpec> pointed = new Dictionary<(int, int), LabelSpec>();
+        Stratum[] bodies;
+        double nowYear;
         int labelled = -1;
         Vector4 shown = Vector4.one * -1;
         bool handheld;
@@ -105,6 +111,8 @@ namespace Why.Domination
             humanity.Kinds.Add(new StratumKind { Id = "people", Name = humanity.Name });
 
             Stratum[] strata = wild != null ? new[] { humanity, farm, minerals, wild } : new[] { humanity, farm, minerals };
+            bodies = strata;
+            nowYear = now;
             rows = strata.Sum(s => s.Kinds.Count);
             paths = new Color[Columns * 2 * rows];
             System.Random rng = new System.Random(1804);
@@ -151,7 +159,7 @@ namespace Why.Domination
                 }
             }
 
-            // the outline and the mouth light with any of its kinds
+            // the outline and the mouth light with the whole stratum (farm:all, extraction:all), not with one of its kinds
             int outline = index == 0 ? 0 : index == 3 ? s.Kinds[0].HighlightId : s.Kinds[0].HighlightId / GraphIds.FarmBase * GraphIds.FarmBase + 99;
             if (index == 2) outline = GraphIds.ExtractionBase + 99;
             for (int c = 0; c < Columns; c++)
@@ -292,6 +300,7 @@ namespace Why.Domination
             body = AddMesh("Strata", mesh, material);
             body.enabled = false;
             labels.ForEach(ctx.Labels.Add);
+            ctx.Labels.Things.Add(Under);
             farmLayer = GraphRoot.Instance.Layers.OfType<FarmLayer>().FirstOrDefault();
             mineralLayer = GraphRoot.Instance.Layers.OfType<ExtractionLayer>().FirstOrDefault();
             vertices.Clear();
@@ -299,6 +308,78 @@ namespace Why.Domination
             indices.Clear();
             indices.TrimExcess();
             paths = null;
+        }
+
+        /// <summary>
+        /// A body under the pointer answers as its name does, and says how much it was in the year pointed at (the value of its
+        /// series there, as the names at its ends say it).
+        /// </summary>
+        LabelSpec Under(Vector2 at)
+        {
+            GraphRoot root = GraphRoot.Instance;
+            if (people < 0.5f || body == null || !body.enabled || root == null || root.Rig == null) return null;
+            CameraRig rig = root.Rig;
+            float nearest = 1, yScale = GraphWarp.Current.YScale;
+            int found = -1;
+            double when = 0;
+            for (int i = 0; i < bodies.Length; i++)
+            {
+                if ((i == 0 ? people : i == 1 ? shown.y : i == 2 ? shown.z : shown.w / FarmLayer.WildStrength) < 0.5f) continue;
+                Stratum s = bodies[i];
+                Vector2 from = default;
+                float fromRadius = 0;
+                double fromYear = 0;
+                for (int c = 0; c <= HitSamples; c++)
+                {
+                    double year = YearAt(c / (float)HitSamples, nowYear);
+                    Vector3 centre = GraphWarp.ToWorld(DeepTime.Arc(Math.Max(nowYear - year, 1e-3)), s.Y, Stratum.Rho);
+                    Vector3 to = rig.Cam.WorldToScreenPoint(centre);
+                    float radius = to.z > 0 && year >= s.Start ? s.Radius(year) * yScale * rig.PixelsPerUnit(centre) : 0;
+                    if (radius > 0 && fromRadius > 0)
+                    {
+                        Vector2 way = (Vector2)to - from;
+                        float t = Mathf.Clamp01(Vector2.Dot(at - from, way) / Mathf.Max(way.sqrMagnitude, 1e-6f));
+                        float far = (at - from - way * t).magnitude / Mathf.Max(Mathf.Lerp(fromRadius, radius, t), 6 * LabelSystem.UiScale);
+                        if (far < nearest)
+                        {
+                            nearest = far;
+                            found = i;
+                            when = fromYear + (year - fromYear) * t;
+                        }
+                    }
+
+                    from = to;
+                    fromRadius = radius;
+                    fromYear = year;
+                }
+            }
+
+            if (found < 0) return null;
+            // no finer than the series can tell
+            double ago = nowYear - when, step = ago > 2000 ? 100 : ago > 200 ? 10 : 1;
+            int told = (int)(Math.Round(when / step) * step);
+            if (!pointed.TryGetValue((found, told), out LabelSpec label)) pointed[(found, told)] = label = Say(found, told);
+            return label;
+        }
+
+        /// <summary>The card of a body in a year: its own words, and under them the quantity then.</summary>
+        LabelSpec Say(int index, int year)
+        {
+            Stratum s = bodies[index];
+            double quantity = s.Quantity(year);
+            string amount = index == 0 ? Stratum.InWords(quantity) + " people" : index == 1 ? Stratum.InWords(quantity) + " hectares"
+                : index == 2 ? Stratum.InWords(quantity) + " tonnes a year"
+                : quantity.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + " megatonnes of carbon";
+            string of = index == 1 ? "farm:all" : index == 2 ? "extraction:all" : index == 3 ? "farm:wild_mammals" : null;
+            Anchors.TryGet(of ?? "", out Anchor own);
+            string said = "In " + (year < 1 ? 1 - year + " BCE" : year.ToString()) + ": " + amount + ".";
+            string key = "strata:" + index + ":" + year;
+            Anchors.Register(new Anchor
+            {
+                Key = key, Label = own?.Label ?? s.Name, Blurb = own == null ? said : said + "\n\n" + own.Blurb,
+                Level = own?.Level ?? GraphLevel.Humans, YearsAgo = nowYear - year, EndYearsAgo = nowYear - year, Y = s.Y, Rho = Stratum.Rho
+            });
+            return new LabelSpec { Text = s.Name, AnchorKey = key };
         }
 
         public override void Tick(GraphContext ctx, CameraRig rig)

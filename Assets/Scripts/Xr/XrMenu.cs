@@ -16,8 +16,8 @@ namespace Why.Xr
     ///   - pinch one to play the narrated tour from where it first reaches that view; the view on screen is lit,
     /// * while the present has the view, in place of the chapters: its ways to see, its questions, the years, the walk and the laws
     ///   (<see cref="XrPresent"/>),
-    /// * the other scene (universe / economy), in the economy the replay of the wave (play / pause: the crest advancing
-    ///   year by year, <see cref="Economy.EconomyReplay"/>), and recenter.
+    /// * the present and back; in the economy the way to the universe and the replay of the wave (play / pause: the crest
+    ///   advancing year by year, <see cref="Economy.EconomyReplay"/>); and recenter.
     ///
     /// Point with the right hand and pinch (<see cref="XrRig"/> does the pointing; this only builds and refreshes).
     /// </summary>
@@ -110,7 +110,7 @@ namespace Why.Xr
             if (!director.TourRunning) return "Pinch a chapter to hear it, or play from the start";
             int step = director.CurrentStep;
             if (step < 0) return "The guided tour";
-            if (director.AtEndCard) return GraphScene.IsEconomy ? "End of the tour" : "End of the universe: next continues into the economy";
+            if (director.AtEndCard) return GraphScene.IsEconomy ? "End of the tour" : "End of the universe: next leads into the present";
             string id = director.CurrentPresetId;
             string chapter = director.Chapters.FirstOrDefault(c => c.PresetId == id).Title ?? "";
             return $"Stop {step + 1}  ·  {chapter}{(director.Paused ? "  ·  paused" : "")}";

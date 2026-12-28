@@ -125,6 +125,7 @@ namespace Why.Humans.Bands
                     Info = s, Extant = c.Extant, Size = size, First = Name(c.StartYear, 0),
                     Last = c.Extant ? null : Name(c.EndYear, 8f)
                 };
+                if (e.Last != null) e.Last.SaidBy = e.First; // the second only where it says something else, or the first has no place
                 int n = Mathf.Min(Samples, s.U.Length);
                 e.At = new int[n];
                 for (int i = 0; i < n; i++) e.At[i] = Mathf.RoundToInt(i * (s.U.Length - 1f) / (n - 1f));
@@ -445,11 +446,13 @@ namespace Why.Humans.Bands
             name.PixelOffset = new Vector2(step, 0);
             name.SizePx = size;
             name.Width = name.WidthEm * size;
-            double year = world.NowYear - DeepTime.YearsAgo(s.U[k]);
-            string text = name == e.Last ? Short(BandAnnotations.NameAt(s.Civ, year), true) : NameIn(s.Civ, year, world.NowYear);
+            string text = Called(s, k);
             if (text != name.Text) labels.SetText(name, text);
             return true;
         }
+
+        /// <summary>What a stream is called at one of its samples.</summary>
+        string Called(StreamInfo s, int k) => NameIn(s.Civ, world.NowYear - DeepTime.YearsAgo(s.U[k]), world.NowYear);
 
         static bool Project(in Matrix4x4 m, Vector3 p, float w, float h, out Vector2 screen)
         {

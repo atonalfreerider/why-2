@@ -89,12 +89,12 @@ namespace Why.Figures
             public Figure Figure;
         }
 
-        /// <summary>Tells while the pointer is on a row.</summary>
-        sealed class Pointed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+        /// <summary>Tells while the pointer is on a row: once it has moved there, not when a row appears under a resting pointer.</summary>
+        sealed class Pointed : MonoBehaviour, IPointerMoveHandler, IPointerExitHandler
         {
             public Action<bool> Changed;
 
-            public void OnPointerEnter(PointerEventData _) => Changed?.Invoke(true);
+            public void OnPointerMove(PointerEventData _) => Changed?.Invoke(true);
 
             public void OnPointerExit(PointerEventData _) => Changed?.Invoke(false);
         }
@@ -108,7 +108,7 @@ namespace Why.Figures
         Canvas canvas;
         CanvasGroup panelGroup, cardGroup;
         RectTransform panelRect, cardRect;
-        TextMeshProUGUI panelTitle, cardName, cardMeta, cardSentence;
+        TextMeshProUGUI panelTitle, cardName, cardMeta, cardSentence, cardHeight;
         RoleMark cardMark;
         Button panelClose, cardClose;
         readonly List<Row> rows = new List<Row>(), links = new List<Row>();
@@ -179,6 +179,7 @@ namespace Why.Figures
             cardName = HudKit.Line(cardRect, "Name", "", NameSize, Color.white, FontStyles.Bold);
             cardMeta = HudKit.Line(cardRect, "Meta", "", TextSize, Dim);
             cardSentence = UiFactory.Text(cardRect, "Sentence", "", SentenceSize, GraphStyle.Text);
+            cardHeight = UiFactory.Text(cardRect, "Height", "", TextSize, Dim);
             LabelSystem.KeepClear(panelRect);
             LabelSystem.KeepClear(cardRect);
             Layout();
@@ -473,6 +474,13 @@ namespace Why.Figures
             foreach (Figure other in f.Influencers) height = Mathf.Max(height, HudKit.Measure(cardSentence, f.Note(other) ?? "", inner).y);
             foreach (Figure other in f.Influenced) height = Mathf.Max(height, HudKit.Measure(cardSentence, other.Note(f) ?? "", inner).y);
             HudKit.PlaceTopLeft(cardSentence.rectTransform, Pad, y, new Vector2(inner, height));
+            y += height + 8;
+
+            // the line's height is the model's, for everybody of that sex and age (FigureLines)
+            string who = f.gender == "f" ? "a woman" : f.gender == "m" ? "a man" : "a person";
+            cardHeight.text = $"Height: the model's curve for {who} of that age, not this person's own story";
+            height = HudKit.Measure(cardHeight, cardHeight.text, inner).y;
+            HudKit.PlaceTopLeft(cardHeight.rectTransform, Pad, y, new Vector2(inner, height));
             y += height + 12;
 
             foreach (Row link in links) Destroy(link.Button.gameObject);

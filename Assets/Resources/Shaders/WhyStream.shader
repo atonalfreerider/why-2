@@ -10,7 +10,6 @@ Shader "Why/Stream"
         _Alpha ("Alpha", Range(0, 1)) = 1
         _Outline ("Outline width px", Float) = 1.2
         _Glow ("Light inside the outline: reach px, strength", Vector) = (14, 0.14, 0, 0)
-        _Seam ("Calm line between women and men: half width px, depth", Vector) = (0, 0, 0, 0)
     }
 
     SubShader
@@ -47,7 +46,6 @@ Shader "Why/Stream"
                 float _Alpha;
                 float _Outline;
                 float4 _Glow;
-                float4 _Seam;
             CBUFFER_END
 
             struct Attributes
@@ -93,11 +91,8 @@ Shader "Why/Stream"
                 float outline = inside * saturate(_Outline + 1.0 - d);
                 float light = exp(-d / max(_Glow.x, 1e-3)) * _Glow.y;
 
-                // between the two halves a band wide enough to show them keeps a calm line
-                float seam = 1.0 - _Seam.y * saturate(wide / 24.0 - 0.6) * saturate(_Seam.x + 0.5 - abs(x - 0.5) * wide);
-
                 float3 body = _Body.rgb + _Color.rgb * light;
-                float bodyAlpha = saturate(_Body.a + light * 0.5) * inside * seam;
+                float bodyAlpha = saturate(_Body.a + light * 0.5) * inside;
                 float lineAlpha = outline * _Color.a * saturate(wide * 0.5);
                 float a = lerp(bodyAlpha, 1.0, lineAlpha);
                 float3 rgb = lerp(body * bodyAlpha, _Color.rgb, lineAlpha) / max(a, 1e-4);

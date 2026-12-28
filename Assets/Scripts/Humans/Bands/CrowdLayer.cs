@@ -182,12 +182,12 @@ namespace Why.Humans.Bands
             float step = GraphTime.Delta * 1.5f;
             float toAlpha = Mathf.MoveTowards(Mathf.Max(alpha, 0), shown, step);
             float toShare = share < 0 ? dense : Mathf.MoveTowards(share, dense, step);
+            material.SetFloat(SizeId, PointPx * LabelSystem.UiScale); // the window's size changes this and nothing else here
             if (Mathf.Abs(toAlpha - alpha) < 0.001f && Mathf.Abs(toShare - share) < 0.001f) return;
             alpha = toAlpha;
             share = toShare;
             material.SetFloat(AlphaId, alpha);
             material.SetFloat(ShareId, share);
-            material.SetFloat(SizeId, PointPx * LabelSystem.UiScale);
             crowd.enabled = alpha > 0.002f;
         }
     }

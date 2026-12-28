@@ -53,7 +53,7 @@ namespace Why.Matter
 
         /// <summary>How large the numbers are on a wide screen and on a tall one, at least so many pixels where the window is small (px at 1080p); how far a number keeps
         /// from the icon of another size, and a step of ten from a number.</summary>
-        const float TipWide = 16, TipTall = 17, StepWide = 14, StepTall = 15, LeastPx = 13.5f, OffIcons = 24, OffNumbers = 14;
+        const float TipWide = 16, TipTall = 17, StepWide = 14, StepTall = 15, LeastPx = 13.5f, OffIcons = 24, OffNumbers = 34;
 
         /// <summary>What it keeps from the edges of the picture, from the title above and from the line of time below (canvas units).</summary>
         const float Edge = 20, Head = 104, Foot = 150;

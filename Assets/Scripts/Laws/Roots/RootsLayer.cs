@@ -392,10 +392,34 @@ namespace Why.Laws
             void Keep(Rect at) => boxes.Add(Rect.MinMaxRect((star.x + at.xMin * radius - Air) * k, (star.y + at.yMin * radius - Air) * k, (star.x + at.xMax * radius + Air) * k, (star.y + at.yMax * radius + Air) * k));
         }
 
-        /// <summary>How far the small rules run over an edge of the screen, the key or the line of time (canvas units); below zero they have room.</summary>
+        int landSeen = -1;
+        bool landThere;
+        float landOver;
+
+        /// <summary>How much of the small rules lies over the map of the present as the camera stands (0 to 100): turned far enough, the land would cover half of their
+        /// equations.</summary>
+        float OverLand(CameraRig rig)
+        {
+            bool there = Frontier.FrontierRoot.Ready && Frontier.FrontierRoot.Presence >= 0.5f;
+            if (rig == null || !there || rig.Version == landSeen && there == landThere) return there ? landOver : 0;
+            landSeen = rig.Version;
+            landThere = true;
+            int on = 0, all = 0;
+            for (int i = 0; i < 3; i++)
+            {
+                Rect r = OnScreen(rig.Cam, i);
+                if (r.width <= 0) continue;
+                for (int k = 0; k < 20; k++, all++)
+                    if (FirstGlance.OnLand(rig, rig.Cam.ScreenPointToRay(UiFactory.CanvasScale * new Vector2(Mathf.Lerp(r.xMin, r.xMax, (k % 5 + 0.5f) / 5), Mathf.Lerp(r.yMin, r.yMax, (k / 5 + 0.5f) / 4))))) on++;
+            }
+
+            return landOver = all > 0 ? 100f * on / all : 0;
+        }
+
+        /// <summary>How far the small rules run over an edge of the screen, the key, the line of time or the map (canvas units); below zero they have room.</summary>
         float Past(Camera cam)
         {
-            float most = -1000;
+            float most = stand == Stand.Everything && GraphRoot.Instance != null ? OverLand(GraphRoot.Instance.Rig) - 0.01f : -1000;
             Vector2 size = UiFactory.CanvasSize;
             for (int i = 0; i < 3; i++)
             {

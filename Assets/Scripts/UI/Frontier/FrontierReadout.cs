@@ -112,7 +112,8 @@ namespace Why.UI
         const string Nearer = "Every light is one person.\nCome closer to meet one.",
             Whose = "Every light is one person.\nClick one: where does their money go?",
             Imagined = "This person is imagined.\nTogether they add up to everyone alive.",
-            Neighbours = "The people around you own\nabout as much as you do.";
+            Neighbours = "The people around you own\nabout as much as you do.",
+            Nobody = "Nobody stands here.\nMove on.";
 
         /// <summary>While the viewer says what they own, once they want more, and with every dollar at its true height.</summary>
         static readonly string Asked = "Say what you own, less what you owe.\n" + Now("The sea will rise to your feet."),
@@ -204,6 +205,7 @@ namespace Why.UI
         public static string Saying { get; private set; }
         Action ask, wantedAsk;
         float saying, opened, nextLook, seaMoved;
+        bool peopled = true;
         bool portrait, over, seaDrawn, laid, carded, pathFits = true, placesFit = true;
         float width = Width, block;
 
@@ -224,8 +226,6 @@ namespace Why.UI
         public FrontierReadout(RectTransform parent, RectTransform shades, GraphRoot graphRoot)
         {
             root = graphRoot;
-            footBand = FrontierUi.Band(shades, false);
-            headBand = FrontierUi.Band(shades, true);
             shade = FrontierUi.CornerShade(shades);
             head = UiFactory.Rect(parent, "Where");
             back = new FrontierWord(head, "Back", "\u2039  Back to the clock", FrontierUi.Small, FrontierUi.Quiet, () => root.Back());
@@ -332,6 +332,7 @@ namespace Why.UI
             {
                 nextLook = Time.unscaledTime + 0.15f;
                 Look();
+                peopled = FrontierRoot.Peopled(root.Rig.Cam);
             }
 
             Light();
@@ -423,7 +424,7 @@ namespace Why.UI
             {
                 if (someone) return Imagined;
                 if (oneself) return Neighbours;
-                if (Reach == Reach.Street && lightLevel == 0) return Nearer;
+                if (Reach == Reach.Street && (lightLevel == 0 || lightLevel == -2)) return Nearer;
             }
 
             // the two rivers run from whoever is picked
@@ -431,6 +432,17 @@ namespace Why.UI
             // how the gates stand is counted near today only: in other years they fade away, and what is said of them with them
             if (FrontierState.Lens == Lens.Power && Reach == Reach.Land && FrontierRoot.Known < 0.5f) return Soldiery;
             return Sentences[(int)FrontierState.Lens, (int)Reach];
+        }
+
+        /// <summary>
+        /// What is said of lights only while there are some in the picture, and of heads once that is what the lights have become.
+        /// </summary>
+        string Seen(string words)
+        {
+            if (FrontierWalk.Running || FrontierMode.Now != Mode.Where) return words;
+            // (the sea's own questions, and what a picked one is told of, stand also over water)
+            if (!peopled && Reach >= Reach.City && FrontierState.Lens != Lens.Future && !FrontierState.Placing && FrontierState.Picked == null) return Nobody;
+            return FrontierRoot.HeadsStand ? words.Replace("Every light is one person", "Each head is one person") : words;
         }
 
         /// <summary>What the mode one is in writes in place of the map's words; null on the map.</summary>
@@ -447,6 +459,7 @@ namespace Why.UI
             string now = Words(out Action act);
             if (now == First && opened > FirstSeconds) now = Colors;
             if (portrait && carded) now = now == First ? FirstUnder : now == Colors ? ColorsUnder : now;
+            now = Seen(now);
             if (now != wanted)
             {
                 wanted = now;
@@ -734,9 +747,10 @@ namespace Why.UI
 
             double n = FrontierRoot.PeoplePerLight;
             int level = Mathf.RoundToInt((float)Math.Log(Math.Max(1, n), 4));
+            if (level == 0 && FrontierRoot.HeadsStand) level = -2;
             if (level == lightLevel) return;
             lightLevel = level;
-            StandLight("One light is " + (level == 0 ? "one person" : "about " + Rounded(n) + " people"));
+            StandLight(level == -2 ? "One head is one person" : "One light is " + (level == 0 ? "one person" : "about " + Rounded(n) + " people"));
         }
 
         /// <summary>The words over the colours. A second line grows upward: the colours under it stay where they are.</summary>

@@ -430,7 +430,7 @@ namespace Why.Frontier
         public bool Stands(int k, out Rect r)
         {
             r = laid[k];
-            return shown && !names[k].Hidden;
+            return shown && !names[k].Hidden && !FrontierShots.Bared;
         }
 
         static void Put(GraphContext ctx, LabelSpec s, bool show, Vector3 place, Vector2 off)

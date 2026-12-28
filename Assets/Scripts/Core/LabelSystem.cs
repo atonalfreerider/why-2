@@ -2118,9 +2118,13 @@ namespace Why
         static bool Meet(Rect a, Rect b) =>
             a.xMin < b.xMax - 0.5f && b.xMin < a.xMax - 0.5f && a.yMin < b.yMax - 0.5f && b.yMin < a.yMax - 0.5f;
 
-        /// <summary>Main thread: each label the last layout placed, with its letters' box (screen px) and its em (px), for tests.</summary>
+        /// <summary>
+        /// Main thread: each label the last layout placed, with its letters' box (screen px) and its em (px): for tests, and for what
+        /// grows dark behind a name. None while the names are switched off (a picture without words keeps no dark patches).
+        /// </summary>
         public void Shown(List<(LabelSpec spec, Rect letters, float em)> into)
         {
+            if (!isActiveAndEnabled) return;
             for (int i = 0; i < placed.Count; i++) into.Add((placed[i].Spec, placed[i].Letters, placed[i].EmPx));
         }
 

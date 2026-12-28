@@ -434,7 +434,7 @@ namespace Why.UI
             });
             Word("more", v => Unfold(v != "0"));
             Word("pushed", v => push = pushMost * float.Parse(v, CultureInfo.InvariantCulture));
-            FrontierShots.Setting("closer", v => ChainView.Closer(v != "0"));
+            FrontierShots.Setting("nearer", v => ChainView.Closer(v != "0")); // "closer" is the person's
         }
 
         // ------------------------------------------------------------------ hands

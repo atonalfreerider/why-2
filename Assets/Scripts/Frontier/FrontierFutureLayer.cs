@@ -522,7 +522,7 @@ namespace Why.Frontier
                 FrontierState.Picked = null;
                 foreach (FrontierFutures.Event e in future.Events) if (e.id == v) FrontierState.Picked = eventPicks[e.Index];
             });
-            FrontierShots.Setting("company", v =>
+            FrontierShots.Setting("futurefirm", v => // "company" is the lands'
             {
                 quiet = true;
                 if (bodies.TryGetValue(v.Replace('_', ' '), out Body b)) FrontierState.Picked = new Pick { Kind = "company", Id = b.id, Name = b.name, Zone = land.Tiles[b.tile].Zone, Tile = b.tile, U = b.bu, V = b.bv, Steps = FrontierLaw.Money(b.value * 1e9) };

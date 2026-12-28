@@ -81,7 +81,7 @@ KIN = {
     "least": ["least-action", "patch-leaving", "firm-boundary"],
     "disorder": ["entropy", "nernst", "landauer"],
     "growth": ["inflation", "cell-doubling", "compute-growth"],
-    "limit": ["gas-cooling", "logistic-yeast", "malthus"],
+    "limit": ["gas-cooling", "logistic-yeast", "weak-link"],
     "spread": ["sound-horizon", "nerve-speed", "adoption-curve"],
     "pull": ["kepler-newton", None, "gravity-trade"],
     "scaling": ["mass-luminosity", "kleiber", "city-scaling"],

@@ -38,19 +38,24 @@ def mix(a=0.699, b=0.929, c=0.950, d=0.583):
     return (c - d) / ((c - d) + (b - a))
 
 
+def keepers_mix(a=0.699, b=0.929, c=0.950, d=0.583):
+    """The same for the keeper: how often he dives to the kicker's natural side so that neither side is the better one to kick to."""
+    return (b - d) / ((b - d) + (c - a))
+
+
 @check("nash")
 def later_kicks():
     return 100 * mix()
 
 
 @curve("nash", turn=dict(name="goals on the kicker's natural side when it is guessed", unit="of 100", values=(50, 60, 69.9, 80, 90), start=69.9,
-                         tell=lambda a: ("kicks he should send to his natural side", 100 * mix(a=a / 100), "of 100")))
+                         tell=lambda a: ("the keeper is hardest to beat if he dives there in", 100 * keepers_mix(a / 100), "of 100 kicks")))
 def keeper_share(a=69.9):
     a, b, c_, d = round(a / 100, 3), 0.929, 0.950, 0.583
-    both = [(q, 100 * (q / 100 * a + (1 - q / 100) * b), 100 * (q / 100 * c_ + (1 - q / 100) * d)) for q in linspace(0, 100, 101)]
+    dives = linspace(0, 100, 101)
     return dict(x="how often the keeper dives to the kicker's natural side", xunit="of 100 kicks", y="chance to score", yunit="%",
-                names=("kicked to the better side", "kicked to the other side"),
-                line=[(q, max(own, other)) for q, own, other in both], second=[(q, min(own, other)) for q, own, other in both])
+                names=("to his natural side", "to the other side"),
+                line=[(q, 100 * (q / 100 * a + (1 - q / 100) * b)) for q in dives], second=[(q, 100 * (q / 100 * c_ + (1 - q / 100) * d)) for q in dives])
 
 
 # Akerlof
@@ -70,7 +75,7 @@ def lab_lemons():
     return 100 * lemons()
 
 
-@curve("hidden-knowledge", turn=dict(name="what the worst one is worth to a buyer (the best: 100 to its seller)", unit="",
+@curve("hidden-knowledge", turn=dict(name="what the worst one is worth, against the best", unit="of 100",
                                      values=(0, 10, 20, 30, 50), start=0,
                                      tell=lambda worst: ("goods sold where quality is worth a third more to buyers",
                                                          100 * lemons(3 * worst / 100), "per cent")))
@@ -205,7 +210,7 @@ def solar_2025():
 
 
 @curve("learning-curve", turn=dict(name="saved each time the total ever made doubles", unit="per cent", values=(10, 15, 20, 30, 40), start=20,
-                                   tell=lambda saved: ("price of a watt after 3,100 GW (it was 0.09)",
+                                   tell=lambda saved: ("price of a watt after 3,100 GW (in truth: 0.09 euros)",
                                                        unit_cost(3100, 46, 2.05, saved / 100), "euros")))
 def solar_curve(saved=20):
     return dict(x="solar modules ever made", xunit="GW", y="price of a watt", yunit="euros of 2025", logx=True, logy=True,
@@ -514,7 +519,7 @@ def from_2015():
 
 
 @curve("debt-spiral", turn=dict(name="deficit, interest included", unit="per cent of output", values=(0, 2.4, 4, 6, 8), start=2.4,
-                                tell=lambda deficit: ("debt in 2025, reckoned from 2015 (98 came)",
+                                tell=lambda deficit: ("debt in 2025, reckoned from 2015 (in truth: 98 per cent)",
                                                       debt_path(74.3, 10, deficit=deficit), "per cent of output")))
 def debt_curve(deficit=2.4):
     return dict(x="year", xunit="", y="US federal debt held by the public", yunit="% of output",

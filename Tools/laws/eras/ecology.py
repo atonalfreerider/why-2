@@ -47,8 +47,8 @@ def _round(a, d, kick=0.5):
     return prey[1] - prey[0]
 
 
-@curve("lotka-volterra", turn=dict(name="deaths among hunters who find nothing", unit="times the growth of the prey", values=(0.25, 0.5, 1, 2, 4), start=1,
-                                   tell=lambda d: ("one round of both", _round(1.0, d) / _round(1.0, 1.0), "of the plain round")))
+@curve("lotka-volterra", turn=dict(name="how fast hungry hunters die", unit="times as fast", values=(0.25, 0.5, 1, 2, 4), start=1,
+                                   tell=lambda d: ("one round of both lasts", _round(1.0, d) / _round(1.0, 1.0), "times as long as before")))
 def two_waves(d=1):
     T = 2 * pi
     row = march(lambda t, x: [x[0] * (1 - x[1]), d * x[1] * (x[0] - 1)], [1.5, 1.0], 0.0, 3 * T, 240)
@@ -73,7 +73,7 @@ def handling_share_at_the_ceiling():
 
 
 @curve("functional-response", turn=dict(name="time to handle one prey", unit="seconds", values=(3, 6, 12, 30, 60), start=12,
-                                        tell=lambda seconds: ("eaten in an hour where a searching hunter meets ten prey a minute", 60 * intake(10, 1.0, seconds / 60), "prey")))
+                                        tell=lambda seconds: ("eaten in a minute where a searching hunter meets ten", intake(10, 1.0, seconds / 60), "prey")))
 def ceiling(seconds=12):
     a, h = 1.0, seconds / 60
     return dict(x="prey around", xunit="in the area searched per minute", y="prey eaten", yunit="per minute",
@@ -192,8 +192,10 @@ def ill_of_100(R0, immune=0):
 @curve("epidemic", turn=dict(name="immune before it starts", unit="of 100", values=(0, 20, 40, 60, 80), start=0,
                              tell=lambda immune: ("fall ill where one case could infect three others", ill_of_100(3, immune), "of 100")))
 def share_against_r0(immune=0):
-    return dict(x="cases one case makes where nobody is immune", xunit="R0", y="share that falls ill", yunit="per 100",
-                line=[(r, ill_of_100(r, immune)) for r in linspace(1.05 / (1 - immune / 100), 8, 60)])
+    leaves = 1 / (1 - immune / 100)          # up to here a case makes no more than one new one, and the line lies on the ground
+    rise = [(r, ill_of_100(r, immune)) for r in linspace(leaves, 8, 60)]
+    return dict(x="cases one case makes where nobody is immune", xunit="R0", y="share that falls ill", yunit="per 100", ground=0,
+                line=[(r, 0.0) for r in linspace(1, leaves, 6)] + rise[1:] if immune else rise)
 
 
 # --- species-area ---------------------------------------------------------------------------------------------------------------

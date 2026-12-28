@@ -113,7 +113,7 @@
    "grade": "rule",
    "why_grade": "Pay rises with schooling and with experience in country after country. Mincer's 10.7 % a year, from white US men of 1960, puts a bachelor's at 1.53 times a high-school diploma; in 2025 it was 1.63. How much is school and how much the person is argued.",
    "tex": "\\ln Y = a + r S + b t - c t^2",
-   "line": "ln pay = a + r·school + b·years − c·years²",
+   "line": "log pay = a + r·school + b·years − c·years²",
    "says": "Each year of school is followed by higher pay, about a tenth more, and pay grows fast early in working life.",
    "symbols": [
     [

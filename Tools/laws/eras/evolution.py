@@ -200,9 +200,9 @@ def buri_mixed():
 
 
 @curve("drift-coalescent", turn=dict(name="animals that breed", unit="", values=(5, 11, 16, 30, 100), start=16,
-                                     tell=lambda N: ("variety left after 20 generations", 100 * heterozygosity(1, N, 20), "in 100")))
+                                     tell=lambda N: ("chance that two genes still differ after 20 generations", 100 * heterozygosity(0.5, N, 20), "in 100")))
 def decay(N=16):
-    return dict(x="generations", xunit="", y="chance that two genes differ", yunit="",
+    return dict(x="generations", xunit="", y="chance that two genes differ", yunit="", ground=0,
                 line=[(t, heterozygosity(0.5, N, t)) for t in range(0, 31)],
                 points=[(0, 0.5), (19, 0.204)],
                 source="Buri 1956, series II, bars drawn by Birkner 2013; 0.204 worked out from the row of generation 19")

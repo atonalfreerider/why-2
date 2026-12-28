@@ -18,7 +18,8 @@
                     line=[(r, period(r * AU, Msun) / year) for r in a],
                     points=[(0.387, 0.2408), (1, 1), (30.07, 164.8)], source="NASA planetary fact sheet")
 
-A picture may have a second line on the same axes (names=("hunters", "prey"), second=[...]), and one number of the law a reader may turn:
+With ground=0 the upright axis begins at nought, or at any other number given. A picture may have a second line on the same axes
+(names=("hunters", "prey"), second=[...]), and one number of the law a reader may turn:
 
     @curve("kepler-newton", turn=dict(name="mass of the star", unit="Suns", values=(0.1, 0.3, 1, 3, 10), start=1,
                                       tell=lambda M: ("one round at the Earth's distance", period(AU, M * Msun) / day, "days")))

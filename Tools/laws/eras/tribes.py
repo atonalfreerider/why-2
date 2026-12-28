@@ -344,8 +344,7 @@ def a_week_without():
 
 
 @curve("food-sharing", turn=dict(name="days on which one hunter brings something home", unit="of 100", values=(10, 20, 30, 50, 70), start=50,
-                                 tell=lambda p: ("hunters who must share for at most one empty day in 100",
-                                                 ceil(log(0.01) / log(1 - p / 100)), "")))
+                                 tell=lambda p: ("days with nothing at all when five share", 100 * empty(p / 100, hunters=5), "of 100")))
 def more_hunters(p=50):
     return dict(x="hunters who share", xunit="people", y="days with nothing at all", yunit="of 100", logy=True,
                 line=[(n, 100 * empty(p / 100, hunters=n)) for n in linspace(1, 10, 25)])

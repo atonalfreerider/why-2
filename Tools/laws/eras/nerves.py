@@ -332,10 +332,10 @@ def rare_threats():
     return ideal_miss_rate(1.97, 0.02, GAME)        # d' = 1.97 from the run in which half the bags held a target
 
 
-@curve("signal-detection", turn=dict(name="cost of a false alarm", unit="of the cost of a miss", values=(0.01, 0.03, 0.1, GAME, 1), start=GAME,
-                                     tell=lambda worth: ("dangers let pass where 2 cases in 100 are dangers", 100 * ideal_miss_rate(1.97, 0.02, worth), "of 100")))
+@curve("signal-detection", turn=dict(name="cost of a false alarm", unit="times the cost of a miss", values=(0.01, 0.03, 0.1, GAME, 1), start=GAME,
+                                     tell=lambda worth: ("dangers missed where 2 cases in 100 are dangers", 100 * ideal_miss_rate(1.97, 0.02, worth), "of 100")))
 def rarity_and_misses(worth=GAME):
-    return dict(x="share of cases that are targets", xunit="share", y="targets missed", yunit="share", logx=True,
+    return dict(x="share of cases that are dangers", xunit="share", y="dangers missed", yunit="share", logx=True,
                 line=[(p, ideal_miss_rate(1.97, p, worth)) for p in logspace(0.01, 0.9, 40)],
                 points=[(0.02, 0.46), (0.5, 0.20)], source="Wolfe and others 2007, experiment 1a")
 

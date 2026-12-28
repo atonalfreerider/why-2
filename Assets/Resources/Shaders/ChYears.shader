@@ -35,7 +35,7 @@ Shader "Why/ChYears"
             float4 _YrRow;      // size of the row; height of its ground; time; by so much its heights are drawn out from the ground
             float _YrFloor;     // the ground in a law's space
             float4 _YrGround;   // the ground line: left end, right end, height, half its thickness
-            float _YrLit[192], _YrPointing;
+            float _YrLit;       // the thing that is pointed at, in every year; -1: none
 
             struct Attributes
             {
@@ -79,7 +79,13 @@ Shader "Why/ChYears"
                 int kind = (int)(v.more.w + 0.5), tree = (int)(v.of.x + 0.5), node = (int)(v.of.y + 0.5);
                 float3 p;
                 float light = 1;
-                if (kind == 3)
+                if (kind == 4)
+                {
+                    // the dark wood stands only in the row: it comes with the ground line
+                    p = Rowed(tree, v.to) + _YrRow.x * v.off;
+                    o.of = float4(v.of.z, v.of.w, kind, _YrTree[7].z);
+                }
+                else if (kind == 3)
                 {
                     p = float3(lerp(_YrGround.x, _YrGround.y, v.at.x), _YrGround.z + v.at.y * _YrGround.w, 0.05);
                     light = _YrTree[7].z;
@@ -94,7 +100,7 @@ Shader "Why/ChYears"
                     float wide = 0.5 * v.more.y * _YrRow.x * (0.35 + 0.65 * sin(3.14159 * clamp(t, 0.05, 0.95)));
                     p = here + float3(across * v.more.x * wide, 1.8 * _YrRow.x);
                     light = min(_YrTree[tree].z * _YrTree[tree].w, _YrTree[tree + 1].z * _YrTree[tree + 1].w) * _YrTree[7].w;
-                    light *= _YrPointing > 0.5 ? (_YrLit[node] > 0.5 ? 5.0 : 0.3) : 1;
+                    light *= _YrLit > -0.5 ? (abs(node - _YrLit) < 0.5 ? 5.0 : 0.3) : 1;
                     o.along = float2(t + tree, v.more.x);
                     o.of = float4(v.of.z, v.more.z, kind, light);
                 }
@@ -102,7 +108,7 @@ Shader "Why/ChYears"
                 {
                     float3 row = Rowed(tree, v.to) + _YrRow.x * v.off;
                     p = lerp(v.at, row, _YrTree[tree].y);
-                    float lit = _YrPointing > 0.5 ? (_YrLit[node] > 0.5 ? 1.7 : lerp(1, 0.45, _YrTree[tree].y)) : 1;
+                    float lit = _YrLit > -0.5 ? (abs(node - _YrLit) < 0.5 ? 1.7 : lerp(1, 0.45, _YrTree[tree].y)) : 1;
                     o.of = float4(v.of.z, v.of.w, kind, _YrTree[tree].z * lit);
                     o.along = float2(_YrTree[tree].w, v.to.y);
                 }
@@ -125,6 +131,20 @@ Shader "Why/ChYears"
                     float soft = 1 - i.along.y * i.along.y;
                     float3 col = ChInk(ChLeafTier(tier) * (0.05 + 0.08 * pulse) * soft);
                     return half4(col * i.of.w, 1);
+                }
+
+                if (kind >= 3)
+                {
+                    // not there before its light is: without it, it would be a black strip through what stands behind
+                    float there = frac(52.9829189 * frac(dot(i.positionCS.xy, float2(0.06711056, 0.00583715))));
+                    clip(i.of.w - 0.001 - there * 0.999);
+                }
+
+                if (kind == 4)
+                {
+                    float3 look = WhyFacetNormal(i.at, _WorldSpaceCameraPos);
+                    float side = saturate(dot(look, normalize(WHY_FACET_LAMP)));
+                    return half4(ChInk(float3(0.34, 0.41, 0.54) * (0.04 + 0.045 * side * side)), 1);
                 }
 
                 if (kind == 3)

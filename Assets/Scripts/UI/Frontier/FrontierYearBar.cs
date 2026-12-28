@@ -169,7 +169,7 @@ namespace Why.UI
             first.Reach = last.Reach = portrait ? 8 : 3;
             // on a phone the row runs from margin to margin
             // where years can be stood side by side, the word for that takes the line's end
-            width = portrait ? size.x - 2 * HudKit.PortraitMargin - 118 - (stops != null ? 52 : 0) : 440;
+            width = portrait ? size.x - 2 * HudKit.PortraitMargin - 118 - (stops != null ? 69 : 0) : 440;
             float bottom = portrait ? safeBottom + 6 : 8;
             bar.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(portrait ? -3 : 0, bottom), new Vector2(width + 128, 40));
             const float y = 12;

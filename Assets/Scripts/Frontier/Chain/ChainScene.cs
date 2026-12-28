@@ -20,7 +20,7 @@ namespace Why.Frontier
         /// Something stands before the tree: a moat from near by, a law on its stage, a look ahead, a person. The tree is only the ground
         /// behind it then, and its names wait.
         /// </summary>
-        public static bool Before => Now == Scene.Moat || Now == Scene.Law || Now == Scene.Fate || Now == Scene.Years || ChainRoot.Aside || ChainRoot.Back > 0;
+        public static bool Before => Now == Scene.Moat || Now == Scene.Law || Now == Scene.Fate || ChainRoot.Aside || ChainRoot.Back > 0;
 
         /// <summary>Raised with the scene that was on and the one that is on now.</summary>
         public static event Action<Scene, Scene> Changed;

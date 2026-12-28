@@ -26,7 +26,7 @@ namespace Why.Frontier
         const int Pieces = 7, Strand = 12;
 
         /// <summary>What a vertex belongs to.</summary>
-        public const int Plate = 0, Limb = 1, Join = 2, Ground = 3;
+        public const int Plate = 0, Limb = 1, Join = 2, Ground = 3, Dusk = 4;
 
         /// <summary>A crown in the row: whose it is, where its middle lies in the law's space, half its breadth and height, and what it has and keeps.</summary>
         public struct Crown
@@ -78,6 +78,7 @@ namespace Why.Frontier
                 Tree tree = Trees[m] = new Tree { Low = Floor, Drawn = Drawn(net, m) };
                 Crowns(net, m, alone[m], row[m], tree, each);
                 Limbs(net, m, alone[m], row[m]);
+                Rest(row[m], tree, sum[m], each);
             }
 
             Strands(net, row, sum);
@@ -122,6 +123,13 @@ namespace Why.Frontier
                 Vector3 room = new Vector3(row.Broad[i], row.Tall[i], row.Broad[i]), was = new Vector3(alone.Broad[i], alone.Tall[i], alone.Broad[i]);
                 Vector3 middle = row.At[i];
                 room *= Larger;
+                // a root is crowded at half the size of the others (ChainTreeLaw.Size): here all are crowded alike, so that the larger has more
+                if (row.Root[i])
+                {
+                    ChainTreeLaw.Pad(row.Leaf, row.Own[i], row.Space.Largest, row.Space.Flat, out float free, out float _);
+                    ChainTreeLaw.Pad(row.Leaf, row.Own[i], row.Space.Largest * 0.5f, row.Space.Flat, out float held, out float _);
+                    room *= free / held;
+                }
                 tree.Crowns.Add(new Crown { Node = i, At = middle, Broad = room.x, Tall = room.y });
                 tree.Half = Mathf.Max(tree.Half, Mathf.Abs(middle.x) + room.x);
                 tree.Top = Mathf.Max(tree.Top, middle.y);
@@ -144,7 +152,117 @@ namespace Why.Frontier
                         Add(alone.At[i] + Vector3.Scale(was, on), middle, Vector3.Scale(room, on), m, i, tier, chance, k, Plate);
                     }
                 }
+
+                Neck(net, m, i, alone, row, was, middle, room);
             }
+        }
+
+        /// <summary>
+        /// From where the limbs meet up into the crown they hold: the thickest of them runs on, a little wider towards the plates.
+        /// Nothing where the crown sits on the meeting itself, as a root's does.
+        /// </summary>
+        void Neck(ChainNet net, int m, int i, ChainTreeLaw alone, ChainTreeLaw row, Vector3 was, Vector3 middle, Vector3 room)
+        {
+            Vector3 under = ChainPad.Dish(Vector2.zero) - new Vector3(0, 0.04f, 0);
+            Vector3 foot = row.Foot[i], head = middle + Vector3.Scale(room, under), lone = alone.Foot[i], up = alone.At[i] + Vector3.Scale(was, under);
+            if (head.y - foot.y < 0.03f) return;
+            float thin = 0, wide = 0.05f;
+            ChainNet.Link most = null;
+            foreach (ChainNet.Link l in net.Links)
+            {
+                if (l.Moment != m || l.to != i || Thick(row, l) <= 0) continue;
+                thin = Mathf.Max(thin, Thick(alone, l));
+                if (most != null && Thick(row, l) <= Thick(row, most)) continue;
+                most = l;
+                wide = Mathf.Max(wide, 2f * Thick(row, l));
+            }
+
+            float flare = Mathf.Max(1, Mathf.Min(1.35f, 0.3f * room.x / wide));
+            ChainNet.Node a = net.Moments[m].Facts[i];
+            Vector3 works = most != null ? row.Made[most.Index] : new Vector3(a.works[0], a.works[1], a.works[2]);
+            for (int f = 0; f < 3; f++)
+            {
+                // face by face in the colours of the limb that runs on
+                int tier = Tier(works, Chance(most != null ? most.Index : i, f, 7));
+                Face(m, i, tier, Chance(i, f, 13), Limb, f, lone, up, thin, thin * flare, foot, head, wide, wide * flare);
+            }
+        }
+
+        /// <summary>One side of a limb of three flat faces, from a to b in the row and from c to d in the tree seen alone.</summary>
+        void Face(int m, int node, int tier, float chance, int kind, int f, Vector3 c, Vector3 d, float thinLow, float thinHigh, Vector3 a, Vector3 b, float low, float high)
+        {
+            Vector3 p = Ring(b - a, low, f), q = Ring(b - a, low, f + 1), r = Ring(b - a, high, f), t = Ring(b - a, high, f + 1);
+            Vector3 pw = c + Ring(d - c, thinLow, f), qw = c + Ring(d - c, thinLow, f + 1), rw = d + Ring(d - c, thinHigh, f), tw = d + Ring(d - c, thinHigh, f + 1);
+            Add(pw, a, p, m, node, tier, chance, 0, kind);
+            Add(rw, b, r, m, node, tier, chance, 1, kind);
+            Add(qw, a, q, m, node, tier, chance, 2, kind);
+            Add(qw, a, q, m, node, tier, chance, 0, kind);
+            Add(rw, b, r, m, node, tier, chance, 1, kind);
+            Add(tw, b, t, m, node, tier, chance, 2, kind);
+        }
+
+        /// <summary>A corner of the three of a limb that runs along <paramref name="along"/>.</summary>
+        static Vector3 Ring(Vector3 along, float radius, int k)
+        {
+            Vector3 side = Vector3.Cross(along.sqrMagnitude > 1e-8f ? along.normalized : Vector3.up, Vector3.forward);
+            if (side.sqrMagnitude < 1e-6f) side = Vector3.right;
+            side.Normalize();
+            float angle = 2 * Mathf.PI * k / 3;
+            return radius * (Mathf.Cos(angle) * side + Mathf.Sin(angle) * Vector3.forward);
+        }
+
+        /// <summary>
+        /// The work that is not drawn, as the dark wood of the Tree shows it: behind each tree a stem and dark crowns that together have
+        /// what is missing of its year's work, plate for plate as large as those before them. So every year shows as much work.
+        /// </summary>
+        void Rest(ChainTreeLaw row, Tree tree, double drawn, float each)
+        {
+            if (tree.Drawn <= 0 || tree.Drawn >= 99.5f || tree.Crowns.Count == 0) return;
+            int m = Array.IndexOf(Trees, tree);
+            double missing = drawn * (100 - tree.Drawn) / tree.Drawn;
+            // the breadth of one crown by the law of the Tree, uncrowded: so many leaves fill it
+            float q = Mathf.Sqrt(1.25f + row.Space.Flat), broad = Mathf.Clamp(0.72f * tree.Half, 0.6f, 2.4f);
+            float leaves = Mathf.Pow(broad / (Larger * row.Leaf * q), 2);
+            int many = Mathf.Max(1, Mathf.CeilToInt((float)missing / leaves));
+            float share = (float)missing / many;
+            float r = row.Leaf * Mathf.Sqrt(share);
+            Vector3 room = Larger * new Vector3(r * q, r / q, r * q);
+            float high = tree.Top - Floor, from = Floor + 0.16f * high, to = tree.Top - 0.12f * high;
+            const float Behind = 0.9f;
+            float top = from;
+            float weights = 0;
+            for (int c = 0; c < many; c++) weights += 0.7f + 0.6f * Chance(m, c, 3);
+            for (int c = 0; c < many; c++)
+            {
+                // no two alike, and none quite where the next rule would put it: a wood, not a shelf
+                float at = many == 1 ? 0.6f : (c + 0.6f * (Chance(m, c, 5) - 0.5f)) / (many - 1f);
+                float own = (float)missing * (0.7f + 0.6f * Chance(m, c, 3)) / weights;
+                Vector3 size = room * Mathf.Sqrt(own / share);
+                float side = (c % 2 == 0 ? -1 : 1) * (0.10f + 0.34f * Chance(m, c, 9));
+                Vector3 middle = new Vector3(side * tree.Half, Mathf.Lerp(from, to, at), Behind + 0.02f * c);
+                top = Mathf.Max(top, middle.y);
+                int plates = Mathf.Max(3, Mathf.RoundToInt(own / each));
+                ChainPad pad = new ChainPad(1000 + 97 * m + c, plates, false);
+                float reach = ChainPad.Reach * Mathf.Sqrt(plates);
+                for (int j = 0; j < plates; j++)
+                {
+                    float up = Mathf.Repeat(pad.Cell[j].y / 0.8660254f + 0.1f, 1) < 0.25f ? 1 : -1, chance = Chance(m, c, j);
+                    for (int k = 0; k < 3; k++)
+                    {
+                        float angle = 0.5f * Mathf.PI + 2 * Mathf.PI * k / 3;
+                        // the plates close into one dark form: with gaps between them it would read as a net
+                        Vector3 on = ChainPad.Dish((pad.Cell[j] + 0.57735f * 1.04f * up * new Vector2(Mathf.Cos(angle), Mathf.Sin(angle))) / reach);
+                        Add(middle, middle, Vector3.Scale(size, on), m, -1, 0, chance, k, Dusk);
+                    }
+                }
+
+                Vector3 fork = new Vector3(0, middle.y - 0.14f * high, Behind), into = middle + new Vector3(0, -0.2f * size.y, 0);
+                for (int f = 0; f < 3; f++) Face(m, -1, 0, Chance(m, f, c), Dusk, f, fork, into, 0.05f, 0.04f, fork, into, 0.07f, 0.04f);
+            }
+
+            float thick = 0.05f + 0.16f * (100 - tree.Drawn) / 100;
+            Vector3 ground = new Vector3(0, Floor, Behind), crest = new Vector3(0, top - 0.1f * high, Behind);
+            for (int f = 0; f < 3; f++) Face(m, -1, 0, Chance(m, f, 99), Dusk, f, ground, crest, thick, 0.05f, ground, crest, thick, 0.05f);
         }
 
         static float Thick(ChainTreeLaw law, ChainNet.Link l) => law.Shows[l.Index] && law.Way[l.Index] != null ? law.Thick[l.Index] : 0;
@@ -174,28 +292,7 @@ namespace Why.Frontier
                 for (int s = 0; s < Pieces; s++)
                 {
                     Vector3 a = Rowed(s), b = Rowed(s + 1), c = Lone(s), d = Lone(s + 1);
-                    for (int f = 0; f < 3; f++)
-                    {
-                        int tier = Tier(made, Chance(l.Index, f, 7));
-                        float chance = Chance(l.Index, f, s);
-                        Vector3 Ring(Vector3 along, float radius, int k)
-                        {
-                            Vector3 side = Vector3.Cross(along.sqrMagnitude > 1e-8f ? along.normalized : Vector3.up, Vector3.forward);
-                            if (side.sqrMagnitude < 1e-6f) side = Vector3.right;
-                            side.Normalize();
-                            float angle = 2 * Mathf.PI * k / 3;
-                            return radius * (Mathf.Cos(angle) * side + Mathf.Sin(angle) * Vector3.forward);
-                        }
-
-                        Vector3 p = Ring(b - a, wide, f), q = Ring(b - a, wide, f + 1), r = Ring(b - a, wide, f), t = Ring(b - a, wide, f + 1);
-                        Vector3 pw = c + Ring(d - c, thin, f), qw = c + Ring(d - c, thin, f + 1), rw = d + Ring(d - c, thin, f), tw = d + Ring(d - c, thin, f + 1);
-                        Add(pw, a, p, m, l.to, tier, chance, 0, Limb);
-                        Add(rw, b, r, m, l.to, tier, chance, 1, Limb);
-                        Add(qw, a, q, m, l.to, tier, chance, 2, Limb);
-                        Add(qw, a, q, m, l.to, tier, chance, 0, Limb);
-                        Add(rw, b, r, m, l.to, tier, chance, 1, Limb);
-                        Add(tw, b, t, m, l.to, tier, chance, 2, Limb);
-                    }
+                    for (int f = 0; f < 3; f++) Face(m, l.to, Tier(made, Chance(l.Index, f, 7)), Chance(l.Index, f, s), Limb, f, c, d, thin, thin, a, b, wide, wide);
                 }
             }
         }

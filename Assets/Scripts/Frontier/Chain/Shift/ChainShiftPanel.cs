@@ -399,6 +399,7 @@ namespace Why.Frontier
 
             if (span.to == 0 || span.coming || !may || ChainShift.Why == Pushing.Held || ChainShift.Why == Pushing.Step)
             {
+                if (pointed != null && ChainShift.Why == Pushing.Pointed) ChainShift.Hush();
                 pointed = null;
                 left = 0;
                 return;

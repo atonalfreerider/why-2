@@ -385,10 +385,17 @@ namespace Why.Frontier
         /// <summary>On a phone the list of tests unfolds over them: they step aside (the bar says it).</summary>
         internal static bool Covered;
 
+        /// <summary>The colours of the wall of "What we said": the Tree's three, and steel for states.</summary>
+        static readonly (string, Color, bool)[] saidKey =
+        {
+            ("Matter", GraphStyle.Matter, false), ("Life", GraphStyle.Life, false), ("Mind", GraphStyle.Humans, false), ("States", new Color(0.62f, 0.72f, 0.88f), false)
+        };
+
         /// <summary>The tiers this river has, or the stop that is told, and what loose light means.</summary>
         internal static (string word, Color color, bool loose)[] Key()
         {
-            if (Covered || NextState.Away) return noKey;
+            if (Covered) return noKey;
+            if (NextState.Away) return NextState.Picture == NextPicture.Said ? saidKey : noKey;
             NextBook.Group g = NextState.Group;
             object of = NextState.Stop != null ? NextState.Stop : g;
             if (of == keyed && key != null) return key;

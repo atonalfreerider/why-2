@@ -27,6 +27,9 @@ namespace Why.Personal
         /// <summary>Where on the line it stands now, 0 to the last date; between two dates while it moves.</summary>
         float At { get; }
 
+        /// <summary>The date it was sent to, or where it stands when it was sent to none: from there a key goes one on.</summary>
+        float Aim { get; }
+
         /// <summary>Somebody took the line of time to a date, or let it go again.</summary>
         void Hold(float at);
 

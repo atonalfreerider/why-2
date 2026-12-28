@@ -123,7 +123,7 @@ namespace Why.Personal
             {
                 Tag tag = tags[w];
                 bool mine = w == chosen, pointedAt = w == hover;
-                string share = ShareAtEnd(w).ToString(CultureInfo.InvariantCulture) + " of 100";
+                string share = "≈" + ShareAtEnd(w).ToString(CultureInfo.InvariantCulture) + " of 100";
                 tag.Text.text = Short(book.ways[w]);
                 tag.Text.fontSize = (mine ? upright ? 17 : 18 : 15) + LifeBits.Extra;
                 tag.Text.color = mine || pointedAt ? Color.white : FrontierUi.Plain;
@@ -363,7 +363,7 @@ namespace Why.Personal
                 writtenDate = day;
                 writtenWay = chosen;
                 dateWord.text = book.dates[day];
-                countWord.text = book.ways[chosen].Said(day).ToString(CultureInfo.InvariantCulture) + " of 100 on their own feet";
+                countWord.text = "≈" + book.ways[chosen].Said(day).ToString(CultureInfo.InvariantCulture) + " of 100 on their own feet";
                 dateBox = HudKit.Measure(dateWord, dateWord.text);
                 countBox = HudKit.Measure(countWord, countWord.text);
             }

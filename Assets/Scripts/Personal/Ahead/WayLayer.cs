@@ -43,6 +43,8 @@ namespace Why.Personal
         float mix = 1, reveal = 1;
         int chosen, hover = -1;
         bool swinging;
+        /// <summary>How far the camera has stepped aside, 0 to 1, and how far it had when the present swing began.</summary>
+        float swung, swungFrom;
         float roadsDirty;
 
         // the hundred
@@ -60,11 +62,15 @@ namespace Why.Personal
 
         public string Sentence => Ready ? "The higher, the more is kept. The broader, the more of a hundred stand on their own feet." : "";
 
-        public string Small => "";
+        public string Small => !Ready ? "" : LifeDesk.Ahead.of > 0
+            ? "≈ Worked out from " + LifeDesk.Ahead.of.ToString("N0", CultureInfo.InvariantCulture) + " simulated lives, not counted."
+            : "≈ Worked out from simulated lives, not counted.";
 
         public string[] Dates => Ready ? LifeDesk.Ahead.dates : null;
 
         public float At => date;
+
+        public float Aim => Held ? held : date;
 
         public void Hold(float to)
         {
@@ -100,7 +106,7 @@ namespace Why.Personal
             return new CameraPose { Target = new Vector3(22.5f, 6, 0), Yaw = -8, Pitch = 9, Distance = 52.5f * Mathf.Max(1, 1.7778f / shape) };
         }
 
-        static float CanvasHigh(float shape) => shape < 1 ? Mathf.Max(UiFactory.PortraitReference.y, UiFactory.PortraitReference.x / shape) : 1080;
+        static float CanvasHigh(float shape) => ScreenLayout.IsPortrait ? Mathf.Max(UiFactory.PortraitReference.y, UiFactory.PortraitReference.x / shape) : 1080;
 
         /// <summary>The brow of the head as it stands, before it turns by itself.</summary>
         static Vector3 Brow()
@@ -128,6 +134,8 @@ namespace Why.Personal
         {
             open = false;
             if (!built) return;
+            // the camera leaves from where the swing has brought it
+            swinging = false;
             if (mix < 1) Settle();
             // the words and an open card fade; the roads are drawn back into the brow while the camera turns away (Leave)
             card.Hide();
@@ -222,6 +230,8 @@ namespace Why.Personal
             Beam();
             LayRoads();
             LayWords();
+            // a sheet on an upright screen, a narrow card on a wide one
+            if (card.Open) ShowCard();
         }
 
         void Show(bool on)
@@ -264,7 +274,9 @@ namespace Why.Personal
                 gone = 0;
             }
 
-            swinging = AtHome();
+            // chosen while it still swings: it swings on from there
+            swungFrom = swung = swinging ? swung : 0;
+            swinging = swinging || AtHome();
             if (card.Open) ShowCard();
             wordsDirty = true;
         }
@@ -281,12 +293,7 @@ namespace Why.Personal
             wordsDirty = true;
         }
 
-        bool AtHome()
-        {
-            CameraPose p = GraphRoot.Instance.Rig.Pose;
-            return !GraphRoot.Instance.Rig.Flying && Mathf.Abs(Mathf.DeltaAngle(p.Yaw, map.Home.Yaw)) < 0.5f && Mathf.Abs(p.Pitch - map.Home.Pitch) < 0.5f &&
-                   Mathf.Abs(p.Distance - map.Home.Distance) < 0.5f && (p.Target - map.Home.Target).sqrMagnitude < 0.25f;
-        }
+        bool AtHome() => !GraphRoot.Instance.Rig.Flying && LifeBits.Bound(GraphRoot.Instance.Rig, map.Home);
 
         // ------------------------------------------------------------------ a frame
 
@@ -337,7 +344,14 @@ namespace Why.Personal
             }
 
             float dt = GraphTime.Delta;
-            if (layout != ScreenLayout.Version) Arrange();
+            if (layout != ScreenLayout.Version)
+            {
+                // a window drawn narrower or wider: the first view goes with it
+                bool home = LifeBits.Bound(rig, map.Home);
+                Arrange();
+                if (home) rig.FlyTo(map.Home, 0.9f);
+            }
+
             Input(rig);
             bool turning = mix < 1;
             if (turning) Turn(dt, rig);
@@ -383,10 +397,10 @@ namespace Why.Personal
                 if (rig.UserActive) swinging = false;
                 else
                 {
-                    float swing = Mathf.Sin(Mathf.PI * e);
+                    swung = swungFrom * (1 - e) + (1 - swungFrom) * Mathf.Sin(Mathf.PI * e);
                     CameraPose p = map.Home;
-                    p.Yaw -= 14 * swing;
-                    p.Pitch += 6 * swing;
+                    p.Yaw -= 14 * swung;
+                    p.Pitch += 6 * swung;
                     rig.SetPose(p);
                 }
             }
@@ -452,7 +466,7 @@ namespace Why.Personal
                 AheadBook.Way way = book.ways[w];
                 // what is found here goes into the log: of an own file neither a name nor a number
                 string name = book.sample ? "'" + way.id + "'" : "way " + (w + 1).ToString(CultureInfo.InvariantCulture);
-                if (way.lines.Length > 0 && !way.lines[0].StartsWith(way.Said(end) + " of 100", StringComparison.Ordinal))
+                if (way.lines.Length > 0 && !way.lines[0].TrimStart('≈').StartsWith(way.Said(end) + " of 100", StringComparison.Ordinal))
                     yield return "the card of " + name + " does not say what its road end says";
                 for (int day = 0; way.lives.Length == Hundred && day <= end; day++)
                 {

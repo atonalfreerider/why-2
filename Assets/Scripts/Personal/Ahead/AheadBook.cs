@@ -91,8 +91,11 @@ namespace Why.Personal
         public string who = "", written = "", chosen = "";
         public bool sample;
 
-        /// <summary>The first year, what a month of a life of one's own costs, how many lives were lived for the shares.</summary>
-        public int start, own, of;
+        /// <summary>The first year, and how many lives were lived for the shares.</summary>
+        public int start, of;
+
+        /// <summary>What a month of a life of one's own costs.</summary>
+        public double own;
 
         /// <summary>"Today", "Mid 2027", "End of 2027", ... The money and the lives have one entry for each.</summary>
         public string[] dates = Array.Empty<string>();
@@ -105,17 +108,58 @@ namespace Why.Personal
         [JsonIgnore]
         public int Chosen { get; private set; }
 
+        /// <summary>What is not told keeps its empty word or list.</summary>
+        static readonly JsonSerializerSettings Told = new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore };
+
+        /// <summary>The book, null where there is none; one that the pictures would stumble over in every frame is refused here.</summary>
         public static AheadBook Parse(string json)
         {
-            AheadBook b = string.IsNullOrWhiteSpace(json) ? null : JsonConvert.DeserializeObject<AheadBook>(json);
+            AheadBook b = string.IsNullOrWhiteSpace(json) ? null : JsonConvert.DeserializeObject<AheadBook>(json, Told);
             if (b == null || b.ways.Length == 0 || b.dates.Length < 2) return null;
-            b.Chosen = Mathf.Max(0, Array.FindIndex(b.ways, w => w.id == b.chosen));
+            Whole(b.dates, "date");
+            Whole(b.heights, "height");
+            Whole(b.ways, "way");
+            Whole(b.narrow, "narrow place");
+            foreach (Height h in b.heights) Counted(h.money);
             foreach (Way w in b.ways)
             {
-                if (w.feet.Length != b.dates.Length || w.money.Length != b.dates.Length) throw new InvalidDataException("a way has not one entry for each date");
+                int n = b.dates.Length;
+                if (w.feet.Length != n || w.money.Length != n || w.said.Length != 0 && w.said.Length != n) throw new InvalidDataException("a way has not one entry for each date");
+                foreach (float share in w.feet) Counted(share);
+                foreach (float[] row in w.money)
+                {
+                    if (row == null || row.Length != 5) throw new InvalidDataException("the money of a date is not five numbers");
+                    foreach (float sum in row) Counted(sum);
+                }
+
+                Whole(w.lives, "life");
+                Whole(w.lines, "line");
+                foreach (Life life in w.lives)
+                {
+                    if (life.m.Length != n) throw new InvalidDataException("a life has not one sum for each date");
+                    foreach (float sum in life.m) Counted(sum);
+                }
             }
 
+            foreach (Place p in b.narrow)
+            {
+                foreach (float wide in p.open) Counted(wide);
+                Whole(p.rows, "row");
+                foreach (Row row in p.rows) Whole(row.v, "word");
+            }
+
+            b.Chosen = Mathf.Max(0, Array.FindIndex(b.ways, w => w.id == b.chosen));
             return b;
+        }
+
+        static void Whole(object[] list, string what)
+        {
+            if (Array.IndexOf(list, null) >= 0) throw new InvalidDataException("a " + what + " is empty");
+        }
+
+        static void Counted(double number)
+        {
+            if (double.IsNaN(number) || double.IsInfinity(number)) throw new InvalidDataException("a number is none");
         }
 
         /// <summary>Where an own book may lie; none while pictures are taken. Main thread.</summary>

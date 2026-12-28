@@ -420,6 +420,29 @@ namespace Why.Tests
             }
         }
 
+        /// <summary>What the pictures would stumble over in every frame is refused when the file is read.</summary>
+        [Test]
+        public void YearsAheadThatAreNotWholeAreRefused()
+        {
+            const string row = "[1,2,3,4,5]", life = "{\"m\":[1,2],\"f\":\"01\"}";
+            string Book(string feet = "[0,1]", string money = "[" + row + "," + row + "]", string lives = "[" + life + "]", string lines = "[\"a\"]", string more = "") =>
+                "{\"dates\":[\"Today\",\"Mid 2027\"],\"own\":2416.67,\"chosen\":null,\"ways\":[{\"id\":\"x\",\"short\":null,\"feet\":" + feet + ",\"money\":" + money + ",\"lives\":" + lives +
+                ",\"lines\":" + lines + "}]" + more + "}";
+
+            AheadBook whole = AheadBook.Parse(Book(more: ",\"narrow\":[{\"name\":\"n\",\"rows\":null,\"test\":null}]"));
+            Assert.AreEqual(2416.67, whole.own, 1e-9, "a month may cost a sum that is not round");
+            Assert.AreEqual("", whole.ways[0].@short, "what is null counts as not told");
+            Assert.AreEqual(0, whole.narrow[0].rows.Length);
+            foreach (string broken in new[]
+                     {
+                         Book(feet: "[1]"), Book(money: "[" + row + ",[0]]"), Book(money: "[" + row + ",null]"), Book(money: "[" + row + ",[1,2,NaN,4,5]]"), Book(lives: "[{}]"),
+                         Book(lives: "[null]"), Book(lives: "[{\"m\":[1]}]"), Book(lines: "[null]"), Book(more: ",\"narrow\":[null]"), Book(more: ",\"heights\":[null]"),
+                         Book(more: ",\"narrow\":[{\"rows\":[null]}]"), Book(more: ",\"narrow\":[{\"rows\":[{\"k\":\"a\",\"v\":[null]}]}]")
+                     })
+                Assert.Throws<InvalidDataException>(() => AheadBook.Parse(broken), broken);
+            Assert.IsNull(AheadBook.Parse("{}"));
+        }
+
         [Test]
         public void MadeUpYearsNeverStandBesideARealLife()
         {

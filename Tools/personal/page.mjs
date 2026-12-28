@@ -5,11 +5,12 @@
 // The page needs no network and sends nothing anywhere: the engine (paths.mjs) lies inside it, and what is typed in stays in the browser.
 // A file about a real person belongs into LocalPersonal/ (ignored by git), never into the repository.
 import { readFileSync, writeFileSync } from "node:fs";
-import { compare, decides, plain, robust, times, walk } from "./paths.mjs";
+import { compare, decides, firstYear, plain, robust, times, walk } from "./paths.mjs";
 
 const [, , from, to] = process.argv;
 if (!from || !to) { console.error("node page.mjs IN.json OUT.html"); process.exit(2); }
 const file = JSON.parse(readFileSync(from, "utf8")), page = file.page ?? {};
+firstYear(file);
 const engine = readFileSync(new URL("./paths.mjs", import.meta.url), "utf8").replace(/^export /gm, "");
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const text = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\[(.+?)\]\((https?:[^)]+)\)/g, '<a href="$2" rel="noreferrer">$1</a>');
@@ -77,7 +78,7 @@ ${section("weak", page.weakTitle ?? "What is weak here", "", page.weak ? `<div c
 <script type="module">
 ${engine}
 const F = JSON.parse(document.getElementById("file").textContent), D = JSON.parse(document.getElementById("done").textContent), $ = id => document.getElementById(id);
-let chosen = D.chosen, lives = D.lives; const names = Object.fromEntries(Object.entries(F.plans).map(([k, p]) => [k, p.name])), start = Number(F.start.slice(0, 4)), M = 60;
+let chosen = D.chosen, lives = D.lives; const names = Object.fromEntries(Object.entries(F.plans).map(([k, p]) => [k, p.name])), start = firstYear(F), M = 60;
 const e = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const usd = x => { const a = Math.abs(x) < 50 ? 0 : Math.abs(x), s = x < 0 && a ? "−" : ""; return a >= 1e6 ? s + "$" + (a / 1e6).toFixed(1) + "m" : a >= 950 ? s + "$" + Math.round(a / 1000) + "k" : s + "$" + 100 * Math.round(a / 100); };
 const month = t => ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][t % 12] + " " + (start + Math.floor(t / 12));

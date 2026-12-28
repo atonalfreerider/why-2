@@ -23,6 +23,9 @@ export function dice(seed) {
 }
 
 /** The file's numbers without their labels: {v, lo, hi, kind, from} becomes v. */
+// The year a file begins. The words count whole years from it on ("End of 2028"), so it has to begin in a January.
+export function firstYear(file) { const m = /^(\d{4})-01$/.exec(file.start ?? ""); if (!m) throw new Error('"start" has to be a January, as "2027-01": the years are counted from it'); return Number(m[1]); }
+
 export function plain(o) {
   if (Array.isArray(o)) return o.map(plain);
   if (o && typeof o === "object") return "v" in o ? o.v : Object.fromEntries(Object.entries(o).map(([k, x]) => [k, plain(x)]));

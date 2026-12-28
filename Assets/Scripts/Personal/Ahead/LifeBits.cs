@@ -167,6 +167,14 @@ namespace Why.Personal
         /// </summary>
         public static float Extra => Mathf.Max(0, Mathf.Ceil(12 / Mathf.Max(0.01f, UiFactory.CanvasScale)) - 14);
 
+        /// <summary>The camera stands where this pose puts it, or is on its way there.</summary>
+        public static bool Bound(CameraRig rig, CameraPose there)
+        {
+            CameraPose p = rig.Goal;
+            return Mathf.Abs(Mathf.DeltaAngle(p.Yaw, there.Yaw)) < 0.5f && Mathf.Abs(p.Pitch - there.Pitch) < 0.5f &&
+                   Mathf.Abs(p.Distance - there.Distance) < 0.5f && (p.Target - there.Target).sqrMagnitude < 0.25f;
+        }
+
         public static MeshRenderer Stand(Transform parent, string name, Mesh mesh, Material material)
         {
             var go = new GameObject(name);

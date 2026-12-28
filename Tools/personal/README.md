@@ -7,7 +7,7 @@ node Tools/personal/page.mjs Tools/personal/sample.json /tmp/alex.html     one f
 node Tools/personal/try.mjs [FILE.json]                                    the plans as numbers
 node Tools/personal/register.mjs FILE.json                                 one's own forecasts: what is due, how good they were
 node Tools/personal/ahead.mjs FILE.json ~/.why-personal/ahead.json          the same for the app's scene "Your life"
-node Tools/personal/test.mjs                                               22 tests
+node Tools/personal/test.mjs                                               24 tests
 ```
 
 **A file about a real person belongs into `LocalPersonal/`**, which git ignores, and is never sent to a model or a server. `sample.json` is about Alex Mercer, who does not exist.
@@ -15,7 +15,7 @@ node Tools/personal/test.mjs                                               22 te
 | Part | What it does |
 | --- | --- |
 | `paths.mjs` | the engine: one life month by month (slumps, illness, asking, offers, orders, launches, products, moving out and having to go back), `walk` for many lives, `decides` for which number matters most, `robust` for which plan holds when all unsure numbers are drawn anew, `learnt` for how one's own count moves the usual share |
-| `sample.json` | the form of a file: `person`, `world`, `ways`, `plans`, `page`. Each number says whether it is counted, told or judged, and its range |
+| `sample.json` | the form of a file: `start` (a January, as "2027-01"), `person`, `world`, `ways`, `plans`, `page`. Each number says whether it is counted, told or judged, and its range |
 | `page.mjs` | the page: plans, floor and ceiling, what decides, narrow places, what they are worth, circles, next steps, register, own tally, laws, weak points. Each part shows only if the file has it |
 | `ahead.mjs` | what the app draws: each way with a hundred single lives at eleven dates, and the ring of narrow places (`page.ring`). `Assets/Resources/Data/personal/sample-ahead.json` is made with it from `sample.json` |
 

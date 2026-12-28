@@ -1,7 +1,7 @@
 // node Tools/personal/test.mjs     does the engine do what it says?
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { decides, dice, kept, learnt, life, plain, robust, times, walk } from "./paths.mjs";
+import { decides, dice, firstYear, kept, learnt, life, plain, robust, times, walk } from "./paths.mjs";
 import { ahead } from "./ahead.mjs";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, writeFileSync } from "node:fs";
@@ -40,9 +40,10 @@ const tests = {
     const out = execFileSync("node", [new URL("./register.mjs", import.meta.url).pathname, f, "2026-06-01"], { encoding: "utf8" }); assert(out.includes("2 scored, 1 due, 1 open"), out); assert(out.includes("Mean squared miss 0.100"), out); },
   "what the app draws is what the engine says, and narrow places only ever open": () => { const a = ahead(file, { lives: 400, shown: 5 }), w = walk(plain(file), plain(file.plans.job), { lives: 400 }), j = a.ways.find(x => x.id === "job");
     assert(a.sample && a.dates.length === 11 && j.feet[10] === Math.round(1e5 * w.free[59]) / 1e5 && j.said[10] === Math.round(100 * w.free[59]) && j.lives.length === 5 && j.lives.every(l => l.m.length === 11 && l.f.length === 11)); assert(a.narrow.every(n => n.open.every((v, i) => v <= 1 && v >= (n.open[i - 1] ?? 0)))); },
+  "a file begins in a January, for the words count whole years": () => { assert.equal(firstYear({ start: "2027-01" }), 2027); for (const start of ["2026-10", "2027", undefined]) assert.throws(() => firstYear({ start }), /January/); assert.throws(() => ahead({ ...file, start: "2026-10" }, { lives: 2, shown: 1 }), /January/); },
   "the hundred on the screen say what the numbers say": () => { const a = ahead(file, { lives: 1000 });
     for (const w of a.ways) { a.dates.forEach((d, i) => assert(Math.abs(w.lives.filter(l => l.f[i] === "1").length - w.said[i]) <= 1, `${w.id} at ${d}: ${w.lives.filter(l => l.f[i] === "1").length} bright, ${w.said[i]} said`));
-      assert(Math.abs(w.lives.filter(l => l.g[10] === "1").length - 100 * w.million) <= 1, w.id + ": gold"); assert(w.lines[0].startsWith(w.said[10] + " of 100"), w.id + ": " + w.lines[0]);
+      assert(Math.abs(w.lives.filter(l => l.g[10] === "1").length - 100 * w.million) <= 1, w.id + ": gold"); assert(w.lines[0].startsWith("≈" + w.said[10] + " of 100"), w.id + ": " + w.lines[0]);
       assert(w.money[0].every(v => v === a.ways[0].money[0][0]), w.id + " does not begin where the others begin"); } },
   "the app's made-up file is up to date": () => { const kept = JSON.parse(readFileSync(new URL("../../Assets/Resources/Data/personal/sample-ahead.json", import.meta.url))); assert.deepEqual(kept, JSON.parse(JSON.stringify(ahead(file)))); },
   "one's own count moves the usual share, slowly at first": () => { const a = learnt(0.06, 20, 0, 0).mean, b = learnt(0.06, 20, 20, 0).mean, c = learnt(0.06, 20, 20, 5).mean; assert(Math.abs(a - 0.06) < 1e-9); assert(b < a && b > 0.02); assert(c > 0.12); },

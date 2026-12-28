@@ -192,13 +192,13 @@ namespace Why.Personal
             if (kb.downArrowKey.wasPressedThisFrame) card?.Step(-1);
             if (kb.rightArrowKey.wasPressedThisFrame)
             {
-                if (last > 0) view.Hold(Mathf.Min(last, Mathf.Floor(view.At + 1.001f)));
+                if (last > 0) view.Hold(Mathf.Min(last, Mathf.Floor(view.Aim + 1.001f)));
                 else card?.Step(1);
             }
 
             if (kb.leftArrowKey.wasPressedThisFrame)
             {
-                if (last > 0) view.Hold(Mathf.Max(0, Mathf.Ceil(view.At - 1.001f)));
+                if (last > 0) view.Hold(Mathf.Max(0, Mathf.Ceil(view.Aim - 1.001f)));
                 else card?.Step(-1);
             }
             // with the help open the same key only closes that
@@ -379,7 +379,7 @@ namespace Why.Personal
             // where nothing is worked out, or an own file is there that cannot be read: one sentence in place of the roads
             nothing.text = LifeDesk.AheadUnreadable ? "Your ahead.json could not be read." : "Nothing is worked out yet for this file.";
             how.text = "Tools/personal/README.md says how.";
-            bool bare = !ready && LifeDesk.Ahead == null && (LifeDesk.Picture == LifePicture.Ways || LifeDesk.Picture == LifePicture.Narrow);
+            bool bare = !ready && (LifeDesk.Picture == LifePicture.Ways || LifeDesk.Picture == LifePicture.Narrow);
             nothing.enabled = how.enabled = bare;
             // beside the head of the ways, under the head of the narrow places, which stands in the middle
             bool under = LifeDesk.Picture == LifePicture.Narrow;

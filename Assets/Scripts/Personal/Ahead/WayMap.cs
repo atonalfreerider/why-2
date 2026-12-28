@@ -29,11 +29,15 @@ namespace Why.Personal
         readonly int last;
         readonly Vector3 eye, ahead;
 
+        /// <summary>The least that lies between today's money and a million on an upright screen (in steps of the scale): who has nearly as much
+        /// today still sees less and more.</summary>
+        const float Between = 1.5f;
+
         /// <param name="room">What the words at the far ends need to the right of the roads, canvas units.</param>
         public WayMap(AheadBook book, float aspect, Vector3 brow, float canvasHigh, float room = 0)
         {
             Aspect = aspect;
-            Upright = aspect < 1;
+            Upright = ScreenLayout.IsPortrait;
             last = book.dates.Length - 1;
             double today = 0;
             foreach (AheadBook.Way w in book.ways) today += w.money[0][2];
@@ -43,7 +47,7 @@ namespace Why.Personal
                 (X0, X1, Narrow, Broad) = (6, 35, 0.4f, 5.5f);
                 Home = new CameraPose { Target = new Vector3(14, brow.y + 3, 0), Yaw = 0, Pitch = 6, Distance = canvasHigh / (10 * 0.8284f) };
                 // a million stands a little under the sentence, whatever the screen
-                Scale = (brow.y + 3 + 0.030f * canvasHigh - brow.y) / (Asinh(1e6 / HeightUnit) - Asinh(today / HeightUnit));
+                Scale = (3 + 0.030f * canvasHigh) / Mathf.Max(Between, Asinh(1e6 / HeightUnit) - Asinh(today / HeightUnit));
             }
             else
             {
@@ -53,7 +57,7 @@ namespace Why.Personal
 
             // today's money lies at the brow
             Y0 = brow.y - Scale * Asinh(today / HeightUnit);
-            top = Y0 + Scale * Asinh(1.2e6 / HeightUnit);
+            top = Y0 + Scale * Mathf.Max(Asinh(1.2e6 / HeightUnit), Asinh(today / HeightUnit) + 0.2f);
             far = Home.Distance;
             Quaternion look = Quaternion.Euler(Home.Pitch, Home.Yaw, 0);
             ahead = look * Vector3.forward;
@@ -79,7 +83,7 @@ namespace Why.Personal
         public float Y(double money)
         {
             float y = Y0 + Scale * Asinh(money / HeightUnit);
-            // what lies far above a million is pressed down, so that it stays in the picture
+            // what lies far above a million, or above today's money where that is more, is pressed down, so that it stays in the picture
             return y > top ? top + 1.2f * (1 - Mathf.Exp((top - y) / 8)) : y;
         }
 

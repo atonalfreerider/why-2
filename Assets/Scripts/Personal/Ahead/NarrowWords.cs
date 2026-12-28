@@ -88,7 +88,7 @@ namespace Why.Personal
             tipShade = FrontierUi.Patch(tip.Rect);
             tipShade.transform.SetAsFirstSibling();
             tip.Rect.gameObject.SetActive(false);
-            card = new NarrowCard((RectTransform)canvas.transform, () => pick(-1));
+            card = new NarrowCard((RectTransform)canvas.transform, () => pick(-1), () => version = -1);
             Shown = false;
         }
 
@@ -785,7 +785,9 @@ namespace Why.Personal
         /// <summary>Whether a rectangle and a triangle overlap: no line of either parts them.</summary>
         static bool Meets(Rect r, Vector2 a, Vector2 b, Vector2 c)
         {
-            if (Mathf.Max(a.x, b.x, c.x) < r.xMin || Mathf.Min(a.x, b.x, c.x) > r.xMax || Mathf.Max(a.y, b.y, c.y) < r.yMin || Mathf.Min(a.y, b.y, c.y) > r.yMax) return false;
+            // two at a time: with three numbers Mathf makes a list of them, and this is asked thousands of times
+            if (Mathf.Max(a.x, Mathf.Max(b.x, c.x)) < r.xMin || Mathf.Min(a.x, Mathf.Min(b.x, c.x)) > r.xMax ||
+                Mathf.Max(a.y, Mathf.Max(b.y, c.y)) < r.yMin || Mathf.Min(a.y, Mathf.Min(b.y, c.y)) > r.yMax) return false;
             return !Parts(a, b, c, r) && !Parts(b, c, a, r) && !Parts(c, a, b, r);
         }
 

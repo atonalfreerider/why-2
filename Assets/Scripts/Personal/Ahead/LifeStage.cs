@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Reflection;
+using TMPro;
 using UnityEngine;
 
 namespace Why.Personal
@@ -24,6 +26,28 @@ namespace Why.Personal
             LifeDesk.Clear();
             pastPaths = PersonalProfile.LocalCandidatePaths();
             aheadPaths = AheadBook.Paths();
+            if (!PersonalProfile.Pictured) Hush(true);
+        }
+
+        bool hushed;
+
+        /// <summary>
+        /// TextMesh Pro writes every letter it has no shape for into the log, and here such a letter may come out of an own file or be typed in
+        /// the drawer: while this scene is open it keeps them to itself. It has no switch for that which code may turn.
+        /// </summary>
+        void Hush(bool on)
+        {
+            FieldInfo quiet = typeof(TMP_Settings).GetField("m_warningsDisabled", BindingFlags.Instance | BindingFlags.NonPublic);
+            TMP_Settings settings = TMP_Settings.instance;
+            if (quiet == null || settings == null)
+            {
+                Debug.LogWarning("[Why] your life: TextMesh Pro cannot be kept from naming letters it lacks");
+                return;
+            }
+
+            if (on == TMP_Settings.warningsDisabled) return;
+            quiet.SetValue(settings, on);
+            hushed = on;
         }
 
         public override void Prepare(GraphContext ctx)
@@ -75,6 +99,10 @@ namespace Why.Personal
             if (head.Shown) head.Tick();
         }
 
-        void OnDestroy() => LifeDesk.Clear();
+        void OnDestroy()
+        {
+            if (hushed) Hush(false);
+            LifeDesk.Clear();
+        }
     }
 }

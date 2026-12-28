@@ -47,6 +47,7 @@ namespace Why.Personal
         int hover = -1, picked = -1, layout = -1, seenCamera = -1;
         float came, there, laidCame = -1, laidThere = -1, past = 1, fold, laidFold = -1;
         Vector3 nape;
+        CameraPose home;
         bool dirty = true;
 
         public bool Ready => LifeDesk.Past != null && LifeDesk.Past.Timeline.Count > 0;
@@ -71,6 +72,8 @@ namespace Why.Personal
 
         public float At => 0;
 
+        public float Aim => 0;
+
         public void Hold(float at)
         {
         }
@@ -81,7 +84,8 @@ namespace Why.Personal
 
         public CameraPose Pose(float shape)
         {
-            if (shape < 1)
+            // as the road is laid (Arrange), also in a window that is nearly square
+            if (ScreenLayout.IsPortrait)
             {
                 float high = Mathf.Max(UiFactory.PortraitReference.y, UiFactory.PortraitReference.x / shape);
                 return new CameraPose { Target = new Vector3(13, -29, 0), Yaw = 0, Pitch = 6, Distance = high / (10 * 0.8284f) };
@@ -258,6 +262,9 @@ namespace Why.Personal
             past = Mathf.Min(1, (upright ? 6.5f : 11.5f) / Mathf.Max(1, near));
             laidCame = -1;
             dirty = true;
+            home = Pose((float)ScreenLayout.Width / Mathf.Max(1, ScreenLayout.Height));
+            // a sheet on an upright screen, a narrow card on a wide one
+            if (card.Open && picked >= 0) Pick(picked);
         }
 
         // ------------------------------------------------------------------ a frame
@@ -291,7 +298,14 @@ namespace Why.Personal
             }
 
             if (!built) Build();
-            if (layout != ScreenLayout.Version) Arrange();
+            if (layout != ScreenLayout.Version)
+            {
+                // a window drawn narrower or wider: the first view goes with it
+                bool atHome = open && LifeBits.Bound(rig, home);
+                Arrange();
+                if (atHome) rig.FlyTo(home, 0.9f);
+            }
+
             if (!drawn.enabled)
             {
                 drawn.enabled = true;

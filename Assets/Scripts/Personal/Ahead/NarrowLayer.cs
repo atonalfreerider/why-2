@@ -45,13 +45,15 @@ namespace Why.Personal
 
         public string Heading => "Where it stays narrow";
 
-        public string Sentence => "What everybody can make floods in from all sides. Where few can pass, it runs fast and pays.";
+        public string Sentence => Ready ? "What everybody can make floods in from all sides. Where few can pass, it runs fast and pays." : "";
 
-        public string Small => "A thick root: you are close to those who lead there.";
+        public string Small => Ready ? "A thick root: you are close to those who lead there." : "";
 
         public string[] Dates => dates;
 
         public float At => at;
+
+        public float Aim => running ? at : goal;
 
         public void Hold(float to)
         {

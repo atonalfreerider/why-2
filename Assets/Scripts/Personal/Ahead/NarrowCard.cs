@@ -26,9 +26,13 @@ namespace Why.Personal
         bool reach, open, unfolded;
         float shown, height, high, top;
         Vector2 canvas;
+        readonly Action resized;
 
-        public NarrowCard(RectTransform parent, Action shut)
+        /// <param name="shut">Its cross was pressed.</param>
+        /// <param name="resized">It takes more or less room than before: the names round it look for their places again.</param>
+        public NarrowCard(RectTransform parent, Action shut, Action resized)
         {
+            this.resized = resized;
             panel = FrontierUi.Glass(parent, "Card");
             group = panel.gameObject.AddComponent<CanvasGroup>();
             view = UiFactory.Rect(panel, "View").Fill(1, 1, 1, 1);
@@ -105,6 +109,7 @@ namespace Why.Personal
         {
             unfolded = on;
             canvas = Vector2.zero;
+            resized();
         }
 
         /// <summary>The room it takes, canvas units from the lower left: no word of the picture stands there.</summary>

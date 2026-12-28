@@ -3,7 +3,7 @@
 // The app looks for ~/.why-personal/ahead.json and falls back to the made-up person. A file about a real person is written there and nowhere else.
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { dice, life, plain, times, walk } from "./paths.mjs";
+import { dice, firstYear, life, plain, times, walk } from "./paths.mjs";
 
 const usd = x => { const a = Math.abs(x) < 50 ? 0 : Math.abs(x), s = x < 0 && a ? "\u2212" : ""; return a >= 1e6 ? s + "$" + (a / 1e6).toFixed(1) + " million" : s + "$" + (a >= 950 ? Math.round(a / 1000) * 1000 : 100 * Math.round(a / 100)).toLocaleString("en-GB"); };
 const words = s => String(s ?? "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*\*/g, "");
@@ -39,15 +39,15 @@ function lived(set, plan, { lives, shown, own }) {
   return { w, feet, quantiles, saved, lives: each.map(x => ({ m: KNOTS.map(t => Math.round(money(x, t) / 100) * 100), f: KNOTS.map(t => free(x, t) ? "1" : "0").join(""), g: KNOTS.map(t => rich(x, t) ? "1" : "0").join("") })) };
 }
 
-// What the card says at the end of a way, in whole sentences.
+// What the card says at the end of a way, in whole sentences. All of it is simulated: "≈".
 function said(x, last, lives) {
   const q = x.w.money[59], saved = of100(x.saved), million = x.w.million, back = of100(x.w.back);
-  const sum = v => usd(Math.abs(v)), has = (v, than) => v < 0 ? `owe ${than === "less" ? "more" : "less"} than ${sum(v)}` : `have kept ${than} than ${sum(v)}`, owns = n => typeof n === "string" || n === 1 ? "owns" : "own";
-  const some = of100(million) || "Fewer than 1";
-  return [`${of100(x.w.free[59])} of 100 such lives stand on their own feet at the end of ${last}.` + (saved > 0 ? ` Of those, ${saved} earned less in the last year than it costs and ${saved === 1 ? "lives" : "live"} on savings.` : ""),
+  const sum = v => "≈" + usd(Math.abs(v)), has = (v, than) => v < 0 ? `owe ${than === "less" ? "more" : "less"} than ${sum(v)}` : `have kept ${than} than ${sum(v)}`, owns = n => typeof n === "string" || n === 1 ? "owns" : "own";
+  const some = of100(million) ? "≈" + of100(million) : "Fewer than 1";
+  return [`≈${of100(x.w.free[59])} of 100 such lives stand on their own feet at the end of ${last}.` + (saved > 0 ? ` Of those, ≈${saved} earned less in the last year than it costs and ${saved === 1 ? "lives" : "live"} on savings.` : ""),
     `The middle one ${q[2] < 0 ? "then owes" : "has then kept"} ${sum(q[2])}. The worst tenth ${has(q[0], "less")}, the best tenth ${has(q[4], "more")}.`,
-    million > 0 ? `${some} of 100 ${owns(some)} a million then, what they made included.` : `Not one of ${lives.toLocaleString("en-GB")} owns a million.`,
-    back > 0 ? `${back} of 100 moved out and then ran out of money at least once.` : "Hardly one who moved out ran out of money again."];
+    million > 0 ? `${some} of 100 ${owns(of100(million) || "")} a million then, what they made included.` : `Not one of ${lives.toLocaleString("en-GB")} owns a million.`,
+    back > 0 ? `≈${back} of 100 moved out and then ran out of money at least once.` : "Hardly one who moved out ran out of money again."];
 }
 
 // What a narrow place is worth, worked out from the rows of page.worth for the way they are about.
@@ -63,7 +63,7 @@ function worthOf(file, set, told, lives) {
 }
 
 export function ahead(file, { lives = 4000, shown = 100 } = {}) {
-  const set = plain(file), page = file.page, start = Number(file.start.slice(0, 4)), own = set.person.costOwn, last = start + 4;
+  const set = plain(file), page = file.page, start = firstYear(file), own = set.person.costOwn, last = start + 4;
   const ways = Object.entries(file.plans).map(([id, p]) => {
     const x = lived(set, plain(p), { lives, shown, own });
     return { id, name: p.name, short: p.short ?? p.name, what: words(p.what), feet: x.feet.map(v => Math.round(1e5 * v) / 1e5), said: x.feet.map(of100), money: x.quantiles.map(q => q.map(v => Math.round(v / 100) * 100)), million: x.w.million,

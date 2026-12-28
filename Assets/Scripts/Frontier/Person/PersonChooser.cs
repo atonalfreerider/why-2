@@ -39,6 +39,9 @@ namespace Why.Frontier
             public float Size;
             public bool Ring, Named, Left;
             public Vector2 Off;
+
+            /// <summary>Where its name lies on the screen while nothing points at it: a click on the word chooses as its light does.</summary>
+            public Rect Box;
             public LabelSpec Name;
             public string Short, Long;
         }
@@ -198,6 +201,7 @@ namespace Why.Frontier
                     foreach (Rect t in taken) free &= !t.Overlaps(box);
                     if (!free) continue;
                     taken.Add(box);
+                    s.Box = box;
                     s.Named = true;
                     s.Left = k == 1;
                     s.Off = new Vector2(k == 0 ? r : k == 1 ? -r : -long_ / 2, o.y) / Unit;
@@ -241,13 +245,14 @@ namespace Why.Frontier
                 if (!seen) continue;
                 string text = o ? s.Long ??= Says(s) : s.Short;
                 if (s.Name.Text != text) labels.SetText(s.Name, text);
-                bool left = o ? s.At.x > 0.72f * wide : s.Left;
+                // a name one points at stays where it is and grows there; only where the longer words would leave the picture they change sides
+                bool left = !s.Named ? s.At.x > 0.72f * wide : !o ? s.Left : s.Left ? s.At.x >= 0.28f * wide : s.At.x > 0.72f * wide;
                 s.Name.Align = left ? TextAlignmentOptions.Right : TextAlignmentOptions.Left;
                 s.Name.Data = At(s.At);
                 // round the one that is pointed at, and the one who stands there now, lies a ring: their words begin beyond it
                 bool ringed = o || marked || s.Work == PersonState.Self?.Work;
                 float r = s.Size / Unit + 9 + (ringed ? 14 : 0);
-                s.Name.PixelOffset = o || !s.Named ? new Vector2(left ? -r : r, 0) : s.Off + (ringed && s.Off.y == 0 ? new Vector2(left ? -14 : 14, 0) : Vector2.zero);
+                s.Name.PixelOffset = !s.Named || left != s.Left ? new Vector2(left ? -r : r, 0) : s.Off + (ringed && s.Off.y == 0 ? new Vector2(left ? -14 : 14, 0) : Vector2.zero);
                 s.Name.Priority = o ? 60 : 20;
                 s.Name.Color = ringed ? bright : plain;
             }
@@ -369,6 +374,17 @@ namespace Why.Frontier
                 if (d >= least || d > 18 * Unit) continue;
                 least = d;
                 best = s;
+            }
+
+            // off every light, the word under the pointer is the one meant
+            if (least > 4 * Unit)
+            {
+                foreach (Spot s in spots)
+                {
+                    if (!s.Named || !s.Box.Contains(screen)) continue;
+                    best = s;
+                    break;
+                }
             }
 
             over = best;

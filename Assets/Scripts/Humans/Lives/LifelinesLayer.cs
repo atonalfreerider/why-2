@@ -45,7 +45,7 @@ namespace Why.Humans.Lives
         const float ShownAlpha = 0.2f;
 
         /// <summary>"Women" and "Men" stand in a stream once it is this wide on the screen (px at 1080p).</summary>
-        const float SidesFromPx = 170f;
+        const float SidesFromPx = 110f;
 
         /// <summary>Where they stand between the middle of the stream (0) and its edge (1).</summary>
         const float SidePlace = 0.72f;
@@ -73,7 +73,8 @@ namespace Why.Humans.Lives
         MeshRenderer famousLives;
         LabelSpec womenLabel, menLabel;
         float uploadedAt;
-        int labeledProbe = -1;
+        int labeledProbe = -1, sideProbe = -1, sideCamera = -1, sideWarp = -1;
+        List<Civ> streams;
 
         /// <summary>One mesh with an animated level-of-detail alpha; its mesh may be uploaded later.</summary>
         sealed class Tier
@@ -113,6 +114,7 @@ namespace Why.Humans.Lives
             }
 
             LabelSystem labels = ctx.Labels;
+            streams = world.Civs;
             // the social graph's popular people: their lifelines are built with the figures; the clouds layer reads them
             Social.SocialPeople people = Social.SocialPeople.Parse(ctx.Text(Social.SocialPeople.Path));
             if (people != null) ctx.Share(Social.SocialPeople.SharedKey, people);
@@ -123,9 +125,11 @@ namespace Why.Humans.Lives
             // the figures' exact lifelines, for the modules that follow or connect them
             ctx.Share(FigurePaths.SharedKey, b.Figures.Paths);
 
-            // which side is which, placed at the stream nearest the camera while lifelines are shown
+            // which side is which, said once while lifelines are shown (PlaceSideLabels)
             womenLabel = SideLabel("Women");
             menLabel = SideLabel("Men");
+            womenLabel.With = menLabel;
+            menLabel.With = womenLabel;
             labels?.Add(womenLabel);
             labels?.Add(menLabel);
             famous = new FamousLives(b.Figures.Lives, labels);
@@ -149,11 +153,21 @@ namespace Why.Humans.Lives
             });
         }
 
+        /// <summary><see cref="Civ.Index"/> of the stream the tour's arrow points at, -1 if none.</summary>
+        int Spoken()
+        {
+            string key = Director.DirectorMode.Current?.AttentionTarget?.Key;
+            if (key == null || streams == null || !key.StartsWith("civ:", System.StringComparison.Ordinal)) return -1;
+            foreach (Civ c in streams)
+                if (string.CompareOrdinal(c.Id, 0, key, 4, int.MaxValue) == 0) return c.Index;
+            return -1;
+        }
+
         static LabelSpec SideLabel(string text) => new LabelSpec
         {
             Text = text,
-            Priority = 10,
-            SizePx = 14,
+            Priority = 60, // over the famous names (36): which side is which is what the stream says
+            SizePx = 18,
             Color = GraphStyle.Text,
             Align = TMPro.TextAlignmentOptions.Center,
             Hidden = true
@@ -274,25 +288,36 @@ namespace Why.Humans.Lives
         }
 
         /// <summary>
-        /// "Women" and "Men" in the two halves of the stream nearest the camera, once it is wide enough on the screen to hold
-        /// them (<see cref="SidesFromPx"/>).
+        /// "Women" and "Men" once, in the two halves of the widest stream on the screen, once one is wide enough to hold them
+        /// (<see cref="SidesFromPx"/>); in the stream the tour's stop speaks of where it can. The place is chosen when the view
+        /// holds still.
         /// </summary>
         void PlaceSideLabels(GraphContext ctx, CameraRig rig, bool allowed)
         {
             bool show = false;
-            if (allowed && tiers[0].Alpha >= ShownAlpha && lod.NearestIndex >= 0)
+            if (allowed && tiers[0].Alpha >= ShownAlpha)
             {
-                Vector3 a = rig.Cam.WorldToScreenPoint(GraphWarp.ToWorld(lod.Nearest.Inner)), b = rig.Cam.WorldToScreenPoint(GraphWarp.ToWorld(lod.Nearest.Outer));
-                show = a.z > 0 && b.z > 0 && Vector2.Distance(a, b) > SidesFromPx * LabelSystem.UiScale;
+                if (!rig.Flying && !GraphWarp.Animating && (rig.Version != sideCamera || GraphWarp.Version != sideWarp))
+                {
+                    sideCamera = rig.Version;
+                    sideWarp = GraphWarp.Version;
+                    float from = SidesFromPx * LabelSystem.UiScale;
+                    int spoken = Spoken();
+                    sideProbe = spoken < 0 ? -1 : lod.Widest(rig.Cam, SidePlace, from, ctx.Labels, spoken);
+                    if (sideProbe < 0) sideProbe = lod.Widest(rig.Cam, SidePlace, from, ctx.Labels);
+                }
+
+                show = sideProbe >= 0;
             }
 
-            if (show == !womenLabel.Hidden && (!show || lod.NearestIndex == labeledProbe)) return;
+            if (show == !womenLabel.Hidden && (!show || sideProbe == labeledProbe)) return;
             womenLabel.Hidden = menLabel.Hidden = !show;
             if (show)
             {
-                labeledProbe = lod.NearestIndex;
-                womenLabel.Data = Vector3.Lerp(lod.Nearest.Center, lod.Nearest.Inner, SidePlace);
-                menLabel.Data = Vector3.Lerp(lod.Nearest.Center, lod.Nearest.Outer, SidePlace);
+                labeledProbe = sideProbe;
+                LodProbe at = lod.At(sideProbe);
+                womenLabel.Data = Vector3.Lerp(at.Center, at.Inner, SidePlace);
+                menLabel.Data = Vector3.Lerp(at.Center, at.Outer, SidePlace);
             }
 
             ctx.Labels?.MarkDirty();

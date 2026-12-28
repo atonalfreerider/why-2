@@ -109,6 +109,44 @@ namespace Why.Humans.Lives
                    SmoothStep(SpacingFromPx, SpacingFullPx, SpacingPx / k);
         }
 
+        /// <summary>
+        /// The probe where a stream is widest on the screen and both places beside its middle (<paramref name="side"/> of the way
+        /// to each edge) lie well inside the frame; -1 where no stream is wider than <paramref name="minPx"/>.
+        /// </summary>
+        public int Widest(Camera cam, float side, float minPx, LabelSystem labels, int stream = -1)
+        {
+            WarpState warp = GraphWarp.Current;
+            Rect inside = Rect.MinMaxRect(0.05f * Screen.width, 0.14f * Screen.height, 0.95f * Screen.width, 0.88f * Screen.height);
+            int widest = -1;
+            float most = minPx;
+            for (int i = 0; i < probes.Length; i++)
+            {
+                LodProbe p = probes[i];
+                if (stream >= 0 && p.Stream != stream) continue;
+                if (GraphWarp.FocusFade(p.Center.x, warp) < MinFocusFade) continue;
+                if (!Project(cam, p.Center, out Vector2 center) || !inside.Contains(center)) continue;
+                if (!Project(cam, p.Inner, out Vector2 inner) || !Project(cam, p.Outer, out Vector2 outer)) continue;
+                float width = Vector2.Distance(inner, outer);
+                Vector2 near = Vector2.Lerp(center, inner, side), far = Vector2.Lerp(center, outer, side);
+                // a word that a panel or a picture would cover takes its pair with it: the next widest stream says both
+                if (width <= most || !inside.Contains(near) || !inside.Contains(far) || labels != null && (labels.UnderHud(Around(near)) || labels.UnderHud(Around(far)))) continue;
+                most = width;
+                widest = i;
+            }
+
+            return widest;
+        }
+
+        /// <summary>About the room one of the side words takes.</summary>
+        static Rect Around(Vector2 at)
+        {
+            Vector2 half = new Vector2(40, 14) * LabelSystem.UiScale;
+            return new Rect(at - half, 2 * half);
+        }
+
+        /// <summary>A probe by its index.</summary>
+        public LodProbe At(int index) => probes[index];
+
         /// <summary>Re-measures when the camera or the warp changed since the last call.</summary>
         public void Update(CameraRig rig)
         {

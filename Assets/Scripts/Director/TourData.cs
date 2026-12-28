@@ -16,6 +16,12 @@ namespace Why.Director
         /// <summary>Id of the view preset (<see cref="ViewPresets"/>) the graph is re-scaled to.</summary>
         [JsonProperty("focus")] public string Focus;
 
+        /// <summary>Above 0: the camera comes this close (the share of the view's own distance it keeps) and centres on
+        /// <see cref="CloseOnKey"/> (the anchor when empty), for a stop about something too small to see in the whole view.</summary>
+        [JsonProperty("closer")] public float Closer;
+
+        [JsonProperty("closeOn")] public string CloseOnKey;
+
         /// <summary>Anchor key ("kind:id") the attention arrow points at.</summary>
         [JsonProperty("anchor")] public string AnchorKey;
 

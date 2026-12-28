@@ -1043,9 +1043,12 @@ namespace Why.Director
                 float captionAlpha = alpha * Smooth(Mathf.InverseLerp(0.5f, 1f, arrowReveal));
                 PlaceCaption(tip, clamped, offscreenDir, captionAlpha, size);
                 KeepPanelClear(panelRect, tip, clamped, size);
+                // the picture's own name steps aside while the arrow says it
+                root.Labels.SaidElsewhere(arrowTarget.Key, captionLine);
             }
             else
             {
+                root.Labels.SaidElsewhere(null, null);
                 arrow.ClearArrow(alpha);
                 if (ringKeepOut.gameObject.activeSelf) ringKeepOut.gameObject.SetActive(false);
                 SetCaptionAlpha(0);
@@ -1053,6 +1056,7 @@ namespace Why.Director
 
             arrow.Markers.Clear();
             WarpState warp = GraphWarp.Current;
+            Rect cardBox = panel.CanvasRect(scale);
             foreach (Anchor m in arrowMarkers)
             {
                 // content beyond a lens window has faded away: a ring there would mark empty space
@@ -1064,6 +1068,8 @@ namespace Why.Director
                 Vector2 p = new Vector2(sp.x, sp.y) / scale;
                 if (p.x < 0 || p.y < 0 || p.x > size.x || p.y > size.y) continue;
                 if (arrowTarget != null && (p - tip).sqrMagnitude < 24f * 24f) continue;
+                // what is hidden behind the card or a photograph gets no ring on top of it
+                if (cardBox.Contains(p) || UI.TourPictures.Shows(sp)) continue;
                 arrow.Markers.Add(new Vector3(p.x, p.y, visible));
             }
 
@@ -1105,6 +1111,7 @@ namespace Why.Director
         void HideAttention(float dt)
         {
             attentionShown = false;
+            root.Labels.SaidElsewhere(null, null);
             arrow.ClearArrow(0);
             if (ringKeepOut.gameObject.activeSelf) ringKeepOut.gameObject.SetActive(false);
             arrow.Markers.Clear();

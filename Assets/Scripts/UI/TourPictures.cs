@@ -279,6 +279,18 @@ namespace Why.UI
             LoadIndex();
         }
 
+        /// <summary>Whether a photograph stands at this point of the screen (pixels): the arrow's rings keep off it.</summary>
+        public static bool Shows(Vector2 screen)
+        {
+            if (current == null) return false;
+            foreach (Card c in current.cards)
+            {
+                if (c.ShownAlpha > 0.05f && RectTransformUtility.RectangleContainsScreenPoint(c.Rect, screen, null)) return true;
+            }
+
+            return false;
+        }
+
         void OnDestroy()
         {
             foreach (Card c in cards) Release(c);

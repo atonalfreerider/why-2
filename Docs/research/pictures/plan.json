@@ -885,6 +885,7 @@
    "source": "commons",
    "file": "File:Seated Statue of Hatshepsut MET DP116059.jpg",
    "licence": "CC0. Author: The Metropolitan Museum of Art (Open Access), 29.3.2. There is no machine-readable author, so credit the Met by hand.",
+   "focus": "top",
    "person": true,
    "why": "Verified: CC0, 2581x3836. Named in the narration as one of the lives that glow; a statue made during her reign. Card: cover, focus portrait (0.5, 0.3)."
   },
@@ -905,6 +906,7 @@
    "source": "commons",
    "file": "File:Tombstone of Flavia Augustina YORYM 1998 18.jpg",
    "licence": "CC BY-SA 4.0. Author: York Museums Trust staff photographer.",
+   "focus": "top",
    "person": false,
    "why": "Verified: CC BY-SA 4.0, 2168x3194. The short lines in a single stone: the epitaph (RIB 685) records that Flavia Augustina died at 39 and that two of her children died at about a year old. The family relief is a stock funerary type, not a likeness. Card: cover, focus [0.5, 0.45]."
   },
@@ -915,6 +917,7 @@
    "source": "commons",
    "file": "File:7175 - Piraeus Arch. Museum, Athens - A woman dead in childbirth - Photo by Giovanni Dall'Orto, Nov 14 2.jpg",
    "licence": "CC BY-SA 3.0. Author: Giovanni Dall'Orto.",
+   "focus": "top",
    "person": false,
    "why": "Verified: CC BY-SA 3.0, 1880x2816. It shows why women's edge in lifespan stayed small until childbirth became safer: a seated mother takes leave of her family (Piraeus Archaeological Museum, 350 to 330 BCE). The figures are idealized Classical types, not likenesses. Card: cover, focus [0.5, 0.4]."
   },
@@ -945,6 +948,7 @@
    "source": "commons",
    "file": "File:Ma Yuan-Confucius.png",
    "licence": "Public domain (PD-Art, PD-old-100). Author: Ma Yuan (Southern Song); Palace Museum, Beijing.",
+   "focus": "top",
    "person": true,
    "why": "Verified: PD, 1519x1870. Named first in the narration. A classic Chinese portrait, though like every image of him it was made long after his lifetime. Card: cover, focus portrait."
   },
@@ -955,6 +959,7 @@
    "source": "commons",
    "file": "File:Gandhara Buddha (tnm).jpeg",
    "licence": "Public domain (PD-user, the photographer's release; PD-US for the statue). Author: World Imaging; Tokyo National Museum.",
+   "focus": "top",
    "person": true,
    "why": "Verified: PD, 1746x2894. Named in the narration. This Greco-Buddhist statue is among the earliest images of the Buddha. Card: cover, focus portrait."
   },
@@ -1015,6 +1020,7 @@
    "source": "commons",
    "file": "File:Statue-Augustus.jpg",
    "licence": "CC BY-SA 2.5 (also GFDL) for the photograph, by Till Niermann; the statue is public domain. The API's LicenseShortName reports only 'Public domain', so set the card's credit to Till Niermann, CC BY-SA 2.5, by hand.",
+   "focus": "top",
    "person": true,
    "why": "Verified: 1500x2250. Named in the narration: Rome 'became an empire under Augustus'. This is his best-known portrait statue (Vatican). Card: cover, focus portrait."
   },
@@ -1275,6 +1281,7 @@
    "source": "commons",
    "file": "File:Portrait of Sir Isaac Newton, 1689.jpg",
    "licence": "Public domain (PD-Art, PD-old-100-expired). Author: Godfrey Kneller.",
+   "focus": "top",
    "person": true,
    "why": "Verified: PD, 2218x2671. Named in 'Newton to Einstein'. A high-resolution copy of the standard portrait, from Cambridge University Library. Card: cover, focus portrait."
   },
@@ -1285,6 +1292,7 @@
    "source": "commons",
    "file": "File:Einstein 1921 by F Schmutzer - restoration.jpg",
    "licence": "Public domain (PD-Austria; also PD in the US, published 1921). Author: Ferdinand Schmutzer (died 1928); restoration by Adam Cuerden.",
+   "focus": "top",
    "person": true,
    "why": "Verified: PD, 2523x3313. Named in the narration. Einstein at a blackboard fits 'teacher to student'. Card: cover, focus portrait."
   },
@@ -1305,6 +1313,7 @@
    "source": "commons",
    "file": "File:Life and age of woman.jpg",
    "licence": "Public domain (PD-old). Author: James Baillie (publisher), New York, c. 1848; Library of Congress ppmsca.12817.",
+   "focus": "top",
    "person": false,
    "why": "Verified: PD, 4008x2820. A 19th-century popular picture of a life rising and falling decade by decade, drawn separately for women and men. It is an old version of the 'model of a popular idea' the narration warns about. It does not show the model's curve, and the caption does not claim it does. Card: cover, focus [0.5, 0.45]."
   },
@@ -1315,6 +1324,7 @@
    "source": "commons",
    "file": "File:The Life and Age of Man-Stages of Man's Life, from the Cradle to the Grave by James Baillie.jpg",
    "licence": "Public domain (PD-US). Author: James Baillie (publisher), New York, c. 1848; Library of Congress ppmsca.12818.",
+   "focus": "top",
    "person": false,
    "why": "Verified: PD, 3848x2685. The matching men's print, so the two cards echo 'women's value... men's...'. The planner rightly avoided a generated curve, which could be read as a measurement, the very thing the narration says this is not. Card: cover, focus [0.5, 0.45]."
   },

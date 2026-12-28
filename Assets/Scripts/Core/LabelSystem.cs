@@ -55,6 +55,7 @@ namespace Why
         public float FixedRange;          // Fixed labels hide while the camera target is farther than this (world units; 0 = never)
         public Color Plate;               // a plate drawn behind the text and icon (alpha 0 = none), for labels over bright marks
         public Vector2[] Fallbacks;       // further screen-space offsets, tried in order when PixelOffset's place is taken or off screen
+        public float Inset;               // px at 1080p it keeps from the screen's edges (0: it may run to them)
         public bool Undimmed;             // keeps its brightness while the tour highlights something else (a note in a mass's bloom)
         public LabelRole Role;            // a role label (spec 3.5): sized, placed and drawn as S04 asks (see LabelRole); None keeps the old ways
         public string Part;               // emphasis key ("capture.owners"): alpha from LabelSystem.PartAlpha, hidden below 0.3
@@ -275,11 +276,12 @@ namespace Why
         /// </summary>
         readonly struct Box
         {
-            public readonly float Left, Width, Height, Margin, X0, X1, Half;
+            public readonly float Left, Width, Height, Margin, X0, X1, Half, Inset;
 
-            Box(float left, float width, float height, float margin, float x0, float x1, float half)
+            Box(float left, float width, float height, float margin, float x0, float x1, float half, float inset)
             {
                 Left = left;
+                Inset = inset;
                 Width = width;
                 Height = height;
                 Margin = margin;
@@ -305,7 +307,7 @@ namespace Why
                     : -margin;
                 float slack = BlockSlackPx * UiScale;
                 float half = Mathf.Max(0, size * scale * Mathf.Max(capEm, 0.5f * s.IconEm * IconGlyphFraction) - slack);
-                return new Box(left, lw, lh, margin, left + margin + slack, left + lw - margin - slack, half);
+                return new Box(left, lw, lh, margin, left + margin + slack, left + lw - margin - slack, half, s.Inset * UiScale);
             }
 
             /// <summary>
@@ -313,7 +315,7 @@ namespace Why
             /// only spaces labels apart).
             /// </summary>
             public bool OnScreen(float x, float y, float w, float h) =>
-                !(x + Left + Margin < 0 || x + Left + Width - Margin > w || y - Height * 0.5f < 0 || y + Height * 0.5f > h);
+                !(x + Left + Margin < Inset || x + Left + Width - Margin > w - Inset || y - Height * 0.5f < 0 || y + Height * 0.5f > h);
 
             public Rect Line(float x, float y) => new Rect(x + Left, y - Height * 0.5f, Width, Height);
 
@@ -456,6 +458,20 @@ namespace Why
         public static Func<LabelSpec, bool> Silenced { get; set; }
 
         /// <summary>
+        string saidKey, saidWords;
+
+        /// <summary>Something else names this anchor in these words just now (the tour's arrow): a label of the anchor that
+        /// says no more than they do gives way. Null: nothing does.</summary>
+        public void SaidElsewhere(string anchorKey, string words)
+        {
+            if (saidKey == anchorKey && saidWords == words) return;
+            (saidKey, saidWords) = (anchorKey, words);
+            dirty = true;
+        }
+
+        bool Doubles(LabelSpec s) => saidKey != null && s.AnchorKey == saidKey && !string.IsNullOrEmpty(s.Text) &&
+                                     saidWords.IndexOf(s.Text, StringComparison.OrdinalIgnoreCase) >= 0;
+
         /// Main thread: adds the screen rects (pixels, origin bottom-left, as the camera projects) of the HUD's blocks shown now
         /// to a list, every frame; role labels keep their letters out from under them, as from the blocks of
         /// <see cref="KeepClear"/>. The economy sets it (Economy.UI.HudBlocks: the title, the legend, the panels, the tour card,
@@ -1147,7 +1163,7 @@ namespace Why
                     continue;
                 }
 
-                if (s.Hidden || s.Twin || s.Soft == 0 || (dataLabelsHidden && !s.Fixed) || (Silenced != null && Silenced(s))) continue;
+                if (s.Hidden || s.Twin || s.Soft == 0 || (dataLabelsHidden && !s.Fixed) || (Silenced != null && Silenced(s)) || Doubles(s)) continue;
                 if (s.Fixed && s.FixedRange > 0 && (rig.Pose.Target - s.Data).sqrMagnitude > s.FixedRange * s.FixedRange) continue;
                 // not said twice: asked before it takes any room, so that a name which would not show pushes no other one out
                 if (s.SaidBy != null && s.SaidBy.Text == s.Text && Stands(s.SaidBy)) continue;

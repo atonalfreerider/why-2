@@ -62,7 +62,7 @@ export function life(set, plan, n, months, seed, rows = ready(plan)) {
 
   let cash = P.cash, debt = P.debt, out = P.out ? 1 : 0, job = 0, back = 0, doors = P.doors, warm = Y.help.warm, due = [], monthly = [], pool = Y.circle.pool, made = 0, lastLaunch = -99, launches = 0;
   let things = [], built = 0, stipend = 0, first = -1, left = -1, lean = 0;
-  const net = new Float64Array(months), money = new Float64Array(months), free = new Uint8Array(months), worth = new Float64Array(months), known = new Float64Array(months);
+  const net = new Float64Array(months), money = new Float64Array(months), free = new Uint8Array(months), paid = new Uint8Array(months), worth = new Float64Array(months), known = new Float64Array(months); let year = 0;
   const from = { job: 0, help: 0, circle: 0, product: 0, stipend: 0, windfall: 0 }, h = new Float64Array(WAYS.length), state = { job: false, cash: 0, month: 0, steady: 0, built: false };
 
   for (let t = 0; t < months; t++) {
@@ -146,9 +146,10 @@ export function life(set, plan, n, months, seed, rows = ready(plan)) {
     if (!out && mean3 >= P.costOwn && cash >= P.reserve * P.costOwn) { out = 1; if (left < 0) left = t; }
     else if (out && cash < 0) { out = 0; back++; }
     free[t] = out; money[t] = cash - debt; known[t] = doors;
+    year += net[t] - (t >= 12 ? net[t - 12] : 0); paid[t] = year / Math.min(12, t + 1) >= P.costOwn ? 1 : 0;      // earned in the last twelve months what a life of one's own costs; `free` also holds who lives on what was saved
     worth[t] = things.reduce((a, x) => a + 12 * Y.product.multiple * x.level * (1 - Math.exp(-(t - x.born) / Y.product.grows)) * (1 - Y.product.costs), 0);
   }
-  return { net, money, free, worth, known, first, left, back, lean, from };
+  return { net, money, free, paid, worth, known, first, left, back, lean, from };
 }
 
 // ------------------------------------------------------------------ many lives
@@ -165,16 +166,16 @@ export function times(set, by) {
 /** All lives under one plan, summed up. A plan may carry `times`: what is different in it from what all plans share. */
 export function walk(set, plan, { lives = 2000, months = 60, seed = 3 } = {}) {
   if (plan.times) set = times(set, plan.times);
-  const free = new Float64Array(months), cols = Array.from({ length: months }, () => []), nets = Array.from({ length: months }, () => []), known = Array.from({ length: months }, () => []);
+  const free = new Float64Array(months), paid = new Float64Array(months), cols = Array.from({ length: months }, () => []), nets = Array.from({ length: months }, () => []), known = Array.from({ length: months }, () => []);
   const first = [], left = [], end = [], ends = [], from = {}, rows = ready(plan); let back = 0, lean = 0;
   for (let n = 0; n < lives; n++) {
     const x = life(set, plan, n, months, seed, rows);
-    for (let t = 0; t < months; t++) { free[t] += x.free[t] / lives; cols[t].push(x.money[t]); nets[t].push(x.net[t]); known[t].push(x.known[t]); }
+    for (let t = 0; t < months; t++) { free[t] += x.free[t] / lives; paid[t] += x.paid[t] / lives; cols[t].push(x.money[t]); nets[t].push(x.net[t]); known[t].push(x.known[t]); }
     first.push(x.first < 0 ? Infinity : x.first); left.push(x.left < 0 ? Infinity : x.left); end.push(x.money[months - 1]); ends.push(x.money[months - 1] + x.worth[months - 1]);
     back += x.back > 0 ? 1 : 0; lean += x.lean; for (const k in x.from) from[k] = (from[k] ?? 0) + x.from[k] / lives;
   }
   const up = a => a.sort((p, q) => p - q), qs = [0.1, 0.25, 0.5, 0.75, 0.9];
-  return { name: plan.name, free: [...free], money: cols.map(c => { up(c); return qs.map(q => at(c, q)); }), net: nets.map(c => { up(c); return qs.map(q => at(c, q)); }), known: known.map(c => { up(c); return at(c, 0.5); }),
+  return { name: plan.name, free: [...free], paid: [...paid], money: cols.map(c => { up(c); return qs.map(q => at(c, q)); }), net: nets.map(c => { up(c); return qs.map(q => at(c, q)); }), known: known.map(c => { up(c); return at(c, 0.5); }),
     first: { middle: at(up(first), 0.5), slowTenth: at(first, 0.9), within3: first.filter(x => x < 3).length / lives }, left: { middle: at(up(left), 0.5) },
     end: qs.map(q => at(up(end), q)), endWithThings: qs.map(q => at(up(ends), q)), million: ends.filter(x => x >= 1e6).length / lives, back: back / lives, lean: lean / lives, from };
 }

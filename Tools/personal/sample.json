@@ -133,7 +133,7 @@
     "worlds": 100,
     "lead": "Alex Mercer does not exist. This page shows what the engine does with one file about one person: each plan is lived two thousand times, month by month. The usual shares come from counts of what became of others ([ways](https://github.com/atonalfreerider/why-2/tree/main/Tools/laws/ways)); ≈ and “judged” mark guesses with their range.",
     "livesLead": "Slumps, illness, luck in asking and in selling are drawn anew for each life, and are the same for all plans where that is possible.",
-    "tableNote": "“On own feet” means: three months' income above the cost of a life of one's own, and the reserve kept. The last column draws all unsure numbers anew and counts how often a plan is the best.",
+    "tableNote": "“On own feet” means: three months' income above the cost of a life of one's own, and the reserve kept. A life stands there as long as money is left; how many earned it in the last year is counted beside it, the others live on what they saved. The last column draws all unsure numbers anew and counts how often a plan is the best.",
     "knobs": [{"path": "ways.help.yesWarm"}, {"path": "ways.job.offers"}, {"path": "person.hours"}, {"path": "person.costOwn"}, {"path": "ways.help.meets"}, {"path": "ways.product.edge"}],
     "worth": {
       "title": "What a narrow place is worth",

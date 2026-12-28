@@ -14,6 +14,7 @@ const tests = {
   "the same seed gives the same life": () => { const s = plain(file); assert.deepEqual(life(s, s.plans.help, 5, 60, 3).money, life(s, s.plans.help, 5, 60, 3).money); },
   "chances come out as asked": () => { const d = dice(1); let b = 0, p = 0, n = 0, m = 0; const N = 40000; for (let i = 0; i < N; i++) { b += d.beta(0.06, 20) / N; p += d.poisson(2.5) / N; n += d.normal() / N; m += d.u() / N; }
     assert(Math.abs(b - 0.06) < 0.002, b); assert(Math.abs(p - 2.5) < 0.04, p); assert(Math.abs(n) < 0.02, n); assert(Math.abs(m - 0.5) < 0.01, m); },
+  "who lives on savings stands on own feet, but does not count as earning it": () => { const x = go(set("person.out", true, set("person.cash", 1e6, set("ways.help.asksPerHour", 0))), "help"); assert(x.free[59] > 0.999, x.free[59]); assert.equal(x.paid[5], 0); assert(x.paid[59] < 0.2, x.paid[59]); },
   "who asks nobody sells nothing": () => { const x = go(set("ways.help.asksPerHour", 0), "help"); assert.equal(x.from.help, 0); assert.equal(x.free[59], 0); },
   "more yes, more money": () => { assert(go(set("ways.help.yesWarm", 0.12), "help").from.help > go(set("ways.help.yesWarm", 0.03), "help").from.help * 1.1); },
   "no offers, no job": () => assert.equal(go(set("ways.job.offers", 0), "job").from.job, 0),

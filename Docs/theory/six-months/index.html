@@ -36,6 +36,7 @@ nav{display:flex;gap:4px 22px;overflow-x:auto;margin:0 0 26px;font-size:15px}nav
 .rail{position:relative;height:20px;background:linear-gradient(var(--rule),var(--rule)) 0 9px/100% 2px no-repeat}
 .rail i{position:absolute;top:3px;width:14px;height:14px;margin-left:-7px;transform:rotate(45deg) scale(.78)}.rail .is{background:var(--now)}.rail .an{border:2px solid var(--soft);background:var(--bg)}
 #voices .row,#ideas .row{grid-template-columns:minmax(0,14rem) minmax(0,1fr) auto}
+#practice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 34px}#practice p{margin:0 0 4px;font-size:16.5px;line-height:1.42}#practice div>div{padding:12px 0;border-top:1px solid var(--rule)}#practice button{min-height:32px;padding:2px 0;border:0;background:none;color:var(--soft);font-size:14px;text-align:left;text-decoration:underline;text-underline-offset:3px}
 .votes{display:flex;gap:3px;flex-wrap:wrap;max-width:150px;justify-content:flex-end}.votes i{width:9px;height:14px;background:var(--ink)}.votes .no{background:none;border:1.5px solid var(--hush)}.votes .half{background:var(--hush)}
 .open{padding:16px 6px 24px;border-bottom:1px solid var(--rule)}.open p{margin-bottom:9px}.open ul{padding-left:19px;margin:6px 0 12px}
 .now{font-size:21px;font-weight:600;line-height:1.35;margin:4px 0 12px}
@@ -45,7 +46,7 @@ details{margin:10px 0;color:var(--soft);font-size:15px;max-width:76ch}summary{cu
 li{margin:0 0 7px;max-width:72ch}
 #tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13.5px;line-height:1.4;padding:7px 10px;border-radius:7px;max-width:270px;display:none;z-index:5;white-space:pre-line}
 .names{display:none}.narrow .names{display:block;columns:330px;column-gap:34px}.names .row{break-inside:avoid;grid-template-columns:minmax(0,1fr) auto}.stack{cursor:pointer}.stack:hover path{fill:var(--ink)}.road{cursor:pointer}
-@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.big{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){#practice{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.big{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){#lines .row{grid-template-columns:minmax(0,1fr) 92px}#lines .row span:last-child{grid-column:1/-1}#asks .row{grid-template-columns:2.7rem minmax(0,1fr)}#asks .rail{grid-column:2}
 #voices .row,#ideas .row{grid-template-columns:minmax(0,1fr) auto}#voices .row>span:nth-child(2),#ideas .row>span:nth-child(2){grid-column:1/-1;grid-row:2}}
 </style>
@@ -53,7 +54,7 @@ li{margin:0 0 7px;max-width:72ch}
 </head>
 <body>
 <main>
-<nav aria-label="Parts of this page"><a href="#lines-all">Every line</a><a href="#questions">Yes or no</a><a href="#tried">What fell in the trial</a><a href="#foresaw">Whose word came true</a><a href="#holds">What holds</a><a href="#limits">What this does not show</a></nav>
+<nav aria-label="Parts of this page"><a href="#lines-all">Every line</a><a href="#questions">Yes or no</a><a href="#tried">What fell in the trial</a><a href="#foresaw">Whose word came true</a><a href="#change">In times of change</a><a href="#holds">What holds</a><a href="#limits">What this does not show</a></nav>
 <h1>What machines do may double by June. Jobs and electricity hardly move.</h1>
 <p class="lead">Fourteen counts around AI, today as 1 for each. Solid is counted. Loose is what may come by 30 June 2027, eight times of ten inside the numbers in brackets. Written down and locked on 28 December 2026.</p>
 <div id="glance"></div>
@@ -92,6 +93,12 @@ li{margin:0 0 7px;max-width:72ch}
 <p>59 forecasters whose old forecasts could be counted. Press one for who counted, and for what they say about the first half of 2027.</p>
 <div class="pick" id="records"></div>
 <div id="voices"></div>
+</section>
+
+<section id="change">
+<h2>What one would do while everything changes</h2>
+<p>From the ideas below, only those that hold at least in part, also while techniques, markets and rules change. The best tested stand first; press a name for its tests.</p>
+<div id="practice"></div>
 </section>
 
 <section id="holds">

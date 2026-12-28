@@ -1,7 +1,8 @@
 # Why firms, states and persons win: the known ideas and their tests
 
 165 ideas: 71 on firms, 40 on states, 54 on persons. Gathered on 28 December 2026 and read twice; written by `ideas.py`, not by hand.
-The words are ours, the numbers stand on the pages named. A grade says how well an idea is tested, not how much it helps. Most tests are links, not causes; most are American;
+The words are ours, the numbers stand on the pages named. A grade says how well an idea is tested, not how much it helps: strong = many cases, several people, repeated; fair = good tests, but it holds in part, in one field, place or time, or others speak against it;
+weak = hardly tested; fell = tested, and it failed. Most tests are links, not causes; most are American;
 many were read as the authors' own summary only. Our own tests on firms and states are in [RESULT.md](RESULT.md).
 
 | | strong | fair | weak | fell |

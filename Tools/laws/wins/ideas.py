@@ -6,8 +6,8 @@
     python3 Tools/laws/wins/ideas.py --check   the two files are as the program writes them, every idea is judged
 
 Gathered and read twice on 28 December 2026 (order R28; the raw files stay in ~/.cache/why2-laws/now28). The words are ours, the numbers are from the pages named.
-A grade says how well an idea is tested, not how much it helps: strong = several people, many cases, repeated; fair = more for it than against, or good tests in one
-field; weak = little support or hardly a test; fell = tested, and it failed. What Jev says is a judgement on our own words and no evidence.
+A grade says how well an idea is tested, not how much it helps: strong = several people, many cases, repeated; fair = good tests, but they hold
+in part: in one field, one place or one time, or others speak against it; weak = little support or hardly a test; fell = tested, and it failed. What Jev says is a judgement on our own words and no evidence.
 """
 import json
 import pathlib
@@ -92,7 +92,8 @@ def page(rows):
     n = {a: sum(r["about"] == a for r in rows) for a in whom}
     out = ["# Why firms, states and persons win: the known ideas and their tests", "",
            f"{len(rows)} ideas: {n['firm']} on firms, {n['state']} on states, {n['person']} on persons. Gathered on 28 December 2026 and read twice; written by `ideas.py`, not by hand.",
-           "The words are ours, the numbers stand on the pages named. A grade says how well an idea is tested, not how much it helps. Most tests are links, not causes; most are American;",
+           "The words are ours, the numbers stand on the pages named. A grade says how well an idea is tested, not how much it helps: strong = many cases, several people, repeated; fair = good tests, but it holds in part, in one field, place or time, or others speak against it;",
+           "weak = hardly tested; fell = tested, and it failed. Most tests are links, not causes; most are American;",
            "many were read as the authors' own summary only. Our own tests on firms and states are in [RESULT.md](RESULT.md).", "",
            "| | strong | fair | weak | fell |", "|---|---|---|---|---|"]
     for a in whom:

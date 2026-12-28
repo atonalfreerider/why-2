@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { plain, times, walk } from "./paths.mjs";
 
 const read = path => { const f = new URL(path, import.meta.url); return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : null; };
-const TESTED = { strong: "well tested", fair: "more for it than against", weak: "hardly tested", fell: "tested, and it failed" };
+const TESTED = { strong: "well tested", fair: "holds in part", weak: "hardly tested", fell: "tested, and it failed" };
 
 /** 1,234 · 82 · 2.4 · 0.055: three figures at most, and no idle noughts. */
 export const figure = v => { const a = Math.abs(v); if (a >= 1e9) return figure(v / 1e9) + " billion"; if (a >= 1e6) return figure(v / 1e6) + " million"; if (a >= 1000) return Number(v.toPrecision(3)).toLocaleString("en-GB"); return a >= 100 ? String(Math.round(v)) : String(Number(v.toPrecision(2))); };

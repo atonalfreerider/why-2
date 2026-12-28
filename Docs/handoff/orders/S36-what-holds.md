@@ -10,7 +10,7 @@ One new picture under "What next", called **What holds**, right after "Six month
 
 ## 1. At a glance: a sieve
 
-- From left to right four rooms, parted by three gates of cut stone standing upright across the way, as thin and dark as the frames of the other pictures. Over each room one quiet word: "fell" · "hardly tested" · "more for it than against" · "well tested".
+- From left to right four rooms, parted by three gates of cut stone standing upright across the way, as thin and dark as the frames of the other pictures. Over each room one quiet word: "fell" · "hardly tested" · "holds in part" · "well tested".
 - In height three floors of dark steel: States above, Firms, Persons below (height is hierarchy), their names at the left.
 - Every idea is one thin cut plate, standing on its floor like a book on a shelf, in the room of its grade. The fallen lie broken at the foot of the first gate. The hardly tested lean. The well tested stand upright and close. The whiter, the better tested: 0.98, 0.66, 0.40, 0.24 of the light. No other colour.
 - At the right end, beyond the last gate, one blue head in profile looks at what has come through (the head of "Six months", not a new one). Now and then a light runs from a well tested plate to its eye.

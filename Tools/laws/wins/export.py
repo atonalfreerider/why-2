@@ -13,7 +13,7 @@ sys.path.insert(0, str(HERE))
 import words                                               # noqa: E402
 
 OUT = HERE.parents[2] / "Assets/Resources/Data/laws/wins.json"
-WORDS = {"strong": "well tested", "fair": "more for it than against", "weak": "hardly tested", "fell": "tested, and it fell"}
+WORDS = {"strong": "well tested", "fair": "holds in part", "weak": "hardly tested", "fell": "tested, and it fell"}
 RECORDS = {"good": "good", "mixed": "mixed", "poor": "poor", "not scored": "not settled yet"}
 KINDS = {"state": "States", "firm": "Firms", "person": "Persons"}
 ORDER = list(WORDS)

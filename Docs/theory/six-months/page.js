@@ -267,7 +267,7 @@ ${v.says.length ? `<p class="head">What they say for the first half of 2027${sam
 
 // ------------------------------------------------------------------ what is praised, and what holds
 
-const grades = [['strong', 'Well tested', 'var(--ink)'], ['fair', 'More for it than against', 'var(--money)'], ['weak', 'Hardly tested', 'var(--hush)'], ['fell', 'Tested, and it fell', 'none']];
+const grades = [['strong', 'Well tested', 'var(--ink)'], ['fair', 'Holds in part', 'var(--money)'], ['weak', 'Hardly tested', 'var(--hush)'], ['fell', 'Tested, and it fell', 'none']];
 const abouts = [['firm', 'Firms'], ['state', 'States'], ['person', 'Persons']];
 let grade = 'strong', about = '', idea = '', sought = '';
 $('abouts').innerHTML = `<button data-a="" data-g="">All 165</button>` + grades.map(g => `<button data-g="${g[0]}" data-a="">${g[1]} <small>${IDEAS.filter(i => i.grade === g[0]).length}</small></button>`).join('');
@@ -297,6 +297,17 @@ function ideas() {
 <p>${link(i.url, i.who)}, ${esc(i.year)}. ${esc(i.against)}</p><ul>${i.tests.map(t => `<li>${t.for > 0 ? 'For' : t.for < 0 ? 'Against' : 'Neither'}: ${link(t.url, `${cap(t.who)}, ${t.year}`)}. ${esc(cap(less(stop(t.result))))}${t.cases ? ` <span class="small">(${esc(t.cases)})</span>` : ''}</li>`).join('')}</ul>
 ${[['What to do', i.do], ['When it holds', i.when], ['Now', i.now], ['Watch', i.watch]].filter(x => x[1]).map(x => `<p><b>${x[0]}.</b> ${esc(stop(x[1]))}</p>`).join('')}</div>` : '')).join('') || '<p>No idea with these words. Try a shorter word.</p>';
 }
+
+// ------------------------------------------------------------------ in times of change
+
+$('practice').innerHTML = abouts.map(a => `<div><h3>${a[1]}</h3>${IDEAS.filter(i => i.about === a[0] && i.change).sort((x, y) => x.change - y.change).slice(0, 6).map(i => `<div><p>${esc(i.do.replace(/^One would (\w)/, (m, c) => c.toUpperCase()))}</p><button data-id="${i.id}">${esc(i.name)}, ${grades.find(g => g[0] === i.grade)[1].toLowerCase()}</button></div>`).join('')}</div>`).join('');
+$('practice').onclick = e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  idea = b.dataset.id, grade = IDEAS.find(i => i.id === idea).grade, about = '', sought = $('seek').value = '';
+  ideas();
+  document.querySelector(`#ideas [data-id="${idea}"]`).scrollIntoView({ behavior: quiet ? 'auto' : 'smooth', block: 'start' });
+};
 
 // ------------------------------------------------------------------ begin
 

@@ -166,7 +166,7 @@ namespace Why.Economy.Emphasis
             Row("foundation.benefits",       .5f,     0,   .5f,   .5f,  .12f,   .5f,     0,  .02f,   .4f,   .5f,   .5f,   .5f,  .02f,   .5f,  .03f,  .02f,     0,  .02f,     0,  .02f,  .02f,  .02f,  .02f,   .5f),
             Row("foundation.taxes",         .45f,     0,  .45f,  .45f,  .45f,  .45f,     0,  .02f,     1,  .45f,  .45f,  .45f,  .02f,  .45f,  .03f,  .02f,     0,  .02f,     0,  .02f,  .02f,  .02f,  .02f,  .45f),
             Row("foundation.regulation",    .45f,     0,  .45f,  .03f,  .45f,  .45f,     0,  .02f,     1,  .45f,  .45f,  .45f,  .02f,  .45f,  .06f,  .02f,     0,  .02f,     0,  .02f,  .02f,  .02f,  .02f,  .45f),
-            Row("foundation.seats",            1,     0,     1,     1,     1,     1,     0,  .02f,     1,     1,     1,     1,  .02f,     1,   .6f,  .02f,     0,  .02f,     0,  .02f,  .02f,  .02f,  .02f,     1),
+            Row("foundation.seats",            1,     0,     1,     1,     1,     1,     0,  .02f,     1,     1,     1,     1,  .02f,     1,   .6f,  .02f,     0,  .02f,     0,     0,     0,  .02f,  .02f,     1),
             Row("foundation.selected",         1,     0,     1,     1,     1,     1,     0,  .02f,     1,     1,     1,     1,  .02f,     1,  .03f,  .02f,     0,  .02f,     0,  .02f,  .02f,  .02f,  .02f,     1),
 
             // HillSocialLayer.Emphasis (its content hidden in the views at 0 below, and before Instagram outside its own view):
@@ -191,7 +191,7 @@ namespace Why.Economy.Emphasis
             // HillPersonLayer's atom, pulls and ladder alphas (its content drawn where one of them is above 0)
             Row("person.atom",                 0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,  .22f,  .12f,     0,     0),
             Row("person.pulls",                0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,  .06f,     0,     0,     0),
-            Row("person.ladder",               0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .18f,     0,     1,     0,     0),
+            Row("person.ladder",               0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0),
 
             // HillDilemmaLayer (drawn in its own view only, at full alpha)
             Row("dilemma.arena",               0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0),

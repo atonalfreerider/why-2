@@ -97,7 +97,7 @@ namespace Why.Economy.UI
             if(Program==null||snapshot==null)return;
             if(foldRequested){foldRequested=false;expanded=false;}
             // a group picked on the land opens the scenario on it; one picked inside the explorer leaves the explorer open
-            if(selected!=EconomyState.SelectedPlayer){selected=EconomyState.SelectedPlayer;if(selected>=0&&HillExplorer.Depth==0){expanded=true;HillExplorer.Instance?.Fold();}}
+            if(selected!=EconomyState.SelectedPlayer){selected=EconomyState.SelectedPlayer;if(selected>=0&&HillExplorer.Depth==0&&!(LandView.PresetId is "mind" or "atom" or "dilemma")){expanded=true;HillExplorer.Instance?.Fold();}}
             int i=Mathf.Clamp(EconomyState.SelectedPlayer,0,Program.Players.Length-1);
             var p=Program.Players[i];
             string summary="<b>WHAT IF? · "+snapshot.Year+"</b>"+(LandService.Model.Data.IsEstimate(snapshot.Year)?" · an estimate":" · measured accounts")+

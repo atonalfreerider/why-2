@@ -194,13 +194,16 @@ namespace Why.Economy.Draw
             return mesh;
         }
 
-        static Material shared;
-        static int sharedQueue;
+        /// <summary>The highlight id of what is itself the picture of a view: a person chosen elsewhere never dims it (WhyHighlight).</summary>
+        public const float Undimmed = -1000;
 
-        /// <summary>The material of all cut forms: before the heads (3300), which write their depth over it where they stand in front.</summary>
-        public static Material Material(int queue = 3290)
+        static Material shared;
+
+        /// <summary>The material of all cut forms: before the heads (3300), which write their depth over it where they stand in front.
+        /// One for the whole run, as the shader's.</summary>
+        public static Material Material()
         {
-            if (shared != null && sharedQueue == queue) return shared;
+            if (shared != null) return shared;
             Shader shader = Shader.Find("Why/MindCut");
             if (shader == null)
             {
@@ -208,8 +211,7 @@ namespace Why.Economy.Draw
                 return null;
             }
 
-            sharedQueue = queue;
-            shared = new Material(shader) { name = "Cut", renderQueue = queue };
+            shared = new Material(shader) { name = "Cut", renderQueue = 3290 };
             return shared;
         }
     }

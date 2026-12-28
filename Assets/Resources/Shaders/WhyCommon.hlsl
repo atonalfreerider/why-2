@@ -172,6 +172,8 @@ float WhyFlowCycles(float rate)
 void WhyHighlight(float id, out float glow, out float alphaMul)
 {
     glow = 1.0;
+    // an id of -1000 is itself the picture of a view (one person up close, a mind, a game): a chosen line elsewhere never dims it
+    if (id < -999.5) { alphaMul = 1.0; return; }
     bool hit = false;
     int count = (int)_WhyHiCount;
     [loop] for (int i = 0; i < 8; i++)

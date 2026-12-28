@@ -241,20 +241,21 @@ gaining control of their path, debt peak, inheritance, discharge, retirement (at
 rung of household income rank (`IncomeRank x 4`, business owners one rung up, interpolated over `RungRadius`), on the
 valley side, at the year's z on the road's time axis; government-paid or without a hill, on the valley floor.
 
-**Atom (`HillPersonLayer`, view `atom`, anchors `atom:person`, `atom:mind`).** A figure at that place (gold when in
-control; gold and rose rings for net worth and debt), and above it the mind (`MindDiagram`, which also replaces the
-six-node diagram of the mind view, key 7, for a selected individual or cohort): the lives model's drive weights for the
-year (`EconomicLives.DriveWeights`: food, collective, law, shelter, sex; starvation, isolation, murder, exposure,
-childless), each a sphere sized by its share of the motive (weight x desire or fear share), threads into a deliberation
-gate whose aperture is reason (future and fantasy named), a choice (spend in the motive's color, save gold, borrow rose,
-as shares of disposable income) and memory (net worth, debt, runway) feeding back into the fears. In the landscape:
-rose threads from the person to the market serving each desire (assumed from psyche.json's "served by": restaurants,
-entertainment, legal, real estate, retail trade), ice threads from the threat each fear moves away from (losing the job
-at the employer's market, platforms, police and courts, health care, personal services), plus debt arriving from the
-future and a thin buffer, each ending in a push away from the threat at the person; income threads arrive from the
-employer (nearest stored firm on the hill, wages blue, own business gold), the government bedrock (pillar), the clouds
-(capital income), a supporting parent and inheritances. The figure sways along the net pull. The drive-to-market
-mapping and the sway are illustrations, not measured behavior.
+**The mind (`HillMindLayer`, view `mind`, order S27).** The mind of the chosen person or group, drawn on a plane facing
+the view: a head, the ten drives of the year (`MindState`, `EconomicLives.DriveWeights`: food, company, law, shelter,
+sex ahead as cut bowls on roads from the brow; hunger, being alone, murder, cold and illness, no child behind as cut
+blades that come a hand's breadth closer and draw back), each sized by its share of the motive and written as parts of
+100 (`Drives.Parts`), the shards inside as much ice as fear has of the motive, and the money in at the nape, out under
+the chin, saved down to a pile of gold plates or borrowed from ahead in rose.
+
+**Atom (`HillCloseUpLayer`, view `atom`, anchors `atom:person`, `atom:mind`).** The head of the followed person on their
+place, smaller, and around it, drawn over the screen so that nothing lies across the face: rose lines ahead from the
+brow toward the market serving each desire (assumed from psyche.json's "served by": restaurants, entertainment, legal,
+real estate, retail trade), ice lines in to the back of the head from the threat each fear moves away from (losing the
+job at the employer's market, platforms, police and courts, health care, personal services), plus debt from the future
+and a thin buffer, the named ones with a blade; income up into the neck from the employer, the government bedrock, the
+clouds (capital income), a supporting parent and inheritances. A line leaves toward its place where that lies on its
+side of the head and fades out where it does not. The drive-to-market mapping is an illustration, not measured behavior.
 
 **Dilemma (`DilemmaArena`, `HillDilemmaLayer`, view `dilemma`, anchors `dilemma:arena`, `dilemma:groups`).** An arena
 beside the person. Counterparts are real records of the same year, picked deterministically: the spouse (else a parent),

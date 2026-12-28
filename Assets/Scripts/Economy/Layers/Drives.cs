@@ -61,6 +61,48 @@ namespace Why.Economy.Layers
             for (int i = 0; i < order.Length; i++) head.Paint(order[i], i < ice ? ShardIce : ShardRose, 1);
         }
 
+        /// <summary>The ten shares of the motive (wants first, then fears) as whole parts that add up to 100, those cut off
+        /// least rounded up first.</summary>
+        public static void Parts(MindState m, int[] into)
+        {
+            float all = 0;
+            for (int k = 0; k < 10; k++) all += Share(m, k >= 5, k % 5);
+            float scale = all > 1e-5f ? 100 / all : 0;
+            var rest = new float[10];
+            int left = scale > 0 ? 100 : 0;
+            for (int k = 0; k < 10; k++)
+            {
+                float v = Share(m, k >= 5, k % 5) * scale;
+                into[k] = Mathf.FloorToInt(v + 1e-3f);
+                rest[k] = v - into[k];
+                left -= into[k];
+            }
+
+            for (; left > 0; left--)
+            {
+                int most = 0;
+                for (int k = 1; k < 10; k++)
+                    if (rest[k] > rest[most]) most = k;
+                into[most]++;
+                rest[most] = -1;
+            }
+        }
+
+        /// <summary>The strongest drives of a pole for a card, in the words and numbers of the views that draw the mind: each
+        /// one's parts of 100 of all that moves them.</summary>
+        public static string Top(MindState m, bool fear, int most)
+        {
+            var parts = new int[10];
+            Parts(m, parts);
+            int at = fear ? 5 : 0;
+            int[] order = { 0, 1, 2, 3, 4 };
+            System.Array.Sort(order, (a, b) => parts[at + b] != parts[at + a] ? parts[at + b].CompareTo(parts[at + a]) : a.CompareTo(b));
+            var sb = new System.Text.StringBuilder();
+            for (int i = 0; i < most; i++)
+                sb.Append(i > 0 ? "  \u00B7  " : "").Append(Word(fear, order[i])).Append(' ').Append(parts[at + order[i]].ToString(System.Globalization.CultureInfo.InvariantCulture));
+            return fear ? sb.Append("  (parts of 100 of what moves them)").ToString() : sb.ToString();
+        }
+
         /// <summary>A drive's share of the whole motive (weight x its pole).</summary>
         public static float Share(MindState m, bool fear, int k) => fear ? m.Fear[k] * m.FearShare : m.Desire[k] * (1 - m.FearShare);
     }

@@ -56,7 +56,7 @@ namespace Why.Economy.Layers
             /// <summary>Family, coworker, neighbour, boss, the other party, and at last the person themself.</summary>
             public Seat[] Head;
             public Vector2 Round, Slip, Answer, Pays, Gain, Unit;
-            public Vector2 GroupHead, GroupRound, Mine, Theirs, MineWords, TheirsWords, Across, AcrossWords, Classes, Pointer, GroupPointer;
+            public Vector2 GroupHead, GroupRound, Mine, Theirs, MineWords, TheirsWords, Across, AcrossWords, Classes;
             public float RingWide;
             public bool Beside;     // the two rings side by side
         }
@@ -65,41 +65,39 @@ namespace Why.Economy.Layers
 
         static readonly Layout Wide = new Layout
         {
-            Size = P(1920, 1080), Bounds = Rect.MinMaxRect(60, 140, 1870, 975),
+            Size = P(1920, 1080), Bounds = Rect.MinMaxRect(60, 140, 1905, 975),
             Head = new[]
             {
                 At(225, 720, 178, 112, -8, -60, 225, 786, 122),
                 At(1110, 430, 170, 248, 8, 60, 1222, 322, 1010, TextAlignmentOptions.Left),
                 At(480, 430, 170, 112, 8, 60, 368, 322, 594, TextAlignmentOptions.Right),
-                At(760, 330, 160, 180, 12, 110, 868, 190, 646, TextAlignmentOptions.Left),
+                At(760, 330, 160, 180, 12, 110, 896, 190, 850, TextAlignmentOptions.Left),
                 At(1310, 720, 178, 248, -8, -60, 1310, 786, 1386),
                 At(760, 680, 252, 180, 4, -110, 760, 756, 872),
             },
             Round = P(330, 172), Slip = P(330, 204), Answer = P(330, 232),
             Pays = P(1010, 898), Gain = P(1010, 930), Unit = P(1010, 962),
             GroupHead = P(1692, 250), GroupRound = P(1692, 282), Mine = P(1692, 385), MineWords = P(1692, 462), Across = P(1692, 520),
-            AcrossWords = P(1722, 520), Theirs = P(1692, 640), TheirsWords = P(1692, 717), Classes = P(1692, 752), RingWide = 112,
-            Pointer = P(1575, 862), GroupPointer = P(1700, 815)
+            AcrossWords = P(1722, 520), Theirs = P(1692, 640), TheirsWords = P(1692, 717), Classes = P(1692, 752), RingWide = 112
         };
 
-        // upright the groups stand under the five, above the road's measure that the HUD writes at the foot
+        // upright the groups stand under the five; the tour's arrow comes up to the bridge from the card below
         static readonly Layout Tall = new Layout
         {
             Size = P(1080, 2160), Bounds = Rect.MinMaxRect(20, 400, 1060, 1305), Beside = true,
             Head = new[]
             {
                 At(180, 940, 130, 112, -8, -60, 188, 988, 98),
-                At(882, 690, 124, 248, 8, 60, 882, 735, 946),
-                At(198, 690, 124, 112, 8, 60, 198, 735, 100),
+                At(882, 690, 124, 248, 8, 60, 882, 712, 946),
+                At(198, 690, 124, 112, 8, 60, 198, 712, 100),
                 At(470, 636, 118, 165, 12, 110, 566, 548, 386, TextAlignmentOptions.Left),
                 At(902, 940, 130, 248, -8, -60, 892, 988, 968),
                 At(540, 930, 192, 180, 4, -110, 540, 998, 630),
             },
             Round = P(540, 414), Slip = P(540, 446), Answer = P(540, 474),
-            Pays = P(540, 1076), Gain = P(540, 1104), Unit = P(540, 1131),
-            GroupHead = P(540, 1158), GroupRound = P(540, 1184), Mine = P(225, 1208), MineWords = P(250, 1282), Across = P(540, 1222),
-            AcrossWords = P(540, 1256), Theirs = P(855, 1208), TheirsWords = P(830, 1282), Classes = P(540, 1290), RingWide = 92,
-            Pointer = P(100, 515), GroupPointer = P(70, 1150)
+            Pays = P(540, 1066), Gain = P(540, 1092), Unit = P(540, 1118),
+            GroupHead = P(540, 1160), GroupRound = P(540, 1188), Classes = P(540, 1214), AcrossWords = P(540, 1246), Across = P(540, 1274),
+            Mine = P(225, 1268), MineWords = P(250, 1342), Theirs = P(855, 1268), TheirsWords = P(830, 1342), RingWide = 92
         };
 
         // ------------------------------------------------------------------ colours (linear)
@@ -119,7 +117,7 @@ namespace Why.Economy.Layers
         readonly TextMeshPro[] names = new TextMeshPro[Seats + 1], rules = new TextMeshPro[Seats + 1];
         readonly CutPiece[,] flying = new CutPiece[Seats * 2, 2];
         CutPiece floor, veil, strips, piles, rings;
-        TextMeshPro round, slip, answer, pays, gain, unit, groupHead, groupRound, mineWords, theirsWords, acrossWords, classes;
+        TextMeshPro round, slip, answer, pays, gain, unit, groupHead, groupRound, mineWords, theirsWords, acrossWords, classes, yours, theirs;
         TextMeshPro[] plain;
         Transform[] texts;
         readonly Cut cut = new Cut();
@@ -129,7 +127,6 @@ namespace Why.Economy.Layers
         DilemmaArena arena;
         PersonLife life;
         Layout layout;
-        Anchor pointer, groupPointer;
         int version = -1;
         double roundStart;
         bool wasShown;
@@ -143,21 +140,31 @@ namespace Why.Economy.Layers
         {
             if (LandService.Current == null) return;
             bool shown = LandView.PresetId == "dilemma";
+            float alpha = EconomyEmphasis.Get(Part.Arena);
             if (version != PersonFocus.Version || snapshot != LandService.Current)
             {
                 if (!HillRebuilds.Take()) return;
-                Match();
+                // the tour looks its point up before the view is open
+                version = PersonFocus.Version;
+                snapshot = LandService.Current;
+                life = PersonFocus.Life;
+                arena = null;
+                wasShown = false;
             }
 
-            if (!shown || arena == null)
+            if (!shown)
             {
                 wasShown = false;
-                if (stage != null && stage.Root.activeSelf)
+                if (stage == null || !stage.Root.activeSelf) return;
+                if (alpha > .25f && arena != null)
                 {
-                    stage.Root.SetActive(false);
-                    veil.At.gameObject.SetActive(false);
+                    // on the way out: what stands fades, nothing new is played
+                    Alpha(alpha, false);
+                    return;
                 }
 
+                stage.Root.SetActive(false);
+                veil.At.gameObject.SetActive(false);
                 return;
             }
 
@@ -204,9 +211,8 @@ namespace Why.Economy.Layers
                 Written();
             }
 
-            Point();
             Fly(cam, clock / FlightSeconds);
-            Alpha(EconomyEmphasis.Get(Part.Arena), turned);
+            Alpha(alpha, turned);
             for (int k = 0; k <= Seats; k++)
                 if (heads[k].Shown) heads[k].Tick();
             Quaternion facing = cam.transform.rotation;
@@ -216,13 +222,8 @@ namespace Why.Economy.Layers
         /// <summary>The five counterparts of the person now followed, at the start of a match.</summary>
         void Match()
         {
-            version = PersonFocus.Version;
-            snapshot = LandService.Current;
-            life = PersonFocus.Life;
             arena = life == null || LandService.Model?.Lives == null ? null : DilemmaArena.Build(LandService.Model.Lives, snapshot.Players, LandService.Model.Data, life);
             roundStart = FlowClock.Seconds;
-            wasShown = false;
-            if (life != null) Anchored();
         }
 
         // ------------------------------------------------------------------ building, once
@@ -241,7 +242,7 @@ namespace Why.Economy.Layers
             cut.Clear();
             cut.Fill = 0;
             cut.Quiet = 0;
-            cut.Quad(new Vector3(-3, -3, 0), new Vector3(3, -3, 0), new Vector3(3, 3, 0), new Vector3(-3, 3, 0), new Color(.0016f, .002f, .0036f, .997f), 0);
+            cut.Quad(new Vector3(-3, -3, 0), new Vector3(3, -3, 0), new Vector3(3, 3, 0), new Vector3(-3, 3, 0), new Color(.0016f, .002f, .0036f, 1), 0);
             cut.Into(veil.Mesh, 8);
             cut.Quiet = .1f;
             meshes.Add(veil.Mesh);
@@ -276,7 +277,12 @@ namespace Why.Economy.Layers
             theirsWords = stage.Label("The other", 22, Words);
             acrossWords = stage.Label("Across", 22, Words);
             classes = stage.Label("Classes", 21, Grey);
-            plain = new[] { round, slip, answer, pays, gain, unit, groupHead, groupRound, mineWords, theirsWords, acrossWords, classes };
+            // which row of a pair's last moves is whose, said once, at the first
+            yours = stage.Label("Upper row", 15, Grey, TextAlignmentOptions.Right);
+            theirs = stage.Label("Lower row", 15, Grey, TextAlignmentOptions.Right);
+            yours.text = "you";
+            theirs.text = "they";
+            plain = new[] { round, slip, answer, pays, gain, unit, groupHead, groupRound, mineWords, theirsWords, acrossWords, classes, yours, theirs };
             var all = stage.Root.GetComponentsInChildren<TextMeshPro>(true);
             texts = new Transform[all.Length];
             for (int i = 0; i < all.Length; i++) texts[i] = all[i].transform;
@@ -359,7 +365,14 @@ namespace Why.Economy.Layers
             ScreenStage.Align(acrossWords, layout.Beside ? TextAlignmentOptions.Center : TextAlignmentOptions.Left);
             acrossWords.transform.localPosition = V(layout.AcrossWords);
             classes.transform.localPosition = V(layout.Classes);
+            Vector2 first = StripAt(layout.Head[0]);
+            yours.transform.localPosition = V(first + new Vector2(-6, 3));
+            theirs.transform.localPosition = V(first + new Vector2(-6, 19));
         }
+
+        /// <summary>Where a pair's last moves begin, under the name's two lines.</summary>
+        static Vector2 StripAt(Seat at) =>
+            new Vector2(at.Words.x - (at.Align == TextAlignmentOptions.Left ? 0 : at.Align == TextAlignmentOptions.Right ? Strip * 11 - 2 : Strip * 5.5f), at.Words.y + 46);
 
         /// <summary>A ring of cut plates lying level, seen a little from above, cut into the piece now being made.</summary>
         void Ring(Vector2 middle, float depth, float inner, float outer, int plates, float from, float share, Color tier, float thick)
@@ -420,7 +433,9 @@ namespace Why.Economy.Layers
                 if (!There(k)) continue;
                 var seat = k < Seats ? arena.Seats[k] : null;
                 names[k].text = seat != null ? Called(seat.Role) : "You";
-                rules[k].text = Rule(seat != null ? seat.Strategy : arena.Strategy, seat == null) + " · " + Whole(seat != null ? seat.TheirScore : arena.Score) + " points";
+                // theirs are one game's points, yours those of all your games
+                rules[k].text = Rule(seat != null ? seat.Strategy : arena.Strategy, seat == null) + " · " + Whole(seat != null ? seat.TheirScore : arena.Score) + " points" +
+                                (seat == null ? " in " + Count(arena.Seats.Length) + " games" : "");
             }
 
             round.text = "Round " + arena.Round + " of " + DilemmaArena.MatchRounds + (arena.Matches > 0 ? ", match " + (arena.Matches + 1) : "");
@@ -428,18 +443,27 @@ namespace Why.Economy.Layers
             var pay = arena.Pay;
             pays.text = "Both cooperate " + Whole(pay.R) + " each · both cheat " + Whole(pay.P) + " each · one cheats: " + Whole(pay.T) + " and " + Whole(pay.S);
             double perPoint = DilemmaArena.PointValue * Math.Max(1000, life.Now.Disposable);
-            gain.text = "You: " + Whole(Math.Abs(arena.Dividend)) + (arena.Dividend >= 0 ? " points over" : " points under") +
-                        " cheating all round, about " + PersonLife.Money(Math.Abs(arena.Dividend) * perPoint) + " (assumed)";
+            gain.text = "You: " + Whole(Math.Abs(arena.Dividend)) + (arena.Dividend >= 0 ? " points more" : " points fewer") +
+                        " than if all had always cheated, about " + PersonLife.Money(Math.Abs(arena.Dividend) * perPoint) + " (assumed)";
             unit.text = "a gold plate is " + Whole(PlatePoints) + " points";
             Stripes();
             Piles();
             Groups();
         }
 
+        static string Count(int n) => n == 5 ? "five" : n == 4 ? "four" : n == 3 ? "three" : n == 2 ? "two" : n.ToString(CultureInfo.InvariantCulture);
+
         void Slipped()
         {
             var seat = arena.Seats[arena.SlipSeat];
             string whom = Called(seat.Role).ToLowerInvariant();
+            // where the two were not at peace before, there is no story of one mistake to tell
+            if (!arena.Mistake)
+            {
+                slip.text = answer.text = "";
+                return;
+            }
+
             if (arena.Round <= DilemmaArena.SlipRound)
             {
                 slip.text = "In round " + (DilemmaArena.SlipRound + 1) + " you cheat your " + whom + " once";
@@ -448,23 +472,33 @@ namespace Why.Economy.Layers
                 return;
             }
 
-            // the partner answers the slip in the next round: until that move is played there is no verdict, and cooperation
-            // has returned only once a round after the answer was played both ways
+            // the partner answers the slip in the next round: until that move is played there is no verdict, and the quarrel
+            // goes on only while the last round played still had cheating
             int reply = DilemmaArena.SlipRound + 1, played = seat.TheirMoves.Count;
-            bool replied = played > reply, struck = replied && seat.TheirMoves[reply] == PdMove.Defect, calm = false;
+            bool replied = played > reply, struck = replied && seat.TheirMoves[reply] == PdMove.Defect, still = false;
             int feud = 0;
             for (int t = reply; t < played; t++)
             {
-                bool cheated = seat.TheirMoves[t] == PdMove.Defect || seat.MyMoves[t] == PdMove.Defect;
-                if (cheated) feud++;
-                else if (t > reply) calm = true;
+                still = seat.TheirMoves[t] == PdMove.Defect || seat.MyMoves[t] == PdMove.Defect;
+                if (still) feud++;
             }
 
             slip.color = Words;
             slip.text = "Round " + (DilemmaArena.SlipRound + 1) + ": you cheated your " + whom + " once";
-            answer.text = !replied ? "" : feud > 2 ? "the quarrel goes on: " + feud + " rounds with cheating"
-                : struck ? calm ? "cheated back, then cooperation returned" : "cheated back the next round" : "did not cheat back";
-            answer.color = struck ? CheatWords : CoopWords;
+            answer.color = CheatWords;
+            if (!replied) answer.text = "";
+            else if (feud > 2 && still) answer.text = "the quarrel goes on: " + feud + " rounds with cheating";
+            else if (feud > 2)
+            {
+                answer.text = "after " + feud + " rounds with cheating, you both cooperate again";
+                answer.color = CoopWords;
+            }
+            else if (struck) answer.text = !still ? "cheated back, then cooperation returned" : "cheated back the next round";
+            else
+            {
+                answer.text = "did not cheat back";
+                answer.color = CoopWords;
+            }
         }
 
         /// <summary>The last moves of each pair: the person's above, the other's below.</summary>
@@ -477,13 +511,13 @@ namespace Why.Economy.Layers
                 var seat = arena.Seats[k];
                 Seat at = layout.Head[k];
                 int n = seat.MyMoves.Count, first = Mathf.Max(0, n - Strip);
-                float x0 = at.Words.x - (at.Align == TextAlignmentOptions.Left ? 0 : at.Align == TextAlignmentOptions.Right ? Strip * 11 - 2 : Strip * 5.5f), y = at.Words.y + 50;
+                float x0 = StripAt(at).x, y = StripAt(at).y;
                 for (int t = first; t < n; t++)
                 {
                     bool slipped = t == DilemmaArena.SlipRound && k == arena.SlipSeat;
                     float x = x0 + (t - first) * 11;
                     Tile(x, y, slipped ? 11 : 9, seat.MyMoves[t] == PdMove.Cooperate ? Coop : Cheat);
-                    Tile(x, y + 12, 9, seat.TheirMoves[t] == PdMove.Cooperate ? Coop : Cheat);
+                    Tile(x, y + 16, 9, seat.TheirMoves[t] == PdMove.Cooperate ? Coop : Cheat);
                 }
             }
 
@@ -562,40 +596,40 @@ namespace Why.Economy.Layers
                 }
             }
 
-            // the bridge: the more they cooperate across, the broader and the bluer
-            Color bridge = Color.Lerp(Cheat, Coop, cross);
+            // the bridge: broader the more they cooperate across, and of its ten plates as many blue as that, the rest red
+            int blue = Mathf.RoundToInt(10 * cross);
             cut.Fill = .4f;
             float broad = 8 + 30 * cross;
             if (layout.Beside)
             {
                 float from = layout.Mine.x + wide + 14, to = layout.Theirs.x - wide - 14;
-                for (int i = 0; i < 6; i++)
+                for (int i = 0; i < 10; i++)
                 {
-                    float a = Mathf.Lerp(from, to, (i + .08f) / 6), b = Mathf.Lerp(from, to, (i + .92f) / 6), y = layout.Across.y;
-                    cut.Plate(V(new Vector2(a, y - broad * .25f)), V(new Vector2(b, y - broad * .25f)), V(new Vector2(b, y + broad * .25f)), V(new Vector2(a, y + broad * .25f)), 6, bridge);
+                    float a = Mathf.Lerp(from, to, (i + .08f) / 10), b = Mathf.Lerp(from, to, (i + .92f) / 10), y = layout.Across.y;
+                    cut.Plate(V(new Vector2(a, y - broad * .25f)), V(new Vector2(b, y - broad * .25f)), V(new Vector2(b, y + broad * .25f)), V(new Vector2(a, y + broad * .25f)), 6, i < blue ? Coop : Cheat);
                 }
             }
             else
             {
                 float from = layout.MineWords.y + 20, to = layout.Theirs.y - wide * .45f - 6;
-                for (int i = 0; i < 4; i++)
+                for (int i = 0; i < 10; i++)
                 {
-                    float a = Mathf.Lerp(from, to, (i + .08f) / 4), b = Mathf.Lerp(from, to, (i + .92f) / 4), x = layout.Across.x;
-                    cut.Plate(V(new Vector2(x - broad * .5f, a)), V(new Vector2(x + broad * .5f, a)), V(new Vector2(x + broad * .5f, b)), V(new Vector2(x - broad * .5f, b)), 6, bridge);
+                    float a = Mathf.Lerp(from, to, (i + .1f) / 10), b = Mathf.Lerp(from, to, (i + .9f) / 10), x = layout.Across.x;
+                    cut.Plate(V(new Vector2(x - broad * .5f, a)), V(new Vector2(x + broad * .5f, a)), V(new Vector2(x + broad * .5f, b)), V(new Vector2(x - broad * .5f, b)), 4, i < blue ? Coop : Cheat);
                 }
             }
 
             cut.Into(rings.Mesh, 4000);
 
             groupHead.text = "The groups";
-            groupRound.text = "cooperation of 100, round " + r + " of " + season.Rounds;
+            groupRound.text = "cooperating, of 100 · round " + r + " of " + season.Rounds;
             string Party(bool rose) => (rose ? "Republicans " : "Democrats ") + Of100(rose ? rep : dem) + (tribe != 2 && rose == republican ? ", yours" : "");
             mineWords.text = Party(republican);
             theirsWords.text = Party(!republican);
             mineWords.color = republican ? RoseWords : IceWords;
             theirsWords.color = republican ? IceWords : RoseWords;
-            acrossWords.text = "across " + Of100(cross);
-            classes.text = "same class " + Of100(same) + " · other class " + Of100(other);
+            acrossWords.text = "between them " + Of100(cross);
+            classes.text = "within a class " + Of100(same) + " · between classes " + Of100(other);
         }
 
         // ------------------------------------------------------------------ what moves
@@ -635,8 +669,8 @@ namespace Why.Economy.Layers
                     if (!under) continue;
                     Vector2 a = MindOf(from), b = MindOf(to), d = (b - a).normalized, aside = new Vector2(-d.y, d.x) * 13;
                     // from the edge of the one head to the edge of the other, on two ways side by side
-                    a += d * layout.Head[from].High * .3f + aside;
-                    b += -d * layout.Head[to].High * .3f + aside;
+                    a += d * layout.Head[from].High * .46f + aside;
+                    b += -d * layout.Head[to].High * .46f + aside;
                     float e1 = Mathf.Min(1, e + .05f);
                     Vector2 at = Vector2.Lerp(a, b, e) + new Vector2(0, -26 * Mathf.Sin(Mathf.PI * e));
                     Vector2 ahead = e1 > e ? Vector2.Lerp(a, b, e1) + new Vector2(0, -26 * Mathf.Sin(Mathf.PI * e1)) - at : b - a;
@@ -662,41 +696,17 @@ namespace Why.Economy.Layers
             for (int k = 0; k <= Seats; k++)
             {
                 heads[k].Alpha = alpha;
-                heads[k].Id = EconomyEmphasis.Id(Part.Arena);
+                heads[k].Id = Cut.Undimmed;
                 names[k].alpha = rules[k].alpha = alpha;
             }
 
-            floor.Look(ground, 1, EconomyEmphasis.Id(Part.Floor));
-            veil.Look(ground, 1);
-            strips.Look(moves, 1, EconomyEmphasis.Id(Part.Moves));
-            piles.Look(moves, 1, EconomyEmphasis.Id(Part.Moves));
-            rings.Look(moves, 1, EconomyEmphasis.Id(Part.Moves));
-            foreach (var plate in flying) plate.Look(pulses, 1.2f, EconomyEmphasis.Id(Part.Pulses));
+            floor.Look(ground, 1, Cut.Undimmed);
+            veil.Look(ground, 1, Cut.Undimmed);
+            strips.Look(moves, 1, Cut.Undimmed);
+            piles.Look(moves, 1, Cut.Undimmed);
+            rings.Look(moves, 1, Cut.Undimmed);
+            foreach (var plate in flying) plate.Look(pulses, 1.2f, Cut.Undimmed);
             foreach (TextMeshPro t in plain) t.alpha = alpha;
-        }
-
-        /// <summary>The tour's two points, on free places of the picture (they follow it: <see cref="Point"/>). The person's
-        /// layer registers the arena's point; the tour keeps the anchor it found, so that one is moved, not replaced.</summary>
-        void Anchored()
-        {
-            double ago = DeepTime.NowYear - snapshot.Year;
-            Anchor Get(string key, string label, string blurb)
-            {
-                if (Anchors.TryGet(key, out Anchor anchor) && anchor.Fixed.HasValue) return anchor;
-                anchor = new Anchor { Key = key, Label = label, Blurb = blurb, Level = GraphLevel.Humans, Tier = 1, YearsAgo = ago, EndYearsAgo = ago, Fixed = PersonFocus.Arena };
-                Anchors.Register(anchor);
-                return anchor;
-            }
-
-            pointer = Get("dilemma:arena", "Tit for tat · " + life.Year, "Repeated encounters with five counterparts.");
-            pointer.Label = "Tit for tat · " + life.Year;
-            groupPointer = Get("dilemma:groups", "Groups", "Cooperation within and across tribes, the season's mean field.");
-        }
-
-        void Point()
-        {
-            if (pointer != null) pointer.Fixed = stage.At.TransformPoint(V(layout.Pointer));
-            if (groupPointer != null) groupPointer.Fixed = stage.At.TransformPoint(V(layout.GroupPointer));
         }
 
         void OnDestroy()

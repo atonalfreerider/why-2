@@ -149,10 +149,13 @@ namespace Why.Economy.Layers
             // (just over the head), not across its lines
             Label("<b>YOU</b> · " + Ordinal(r.IncomeRank) + " percentile of household income · " + Ordinal(r.WealthRank) + " of net worth" +
                   "\n<size=85%>" + Rung(r.IncomeRank, onHill, owner) + " · cushion: " + r.Cushion.ToString("0.0", LandFacts.Ci) + " years of spending, home included" +
-                  "\nthe gold ring at your feet: one turn is ten years" +
+                  "\nthe gold ring under your head: one turn is ten years" +
                   "\nindependence: " + PersonLife.Money(r.Independence) + ", " + years + "</size>",
                   at - right * 1.4f + Vector3.up * 6.4f, .22f, White, TextAlignmentOptions.Right);
         }
+
+        /// <summary>The viewer's brow, where what leaves their mind begins.</summary>
+        Vector3 Brow() => transform.InverseTransformPoint(viewer.World(HeadShapes.Get(HeadShapes.Anyone).Brow));
 
         /// <summary>The spending's rivers: to the markets of the industries the neighbors' mix first pays, split by fear.</summary>
         void Rivers(Vector3 at, YouModel.Result r, ValueCapture capture, Data.EconomyData data)
@@ -172,7 +175,7 @@ namespace Why.Economy.Layers
             {
                 int j = order[k]; float f = (float)(fear[j] / Math.Max(1e-9, spend[j]));
                 // an arc through the air to the market (hugging the ground, rivers zigzag over every ridge between)
-                Vector3 start = at + Vector3.up * 1.6f, end = land.Market(j) + Vector3.up * .4f; var path = new Vector3[29];
+                Vector3 start = Brow(), end = land.Market(j) + Vector3.up * .4f; var path = new Vector3[29];
                 float lift = 2 + Vector3.Distance(start, end) * .18f;
                 for (int s = 0; s < path.Length; s++) { float t = s / 28f; path[s] = Vector3.Lerp(start, end, t) + Vector3.up * Mathf.Sin(t * Mathf.PI) * lift; }
                 float width = .25f + Mathf.Sqrt((float)(spend[j] / Math.Max(1, r.Spending))) * 1.1f;
@@ -215,7 +218,8 @@ namespace Why.Economy.Layers
             if (r.OddsLines == 0) return;
             var b = new LineMeshBuilder();
             const float Away = 7.5f;
-            Vector3 chest = at + Vector3.up * 1.4f, ruler = chest + right * Away;
+            // the ribbons leave from the brow, the own fifth level with it
+            Vector3 chest = Brow(), ruler = chest + right * Away;
             // the fifths reached, counted from the viewer's own; the steps close up when they span all five fifths
             int low = 0, high = 0;
             for (int q = 0; q < Mobility.Quintiles; q++) if (r.Reached[q] > 0) { low = Mathf.Min(low, q - r.Quintile); high = Mathf.Max(high, q - r.Quintile); }

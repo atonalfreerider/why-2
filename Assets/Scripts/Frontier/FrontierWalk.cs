@@ -32,6 +32,9 @@ namespace Why.Frontier
 
             /// <summary>Whether what it speaks of is there; null: always.</summary>
             public Func<bool> There;
+
+            /// <summary>It shows the whole tree, the golden ring at its top.</summary>
+            public bool Whole;
         }
 
         public static FrontierWalk Current { get; private set; }
@@ -49,6 +52,10 @@ namespace Why.Frontier
 
         /// <summary>Over the frontier's own interface (42), under the tour's panel (50).</summary>
         const int SortingOrder = 43;
+
+        /// <summary>On a tall screen the sentence (three lines at the most) and the row of buttons end above this share of the
+        /// screen's height: the tree stands under it.</summary>
+        const float UnderTheRow = 0.72f;
 
         /// <summary>Seconds from one way of seeing into the next.</summary>
         const float Turns = 1.8f;
@@ -161,10 +168,25 @@ namespace Why.Frontier
             FrontierState.Lens = s.Lens;
             if (s.Year > 0) FrontierState.Year = s.Year;
             s.Go();
+            lowering = s.Whole && ScreenLayout.IsPortrait ? 3 : 0;
             nextName.text = stop + 1 < stops.Count ? "Next" : "Place me";
             back.gameObject.SetActive(stop > 0);
             count.text = (stop + 1).ToString(CultureInfo.InvariantCulture) + " of " + stops.Count.ToString(CultureInfo.InvariantCulture);
             fade.Show(true);
+        }
+
+        /// <summary>Frames still to go before the tree is set lower: it is done after the chain has flown where it wants to.</summary>
+        int lowering;
+
+        /// <summary>The whole tree under the buttons, its golden ring clear of them.</summary>
+        void Lower()
+        {
+            List<Vector3> corners = new List<Vector3>();
+            ChainForm.Now.Corners(true, corners);
+            if (corners.Count == 0) return;
+            Rect free = ChainRoot.Free;
+            free.yMax = UnderTheRow;
+            root.Rig.FlyTo(ChainRoot.Frame(corners, free, ChainRoot.Pitch, 0), Turns);
         }
 
         void Update()
@@ -181,6 +203,7 @@ namespace Why.Frontier
                 return;
             }
 
+            if (lowering > 0 && ChainForm.Now != null && !ChainForm.Now.Busy && --lowering == 0) Lower();
             row.Place(new Vector2(0, 1), new Vector2(0, 1), RowAt == Vector2.zero ? new Vector2(-1000, 0) : new Vector2(RowAt.x, -RowAt.y), new Vector2(324, 34));
             Keyboard kb = Keyboard.current;
             if (kb == null || HudKit.TypingInField()) return;
@@ -196,7 +219,7 @@ namespace Why.Frontier
 
         List<Stop> Stops() => new List<Stop>
         {
-            new Stop { Mode = Mode.Why, Lens = Lens.People, Go = FrontierMode.Open, Says = () => Say("Everything we make grows on one tree.", "Each crown stands on what it needs.") },
+            new Stop { Mode = Mode.Why, Lens = Lens.People, Whole = true, Go = FrontierMode.Open, Says = () => Say("Everything we make grows on one tree.", "Each crown stands on what it needs.") },
             new Stop
             {
                 Mode = Mode.Why, Lens = Lens.People, Go = () => Meet("nvidia"), There = () => Known("nvidia"),
@@ -204,12 +227,12 @@ namespace Why.Frontier
             },
             new Stop
             {
-                Mode = Mode.Why, Lens = Lens.Money, Go = FrontierMode.Open, There = () => Gold(8) != null,
+                Mode = Mode.Why, Lens = Lens.Money, Whole = true, Go = FrontierMode.Open, There = () => Gold(8) != null,
                 Says = () => Say("Money falls from buyer to seller. What stays beyond the usual is gold.", $"Eight firms hold {Gold(8)} of 100 dollars of it.")
             },
             new Stop
             {
-                Mode = Mode.Why, Lens = Lens.Power, Go = FrontierMode.Open, There = () => Years("tsmc") != null && Years("openai") != null,
+                Mode = Mode.Why, Lens = Lens.Power, Whole = true, Go = FrontierMode.Open, There = () => Years("tsmc") != null && Years("openai") != null,
                 Says = () => Say($"By our reckoning TSMC\u2019s moat is deep: {Years("tsmc")} years for a rival.", $"OpenAI\u2019s is shallow: {Years("openai")}.")
             },
             new Stop
@@ -224,7 +247,7 @@ namespace Why.Frontier
             },
             new Stop
             {
-                Mode = Mode.Why, Lens = Lens.People, There = () => FrontierShots.Knows("push"),
+                Mode = Mode.Why, Lens = Lens.People, Whole = true, There = () => FrontierShots.Knows("push"),
                 Go = () =>
                 {
                     FrontierMode.Open();
@@ -234,7 +257,7 @@ namespace Why.Frontier
             },
             new Stop
             {
-                Mode = Mode.Why, Lens = Lens.People, Go = FrontierMode.Open,
+                Mode = Mode.Why, Lens = Lens.People, Whole = true, Go = FrontierMode.Open,
                 Says = () => Say("The golden ring: those who own it all and steer it.", "One in a hundred owns 42 of every 100 dollars.")
             },
             new Stop

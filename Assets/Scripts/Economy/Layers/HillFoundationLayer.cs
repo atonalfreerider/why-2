@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
 using Why.Economy.Draw;
 using Why.Economy.Emphasis;
@@ -8,66 +7,55 @@ using Why.Economy.Land;
 using Why.Economy.Model;
 using Why.Humans;
 using Why.Humans.Social;
+using Roles = Why.Economy.EconomyStyle.Roles;
 
 namespace Why.Economy.Layers
 {
     /// <summary>
-    /// The government: a grey block beneath the whole wave. Along time (the wave's z) its depth is the year's federal
-    /// outlays as a share of GDP (federal only: state and local spending stands as a pillar) and its strata are what they
-    /// buy, from the top: social programs (Social Security, health, income security), the military, interest to
-    /// bondholders and the rest (OMB historical tables, via Data/government.json; a white line inside marks receipts, so
-    /// the gap below it is borrowing). The foundation view names the strata on the crest's face, the block beneath it and
-    /// the four strongest strands. At the crest (the shown year) the block meets the economy:
+    /// The government: a solid block of cut stone under the land (Docs/handoff/orders/S30-economy-solid.md, part C). Its
+    /// depth is the year's federal outlays as a share of GDP (federal only: state and local spending stands as a pillar) and
+    /// its four slabs are what they buy, from the top: social programs, the military, interest (dull gold) and the rest (OMB
+    /// historical tables, via Data/government.json). A white rail marks the receipts: what lies under it is borrowed. The
+    /// years before lie behind, three to a step. At the shown year the block meets the economy:
     /// <list type="bullet">
-    /// <item>taxes come in, from every household's income and payroll (steel drops) and from each industry's profits
-    /// (corporate tax, in proportion to its operating surplus);</item>
-    /// <item>regulation goes out: a grey line up into every hill, as strong as Jev judged the industry regulated, and a
-    /// gold line back down as strong as the industry shapes its own rules (regulatory capture, Jev);</item>
-    /// <item>program pillars rise under whom they serve (Social Security to the retirees, health under the health hill,
-    /// defense under manufacturing and hardware, schools / police / roads under the valley floor, other programs to the
-    /// lowest rungs, interest to the clouds of wealth that hold the bonds), with benefits arcing to each household;</item>
-    /// <item>the political actors of the year sit on the block's crest edge: presidents and other officeholders from the
-    /// government file and the officeholders among the popular people (<see cref="Seats"/>; the social layer draws their
+    /// <item>taxes fall into it, at most eight steel roads down from the hills: households' income and payroll taxes and
+    /// each industry's corporate tax (in proportion to its operating surplus);</item>
+    /// <item>programmes go out, at most fourteen roads from cut pillars as high as their outlays to those they serve (ice
+    /// blue pensions and health, blue schools, police and roads, gold interest);</item>
+    /// <item>the rules stand at the foot of each hill on the cut face: a steel plate as high as Jev judged the industry
+    /// regulated and a gold one beside it as high as it shapes its own rules;</item>
+    /// <item>the political actors of the year stand on the block's edge (<see cref="Seats"/>; the social layer draws their
     /// white stars there).</item>
     /// </list>
-    /// Years without the file scale FY2025 (circuit.json) by GDP. Detail grows with distance and in the foundation view.
+    /// Years without the file scale FY2025 (circuit.json) by GDP.
     /// </summary>
     [GraphScenes(EconomyLayouts.HillsScene)]
     public sealed class HillFoundationLayer : GraphLayer
     {
         public override int Order => 58;
         public override IEnumerable<string> RequiredTexts => new[] { GovernmentHistory.Path };
+        const string View = "foundation";
         enum Part { Block, Strata, Pillars, Benefits, Taxes, Regulation, Seats, Selected, Count }
-        /// <summary>Each part's emphasis key, by <see cref="Part"/>: its alpha in every view and state is the emphasis table's
-        /// (EmphasisTable), and its meshes carry the key's highlight ids.</summary>
+        /// <summary>Each part's emphasis key, by <see cref="Part"/>: its light in every view is the emphasis table's.</summary>
         static readonly int[] Keys = EconomyEmphasis.Keys("foundation", "block", "strata", "pillars", "benefits", "taxes", "regulation", "seats", "selected");
-        static float Id(Part part) => EconomyEmphasis.Id(Keys[(int)part]);
         static readonly Color Steel = EconomyStyle.Government, Ice = EconomyStyle.Fear, Gold = EconomyStyle.Capital, Blue = EconomyStyle.Wages;
-        /// <summary>The households' tax drops: the palette's government steel deepened, as FlowsLayer deepens its lanes. The
-        /// pastel steel, laid thin and additive over the bright hills, renders a neutral grey hardly apart from the rules'
-        /// stone grey; this keeps its blue.</summary>
-        static readonly Color DropSteel = new Color(.50f, .62f, .76f);
-        /// <summary>The block's strata, top down: social programs, military, interest, other.</summary>
-        static readonly Color[] StratumColor = { new Color(.66f, .71f, .77f), new Color(.38f, .41f, .46f), new Color(.60f, .54f, .40f), new Color(.50f, .52f, .55f) };
-        static readonly string[] StratumName = { "SOCIAL PROGRAMS", "MILITARY", "INTEREST TO BONDHOLDERS", "EVERYTHING ELSE" };
+        /// <summary>The block's slabs, top down: social programs, military, interest, other. Steel tones, interest dull gold.</summary>
+        static readonly Color[] StratumColor = { new Color(.44f, .53f, .68f), new Color(.22f, .28f, .40f), new Color(.58f, .42f, .13f), new Color(.34f, .41f, .54f) };
+        static readonly string[] StratumName = { "Social programs", "Military", "Interest on the debt", "Everything else" };
         /// <summary>Block depth per share of GDP (world units): 20% of GDP is 14 units deep.</summary>
         const float DepthPerShare = 70;
-        /// <summary>Where the crest's face is named (land-local x): toward the road, clear of the panels on the left of the
-        /// foundation view's frame, in the middle of its right half.</summary>
-        const float FaceX = 50;
-        /// <summary>A label's level of detail that only the foundation view reaches: the names of the face and the strands.</summary>
-        const int FoundationOnly = 3;
-        /// <summary>How far up its strands (0 at the bedrock, 1 at the market) each of the four strongest industries is named, in
-        /// order of strength: an even climb, but the third (insurance) lower: at .61 its plate covered the start of the wave's
-        /// name for manufacturing in the years before 2015.</summary>
-        static readonly float[] Climb = { .25f, .43f, .54f, .79f };
-        /// <summary>How far a flow's pulse brightens a line (1 = the shader's fourfold): a sheen, under the bloom. Only the
-        /// selected household's taxes and benefits keep the full pulse.</summary>
-        const float Pulse = .2f;
+        /// <summary>Years from one step of the block to the next, as the land's rows.</summary>
+        const int Step = 3;
+        /// <summary>Where each pillar stands across the cut face (0 the valley's end, 1 the far end), in the order they are
+        /// made; left of the name of the bedrock.</summary>
+        static readonly float[] PillarAt = { .93f, .84f, .49f, .75f, .66f, .57f };
+        /// <summary>Where on the face a road to the public servants and pensioners ends: they stand on the bedrock.</summary>
+        const float BedrockPeople = 14;
+        const int ToCloud = 4000, ToBedrock = 4001;
 
-        /// <summary>One public program: its outlays ($B) and where it rises.</summary>
-        public sealed class Pillar { public string Name, Note; public double Dollars; public Vector3 Base, Top; public Color Color; public readonly List<(int player, double dollars)> Serves = new List<(int, double)>(); }
-        /// <summary>A political actor seated at the government's crest edge in the shown year.</summary>
+        /// <summary>One public program: its outlays ($B) and where its pillar stands.</summary>
+        public sealed class Pillar { public string Name, Title, Note; public double Dollars; public Vector3 Base, Top; public Color Color; public readonly List<(int player, double dollars)> Serves = new List<(int, double)>(); }
+        /// <summary>A political actor standing on the block's edge in the shown year.</summary>
         public sealed class Seat { public string Name, Office; public bool Executive, National; public int Person = -1; public Vector3 At; }
         public static IReadOnlyList<Pillar> Pillars => pillars;
         public static IReadOnlyList<Seat> Seats => seats;
@@ -75,25 +63,26 @@ namespace Why.Economy.Layers
         public static int SeatsVersion { get; private set; }
         /// <summary>The parsed government history (null without the file).</summary>
         public static GovernmentHistory History { get; private set; }
+        /// <summary>The view's key, which says how much of the money its roads carry.</summary>
+        public static HillPresets.ViewKey Key { get; private set; } = HillPresets.FoundationKey(0, 0);
         static readonly List<Pillar> pillars = new List<Pillar>();
         static readonly List<Seat> seats = new List<Seat>();
-        readonly List<(Renderer renderer, Part part)> renderers = new List<(Renderer, Part)>();
-        readonly List<(TextMeshPro text, int lod)> labels = new List<(TextMeshPro, int)>();
+
+        readonly CutPiece[] pieces = new CutPiece[(int)Part.Count];
+        readonly Cut cut = new Cut();
+        readonly Bands programmes = new Bands(), taxes = new Bands();
+        readonly HillStateTips tips = new HillStateTips();
+        readonly List<HillLabel> names = new List<HillLabel>(), tip = new List<HillLabel>();
         readonly List<UnityEngine.Object> owned = new List<UnityEngine.Object>();
         LandSnapshot snapshot; HillLandscape land; GameObject content;
-        CutPiece officeholders;
-        int selection = -2, lod;
+        int selection = -2;
+        bool named;
         HillLandscape seatedFor;
-        readonly WorldLabelPlates plates = new WorldLabelPlates("Government plate", .75f);
+        /// <summary>The cut face of the bedrock, which the block continues downward: its two ends and the block's depth.</summary>
+        float x0, x1, depth;
 
         public override void Prepare(GraphContext ctx) { History = GovernmentHistory.Parse(ctx.Text(GovernmentHistory.Path)); }
-        public override void Upload(GraphContext ctx)
-        {
-            EconomyStage.Land().Place(transform);
-            // the benefits, the households' taxes and the regulation strands show in full close up (EmphasisTable.FoundationDetail)
-            foreach (string key in new[] { "foundation.benefits", "foundation.taxes", "foundation.regulation" })
-                EconomyEmphasis.Multiplier(key, "level of detail", () => EmphasisTable.FoundationDetail(key, EconomyEmphasis.View, lod));
-        }
+        public override void Upload(GraphContext ctx) { EconomyStage.Land().Place(transform); }
 
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
@@ -105,15 +94,17 @@ namespace Why.Economy.Layers
             }
             if (content == null) return;
             string view = LandView.PresetId; bool hidden = view == "mind" || view == "section";
-            content.SetActive(!hidden); if (hidden) return;
-            lod = view == "foundation" ? 2 : rig.Pose.Distance < 35 ? 2 : rig.Pose.Distance < 100 ? 1 : 0;
-            foreach (var e in renderers) EconomyEmphasis.Apply(e.renderer, Keys[(int)e.part]);
-            officeholders?.Look(EconomyEmphasis.Get(Keys[(int)Part.Seats]), 1, Id(Part.Seats));
-            foreach (var e in labels)
-            {
-                bool show = view == "foundation" || lod >= e.lod && view != "society" && view != "betrayal" && view != "capture" && !PersonFocus.IsView(view) && !EconomyViews.Focused(view);
-                e.text.gameObject.SetActive(show); if (show) e.text.transform.rotation = rig.Cam.transform.rotation;
-            }
+            content.SetActive(!hidden);
+            if (!hidden) for (int i = 0; i < pieces.Length; i++) pieces[i]?.Follow(Keys[i]);
+            if (view != View) { Unname(); return; }
+            if (tips.Look(rig.Cam, transform)) { tip.Clear(); var l = tips.Label(); if (l != null) tip.Add(l); HillLabels.Set(tips, tip); }
+            if (!named) { HillLabels.Set(this, names); named = true; }
+        }
+
+        void Unname()
+        {
+            if (!named) return;
+            HillLabels.Clear(this); HillLabels.Clear(tips); named = false; tips.Leave();
         }
 
         void Build()
@@ -121,31 +112,19 @@ namespace Why.Economy.Layers
             Clear(); snapshot = LandService.Current; land = HillLandscapeLayer.Current; selection = EconomyState.SelectedPlayer;
             if (land == null || snapshot?.Players?.Players == null) return;
             content = new GameObject("Government"); content.transform.SetParent(transform, false);
+            x0 = HillLandscape.FootX - 10; x1 = land.TierBand(land.Year, 4).y + 20;
             var data = LandService.Model.Data; var circuit = data.Circuit; var players = snapshot.Players.Players;
             double gdp = snapshot.Land.Gdp, scale = circuit != null && circuit.IncomeOf("gdp") > 0 ? gdp / circuit.IncomeOf("gdp") : 1;
             var us = History?.Us(land.Year);
             pillars.Clear();
-            Vector3 Under(params string[] ids)
-            {
-                Vector3 sum = Vector3.zero; int n = 0;
-                foreach (string id in ids) { var ind = data.IndustryById(id); if (ind == null) continue; sum += land.Hills[ind.Index].Center; n++; }
-                return n > 0 ? sum / n : Vector3.zero;
-            }
-            Vector3 Of(Func<Player, bool> who)
-            {
-                Vector3 sum = Vector3.zero; int n = 0;
-                for (int p = 0; p < players.Length; p++) if (who(players[p])) { sum += land.People[p]; n++; }
-                return n > 0 ? sum / n : Vector3.zero;
-            }
             // The year's budget from the history when there is one, else FY2025 scaled by GDP.
             double G(string key, Func<GovernmentHistory.UsYear, float> share) => us != null ? share(us) * gdp : (circuit?.GovernmentOf(key) ?? 0) * scale;
-            var ss = Add("SOCIAL SECURITY", "retirement and disability pensions, federal", G("socialSecurity", u => u.socialSecurity), Of(p => p.Group == Group.RetiredSocialSecurity || p.Group == Group.RetiredSavings), Ice);
-            var health = Add("MEDICARE + MEDICAID", "federal health programs; hospitals and insurers are paid", G("health", u => u.health), Under("health"), Ice);
-            Add("MILITARY", "national defense, federal", G("defense", u => u.defense), Under("manufacturing", "hardware"), StratumColor[1]);
-            var local = Add("SCHOOLS · POLICE · ROADS · COURTS", "state and local purchases", G("stateLocalPurchases", u => u.stateLocal), Of(p => p.Rung <= 1 && p.Group != Group.Top1), Blue);
-            var other = Add("OTHER FEDERAL", "agencies, food and income support, veterans", G("otherOutlays", u => u.incomeSecurity + u.otherOutlays), Of(p => p.Group == Group.OutOfWork || p.Group == Group.WorkingPoor), Steel);
-            var bonds = Add("INTEREST TO BONDHOLDERS", "net interest on the federal debt: taxes paid to lenders", G("netInterest", u => u.netInterest), Of(p => p.Group == Group.Top1), Gold);
-            if (bonds.Top != Vector3.zero) bonds.Top.y = land.CloudY - 4;
+            var ss = Add("SOCIAL SECURITY", "Social Security", "retirement and disability pensions, federal", G("socialSecurity", u => u.socialSecurity), Ice);
+            var health = Add("MEDICARE + MEDICAID", "Medicare and Medicaid", "federal health programmes; hospitals and insurers are paid", G("health", u => u.health), Ice);
+            Add("MILITARY", "Military", "national defense, federal", G("defense", u => u.defense), new Color(.40f, .48f, .62f));
+            var local = Add("SCHOOLS · POLICE · ROADS · COURTS", "Schools, police, roads", "state and local purchases", G("stateLocalPurchases", u => u.stateLocal), Blue);
+            var other = Add("OTHER FEDERAL", "Other federal", "agencies, food and income support, veterans", G("otherOutlays", u => u.incomeSecurity + u.otherOutlays), Steel);
+            var bonds = Add("INTEREST TO BONDHOLDERS", "Interest on the debt", "net interest on the federal debt: taxes paid to lenders", G("netInterest", u => u.netInterest), Gold);
             double topCapital = 0; foreach (var p in players) if (p.Group == Group.Top1) topCapital += Math.Max(0, p.Capital);
             for (int i = 0; i < players.Length; i++)
             {
@@ -155,200 +134,255 @@ namespace Why.Economy.Layers
                 if (p.Rung <= 1 && p.Group != Group.Top1) local.Serves.Add((i, 0));
                 if (p.Group == Group.Top1 && topCapital > 0) bonds.Serves.Add((i, bonds.Dollars * Math.Max(0, p.Capital) / topCapital));
             }
-            Block(us, circuit, scale, gdp); Columns(); Benefits(); Taxes(us, gdp); Regulation(); SeatActors(); Selected();
+            Block(us, circuit, scale, gdp);
+            Columns();
+            Roads(us, gdp);
+            Rules();
+            SeatActors();
+            for (int i = 0; i < pieces.Length; i++) pieces[i]?.Follow(Keys[i]);
         }
 
-        Pillar Add(string name, string note, double dollars, Vector3 under, Color color)
+        Pillar Add(string name, string title, string note, double dollars, Color color)
         {
-            int k = pillars.Count;
-            var pillar = new Pillar { Name = name, Note = note, Dollars = dollars, Color = color,
-                Base = new Vector3(HillLandscape.FootX + 8 + k * land.CrestWidth / 6.5f, HillLandscape.Bedrock - 2, land.CrestZ - 26 - (k % 2) * 12) };
-            pillar.Top = under == Vector3.zero ? pillar.Base + Vector3.up * 14 : new Vector3(under.x, land.Ground(under.x, under.z) - 1.2f, under.z);
+            var pillar = new Pillar { Name = name, Title = title, Note = note, Dollars = dollars, Color = color };
             pillars.Add(pillar); return pillar;
         }
 
-        /// <summary>The block through time: its strata on the front (road) and back faces, the strata's boundaries along
-        /// the wake, receipts as a white line, decade ticks, and the crest's cross-section with its numbers.</summary>
+        /// <summary>Cuts what the builder holds into a part's piece.</summary>
+        void Piece(Part part)
+        {
+            // drawn with the ground, before every name, so that no road or plate runs over the letters of one
+            var piece = new CutPiece(content.transform, "Government " + part, null, Cut.Ground());
+            owned.Add(piece.Mesh);
+            cut.Into(piece.Mesh, 2000);
+            pieces[(int)part] = piece;
+            cut.Clear();
+        }
+
+        /// <summary>A flat rectangle facing the viewer.</summary>
+        void Face(float a, float b, float low, float high, float z, Color color, float rim)
+        {
+            if (high - low < .01f) return;
+            color.a = 1;
+            cut.Quad(new Vector3(a, low, z), new Vector3(b, low, z), new Vector3(b, high, z), new Vector3(a, high, z), color, rim);
+        }
+
+        /// <summary>The block through time: at the shown year its face, under it the receipts' rail and what is borrowed;
+        /// behind it the years before, a step for every three, seen at its ends.</summary>
         void Block(GovernmentHistory.UsYear us, Why.Economy.Data.CircuitFile circuit, double scale, double gdp)
         {
-            var faces = new SurfaceMeshBuilder(); var edges = new LineMeshBuilder(); var strata = new LineMeshBuilder();
-            float x0 = land.XMin, x1 = land.XMax, top = HillLandscape.Bedrock;
-            var years = new List<GovernmentHistory.UsYear>();
-            if (History != null) foreach (var y in History.us) if (y.year >= land.FirstYear && y.year <= land.Year) years.Add(y);
-            if (years.Count >= 2)
-            {
-                int n = years.Count;
-                var bounds = new float[5][]; for (int k = 0; k < 5; k++) bounds[k] = new float[n];
-                var receipts = new Vector3[n]; var zs = new float[n];
-                for (int i = 0; i < n; i++)
-                {
-                    var y = years[i]; zs[i] = HillLandscape.Z(y.year);
-                    float[] part = { y.Social, y.defense, y.netInterest, y.otherOutlays };
-                    bounds[0][i] = top; for (int k = 0; k < 4; k++) bounds[k + 1][i] = bounds[k][i] - part[k] * DepthPerShare;
-                    receipts[i] = new Vector3(x0 - .05f, top - y.receipts * DepthPerShare, zs[i]);
-                }
-                foreach (float x in new[] { x0, x1 })
-                    for (int k = 0; k < 4; k++)
-                    {
-                        var upper = new Vector3[n]; var lower = new Vector3[n];
-                        for (int i = 0; i < n; i++) { upper[i] = new Vector3(x, bounds[k][i], zs[i]); lower[i] = new Vector3(x, bounds[k + 1][i], zs[i]); }
-                        Color c = StratumColor[k]; c.a = x == x0 ? .42f : .22f;
-                        faces.AddBand(upper, lower, new[] { (Color32)c }, Id(Part.Block), 1);
-                    }
-                // The bottom of the block across the wave, and each stratum boundary along the front face.
-                var bottom0 = new Vector3[n]; var bottom1 = new Vector3[n];
-                for (int i = 0; i < n; i++) { bottom0[i] = new Vector3(x0, bounds[4][i], zs[i]); bottom1[i] = new Vector3(x1, bounds[4][i], zs[i]); }
-                faces.AddBand(bottom0, bottom1, new[] { (Color32)new Color(.30f, .32f, .35f, .30f) }, Id(Part.Block), 1);
-                for (int k = 1; k <= 4; k++)
-                {
-                    var line = new Vector3[n]; for (int i = 0; i < n; i++) line[i] = new Vector3(x0, bounds[k][i], zs[i]);
-                    strata.AddPolyline(line, WithAlpha(Color.Lerp(StratumColor[k - 1], Color.white, .3f), .8f), 1.2f, 0, Id(Part.Strata));
-                }
-                strata.AddPolyline(receipts, new Color(.95f, .97f, 1f, .9f), 1.6f, 0, Id(Part.Strata));
-                for (int i = 0; i < n; i++)
-                {
-                    if (years[i].year % 10 != 0) continue;
-                    edges.AddSegment(new Vector3(x0, top, zs[i]), new Vector3(x0, bounds[4][i], zs[i]), WithAlpha(Color.white, .35f), .8f, 0, Id(Part.Block));
-                    Label(years[i].year + "\n" + LandFacts.Percent(years[i].Outlays) + " of GDP", new Vector3(x0 - 3, bounds[4][i] - 1.2f, zs[i]), .16f, new Color(.78f, .82f, .88f), 1);
-                }
-                // The crest's cross-section: the year's strata across the whole wave, each named on the face the foundation
-                // view looks at in near white, about 9 px capitals there (as tall as the thinnest stratum, 2-3% of GDP).
-                var cur = years[n - 1]; float[] shares = { cur.Social, cur.defense, cur.netInterest, cur.otherOutlays };
-                float yk = top;
-                for (int k = 0; k < 4; k++)
-                {
-                    float d = shares[k] * DepthPerShare;
-                    Rect(faces, Id(Part.Block), x0, x1, yk, yk - d, land.CrestZ, StratumColor[k], .55f);
-                    edges.AddPolyline(new[] { new Vector3(x0, yk - d, land.CrestZ), new Vector3(x1, yk - d, land.CrestZ) }, WithAlpha(Color.white, .4f), 1, 0, Id(Part.Block));
-                    Label("<b>" + StratumName[k] + "</b>  " + LandFacts.Money(shares[k] * gdp) + " · " + LandFacts.Percent(shares[k], 1) + " of GDP",
-                        new Vector3(FaceX, yk - d * .5f, land.CrestZ + .6f), .7f, new Color(.93f, .95f, .98f), FoundationOnly);
-                    yk -= d;
-                }
-                // Beneath the block, its name: the federal government's outlays (the regimes view's "all levels of
-                // government" adds the states and towns, here a pillar of their own).
-                Label("<b>FEDERAL OUTLAYS</b> " + cur.year + " · " + LandFacts.Money(cur.Outlays * gdp) + " · " + LandFacts.Percent(cur.Outlays, 1) + " of GDP" +
-                    "\n<size=75%>receipts " + LandFacts.Money(cur.receipts * gdp) + ", " + LandFacts.Percent(cur.receipts, 1) + " of GDP (income tax " + LandFacts.Percent(cur.individual, 1) +
-                    " · payroll " + LandFacts.Percent(cur.payroll, 1) + " · corporate " + LandFacts.Percent(cur.corporate, 1) + ")" + (cur.receipts < cur.Outlays ? "; the rest is borrowed" : "; more came in than went out") +
-                    "\nstate and local governments are not in this block: their schools, police and roads are a pillar</size>",
-                    new Vector3(FaceX, yk - 5, land.CrestZ + .6f), .9f, new Color(.86f, .91f, .97f), FoundationOnly);
-            }
-            else
+            float top = HillLandscape.Bedrock, z = land.CrestZ;
+            cut.Clear(); cut.Fill = .24f;
+            if (us == null)
             {
                 // No history: a flat slab with the FY2025 figures scaled to the year.
-                Rect(faces, Id(Part.Block), x0, x1, top, top - 14, land.CrestZ, StratumColor[3], .4f);
-                double receipts = (circuit?.GovernmentOf("receipts") ?? 0) * scale;
-                Label("<b>FEDERAL GOVERNMENT</b> · " + land.Year + " (FY2025 scaled by GDP)\nfederal receipts " + LandFacts.Money(receipts), new Vector3(FaceX, top - 19, land.CrestZ + .6f), .9f, new Color(.86f, .91f, .97f), FoundationOnly);
+                depth = 14;
+                Face(x0, x1, top - depth, top, z, StratumColor[3], .5f);
+                Piece(Part.Block);
+                double fy = (circuit?.GovernmentOf("receipts") ?? 0) * scale;
+                Name("<b>FEDERAL GOVERNMENT " + land.Year + "</b> (FY2025 scaled by GDP)\nreceipts " + LandFacts.Money(fy), new Vector3((x0 + x1) * .5f, top - depth, z + 1), Steel, -34, 16);
+                return;
             }
-            // The block's outline: its top along the wake and its crest face.
-            edges.AddPolyline(new[] { new Vector3(x0, top, land.TailZ), new Vector3(x0, top, land.CrestZ), new Vector3(x1, top, land.CrestZ), new Vector3(x1, top, land.TailZ) }, WithAlpha(Steel, .6f), 1, 0, Id(Part.Block));
-            double corp = (circuit?.GovernmentOf("corporateTax") ?? 0) * scale, dividends = (circuit?.IncomeOf("dividends") ?? 0) * scale, buybacks = (circuit?.IncomeOf("buybacks") ?? 0) * scale;
-            if (us != null) corp = us.corporate * gdp;
-            Label("corporate tax " + LandFacts.Money(corp) + " vs dividends " + LandFacts.Money(dividends) + " + buybacks " + LandFacts.Money(buybacks) + (us != null && land.Year != 2025 ? " (payouts scaled from 2025)" : ""),
-                new Vector3(x1 - 30, top + 1.6f, land.CrestZ + 4), .2f, new Color(1, .85f, .6f), 1);
-            Surface(faces, Part.Block); Lines(edges, Part.Block, false, true); Lines(strata, Part.Strata, false, true);
+
+            var years = new List<GovernmentHistory.UsYear>();
+            for (int y = land.Year; y > land.FirstYear; y -= Step) { var row = History.Us(y); if (row != null) years.Add(row); }
+            float newer = 0;
+            for (int r = 0; r < years.Count; r++)
+            {
+                var row = years[r];
+                float[] share = { row.Social, row.defense, row.netInterest, row.otherOutlays };
+                float near = r == 0 ? z : HillLandscape.Z(land.Year - r * Step), far = HillLandscape.Z(Mathf.Max(land.FirstYear, land.Year - (r + 1) * Step));
+                float bright = Mathf.Lerp(1, .5f, Mathf.InverseLerp(z, land.TailZ, near)), y = top, whole = 0;
+                for (int k = 0; k < 4; k++) whole += share[k] * DepthPerShare;
+                float receipts = top - row.receipts * DepthPerShare;
+                for (int k = 0; k < 4; k++)
+                {
+                    float low = y - share[k] * DepthPerShare;
+                    Color c = StratumColor[k] * bright;
+                    // the two ends of this step
+                    foreach (float x in new[] { x0, x1 })
+                    {
+                        c.a = 1;
+                        cut.Quad(new Vector3(x, low, far), new Vector3(x, low, near), new Vector3(x, y, near), new Vector3(x, y, far), c * (x == x0 ? .8f : .6f) + new Color(0, 0, 0, 1), .5f);
+                    }
+
+                    if (r == 0)
+                    {
+                        // what lies under the receipts is borrowed, and darker
+                        float split = Mathf.Clamp(receipts, low, y);
+                        for (int b = 0; b < 6; b++)
+                        {
+                            float a0 = Mathf.Lerp(x0, x1, b / 6f), a1 = Mathf.Lerp(x0, x1, (b + 1) / 6f);
+                            Face(a0, a1, split, y, z, c, .45f);
+                            Face(a0, a1, low, split, z, c * .7f, .45f);
+                        }
+                        tips.Add(new Vector3(x0, low, z), new Vector3(x1, y, z), "<b>" + StratumName[k] + "</b>  " + LandFacts.Money(share[k] * gdp) + " · " + LandFacts.Percent(share[k], 1) + " of GDP");
+                    }
+                    else if (low < top - newer)
+                        // a step deeper than the one before it shows its face under that
+                        Face(x0, x1, low, Mathf.Min(y, top - newer), near, c * .7f, .4f);
+                    y = low;
+                }
+                if (r == 0) depth = whole;
+                else tips.Add(new Vector3(x0, top - whole, far), new Vector3(x0, top, near), "<b>" + row.year + "</b>  federal outlays " + LandFacts.Percent(row.Outlays, 1) + " of GDP");
+                newer = whole;
+            }
+            Piece(Part.Block);
+
+            // the receipts: a white rail across the face
+            var now = years[0];
+            float rail = top - now.receipts * DepthPerShare;
+            cut.Fill = .55f;
+            Face(x0, x1, rail - .35f, rail + .35f, z + .2f, new Color(.80f, .82f, .86f), .3f);
+            Piece(Part.Strata);
+            double corp = now.corporate * gdp, dividends = (circuit?.IncomeOf("dividends") ?? 0) * scale, buybacks = (circuit?.IncomeOf("buybacks") ?? 0) * scale;
+            tips.Add(new Vector3(x0, rail - 1, z + .2f), new Vector3(x1, rail + 1, z + .2f),
+                "<b>Receipts</b> " + LandFacts.Money(now.receipts * gdp) + " · " + LandFacts.Percent(now.receipts, 1) + " of GDP\nincome tax " + LandFacts.Percent(now.individual, 1) +
+                " · payroll " + LandFacts.Percent(now.payroll, 1) + " · corporate " + LandFacts.Percent(now.corporate, 1) +
+                "\ncorporate tax " + LandFacts.Money(corp) + ", dividends " + LandFacts.Money(dividends) + " and buybacks " + LandFacts.Money(buybacks) + (land.Year != 2025 ? " (scaled from 2025)" : ""));
+            Name("<b>FEDERAL OUTLAYS " + now.year + "  " + LandFacts.Money(now.Outlays * gdp) + " · " + LandFacts.Percent(now.Outlays, 1) + " of GDP</b>" +
+                "\nsocial programs " + LandFacts.Money(now.Social * gdp) + " · military " + LandFacts.Money(now.defense * gdp) + " · interest " + LandFacts.Money(now.netInterest * gdp) +
+                " · other " + LandFacts.Money(now.otherOutlays * gdp) +
+                "\n" + (now.receipts < now.Outlays ? "white rail: receipts " + LandFacts.Money(now.receipts * gdp) + "; under it, borrowed" : "white rail: receipts " + LandFacts.Money(now.receipts * gdp) + ", more than went out"),
+                new Vector3(Mathf.Lerp(x0, x1, .5f), top - depth, z + 1), Steel, -40, 16);
         }
 
+        /// <summary>The programmes' pillars: cut columns standing on the block's edge, each as high as its outlays.</summary>
         void Columns()
         {
-            var b = new LineMeshBuilder();
-            foreach (var p in pillars)
+            double most = 1; foreach (var p in pillars) most = Math.Max(most, p.Dollars);
+            float z = land.CrestZ;
+            cut.Clear(); cut.Fill = .3f;
+            for (int k = 0; k < pillars.Count; k++)
             {
-                float r = .5f + Mathf.Sqrt((float)Math.Max(0, p.Dollars)) * .045f;
-                Vector3 bend = new Vector3(p.Top.x, Mathf.Lerp(p.Base.y, p.Top.y, .55f), p.Top.z);
-                var spine = new List<LinePoint>();
-                for (int s = 0; s <= 30; s++)
-                {
-                    float t = s / 30f; Vector3 q = Vector3.Lerp(Vector3.Lerp(p.Base, bend, t), Vector3.Lerp(bend, p.Top, t), t);
-                    spine.Add(new LinePoint(q, p.Color, 2.2f));
-                    if (s % 3 == 0) Circle(b, Id(Part.Pillars), q, r * (1 - .35f * t), WithAlpha(p.Color, .75f), 1.2f, 1);
-                }
-                b.AddFlowPath(spine, Id(Part.Pillars), .5f);
-                Circle(b, Id(Part.Pillars), p.Base, r * 1.4f, p.Color, 2, 1);
-                Label("<b>" + p.Name + "</b> " + LandFacts.Money(p.Dollars) + "\n" + p.Note, p.Base + Vector3.up * 2.4f + Vector3.back * (r + 1), .22f, Color.Lerp(p.Color, Color.white, .35f), 1);
+                var p = pillars[k];
+                float x = Mathf.Lerp(x0, x1, PillarAt[k]), h = 2.5f + 16 * (float)(Math.Max(0, p.Dollars) / most), y = HillLandscape.Bedrock;
+                p.Base = new Vector3(x, y, z + 4); p.Top = new Vector3(x, y + h, z + 4);
+                Color body = p.Color * .78f; body.a = 1;
+                const float W = 3.4f;
+                Vector3 a = new Vector3(x - W, y, z + 5), b = new Vector3(x + W, y, z + 5), c = new Vector3(x + W, y + h, z + 5), d = new Vector3(x - W, y + h, z + 5);
+                Vector3 back = new Vector3(0, 0, -4.6f);
+                cut.Plate(a, b, c, d, -1.4f, body, .9f);
+                cut.Quad(d, c, c + back, d + back, body * 1.5f + new Color(0, 0, 0, 1));
+                cut.Quad(a, d, d + back, a + back, body * .5f + new Color(0, 0, 0, 1), .5f);
+                cut.Quad(c, b, b + back, c + back, body * .5f + new Color(0, 0, 0, 1), .5f);
+                string words = "<b>" + p.Title + "</b> " + LandFacts.Money(p.Dollars);
+                tips.Add(a, c, words + "\n" + p.Note);
+                // where the pillars stand close together (a narrow screen) a name goes higher up, on a leader
+                Name(p.Title + "\n<b>" + LandFacts.Money(p.Dollars) + "</b>", new Vector3(x, y + h, z + 5), Color.Lerp(p.Color, Color.white, .45f), 24, 15).Fallbacks =
+                    new[] { new Vector2(0, 74), new Vector2(0, 124), new Vector2(0, 174), new Vector2(0, -130) };
             }
-            var renderer = Lines(b, Part.Pillars, true, true); renderer.sharedMaterial.SetFloat("_FlowFreq", 1.2f); renderer.sharedMaterial.SetFloat("_FlowSpeed", .45f);
+            Piece(Part.Pillars);
         }
 
-        void Benefits()
+        /// <summary>Taxes down into the block and programmes out of the pillars, as roads; a chosen household's alone when one
+        /// is chosen.</summary>
+        void Roads(GovernmentHistory.UsYear us, double gdp)
         {
-            var b = new LineMeshBuilder();
-            foreach (var p in pillars)
-                foreach (var serve in p.Serves)
-                {
-                    Vector3 to = land.People[serve.player] + Vector3.up * .3f;
-                    float width = serve.dollars > 0 ? .5f + Mathf.Sqrt((float)serve.dollars) * .3f : .5f;
-                    Arch(b, Id(Part.Benefits), p.Top, to, WithAlpha(p.Color, .7f), width, .9f, 1 + Vector3.Distance(p.Top, to) * .05f);
-                }
-            // hundreds of arcs share each pillar's top: blended below the bloom, not added, so the fan keeps its pillar's
-            // color instead of turning into the brightest white on screen
-            Lines(b, Part.Benefits, true, false);
-        }
+            var players = snapshot.Players.Players; var data = LandService.Model.Data;
+            int chosen = selection >= 0 && selection < players.Length ? selection : -1;
+            float z = land.CrestZ + 1.6f;
+            Vector3 bedrock = new Vector3(x0 + BedrockPeople, -8, z), cloud = new Vector3(land.CloudCenter.x, Mathf.Min(land.CloudY, 62), z);
+            // where those a road serves are: their industry's hill, the bedrock for the public servants and pensioners, above
+            // for those who own
+            int Place(int i) => land.Cloud[i] ? ToCloud : land.Hills[land.IndustryOf[i]].Tier == 0 ? ToBedrock : land.IndustryOf[i];
+            Vector3 At(int place) => place == ToCloud ? cloud : place == ToBedrock ? bedrock :
+                new Vector3(land.Hills[place].Center.x, land.SliceHeight(land.Year, land.Hills[place].Center.x) - .6f, z);
 
-        /// <summary>Taxes in: every household's income and payroll taxes drop into the block; each industry's corporate
-        /// tax runs down from its market in proportion to its operating surplus.</summary>
-        void Taxes(GovernmentHistory.UsYear us, double gdp)
-        {
-            var b = new LineMeshBuilder(); var players = snapshot.Players.Players;
-            for (int i = 0; i < players.Length; i++)
+            programmes.Clear(); taxes.Clear();
+            bool toBedrock = false, toCloud = false;
+            void Road(int k, int place, double dollars)
             {
-                if (players[i].Taxes <= .05) continue;
-                Vector3 from = land.People[i]; var drop = new LinePoint[10];
-                for (int s = 0; s < drop.Length; s++) drop[s] = new LinePoint(Vector3.Lerp(from, new Vector3(from.x, HillLandscape.Bedrock, from.z), s / 9f), WithAlpha(DropSteel, .55f), .4f + Mathf.Sqrt((float)players[i].Taxes) * .22f);
-                b.AddFlowPath(drop, Id(Part.Taxes), .4f, i * .17f);
+                var p = pillars[k];
+                programmes.Add(Bands.Pair(k, place), 0, p.Top + Vector3.forward, At(place), dollars, p.Color);
+                if (place == ToBedrock) toBedrock = true;
+                if (place == ToCloud) toCloud = true;
             }
-            double corporate = us != null ? us.corporate * gdp : (LandService.Model.Data.Circuit?.GovernmentOf("corporateTax") ?? 0);
+            for (int k = 0; k < pillars.Count; k++)
+            {
+                var p = pillars[k];
+                double sum = 0; foreach (var s in p.Serves) sum += s.dollars;
+                foreach (var s in p.Serves)
+                    if (chosen < 0 || s.player == chosen)
+                        Road(k, Place(s.player), p.Dollars * (sum > 0 ? s.dollars / sum : 1.0 / p.Serves.Count));
+                // the military pays industry, not households
+                if (p.Serves.Count == 0 && chosen < 0)
+                    foreach (string id in new[] { "manufacturing", "hardware" }) { var ind = data.IndustryById(id); if (ind != null) Road(k, ind.Index, p.Dollars * .5); }
+            }
+
+            // taxes in: households' by where they are paid, and each industry's corporate tax by its operating surplus
+            double corporate = us != null ? us.corporate * gdp : (data.Circuit?.GovernmentOf("corporateTax") ?? 0);
             double surplus = 0; foreach (var s in snapshot.Land.Sectors) if (s.Tier != Tier.Gov) surplus += Math.Max(0, s.Owners);
-            for (int j = 0; j < land.Hills.Length; j++)
+            void Fall(int hill, double dollars)
             {
-                if (land.Hills[j].Tier == 0 || surplus <= 0) continue;
-                double tax = corporate * Math.Max(0, snapshot.Land.Sectors[j].Owners) / surplus;
-                if (tax < 2) continue;
-                Vector3 m = land.Market(j), down = new Vector3(m.x, HillLandscape.Bedrock, Mathf.Min(m.z, land.CrestZ - 1.5f));
-                var pts = new LinePoint[12];
-                for (int s = 0; s < pts.Length; s++) pts[s] = new LinePoint(Vector3.Lerp(m, down, s / 11f), WithAlpha(new Color(1, .85f, .55f), .55f), .5f + Mathf.Sqrt((float)tax) * .2f);
-                b.AddFlowPath(pts, Id(Part.Taxes), .4f, j * .3f);
+                Vector3 from = At(land.Hills[hill].Tier == 0 ? ToBedrock : hill);
+                // drawn together on their way down, so that they read as falling into one thing
+                taxes.Add(Bands.Pair(0, hill), 0, from, new Vector3(Mathf.Lerp(from.x, (x0 + x1) * .5f, .3f), HillLandscape.Bedrock - 2.5f, z), dollars, Steel * .6f + new Color(0, 0, 0, 1));
             }
-            Lines(b, Part.Taxes, true, true);
+            for (int i = 0; i < players.Length; i++)
+                if (chosen < 0 || i == chosen) Fall(land.IndustryOf[i], Math.Max(0, players[i].Taxes));
+            if (chosen < 0 && surplus > 0)
+                for (int j = 0; j < land.Hills.Length; j++)
+                    if (land.Hills[j].Tier > 0) Fall(j, corporate * Math.Max(0, snapshot.Land.Sectors[j].Owners) / surplus);
+
+            var look = Bands.Look.Usual; look.Most = 14; look.Widest = 3.6f; look.Narrowest = .7f; look.Rise = 2; look.Arch = .05f;
+            var fall = look; fall.Most = 8; fall.Widest = 2.8f; fall.Rise = .6f; fall.Arch = 0; fall.Light = .5f;
+            cut.Clear(); cut.Fill = .3f;
+            programmes.Fill(cut, null, look);
+            Piece(chosen < 0 ? Part.Benefits : Part.Selected);
+            float out_ = programmes.Drawn; int roads = programmes.Count;
+            taxes.Fill(cut, null, fall);
+            Piece(Part.Taxes);
+            Key = HillPresets.FoundationKey(chosen < 0 ? roads : 0, out_);
+
+            // those at the ends of the roads who are not on a hill: a few cut stones
+            cut.Clear(); cut.Fill = .3f;
+            void Stones(Vector3 at, Color colour)
+            {
+                for (int i = 0; i < 5; i++) cut.Stone(at + new Vector3((i - 2) * 2.1f, (i % 2) * 1.2f - .6f, .4f), 1.1f, colour);
+            }
+            if (toBedrock) { Stones(bedrock, Blue); tips.Add(bedrock + new Vector3(-5, -2, 0), bedrock + new Vector3(5, 2, 0), "<b>Paid through the government</b>\npublic servants, pensioners, those out of work"); }
+            if (toCloud) { Stones(cloud, Gold); tips.Add(cloud + new Vector3(-5, -2, 0), cloud + new Vector3(5, 2, 0), "<b>The top 1%</b>, who hold the debt"); }
+            var ends = new CutPiece(pieces[(int)Part.Pillars].At, "Government ends", null, Cut.Ground());
+            owned.Add(ends.Mesh);
+            cut.Into(ends.Mesh, 2000);
+            cut.Clear();
         }
 
-        /// <summary>Regulation up into every hill (grey, Jev's regulation score) and regulatory capture back down (gold), as
-        /// wide as their scores; the four industries whose two strands are strongest are named in the strands' colors, on
-        /// dark plates.</summary>
-        void Regulation()
+        /// <summary>The rules as ground: at each hill's foot on the cut face a steel plate as high as Jev judged it
+        /// regulated, and a gold one beside it as high as it shapes its own rules.</summary>
+        void Rules()
         {
-            if (History?.industries == null || History.industries.Count == 0) return;
-            var b = new LineMeshBuilder(); var data = LandService.Model.Data; var strongest = new List<(int j, GovernmentHistory.Industry r)>();
+            if (History?.industries == null) return;
+            var data = LandService.Model.Data;
+            float z = land.CrestZ + 1;
+            cut.Clear(); cut.Fill = .34f;
             for (int j = 0; j < land.Hills.Length; j++)
             {
                 var hill = land.Hills[j];
                 if (hill.Tier == 0 || !History.industries.TryGetValue(data.Industries[j].Id, out var r)) continue;
-                Strand(b, Id(Part.Regulation), Foot(hill), Into(j), new Color(.80f, .78f, .74f, .75f), .6f + 3.2f * r.regulation, 1.2f);
-                if (r.capture > .05f)
-                    Strand(b, Id(Part.Regulation), Into(j) + Vector3.right * 1.2f, Foot(hill) + Vector3.right * 2.4f, WithAlpha(Gold, .75f), .4f + 3.2f * r.capture, -1.2f);
-                strongest.Add((j, r));
+                float x = hill.Center.x, foot = land.SliceStrata(land.Year, x), tall = 0;
+                void Bar(float a, float b, float score, Color colour)
+                {
+                    float h = .8f + 8 * Mathf.Clamp01(score);
+                    tall = Mathf.Max(tall, h);
+                    cut.Plate(new Vector3(a, foot, z), new Vector3(b, foot, z), new Vector3(b, foot + h, z), new Vector3(a, foot + h, z), .5f, colour, .8f);
+                }
+                // from the future the land's x runs to the left: steel first, gold beside it
+                Bar(x + .2f, x + 2.1f, r.regulation, Steel * .62f + new Color(0, 0, 0, 1));
+                if (r.capture > .05f) Bar(x - 2.1f, x - .2f, r.capture, Gold * .62f + new Color(0, 0, 0, 1));
+                tips.Add(new Vector3(x - 2.1f, foot, z), new Vector3(x + 2.1f, foot + tall, z),
+                    "<b>" + data.Industries[j].Name + "</b>  ≈ judged by Jev\nrules bind it " + Tenths(r.regulation) + " · it shapes them " + Tenths(r.capture));
             }
-            strongest.Sort((a, c) => (c.r.regulation + c.r.capture).CompareTo(a.r.regulation + a.r.capture));
-            for (int k = 0; k < strongest.Count && k < Climb.Length; k++)
-            {
-                var (j, r) = strongest[k];
-                // the strongest stand side by side (banking, finance, insurance): their names climb up the strands (Climb),
-                // beside them and a unit and a half lower, so the lowest (utilities, at the foot of the hillside) stands under
-                // the wave's name for the bedrock, clear of its descenders, rather than against its end; each on a plate, since
-                // the grey half is the strands' own grey
-                Label("<b>" + data.Industries[j].Name + "</b> · judged by Jev\n<color=#CCC7BD>rules bind it " + Tenths(r.regulation) + "</color> · <color=#FFB347>it shapes them " + Tenths(r.capture) + "</color>",
-                    Vector3.Lerp(Foot(land.Hills[j]), Into(j), Climb[k]) + Vector3.left * 2 + Vector3.down * 1.5f, .6f, Color.white, FoundationOnly, true);
-            }
-            Lines(b, Part.Regulation, true, false);
-            Vector3 Foot(IndustryHill hill) => new Vector3(hill.Center.x - 1.2f, HillLandscape.Bedrock, land.CrestZ - 3);
-            Vector3 Into(int j) => land.Market(j) + Vector3.up * .5f;
+            Piece(Part.Regulation);
         }
 
         /// <summary>A Jev score (0..1) in plain words: "8 of 10".</summary>
         static string Tenths(float score) => Mathf.RoundToInt(10 * Mathf.Clamp01(score)) + " of 10";
 
-        /// <summary>The year's political actors at the block's crest edge: the government file's officeholders (presidents)
-        /// and the popular people in office, deduplicated by name; heads of state first, then the executive, then the
-        /// national legislature, then state and local offices behind them.</summary>
+        /// <summary>The year's political actors at the block's edge: the government file's officeholders (presidents) and
+        /// the popular people in office, deduplicated by name; heads of state first, then the executive, then the national
+        /// legislature, then state and local offices and those who press from outside.</summary>
         void SeatActors()
         {
             seats.Clear(); int year = land.Year;
@@ -365,111 +399,51 @@ namespace Why.Economy.Layers
                     seat.Person = p.Index;
                 }
             var list = new List<Seat>(byName.Values);
-            // Reform movements press on the state from outside: they stand in front of the block, not on it.
             int Rank(Seat s) => s.Office.Contains("reform") ? 5 : s.Office.Contains("head of state") || s.Office.StartsWith("President of") ? 0 : s.Office.StartsWith("Vice President") ? 1 : s.National && s.Executive ? 2 : s.National ? 3 : 4;
             list.Sort((a, c) => Rank(a).CompareTo(Rank(c)));
-            // every head and the ring it stands on in one mesh: one draw call, however many they are
-            var cut = new Cut(); HeadShape shape = HeadShapes.Get(HeadShapes.Anyone);
-            float size = 3.1f / (shape.Top - shape.Foot);
+            HeadShape shape = HeadShapes.Get(HeadShapes.Anyone);
+            float size = 3.6f / (shape.Top - shape.Foot);
             // three quarters to the view, looking in along the crest
-            var facing = Quaternion.Euler(0, (ViewPresets.Get("foundation")?.Pose().Yaw ?? 168) - EconomyStage.Land().Yaw + 180 + 62, 0);
-            float x0 = land.XMin + 4, span = land.XMax - land.XMin - 8; int front = 0, back = 0, outside = 0;
-            foreach (var s in list)
+            var facing = Quaternion.Euler(0, (ViewPresets.Get(View)?.Pose().Yaw ?? 168) - EconomyStage.Land().Yaw + 180 + 62, 0);
+            float step = Mathf.Min(5, 30f / Math.Max(1, list.Count));
+            cut.Clear(); cut.Fill = .3f;
+            for (int k = 0; k < list.Count; k++)
             {
-                int rank = Rank(s); bool local = rank == 4, reform = rank == 5; int k = reform ? outside++ : local ? back++ : front++;
-                s.At = new Vector3(x0 + (k + .5f) * Mathf.Min(7f, span / Math.Max(1, list.Count)), HillLandscape.Bedrock + .3f, land.CrestZ + (reform ? 4 : local ? -6 : -1.8f));
+                var s = list[k];
+                s.At = new Vector3(x0 + 5 + k * step, HillLandscape.Bedrock, land.CrestZ + 3);
                 cut.Head(shape, s.At + Vector3.up * (.12f - shape.Foot * size), facing, size, PeoplesData.Blue);
-                // who presses from outside stands on a brighter ring
-                Color ring = reform ? new Color(.30f, .36f, .46f) : new Color(.10f, .14f, .22f);
-                cut.Ring(s.At, .75f, 1.1f, 8, 0, Mathf.PI * 2, .08f, .08f, ring);
-                Label(s.Name + "\n" + s.Office, s.At + Vector3.up * 3.9f, .16f, new Color(.86f, .9f, .95f), rank <= 1 || reform ? 0 : 1);
+                tips.Add(s.At + new Vector3(-step * .5f, 0, 0), s.At + new Vector3(step * .5f, 4, 0), "<b>" + s.Name + "</b>\n" + s.Office);
                 seats.Add(s);
             }
-            officeholders = new CutPiece(content.transform, "Officeholders");
-            owned.Add(officeholders.Mesh);
-            cut.Into(officeholders.Mesh, 600);
-            officeholders.Look(EconomyEmphasis.Get(Keys[(int)Part.Seats]), 1, Id(Part.Seats));
+            Piece(Part.Seats);
             if (seatedFor != land) { seatedFor = land; SeatsVersion++; }
         }
 
-        void Selected()
+        /// <summary>A name over the view's marks: <paramref name="lift"/> pixels above its point (below when negative).</summary>
+        HillLabel Name(string text, Vector3 at, Color color, float lift, float px)
         {
-            int i = EconomyState.SelectedPlayer; var players = snapshot.Players.Players;
-            if (i < 0 || i >= players.Length) return;
-            var b = new LineMeshBuilder(); Vector3 at = land.People[i];
-            if (players[i].Taxes > .01) b.AddFlowPath(new[] { new LinePoint(at, Steel, 2.5f, 0, 3), new LinePoint(new Vector3(at.x, HillLandscape.Bedrock, at.z), Steel, 2.5f, 0, 3) }, Id(Part.Selected), .4f);
-            foreach (var p in pillars) foreach (var s in p.Serves) if (s.player == i && s.dollars > 0) Arch(b, Id(Part.Selected), p.Top, at + Vector3.up * .3f, p.Color, 2.5f, 4, 2);
-            Lines(b, Part.Selected, true, true);
-        }
-
-        static void Strand(LineMeshBuilder b, float id, Vector3 a, Vector3 z, Color color, float width, float bow)
-        {
-            var pts = new LinePoint[21];
-            for (int s = 0; s < pts.Length; s++) { float t = s / 20f; pts[s] = new LinePoint(Vector3.Lerp(a, z, t) + Vector3.right * Mathf.Sin(t * Mathf.PI) * bow, color, width); }
-            b.AddFlowPath(pts, id, .4f);
-        }
-
-        static void Rect(SurfaceMeshBuilder b, float id, float x0, float x1, float y0, float y1, float z, Color color, float alpha)
-        {
-            color.a = alpha;
-            b.AddBand(new[] { new Vector3(x0, y0, z), new Vector3(x1, y0, z) }, new[] { new Vector3(x0, y1, z), new Vector3(x1, y1, z) }, new[] { (Color32)color }, id, 1);
-        }
-
-        static void Arch(LineMeshBuilder b, float id, Vector3 a, Vector3 z, Color color, float width, float intensity, float lift)
-        {
-            var pts = new LinePoint[25];
-            for (int s = 0; s < pts.Length; s++) { float t = s / 24f; pts[s] = new LinePoint(Vector3.Lerp(a, z, t) + Vector3.up * Mathf.Sin(t * Mathf.PI) * lift, color, width, 0, intensity); }
-            b.AddFlowPath(pts, id, .5f);
-        }
-
-        static void Circle(LineMeshBuilder b, float id, Vector3 c, float r, Color color, float width, float intensity)
-        {
-            var pts = new Vector3[49];
-            for (int s = 0; s < pts.Length; s++) { float a = s * Mathf.PI * 2 / 48; pts[s] = c + new Vector3(Mathf.Cos(a) * r, 0, Mathf.Sin(a) * r); }
-            b.AddPolyline(pts, color, width, 0, id, intensity);
-        }
-
-        MeshRenderer Lines(LineMeshBuilder b, Part part, bool flow, bool additive)
-        {
-            Mesh mesh = b.ToMesh("Government " + part); owned.Add(mesh);
-            Material material = GraphMaterials.Raw(GraphMaterials.Line(Color.white, 1, 3190, additive, 0, !flow ? 0 : part == Part.Selected ? 1 : Pulse)); owned.Add(material);
-            var r = AddMesh("Government " + part, mesh, material); r.transform.SetParent(content.transform, false);
-            renderers.Add((r, part)); return r;
-        }
-
-        void Surface(SurfaceMeshBuilder b, Part part)
-        {
-            Mesh mesh = b.ToMesh("Government " + part); owned.Add(mesh);
-            Material material = GraphMaterials.Raw(GraphMaterials.Surface(Color.white, 1, 3185)); owned.Add(material);
-            var r = AddMesh("Government " + part, mesh, material); r.transform.SetParent(content.transform, false);
-            renderers.Add((r, part));
-        }
-
-        /// <summary>A label facing the camera. The foundation view's own names are drawn after the hills, and one on a
-        /// <paramref name="plate"/> also hides the strands behind it.</summary>
-        void Label(string text, Vector3 at, float size, Color color, int minLod, bool plate = false)
-        {
-            var go = new GameObject("Government label"); go.transform.SetParent(content.transform, false); go.transform.localPosition = at;
-            var t = go.AddComponent<TextMeshPro>(); t.text = text; t.fontSize = 24; t.alignment = TextAlignmentOptions.Center;
-            t.color = color; t.textWrappingMode = TextWrappingModes.NoWrap; t.rectTransform.sizeDelta = new Vector2(40, 8);
-            // the foundation view's names are read on the block's translucent face and over the strands, which the font's
-            // own queue would draw over them: they take a copy of its material drawn after the hills
-            if (minLod == FoundationOnly)
+            var label = new HillLabel
             {
-                plates.Raise(t);
-                if (plate) plates.AttachPlate(t, AddMesh);
-            }
-            go.transform.localScale = Vector3.one * size; labels.Add((t, minLod));
+                Text = text,
+                At = at,
+                Role = LabelRole.Name,
+                SizePx = px,
+                Rank = 100 - names.Count,
+                Color = Roles.Encoded(color),
+                Plate = Roles.Encoded(Roles.InkBacking),
+                PixelOffset = new Vector2(0, lift),
+                OnTop = true
+            };
+            names.Add(label);
+            return label;
         }
-
-        static Color WithAlpha(Color c, float a) => c.WithAlpha(a);
 
         void Clear()
         {
             foreach (var o in owned) if (o) Destroy(o);
-            plates.Clear();
             if (content) Destroy(content);
-            owned.Clear(); renderers.Clear(); labels.Clear(); content = null;
+            owned.Clear(); Array.Clear(pieces, 0, pieces.Length); tips.Clear(); names.Clear(); content = null;
+            Unname();
         }
 
         void OnDestroy() { Clear(); pillars.Clear(); seats.Clear(); History = null; }

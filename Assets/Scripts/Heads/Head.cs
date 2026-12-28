@@ -5,7 +5,7 @@ namespace Why
 {
     /// <summary>
     /// A head in the scene (WhyHead.shader): a face, solid and dark with light on its hard sides, a vault of glass, and in it the mind, the
-    /// stone of shards, as large as the brain. It lives by itself: the eyes turn toward what is lit and the head follows by a few degrees,
+    /// stone of shards, nearly as large as the brain. It lives by itself: the eyes turn toward what is lit and the head follows by a few degrees,
     /// one shard after another lights. Many may stand in a scene; each has its own place, turn, size, light and mind.
     /// <code>
     /// var head = new Head(parent, "woman", PeoplesData.Blue, queue, "Somebody");

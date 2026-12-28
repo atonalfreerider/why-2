@@ -907,6 +907,9 @@ namespace Why.UI
             GraphRoot.Instance.Focus("frontier");
         }
 
+        /// <summary>The camera is sent to another way of seeing: that flight is not one of these, and nobody is told where it ends.</summary>
+        internal static void Drop() => flown = false;
+
         /// <summary>Told once more where a flight ends, whoever steers on does so from there.</summary>
         public static void Arrive()
         {

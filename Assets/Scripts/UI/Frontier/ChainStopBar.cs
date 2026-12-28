@@ -238,7 +238,9 @@ namespace Why.UI
                 words[i].Show(room);
                 if (!room) continue;
                 free = at - 0.5f * w - 8;
-                HudKit.PlaceTopLeft(words[i].Rect, x + at - w * 0.5f - 6, y + 2, words[i].Rect.sizeDelta);
+                // upright the cross stands close behind the track: the last word ends before it
+                float left = portrait ? Mathf.Min(at - 0.5f * w - 6, width + 8 - w) : at - 0.5f * w - 6;
+                HudKit.PlaceTopLeft(words[i].Rect, x + left, y + 2, words[i].Rect.sizeDelta);
                 words[i].Reach = portrait ? 6 : 0;
             }
 

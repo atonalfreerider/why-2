@@ -19,7 +19,8 @@ namespace Why
 
         public Mesh Mesh;
 
-        /// <summary>The ellipsoid the mind fills: its middle and half its breadth, height and length. Its volume is the brain's.</summary>
+        /// <summary>The ellipsoid the mind fills: its middle and half its breadth, height and length. It is nearly as large as the brain, never larger
+        /// than the glass around it has room for (Tools/frontier/heads.py, LAID).</summary>
         public Vector3 MindAt, MindHalf;
 
         /// <summary>Places other things hold on to.</summary>

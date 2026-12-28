@@ -102,6 +102,14 @@ namespace Why.Tests
                 "I moved to Boston in 2012. It was cold. Sara and I opened a shop in 2018.");
             Assert.AreEqual("I moved to Boston in 2012. It was cold.", written.Timeline[0].Summary);
             Assert.AreEqual("Sara and I opened a shop in 2018.", written.Timeline[1].Summary);
+            // told year by year, without a word or a stop between
+            var bare = PersonalProfile.BuildFromNarrative("", null, null, null, null, null,
+                "born in a small town in 1985 and in 2004 i learned carpentry then in 2010 i opened a workshop in 2019 i lost the lease");
+            Assert.AreEqual("born in a small town in 1985", bare.Timeline[0].Summary);
+            Assert.AreEqual("in 2010 i opened a workshop", bare.Timeline[2].Summary);
+            Assert.AreEqual("in 2019 i lost the lease", bare.Timeline[3].Summary);
+            var mixed = PersonalProfile.BuildFromNarrative("", null, null, null, null, null, "In 2010 I opened a shop. I met Kim in 2012 the year of the flood");
+            Assert.AreEqual("I met Kim in 2012 the year of the flood", mixed.Timeline[1].Summary);
             Assert.AreEqual(0, p.Rivers.Count + p.Intelligence.Decisions.Count + p.Intelligence.Scenarios.Count);
             Assert.IsNull(p.Intelligence.HappinessScore);
             Assert.AreEqual(PersonalPanel.NothingWorkedOut, PersonalPanel.WaysText(p));

@@ -154,6 +154,7 @@ namespace Why.Frontier
             // what was told before the tree is over when one comes back: then the whole of it stands there
             if (here && !root.Rig.Flying) left[(int)now] = now == Mode.Why && ChainScene.Before ? (CameraPose?)null : root.Rig.Pose;
             now = mode;
+            Why.UI.FrontierPlaces.Drop();
             if (seconds <= 0)
             {
                 for (int i = 0; i < 3; i++) shown[i] = turned[i] = i == (int)mode ? 1 : 0;

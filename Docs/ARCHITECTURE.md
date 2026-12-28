@@ -335,7 +335,7 @@ the Tree, after a glance at the lands, unless the viewer has chosen a way or tou
 People are heads, wherever they stand: a face, and a mind one sees through a vault of glass ([handoff/forms.md](handoff/forms.md)). `Head` is one of them
 with its material (`WhyHead.shader`), its eyes, its blinking and the light in its mind; `HeadShapes` reads the one net of points that every head shares
 (`Data/frontier/heads.json`, from `Tools/frontier/heads.py`): `HeadShapes.Anyone` for a person who is nobody in particular, others for the forebears, a
-child, a woman, a man. A mind has the size of the brain it stands for. No head is a portrait. Where dozens stand at once (`Laws/Stays/StaysMesh`) they are one mesh.
+child, a woman, a man. A mind has nearly the size of the brain it stands for, never larger than its glass has room for. No head is a portrait. Where dozens stand at once (`Laws/Stays/StaysMesh`) they are one mesh.
 
 ## The rules (`Assets/Scripts/Laws`, `Why.Laws`)
 

@@ -611,8 +611,9 @@ namespace Why.Personal
             p.Financial.MonthlyTargetBurn = monthlyTargetBurn;
             p.Fame.Followers = followers;
 
-            // where the words about each year begin: at its own clause ("... and in 2019 i ..."), else at a whole word at most 45 letters
-            // before it, but never before the year or the sentence that came before
+            // where the words about each year begin: at its own clause ("... and in 2019 i ..."), also where a story told year by year has no
+            // word between ("in 2010 i opened a shop in 2019 i lost it"), else at a whole word at most 45 letters before it, but never
+            // before the year or the sentence that came before
             var years = new List<Match>();
             foreach (Match m in Regex.Matches(cleaned, @"\b(19\d\d|20[0-2]\d)\b"))
             {
@@ -620,12 +621,20 @@ namespace Why.Personal
             }
 
             var starts = new int[years.Count];
+            bool headed = false; // the year before stands at the head of its own words
             for (int i = 0; i < years.Count; i++)
             {
                 int at = years[i].Index, from = i > 0 ? years[i - 1].Index + years[i - 1].Length : 0;
                 Match lead = Regex.Match(cleaned.Substring(from, at - from),
                     @"(?:^\s*|[.!?,;]\s*|\b(?:and|then|but|so)\s+)((?:(?:in|since|by|around)\s+)?)$", RegexOptions.IgnoreCase);
-                if (lead.Success)
+                if (!lead.Success && headed && Regex.IsMatch(cleaned.Substring(at + years[i].Length),
+                        @"^\s+(?:i|i'm|i've|we|my|our|he|she|they|it|the|there)\b", RegexOptions.IgnoreCase))
+                {
+                    lead = Regex.Match(cleaned.Substring(from, at - from), @"^[^.!?,;]*\s((?:in|since|by|around)\s+)$", RegexOptions.IgnoreCase);
+                }
+
+                headed = lead.Success;
+                if (headed)
                 {
                     starts[i] = from + lead.Groups[1].Index;
                     continue;

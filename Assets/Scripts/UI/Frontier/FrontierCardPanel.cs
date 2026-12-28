@@ -524,6 +524,18 @@ namespace Why.UI
             sincePick += dt;
             Covers = portrait && shown > 0;
             Reaches = Covers ? foot + height : 0;
+            if (flights != FrontierPlaces.Flights)
+            {
+                flights = FrontierPlaces.Flights;
+                framed = false;
+                // only a flight over the map makes it forget where it stood before a card; one in the Tree or "What next" does not
+                if (FrontierMode.Now == Mode.Where)
+                {
+                    aside = 0;
+                    stood = down = null;
+                }
+            }
+
             Stepped = Mathf.MoveTowards(Stepped, FrontierRoot.Here && FrontierMode.Now == Mode.Where && Stays(rig) ? aside : 0, dt * 320);
             if (shown <= 0)
             {
@@ -586,14 +598,6 @@ namespace Why.UI
             // a land is lit as a whole: a ring on one place of it would say something else, and lie on its name
             bool lit = pick != null && (pick.Kind == "zone" && FrontierMode.Now == Mode.Where || (pick.Kind == "person" || pick.Kind == "you") && FrontierRoot.Distance < PersonNear);
             tie = Mathf.MoveTowards(tie, clear && open && !lit ? 1 : 0, dt * (clear ? 3 : 8));
-
-            if (flights != FrontierPlaces.Flights)
-            {
-                flights = FrontierPlaces.Flights;
-                framed = false;
-                aside = 0;
-                stood = down = null;
-            }
 
             // what the card itself covers is brought out from under it, once, when nothing else moves the camera or the land; for
             // something far behind the place one looks at that would be a journey
@@ -733,7 +737,7 @@ namespace Why.UI
         void Back(CameraRig rig, ref CameraPose? was, in CameraPose moved)
         {
             if (FrontierMode.Now != Mode.Where || rig.Flying) return;
-            if (flights == FrontierPlaces.Flights && Still(rig.Pose, moved)) FrontierRoot.Return(rig, was.Value, 0.9f);
+            if (Still(rig.Pose, moved)) FrontierRoot.Return(rig, was.Value, 0.9f);
             was = null;
         }
 

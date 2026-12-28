@@ -56,15 +56,16 @@ namespace Why.Personal
         /// <summary>Somewhere it is told how well off they were; without that the road is level and no word says that height means anything.</summary>
         static bool Levels => LifeDesk.Past.Timeline.Exists(c => c.EconomicLevel.HasValue);
 
-        public string Sentence => !Ready ? "" : !Levels ? "One plate for each chapter, as long as it lasted."
-            : ScreenLayout.IsPortrait
-                ? "One plate for each chapter, as long as it lasted, farther right where you were better off."
-                : "One plate for each chapter, as long as it lasted, higher where you were better off.";
+        public string Sentence => !Ready ? LifeDesk.Past == null ? "" : "Your chapters: not told."
+            : "One plate for each chapter, " + Lasted() +
+              (!Levels ? "." : ScreenLayout.IsPortrait ? ", farther right where you were better off." : ", higher where you were better off.");
+
+        /// <summary>A chapter whose end is not told has no length to show.</summary>
+        static string Lasted() => LifeDesk.Past.Timeline.Exists(c => c.EndYear == null) ? "as long as is told" : "as long as it lasted";
 
         public string Small => !Ready ? "" : !Levels ? "How well off you were then is not told."
-            : ScreenLayout.IsPortrait
-                ? "How far right is judged, not counted."
-                : "The heights are judged, not counted.";
+            : (ScreenLayout.IsPortrait ? "How far right is judged, not counted." : "The heights are judged, not counted.") +
+              (LifeDesk.Past.Timeline.Exists(c => c.EconomicLevel == null) ? " Grey: not told." : "");
 
         public string[] Dates => null;
 
@@ -461,17 +462,19 @@ namespace Why.Personal
             // a title that is marked lies over no other
             int top = picked >= 0 ? picked : hover;
             if (top < 0) return;
-            RectTransform mine = chapters[top].Title.rectTransform;
             for (int i = 0; i < chapters.Count; i++)
             {
-                if (i != top && chapters[i].Title.enabled && Meet(mine, chapters[i].Title.rectTransform)) chapters[i].Title.enabled = false;
+                if (i != top && chapters[i].Title.enabled && Meet(chapters[top].Title, chapters[i].Title)) chapters[i].Title.enabled = false;
             }
         }
 
-        static bool Meet(RectTransform a, RectTransform b)
+        /// <summary>Whether the words of two titles lie over each other: a box is as broad as its plate, its words often far narrower.</summary>
+        static bool Meet(TextMeshProUGUI a, TextMeshProUGUI b)
         {
-            Vector2 d = a.anchoredPosition - b.anchoredPosition;
-            return Mathf.Abs(d.x) < (a.sizeDelta.x + b.sizeDelta.x) * 0.5f && d.y < b.sizeDelta.y && -d.y < a.sizeDelta.y;
+            RectTransform at = a.rectTransform, bt = b.rectTransform;
+            Vector2 d = at.anchoredPosition - bt.anchoredPosition;
+            float broad = HudKit.Measure(a, a.text, at.sizeDelta.x).x + HudKit.Measure(b, b.text, bt.sizeDelta.x).x;
+            return Mathf.Abs(d.x) < broad * 0.5f && d.y < bt.sizeDelta.y && -d.y < at.sizeDelta.y;
         }
 
         /// <summary>Below the head: beside each plate its years and its title, pushed apart where the plates are short.</summary>

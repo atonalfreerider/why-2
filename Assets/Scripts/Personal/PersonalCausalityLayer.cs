@@ -206,8 +206,8 @@ namespace Why.Personal
                 else high[i] = before ?? after ?? .5f;
             }
 
-            // it starts low where the first chapter says how high it stood, else level with what follows
-            born = n == 0 ? now ?? .5f : p.Timeline[0].EconomicLevel.HasValue ? .2f : high[0];
+            // nobody tells how a life began: the line starts level with what follows
+            born = n == 0 ? now ?? .5f : high[0];
             today = now ?? (n > 0 ? high[n - 1] : .5f);
         }
 
@@ -242,7 +242,10 @@ namespace Why.Personal
             }
             string year = p.Identity.BirthYear.HasValue ? "BORN " + p.Identity.BirthYear.Value.ToString(Ci) : "BORN: not told";
             string name = p.Identity.DisplayName.Length > 0 ? "\n" + p.Identity.DisplayName : "";
-            Label($"<b>{year}</b>{name}", birthPos + new Vector3(0, 3.2f, -2f), .28f, White, true);
+            // where the first chapter lies close to the start, the words of the birth go under the point and leave it its room
+            int now = Math.Max(PersonalProfile.ThisYear, p.Financial.Year ?? 0), start = Start(p, now);
+            bool close = p.Timeline.Count > 0 && Middle(p.Timeline[0]) - start < (now - start) / 8f;
+            Label($"<b>{year}</b>{name}", birthPos + new Vector3(0, close ? -3.2f : 3.2f, -2f), .28f, White, true);
         }
 
         // ------------------------------------------------------------------ 2. 5-Tier Economic Topology & Quintile Rungs
@@ -278,7 +281,9 @@ namespace Why.Personal
             // Quintile elevation ruler at the Present Crest (2026)
             string[] quintiles = { "Bottom 20%", "Lower-Mid", "Middle 20%", "Upper-Mid", "Top 20%", "Top 1%" };
             float[] qVals = { .10f, .30f, .50f, .70f, .88f, .99f };
-            for (int q = 0; q < quintiles.Length; q++)
+            // the ruler only where something is told that it could measure
+            bool told = p.Financial.IncomePercentile.HasValue || p.Timeline.Exists(c => c.EconomicLevel.HasValue);
+            for (int q = 0; told && q < quintiles.Length; q++)
             {
                 float y = EconY(qVals[q]);
                 lines.AddSegment(new Vector3(PresentX, y, -12f), new Vector3(PresentX, y, 12f), White.WithAlpha(.16f), 1f, 0, 0);
@@ -294,11 +299,21 @@ namespace Why.Personal
 
         // ------------------------------------------------------------------ 3. Life Timeline, Happiness & Calendar Pulse
 
+        /// <summary>
+        /// The year the drawing begins: the birth where it is told, else some years before the first chapter; no word says when that is.
+        /// </summary>
+        static int Start(PersonalProfile p, int now)
+        {
+            if (p.Identity.BirthYear.HasValue) return p.Identity.BirthYear.Value;
+            if (p.Timeline.Count == 0) return now - 30;
+            int first = p.Timeline[0].Year;
+            return first - Math.Max(5, (now - first) / 6);
+        }
+
         void BuildLifeTimelineAndCalendar(LineMeshBuilder lines, LineMeshBuilder glow, PacketMeshBuilder packets, PersonalProfile p)
         {
-            int now = Math.Max(2026, p.Financial.Year ?? 2026);
-            // without a birth year the drawing begins a year before the first chapter; no word says when that is
-            int birth = p.Identity.BirthYear ?? (p.Timeline.Count > 0 ? p.Timeline[0].Year - 1 : now - 30);
+            int now = Math.Max(PersonalProfile.ThisYear, p.Financial.Year ?? 0);
+            int birth = Start(p, now);
             float YearX(double yr) => Mathf.Lerp(BirthX, PresentX, Mathf.Clamp01((float)((yr - birth) / Math.Max(1.0, now - birth))));
 
             // Calendar activity bars along floor (Z = +10)
@@ -328,7 +343,7 @@ namespace Why.Personal
             Color lineCol = levels ? Gold : Steel;
 
             Vector3 startP = new Vector3(BirthX, EconY(born), 0f);
-            econPts.Add(new LinePoint(startP, lineCol.WithAlpha(.75f), 3.4f, .06f, 1.2f));
+            econPts.Add(new LinePoint(startP, Steel.WithAlpha(.75f), 3.4f, .06f, 1.2f));
             pktPts.Add(startP);
 
             var nodePositions = new List<Vector3>();
@@ -396,22 +411,32 @@ namespace Why.Personal
             if (p.Financial.NetWorth is double worth) money.Add("NW " + PersonLife.Money(worth));
             string you = string.Join(" · ", money);
             if (p.Financial.MonthlyTargetBurn is double burn) you += (you.Length > 0 ? "\n" : "") + $"Target ${burn:N0}/mo";
-            Label($"<b>YOU · 2026</b>\n{(you.Length > 0 ? you : "Money: not told")}", nowPos + new Vector3(-2.5f, ranked ? 4.2f : 9f, -3.5f), .24f, White, true);
+            if (you.Length == 0)
+            {
+                List<string> other = PersonalPanel.OtherMoney(p.Financial);
+                you = other.Count == 0 ? "Money: not told"
+                    : "Income, worth and cost: not told\n" + string.Join(" · ", other.GetRange(0, Math.Min(3, other.Count)));
+            }
+
+            Label($"<b>YOU · 2026</b>\n{you}", nowPos + new Vector3(-2.5f, ranked ? 4.2f : 9f, -3.5f), .24f, White, true);
 
             // Fear (ice push back/down) vs Desire (rose pull forward/up) arrows at the present crest, where told
             if (p.Motives.FearShare is float fear)
             {
                 Vector3 fearEnd = nowPos + new Vector3(-6.5f * fear - 1.5f, -3.5f * fear, -4f);
                 DrawArc(glow, nowPos, fearEnd, Ice, 2.6f, 1.2f);
-                Label($"FEAR ({Mathf.RoundToInt(fear * 100)}%)\nmove away from obligation/trap", fearEnd + Vector3.down * 1.4f, .19f, Ice, true);
+                Label($"FEAR ({Mathf.RoundToInt(fear * 100)}%)" + Named(p.Motives.DominantFears), fearEnd + Vector3.down * 1.4f, .19f, Ice, true);
             }
             if (p.Motives.DesireShare is float wish)
             {
                 Vector3 desireEnd = nowPos + new Vector3(7.5f * wish + 1.5f, 4.5f * wish, 4f);
                 DrawArc(glow, nowPos, desireEnd, Rose, 2.6f, 1.4f);
-                Label($"DESIRE ({Mathf.RoundToInt(wish * 100)}%)\nmove toward autonomy & value capture", desireEnd + Vector3.up * 1.4f, .19f, Rose, true);
+                Label($"DESIRE ({Mathf.RoundToInt(wish * 100)}%)" + Named(p.Motives.DominantDesires), desireEnd + Vector3.up * 1.4f, .19f, Rose, true);
             }
         }
+
+        /// <summary>The first fear or wish the file names, under its arrow; no word where it names none.</summary>
+        static string Named(List<string> all) => all.Count == 0 ? "" : "\n" + PersonalProfile.Words(all[0], 44);
 
         // ------------------------------------------------------------------ 4. Economic Rivers & 2026-2027 Predictive Cones
 
@@ -454,7 +479,8 @@ namespace Why.Personal
                 if (low.HasValue && most.HasValue) said.Add($"${low:0.#}K–${most:0.#}K/mo");
                 else if (low.HasValue) said.Add($"from ${low:0.#}K/mo");
                 else if (most.HasValue) said.Add($"up to ${most:0.#}K/mo");
-                string title = rv.Judged() ? $"<b>#{i + 1} {shortName}</b>" : $"<b>{shortName}</b>";
+                int rank = p.WayRank(rv);
+                string title = rank > 0 ? $"<b>#{rank} {shortName}</b>" : $"<b>{shortName}</b>";
                 if (said.Count > 0) title += $"\n<size=80%>{string.Join(" · ", said)}</size>";
                 Label(title, riverEnd + new Vector3(1.5f, 1.5f, 0f), .19f, Color.Lerp(rc, White, .35f), true);
             }

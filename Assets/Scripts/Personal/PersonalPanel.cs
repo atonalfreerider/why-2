@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Text;
+using System.Text.RegularExpressions;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -35,6 +36,8 @@ namespace Why.Personal
         readonly TextMeshProUGUI[] tabLabels = new TextMeshProUGUI[5];
 
         int activeTab; // 0 Overview, 1 Decisions, 2 Rivers, 3 Timeline, 4 Narrate/Load
+        /// <summary>The profile the boxes were last filled from: what is typed stays until another one comes.</summary>
+        PersonalProfile filledFrom;
         bool expanded = true;
 
         Canvas canvas;
@@ -161,7 +164,8 @@ namespace Why.Personal
 
             badgeText.text = p.IsSample
                 ? "<color=#E6A23C>● FICTIONAL SAMPLE PROFILE</color>  <color=#8EA0B5>(" +
-                  (p.Unreadable ? "your profile.json could not be read" : "no ~/.why-personal/profile.json found") + ")</color>"
+                  (p.Unreadable ? "your profile.json could not be read" : p.NotFound ? "no ~/.why-personal/profile.json found" : "made up, not yours") +
+                  ")</color>"
                 : "<color=#38D98A>● OFFLINE PRIVATE PROFILE</color>  <color=#8EA0B5>(local only · gitignored · never in Git)</color>";
 
             if (activeTab == 0) bodyText.text = OverviewText(p);
@@ -197,7 +201,11 @@ namespace Why.Personal
               .Append(who.Age.HasValue ? "age " + who.Age.Value.ToString(Ci) : who.BirthYear.HasValue ? "born " + who.BirthYear.Value.ToString(Ci) : "age " + NotTold);
             if (who.Location.Length > 0) sb.Append(" · ").Append(who.Location);
             sb.Append('\n');
-            if (who.Bio.Length > 0) sb.Append("<color=#9AB0C8>").Append(who.Bio).Append("</color>\n");
+            if (who.Bio.Length > 0)
+            {
+                string shown = PersonalProfile.Words(who.Bio, 340);
+                sb.Append("<color=#9AB0C8>").Append(shown).Append(shown.Length < who.Bio.Length ? "..." : "").Append("</color>\n");
+            }
             sb.Append('\n');
 
             // a group in which nothing is told is one line
@@ -209,6 +217,8 @@ namespace Why.Personal
                   .Append(" · Happiness ").Append(Or(ahead.HappinessScore, of))
                   .Append(" · Autonomy ").Append(Or(ahead.AutonomyScore, of)).Append('\n');
             }
+            else if (ahead.ProsperityScore is float prosperity)
+                sb.Append("• Scores: Prosperity <b>").Append(prosperity.ToString("0", Ci)).Append("/100</b>\n");
             else sb.Append("Scores: not told.\n");
 
             PersonalProfile.FinancialInfo money = p.Financial;
@@ -221,7 +231,13 @@ namespace Why.Personal
                   .Append(" · Target Burn ").Append(money.MonthlyTargetBurn.HasValue ? "<b>" + Dollars(money.MonthlyTargetBurn.Value) + "/mo</b>" : NotTold)
                   .Append('\n');
             }
-            else sb.Append("Money: not told.\n");
+            else
+            {
+                // never "not told" over money the file does tell of
+                List<string> other = OtherMoney(money);
+                if (other.Count == 0) sb.Append("Money: not told.\n");
+                else sb.Append("Income, worth and monthly cost: not told.\n• Money: ").Append(string.Join(" · ", other)).Append('\n');
+            }
 
             PersonalProfile.FameInfo reach = p.Fame;
             if (reach.Followers.HasValue || reach.Mutuals.HasValue || reach.CloudOverlapCount.HasValue || reach.FameTierId.Length > 0)
@@ -233,11 +249,17 @@ namespace Why.Personal
                 if (reach.CloudOverlapCount.HasValue) sb.Append(" · <b>").Append(reach.CloudOverlapCount.Value).Append("</b> global cloud bridges");
                 sb.Append('\n');
             }
-            else sb.Append("Reach: not told.\n");
+            else
+            {
+                List<string> other = OtherReach(reach);
+                if (other.Count == 0) sb.Append("Reach: not told.\n");
+                else sb.Append("Followers: not told.\n• Reach: ").Append(string.Join(" · ", other)).Append('\n');
+            }
 
             if (p.Motives.CoreTension.Length > 0)
                 sb.Append("\n<b>CORE CAUSAL TENSION</b>\n").Append(p.Motives.CoreTension).Append('\n');
             else if (!p.Motives.Told) sb.Append("What you fear and want: not told.\n");
+            else AppendMotives(sb, p.Motives);
 
             if (ahead.FameVsHappinessNote.Length > 0)
                 sb.Append("\n<b>FAME vs. HAPPINESS</b>\n<color=#B8D4E8>").Append(ahead.FameVsHappinessNote).Append("</color>\n");
@@ -260,6 +282,52 @@ namespace Why.Personal
             if (ahead.MacroSummary.Length > 0)
                 sb.Append("\n<size=85%><color=#7C8FA6>").Append(ahead.MacroSummary).Append("</color></size>");
             return sb.ToString();
+        }
+
+        /// <summary>What is told of money beside income, net worth and monthly cost.</summary>
+        internal static List<string> OtherMoney(PersonalProfile.FinancialInfo money)
+        {
+            var said = new List<string>();
+            if (money.LiquidAssets is double liquid) said.Add("liquid " + PersonLife.Money(liquid));
+            if (money.Debt is double debt) said.Add("debt " + PersonLife.Money(debt));
+            if (money.RunwayMonths is float runway) said.Add("runway " + runway.ToString("0.#", Ci) + " months");
+            if (money.WealthPercentile is float wealth) said.Add("wealth " + Mathf.RoundToInt(wealth * 100) + "%ile");
+            if (money.FinancialAutonomy is float free) said.Add("financial autonomy " + Percent(free));
+            if (money.MonthlySocialBudget is double social) said.Add("social budget " + Dollars(social) + "/mo");
+            if (money.LivingSituation.Length > 0) said.Add(money.LivingSituation);
+            return said;
+        }
+
+        /// <summary>What is told of reach where neither followers, mutuals, cloud bridges nor a tier are.</summary>
+        static List<string> OtherReach(PersonalProfile.FameInfo reach)
+        {
+            var said = new List<string>();
+            if (reach.Handle.Length > 0) said.Add("@" + reach.Handle.TrimStart('@'));
+            if (reach.Following.HasValue) said.Add("follows " + reach.Following.Value.ToString("N0", Ci));
+            if (reach.SecondDegreeReach.HasValue) said.Add(reach.SecondDegreeReach.Value.ToString("N0", Ci) + " at second degree");
+            if (reach.Communities.HasValue) said.Add("communities: " + reach.Communities.Value.ToString("N0", Ci));
+            if (reach.DmThreads.HasValue) said.Add("message threads: " + reach.DmThreads.Value.ToString("N0", Ci));
+            if (reach.InteractionEvents.HasValue) said.Add("interactions: " + reach.InteractionEvents.Value.ToString("N0", Ci));
+            if (reach.FamePercentileInCloud is float fame) said.Add("fame " + Mathf.RoundToInt(fame * 100) + "%ile");
+            if (reach.TopTies.Count > 0) said.Add("closest ties: " + reach.TopTies.Count);
+            if (reach.CloudBridges.Count > 0) said.Add("cloud bridges: " + reach.CloudBridges.Count);
+            return said;
+        }
+
+        /// <summary>Fears and wishes told without a sentence on the tension between them.</summary>
+        static void AppendMotives(StringBuilder sb, PersonalProfile.MotivesInfo mind)
+        {
+            sb.Append("\n<b>WHAT YOU FEAR AND WANT</b>\n");
+            var said = new List<string>();
+            if (mind.FearShare is float fear) said.Add("Fear " + Percent(fear));
+            if (mind.DesireShare is float wish) said.Add("Wish " + Percent(wish));
+            if (mind.Reason is float reason) said.Add("Reason " + Percent(reason));
+            if (mind.Agency is float agency) said.Add("Agency " + Percent(agency));
+            if (mind.Cooperation is float together) said.Add("Cooperation " + Percent(together));
+            if (mind.AutonomyDesire is float own) said.Add("Wish for autonomy " + Percent(own));
+            if (said.Count > 0) sb.Append(string.Join(" · ", said)).Append('\n');
+            if (mind.DominantFears.Count > 0) sb.Append("• Fear: ").Append(string.Join(", ", mind.DominantFears)).Append('\n');
+            if (mind.DominantDesires.Count > 0) sb.Append("• Wish: ").Append(string.Join(", ", mind.DominantDesires)).Append('\n');
         }
 
         public static string DecisionsText(PersonalProfile p)
@@ -298,14 +366,15 @@ namespace Why.Personal
             if (p.Rivers.Count == 0) return NothingWorkedOut;
             var sb = new StringBuilder(1400);
             sb.Append("<b>Ways to earn</b>\n");
-            if (p.Rivers.Exists(r => r.Judged())) sb.Append(ScoredByJev);
+            if (p.Rivers.Exists(r => r.Scored())) sb.Append(ScoredByJev);
             sb.Append('\n');
             var parts = new List<string>();
             for (int i = 0; i < Math.Min(8, p.Rivers.Count); i++)
             {
                 PersonalProfile.EconomicRiver r = p.Rivers[i];
                 sb.Append("<b>");
-                if (r.Judged()) sb.Append(i + 1).Append(". ");
+                int rank = p.WayRank(r);
+                if (rank > 0) sb.Append(rank).Append(". ");
                 sb.Append(r.Name).Append("</b>\n");
 
                 var meta = new StringBuilder();
@@ -438,35 +507,73 @@ namespace Why.Personal
         /// <summary>A number in its box; the box of one that is not told stays empty.</summary>
         static string Box(double? v) => v.HasValue ? Math.Round(v.Value).ToString("0", Ci) : "";
 
-        /// <summary>What was typed into a box as a number, also as "$95,000"; nothing where it is empty or no number.</summary>
-        static double? Typed(TMP_InputField box) =>
-            double.TryParse(box.text.Replace("$", ""), NumberStyles.Float | NumberStyles.AllowThousands, Ci, out double v) && !double.IsNaN(v) &&
-            !double.IsInfinity(v) ? v : (double?)null;
+        /// <summary>
+        /// A number as somebody types it: "95000", "$95,000", "95k", "1.2m". Null where it is empty, and where it cannot be read for sure
+        /// ("1,2m" and "95.000" mean other things elsewhere).
+        /// </summary>
+        public static double? ReadNumber(string typed)
+        {
+            string text = (typed ?? "").Replace("$", "").Replace(" ", "");
+            double times = 1;
+            if (text.EndsWith("k", StringComparison.OrdinalIgnoreCase)) times = 1e3;
+            else if (text.EndsWith("m", StringComparison.OrdinalIgnoreCase)) times = 1e6;
+            if (times > 1) text = text.Substring(0, text.Length - 1);
+            if (!Regex.IsMatch(text, @"^-?(\d{1,3}(,\d{3})+|\d+)(\.\d+)?$") || times == 1 && Regex.IsMatch(text, @"\.\d{3}$")) return null;
+            return double.TryParse(text, NumberStyles.Float | NumberStyles.AllowThousands, Ci, out double v) && !double.IsInfinity(v)
+                ? v * times : (double?)null;
+        }
 
-        /// <summary>The same for what cannot lie below nothing: a net worth may.</summary>
-        static double? Amount(TMP_InputField box) => Typed(box) is double v ? Math.Max(0, v) : (double?)null;
+        /// <summary>
+        /// What the six boxes and the story show for a profile, in their order on the tab: all empty for the made-up person, whose numbers
+        /// must never become somebody's own.
+        /// </summary>
+        public static string[] BoxTexts(PersonalProfile p) => p.IsSample
+            ? new[] { "", "", "", "", "", "", "" }
+            : new[]
+            {
+                p.Identity.DisplayName, p.Identity.BirthYear?.ToString(Ci) ?? "", Box(p.Financial.AnnualIncome), Box(p.Financial.NetWorth),
+                Box(p.Financial.MonthlyTargetBurn), Box(p.Fame.Followers), p.Identity.Bio,
+            };
 
         void PopulateNarrateFields(PersonalProfile p)
         {
-            if (nameInput == null) return;
-            nameInput.text = p.Identity.DisplayName;
-            birthInput.text = p.Identity.BirthYear?.ToString(Ci) ?? "";
-            incomeInput.text = Box(p.Financial.AnnualIncome);
-            netWorthInput.text = Box(p.Financial.NetWorth);
-            burnInput.text = Box(p.Financial.MonthlyTargetBurn);
-            followersInput.text = Box(p.Fame.Followers);
-            if (string.IsNullOrEmpty(narrativeInput.text)) narrativeInput.text = p.Identity.Bio;
+            if (nameInput == null || p == filledFrom) return;
+            filledFrom = p;
+            TMP_InputField[] boxes = { nameInput, birthInput, incomeInput, netWorthInput, burnInput, followersInput, narrativeInput };
+            string[] texts = BoxTexts(p);
+            for (int i = 0; i < boxes.Length; i++) boxes[i].text = texts[i];
             if (!p.IsSample && Path.IsPathRooted(p.SourcePath) && File.Exists(p.SourcePath)) pathInput.text = p.SourcePath;
         }
 
         void ApplyLiveNarrative()
         {
-            int? birth = int.TryParse(birthInput.text, NumberStyles.Integer, Ci, out int year) ? year : (int?)null;
-            PersonalProfile p = PersonalProfile.BuildFromNarrative(nameInput.text, birth, Amount(incomeInput), Typed(netWorthInput),
-                Amount(burnInput), Amount(followersInput), narrativeInput.text);
+            var unread = new List<string>();
+            // what cannot be read is named, and stays in its box
+            double? Read(TMP_InputField box, string name, bool below = false)
+            {
+                if (box.text.Trim().Length == 0) return null;
+                double? v = ReadNumber(box.text);
+                if (v == null || v < 0 && !below) unread.Add(name);
+                return below || v >= 0 ? v : null;
+            }
+
+            int? birth = null;
+            if (birthInput.text.Trim().Length > 0)
+            {
+                if (int.TryParse(birthInput.text, NumberStyles.Integer, Ci, out int year) && year >= 1900 && year <= PersonalProfile.ThisYear)
+                    birth = year;
+                else unread.Add("Birth Year");
+            }
+
+            PersonalProfile p = PersonalProfile.BuildFromNarrative(nameInput.text, birth, Read(incomeInput, "Annual Income"),
+                Read(netWorthInput, "Net Worth", true), Read(burnInput, "Monthly Target"), Read(followersInput, "Social Followers"),
+                narrativeInput.text);
+            // the boxes keep what was typed into them
+            filledFrom = p;
             PersonalCausalityLayer.Instance?.SetProfile(p);
             string whose = p.Identity.DisplayName.Length > 0 ? $"'{p.Identity.DisplayName}'" : "your story";
-            statusText.text = $"Mapped {whose} ({p.Timeline.Count} chapters) into 3D!" + Elsewhere();
+            statusText.text = $"Mapped {whose} ({p.Timeline.Count} chapters) into 3D!" +
+                              (unread.Count > 0 ? " Not read: " + string.Join(", ", unread) + "." : "") + Elsewhere();
             SelectTab(0);
         }
 
@@ -478,7 +585,8 @@ namespace Why.Personal
             {
                 // the field's made-up default of a picture run is no path
                 string saved = PersonalProfile.SaveOffline(p, pathInput != null && !PersonalProfile.Pictured ? pathInput.text : null, out string kept);
-                statusText.text = "Saved: " + saved + (kept == null ? "" : ". The file that lay there is kept beside it: " + Path.GetFileName(kept));
+                statusText.text = "Saved: " + saved + (kept == null ? "" : ". The file that lay there is kept beside it: " + Path.GetFileName(kept) +
+                                  (p.Typed ? ". The new one holds only the boxes and the story." : ""));
             }
             catch (Exception e)
             {

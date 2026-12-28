@@ -34,6 +34,9 @@ namespace Why.Personal
         public const string SchemaVersionCurrent = "1.0";
         static readonly CultureInfo Ci = CultureInfo.InvariantCulture;
 
+        /// <summary>The year the scene calls today: no chapter and no birth lies after it.</summary>
+        public const int ThisYear = 2026;
+
         public string SchemaVersion = SchemaVersionCurrent;
         public string GeneratedAt = "";
         public bool IsSample;
@@ -42,6 +45,15 @@ namespace Why.Personal
 
         /// <summary>An own file was there and could not be read, and this is shown in its place.</summary>
         public bool Unreadable;
+
+        /// <summary>An own file was looked for and none lay anywhere.</summary>
+        public bool NotFound;
+
+        /// <summary>The file it was read from, whole, so that saving loses nothing of it; null for what was typed in the scene.</summary>
+        JObject source;
+
+        /// <summary>It was typed in the scene: a saved file holds only that.</summary>
+        public bool Typed => source == null;
 
         public IdentityInfo Identity = new IdentityInfo();
         public FinancialInfo Financial = new FinancialInfo();
@@ -143,7 +155,23 @@ namespace Why.Personal
             public float? JevConfidence, JevCashViability, JevParetoUpside, JevAutonomyFit, JevCompositeScore;
 
             /// <summary>The file holds something Jev said of it.</summary>
-            public bool Judged() => JevVerdict.Length > 0 || JevCashViability.HasValue || JevParetoUpside.HasValue || JevAutonomyFit.HasValue || JevCompositeScore.HasValue;
+            public bool Judged() => JevVerdict.Length > 0 || Scored();
+
+            /// <summary>The file holds a score of Jev's for it: a verdict alone is none.</summary>
+            public bool Scored() => JevCashViability.HasValue || JevParetoUpside.HasValue || JevAutonomyFit.HasValue || JevCompositeScore.HasValue;
+        }
+
+        /// <summary>The place of a way among those with a composite score, from 1; 0 for one without: the order of a file is no rank.</summary>
+        public int WayRank(EconomicRiver way)
+        {
+            if (!(way.JevCompositeScore is float mine)) return 0;
+            int rank = 1, at = Rivers.IndexOf(way);
+            for (int i = 0; i < Rivers.Count; i++)
+            {
+                if (Rivers[i].JevCompositeScore is float other && (other > mine || other == mine && i < at)) rank++;
+            }
+
+            return rank;
         }
 
         public sealed class StrategicDecision
@@ -241,6 +269,7 @@ namespace Why.Personal
 
             PersonalProfile p = Parse(sample) ?? new PersonalProfile();
             p.Unreadable = unreadable;
+            p.NotFound = !unreadable && paths.Length > 0;
             p.IsSample = true;
             p.SourcePath = "Resources/" + SampleResourcePath + " (fictional sample)";
             return p;
@@ -273,6 +302,7 @@ namespace Why.Personal
                 if (p != null)
                 {
                     p.IsSample = true;
+                    p.NotFound = !forceSample && !Pictured;
                     p.SourcePath = "Resources/" + SampleResourcePath + " (fictional sample)";
                     return p;
                 }
@@ -307,9 +337,19 @@ namespace Why.Personal
         public static PersonalProfile Parse(string json)
         {
             if (string.IsNullOrWhiteSpace(json)) return null;
-            JObject root = JObject.Parse(json);
+            JObject root;
+            // dates stay the words the file has, so that saving writes them as they were
+            using (var reader = new JsonTextReader(new StringReader(json)) { DateParseHandling = DateParseHandling.None })
+            {
+                root = JObject.Load(reader);
+                while (reader.Read())
+                {
+                }
+            }
+
             var p = new PersonalProfile
             {
+                source = root,
                 SchemaVersion = (string)root["schemaVersion"] ?? SchemaVersionCurrent,
                 GeneratedAt = Str(root["generatedAt"]),
                 IsSample = (bool?)root["isSample"] ?? false,
@@ -537,12 +577,17 @@ namespace Why.Personal
             if (fed.Length > 0) parts.Add("Fed " + fed);
             if (mortgage.HasValue) parts.Add($"30-yr Mortgage {mortgage.Value:0.00}%");
             if (tariff.HasValue) parts.Add($"Tariffs {tariff.Value:0.0}%");
-            return parts.Count == 0 ? "" : "Late-Nov 2026 Frontier · " + string.Join(" · ", parts);
+            if (parts.Count == 0) return "";
+            // the day of these numbers, where the file says it
+            string day = DateTime.TryParseExact(Str(mc["asOf"]), "yyyy-MM-dd", Ci, DateTimeStyles.None, out DateTime asOf)
+                ? "As of " + asOf.ToString("d MMMM yyyy", Ci) + " · " : "";
+            return day + string.Join(" · ", parts);
         }
 
         /// <summary>
         /// A profile from what was typed in the scene, and nothing more: name, birth year, income, worth, monthly cost, followers, and one
         /// chapter for each year the story names, under the first words about it. An empty box stays not told; nothing is worked out here.
+        /// No end of a chapter is told, so none is written.
         /// </summary>
         public static PersonalProfile BuildFromNarrative(string displayName, int? birthYear, double? annualIncome, double? netWorth,
             double? monthlyTargetBurn, double? followers, string rawNarrative)
@@ -558,8 +603,9 @@ namespace Why.Personal
                 PrivacyNote = "Created locally in-scene. Save offline to ~/.why-personal/profile.json (never committed to Git)."
             };
             p.Identity.DisplayName = (displayName ?? "").Trim();
-            if (birthYear >= 1935 && birthYear <= 2008) p.Identity.BirthYear = birthYear;
-            p.Identity.Bio = cleaned.Length > 340 ? cleaned.Substring(0, 340) + "..." : cleaned;
+            if (birthYear >= 1900 && birthYear <= ThisYear) p.Identity.BirthYear = birthYear;
+            // the whole story: it is shortened only where it is shown
+            p.Identity.Bio = cleaned;
             p.Financial.AnnualIncome = annualIncome;
             p.Financial.NetWorth = netWorth;
             p.Financial.MonthlyTargetBurn = monthlyTargetBurn;
@@ -567,7 +613,12 @@ namespace Why.Personal
 
             // where the words about each year begin: at its own clause ("... and in 2019 i ..."), else at a whole word at most 45 letters
             // before it, but never before the year or the sentence that came before
-            MatchCollection years = Regex.Matches(cleaned, @"\b(19[5-9]\d|20[0-2]\d)\b");
+            var years = new List<Match>();
+            foreach (Match m in Regex.Matches(cleaned, @"\b(19\d\d|20[0-2]\d)\b"))
+            {
+                if (IsYear(cleaned, m)) years.Add(m);
+            }
+
             var starts = new int[years.Count];
             for (int i = 0; i < years.Count; i++)
             {
@@ -590,22 +641,33 @@ namespace Why.Personal
             for (int i = 0; i < years.Count; i++)
             {
                 int yr = int.Parse(years[i].Value, Ci);
-                if (yr < p.Identity.BirthYear + 12 || yr > 2026 || !seenYears.Add(yr)) continue;
+                if (yr < p.Identity.BirthYear || yr > ThisYear || !seenYears.Add(yr)) continue;
                 // its own words end where those of another year begin
                 int next = i + 1;
                 while (next < years.Count && years[next].Value == years[i].Value) next++;
                 int end = next < years.Count ? starts[next] : cleaned.Length;
                 string own = Regex.Replace(cleaned.Substring(starts[i], end - starts[i]).Trim(), @"[\s,;]*\b(?:and|then|but|so)$", "", RegexOptions.IgnoreCase);
                 string snippet = Words(own.TrimEnd(' ', ',', ';'), 180);
-                p.Timeline.Add(new LifeChapter { Year = yr, EndYear = yr, Title = Words(snippet, 44), Category = "milestone", Summary = snippet });
+                p.Timeline.Add(new LifeChapter { Year = yr, Title = Words(snippet, 44), Category = "milestone", Summary = snippet });
             }
 
             p.Timeline.Sort((a, b) => a.Year.CompareTo(b.Year));
             return p;
         }
 
+        /// <summary>A number of four places that stands for a year, not for money, followers, people or a house in a street.</summary>
+        static bool IsYear(string text, Match m)
+        {
+            string before = text.Substring(0, m.Index).TrimEnd(), after = text.Substring(m.Index + m.Length);
+            if (before.EndsWith("$") || before.EndsWith("£") || before.EndsWith("€")) return false;
+            if (Regex.IsMatch(after, @"^\s?(?:[$£€](?!\s?\d)|(?:dollars?|euros?|pounds?|bucks|usd|eur|gbp)\b)", RegexOptions.IgnoreCase)) return false;
+            // "in 2012 people left" is a year, "had 2000 followers" is not
+            if (Regex.IsMatch(before, @"\b(?:in|since|during|until|till|year)$", RegexOptions.IgnoreCase)) return true;
+            return !Regex.IsMatch(after, @"^\s+(?:(?i:followers|subscribers|people|(?:a|per)\s+(?:day|week|month|year))\b|(?:[A-Z]\w*\s+){0,2}(?:Street|Road|Avenue|Lane)\b)");
+        }
+
         /// <summary>The first words of a text, at most so many letters, cut at a word.</summary>
-        static string Words(string text, int most)
+        internal static string Words(string text, int most)
         {
             if (text.Length <= most) return text;
             int cut = text.LastIndexOf(' ', most);
@@ -632,7 +694,8 @@ namespace Why.Personal
         /// <summary>
         /// Saves a profile strictly to an offline local path (defaults to <c>~/.why-personal/profile.json</c> outside Git). A file that
         /// lies there is kept beside it, as <paramref name="kept"/> says (null: none lay there); where it may not be saved, it throws and
-        /// says why. What is not told is not written.
+        /// says why. A profile read from a file is written as that file was, also what this app does not know; nothing in the app changes a
+        /// loaded one. What is not told is not written.
         /// </summary>
         public static string SaveOffline(PersonalProfile p, string path = null) => SaveOffline(p, path, out _);
 
@@ -648,7 +711,24 @@ namespace Why.Personal
                 kept = dst + ".before-" + DateTime.Now.ToString("yyyyMMdd-HHmmss-fff", Ci);
                 File.Copy(dst, kept, false);
             }
-            var root = new JObject
+            JObject root;
+            if (p.source != null)
+            {
+                root = (JObject)p.source.DeepClone();
+                if (root["schemaVersion"] == null) root.AddFirst(new JProperty("schemaVersion", SchemaVersionCurrent));
+                root["isSample"] = false;
+            }
+            else root = Written(p);
+
+            Prune(root);
+            File.WriteAllText(dst, root.ToString(Formatting.Indented) + "\n");
+            p.SourcePath = dst;
+            return dst;
+        }
+
+        /// <summary>The file of a profile that was typed in the scene.</summary>
+        static JObject Written(PersonalProfile p) =>
+            new JObject
             {
                 ["schemaVersion"] = SchemaVersionCurrent,
                 ["generatedAt"] = DateTime.UtcNow.ToString("yyyy-MM-dd", Ci),
@@ -719,11 +799,6 @@ namespace Why.Personal
                     ["scenarioPaths"] = JArray.FromObject(p.Intelligence.Scenarios, new JsonSerializer { ContractResolver = new Newtonsoft.Json.Serialization.CamelCasePropertyNamesContractResolver() }),
                 },
             };
-            Prune(root);
-            File.WriteAllText(dst, root.ToString(Formatting.Indented) + "\n");
-            p.SourcePath = dst;
-            return dst;
-        }
 
         /// <summary>Takes out what says nothing: nulls, empty words, empty lists and groups.</summary>
         static void Prune(JToken token)

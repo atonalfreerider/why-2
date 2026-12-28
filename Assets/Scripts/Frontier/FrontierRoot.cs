@@ -186,6 +186,8 @@ namespace Why.Frontier
             jumped = false;
             liftWas = crowdHome = float.NaN;
             Here = false;
+            shape = ScreenLayout.OrientationVersion;
+            reshaping = null;
             Shader.SetGlobalFloat(BackId, 0);
             FocusTile = -1;
             FrontierView.Set();
@@ -457,7 +459,7 @@ namespace Why.Frontier
             bool own = root.CurrentPreset != null && root.CurrentPreset.Id == View;
             // a turned window: until the camera has arrived where the new shape is seen from, it stands as for the old one (upright, far off
             // to leave a card room). The present does not go for that, and what is picked stays; come by the wheel, one is not flown out
-            if (turned && Here) reshaping = root.CurrentPreset;
+            if (turned && Here && !root.Leaves) reshaping = root.CurrentPreset;
             else if (!rig.Flying) reshaping = null;
             if (reshaping != null && reshaping == root.CurrentPreset) return true;
             if (own && rig.Flying) return true;

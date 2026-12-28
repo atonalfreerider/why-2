@@ -261,8 +261,9 @@ namespace Why.Personal
                 Tag tag = tags[w];
                 float x = Mathf.Min(tag.Place.x, size.x - tag.Rect.sizeDelta.x - 14);
                 tag.Rect.anchoredPosition = new Vector2(Mathf.Round(x), Mathf.Round(tag.Place.y));
-                // a line from the road's end only where the name was pushed away from it: beside a level name it reads as a dash
-                bool lead = Mathf.Abs(tag.Place.y - tag.End.y) > 7 || x - tag.End.x > 40;
+                // a line from the road's end only where the name was pushed away from it: beside a level name it reads as a dash, and
+                // where the road ends under the name it would strike it through
+                bool lead = x - tag.End.x > 12 && (Mathf.Abs(tag.Place.y - tag.End.y) > 7 || x - tag.End.x > 40);
                 tag.Lead.gameObject.SetActive(lead);
                 if (lead) LifeBits.Line(tag.Lead, tag.End + new Vector2(2, 0), new Vector2(x - 4, tag.Place.y), 1.5f);
             }

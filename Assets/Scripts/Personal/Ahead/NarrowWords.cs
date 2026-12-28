@@ -39,6 +39,10 @@ namespace Why.Personal
         readonly RectTransform page;
         readonly Name[] names, who;
         readonly TextMeshProUGUI held;
+        /// <summary>Upright the names stand in a list under the ring: a number at each gate and before its name ties the two, and the list lies on dark.</summary>
+        readonly TextMeshProUGUI[] gates;
+        readonly Image[] discs;
+        readonly Image ground;
         readonly Name tip;
         readonly Image tipShade;
         readonly NarrowCard card;
@@ -72,6 +76,10 @@ namespace Why.Personal
             root = new Vector2[n, 12];
             vane = new Vector2[n, 2];
             throat = new Vector2[n];
+            gates = new TextMeshProUGUI[n];
+            discs = new Image[n];
+            ground = FrontierUi.Patch(page);
+            ground.gameObject.SetActive(false);
             for (int i = 0; i < n; i++)
             {
                 if (!shape.Reach[i]) continue;
@@ -79,6 +87,10 @@ namespace Why.Personal
                 names[i].Text.text = places[i].name;
                 names[i].Word.text = places[i].word;
                 Lead(names[i]);
+                discs[i] = FrontierUi.Patch(page);
+                gates[i] = FrontierUi.Bare(HudKit.Line(page, "Gate " + i, "", NameSize, FrontierUi.Bright, FontStyles.Normal, TextAlignmentOptions.Center));
+                discs[i].gameObject.SetActive(false);
+                gates[i].gameObject.SetActive(false);
                 if (places[i].tie < 0.6f || string.IsNullOrEmpty(places[i].who)) continue;
                 who[i] = Make("Who " + i, WordSize, Color.Lerp(Pale, Color.white, 0.35f));
                 who[i].Text.text = places[i].who;
@@ -395,9 +407,12 @@ namespace Why.Personal
             for (int i = 0; i < shape.Count; i++)
             {
                 if (names[i] != null && names[i].On) Put(names[i], Anchor(cam, scale, i, false) + offset[i]);
+                if (gates[i] != null && gates[i].gameObject.activeSelf) Mark(cam, scale, i, true);
                 if (who[i] != null && who[i].On) Put(who[i], Anchor(cam, scale, i, true) + offset[16 + i]);
             }
 
+            // the dark under the list comes back with the names' new places
+            ground.gameObject.SetActive(false);
             headBox = HeadBox(cam, scale);
             if (held.gameObject.activeSelf)
             {
@@ -524,7 +539,13 @@ namespace Why.Personal
             if (card.Shows) taken.Add(card.Covers(size));
 
             LayHeld(cam, scale);
-            if (tall) LayUnder();
+            ground.gameObject.SetActive(false);
+            for (int i = 0; i < shape.Count; i++)
+            {
+                if (gates[i] != null) Mark(cam, scale, i, false);
+            }
+
+            if (tall) LayUnder(cam, scale);
             else
             // the outermost first: they have the fewest places to go
             for (int pass = 0; pass < shape.Count; pass++)
@@ -571,7 +592,7 @@ namespace Why.Personal
         /// An upright screen has no room beside the ring: the names stand under it in two columns, each side's in its own, the outermost on top,
         /// so that every name keeps the side of its throat. While the card is open it tells the name, and they rest.
         /// </summary>
-        void LayUnder()
+        void LayUnder(Camera cam, float scale)
         {
             float low = float.PositiveInfinity, floor = 6;
             foreach (Rect b in wallBoxes) low = Mathf.Min(low, b.yMin);
@@ -609,10 +630,12 @@ namespace Why.Personal
                     if (side < 0) left++;
                     else right++;
                     Name n = names[i];
-                    Measure(n, size.x / 2 - 24);
+                    int number = left + right;
+                    n.Text.text = number + " " + places[i].name;
+                    Measure(n, size.x / 2 - 16);
                     Vector2 at = new Vector2(size.x * (side < 0 ? 0.27f : 0.73f) - n.At.width / 2, low - below - n.At.height);
                     // each column keeps to its own half; a name for which there is no room is told by its card
-                    at.x = side < 0 ? Mathf.Clamp(at.x, 8, size.x / 2 - 8 - n.At.width) : Mathf.Clamp(at.x, size.x / 2 + 8, size.x - n.At.width - 8);
+                    at.x = side < 0 ? Mathf.Clamp(at.x, 12, size.x / 2 - 4 - n.At.width) : Mathf.Clamp(at.x, size.x / 2 + 4, size.x - n.At.width - 12);
                     Align(n, 0.5f);
                     if (!card.Shows && at.y >= floor) below += n.At.height + (shape.Count > 10 ? 8 : 16);
                     if (card.Shows || at.y < floor)
@@ -620,14 +643,46 @@ namespace Why.Personal
                         n.On = false;
                         n.Rect.gameObject.SetActive(false);
                     }
-                    else Keep(n, at);
+                    else
+                    {
+                        Keep(n, at);
+                        gates[i].text = number.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                        Mark(cam, scale, i, true);
+                        Vector2 spot = Gate(cam, scale, i);
+                        taken.Add(new Rect(spot.x - NameSize, spot.y - NameSize, 2 * NameSize, 2 * NameSize));
+                    }
                 }
             }
+
+            Rect all = default;
+            for (int i = 0; i < shape.Count; i++)
+            {
+                if (names[i] == null || !names[i].On) continue;
+                all = all.width > 0 ? Rect.MinMaxRect(Mathf.Min(all.xMin, names[i].At.xMin), Mathf.Min(all.yMin, names[i].At.yMin), Mathf.Max(all.xMax, names[i].At.xMax),
+                    Mathf.Max(all.yMax, names[i].At.yMax)) : names[i].At;
+            }
+
+            if (all.width <= 0) return;
+            // the arrows run on under the list: dark behind it, soft at its edges
+            ground.rectTransform.Place(Vector2.zero, Vector2.zero, all.position - new Vector2(30, 24), all.size + new Vector2(60, 48));
+            ground.gameObject.SetActive(true);
+        }
+
+        /// <summary>The number of a place just outside its gate, on a spot of dark; or gone.</summary>
+        void Mark(Camera cam, float scale, int i, bool on)
+        {
+            gates[i].gameObject.SetActive(on);
+            discs[i].gameObject.SetActive(on);
+            if (!on) return;
+            Vector2 at = Gate(cam, scale, i), of = new Vector2(NameSize + 2, NameSize + 6);
+            gates[i].rectTransform.Place(Vector2.zero, Vector2.zero, at - of * 0.5f, of);
+            discs[i].rectTransform.Place(Vector2.zero, Vector2.zero, at - of * 0.5f - new Vector2(8, 6), of + new Vector2(16, 12));
         }
 
         void LayName(Camera cam, float scale, int i)
         {
             Name n = names[i];
+            n.Text.text = places[i].name;
             Measure(n, 250 + 12 * LifeBits.Extra);
             float a = shape.At[i], side = Mathf.Sin(a) < -0.02f ? -1 : Mathf.Sin(a) > 0.02f ? 1 : 0;
             Vector2 foot = Project(cam, scale, NarrowShape.Polar(NarrowShape.Outer + 1.5f, a, LifeDesk.Ground));
@@ -666,6 +721,10 @@ namespace Why.Personal
             Keep(n, best);
         }
 
+        /// <summary>Half way in from the mouth to where it is narrowest: there the two walls of this gate stand on either side.</summary>
+        Vector2 Gate(Camera cam, float scale, int i) =>
+            Vector2.Lerp(Project(cam, scale, NarrowShape.Polar(NarrowShape.Outer, shape.At[i], LifeDesk.Ground)), Project(cam, scale, shape.ThroatAt(i)), 0.5f);
+
         /// <summary>
         /// A name with room between it and its gate is tied to it, unless the line would run through another word. Upright the names stand in
         /// columns under the ring, where such lines would cross one another: there a name keeps only the side of its gate.
@@ -673,8 +732,7 @@ namespace Why.Personal
         void Tie(Camera cam, float scale, int i)
         {
             Name n = names[i];
-            // half way in from the mouth to where it is narrowest: there the two walls of this gate stand on either side
-            Vector2 gate = Vector2.Lerp(Project(cam, scale, NarrowShape.Polar(NarrowShape.Outer, shape.At[i], LifeDesk.Ground)), Project(cam, scale, shape.ThroatAt(i)), 0.5f);
+            Vector2 gate = Gate(cam, scale, i);
             Vector2 from = new Vector2(Mathf.Clamp(gate.x, n.At.xMin, n.At.xMax), Mathf.Clamp(gate.y, n.At.yMin, n.At.yMax));
             float apart = (gate - from).magnitude;
             bool tie = size.y <= size.x && apart > 30;
@@ -700,8 +758,16 @@ namespace Why.Personal
         {
             Vector2 size_ = held.GetPreferredValues("held by others");
             Vector2? at = HeldAt(cam, scale, size_);
-            held.gameObject.SetActive(at.HasValue);
-            if (!at.HasValue) return;
+            // nor over the heading and its sentences, and upright an open card takes the picture's room
+            bool covered = card.Shows && size.y > size.x;
+            if (at.HasValue)
+            {
+                Rect there = new Rect(at.Value, size_);
+                foreach (Rect t in LifeFrame.Taken) covered |= t.Overlaps(there);
+            }
+
+            held.gameObject.SetActive(at.HasValue && !covered);
+            if (!at.HasValue || covered) return;
             held.rectTransform.Place(Vector2.zero, Vector2.zero, at.Value, size_);
             taken.Add(new Rect(at.Value, size_));
         }
@@ -866,7 +932,9 @@ namespace Why.Personal
 
         bool Free(Rect r)
         {
-            if (r.xMin < 6 || r.xMax > size.x - 6 || r.yMin < 6 || r.yMax > size.y - 6) return false;
+            // 24 px of the screen from its sides (a phone's unit is a little over two of them)
+            float edge = size.y > size.x ? 12 : 24;
+            if (r.xMin < edge || r.xMax > size.x - edge || r.yMin < 6 || r.yMax > size.y - 6) return false;
             Rect wide = new Rect(r.x - 6, r.y - 4, r.width + 12, r.height + 8);
             foreach (Rect t in taken)
             {

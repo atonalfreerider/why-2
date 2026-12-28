@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Why.Frontier
 {
-    /// <summary>What a river of money is for. It is told by where it goes and how it moves; its colours are those of what it buys.</summary>
+    /// <summary>What a river of money is for. It is told by where it goes and how it moves; only what owners keep beyond the ordinary is gold, the rest grey.</summary>
     public enum MoneyKind
     {
         /// <summary>Spent toward something wanted: it leaps, opens and runs ahead, a flight of grains.</summary>
@@ -41,9 +41,7 @@ namespace Why.Frontier
 
     /// <summary>
     /// One river of money along a reach. It is as wide as the root of what it carries, widens and narrows a little on its way, and
-    /// is drawn as a soft glow, its currents, and grains that travel in slow swells. What buys matter, life and mind goes side by side in
-    /// it, a red, a green and a blue current, each as wide as its share; a stream too thin for three has one colour, and all streams of a
-    /// land together have them in the right shares.
+    /// is drawn as a soft glow, its current, and grains that travel in slow swells. It is grey, and gold where it is owners' money.
     /// </summary>
     public sealed class MoneyRiver
     {
@@ -61,11 +59,6 @@ namespace Why.Frontier
 
         public readonly MoneyReach Reach;
         public readonly MoneyKind Kind;
-
-        /// <summary>What it buys at each place, as shares: matter, life; the rest is mind. And the tier it shows while it is thin.</summary>
-        readonly Vector2[] buys;
-
-        readonly Tier own;
 
         /// <summary>Its length, its greatest half width, and money times the time it is on its way: how many grains it takes.</summary>
         public readonly float Length, Most, Carried;
@@ -87,18 +80,14 @@ namespace Why.Frontier
 
         // the places a ribbon needs, more where it bends: how far along, where, half as wide as the river to its side and up
         readonly float[] knots, wide, opens;
-        readonly Color[] tint;
         readonly Vector3[] at, side, up;
         readonly int[] slot;
 
         /// <param name="day">What the tile spends a day, in billions of dollars.</param>
-        /// <param name="own">The tier it shows while it is thin.</param>
-        public MoneyRiver(MoneyReach reach, MoneyKind kind, Tier own, float day, MoneyDice dice)
+        public MoneyRiver(MoneyReach reach, MoneyKind kind, float day, MoneyDice dice)
         {
             Reach = reach;
             Kind = kind;
-            this.own = own;
-            buys = reach.Buys.ToArray();
             wave = kind == MoneyKind.Desire ? 0.46f : kind == MoneyKind.Fear ? 0.30f : 0.36f;
             start = dice.Next();
             full = Mathf.Pow(Mathf.Max(1, 60 / day), 0.2f);
@@ -150,7 +139,6 @@ namespace Why.Frontier
             int m = knots.Length;
             wide = new float[m];
             opens = new float[m];
-            tint = new Color[m];
             at = new Vector3[m];
             side = new Vector3[m];
             up = new Vector3[m];
@@ -160,7 +148,6 @@ namespace Why.Frontier
                 int i = slot[j] = Slot(knots[j], out float k);
                 wide[j] = Mathf.Lerp(half[i], half[i + 1], k);
                 opens[j] = Mathf.Lerp(open[i], open[i + 1], k);
-                tint[j] = Tint(i, k);
                 side[j] = Vector3.Lerp(beside[i], beside[i + 1], k) * wide[j];
                 up[j] = Vector3.Lerp(over[i], over[i + 1], k) * wide[j];
                 at[j] = At(knots[j]);
@@ -257,15 +244,7 @@ namespace Why.Frontier
             return place + Vector3.Lerp(beside[i], beside[i + 1], k) * (a * w) + Vector3.Lerp(over[i], over[i + 1], k) * (b * w);
         }
 
-        /// <summary>What a ribbon of currents is told of a place: the shares of matter and life, and the river's own tier. Gold is gold.</summary>
-        Color Tint(int i, float k)
-        {
-            if (Kind == MoneyKind.Gold) return FrontierLaw.Capital;
-            Vector2 b = Vector2.Lerp(buys[i], buys[i + 1], k);
-            return new Color(b.x, b.y, (int)own);
-        }
-
-        Color Glow => Kind == MoneyKind.Gold ? FrontierLaw.Capital : FrontierTiers.Light(own);
+        Color Colour => Kind == MoneyKind.Gold ? FrontierLaw.Capital.linear : FrontierLaw.Rest;
 
         /// <summary>
         /// How bright it shines: a rill comes up out of the ground and goes out along the river it joins; from the summit on it goes out
@@ -291,8 +270,8 @@ namespace Why.Frontier
             bool loose = Kind == MoneyKind.Desire;
             if (Kind != MoneyKind.Gold)
             {
-                // where all of it has one colour it glows; over currents of three a glow would be a fourth, and between loose grains there is night
-                if (!loose && Most > Thin && Most < 0.6f * Three) Band(mesh, 2.1f, 0.0007f, 0.3f, Most > Wide ? 0.05f : 0.09f);
+                // a close river glows, up to a width; between loose grains there is night
+                if (!loose && Most > Thin && Most < Glows) Band(mesh, 2.1f, 0.0007f, 0.3f, Most > Wide ? 0.05f : 0.09f);
                 River(mesh);
                 return;
             }
@@ -315,20 +294,20 @@ namespace Why.Frontier
             }
         }
 
-        /// <summary>Its currents: one ribbon as wide as it is.</summary>
+        /// <summary>Its current: one ribbon as wide as it is.</summary>
         void River(FrontierMoneyMesh mesh)
         {
             FrontierMoneyMesh.Place[] l = Line(knots.Length);
             bool loose = Kind == MoneyKind.Desire;
             for (int j = 0; j < knots.Length; j++)
-                l[j] = new FrontierMoneyMesh.Place { At = at[j], Half = 1.1f * wide[j] + 0.0006f, Tint = tint[j], Aside = loose ? 0.4f + 0.6f * opens[j] : 0, Light = (loose ? 0.5f : 0.38f) * Light(knots[j]) * Mathf.Clamp01(0.45f + wide[j] / 0.015f), Gone = knots[j] };
+                l[j] = new FrontierMoneyMesh.Place { At = at[j], Half = 1.1f * wide[j] + 0.0006f, Tint = Colour, Aside = loose ? 0.4f + 0.6f * opens[j] : 0, Light = (loose ? 0.5f : 0.38f) * Light(knots[j]) * Mathf.Clamp01(0.45f + wide[j] / 0.015f), Gone = knots[j] };
             mesh.Ribbon(Reach.Tile, l, knots.Length, 0.7f, Pace, wave, start, true);
         }
 
         void Band(FrontierMoneyMesh mesh, float part, float plus, float edgePx, float light)
         {
             FrontierMoneyMesh.Place[] l = Line(knots.Length);
-            Color glow = Glow;
+            Color glow = Colour;
             for (int j = 0; j < knots.Length; j++)
                 l[j] = new FrontierMoneyMesh.Place { At = at[j], Half = wide[j] * part + plus, Tint = glow, Light = light * Light(knots[j]) * Mathf.Clamp01(0.3f + wide[j] / 0.012f), Gone = knots[j] };
             mesh.Ribbon(Reach.Tile, l, knots.Length, edgePx);
@@ -340,7 +319,7 @@ namespace Why.Frontier
             for (int j = 0; j < knots.Length; j++)
             {
                 float x = knots[j], w = angle + wind * x;
-                l[j] = new FrontierMoneyMesh.Place { At = at[j] + side[j] * (off * Mathf.Cos(w)) + up[j] * (off * Mathf.Sin(w)), Half = 0.1f * wide[j] + 0.0004f, Tint = Glow, Light = light * Light(x), Gone = x };
+                l[j] = new FrontierMoneyMesh.Place { At = at[j] + side[j] * (off * Mathf.Cos(w)) + up[j] * (off * Mathf.Sin(w)), Half = 0.1f * wide[j] + 0.0004f, Tint = Colour, Light = light * Light(x), Gone = x };
             }
 
             mesh.Ribbon(Reach.Tile, l, knots.Length, 0.4f, Pace, wave, start + 0.15f * Mathf.Sin(angle));
@@ -382,7 +361,7 @@ namespace Why.Frontier
                 for (int j = 0; j < n; j++)
                 {
                     int i = Slot(scratch.X[j], out float k);
-                    w[j] = new FrontierMoneyMesh.Place { At = scratch.At[j], Half = 1.1f * scratch.Half[j], Tint = Tint(i, k), Aside = loose ? 0.5f + 0.5f * Mathf.Lerp(open[i], open[i + 1], k) : 0, Light = (loose ? 0.40f : 0.34f) * scratch.Light[j], Gone = scratch.X[j] };
+                    w[j] = new FrontierMoneyMesh.Place { At = scratch.At[j], Half = 1.1f * scratch.Half[j], Tint = Colour, Aside = loose ? 0.5f + 0.5f * Mathf.Lerp(open[i], open[i + 1], k) : 0, Light = (loose ? 0.40f : 0.34f) * scratch.Light[j], Gone = scratch.X[j] };
                 }
 
                 mesh.Ribbon(Reach.Tile, w, n, 0, pace, swell, start, true);
@@ -404,7 +383,7 @@ namespace Why.Frontier
                     l[j] = new FrontierMoneyMesh.Place
                     {
                         At = scratch.At[j] + scratch.Side[j] * (off * Mathf.Cos(w)) + scratch.Up[j] * (off * Mathf.Sin(w)), Half = Mathf.Max(0.05f * scratch.Half[j], 0.9f * scratch.Line[j]),
-                        Tint = Glow, Light = light * scratch.Light[j]
+                        Tint = Colour, Light = light * scratch.Light[j]
                     };
                 }
 
@@ -423,7 +402,7 @@ namespace Why.Frontier
         {
             FrontierMoneyMesh.Place[] l = Line(n);
             for (int j = 0; j < n; j++)
-                l[j] = new FrontierMoneyMesh.Place { At = scratch.At[j], Half = part * scratch.Half[j] + lines * scratch.Line[j], Tint = Glow, Light = light * scratch.Light[j] };
+                l[j] = new FrontierMoneyMesh.Place { At = scratch.At[j], Half = part * scratch.Half[j] + lines * scratch.Line[j], Tint = Colour, Light = light * scratch.Light[j] };
             mesh.Ribbon(Reach.Tile, l, n, 0);
         }
 
@@ -443,28 +422,27 @@ namespace Why.Frontier
         /// up, so the river runs on everywhere. Most travel close behind a swell's front and spread wide there.
         /// </summary>
         /// <param name="px">A grain's radius in pixels, plus <paramref name="world"/> world units.</param>
-        /// <param name="one">Drawn from afar: a stream too thin for its currents has grains of its own colour alone.</param>
-        public void Scatter(FrontierMoneyMesh mesh, float count, float px, float world, float light, bool one, MoneyDice dice)
+        public void Scatter(FrontierMoneyMesh mesh, float count, float px, float world, float light, MoneyDice dice)
         {
             // in a closed body only a few of them show
             int grains = (int)(count * (Kind == MoneyKind.Fear ? 0.4f : 1) + dice.Next());
-            for (int g = 0; g < grains; g++) Grain(mesh, Somewhere(dice), wave, 1, Pace, px, world, light, one && Most < Three, dice);
+            for (int g = 0; g < grains; g++) Grain(mesh, Somewhere(dice), wave, 1, Pace, px, world, light, dice);
         }
 
-        /// <summary>From this half width on the currents part from afar (as Why/FrFlow has it, some pixels).</summary>
-        const float Three = 0.03f;
+        /// <summary>From this half width on a river is so wide that a glow round it would only haze the land.</summary>
+        const float Glows = 0.018f;
 
         /// <summary>A coin round the eye, of the river as <see cref="DrawNear"/> has drawn it.</summary>
         public void Coin(FrontierMoneyMesh mesh, float x, MoneyEye eye, float px, float world, MoneyDice dice, float slim) =>
-            Grain(mesh, x, eye.Hop, Waves, eye.Walk * Fast, px, world, 1, false, dice, slim * full);
+            Grain(mesh, x, eye.Hop, Waves, eye.Walk * Fast, px, world, 1, dice, slim * full);
 
         /// <param name="waves">How many swells it goes along before another takes its place.</param>
         /// <param name="slim">How much narrower than it is the river is drawn there.</param>
-        void Grain(FrontierMoneyMesh mesh, float x, float hop, int waves, float pace, float px, float world, float light, bool one, MoneyDice dice, float slim = 1)
+        void Grain(FrontierMoneyMesh mesh, float x, float hop, int waves, float pace, float px, float world, float light, MoneyDice dice, float slim = 1)
         {
             float c = dice.Next(), behind = dice.Next() < 0.65f ? 0.5f * c * c : c, spread = slim * Mathf.Lerp(1.15f, 0.65f, Mathf.Min(1, 2 * behind));
             float from = Length <= hop ? 0 : Mathf.Clamp(x - 0.5f * hop, 0, Length - hop), to = Mathf.Min(Length, from + hop), aside = 0;
-            Color tint = FrontierLaw.Capital;
+            Color tint = FrontierLaw.Capital.linear;
             float a = 0, b = spread * dice.Bell(), a2 = 0, b2 = b + 0.3f * slim * dice.Bell();
             if (Kind == MoneyKind.Gold)
             {
@@ -473,15 +451,11 @@ namespace Why.Frontier
             }
             else
             {
-                // it keeps to the current of its colour: aside of the middle as the eye sees it
+                // it keeps to its river: aside of the middle as the eye sees it
                 int i = Slot(0.5f * (from + to), out float k);
-                Vector2 share = Vector2.Lerp(buys[i], buys[i + 1], k);
-                Tier t = one ? own : What(share, dice.Next());
-                float lo = one ? 0 : t == Tier.Matter ? 0 : t == Tier.Life ? share.x : share.x + share.y, hi = one ? 1 : t == Tier.Matter ? share.x : t == Tier.Life ? share.x + share.y : 1;
-                float place = 0.5f * (lo + hi) + (Kind == MoneyKind.Desire ? 0.55f : 0.42f) * (hi - lo) * dice.Bell();
+                float place = 0.5f + (Kind == MoneyKind.Desire ? 0.55f : 0.42f) * dice.Bell();
                 aside = (2 * place - 1) * 1.1f * slim * Mathf.Lerp(half[i], half[i + 1], k);
-                behind = Mathf.Repeat(behind - 0.37f * (int)t, 1);
-                tint = FrontierTiers.Light(t);
+                tint = FrontierLaw.Rest;
                 b *= 0.3f;
                 b2 *= 0.3f;
             }
@@ -492,9 +466,6 @@ namespace Why.Frontier
             float bright = Bright(dice);
             mesh.Grain(Reach.Tile, p, q, new Vector2(bow, bend.z), phase, (to - from) / pace, px * (0.75f + 0.5f * bright), world * (0.75f + 0.4f * bright), tint, light * bright * Even(Kind), false, aside);
         }
-
-        /// <summary>What a grain of a river buys, by a chance: the shares are of matter and of life, the rest is mind.</summary>
-        public static Tier What(Vector2 buys, float chance) => chance < buys.x ? Tier.Matter : chance < buys.x + buys.y ? Tier.Life : Tier.Mind;
 
         /// <summary>Few grains shine, most only glow.</summary>
         internal static float Bright(MoneyDice dice)

@@ -186,7 +186,10 @@ namespace Why.UI
         Thread,
 
         /// <summary>The same line seen only near its two ends: it leads from one thing to another without crossing the picture between.</summary>
-        Ends
+        Ends,
+
+        /// <summary>A bar from the grey of who owns little to gold, pale grey at its middle (FrontierLaw.Wealth), to be stretched.</summary>
+        Ramp
     }
 
     /// <summary>What the frontier's panels share: greys, glass, shade behind bare words, and the small marks.</summary>
@@ -211,7 +214,7 @@ namespace Why.UI
         static readonly Dictionary<TextMeshProUGUI, (string text, float width, float size, Vector2 box)> boxes = new Dictionary<TextMeshProUGUI, (string, float, float, Vector2)>();
 
         static Sprite[] marks;
-        static Sprite footShade, cornerShade, patch;
+        static Sprite footShade, cornerShade, patch, ramp;
         static Material halo;
 
         /// <summary>How many clickable things of the interface the pointer is over.</summary>
@@ -327,6 +330,21 @@ namespace Why.UI
             return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100, 0, SpriteMeshType.FullRect, Vector4.one * border);
         }
 
+        /// <summary>The bar of the key: its colour is its own, so it has a texture of its own.</summary>
+        static Sprite Ramp()
+        {
+            const int w = 128;
+            Texture2D tex = new Texture2D(w, 1, TextureFormat.RGBA32, false) { name = "Frontier ramp", wrapMode = TextureWrapMode.Clamp };
+            for (int x = 0; x < w; x++)
+            {
+                float along = x / (w - 1f);
+                tex.SetPixel(x, 0, FrontierLaw.Wealth(along < 0.5f ? Mathf.Lerp(0.3f, 2, 2 * along) : Mathf.Lerp(2, 3, 2 * along - 1)));
+            }
+
+            tex.Apply(false, true);
+            return Sprite.Create(tex, new Rect(0, 0, w, 1), new Vector2(0.5f, 0.5f), 100, 0, SpriteMeshType.FullRect);
+        }
+
         /// <summary>A new scene has texts of its own.</summary>
         public static void Forget() => boxes.Clear();
 
@@ -358,6 +376,7 @@ namespace Why.UI
         /// <summary>All marks lie in one texture, so a panel of them is one draw.</summary>
         public static Sprite Mark(FrontierMark mark)
         {
+            if (mark == FrontierMark.Ramp) return ramp != null ? ramp : ramp = Ramp();
             if (marks != null) return marks[(int)mark];
             int n = (int)FrontierMark.Ends + 1;
             Texture2D tex = new Texture2D(Cell * n, Cell, TextureFormat.RGBA32, true)

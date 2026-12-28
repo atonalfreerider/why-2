@@ -1,6 +1,6 @@
 // People as lights on the ground they own. Every light is one place in a lattice of single persons: from afar a light
-// stands for many and is one of them; closer, the others light up between; at the end one light is one person. Its colour is
-// that of the work it lives from: green feeds and cares, red makes and moves, blue knows; gold owns more than a million dollars.
+// stands for many and is one of them; closer, the others light up between; at the end one light is one person, a blue head. Its colour is
+// what its height says: what that person owns, dark grey through pale grey to gold (FrWealth).
 Shader "Why/FrPeople"
 {
     Properties
@@ -53,7 +53,7 @@ Shader "Why/FrPeople"
                 float4 posCS : SV_POSITION;
                 float4 color : COLOR;
                 float4 uv : TEXCOORD0;   // corner, size in px, how much a light has become a standing figure
-                nointerpolation float2 kind : TEXCOORD1;   // tier of the work, how much it covers what is behind it
+                nointerpolation float3 kind : TEXCOORD1;   // how strongly a head shines, whether it owns much, how much it covers what is behind it
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -119,9 +119,6 @@ Shader "Why/FrPeople"
                 float tall = 0.84 + 0.26 * FrHash(c.x, c.y, 10u);
                 float size = max(1.1, own * lerp(0.40, 0.66 * tall, figure));
                 float3 p = float3(xz.x, FrHeight(steps), xz.y);
-                // who changes their work flares up once
-                float score = FrWorkOf(tile, m, r.x, px, float2(FrHash(c.x, c.y, 13u) - 0.5, smoothstep(3, 9, own))), turned = FrTurned(tile, score);
-                size += 0.7 * turned * (1 - figure);
                 // whoever owns more than the ground reaches drifts free of it, the further the higher: a cloud over the peaks
                 float free = p.y - FrHeight(FrGroundSteps(zone, r.x));
                 float way = 6.2832 * FrHash(c.x, c.y, 11u);
@@ -140,20 +137,14 @@ Shader "Why/FrPeople"
                 #endif
                 o.posCS = cs;
 
-                float high = FrOwner(steps);
-                int tier = FrTierOf(tile, score);
-                float3 full = FrTierLight(tier), col = FrWorkLight(tier, _FrWork[tile].w);
-                // from afar no light of one colour lies against one of another, but for those that flare; a single person has no seam
-                float seam = lerp(FrSeam(tile, score, 0.13), 1, max(saturate(own / 6), turned));
-                col = lerp(col, full, turned) * lerp(0.3, 1, seam) * (1 + 2.2 * turned);
-                col = lerp(col, FR_GOLD, high);
+                // gold: who owns a million, or, where one asks who holds power, who lives in a land that holds most of it
+                float high = lerp(FrOwner(steps), step(2.6, _FrHold[zone]), _FrHeld);
+                float3 col = FrLit(zone, steps);
                 float wake = 0.72 + 0.28 * sin(6.2832 * (j.y + t * (0.05 + 0.13 * j.x)));
                 // from afar one light is as many people everywhere, so it is as bright everywhere: a crowd is bright because it is many
                 float afar = FrAfar(), rich = saturate(steps / 2.6);
-                float power = lerp(0.36 + 0.34 * rich, 0.60, afar) + high * (0.18 + 0.85 * saturate((steps - 3) * 0.6));
+                float power = lerp(0.40 + 0.36 * rich, 0.66, afar) + high * (0.18 + 0.85 * saturate((steps - 3) * 0.6));
                 float2 light = FrLight(tile, m, 0.22, 2.6);
-                // every work shines as brightly as it is many
-                light.x *= lerp(FrFair(tile, tier, steps), 1, high);
                 power *= wake * lerp(1, 2.0, saturate(own / 10)) * light.x * lerp(1, 0.2 + 0.8 * light.y, 0.5 + 0.5 * afar) * lerp(1, 1.3, afar);
                 power *= lerp(steps < 0 ? 0.5 : 1, 1, afar);
                 // under a raised sea people are still there, faint through the water
@@ -163,7 +154,7 @@ Shader "Why/FrPeople"
                 float haze = 1 - FrHaze(ws);
                 o.color = float4(col * power, fade * haze * _FrZone[tile].y * _FrShow.x * _FrShow.y * FrSure(tile, r.y));
                 o.uv = float4(v.corner, size, figure);
-                o.kind = float2(tier, smoothstep(1.2, 3.2, own) * fade * haze * _FrShow.x * _FrShow.y);
+                o.kind = float3(clamp(power, 0.55, 1.25), high, smoothstep(1.2, 3.2, own) * fade * haze * _FrShow.x * _FrShow.y);
                 return o;
             }
 
@@ -172,24 +163,24 @@ Shader "Why/FrPeople"
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 float2 p = i.uv.xy;
                 float dotMark = saturate(1.35 - 1.35 * length(p) * length(p));
-                // close up a light is a person: a head from the side that looks the way time runs, the mind in it. Who makes and moves has
-                // a full face, who feeds and cares a lit rim, who knows the brighter mind: told apart without their colours
-                float edge = 1.4 / max(i.uv.z, 1), makes = i.kind.x < 0.5 ? 1 : 0, feeds = i.kind.x < 1.5 ? 1 - makes : 0, knows = 1 - makes - feeds;
+                // close up a light is a person: a head from the side that looks the way time runs, the mind in it, blue as every head. What
+                // they own stands as a rim round it, gold and broader for who owns much
+                float edge = 1.4 / max(i.uv.z, 1), owns = i.kind.y;
                 const float high = 1.45, foot = -0.94;
                 float2 q = (p - float2(0, foot)) / high;
                 float outline = WhyHeadSide(q) * high;
                 float headIn = 1 - smoothstep(-edge, edge, outline), mindIn = 1 - smoothstep(-edge, edge, WhyHeadMind(q) * high);
-                float face = lerp(0.34, 0.78, saturate(q.y)) * (1 + 0.45 * makes);
-                float rim = headIn * feeds * exp(-pow(outline / max(0.07, 1.5 * edge), 2));
-                float person = headIn * face + 0.55 * rim;
-                float glow = 0.16 * (1 - i.kind.y) * saturate(1 - length(p * float2(1.25, 0.95)));
-                float a = lerp(dotMark, person + glow, i.uv.w), shape = lerp(dotMark, headIn, i.uv.w);
-                float3 mind = float3(0.30, 0.58, 1.0) * max(i.color.r, max(i.color.g, i.color.b));
-                float within = mindIn * headIn * i.uv.w;
-                float3 light = lerp(i.color.rgb * a, mind * (1.0 + 0.45 * knows), within);
-                a = max(a, within);
+                float rim = exp(-pow(outline / max(lerp(0.06, 0.13, owns), 1.5 * edge), 2));
+                float glow = 0.16 * (1 - i.kind.z) * saturate(1 - length(p * float2(1.25, 0.95)));
+                float3 face = float3(0.10, 0.21, 0.50) * lerp(0.55, 1.15, saturate(q.y)) * i.kind.x;
+                float3 mind = float3(0.30, 0.58, 1.0) * i.kind.x * 1.15;
+                float within = mindIn * headIn;
+                float3 body = lerp(lerp(face, mind, within), i.color.rgb * lerp(1.0, 1.6, owns), rim * (1 - within) * lerp(0.8, 1, owns));
+                float shape = max(headIn, rim), a = lerp(dotMark, max(shape, glow), i.uv.w);
+                float3 light = lerp(i.color.rgb * dotMark, body * shape + i.color.rgb * glow, i.uv.w);
+                shape = lerp(dotMark, shape, i.uv.w);
                 clip(a - 0.004);
-                return float4(light * i.color.a, saturate(i.kind.y * shape));
+                return float4(light * i.color.a, saturate(i.kind.z * shape));
             }
             ENDHLSL
         }

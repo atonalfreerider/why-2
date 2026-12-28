@@ -33,13 +33,8 @@ namespace Why.Frontier
             public string[] fact;
             [JsonIgnore] public int Index;
 
-            /// <summary>Its colour says what it strikes or brings: matter, life or mind; the wealth of owners is gold, a quarrel of states steel.</summary>
-            [JsonIgnore] public Color Color => FrontierTiers.Now.Event(id) is Tier t ? FrontierTiers.Color(t) : Role;
-
-            /// <summary>The same as light, raw numbers for a shader.</summary>
-            [JsonIgnore] public Color Light => FrontierTiers.Now.Event(id) is Tier t ? FrontierTiers.Light(t) : Role;
-
-            Color Role => role == "capital" ? FrontierLaw.Capital : FrontierLaw.State;
+            /// <summary>The wealth of owners is gold, a quarrel of states steel, what comes to everyone grey.</summary>
+            [JsonIgnore] public Color Color => role == "capital" ? FrontierLaw.Capital : role == "state" ? FrontierLaw.State : FrontierLaw.People;
 
             /// <summary>Whether it stands in the field in a year: a truce that ends in 2027 is settled long before 2040.</summary>
             public bool Stands(float year) => (until == 0 || year < until) && year >= since;

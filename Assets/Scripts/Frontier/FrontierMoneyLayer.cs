@@ -8,9 +8,8 @@ namespace Why.Frontier
 {
     /// <summary>
     /// Where each dollar goes. Under the Money lens every land is a living circulation (<see cref="MoneyCircuit"/>): from everyone
-    /// two rivers gather, one in leaps toward what is wanted, one low and dense away from what is feared, each in the colours of what
-    /// it buys; from the summit city they go on to the largest companies; what those keep beyond the ordinary comes down on their
-    /// owners as gold, wages fall back as rain on the working ground, and a few grains stay where people stand. A grain is the same
+    /// two rivers gather, one in leaps toward what is wanted, one low and dense away from what is feared, both grey; from the summit city
+    /// they go on to the largest companies; what those keep beyond the ordinary comes down on their owners as gold, wages fall back as rain on the working ground, and a few grains stay where people stand. A grain is the same
     /// amount of money a day in every land.
     /// </summary>
     public sealed class FrontierMoneyLayer : GraphLayer
@@ -117,7 +116,6 @@ namespace Why.Frontier
             return new MoneyCircuit.Facts
             {
                 Day = (float)(m.day / 1e9 * t.people / people), Fear = m.fear, Wages = m.wages, Owners = m.owners, Stays = m.stays,
-                Wants = new Vector2(m.wants[0], m.wants[1]), Needs = new Vector2(m.needs[0], m.needs[1]),
                 Rich = (float)(m.person / most), Grain = money.grain / 1e9f, Cut = cut, Savers = money.savers, Fifths = money.fifths, Companies = own
             };
         }

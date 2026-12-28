@@ -41,19 +41,7 @@ namespace Why.Frontier
             ViewId = Shader.PropertyToID("_FrView"), LookId = Shader.PropertyToID("_FrLook"), ShowId = Shader.PropertyToID("_FrShow"),
             SeaId = Shader.PropertyToID("_FrSea"), NearId = Shader.PropertyToID("_Near"), FocusId = Shader.PropertyToID("_Focus"), OtherId = Shader.PropertyToID("_Other"), PatchId = Shader.PropertyToID("_Patch"),
             HoleId = Shader.PropertyToID("_Hole"), CrestId = Shader.PropertyToID("_FrCrest"), CrowdId = Shader.PropertyToID("_FrCrowd"), CloseId = Shader.PropertyToID("_FrClose"),
-            WorkId = Shader.PropertyToID("_FrWork"), WorkWasId = Shader.PropertyToID("_FrWorkWas"), FairId = Shader.PropertyToID("_FrFair");
-
-        /// <summary>
-        /// How far the lands' colours are brought up: at rest, under a lens that asks about something else, for the land that is picked or
-        /// pointed at, and among people, who are people whatever is asked.
-        /// </summary>
-        const float ColourRest = 0.6f, ColourAside = 0f, ColourChosen = 1f, ColourNear = 0.8f;
-
-        /// <summary>The same where one asks who holds power: how large the lands are is the answer, so their bodies must be seen.</summary>
-        const float ColourSize = 0.3f;
-
-        /// <summary>Seconds a change of work is seen as a flare.</summary>
-        const float TurnSeconds = 1.4f;
+            HoldId = Shader.PropertyToID("_FrHold"), HeldId = Shader.PropertyToID("_FrHeld"), MostId = Shader.PropertyToID("_FrMost");
 
         FrontierLand land;
         Vector3[] farVertices;
@@ -64,12 +52,9 @@ namespace Why.Frontier
         MeshRenderer farRenderer, nearRenderer, acrossRenderer, seaRenderer;
         readonly Material[] ring = new Material[Rings];
         readonly MeshRenderer[] ringRenderers = new MeshRenderer[Rings];
-        readonly Vector4[] tiles = new Vector4[32], zones = new Vector4[32], work = new Vector4[32], workWas = new Vector4[32], fair = new Vector4[32];
-        readonly float[] colour = new float[32];
-        FrontierTiers tiers;
-
-        /// <summary>The year whose work the lights have just left: it follows the year shown.</summary>
-        float workYear;
+        readonly Vector4[] tiles = new Vector4[32], zones = new Vector4[32];
+        readonly float[] hold = new float[32], stand = new float[32];
+        float held, unseen;
         float curveYear = float.NaN;
         bool here;
 
@@ -108,7 +93,7 @@ namespace Why.Frontier
         public override void Prepare(GraphContext ctx)
         {
             land = FrontierLand.Load(ctx.Text(FrontierLand.LandPath), ctx.Text(FrontierLand.WorldPath), ctx.Text(PowerShares.Path), ctx.Bytes(FrontierLand.FieldPath));
-            tiers = FrontierTiers.Load(ctx.Text(FrontierTiers.Path), land);
+            FrontierTiers.Load(ctx.Text(FrontierTiers.Path), land);
             ctx.Share(FrontierLand.SharedKey, land);        // last: who needs the land begins now, and reads the tiers too
             BuildFar();
         }
@@ -300,7 +285,8 @@ namespace Why.Frontier
 
             bool first = float.IsNaN(curveYear);
             if (curveYear != land.Year) UploadCurves();
-            Works(rig, first);
+            Holds(first);
+            Stands(first);
             for (int i = 0; i < land.Tiles.Count; i++)
             {
                 FrontierLand.Tile t = land.Tiles[i];
@@ -360,37 +346,39 @@ namespace Why.Frontier
             Shader.SetGlobalVector(CrowdId, new Vector4(FrontierRoot.CrowdSide, lights, 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(1.2f, 3.5f, d)), FrontierRoot.FocusTile));
         }
 
-        /// <summary>What parts the people of each land by their work, for the year and the distance; and how far each land's colours are up.</summary>
-        void Works(CameraRig rig, bool first)
+        /// <summary>
+        /// Under the Power lens the lights of a land have the colour of its hold on what is asked about, not of what each owns: gold for
+        /// who holds most, and the less the greyer. Under the Attention lens no land's light is gold: that is for the most watched.
+        /// </summary>
+        void Holds(bool first)
         {
-            float pixel = FrontierRoot.Distance / FrontierRoot.PixelsAtOne * Mathf.Max(1, Mathf.Min(rig.Cam.pixelWidth, rig.Cam.pixelHeight) / 1080f);
-            float follow = 1 - Mathf.Exp(-GraphTime.Delta / (0.4f * TurnSeconds)), ease = 1 - Mathf.Exp(-GraphTime.Delta / 0.25f);
+            float ease = first ? 1 : 1 - Mathf.Exp(-GraphTime.Delta / 0.25f);
+            held = Mathf.Lerp(held, FrontierState.Lens == Lens.Power ? 1 : 0, ease);
+            Measure asked = FrontierRoot.Measure == Measure.People ? Measure.Power : FrontierRoot.Measure;
+            float most = 0;
+            for (int z = 0; z < land.Zones.Count; z++) most = Mathf.Max(most, land.Shares.Drawn(z, asked, land.Year));
+            // a hundredth of the largest share is dark grey, the largest is gold
+            for (int z = 0; z < land.Zones.Count; z++) hold[z] = Mathf.Lerp(hold[z], Mathf.Clamp(3 + 2 * Mathf.Log10(land.Shares.Drawn(z, asked, land.Year) / most), 0, 3), ease);
+            Shader.SetGlobalFloatArray(HoldId, hold);
+            Shader.SetGlobalFloat(HeldId, held);
+            unseen = Mathf.Lerp(unseen, FrontierState.Lens == Lens.Attention ? 1 : 0, ease);
+            Shader.SetGlobalFloat(MostId, Mathf.Lerp(8, 1.6f, unseen));
+        }
+
+        /// <summary>
+        /// The land pointed at or picked stands out, and while one is picked the others step back: by their light, for their colour says
+        /// what they own. Under the Power lens the layer of the states does this.
+        /// </summary>
+        void Stands(bool first)
+        {
             Pick picked = FrontierState.Picked, over = FrontierPicks.Hovered;
-            float rest = FrontierState.Lens == Lens.People ? ColourRest : FrontierState.Lens == Lens.Power ? ColourSize : ColourAside;
-            workYear = first ? land.Year : Mathf.Lerp(workYear, land.Year, follow);
-            if (Mathf.Abs(workYear - land.Year) < 0.02f) workYear = land.Year;
-            float d = FrontierRoot.Distance, afar = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.8f, 6, d)), hills = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.012f, 0.12f, d));
-            rest = Mathf.Lerp(ColourNear, rest, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.02f, 0.3f, d)));
+            bool here = FrontierState.Lens != Lens.Power, one = here && picked != null && picked.Kind == "zone";
             for (int z = 0; z < land.Zones.Count; z++)
             {
-                bool chosen = picked != null && picked.Zone == z && picked.Kind == "zone" || over != null && over.Zone == z && over.Kind == "zone";
-                Vector3 light = tiers.Fair(z, land.Year, afar);
-                colour[z] = first ? rest : Mathf.Lerp(colour[z], chosen ? ColourChosen : rest, ease);
-                int main = land.Zones[z].Tiles[0];
-                float one = pixel / (land.Grow(main) * land.Wide(main));
-                Vector3 now = tiers.Cuts(z, land.Year, one), was = workYear == land.Year ? now : tiers.Cuts(z, workYear, one);
-                foreach (int i in land.Zones[z].Tiles)
-                {
-                    work[i] = new Vector4(now.x, now.y, now.z, colour[z]);
-                    workWas[i] = was;
-                    // among people none stands in a shade (FrLight), so there is nothing to make up for
-                    fair[i] = Vector3.Lerp(Vector3.one, light, hills);
-                }
+                bool chosen = one && picked.Zone == z || here && over != null && over.Kind == "zone" && over.Zone == z;
+                stand[z] = first ? 1 : Mathf.MoveTowards(stand[z], chosen ? 1.3f : one ? 0.6f : 1, 2 * GraphTime.Delta);
+                Dim(this, z, stand[z]);
             }
-
-            Shader.SetGlobalVectorArray(WorkId, work);
-            Shader.SetGlobalVectorArray(WorkWasId, workWas);
-            Shader.SetGlobalVectorArray(FairId, fair);
         }
 
         void UploadCurves()

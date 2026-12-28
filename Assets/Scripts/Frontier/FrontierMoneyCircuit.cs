@@ -6,9 +6,8 @@ namespace Why.Frontier
 {
     /// <summary>
     /// One tile's circulation of money: two rivers that gather over its ground to its summit city and go on to its largest companies,
-    /// one in leaps toward what is wanted, one low and close away from what is feared, both in the colours of what is bought; gold that
-    /// comes from the companies that keep more than the ordinary to their owners and the peaks; wages that fall as rain on the working
-    /// ground, in the colour of the work there; and the little that stays. Built on a worker thread from the land's own relief; one
+    /// one in leaps toward what is wanted, one low and close away from what is feared, both grey; gold that comes from the companies that
+    /// keep more than the ordinary to their owners and the peaks; wages that fall as grey rain on the working ground; and the little that stays. Built on a worker thread from the land's own relief; one
     /// grain is the same money everywhere.
     /// </summary>
     public sealed class MoneyCircuit
@@ -34,9 +33,6 @@ namespace Why.Frontier
 
             /// <summary>Of each dollar spent: wages, what is left to owners; and of income, what stays.</summary>
             public float Wages, Owners, Stays;
-
-            /// <summary>What the river toward desire buys, and the one away from fear, as shares: matter, life; the rest is mind.</summary>
-            public Vector2 Wants, Needs;
 
             /// <summary>Dollars a day a grain stands for, in billions.</summary>
             public float Grain;
@@ -107,13 +103,12 @@ namespace Why.Frontier
             dice = new MoneyDice((uint)tile + 11);
             Vector2 summit = Summit();
             float top = GroundAt(summit);
-            float[,] had = new float[2, 3];   // toward desire, from fear: what the streams so far carry of each tier
-            foreach (MoneyReach r in FrontierMoneyRivers.Ground(land, tile, summit, Least, r => Fifth(r, 0), r => 1 - facts.Fear - Fifth(r, 1), ways)) Stream(r, had);
+            foreach (MoneyReach r in FrontierMoneyRivers.Ground(land, tile, summit, Least, r => Fifth(r, 0), r => 1 - facts.Fear - Fifth(r, 1), ways)) Add(r, r.Flow[r.Flow.Count - 1].x > 0 ? MoneyKind.Desire : MoneyKind.Fear);
             List<Company> companies = Mouths(summit);
             List<FrontierMoneyRivers.Mouth> mouths = Shares(companies);
             foreach (MoneyReach r in FrontierMoneyRivers.Arcs(tile, new Vector3(summit.x, summit.y, top), mouths)) Add(r, MoneyKind.Desire);
             foreach (MoneyReach r in FrontierMoneyRivers.Low(tile, summit, mouths, at => land.Rank(tile, at).x, rank => land.StepsDrawn(land.Tiles[tile].Zone, FrontierLaw.GroundRank(rank)))) Add(r, MoneyKind.Fear);
-            foreach (MoneyReach r in Gold(companies)) gold.Add(new MoneyRiver(r, MoneyKind.Gold, Tier.Mind, facts.Day, dice));
+            foreach (MoneyReach r in Gold(companies)) gold.Add(new MoneyRiver(r, MoneyKind.Gold, facts.Day, dice));
 
             // what keeps low lies under what leaps, and is drawn before it
             List<MoneyRiver> laid = rivers.OrderBy(r => r.Kind == MoneyKind.Fear ? 0 : 1).ToList();
@@ -133,41 +128,8 @@ namespace Why.Frontier
             Bounds = new Bounds(new Vector3(centre.x, 0.8f, centre.y), new Vector3(2 * half + 1.4f, 2.6f, 2 * half + 1.4f));
         }
 
-        /// <summary>
-        /// A stream over the ground. All of a land buy the same, so each is given the tier that the streams before it, the larger ones, are
-        /// furthest short of: together they show the shares although a thin one has one colour.
-        /// </summary>
-        void Stream(MoneyReach reach, float[,] had)
-        {
-            MoneyKind kind = reach.Flow[reach.Flow.Count - 1].x > 0 ? MoneyKind.Desire : MoneyKind.Fear;
-            Vector2 buys = kind == MoneyKind.Fear ? facts.Needs : facts.Wants;
-            float money = 0, all = 0, most = float.NegativeInfinity;
-            for (int i = 0; i < reach.At.Count; i++)
-            {
-                reach.Buys.Add(buys);
-                money += reach.Flow[i].x + reach.Flow[i].y;
-            }
-
-            for (int t = 0; t < 3; t++) all += had[(int)kind, t];
-            int own = 0;
-            for (int t = 0; t < 3; t++)
-            {
-                float lacks = (t == 0 ? buys.x : t == 1 ? buys.y : 1 - buys.x - buys.y) * (all + money) - had[(int)kind, t];
-                if (lacks <= most) continue;
-                most = lacks;
-                own = t;
-            }
-
-            had[(int)kind, own] += money;
-            rivers.Add(new MoneyRiver(reach, kind, (Tier)own, facts.Day, dice));
-        }
-
-        /// <summary>A river from the summit to a company, or to several: it has the colour of what they sell.</summary>
-        void Add(MoneyReach reach, MoneyKind kind)
-        {
-            Vector2 b = reach.Buys[reach.Buys.Count / 2];
-            rivers.Add(new MoneyRiver(reach, kind, FrontierTiers.Most(b.x, b.y, 1 - b.x - b.y), facts.Day, dice));
-        }
+        /// <summary>A river of spending: over the ground, or from the summit to a company or to several.</summary>
+        void Add(MoneyReach reach, MoneyKind kind) => rivers.Add(new MoneyRiver(reach, kind, facts.Day, dice));
 
         /// <summary>A river goes with the ground unless it goes through the air.</summary>
         static FrontierMoneyMesh Of(MoneyRiver r, FrontierMoneyMesh ground, FrontierMoneyMesh sky) => !r.Reach.Air || r.Kind == MoneyKind.Fear ? ground : sky;
@@ -245,7 +207,7 @@ namespace Why.Frontier
             foreach (Company c in companies)
                 mouths.Add(new FrontierMoneyRivers.Mouth
                 {
-                    At = Body(c), Seat = new Vector2(c.u, c.v), Sells = FrontierTiers.Now.Company(c.id),
+                    At = Body(c), Seat = new Vector2(c.u, c.v), 
                     Flow = new Vector2((float)(c.revenue * c.desire / wants) * (1 - facts.Fear), (float)(c.revenue * (1 - c.desire) / needs) * facts.Fear)
                 });
             return mouths;
@@ -317,8 +279,8 @@ namespace Why.Frontier
             foreach (MoneyRiver r in into)
             {
                 float own = count * r.Carried / all;
-                r.Scatter(Of(r, Ground, Sky), own / Few, px, 0.0003f, light, true, dice);
-                r.Scatter(Of(r, GroundFine, SkyFine), own * (Few - 1) / Few, px, 0.0003f, light, false, dice);
+                r.Scatter(Of(r, Ground, Sky), own / Few, px, 0.0003f, light, dice);
+                r.Scatter(Of(r, GroundFine, SkyFine), own * (Few - 1) / Few, px, 0.0003f, light, dice);
             }
         }
 
@@ -353,7 +315,7 @@ namespace Why.Frontier
                 Vector3 b = new Vector3(a.x + 0.02f, a.y, GroundAt(a));
                 a.z -= 0.3f * dice.Next();
                 float phase = Mathf.Repeat(1.1f * a.x + 0.8f * a.y + 0.4f * dice.Bell(), 1);
-                (g % Few == 0 ? Sky : Falls).Grain(tile, a, b, new Vector2(0, 0.12f * (a.z - b.z)), phase, 8, 0.9f, 0.0002f, FrontierTiers.Light(WorkAt(b, f.x)), 0.35f + 0.6f * dice.Next(), true);
+                (g % Few == 0 ? Sky : Falls).Grain(tile, a, b, new Vector2(0, 0.12f * (a.z - b.z)), phase, 8, 0.9f, 0.0002f, FrontierLaw.Rest, 0.35f + 0.6f * dice.Next(), true);
                 if (off < 0.12f && g % 3 == 0) Drops.Add(Vector3.Lerp(b, a, 0.45f + 0.35f * dice.Next()));
                 g++;
             }
@@ -364,7 +326,7 @@ namespace Why.Frontier
 
         /// <summary>
         /// What stays: flakes that settle where people stand and light the ground there, most of them high up, where money is left over. It is
-        /// what lifts. A flake has the colour of the light it falls on, and only among those who own over a million is it gold.
+        /// what lifts. A flake is grey, and only among those who own over a million is it gold.
         /// </summary>
         void Stay(float count)
         {
@@ -378,19 +340,12 @@ namespace Why.Frontier
                 Vector3 b = new Vector3(at.x, at.y, GroundAt(at));
                 bool few = g % Few == 0;
                 bool gold = b.z >= FrontierLaw.HighGround;
-                Flake(few ? Ground : Falls, few ? Sky : Lies, b + new Vector3(0, 0, 0.35f + 0.3f * dice.Next()), b, 7, gold ? 1.9f : 1.2f, 0.0004f, gold ? 0.004f : 0.002f, gold ? 1.7f : 0.8f, Kept(b, f.x));
+                Flake(few ? Ground : Falls, few ? Sky : Lies, b + new Vector3(0, 0, 0.35f + 0.3f * dice.Next()), b, 7, gold ? 1.9f : 1.2f, 0.0004f, gold ? 0.004f : 0.002f, gold ? 1.7f : 0.8f, Kept(b));
                 if (g++ % 3 == 0) Flakes.Add(b + new Vector3(0, 0, 0.2f));
             }
         }
 
-        /// <summary>What the people at a place of the land live from.</summary>
-        Tier WorkAt(Vector2 at, float rank)
-        {
-            Vector2 m = at * land.Grow(tile);
-            return FrontierTiers.Of(FrontierTiers.Now.CallingOf(land, tile, m, rank, Mathf.FloorToInt(m.x / land.Side(tile)), Mathf.FloorToInt(m.y / land.Side(tile))));
-        }
-
-        Color Kept(Vector3 at, float rank) => at.z >= FrontierLaw.HighGround ? FrontierLaw.Capital : FrontierTiers.Light(WorkAt(at, rank));
+        static Color Kept(Vector3 at) => at.z >= FrontierLaw.HighGround ? FrontierLaw.Capital.linear : FrontierLaw.Rest;
 
         /// <summary>The part of all that stays which stays with the fifth of the people at a rank.</summary>
         float Saved(float rank) => facts.Savers[Mathf.Clamp((int)((1 - Mathf.Pow(10, -rank)) * 5), 0, 4)];
@@ -450,8 +405,6 @@ namespace Why.Frontier
 
             /// <summary>Toward something wanted; and what it pays for.</summary>
             public bool Wish;
-
-            public Tier Buys;
         }
 
         readonly List<Stretch> stretches = new List<Stretch>(256);
@@ -799,9 +752,8 @@ namespace Why.Frontier
             }
 
             // a few blocks pay for one thing at a time: a rill has one colour
-            Tier buys = MoneyRiver.What(kind == MoneyKind.Desire ? facts.Wants : facts.Needs, FrontierLand.Hash(first % n, first / n, (uint)(tile + 40 * (int)kind + 7)));
             FrontierMoneyMesh.Place[] line = MoneyRiver.Line(most * m + 1);
-            Color tint = FrontierTiers.Light(buys);
+            Color tint = FrontierLaw.Rest;
             float even = MoneyRiver.Even(kind) * Mathf.SmoothStep(0, 1, Mathf.InverseLerp(RillsFrom, 0.6f * RillsFrom, eye.Distance));
             int count = 0;
             for (int i = 0; i < m; i++)
@@ -816,7 +768,7 @@ namespace Why.Frontier
                     line[count++] = new FrontierMoneyMesh.Place { At = Bend(p, q, t, u, k1), Half = eye.Rill(away, flows[i] / great), Tint = tint, Light = even * Mathf.Lerp(fade, next, k1) * ends };
                 }
 
-                if (i < m - 1) all = Add(q, t, Bend(p, q, t, u, 0.5f), i < own ? Mathf.Min(1, 0.4f * i) : 0, flows[i] / great, kind, buys, all, eye);
+                if (i < m - 1) all = Add(q, t, Bend(p, q, t, u, 0.5f), i < own ? Mathf.Min(1, 0.4f * i) : 0, flows[i] / great, kind, all, eye);
             }
 
             mesh.Ribbon(tile, Body(line, count, 1, 0.45f), count, 0);
@@ -849,12 +801,12 @@ namespace Why.Frontier
 
         /// <param name="many">How thick its coins are against the usual; 0 at its ends.</param>
         /// <param name="part">What it carries against the greatest rill in view.</param>
-        float Add(Vector3 a, Vector3 b, Vector3 middle, float many, float part, MoneyKind kind, Tier buys, float all, MoneyEye eye)
+        float Add(Vector3 a, Vector3 b, Vector3 middle, float many, float part, MoneyKind kind, float all, MoneyEye eye)
         {
             float away = eye.OffEye(b);
             Vector3 d = b - a, bend = middle - 0.5f * (a + b);
             all += many * Vector2.Distance(a, b) / away * (InThin + ByWidth * eye.Rill(1, part)) * Fade(eye, b) * eye.Clear(away);
-            rills.Add(new Rill { A = a, B = b, Bow = new Vector2((bend.y * d.x - bend.x * d.y) / Mathf.Max(1e-6f, ((Vector2)d).magnitude), bend.z), Until = all, Ends = many <= 0, Wish = kind == MoneyKind.Desire, Buys = buys });
+            rills.Add(new Rill { A = a, B = b, Bow = new Vector2((bend.y * d.x - bend.x * d.y) / Mathf.Max(1e-6f, ((Vector2)d).magnitude), bend.z), Until = all, Ends = many <= 0, Wish = kind == MoneyKind.Desire });
             return all;
         }
 
@@ -869,7 +821,7 @@ namespace Why.Frontier
             if (r.Wish) pace *= 1.6f;
             else pace *= 0.7f;
             mesh.Grain(tile, r.A + across - 0.06f * d, r.B + across + 0.06f * d, 1.12f * r.Bow, dice.Next(), 1.12f * ((Vector2)d).magnitude / pace, px * (0.75f + 0.5f * bright), world * (0.75f + 0.4f * bright),
-                FrontierTiers.Light(r.Buys), bright, r.Wish);
+                FrontierLaw.Rest, bright, r.Wish);
         }
 
         /// <summary>Round the eye wages fall on the working ground, and flakes settle with those who have something left over.</summary>
@@ -879,11 +831,11 @@ namespace Why.Frontier
             float d = eye.Distance, light = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(FallsFrom, FallsTo, d)), high = Mathf.Min(1.1f * d / eye.Step, 5), rich = Mathf.Sqrt(facts.Rich);
             for (int g = (int)(900 * rich + 60) / facts.Cut; g > 0; g--)
                 if (Near(eye, out Vector3 b, out float rank) && rank < Working)
-                    mesh.Grain(tile, b + new Vector3(0, 0, high * (0.4f + 0.6f * dice.Next())), b, Vector2.zero, dice.Next(), 9, 0.7f, 0.0009f * d, FrontierTiers.Light(WorkAt(b, rank)), light * (0.45f + 0.5f * dice.Next()), true);
+                    mesh.Grain(tile, b + new Vector3(0, 0, high * (0.4f + 0.6f * dice.Next())), b, Vector2.zero, dice.Next(), 9, 0.7f, 0.0009f * d, FrontierLaw.Rest, light * (0.45f + 0.5f * dice.Next()), true);
             // the mountains stand up as the land draws away, and so much more of it shows on as much of the screen
             for (int g = (int)(Mathf.Lerp(420, 1500, Mathf.InverseLerp(0.15f, FallsTo, d)) * rich + 20) / facts.Cut; g > 0; g--)
                 if (Near(eye, out Vector3 b, out float rank) && dice.Next() < Saved(rank))
-                    Flake(mesh, mesh, b + new Vector3(0, 0, high * (0.1f + 0.15f * dice.Next())), b, 9, 0.8f, 0.0013f * d, 0.005f * d, 1.4f * light, Kept(b, rank));
+                    Flake(mesh, mesh, b + new Vector3(0, 0, high * (0.1f + 0.15f * dice.Next())), b, 9, 0.8f, 0.0013f * d, 0.005f * d, 1.4f * light, Kept(b));
         }
 
         /// <summary>A place on the land round the eye, not right before it, and the rank of the people there.</summary>

@@ -88,8 +88,9 @@ Shader "Why/FrField"
                 }
 
                 clip(sum - 0.01);
-                float2 m = i.p - _FrTile[of].xy;
-                float3 c = FrWorkLight(FrTierOf(of, FrWorkOf(of, m, 0.05, px * 2, 0)), _FrWork[of].w);
+                // the colour of the median there: what most of its people would own on that ground
+                int zone = (int)round(_FrZone[of].x);
+                float3 c = FrLit(zone, FrSteps(zone, 0.301));
                 float haze = 1 - FrHaze(i.posWS);
                 return float4(c * (0.42 + 0.40 * best), saturate(sum) * haze * _FrZone[of].y * _FrShow.x);
             }

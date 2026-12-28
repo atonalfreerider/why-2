@@ -14,7 +14,6 @@ judge_tiers.py -> tiers-judged.json); everything here is computed from that tabl
 - companies: the three judged scores as shares of one.
 - keeps: gold is what a company keeps of what it sells, beyond a tenth. Where most of a reported profit is not from its work (a stake that rose,
   another firm's profit) that is what the work keeps, by the checked margins of research/moat, and not the profit.
-- events of the future lens: named by hand in EVENTS, so ASSUMED.
 - one person's wants and fears: the tiers of what is bought for them, as BEA counts it for the US; which purposes serve which is named in MOTIVES, so ASSUMED.
 
     python3 Tools/frontier/build_tiers.py
@@ -42,11 +41,6 @@ GROUPS = ("farming", "making and moving", "care and kitchens", "knowing")
 # "They live from ...": each kind of work in a few plain words
 FROM = {"A": "farming", "B": "mining", "C": "factory work", "D": "power and gas", "E": "water and waste", "F": "building", "G": "shop work", "H": "transport", "I": "kitchens and hotels", "J": "software and media", "K": "banking", "L": "property",
         "M": "science and advice", "N": "cleaning and guarding", "O": "government", "P": "teaching", "Q": "health and care", "R": "art and sport", "S": "repairs and services", "T": "housework for others", "U": "world bodies"}
-
-
-# What an event of future.json strikes or brings (ASSUMED: named by hand, by what it is about). One that is not here is about the wealth of owners
-# (gold) or a quarrel of states (steel), as its role there says.
-EVENTS = {"hormuz": 0, "pandemic": 1, "births": 1, "machines": 2, "online": 2}
 
 
 # What a person buys to answer each of the ten wants and fears of person.json (ASSUMED: named by hand, as the purposes of build_money.py). Of a kind of
@@ -251,15 +245,12 @@ def main():
     companies = {k.split("/")[1]: shares(v) for k, v in judged.items() if k.startswith("company/")}
     missing = [c["id"] for c in load(DATA, "companies.json")["companies"] if c["id"] not in companies]
     if missing: sys.exit("not judged: " + ", ".join(missing))
-    unknown = set(EVENTS) - {e["id"] for e in load(DATA, "future.json")["events"]}
-    if unknown: sys.exit("no such event: " + ", ".join(sorted(unknown)))
     note = ("Tiers: 0 matter, 1 life, 2 mind, judged by AI (Jev) and compared here; where two are level the higher one counts. work: kinds of work and the group they stand in (0 farming, 1 making and moving, 2 care and kitchens, "
             "3 knowing). zones: shares of the people at work in the four groups, by year (basis: m measured, a assumed, p projected; for the years before 2025 that holds for farming, industry and services, how services divide is "
             "assumed), and the shares of the kinds of work A to U in 2025. Work: ILO, national counts. ways: of what is sent on each way of power.json, there and back, the parts that are red, green and blue, and services beside them "
-            "against its goods (UN Comtrade, OECD, WTO). companies: matter, life, mind as shares of one. keeps: companies whose reported profit is mostly not from their work, and what that keeps of a dollar sold (checked margins, research/moat; no number: not known). events: what those of the future lens strike or bring "
-            "(assumed). motives: of what one person's money buys, kind of spending by kind and want by want, fear by fear (person.json), the shares of matter and life (which purposes serve which is assumed).")
+            "against its goods (UN Comtrade, OECD, WTO). companies: matter, life, mind as shares of one. keeps: companies whose reported profit is mostly not from their work, and what that keeps of a dollar sold (checked margins, research/moat; no number: not known). motives: of what one person's money buys, kind of spending by kind and want by want, fear by fear (person.json), the shares of matter and life (which purposes serve which is assumed).")
     out = {"note": note, "asOf": "2026-12-21", "groups": GROUPS, "years": YEARS, "work": kinds, "zones": lands, "goods": colour, "buys": {k: tier(judged["household/" + k]) for k in HOUSEHOLDS}, "state": state, "arms": arms,
-           "ways": sails, "companies": companies, "keeps": keeps(), "events": EVENTS, "motives": motives(judged)}
+           "ways": sails, "companies": companies, "keeps": keeps(), "motives": motives(judged)}
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     for k in kinds: print(k["id"], ("red  ", "green", "blue ")[k["tier"]], k["name"])
     print("goods", {k: ("red", "green", "blue")[v.index(1)] if 1 in v else v for k, v in colour.items()})

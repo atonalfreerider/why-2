@@ -378,8 +378,8 @@ namespace Why.Frontier
             };
             card.Row("Fortune", FrontierLaw.In(FrontierLaw.Gilt, FrontierLaw.Money(o.Billions * 1e9, 3)), color: FrontierLaw.Capital).Row("From", o.From);
             if (!string.IsNullOrEmpty(o.Seat)) card.Row("Stands over", o.Seat);
-            card.Row("Followers", s != null ? FrontierLaw.Short(s.Millions * 1e6, 3) : "not among the most followed", color: FrontierLaw.Attention);
-            if (s != null) card.Row("Watched by", $"one person in ≈{FrontierLaw.Short(FrontierSky.Everyone / (s.Millions * 1e6))}", color: FrontierLaw.Attention);
+            card.Row("Followers", s != null ? FrontierLaw.Short(s.Millions * 1e6, 3) : "not among the most followed", color: FrontierLaw.Watched(s != null ? s.Millions * 1e6 : 0, true));
+            if (s != null) card.Row("Watched by", $"one person in ≈{FrontierLaw.Short(FrontierSky.Everyone / (s.Millions * 1e6))}", color: FrontierLaw.Watched(s.Millions * 1e6, true));
             return card.Button("Go there", () => FrontierSky.GoTo(pick));
         }
 

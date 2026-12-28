@@ -1128,7 +1128,7 @@ namespace Why.Frontier
                 eventLabels[i].PixelOffset = e.above ? new Vector2(-12, beside + 30) : new Vector2(10 + beside, 0);
                 at.y += 0.06f * r * Mathf.Sin((float)(FlowClock.Seconds * 0.6 + i * 2.1));
                 float sure = e.sure ? 1 : Mathf.Clamp01(e.odds * 8);
-                Color c = e.Light;
+                Color c = e.Color;
                 knot[i] = new Vector4(at.x, at.y, at.z, r);
                 knotLook[i] = new Vector4(c.r, c.g, c.b, light * Mathf.Lerp(0.55f, 1.05f, sure));
                 knotFoot[i] = new Vector4(foot.x, foot.y, foot.z, sure);
@@ -1157,7 +1157,7 @@ namespace Why.Frontier
                 laneFrom[i] = new Vector4(p.x, p.y + 0.02f, p.z, SecondWave);
             }
 
-            Color tint = whatWas.Light;
+            Color tint = whatWas.Color;
             lanes.SetFloat(AlphaId, whatShown * open);
             Shader.SetGlobalVectorArray(LaneFromId, laneFrom);
             Shader.SetGlobalVectorArray(LaneToId, laneTo);
@@ -1175,8 +1175,7 @@ namespace Why.Frontier
             Vector3 at = land.PointAt(body.tile, m, steps);
             // a body has the volume of a ball three quarters as wide as its circle in the plan (FrontierCompanyBody)
             Shader.SetGlobalVector(BodyId, new Vector4(at.x, at.y, at.z, 0.76f * body.r));
-            Vector3 works = FrontierTiers.Now.Company(body.id);
-            Shader.SetGlobalVector(BodyLookId, new Vector4(steps, Mathf.Max(0, land.Point(body.tile, m).y), works.x, works.x + works.y));
+            Shader.SetGlobalVector(BodyLookId, new Vector4(steps, Mathf.Max(0, land.Point(body.tile, m).y), 0, 0));
             Shader.SetGlobalVectorArray(SizeId, sizes);
             shell.SetFloat(AlphaId, bodyShown);
         }

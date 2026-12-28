@@ -57,7 +57,7 @@ namespace Why.UI
         {
             {
                 "Each land is as large as its power and as high as what its people own.",
-                "Everyone wears the color of their work.\n" + Gold + " starts at $1 million.",
+                "The more one owns, the brighter the light.\n" + Gold + " starts at $1 million.",
                 "Everyone along one line owns the same.\nUphill, they own more.",
                 "Keep going down.\nEvery light becomes one person.",
                 "Every light is one person.\nClick one to meet them."
@@ -78,7 +78,7 @@ namespace Why.UI
             },
             {
                 "Each star is one person.\nThe higher it hangs, the more people watch.",
-                "White light rises from the crowd\nto the few it watches.",
+                "Light rises from the crowd\nto the few it watches.",
                 "Down here people watch.\nThe stars above are watched.",
                 "Everyone here looks up to someone.\nThat is what makes a star.",
                 "Everyone here looks up to someone.\nThat is what makes a star."
@@ -92,12 +92,11 @@ namespace Why.UI
             }
         };
 
-        /// <summary>The tutorial, all of it: the three things there are to know, then what to do. The colours of work stand at the foot.</summary>
+        /// <summary>The tutorial, all of it: the three things there are to know, then what to do. The key to the lights stands at the foot.</summary>
         static readonly string First = "Land is " + Clear("power") + ". Lights are " + Clear("people") + ".\nHeight is " + Clear("money") + ". " + Now("Drag the sea.");
 
-        /// <summary>What stands there once the first words have been read: which colour is which work.</summary>
-        static readonly string Colors = FrontierLaw.In(FrontierTiers.Word(Tier.Life), "Green") + " feeds, " + FrontierLaw.In(FrontierTiers.Word(Tier.Matter), "red") + " makes, "
-            + FrontierLaw.In(FrontierTiers.Word(Tier.Mind), "blue") + " knows.\n" + Now("Drag the sea.");
+        /// <summary>What stands there once the first words have been read: who is gold.</summary>
+        static readonly string Colors = Gold + " owns most, or is watched by millions.\n" + Now("Drag the sea.");
 
         /// <summary>So long the first words stand alone.</summary>
         const float FirstSeconds = 6f;
@@ -120,47 +119,46 @@ namespace Why.UI
 
         static readonly Color Green = FrontierTiers.Color(Tier.Life), Red = FrontierTiers.Color(Tier.Matter), Blue = FrontierTiers.Color(Tier.Mind);
 
-        /// <summary>What the colours mean under each lens: always the same three, for what people live from, what a dollar buys, what sails and what a state pays for.</summary>
+        /// <summary>One bar from grey to gold, under every lens that colours a light by what its height says; the figures stand under it.</summary>
+        static (string word, Color color, FrontierMark mark) Ramp(string figures) => (figures, Color.white, FrontierMark.Ramp);
+
+        static readonly (string word, Color color, FrontierMark mark)
+            Owned = Ramp("$1,000  \u00b7  $100,000  \u00b7  $1 million"),
+            Holds = Ramp("holds little  \u00b7  much  \u00b7  most"),
+            States = ("states, soldiers", FrontierLaw.State, FrontierMark.Disc),
+            Possible = ("could happen", FrontierUi.Plain, FrontierMark.Grain);
+
+        /// <summary>
+        /// What the colours mean under each lens. The lights go from grey to gold; red, green and blue are left to what is made of them and
+        /// moves: the goods at sea, and what an opened company works on.
+        /// </summary>
         static readonly (string word, Color color, FrontierMark mark)[][] Keys =
         {
+            new[] { Owned },
             new[]
             {
-                ("feeds and cares", Green, FrontierMark.Disc), ("makes and moves", Red, FrontierMark.Disc), ("knows", Blue, FrontierMark.Disc),
-                ("owns over $1 million", FrontierLaw.Capital, FrontierMark.Disc), ("famous", FrontierLaw.Attention, FrontierMark.Disc)
+                ("profit above 10%", FrontierLaw.Capital, FrontierMark.Disc), ("owns over $1 million", FrontierLaw.Capital, FrontierMark.Disc),
+                ("all other money", FrontierLaw.Wealth(1.6f), FrontierMark.Disc)
             },
             new[]
             {
-                ("food, health, care", Green, FrontierMark.Disc), ("homes, cars, clothes", Red, FrontierMark.Disc), ("learning, finance, fun", Blue, FrontierMark.Disc),
-                ("profit above 10%", FrontierLaw.Capital, FrontierMark.Disc), ("owns over $1 million", FrontierLaw.Capital, FrontierMark.Disc)
+                Holds, States,
+                ("goods: food", Green, FrontierMark.Disc), ("fuel, machines, arms", Red, FrontierMark.Disc), ("software", Blue, FrontierMark.Disc)
             },
-            new[]
-            {
-                ("states, soldiers", FrontierLaw.State, FrontierMark.Disc), ("food, health, care", Green, FrontierMark.Disc), ("fuel, machines, arms", Red, FrontierMark.Disc),
-                ("software, schools", Blue, FrontierMark.Disc), ("owns over $1 million", FrontierLaw.Capital, FrontierMark.Disc)
-            },
-            new[]
-            {
-                ("famous", FrontierLaw.Attention, FrontierMark.Disc), ("feeds and cares", Green, FrontierMark.Disc), ("makes and moves", Red, FrontierMark.Disc), ("knows", Blue, FrontierMark.Disc),
-                ("owns over $1 million", FrontierLaw.Capital, FrontierMark.Disc)
-            },
+            new[] { Ramp("4  \u00b7  40  \u00b7  150 million followers") },
             // what is solid the sentence says
-            new[]
-            {
-                ("could happen", FrontierUi.Plain, FrontierMark.Grain), ("life", Green, FrontierMark.Disc), ("things", Red, FrontierMark.Disc), ("knowledge", Blue, FrontierMark.Disc),
-                ("great wealth", FrontierLaw.Capital, FrontierMark.Disc)
-            }
+            new[] { Owned, Possible, States }
         };
 
-        /// <summary>The same among single people, where no star stands and no company. In years other than ours no star stands either.</summary>
+        /// <summary>
+        /// The same where the Power lens has no walls or goods to show, among single people under the Future lens, and in an opened company,
+        /// whose layers are what it works on, as its card says.
+        /// </summary>
         static readonly (string word, Color color, FrontierMark mark)[]
-            NearPeople = Keys[0][..4], NearFuture = { Keys[4][0], Keys[0][0], Keys[0][1], Keys[0][2], Keys[0][3] },
-            NearMoney = { Keys[1][0], Keys[1][1], Keys[1][2], ("stays", FrontierLaw.People, FrontierMark.Disc), Keys[0][3] },
-            NearWalls = { Keys[2][0], Keys[0][0], Keys[0][1], Keys[0][2], Keys[0][3] },
-            // in an opened company the layers are what it works on, as its card says
-            InCompany = { ("knowledge", Blue, FrontierMark.Disc), ("living things", Green, FrontierMark.Disc), ("matter", Red, FrontierMark.Disc), Keys[1][3] };
-
-        /// <summary>The camera's distance at which a state's two rivers have given way to its people (FrontierTreasuryLayer).</summary>
-        const float RiversEnd = 0.2f;
+            Unwalled = { Holds },
+            NearFuture = { Owned, Possible },
+            NearPeople = Keys[0],
+            InCompany = { ("knowledge", Blue, FrontierMark.Disc), ("living things", Green, FrontierMark.Disc), ("matter", Red, FrontierMark.Disc), Keys[1][0] };
 
         /// <summary>The sea has to rest this long under the viewer's feet before the next question comes.</summary>
         const float FeetSeconds = 6f;
@@ -176,7 +174,7 @@ namespace Why.UI
         readonly TextMeshProUGUI[] arrows = new TextMeshProUGUI[3];
         readonly TextMeshProUGUI crowd, light;
         const int MostKeys = 5;
-        const float KeyRow = 22;
+        const float KeyRow = 22, BarRoom = 10;
 
         readonly Image[] keyMarks = new Image[MostKeys];
         readonly TextMeshProUGUI[] keyWords = new TextMeshProUGUI[MostKeys];
@@ -706,17 +704,15 @@ namespace Why.UI
                 // seen from afar the lights on the walls and off the coasts are what one looks at here
                 if (lightLevel == Soldiers) return;
                 lightLevel = Soldiers;
-                StandLight("One gray light is $1 billion a year for soldiers");
+                StandLight("One grey light is $1 billion a year for soldiers");
                 return;
             }
 
             double n = FrontierRoot.PeoplePerLight;
             int level = Mathf.RoundToInt((float)Math.Log(Math.Max(1, n), 4));
-            string known = Known();
-            if (level == lightLevel && known == workKnown) return;
+            if (level == lightLevel) return;
             lightLevel = level;
-            workKnown = known;
-            StandLight("One light is " + (level == 0 ? "one person" : "about " + Rounded(n) + " people") + known);
+            StandLight("One light is " + (level == 0 ? "one person" : "about " + Rounded(n) + " people"));
         }
 
         /// <summary>The words over the colours. A second line grows upward: the colours under it stay where they are.</summary>
@@ -727,24 +723,6 @@ namespace Why.UI
             // as wide as its letters: names and years of the picture keep out from under them, and only from there
             HudKit.PlaceTopLeft(light.rectTransform, 0, two ? -19 : 0, new Vector2(string.IsNullOrEmpty(says) ? 0 : HudKit.Measure(light, says).x, two ? 39 : 20));
         }
-
-        /// <summary>How sure the colors of work are in the year shown, where they are not counted: over a land what is known of it, from afar of all.</summary>
-        string Known()
-        {
-            float year = FrontierRoot.Year;
-            if (FrontierState.Lens != Lens.People || Mathf.Abs(year - FrontierLand.BaseYear) < 1.5f) return "";
-            if (year > FrontierLand.BaseYear) return ", their work projected";
-            FrontierLand land = FrontierRoot.Land;
-            if (Reach > Reach.World && zone >= 0) return FrontierTiers.Now.Assumed(zone, year) ? ", their work assumed" : "";
-            for (int i = 0; i < land.Zones.Count; i++)
-            {
-                if (FrontierTiers.Now.Assumed(i, year)) return ", their work partly assumed";
-            }
-
-            return "";
-        }
-
-        string workKnown = "";
 
         /// <summary>Two figures are enough for a power of four: 65,000, 260,000, 1 million.</summary>
         static string Rounded(double n)
@@ -781,11 +759,10 @@ namespace Why.UI
 
         void Key(float dt)
         {
-            Lens lens = FrontierState.Lens == Lens.Power && !Walled ? Lens.People : FrontierState.Lens;
+            Lens lens = FrontierState.Lens;
             (string word, Color color, FrontierMark mark)[] keys = FrontierMode.Now != Mode.Where ? Own() :
-                FrontierCompaniesLayer.Within ? InCompany : lens == Lens.People && (Reach >= Reach.City || FrontierSky.Today < 0.5f) || lens == Lens.Money && Reach == Reach.Person && FrontierState.Picked == null ? NearPeople
-                : lens == Lens.Money && Reach >= Reach.Street ? NearMoney : lens == Lens.Future && Reach >= Reach.City ? NearFuture
-                : lens == Lens.Power && FrontierRoot.Distance < (keyed == NearWalls ? 1.1f : 0.9f) * RiversEnd ? NearWalls : Keys[(int)lens];
+                FrontierCompaniesLayer.Within ? InCompany : lens == Lens.Power && !Walled ? Unwalled : lens == Lens.People && (Reach >= Reach.City || FrontierSky.Today < 0.5f) || lens == Lens.Money && Reach == Reach.Person && FrontierState.Picked == null ? NearPeople
+                : lens == Lens.Future && Reach >= Reach.City ? NearFuture : Keys[(int)lens];
             float room = Room(dt);
             if (keyed == keys && room == footWidth) return;
             keyed = keys;
@@ -799,8 +776,10 @@ namespace Why.UI
                 if (!on) continue;
                 keyWords[i].text = keys[i].word;
                 float w = HudKit.Measure(keyWords[i], keys[i].word).x;
+                bool bar = keys[i].mark == FrontierMark.Ramp;
+                float lead = bar ? 0 : 18;
                 // what does not fit goes on in the next row; the foot grows up from where it stands
-                if (x > 0 && x + 18 + w > footWidth)
+                if (x > 0 && x + lead + w > footWidth)
                 {
                     x = 0;
                     y += KeyRow;
@@ -809,10 +788,12 @@ namespace Why.UI
                 keyMarks[i].sprite = FrontierUi.Mark(keys[i].mark);
                 keyMarks[i].color = keys[i].color;
                 float side = keys[i].mark == FrontierMark.Grain ? 15 : 11;
-                HudKit.PlaceTopLeft(keyMarks[i].rectTransform, x, y + 10 - side * 0.5f, new Vector2(side, side));
-                HudKit.PlaceTopLeft(keyWords[i].rectTransform, x + 18, y, new Vector2(w, 20));
-                x += 18 + w + 18;
-                wide = Mathf.Max(wide, x - 18);
+                // the bar lies as wide as its figures, over them, and has its row to itself
+                if (bar) y += BarRoom;
+                HudKit.PlaceTopLeft(keyMarks[i].rectTransform, x, bar ? y - BarRoom + 3 : y + 10 - side * 0.5f, bar ? new Vector2(w, 6) : new Vector2(side, side));
+                HudKit.PlaceTopLeft(keyWords[i].rectTransform, x + lead, y, new Vector2(w, 20));
+                x = bar ? footWidth : x + lead + w + 18;
+                wide = Mathf.Max(wide, bar ? w : x - 18);
             }
 
             foot.sizeDelta = new Vector2(wide, y + KeyRow - 1);

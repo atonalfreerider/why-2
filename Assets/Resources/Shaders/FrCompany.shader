@@ -1,8 +1,9 @@
 // Companies as living bodies. A body is a bell given by a few numbers (FrontierCompanyBody.cs), computed here from the crown to the
 // rim, so far and near, the dark shell, the lights on it and the nerves in it are one shape that breathes as one.
 // Two passes, one a material: the shell hides what is behind the body (its far wall is drawn, so one looks into it), the lights are
-// what it is made of: grains of what it works on, matter at the base, life in the middle, mind on top, each in the clock's colour; a
-// steel band for what a state holds of it; those who work in it in the colour of their work; and, in the few that keep more of what
+// what it is made of: closed it is grey, as all that owns no gold; opened, grains of what it works on, matter at the base, life in the
+// middle, mind on top, each in the clock's colour; a
+// steel band for what a state holds of it; those who work in it; and, in the few that keep more of what
 // they sell than an ordinary tenth, a body of gold inside, as large against the whole as that money is against its value.
 Shader "Why/FrCompany"
 {
@@ -48,6 +49,9 @@ Shader "Why/FrCompany"
 
         static const float3 PLAIN = float3(0.62, 0.66, 0.74);
         static const float3 INK = float3(0.0035, 0.0045, 0.0085);
+
+        // the colour of what it is made of shows as far as it lies open
+        float3 Made(float3 colour, float open) { return lerp(float3(0.30, 0.31, 0.34), colour, open); }
 
         // a rate that comes round when the clock does (FlowClock.SeamlessRate)
         float Rate(float perSecond) { return floor(perSecond * 4096 + 0.5) / 4096; }
@@ -258,12 +262,12 @@ Shader "Why/FrCompany"
                 float px = i.eye.w;
                 float small = 1 - smoothstep(12, 60, px);
                 bool under = i.p.w > 1;
-                float3 most = FrTierLight(Most(i.works));
+                float3 most = Made(FrTierLight(Most(i.works)), i.life.z);
                 float light = i.life.y;
                 float loose = _FrShow.z;
                 if (_Grow > 0) return float4(most * light * lerp(0.30, 0.62, small) * (1 - 0.75 * loose), 1);
 
-                float3 skin = under ? FrTierLight(i.works.x > 0.02 ? 0 : i.works.y > 0.02 ? 1 : 2) : Layer(i.works, i.p.w, 0.05);
+                float3 skin = Made(under ? FrTierLight(i.works.x > 0.02 ? 0 : i.works.y > 0.02 ? 1 : 2) : Layer(i.works, i.p.w, 0.05), i.life.z);
                 skin = lerp(skin, FR_STEEL, step(1 - Band(i.own.x), under ? 1 : i.p.w) * step(1e-4, i.own.x));
                 float3 view = normalize(i.eye.xyz - i.p.xyz);
                 float edge = under ? 0 : 1 - abs(dot(normalize(i.n), view));
@@ -402,7 +406,7 @@ Shader "Why/FrCompany"
                     alpha *= 0.80 + 0.35 * sin(TURN * (t * Rate(0.06 + 0.12 * h.z) + h.w)) + 0.75 * exp(-band * band);
                     if (row && rows < 12) alpha *= 1 + 1.6 * exp(-7 * frac(u * 4 - t * Rate(0.22) + h.z * 0.04));
                     float part = Of(b, CO_LAW).x;
-                    col = Layer(body.works, u, 0.03);
+                    col = Made(Layer(body.works, u, 0.03), open);
                     if (kind == RIM && part > 0)
                     {
                         // the state's band: its lights lie over the skin
@@ -434,7 +438,7 @@ Shader "Why/FrCompany"
                         float crowd = 0.012 + 0.07 * body.size.w * body.size.w;
                         at += crowd * (float2(FrHash(i, 3, seed), FrHash(i, 5, seed)) - 0.5) * float2(2.2, 1);
                         // who stands here works on what the layer is made of: neighbours are alike, for red and green side by side would read as gold
-                        col = Layer(body.works, saturate(at.y), 0.03);
+                        col = Made(Layer(body.works, saturate(at.y), 0.03), open);
                         lose = max(smoothstep(0.93, 1, age), 1 - smoothstep(0, 0.07, age));
                         alpha = 0.95 * (1 - lose);
                         size = max(near ? 1.35 : 1.15, 0.0068 * body.px) * (0.75 + 0.5 * h.x);
@@ -491,9 +495,9 @@ Shader "Why/FrCompany"
                         {
                             if (n > 0) return o;
                             p = 0;
-                            // the light of its gold is as strong as the gold is large; who keeps nothing glows faintly in the hue of its work
+                            // the light of its gold is as strong as the gold is large; who keeps nothing glows faintly, grey
                             float gold = saturate(body.works.w / 0.13);
-                            col = gold > 0.3 ? FR_GOLD : FrTierLight(Most(body.works));
+                            col = gold > 0.3 ? FR_GOLD : Made(0, 0);
                             size = 1.9 * body.px;
                             alpha = lerp(0.12, 0.36, gold > 0.3 ? gold * gold : 0) * _CoLook.w * smoothstep(3, 8, body.px) * (1 - smoothstep(11, 14, body.px));
                             star = false;

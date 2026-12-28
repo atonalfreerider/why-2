@@ -44,7 +44,7 @@ namespace Why.Frontier
             /// <summary>Half its width in world units.</summary>
             public float Half;
 
-            /// <summary>Its colour; of a river what it carries: the shares of matter (r) and life (g), and the tier it shows while it is thin (b).</summary>
+            /// <summary>Its colour, raw numbers for the shader.</summary>
             public Color Tint;
             public float Light;
 
@@ -60,7 +60,7 @@ namespace Why.Frontier
         /// <paramref name="wave"/> units (0: it shines evenly); <paramref name="start"/> shifts the waves (0..1).
         /// </summary>
         /// <param name="edgePx">Width in pixels on top of its own, so that a stream stays a line from afar.</param>
-        /// <param name="river">Red, green and blue currents side by side (see <see cref="Place.Tint"/>), not one colour.</param>
+        /// <param name="river">A river of money: close up a crowd of grains, or a loose flight of them, not a band of light.</param>
         public void Ribbon(int tile, Place[] way, int count, float edgePx, float pace = 0, float wave = 1, float start = 0, bool river = false)
         {
             if (count < 2) return;

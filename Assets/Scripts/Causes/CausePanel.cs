@@ -628,8 +628,7 @@ namespace Why.Causes
             bool here = layer.Shown > 0.5f;
             cardFade.Show(Open && here && !Behind);
             walkFade.Show(Open && here && !Behind);
-            // (at a stop among the sizes its place, the present, is out of the picture: it would hang cut off at the edge)
-            startFade.Show(!Open && here && !root.Rig.Flying && !Why.Matter.SpaceStop.Here && root.CurrentPreset != null && root.CurrentPreset.Id == "overview");
+            startFade.Show(!Open && here && !root.Rig.Flying && root.CurrentPreset != null && root.CurrentPreset.Id == "overview");
             cardFade.Tick(dt);
             walkFade.Tick(dt);
             startFade.Tick(dt);
@@ -659,8 +658,8 @@ namespace Why.Causes
         void Caption(float dt, bool here)
         {
             TurningPoint touched = layer.Hovered, p = touched ?? layer.LightOn;
-            // (in "Everything" "The present" says it already, and a stop among the sizes is about size alone)
-            bool show = here && !Open && p != null && (touched != null || !Why.Matter.SpaceStop.Here) && !(touched == null && p == layer.Web.Now && (FirstGlance.Held || root.CurrentPreset != null && root.CurrentPreset.Id == "overview")) && GraphWarp.Current.Unroll < 0.02f && !root.Rig.Flying && (touched != null || layer.LightAway < 0.86f);
+            // (in "Everything" "The present" says it already)
+            bool show = here && !Open && p != null && !(touched == null && p == layer.Web.Now && (FirstGlance.Held || root.CurrentPreset != null && root.CurrentPreset.Id == "overview")) && GraphWarp.Current.Unroll < 0.02f && !root.Rig.Flying && (touched != null || layer.LightAway < 0.86f);
             if (show && (p != captionOf || captionDated != (touched != null)))
             {
                 captionOf = p;

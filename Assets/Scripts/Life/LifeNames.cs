@@ -262,6 +262,19 @@ namespace Why.Life
                     {
                         // the trunk is a line, its name stands over it
                         label.PixelOffset = new Vector2(0, 16);
+                        if (name.View == "overview")
+                        {
+                            // (over it the lines of the Sun and the Earth come down to our own line: MatterBodiesLayer)
+                            label.PixelOffset = new Vector2(20, -28);
+                            label.Align = TextAlignmentOptions.Left;
+                        }
+                        else if (name.View == "earth")
+                        {
+                            // (the trunk falls away to the right there)
+                            label.PixelOffset = new Vector2(6, 12);
+                            label.Align = TextAlignmentOptions.Left;
+                        }
+
                         break;
                     }
 

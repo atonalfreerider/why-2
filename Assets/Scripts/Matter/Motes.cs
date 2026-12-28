@@ -164,11 +164,9 @@ namespace Why
         }
     }
 
-    /// <summary>Materials of the points and of the strands that lead to them, and the arcs the strands end at.</summary>
+    /// <summary>Materials of the points and of the strands.</summary>
     public static class MoteMaterials
     {
-        static readonly int TipsId = Shader.PropertyToID("_WhyTips"), TipCountId = Shader.PropertyToID("_WhyTipCount");
-
         /// <summary>The background, as a colour that hides what is behind a body.</summary>
         public static readonly Color32 Dark = new Color32(3, 3, 5, 255);
 
@@ -184,7 +182,7 @@ namespace Why
             return new Material(shader) { renderQueue = queue };
         }
 
-        /// <summary>Lines laid over one another instead of added up, that let go past the body they lead to (Why/Strand).</summary>
+        /// <summary>Lines laid over one another instead of added up (Why/Strand).</summary>
         public static Material Strands(int queue)
         {
             Shader shader = Shader.Find("Why/Strand");
@@ -195,13 +193,6 @@ namespace Why
             }
 
             return new Material(shader) { renderQueue = queue };
-        }
-
-        /// <summary>Where each strand lets go: (highlight id, arc of its body, arc it takes, share of its light that runs on).</summary>
-        public static void SetTips(Vector4[] tips, int count)
-        {
-            Shader.SetGlobalVectorArray(TipsId, tips);
-            Shader.SetGlobalFloat(TipCountId, count);
         }
 
         /// <summary>A linear colour as vertex bytes.</summary>

@@ -385,6 +385,34 @@ namespace Why
         /// <summary>Fade factor for out-of-focus time, mirroring the shader.</summary>
         public static float FocusFade(float u, WarpState s) => s.FadeAmount <= 0 ? 1 : WarpMath.FocusFade(Solve(s).Map, u);
 
+        /// <summary>How a state lays the path out: where its focus lies on the base path, and how far its lens has taken over (the shader's _WhyWarpA.xz).</summary>
+        public static void Laid(in WarpState s, out double focus, out double lens)
+        {
+            WarpMath.Map map = Solve(s).Map;
+            focus = map.SigmaF;
+            lens = map.Remap;
+        }
+
+        /// <summary>A place beside the path: so far along it (world units from the focus, toward the present), so far out from it, so high. The mirror of
+        /// WhyOnPath in WhyCommon.hlsl.</summary>
+        public static Vector3 OnPath(double along, double outward, float high) => OnPath(along, outward, high, Current);
+
+        public static Vector3 OnPath(double along, double outward, float high, in WarpState s)
+        {
+            WarpMath.Map m = Solve(s).Map;
+            Vector2 normal = new Vector2(-m.TJ.y, m.TJ.x), at;
+            double ahead = along - m.SH;
+            if (ahead >= 0) at = m.PJ + m.TJ * (float)ahead + normal * (float)outward;
+            else
+            {
+                // (in doubles: a straight line is a circle of a very large radius)
+                double phi = ahead / m.BendRadius, sin = Math.Sin(phi), half = Math.Sin(phi * 0.5), cos = Math.Cos(phi);
+                at = m.PJ + m.TJ * (float)(m.BendRadius * sin + outward * sin) + normal * (float)(outward * cos - 2 * m.BendRadius * half * half);
+            }
+
+            return new Vector3(at.x, high, at.y);
+        }
+
         /// <summary>Outward normal of the path (world xz) at the focus.</summary>
         public static Vector3 FocusNormal(WarpState s)
         {

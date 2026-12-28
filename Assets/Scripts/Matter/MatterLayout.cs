@@ -54,8 +54,8 @@ namespace Why.Matter
     }
 
     /// <summary>
-    /// The matter of matter.json as a tree: what formed out of what, our own lineage first, with ids, times, sizes and densities; and
-    /// the measured expansion of space (<see cref="ScaleFactor"/>). Where a size stands on the graph is <see cref="SpaceLaw"/>'s to say.
+    /// The matter of matter.json as a tree: what formed out of what, our own lineage first, with ids, times, sizes and densities.
+    /// Where a size stands on the graph is <see cref="SpaceLaw"/>'s to say.
     /// The red tier runs from the Big Bang (6 o'clock) clockwise to 3 o'clock, where the clock becomes the straight human branch.
     /// Pure math on data: safe on a worker thread.
     /// </summary>
@@ -63,10 +63,6 @@ namespace Why.Matter
     {
         /// <summary>What lies in the universe beside our lineage with at least this share of all matter is the gas between the galaxies.</summary>
         const double GasMassFraction = 0.5;
-
-        // flat Lambda-CDM (Planck 2018): dark-energy fraction and Hubble time 1/H0 in years (the matter
-        // fraction only sets a constant prefactor, which the normalization to a = 1 today cancels)
-        const double OmegaL = 0.69, HubbleTimeYears = 14.4e9;
 
         /// <summary>Arc where the red layer ends: the 3 o'clock handoff to the straight human branch.</summary>
         public static float EndArc => Mathf.Max(DeepTime.NowArc, GraphWarp.BasePath.HandoffArc);
@@ -387,30 +383,7 @@ namespace Why.Matter
             return value + (rich ? " atoms/m<sup>3</sup>" : " atoms per cubic metre");
         }
 
-        // ------------------------------------------------------------------ the expansion of space
-
-        /// <summary>
-        /// Cosmic scale factor at arc u (1 today), for a flat Lambda-CDM universe:
-        /// a(t) proportional to sinh^(2/3)(1.5 sqrt(OL) t / tH), normalized to 1 at the age of the universe in the data.
-        /// </summary>
-        public float ScaleFactor(float u)
-        {
-            double t = BigBangYa - DeepTime.YearsAgo(u);
-            if (t <= 0) return 0;
-            return (float)(RawScaleFactor(t) / RawScaleFactor(BigBangYa));
-        }
-
-        static double RawScaleFactor(double t) => Math.Pow(Math.Sinh(StretchPerYear * t), 2.0 / 3.0);
-
-        /// <summary>The age of the universe in the data, and the rate in <see cref="ScaleFactor"/>'s sinh (WhySpace.hlsl uses both).</summary>
+        /// <summary>The age of the universe in the data.</summary>
         public const double AgeYears = 13.787e9;
-
-        public static readonly double StretchPerYear = 1.5 * Math.Sqrt(OmegaL) / HubbleTimeYears;
-
-        /// <summary>log10 of that sinh^(2/3) today, which <see cref="ScaleFactor"/> is measured against.</summary>
-        public static readonly double Log10Today = Math.Log10(RawScaleFactor(AgeYears));
-
-        /// <summary>log10 of <see cref="ScaleFactor"/>, from a year after the Big Bang on.</summary>
-        public static double Log10Expansion(double u) => Math.Log10(RawScaleFactor(Math.Max(AgeYears - DeepTime.YearsAgo(u), 1))) - Log10Today;
     }
 }

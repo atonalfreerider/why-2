@@ -452,7 +452,7 @@ namespace Why
         /// </summary>
         public static Func<string, float> PartAlpha { get; set; }
 
-        /// <summary>Labels that may not stand just now (SpaceStop). Null: all may.</summary>
+        /// <summary>Labels that may not stand just now (FastFlight). Null: all may.</summary>
         public static Func<LabelSpec, bool> Silenced { get; set; }
 
         /// <summary>

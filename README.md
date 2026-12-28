@@ -27,14 +27,15 @@ adds up to: [THEORY-4.md](Docs/theory/THEORY-4.md).
 
 ![The rules: E8, five questions, fifteen kinds of equation, 255 laws](Docs/images/rules.jpg)
 
-**Red - matter.** Space is the wheel of a compressor. Ten blades peel off our own line and sweep outward, and **each is a
+**Red - matter.** Space is the wheel of a compressor. Ten blades leave our own line, and **each is a
 thousand times wider than the next**: everything we can see, our supercluster, the Milky Way, the stars around us, the cloud the
-Sun came from, where the rocky planets are, the Sun, a large country, a village, you. Our own line is always our own place, and as
-time goes on the picture closes in on it; a blade leaves the line when the line has its size. The small bright spot on a blade is
-the whole of the next one, enlarged along the wedge between them, whose three ribs are ten times wider each. Space itself grows as
-well, by the measured scale factor (Lambda-CDM): 1,100 times since the first light, for everything gravity does not hold together.
-Each body we came out of stands where its own size puts it. Point at a blade, a name or a body and it says how wide it is; click it
-and the camera flies there; the probe (G) reads real numbers anywhere. The blades dissolve before the human branch.
+Sun came from, where the rocky planets are, the Sun, a large country, a village, you. A blade leaves the line where the line has its
+size: there our own matter still filled so much space. It runs with the line at first, close outside it, then its way turns over and it
+bends outward and back, ever faster: what is far falls behind, for its light left long ago. No two blades ever cross, and none reaches
+back before the Big Bang. The inner line itself is our own matter, one thread of cut plates from the Big Bang to the cloud, the Sun, the
+Earth and us. The things we came out of float over the blades, and from each a thin grey line leads to the moment on the thread when
+our own matter was that. Point at a blade, a name, an icon or its line and it says how wide it is; click it and the camera flies there;
+the probe (G) reads real numbers anywhere. The blades dissolve before the human branch.
 
 **Green - life.** The TimeTree of Life (1610 families) drawn as an expanding set of roots. Branches are
 ordered by food chain with the top predator on the inside track, so the innermost root is the one that

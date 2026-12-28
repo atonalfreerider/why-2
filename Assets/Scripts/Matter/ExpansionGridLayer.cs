@@ -10,15 +10,14 @@ using Debug = UnityEngine.Debug;
 namespace Why.Matter
 {
     /// <summary>
-    /// The scale of space, as the wheel of a radial compressor: every size we know by name is a blade that leaves our line when that has shrunk to
-    /// its size, and sweeps outward exponentially, so each new one opens inside the last (<see cref="SpaceLaw"/>). A blade is cut from a few flat
-    /// facets (<see cref="BladeForm"/>) that run outward as fast as they are far. Between the bodies on a blade and on the next smaller one a wedge
-    /// says that the one is a small spot of the other (<see cref="SpaceWedges"/>). When the first view of cosmic time is reached the blades peel
-    /// off the line, the largest first.
+    /// The scale of space, as the wheel of a radial compressor: every size we know by name is a blade that leaves our line where that has the same
+    /// size, runs with it for a while, then bends outward and back (<see cref="SpaceLaw"/>). A blade is a sail cut from a few flat facets
+    /// (<see cref="BladeForm"/>) that run outward and grow as they go. When the first view of cosmic time is reached the blades peel off the line, the
+    /// largest first.
     ///
     /// One mesh of faces and one of their edges serve every view: they only say which blade and where on it a vertex is, and the shader places it by
-    /// the law (Why/SpaceBlade). What a point of the screen shows of them, <see cref="SpaceSight"/> knows; the words on them are
-    /// <see cref="SpaceNames"/>, their answer to the pointer <see cref="SpacePointer"/>.
+    /// the law (Why/SpaceBlade). What a point of the screen shows of them, <see cref="SpaceSight"/> knows; how they are to be read says
+    /// <see cref="SpaceNames"/>, their answer to the pointer is <see cref="SpacePointer"/>'s.
     /// </summary>
     public sealed class ExpansionGridLayer : GraphLayer
     {
@@ -40,12 +39,7 @@ namespace Why.Matter
         /// <summary>The blades of the running scene (null before they are built).</summary>
         public static ExpansionGridLayer Current { get; private set; }
 
-        /// <summary>How far along a blade reaches now, in e-folds, for the strands that run out on the rims (they end at its tip).</summary>
-        public static float StrandTip { get; private set; }
-
         const string ShaderName = "Why/SpaceBlade", DepthShaderName = "Why/SpaceDepth";
-
-        static readonly int EndsId = Shader.PropertyToID("_Ends");
 
         const int Queue = GraphMaterials.QueueMatter - 300;
 
@@ -81,10 +75,9 @@ namespace Why.Matter
         public const int Most = 16;
 
         const string Blurb =
-            "Each blade is a size of space we know by name, from all we can see down to one person, and each one opens inside a larger one. The swing " +
-            "outward is our own zooming in. Space itself grows as well, about 1,100 times since the first light, but what gravity holds together does not. " +
-            "Each blade is a thousand times wider than the next. The small bright spot on one is the whole of the next, and each of the three ribs " +
-            "on the way between them is ten times wider.";
+            "Each blade is a size of space we know by name, from all we can see down to one person. Each is a thousand times wider than the next. " +
+            "It leaves our line where our line has its size: there our own matter still filled so much space. What is far runs with us at first, then falls " +
+            "behind, for its light left long ago.";
 
         public override int Order => 6;
         public override IEnumerable<string> RequiredTexts => new[] { MatterLayer.DataPath };
@@ -92,8 +85,8 @@ namespace Why.Matter
         [StructLayout(LayoutKind.Sequential)]
         struct Vertex
         {
-            public Vector3 Pos;    // size; facets along, or e-folds before a blade's end; row, or share of a fin's angle
-            public Vector4 P;      // blade's rank or -1 - rank; highlight id or which fin; corner of the facet or side of the line; facet's number or end
+            public Vector3 Pos;    // size; facets along; row
+            public Vector4 P;      // blade's rank; highlight id; corner of the facet or side of the line; facet's number or end
             public Vector3 Other;  // of a line: its other end (along, row), how strong it is
         }
 
@@ -106,7 +99,7 @@ namespace Why.Matter
 
         static readonly int ProbeId = Shader.PropertyToID("_Probe"), BranchId = Shader.PropertyToID("_WhySpaceBranch"), FadeId = Shader.PropertyToID("_WhySpaceFade"), QuietId = Shader.PropertyToID("_Quiet"),
             CellsId = Shader.PropertyToID("_Cells"), RunId = Shader.PropertyToID("_Run"), HoverId = Shader.PropertyToID("_Hover"),
-            OpenId = Shader.PropertyToID("_WhySpaceOpen"), LitId = Shader.PropertyToID("_WhySpaceLit");
+            OpenId = Shader.PropertyToID("_WhySpaceOpen");
 
         Vertex[] shellVertices, rimVertices;
         int[] shellIndices, rimIndices;
@@ -115,7 +108,6 @@ namespace Why.Matter
         MatterScale scale;
         MatterLayout layout;
         List<SpaceShell> all;
-        List<SpaceGap> gaps;
         SpaceSight sight;
 
         /// <summary>The arcs of the epochs of matter: where one of them or a turning point stands, a date may stand too.</summary>
@@ -132,13 +124,6 @@ namespace Why.Matter
         readonly float[] open = new float[Most];
         float peel;
         bool pushOpen = true;
-
-        /// <summary>The share of its light each blade has, and whether it was ever handed to the shader.</summary>
-        readonly float[] light = new float[Most];
-        bool lit;
-
-        /// <summary>A blade without a body has this share of the light of one with a body; so fast (a second) it goes from one to the other.</summary>
-        const float Bare = 1f / 3, LightSpeed = 1.5f;
 
         /// <summary>A shot list's <c>space=0</c> leaves the blades out, to see what they cost; its <c>flow=SECONDS</c> has stopped the clock.</summary>
         static bool left, stopped;
@@ -170,10 +155,9 @@ namespace Why.Matter
             epochArcs = new float[file.Epochs.Count + 1];
             for (int i = 0; i < file.Epochs.Count; i++) epochArcs[i] = DeepTime.Arc(file.Epochs[i].Ya);
             epochArcs[file.Epochs.Count] = layout.BigBangArc;
-            gaps = SpaceShells.Gaps(all);
-            List<SpaceSight.Wall> seen = new List<SpaceSight.Wall>(all.Count);
-            foreach (SpaceShell shell in all) seen.Add(new SpaceSight.Wall { Size = shell.Size });
-            sight = new SpaceSight(seen, open);
+            double[] sizes = new double[all.Count];
+            for (int rank = 0; rank < sizes.Length; rank++) sizes[rank] = all[rank].Size;
+            sight = new SpaceSight(sizes, open);
             Build();
             Anchors.Register(new Anchor
             {
@@ -182,7 +166,7 @@ namespace Why.Matter
                 Ids = SpaceShells.Ids, Tier = 2
             });
             ctx.Share(ScaleKey, scale);
-            names.Prepare(ctx, all);
+            names.Prepare(ctx);
             Debug.Log($"[Why] ExpansionGridLayer.Prepare {sw.ElapsedMilliseconds} ms: {all.Count} blades, {shellVertices.Length} + {rimVertices.Length} vertices");
         }
 
@@ -232,9 +216,6 @@ namespace Why.Matter
                 foreach ((int row, float strong) in new[] { (-1, 0.35f), (0, 1f), (1, 0.5f), (BladeForm.Rows, 0.3f) })
                     for (int k = 0; k < BladeForm.Along; k++)
                         Line(size, rank, shell.Id, new Vector2(k + Half(row), row), new Vector2(k + 1 + Half(row), row), strong);
-
-                // the edge at its tip, from its lip down to its foot
-                for (int row = -1; row < BladeForm.Rows; row++) Line(size, rank, shell.Id, new Vector2(999, row), new Vector2(999, row + 1), 0.8f);
             }
 
             shellVertices = facets.ToArray();
@@ -294,8 +275,6 @@ namespace Why.Matter
             shellIndices = rimIndices = null;
             Current = this;
             Peel(0);
-            for (int rank = 0; rank < light.Length; rank++) light[rank] = 1;
-            Shader.SetGlobalFloatArray(LitId, light);
             SmokeChecks.Register(SmokeCheck, Check);
             SmokeChecks.Register(LawCheck, SameLaw);
             SmokeChecks.Register(SightCheck, SameSight);
@@ -314,9 +293,8 @@ namespace Why.Matter
             m.SetColor("_Ground", GraphStyle.Background);
             m.SetFloat("_Rim", rim ? 1 : 0);
             m.SetFloat("_ZWrite", rim ? 0 : 1);
-            m.SetFloat("_Dims", SpaceSight.Ends.z);
-            m.SetVector("_Form", new Vector4(BladeForm.RootAngle, BladeForm.TipAngle, BladeForm.Narrows, BladeForm.Lip));
-            m.SetVector("_Sculpt", new Vector4(BladeForm.Ridge, BladeForm.Rake, BladeForm.RakeAtTip, 0));
+            m.SetVector("_Form", new Vector4(BladeForm.RootDeep, BladeForm.Broadest, BladeForm.TipDeep, 0));
+            m.SetVector("_Sculpt", new Vector4(BladeForm.Ridge, BladeForm.Lip, BladeForm.FootLight, 0));
             m.SetVector(CellsId, new Vector4(BladeForm.FacetLong, 0, LinePx, 0));
             return m;
         }
@@ -356,50 +334,22 @@ namespace Why.Matter
         {
             into.Clear();
             if (all == null || !ours || shown <= 0 || GraphReveal.On) return;
-            float ends = Mathf.Lerp(BladeForm.EndsInLens, BladeForm.EndsOnClock, SpaceLaw.Now.OnTheClock);
-            Vector2 On(float u)
+            Vector2 Seen(Vector3 world)
             {
-                Vector3 s = cam.WorldToScreenPoint(GraphWarp.ToWorld(u, GraphStyle.MatterY, 0));
+                Vector3 s = cam.WorldToScreenPoint(world);
                 return s.z > 0 ? (Vector2)s : new Vector2(-1e6f, -1e6f);
             }
 
+            Vector2 On(float u) => Seen(GraphWarp.ToWorld(u, GraphStyle.MatterY, 0));
             foreach (SpaceShell shell in all)
             {
-                BladeForm.Stretch(SpaceLaw.Now, shell.Size, ends, out double from, out double full);
-                if (full <= from) continue;
-                Vector2 foot = On((float)SpaceLaw.Now.ArcAt(from));
+                Vector2 foot = Seen(GraphWarp.OnPath(SpaceLaw.Now.Start(shell.Size), 0, GraphStyle.MatterY));
                 bool met = false;
                 for (int i = 0; i < epochArcs.Length && !met; i++) met = (On(epochArcs[i]) - foot).sqrMagnitude < near * near;
                 IReadOnlyList<Causes.TurningPoint> points = Causes.CausesLayer.Current != null ? Causes.CausesLayer.Current.Web?.Points : null;
                 for (int i = 0; points != null && i < points.Count && !met; i++) met = (On(points[i].Arc) - foot).sqrMagnitude < near * near;
                 if (!met) into.Add(foot);
             }
-        }
-
-        /// <summary>How far the blade of a rank has peeled off (0 to 1).</summary>
-        public float Open(int rank) => open[rank];
-
-        /// <summary>
-        /// Blades that carry a body are the story beside those that do not: <paramref name="carried"/> says for each rank how much of a body stands on it.
-        /// Where no body stands anywhere, every blade keeps its full light.
-        /// </summary>
-        public void Carry(float[] carried)
-        {
-            float any = 0;
-            foreach (float body in carried) any = Mathf.Max(any, body);
-            bool moved = false;
-            for (int rank = 0; rank < light.Length; rank++)
-            {
-                float target = Mathf.Lerp(1, Mathf.Lerp(Bare, 1, rank < carried.Length ? carried[rank] : 0), any);
-                // at a stop only the two blades of its wedge are lit
-                target = Mathf.Lerp(target, SpaceStop.BladeLight(rank), SpaceStop.Shown);
-                float next = lit ? Mathf.MoveTowards(light[rank], target, GraphTime.Delta * LightSpeed) : target;
-                moved |= next != light[rank];
-                light[rank] = next;
-            }
-
-            lit = true;
-            if (moved) Shader.SetGlobalFloatArray(LitId, light);
         }
 
         // ------------------------------------------------------------------ every frame
@@ -420,10 +370,6 @@ namespace Why.Matter
 
             // a lens on the human branch has left the red tier behind
             WarpState warp = GraphWarp.Current;
-            float ends = Mathf.Lerp(BladeForm.EndsInLens, BladeForm.EndsOnClock, SpaceLaw.Now.OnTheClock);
-            shells.SetFloat(EndsId, ends);
-            rims.SetFloat(EndsId, ends);
-            sight.Reaching = ends;
             float light = emphasis * Mathf.Lerp(1, Mathf.InverseLerp(MatterLayout.EndArc, MatterLayout.EndArc + LeftBehindArc, warp.FocusArc), warp.FadeAmount);
             if (Mathf.Abs(light - shown) > 1e-3f || (light <= 0 && shown > 0))
             {
@@ -456,14 +402,12 @@ namespace Why.Matter
             }
 
             Peel(GraphTime.Delta);
-            // the strands on the rims end at the tips; the last of them is the Sun's, which opens with the sixth blade from the smallest
-            StrandTip = Mathf.Max(ends * open[Math.Min(5, all.Count - 1)], 1e-3f);
-            names.Tick(ctx, rig, this, ends);
+            names.Tick(ctx, rig);
             Readout(rig);
             Weave();
             Run(warp);
             bool answers = Readable && drawn && calm <= 0 && root != null && !root.TourActive;
-            Vector4 hover = pointer.Tick(rig, sight, all, names, answers);
+            Vector4 hover = pointer.Tick(rig, sight, all, answers);
             shells.SetVector(HoverId, hover);
             rims.SetVector(HoverId, hover);
         }
@@ -473,7 +417,7 @@ namespace Why.Matter
         {
             Vector3 end = GraphWarp.ToWorld(MatterLayout.EndArc, GraphStyle.MatterY, 0), outward = GraphWarp.NormalAt(MatterLayout.EndArc, GraphWarp.Current);
             Shader.SetGlobalVector(BranchId, new Vector4(end.x, end.z, outward.z, -outward.x));
-            Shader.SetGlobalVector(FadeId, new Vector4(SpaceSight.Fade.x, SpaceSight.Fade.y, SpaceSight.Ends.x, SpaceSight.Ends.y));
+            Shader.SetGlobalVector(FadeId, new Vector4(SpaceSight.Fade.x, SpaceSight.Fade.y, SpaceSight.Dims, SpaceSight.ComesOut));
         }
 
         /// <summary>The facets run outward by the clock that never stops.</summary>
@@ -504,7 +448,6 @@ namespace Why.Matter
             to = to + (Math.Min(to, half) - to) * warp.FadeAmount;
             float at = (float)(FlowClock.Seconds / RunSeconds % 1), way = (float)(to - from);
             float strength = GraphReveal.On ? 0 : Mathf.SmoothStep(0, 1, at / RunComes) * Mathf.SmoothStep(0, 1, (1 - at) / RunGoes) * Mathf.Lerp(1, QuietRun, quiet);
-            strength *= 1 - SpaceStop.Shown * 5 / 6; // the light that runs is time: it steps back with the line
             Vector4 run = new Vector4((float)(from + (to - from) * at), Mathf.Max(RunTail * way, 1e-3f), strength, Mathf.Max(RunHead * way, 1e-3f));
             shells.SetVector(RunId, run);
             rims.SetVector(RunId, run);
@@ -555,7 +498,7 @@ namespace Why.Matter
                 }
             }
 
-            if (middleSeen && !(SpaceLaw.Now.OnTheClock > 0.5f && rig.Pose.Distance > WholeClock)) SpaceLod.Publish(middle);
+            if (middleSeen && !(GraphWarp.Current.Unroll < 0.5f && rig.Pose.Distance > WholeClock)) SpaceLod.Publish(middle);
             else SpaceLod.Clear();
         }
 
@@ -573,21 +516,11 @@ namespace Why.Matter
         {
             reading = default;
             if (sight == null || shells == null || !sight.Look(cam, screen, out SpaceSight.Hit hit)) return false;
-            double size = all[hit.Shell].Size, radius = size + Math.Log10(0.5), then = SpaceLaw.Then(hit.U, size) - size;
-            double facet = SpaceLod.FacetLog10(radius + then, hit.Swing);
+            double size = all[hit.Shell].Size, facet = SpaceLod.FacetLog10(size);
             reading = new SpaceLod.Reading
             {
-                U = hit.U,
-                Rho = hit.Rho,
-                YearsAgo = DeepTime.YearsAgo(hit.U),
-                Log10Size = size + then,
-                Log10Facet = facet,
-                Log10MetresPerPixel = facet - Math.Log10(Math.Max(hit.FacetPx * SpaceSight.Px(cam), 1e-6)),
-                ComovingLog10 = radius,
-                Log10Then = then,
-                CrestDecade = (int)Math.Round(size),
-                FacetPx = hit.FacetPx,
-                Fade = hit.There
+                U = hit.U, YearsAgo = DeepTime.YearsAgo(hit.U), Log10Size = size, Log10Facet = facet, Outward = hit.Outward,
+                Log10MetresPerPixel = facet - Math.Log10(Math.Max(hit.FacetPx * SpaceSight.Px(cam), 1e-6)), FacetPx = hit.FacetPx, Fade = hit.There
             };
             return true;
         }
@@ -629,13 +562,15 @@ namespace Why.Matter
 
             SpaceLod.Reading r = SpaceLod.Current;
             Debug.Log($"[Why] {SmokeCheck} {view.Id}: {SpaceLod.Describe(r, false)} at {DeepTime.FormatYearsAgo(r.YearsAgo, DeepTime.NowYear)}, " +
-                      $"rho {r.Rho:0.00}, blade 10^{r.ComovingLog10:0.00} m, a facet {r.FacetPx:0} px");
+                      $"{r.Outward:0.00} units out, blade 10^{r.Log10Size:0} m, a facet {r.FacetPx:0} px");
             if (double.IsNaN(r.Log10MetresPerPixel) || double.IsInfinity(r.Log10MetresPerPixel)) yield return $"metres per pixel is not finite in the {view.Id} view ({r.Log10MetresPerPixel})";
             if (!(r.FacetPx >= SmallestFacetPx)) yield return $"no facet can be seen in the middle of the {view.Id} view ({r.FacetPx:0.0} px)";
         }
 
-        /// <summary>The law is written twice (<see cref="SpaceLaw"/>, WhySpace.hlsl): the graphics card's answers over the view's times and
-        /// all sizes are compared with the code's, once a view.</summary>
+        const double FarOff = 100;
+
+        /// <summary>The law is written twice (<see cref="SpaceLaw"/>, WhySpace.hlsl): the graphics card's answers all along the blades of all sizes are
+        /// compared with the code's, once a view; what lies farther along than any screen shows (<see cref="FarOff"/> units), by its share of that way.</summary>
         IEnumerable<string> SameLaw(ViewPreset view)
         {
             if (Current == null || view == null || GraphWarp.Animating) yield break;
@@ -650,7 +585,7 @@ namespace Why.Matter
             RenderTexture target = RenderTexture.GetTemporary(n, n, 0, RenderTextureFormat.ARGBFloat, RenderTextureReadWrite.Linear), before = RenderTexture.active;
             Texture2D read = new Texture2D(n, n, TextureFormat.RGBAFloat, false, true);
             Material probe = new Material(shells);
-            probe.SetVector(ProbeId, new Vector4(layout.BigBangArc, MatterLayout.EndArc, -1, 28));
+            probe.SetVector(ProbeId, new Vector4(0, (float)SpaceLaw.Now.Ends, 0, 27));
             Graphics.Blit(null, target, probe, pass);
             RenderTexture.active = target;
             read.ReadPixels(new Rect(0, 0, n, n), 0, 0);
@@ -665,18 +600,17 @@ namespace Why.Matter
             int compared = 0;
             foreach (Color c in got)
             {
-                double swing = SpaceLaw.Now.Swing(c.r, c.g);
-                if (swing > 12 || swing < -40) continue; // far off any screen
-                double off = Math.Abs(swing - c.a) + Math.Abs(SpaceLaw.Now.Rho(c.r, c.g) - c.b) / (SpaceLaw.Now.Rho(c.r, c.g) + SpaceLaw.Now.Reach);
-                compared++;
-                if (off <= worst) continue;
-                worst = off;
-                where = $"u {c.r:0.0000}, size {c.g:0.00}: {c.b:0.0000} there, {SpaceLaw.Now.Rho(c.r, c.g):0.0000} here";
+                double along = SpaceLaw.Now.Along(c.g, c.r), outward = SpaceLaw.Now.Outward(c.r);
+                double off1 = Math.Abs(along - c.b) / Math.Max(1, Math.Abs(along) / FarOff) + Math.Abs(outward - c.a);
+                if (!double.IsNaN(off1)) compared++;
+                if (off1 <= worst) continue;
+                worst = off1;
+                where = $"{c.r:0.00} e-folds, size {c.g:0.00}: {c.b:0.000}, {c.a:0.000} there, {along:0.000}, {outward:0.000} here";
             }
 
-            Debug.Log($"[Why] {LawCheck} {view.Id}: {compared} points compared, off by {worst:0.00000} e-folds at most ({where})");
-            if (compared < n) yield return $"only {compared} points of the law could be compared";
-            if (worst > 0.01) yield return $"the shaders' law of space is not the code's: off by {worst:0.0000} e-folds at {where}";
+            Debug.Log($"[Why] {LawCheck} {view.Id}: {compared} points compared, off by {worst:0.00000} units at most ({where})");
+            if (compared < got.Length) yield return $"only {compared} of {got.Length} points of the law could be compared";
+            if (worst > 0.01) yield return $"the shaders' law of space is not the code's: off by {worst:0.0000} units at {where}";
         }
 
         /// <summary>
@@ -740,7 +674,7 @@ namespace Why.Matter
 
                     if (apart <= worst) continue;
                     worst = apart;
-                    off = $"at {at.x:0},{at.y:0} on the blade of 10^{size:0.0} m a facet has {c.g:0} px and {hit.FacetPx:0} read, {hit.Angle:0.00} down, {hit.Swing:0.00} e-folds out";
+                    off = $"at {at.x:0},{at.y:0} on the blade of 10^{size:0.0} m a facet has {c.g:0} px and {hit.FacetPx:0} read, {hit.S:0.00} e-folds out";
                     continue;
                 }
 
@@ -755,7 +689,7 @@ namespace Why.Matter
 
                 if (beside) continue;
                 other++;
-                wrong ??= $"at {at.x:0},{at.y:0} the blade of 10^{c.r:0.0} m is drawn ({c.a:0.00} of it, row {c.b:0.00}) and 10^{size:0.0} m read ({hit.There:0.00}, {hit.Angle:0.00} down)";
+                wrong ??= $"at {at.x:0},{at.y:0} the blade of 10^{c.r:0.0} m is drawn ({c.a:0.00} of it, row {c.b:0.00}) and 10^{size:0.0} m read ({hit.There:0.00}, {hit.S:0.00} e-folds out)";
             }
 
             Destroy(read);

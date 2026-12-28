@@ -107,6 +107,11 @@ up, with the card as now; click flies there. `SpaceChain` may search the places 
 "one distance for each time and size". The new one gives a curve in `s`: place a vertex straight from blade and `s`; a look into the picture then finds blade and
 `s`. What the readout says about a distance outward must stay true.
 
+Built on 28 December 2026: the blades run with our line first, turn over and fall back against the clock, in every view and on the way between two; our own thread runs from
+the Big Bang to the present, the cloud, the disc, the Sun and the Earth small on it; the icons float over the middle of the fan, each with a grey line to the moment our matter
+was that, their places found together by `SpaceChain`. Ladders, diamonds and swinging strands are gone. Left: once the white E8 and the curve without arcs are joined, look
+again where "Everything we can see" and the names on the curve stand, make the small pictures on the sheet of views anew, and run the Editor's tests.
+
 ## G3 No arcs
 
 The arcs that leap through the inside of the curve, beside the human branch and under the axis of the unrolled views are redundant: they go from every view, with

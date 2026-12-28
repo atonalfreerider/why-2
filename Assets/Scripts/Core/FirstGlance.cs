@@ -101,7 +101,7 @@ namespace Why
             if (!cam.pixelRect.Contains(at)) return GlanceTier.None;
             if (OnLine(cam, at)) return GlanceTier.Line;
             Ray ray = cam.ScreenPointToRay(at);
-            if (MatterBodiesLayer.Under(ray, out _, out _, out _)) return GlanceTier.Sizes;
+            if (MatterBodiesLayer.Under(rig, at, out _, out _, out _)) return GlanceTier.Sizes;
             if (OnLand(rig, ray)) return GlanceTier.Lands;
             return SpacePointer.OnBlade ? GlanceTier.Sizes : GlanceTier.None;
         }

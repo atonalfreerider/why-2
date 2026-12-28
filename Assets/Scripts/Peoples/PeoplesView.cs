@@ -137,26 +137,25 @@ namespace Why
     /// </summary>
     public sealed class PeoplesBackdrop : GraphLayer
     {
-        static readonly int AlphaId = Shader.PropertyToID("_Alpha"), RhoFadeId = Shader.PropertyToID("_RhoFade");
+        static readonly int AlphaId = Shader.PropertyToID("_Alpha");
 
         /// <summary>
-        /// What stays of the other layers in the hominins and in the prehistory view, and how far out from our line (0: all the way):
-        /// the years, the causes under them, the red ground of matter near us, a breath of the tree of life. All the rest steps back.
+        /// What stays of the other layers in the hominins and in the prehistory view: the years, the causes under them, the red thread of our own matter, a breath
+        /// of the tree of life. All the rest steps back.
         /// </summary>
-        static readonly (string layer, float family, float spread, float reach)[] Staying =
+        static readonly (string layer, float family, float spread)[] Staying =
         {
-            ("TimeAxisLayer", 1, 1, 0), ("CausesLayer", 1, 1, 0), ("HomininLayer", 1, 1, 0), ("MigrationLayer", 1, 1, 0), ("PeoplesBackdrop", 1, 1, 0),
-            ("MatterLayer", 0.6f, 0.4f, 0.12f), ("LifeLayer", 0.07f, 0, 0)
+            ("TimeAxisLayer", 1, 1), ("CausesLayer", 1, 1), ("HomininLayer", 1, 1), ("MigrationLayer", 1, 1), ("PeoplesBackdrop", 1, 1), ("MatterLayer", 0.7f, 0.5f), ("LifeLayer", 0.07f, 0)
         };
 
         struct Part
         {
             public Renderer Renderer;
-            public float Family, Spread, Reach;
+            public float Family, Spread;
             public bool Off;
         }
 
-        /// <summary>A tier below us as one level line at the foot of the picture: its light in the two views.</summary>
+        /// <summary>Life below us as one level line at the foot of the picture: its light in the two views.</summary>
         sealed class Rail
         {
             public readonly LineMeshBuilder Line = new LineMeshBuilder(1024);
@@ -183,7 +182,7 @@ namespace Why
         /// </summary>
         readonly List<LabelSpec> familyHolds = new List<LabelSpec>(40), spreadHolds = new List<LabelSpec>(20);
 
-        readonly Rail matter = new Rail { Family = 0.75f, Spread = 0.42f }, life = new Rail { Spread = 0.36f };
+        readonly Rail life = new Rail { Spread = 0.36f };
         readonly List<Renderer> found = new List<Renderer>(64);
         Part[] parts = new Part[256];
         int count, seen;
@@ -202,7 +201,6 @@ namespace Why
             for (float y = 0.04f; y < 1.6f; y += 0.04f) Hold(familyHolds, 2e3, y, 0);
             foreach (double ya in new[] { 3.3e3, 2.5e3, 1.8e3, 1.2e3, 700, 200 })
                 for (float rho = 0.05f; rho < 1; rho += 0.4f) Hold(spreadHolds, ya, GraphStyle.HumansY, rho);
-            Lay(matter, GraphStyle.MatterY, PeoplesData.Red);
             Lay(life, GraphStyle.LifeY, PeoplesData.Green);
 
             void Hold(List<LabelSpec> into, double yearsAgo, float y, float rho)
@@ -236,7 +234,6 @@ namespace Why
         public override void Upload(GraphContext ctx)
         {
             block = new MaterialPropertyBlock();
-            Put(matter, "Matter below us");
             Put(life, "Life below us");
 
             void Put(Rail rail, string name)
@@ -275,17 +272,9 @@ namespace Why
                 if (off != p.Off) p.Renderer.forceRenderingOff = p.Off = off;
                 if (off || !fades) continue;
                 block.SetFloat(AlphaId, m.GetFloat(AlphaId) * keep);
-                if (p.Reach > 0 && m.HasFloat(RhoFadeId))
-                {
-                    float fade = m.GetFloat(RhoFadeId), near = (fade > 0 ? 1 / fade : 0) + Mathf.Min(family + spread, 1) / p.Reach;
-                    block.SetFloat(RhoFadeId, 1 / Mathf.Max(near, 1e-3f));
-                }
-                else block.SetFloat(RhoFadeId, m.HasFloat(RhoFadeId) ? m.GetFloat(RhoFadeId) : 0);
-
                 p.Renderer.SetPropertyBlock(block);
             }
 
-            Light(matter);
             Light(life);
 
             // the fan's lines (PeoplesFan); a tall screen needs the room for the names
@@ -313,15 +302,13 @@ namespace Why
             foreach (GraphLayer layer in ctx.Root.GetComponentsInChildren<GraphLayer>(true))
             {
                 string name = layer.GetType().Name;
-                (string _, float f, float s, float reach) = Array.Find(Staying, l => l.layer == name);
+                (string _, float f, float s) = Array.Find(Staying, l => l.layer == name);
                 if (f >= 1 && s >= 1) continue;
                 layer.GetComponentsInChildren(true, found);
                 foreach (Renderer r in found)
                 {
-                    // of a layer that is to stay near us only the soft ground does: its lines run off into the distance
-                    bool stays = reach <= 0 || (r.sharedMaterial != null && r.sharedMaterial.shader == GraphMaterials.SurfaceShader);
                     if (count == parts.Length) Array.Resize(ref parts, 2 * count);
-                    parts[count++] = new Part { Renderer = r, Family = stays ? f : 0, Spread = stays ? s : 0, Reach = reach, Off = r.forceRenderingOff };
+                    parts[count++] = new Part { Renderer = r, Family = f, Spread = s, Off = r.forceRenderingOff };
                 }
             }
 
@@ -373,7 +360,7 @@ namespace Why
         {
             open = false;
             Raise(ctx);
-            matter.Renderer.enabled = life.Renderer.enabled = false;
+            life.Renderer.enabled = false;
             for (int i = 0; i < count; i++)
             {
                 Renderer r = parts[i].Renderer;

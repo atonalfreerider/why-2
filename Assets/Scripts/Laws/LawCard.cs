@@ -207,7 +207,7 @@ namespace Why.Laws
                 from = null;
             }
 
-            // Only one card is seen at a time. The turning point stays chosen, its arcs stay drawn and its card waits behind this
+            // Only one card is seen at a time. The turning point stays chosen, what it lit stays lit and its card waits behind this
             // one, so that closing this one leads back to it; the present's cards go.
             if (causes != null && causes.Selected != null) from = causes.Selected;
 
@@ -448,18 +448,18 @@ namespace Why.Laws
 
         static readonly Color Quietly = new Color(0.66f, 0.69f, 0.76f);
         static readonly Color Plainly = new Color(0.86f, 0.88f, 0.92f);
+        static readonly Color Measured = new Color(0.66f, 0.66f, 0.68f);
 
         /// <summary>What stays in sight: the way back, whose time and how surely, that it fell, and its name.</summary>
         float Head(Law l)
         {
             float inner = width - 2 * Pad - 2, y = Pad - 2;
-            Color hue = LawUi.Hue(l.Level);
 
             string way = back.Count > 0 ? back[back.Count - 1].name : from?.Name;
             if (way != null) y += Link("Back", "\u2190 " + way, Pad, y, inner - 34, 15, Quietly, Back) + 6;
 
             // whose time, and how surely
-            Image dot = UiFactory.Panel(into, "Dot", hue, false);
+            Image dot = UiFactory.Panel(into, "Dot", LawUi.White(l.Grade), false);
             dot.pixelsPerUnitMultiplier = 3.2f;
             HudKit.PlaceTopLeft(dot.rectTransform, Pad, y + 4, new Vector2(11, 11));
             TextMeshProUGUI era = Text("Era", l.Era != null ? l.Era.name : "", 14, Quietly);
@@ -496,7 +496,6 @@ namespace Why.Laws
         float Write(Law l)
         {
             float inner = width - 2 * Pad - 2, y = 8;
-            Color hue = LawUi.Hue(l.Level), ink = LawUi.Ink(l.Level);
 
             // the formula: the thing one sees first
             float over = width - 2 * FormulaPad - 2;
@@ -510,9 +509,9 @@ namespace Why.Laws
             says.lineSpacing = 4;
             y += Para(says, Pad, y, inner) + 16;
 
-            if (l.check != null) y = Test(l, y, inner, ink);
-            if (l.curve != null && l.curve.line.Length > 1) y = Plot(l.curve, y, inner, hue);
-            y = LawOldClocks.Write(into, l, Pad, y, inner, ink, allClocks, () =>
+            if (l.check != null) y = Test(l, y, inner);
+            if (l.curve != null && l.curve.line.Length > 1) y = Plot(l.curve, y, inner);
+            y = LawOldClocks.Write(into, l, Pad, y, inner, allClocks, () =>
             {
                 allClocks = !allClocks;
                 Fill(false);
@@ -537,7 +536,7 @@ namespace Why.Laws
         }
 
         /// <summary>The one question it was asked: what it said, what was measured, and how far apart in words.</summary>
-        float Test(Law l, float y, float inner, Color ink)
+        float Test(Law l, float y, float inner)
         {
             LawCheck c = l.check;
             Bar(Pad, y - 8, inner, 2, new Color(LawUi.Steel.r, LawUi.Steel.g, LawUi.Steel.b, 0.28f));
@@ -546,7 +545,8 @@ namespace Why.Laws
             y += Para(question, Pad, y, inner) + 10;
 
             TextMeshProUGUI says = Text("It says", "It says", 14, Quietly), was = Text("Measured", c.Estimate ? "Estimated" : "Measured", 14, Quietly);
-            TextMeshProUGUI said = Text("Said", c.said, 27, ink), measured = Text("Value", (c.Estimate ? "\u2248 " : "") + c.measured, 27, Color.white);
+            // what the law says in white, what was measured in grey, as in its picture below
+            TextMeshProUGUI said = Text("Said", c.said, 27, Color.white), measured = Text("Value", (c.Estimate ? "\u2248 " : "") + c.measured, 27, Measured);
             float saidWide = HudKit.Measure(said, said.text).x, measuredWide = HudKit.Measure(measured, measured.text).x, half = Mathf.Max(inner * 0.5f, saidWide + 18);
             if (saidWide + 18 + measuredWide <= inner && half + measuredWide <= inner + 0.5f)
             {
@@ -571,8 +571,7 @@ namespace Why.Laws
                 y += Para(unit, Pad, y, inner) + 6;
             }
 
-            // in the tier's colour where it is right on it or near
-            TextMeshProUGUI miss = Text("Miss", c.miss, 17, l.Grade != LawGrade.Fell && c.near ? ink : Color.white);
+            TextMeshProUGUI miss = Text("Miss", c.miss, 17, Color.white);
             y += Para(miss, Pad, y, inner) + 4;
             if (c.fitted)
             {
@@ -592,7 +591,7 @@ namespace Why.Laws
         }
 
         /// <summary>The law drawn, with words at both ends of both axes.</summary>
-        float Plot(LawCurve c, float y, float inner, Color hue)
+        float Plot(LawCurve c, float y, float inner)
         {
             TextMeshProUGUI up = Text("Y", Axis(c.y, c.yunit, c.logy) + " \u2191", 14, Quietly);
             y += Para(up, Pad, y, inner) + 6;
@@ -603,7 +602,7 @@ namespace Why.Laws
             HudKit.PlaceTopLeft(foot.rectTransform, Pad, y + PlotHigh - 17, new Vector2(margin - 8, 18));
             LawPlot plot = UiFactory.Rect(into, "Plot").gameObject.AddComponent<LawPlot>();
             HudKit.PlaceTopLeft(plot.rectTransform, Pad + margin, y, new Vector2(inner - margin, PlotHigh));
-            plot.Show(c, hue);
+            plot.Show(c);
             y += PlotHigh + 7;
             TextMeshProUGUI left = Text("X from", c.xfrom, 14, Plainly), right = Text("X to", c.xto, 14, Plainly);
             right.alignment = TextAlignmentOptions.TopRight;
@@ -616,7 +615,8 @@ namespace Why.Laws
             // what the stones are, said once
             if (c.points.Length > 0)
             {
-                TextMeshProUGUI stones = Text("Stones", c.guess ? "White stones: estimates." : "White stones: measured.", 14, Quietly);
+                string shade = c.Misses ? " The shade between: the miss." : "";
+                TextMeshProUGUI stones = Text("Stones", (c.guess ? "Grey stones: estimates." : "Grey stones: measured.") + shade, 14, Quietly);
                 y += 4 + Para(stones, Pad, y + 4, inner);
             }
 
@@ -642,7 +642,7 @@ namespace Why.Laws
                 Law to = kin;
                 Button row = LawUi.Bare(into, "Kin", () => Follow(to));
                 RectTransform r = (RectTransform)row.transform;
-                Image dot = UiFactory.Panel(r, "Dot", LawUi.Hue(kin.Level), false);
+                Image dot = UiFactory.Panel(r, "Dot", LawUi.White(kin.Grade), false);
                 dot.pixelsPerUnitMultiplier = 3.6f;
                 TextMeshProUGUI n = HudKit.Line(r, "Name", LawUi.Rich(kin.name), 16, Color.white);
                 n.textWrappingMode = TextWrappingModes.Normal;

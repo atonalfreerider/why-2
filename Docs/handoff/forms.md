@@ -27,7 +27,7 @@
 | **The work that is not drawn** | a dark wood behind the Tree: bare forks with a few dark plates | S22 |
 | **Space** | the wheel of a compressor: ten blades that peel off our own line, each **a thousand times wider** than the next; the bright spot on a blade is the whole of the next, three ribs between them, each ten times wider | [S23](orders/S23-a-thousand-times.md) |
 | **The laws** | roots under the Big Bang: five questions, fifteen figures, each plate a law. Laws and rules sit in place, models a little loose, guesses hover, the fallen lie dark on the ground | [S24](orders/S24-the-roots.md) |
-| **A law at work** | its formula on the arc from cause to effect, and one quiet line in every view: "5 rules at work here" | S24 |
+| **A law at work** | its formula in white beside the turning point on the curve, and one quiet line in every view: "5 rules at work here" | S24 |
 | **A clock set back** | what was known in cut planks up to a curtain of steel; behind it loose planks, one road for each law; what came grows on, solid, with white edges | S25 |
 | **The years ahead of one person** | roads of loose plates from the brow, as broad as they are likely; a splinter of the mind runs along them | S21 |
 | **One's own next years** | roads as high as what is kept and as broad as the share that stands on its own feet; a hundred shards, each a life, walk along the chosen one | [S26](orders/S26-your-ways.md) |

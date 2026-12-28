@@ -5,8 +5,9 @@ using UnityEngine.UI;
 namespace Why.Laws
 {
     /// <summary>
-    /// A law drawn in its card: its line as a thick strip cut into facets, lit from above, and what was measured as cut stones,
-    /// white because it was measured. Both axes run from 0 to 1 (<see cref="LawCurve"/>); the words round them are the card's.
+    /// A law drawn in its card: its line as a thick white strip cut into facets, lit from above, what was measured as cut grey
+    /// stones, and between the two a darker shade where they part, the miss. Both axes run from 0 to 1 (<see cref="LawCurve"/>);
+    /// the words round them are the card's.
     /// </summary>
     internal sealed class LawPlot : MaskableGraphic
     {
@@ -16,14 +17,18 @@ namespace Why.Laws
         /// <summary>Half a stone, and the soft edge that keeps slanted sides from stepping.</summary>
         const float Stone = 5.6f, Soft = 0.9f;
 
-        LawCurve curve;
-        Color hue;
-        readonly List<Vector2> way = new List<Vector2>(64);
+        /// <summary>Two measurements further apart than this share of the width are not joined: each has its own bar of the miss.</summary>
+        const float Joined = 0.16f, BarHalf = 4f;
 
-        public void Show(LawCurve c, Color tier)
+        static readonly Color Line = new Color(0.95f, 0.96f, 0.98f), Shade = new Color(0.27f, 0.28f, 0.31f, 0.92f);
+
+        LawCurve curve;
+        readonly List<Vector2> way = new List<Vector2>(64);
+        readonly List<float[]> stones = new List<float[]>(32);
+
+        public void Show(LawCurve c)
         {
             curve = c;
-            hue = tier;
             raycastTarget = false;
             SetVerticesDirty();
         }
@@ -46,14 +51,52 @@ namespace Why.Laws
                 if (p != null && p.Length > 1) way.Add(At(r, p));
             }
 
-            Strip(vh);
+            stones.Clear();
             foreach (float[] p in curve.points)
             {
-                if (p != null && p.Length > 1) Diamond(vh, At(r, p));
+                if (p != null && p.Length > 1) stones.Add(p);
+            }
+
+            stones.Sort((a, b) => a[0].CompareTo(b[0]));
+            Miss(vh, r);
+            Strip(vh);
+            foreach (float[] p in stones) Diamond(vh, At(r, p));
+        }
+
+        /// <summary>The darker shade between the line and what was measured: across to the next stone near by, else a bar of its own.</summary>
+        void Miss(VertexHelper vh, Rect r)
+        {
+            for (int i = 0; i < stones.Count; i++)
+            {
+                float[] p = stones[i];
+                bool before = i > 0 && p[0] - stones[i - 1][0] <= Joined, after = i + 1 < stones.Count && stones[i + 1][0] - p[0] <= Joined;
+                if (after)
+                {
+                    float[] q = stones[i + 1];
+                    const int slats = 4;
+                    Vector2 stone = At(r, p), line = OnLine(r, p[0]);
+                    for (int s = 1; s <= slats; s++)
+                    {
+                        float k = s / (float)slats, x = Mathf.Lerp(p[0], q[0], k);
+                        Vector2 next = Vector2.Lerp(At(r, p), At(r, q), k), on = OnLine(r, x);
+                        Quad(vh, line, on, next, stone, Own(Shade));
+                        stone = next;
+                        line = on;
+                    }
+                }
+                else if (!before && Mathf.Abs(p[1] - curve.At(p[0])) > LawCurve.SeenMiss)
+                {
+                    Vector2 stone = At(r, p), line = OnLine(r, p[0]), half = new Vector2(BarHalf, 0);
+                    Quad(vh, line - half, line + half, stone + half, stone - half, Own(Shade));
+                }
             }
         }
 
-        static Vector2 At(Rect r, float[] p) => new Vector2(r.xMin + Mathf.Clamp01(p[0]) * r.width, r.yMin + Mathf.Clamp01(p[1]) * r.height);
+        Vector2 OnLine(Rect r, float x) => At(r, x, curve.At(x));
+
+        static Vector2 At(Rect r, float x, float y) => new Vector2(r.xMin + Mathf.Clamp01(x) * r.width, r.yMin + Mathf.Clamp01(y) * r.height);
+
+        static Vector2 At(Rect r, float[] p) => At(r, p[0], p[1]);
 
         /// <summary>The line in pieces of one length: each two facets, the upper one lit, with a narrow cut to the next.</summary>
         void Strip(VertexHelper vh)
@@ -83,7 +126,7 @@ namespace Why.Laws
 
                     Vector2 a1 = here + n * Half, b1 = here - n * Half;
                     float light = k % 2 == 0 ? 1f : 0.86f;
-                    Color top = Shade(hue, 1.16f * light), foot = Shade(hue, 0.62f * light);
+                    Color top = Lit(Line, 1.05f * light), foot = Lit(Line, 0.64f * light);
                     Quad(vh, a0, a1, here, before, top);
                     Quad(vh, before, here, b1, b0, foot);
                     Fringe(vh, a0, a1, n, top);
@@ -115,13 +158,13 @@ namespace Why.Laws
             float o = Stone + 2.2f;
             Quad(vh, c + new Vector2(0, o), c + new Vector2(o, 0), c + new Vector2(0, -o), c + new Vector2(-o, 0), rim);
             Vector2 up = c + new Vector2(0, Stone), right = c + new Vector2(Stone, 0), down = c - new Vector2(0, Stone), left = c - new Vector2(Stone, 0);
-            Tri(vh, c, left, up, Color.white);
-            Tri(vh, c, up, right, new Color(0.86f, 0.88f, 0.92f));
-            Tri(vh, c, down, left, new Color(0.72f, 0.75f, 0.81f));
-            Tri(vh, c, right, down, new Color(0.56f, 0.6f, 0.68f));
+            Tri(vh, c, left, up, new Color(0.72f, 0.73f, 0.75f));
+            Tri(vh, c, up, right, new Color(0.62f, 0.63f, 0.66f));
+            Tri(vh, c, down, left, new Color(0.52f, 0.53f, 0.56f));
+            Tri(vh, c, right, down, new Color(0.42f, 0.43f, 0.46f));
         }
 
-        static Color Shade(Color c, float by) => new Color(Mathf.Min(1, c.r * by), Mathf.Min(1, c.g * by), Mathf.Min(1, c.b * by), 1);
+        static Color Lit(Color c, float by) => new Color(Mathf.Min(1, c.r * by), Mathf.Min(1, c.g * by), Mathf.Min(1, c.b * by), 1);
 
         static Color Alpha(Color c, float a) => new Color(c.r, c.g, c.b, a);
 

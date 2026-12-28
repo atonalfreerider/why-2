@@ -7,14 +7,15 @@ using Why.UI;
 
 namespace Why.Laws
 {
-    /// <summary>What everything that shows a law shares: its colours, its formula as a picture, and when nothing may show by itself.</summary>
+    /// <summary>What everything that shows a law shares: its whites and greys, its formula as a picture, and when nothing may show by itself.</summary>
     internal static class LawUi
     {
-        /// <summary>The colour of a law's tier for a dot or a line.</summary>
-        public static Color Hue(GraphLevel level) => Color.Lerp(GraphStyle.Level(level), Color.white, level == GraphLevel.Life ? 0 : 0.14f);
-
-        /// <summary>The same for letters on a dark ground: a little lighter, so that red and blue can be read.</summary>
-        public static Color Ink(GraphLevel level) => Color.Lerp(GraphStyle.Level(level), Color.white, level == GraphLevel.Life ? 0.12f : 0.34f);
+        /// <summary>The rules are white and grey: a law's dot is the whiter, the better it is proven.</summary>
+        public static Color White(LawGrade grade)
+        {
+            float v = grade == LawGrade.Law ? 0.98f : grade == LawGrade.Rule ? 0.74f : grade == LawGrade.Model ? 0.52f : grade == LawGrade.Conjecture ? 0.36f : 0.27f;
+            return new Color(v, v, v);
+        }
 
         /// <summary>
         /// The book's raised and lowered figures, larger than the font's own: at the size of small text its superscript was too small

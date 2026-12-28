@@ -12,7 +12,7 @@ namespace Why.Laws
     /// <summary>
     /// What rules here: one quiet line at the right above the bar ("5 rules at work here ›", key L) in every view the book names,
     /// and in the present's pictures; it unfolds into a column of their formulas with their names under them. The pointer on one
-    /// lights the arc where it works, a click opens its card. In the present it takes only room where nothing is written, at the
+    /// lights the stretch of the curve where it works, a click opens its card. In the present it takes only room where nothing is written, at the
     /// right or else at the left, or stays away. Closed when the app starts, and nothing of it while a tour, a walk or a film runs.
     /// </summary>
     [GraphScenes(GraphScene.Why)]
@@ -441,7 +441,7 @@ namespace Why.Laws
                     under += size.y + (tight ? 0 : 4);
                 }
 
-                Image dot = UiFactory.Panel(r, "Dot", LawUi.Hue(law.Level), false);
+                Image dot = UiFactory.Panel(r, "Dot", LawUi.White(law.Grade), false);
                 dot.pixelsPerUnitMultiplier = 3.6f;
                 TextMeshProUGUI name = HudKit.Line(r, "Name", LawUi.Rich(law.name), tight ? 14 : 15, new Color(0.9f, 0.92f, 0.96f));
                 name.textWrappingMode = TextWrappingModes.Normal;

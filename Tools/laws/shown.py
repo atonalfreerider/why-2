@@ -4,23 +4,25 @@ VIEWS     for each view and each picture of the present, three to five laws that
           ("The rules" shows all of them and "Old clocks" names its own: those two have none here)
 TIMES     for each view the times whose laws all rule there: the column of a view shows the few of VIEWS and opens the rest from these
 KIN       for each form one well-known law of matter, of life and of mind: "the same shape elsewhere" on the card of a law
+SEEK      laws whose turned number is a constant of the law itself and no circumstance: what was measured stays bright on their card and
+          the shade of the miss follows the turned line, for here one looks for the value that fits
 FELL      for each law that fell the one line its card says first: why, shortened from its why_grade (no number that is not there)
 """
 
 VIEWS = {
     # the clock
     "overview": ["einstein-field", "entropy", "selection-step", "people-make-ideas", "compute-growth"],
-    "cosmos": ["residual-strong-force", "coulomb", "friedmann", "structure-growth", "virial"],
+    "cosmos": ["residual-strong-force", "coulomb", "nuclear-binding", "friedmann", "structure-growth"],
     "stars": ["cloud-collapse", "hydrostatic-balance", "mass-luminosity", "chandrasekhar", "schwarzschild"],
     "earth": ["disk-spin", "kepler-newton", "radioactive-clock", "planet-temperature", "rock-thermostat"],
-    "life": ["cell-doubling", "logistic-yeast", "diffusion-time", "selection-step", "homeostasis"],
-    "complex_life": ["shared-walls", "clone-cooperation", "lotka-volterra", "trophic-tenth", "eye-steps"],
+    "life": ["cell-doubling", "logistic-yeast", "ph-growth", "homeostasis", "selection-step"],
+    "complex_life": ["shared-walls", "lotka-volterra", "trophic-tenth", "short-wires", "eye-steps"],
     "permian_triassic": ["greenhouse", "metabolic-temperature", "species-area", "diversity-recovery"],
-    "mammals": ["kleiber", "size-number", "hamilton", "harem-skew", "brain-allometry"],
+    "mammals": ["size-number", "hamilton", "harem-skew", "caste-pareto", "kleiber"],
     "kpg": ["impact-rate", "abundance-size", "diversity-recovery"],
-    "hominins": ["brain-energy", "neuron-count", "heritable-temper", "reciprocity", "matching-market"],
+    "hominins": ["brain-energy", "heritable-temper", "four-tempers", "reciprocity", "matching-market"],
     "prehistory": ["out-of-africa", "culture-size", "tribal-copying", "punishment", "circles-of-friends"],
-    "civilizations": ["farming-wave", "malthus", "city-ranks", "chain-of-command", "war-sizes"],
+    "civilizations": ["malthus", "supply-demand", "nash", "chain-of-command", "moral-equilibrium"],
     "modern": ["learning-curve", "adoption-curve", "production-growth", "money-prices", "epidemic"],
     "footprint": ["human-share", "trophic-tenth", "greenhouse", "rebound"],
     "smv": ["value-by-age", "mate-reach", "matching-market", "sex-ratio"],
@@ -54,6 +56,12 @@ TIMES = {
     "present": PRESENT, "where": PRESENT, "why": ["markets", "actors"], "next": PRESENT, "next-year": PRESENT, "stays": ["actors"], "person": ["actors", "tribes", "markets"],
     "machines": ["machines"],
 }
+
+SEEK = """standard-model planck-radiation holofractal strong-coupling nuclear-binding sound-horizon halo-numbers rotation-curve galaxy-merger
+mass-luminosity radioactive-clock moon-tides planet-temperature greenhouse growth-law luria-delbruck selection-step breeders-equation
+drift-coalescent mutation-balance kleiber heritable-temper circles-of-friends farming-wave malthus chain-of-command empire-lifetime
+inequality-frontier what-is-copied every-knob supply-demand production-growth learning-curve adoption-curve wealth-tail debt-spiral
+ladder-of-income sales-fade margin-fade moore task-length price-of-thought koomey compute-growth rebound goodhart""".split()
 
 FELL = {
     "baryon-surplus": "the known laws alone give billions of times too little.",

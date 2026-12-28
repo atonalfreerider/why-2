@@ -579,6 +579,10 @@ def curve_of(i):
                            what=screen(tells[0][0]), says=[" ".join(filter(None, (bare_number(n), screen(u)))) for _, n, u in tells], lines=[lay(o["line"]) for o in others])
         if any(o.get("second") for o in others):
             out["turn"]["seconds"] = [lay(o["second"]) for o in others]
+        if i in shown.SEEK and points:
+            out["turn"]["seek"] = True
+    if i in shown.SEEK and not (turn and points):
+        sys.exit(f"shown.SEEK: {i} has no number to turn, or nothing measured to look for")
     out["source"] = screen(k.get("source") or "", lowered=False)
     if k.get("guess"):          # the stones are estimates, not measured: the card says so
         out["guess"] = True

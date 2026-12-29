@@ -69,8 +69,18 @@ All six parts, on 28 December 2026. Different from the order, or added:
 - **The formula in the tour is larger than ordered:** its letters are at least 14 px high at 1080p, and the whole at most about 50 px. At 26 px a tall fraction had letters of 7 to 10 px.
 - **The three equations of Cosmos** stand left of the white line, which now rises on their right, with letters of 15 px. "Big Bang" and every other name keep off that line (`RootsLayer.ClearOfWood`). Upright there is no E8 in Cosmos and so no line and no equations.
 - **The last line of the column** says "charge is never lost · nothing outruns light · disorder grows": energy is not kept while space itself grows, so "nothing is lost" would have been wrong there.
-- **The card of a first moment** stays where its name was when one moves away, closes alone with Escape, and gives way to the next name with one press. In a headset the lines only tell; a card is opened by the column there.
-- **The card of E8** says in its first sentence that as a law of all particles it fell.
+- **Upright an equation over the ages says its moment itself**, in white over the law's name ("Mass production · Cheaper with every doubling"): under our line there is no room for that name beside the key.
+- **The card of a first moment** says how soon after the beginning it came, not "13.8 billion years ago", which tells none of them apart. It stays where its name was when one moves away, closes alone with Escape, and gives way to the next name with one press. In a headset the lines only tell; a card is opened by the column there.
+- **The card of E8** says in its first sentence that as a law of all particles it fell, and the line of the three proposals says before one opens a card which two fell and which one is open.
 - While the pointer is on the line of time in "The rules", the line of the three proposals gives way to the time told there.
 
-**Open.** At 1600 x 1200 the card of the first stop covers part of the crystals. Upright "Homo sapiens" touches the Neanderthal's head at stop 38. Not tried: a finger, a phone, a headset.
+**Open**, all small, seen by somebody who had not built it (28 December 2026):
+
+- "Modern era" shows three of its four laws and "Lives today" one of three; upright there are one or two. The others find no free place in the dark.
+- In "The rules" a press on "the holofractal proton" or "a universe without a first edge" opens the card, but lights no place in the picture, because their equations stand behind "+4 more". Pressed after it, the lit equation of E8 may lie off the left edge.
+- "What rules here" does not name the laws that stand over the streams first, so one view answers the same question twice.
+- The plumb lines run through some grey words ("503 million people on Earth"), and the ground of the equation in "Lives today" lies on the lines of the most followed people.
+- A few cards of laws draw a long formula past the margins of their text.
+- Tour, wide: the Moon covers the end of "Life begins" at stop 17, the bacterium touches "Animals" at stop 24; at 1600 x 1200 the card of the first stop covers part of the crystals.
+- Tour, upright: the captions of the two photographs are cut at stop 45, "Homo sapiens" touches the Neanderthal's head at stop 38, the name covers its own ring at stops 46 and 51, and at stops 37, 48, 49, 54 and 66 the panel lies on the upper part of the picture while black is left below.
+- Not tried: a finger, a phone, a headset.

@@ -75,9 +75,9 @@ namespace Why.Director
         const float FootnoteSize = 13f;
         const float FooterHeight = 32f;
 
-        /// <summary>The line of the law at work: its words, its formula at most so high (and at most drawn at this share of its picture), and
-        /// never under half that height; how long after the card is in it comes, and how softly.</summary>
-        const float AtWorkSize = 13f, LawNameSize = 15.5f, LawHigh = 26f, LawScale = 0.3125f, LawAfter = 1.5f, LawFades = 0.7f;
+        /// <summary>The line of the law at work: its words, its formula at this share of its picture (its letters are then a little larger than the
+        /// words) and at most so high, but never in letters under this size; how long after the card is in it comes, and how softly.</summary>
+        const float AtWorkSize = 13f, LawNameSize = 15.5f, LawScale = 0.265625f, LawHigh = 46f, LawLetter = 14f, LawAfter = 1.5f, LawFades = 0.7f;
 
         /// <summary>How fast the card steps aside for a law's card, and comes back.</summary>
         const float AsideSeconds = 0.25f;
@@ -129,6 +129,7 @@ namespace Why.Director
 
         readonly RectTransform lawLine;
         readonly CanvasGroup lawGroup;
+        readonly Graphic lawGround;
         readonly TextMeshProUGUI lawAt, lawName;
         readonly RawImage lawFormula;
         float lawClock, aside;
@@ -182,7 +183,8 @@ namespace Why.Director
             law.navigation = new Navigation { mode = Navigation.Mode.None };
             // no box: in linear light the least white over dark is seen as one
             law.transition = Selectable.Transition.None;
-            law.targetGraphic.color = Color.clear;
+            lawGround = law.targetGraphic;
+            lawGround.color = Color.clear;
             lawLine = (RectTransform)law.transform;
             lawGroup = law.gameObject.AddComponent<CanvasGroup>();
             lawAt = UiFactory.Text(lawLine, "Words", "At work", AtWorkSize, GraphStyle.TextDim, TextAlignmentOptions.TopLeft);
@@ -488,7 +490,7 @@ namespace Why.Director
             }
 
             lawLine.gameObject.SetActive(c.AtWork != null);
-            if (c.AtWork != null) y += LayoutLaw(c.AtWork, pad, y, inner) + 12;
+            if (c.AtWork != null) y += LayoutLaw(c.AtWork, c.OpenLaw != null, pad, y, inner) + 12;
 
             bool hasFootnote = !string.IsNullOrEmpty(c.Footnote);
             footnote.gameObject.SetActive(hasFootnote);
@@ -514,20 +516,23 @@ namespace Why.Director
 
         /// <summary>
         /// "At work", the law's plain name, and under them its formula, small: one button. A formula wider than the panel shrinks to fit;
-        /// one that would have to be drawn under half its height is left to the card. Returns the height.
+        /// one whose letters would be too small then is left to the card. Where no card can be opened (in a headset) it is only told.
+        /// Returns the height.
         /// </summary>
-        float LayoutLaw(Law law, float x, float y, float wide)
+        float LayoutLaw(Law law, bool opens, float x, float y, float wide)
         {
             float said = Mathf.Ceil(lawAt.GetPreferredValues(lawAt.text).x) + 8;
-            lawName.text = LawUi.Rich(law.name) + "\u00A0\u203A";
+            lawName.text = LawUi.Rich(law.name) + (opens ? "\u00A0\u203A" : "");
+            lawGround.raycastTarget = opens;
             float high = Mathf.Ceil(lawName.GetPreferredValues(lawName.text, wide - said, Unbounded).y);
             // (the small grey words stand on the name's line of writing)
             Put(lawAt.rectTransform, 0, (LawNameSize - AtWorkSize) * 0.9f, said, AtWorkSize * 1.4f);
             Put(lawName.rectTransform, said, 0, wide - said, high);
 
             LawFormula f = law.formula;
-            float scale = f == null ? 0 : Mathf.Min(LawScale, LawHigh / Mathf.Max(f.h, 1), wide / Mathf.Max(f.w, 1));
-            bool drawn = f != null && scale * f.h >= 0.5f * LawHigh;
+            const float least = LawLetter / LawFormula.Letter;
+            float scale = f == null ? 0 : Mathf.Min(LawScale, wide / Mathf.Max(f.w, 1), Mathf.Max(LawHigh / Mathf.Max(f.h, 1), least));
+            bool drawn = f != null && scale >= least - 1e-4f;
             lawFormula.gameObject.SetActive(drawn);
             if (drawn)
             {

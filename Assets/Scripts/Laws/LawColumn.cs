@@ -77,7 +77,7 @@ namespace Why.Laws
         readonly List<Rect> taken = new List<Rect>(256), pictured = new List<Rect>(64);
         IReadOnlyList<Law> here;
         string key;
-        bool open, forced, wasQuiet, lineLeft, hidPeople, sought;
+        bool open, forced, wasQuiet, lineLeft, hidPeople, sought, fromTheStart;
         /// <summary>The line has a place, and the column has room.</summary>
         bool placed, roomy;
         CameraPose last;
@@ -222,6 +222,7 @@ namespace Why.Laws
 
             times = fromStart ? LawDesk.Book.TimesFromTheStart(key) : LawDesk.Book.Times(key);
             if (times.Count == 0) return;
+            fromTheStart = fromStart;
             if (open && ScreenLayout.IsPortrait)
             {
                 // it takes the sheet's place: what the sheet let go of comes back when this closes, not under it
@@ -255,7 +256,22 @@ namespace Why.Laws
             if (ScreenLayout.IsPortrait) Room(out foot, out most);
             // made when first asked for, as the sheet is
             whole ??= new LawSheet(transform, () => All(false));
-            whole.FillAll(times, here, foot, most, Pointing, law => LawDesk.Show(law));
+            whole.FillAll(Heading(), times, here, foot, most, Pointing, law => LawDesk.Show(law));
+        }
+
+        /// <summary>"All 47 rules of this time"; behind the way "Under it all" what rules under the time is told apart from its own.</summary>
+        string Heading()
+        {
+            int count = 0, under = 0;
+            foreach ((LawEra era, List<Law> laws) in times)
+            {
+                count += laws.Count;
+                if (era.id == LawBook.BeforeTime) under = laws.Count;
+            }
+
+            // (where before time is one of the view's own times they are rules of it as well)
+            if (!fromTheStart || under == 0 || LawDesk.Book.Times(key).Exists(t => t.era.id == LawBook.BeforeTime)) return "All " + count + " rules of this time";
+            return under == count ? "The " + under + " rules under it all" : under + " rules under it all, " + (count - under) + " of this time";
         }
 
         /// <summary>Pointing at a law of a list lights where it works.</summary>

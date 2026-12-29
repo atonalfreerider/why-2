@@ -275,7 +275,7 @@ namespace Why.Laws
         /// equation at the right, as white as it is proven; those of the view's own list have a small cut mark. Wide, it stands at
         /// the right edge from under the buttons down to the line of time; upright its foot and height are given.
         /// </summary>
-        public void FillAll(List<(LawEra era, List<Law> laws)> times, IReadOnlyList<Law> own, float under, float most, Action<Law, bool> point, Action<Law> open)
+        public void FillAll(string heading, List<(LawEra era, List<Law> laws)> times, IReadOnlyList<Law> own, float under, float most, Action<Law, bool> point, Action<Law> open)
         {
             wide = !ScreenLayout.IsPortrait;
             Vector2 screen = UiFactory.CanvasSize;
@@ -284,9 +284,7 @@ namespace Why.Laws
             headHigh = ListHead;
             float kept = content.anchoredPosition.y;
             Empty();
-            int count = 0;
-            foreach ((LawEra _, List<Law> laws) in times) count += laws.Count;
-            head.text = "All " + count + " rules of this time";
+            head.text = heading;
             float width = wide ? ListWide : screen.x - 16, inner = width - 2 * Pad, y = Soft - 14;
             foreach ((LawEra era, List<Law> laws) in times)
             {

@@ -792,7 +792,8 @@ namespace Why.Director
                 Transport = true,
                 // (the stories and the economy's tour have stops of their own)
                 AtWork = TourScript.Story == null && !GraphScene.IsEconomy ? LawDesk.Book?.OfStop(s.Step.Id) : null,
-                OpenLaw = OpenLaw
+                // (in a headset no card of a law comes: there the line only tells it)
+                OpenLaw = Xr.XrSession.Active ? null : OpenLaw
             }, size => PanelPlacement.Choose(size, CanvasSize, hasTarget, placeAt, false, side));
         }
 
@@ -1099,6 +1100,8 @@ namespace Why.Director
             if (root == null) return;
             float dt = GraphTime.Delta;
             Wait();
+            // who moves the camera beside an open card is exploring: the tour does not go on by itself when it closes
+            if (reading && autoplay && !Xr.XrSession.Active && root.Rig.UserActive) SetAutoplay(false, true);
             // the keys are the card's while it is open (it takes Escape to itself)
             if (!reading) HandleKeys();
             if (active && !reading) TickAutoplay(dt);

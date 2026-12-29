@@ -983,7 +983,7 @@ namespace Why.Laws
             y = Section("How far it sees", l.sees, y, inner);
             y = Section("What ends that", l.ends, y, inner);
             if (l.Grade != LawGrade.Fell) y = Section("How sure", l.why, y, inner);
-            y = Section("Named", l.who, y, inner);
+            y = Section("Where it comes from", l.who, y, inner);
             if (l.check != null) y = Section(l.check.Estimate ? "Estimated by" : "Measured by", l.check.source, y, inner);
             if (l.curve != null && !string.IsNullOrEmpty(l.curve.source) && l.curve.source != l.check?.source) y = Section("The drawing", l.curve.source, y, inner);
             return y;

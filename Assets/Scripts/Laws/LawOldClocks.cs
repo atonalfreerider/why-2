@@ -23,7 +23,8 @@ namespace Why.Laws
         static readonly Color Even = new Color(0.72f, 0.72f, 0.74f), Worse = new Color(0.52f, 0.52f, 0.54f);
         static readonly List<LawClock> shown = new List<LawClock>();
 
-        /// <summary>Writes the section at this height of the card and returns the height under it.</summary>
+        /// <summary>Writes the section at this height of the card and returns the height under it. During the guided tour the rows only tell: a way
+        /// to another place would end it.</summary>
         public static float Write(RectTransform card, Law law, float x, float y, float wide, bool all, Action more)
         {
             LawClocks c = law.clocks;
@@ -41,12 +42,12 @@ namespace Why.Laws
                 if (all || !fold || i < Few - 1 || i == c.rows.Length - 1) shown.Add(c.rows[i]);
             }
 
+            bool leads = GraphRoot.Instance == null || !GraphRoot.Instance.TourActive;
             float names = wide - Track - Number - 20;
             foreach (LawClock r in shown)
             {
                 LawClock to = r;
-                Button b = LawUi.Bare(card, "Clock", () => Open(to));
-                RectTransform row = (RectTransform)b.transform;
+                RectTransform row = leads ? (RectTransform)LawUi.Bare(card, "Clock", () => Open(to)).transform : UiFactory.Rect(card, "Clock");
                 TextMeshProUGUI name = HudKit.Line(row, "Name", r.name, 15, Plainly);
                 name.textWrappingMode = TextWrappingModes.Normal;
                 float h = HudKit.Measure(name, r.name, names).y, middle = 4 + 0.5f * h;
@@ -60,7 +61,7 @@ namespace Why.Laws
                 Line(row, from + 0.5f * Track - 1, middle - 7, 2, 14, Color.white);
                 TextMeshProUGUI n = HudKit.Line(row, "Miss", r.miss.ToString(System.Globalization.CultureInfo.InvariantCulture), 15, hue, FontStyles.Normal, TextAlignmentOptions.TopRight);
                 HudKit.PlaceTopLeft(n.rectTransform, 6 + wide - Number, middle - 9, new Vector2(Number, 18));
-                LawUi.Hover(b.gameObject, on => name.color = on ? Color.white : Plainly);
+                if (leads) LawUi.Hover(row.gameObject, on => name.color = on ? Color.white : Plainly);
                 y += h + 8;
             }
 
@@ -89,6 +90,8 @@ namespace Why.Laws
         static void Open(LawClock r)
         {
             LawDesk.Show(null);
+            // (a card that stood open as the tour began)
+            if (GraphRoot.Instance != null && GraphRoot.Instance.TourActive) Director.DirectorMode.Current?.ExitTour();
             HudViews.Lead("clocks", () => LawDesk.OpenClock?.Invoke(r.clock));
         }
 

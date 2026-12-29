@@ -263,7 +263,8 @@ namespace Why.Economy.Layers
                     Vector2 half = (Vector2)walkerPlate.lossyScale * (per * .5f), chip = UI.HudBlocks.Chip + new Vector2(8, 8) * unit;
                     float top = rig.Cam.pixelHeight - s.y - half.y;
                     float left = Mathf.Lerp(side, Mathf.Max(side, chip.x), (chip.y + 60 * unit - top) / (60 * unit));
-                    float step = Mathf.Max(0, left - (s.x - half.x)) - Mathf.Max(0, s.x + half.x - (rig.Cam.pixelWidth - side));
+                    // the frame's right side has the last word: an end cut off says less than a corner under the button
+                    float step = Mathf.Min(Mathf.Max(s.x, left + half.x), rig.Cam.pixelWidth - side - half.x) - s.x;
                     if (s.z > 0 && per > 0) walkerLabel.transform.position += rig.Cam.transform.right * (step / per);
                     free = !GraphRoot.Instance.TourActive || !blocks.UnderHud(new Rect(new Vector2(s.x + step, s.y) - half, 2 * half));
                 }

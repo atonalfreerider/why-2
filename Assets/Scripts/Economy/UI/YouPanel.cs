@@ -155,7 +155,8 @@ namespace Why.Economy.UI
                 var director = Why.Director.DirectorMode.Current;
                 if (root.TourActive && director != null && director.TryGetCardRect(out Rect card)) bottom = Mathf.Max(bottom, card.yMax + f.Gap);
                 width = Mathf.Min(420, canvas.x - 16);
-                height = Mathf.Min(more ? from + reading.rectTransform.sizeDelta.y + 48 : folded ? FoldedHigh : ReadingTop - lift + 40, canvas.y - bottom - top);
+                // only the reading gives way where there is little room, and keeps a few of its lines: the sentence and the steppers need all of theirs
+                height = more ? Mathf.Max(from + 140, Mathf.Min(from + reading.rectTransform.sizeDelta.y + 48, canvas.y - bottom - top)) : folded ? FoldedHigh : ReadingTop - lift + 40;
                 x = Mathf.Max(0, (width - InputsWidth) * .5f);
                 panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, 0); panel.anchoredPosition = new Vector2(0, bottom);
                 float head = root.TourActive ? 24f * Screen.width / 1080 : Mathf.Max(hud.HeadingFoot, HudBlocks.Chip.y);

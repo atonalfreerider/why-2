@@ -243,8 +243,9 @@ namespace Why.Frontier
                     }
                 }
 
-                // the Tree and the river open in their own first view (FrontierMode.Come): the pose of the lands would show them from the wrong place
-                if (whole && FrontierMode.Now != Mode.Where)
+                // the Tree and the river open in their own first view (FrontierMode.Come): the pose of the lands would show them from the wrong place.
+                // The mode stays as it is while one is back on the clock, and a view of the clock keeps its own pose.
+                if (whole && FrontierMode.Now != Mode.Where && root.CurrentPreset?.Id == GraphRoot.Frontier)
                 {
                     placed = whole = false;
                     // the mode was named after the view, in one frame with it: the view still opened for the lands

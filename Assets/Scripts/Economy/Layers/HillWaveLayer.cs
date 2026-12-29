@@ -348,11 +348,15 @@ namespace Why.Economy.Layers
                     t.localPosition = new Vector3(d.At.x, Mathf.Max(d.At.y, 1.1f * t.localScale.y), d.At.z);
                 }
                 // upright the sums at the rivers' foot stand in letters of 24 pixels of a screen 1080 wide, inside its side and
-                // over the key, to which the small waves of early years come down
-                if (savingWord != null && view == "rivers" && ScreenLayout.IsPortrait)
+                // over the key, to which the small waves of early years come down; wide as they were made
+                bool upright = ScreenLayout.IsPortrait;
+                if (savingWord != null && view == "rivers")
                 {
                     savingWord.Text.transform.localPosition = savingWord.At;
-                    Legible(rig, savingWord.Text, .4f, 24f * rig.Cam.pixelWidth / Mathf.Max(1, rig.Cam.pixelHeight));
+                    Legible(rig, savingWord.Text, .4f, upright ? 24f * rig.Cam.pixelWidth / Mathf.Max(1, rig.Cam.pixelHeight) : 0);
+                }
+                if (savingWord != null && view == "rivers" && upright)
+                {
                     Inside(rig, savingWord, Side(rig));
                     foot ??= new UI.HudBlocks(GraphRoot.Instance);
                     float under = foot.KeyHead + Side(rig) - OnScreen(rig, savingWord).yMin;
@@ -1038,8 +1042,8 @@ namespace Why.Economy.Layers
             Keep(rig, crestPlate); Keep(rig, wakeName);
             // the tiers' names, where the view shows them (SetWords has placed them), stay clear of the companies'
             foreach (var n in tierPlaces) Keep(rig, n);
-            // upright the "What if?" button lies over the picture's upper corner
-            Vector2 chip = ScreenLayout.IsPortrait ? UI.HudBlocks.Chip : default;
+            // upright the "What if?" button lies over the picture's upper corner, and its panel, when it is open, over more of it
+            Vector2 chip = ScreenLayout.IsPortrait ? UI.HudBlocks.WhatIf : default;
             if (chip.y > 0) placed.Add(Rect.MinMaxRect(0, rig.Cam.pixelHeight - chip.y, chip.x, rig.Cam.pixelHeight));
             foreach (var n in companyNames)
             {

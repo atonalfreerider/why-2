@@ -17,6 +17,9 @@ namespace Why.Economy.UI
         public static PlayerMindProgram Program => PlayerMindProgram.Active;
         /// <summary>The panel's box while it is shown (canvas units of any canvas made by UiFactory.CreateCanvas; empty otherwise).</summary>
         public static UiBox Occupied { get; private set; } = UiBox.Empty;
+        /// <summary>The closed button's own box, the same while the panel is open: that lies over the picture, and no picture is built anew or
+        /// pushed away for it.</summary>
+        public static UiBox Button { get; private set; } = UiBox.Empty;
         /// <summary>Closes the panel to its chip (the explorer opened: the two share the left column, and together they no
         /// longer fit beside the key).</summary>
         public static void Fold()=>foldRequested=true;
@@ -113,7 +116,7 @@ namespace Why.Economy.UI
             // the tour's cards carry their own key and caveats; a scenario chip over them only competed for the eye
             bool show=!root.TourActive&&LandView.PresetId!="section";
             panel.gameObject.SetActive(show);
-            if(!show){Occupied=UiBox.Empty;Beside=0;return;}
+            if(!show){Occupied=Button=UiBox.Empty;Beside=0;return;}
             if(Program==null||snapshot==null)return;
             if(foldRequested){foldRequested=false;expanded=false;}
             // "you" asks about the viewer: a scenario left open in another view is folded on the way in
@@ -131,7 +134,10 @@ namespace Why.Economy.UI
             HudFrame f=hud.Measure(canvasRect,UiFactory.CanvasSize);
             float width=expanded?Mathf.Min(PanelWidth,UiFactory.CanvasSize.x-2*HudKit.Margin):f.Portrait?ChipTall:ChipWidth;panel.sizeDelta=new Vector2(width,expanded?PanelHeight:ChipHeight);
             ((RectTransform)toggle.transform).sizeDelta=new Vector2(expanded?26:Mathf.Min(116,width-16),23); // open, its heading says what it is
+            // upright the open panel stands over the picture, whose words must not show through
+            panel.GetComponent<UnityEngine.UI.Image>().color=new Color(.025f,.035f,.055f,f.Portrait&&expanded?1:.92f);
             float top=Mathf.Round(EconomyUiLayout.TitleBottom(f)+f.Gap);
+            Button=new UiBox(f.Margin,top,f.Portrait?ChipTall:ChipWidth,ChipHeight);
             // upright the closed chip stands left of the year's numbers; open, the panel hangs beneath them
             Beside=f.Portrait&&!expanded?width+f.Gap:0;
             if(f.Portrait&&expanded&&!EconomyControls.Occupied.IsEmpty)top=Mathf.Max(top,Mathf.Round(EconomyControls.Occupied.Bottom+f.Gap));
@@ -171,6 +177,6 @@ namespace Why.Economy.UI
                 (Program.Pressure>0?"\nPressure from sellers "+LandFacts.Percent(Program.Pressure):"");
             return summary;
         }
-        void OnDestroy(){PlayerMindProgram.Active=null;Occupied=UiBox.Empty;Beside=0;}
+        void OnDestroy(){PlayerMindProgram.Active=null;Occupied=Button=UiBox.Empty;Beside=0;}
     }
 }

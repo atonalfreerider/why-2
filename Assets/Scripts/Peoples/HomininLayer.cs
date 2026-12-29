@@ -41,7 +41,7 @@ namespace Why
         static readonly Vector2[] Below = { new Vector2(3, -13) };
 
         /// <summary>The places of a head's name over its crown (px at 1080p): where the others' stands, then a little aside and higher.</summary>
-        static readonly Vector2[] OverCrown = { new Vector2(0, 15), new Vector2(-24, 15), new Vector2(0, 27), new Vector2(-24, 27), new Vector2(-44, 27), new Vector2(0, 42) };
+        static readonly Vector2[] OverCrown = { new Vector2(0, 15), new Vector2(-24, 15), new Vector2(0, 27), new Vector2(-24, 27), new Vector2(-44, 27), new Vector2(-54, 42), new Vector2(0, 42) };
 
         static readonly Color GreenText = new Color(0.82f, 0.97f, 0.84f), OurText = new Color(0.94f, 0.97f, 1f), DimGreenText = new Color(0.62f, 0.80f, 0.65f);
 

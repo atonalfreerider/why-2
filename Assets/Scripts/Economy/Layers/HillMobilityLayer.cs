@@ -356,7 +356,7 @@ namespace Why.Economy.Layers
             // whichever leaves it larger
             float below = Mathf.Min(1, (floor - under) / High);
             float beside = Mathf.Min((540 - builtRoom.z * k - 8) / HalfWords, Mathf.Min((floor - head) / High, (floor - button - 4) / (High - Words)));
-            fit = Mathf.Max(below, Mathf.Min(1, beside));
+            fit = Mathf.Max(.5f, Mathf.Max(below, Mathf.Min(1, beside)));
             ceiling = below >= fit ? under : Mathf.Max(head, button + 4 - Words * fit);
         }
 

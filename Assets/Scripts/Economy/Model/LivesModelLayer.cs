@@ -63,7 +63,8 @@ namespace Why.Economy.Model
         /// </summary>
         void Viewer(EconomyModel economy)
         {
-            if (model.Decade == null) return;
+            // only the household the app itself starts with: what a viewer enters is never written anywhere, not into the log either
+            if (model.Decade == null || YouState.Entered) return;
             YouModel.Inputs you = YouState.Inputs;
             YouModel.Result reading = YouModel.Build(economy.Lives, model.Year)?.Read(you, economy.Data, null, model.Decade);
             LivesModel.Odds odds = model.ForViewer(reading);
@@ -75,8 +76,7 @@ namespace Why.Economy.Model
 
             int climb = Pct(odds.Climb.Value), stay = Pct(odds.Stay.Value), fall = Pct(odds.Fall.Value);
             viewerLine = "[Why] Lives you " + model.Year.ToString(Ci) + ": default viewer aged " + you.Age.ToString(Ci) +
-                         ", household income $" + you.Income.ToString("#,0", Ci) + " (YouState" + (YouState.Entered ? ", as entered" : "") +
-                         "): income rank " + Pct(reading.IncomeRank).ToString(Ci) + ", " + Mobility.QuintileNames[odds.Fifth] + ", aged " +
+                         ", household income $" + you.Income.ToString("#,0", Ci) + ": income rank " + Pct(reading.IncomeRank).ToString(Ci) + ", " + Mobility.QuintileNames[odds.Fifth] + ", aged " +
                          Mobility.AgeBandNames[odds.Band] + (odds.AllAges ? " (too few at that age: the fifth at every age)" : "") +
                          "; " + odds.From.ToString(Ci) + "-" + odds.Year.ToString(Ci) + ": climb " + odds.Climb + ", stay " + odds.Stay +
                          ", fall " + odds.Fall + "; sum " + (climb + stay + fall).ToString(Ci) + "%, n = " + odds.N.ToString(Ci) + " records";

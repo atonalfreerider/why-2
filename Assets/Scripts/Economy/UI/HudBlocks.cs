@@ -145,28 +145,32 @@ namespace Why.Economy.UI
         public float AboveKey(RectTransform canvas, Vector2 canvasSize)
         {
             HudFrame f = Measure(canvas, canvasSize);
-            return f.Legend.IsEmpty ? 8 : Mathf.Max(8, f.Canvas.y - f.Legend.Y + f.Gap);
+            return f.Legend.IsEmpty ? 8 : Mathf.Max(8, f.Canvas.y - f.Legend.Y + f.Gap + HudLegend.Rising);
         }
 
         /// <summary>How low the heading reaches (screen pixels from the top) at the tallest it grows to for this view
         /// (<see cref="Hud.TitleBottom"/>, the one place that knows it): a form of a view stands under this.</summary>
         public float HeadingFoot => heading == null ? 0 : heading.TitleBottom * UiFactory.CanvasScale;
 
-        /// <summary>The head of the key at the foot (screen pixels from the foot), or 0 while it is not there.</summary>
+        /// <summary>The head of the key at the foot, where it comes to rest (screen pixels from the foot), or 0 while it is not there.</summary>
         public float KeyHead
         {
             get
             {
                 if (legend == null || !legend.gameObject.activeInHierarchy) return 0;
                 legend.GetWorldCorners(corners); // an overlay canvas's world corners are screen pixels
-                return corners[1].y;
+                return corners[1].y + HudLegend.Rising * UiFactory.CanvasScale;
             }
         }
 
-        /// <summary>The "What if?" chip under the heading at the left (screen pixels from the top left): its right edge and
-        /// its foot; nothing while it is not there.</summary>
-        public static Vector2 Chip => HillControls.Occupied.IsEmpty ? default
-            : new Vector2(HillControls.Occupied.Right, HillControls.Occupied.Bottom) * UiFactory.CanvasScale;
+        /// <summary>The "What if?" button under the heading at the left (screen pixels from the top left): its right edge and
+        /// its foot; nothing while it is not there. It is the same while the panel is open, which lies over the picture.</summary>
+        public static Vector2 Chip => Corner(HillControls.Button);
+
+        /// <summary>The same with the panel while that is open: what names step aside for.</summary>
+        public static Vector2 WhatIf => Corner(HillControls.Occupied);
+
+        static Vector2 Corner(UiBox b) => b.IsEmpty ? default : new Vector2(b.Right, b.Bottom) * UiFactory.CanvasScale;
 
         /// <summary>True while the social panel is on screen (shown, or still fading out).</summary>
         public static bool SocialPanelShown => !SocialPanel.Occupied.IsEmpty;

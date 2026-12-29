@@ -136,6 +136,10 @@ namespace Why.UI
         double shownPeople = -1;
         string shownContext;
         float bottom, bottomTarget;
+
+        /// <summary>How far the key still has to rise to where it comes to rest (canvas units): a picture that ends above it is measured by that, not by every step of the way.</summary>
+        public static float Rising { get; private set; }
+
         float left = HudKit.Margin;
 
         /// <summary>Legend width in reference pixels (at most <see cref="MaxWidth"/>).</summary>
@@ -402,6 +406,7 @@ namespace Why.UI
         public void SetBottom(float y, bool instant)
         {
             bottomTarget = Mathf.Round(y);
+            Rising = bottomTarget - Mathf.Round(bottom);
             ReportTop();
             if (!instant) return;
             bottom = bottomTarget;
@@ -428,6 +433,7 @@ namespace Why.UI
         void ApplyBottom()
         {
             float y = Mathf.Round(bottom);
+            Rising = bottomTarget - y;
             legend.anchoredPosition = new Vector2(left, y);
             if (beside)
             {

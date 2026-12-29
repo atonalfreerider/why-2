@@ -1130,7 +1130,8 @@ namespace Why.Director
         void TickAutoplay(float dt)
         {
             stepAge += dt;
-            if (root.Rig.UserActive) stoodAside = false;
+            // (where the viewer has steered to is the viewer's: leaving the tour does not take it back)
+            if (root.Rig.UserActive) stoodAside = aboveSheet = false;
             // on a screen, steering the camera or working another panel (a picker, a form) pauses the tour to explore;
             // in a headset you move all the time (the world is in your hands), so only the menu's pause stops it
             if (autoplay && !Xr.XrSession.Active && (root.Rig.UserActive || ClickedOtherPanel())) SetAutoplay(false, true);

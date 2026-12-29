@@ -38,7 +38,7 @@ namespace Why
         static readonly string[] OnOurLine = { "first_hominins", "first_stone_tools", "homo_erectus", "control_of_fire", "homo_sapiens" };
 
         /// <summary>The second place of a line's name, under the line's end.</summary>
-        static readonly Vector2[] Below = { new Vector2(3, -13) };
+        static readonly Vector2[] Below = { new Vector2(3, -15) };
 
         /// <summary>The places of a head's name over its crown (px at 1080p): where the others' stands, then a little aside and higher.</summary>
         static readonly Vector2[] OverCrown = { new Vector2(0, 15), new Vector2(-24, 15), new Vector2(0, 27), new Vector2(-24, 27), new Vector2(-44, 27), new Vector2(-54, 42), new Vector2(0, 42) };
@@ -202,9 +202,9 @@ namespace Why
                 }
                 else if (s.label == "above")
                 {
-                    // (away from the face before it)
-                    name.Align = TextAlignmentOptions.Left;
-                    name.PixelOffset = new Vector2(-4, 16);
+                    // (between the face before it and the head behind it)
+                    name.Align = TextAlignmentOptions.Center;
+                    name.PixelOffset = new Vector2(8, 16);
                 }
 
                 Sign(name, s, id, s.small > 0 ? closeLabels : lineNames);

@@ -1657,9 +1657,9 @@ namespace Why
                     }
                 }
 
-                if (slot != null && (slot.TextVersion != s.TextVersion || slot.Align != s.Align))
+                if (slot != null && (slot.TextVersion != s.TextVersion || slot.Align != s.Align || slot.PlateShown != (s.Plate.a > 0)))
                 {
-                    Assign(slot, s); // the text or the side it stands on changed while shown
+                    Assign(slot, s); // the text, the side it stands on or its ground changed while shown
                 }
 
                 if (slot == null && s.Owner != null)

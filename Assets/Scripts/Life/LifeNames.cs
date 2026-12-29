@@ -326,7 +326,12 @@ namespace Why.Life
                         label.Align = TextAlignmentOptions.Right;
                         label.PixelOffset = new Vector2(-8, 0.9f * name.Px + 4);
                     }
-                    else if (name.View == "life") label.PixelOffset = new Vector2(10, 0.9f * name.Px + 28); // (its embers fly high over the rim)
+                    else if (name.View == "life")
+                    {
+                        // (its embers fly high over the rim; upright the steps of the food pyramid stand close over it)
+                        upright = label.PixelOffset;
+                        label.PixelOffset = new Vector2(10, 0.9f * name.Px + 28);
+                    }
                     else if (name.View == "complex_life")
                     {
                         // (higher still; where time runs up the screen they fly past its end)
@@ -350,7 +355,9 @@ namespace Why.Life
                 names.Tall(names.Own(ctx, new LabelSpec
                 {
                     Text = label.Beside > 0 ? name.Text.Replace(' ', '\n') : name.Text, Priority = label.Priority, SizePx = label.SizePx, Color = label.Color, Align = label.Align, AnchorKey = key, Ids = label.Ids,
-                    HandoffFade = true, Data = new Vector3(DeepTime.Arc(name.TallMya * 1e6), y, rho), Beside = 1.6f * label.Beside, PixelOffset = upright ?? default
+                    HandoffFade = true, Data = new Vector3(DeepTime.Arc(name.TallMya * 1e6), y, rho), Beside = 1.6f * label.Beside, PixelOffset = upright ?? default,
+                    // (our line lies near the left edge of a narrow screen: a name comes in rather than stay away)
+                    Edge = 4
                 }, name.View));
             }
 

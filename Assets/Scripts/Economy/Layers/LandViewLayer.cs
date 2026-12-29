@@ -103,7 +103,8 @@ namespace Why.Economy.Layers
             ViewPreset now = root != null ? root.CurrentPreset : null;
             if (now == null) return;
             Freshen(now);
-            if (now.FixedTarget.HasValue) root.Rig.FlyTo(now.Pose(), GraphRoot.ReframeSeconds);
+            // (the tour has just framed its stop for the new shape itself, beside its card)
+            if (now.FixedTarget.HasValue && !root.TourActive) root.Rig.FlyTo(now.Pose(), GraphRoot.ReframeSeconds);
         }
 
         /// <summary>

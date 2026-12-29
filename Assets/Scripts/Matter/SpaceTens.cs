@@ -11,8 +11,8 @@ namespace Why.Matter
     /// The powers of ten at the blades of space, as the numbers on an axis: on the rim of each how many metres things are across there, and in one gap what lies
     /// between two blades: ten times, ten times, ten times. Once the camera has come to rest the numbers look for their places together, so that they stand in one
     /// row that can be read along: as far out as there is room, off the names, the icons and the drawing of the rules, and none far from the ones beside it. Where
-    /// not all have room every second one stands there, or every third, and the others in a row of their own a little further in, by turns: so each blade says how many
-    /// thousand times it is wider than its neighbour. A number that is pointed at is its blade.
+    /// not all have room every second one stands there, or every third, and the others in a row of their own a little further in, by turns; or, where the icons take
+    /// two blades side by side, the row goes on past those. A number that is pointed at is its blade.
     /// </summary>
     public sealed class SpaceTens
     {
@@ -43,7 +43,7 @@ namespace Why.Matter
 
         /// <summary>What a row of numbers costs: a step in from the tip; a step of difference between two neighbours, squared; a turn of the row, squared; a place close to the
         /// little picture of another size, which it would be read for; a number that stands further in, out of the row; and one that is left out.</summary>
-        const float Inward = 0.5f, Slope = 0.4f, Bend = 1, ByIcon = 12, Second = 3, LeftOut = 14;
+        const float Inward = 0.5f, Slope = 0.4f, Bend = 1, ByIcon = 12, Second = 3, LeftOut = 22;
 
         /// <summary>So many numbers at the two ends together may be left out of a row, and so many stand in it at least.</summary>
         const int AtEnds = 6, Fewest = 3;
@@ -101,6 +101,10 @@ namespace Why.Matter
         // the row that is being looked for: for each number, place and difference to the one before what the row costs up to there, and the difference before that
         float[] sums, sumsNext;
         sbyte[] before;
+
+        // the same for the row that goes on past blades without room, and for each of its numbers which one it comes after, with the difference before that (below 0: it is the first)
+        float[] past;
+        short[] after;
         readonly List<int> there = new List<int>(), row = new List<int>();
         int[] places, best, tried;
 
@@ -120,6 +124,8 @@ namespace Why.Matter
             sums = new float[Places * Widest];
             sumsNext = new float[Places * Widest];
             before = new sbyte[all * Widest];
+            past = new float[all * Widest];
+            after = new short[all * Widest];
             places = new int[tips.Count];
             best = new int[tips.Count];
             tried = new int[tips.Count];
@@ -364,7 +370,8 @@ namespace Why.Matter
 
         /// <summary>
         /// The places of the numbers (<see cref="best"/>, below 0 none), so that the least speaks against them: in one row as far out as it can be, or by turns in that row, of
-        /// every second or every third blade, and in one further in. The outer row may stop short of a few at the ends, where nothing is missed between two numbers.
+        /// every second or every third blade, and in one further in. The outer row may stop short of a few at the ends, where nothing is missed between two numbers; and where that
+        /// says less against it, one row goes on past the blades that have no room (<see cref="Past"/>).
         /// </summary>
         bool Choose()
         {
@@ -381,15 +388,20 @@ namespace Why.Matter
                         row.Clear();
                         for (int j = there.Count - 1 - first - every * head; j >= every * foot; j -= every) row.Add(there[j]);
                         if (row.Count < Mathf.Min(Fewest, there.Count) || AtLeast() >= least) continue;
-                        float cost = Lay(Reach[every - 1]);
-                        if (cost >= least) continue;
-                        cost += Fill();
-                        if (cost >= least) continue;
-                        least = cost;
-                        Array.Copy(tried, best, best.Length);
+                        Better(Lay(Reach[every - 1]));
                     }
 
+            Better(Past());
             return least < float.MaxValue;
+
+            void Better(float cost)
+            {
+                if (cost >= least) return;
+                cost += Fill();
+                if (cost >= least) return;
+                least = cost;
+                Array.Copy(tried, best, best.Length);
+            }
         }
 
         /// <summary>What <see cref="row"/> costs at the very least, however its numbers stand: most rows need not be laid at all.</summary>
@@ -493,11 +505,64 @@ namespace Why.Matter
                 turn = e;
             }
 
-            // no two of them on one another, also of those that are not neighbours
+            return Loose() ? least : float.MaxValue;
+        }
+
+        /// <summary>No two numbers of the row lie on one another, also of those that are not neighbours.</summary>
+        bool Loose()
+        {
             for (int a = 0; a < row.Count; a++)
                 for (int b = a + 2; b < row.Count; b++)
-                    if (boxes[row[a] * Places + places[a]].Overlaps(boxes[row[b] * Places + places[b]])) return float.MaxValue;
-            return least;
+                    if (boxes[row[a] * Places + places[a]].Overlaps(boxes[row[b] * Places + places[b]])) return false;
+
+            return true;
+        }
+
+        /// <summary>
+        /// One row (into <see cref="row"/> and <see cref="places"/>, from the greatest on) that leaves out whichever blades have no room, each for what that costs, and what the numbers
+        /// in it cost. Two of them may be as far apart in it as every second or every third one, by how many are left out between them.
+        /// </summary>
+        float Past()
+        {
+            const int even = Widest / 2;
+            int count = there.Count, last = -1;
+            float least = float.MaxValue;
+            for (int j = 0; j < count; j++)
+                for (int k = 0; k < Places; k++)
+                    for (int d = 0; d < Widest; d++)
+                    {
+                        int n = there[j] * Places + k, to = (j * Places + k) * Widest + d, turn = Math.Abs(d - even), from = k - (d - even);
+                        past[to] = d == even && free[n] ? costs[n] + LeftOut * j : float.MaxValue;
+                        after[to] = -1;
+                        if (!free[n]) continue;
+                        float own = costs[n] + Slope * turn * turn;
+                        for (int i = j - 1; i >= 0 && from >= 0 && from < Places; i--)
+                        {
+                            if (turn > Reach[Math.Min(j - i, Reach.Length) - 1] || !free[there[i] * Places + from] || !Follows(there[i], from, there[j], k)) continue;
+                            for (int e = 0; e < Widest; e++)
+                            {
+                                int one = (i * Places + from) * Widest + e;
+                                if (past[one] == float.MaxValue) continue;
+                                float so = past[one] + own + LeftOut * (j - i - 1) + (after[one] < 0 ? 0 : Bend * (d - e) * (d - e));
+                                if (so >= past[to]) continue;
+                                past[to] = so;
+                                after[to] = (short)one;
+                            }
+                        }
+
+                        if (past[to] == float.MaxValue || past[to] + LeftOut * (count - 1 - j) >= least) continue;
+                        least = past[to] + LeftOut * (count - 1 - j);
+                        last = to;
+                    }
+
+            row.Clear();
+            for (int one = last; one >= 0; one = after[one])
+            {
+                places[row.Count] = one / Widest % Places;
+                row.Add(there[one / Widest / Places]);
+            }
+
+            return row.Count >= Mathf.Min(Fewest, count) && Loose() ? least - LeftOut * (count - row.Count) : float.MaxValue;
         }
 
         /// <summary>Whether the number of one blade at a place can be followed in the row by that of the next one at another: they do not lie on one another, and go on the way the

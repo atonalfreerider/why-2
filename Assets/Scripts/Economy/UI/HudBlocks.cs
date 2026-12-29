@@ -23,6 +23,7 @@ namespace Why.Economy.UI
     {
         readonly RectTransform title, subtitle, tour, help, stats, legend, readout, presetBar;
         readonly GraphRoot root;
+        readonly Hud heading;
         readonly Vector3[] corners = new Vector3[4];
 
         /// <summary>The economy's panels and the tour's card, found by the names their modules give them (<see cref="PanelPaths"/>).</summary>
@@ -58,8 +59,9 @@ namespace Why.Economy.UI
                 // a module that destroyed itself (one idle in this run, as the smoke test outside a smoke run) is gone:
                 // its transform throws
                 if (m == null) continue;
-                if (m is Hud)
+                if (m is Hud hud)
                 {
+                    heading = hud;
                     Transform content = m.transform.Find("Hud/Content");
                     if (content == null) continue;
                     title = Find(content, "Title");
@@ -145,6 +147,26 @@ namespace Why.Economy.UI
             HudFrame f = Measure(canvas, canvasSize);
             return f.Legend.IsEmpty ? 8 : Mathf.Max(8, f.Canvas.y - f.Legend.Y + f.Gap);
         }
+
+        /// <summary>How low the heading reaches (screen pixels from the top) at the tallest it grows to for this view
+        /// (<see cref="Hud.TitleBottom"/>, the one place that knows it): a form of a view stands under this.</summary>
+        public float HeadingFoot => heading == null ? 0 : heading.TitleBottom * UiFactory.CanvasScale;
+
+        /// <summary>The head of the key at the foot (screen pixels from the foot), or 0 while it is not there.</summary>
+        public float KeyHead
+        {
+            get
+            {
+                if (legend == null || !legend.gameObject.activeInHierarchy) return 0;
+                legend.GetWorldCorners(corners); // an overlay canvas's world corners are screen pixels
+                return corners[1].y;
+            }
+        }
+
+        /// <summary>The "What if?" chip under the heading at the left (screen pixels from the top left): its right edge and
+        /// its foot; nothing while it is not there.</summary>
+        public static Vector2 Chip => HillControls.Occupied.IsEmpty ? default
+            : new Vector2(HillControls.Occupied.Right, HillControls.Occupied.Bottom) * UiFactory.CanvasScale;
 
         /// <summary>True while the social panel is on screen (shown, or still fading out).</summary>
         public static bool SocialPanelShown => !SocialPanel.Occupied.IsEmpty;

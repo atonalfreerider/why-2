@@ -90,6 +90,9 @@ namespace Why.Economy
 
         public bool Undimmed;
 
+        /// <summary>The least room between its plate and the screen's sides (<see cref="LabelSpec.Edge"/>, px at 1080p).</summary>
+        public float Edge;
+
         /// <summary>Drawn over the scene's depth (<see cref="LabelSpec.OnTop"/>): for a view whose marks write depth.</summary>
         public bool OnTop;
 
@@ -203,10 +206,14 @@ namespace Why.Economy
         public override void OnLoaded(GraphRoot graphRoot)
         {
             // the HUD's blocks, the economy's panels and the tour's card, measured every frame the labels are laid out: found
-            // by name once every module has built its canvas
+            // by name once every module has built its canvas; and the names the wave writes on its own cut face
             hud = new HudBlocks(root);
             Camera cam = root.Rig.Cam;
-            root.Labels.HudRects = rects => hud.ScreenRects(rects, cam);
+            root.Labels.HudRects = rects =>
+            {
+                hud.ScreenRects(rects, cam);
+                Layers.HillWaveLayer.FaceNames(rects, root.Rig);
+            };
         }
 
         void OnDestroy()
@@ -295,6 +302,7 @@ namespace Why.Economy
                 Icon = l.Icon,
                 Undimmed = l.Undimmed,
                 OnTop = l.OnTop,
+                Edge = l.Edge,
                 Part = l.Part,
                 OnClick = l.OnClick,
                 Candidates = true

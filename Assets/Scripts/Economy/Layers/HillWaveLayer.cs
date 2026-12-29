@@ -154,6 +154,10 @@ namespace Why.Economy.Layers
         /// clear of (<see cref="ClearBedrock"/>), and the boxes placed so far in a frame.</summary>
         readonly List<Placed> companyNames = new List<Placed>();
         Placed crestPlate, wakeName, bedrockName, rawName;
+        /// <summary>The words of what is saved and owed, at the foot of the rivers (<see cref="Future"/>).</summary>
+        Placed savingWord;
+        /// <summary>Knows where the key's head is, over which they stand upright.</summary>
+        UI.HudBlocks foot;
         /// <summary>The tiers' names on the crest's face, raw materials to tech: raised with the bedrock's over the crest line in
         /// the views of the wave, services' and tech's not in the companies view, where they stand among the crowns
         /// (<see cref="Raise"/>).</summary>
@@ -248,12 +252,18 @@ namespace Why.Economy.Layers
             bool companies = view == "companies" || view == "overview";
             // the structure is named in the views of the whole wave and in 1972's, where the crest stands back in time
             bool structure = companies || view == "landscape" || view == "foundation" || view == "y1972";
+            // the tour's card, in the screen's pixels: a layer's name under it would show through it
+            Rect narration = default;
+            var tour = rig.XrOrigin == null ? Director.DirectorMode.Current : null;
+            if (tour != null && tour.TryGetCardRect(out narration))
+                narration = new Rect(narration.position * UiFactory.CanvasScale, narration.size * UiFactory.CanvasScale);
             foreach (var e in labels)
             {
                 // the money chart stands in front of the wave: none of the wave's labels may read as the chart's; the road's fan
-                // is named only where its name is large enough to read (RoadMinPx); the time arrow's name stays hidden while the
+                // is named only where its name is large enough to read (RoadMinPx); the sums at the rivers' foot lie under the
+                // tour's upright card and would show through it; the time arrow's name stays hidden while the
                 // hover card covers it (the card, placed after the labels, hides it on the frame it comes over it)
-                bool show = view != "money" && (e.company == Families ? view == "section" && EconomyEmphasis.Get(Keys[(int)Part.Fan]) > .07f : view != "section" && (e.company == Rivers ? view == "rivers"
+                bool show = view != "money" && (e.company == Families ? view == "section" && EconomyEmphasis.Get(Keys[(int)Part.Fan]) > .07f : view != "section" && (e.company == Rivers ? view == "rivers" && !(ScreenLayout.IsPortrait && GraphRoot.Instance.TourActive)
                     : e.company == Earlier ? view == "y1972" : e.company == Road ? (companies || view == "foundation") && EmPx(rig, e.text.transform) >= RoadMinPx
                     : e.company == TimeArrow ? EconomyEmphasis.Get(Keys[(int)Part.Arrow]) > 0 && !cardOverArrow && !(view == "y1972" && land.Year >= Latest)
                     : e.company < 0 ? e.always || structure : e.company == f || e.always && (view == "companies" || view == "overview")));
@@ -272,15 +282,18 @@ namespace Why.Economy.Layers
                 // attention loop and the owners' golden halos cross its letters, and a plate would blank them. The year chip
                 // carries the year there outside the tour, which hides it; in capture the caption of the dollar's split names it
                 // too, and the tour shows both views at the default year (LandViewLayer.EnterTour), the year the attention stop's
-                // captions give for their data. In the supply chains' view the crest's line and a crown ran through it, with no
+                // captions give for their data. In the spending view it stood in tiny letters among the firm's roads. In the
+                // supply chains' view the crest's line and a crown ran through it, with no
                 // plate there (the view is not one of the wave's), and the chip carries the year. Close to one person in an early
                 // year the name stood as giant letters in the picture of the head; in the mobility view no land is drawn under it.
                 if (e.text == crestName && (view == HillRegimeLayer.View || view == "ladder" || view == "rivers" || view == "capture" || view == "social" || view == "roots" || view == "you" ||
-                    view == "atom" || view == "dilemma" || view == "mobility")) show = false;
+                    view == "atom" || view == "dilemma" || view == "mobility" || view == "strategy")) show = false;
                 // the layers view names its layers and industries and nothing besides, the views of the groups their own: the year
                 // chip carries the year there
                 if ((view == "landscape" && (e.text == crestName || wakeName != null && e.text == wakeName.Text)) ||
                     (view == "people" || view == "society" || view == "betrayal") && e.text == crestName) show = false;
+                if (show && narration.width > 0)
+                    foreach (var tier in tierPlaces) if (tier.Text == e.text && narration.Overlaps(OnScreen(rig, tier))) show = false;
                 e.text.gameObject.SetActive(show);
                 if (show) e.text.transform.rotation = rig.Cam.transform.rotation;
             }
@@ -301,10 +314,12 @@ namespace Why.Economy.Layers
             {
                 var d = decades[k];
                 // the companies' view counts in twenties; the attention view has no years (its subject stands over the land),
-                // nor have the views of one life, whose own words name the years, the contest, nor the bedrock, the layers and
-                // 1972's upright, where they ran across the names
-                bool wanted = years && view != "social" && view != "ladder" && view != "you" && view != HillAdvantageLayer.View &&
-                    !(ScreenLayout.IsPortrait && (view == "foundation" || view == "landscape" || view == "y1972")) && (view != "companies" || d.Lift % 20 == 0);
+                // nor have the views of one life, whose own words name the years, the contest and the bedrock, seen from so low
+                // that the raw materials hide half of them, nor the layers and 1972's upright, where they ran across the names;
+                // among the people the valley floor's stones stand before the year next to the crest
+                bool wanted = years && view != "social" && view != "ladder" && view != "you" && view != "foundation" && view != HillAdvantageLayer.View &&
+                    !((view == "people" || view == "society" || view == "betrayal") && land.Year - d.Lift < 8) &&
+                    !(ScreenLayout.IsPortrait && (view == "landscape" || view == "y1972")) && (view != "companies" || d.Lift % 20 == 0);
                 if (decide)
                 {
                     bool show = wanted && (rig.XrOrigin != null || Whole(rig, d, screen, ctx.Labels) && !Meets(OnScreen(rig, d), placed));
@@ -324,7 +339,25 @@ namespace Why.Economy.Layers
                 if (bedrockName != null) Legible(rig, bedrockName.Text, .5f, 16);
                 // 1972's words stay readable from the farther eye of an upright screen
                 foreach (var c in compared) Legible(rig, c.word.Text, c.size, 14);
-                foreach (var d in decades) Legible(rig, d.Text, .3f, 15);
+                if (arrowName != null && view == "y1972") Legible(rig, arrowName.Text, .5f, 14);
+                foreach (var d in decades)
+                {
+                    Legible(rig, d.Text, .3f, 15);
+                    // letters grown for a far eye stand on the ground, not with their feet in it
+                    Transform t = d.Text.transform;
+                    t.localPosition = new Vector3(d.At.x, Mathf.Max(d.At.y, 1.1f * t.localScale.y), d.At.z);
+                }
+                // upright the sums at the rivers' foot stand in letters of 24 pixels of a screen 1080 wide, inside its side and
+                // over the key, to which the small waves of early years come down
+                if (savingWord != null && view == "rivers" && ScreenLayout.IsPortrait)
+                {
+                    savingWord.Text.transform.localPosition = savingWord.At;
+                    Legible(rig, savingWord.Text, .4f, 24f * rig.Cam.pixelWidth / Mathf.Max(1, rig.Cam.pixelHeight));
+                    Inside(rig, savingWord, Side(rig));
+                    foot ??= new UI.HudBlocks(GraphRoot.Instance);
+                    float under = foot.KeyHead + Side(rig) - OnScreen(rig, savingWord).yMin;
+                    if (under > 0) Move(rig, savingWord, rig.Cam.transform.up * under);
+                }
             }
             // a flight between poses (the tour's, a view's) leaves the names where they stand until it lands, so none hops on
             // the way as overlaps open and close; in a headset they move once the eye has (XrSway). A new wave or view places
@@ -357,15 +390,16 @@ namespace Why.Economy.Layers
             }
         }
 
-        /// <summary>Whether a decade's year stands whole inside the frame and clear of the label system's plates
-        /// (<see cref="LabelSystem.UnderPlate"/>, where the last frame placed them): a shown year until the frame's edge or a
-        /// plate cuts it, a hidden one once it has Spare px of room (<see cref="Tick"/>); none behind the camera.</summary>
+        /// <summary>Whether a decade's year stands whole inside the frame and clear of the label system's plates and the HUD's
+        /// blocks (<see cref="LabelSystem.UnderPlate"/>, where the last frame placed them): a shown year until the frame's edge,
+        /// a plate or a block cuts it, a hidden one once it has Spare px of room (<see cref="Tick"/>); none behind the camera.</summary>
         static bool Whole(CameraRig rig, Placed d, Rect screen, LabelSystem plates)
         {
             bool shown = d.Text.gameObject.activeSelf;
             Rect box = OnScreen(rig, d), room = Grown(screen, shown ? 0 : -Spare);
+            if (ScreenLayout.IsPortrait) { room.xMin += Side(rig); room.xMax -= Side(rig); }
             return box.width > 0 && box.xMin >= room.xMin && box.xMax <= room.xMax && box.yMin >= room.yMin && box.yMax <= room.yMax
-                && (plates == null || !plates.UnderPlate(Grown(box, shown ? 0 : Spare)));
+                && (plates == null || !plates.UnderPlate(Grown(box, shown ? 0 : Spare)) && !plates.UnderHud(Grown(box, shown ? 0 : Spare)));
         }
 
         /// <summary>Stands the card over the middle of its company's road, its foot clear of the plates, or under it where
@@ -397,7 +431,7 @@ namespace Why.Economy.Layers
                 if (lift) t.position += rig.Cam.transform.up * (Mathf.Max(0, crest.yMax - box.yMin) / ppu);
             }
             cardLifted = lift;
-            if (ScreenLayout.IsPortrait) Inside(rig, card);
+            if (ScreenLayout.IsPortrait) Inside(rig, card, Side(rig));
             // the same place on screen, nearer the eye than the companies' names (StackNames): they would show through the card
             t.position = Vector3.Lerp(rig.Cam.transform.position, t.position, .45f);
             t.localScale *= .45f;
@@ -529,7 +563,11 @@ namespace Why.Economy.Layers
                 bool decade = y % 10 == 0, lustrum = y % 5 == 0;
                 ribs.AddPolyline(pts, WithAlpha(Steel, decade ? .55f : lustrum ? .26f : .10f), decade ? 1.3f : .8f, 0, Id(Part.Ribs), 1);
                 // a decade's year keeps its own year where a name keeps how far it was moved
-                if (decade) decades.Add(new Placed { Text = Label(y.ToString(LandFacts.Ci), new Vector3(HillLandscape.FootX - 9, 1.2f, z), .3f, Ice), Lift = y });
+                if (decade)
+                {
+                    Vector3 at = new Vector3(HillLandscape.FootX - 9, 1.2f, z);
+                    decades.Add(new Placed { Text = Label(y.ToString(LandFacts.Ci), at, .3f, Ice), At = at, Lift = y });
+                }
             }
             var line = new List<LinePoint>();
             for (int i = 0; i < land.Hills.Length; i++)
@@ -594,10 +632,10 @@ namespace Why.Economy.Layers
             // of the raw materials' share above it and, in 1972's pose, of the wake's "1970" at the right end of its row;
             // elsewhere Tick steps it clear of the raw materials' name where a pose prints one on the other
             Vector3 bedrock = new Vector3(HillLandscape.FootX + land.CrestWidth * (besideToday ? .25f : .22f), HillLandscape.Bedrock * (besideToday ? .7f : .5f), z + .3f);
-            var government = Label(BedrockWords, bedrock, .5f, Ice, besideToday);
+            var government = Label(BedrockWords, bedrock, .5f, Ice, plate: besideToday);
             bedrockBuilt = bedrock;
             labels.Add((government, Structure, false));
-            bedrockName = new Placed { Text = government, At = bedrock };
+            bedrockName = new Placed { Text = government, At = bedrock, Margin = besideToday ? PlateMargin : Vector2.zero };
             tierPlaces.Add(bedrockName);
             Then(0, bedrock, Ice);
             // The ridges above the strata at the crest, then the crest line itself, bright: the wave's leading edge.
@@ -673,8 +711,9 @@ namespace Why.Economy.Layers
         static bool BesideToday(HillLandscape l) => LandView.PresetId == "y1972" && l.Year < Latest;
 
         /// <summary>Under a tier's name on a crest that stands back in time (1972's view): the tier's share of all output then
-        /// and today (the bedrock is tier 0). Sized for that view's pose (HillPresets, 190 units away): TECH's, the farthest,
-        /// is 14 px an em at 1080 lines; a new pose needs them measured again.</summary>
+        /// and today (the bedrock is tier 0), on a plate like the name's, or the crest line strikes it through. Sized for that
+        /// view's pose (HillPresets, 190 units away): TECH's, the farthest, is 14 px an em at 1080 lines; a new pose needs them
+        /// measured again.</summary>
         void Then(int tier, Vector3 at, Color color)
         {
             if (!besideToday) return;
@@ -682,7 +721,7 @@ namespace Why.Economy.Layers
             // TECH's, the longest line at the narrowest tier, steps toward the camera so it ends before the TECH crowns
             TextMeshPro name = labels[labels.Count - 1].text;
             var share = Label(LandFacts.Percent(TierShare(data, tier, land.Year)) + " of all output · " + LandFacts.Percent(TierShare(data, tier, latest)) + " in " + latest,
-                tier == 4 ? at + new Vector3(0, -2.1f, 6) : at + Vector3.down * 3.1f, .43f, color, true);
+                tier == 4 ? at + new Vector3(0, -2.1f, 6) : at + Vector3.down * 3.1f, .43f, color, plate: true);
             labels.Add((share, Earlier, false));
             Compare(share, .43f, name);
         }
@@ -690,19 +729,22 @@ namespace Why.Economy.Layers
         void Compare(TextMeshPro t, float size, TextMeshPro name)
         {
             Placed under = tierPlaces.Find(p => p.Text == name);
-            compared.Add((new Placed { Text = t, At = t.transform.localPosition, Margin = under == null ? PlateMargin : Vector2.zero }, size, under,
+            compared.Add((new Placed { Text = t, At = t.transform.localPosition, Margin = PlateMargin }, size, under,
                 t.GetPreferredValues(t.text).y, under == null ? 0 : name.GetPreferredValues(name.text).y));
         }
 
         /// <summary>The bedrock's name as the view and the screen give it room, and where it stands: upright in the bedrock's own
-        /// view in one word; in the layers view on the middle of its face, clear of the block's lower edge.</summary>
+        /// view in one word, clear of the officeholders' heads; in the layers view on the middle of its face, clear of the
+        /// block's lower edge.</summary>
         void WordBedrock(string view)
         {
             if (bedrockName == null) return;
-            string words = view == "foundation" && ScreenLayout.IsPortrait ? "GOVERNMENT" : BedrockWords;
+            bool one = view == "foundation" && ScreenLayout.IsPortrait;
+            string words = one ? "GOVERNMENT" : BedrockWords;
             if (bedrockName.Text.text != words) { bedrockName.Text.text = words; bedrockName.Half = Vector2.zero; }
             Vector3 at = view == "landscape" && !besideToday
-                ? new Vector3(HillLandscape.FootX + land.CrestWidth * .34f, HillLandscape.Bedrock * .4f, land.CrestZ + .35f) : bedrockBuilt;
+                ? new Vector3(HillLandscape.FootX + land.CrestWidth * .34f, HillLandscape.Bedrock * .4f, land.CrestZ + .35f)
+                : one ? bedrockBuilt + Vector3.right * (land.CrestWidth * .04f) : bedrockBuilt;
             if (bedrockName.At != at) { bedrockName.At = at; bedrockName.Text.transform.localPosition = at; }
         }
 
@@ -719,7 +761,7 @@ namespace Why.Economy.Layers
         {
             bool upright = ScreenLayout.IsPortrait && (view == "companies" || view == "y1972" || view == "landscape" || view == "foundation");
             bool apart = view == "y1972" || upright && view == "landscape";
-            float gap = 6 * rig.Cam.pixelHeight / 1080f, margin = 14 * rig.Cam.pixelHeight / 2160f;
+            float gap = 6 * rig.Cam.pixelHeight / 1080f, margin = upright ? Side(rig) : 14 * rig.Cam.pixelHeight / 2160f;
             placed.Clear();
             foreach (var c in compared)
                 if (c.name == null)
@@ -737,7 +779,8 @@ namespace Why.Economy.Layers
                 foreach (var c in compared)
                     if (c.name == name)
                     {
-                        float clear = (c.nameTall * name.Text.transform.localScale.y + c.tall * c.word.Text.transform.localScale.y) * .55f;
+                        // plate under plate
+                        float clear = (c.nameTall * .5f + PlateMargin.y) * name.Text.transform.localScale.y + (c.tall * .5f + PlateMargin.y) * c.word.Text.transform.localScale.y;
                         share = c.word;
                         share.Text.transform.localPosition = share.At + Vector3.down * Mathf.Max(0, clear - (name.At.y - share.At.y));
                     }
@@ -759,6 +802,14 @@ namespace Why.Economy.Layers
             }
         }
 
+        /// <summary>Main thread: adds the boxes on screen of the names on the layers view's cut face, which stand where they are:
+        /// the label system's names of the industries keep out of them as out of the HUD's blocks (<see cref="HillLabels"/>).</summary>
+        public static void FaceNames(List<Rect> into, CameraRig rig)
+        {
+            if (!active || !active.content || LandView.PresetId != "landscape") return;
+            foreach (var n in active.tierPlaces) if (n.Text.gameObject.activeInHierarchy) into.Add(OnScreen(rig, n));
+        }
+
         /// <summary>Moves a label by so many screen pixels (given along the camera's own axes), at the depth it stands.</summary>
         static void Move(CameraRig rig, Placed p, Vector3 px)
         {
@@ -766,8 +817,11 @@ namespace Why.Economy.Layers
             if (per > 0) t.position += px / per;
         }
 
+        /// <summary>The room an upright picture's names keep to the frame's sides, px: 20 of a screen 1080 wide.</summary>
+        static float Side(CameraRig rig) => 20f * rig.Cam.pixelWidth / 1080f;
+
         /// <summary>Holds a label whose place is in the picture inside the frame's sides.</summary>
-        static void Inside(CameraRig rig, Placed p, float margin = Spare)
+        static void Inside(CameraRig rig, Placed p, float margin)
         {
             Rect box = OnScreen(rig, p); float wide = rig.Cam.pixelWidth;
             if (box.width == 0 || box.center.x < 0 || box.center.x > wide) return;
@@ -982,19 +1036,17 @@ namespace Why.Economy.Layers
             const float Near = .6f;
             placed.Clear();
             Keep(rig, crestPlate); Keep(rig, wakeName);
-            // the tiers' names, where the view shows them, stay clear of the companies'
-            // upright the longest runs out at the side: it is held inside first
-            foreach (var n in tierPlaces)
-            {
-                if (ScreenLayout.IsPortrait && !besideToday && n != bedrockName) { n.Text.transform.localPosition = n.At; Inside(rig, n); }
-                Keep(rig, n);
-            }
+            // the tiers' names, where the view shows them (SetWords has placed them), stay clear of the companies'
+            foreach (var n in tierPlaces) Keep(rig, n);
+            // upright the "What if?" button lies over the picture's upper corner
+            Vector2 chip = ScreenLayout.IsPortrait ? UI.HudBlocks.Chip : default;
+            if (chip.y > 0) placed.Add(Rect.MinMaxRect(0, rig.Cam.pixelHeight - chip.y, chip.x, rig.Cam.pixelHeight));
             foreach (var n in companyNames)
             {
                 if (!n.Text.gameObject.activeSelf) continue;
                 Transform t = n.Text.transform; t.localPosition = n.At;
                 Legible(rig, n.Text, .3f, 15);
-                if (ScreenLayout.IsPortrait) Inside(rig, n);
+                if (ScreenLayout.IsPortrait) Inside(rig, n, Side(rig));
                 Rect box = OnScreen(rig, n);
                 // a line: the text's own height
                 float line = 2 * n.Half.y * t.localScale.y;
@@ -1004,7 +1056,17 @@ namespace Why.Economy.Layers
                     j++;
                     t.localPosition = n.At + Vector3.up * Shift(j, line);
                     // lifted, it stands nearer the eye and so farther out: held inside again
-                    if (ScreenLayout.IsPortrait) Inside(rig, n);
+                    if (ScreenLayout.IsPortrait) Inside(rig, n, Side(rig));
+                    box = OnScreen(rig, n);
+                }
+                // upright the heading ends the places over a road's end: a name that found none stands beside those there
+                if (ScreenLayout.IsPortrait && j == 2 * NameLift && Meets(box, placed))
+                {
+                    t.localPosition = n.At + Vector3.up * Shift(4, line);
+                    box = OnScreen(rig, n);
+                    float past = box.xMin;
+                    foreach (var b in placed) if (b.yMin < box.yMax && b.yMax > box.yMin) past = Mathf.Max(past, b.xMax + 2 * Spare);
+                    Move(rig, n, rig.Cam.transform.right * (past - box.xMin));
                     box = OnScreen(rig, n);
                 }
                 if (raisedText) Use(n.Text, raised && (j < 2 * NameLift || !Meets(box, placed)));
@@ -1193,9 +1255,11 @@ namespace Why.Economy.Layers
             savingRoad = OverTheEdge("Saving", new Vector3(middle + 9, high, land.CrestZ - 4), new Vector3(middle + 9, high * .55f, land.CrestZ + 34), EconomyStyle.Capital);
             debtRoad = OverTheEdge("Debt", new Vector3(middle - 9, high * .55f, land.CrestZ + 34), new Vector3(middle - 9, high, land.CrestZ - 4), White);
             // no arrows in the text: it faces the camera, which looks back at the crest from the future
-            labels.Add((Label("<color=#FFC456><b>SAVING</b> · " + LandFacts.Money(saved) + " a year, sent into the future</color>\n<b>DEBT</b> · " +
-                LandFacts.Money(owed) + " owed, drawn from future income\n<size=80%>simulated households, without the top 1%</size>",
-                new Vector3(middle, high * .55f - 4, land.CrestZ + 44), .4f, White, plate: true), Rivers, false));
+            var at = new Vector3(middle, high * .55f - 4, land.CrestZ + 44);
+            var sums = Label("<color=#FFC456><b>SAVING</b> · " + LandFacts.Money(saved) + " a year, sent into the future</color>\n<b>DEBT</b> · " +
+                LandFacts.Money(owed) + " owed, drawn from future income\n<size=80%>simulated households, without the top 1%</size>", at, .4f, White, plate: true);
+            labels.Add((sums, Rivers, false));
+            savingWord = new Placed { Text = sums, At = at, Margin = PlateMargin };
         }
 
         /// <summary>One road of money across the crest, arched, its last plate a point: which way it goes.</summary>
@@ -1293,7 +1357,8 @@ namespace Why.Economy.Layers
                 new[] { (Color32)WithAlpha(GraphStyle.Background, alpha) }, Id(part), 1);
             Mesh mesh = b.ToMesh("Wave plate"); owned.Add(mesh);
             Material material = GraphMaterials.Raw(GraphMaterials.Surface(Color.white, 1, queue)); owned.Add(material);
-            material.SetFloat("_EdgeSoft", 0);
+            // over the land, like the words on it: turned to the eye, half of it sank into the cut face
+            material.SetFloat("_EdgeSoft", 0); material.SetFloat("_ZTest", (float)CompareFunction.Always);
             var r = AddMesh("Wave plate", mesh, material); r.transform.SetParent(t.transform, false); r.transform.localScale = PlateSize(t);
             renderers.Add((r, part)); return r.transform;
         }
@@ -1316,7 +1381,7 @@ namespace Why.Economy.Layers
             foreach (var o in owned) if (o) Destroy(o);
             if (content) Destroy(content);
             owned.Clear(); renderers.Clear(); labels.Clear(); samples.Clear(); paths.Clear(); towered.Clear(); content = null; roads = chosenRoad = savingRoad = debtRoad = null; focusLabel = null; raisedText = null;
-            companyNames.Clear(); decades.Clear(); tierNames.Clear(); tierPlaces.Clear(); compared.Clear(); crestName = null; cardPlate = null; crestPlate = wakeName = bedrockName = rawName = arrowName = card = null; stackedView = null;
+            companyNames.Clear(); decades.Clear(); tierNames.Clear(); tierPlaces.Clear(); compared.Clear(); crestName = null; cardPlate = null; crestPlate = wakeName = bedrockName = rawName = arrowName = card = savingWord = null; stackedView = null;
             cardOverArrow = false;
         }
 
@@ -1326,7 +1391,7 @@ namespace Why.Economy.Layers
             DropRetired();
             retired = content; retiredOwned.AddRange(owned);
             owned.Clear(); renderers.Clear(); labels.Clear(); samples.Clear(); paths.Clear(); towered.Clear(); content = null; roads = chosenRoad = savingRoad = debtRoad = null; focusLabel = null; raisedText = null;
-            companyNames.Clear(); decades.Clear(); tierNames.Clear(); tierPlaces.Clear(); compared.Clear(); crestName = null; cardPlate = null; crestPlate = wakeName = bedrockName = rawName = arrowName = card = null; stackedView = null;
+            companyNames.Clear(); decades.Clear(); tierNames.Clear(); tierPlaces.Clear(); compared.Clear(); crestName = null; cardPlate = null; crestPlate = wakeName = bedrockName = rawName = arrowName = card = savingWord = null; stackedView = null;
             cardOverArrow = false;
         }
 

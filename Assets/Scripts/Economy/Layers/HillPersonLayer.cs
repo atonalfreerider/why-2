@@ -77,7 +77,20 @@ namespace Why.Economy.Layers
         readonly WorldLabelPlates plates = new WorldLabelPlates("Person plate", .9f, 3295, 3296);
         /// <summary>The road's names are drawn after the walker's head (3300), which passes behind them.</summary>
         readonly WorldLabelPlates namePlates = new WorldLabelPlates("Person name plate", .9f, 3305, 3306);
-        readonly List<Transform> named = new List<Transform>();
+        /// <summary>A name on the road: its words and plate, its stone, where the ladder's eye sets it, the point its
+        /// leader goes to from there, and the leader.</summary>
+        sealed class RoadName
+        {
+            public TextMeshPro Text; public Renderer Words, Plate; public Vector3 Stone, Home, End; public Transform Leader;
+            public int Weight;
+        }
+        readonly List<RoadName> named = new List<RoadName>();
+        /// <summary>Upright: the places (screen) the names set so far take up.</summary>
+        readonly List<Rect> taken = new List<Rect>();
+        /// <summary>Upright: where the heading ends.</summary>
+        UI.HudBlocks heading;
+        /// <summary>How high the walker's head stands where the pose is near.</summary>
+        const float HeadTall = 2.3f;
         /// <summary>The walker caption's plate, resized whenever the walker reaches another year.</summary>
         Transform walkerPlate;
         Vector3[] path; float[] pathLength; int[] pathRecord;
@@ -120,10 +133,91 @@ namespace Why.Economy.Layers
                 float em = HillWaveLayer.EmPx(rig, e.text.transform);
                 if (em > 1e-3f && (em < TextPx || em > MostPx)) e.text.transform.localScale = Vector3.one * (e.size * Mathf.Clamp(em, TextPx, MostPx) / em);
             }
-            Walk(rig);
+            SetNames(rig, ladder >= .99f, ctx.Labels);
+            Walk(rig, ctx.Labels);
         }
 
-        void Walk(CameraRig rig)
+        /// <summary>
+        /// Wide, every name stands where the ladder's eye set it. Upright the frame is too narrow for that: each name, the
+        /// weightiest first, takes the first place about its stone that lies inside the frame's sides, under the heading,
+        /// over the key and on no name before it; one that finds none waits until its stone is pointed at, and one that
+        /// would show through the tour's card waits too.
+        /// </summary>
+        void SetNames(CameraRig rig, bool on, LabelSystem blocks)
+        {
+            bool upright = ScreenLayout.IsPortrait && LandView.PresetId == "ladder";
+            Camera cam = rig.Cam;
+            float unit = cam.pixelWidth / 1080f, side = 20 * unit, lowest = 560 * unit, highest = cam.pixelHeight;
+            RoadName pointed = null;
+            if (upright)
+            {
+                heading ??= new UI.HudBlocks(GraphRoot.Instance);
+                highest -= Mathf.Max(heading.HeadingFoot, UI.HudBlocks.Chip.y) + 8 * unit;
+                if (PointerInput.Available && !Why.UI.HudKit.PointerOverUi())
+                {
+                    float near = 45 * unit;
+                    foreach (var n in named)
+                    {
+                        Vector3 s = cam.WorldToScreenPoint(content.transform.TransformPoint(n.Stone));
+                        float d = Vector2.Distance(s, PointerInput.Position);
+                        if (s.z > 0 && d < near) { near = d; pointed = n; }
+                    }
+                }
+            }
+            taken.Clear();
+            if (pointed != null) Set(pointed, true);
+            foreach (var n in named) if (n != pointed) Set(n, false);
+
+            void Set(RoadName n, bool first)
+            {
+                bool stands = on, led = true;
+                Vector3 end = n.End;
+                n.Text.transform.localPosition = n.Home;
+                if (on && upright)
+                {
+                    Vector3 home = cam.WorldToScreenPoint(n.Text.transform.position), stone = cam.WorldToScreenPoint(content.transform.TransformPoint(n.Stone));
+                    Vector2 size = (Vector2)n.Plate.transform.lossyScale * rig.PixelsPerUnit(n.Text.transform.position);
+                    float up = size.y * .5f + 30 * unit, out_ = size.x * .5f + 30 * unit;
+                    stands = false;
+                    for (int k = 0; k < 11 && !stands && home.z > 0 && stone.z > 0; k++)
+                    {
+                        Vector2 c = k == 0 ? (Vector2)home : (Vector2)stone + (k == 1 ? new Vector2(0, up) : k == 2 ? new Vector2(0, up + 80 * unit) :
+                            k == 3 ? new Vector2(-out_, 0) : k == 4 ? new Vector2(out_, 0) : k == 5 ? new Vector2(0, -up) : k == 6 ? new Vector2(0, up + 160 * unit) :
+                            k == 7 ? new Vector2(-out_, 80 * unit) : k == 8 ? new Vector2(out_, 80 * unit) : k == 9 ? new Vector2(0, -up - 80 * unit) : new Vector2(0, up + 260 * unit));
+                        c.x = Mathf.Clamp(c.x, side + size.x * .5f, Mathf.Max(side + size.x * .5f, cam.pixelWidth - side - size.x * .5f));
+                        var box = new Rect(c - size * .5f, size);
+                        stands = first || box.yMin >= lowest && box.yMax <= highest;
+                        for (int i = 0; i < taken.Count && stands; i++) stands = !box.Overlaps(taken[i]);
+                        if (!stands) continue;
+                        taken.Add(box);
+                        // it keeps the place it waits for: the names after it stand where they stand without the card
+                        if (!first && blocks.UnderHud(box)) { stands = false; break; }
+                        n.Text.transform.position = cam.ScreenToWorldPoint(new Vector3(c.x, c.y, home.z));
+                        // the leader comes to the plate's edge, not through the letters to its middle
+                        Vector2 off = (Vector2)stone - c;
+                        float edge = Mathf.Min(size.x * .5f / Mathf.Max(1e-3f, Mathf.Abs(off.x)), size.y * .5f / Mathf.Max(1e-3f, Mathf.Abs(off.y)));
+                        led = edge < 1;
+                        end = content.transform.InverseTransformPoint(cam.ScreenToWorldPoint(new Vector3(c.x + off.x * edge, c.y + off.y * edge, home.z)));
+                    }
+                }
+                // the road's last words wait while the walker's face passes behind them: the caption over the head says as much
+                if (stands && n.Weight < 0 && walker != null)
+                {
+                    float tall = HeadTall * walker.transform.localScale.y;
+                    Rect face = OnScreen(cam, walker.transform.position + Vector3.up * (tall * .55f), Vector2.one * tall);
+                    stands = !OnScreen(cam, n.Plate.transform.position, n.Plate.transform.lossyScale).Overlaps(face);
+                }
+
+                n.Words.enabled = n.Plate.enabled = stands;
+                n.Leader.gameObject.SetActive(stands && led);
+                Vector3 way = end - n.Stone;
+                n.Leader.localPosition = n.Stone;
+                n.Leader.localRotation = Quaternion.FromToRotation(Vector3.up, way);
+                n.Leader.localScale = new Vector3(1, way.magnitude, 1);
+            }
+        }
+
+        void Walk(CameraRig rig, LabelSystem blocks)
         {
             if (walker == null || path == null) return;
             walking.Tick();
@@ -159,24 +253,37 @@ namespace Why.Economy.Layers
                         "\nnet worth " + PersonLife.Money(r.Wealth) + (r.InControl ? " · in control" : "");
                     if (walkerPlate) walkerPlate.localScale = PlateSize(walkerLabel);
                 }
-                // no name lies on another: the caption keeps quiet while it would cross one of the road's names
                 bool free = true;
+                // upright the caption steps in from the frame's sides, and past "What if?" while it stands as high (the way
+                // back is a glide over the 60 px below the button); under the tour's card it would show through
+                if (walkerPlate && ScreenLayout.IsPortrait)
+                {
+                    Vector3 s = rig.Cam.WorldToScreenPoint(walkerLabel.transform.position);
+                    float per = rig.PixelsPerUnit(walkerLabel.transform.position), unit = rig.Cam.pixelWidth / 1080f, side = 20 * unit;
+                    Vector2 half = (Vector2)walkerPlate.lossyScale * (per * .5f), chip = UI.HudBlocks.Chip + new Vector2(8, 8) * unit;
+                    float top = rig.Cam.pixelHeight - s.y - half.y;
+                    float left = Mathf.Lerp(side, Mathf.Max(side, chip.x), (chip.y + 60 * unit - top) / (60 * unit));
+                    float step = Mathf.Max(0, left - (s.x - half.x)) - Mathf.Max(0, s.x + half.x - (rig.Cam.pixelWidth - side));
+                    if (s.z > 0 && per > 0) walkerLabel.transform.position += rig.Cam.transform.right * (step / per);
+                    free = !GraphRoot.Instance.TourActive || !blocks.UnderHud(new Rect(new Vector2(s.x + step, s.y) - half, 2 * half));
+                }
+                // no name lies on another: the caption keeps quiet while it would cross one of the road's names
                 if (walkerPlate)
                 {
-                    Rect own = OnScreen(rig.Cam, walkerPlate);
-                    foreach (var plate in named) if (plate.gameObject.activeInHierarchy && OnScreen(rig.Cam, plate).Overlaps(own)) { free = false; break; }
+                    Rect own = OnScreen(rig.Cam, walkerPlate.position, walkerPlate.lossyScale);
+                    foreach (var n in named) if (n.Plate.gameObject.activeInHierarchy && n.Plate.enabled && OnScreen(rig.Cam, n.Plate.transform.position, n.Plate.transform.lossyScale).Overlaps(own)) { free = false; break; }
                 }
                 walkerLabel.enabled = free;
                 if (walkerPlate) walkerPlate.GetComponent<Renderer>().enabled = free;
             }
         }
 
-        /// <summary>A camera-facing plate's place and size as the camera sees them.</summary>
-        static Rect OnScreen(Camera cam, Transform plate)
+        /// <summary>The place and size of what faces the camera, a plate or the walker's head, as the camera sees them.</summary>
+        static Rect OnScreen(Camera cam, Vector3 at, Vector2 size)
         {
-            Transform eye = cam.transform; Vector3 v = plate.position - eye.position;
+            Transform eye = cam.transform; Vector3 v = at - eye.position;
             float depth = Mathf.Max(1e-3f, Vector3.Dot(v, eye.forward));
-            Vector2 size = (Vector2)plate.lossyScale / depth;
+            size /= depth;
             return new Rect(new Vector2(Vector3.Dot(v, eye.right), Vector3.Dot(v, eye.up)) / depth - size * .5f, size);
         }
 
@@ -264,40 +371,41 @@ namespace Why.Economy.Layers
             }
             strand.Lay(road);
             // Events: a stone on the road for each; those that weigh most are named, on plates, each with a thin leader.
-            var named = new List<int>(life.Events.Count);
-            for (int i = 0; i < life.Events.Count; i++) named.Add(i);
-            named.Sort((a, b) => { int w = Weight(life.Events[a].Kind).CompareTo(Weight(life.Events[b].Kind)); return w != 0 ? w : a.CompareTo(b); });
-            if (named.Count > NamedEvents) named.RemoveRange(NamedEvents, named.Count - NamedEvents);
+            var weighty = new List<int>(life.Events.Count);
+            for (int i = 0; i < life.Events.Count; i++) weighty.Add(i);
+            weighty.Sort((a, b) => { int w = Weight(life.Events[a].Kind).CompareTo(Weight(life.Events[b].Kind)); return w != 0 ? w : a.CompareTo(b); });
+            if (weighty.Count > NamedEvents) weighty.RemoveRange(NamedEvents, weighty.Count - NamedEvents);
             var frameOf = Fit(walk, at, parent, Point);
             var placed = new List<(float x, float y, float halfX, float halfY)>();
-            var leaders = new LineMeshBuilder();
             var now = life.Now;
-            var end = Name("<b>" + life.Year + "</b> · income rank " + PersonLife.Pct(now.IncomeRank) + " · net worth " + PersonLife.Money(now.Wealth) +
-                  "\nparents' earnings rank " + PersonLife.Pct(parent) + " (white rail)", at[n - 1], 6.5f, White, frameOf, placed);
-            leaders.AddSegment(at[n - 1], end, WithAlpha(White, .5f), 2, 0, Id(Part.Ladder), 1);
+            Name("<b>" + life.Year + "</b> · income rank " + PersonLife.Pct(now.IncomeRank) + " · net worth " + PersonLife.Money(now.Wealth) +
+                  "\nparents' earnings rank " + PersonLife.Pct(parent) + " (white rail)", at[n - 1], 6.5f, White, frameOf, placed,
+                  WithAlpha(White, .5f), 2, -1);
             for (int i = 0; i < life.Events.Count; i++)
             {
                 var ev = life.Events[i]; Vector3 p = at[ev.Index]; Color c = EventColor(ev.Kind);
-                road.Stone(p + Vector3.up * .8f, named.Contains(i) ? 1.7f : 1, c.linear);
-                if (!named.Contains(i)) continue;
+                road.Stone(p + Vector3.up * .8f, weighty.Contains(i) ? 1.7f : 1, c.linear);
+                if (!weighty.Contains(i)) continue;
                 // the named events of one year share one plate, in the colour of the first that stands there
                 bool told = false;
-                for (int j = 0; j < i; j++) told |= life.Events[j].Year == ev.Year && named.Contains(j);
+                for (int j = 0; j < i; j++) told |= life.Events[j].Year == ev.Year && weighty.Contains(j);
                 if (told) continue;
                 string text = ev.Year + " · " + ev.Text;
                 for (int j = i + 1, line = text.Length; j < life.Events.Count; j++)
                 {
-                    if (life.Events[j].Year != ev.Year || !named.Contains(j)) continue;
+                    if (life.Events[j].Year != ev.Year || !weighty.Contains(j)) continue;
                     // (a long plate breaks: at the edge of an upright frame one line of three events runs out of it)
                     string more = life.Events[j].Text;
                     bool full = line + 3 + more.Length > 30;
                     text += (full ? "\n" : " · ") + more;
                     line = full ? more.Length : line + 3 + more.Length;
                 }
-                Vector3 to = Name(text, p, 4, Color.Lerp(c, Color.white, .35f), frameOf, placed);
-                leaders.AddSegment(p, to, WithAlpha(c, .8f), 3.5f, 0, Id(Part.Ladder), 1);
+                Name(text, p, 4, Color.Lerp(c, Color.white, .35f), frameOf, placed, WithAlpha(c, .8f), 3.5f, Weight(ev.Kind));
             }
-            Lines(leaders, Part.Ladder, "Ladder leaders");
+            // (a stable order: of two names that weigh the same, the earlier stands first)
+            for (int i = 1; i < this.named.Count; i++)
+                for (int j = i; j > 0 && this.named[j - 1].Weight > this.named[j].Weight; j--)
+                    (this.named[j - 1], this.named[j]) = (this.named[j], this.named[j - 1]);
             marks = new CutPiece(content.transform, "Ladder road");
             owned.Add(marks.Mesh);
             road.Into(marks.Mesh, 600);
@@ -307,7 +415,7 @@ namespace Why.Economy.Layers
             walker.transform.SetParent(content.transform, false);
             walker.transform.localPosition = path[0];
             HeadShape shape = HeadShapes.Get(HeadShapes.Anyone);
-            walkingSize = 2.3f / (shape.Top - shape.Foot);
+            walkingSize = HeadTall / (shape.Top - shape.Foot);
             walking = new Head(walker.transform, HeadShapes.Anyone, PeoplesData.Blue, 3300, "Ladder walker") { Run = .6f, MindBright = .6f };
             walking.Shown = true;
             walkingYaw = float.NaN;
@@ -356,12 +464,13 @@ namespace Why.Economy.Layers
         }
 
         /// <summary>A name on a plate <paramref name="high"/> over a place of the road, raised further until it clears, as the
-        /// ladder's eye sees it, every name placed before it. Returns where it stands.</summary>
-        Vector3 Name(string text, Vector3 over, float high, Color color, (Vector3 eye, Quaternion look) from,
-            List<(float x, float y, float halfX, float halfY)> placed)
+        /// ladder's eye sees it, every name placed before it, with a thin leader from the place (one segment a unit long,
+        /// stretched to where the name stands).</summary>
+        void Name(string text, Vector3 over, float high, Color color, (Vector3 eye, Quaternion look) from,
+            List<(float x, float y, float halfX, float halfY)> placed, Color thread, float width, int weight)
         {
             var t = namePlates.Raise(Label(text, over + Vector3.up * high, .5f, color));
-            named.Add(namePlates.AttachPlate(t, AddMesh));
+            Renderer plate = namePlates.AttachPlate(t, AddMesh).GetComponent<Renderer>();
             Vector3 across = from.look * Vector3.right, up = from.look * Vector3.up, ahead = from.look * Vector3.forward;
             Vector3 v = t.transform.localPosition - from.eye; float depth = Mathf.Max(1, Vector3.Dot(v, ahead));
             // the letters as large as they will be drawn from there (TextPx of 1080 lines)
@@ -379,7 +488,13 @@ namespace Why.Economy.Layers
             t.transform.localPosition = Vector3.Lerp(from.eye, stands, Near);
             t.transform.localScale *= Near;
             labels[labels.Count - 1] = (t, labels[labels.Count - 1].size * Near);
-            return stands;
+            var line = new LineMeshBuilder();
+            line.AddSegment(Vector3.zero, Vector3.up, thread, width, 0, Id(Part.Ladder), 1);
+            named.Add(new RoadName
+            {
+                Text = t, Words = t.GetComponent<Renderer>(), Plate = plate, Stone = over, Home = t.transform.localPosition, End = stands,
+                Leader = Lines(line, Part.Ladder, "Ladder leader"), Weight = weight
+            });
         }
 
         static int Weight(PersonLife.Kind k)
@@ -398,8 +513,8 @@ namespace Why.Economy.Layers
         /// <summary>The walker's head looks where it goes, three quarters to whoever looks from the ladder's pose.</summary>
         void Turn(Vector3 going)
         {
-            float view = (ViewPresets.Get("ladder") ?? HillPresets.Person("ladder")).Pose().Yaw - EconomyStage.Land().Yaw;
-            Vector3 right = Quaternion.Euler(0, view, 0) * Vector3.right, ahead = Quaternion.Euler(0, view, 0) * Vector3.forward;
+            Quaternion view = Quaternion.Euler(0, PersonFocus.LadderYaw, 0);
+            Vector3 right = view * Vector3.right, ahead = view * Vector3.forward;
             Vector3 faces = right * (Vector3.Dot(going, right) < 0 ? -.85f : .85f) - ahead * .55f;
             float yaw = Mathf.Atan2(faces.x, faces.z) * Mathf.Rad2Deg;
             if (yaw == walkingYaw) return;
@@ -440,13 +555,14 @@ namespace Why.Economy.Layers
 
         /// <summary>A mesh of lines, blended: where threads meet at the person, the top one's hue shows instead of a sum
         /// turning white.</summary>
-        void Lines(LineMeshBuilder b, Part part, string name)
+        Transform Lines(LineMeshBuilder b, Part part, string name)
         {
             Mesh mesh = b.ToMesh(name); owned.Add(mesh);
             // after the road (queue 3290), so a leader is not cut where it crosses the plates
             Material material = GraphMaterials.Raw(GraphMaterials.Line(Color.white, 1, 3292)); owned.Add(material);
             var r = AddMesh(name, mesh, material); r.transform.SetParent(content.transform, false);
             renderers.Add((r, part));
+            return r.transform;
         }
 
         TextMeshPro Label(string text, Vector3 at, float size, Color color)

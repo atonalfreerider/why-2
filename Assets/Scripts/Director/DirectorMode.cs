@@ -78,11 +78,35 @@ namespace Why.Director
         /// height), so a bottom sheet of up to ~45% of the height stays clear of them.
         /// </summary>
         const float PortraitAnchorLift = 0.16f;
-        /// <summary>The economy's views whose stops name no anchor and whose picture lay under the upright card, and how far
-        /// (normalized device y) their middle is raised, each by what brings it over the card without its top leaving the
+        /// <summary>The economy's views whose picture lay under the upright card, and how far (normalized device y) their
+        /// middle, or their stop's anchor, is raised, each by what brings it over the card without its top leaving the
         /// screen. (The mobility ladder's upright sheet fits itself over the card instead.)</summary>
         static readonly (string View, float Lift)[] UnderTheCard =
-            { ("money", .4f), ("companies", .3f), ("social", .4f), ("people", .3f), ("rivers", .12f) };
+            { ("money", .4f), ("companies", .3f), ("social", .4f), ("people", .36f), ("capture", .36f), ("rivers", .26f), ("ladder", .32f) };
+
+        /// <summary>The economy's views whose picture ran under the card at the left of a wide screen: how far to the right they
+        /// stand at their stops, and how far their own picture reaches from the middle, so that a narrower screen cuts none of it
+        /// off (both of half the screen's height).</summary>
+        static readonly (string View, float Right, float Reach)[] BesideTheCard =
+            { ("companies", .18f, 1.17f), ("advantage", .28f, 1.45f), ("rivers", .13f, 1.51f), ("mobility", .41f, 1.32f) };
+
+        /// <summary>How far to the right of the middle a view's picture stands at its stop on this screen (of half the screen's
+        /// height); 0 where it stands as outside the tour.</summary>
+        public static float BesideCard(string view)
+        {
+            if (!ScreenLayout.IsPortrait && !Xr.XrSession.Active)
+                foreach (var beside in BesideTheCard)
+                    if (beside.View == view) return Mathf.Max(0, Mathf.Min(beside.Right, ScreenLayout.Aspect - beside.Reach));
+            return 0;
+        }
+
+        /// <summary>How far an upright stop on this view is raised, <paramref name="otherwise"/> for a view not named above.</summary>
+        static float LiftOver(string view, float otherwise)
+        {
+            foreach (var under in UnderTheCard)
+                if (under.View == view) return under.Lift;
+            return otherwise;
+        }
 
         /// <summary>Portrait: views pitched at least this much (degrees) lift their anchor by sliding along the ground.</summary>
         const float LiftAlongGroundPitch = 45f;
@@ -856,20 +880,29 @@ namespace Why.Director
             // keeps to the foot)
             if (anchor == null || ScreenLayout.IsPortrait && preset.Id == "section")
             {
+                // (a stop with a framing of its own keeps it)
                 if (turned || tall != null)
                 {
                     if (tall != null) Stand(ref pose, tall);
                     root.Rig.FlyTo(pose, TransitionSeconds);
+                    return false;
                 }
-                else if (ScreenLayout.IsPortrait && preset.FixedTarget.HasValue && System.Array.IndexOf(OverSheet, preset.Id) >= 0) FlyAboveSheet(preset);
-                else if (step != null && ScreenLayout.IsPortrait)
-                    foreach (var under in UnderTheCard)
-                    {
-                        if (under.View != preset.Id) continue;
-                        CameraPose raised = preset.Pose();
-                        raised.Target += PortraitLift(raised, root.Rig.Cam.fieldOfView, under.Lift);
-                        root.Rig.FlyTo(raised, TransitionSeconds);
-                    }
+
+                if (!ScreenLayout.IsPortrait)
+                {
+                    if (step != null) FlyBesideCard(preset);
+                    return false;
+                }
+
+                float lift = step != null ? LiftOver(preset.Id, 0) : 0;
+                if (preset.FixedTarget.HasValue && System.Array.IndexOf(OverSheet, preset.Id) >= 0) FlyAboveSheet(preset);
+                else if (lift > 0)
+                {
+                    CameraPose raised = preset.Pose();
+                    raised.Target += PortraitLift(raised, root.Rig.Cam.fieldOfView, lift);
+                    root.Rig.FlyTo(raised, TransitionSeconds);
+                    aboveSheet = true;
+                }
 
                 return false;
             }
@@ -900,7 +933,13 @@ namespace Why.Director
             // (a stop that only turns the graph leaves it turned: it goes home with the tour as well)
             stoodAside = wholeGraph && (step == null || step.Closer <= 0);
             Camera cam = root.Rig.Cam;
-            if (ScreenLayout.IsPortrait && !stands) pose.Target += PortraitLift(pose, cam.fieldOfView, PortraitAnchorLift);
+            if (ScreenLayout.IsPortrait && !stands)
+            {
+                float lift = LiftOver(preset.Id, PortraitAnchorLift);
+                pose.Target += PortraitLift(pose, cam.fieldOfView, lift);
+                aboveSheet = lift > PortraitAnchorLift;
+            }
+
             if (tall != null) Stand(ref pose, tall);
             root.Rig.FlyTo(pose, TransitionSeconds);
 
@@ -967,12 +1006,25 @@ namespace Why.Director
         /// <summary>The views whose picture stands above the card of an upright stop without an anchor, and how far up (of
         /// half the screen, from its middle): the card reaches some 45% up it, so the free part's middle is that much
         /// above the screen's.</summary>
-        static readonly string[] OverSheet = { "section", "foundation", "regimes", "landscape", "strategy", "advantage" };
+        static readonly string[] OverSheet = { "section", "foundation", "regimes", "landscape", "strategy", "advantage", "atom" };
 
         const float PortraitSheetLift = 0.45f;
 
-        /// <summary>The camera stands above the card: leaving the tour takes it back to the view's own pose.</summary>
+        /// <summary>The picture stands above or beside the card: leaving the tour takes the camera back to the view's own pose.</summary>
         bool aboveSheet;
+
+        void FlyBesideCard(ViewPreset preset)
+        {
+            float right = BesideCard(preset.Id);
+            if (right <= 0) return;
+            aboveSheet = true;
+            // the contest plays its own opening, which ends beside the card (HillAdvantageLayer.AimUnderCard)
+            if (preset.Id == "advantage") return;
+            CameraPose pose = preset.Pose();
+            float half = pose.Distance * Mathf.Tan(root.Rig.Cam.fieldOfView * 0.5f * Mathf.Deg2Rad);
+            pose.Target += Quaternion.Euler(0, pose.Yaw, 0) * Vector3.left * (right * half);
+            root.Rig.FlyTo(pose, TransitionSeconds);
+        }
 
         void FlyAboveSheet(ViewPreset preset)
         {

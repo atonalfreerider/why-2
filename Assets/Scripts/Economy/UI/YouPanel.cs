@@ -17,7 +17,8 @@ namespace Why.Economy.UI
     /// goes, the share of all wages and owners' income that goes to people ranked above them (the population's, not a
     /// trace of their purchases), two named distances (the cushion, the home counted, and independence), and the odds of
     /// people who stood there a decade ago with how many simulated adults they rest on and a 95% range. Nothing entered
-    /// is stored or sent anywhere. Shown in the "you" view.
+    /// is stored or sent anywhere. Upright it is folded to one sentence of what was entered and a button to change it,
+    /// so that the picture stands free above it. Shown in the "you" view.
     /// </summary>
     [GraphScenes(EconomyLayouts.HillsScene)]
     public sealed class YouPanel : GraphModule
@@ -32,20 +33,30 @@ namespace Why.Economy.UI
 
         GraphRoot root;
         RectTransform canvasRect, panel, inputs, window;
-        TextMeshProUGUI title, reading, note;
-        Button median, unfold;
-        TextMeshProUGUI unfoldLabel;
+        TextMeshProUGUI title, reading, note, household;
+        Button median, unfold, edit;
+        TextMeshProUGUI unfoldLabel, editLabel;
         HudBlocks hud;
-        RectTransform tourCard;
-        /// <summary>Upright the panel is folded to what one enters until the reading is asked for.</summary>
-        bool more;
-        /// <summary>The inputs' width and the height of the rows above the reading, in the panel's own units.</summary>
-        const float InputsWidth = 390, ReadingTop = 272;
+        /// <summary>Upright the panel is folded to one sentence until the steppers or the reading are asked for.</summary>
+        bool more, change;
+        /// <summary>The inputs' width, the height of the rows above the reading and the folded panel's height, in the panel's
+        /// own units.</summary>
+        const float InputsWidth = 390, ReadingTop = 272, FoldedHigh = 100;
+
+        /// <summary>Upright, the room of the picture (screen pixels from the top): from under the heading (during the tour from
+        /// the screen's head) to the top of the folded panel; zero on a wide screen.</summary>
+        public static Vector2 Room { get; private set; }
+
+        /// <summary>Upright, the upper edge of the opened sheet (screen pixels from the top), which stands over the picture's
+        /// lower words; zero while it is folded and on a wide screen.</summary>
+        public static float Sheet { get; private set; }
         readonly List<(TextMeshProUGUI value, Func<string> text)> values = new List<(TextMeshProUGUI, Func<string>)>();
         readonly List<int> industries = new List<int>();
         /// <summary>The reading on screen: the panel redraws whenever the layer publishes a new one (a reading always
         /// belongs to the inputs it was computed from, so the steppers and the text never disagree).</summary>
         YouModel.Result shownReading; bool seeded;
+        /// <summary>The household its words were last written for (<see cref="YouState.Version"/>).</summary>
+        int written = -1;
         float rowY;
 
         public override void Init(GraphRoot graphRoot)
@@ -84,8 +95,11 @@ namespace Why.Economy.UI
             scroll.viewport = window; scroll.content = reading.rectTransform; scroll.horizontal = false;
             scroll.scrollSensitivity = 30; scroll.movementType = ScrollRect.MovementType.Clamped;
             median = UiFactory.Button(panel, "Median", "Start from the median household", 11, Seed);
-            unfold = UiFactory.Button(panel, "Unfold", "", 11, () => more = !more);
+            unfold = UiFactory.Button(panel, "Unfold", "", 11, () => { more = !more; change = false; });
             unfoldLabel = unfold.GetComponentInChildren<TextMeshProUGUI>();
+            household = Text("Household", 13, 12, 36, 396, 20);
+            edit = UiFactory.Button(panel, "Change", "", 13, () => change = !change);
+            editLabel = edit.GetComponentInChildren<TextMeshProUGUI>();
         }
 
         public override void OnLoaded(GraphRoot graphRoot)
@@ -102,12 +116,19 @@ namespace Why.Economy.UI
             if (!root || !root.IsLoaded) return;
             bool show = LandView.PresetId == "you";   // also during the tour: its "you" stop asks the viewer to use it
             panel.gameObject.SetActive(show);
-            if (!show) { more = false; return; }
+            if (!show) { more = change = false; return; }
             var r = YouState.Reading;
             if (!seeded && r != null && !YouState.Entered) Seed();
             Vector2 canvas = UiFactory.CanvasSize;
             bool portrait = ScreenLayout.IsPortrait;
-            foreach (var v in values) v.value.text = v.text();
+            if (written != YouState.Version)
+            {
+                written = YouState.Version;
+                foreach (var v in values) v.value.text = v.text();
+                var i = YouState.Inputs;
+                household.text = i.Age.ToString(LandFacts.Ci) + " years old, " + Dollars(i.Income) + " a year, " +
+                    PersonLife.Money(Math.Abs(i.NetWorth)) + (i.NetWorth < 0 ? " owed" : " owned");
+            }
             if (r != null && !ReferenceEquals(r, shownReading))
             {
                 shownReading = r;
@@ -119,51 +140,73 @@ namespace Why.Economy.UI
         }
 
         /// <summary>Wide, the right column under the year, everything open. Upright, a sheet that ends above the key, so that
-        /// the views' names stay open (during the tour above its card): folded to what one enters, or with the reading.</summary>
+        /// the views' names stay open (during the tour above its card): one sentence, the steppers, or the sentence and the
+        /// reading, which leave the "What if?" button free.</summary>
         void Layout(Vector2 canvas, bool portrait)
         {
-            bool open = !portrait || more;
-            float lift = open ? 0 : 30, width, height, x = 0;
+            bool open = !portrait || more, folded = portrait && !more && !change, steppers = !portrait || change;
+            float lift = portrait ? 30 : 0, from = portrait ? 64 : ReadingTop, width, height, x = 0;
             if (portrait)
             {
                 hud ??= new HudBlocks(root);
                 HudFrame f = hud.Measure(canvasRect, canvas);
-                float bottom = hud.AboveKey(canvasRect, canvas), top = Mathf.Max(f.Title.Bottom, EconomyControls.Occupied.Bottom) + f.Gap;
-                if (root.TourActive)
-                {
-                    foreach (var m in root.Modules)
-                        if (tourCard == null && m != null) tourCard = m.transform.Find("DirectorCanvas/NarrationPanel") as RectTransform;
-                    UiBox card = hud.Box(canvasRect, tourCard);
-                    if (!card.IsEmpty) bottom = Mathf.Max(bottom, canvas.y - card.Y + f.Gap);
-                }
+                float bottom = hud.AboveKey(canvasRect, canvas), top = Mathf.Max(f.Title.Bottom, EconomyControls.Occupied.Bottom);
+                top = Mathf.Max(top, HudBlocks.Chip.y / UiFactory.CanvasScale) + f.Gap;
+                var director = Why.Director.DirectorMode.Current;
+                if (root.TourActive && director != null && director.TryGetCardRect(out Rect card)) bottom = Mathf.Max(bottom, card.yMax + f.Gap);
                 width = Mathf.Min(420, canvas.x - 16);
-                height = Mathf.Min(open ? 700 : ReadingTop - lift + 40, canvas.y - bottom - top);
+                height = Mathf.Min(more ? from + reading.rectTransform.sizeDelta.y + 48 : folded ? FoldedHigh : ReadingTop - lift + 40, canvas.y - bottom - top);
                 x = Mathf.Max(0, (width - InputsWidth) * .5f);
                 panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, 0); panel.anchoredPosition = new Vector2(0, bottom);
+                float head = root.TourActive ? 24f * Screen.width / 1080 : Mathf.Max(hud.HeadingFoot, HudBlocks.Chip.y);
+                Stand(new Vector2(head, (canvas.y - bottom - FoldedHigh) * UiFactory.CanvasScale));
+                Sheet = folded ? 0 : (canvas.y - bottom - height) * UiFactory.CanvasScale;
             }
             else
             {
                 float top = EconomyUiLayout.SideColumnTop; width = 392; height = Mathf.Min(700, canvas.y - top - 54);
                 panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(1, 1); panel.anchoredPosition = new Vector2(-18, -top);
+                Stand(default);
+                Sheet = 0;
             }
             panel.sizeDelta = new Vector2(width, height);
             // upright it stands over the picture, whose words must not show through
             panel.GetComponent<Image>().color = new Color(.02f, .03f, .05f, portrait ? 1 : .94f);
-            title.rectTransform.anchoredPosition = new Vector2(12 + x, -10);
-            note.gameObject.SetActive(open); note.rectTransform.anchoredPosition = new Vector2(12 + x, -32);
-            inputs.anchoredPosition = new Vector2(x, lift);
+            title.rectTransform.anchoredPosition = new Vector2(folded ? 12 : 12 + x, -10);
+            note.gameObject.SetActive(!portrait);
+            inputs.gameObject.SetActive(steppers); inputs.anchoredPosition = new Vector2(x, lift);
             window.gameObject.SetActive(open);
-            if (open) Place(window, 12 + x, ReadingTop, 368, Mathf.Max(0, height - ReadingTop - 40));
+            // as many whole lines as there is room for
+            float line = reading.fontSize * reading.font.faceInfo.lineHeight / reading.font.faceInfo.pointSize;
+            if (open) Place(window, 12 + x, from, 368, Mathf.Max(0, Mathf.Floor((height - from - 40) / line + .1f) * line));
+            household.gameObject.SetActive(portrait && !change);
+            Place(household.rectTransform, folded ? 12 : 12 + x, 36, width - 24, 20);
             unfold.gameObject.SetActive(portrait);
             unfoldLabel.text = more ? "Show less" : "Show the reading";
+            edit.gameObject.SetActive(portrait && !more);
+            editLabel.text = change ? "Done" : "Change";
             median.gameObject.SetActive(open);
-            float foot = height - 32;
-            if (portrait)
+            float foot = height - 32, half = (width - 30) * .5f;
+            if (!portrait) Place((RectTransform)median.transform, 12, foot, 368, 24);
+            else if (more)
             {
                 Place((RectTransform)median.transform, 12 + x, foot, 240, 24);
-                Place((RectTransform)unfold.transform, open ? 258 + x : 12 + x, foot, open ? 122 : 368, 24);
+                Place((RectTransform)unfold.transform, 258 + x, foot, 122, 24);
             }
-            else Place((RectTransform)median.transform, 12, foot, 368, 24);
+            else
+            {
+                foot = height - 38;
+                Place((RectTransform)edit.transform, 12, foot, half, 30);
+                Place((RectTransform)unfold.transform, 18 + half, foot, half, 30);
+            }
+        }
+
+        /// <summary>Publishes the picture's room, and has the view aim anew when it changes.</summary>
+        static void Stand(Vector2 room)
+        {
+            if ((room - Room).sqrMagnitude < 16) return;
+            Room = room;
+            HillPresets.RefreshYouView();
         }
 
         /// <summary>Starts from the year's median household (the model's medians: household income, net worth per adult and

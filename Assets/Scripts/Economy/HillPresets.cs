@@ -60,7 +60,7 @@ namespace Why.Economy
             float first = HillLandscape.Z(1950);
             int shown = LandService.ShownYear > 0 ? LandService.ShownYear : EconomyState.Year;
             Add("money", "The price of money, and trade", "Yearly rates up to " + shown + ": the central bank's rate, what homebuyers and the government pay to borrow, and the tax on imports.",
-                KeyCode.None, new Vector3(HillMoneyLayer.ChartX, 26, (first + axis) * .5f), 270, 6, 128);
+                KeyCode.None, new Vector3(HillMoneyLayer.ChartX, MoneyAim, (first + axis) * .5f), 270, 6, 128);
             // Other governments (HillRegimeLayer): the crest's cross-section from the future, its bedrock redrawn by the regime;
             // aimed toward the valley so the whole section stands left of the panel (from the future, +x runs to the left).
             Add(HillRegimeLayer.View, "What if: the US economy on another government", "The same US hills standing on the government of Sweden, China, Saudi Arabia or the Soviet Union: a thought experiment.",
@@ -171,7 +171,7 @@ namespace Why.Economy
         {
             var f = EconomyStage.Land();
             var preset = new ViewPreset { Id = id, Title = title, Subtitle = subtitle, Key = key, FixedTarget = f.World(target), FixedYaw = f.Yaw + yaw,
-                Pitch = pitch, Distance = distance, PortraitWidth = id == "foundation" ? 275 : id == "companies" || id == "social" ? 215 : id == "y1972" ? 245 : id == "mind" ? 12 : id == "atom" || id == "dilemma" ? 24 : id == "you" ? 44 : id == "mobility" ? HillMobilityLayer.UprightWidth : id == "strategy" ? 270 : id == HillRegimeLayer.View ? 305 : id == HillPoliticsLayer.View ? 330 : id == HillPresentLayer.View || id == HillAdvantageLayer.View ? 600 : id == "landscape" ? 275 : 165,
+                Pitch = pitch, Distance = distance, PortraitWidth = id == "foundation" ? 275 : id == "companies" || id == "social" || id == "society" || id == "betrayal" ? 215 : id == "y1972" ? 245 : id == "mind" ? 12 : id == "atom" || id == "dilemma" ? 24 : id == "you" ? 44 : id == "mobility" ? HillMobilityLayer.UprightWidth : id == "strategy" ? 270 : id == HillRegimeLayer.View ? 305 : id == HillPoliticsLayer.View ? 330 : id == HillPresentLayer.View || id == HillAdvantageLayer.View ? 600 : id == "landscape" ? 275 : id == "money" ? MoneyAcross : 165,
                 YaOld = DeepTime.NowYear - EconomyStyle.FirstYear, YaNew = 0, LogOffset = EconomyStyle.WindowLogOffset, Length = EconomyStyle.WindowLength,
                 RhoScale = EconomyStyle.RhoScale, YScale = EconomyStyle.YScale };
             // upright there is no panel beside the land: it stands in the middle, and above the panel folded at the foot
@@ -184,6 +184,8 @@ namespace Why.Economy
             }
             // upright 1972's land stands right of the middle: the latest crest's outline reaches out to the left
             else if (id == "y1972") preset.PortraitTarget = f.World(target + new Vector3(38, 0, 14));
+            // upright the season's panel lies over the foot of the encounters: the pair that is named, at the near corner, stands above it
+            else if (id == "society" || id == "betrayal") preset.PortraitTarget = f.World(target + new Vector3(-16, -18, 12));
             else if (id == "strategy") preset.PortraitTarget = f.World(new Vector3(128, -44, HillLandscape.Z(EconomyState.Year) - 8));
             else if (id == HillRegimeLayer.View)
             {
@@ -231,6 +233,13 @@ namespace Why.Economy
             }
         }
 
+        /// <summary>The height the money view looks at, and the land units its upright frame holds across
+        /// (<see cref="HillMoneyLayer"/> stands its chart by them).</summary>
+        public const float MoneyAim = 26, MoneyAcross = 165;
+
+        /// <summary>How high the "you" picture with its words stands on a screen 1080 wide at the view's own distance.</summary>
+        const float YouPictureHigh = 640;
+
         /// <summary>The viewer's own place (keyless "you" view), posed on where <see cref="YouFocus"/> last placed them:
         /// from the future, in front of the crest and a little to the valley side, so the ruler of possible futures stands
         /// beside the viewer on screen and the road of lives (which ends at the crest) stays out of the way.</summary>
@@ -240,8 +249,20 @@ namespace Why.Economy
             Vector3 target = place + new Vector3(-5, 4, 2);
             ViewPreset you = Make("you", "Where do you stand?", "Enter your household's age, income, savings and work in the panel to see your place among simulated Americans and where your spending goes.",
                 KeyCode.None, target, 166, 19, 46);
-            // upright the panel takes the lower part: the head stands higher
-            you.PortraitTarget = EconomyStage.Land().World(target + Vector3.down * 15);
+            // upright the head stands in the middle of the room between the heading and the panel, the view so far back that
+            // the head and what stands over and under it fit the room's height
+            Vector2 room = UI.YouPanel.Room;
+            if (room.y > room.x && Screen.height > 0)
+            {
+                float tan = Mathf.Tan(CameraRig.FieldOfView * .5f * Mathf.Deg2Rad), aspect = ScreenLayout.Aspect;
+                float farther = Mathf.Max(1, YouPictureHigh * Screen.width / 1080f / (room.y - room.x));
+                you.PortraitWidth *= farther;
+                float distance = Mathf.Max(you.Distance, you.PortraitWidth / (2 * tan * aspect));
+                float aim = 1 - (room.x + room.y) / Screen.height;   // the room's middle, in normalized device coordinates
+                Quaternion turn = Quaternion.Euler(you.Pitch, 166, 0);
+                Vector3 head = place + Vector3.up * 3, right = turn * Vector3.right, up = turn * Vector3.up;
+                you.PortraitTarget = EconomyStage.Land().World(head + right * Vector3.Dot(target - head, right) - up * (aim * distance * tan));
+            }
             return you;
         }
 
@@ -342,7 +363,8 @@ namespace Why.Economy
         public static ViewKey Key(string id) => id == HillSweepLayer.View && HillSweepLayer.On ? HillSweepLayer.Key :
             id == "foundation" ? HillFoundationLayer.Key : id == HillRegimeLayer.View ? HillRegimeLayer.Key : id == "strategy" ? HillStrategyLayer.Key :
             id == HillPresentLayer.View ? HillPresentLayer.Key : id == HillAdvantageLayer.View ? HillAdvantageLayer.Key : id == HillHistoryLayer.View ? HillHistoryLayer.Key :
-            id == HillPoliticsLayer.View ? HillPoliticsLayer.Key : id == "society" || id == "betrayal" ? Encounters() : id == "roots" ? SupplyKey() : id == "companies" ? HillWaveLayer.CompaniesKey : id == "social" ? AttentionKey() : id != null && Keys.TryGetValue(id, out ViewKey k) ? k : null;
+            id == HillPoliticsLayer.View ? HillPoliticsLayer.Key : id == "society" || id == "betrayal" ? Encounters() : id == "roots" ? SupplyKey() : id == "companies" ? HillWaveLayer.CompaniesKey : id == "social" ? AttentionKey() :
+            id == "mobility" && ScreenLayout.IsPortrait ? LadderUpright : id != null && Keys.TryGetValue(id, out ViewKey k) ? k : null;
 
         /// <summary>The first year the attention cloud is drawn on the wave: Instagram's, whose follows place its stars (the
         /// cloud's own gate, HillSocialLayer's PlatformYear, is set from it).</summary>
@@ -414,7 +436,7 @@ namespace Why.Economy
             ["money"] = new ViewKey(new (string, Color)[] { ("Central bank rate", EconomyStyle.Capital), ("Mortgage rate", EconomyStyle.Desire), ("Government borrowing rate", EconomyStyle.Fear), ("Tariff on imports", EconomyStyle.Government) },
                 "Each line shows percent a year, left to right up to the year shown, starting with the first year of its data (some start later). The strip below: exports above its line, imports below, as shares of GDP on its own scale; hatched, the gap between them, a deficit financed from abroad or a surplus lent abroad. Moving squares are goods, dots the money paid for them."),
             ["mobility"] = new ViewKey(new (string, Color)[] { ("Climbed", EconomyStyle.Capital), ("Fell", EconomyStyle.Desire), ("Stayed", EconomyStyle.Government) },
-                "Left: a household's income level ten years ago; right: now. Stream width: number of people. Life events go with the moves in the simulation; they are not shown to cause them. The ladder counts simulated adults 25 and older, ranked as the tax records rank people; dashed outlines: the US tax records (the panel switches to every adult)."),
+                LadderReading + "; dashed outlines: the US tax records (the panel switches to every adult)."),
             ["atom"] = new ViewKey(new (string, Color)[] { ("Wants", EconomyStyle.Desire), ("Fears", EconomyStyle.Fear), ("Pay from work", EconomyStyle.Wages), ("Income from owning", EconomyStyle.Capital), ("Help from the state", EconomyStyle.Government) },
                 "Rose lines pull toward what the person buys; ice lines push away from threats. A number beside a want or a fear: its parts of 100 of what moves them."),
             ["dilemma"] = new ViewKey(new (string, Color)[] { ("Cooperates", EconomyStyle.Wages), ("Cheats", EconomyStyle.Defect) },
@@ -424,6 +446,13 @@ namespace Why.Economy
             ["you"] = new ViewKey(new (string, Color)[] { ("Your spending on wants", EconomyStyle.Desire), ("Your spending on fears", EconomyStyle.Fear), ("Income that goes to people ranked above you", EconomyStyle.Capital) },
                 "You stand at your income rank on the hill you work in. Gold, up: the share of all wages and owners' income that goes to people ranked above you (the population's, not traced from your purchases). The gold ring under your head is your cushion; one turn is ten years. Beside you: where people like you were ten years later, one step per fifth."),
         };
+
+        const string LadderReading = "Left: a household's income level ten years ago; right: now. Stream width: number of people. Life events go with the moves in the simulation; they are not shown to cause them. The ladder counts simulated adults 25 and older, ranked as the tax records rank people";
+
+        /// <summary>The ladder's key on a tall screen, where a rung's own figures and the records' outlines show while it is
+        /// pointed at.</summary>
+        static readonly ViewKey LadderUpright = new ViewKey(Keys["mobility"].Swatches,
+            LadderReading + ". Point at a rung for its figures and, dashed, the US tax records.");
 
         /// <summary>The viewer moved: the catalog's "you" view takes the new pose, and the camera follows when it is on screen.</summary>
         public static void RefreshYouView()

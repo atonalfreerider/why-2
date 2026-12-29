@@ -775,7 +775,8 @@ namespace Why.Economy.Layers
                     labels.Add(new HillLabel
                     {
                         Text = data.Industries[f.Seller].Name + " → " + data.Industries[f.Buyer].Name + " · " + LandFacts.Money(f.Value, 0) + " a year",
-                        At = Vector3.Lerp(from, meet, .5f) + Vector3.up * 3, Role = LabelRole.Note, Part = "present.flows", Rank = (float)f.Value
+                        // under its vein where that has left the seller's terrace: over it the words lay among the peaks
+                        At = trunk[trunk.Length * 2 / 3], PixelOffset = new Vector2(0, -16), Role = LabelRole.Note, Plate = Plate, OnTop = true, Part = "present.flows", Rank = (float)f.Value
                     });
                 drawn++;
             }
@@ -933,6 +934,7 @@ namespace Why.Economy.Layers
             }
 
             float spread = Mathf.Max(60, (x1 - x0) * .42f);
+            int largest = Array.IndexOf(shares, shares.Max());
             for (int o = 0; o < Owners.Length; o++)
             {
                 if (shares[o] <= 0) continue;
@@ -946,8 +948,10 @@ namespace Why.Economy.Layers
                 Disc(discs, id, at, radius, WithAlpha(gold, .28f));
                 labels.Add(new HillLabel
                 {
-                    Text = "<b>" + Owners[o].name + "</b> · " + (100 * shares[o]).ToString("0", LandFacts.Ci) + "% of corporate stock",
-                    At = at + Vector3.up * 4, Role = LabelRole.Name, Part = "present.capital", Rank = 20 + (float)shares[o]
+                    // the largest says of what, for all: five such lines over discs so near each other lay on them
+                    Text = "<b>" + Owners[o].name + "</b> · " + (100 * shares[o]).ToString("0", LandFacts.Ci) + (o == largest ? "% of corporate stock" : "%"),
+                    At = at, PixelOffset = new Vector2(0, 20), Fallbacks = new[] { new Vector2(0, 38), new Vector2(0, 56) }, Role = LabelRole.Name,
+                    Plate = Plate, OnTop = true, Part = "present.capital", Rank = 20 + (float)shares[o]
                 });
             }
 
@@ -955,8 +959,9 @@ namespace Why.Economy.Layers
             Disc(discs, id, hub, 3, WithAlpha(gold, .5f));
             labels.Add(new HillLabel
             {
-                Text = "operating surplus " + LandFacts.Money(surplus, 1) + " a year, and the " + CapitalFirms + " most profitable firms' net income, owned by", At = hub + new Vector3(6, 2, 0),
-                Role = LabelRole.Note, Part = "present.capital", Rank = 19
+                Text = "operating surplus " + LandFacts.Money(surplus, 1) + " a year, and the " + CapitalFirms + " most profitable firms' net income, owned by", At = hub,
+                PixelOffset = new Vector2(24, 0),   // the hub's threads cross its words, not its number
+                Role = LabelRole.Note, Plate = Plate, OnTop = true, Part = "present.capital", Rank = 19
             });
             Lines(lines, Part.Capital, content.transform, 3194, true);
             Surface(discs, Part.Capital, content.transform, 3188);
@@ -1007,7 +1012,7 @@ namespace Why.Economy.Layers
                 x1 = Mathf.Max(x1, pose.Apply(new Vector3(t.X1, 0, 0)).x);
                 InstantTier tier = instant != null && instant.Tiers.Length >= k ? instant.Tiers[k - 1] : null;
                 string text = "<b>" + TierName[k] + "</b> · " + LandFacts.Money(tier?.ValueAdded ?? t.ValueAdded, 1) + (tier != null ? " · " + tier.Jobs.ToString("0.0", LandFacts.Ci) + "M jobs" : "");
-                labels.Add(new HillLabel { Text = text, At = face, Role = LabelRole.Name, Part = "present.terraces", Rank = k });
+                labels.Add(new HillLabel { Text = text, At = face, Role = LabelRole.Name, Plate = Plate, OnTop = true, Part = "present.terraces", Rank = k, Edge = 20 });
                 // the terrace's largest industries, on their summits
                 foreach (PresentLayout.Hill h in t.Hills.Where(h => !h.Flat).OrderByDescending(h => h.ValueAdded).Take(IndustryLabels))
                     // on a dark plate and in front of the glow of the peaks, or it is not read
@@ -1024,7 +1029,7 @@ namespace Why.Economy.Layers
             labels.Add(new HillLabel { Text = state, At = slab, Role = LabelRole.Name, Plate = Plate, OnTop = true, Part = "present.bedrock", Rank = 30 });
             labels.Add(new HillLabel
             {
-                Text = "<b>The present, taken apart</b> · " + layout.Year, At = new Vector3((x0 + x1) * .5f, top + CanopyRise + 46, layout.NearZ + PresentLayout.D * .5f),
+                Text = "<b>The present, taken apart</b> · " + layout.Year, At = new Vector3((x0 + x1) * .5f, top + CanopyRise + 52, layout.NearZ + PresentLayout.D * .5f),
                 Role = LabelRole.Title, Part = "present.terraces", Rank = 10
             });
             labels.Add(new HillLabel
@@ -1037,13 +1042,13 @@ namespace Why.Economy.Layers
             // whose share is scale without advantage
             var named = firmTops.Where(f => f.peak.MarginKnown).ToList();
             foreach ((Vector3 at, PresentPeaks.Peak p) in named.OrderByDescending(f => f.peak.NetIncome).Take(FirmLabels))
-                labels.Add(new HillLabel { Text = "<b>" + p.Name + "</b> · " + Percent(p.Margin) + " margin · " + Percent(p.Share) + " share", At = at + Vector3.up * 2.5f, Role = LabelRole.Note, Part = "present.firms", Rank = 12 + (float)p.NetIncome / 1000 });
+                labels.Add(new HillLabel { Text = "<b>" + p.Name + "</b> · " + Percent(p.Margin) + " margin · " + Percent(p.Share) + " share", At = at + Vector3.up * 2.5f, Role = LabelRole.Note, Plate = Plate, OnTop = true, Edge = 20, Part = "present.firms", Rank = 12 + (float)p.NetIncome / 1000 });
             foreach ((Vector3 at, PresentPeaks.Peak p) in named.Where(f => f.peak.Margin < peaks.NormalMargin).OrderByDescending(f => f.peak.Share * f.peak.Revenue).Take(2))
-                labels.Add(new HillLabel { Text = p.Name + " · " + Percent(p.Share) + " share, " + Percent(p.Margin) + " margin: scale, no advantage", At = at + Vector3.up * 2, Role = LabelRole.Note, Part = "present.firms", Rank = 11 });
-            // normal profit, on the plane where it meets the largest terrace's near edge
+                labels.Add(new HillLabel { Text = p.Name + " · " + Percent(p.Share) + " share, " + Percent(p.Margin) + " margin: scale, no advantage", At = at + Vector3.up * 2, Role = LabelRole.Note, Plate = Plate, OnTop = true, Edge = 20, Part = "present.firms", Rank = 11 });
+            // normal profit, on the plane where it meets the largest terrace's edge before the viewer
             PresentLayout.Terrace wide = layout.Terraces.OrderByDescending(t => t.Band1 - t.Band0).First();
-            Vector3 plane = InTerrace(wide.Tier, new Vector3(wide.Band0 + (wide.Band1 - wide.Band0) * .15f, PresentPeaks.Height(peaks.NormalMargin) / PresentLayout.S, 8));
-            labels.Add(new HillLabel { Text = "normal profit · " + Percent(peaks.NormalMargin) + " net margin (Fortune 500): gold above it is advantage", At = plane, Role = LabelRole.Note, Part = "present.hills", Rank = 13 });
+            Vector3 plane = InTerrace(wide.Tier, new Vector3(wide.Band0 + (wide.Band1 - wide.Band0) * .15f, PresentPeaks.Height(peaks.NormalMargin) / PresentLayout.S, PresentLayout.D - 8));
+            labels.Add(new HillLabel { Text = "normal profit · " + Percent(peaks.NormalMargin) + " net margin (Fortune 500): gold above it is advantage", At = plane, Role = LabelRole.Note, Plate = Plate, OnTop = true, Part = "present.hills", Rank = 13 });
         }
 
         static readonly Color Plate = EconomyStyle.Roles.Encoded(EconomyStyle.Roles.InkBacking);

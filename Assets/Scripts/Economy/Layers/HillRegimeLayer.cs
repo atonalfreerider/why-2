@@ -511,9 +511,9 @@ namespace Why.Economy.Layers
                 : "<b>THE STATE HOLDS " + LandFacts.Percent(m.Value) + " OF THE VALUE OF " + (r.Baseline ? "US" : Possessive(r).ToUpperInvariant()) + " LISTED FIRMS</b> (" + m.Year + ")";
             tips.Add(new Vector3(x1, y - 2, z), new Vector3(x0, y + 2, z), "The steel part of the bar: the state's share of the value of the country's listed firms");
             Label(head, new Vector3((x0 + x1) * .5f, y + 4f, z), 1.35f, Color.Lerp(Steel, White, .5f));
-            if (!upright) return;
-            Say(!m.Has ? head : m.Basis == "by law" ? "<b>EVERY SUMMIT THE STATE'S</b>\nby law" : "<b>THE STATE HOLDS " + LandFacts.Percent(m.Value) + "</b>\nof the value of listed firms",
-                new Vector3((x0 + x1) * .5f, y + 1, z), Color.Lerp(Steel, White, .5f), 800, 14, 46);
+            // over the bar they met the heading, and in the tour the screen's head
+            if (upright) SayBeside(!m.Has ? "<b>THE STATE'S SHARE</b> of its\nlisted firms: not found" : m.Basis == "by law" ? "<b>EVERY SUMMIT\nTHE STATE'S</b> by law"
+                : "<b>THE STATE HOLDS " + LandFacts.Percent(m.Value) + "</b>\nof the value of listed firms", new Vector3(x1, y, z), Color.Lerp(Steel, White, .5f), 800);
         }
 
         /// <summary>At the foot of each hill on the cut face: a steel plate as high as the state's rules bind it, a gold one
@@ -674,7 +674,7 @@ namespace Why.Economy.Layers
             string wealth = r.Top1Wealth.Has ? LandFacts.Percent(r.Top1Wealth.Value) + " of wealth" : "wealth not measured";
             string income = r.Top1Income.Has ? LandFacts.Percent(r.Top1Income.Value) + " of income" : "income not measured";
             Label("<b>THE TOP 1%</b> · " + wealth + " · " + income, c + Vector3.up * (Scale * .62f + 5), 1.35f, Color.Lerp(Gold, White, .45f));
-            if (upright) { Say("<b>THE TOP 1%</b>\n" + wealth + " · " + income, c + Vector3.up * outer, Color.Lerp(Gold, White, .45f), 780, 14, 26); }
+            if (upright) SayBeside("<b>THE TOP 1%</b>\n" + wealth + " · " + income, c - Vector3.right * outer, Color.Lerp(Gold, White, .45f), 780);
             tips.Add(c - new Vector3(outer, outer, 0), c + new Vector3(outer, outer, 0), "<b>The top 1%</b>\ngold ring: their share of wealth" +
                 (r.Top1Wealth.Has ? " (" + r.Top1Wealth.Year + ")" : "") + " · white: of income" + (r.Top1Income.Has ? " (" + r.Top1Income.Year + ")" : "") + " (area)");
         }
@@ -912,8 +912,15 @@ namespace Why.Economy.Layers
         void Say(string text, Vector3 at, Color color, float rank, float px = 15, float lift = 0) => words.Add(new HillLabel
         {
             Text = text, At = at, Color = color, Role = LabelRole.Title, SizePx = px, Rank = rank, Plate = Roles.Encoded(Roles.InkBacking),
-            OnTop = true, Undimmed = true, PixelOffset = new Vector2(0, lift),
+            OnTop = true, Undimmed = true, Edge = 20, PixelOffset = new Vector2(0, lift),
             Fallbacks = new[] { new Vector2(0, lift + 30), new Vector2(0, lift - 30), new Vector2(0, lift + 56) }
+        });
+
+        /// <summary>One thing said upright at the right of its point (on the screen, the land's -x), on a plate.</summary>
+        void SayBeside(string text, Vector3 at, Color color, float rank) => words.Add(new HillLabel
+        {
+            Text = text, At = at, Color = color, Role = LabelRole.Title, SizePx = 14, Rank = rank, Plate = Roles.Encoded(Roles.InkBacking),
+            Align = TextAlignmentOptions.Left, OnTop = true, Undimmed = true, PixelOffset = new Vector2(10, 0), Fallbacks = new[] { new Vector2(10, -20), new Vector2(10, 20) }
         });
 
         TextMeshPro Plate(TextMeshPro t)

@@ -121,6 +121,27 @@ namespace Why.Economy.UI
             // a group picked on the land opens the scenario on it; one picked inside the explorer leaves the explorer open
             if(selected!=EconomyState.SelectedPlayer){selected=EconomyState.SelectedPlayer;if(selected>=0&&HillExplorer.Depth==0&&!(LandView.PresetId is "mind" or "atom" or "dilemma" or "you")){expanded=true;HillExplorer.Instance?.Fold();}}
             int i=Group();if(i<0||i>=Program.Players.Length)return;
+            text.text=expanded?Words(i):"";   // folded, nothing is written: this runs every frame
+            text.gameObject.SetActive(expanded);
+            foreach(var button in buttons)button.gameObject.SetActive(expanded);
+            toggle.GetComponentInChildren<TextMeshProUGUI>().text=expanded?"×":"What if?  ›";
+            // Closed, the chip is just its button; open, the panel keeps proportional on portrait screens. It stands under the
+            // HUD's title, whose panel grows with the view's subtitle.
+            hud??=new HudBlocks(root);
+            HudFrame f=hud.Measure(canvasRect,UiFactory.CanvasSize);
+            float width=expanded?Mathf.Min(PanelWidth,UiFactory.CanvasSize.x-2*HudKit.Margin):f.Portrait?ChipTall:ChipWidth;panel.sizeDelta=new Vector2(width,expanded?PanelHeight:ChipHeight);
+            ((RectTransform)toggle.transform).sizeDelta=new Vector2(expanded?26:Mathf.Min(116,width-16),23); // open, its heading says what it is
+            float top=Mathf.Round(EconomyUiLayout.TitleBottom(f)+f.Gap);
+            // upright the closed chip stands left of the year's numbers; open, the panel hangs beneath them
+            Beside=f.Portrait&&!expanded?width+f.Gap:0;
+            if(f.Portrait&&expanded&&!EconomyControls.Occupied.IsEmpty)top=Mathf.Max(top,Mathf.Round(EconomyControls.Occupied.Bottom+f.Gap));
+            if(Mathf.Abs(panel.anchoredPosition.y+top)>.5f||Mathf.Abs(panel.anchoredPosition.x-f.Margin)>.5f)panel.anchoredPosition=new Vector2(f.Margin,-top);
+            Occupied=new UiBox(panel.anchoredPosition.x,-panel.anchoredPosition.y,width,panel.sizeDelta.y);
+        }
+        /// <summary>What the open panel says of a group: its books and its scenario; in their place the owner or the industry
+        /// under the pointer, or where the numbers come from.</summary>
+        string Words(int i)
+        {
             var p=Program.Players[i];
             string summary="<b>WHAT IF? · "+snapshot.Year+"</b>"+(LandService.Model.Data.IsEstimate(snapshot.Year)?" · an estimate":" · measured accounts")+
                 "\nTry a change for one group of households; Reset undoes it.\n";
@@ -148,22 +169,7 @@ namespace Why.Economy.UI
                     "\n  persuaded "+LandFacts.Percent(ledger.PaidPersuaded[i]/Math.Max(1e-9,ledger.Paid[i]))+" · locked in "+LandFacts.Percent(ledger.PaidLockedIn[i]/Math.Max(1e-9,ledger.Paid[i]))+" (judged by Jev)"+
                     "\nCollects "+LandFacts.Money(ledger.Received[i])+" · <b>net "+(ledger.Net(i)>=0?"+":"-")+LandFacts.Money(Math.Abs(ledger.Net(i)))+"</b>":"")+
                 (Program.Pressure>0?"\nPressure from sellers "+LandFacts.Percent(Program.Pressure):"");
-            text.text=expanded?summary:"";
-            text.gameObject.SetActive(expanded);
-            foreach(var button in buttons)button.gameObject.SetActive(expanded);
-            toggle.GetComponentInChildren<TextMeshProUGUI>().text=expanded?"×":"What if?  ›";
-            // Closed, the chip is just its button; open, the panel keeps proportional on portrait screens. It stands under the
-            // HUD's title, whose panel grows with the view's subtitle.
-            hud??=new HudBlocks(root);
-            HudFrame f=hud.Measure(canvasRect,UiFactory.CanvasSize);
-            float width=expanded?Mathf.Min(PanelWidth,UiFactory.CanvasSize.x-2*HudKit.Margin):f.Portrait?ChipTall:ChipWidth;panel.sizeDelta=new Vector2(width,expanded?PanelHeight:ChipHeight);
-            ((RectTransform)toggle.transform).sizeDelta=new Vector2(expanded?26:Mathf.Min(116,width-16),23); // open, its heading says what it is
-            float top=Mathf.Round(EconomyUiLayout.TitleBottom(f)+f.Gap);
-            // upright the closed chip stands left of the year's numbers; open, the panel hangs beneath them
-            Beside=f.Portrait&&!expanded?width+f.Gap:0;
-            if(f.Portrait&&expanded&&!EconomyControls.Occupied.IsEmpty)top=Mathf.Max(top,Mathf.Round(EconomyControls.Occupied.Bottom+f.Gap));
-            if(Mathf.Abs(panel.anchoredPosition.y+top)>.5f||Mathf.Abs(panel.anchoredPosition.x-f.Margin)>.5f)panel.anchoredPosition=new Vector2(f.Margin,-top);
-            Occupied=new UiBox(panel.anchoredPosition.x,-panel.anchoredPosition.y,width,panel.sizeDelta.y);
+            return summary;
         }
         void OnDestroy(){PlayerMindProgram.Active=null;Occupied=UiBox.Empty;Beside=0;}
     }

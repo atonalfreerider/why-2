@@ -182,6 +182,11 @@ namespace Why.Economy.Layers
         bool labelsShown, dirty, settling;
         float clock = Seconds, speed = 1, sinceRebuild, sinceLandscape, settleTime, playClock;
         int direction, cue;
+        /// <summary>Whether the camera has been aimed clear of the tour's card since the view was entered.</summary>
+        bool aimed;
+        /// <summary>Whether an upright tour card leaves only the top of the screen free: the long words of walls and contests would lie on
+        /// one another there, too small to read, so they stay unsaid.</summary>
+        bool narrow;
         bool moveCamera, held;
         Vector2 pressed;
 
@@ -201,20 +206,25 @@ namespace Why.Economy.Layers
             if (SmokeRun) SmokeChecks.RegisterSequence(Sequence, Smoke());
         }
 
-        /// <summary>The worlds the view can show: now, 2030 on the most likely course, then the scenarios.</summary>
+        /// <summary>The worlds the view can show: now, 2030 on the most likely course, then the scenarios. (Listed once: the
+        /// tour's stop asks for their names in every frame.)</summary>
         public static List<string> Worlds()
         {
-            var list = new List<string> { Advantage.Now, Advantage.Y2030 };
             var data = Advantage.Get();
-            if (data != null) foreach (var s in data.Scenarios) list.Add(s.Id);
-            return list;
+            if (worlds != null && worldsOf == data) return worlds;
+            worldsOf = data;
+            worlds = new List<string> { Advantage.Now, Advantage.Y2030 };
+            if (data != null) foreach (var s in data.Scenarios) worlds.Add(s.Id);
+            return worlds;
         }
+        static List<string> worlds; static Advantage worldsOf;
 
         public override void OnFocus(ViewPreset preset)
         {
             if (preset != null && preset.Id == View)
             {
                 History = false;
+                aimed = false;
                 if (SmokeRun) Rest();
                 else Play(true);
             }
@@ -260,6 +270,16 @@ namespace Why.Economy.Layers
             }
 
             if (content == null) return;
+            if (!aimed && here && direction == 0 && AimUnderCard(out ViewPreset under))
+            {
+                aimed = true;
+                Fly(under, instantMoves ? 0 : 1.2f);
+            }
+            if (narrow != (ScreenLayout.IsPortrait && GraphRoot.Instance.TourActive))
+            {
+                narrow = !narrow;
+                dirty = true;
+            }
             content.SetActive(true);
             if (direction != 0 && !held) Advance();
             if (here && Playing) PlayYears();
@@ -351,6 +371,34 @@ namespace Why.Economy.Layers
             if (camera) Fly(HillPresets.AdvantageFace(), ReverseSeconds * .8f);
         }
 
+        /// <summary>Upright the tour's card leaves only the top of the screen free: the pose that holds NVIDIA, of which the
+        /// narration speaks, in the middle of that part. On a wide screen the whole stack, further to the right, beside the
+        /// card. False outside such a card, where the view's own pose stands.</summary>
+        bool AimUnderCard(out ViewPreset pose)
+        {
+            pose = null;
+            var director = Why.Director.DirectorMode.Current;
+            if (net == null || director == null || !director.TourRunning || !director.TryGetCardRect(out Rect card)) return false;
+            float tan = Mathf.Tan(CameraRig.FieldOfView * .5f * Mathf.Deg2Rad);
+            if (!ScreenLayout.IsPortrait)
+            {
+                float right = Why.Director.DirectorMode.BesideCard(View) * frameDistance * tan;
+                if (right <= 0) return false;
+                pose = HillPresets.AdvantagePose(EconomyStage.Land().World(FrameTarget(net.CrestZ) + Quaternion.Euler(0, FrameYaw, 0) * Vector3.left * right), FramePitch, frameDistance);
+                return true;
+            }
+
+            var nvidia = net.Get("nvidia");
+            if (nvidia == null) return false;
+            float free = 1 - card.yMax / UiFactory.CanvasSize.y;   // the share of the screen above the card
+            float distance = Mathf.Max(nvidia.R, nvidia.Reach) / (.5f * free * tan);   // its body fills half the free height
+            Vector3 up = Quaternion.Euler(FramePitch, FrameYaw, 0) * Vector3.up;
+            Vector3 target = nvidia.Pos - up * ((1 - free) * distance * tan);
+            pose = HillPresets.AdvantagePose(EconomyStage.Land().World(target), FramePitch, distance);
+            pose.PortraitWidth = 0;   // this distance stands as it is
+            return true;
+        }
+
         void Rest()
         {
             clock = Seconds;
@@ -366,7 +414,8 @@ namespace Why.Economy.Layers
                 if (moveCamera && cue == 0 && clock >= .9f)
                 {
                     cue = 1;
-                    Fly(ViewPresets.Get(View), 2.8f);
+                    aimed = AimUnderCard(out ViewPreset under);
+                    Fly(aimed ? under : ViewPresets.Get(View), 2.8f);
                 }
 
                 if (clock >= Seconds)
@@ -491,7 +540,7 @@ namespace Why.Economy.Layers
                 preset.Distance = frameDistance;
             }
 
-            if (LandView.PresetId == View && direction == 0 && !History && Focus < 0) Fly(ViewPresets.Get(View), instantMoves ? 0 : .8f);
+            if (LandView.PresetId == View && direction == 0 && !History && Focus < 0) Fly(AimUnderCard(out ViewPreset under) ? under : ViewPresets.Get(View), instantMoves ? 0 : .8f);
         }
 
         /// <summary>Flies to one stratum (0-8: its plane, bodies, boundaries and walls from above, as close as fits), the whole
@@ -2065,7 +2114,7 @@ namespace Why.Economy.Layers
                             Text = "<b>" + body.Name + "</b>" + value + peText + fate, At = body.Pos + Vector3.up * ((body.BodyR > 0 ? body.BodyMax.y : body.R) + 2.5f), Role = LabelRole.Name, Part = "advantage.organs",
                             Rank = body.R + (body.Id == Selected ? 1000 : 0) + (hotChokes.Contains(body.Id) ? 500 : chokes.Contains(body.Id) ? 300 : 0), Plate = new Color(0, 0, 0, .85f),
                             // the population is packed: a name whose place is taken steps just above or below, then aside
-                            Fallbacks = NameFallbacks,
+                            Fallbacks = NameFallbacks, Edge = 20,
                         });
                         break;
                     case ContestNetwork.Kind.Owner:
@@ -2091,7 +2140,7 @@ namespace Why.Economy.Layers
             {
                 var h = net.Get(fp.Holder);
                 var r = LiveRival(fp);
-                if (h == null || r == null) continue;
+                if (narrow || h == null || r == null) continue;
                 Vector3 m = h.Pos + (r.Pos - h.Pos).normalized * (Edge(h) + 2);
                 labels.Add(new HillLabel { Text = fp.Title, At = m + Vector3.up * 4, Role = LabelRole.Note, Part = "advantage.sparks", Rank = 3, Color = TriadColor(fp.Triad) });
             }
@@ -2116,7 +2165,7 @@ namespace Why.Economy.Layers
             foreach (var moat in model.Moats)
             {
                 var body = Holder(moat);
-                if (body == null || !body.Alive || body.Territory <= 0 || History || OffFocus(body.Stratum)) continue;
+                if (narrow || body == null || !body.Alive || body.Territory <= 0 || History || OffFocus(body.Stratum)) continue;
                 // NVIDIA's (the user's example) always; in a stratum's close-up, every boundary there; the selected company's
                 bool shown = moat.Actor == "nvidia" || moat.Actor == Selected || Focus == body.Stratum;
                 var srcs = moat.Sources.OrderBy(x => Array.IndexOf(SourceOrder, x.Source)).ToList();
@@ -2138,7 +2187,7 @@ namespace Why.Economy.Layers
             // the walls against entrants, and the entrants with their fates
             foreach (var st in model.Strata)
             {
-                if (History || double.IsNaN(st.TalentCapital) || st.TalentCapital < 1.5 || OffFocus(st.Index)) continue;
+                if (narrow || History || double.IsNaN(st.TalentCapital) || st.TalentCapital < 1.5 || OffFocus(st.Index)) continue;
                 var ring = EntryRing(st);
                 if (ring.r <= 0) continue;
                 labels.Add(new HillLabel

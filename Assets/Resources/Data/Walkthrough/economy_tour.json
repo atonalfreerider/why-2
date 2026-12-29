@@ -80,7 +80,8 @@
       "focus": "foundation",
       "anchor": "",
       "highlight": [],
-      "hold": 14
+      "hold": 14,
+      "side": "right top"
     },
     {
       "id": "hills_money",
@@ -244,7 +245,8 @@
       "focus": "strategy",
       "anchor": "",
       "highlight": [],
-      "hold": 14
+      "hold": 14,
+      "side": "left bottom"
     },
     {
       "id": "hills_advantage",
@@ -315,7 +317,8 @@
       "focus": "capture",
       "anchor": "",
       "highlight": [],
-      "hold": 14
+      "hold": 14,
+      "side": "left bottom"
     },
     {
       "id": "hills_attention",

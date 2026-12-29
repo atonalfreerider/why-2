@@ -43,6 +43,8 @@ namespace Why.Economy.Layers
         /// <summary>The gold pool's name, shown beside the white cloud of attention (Tick), not by its group's rule, its font
         /// material drawn after the hills and its plate's material.</summary>
         TextMeshPro capital; Material capitalText, capitalPlate;
+        /// <summary>Where the heading ends, which upright the name of the top 1% stands under.</summary>
+        UI.HudBlocks heading;
         /// <summary>Where the pool's name stands (world) and how large its plate is, while it is shown: the attention view's
         /// words keep clear of it.</summary>
         internal static bool CapitalShown(out Vector3 at, out Vector2 size)
@@ -481,9 +483,10 @@ namespace Why.Economy.Layers
                 return new HillLabel
                 {
                     Text="<b>"+what+"</b> in the simulation\n"+Who(player),At=at,Role=LabelRole.Name,Rank=3000+rank,OnTop=true,Part="hills.ties",
-                    Plate=EconomyStyle.Roles.Encoded(EconomyStyle.Roles.InkBacking),PixelOffset=new Vector2(side*190,0),
-                    // the last three turn it inward, for a narrow screen whose edge the stone stands near
-                    Fallbacks=new[]{new Vector2(side*190,56),new Vector2(side*190,-56),new Vector2(0,side*70),new Vector2(-side*190,0),new Vector2(-side*190,56),new Vector2(-side*190,-56)},
+                    Plate=EconomyStyle.Roles.Encoded(EconomyStyle.Roles.InkBacking),PixelOffset=new Vector2(side*190,0),Edge=20,
+                    // a long name near the edge steps back toward its stone; the last three turn it inward, for a narrow
+                    // screen whose edge the stone stands near
+                    Fallbacks=new[]{new Vector2(side*190,56),new Vector2(side*190,-56),new Vector2(side*160,0),new Vector2(0,side*70),new Vector2(-side*190,0),new Vector2(-side*190,56),new Vector2(-side*190,-56)},
                 };
             }
         }
@@ -523,6 +526,21 @@ namespace Why.Economy.Layers
                     capital.transform.localPosition=Current.CloudCenter+Vector3.up*8;
                     capital.transform.rotation=rig.Cam.transform.rotation;
                     capital.transform.localScale=Vector3.one*Mathf.Max(.45f,Vector3.Distance(rig.Cam.transform.position,capital.transform.position)*.005f);
+                    // upright the stones are near each other: over them the name lay under one, so it stands at their right,
+                    // where the "What if?" button is not
+                    if (ScreenLayout.IsPortrait) capital.transform.position += rig.Cam.transform.right * (HillLandscape.CloudReach + capitalSize.x * .55f * capital.transform.lossyScale.x);
+                    // and the clouds stand high: it steps down from under the heading (which the tour puts aside)
+                    if (ScreenLayout.IsPortrait && !GraphRoot.Instance.TourActive)
+                    {
+                        heading ??= new UI.HudBlocks(GraphRoot.Instance);
+                        Vector3 at = capital.transform.position;
+                        float pixels = rig.PixelsPerUnit(at), half = (capital.preferredHeight + .24f * 2.4f) * .5f * capital.transform.lossyScale.y * pixels;
+                        float over = heading.HeadingFoot + 12 - (Screen.height - rig.Cam.WorldToScreenPoint(at).y - half);
+                        if (over > 0 && pixels > 0) capital.transform.position -= rig.Cam.transform.up * (over / pixels);
+                        // the narrow land of early years stands further right: there it steps in from the screen's side
+                        float past = rig.Cam.WorldToScreenPoint(at).x + capitalSize.x * .5f * capital.transform.lossyScale.x * pixels - rig.Cam.pixelWidth * (1 - 20f / 1080);
+                        if (past > 0 && pixels > 0) capital.transform.position -= rig.Cam.transform.right * (past / pixels);
+                    }
                 }
             }
             Pick(rig.Cam,mind);

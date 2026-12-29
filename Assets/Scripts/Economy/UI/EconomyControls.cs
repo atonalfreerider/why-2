@@ -106,6 +106,7 @@ namespace Why.Economy.UI
         bool compactChip;
         int seenVersion = -1, shownYear = int.MinValue, seenLand = -1;
         HudFrame laidOutFrame;
+        string laidOutView;
         Vector2 chipSize, readoutSize;
 
         /// <summary>What "What if?" takes of the readout's row on a tall screen, as it was laid out for.</summary>
@@ -423,7 +424,9 @@ namespace Why.Economy.UI
             // the size the canvas has on this screen (on the frame the screen changes shape, the canvas itself may still
             // have its old size); the HUD's blocks as they are now (they move with the orientation, the F3 stats, ...)
             HudFrame frame = hud.Measure(canvasRect, UiFactory.CanvasSize);
-            if (!dirty && frame.Near(laidOutFrame) && beside == HillControls.Beside) return;
+            string view = root.CurrentPreset?.Id;   // what the readout says, and whether it stands, depends on the view
+            if (!dirty && frame.Near(laidOutFrame) && beside == HillControls.Beside && view == laidOutView) return;
+            laidOutView = view;
             dirty = false;
             beside = HillControls.Beside;
             laidOutFrame = frame;
@@ -521,7 +524,8 @@ namespace Why.Economy.UI
             }
 
             if (readoutText.text != readoutLine) readoutText.text = readoutLine;
-            bool hasReadout = readoutLine.Length > 0;
+            // upright "you", mobility's ladder and the rivers' caption need the room: the year's numbers do not stand over them
+            bool hasReadout = readoutLine.Length > 0 && !(f.Portrait && root.CurrentPreset?.Id is "you" or "mobility" or "rivers");
             if (hasReadout) readoutFade.Show(true);
             // upright "What if?" stands in the same row: the numbers are written a little smaller rather than over it or in more lines
             float most = EconomyUiLayout.ReadoutMaxWidth(f) - 2 * HudKit.Pad - beside;

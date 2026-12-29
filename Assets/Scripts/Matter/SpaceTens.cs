@@ -96,7 +96,7 @@ namespace Why.Matter
         Vector2[] at;
         Rect[] boxes;
         bool[] drawn, free;
-        float[] costs;
+        float[] costs, cheapest;
 
         // the row that is being looked for: for each number, place and difference to the one before what the row costs up to there, and the difference before that
         float[] sums, sumsNext;
@@ -116,6 +116,7 @@ namespace Why.Matter
             drawn = new bool[all];
             free = new bool[all];
             costs = new float[all];
+            cheapest = new float[tips.Count];
             sums = new float[Places * Widest];
             sumsNext = new float[Places * Widest];
             before = new sbyte[all * Widest];
@@ -329,6 +330,7 @@ namespace Why.Matter
             {
                 bool any = false;
                 float ends = Followed(rig.Cam, law, tips[i].Size);
+                cheapest[i] = float.MaxValue;
                 for (int k = 0; k < Places; k++)
                 {
                     int n = i * Places + k;
@@ -338,6 +340,7 @@ namespace Why.Matter
                     float off = OffIcons * LabelSystem.UiScale;
                     Rect round = boxes[n];
                     costs[n] = Inward * k + (free[n] && MatterBodiesLayer.AnotherBeside(new Rect(round.x - off, round.y - off, round.width + 2 * off, round.height + 2 * off), tips[i].Size) ? ByIcon : 0);
+                    if (free[n]) cheapest[i] = Mathf.Min(cheapest[i], costs[n]);
                 }
 
                 if (any) there.Add(i);
@@ -377,7 +380,7 @@ namespace Why.Matter
                         if (foot + head > AtEnds) continue;
                         row.Clear();
                         for (int j = there.Count - 1 - first - every * head; j >= every * foot; j -= every) row.Add(there[j]);
-                        if (row.Count < Mathf.Min(Fewest, there.Count)) continue;
+                        if (row.Count < Mathf.Min(Fewest, there.Count) || AtLeast() >= least) continue;
                         float cost = Lay(Reach[every - 1]);
                         if (cost >= least) continue;
                         cost += Fill();
@@ -387,6 +390,19 @@ namespace Why.Matter
                     }
 
             return least < float.MaxValue;
+        }
+
+        /// <summary>What <see cref="row"/> costs at the very least, however its numbers stand: most rows need not be laid at all.</summary>
+        float AtLeast()
+        {
+            float cost = Second * (there.Count - row.Count);
+            foreach (int i in row)
+            {
+                if (cheapest[i] == float.MaxValue) return float.MaxValue;
+                cost += cheapest[i];
+            }
+
+            return cost;
         }
 
         /// <summary>

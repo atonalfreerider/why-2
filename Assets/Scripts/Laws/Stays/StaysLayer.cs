@@ -208,7 +208,11 @@ namespace Why.Laws
                 if (k < 0) Debug.LogError($"[Why] frontier shots: nobody knows a group '{v}'");
                 else Choose(k);
             });
-            FrontierShots.Setting("date", v => Stand(float.Parse(v, NumberStyles.Float, plain)));
+            FrontierShots.Setting("date", v =>
+            {
+                // the same word names a date of "Six months"
+                if (!MonthsLayer.TakeDate(v)) Stand(float.Parse(v, NumberStyles.Float, plain));
+            });
             FrontierShots.Setting("solo", v =>
             {
                 string[] p = v.Split(',');

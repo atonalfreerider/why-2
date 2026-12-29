@@ -1,0 +1,175 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Why.Laws
+{
+    /// <summary>
+    /// Where the dates of "Six months" stand: a plate for each over its week, the earliest of a week at the foot, and the names of those that are
+    /// named at rest where no two lie on one another. Only numbers, so that it can be tried without a picture.
+    /// </summary>
+    public static class MonthsCalendar
+    {
+        /// <summary>One column for each week from today to the last day.</summary>
+        public const int Weeks = 27;
+
+        /// <summary>A wide screen's names: so wide, so far from the edges, rows of this height; upright the list's rows.</summary>
+        public const float Wide = 236, Edge = 26, RowHigh = 58, NameSize = 15, ListRow = 52;
+
+        /// <summary>Where a name stands: its box (from the top left) and the hairline to its plate, from the foot of the box down and in.</summary>
+        public sealed class Name
+        {
+            public Rect Box;
+            public Vector2[] Lead = Array.Empty<Vector2>();
+        }
+
+        public sealed class Layout
+        {
+            public float Left, Right, Top, Ground, Column, Pitch;
+
+            /// <summary>The middle and the size of each plate, by the place of its date in the book.</summary>
+            public Vector2[] At;
+
+            public Vector2 Size;
+
+            /// <summary>By the place of its date in the book; null where it has no name at rest.</summary>
+            public Name[] Names;
+        }
+
+        public static int Week(DateTime first, DateTime at) => Mathf.Clamp((at - first).Days / 7, 0, Weeks - 1);
+
+        /// <summary>The day of the file's today, on which the first column begins.</summary>
+        public static DateTime First(MonthsBook book) => MonthsNumbers.Date(book.today);
+
+        /// <param name="top">From where the names (upright: the plates) may stand, and to where the list and the months under the plates may reach.</param>
+        public static Layout Of(MonthsBook book, Vector2 canvas, bool tall, float top, float foot, bool names = true)
+        {
+            MonthsBook.Date[] dates = book.dates;
+            DateTime first = First(book);
+            Layout l = new Layout { Left = tall ? 16 : 72, Right = canvas.x - (tall ? 16 : 72), At = new Vector2[dates.Length], Names = new Name[dates.Length] };
+            l.Column = (l.Right - l.Left) / Weeks;
+            List<int>[] stacks = new List<int>[Weeks];
+            for (int i = 0; i < Weeks; i++) stacks[i] = new List<int>();
+            // the book has them in the order of their days: the earliest is laid first, at the foot
+            for (int i = 0; i < dates.Length; i++) stacks[Week(first, dates[i].At)].Add(i);
+            int most = 1;
+            foreach (List<int> s in stacks) most = Mathf.Max(most, s.Count);
+
+            // upright the list stands under the picture, on a wide screen the names over it
+            int many = 0;
+            foreach (MonthsBook.Date d in dates) many += d.named ? 1 : 0;
+            float list = tall && names ? ((many + 1) / 2) * ListRow + 8 : 0;
+            l.Top = top;
+            l.Ground = foot - list - (tall ? 22 : 34);
+            float under = tall ? top : top + 3 * RowHigh + 10;
+            l.Pitch = Mathf.Min(tall ? 20 : 40, (l.Ground - under - 10) / (most + 0.3f));
+            l.Size = new Vector2(l.Column * (tall ? 0.84f : 0.80f), l.Pitch * 0.78f);
+            for (int w = 0; w < Weeks; w++)
+            {
+                for (int k = 0; k < stacks[w].Count; k++)
+                    l.At[stacks[w][k]] = new Vector2(l.Left + (w + 0.5f) * l.Column, l.Ground - (tall ? 5 : 8) - (k + 0.5f) * l.Pitch);
+            }
+
+            if (!names) return l;
+            if (tall)
+            {
+                float wide = 0.5f * (canvas.x - 28), y = l.Ground + 30;
+                int rows = (many + 1) / 2, n = 0;
+                for (int i = 0; i < dates.Length; i++)
+                {
+                    if (!dates[i].named) continue;
+                    l.Names[i] = new Name { Box = new Rect(14 + (n / rows) * wide, y + (n % rows) * ListRow, wide - 8, ListRow - 4) };
+                    n++;
+                }
+            }
+            else Place(book, l, canvas, stacks);
+
+            return l;
+        }
+
+        /// <summary>How high a name is, about: the day and the name run on in so wide a room.</summary>
+        public static float High(MonthsBook.Date d)
+        {
+            float letters = d.name.Length + MonthsNumbers.Day(d.day).Length - 3;
+            return Mathf.Clamp(Mathf.Ceil(letters * 0.53f * NameSize / Wide), 1, 3) * 18.5f;
+        }
+
+        /// <summary>
+        /// The names over the piles, in up to three rows: each over its plate or near it, no two on one another, no hairline through a name.
+        /// A hairline goes straight down to the top plate of a week, else down the gap beside the column and in from the side. Where there is no
+        /// room for all, the last give way.
+        /// </summary>
+        static void Place(MonthsBook book, Layout l, Vector2 canvas, List<int>[] stacks)
+        {
+            DateTime first = First(book);
+            List<int> order = new List<int>();
+            for (int i = 0; i < book.dates.Length; i++)
+            {
+                if (book.dates[i].named) order.Add(i);
+            }
+
+            Name[] placed = new Name[order.Count];
+            int tries = 0, best = -1;
+            Name[] kept = null;
+
+            bool Try(int k)
+            {
+                if (k > best)
+                {
+                    best = k;
+                    kept = (Name[])placed.Clone();
+                }
+
+                if (k == order.Count) return true;
+                int i = order[k], week = Week(first, book.dates[i].At);
+                Vector2 at = l.At[i];
+                bool highest = stacks[week][stacks[week].Count - 1] == i;
+                float high = High(book.dates[i]);
+                float[] leads = highest ? new[] { at.x } : new[] { at.x - 0.5f * l.Column, at.x + 0.5f * l.Column };
+                foreach (int row in new[] { 2, 1, 0 })
+                {
+                    float y = l.Top + row * RowHigh;
+                    foreach (float x in leads)
+                    {
+                        // the box as nearly centred over its hairline as the edges allow, else to one side
+                        foreach (float share in new[] { 0.5f, 0.3f, 0.7f, 0.1f, 0.9f, 0.04f, 0.96f })
+                        {
+                            float left = Mathf.Clamp(x - share * Wide, Edge, canvas.x - Edge - Wide);
+                            if (x < left + 4 || x > left + Wide - 4) continue;
+                            Rect box = new Rect(left, y, Wide, high);
+                            Vector2[] lead = highest
+                                ? new[] { new Vector2(x, box.yMax + 4), new Vector2(x, at.y - 0.5f * l.Size.y - 2) }
+                                : new[] { new Vector2(x, box.yMax + 4), new Vector2(x, at.y), new Vector2(at.x + Mathf.Sign(x - at.x) * (0.5f * l.Size.x + 2), at.y) };
+                            if (!Fits(box, lead, placed, k)) continue;
+                            if (++tries > 40000) return false;
+                            placed[k] = new Name { Box = box, Lead = lead };
+                            if (Try(k + 1)) return true;
+                            placed[k] = null;
+                        }
+                    }
+                }
+
+                return false;
+            }
+
+            if (Try(0)) kept = placed;
+            for (int k = 0; k < order.Count; k++) l.Names[order[k]] = kept[k];
+        }
+
+        static bool Fits(Rect box, Vector2[] lead, Name[] placed, int many)
+        {
+            Rect wider = new Rect(box.x - 7, box.y - 5, box.width + 14, box.height + 10);
+            for (int j = 0; j < many; j++)
+            {
+                Name other = placed[j];
+                if (wider.Overlaps(other.Box) || Crosses(lead, other.Box) || Crosses(other.Lead, box)) return false;
+            }
+
+            return true;
+        }
+
+        /// <summary>Whether the upright part of a hairline runs through a box.</summary>
+        public static bool Crosses(Vector2[] lead, Rect box) =>
+            lead.Length > 1 && lead[0].x > box.xMin - 5 && lead[0].x < box.xMax + 5 && lead[1].y > box.yMin && lead[0].y < box.yMax;
+    }
+}

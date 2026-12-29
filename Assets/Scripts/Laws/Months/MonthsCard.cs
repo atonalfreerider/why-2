@@ -21,6 +21,7 @@ namespace Why.Laws
         MonthsBook book;
         MonthsLayer.Road road;
         MonthsLayer.Plate plate;
+        MonthsLayer.Due due;
 
         /// <summary>The small print is asked for.</summary>
         bool more;
@@ -34,15 +35,22 @@ namespace Why.Laws
         public Card Line(MonthsBook of, MonthsLayer.Road r)
         {
             if (r != road) more = false;
-            (book, road, plate) = (of, r, null);
+            (book, road, plate, due) = (of, r, null, null);
             return new Card { Title = r.Data.name, Subtitle = r.Data.group + (of.trial ? " \u00B7 trial numbers" : ""), Text = Turned ? "" : r.Data.say, Accent = Ink(r.Tier), Whole = true, Part = this };
         }
 
         public Card Question(MonthsBook of, MonthsLayer.Plate p)
         {
             if (p != plate) more = false;
-            (book, road, plate) = (of, null, p);
+            (book, road, plate, due) = (of, null, p, null);
             return new Card { Title = MonthsNumbers.Raised(p.Data.text), Subtitle = p.Data.group + (of.trial ? " \u00B7 trial numbers" : ""), Accent = Ink(p.Tier), Whole = true, Part = this };
+        }
+
+        public Card Date(MonthsBook of, MonthsLayer.Due d)
+        {
+            if (d != due) more = false;
+            (book, road, plate, due) = (of, null, null, d);
+            return new Card { Title = d.Data.name, Subtitle = "Dates" + (of.trial ? " \u00B7 trial numbers" : ""), Accent = Ink(d.Tier), Whole = true, Part = this };
         }
 
         /// <summary>The colour of what a thing is made of, as it can be read on the dark; money is grey.</summary>
@@ -66,7 +74,7 @@ namespace Why.Laws
             Begin(card, "Six months");
             if (line == null) line = SaidRail.Block(box, "Line", Color.white);
             line.gameObject.SetActive(false);
-            float high = road != null ? OfLine(width) : plate != null ? OfQuestion(width) : 0;
+            float high = road != null ? road.Data.counted ? OfCounted(width) : OfLine(width) : plate != null ? OfQuestion(width) : due != null ? OfDate(width) : 0;
             HudKit.PlaceTopLeft(box, x, y, new Vector2(width, high));
             return high;
         }
@@ -97,11 +105,66 @@ namespace Why.Laws
                 h = Link("<color=#FFFFFF>" + MonthsNumbers.Chance(p.Data.said) + "</color>  " + MonthsNumbers.Raised(p.Data.text) + " \u203A", Usual, FrontierUi.Plain, h, width, () => FrontierState.Picked = p.Pick) + 9;
             }
 
+            h = SetFor(l.id, h, width);
             if (!more) return More("more \u203A", h);
             h = Put(l.full, Small, FrontierUi.Quiet, h + 2, width) + 6;
             h = Put("Last counted on " + MonthsNumbers.Day(l.of) + ".", Small, FrontierUi.Quiet, h, width) + 6;
             h = Source(l.source, l.url, h, width) + 4;
             return More(Less, h);
+        }
+
+        /// <summary>A line that is only counted: where it stands, how many times as much that is as a year before, and where it was read.</summary>
+        float OfCounted(float width)
+        {
+            MonthsBook.Line l = road.Data;
+            float h = Put(MonthsNumbers.Now(l), Large, FrontierUi.Bright, 0, width) + 3;
+            string yearly = MonthsNumbers.Yearly(l);
+            if (yearly != null) h = Put(yearly, Large, FrontierUi.Bright, h, width) + 3;
+            h = Put("Only counted: nothing was foretold here.", Usual, FrontierUi.Plain, h + 4, width) + 10;
+            h = SetFor(l.id, h, width);
+            h = Put("Last counted on " + MonthsNumbers.Day(l.of) + ".", Small, FrontierUi.Quiet, h, width) + 6;
+            return Source(l.source, l.url, h, width);
+        }
+
+        /// <summary>The dates that are set for a line or a question, the next first, at most two.</summary>
+        float SetFor(string id, float h, float width)
+        {
+            foreach (MonthsBook.Date d in book.SetFor(id, 2))
+            {
+                MonthsLayer.Due of = MonthsLayer.Now.DueOf(d.id);
+                if (of == null) continue;
+                h = Link("Set for it: <color=#FFFFFF>" + MonthsNumbers.DayAlone(d.day) + ", " + d.name + "</color> \u203A", Usual, FrontierUi.Plain, h, width, () => FrontierState.Picked = of.Pick) + 9;
+            }
+
+            return h;
+        }
+
+        /// <summary>A day that is set: the day in full and how sure it is, what it is, what of ours hangs on it, where it was read, and the dates on both sides.</summary>
+        float OfDate(float width)
+        {
+            MonthsBook.Date d = due.Data;
+            float h = Put(MonthsNumbers.Day(d.day), Large, FrontierUi.Bright, 0, width) + 3;
+            if (book.sure.TryGetValue(d.sure, out string sure)) h = Put(sure, Usual, FrontierUi.Quiet, h, width) + 10;
+            h = Put(d.say, Usual, FrontierUi.Plain, h, width) + (d.say.Length > 0 ? 12 : 0);
+            MonthsLayer.Plate asked = MonthsLayer.Now.PlateOf(d.hangs);
+            MonthsLayer.Road line = MonthsLayer.Now.RoadOf(d.hangs);
+            if (asked != null || line != null) h = Put("What hangs on it", Small, FrontierUi.Quiet, h, width) + 4;
+            if (asked != null)
+                h = Link("<color=#FFFFFF>" + MonthsNumbers.Chance(asked.Data.said) + "</color>  " + MonthsNumbers.Raised(asked.Data.text) + " \u203A", Usual, FrontierUi.Plain, h, width, () => FrontierState.Picked = asked.Pick) + 12;
+            else if (line != null)
+            {
+                MonthsBook.Line l = line.Data;
+                string what = l.counted ? MonthsNumbers.Now(l) : MonthsNumbers.Today(l) + ", " + MonthsNumbers.Middle(l, false) + " by " + MonthsNumbers.DayAlone(book.until);
+                h = Link("<color=#FFFFFF>" + l.name + "</color>: " + what + " \u203A", Usual, FrontierUi.Plain, h, width, () => FrontierState.Picked = line.Pick) + 12;
+            }
+
+            h = Source(d.source, d.url, h, width) + 14;
+            // the date before and the date after
+            MonthsLayer.Due before = MonthsLayer.Now.Beside(due, -1), after = MonthsLayer.Now.Beside(due, 1);
+            float foot = h;
+            if (before != due) foot = Link("\u2039 " + MonthsNumbers.DayAlone(before.Data.day), Large, FrontierUi.Plain, h, 0.5f * width, () => FrontierState.Picked = before.Pick);
+            if (after != due) foot = Mathf.Max(foot, Link(MonthsNumbers.DayAlone(after.Data.day) + " \u203A", Large, FrontierUi.Plain, h, width, () => FrontierState.Picked = after.Pick, 0.55f * width));
+            return foot;
         }
 
         /// <summary>What became of a step as large as its law makes it, and the other number that goes with that.</summary>
@@ -126,6 +189,7 @@ namespace Why.Laws
                 : a.halved.HasValue ? "With half of that line's step " + MonthsNumbers.Chance(a.halved.Value) + "." : "";
             if (of != null) h = Link("It hangs on: <color=#FFFFFF>" + of.Data.name + "</color> \u203A", Usual, FrontierUi.Plain, h, width, () => FrontierState.Picked = of.Pick) + (tells && other.Length > 0 ? 3 : 9);
             if (of != null && tells) h = Put(other, Usual, FrontierUi.Plain, h, width) + (other.Length > 0 ? 9 : 0);
+            if (tells && !Turned) h = SetFor(a.id, h, width);
             if (tells && !Turned && a.odd.Length == 0 && a.who.Length == 0) return h - 6;
             if (!more) return More("more \u203A", h);
             h = Put(a.odd, Small, FrontierUi.Quiet, h + 2, width) + 8;

@@ -185,6 +185,23 @@ namespace Why.Laws
             return ("\u00D7 " + Times(m, fine || m < 1.095f), "(" + Times(a, fine) + " to " + Times(b, fine) + ")");
         }
 
+        /// <summary>
+        /// How many times as much it is as a year before, "\u00D7 1.09 in a year": the last count by what stood a year earlier, between two
+        /// counts on its own scale. Null where no count is that old.
+        /// </summary>
+        public static string Yearly(MonthsBook.Line l)
+        {
+            float[][] p = l.points;
+            if (p.Length < 2) return null;
+            float then = p[p.Length - 1][0] - 1;
+            // the file rounds its years to a thousandth: two counts a year apart may miss one by a hair
+            if (p[0][0] > then + 0.004f) return null;
+            float before = MonthsBook.At(l, Math.Max(then, p[0][0]));
+            if (!(before > 0)) return null;
+            float f = p[p.Length - 1][1] / before;
+            return "\u00D7 " + Times(f, f < 1.35f) + " in a year";
+        }
+
         static string Times(float f, bool fine) =>
             f >= 10 ? f.ToString("0", Plain) : fine || f < 0.95f ? f.ToString("0.00", Plain) : f.ToString("0.0", Plain);
 

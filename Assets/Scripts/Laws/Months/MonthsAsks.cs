@@ -154,9 +154,10 @@ namespace Why.Laws
                 Plate p = named[i];
                 float middle = at[i] + 0.5f * Wide, foot = top + AskFoot;
                 Action open = () => FrontierState.Picked = p.Pick;
-                Word(MonthsNumbers.Raised(p.Data.text), 15, FrontierUi.Bright, new Vector2(middle, foot), new Vector2(0.5f, 0), p.Index, 3, open, Wide);
-                // pointed at it has its chance over it
-                Word("<color=#" + UiFactory.Hex(FrontierUi.Quiet) + ">" + MonthsNumbers.Chance(p.Data.said) + "</color>\n" + MonthsNumbers.Raised(p.Data.text), 15, FrontierUi.Bright, new Vector2(middle, foot), new Vector2(0.5f, 0), p.Index, 1, open, Wide);
+                // its chance stands over the words, at rest and pointed at
+                string says = "<color=#" + UiFactory.Hex(FrontierUi.Quiet) + ">" + MonthsNumbers.Chance(p.Data.said) + "</color>\n" + MonthsNumbers.Raised(p.Data.text);
+                Word(says, 15, FrontierUi.Bright, new Vector2(middle, foot), new Vector2(0.5f, 0), p.Index, 3, open, Wide);
+                Word(says, 15, FrontierUi.Bright, new Vector2(middle, foot), new Vector2(0.5f, 0), p.Index, 1, open, Wide);
                 // to the top of its plate where that lies free, else to the end that is on the way
                 float half = 0.5f * p.Size.x;
                 bool first = true;

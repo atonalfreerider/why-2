@@ -19,8 +19,14 @@ namespace Why.Tests
             foreach (MonthsBook.Line l in b.lines)
             {
                 Assert.IsTrue(b.groups.Contains(l.group), l.id + ": no group " + l.group);
-                Assert.IsTrue(b.laws.ContainsKey(l.law), l.id + ": no sentence for its law " + l.law);
                 Assert.Greater(l.points.Length, 1, l.id);
+                if (l.counted)
+                {
+                    Assert.AreEqual(0, l.eighty.Length, l.id + ": of a counted line nothing is foretold");
+                    continue;
+                }
+
+                Assert.IsTrue(b.laws.ContainsKey(l.law), l.id + ": no sentence for its law " + l.law);
                 Assert.AreEqual(2, l.half.Length, l.id);
                 Assert.AreEqual(2, l.eighty.Length, l.id);
                 Assert.IsTrue(l.eighty[0] <= l.half[0] && l.half[0] <= l.half[1] && l.half[1] <= l.eighty[1], l.id + ": the half lies in the range");
@@ -31,6 +37,77 @@ namespace Why.Tests
             Assert.AreEqual(14, b.lines.Count(l => l.glance > 0));
             foreach (MonthsBook.Ask a in b.asks) Assert.IsTrue(a.said >= 0 && a.said <= 1, a.id);
             CollectionAssert.AreEquivalent(new[] { 1, 2, 3, 4 }, b.asks.Where(a => a.matters > 0).Select(a => a.matters), "four questions have their names at rest");
+        }
+
+        [Test]
+        public void ACountedLineComesThroughAndHasNothingOfWhatMayCome()
+        {
+            const string Head = "{\"for\":\"2027-06-30\",\"today\":2026.99,\"end\":2027.494,\"groups\":[\"Robots\"],\"laws\":{},\"asks\":[],\"lines\":[";
+            const string Only = "{\"id\":\"r\",\"name\":\"R\",\"counted\":true,\"now\":8,\"middle\":9,\"eighty\":[7,9],\"past\":[[1,2,3,4]],\"points\":[[2024,2],[2025,4],[2026,8]]}";
+            MonthsBook b = MonthsBook.Load(Head + Only + "]}");
+            MonthsBook.Line l = b.lines[0];
+            Assert.AreEqual(0, l.eighty.Length + l.half.Length + l.past.Length, "no range and no marks");
+            Assert.AreEqual(0, l.middle);
+            Assert.AreEqual("\u00D7 2.0 in a year", MonthsNumbers.Yearly(l));
+            l.points = new[] { new[] { 2025.5f, 4f }, new[] { 2026f, 8f } };
+            Assert.IsNull(MonthsNumbers.Yearly(l), "no count is a year older");
+            Assert.AreEqual(10, Book.lines.Count(x => x.counted));
+        }
+
+        /// <summary>The canvas of a wide screen and of a phone, and from where to where the picture of the dates stands on them.</summary>
+        static readonly (Vector2 canvas, bool tall, float top, float foot)[] Screens = { (new Vector2(1920, 1080), false, 166, 904), (new Vector2(500, 889), true, 224, 705) };
+
+        [Test]
+        public void EveryDateHasItsPlateOverItsWeek()
+        {
+            MonthsBook b = Book;
+            Assert.Greater(b.dates.Length, 70);
+            foreach ((Vector2 canvas, bool tall, float top, float foot) in Screens)
+            {
+                MonthsCalendar.Layout l = MonthsCalendar.Of(b, canvas, tall, top, foot);
+                for (int i = 0; i < b.dates.Length; i++)
+                {
+                    Vector2 at = l.At[i];
+                    Assert.IsTrue(at.x > l.Left && at.x < l.Right && at.y < l.Ground && at.y - 0.5f * l.Size.y > l.Top - 1, b.dates[i].id + " stands outside");
+                    for (int j = 0; j < i; j++) Assert.Greater(Vector2.Distance(at, l.At[j]), Mathf.Min(l.Size.y, l.Size.x), b.dates[i].id + " lies on " + b.dates[j].id);
+                }
+            }
+        }
+
+        [Test]
+        public void NoTwoNamesAtRestLieOnOneAnother()
+        {
+            MonthsBook b = Book;
+            foreach ((Vector2 canvas, bool tall, float top, float foot) in Screens)
+            {
+                MonthsCalendar.Layout l = MonthsCalendar.Of(b, canvas, tall, top, foot);
+                for (int i = 0; i < b.dates.Length; i++)
+                {
+                    Assert.AreEqual(b.dates[i].named, l.Names[i] != null, b.dates[i].id + " (" + canvas + ")");
+                    MonthsCalendar.Name name = l.Names[i];
+                    if (name == null) continue;
+                    Assert.IsTrue(name.Box.xMin >= (tall ? 10 : 24) && name.Box.xMax <= canvas.x - (tall ? 10 : 24) && name.Box.yMax <= foot + 8, b.dates[i].id + " too near an edge");
+                    if (tall) Assert.GreaterOrEqual(name.Box.height, 44, "a target for a finger");
+                    for (int j = 0; j < b.dates.Length; j++)
+                    {
+                        if (j == i || l.Names[j] == null) continue;
+                        Assert.IsFalse(name.Box.Overlaps(l.Names[j].Box), b.dates[i].id + " on " + b.dates[j].id);
+                        Assert.IsFalse(MonthsCalendar.Crosses(name.Lead, l.Names[j].Box), b.dates[i].id + ": its hairline runs through " + b.dates[j].id);
+                    }
+                }
+            }
+        }
+
+        [Test]
+        public void EveryPageSaysItsAnswer()
+        {
+            MonthsBook b = Book;
+            foreach (string page in b.groups.Concat(new[] { "At a glance", "Dates", "Yes or no" })) Assert.IsTrue(b.titles.ContainsKey(page), page);
+            foreach (MonthsBook.Date d in b.dates)
+            {
+                Assert.IsTrue(b.sure.ContainsKey(d.sure), d.id);
+                Assert.IsTrue(d.hangs.Length == 0 || b.Of(d.hangs) != null || b.Asked(d.hangs) != null, d.id + ": nothing called " + d.hangs);
+            }
         }
 
         [Test]

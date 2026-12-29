@@ -48,6 +48,9 @@ namespace Why.Laws
             /// <summary>The best so far: it stands until it is broken, and does not climb from count to count.</summary>
             public bool record;
 
+            /// <summary>Only counted: it has its counts and where it stands, and nothing of what may come.</summary>
+            public bool counted;
+
             /// <summary>A share of something whole: it cannot climb past its ceiling.</summary>
             [JsonIgnore] public bool Ceiling => scale == "share";
 
@@ -81,6 +84,18 @@ namespace Why.Laws
             public int matters;
         }
 
+        /// <summary>A day of the half year that is set for something: an election, a report, a plant that is to be finished.</summary>
+        public sealed class Date
+        {
+            public string id = "", day = "", sure = "", name = "", made = "", say = "", hangs = "", source = "", url = "";
+
+            /// <summary>One of those whose names stand in the picture at rest.</summary>
+            public bool named;
+
+            /// <summary>The day, read from <see cref="day"/>.</summary>
+            [JsonIgnore] public DateTime At;
+        }
+
         /// <summary>The forecasts are invented, to build and to look at the picture.</summary>
         [JsonProperty("try")] public bool trial;
 
@@ -92,6 +107,11 @@ namespace Why.Laws
         public Dictionary<string, string> laws = new Dictionary<string, string>();
         public Line[] lines = Array.Empty<Line>();
         public Ask[] asks = Array.Empty<Ask>();
+
+        /// <summary>What each page says at its top, white and grey under it, by the page's word; and the dates, the earliest first, with the words for how sure each is.</summary>
+        public Dictionary<string, string[]> titles = new Dictionary<string, string[]>();
+        public Dictionary<string, string> sure = new Dictionary<string, string>();
+        public Date[] dates = Array.Empty<Date>();
 
         /// <summary>Reads the file. Null where there is none, or none that can be drawn; a line or a question that lacks what its picture needs is left out and named in the log.</summary>
         public static MonthsBook Load(string text)
@@ -106,6 +126,10 @@ namespace Why.Laws
 
             b.lines = Array.FindAll(b.lines, l => Whole(l?.id, b.Lacks(l)));
             b.asks = Array.FindAll(b.asks, a => Whole(a?.id, Lacks(a)));
+            b.titles ??= new Dictionary<string, string[]>();
+            b.sure ??= new Dictionary<string, string>();
+            b.dates = Array.FindAll(b.dates ?? Array.Empty<Date>(), d => Whole(d?.id, Lacks(d)));
+            Array.Sort(b.dates, (x, y) => x.At != y.At ? x.At.CompareTo(y.At) : string.CompareOrdinal(x.id, y.id));
             return b;
         }
 
@@ -127,12 +151,34 @@ namespace Why.Laws
             l.beside ??= "";
             l.asks ??= Array.Empty<string>();
             bool Holds(float v) => !float.IsNaN(v) && !float.IsInfinity(v) && (!l.Tens || v > 0);
-            l.past = Array.FindAll(l.past ?? Array.Empty<float[]>(), p => p != null && p.Length > 3 && Holds(p[2]) && Holds(p[3]));
-            if (l.half?.Length != 2 || l.eighty?.Length != 2) return "it has no range";
-            if (!Holds(l.now) || !Holds(l.middle) || !Array.TrueForAll(l.half, Holds) || !Array.TrueForAll(l.eighty, Holds)) return "a number of it cannot stand on its scale";
+            if (l.counted)
+            {
+                // nothing is foretold of it, whatever a file says
+                (l.half, l.eighty, l.past, l.middle) = (Array.Empty<float>(), Array.Empty<float>(), Array.Empty<float[]>(), 0);
+                l.whole = l.halved = null;
+                if (!Holds(l.now)) return "a number of it cannot stand on its scale";
+            }
+            if (!l.counted)
+            {
+                l.past = Array.FindAll(l.past ?? Array.Empty<float[]>(), p => p != null && p.Length > 3 && Holds(p[2]) && Holds(p[3]));
+                if (l.half?.Length != 2 || l.eighty?.Length != 2) return "it has no range";
+                if (!Holds(l.now) || !Holds(l.middle) || !Array.TrueForAll(l.half, Holds) || !Array.TrueForAll(l.eighty, Holds)) return "a number of it cannot stand on its scale";
+            }
             if (l.points == null || !Array.TrueForAll(l.points, p => p != null && p.Length > 1 && Holds(p[1]))) return "a count of it cannot stand on its scale";
             l.points = Array.FindAll(l.points, p => p[0] <= today + 0.001f);
             return l.points.Length == 0 ? "nothing was counted" : null;
+        }
+
+        static string Lacks(Date d)
+        {
+            if (string.IsNullOrEmpty(d?.id) || string.IsNullOrEmpty(d.name)) return "it has no name";
+            d.say ??= "";
+            d.hangs ??= "";
+            d.source ??= "";
+            d.url ??= "";
+            d.made ??= "";
+            d.sure ??= "";
+            return DateTime.TryParseExact(d.day, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out d.At) ? null : "it has no day";
         }
 
         static string Lacks(Ask a)
@@ -149,6 +195,18 @@ namespace Why.Laws
         public Line Of(string id) => Array.Find(lines, l => l.id == id);
 
         public Ask Asked(string id) => Array.Find(asks, a => a.id == id);
+
+        /// <summary>What is set for this line or question from today on, the next first, at most so many.</summary>
+        public List<Date> SetFor(string id, int most)
+        {
+            List<Date> found = new List<Date>();
+            foreach (Date d in dates)
+            {
+                if (found.Count < most && d.hangs == id) found.Add(d);
+            }
+
+            return found;
+        }
 
         /// <summary>The colour of what a thing is made of, as the facets know it: matter, life, mind; money is grey.</summary>
         public static int Tier(string made) => made == "matter" ? ClockMesh.Matter : made == "life" ? ClockMesh.Life : made == "money" ? ClockMesh.White : ClockMesh.Mind;

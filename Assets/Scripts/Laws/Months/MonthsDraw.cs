@@ -44,6 +44,9 @@ namespace Why.Laws
         /// <summary>From this many years between two counts on, what lies between them is not drawn as if it had been counted.</summary>
         const float LongUncounted = 0.8f;
 
+        /// <summary>The same for what is only counted: those counts are yearly.</summary>
+        const float YearlyUncounted = 1.2f;
+
         /// <summary>The road laid last has thin plates, where nothing was counted.</summary>
         bool thins;
 
@@ -92,7 +95,7 @@ namespace Why.Laws
                 }
 
                 if ((b - a).magnitude < shortest && c[0] < last) continue;
-                if (since > LongUncounted) Over(a, b, c[0] - since >= first);
+                if (since > (r.Data.counted ? YearlyUncounted : LongUncounted)) Over(a, b, c[0] - since >= first);
                 else Piece(a, b);
                 r.Way.Add(b);
                 a = b;

@@ -85,6 +85,8 @@ What else was left on purpose stands at the end of [S33](../orders/S33-laws-one-
 1. Ten old pictures are cut at the heads ([clock.md](clock.md), no. 22); the whole ones would have to be fetched from Wikimedia Commons, which waits for the owner's yes.
 2. Upright a stop's own picture covers part of what the words speak of at stops 5 and 37 (seen).
 3. Stop 66 speaks of all three layers and shows the blue one (seen).
+4. **26 of the 67 stops name no law** (read): for some there is none in the book, and ten pairs were left out because a second reader found them weak. `Tools/laws/along.py` holds the choice; **do:** a law with a check first, then the pair.
+5. In a headset the line "At work" only tells; its card opens on the desktop alone (read, not tried).
 
 ## The older economy scene
 

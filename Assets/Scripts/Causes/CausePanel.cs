@@ -756,13 +756,13 @@ namespace Why.Causes
         int captionAt = -1;
         readonly List<(LabelSpec spec, Rect letters, float em)> standing = new List<(LabelSpec, Rect, float)>(64);
 
-        /// <summary>Nothing else stands where the passing name does, and nothing on the screen says the same.</summary>
+        /// <summary>Nothing else stands where the passing name does (no name, year, formula, panel or mark of a law), and nothing on the screen says the same.</summary>
         bool CaptionFree()
         {
             float scale = UiFactory.CanvasScale;
             Vector2 size = caption.sizeDelta;
             Rect box = new Rect((caption.anchoredPosition - Vector2.Scale(caption.pivot, size)) * scale, size * scale);
-            if (root.Labels.Meets(box) || layer.FormulaIn(box) || MatterBodiesLayer.Covers(box)) return false;
+            if (root.Labels.Meets(box) || root.Labels.UnderHud(box) || layer.FormulaIn(box) || Meets(start, box) || MatterBodiesLayer.Covers(box)) return false;
             standing.Clear();
             root.Labels.Shown(standing);
             foreach ((LabelSpec spec, Rect _, float _) in standing)

@@ -11,7 +11,8 @@ namespace Why.Matter
     /// The powers of ten at the blades of space, as the numbers on an axis: on the rim of each how many metres things are across there, and in one gap what lies
     /// between two blades: ten times, ten times, ten times. Once the camera has come to rest the numbers look for their places together, so that they stand in one
     /// row that can be read along: as far out as there is room, off the names, the icons and the drawing of the rules, and none far from the ones beside it. Where
-    /// not all have room every second one stands, or every third: what is left out is left out evenly. A number that is pointed at is its blade.
+    /// not all have room every second one stands there, or every third, and the others in a row of their own a little further in, by turns: so each blade says how many
+    /// thousand times it is wider than its neighbour. A number that is pointed at is its blade.
     /// </summary>
     public sealed class SpaceTens
     {
@@ -100,7 +101,7 @@ namespace Why.Matter
         // the row that is being looked for: for each number, place and difference to the one before what the row costs up to there, and the difference before that
         float[] sums, sumsNext;
         sbyte[] before;
-        readonly List<int> there = new List<int>(), row = new List<int>();
+        readonly List<int> there = new List<int>(), row = new List<int>(), rest = new List<int>();
         int[] places, best;
 
         public void Prepare(GraphContext ctx, IReadOnlyList<SpaceShell> blades)
@@ -338,28 +339,67 @@ namespace Why.Matter
         }
 
         /// <summary>
-        /// The row that has the least against it (<see cref="best"/>: the place of each number, below 0 none): of all blades that can be seen, of every second or of every
-        /// third, each also without a few at the ends, where nothing is missed between two numbers.
+        /// The places of the numbers (<see cref="best"/>, below 0 none): a row as far out as it can be, and the numbers that had no room in it in a second one further in.
         /// </summary>
         bool Choose()
         {
+            for (int i = 0; i < best.Length; i++) best[i] = -1;
             // where a stop of the tour has gone close to something else, no blade is in the picture at all
-            if (there.Count == 0) return false;
+            if (there.Count == 0 || !Choose(there, Reach.Length, Mathf.Min(Fewest, there.Count))) return false;
+            rest.Clear();
+            for (int j = 0; j < there.Count; j++)
+            {
+                int i = there[j], under = j - 1, over = j + 1;
+                if (best[i] >= 0) continue;
+                while (under >= 0 && best[there[under]] < 0) under--;
+                while (over < there.Count && best[there[over]] < 0) over++;
+                bool any = false;
+                for (int k = 0; k < Places; k++)
+                {
+                    // between its neighbours, on no number that stands, and never beside the little picture of another size
+                    int n = i * Places + k;
+                    free[n] = free[n] && costs[n] < Inward * k + ByIcon && Alone(boxes[n]) && (under < 0 || Follows(there[under], best[there[under]], i, k)) &&
+                              (over >= there.Count || Follows(i, k, there[over], best[there[over]]));
+                    any |= free[n];
+                }
+
+                if (any) rest.Add(i);
+            }
+
+            if (rest.Count > 0) Choose(rest, 1, 1);
+            return true;
+        }
+
+        /// <summary>No number that has its place lies there.</summary>
+        bool Alone(Rect box)
+        {
+            foreach (int i in there)
+                if (best[i] >= 0 && boxes[i * Places + best[i]].Overlaps(box)) return false;
+
+            return true;
+        }
+
+        /// <summary>
+        /// The row that has the least against it: of all these blades, of every second or of every third, each also without a few at the ends, where nothing is missed between
+        /// two numbers.
+        /// </summary>
+        bool Choose(List<int> of, int most, int fewest)
+        {
             float least = float.MaxValue;
-            for (int every = 1; every <= Reach.Length; every++)
+            for (int every = 1; every <= most; every++)
                 for (int first = 0; first < every; first++)
                     for (int ends = 0; ends < (AtEnds + 1) * (AtEnds + 1); ends++)
                     {
                         int foot = ends / (AtEnds + 1), head = ends % (AtEnds + 1);
                         if (foot + head > AtEnds) continue;
                         row.Clear();
-                        for (int j = there.Count - 1 - first - every * head; j >= every * foot; j -= every) row.Add(there[j]);
-                        float left = LeftOut * (there.Count - row.Count);
-                        if (row.Count < Mathf.Min(Fewest, there.Count) || left >= least) continue;
-                        float cost = left + Lay(Reach[every - 1]);
+                        for (int j = of.Count - 1 - first - every * head; j >= every * foot; j -= every) row.Add(of[j]);
+                        float left = LeftOut * (of.Count - row.Count);
+                        if (row.Count < fewest || left >= least) continue;
+                        float cost = left + Lay(Reach[of == rest ? 1 : every - 1]);
                         if (cost >= least) continue;
                         least = cost;
-                        for (int i = 0; i < best.Length; i++) best[i] = -1;
+                        foreach (int i in of) best[i] = -1;
                         for (int j = 0; j < row.Count; j++) best[row[j]] = places[j];
                     }
 

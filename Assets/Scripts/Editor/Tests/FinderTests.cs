@@ -46,7 +46,7 @@ namespace Why.Tests
             Finder finder = WithLaws();
             foreach ((string word, string first) in new[]
             {
-                ("bees", "When to move on"), ("pH", "What holds the sourness"), ("Pareto", "The second city is about half"), ("tribe", "Circles of friends")
+                ("bees", "When to move on"), ("pH", "What holds the sourness"), ("Pareto", "The rich tail"), ("tribe", "Circles of friends")
             })
             {
                 Assert.AreEqual(first, Names(finder, word)[0], word);

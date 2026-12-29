@@ -101,7 +101,7 @@ namespace Why.UI
         }
 
         /// <summary>How well a word fits: from the whole name down to a part of a word.</summary>
-        const float Whole = 6, Word = 5, Known = 4.5f, Begun = 4, Further = 3, ShortBegun = 2.5f, FurtherBegun = 2, Part = 1;
+        const float Whole = 6, Word = 5, KnownFirst = 4.6f, Known = 4.5f, Begun = 4, FurtherFirst = 3.1f, Further = 3, ShortBegun = 2.5f, FurtherBegun = 2, Part = 1;
 
         /// <summary>From so many letters on a part of a word counts: fewer stand in the middle of too many ("rome" in "Andromeda").</summary>
         const int LeastPart = 5;
@@ -149,17 +149,19 @@ namespace Why.UI
         int Rank(Kind kind) => Clock ? Array.IndexOf(Past, kind) : (int)kind;
 
         /// <summary>It has the word whole.</summary>
-        static bool Has(float fit) => fit == Whole || fit == Word || fit == Known || fit == Further;
+        static bool Has(float fit) => fit == Whole || fit == Word || fit == KnownFirst || fit == Known || fit == FurtherFirst || fit == Further;
 
         static float Fit(Entry e, string q, string one, string begins)
         {
             if (e.name.Length == q.Length + 2 && e.name.Contains(q) || e.nameOne.Length == one.Length + 2 && e.nameOne.Contains(one) || e.bare == one) return Whole;
             string word = " " + one + " ";
             if (e.nameOne.Contains(word)) return Word;
-            if (q.Length > 3 && e.known.Contains(word)) return Known;
+            // "Nash: each side's choice ..." before a law that only builds on it
+            if (q.Length > 3 && e.known.Contains(word)) return e.known.StartsWith(word, StringComparison.Ordinal) ? KnownFirst : Known;
             // a short word that only begins a longer one ("war", "warm") comes after the things that have it whole
             if (Starts(e.name, e.nameOne, q, begins)) return q.Length <= 3 ? ShortBegun : Begun;
-            if (e.moreOne.Contains(word)) return Further;
+            // of two laws with "Nash equilibrium" among their words the one that is called after Nash
+            if (e.moreOne.Contains(word)) return one.IndexOf(' ') > 3 && e.known.StartsWith(" " + one.Substring(0, one.IndexOf(' ') + 1), StringComparison.Ordinal) ? FurtherFirst : Further;
             if (Starts(e.more, e.moreOne, q, begins)) return FurtherBegun;
             return q.Length >= LeastPart && (e.name.Contains(q) || e.more.Contains(q)) ? Part : 0;
         }

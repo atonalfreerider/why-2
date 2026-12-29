@@ -89,6 +89,8 @@ namespace Why.Economy.Layers
         readonly List<Rect> taken = new List<Rect>();
         /// <summary>Upright: where the heading ends.</summary>
         UI.HudBlocks heading;
+        /// <summary>How high the walker's head stands where the pose is near.</summary>
+        const float HeadTall = 2.3f;
         /// <summary>The walker caption's plate, resized whenever the walker reaches another year.</summary>
         Transform walkerPlate;
         Vector3[] path; float[] pathLength; int[] pathRecord;
@@ -131,16 +133,17 @@ namespace Why.Economy.Layers
                 float em = HillWaveLayer.EmPx(rig, e.text.transform);
                 if (em > 1e-3f && (em < TextPx || em > MostPx)) e.text.transform.localScale = Vector3.one * (e.size * Mathf.Clamp(em, TextPx, MostPx) / em);
             }
-            SetNames(rig, ladder >= .99f);
-            Walk(rig);
+            SetNames(rig, ladder >= .99f, ctx.Labels);
+            Walk(rig, ctx.Labels);
         }
 
         /// <summary>
         /// Wide, every name stands where the ladder's eye set it. Upright the frame is too narrow for that: each name, the
         /// weightiest first, takes the first place about its stone that lies inside the frame's sides, under the heading,
-        /// over the key and on no name before it; one that finds none waits until its stone is pointed at.
+        /// over the key and on no name before it; one that finds none waits until its stone is pointed at, and one that
+        /// would show through the tour's card waits too.
         /// </summary>
-        void SetNames(CameraRig rig, bool on)
+        void SetNames(CameraRig rig, bool on, LabelSystem blocks)
         {
             bool upright = ScreenLayout.IsPortrait && LandView.PresetId == "ladder";
             Camera cam = rig.Cam;
@@ -167,7 +170,7 @@ namespace Why.Economy.Layers
 
             void Set(RoadName n, bool first)
             {
-                bool stands = on;
+                bool stands = on, led = true;
                 Vector3 end = n.End;
                 n.Text.transform.localPosition = n.Home;
                 if (on && upright)
@@ -187,12 +190,26 @@ namespace Why.Economy.Layers
                         for (int i = 0; i < taken.Count && stands; i++) stands = !box.Overlaps(taken[i]);
                         if (!stands) continue;
                         taken.Add(box);
+                        // it keeps the place it waits for: the names after it stand where they stand without the card
+                        if (!first && blocks.UnderHud(box)) { stands = false; break; }
                         n.Text.transform.position = cam.ScreenToWorldPoint(new Vector3(c.x, c.y, home.z));
-                        end = n.Text.transform.localPosition;
+                        // the leader comes to the plate's edge, not through the letters to its middle
+                        Vector2 off = (Vector2)stone - c;
+                        float edge = Mathf.Min(size.x * .5f / Mathf.Max(1e-3f, Mathf.Abs(off.x)), size.y * .5f / Mathf.Max(1e-3f, Mathf.Abs(off.y)));
+                        led = edge < 1;
+                        end = content.transform.InverseTransformPoint(cam.ScreenToWorldPoint(new Vector3(c.x + off.x * edge, c.y + off.y * edge, home.z)));
                     }
                 }
+                // the road's last words wait while the walker's face passes behind them: the caption over the head says as much
+                if (stands && n.Weight < 0 && walker != null)
+                {
+                    float tall = HeadTall * walker.transform.localScale.y;
+                    Rect face = OnScreen(cam, walker.transform.position + Vector3.up * (tall * .55f), Vector2.one * tall);
+                    stands = !OnScreen(cam, n.Plate.transform.position, n.Plate.transform.lossyScale).Overlaps(face);
+                }
+
                 n.Words.enabled = n.Plate.enabled = stands;
-                n.Leader.gameObject.SetActive(stands);
+                n.Leader.gameObject.SetActive(stands && led);
                 Vector3 way = end - n.Stone;
                 n.Leader.localPosition = n.Stone;
                 n.Leader.localRotation = Quaternion.FromToRotation(Vector3.up, way);
@@ -200,7 +217,7 @@ namespace Why.Economy.Layers
             }
         }
 
-        void Walk(CameraRig rig)
+        void Walk(CameraRig rig, LabelSystem blocks)
         {
             if (walker == null || path == null) return;
             walking.Tick();
@@ -236,33 +253,37 @@ namespace Why.Economy.Layers
                         "\nnet worth " + PersonLife.Money(r.Wealth) + (r.InControl ? " · in control" : "");
                     if (walkerPlate) walkerPlate.localScale = PlateSize(walkerLabel);
                 }
-                // upright the caption steps in from the frame's sides
+                bool free = true;
+                // upright the caption steps in from the frame's sides, and past "What if?" while it stands as high (the way
+                // back is a glide over the 60 px below the button); under the tour's card it would show through
                 if (walkerPlate && ScreenLayout.IsPortrait)
                 {
                     Vector3 s = rig.Cam.WorldToScreenPoint(walkerLabel.transform.position);
-                    float per = rig.PixelsPerUnit(walkerLabel.transform.position), side = 20f * rig.Cam.pixelWidth / 1080;
-                    float half = walkerPlate.lossyScale.x * per * .5f;
-                    float step = Mathf.Max(0, side - (s.x - half)) - Mathf.Max(0, s.x + half - (rig.Cam.pixelWidth - side));
+                    float per = rig.PixelsPerUnit(walkerLabel.transform.position), unit = rig.Cam.pixelWidth / 1080f, side = 20 * unit;
+                    Vector2 half = (Vector2)walkerPlate.lossyScale * (per * .5f), chip = UI.HudBlocks.Chip + new Vector2(8, 8) * unit;
+                    float top = rig.Cam.pixelHeight - s.y - half.y;
+                    float left = Mathf.Lerp(side, Mathf.Max(side, chip.x), (chip.y + 60 * unit - top) / (60 * unit));
+                    float step = Mathf.Max(0, left - (s.x - half.x)) - Mathf.Max(0, s.x + half.x - (rig.Cam.pixelWidth - side));
                     if (s.z > 0 && per > 0) walkerLabel.transform.position += rig.Cam.transform.right * (step / per);
+                    free = !GraphRoot.Instance.TourActive || !blocks.UnderHud(new Rect(new Vector2(s.x + step, s.y) - half, 2 * half));
                 }
                 // no name lies on another: the caption keeps quiet while it would cross one of the road's names
-                bool free = true;
                 if (walkerPlate)
                 {
-                    Rect own = OnScreen(rig.Cam, walkerPlate);
-                    foreach (var n in named) if (n.Plate.gameObject.activeInHierarchy && n.Plate.enabled && OnScreen(rig.Cam, n.Plate.transform).Overlaps(own)) { free = false; break; }
+                    Rect own = OnScreen(rig.Cam, walkerPlate.position, walkerPlate.lossyScale);
+                    foreach (var n in named) if (n.Plate.gameObject.activeInHierarchy && n.Plate.enabled && OnScreen(rig.Cam, n.Plate.transform.position, n.Plate.transform.lossyScale).Overlaps(own)) { free = false; break; }
                 }
                 walkerLabel.enabled = free;
                 if (walkerPlate) walkerPlate.GetComponent<Renderer>().enabled = free;
             }
         }
 
-        /// <summary>A camera-facing plate's place and size as the camera sees them.</summary>
-        static Rect OnScreen(Camera cam, Transform plate)
+        /// <summary>The place and size of what faces the camera, a plate or the walker's head, as the camera sees them.</summary>
+        static Rect OnScreen(Camera cam, Vector3 at, Vector2 size)
         {
-            Transform eye = cam.transform; Vector3 v = plate.position - eye.position;
+            Transform eye = cam.transform; Vector3 v = at - eye.position;
             float depth = Mathf.Max(1e-3f, Vector3.Dot(v, eye.forward));
-            Vector2 size = (Vector2)plate.lossyScale / depth;
+            size /= depth;
             return new Rect(new Vector2(Vector3.Dot(v, eye.right), Vector3.Dot(v, eye.up)) / depth - size * .5f, size);
         }
 
@@ -394,7 +415,7 @@ namespace Why.Economy.Layers
             walker.transform.SetParent(content.transform, false);
             walker.transform.localPosition = path[0];
             HeadShape shape = HeadShapes.Get(HeadShapes.Anyone);
-            walkingSize = 2.3f / (shape.Top - shape.Foot);
+            walkingSize = HeadTall / (shape.Top - shape.Foot);
             walking = new Head(walker.transform, HeadShapes.Anyone, PeoplesData.Blue, 3300, "Ladder walker") { Run = .6f, MindBright = .6f };
             walking.Shown = true;
             walkingYaw = float.NaN;
@@ -492,8 +513,8 @@ namespace Why.Economy.Layers
         /// <summary>The walker's head looks where it goes, three quarters to whoever looks from the ladder's pose.</summary>
         void Turn(Vector3 going)
         {
-            float view = (ViewPresets.Get("ladder") ?? HillPresets.Person("ladder")).Pose().Yaw - EconomyStage.Land().Yaw;
-            Vector3 right = Quaternion.Euler(0, view, 0) * Vector3.right, ahead = Quaternion.Euler(0, view, 0) * Vector3.forward;
+            Quaternion view = Quaternion.Euler(0, PersonFocus.LadderYaw, 0);
+            Vector3 right = view * Vector3.right, ahead = view * Vector3.forward;
             Vector3 faces = right * (Vector3.Dot(going, right) < 0 ? -.85f : .85f) - ahead * .55f;
             float yaw = Mathf.Atan2(faces.x, faces.z) * Mathf.Rad2Deg;
             if (yaw == walkingYaw) return;

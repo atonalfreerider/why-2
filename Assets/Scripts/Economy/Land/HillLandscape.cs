@@ -63,6 +63,8 @@ namespace Why.Economy.Land
         public readonly float CrestZ, TailZ;
         /// <summary>The pool of diversified wealth above the summit, and where foreign holders' claims leave.</summary>
         public readonly Vector3 CloudCenter, Abroad;
+        /// <summary>How far to either side of their middle the stones of the top 1% stand.</summary>
+        public const float CloudReach=30;
         public float CloudY=>CloudCenter.y;
         /// <summary>The government programs' footprint: under the hillside, just behind the crest.</summary>
         public float XMin=>-24;
@@ -133,7 +135,7 @@ namespace Why.Economy.Land
                 if(Cloud[i])
                 {
                     float a=cloud++*2.399963f;
-                    People[i]=CloudCenter+new Vector3(Mathf.Cos(a)*30,Mathf.Sin(a*2)*2,Mathf.Sin(a)*20);
+                    People[i]=CloudCenter+new Vector3(Mathf.Cos(a)*CloudReach,Mathf.Sin(a*2)*2,Mathf.Sin(a)*20);
                 }
                 else seats[h].Add(i);
             }

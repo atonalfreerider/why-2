@@ -171,7 +171,7 @@ namespace Why.Economy
         {
             var f = EconomyStage.Land();
             var preset = new ViewPreset { Id = id, Title = title, Subtitle = subtitle, Key = key, FixedTarget = f.World(target), FixedYaw = f.Yaw + yaw,
-                Pitch = pitch, Distance = distance, PortraitWidth = id == "foundation" ? 275 : id == "companies" || id == "social" ? 215 : id == "y1972" ? 245 : id == "mind" ? 12 : id == "atom" || id == "dilemma" ? 24 : id == "you" ? 44 : id == "mobility" ? HillMobilityLayer.UprightWidth : id == "strategy" ? 270 : id == HillRegimeLayer.View ? 305 : id == HillPoliticsLayer.View ? 330 : id == HillPresentLayer.View || id == HillAdvantageLayer.View ? 600 : id == "landscape" ? 275 : id == "money" ? MoneyAcross : 165,
+                Pitch = pitch, Distance = distance, PortraitWidth = id == "foundation" ? 275 : id == "companies" || id == "social" || id == "society" || id == "betrayal" ? 215 : id == "y1972" ? 245 : id == "mind" ? 12 : id == "atom" || id == "dilemma" ? 24 : id == "you" ? 44 : id == "mobility" ? HillMobilityLayer.UprightWidth : id == "strategy" ? 270 : id == HillRegimeLayer.View ? 305 : id == HillPoliticsLayer.View ? 330 : id == HillPresentLayer.View || id == HillAdvantageLayer.View ? 600 : id == "landscape" ? 275 : id == "money" ? MoneyAcross : 165,
                 YaOld = DeepTime.NowYear - EconomyStyle.FirstYear, YaNew = 0, LogOffset = EconomyStyle.WindowLogOffset, Length = EconomyStyle.WindowLength,
                 RhoScale = EconomyStyle.RhoScale, YScale = EconomyStyle.YScale };
             // upright there is no panel beside the land: it stands in the middle, and above the panel folded at the foot
@@ -184,6 +184,8 @@ namespace Why.Economy
             }
             // upright 1972's land stands right of the middle: the latest crest's outline reaches out to the left
             else if (id == "y1972") preset.PortraitTarget = f.World(target + new Vector3(38, 0, 14));
+            // upright the season's panel lies over the foot of the encounters: the pair that is named, at the near corner, stands above it
+            else if (id == "society" || id == "betrayal") preset.PortraitTarget = f.World(target + new Vector3(-16, -18, 12));
             else if (id == "strategy") preset.PortraitTarget = f.World(new Vector3(128, -44, HillLandscape.Z(EconomyState.Year) - 8));
             else if (id == HillRegimeLayer.View)
             {
@@ -231,9 +233,6 @@ namespace Why.Economy
             }
         }
 
-        /// <summary>The viewer's own place (keyless "you" view), posed on where <see cref="YouFocus"/> last placed them:
-        /// from the future, in front of the crest and a little to the valley side, so the ruler of possible futures stands
-        /// beside the viewer on screen and the road of lives (which ends at the crest) stays out of the way.</summary>
         /// <summary>The height the money view looks at, and the land units its upright frame holds across
         /// (<see cref="HillMoneyLayer"/> stands its chart by them).</summary>
         public const float MoneyAim = 26, MoneyAcross = 165;
@@ -241,6 +240,9 @@ namespace Why.Economy
         /// <summary>How high the "you" picture with its words stands on a screen 1080 wide at the view's own distance.</summary>
         const float YouPictureHigh = 640;
 
+        /// <summary>The viewer's own place (keyless "you" view), posed on where <see cref="YouFocus"/> last placed them:
+        /// from the future, in front of the crest and a little to the valley side, so the ruler of possible futures stands
+        /// beside the viewer on screen and the road of lives (which ends at the crest) stays out of the way.</summary>
         public static ViewPreset You()
         {
             Vector3 place = YouFocus.Ready ? YouFocus.Place : new Vector3(60, 14, HillLandscape.Z(EconomyState.Year) - 6);

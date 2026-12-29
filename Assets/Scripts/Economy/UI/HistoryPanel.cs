@@ -31,8 +31,9 @@ namespace Why.Economy.UI
         };
 
         GraphRoot root;
-        RectTransform panel;
-        TextMeshProUGUI reading, method;
+        /// <summary>The panel, and the rows of its buttons.</summary>
+        RectTransform panel, rows;
+        TextMeshProUGUI reading, method, note, hint;
         readonly List<(Image background, TextMeshProUGUI label, string id)> stories = new List<(Image, TextMeshProUGUI, string)>();
         Image openBack; TextMeshProUGUI openLabel;
         bool dirty = true, made;
@@ -46,8 +47,9 @@ namespace Why.Economy.UI
             panel.anchoredPosition = new Vector2(-18, -176); panel.sizeDelta = new Vector2(Width, Height);
             HudBlocks.Register(panel);
             var title = Text("Title", 15, 12, 10, Width - 24, 22); title.text = "<b>ADVANTAGE THROUGH HISTORY</b>";
-            var note = Text("Note", 10.5f, 12, 32, Width - 24, 44); note.textWrappingMode = TextWrappingModes.Normal; note.color = new Color(.7f, .76f, .84f);
+            note = Text("Note", 10.5f, 12, 32, Width - 24, 44); note.textWrappingMode = TextWrappingModes.Normal; note.color = new Color(.7f, .76f, .84f);
             note.text = "Each actor is a tube through time, as thick as what it measured then. Open a moment to see the actors side by side, each advantage a ring walled by its sources.";
+            rows = UiFactory.Rect(panel, "Rows");
             reading = Text("Reading", 11, 12, 168, Width - 24, Height - 168 - 70); reading.textWrappingMode = TextWrappingModes.Normal; reading.overflowMode = TextOverflowModes.Ellipsis;
             method = Text("Method", 9, 12, Height - 64, Width - 24, 58); method.textWrappingMode = TextWrappingModes.Normal; method.color = new Color(.62f, .67f, .74f);
             method.text = "Every number is a fact whose quote was found on its cited page. Sizes are the cube root of a measure: a thousand under arms, at work or in orders draws as a hundred thousand civilians; money of 1775-1815 at £1 = 24 livres (assumed). Walls: Jev's judgments, 0-4.";
@@ -57,7 +59,8 @@ namespace Why.Economy.UI
             HillHistoryLayer.Changed += OnChanged;
         }
 
-        /// <summary>Upright the panel waits above the key, folded to its buttons and a few lines, until asked for all.</summary>
+        /// <summary>Upright the panel waits above the key, folded to its title, its buttons and a few lines, until asked for all:
+        /// what it says besides, the heading says too.</summary>
         bool more;
         RectTransform canvasRect, moreButton;
         TextMeshProUGUI moreLabel;
@@ -75,25 +78,25 @@ namespace Why.Economy.UI
             for (int i = 0; i < list.Length; i++)
             {
                 var (id, label) = list[i];
-                var b = UiFactory.Button(panel, "Story " + id, label, 10.5f, () => HillHistoryLayer.ShowStory(id));
+                var b = UiFactory.Button(rows, "Story " + id, label, 10.5f, () => HillHistoryLayer.ShowStory(id));
                 Place((RectTransform)b.transform, 12 + i * (half + 4), 80, half, 24);
                 stories.Add(((Image)b.targetGraphic, b.GetComponentInChildren<TextMeshProUGUI>(), id));
             }
 
             float w = (Width - 24 - 3 * 4) / 4;
-            var prev = UiFactory.Button(panel, "Previous", "< Moment", 10.5f, () => HillHistoryLayer.Step(-1));
+            var prev = UiFactory.Button(rows, "Previous", "< Moment", 10.5f, () => HillHistoryLayer.Step(-1));
             Place((RectTransform)prev.transform, 12, 110, w, 24);
-            var next = UiFactory.Button(panel, "Next", "Moment >", 10.5f, () => HillHistoryLayer.Step(1));
+            var next = UiFactory.Button(rows, "Next", "Moment >", 10.5f, () => HillHistoryLayer.Step(1));
             Place((RectTransform)next.transform, 12 + (w + 4), 110, w, 24);
-            var open = UiFactory.Button(panel, "Open", "Open", 10.5f, () => HillHistoryLayer.Explode(!HillHistoryLayer.Exploded));
+            var open = UiFactory.Button(rows, "Open", "Open", 10.5f, () => HillHistoryLayer.Explode(!HillHistoryLayer.Exploded));
             Place((RectTransform)open.transform, 12 + 2 * (w + 4), 110, w, 24);
             openBack = (Image)open.targetGraphic; openLabel = open.GetComponentInChildren<TextMeshProUGUI>();
-            var play = UiFactory.Button(panel, "Play", "Play the story", 10.5f, () =>
+            var play = UiFactory.Button(rows, "Play", "Play the story", 10.5f, () =>
             {
                 if (DirectorMode.Current != null && Walkthroughs.TryGetValue(HillHistoryLayer.StoryId, out string path)) DirectorMode.Current.StartStory(path);
             });
             Place((RectTransform)play.transform, 12 + 3 * (w + 4), 110, w, 24);
-            var hint = Text("Hint", 9.5f, 12, 140, Width - 24, 22); hint.color = new Color(.62f, .67f, .74f);
+            hint = Text("Hint", 9.5f, 12, 140, Width - 24, 22); hint.color = new Color(.62f, .67f, .74f);
             hint.text = "The story is narrated; every portrait is free-licensed, its credit under it.";
         }
 
@@ -107,6 +110,7 @@ namespace Why.Economy.UI
             if (!made) Make();
             Vector2 canvas = UiFactory.CanvasSize;
             bool portrait = ScreenLayout.IsPortrait, small = portrait && !more;
+            float from = small ? 98 : 168;   // where the reading begins
             if (portrait)
             {
                 float bottom = 8;
@@ -117,7 +121,7 @@ namespace Why.Economy.UI
                     if (!f.Legend.IsEmpty) bottom = Mathf.Max(bottom, f.Canvas.y - f.Legend.Y + f.Gap);
                 }
                 panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, 0); panel.anchoredPosition = new Vector2(0, bottom);
-                panel.sizeDelta = new Vector2(Mathf.Min(Width, canvas.x - 16), small ? 168 + 82 : Mathf.Min(Height, canvas.y * .7f));
+                panel.sizeDelta = new Vector2(Mathf.Min(Width, canvas.x - 16), small ? from + 82 : Mathf.Min(Height, canvas.y * .7f));
                 panel.GetComponent<Image>().color = new Color(.02f, .03f, .05f, 1);
             }
             else { float top = EconomyUiLayout.SideColumnTop; panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(1, 1); panel.anchoredPosition = new Vector2(-18, -top); panel.sizeDelta = new Vector2(Width, Mathf.Min(Height, canvas.y - top - 54)); }
@@ -125,11 +129,14 @@ namespace Why.Economy.UI
             float inner = size.x - 24;
             moreButton.gameObject.SetActive(portrait);
             moreLabel.text = more ? "Show less" : "Show all the numbers";
+            note.gameObject.SetActive(!small);
+            hint.gameObject.SetActive(!small);
+            Place(rows, 0, small ? -44 : 0, Width, 134);
             method.gameObject.SetActive(!small);
             reading.maxVisibleLines = small ? 3 : int.MaxValue;
-            Place(reading.rectTransform, 12, 168, inner, small ? 46 : Mathf.Max(60, size.y - 168 - 70 - (portrait ? 30 : 0)));
+            Place(reading.rectTransform, 12, from, inner, small ? 46 : Mathf.Max(60, size.y - from - 70 - (portrait ? 30 : 0)));
             Place(method.rectTransform, 12, size.y - 64 - (portrait ? 30 : 0), inner, 58);
-            if (portrait) Place(moreButton, 12, small ? 168 + 50 : size.y - 28, inner, 22);
+            if (portrait) Place(moreButton, 12, small ? from + 50 : size.y - 28, inner, 22);
             if (!dirty) return;
             dirty = false;
             foreach (var (background, label, id) in stories)

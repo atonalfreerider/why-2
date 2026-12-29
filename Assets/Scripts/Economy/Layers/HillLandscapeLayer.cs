@@ -526,14 +526,16 @@ namespace Why.Economy.Layers
                     capital.transform.localPosition=Current.CloudCenter+Vector3.up*8;
                     capital.transform.rotation=rig.Cam.transform.rotation;
                     capital.transform.localScale=Vector3.one*Mathf.Max(.45f,Vector3.Distance(rig.Cam.transform.position,capital.transform.position)*.005f);
-                    // upright the clouds stand high: their name steps down from under the heading and the "What if?" button (the
-                    // tour has put both aside)
+                    // upright the stones are near each other: over them the name lay under one, so it stands at their right,
+                    // where the "What if?" button is not
+                    if (ScreenLayout.IsPortrait) capital.transform.position += rig.Cam.transform.right * (HillLandscape.CloudReach + capitalSize.x * .55f * capital.transform.lossyScale.x);
+                    // and the clouds stand high: it steps down from under the heading (which the tour puts aside)
                     if (ScreenLayout.IsPortrait && !GraphRoot.Instance.TourActive)
                     {
                         heading ??= new UI.HudBlocks(GraphRoot.Instance);
                         Vector3 at = capital.transform.position;
                         float pixels = rig.PixelsPerUnit(at), half = (capital.preferredHeight + .24f * 2.4f) * .5f * capital.transform.lossyScale.y * pixels;
-                        float over = Mathf.Max(heading.HeadingFoot, UI.HudBlocks.Chip.y) + 12 - (Screen.height - rig.Cam.WorldToScreenPoint(at).y - half);
+                        float over = heading.HeadingFoot + 12 - (Screen.height - rig.Cam.WorldToScreenPoint(at).y - half);
                         if (over > 0 && pixels > 0) capital.transform.position -= rig.Cam.transform.up * (over / pixels);
                     }
                 }

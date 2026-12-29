@@ -234,6 +234,10 @@ namespace Why.Economy.Layers
                 float bright = Mathf.Lerp(1, .5f, Mathf.InverseLerp(z, land.TailZ, near)), y = top, whole = 0;
                 for (int k = 0; k < 4; k++) whole += share[k] * DepthPerShare;
                 float receipts = top - row.receipts * DepthPerShare;
+                // its top, seen beside the land, which was narrower then
+                Color lid = StratumColor[0] * (bright * .7f);
+                lid.a = 1;
+                cut.Quad(new Vector3(x0, top, near), new Vector3(x1, top, near), new Vector3(x1, top, far), new Vector3(x0, top, far), lid, .5f);
                 for (int k = 0; k < 4; k++)
                 {
                     float low = y - share[k] * DepthPerShare;

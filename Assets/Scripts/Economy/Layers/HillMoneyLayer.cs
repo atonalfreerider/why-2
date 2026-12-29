@@ -154,7 +154,7 @@ namespace Why.Economy.Layers
             // the view's upright pose holds this many land units across, so this many screen pixels show one
             float unit = Screen.width / HillPresets.MoneyAcross;
             // up to the highest rate drawn, the strip below and the names and title above
-            float high = 17 * PerPercent + Floor - StripBottom, words = 23;
+            float high = 17 * PerPercent + Floor - StripBottom, words = 32;
             tall = Mathf.Clamp(((builtRoom.y - builtRoom.x - 24) / unit - words) / high, 1, 2.2f);
             float middle = (builtRoom.x + builtRoom.y) * .5f;
             // during the tour the camera stands the whole picture higher, clear of the card (DirectorMode)
@@ -184,9 +184,9 @@ namespace Why.Economy.Layers
             var marks = new MarkMeshes(PosePxPerUnit); var packets = new PacketMeshBuilder(8);
             builtRoom = room; Stand();
             float Y(float percent) => floor + percent * PerPercent * tall;
-            // the scale: a rule every 5 percent along the whole wake, and the years every decade
+            // the scale: a rule every 5 percent along the whole wake (upright none behind the names), and the years every decade
             float z0 = HillLandscape.Z(1947), z1 = HillLandscape.Z(last);
-            for (int pct = 0; pct <= 20; pct += 5)
+            for (int pct = 0; pct <= (Upright ? 15 : 20); pct += 5)
             {
                 b.AddSegment(new Vector3(x, Y(pct), z0), new Vector3(x, Y(pct), z1), WithAlpha(Steel, pct == 0 ? .5f : .18f), pct == 0 ? 1.4f : .8f, 0, EconomyEmphasis.Id(Part.Chart), 1);
                 if (!Upright) Label(pct + "%", new Vector3(x, Y(pct), z0 - 4), .45f, WithAlpha(Steel, .8f));
@@ -201,8 +201,8 @@ namespace Why.Economy.Layers
             if (Upright)
             {
                 // the four names stand above the highest rate, the title above them
-                Label(string.Join("\n", legend), new Vector3(x, Y(17) + 9, z0 + 2), 1.4f, White, TextAlignmentOptions.Left);
-                head = Y(17) + 21;
+                Label(string.Join("\n", legend), new Vector3(x, Y(17) + 13, z0 + 2), 1.4f, White, TextAlignmentOptions.Left);
+                head = Y(17) + 29.5f;
                 Label("<b>THE PRICE OF MONEY, AND TRADE</b>", new Vector3(x, head, (z0 + z1) * .5f), 1.8f, White);
             }
             else

@@ -240,7 +240,7 @@ namespace Why.Economy.Layers
                     Text = "<b>" + ranked[k].who + "</b>\n≈ " + (v.lines * Mobility.PeoplePerLine / 1e6).ToString("0.0", LandFacts.Ci) +
                         " million adults " + (ranked[k].way == 0 ? "climbed" : "fell"),
                     At = mid, Part = "mobility.drift", Rank = 2000 - k, OnTop = true, Color = EconomyStyle.Roles.Encoded(Color.Lerp(ink, White, .45f)),
-                    Plate = EconomyStyle.Roles.Encoded(EconomyStyle.Roles.InkBacking), PixelOffset = new Vector2(0, ScreenLayout.IsPortrait ? 56 : 116),
+                    Plate = EconomyStyle.Roles.Encoded(EconomyStyle.Roles.InkBacking), PixelOffset = new Vector2(0, ScreenLayout.IsPortrait ? 56 : 116), Edge = 20,
                     // clear of its own road, which is broad
                     Fallbacks = new[] { new Vector2(0, 144), new Vector2(0, 172) },
                 });
@@ -337,22 +337,27 @@ namespace Why.Economy.Layers
         }
         static float Tall() => 1080f * Screen.height / Mathf.Max(1, Screen.width);
 
-        /// <summary>The line of a rung's words, in the screen's pixels: the top fifth first; its stack stands 62 px under it.</summary>
-        static float LineAt(int q) => 470 + (Mobility.Quintiles - 1 - q) * 132;
+        /// <summary>The line of a rung's words, in the screen's pixels: the top fifth first; the middle of its stack stands
+        /// 44 px under it.</summary>
+        static float LineAt(int q) => 439 + (Mobility.Quintiles - 1 - q) * 91;
 
-        /// <summary>Sets the form's head and size: its rows run from 350 to 1490 and its sides 460 from the middle.</summary>
+        /// <summary>Sets the form's head and size: its rows run from 350 to 1205; its title and the top rung's words, 330 to
+        /// either side of the middle, end 108 under its head, where the streams begin, which are wider.</summary>
         void Stand()
         {
-            const float High = 1140, HalfWide = 460;
-            if (builtCard > 0) { ceiling = 30; fit = Mathf.Min(1, (builtCard - 20 - ceiling) / High); return; }
+            const float High = 855, Words = 108, HalfWords = 330;
+            // (the eye looks down on the form a little: near the top of the screen it comes out some 20 px higher than set)
+            if (builtCard > 0) { ceiling = 38; fit = Mathf.Min(1, (builtCard - 8 - ceiling) / High); return; }
             float k = 1080f / Mathf.Max(1, Screen.width);
             // until the panel has told where it stands: where it stands on a screen 1080 x 1920
             float head = builtRoom.w > 0 ? builtRoom.x * k + 10 : 360, floor = builtRoom.w > 0 ? builtRoom.w * k - 16 : builtTall - 780;
-            float under = Mathf.Max(head, builtRoom.y * k + 10);
-            // beside the "What if?" button where the form is narrow enough to pass it, else under it: whichever leaves it larger
-            float passing = Mathf.Min((540 - builtRoom.z * k - 8) / HalfWide, (floor - head) / High), below = Mathf.Min(1, (floor - under) / High);
-            ceiling = passing > below ? head : under;
-            fit = Mathf.Max(passing, below);
+            float button = builtRoom.y * k, under = Mathf.Max(head, button + 10);
+            // the whole of it under the "What if?" button, or the words of its head beside the button and the streams under it:
+            // whichever leaves it larger
+            float below = Mathf.Min(1, (floor - under) / High);
+            float beside = Mathf.Min((540 - builtRoom.z * k - 8) / HalfWords, Mathf.Min((floor - head) / High, (floor - button - 4) / (High - Words)));
+            fit = Mathf.Max(below, Mathf.Min(1, beside));
+            ceiling = below >= fit ? under : Mathf.Max(head, button + 4 - Words * fit);
         }
 
         /// <summary>The same ladder for a tall screen, with fewer words at more than twice the size: the streams over the whole
@@ -371,8 +376,8 @@ namespace Why.Economy.Layers
             double In(int c) { double s = 0; for (int a = 0; a < Q; a++) s += moves[a, c]; return s; }
             double counted = 0, cell = 1, biggest = 1; foreach (double v in moves) { counted += v; cell = Math.Max(cell, v); }
             for (int q = 0; q < Q; q++) biggest = Math.Max(biggest, Math.Max(Out(q), In(q)));
-            float perPerson = 76 * fit * Px / (float)biggest;
-            float Y(int q) => Spot(zc, 0, LineAt(q) + 62).y;
+            float perPerson = 50 * fit * Px / (float)biggest;
+            float Y(int q) => Spot(zc, 0, LineAt(q) + 44).y;
             var outTop = new float[Q]; var inTop = new float[Q];
             for (int q = 0; q < Q; q++) { outTop[q] = Y(q) + (float)Out(q) * perPerson * .5f; inTop[q] = Y(q) + (float)In(q) * perPerson * .5f; }
             Streams(fill, edges, moves, perPerson, cell, outTop, inTop, z0, z1);
@@ -386,21 +391,23 @@ namespace Why.Economy.Layers
                 double total = Out(q), stay = total > 0 ? moves[q, q] / total : 0, climbed = 0, fell = 0;
                 for (int c = 0; c < Q; c++) { if (c > q) climbed += moves[q, c] / total; if (c < q) fell += moves[q, c] / total; }
                 double tax = all || q > 0 && q < Q - 1 ? double.NaN : Recorded("treasury2007Table2", q == 0 ? "bottomStay" : "topStay");
+                // the tour's words speak of the dots by these rungs, which the wide form plots: here they lead the two figures
+                bool dots = builtCard > 0 && !double.IsNaN(tax);
                 string line = "<b>" + Mobility.QuintileNames[q].ToUpperInvariant() + "</b>  " + (q < Q - 1 ? "climbed " + LandFacts.Percent(climbed) + " · " : "") +
-                    "stayed " + LandFacts.Percent(stay) + (double.IsNaN(tax) ? "" : " <color=#9AA6BC>(tax records " + LandFacts.Percent(tax) + ")</color>") +
+                    "stayed " + (dots ? "● " : "") + LandFacts.Percent(stay) + (double.IsNaN(tax) ? "" : " <color=#9AA6BC>(" + (dots ? "○ " : "") + "tax records " + LandFacts.Percent(tax) + ")</color>") +
                     (q > 0 ? " · fell " + LandFacts.Percent(fell) : "");
                 Words(line, Spot(zc, 540, LineAt(q), .3f), 27, ink, TextAlignmentOptions.Center, content.transform, .92f);
                 var rung = all ? m.Rungs[q] : m.PanelRungs[q];
                 details[q] = Detail(m, all, q, rung, zc);
             }
             Words("<b>" + (counted / 1e6).ToString("0", LandFacts.Ci) + "M SIMULATED ADULTS</b>" + (all ? "" : " aged 25+ in " + m.From) +
-                  "\nof those on each rung in " + m.From + ":", Spot(zc, 540, 392, .3f), 27, White, TextAlignmentOptions.Center, content.transform, .9f);
-            Words("<b>" + m.From + "</b>", Spot(zc, 90, 1118, .3f), 28, Ice, TextAlignmentOptions.Left, content.transform, 0);
-            Words("<b>" + m.Year + "</b>", Spot(zc, 990, 1118, .3f), 28, Ice, TextAlignmentOptions.Right, content.transform, 0);
+                  "\nof those on each rung in " + m.From + ":", Spot(zc, 540, 383, .3f), 27, White, TextAlignmentOptions.Center, content.transform, .9f);
+            Words("<b>" + m.From + "</b>", Spot(zc, 90, 890, .3f), 28, Ice, TextAlignmentOptions.Left, content.transform, 0);
+            Words("<b>" + m.Year + "</b>", Spot(zc, 990, 890, .3f), 28, Ice, TextAlignmentOptions.Right, content.transform, 0);
             causes = new GameObject("Mobility causes"); causes.transform.SetParent(content.transform, false);
-            Beneath(m, true, zc, 1160);
-            float last = Beneath(m, false, zc, 1312);
-            Words("× as often as all adults 25-54 · associations, not causes", Spot(zc, 540, last + 10, .3f), 24, Color.Lerp(Steel, White, .55f),
+            Beneath(m, true, zc, 924);
+            float last = Beneath(m, false, zc, 1058);
+            Words("× as often as all adults 25-54 · associations, not causes", Spot(zc, 540, last, .3f), 24, Color.Lerp(Steel, White, .55f),
                 TextAlignmentOptions.Center, causes.transform, .9f);
             Surface(fill, Part.Ribbons);
             Lines(edges, Part.Ribbons, true);
@@ -410,7 +417,7 @@ namespace Why.Economy.Layers
         }
 
         /// <summary>The three events that came most with the climbs or the falls, one to a line, a bar as long as each one's
-        /// lift; returns the screen's pixel under the last line.</summary>
+        /// lift; returns the screen's pixel of the line after the last.</summary>
         float Beneath(Mobility m, bool up, float zc, float top)
         {
             var list = m.Leading(up, 1.3, .04, 3);
@@ -420,16 +427,17 @@ namespace Why.Economy.Layers
             double moved = (up ? m.PrimeUp : m.PrimeDown) / (double)Math.Max(1, m.PrimeLines);
             Words((up ? "<b>WHAT CAME WITH THE CLIMBS</b> · " : "<b>WHAT CAME WITH THE FALLS</b> · ") + LandFacts.Percent(moved) + " of adults 25-54",
                 Spot(zc, 540, top, .3f), 25, Color.Lerp(c, White, .35f), TextAlignmentOptions.Center, causes.transform, .9f);
-            float y = top + 38;
+            const float Row = 33;
+            float y = top + Row;
             foreach (var cause in list)
             {
                 float lift = (float)m.Lift(cause, up), share = (float)m.ShareWith(cause, up);
                 b.AddSegment(Spot(zc, 90, y), Spot(zc, 90 + 55 * lift, y), WithAlpha(c, .9f), 9, 0, Id(Part.Ladder));
                 Words("×" + lift.ToString("0.0", LandFacts.Ci) + " " + Mobility.CauseNames[(int)cause] + " · " + LandFacts.Percent(share) + (up ? " of those who climbed" : " of those who fell"),
                     Spot(zc, 300, y, .3f), 27, Color.Lerp(c, White, .5f), TextAlignmentOptions.Left, causes.transform, .9f);
-                y += 37;
+                y += Row;
             }
-            if (list.Count == 0) { Words("no event stands out", Spot(zc, 540, y, .3f), 27, Steel, TextAlignmentOptions.Center, causes.transform, .9f); y += 37; }
+            if (list.Count == 0) { Words("no event stands out", Spot(zc, 540, y, .3f), 27, Steel, TextAlignmentOptions.Center, causes.transform, .9f); y += Row; }
             Lines(b, Part.Ladder, false);
             renderers[renderers.Count - 1].renderer.transform.SetParent(causes.transform, false);
             return y;
@@ -445,13 +453,13 @@ namespace Why.Economy.Layers
             string Pct(double v) => double.IsNaN(v) ? "n/a" : LandFacts.Percent(v);
             void Against(string what, int from, int to, string key)
             {
-                text += "\n\n<b>" + what + "</b>\nmodel " + Pct(m.PanelShare(from, to)) + " · tax records " + Pct(Recorded("treasury2007Table2", key)) +
-                    "\nsurvey " + Pct(Recorded("psidHungerford1990s", key)) + " · all adults " + Pct(m.Share(from, to));
+                text += "\n<b>" + what + "</b>\nmodel " + Pct(m.PanelShare(from, to)) + " · tax records " + Pct(Recorded("treasury2007Table2", key)) +
+                    " · survey " + Pct(Recorded("psidHungerford1990s", key)) + " · all adults " + Pct(m.Share(from, to));
             }
             if (q == Mobility.Quintiles - 1) Against("STAYED IN THE TOP FIFTH", 4, 4, "topStay");
             if (q == 0) { Against("STAYED IN THE BOTTOM FIFTH", 0, 0, "bottomStay"); Against("ROSE FROM BOTTOM TO TOP", 0, 4, "bottomToTop"); }
             var group = new GameObject("Mobility rung"); group.transform.SetParent(content.transform, false);
-            TextMeshPro t = Words(text, Spot(zc, 540, 1160, .5f), 27, White, TextAlignmentOptions.Top, group.transform, 1);
+            TextMeshPro t = Words(text, Spot(zc, 540, 908, .5f), 27, White, TextAlignmentOptions.Top, group.transform, 1);
             t.rectTransform.pivot = new Vector2(.5f, 1);
             // the plate hangs from the text's top, as the text does
             var plate = t.transform.GetChild(0); plate.localPosition = new Vector3(0, -plate.localScale.y * .5f + .6f, 0);
@@ -481,8 +489,8 @@ namespace Why.Economy.Layers
                 float zc = Middle(Shown.From, Shown.Year);
                 for (int q = 0; q < Mobility.Quintiles && at < 0; q++)
                 {
-                    Vector3 middle = rig.Cam.WorldToScreenPoint(frame.World(Spot(zc, 540, LineAt(q) + 36)));
-                    Vector3 edge = rig.Cam.WorldToScreenPoint(frame.World(Spot(zc, 540, LineAt(q) + 102)));
+                    Vector3 middle = rig.Cam.WorldToScreenPoint(frame.World(Spot(zc, 540, LineAt(q) + 27)));
+                    Vector3 edge = rig.Cam.WorldToScreenPoint(frame.World(Spot(zc, 540, LineAt(q) + 72)));
                     if (Mathf.Abs(PointerInput.Position.y - middle.y) <= Mathf.Abs(edge.y - middle.y)) at = q;
                 }
             }

@@ -109,7 +109,8 @@ namespace Why.Economy.Layers
         void LateUpdate()
         {
             if (eye != null && caption != null && caption.gameObject.activeSelf)
-                HillActivityLayer.Stand(caption, eye, .77f, .52f, .76f, CaptionDistance);
+                // the tour stands an upright picture higher: there the words stand higher with it
+                HillActivityLayer.Stand(caption, eye, .77f, .52f, GraphRoot.Instance.TourActive ? .9f : .74f, CaptionDistance);
         }
 
         /// <summary>The names on the rings, and the pointed or explored industry's words; set only when they change.</summary>
@@ -156,6 +157,7 @@ namespace Why.Economy.Layers
             OnTop = true,
             Plate = Roles.Encoded(Roles.InkBacking),
             PixelOffset = new Vector2(0, 14),
+            Edge = 20,
             // over or under its ring, else beside it, so that it lies on no neighbour's
             Fallbacks = new[] { new Vector2(0, 36), new Vector2(0, -40), new Vector2(Beside(b.Owners), 0), new Vector2(-Beside(b.Owners), 0), new Vector2(0, 58), new Vector2(0, -62) }
         };

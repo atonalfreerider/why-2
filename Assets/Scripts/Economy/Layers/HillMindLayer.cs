@@ -68,7 +68,7 @@ namespace Why.Economy.Layers
             Saved = new[] { P(815, 560), P(808, 700), P(840, 790), P(940, 800), P(975, 824) },
             Borrowed = new[] { P(1940, 900), P(1700, 900), P(1500, 900), P(1270, 780), P(1070, 700) },
             Owes = P(850, 952), Owns = P(975, 952), PlateWide = 98, Unit = P(948, 975), OwesWord = P(789, 934), OwnsWord = P(1046, 934),
-            SavesAt = P(1062, 884), SpendsAt = P(1525, 940), BorrowsAt = P(1690, 852),
+            SavesAt = P(1062, 884), SpendsAt = P(1406, 940), BorrowsAt = P(1690, 852),
             Bounds = Rect.MinMaxRect(105, 160, 1865, 990)
         };
 
@@ -85,7 +85,7 @@ namespace Why.Economy.Layers
             Saved = new[] { P(430, 870), P(422, 990), P(428, 1070), P(455, 1112), P(472, 1135) },
             Borrowed = new[] { P(1095, 1215), P(980, 1215), P(860, 1200), P(720, 1040), P(630, 965) },
             Owes = P(370, 1262), Owns = P(470, 1262), PlateWide = 80, Unit = P(420, 1352), OwesWord = P(410, 1318), OwnsWord = P(430, 1318),
-            SavesAt = P(525, 1180), SpendsAt = P(922, 1300), BorrowsAt = P(955, 1180),
+            SavesAt = P(525, 1180), SpendsAt = P(802, 1300), BorrowsAt = P(955, 1180),
             Bounds = Rect.MinMaxRect(20, 430, 1060, 1370)
         };
 
@@ -314,7 +314,6 @@ namespace Why.Economy.Layers
             small.text = "reason ≈" + Of100(m.Reason) + " · the future ≈" + Of100(m.Future) + " · dreams ≈" + Of100(m.Fantasy) + ", of 100";
             Drives.Parts(m, parts);
             for (int k = 0; k < 10; k++) item[k].text = Drives.Word(k >= 5, k % 5) + " " + parts[k].ToString(CultureInfo.InvariantCulture);
-            spends.text = "Spends ≈" + Money(m, m.Spending) + " a year";
             borrows.text = m.Borrowed > 0 ? "Borrows ≈" + Money(m, m.Borrowed) : "";
             owns.text = "Owns ≈" + Money(m, m.Assets);
             owes.text = "Owes ≈" + Money(m, m.Debt);
@@ -413,7 +412,7 @@ namespace Why.Economy.Layers
             wantHead.text = "What they want";
             fearHead.text = "What they fear";
             saves = stage.Label("Saves", 23, GoldWords, TextAlignmentOptions.Left);
-            spends = stage.Label("Spends", 23, Words, TextAlignmentOptions.Center);
+            spends = stage.Label("Spends", 23, Words, TextAlignmentOptions.Left);
             borrows = stage.Label("Borrows", 23, RoseWords, TextAlignmentOptions.Center);
             owns = stage.Label("Owns", 23, GoldWords, TextAlignmentOptions.Left);
             owes = stage.Label("Owes", 23, RoseWords, TextAlignmentOptions.Right);
@@ -496,10 +495,15 @@ namespace Why.Economy.Layers
 
         void PlaceWords()
         {
-            // upright there is little room between the pile and what is spent
+            // upright there is little room between the pile and what is spent, and between that and the frame's side
             if (mind != null)
-                saves.text = mind.Saving > 0 ? (paysBack ? "Pays back" : "Saves") + (layout == Tall ? "\n≈" : " ≈") + Money(mind, mind.Saving) :
+            {
+                string about = layout == Tall ? "\n≈" : " ≈";
+                saves.text = mind.Saving > 0 ? (paysBack ? "Pays back" : "Saves") + about + Money(mind, mind.Saving) :
                     mind.Drawn > 0 ? "From savings\n≈" + Money(mind, mind.Drawn) : "";
+                spends.text = "Spends" + about + Money(mind, mind.Spending) + " a year";
+            }
+
             Put(title, layout.Title);
             Put(small, layout.Small);
             Put(what, layout.Small + new Vector2(0, 30));

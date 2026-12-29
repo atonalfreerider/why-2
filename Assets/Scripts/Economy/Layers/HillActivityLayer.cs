@@ -178,7 +178,8 @@ namespace Why.Economy.Layers
             if (eye == null || caption == null || !caption.gameObject.activeSelf) return;
             // with a group chosen it stands under the top edge, between the panels and clear of that group's roads
             bool one = EconomyState.SelectedPlayer >= 0;
-            Stand(caption, eye, one ? .56f : .715f, one ? .84f : .65f, .78f, CaptionDistance);
+            // the tour stands an upright picture higher: there its words stand over the head of the roads too
+            Stand(caption, eye, one ? .56f : .735f, one ? .84f : .65f, GraphRoot.Instance.TourActive ? .9f : .78f, CaptionDistance);
         }
 
         /// <summary>

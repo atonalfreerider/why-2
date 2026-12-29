@@ -142,6 +142,15 @@ namespace Why.Economy.Layers
                     : !social && (lod >= 2 || lod >= 1 && (l.fame > .62f || Placed.TryGetValue(l.person, out var p) && p.place > 0));
                 // outside its own view a person's name too small to read is not shown (NameMinPx)
                 if (show && l.person >= 0) show = HillWaveLayer.EmPx(rig, l.text.transform) >= NameMinPx;
+                // one under the tour's upright card would show through it
+                if (show && social && ScreenLayout.IsPortrait && GraphRoot.Instance.TourActive)
+                    foreach (var word in said)
+                    {
+                        if (word.text != l.text) continue;
+                        Transform t = l.text.transform;
+                        Vector2 size = Vector2.Scale(word.plate, t.lossyScale) * rig.PixelsPerUnit(t.position);
+                        show = !ctx.Labels.UnderHud(new Rect((Vector2)rig.Cam.WorldToScreenPoint(t.position) - size * .5f, size));
+                    }
                 l.text.gameObject.SetActive(show); if (!show) continue;
                 l.text.transform.rotation = rig.Cam.transform.rotation;
             }

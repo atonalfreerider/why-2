@@ -55,7 +55,7 @@ namespace Why
         public float FixedRange;          // Fixed labels hide while the camera target is farther than this (world units; 0 = never)
         public Color Plate;               // a plate drawn behind the text and icon (alpha 0 = none), for labels over bright marks
         public Vector2[] Fallbacks;       // further screen-space offsets, tried in order when PixelOffset's place is taken or off screen
-        public float Edge;                // the least room between its plate and the screen's left and right edge (px at 1080p)
+        public float Edge;                // the least room between its plate and the screen's sides (px at 1080p); nearer it steps inward
         public bool Undimmed;             // keeps its brightness while the tour highlights something else (a note in a mass's bloom)
         public LabelRole Role;            // a role label (spec 3.5): sized, placed and drawn as S04 asks (see LabelRole); None keeps the old ways
         public string Part;               // emphasis key ("capture.owners"): alpha from LabelSystem.PartAlpha, hidden below 0.3
@@ -251,7 +251,8 @@ namespace Why
             /// <summary>0: its own offset; k: fallback k - 1; past its fallbacks: a candidate place, its own moved by <see cref="Shift"/>.</summary>
             public int Place;
 
-            /// <summary>A candidate place's move from the label's own (screen px).</summary>
+            /// <summary>A candidate place's move from the label's own, or how far any place stepped in from the screen's side
+            /// (<see cref="Box.Inward"/>), screen px.</summary>
             public Vector2 Shift;
 
             /// <summary>Screen px per px of the label's own offsets (<see cref="UiScale"/>, or a role label's em over its size).</summary>
@@ -321,6 +322,18 @@ namespace Why
             /// </summary>
             public bool OnScreen(float x, float y, float w, float h) =>
                 !(x + Left + Margin < side || x + Left + Width - Margin > w - side || y - Height * 0.5f < 0 || y + Height * 0.5f > h);
+
+            /// <summary>
+            /// How far a label at x must step to have its room at the screen's sides: 0 where it has it, asks for none or would
+            /// step by more than half its width, away from its point.
+            /// </summary>
+            public float Inward(float x, float w)
+            {
+                if (side == 0) return 0;
+                float left = side - (x + Left + Margin), right = x + Left + Width - Margin - (w - side);
+                float step = left > 0 ? left + 0.5f : right > 0 ? -right - 0.5f : 0;
+                return Mathf.Abs(step) <= Width * 0.5f ? step : 0;
+            }
 
             public Rect Line(float x, float y) => new Rect(x + Left, y - Height * 0.5f, Width, Height);
 
@@ -1238,7 +1251,8 @@ namespace Why
 
         /// <summary>
         /// Places one label: its own offset, then its fallbacks, the first place free and with the text and icon wholly on
-        /// screen; then, for a role label, one that asks for them, or one a block that moves labels aside stood over, the four
+        /// screen; then those that stand too near the screen's side for it (<see cref="LabelSpec.Edge"/>), a step inward; then,
+        /// for a role label, one that asks for them, or one a block that moves labels aside stood over, the four
         /// candidate places (<see cref="CandidateEm"/> from its own: right, left, above, below), with a leader back to its point
         /// when it moved further than <see cref="LeaderMinPx"/> and that leader crosses no label or leader already placed.
         /// </summary>
@@ -1268,16 +1282,19 @@ namespace Why
 
             int places = 1 + (s.Fallbacks?.Length ?? 0);
             bool aside = false;
-            for (int k = 0; k < places; k++)
+            for (int k = 0; k < (s.Edge > 0 ? 2 : 1) * places; k++)
             {
-                Vector2 offset = Offset(s, k) * unit;
-                float x = sp.x + offset.x, y = sp.y + offset.y;
+                int place = k % places;
+                Vector2 offset = Offset(s, place) * unit;
+                float inward = k < places ? 0 : est.Inward(sp.x + offset.x, w);
+                if (k >= places && inward == 0) continue; // tried already
+                float x = sp.x + offset.x + inward, y = sp.y + offset.y;
                 int found = Test(s, role, x, y, est, ref tru, ref truState, w, h, out Rect line, out Rect letters);
                 if (found == Aside) aside = true;
                 if (found != Free) continue;
                 Vector2 start = default, end = default;
                 bool led = s.Led && LeaderSegment(new Vector2(sp.x, sp.y), line, out start, out end);
-                Add(s, world, k, Vector2.zero, unit, em, line, letters, fade, led, start, end, new Vector2(x, y));
+                Add(s, world, place, new Vector2(inward, 0), unit, em, line, letters, fade, led, start, end, new Vector2(x, y));
                 return true;
             }
 
@@ -1702,11 +1719,10 @@ namespace Why
                 ppu /= k;
             }
 
-            // its own offset or fallback as the layer has it now (a layer may move it between layouts), and a candidate's move
+            // its own offset or fallback as the layer has it now (a layer may move it between layouts), and its move from there
             int own = 1 + (s.Fallbacks?.Length ?? 0);
-            Vector2 pixels = Offset(s, p.Place < own ? p.Place : 0);
-            Vector3 offset = (camT.right * pixels.x + camT.up * pixels.y) * (role ? p.Unit : UiScale) / ppu;
-            if (p.Place >= own) offset += (camT.right * p.Shift.x + camT.up * p.Shift.y) / ppu;
+            Vector2 pixels = Offset(s, p.Place < own ? p.Place : 0) * (role ? p.Unit : UiScale) + p.Shift;
+            Vector3 offset = (camT.right * pixels.x + camT.up * pixels.y) / ppu;
             Transform t = slot.Tmp.transform;
             t.SetPositionAndRotation(world + offset, camT.rotation);
             float scale = (role ? p.EmPx : s.SizePx * UiScale) / ppu;
@@ -2159,7 +2175,7 @@ namespace Why
             {
                 Placed p = placed[i];
                 int own = 1 + (p.Spec.Fallbacks?.Length ?? 0);
-                into.Add((p.Spec, p.Place < own ? Offset(p.Spec, p.Place) : Offset(p.Spec, 0) + p.Shift / p.Unit));
+                into.Add((p.Spec, Offset(p.Spec, p.Place < own ? p.Place : 0) + p.Shift / p.Unit));
             }
         }
 

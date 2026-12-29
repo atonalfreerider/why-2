@@ -2101,7 +2101,7 @@ namespace Why.Economy.Layers
                             Text = "<b>" + body.Name + "</b>" + value + peText + fate, At = body.Pos + Vector3.up * ((body.BodyR > 0 ? body.BodyMax.y : body.R) + 2.5f), Role = LabelRole.Name, Part = "advantage.organs",
                             Rank = body.R + (body.Id == Selected ? 1000 : 0) + (hotChokes.Contains(body.Id) ? 500 : chokes.Contains(body.Id) ? 300 : 0), Plate = new Color(0, 0, 0, .85f),
                             // the population is packed: a name whose place is taken steps just above or below, then aside
-                            Fallbacks = NameFallbacks,
+                            Fallbacks = NameFallbacks, Edge = 20,
                         });
                         break;
                     case ContestNetwork.Kind.Owner:

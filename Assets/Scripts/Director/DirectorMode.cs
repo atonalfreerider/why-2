@@ -76,11 +76,19 @@ namespace Why.Director
         /// height), so a bottom sheet of up to ~45% of the height stays clear of them.
         /// </summary>
         const float PortraitAnchorLift = 0.16f;
-        /// <summary>The economy's views whose stops name no anchor and whose picture lay under the upright card, and how far
-        /// (normalized device y) their middle is raised, each by what brings it over the card without its top leaving the
+        /// <summary>The economy's views whose picture lay under the upright card, and how far (normalized device y) their
+        /// middle, or their stop's anchor, is raised, each by what brings it over the card without its top leaving the
         /// screen. (The mobility ladder's upright sheet fits itself over the card instead.)</summary>
         static readonly (string View, float Lift)[] UnderTheCard =
-            { ("money", .4f), ("companies", .3f), ("social", .4f), ("people", .3f), ("rivers", .12f) };
+            { ("money", .4f), ("companies", .3f), ("social", .4f), ("people", .36f), ("capture", .36f), ("rivers", .26f), ("ladder", .32f) };
+
+        /// <summary>How far an upright stop on this view is raised, <paramref name="otherwise"/> for a view not named above.</summary>
+        static float LiftOver(string view, float otherwise)
+        {
+            foreach (var under in UnderTheCard)
+                if (under.View == view) return under.Lift;
+            return otherwise;
+        }
 
         /// <summary>Portrait: views pitched at least this much (degrees) lift their anchor by sliding along the ground.</summary>
         const float LiftAlongGroundPitch = 45f;
@@ -819,15 +827,16 @@ namespace Why.Director
             // keeps to the foot)
             if (anchor == null || ScreenLayout.IsPortrait && preset.Id == "section")
             {
-                if (ScreenLayout.IsPortrait && preset.FixedTarget.HasValue && System.Array.IndexOf(OverSheet, preset.Id) >= 0) FlyAboveSheet(preset);
-                else if (step != null && ScreenLayout.IsPortrait)
-                    foreach (var under in UnderTheCard)
-                    {
-                        if (under.View != preset.Id) continue;
-                        CameraPose raised = preset.Pose();
-                        raised.Target += PortraitLift(raised, root.Rig.Cam.fieldOfView, under.Lift);
-                        root.Rig.FlyTo(raised, TransitionSeconds);
-                    }
+                if (!ScreenLayout.IsPortrait) return false;
+                float lift = step != null ? LiftOver(preset.Id, 0) : 0;
+                if (preset.FixedTarget.HasValue && System.Array.IndexOf(OverSheet, preset.Id) >= 0) FlyAboveSheet(preset);
+                else if (lift > 0)
+                {
+                    CameraPose raised = preset.Pose();
+                    raised.Target += PortraitLift(raised, root.Rig.Cam.fieldOfView, lift);
+                    root.Rig.FlyTo(raised, TransitionSeconds);
+                    aboveSheet = true;
+                }
 
                 return false;
             }
@@ -854,7 +863,13 @@ namespace Why.Director
             }
 
             Camera cam = root.Rig.Cam;
-            if (ScreenLayout.IsPortrait) pose.Target += PortraitLift(pose, cam.fieldOfView, PortraitAnchorLift);
+            if (ScreenLayout.IsPortrait)
+            {
+                float lift = LiftOver(preset.Id, PortraitAnchorLift);
+                pose.Target += PortraitLift(pose, cam.fieldOfView, lift);
+                aboveSheet = lift > PortraitAnchorLift;
+            }
+
             root.Rig.FlyTo(pose, TransitionSeconds);
 
             // the screen's aspect and canvas size, not the camera's and the canvas rect's: right after an orientation
@@ -888,7 +903,7 @@ namespace Why.Director
         /// <summary>The views whose picture stands above the card of an upright stop without an anchor, and how far up (of
         /// half the screen, from its middle): the card reaches some 45% up it, so the free part's middle is that much
         /// above the screen's.</summary>
-        static readonly string[] OverSheet = { "section", "foundation", "regimes", "landscape", "strategy", "advantage" };
+        static readonly string[] OverSheet = { "section", "foundation", "regimes", "landscape", "strategy", "advantage", "atom" };
 
         const float PortraitSheetLift = 0.45f;
 

@@ -25,7 +25,7 @@ namespace Why.Economy.UI
         const float Width = 450, Height = 860, MethodHeight = 22, ModeTop = 78, WorldsTop = 106, BarHeight = 12;
         GraphRoot root;
         RectTransform panel, methodButton, bars;
-        TextMeshProUGUI reading, detail, method, methodLabel, barLabel;
+        TextMeshProUGUI note, reading, detail, method, methodLabel, barLabel;
         HudTooltip card;
         readonly List<(Image background, TextMeshProUGUI label, string id)> worlds = new List<(Image, TextMeshProUGUI, string)>();
         readonly List<(Image background, TextMeshProUGUI label, int year)> years = new List<(Image, TextMeshProUGUI, int)>();
@@ -41,9 +41,9 @@ namespace Why.Economy.UI
         bool laidPortrait, laidMethod, laidBars, layoutDirty = true, barsWanted;
         float readingTop = 160;
         bool methodOpen;
-        /// <summary>Upright the panel waits above the key, folded to its buttons and a few lines, until asked for all.</summary>
+        /// <summary>Upright the panel waits above the key, folded to its title and buttons, until asked for all.</summary>
         bool more;
-        float folded;
+        const float FoldedHigh = 96;
         RectTransform canvasRect, moreButton;
         TextMeshProUGUI moreLabel;
         HudBlocks hud;
@@ -58,7 +58,7 @@ namespace Why.Economy.UI
             panel.anchoredPosition = new Vector2(-18, -176); panel.sizeDelta = new Vector2(Width, Height);
             HudBlocks.Register(panel);    // the hills' labels keep out from under it
             var title = Text("Title", 15, 12, 10, Width - 24, 22); title.text = "<b>THE PRESENT AS A CONTEST</b>";
-            var note = Text("Note", 10.5f, 12, 32, Width - 24, 44); note.textWrappingMode = TextWrappingModes.Normal; note.color = new Color(.7f, .76f, .84f);
+            note = Text("Note", 10.5f, 12, 32, Width - 24, 44); note.textWrappingMode = TextWrappingModes.Normal; note.color = new Color(.7f, .76f, .84f);
             note.text = "Each company is its balance sheet: equity at the core, what it owns above, what it owes below, in a dust out to its market value. Height: Jev's judged advantage (55%) and market value (45%). Gold circles: its owners.";
             reading = Text("Reading", 11, 12, readingTop, Width - 24, 300); reading.textWrappingMode = TextWrappingModes.Normal; reading.overflowMode = TextOverflowModes.Overflow;
             bars = new GameObject("Balance bars", typeof(RectTransform)).GetComponent<RectTransform>();
@@ -157,7 +157,7 @@ namespace Why.Economy.UI
                     if (!f.Legend.IsEmpty) bottom = Mathf.Max(bottom, f.Canvas.y - f.Legend.Y + f.Gap);
                 }
                 panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, 0); panel.anchoredPosition = new Vector2(0, bottom);
-                panel.sizeDelta = new Vector2(Mathf.Min(Width, canvas.x - 16), more || folded <= 0 ? Mathf.Min(Height, canvas.y * .7f) : folded);
+                panel.sizeDelta = new Vector2(Mathf.Min(Width, canvas.x - 16), more ? Mathf.Min(Height, canvas.y * .7f) : FoldedHigh);
                 panel.GetComponent<Image>().color = new Color(.02f, .03f, .05f, 1);
             }
             else { float top = EconomyUiLayout.SideColumnTop; panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(1, 1); panel.anchoredPosition = new Vector2(-18, -top); panel.sizeDelta = new Vector2(Width, Mathf.Min(Height, canvas.y - top - 54)); }
@@ -680,21 +680,22 @@ namespace Why.Economy.UI
             moreButton.gameObject.SetActive(portrait);
             moreLabel.text = more ? "Show less" : "Show all the numbers";
             methodButton.gameObject.SetActive(!small);
-            reading.maxVisibleLines = small ? 4 : int.MaxValue;
-            // folded, only the two ways of looking stand above the lines: the worlds, years and strata wait
+            // folded, the two ways of looking and the way to the numbers stand under the title: the heading and the key say how
+            // to read the picture, which has the room
+            note.gameObject.SetActive(!small);
+            foreach (var b in modes)
+            {
+                var r = (RectTransform)b.background.transform;
+                r.anchoredPosition = new Vector2(r.anchoredPosition.x, small ? -38 : -ModeTop);
+            }
             foreach (var b in worlds) b.background.gameObject.SetActive(!small);
             foreach (var b in years) b.background.gameObject.SetActive(!small);
             foreach (var b in focuses) b.background.gameObject.SetActive(!small);
             if (playBack) playBack.gameObject.SetActive(!small);
-            if (small) top = WorldsTop;
             if (small)
             {
-                method.gameObject.SetActive(false); detail.gameObject.SetActive(false); bars.gameObject.SetActive(false); reading.gameObject.SetActive(true);
-                reading.fontSize = 9.5f;
-                float few = Mathf.Min(reading.GetPreferredValues(reading.text, w, 0).y, 4 * 12.5f);
-                Place(reading.rectTransform, 12, top, w, few);
-                Place(moreButton, 12, top + few + 6, w, MethodHeight);
-                folded = top + few + 6 + MethodHeight + 8;
+                method.gameObject.SetActive(false); detail.gameObject.SetActive(false); bars.gameObject.SetActive(false); reading.gameObject.SetActive(false);
+                Place(moreButton, 12, FoldedHigh - MethodHeight - 8, w, MethodHeight);
                 return;
             }
 

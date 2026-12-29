@@ -313,7 +313,7 @@ namespace Why.UI
         }
 
         /// <summary>The legend's widest on this screen (a portrait screen is narrower than its usual width) and the most lines
-        /// of reading it shows (0: all; an ellipsis past them): the key wraps again to them.</summary>
+        /// of reading it shows (0: all): the key wraps again to them.</summary>
         public void SetMaxWidth(float outer, int lines)
         {
             float width = Mathf.Clamp(outer - 2 * HudKit.Pad, 160f, MaxTextWidth);
@@ -366,10 +366,14 @@ namespace Why.UI
 
             if (items.Length > 0) y += rowHeight + RowGap;
 
-            // how to read the marks, wrapped to the swatches' width
-            grammar.text = reading;
+            // how to read the marks, wrapped to the swatches' width; past the most lines it ends with the last whole sentence
+            // that fits (with an ellipsis where not even the first does)
             Vector2 g = HudKit.Measure(grammar, reading, maxTextWidth);
-            if (maxLines > 0) g.y = Mathf.Min(g.y, Mathf.Ceil(firstLine + (maxLines - 1) * lineAdvance));
+            float most = maxLines > 0 ? Mathf.Ceil(firstLine + (maxLines - 1) * lineAdvance) : g.y;
+            for (int stop = reading.Length; g.y > most && (stop = reading.LastIndexOf(". ", stop - 1, StringComparison.Ordinal)) > 0;)
+                g = HudKit.Measure(grammar, reading = reading.Substring(0, stop + 1), maxTextWidth);
+            g.y = Mathf.Min(g.y, most);
+            grammar.text = reading;
             HudKit.PlaceTopLeft(grammar.rectTransform, HudKit.Pad, y, g);
 
             return Resize(Mathf.Ceil(Mathf.Max(right, HudKit.Pad + g.x) + HudKit.Pad), Mathf.Ceil(y + g.y + HudKit.Pad - 2));

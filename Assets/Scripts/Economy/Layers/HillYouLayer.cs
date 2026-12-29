@@ -46,8 +46,8 @@ namespace Why.Economy.Layers
         /// of the land and the roads that stand before it.</summary>
         const float Near = .55f;
         readonly List<(CutPiece piece, Part part)> pieces = new List<(CutPiece, Part)>();
-        /// <summary>Each word, the point it stands at, and on which side of it: -1 ends there, 0 centred, 1 starts there.</summary>
-        readonly List<(TextMeshPro text, int side)> labels = new List<(TextMeshPro, int)>();
+        /// <summary>Each word, on which side of its point it stands (-1 ends there, 0 centred, 1 starts there), and its plate.</summary>
+        readonly List<(TextMeshPro text, int side, Transform plate)> labels = new List<(TextMeshPro, int, Transform)>();
         readonly List<UnityEngine.Object> owned = new List<UnityEngine.Object>();
         readonly Strand strand = new Strand { Plate = 2.2f, Gap = .45f, Speed = .5f, Light = .5f, Rim = .45f };
         readonly WorldLabelPlates plates = new WorldLabelPlates("You plate", .9f, 3295, 3296);
@@ -95,7 +95,14 @@ namespace Why.Economy.Layers
                 viewer.Tick();
                 feet.Look(there, 1, Id(Part.Figure));
             }
-            foreach (var l in labels) l.text.transform.rotation = rig.Cam.transform.rotation;
+            // upright the opened sheet stands over the lower words: one it would cut waits until it is folded again
+            float sheet = UI.YouPanel.Sheet > 0 ? Screen.height - UI.YouPanel.Sheet : 0;
+            foreach (var (text, _, plate) in labels)
+            {
+                text.transform.rotation = rig.Cam.transform.rotation;
+                Vector3 foot = text.transform.position - rig.Cam.transform.up * (plate.lossyScale.y * .5f);
+                text.gameObject.SetActive(sheet == 0 || rig.Cam.WorldToScreenPoint(foot).y >= sheet);
+            }
         }
 
         void Build()
@@ -131,6 +138,9 @@ namespace Why.Economy.Layers
         /// <summary>How high the viewer's head stands (land units); the cushion ring under it is as wide.</summary>
         const float HeadHigh = 6;
 
+        /// <summary>How far right of the brow the ruler of what may come stands.</summary>
+        const float RulerAway = 7.5f;
+
         /// <summary>The cushion ring's full turn, in years of spending.</summary>
         const int CushionYears = 10;
 
@@ -161,11 +171,13 @@ namespace Why.Economy.Layers
             feet = new CutPiece(content.transform, "Cushion");
             owned.Add(feet.Mesh);
             cut.Into(feet.Mesh, 600);
-            // upright in two short lines; the panel's reading has the rest
+            // upright in two short lines, which end under the ruler: the steps' words beside it have their column to themselves;
+            // the panel's reading has the rest
             if (Upright)
             {
+                Vector3 under = Brow() + right * RulerAway; under.y = at.y - 4;
                 Label("<b>YOU</b> · " + Ordinal(r.IncomeRank) + " percentile of income\ngold ring: cushion " + r.Cushion.ToString("0.0", LandFacts.Ci) + " years",
-                      at + Vector3.down * 4, .25f, White);
+                      under, .25f, White, -1);
                 return;
             }
 
@@ -268,11 +280,10 @@ namespace Why.Economy.Layers
         {
             if (r.OddsLines == 0) return;
             var cut = new Cut { Fill = .45f };
-            const float Away = 7.5f;
             // upright the heading is set before the steps, so that they give way to it where the room is short
-            if (Upright) Label("<b>TEN YEARS LATER</b>\n" + r.OddsLines + " simulated · ± 95% range", at + right * Away + Vector3.up * 16, .23f, White);
+            if (Upright) Label("<b>TEN YEARS LATER</b>\n" + r.OddsLines + " simulated · ± 95% range", at + right * RulerAway + Vector3.up * 16, .23f, White);
             // the roads leave from the brow, the own fifth level with it
-            Vector3 chest = Brow(), ruler = chest + right * Away;
+            Vector3 chest = Brow(), ruler = chest + right * RulerAway;
             // the fifths reached, counted from the viewer's own; the steps close up when they span all five fifths
             int low = 0, high = 0;
             for (int q = 0; q < Mobility.Quintiles; q++) if (r.Reached[q] > 0) { low = Mathf.Min(low, q - r.Quintile); high = Mathf.Max(high, q - r.Quintile); }
@@ -362,8 +373,8 @@ namespace Why.Economy.Layers
             }
 
             go.transform.localScale = Vector3.one * size;
-            plates.Raise(t); plates.AttachPlate(t, AddMesh);
-            labels.Add((t, side));
+            plates.Raise(t);
+            labels.Add((t, side, plates.AttachPlate(t, AddMesh)));
         }
 
         /// <summary>
@@ -377,14 +388,16 @@ namespace Why.Economy.Layers
             var placed = new List<(float x, float y, float halfX, float halfY)>();
             // the panel stands over the right of a wide screen: no word reaches under it
             float tall = Mathf.Tan(CameraRig.FieldOfView * .5f * Mathf.Deg2Rad);
-            float right = Upright ? tall * ScreenLayout.Aspect * .99f : tall * ScreenLayout.Aspect * .55f;
+            // upright 20 pixels of a screen 1080 wide stay free at either side
+            const float Within = 1 - 20f / 540;
+            float right = tall * ScreenLayout.Aspect * (Upright ? Within : .55f);
             // the heights the words may have: upright the room between the heading and the panel, wide clear of the title above
             // and of the key and the bar below
             float highest = Upright ? tall * (1 - 2 * room.x / Screen.height) : tall * .68f;
             float lowest = Upright ? tall * (1 - 2 * room.y / Screen.height) : -tall * .6f;
             Vector3 head = YouFocus.Place + Vector3.up * (HeadHigh * .5f) - eye; float far = Mathf.Max(1, Vector3.Dot(head, ahead));
             Vector2 face = new Vector2(Vector3.Dot(head, across), Vector3.Dot(head, up)) / far, broad = new Vector2(HeadHigh * .35f, HeadHigh * .55f) / far;
-            foreach (var (t, side) in labels)
+            foreach (var (t, side, _) in labels)
             {
                 Vector3 at = t.transform.localPosition, v = at - eye; float depth = Mathf.Max(1, Vector3.Dot(v, ahead));
                 Vector3 half = WorldLabelPlates.PlateSize(t) * (t.transform.localScale.x * .5f / depth);
@@ -394,7 +407,7 @@ namespace Why.Economy.Layers
                 if (Mathf.Abs(x - face.x) < half.x + broad.x && Mathf.Abs(start - face.y) < half.y + broad.y)
                     x = face.x + (side != 0 ? side : stands < face.x ? -1 : 1) * (half.x + broad.x);
                 // upright no word runs out at the left of the screen
-                if (Upright) x = Mathf.Max(x, half.x - tall * ScreenLayout.Aspect * .99f);
+                if (Upright) x = Mathf.Max(x, half.x - right);
                 float Free(float way)
                 {
                     float y = start;

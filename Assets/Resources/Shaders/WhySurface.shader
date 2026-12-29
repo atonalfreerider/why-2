@@ -16,6 +16,8 @@ Shader "Why/Surface"
         [Enum(UnityEngine.Rendering.BlendMode)] _DstBlend ("Dst Blend", Float) = 10
         // solid geometry that must hide what is behind it (the present's blocks); every band keeps the default, off
         [Enum(Off, 0, On, 1)] _ZWrite ("Depth Write", Float) = 0
+        // a plate under words that are read over the land they stand on; every band keeps the default, LessEqual
+        [Enum(UnityEngine.Rendering.CompareFunction)] _ZTest ("Depth Test", Float) = 4
     }
 
     SubShader
@@ -34,7 +36,7 @@ Shader "Why/Surface"
             Tags { "LightMode" = "UniversalForward" }
             Blend [_SrcBlend] [_DstBlend]
             ZWrite [_ZWrite]
-            ZTest LEqual
+            ZTest [_ZTest]
             Cull Off
 
             HLSLPROGRAM

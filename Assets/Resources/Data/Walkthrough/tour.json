@@ -64,7 +64,7 @@
       "text": "Color means only one thing here: red is matter, green is life, blue is humans. They are stacked in that order too, matter at the bottom, life above it and humans on top, because each level grew out of the one beneath it.",
       "focus": "overview",
       "names": ["civ:romans", "civ:egyptians", "clade:placentals", "clade:animals", "matter:earth", "matter:milky_way"],
-      "tall": {"distance": 1.25, "down": 0.16, "right": 0.14, "picture": 170},
+      "tall": {"distance": 1.25, "down": 0.16, "right": 0.14},
       "anchor": "matter:universe",
       "caption": "Matter begins",
       "highlight": [
@@ -585,7 +585,6 @@
       "text": "As cooling climates opened African forests into woodland and grassland, our lineage split from the chimpanzees' by about 7 million years ago. Walking upright freed the hands for carrying - and, eventually, for making tools.",
       "focus": "hominins",
       "side": "right bottom",
-      "tall": {"high": true},
       "anchor": "lifeevent:first_hominins",
       "highlight": [
         "clade:hominidae",
@@ -604,7 +603,7 @@
       "title": "Tools, fire and bigger brains",
       "text": "Free hands made the oldest known stone tools, 3.3 million years old, opening up meat and marrow to fuel larger brains. Homo erectus spread out of Africa, cooking with fire released still more energy from food, and swinging ice-age climates rewarded adaptable minds.",
       "focus": "hominins",
-      "tall": {"distance": 1.25, "down": 0.05, "high": true},
+      "tall": {"distance": 1.25, "down": 0.05},
       "anchor": "lifeevent:first_stone_tools",
       "highlight": [
         "lifeevent:homo_erectus",

@@ -513,7 +513,6 @@ namespace Why.UI
             }
 
             float title = hud != null ? hud.TitleBottom : (portrait ? HudKit.PortraitMargin : HudKit.Margin) + 100f;
-            if (portrait && step?.Tall?.High == true) title = HudKit.PortraitMargin;
             float legend = PanelPlacement.LegendTop > 0 ? PanelPlacement.LegendTop
                 : portrait ? PanelPlacement.PortraitBottomMargin : PanelPlacement.LandscapeBottomMargin;
             // the stop's highest only within one canvas: a new stop, size or orientation starts from where the legend block

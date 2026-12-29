@@ -894,7 +894,8 @@ namespace Why.Director
                 if (step.Closer > 0) pose.Distance *= step.Closer;
             }
 
-            stoodAside = wholeGraph && !close;
+            // (a stop that only turns the graph leaves it turned: it goes home with the tour as well)
+            stoodAside = wholeGraph && (step == null || step.Closer <= 0);
             Camera cam = root.Rig.Cam;
             if (ScreenLayout.IsPortrait && !stands) pose.Target += PortraitLift(pose, cam.fieldOfView, PortraitAnchorLift);
             if (tall != null) Stand(ref pose, tall);
@@ -1253,7 +1254,7 @@ namespace Why.Director
         {
             float scale = canvas.scaleFactor;
             // under the last card of a tall screen a country's name must not end against the screen's side
-            if (ScreenLayout.IsPortrait && steps != null && index >= steps.Count && !root.Rig.Flying)
+            if (active && ScreenLayout.IsPortrait && steps != null && index >= steps.Count && !root.Rig.Flying)
             {
                 Vector2 on = CanvasSize;
                 into.Add(new Obstacle { From = new Vector2(on.x - 6, 0) * scale, To = new Vector2(on.x - 6, on.y) * scale, Half = 6 * scale * Vector2.one, MovesAside = true });

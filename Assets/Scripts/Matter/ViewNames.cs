@@ -159,8 +159,7 @@ namespace Why
             foreach (Entry e in entries)
             {
                 e.Here = e.Views != null && Array.IndexOf(e.Views, view) >= 0 && !(ScreenLayout.IsPortrait ? e.Wide : e.Tall) && (tour || !e.InTour);
-                // (the present has names of its own: close to a thing there one is close to nothing of the clock)
-                e.Barred = view == GraphRoot.Frontier || e.Views != null || (e.Not != null && Array.IndexOf(e.Not, view) >= 0) || (e.Only != null && e.Only != view);
+                e.Barred = e.Views != null || (e.Not != null && Array.IndexOf(e.Not, view) >= 0) || (e.Only != null && e.Only != view);
             }
         }
 
@@ -178,12 +177,13 @@ namespace Why
             There = rig == null || !rig.Flying || since > OnTheWay;
             float away = rig != null ? rig.Pose.Distance / distance : 1;
             // (while the graph grows from the Big Bang a name fixed in the world would stand there before the thing it names)
-            bool any = Highlighter.HasHighlight, still = rig == null || Stands(rig.Pose) && !GraphRoot.Instance.TourActive, grows = GraphReveal.On, changed = false;
+            // (the present has names of its own: close to a thing there one is close to nothing of the clock)
+            bool present = Frontier.FrontierRoot.Here, any = Highlighter.HasHighlight, still = rig == null || Stands(rig.Pose) && !GraphRoot.Instance.TourActive, grows = GraphReveal.On, changed = false;
             for (int i = 0; i < entries.Count; i++)
             {
                 Entry e = entries[i];
                 if (e.Watched) continue;
-                bool show = !(grows && e.Label.Fixed) && ((e.Here && (There || !e.Label.Hidden) && (still || !e.Still)) || (!e.Barred && (away < e.Near || (any && PointedAt(e.Label.Ids)))));
+                bool show = !(grows && e.Label.Fixed) && ((e.Here && (There || !e.Label.Hidden) && (still || !e.Still)) || (!e.Barred && !present && (away < e.Near || (any && PointedAt(e.Label.Ids)))));
                 if (e.Label.Hidden != show) continue;
                 e.Label.Hidden = !show;
                 changed = true;

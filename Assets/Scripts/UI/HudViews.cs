@@ -234,6 +234,9 @@ namespace Why.UI
             {
                 bool here = FrontierRoot.Here;
                 FrontierShots.Do("person", "none");
+                // (also what still waits for the Tree of today: another way was chosen)
+                ChainLaws.Close();
+                ChainShift.Drop();
                 ChainScene.Begin(ChainShow.None);
                 FrontierState.Picked = null;
                 FrontierState.Placing = false;

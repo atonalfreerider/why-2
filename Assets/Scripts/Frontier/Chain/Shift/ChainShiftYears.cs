@@ -457,8 +457,8 @@ namespace Why.Frontier
             own = new float[net?.Moments.Count ?? 0][];
         }
 
-        /// <summary>Years come with pushes only forward, on the tree as one meets it, with nothing picked.</summary>
-        static bool May(int want) => want > net.Now && !Barred && FrontierState.Lens == Lens.People && FrontierState.Picked == null && ChainState.Main == null && ChainState.Land < 0 && ChainState.Shock == null
+        /// <summary>Years come with pushes only forward, on the tree as one meets it, with nothing picked, and not where a law or a push is waiting for today's tree.</summary>
+        static bool May(int want) => want > net.Now && !Barred && waits == null && !ChainLaws.Waits && FrontierState.Lens == Lens.People && FrontierState.Picked == null && ChainState.Main == null && ChainState.Land < 0 && ChainState.Shock == null
                                      && !FrontierState.Placing && (ChainScene.Now == Scene.None || ChainScene.Now == Scene.Push) && ChainTree.Whole != null;
 
         static void Set(int moment)
@@ -660,7 +660,9 @@ namespace Why.Frontier
             stage = Stage.None;
             queue.Clear();
             coming = null;
-            if (on && net.Now != goal)
+            // (who has asked for yet another year in this same moment gets that one)
+            int want = net.Nearest(FrontierState.Year);
+            if (on && net.Now != goal && (want == net.Now || want == goal))
             {
                 went = goal;
                 Set(goal);

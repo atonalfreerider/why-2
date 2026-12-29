@@ -493,8 +493,11 @@ namespace Why
         /// <summary>The view of the present, opened up as land.</summary>
         public const string Frontier = "frontier";
 
-        /// <summary>The view one leaves for the present, so that the same key leads back.</summary>
+        /// <summary>The view of the clock one leaves for the present, so that the same key leads back. The rules, which lead to it and back too, are none: they
+        /// are passed over, or the two would only lead to each other.</summary>
         ViewPreset cameFrom;
+
+        static bool Passing(ViewPreset preset) => preset.Id == Frontier || preset.Id == Laws.RootsFrame.View;
 
         void ToThePresentAndBack()
         {
@@ -559,7 +562,7 @@ namespace Why
         public void Focus(ViewPreset preset, float seconds = 2.2f)
         {
             if (preset == null) return;
-            if (preset.Id == Frontier && CurrentPreset != null && CurrentPreset.Id != Frontier) cameFrom = CurrentPreset;
+            if (Passing(preset) && CurrentPreset != null && !Passing(CurrentPreset)) cameFrom = CurrentPreset;
             CurrentPreset = preset;
             GraphWarp.AnimateTo(preset.Warp(), seconds);
             Rig.Leaving = false;

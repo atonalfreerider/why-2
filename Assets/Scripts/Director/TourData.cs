@@ -107,9 +107,6 @@ namespace Why.Director
         [JsonProperty("right")] public float Right;
         [JsonProperty("down")] public float Down;
         [JsonProperty("picture")] public float? Picture;
-
-        /// <summary>The pictures stand at the screen's top, in the title's place: the tour shows no title there.</summary>
-        [JsonProperty("high")] public bool High;
     }
 
     /// <summary>A swatch of a stop's key: a color ("gold", "rose" ... or "#RRGGBB") and what it marks.</summary>

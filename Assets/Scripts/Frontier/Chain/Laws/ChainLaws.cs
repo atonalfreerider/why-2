@@ -69,7 +69,7 @@ namespace Why.Frontier
             if (All.Count == 0 || FrontierMode.Now != Mode.Why || !ChainRoot.Ready) return;
             number = (number % All.Count + All.Count) % All.Count;
             // whoever comes from the map meets the tree in the year they left it in: it turns to today first, and the law waits for it
-            asked = ChainState.Net.Today || FrontierState.Year != FrontierState.Today ? -1 : number;
+            (asked, lens) = (ChainState.Net.Today || FrontierState.Year != FrontierState.Today ? -1 : number, FrontierState.Lens);
             if (!ChainState.Net.Today) return;
             if (Now == number && ChainScene.Now == Scene.Law) return;
             bool first = ChainScene.Now != Scene.Law;
@@ -106,11 +106,17 @@ namespace Why.Frontier
         /// <summary>The law that was asked for while the tree still stood in another year; -1: none.</summary>
         static int asked = -1;
 
+        /// <summary>The question that was on then: who asks another one has let the law go.</summary>
+        static Lens lens;
+
+        /// <summary>One waits for the tree of today: nothing is told of the years on the way there.</summary>
+        internal static bool Waits => asked >= 0;
+
         internal static void Tick()
         {
             if (asked < 0) return;
-            if (FrontierMode.Now != Mode.Why || FrontierState.Year != FrontierState.Today || ChainScene.Now != Scene.None) asked = -1;
-            else if (ChainState.Net.Today) Open(asked);
+            if (FrontierMode.Now != Mode.Why || FrontierState.Year != FrontierState.Today || FrontierState.Lens != lens || ChainScene.Now != Scene.None) asked = -1;
+            else if (ChainState.Net.Today && ChainState.Settled01 >= 1) Open(asked);
         }
 
         /// <summary>The play from its beginning.</summary>

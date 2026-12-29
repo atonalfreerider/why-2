@@ -663,7 +663,9 @@ namespace Why.Frontier
         }
 
         /// <summary>1 while the land shows today's people, fading a few years away from it: nobody knows who is rich or famous then.</summary>
-        public static float Today => 1 - 0.94f * Mathf.SmoothStep(0, 1, Mathf.InverseLerp(2, 8, Mathf.Abs(FrontierRoot.Year - FrontierState.Today)));
+        public static float Today => In(FrontierRoot.Year);
+
+        static float In(float year) => 1 - 0.94f * Mathf.SmoothStep(0, 1, Mathf.InverseLerp(2, 8, Mathf.Abs(year - FrontierState.Today)));
 
         /// <summary>
         /// The camera looks at the lands. From the clock they are a door in the distance: the lights there are faint, and nobody
@@ -678,6 +680,9 @@ namespace Why.Frontier
 
         /// <summary>Whether these are the people of the year shown: names and numbers are only said then.</summary>
         public static bool Known => Today > 0.99f;
+
+        /// <summary>The same of a year one could go to.</summary>
+        public static bool KnownIn(float year) => In(year) > 0.99f;
 
         public static FrontierSky Load(string json, FrontierLand land)
         {

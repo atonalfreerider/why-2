@@ -50,6 +50,13 @@ namespace Why.Frontier
         /// </summary>
         public static Vector2 RowAt { get; set; }
 
+        /// <summary>The height of the row of buttons.</summary>
+        const float High = 34;
+
+        /// <summary>Down to where the words of a stop and its buttons reach (canvas units from the top), 0 while nobody is shown around: a picture that fills the screen begins
+        /// under them.</summary>
+        public static float Reaches => Running && RowAt != Vector2.zero ? RowAt.y + High : 0;
+
         /// <summary>Over the frontier's own interface (42), under the tour's panel (50).</summary>
         const int SortingOrder = 43;
 
@@ -206,7 +213,7 @@ namespace Why.Frontier
             }
 
             if (lowering > 0 && ChainForm.Now != null && !ChainForm.Now.Busy && --lowering == 0) Lower();
-            row.Place(new Vector2(0, 1), new Vector2(0, 1), RowAt == Vector2.zero ? new Vector2(-1000, 0) : new Vector2(RowAt.x, -RowAt.y), new Vector2(324, 34));
+            row.Place(new Vector2(0, 1), new Vector2(0, 1), RowAt == Vector2.zero ? new Vector2(-1000, 0) : new Vector2(RowAt.x, -RowAt.y), new Vector2(324, High));
             Keyboard kb = Keyboard.current;
             if (kb == null || HudKit.TypingInField()) return;
             if (kb.spaceKey.wasPressedThisFrame || kb.rightArrowKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame) Next();
@@ -314,7 +321,7 @@ namespace Why.Frontier
             new Stop
             {
                 Mode = Mode.Next, Lens = Lens.People, Go = () => See(NextPicture.Holds), There = () => Holding() != null,
-                Says = () => Say("Who wins while all this changes? The answers people give, each held against its tests.", Holding())
+                Says = () => Say("Who wins while all this changes?", Holding())
             },
             new Stop
             {

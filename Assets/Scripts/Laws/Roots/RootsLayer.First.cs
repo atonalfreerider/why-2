@@ -18,8 +18,8 @@ namespace Why.Laws
 
         public static readonly string[] FirstLaws = { "residual-strong-force", "coulomb", "friedmann" };
 
-        /// <summary>Canvas units: a formula's height and breadth at most, the branch, the margin at the screen's edge and between two of them.</summary>
-        const float FirstHigh = 26, FirstWide = 170, Branch_ = 22, FirstEdge = 24, FirstApart = 2;
+        /// <summary>Canvas units: how high a letter of their formulas is, how high and broad one may be at most, the branch, the margin at the screen's edge and between two of them.</summary>
+        const float FirstLetter = 15, FirstHigh = 44, FirstWide = 260, Branch_ = 22, FirstEdge = 24, FirstApart = 8;
 
         sealed class Hanging
         {
@@ -103,15 +103,15 @@ namespace Why.Laws
             float k = 1 / UiFactory.CanvasScale;
             List<Vector2> line = new List<Vector2>(strand.Length);
             foreach (Vector2 p in strand) line.Add(k * (Vector2)cam.WorldToScreenPoint(World(round, p)));
-            // (the line ends in the Big Bang)
-            float top = line[line.Count - 1].y + 34;
+            // (the line ends in the Big Bang; over it stand the names of the first moments)
+            float top = line[line.Count - 1].y + 14;
             firstHead.enabled = false;
             bool full = false;
             float headRight = 0, head = top;
             top -= 22;
             foreach (Hanging h in hanging)
             {
-                Vector2 formula = LawUi.Sized(h.Law.formula, FirstWide, FirstHigh, 1);
+                Vector2 formula = LawUi.Sized(h.Law.formula, FirstWide, FirstHigh, FirstLetter / LawFormula.Letter);
                 // its name on one line where the line leaves that room, else on two
                 float wide = 0, high = 0, foot = 0, right = 0;
                 Vector2 words = default;
@@ -137,7 +137,8 @@ namespace Why.Laws
                 h.Name.rectTransform.Place(Vector2.one, Vector2.one, new Vector2(-2, -2 - formula.y), words);
                 float mid = top - 2 - 0.5f * formula.y, to = At(line, mid);
                 h.Twig.Place(Vector2.zero, new Vector2(0, 0.5f), new Vector2(right + 2, mid), new Vector2(to - right - 2, 1.5f));
-                if (!firstHead.enabled) (firstHead.enabled, headRight) = (true, right - 2);
+                // (its heading a little further out: beside it glow the crystals of the Big Bang)
+                if (!firstHead.enabled) (firstHead.enabled, headRight) = (true, right - 14);
                 top = foot - FirstApart;
             }
 

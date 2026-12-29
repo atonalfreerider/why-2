@@ -496,7 +496,7 @@ def layouts():
     out = {"rules-wide": rules_wide(book), "rules-tall": rules_tall(book), "tour-wide": tour_wide(book), "tour-tall": tour_tall(book), "round-wide": round_("wide"), "round-square": round_("square"),
            "round-tall": round_("tall"),
            # "Cosmos": E8 alone, small under the Big Bang; an upright screen has no room for it there
-           "round-cosmos": Sheet(*WIDE, None, (167, 780, 102))}
+           "round-cosmos": Sheet(*WIDE, None, (167, 800, 102))}
     for shape in NEAR:
         for q in NEAR[shape]:
             out[f"near-{shape}-{q}"] = near(book, shape, q)

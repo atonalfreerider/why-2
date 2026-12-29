@@ -197,7 +197,7 @@ namespace Why.Laws
                 if (round == null)
                 {
                     roundBang = bang;
-                    strand = Strand(data.Of(name).star[2], bang);
+                    strand = Strand(data.Of(name).star[2], bang, stand == Stand.Cosmos);
                     round = new RootsSheet(data, data.Of(name), null, book, letters, stage, strand) { Grown = 1e6f, Rest = alpha < 0.02f ? 1 : 0 };
                 }
             }
@@ -249,12 +249,13 @@ namespace Why.Laws
         }
 
         /// <summary>The one white strand from the small E8 up into the Big Bang, both counted from the middle of E8.</summary>
-        Vector2[] Strand(float radius, Vector2 bang)
+        Vector2[] Strand(float radius, Vector2 bang, bool cosmos)
         {
             // from its topmost point, clear of the equations' lines, then low, so that the names of the largest things stand over it, and into the Big Bang nearly
-            // straight from below, to the left of that name
-            Vector2 a = data.Points[data.Outer(Vector2.up)] * radius, way = bang - a;
-            Vector2 b = a + new Vector2(way.x * 0.15f, way.y * 0.45f), c = bang - new Vector2(way.x * 0.05f, way.y * 0.8f);
+            // straight from below, to the left of that name. In "Cosmos" from its shoulder and up on the right: the dark to its left belongs to the first equations
+            Vector2 a = data.Points[data.Outer(cosmos ? new Vector2(0.72f, 0.69f) : Vector2.up)] * radius, way = bang - a;
+            Vector2 b = a + (cosmos ? new Vector2(way.x * 0.45f, way.y * 0.2f) : new Vector2(way.x * 0.15f, way.y * 0.45f));
+            Vector2 c = bang - (cosmos ? new Vector2(way.x * 0.02f, way.y * 0.75f) : new Vector2(way.x * 0.05f, way.y * 0.8f));
             Vector2[] p = new Vector2[33];
             for (int i = 0; i < p.Length; i++)
             {
@@ -385,7 +386,7 @@ namespace Why.Laws
             float k = UiFactory.CanvasScale, radius = l.star[2];
             Keep(new Rect(-1, -1 - NameUnder / radius, 2, 2 + NameUnder / radius));
             foreach (Rect equation in RootsSheet.Equations(l, r.book)) Keep(equation);
-            Vector2[] strand = r.Strand(radius, bang);
+            Vector2[] strand = r.Strand(radius, bang, cosmos);
             for (int i = 0; i < strand.Length; i++) strand[i] = (star + strand[i]) * k;
             ways.Add(strand);
 

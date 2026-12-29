@@ -1121,9 +1121,13 @@ namespace Why.Causes
                 List<Vector2> places = new List<Vector2>();
                 foreach ((float row, float aside) in UnderTheLine)
                 {
-                    Rect room = Aside(p, dots[p.Index].Screen, At(row, aside));
+                    Vector2 at = At(row, aside);
+                    Rect room = Aside(p, dots[p.Index].Screen, at);
                     room.x -= edge == 1 ? 0 : edge == 2 ? room.width : 0.5f * room.width;
-                    if (touched || !PanelPlacement.BesideLegend(room)) places.Add(At(row, aside));
+                    // off the white line of the rules, which runs up into the Big Bang there
+                    float wood = RootsLayer.ClearOfWood(root.Rig.Cam, room, 8 * ScreenLayout.LabelScale);
+                    if (wood > 0) (at.x, room.x) = (at.x + wood / ScreenLayout.LabelScale, room.x + wood);
+                    if (touched || !PanelPlacement.BesideLegend(room)) places.Add(at);
                 }
 
                 if (!Offer(label, places)) return;

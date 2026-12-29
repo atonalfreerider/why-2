@@ -149,7 +149,11 @@ namespace Why.Laws
                 string says = m.ToString(first || m.Month == 1 ? "MMM yyyy" : "MMM", CultureInfo.InvariantCulture);
                 float half = 0.3f * word * says.Length;
                 // none on another, and none beside "today"
-                if (at - half < free || at + half > now - (tall ? 24 : 30)) continue;
+                float end = now - (tall ? 24 : 30);
+                if (at - half < free || at + half > end) continue;
+                // nor one so near before a January that the year would find no room
+                float year = x(m.Year + 1), wide = 0.3f * word * 8;
+                if (m.Month > 1 && m.Year + 1 < today - 0.02f && year + wide <= end && at + half + 8 > year - wide) continue;
                 free = at + half + 8;
                 first = false;
                 Word(says, word, FrontierUi.Quiet, new Vector2(at, under), Centred);

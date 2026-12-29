@@ -197,7 +197,7 @@ namespace Why.Laws
                 Plate p = new Plate { Data = Book.asks[i], Index = i, Tier = MonthsBook.Tier(Book.asks[i].made) };
                 p.Pick = new Pick
                 {
-                    Kind = AskKind, Id = "month:" + p.Data.id, Name = Short(p.Data.text), Data = p, Named = () => true, AtName = Nowhere,
+                    Kind = AskKind, Id = "month:" + p.Data.id, Name = MonthsNumbers.Raised(Short(p.Data.text)), Data = p, Named = () => true, AtName = Nowhere,
                     // the pointer is on the plate, not near its middle: the plates are wide and low
                     Stand = () => World(Inside(p))
                 };
@@ -233,11 +233,11 @@ namespace Why.Laws
             Settings();
         }
 
-        /// <summary>As much of a question as finds room in the path over the picture.</summary>
+        /// <summary>As much of a question as finds room in the path over the picture, and in the search, which writes every letter as it stands.</summary>
         static string Short(string text)
         {
             const int Most = 46;
-            return MonthsNumbers.Raised(text.Length <= Most ? text.TrimEnd('.') : text.Substring(0, text.LastIndexOf(' ', Most)).TrimEnd(',') + "\u2026");
+            return text.Length <= Most ? text.TrimEnd('.') : text.Substring(0, text.LastIndexOf(' ', Most)).TrimEnd(',') + "\u2026";
         }
 
         /// <summary>What a list of pictures can ask for (Docs/FRONTIER.md).</summary>

@@ -55,7 +55,11 @@ namespace Why.Tests
         }
 
         /// <summary>The canvas of a wide screen and of a phone, and from where to where the picture of the dates stands on them.</summary>
-        static readonly (Vector2 canvas, bool tall, float top, float foot)[] Screens = { (new Vector2(1920, 1080), false, 166, 904), (new Vector2(500, 889), true, 224, 705) };
+        static readonly (Vector2 canvas, bool tall, float top, float foot)[] Screens =
+        {
+            (new Vector2(1920, 1080), false, 166, 904), (new Vector2(500, 889), true, 224, 705), (new Vector2(1728, 1080), false, 166, 904), (new Vector2(1620, 1080), false, 166, 904),
+            (new Vector2(1440, 1080), false, 166, 904)
+        };
 
         [Test]
         public void EveryDateHasItsPlateOverItsWeek()

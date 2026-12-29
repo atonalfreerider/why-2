@@ -61,7 +61,7 @@ namespace Why.Laws
         {
             MonthsBook.Date[] dates = book.dates;
             DateTime first = First(book);
-            Layout l = new Layout { Left = tall ? 22 : 96, Right = canvas.x - (tall ? 22 : 96), At = new Vector2[dates.Length], Names = new Name[dates.Length], Rows = canvas.x < 1540 ? 4 : 3 };
+            Layout l = new Layout { Left = tall ? 22 : 96, Right = canvas.x - (tall ? 22 : 96), At = new Vector2[dates.Length], Names = new Name[dates.Length], Rows = canvas.x < 1860 ? 4 : 3 };
             (l.Today, l.Last) = (l.Left - (tall ? 6 : 24), l.Right + (tall ? 6 : 24));
             l.Column = (l.Right - l.Left) / Weeks;
             List<int>[] stacks = new List<int>[Weeks];
@@ -75,7 +75,8 @@ namespace Why.Laws
             float list = tall ? List(book) * Mathf.Clamp01(room) : 0;
             l.Top = top;
             l.Ground = foot - list - (tall ? 22 : 34);
-            float under = tall ? top : top + l.Rows * RowHigh + 10;
+            // (under the names one more row for that of a date without one, clear of the highest pile: MonthsLayer.TipFoot)
+            float under = tall ? top : top + l.Rows * RowHigh + 24;
             // never nought or less, whatever stands over it
             l.Pitch = Mathf.Clamp((l.Ground - under - 10) / (most + 0.3f), 6, tall ? 20 : 40);
             l.Size = new Vector2(l.Column * (tall ? 0.84f : 0.80f), l.Pitch * (tall ? 0.84f : 0.78f));
@@ -112,13 +113,24 @@ namespace Why.Laws
             return Mathf.Clamp(Mathf.Ceil(letters * 0.53f * NameSize / Wide), 1, 3) * 18.5f;
         }
 
+        static (MonthsBook, float, float, float, float) placedFor;
+        static Name[] placedThen;
+
         /// <summary>
         /// The names over the piles, in up to three rows (four on a squarer screen): each over its plate or near it, no two on one another, no hairline through a name.
         /// A hairline goes straight down to the top plate of a week, else down the gap beside the column and in from the side. Where there is no
-        /// room for all, the last give way.
+        /// room for all, those stay away that find no place beside the others.
         /// </summary>
         static void Place(MonthsBook book, Layout l, Vector2 canvas, List<int>[] stacks)
         {
+            // looked for once: the picture is drawn anew in every frame in which a card comes or goes
+            var now = (book, canvas.x, l.Top, l.Ground, l.Pitch);
+            if (placedThen != null && now.Equals(placedFor))
+            {
+                Array.Copy(placedThen, l.Names, l.Names.Length);
+                return;
+            }
+
             DateTime first = First(book);
             List<int> order = new List<int>();
             for (int i = 0; i < book.dates.Length; i++)
@@ -126,6 +138,8 @@ namespace Why.Laws
                 if (book.dates[i].named) order.Add(i);
             }
 
+            // a squarer screen is tightest at its right edge: there the search begins, or it would come back to its first names again and again
+            if (l.Rows > 3) order.Reverse();
             Name[] placed = new Name[order.Count];
             int tries = 0, best = -1;
             Name[] kept = null;
@@ -139,7 +153,22 @@ namespace Why.Laws
                 }
 
                 if (k == order.Count) return true;
-                int i = order[k], week = Week(first, book.dates[i].At);
+                foreach (Name name in Places(order[k]))
+                {
+                    // every trial counts, or a window with little room would search for a second in one frame
+                    if (++tries > 60000) return false;
+                    if (!Fits(name.Box, name.Lead, placed, k)) continue;
+                    placed[k] = name;
+                    if (Try(k + 1)) return true;
+                    placed[k] = null;
+                }
+
+                return false;
+            }
+
+            IEnumerable<Name> Places(int i)
+            {
+                int week = Week(first, book.dates[i].At);
                 Vector2 at = l.At[i];
                 bool highest = stacks[week][stacks[week].Count - 1] == i;
                 float high = High(book.dates[i]);
@@ -158,21 +187,26 @@ namespace Why.Laws
                             Vector2[] lead = highest
                                 ? new[] { new Vector2(x, box.yMax + 4), new Vector2(x, at.y - 0.5f * l.Size.y - 2) }
                                 : new[] { new Vector2(x, box.yMax + 4), new Vector2(x, at.y), new Vector2(at.x + Mathf.Sign(x - at.x) * (0.5f * l.Size.x + 2), at.y) };
-                            // every trial counts, or a window with little room would search for a second in one frame
-                            if (++tries > 40000) return false;
-                            if (!Fits(box, lead, placed, k)) continue;
-                            placed[k] = new Name { Box = box, Lead = lead };
-                            if (Try(k + 1)) return true;
-                            placed[k] = null;
+                            yield return new Name { Box = box, Lead = lead };
                         }
                     }
                 }
-
-                return false;
             }
 
             if (Try(0)) kept = placed;
+            for (int k = 0; k < order.Count; k++)
+            {
+                if (kept[k] != null) continue;
+                foreach (Name name in Places(order[k]))
+                {
+                    if (!Fits(name.Box, name.Lead, kept, kept.Length)) continue;
+                    kept[k] = name;
+                    break;
+                }
+            }
+
             for (int k = 0; k < order.Count; k++) l.Names[order[k]] = kept[k];
+            (placedFor, placedThen) = (now, (Name[])l.Names.Clone());
         }
 
         static bool Fits(Rect box, Vector2[] lead, Name[] placed, int many)
@@ -181,6 +215,7 @@ namespace Why.Laws
             for (int j = 0; j < many; j++)
             {
                 Name other = placed[j];
+                if (other == null) continue;
                 if (wider.Overlaps(other.Box) || Crosses(lead, other.Box) || Crosses(other.Lead, box)) return false;
             }
 

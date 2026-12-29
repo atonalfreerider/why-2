@@ -88,8 +88,8 @@ namespace Why.Economy.Layers
         LandSnapshot snapshot; HillLandscape land; GameObject content; LandFrame frame;
         Vector3 center;
         int seats = -1, lod = -1;
-        /// <summary>The cloud's name (kept legible from any distance).</summary>
-        TextMeshPro title;
+        /// <summary>The cloud's name (kept legible from any distance) and its place over the cloud.</summary>
+        TextMeshPro title; Vector3 titleAt;
         readonly WorldLabelPlates plates = new WorldLabelPlates("Popular plate", 1f, 3295, 3296);
         Vector2 lastPickPointer = new Vector2(float.NaN, float.NaN);
         Vector3 lastPickCamPos;
@@ -156,7 +156,13 @@ namespace Why.Economy.Layers
             }
             if (social) Arrange(rig); else set = default;
             // the name reads from any distance (about 12 px capitals)
-            if (title) title.transform.localScale = Vector3.one * Mathf.Max(.42f, Vector3.Distance(rig.Cam.transform.position, title.transform.position) * .0055f);
+            if (title)
+            {
+                title.transform.localPosition = titleAt;
+                title.transform.localScale = Vector3.one * Mathf.Max(.42f, Vector3.Distance(rig.Cam.transform.position, title.transform.position) * .0055f);
+                // upright, over the few stones of the years before Instagram stand their names: the note stands in the free sky
+                if (social && ScreenLayout.IsPortrait) HillActivityLayer.Stand(title.transform, rig, .5f, .74f, .74f, 136);
+            }
             Pick(rig);
         }
 
@@ -255,7 +261,8 @@ namespace Why.Economy.Layers
                 ? "a 2025 snapshot: drawn faint,\nas Instagram, whose follows place them, began in " + PlatformYear : "2025") + "</size>";
             // above the highest stone and the names of the most-followed over it (up to 5 units), not at the cloud's bound,
             // which the starting view's frame cuts off; over the cloud's past half (TitleBack), clear of the HUD's panels
-            title = TextLabel(heading, new Vector3(center.x, top + 7.5f, center.z - TitleBack), .42f, new Color(.92f, .97f, 1f), NameLabel, 1);
+            titleAt = new Vector3(center.x, top + 7.5f, center.z - TitleBack);
+            title = TextLabel(heading, titleAt, .42f, new Color(.92f, .97f, 1f), NameLabel, 1);
             // of no height, so it centers on that place
             title.rectTransform.sizeDelta = new Vector2(30, 0);
             // drawn after the hills and the stones

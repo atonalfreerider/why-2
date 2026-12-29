@@ -182,7 +182,7 @@ namespace Why.Economy.Layers
         bool labelsShown, dirty, settling;
         float clock = Seconds, speed = 1, sinceRebuild, sinceLandscape, settleTime, playClock;
         int direction, cue;
-        /// <summary>Whether the camera has been aimed under an upright tour card since the view was entered.</summary>
+        /// <summary>Whether the camera has been aimed clear of the tour's card since the view was entered.</summary>
         bool aimed;
         /// <summary>Whether an upright tour card leaves only the top of the screen free: the long words of walls and contests would lie on
         /// one another there, too small to read, so they stay unsaid.</summary>
@@ -206,14 +206,18 @@ namespace Why.Economy.Layers
             if (SmokeRun) SmokeChecks.RegisterSequence(Sequence, Smoke());
         }
 
-        /// <summary>The worlds the view can show: now, 2030 on the most likely course, then the scenarios.</summary>
+        /// <summary>The worlds the view can show: now, 2030 on the most likely course, then the scenarios. (Listed once: the
+        /// tour's stop asks for their names in every frame.)</summary>
         public static List<string> Worlds()
         {
-            var list = new List<string> { Advantage.Now, Advantage.Y2030 };
             var data = Advantage.Get();
-            if (data != null) foreach (var s in data.Scenarios) list.Add(s.Id);
-            return list;
+            if (worlds != null && worldsOf == data) return worlds;
+            worldsOf = data;
+            worlds = new List<string> { Advantage.Now, Advantage.Y2030 };
+            if (data != null) foreach (var s in data.Scenarios) worlds.Add(s.Id);
+            return worlds;
         }
+        static List<string> worlds; static Advantage worldsOf;
 
         public override void OnFocus(ViewPreset preset)
         {
@@ -368,16 +372,25 @@ namespace Why.Economy.Layers
         }
 
         /// <summary>Upright the tour's card leaves only the top of the screen free: the pose that holds NVIDIA, of which the
-        /// narration speaks, in the middle of that part. False outside such a card, where the view's own pose stands.</summary>
+        /// narration speaks, in the middle of that part. On a wide screen the whole stack, further to the right, beside the
+        /// card. False outside such a card, where the view's own pose stands.</summary>
         bool AimUnderCard(out ViewPreset pose)
         {
             pose = null;
             var director = Why.Director.DirectorMode.Current;
-            if (!ScreenLayout.IsPortrait || director == null || !director.TourRunning || !director.TryGetCardRect(out Rect card)) return false;
-            var nvidia = net?.Get("nvidia");
+            if (net == null || director == null || !director.TourRunning || !director.TryGetCardRect(out Rect card)) return false;
+            float tan = Mathf.Tan(CameraRig.FieldOfView * .5f * Mathf.Deg2Rad);
+            if (!ScreenLayout.IsPortrait)
+            {
+                float right = Why.Director.DirectorMode.BesideCard(View) * frameDistance * tan;
+                if (right <= 0) return false;
+                pose = HillPresets.AdvantagePose(EconomyStage.Land().World(FrameTarget(net.CrestZ) + Quaternion.Euler(0, FrameYaw, 0) * Vector3.left * right), FramePitch, frameDistance);
+                return true;
+            }
+
+            var nvidia = net.Get("nvidia");
             if (nvidia == null) return false;
             float free = 1 - card.yMax / UiFactory.CanvasSize.y;   // the share of the screen above the card
-            float tan = Mathf.Tan(CameraRig.FieldOfView * .5f * Mathf.Deg2Rad);
             float distance = Mathf.Max(nvidia.R, nvidia.Reach) / (.5f * free * tan);   // its body fills half the free height
             Vector3 up = Quaternion.Euler(FramePitch, FrameYaw, 0) * Vector3.up;
             Vector3 target = nvidia.Pos - up * ((1 - free) * distance * tan);
@@ -527,7 +540,7 @@ namespace Why.Economy.Layers
                 preset.Distance = frameDistance;
             }
 
-            if (LandView.PresetId == View && direction == 0 && !History && Focus < 0) Fly(ViewPresets.Get(View), instantMoves ? 0 : .8f);
+            if (LandView.PresetId == View && direction == 0 && !History && Focus < 0) Fly(AimUnderCard(out ViewPreset under) ? under : ViewPresets.Get(View), instantMoves ? 0 : .8f);
         }
 
         /// <summary>Flies to one stratum (0-8: its plane, bodies, boundaries and walls from above, as close as fits), the whole

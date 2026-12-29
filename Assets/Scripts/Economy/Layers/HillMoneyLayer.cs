@@ -197,27 +197,32 @@ namespace Why.Economy.Layers
             Curve(b, root, "mortgage30", x, Y, Rose, 2.2f, last, "30-year mortgage (what households pay)");
             Curve(b, root, "treasury10", x, Y, Ice, 2.2f, last, "10-year Treasury (what the state pays its lenders)");
             Curve(b, root, "tariffRate", x, Y, Steel, 3, last, "tariffs: customs duties / goods imports");
-            float head;
+            float head; TextMeshPro names, title;
             if (Upright)
             {
                 // the four names stand above the highest rate, the title above them
-                Label(string.Join("\n", legend), new Vector3(x, Y(17) + 13, z0 + 2), 1.4f, White, TextAlignmentOptions.Left);
+                names = Label(string.Join("\n", legend), new Vector3(x, Y(17) + 13, z0 + 2), 1.4f, White, TextAlignmentOptions.Left);
                 head = Y(17) + 29.5f;
-                Label("<b>THE PRICE OF MONEY, AND TRADE</b>", new Vector3(x, head, (z0 + z1) * .5f), 1.8f, White);
+                title = Label("<b>THE PRICE OF MONEY, AND TRADE</b>", new Vector3(x, head, (z0 + z1) * .5f), 1.8f, White);
             }
             else
             {
                 Moments(b, root, x, Y, last);
-                Label(string.Join("\n", legend), new Vector3(x, Y(19), z0 + 4), .5f, White, TextAlignmentOptions.Left);
+                names = Label(string.Join("\n", legend), new Vector3(x, Y(19), z0 + 4), .5f, White, TextAlignmentOptions.Left);
                 // the second line ends short of the tour card the money stop docks at the right top (about 1345 px across at 1080p)
                 head = Y(23);
-                Label("<b>THE PRICE OF MONEY, AND TRADE</b>\nthe state's two levers on the market: what borrowing costs, and the tax on imported goods",
+                title = Label("<b>THE PRICE OF MONEY, AND TRADE</b>\nthe state's two levers on the market: what borrowing costs, and the tax on imported goods",
                     new Vector3(x, head, (z0 + z1) * .5f), .7f, White);
             }
             legend.Clear();
+            // a chart of few years is shorter than its title: the title begins where the names do then, not off the screen,
+            // and the panel behind holds both
+            float Wide(TextMeshPro t) => t.GetPreferredValues(t.text).x * t.transform.localScale.x;
+            float titled = Wide(title), end = Mathf.Max(HillLandscape.Z(last + .5f) + 26, z0 + Mathf.Max(titled, Wide(names)) + 10);
+            if (titled + 4 > z1 - z0) title.transform.localPosition = new Vector3(x, head, z0 + 2 + titled * .5f);
             // The dark panel just behind the chart (the camera looks at it from beyond, +x): the wave behind reads as faint
             // ground, and no crest, halo or lifeline stands among the series.
-            Backing(x - .8f, z0 - 10, HillLandscape.Z(last + .5f) + 26, TradeBottom - 3, head + 5);
+            Backing(x - .8f, z0 - 10, end, TradeBottom - 3, head + 5);
             Surface(fill); Owed(marks); Lines(b); Packets(packets);
         }
 
@@ -448,7 +453,7 @@ namespace Why.Economy.Layers
             backing = r; backingX = x; backingY = new Vector2(y0, y1); backingZ = new Vector2(z0, z1);
         }
 
-        void Label(string text, Vector3 at, float size, Color color, TextAlignmentOptions align = TextAlignmentOptions.Center)
+        TextMeshPro Label(string text, Vector3 at, float size, Color color, TextAlignmentOptions align = TextAlignmentOptions.Center)
         {
             var go = new GameObject("Money label"); go.transform.SetParent(content.transform, false); go.transform.localPosition = at;
             var t = go.AddComponent<TextMeshPro>(); t.text = text; t.fontSize = 24; t.alignment = align; t.color = color;
@@ -458,6 +463,7 @@ namespace Why.Economy.Layers
             if (labelMaterial == null && t.fontSharedMaterial != null) { labelMaterial = new Material(t.fontSharedMaterial) { renderQueue = 3250 }; owned.Add(labelMaterial); }
             if (labelMaterial != null) t.fontSharedMaterial = labelMaterial;
             go.transform.localScale = Vector3.one * size; labels.Add(t);
+            return t;
         }
 
         static Color WithAlpha(Color c, float a) { c.a = a; return c; }

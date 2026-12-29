@@ -537,6 +537,9 @@ namespace Why.Economy.Layers
                         float pixels = rig.PixelsPerUnit(at), half = (capital.preferredHeight + .24f * 2.4f) * .5f * capital.transform.lossyScale.y * pixels;
                         float over = heading.HeadingFoot + 12 - (Screen.height - rig.Cam.WorldToScreenPoint(at).y - half);
                         if (over > 0 && pixels > 0) capital.transform.position -= rig.Cam.transform.up * (over / pixels);
+                        // the narrow land of early years stands further right: there it steps in from the screen's side
+                        float past = rig.Cam.WorldToScreenPoint(at).x + capitalSize.x * .5f * capital.transform.lossyScale.x * pixels - rig.Cam.pixelWidth * (1 - 20f / 1080);
+                        if (past > 0 && pixels > 0) capital.transform.position -= rig.Cam.transform.right * (past / pixels);
                     }
                 }
             }

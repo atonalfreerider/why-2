@@ -524,8 +524,8 @@ namespace Why.Economy.UI
             }
 
             if (readoutText.text != readoutLine) readoutText.text = readoutLine;
-            // upright in the "you" view the picture needs the room: the year's numbers do not stand over it
-            bool hasReadout = readoutLine.Length > 0 && !(f.Portrait && root.CurrentPreset?.Id == "you");
+            // upright "you", mobility's ladder and the rivers' caption need the room: the year's numbers do not stand over them
+            bool hasReadout = readoutLine.Length > 0 && !(f.Portrait && root.CurrentPreset?.Id is "you" or "mobility" or "rivers");
             if (hasReadout) readoutFade.Show(true);
             // upright "What if?" stands in the same row: the numbers are written a little smaller rather than over it or in more lines
             float most = EconomyUiLayout.ReadoutMaxWidth(f) - 2 * HudKit.Pad - beside;

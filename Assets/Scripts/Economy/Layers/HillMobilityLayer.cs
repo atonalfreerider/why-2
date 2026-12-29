@@ -405,8 +405,8 @@ namespace Why.Economy.Layers
             Words("<b>" + m.From + "</b>", Spot(zc, 90, 890, .3f), 28, Ice, TextAlignmentOptions.Left, content.transform, 0);
             Words("<b>" + m.Year + "</b>", Spot(zc, 990, 890, .3f), 28, Ice, TextAlignmentOptions.Right, content.transform, 0);
             causes = new GameObject("Mobility causes"); causes.transform.SetParent(content.transform, false);
-            Beneath(m, true, zc, 924);
-            float last = Beneath(m, false, zc, 1058);
+            // the climbs' title stands on the line of the two years: that leaves room for a fourth event
+            float falls = Beneath(m, true, zc, 890, 4) + 3, last = Beneath(m, false, zc, falls, 3);
             Words("× as often as all adults 25-54 · associations, not causes", Spot(zc, 540, last, .3f), 24, Color.Lerp(Steel, White, .55f),
                 TextAlignmentOptions.Center, causes.transform, .9f);
             Surface(fill, Part.Ribbons);
@@ -416,12 +416,14 @@ namespace Why.Economy.Layers
             Lines(bars, Part.Ladder, false);
         }
 
-        /// <summary>The three events that came most with the climbs or the falls, one to a line, a bar as long as each one's
-        /// lift; returns the screen's pixel of the line after the last.</summary>
-        float Beneath(Mobility m, bool up, float zc, float top)
+        /// <summary>The events that set the climbs or the falls apart most, the strongest first and at most
+        /// <paramref name="rows"/>, one to a line, a bar as long as each one's lift; returns the screen's pixel of the line
+        /// after the last.</summary>
+        float Beneath(Mobility m, bool up, float zc, float top, int rows)
         {
-            var list = m.Leading(up, 1.3, .04, 3);
+            var list = m.Leading(up, 1.3, .04, Mobility.Causes);
             list.Sort((x, y) => m.Lift(y, up).CompareTo(m.Lift(x, up)));
+            if (list.Count > rows) list.RemoveRange(rows, list.Count - rows);
             Color c = up ? Gold : Rose;
             var b = new LineMeshBuilder();
             double moved = (up ? m.PrimeUp : m.PrimeDown) / (double)Math.Max(1, m.PrimeLines);
@@ -485,12 +487,11 @@ namespace Why.Economy.Layers
             int at = -1;
             if (PointerInput.Available && !Why.UI.HudKit.PointerOverUi())
             {
-                var frame = EconomyStage.Land();
                 float zc = Middle(Shown.From, Shown.Year);
                 for (int q = 0; q < Mobility.Quintiles && at < 0; q++)
                 {
-                    Vector3 middle = rig.Cam.WorldToScreenPoint(frame.World(Spot(zc, 540, LineAt(q) + 27)));
-                    Vector3 edge = rig.Cam.WorldToScreenPoint(frame.World(Spot(zc, 540, LineAt(q) + 72)));
+                    Vector3 middle = rig.Cam.WorldToScreenPoint(transform.TransformPoint(Spot(zc, 540, LineAt(q) + 27)));
+                    Vector3 edge = rig.Cam.WorldToScreenPoint(transform.TransformPoint(Spot(zc, 540, LineAt(q) + 72)));
                     if (Mathf.Abs(PointerInput.Position.y - middle.y) <= Mathf.Abs(edge.y - middle.y)) at = q;
                 }
             }

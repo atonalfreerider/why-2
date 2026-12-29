@@ -108,9 +108,11 @@ namespace Why.Economy.Draw
             }
 
             // moved aside, the picture's head would run under the readouts in the corners and its foot under the key: it stands
-            // between them then
+            // between them then, and clear of the screen's sides
             if (!upright && free.width < wide - .5f)
             {
+                free.xMin = Mathf.Max(free.xMin, 20 * scale);
+                free.xMax = Mathf.Min(free.xMax, wide - 20 * scale);
                 free.yMin = Mathf.Max(free.yMin, under + 8 * scale);
                 free.yMax = Mathf.Min(free.yMax, Mathf.Min(shift.y + scale * bounds.yMax, keyTop - 6 * scale));
             }

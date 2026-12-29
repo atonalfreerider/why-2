@@ -156,6 +156,8 @@ namespace Why.Economy.Layers
         Placed crestPlate, wakeName, bedrockName, rawName;
         /// <summary>The words of what is saved and owed, at the foot of the rivers (<see cref="Future"/>).</summary>
         Placed savingWord;
+        /// <summary>Knows where the key's head is, over which they stand upright.</summary>
+        UI.HudBlocks foot;
         /// <summary>The tiers' names on the crest's face, raw materials to tech: raised with the bedrock's over the crest line in
         /// the views of the wave, services' and tech's not in the companies view, where they stand among the crowns
         /// (<see cref="Raise"/>).</summary>
@@ -250,9 +252,9 @@ namespace Why.Economy.Layers
             bool companies = view == "companies" || view == "overview";
             // the structure is named in the views of the whole wave and in 1972's, where the crest stands back in time
             bool structure = companies || view == "landscape" || view == "foundation" || view == "y1972";
-            // the tour's upright card, in the screen's pixels: a layer's name under it would show through it
+            // the tour's card, in the screen's pixels: a layer's name under it would show through it
             Rect narration = default;
-            var tour = ScreenLayout.IsPortrait ? Director.DirectorMode.Current : null;
+            var tour = rig.XrOrigin == null ? Director.DirectorMode.Current : null;
             if (tour != null && tour.TryGetCardRect(out narration))
                 narration = new Rect(narration.position * UiFactory.CanvasScale, narration.size * UiFactory.CanvasScale);
             foreach (var e in labels)
@@ -345,12 +347,16 @@ namespace Why.Economy.Layers
                     Transform t = d.Text.transform;
                     t.localPosition = new Vector3(d.At.x, Mathf.Max(d.At.y, 1.1f * t.localScale.y), d.At.z);
                 }
-                // upright the sums at the rivers' foot stand in letters of 24 pixels of a screen 1080 wide, inside its side
+                // upright the sums at the rivers' foot stand in letters of 24 pixels of a screen 1080 wide, inside its side and
+                // over the key, to which the small waves of early years come down
                 if (savingWord != null && view == "rivers" && ScreenLayout.IsPortrait)
                 {
                     savingWord.Text.transform.localPosition = savingWord.At;
                     Legible(rig, savingWord.Text, .4f, 24f * rig.Cam.pixelWidth / Mathf.Max(1, rig.Cam.pixelHeight));
                     Inside(rig, savingWord, Side(rig));
+                    foot ??= new UI.HudBlocks(GraphRoot.Instance);
+                    float under = foot.KeyHead + Side(rig) - OnScreen(rig, savingWord).yMin;
+                    if (under > 0) Move(rig, savingWord, rig.Cam.transform.up * under);
                 }
             }
             // a flight between poses (the tour's, a view's) leaves the names where they stand until it lands, so none hops on

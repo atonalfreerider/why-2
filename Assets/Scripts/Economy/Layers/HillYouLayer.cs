@@ -95,13 +95,15 @@ namespace Why.Economy.Layers
                 viewer.Tick();
                 feet.Look(there, 1, Id(Part.Figure));
             }
-            // upright the opened sheet stands over the lower words: one it would cut waits until it is folded again
+            // upright the opened sheet stands over the lower words, on a wide screen the tour's card over some beside it: one that
+            // would be cut waits
             float sheet = UI.YouPanel.Sheet > 0 ? Screen.height - UI.YouPanel.Sheet : 0;
+            bool card = !Upright && GraphRoot.Instance.TourActive;
             foreach (var (text, _, plate) in labels)
             {
                 text.transform.rotation = rig.Cam.transform.rotation;
-                Vector3 foot = text.transform.position - rig.Cam.transform.up * (plate.lossyScale.y * .5f);
-                text.gameObject.SetActive(sheet == 0 || rig.Cam.WorldToScreenPoint(foot).y >= sheet);
+                Vector2 at = rig.Cam.WorldToScreenPoint(plate.position), half = (Vector2)plate.lossyScale * (rig.PixelsPerUnit(plate.position) * .5f);
+                text.gameObject.SetActive((sheet == 0 || at.y - half.y >= sheet) && !(card && ctx.Labels.UnderHud(new Rect(at - half, 2 * half))));
             }
         }
 

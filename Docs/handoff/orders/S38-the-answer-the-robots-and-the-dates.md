@@ -54,4 +54,4 @@ All five parts, on 28 December 2026. Different from the order, or added:
 - The search finds the 59 questions too, each by all its words, and leads from anywhere to its card.
 - A number that lies just between two is rounded up from its own digits, the same in the app, on the page and in the table (45.55 is 45.6). The locked numbers did not change.
 
-**Open.** Between two pages the grey line stands alone for a moment (small; seen). Upright at 1080 x 1920 the twelve named dates are a small wall of words (seen). At 1024 x 768 the search field covers "Views" (seen).
+**Open.** Between two pages the grey line stands alone for a moment (small; seen). Upright at 1080 x 1920 the twelve named dates are a small wall of words (seen).

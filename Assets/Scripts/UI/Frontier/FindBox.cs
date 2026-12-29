@@ -24,7 +24,7 @@ namespace Why.UI
         GraphRoot root;
         Canvas canvas;
         FrontierSearch search;
-        (int, float, bool, bool, int) laid;
+        (int, float, float, bool, bool, int) laid;
 
         public override void Init(GraphRoot graphRoot) => root = graphRoot;
 
@@ -74,7 +74,7 @@ namespace Why.UI
             search.Usable = shown && !Hud.HelpOpen;
             if (shown)
             {
-                (int, float, bool, bool, int) now = (ScreenLayout.Version, aside + room, sheet, present, Mathf.RoundToInt(size.x));
+                (int, float, float, bool, bool, int) now = (ScreenLayout.Version, aside, room, sheet, present, Mathf.RoundToInt(size.x));
                 if (now != laid)
                 {
                     laid = now;

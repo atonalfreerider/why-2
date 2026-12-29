@@ -150,7 +150,7 @@ namespace Why.Economy.UI
         {
             var p=Program.Players[i];
             string summary="<b>WHAT IF? · "+snapshot.Year+"</b>"+(LandService.Model.Data.IsEstimate(snapshot.Year)?" · an estimate":" · measured accounts")+
-                "\nTry a change for one group of households; Reset undoes it.\n";
+                "\nTry a change for one group of households.\nReset undoes it.\n";
             var owner=HillLandscapeLayer.HoverOwner;
             int sector=HillLandscapeLayer.HoverIndustry;
             var ledger=HillCaptureLayer.Shown;var capture=ValueCapture.Get();

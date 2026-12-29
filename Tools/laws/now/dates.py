@@ -77,7 +77,7 @@ D = [
     ("P1", 12, "2027-05-01", "California: who may check AI", "mind", "By this day the state must say what an outside checker of AI has to be able to do.", ""),
     ("P2", 35, "2027-05-06", "Meta's plant Prometheus: about 1.2 gigawatts", "matter", "Six more buildings in Ohio. " + EPOCH, "capex-meta"),
     ("P3", 33, "2027-05-07", "America's jobs in April", "mind", "", "unemp_all"),
-    ("P3", 35, "2027-05-16", "Figure hopes: a robot for the chores at home", "matter", "Its head said on 16 November 2026 that within six months it does long chores in any home. He called it a hope, not a promise.", "humanoids_half"),
+    ("P3", 35, "2027-05-16", "Figure hopes: a robot for the chores at home", "matter", "Within six months it would do long chores in any home, its head said on 16 November 2026, and called that a hope, not a promise.", "humanoids_half"),
     ("P2", 36, "2027-05-17", "Anthropic's people may sell their shares", "money", "About 180 days after the listing the bar ends for staff and some holders. The founders wait 365 days.", "rev-anthropic"),
     ("P2", 37, "2027-05-19", "NVIDIA reports", "money", YEAR_AGO, "nvidia-140"),
     ("P4", 55, "2027-05-23", "Spain: towns and regions vote", "mind", "", ""),

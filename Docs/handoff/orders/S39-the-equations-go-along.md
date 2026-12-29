@@ -60,3 +60,17 @@ A press on one also lights its place in the picture, where it stands on a twig o
 ## Tests
 
 Unit tests for what can be tested without a picture (every law of `tour`, `first` and `over` is in the book; every stop's id exists; the choice of places leaves no two on each other), `look.py race`, the four suites. Pictures wide (1920x1080, 1600x900), upright (1080x1920, 1080x2160), on a phone's width: all 67 stops of the tour on two sheets, each view of parts 2 and 3 at rest and with one formula pointed at, a card opened out of the tour and closed again. Before each picture is called good, somebody who has not built it looks at it.
+
+## What was built
+
+All six parts, on 28 December 2026. Different from the order, or added:
+
+- **41 stops of the tour name a law, not 51.** Ten pairs were weak (the law said something true, but not of that stop) and were left out before anything was drawn; 26 stops show nothing, on purpose. 13 first moments and 12 places over the ages of people carry a law.
+- **The formula in the tour is larger than ordered:** its letters are at least 14 px high at 1080p, and the whole at most about 50 px. At 26 px a tall fraction had letters of 7 to 10 px.
+- **The three equations of Cosmos** stand left of the white line, which now rises on their right, with letters of 15 px. "Big Bang" and every other name keep off that line (`RootsLayer.ClearOfWood`). Upright there is no E8 in Cosmos and so no line and no equations.
+- **The last line of the column** says "charge is never lost · nothing outruns light · disorder grows": energy is not kept while space itself grows, so "nothing is lost" would have been wrong there.
+- **The card of a first moment** stays where its name was when one moves away, closes alone with Escape, and gives way to the next name with one press. In a headset the lines only tell; a card is opened by the column there.
+- **The card of E8** says in its first sentence that as a law of all particles it fell.
+- While the pointer is on the line of time in "The rules", the line of the three proposals gives way to the time told there.
+
+**Open.** At 1600 x 1200 the card of the first stop covers part of the crystals. Upright "Homo sapiens" touches the Neanderthal's head at stop 38. Not tried: a finger, a phone, a headset.

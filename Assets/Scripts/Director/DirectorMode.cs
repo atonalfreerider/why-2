@@ -1102,6 +1102,8 @@ namespace Why.Director
             Wait();
             // who moves the camera beside an open card is exploring: the tour does not go on by itself when it closes
             if (reading && autoplay && !Xr.XrSession.Active && root.Rig.UserActive) SetAutoplay(false, true);
+            // where the viewer has steered to is the viewer's: leaving the tour does not take it back
+            if (active && root.Rig.UserActive) stoodAside = aboveSheet = false;
             // the keys are the card's while it is open (it takes Escape to itself)
             if (!reading) HandleKeys();
             if (active && !reading) TickAutoplay(dt);
@@ -1130,8 +1132,6 @@ namespace Why.Director
         void TickAutoplay(float dt)
         {
             stepAge += dt;
-            // (where the viewer has steered to is the viewer's: leaving the tour does not take it back)
-            if (root.Rig.UserActive) stoodAside = aboveSheet = false;
             // on a screen, steering the camera or working another panel (a picker, a form) pauses the tour to explore;
             // in a headset you move all the time (the world is in your hands), so only the menu's pause stops it
             if (autoplay && !Xr.XrSession.Active && (root.Rig.UserActive || ClickedOtherPanel())) SetAutoplay(false, true);

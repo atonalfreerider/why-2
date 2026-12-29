@@ -484,12 +484,15 @@ namespace Why.UI
             lineDirty = true;
         }
 
+        /// <summary>How far the time over the line is there (0..1): the key's second line in "The rules" hangs in its place and gives way to it.</summary>
+        public static float Telling { get; private set; }
+
         /// <summary>The time of what the pointer is over, above it: a view's own, or the moment on the bare line.</summary>
         void TickMoment(float dt)
         {
             // "The rules" has no time of its own: no empty plate over it
             bool show = hovering && (over.Moment || !string.IsNullOrEmpty(over.Stop?.When)) || dragging && !string.IsNullOrEmpty(dragStop?.When);
-            float alpha = Mathf.MoveTowards(moment.alpha, show ? 1 : 0, dt * 8);
+            float alpha = Telling = Mathf.MoveTowards(moment.alpha, show ? 1 : 0, dt * 8);
             if (alpha != moment.alpha)
             {
                 moment.alpha = alpha;
@@ -507,9 +510,7 @@ namespace Why.UI
 
             float at = dragging ? grab : over.OnLine ? pointer.x : over.Stop.Word.X, margin = portrait ? HudKit.PortraitMargin : HudKit.Margin;
             at = Mathf.Clamp(at, margin + momentWidth * 0.5f, Rect.sizeDelta.x - margin - momentWidth * 0.5f);
-            // (in "The rules" the key's second line hangs where these words would stand: over the key, then)
-            bool above = !portrait && at - momentWidth * 0.5f < HudLegend.SecondEnds;
-            Vector2 place = new Vector2(Mathf.Round(at), portrait ? PortraitMomentY : above ? Director.PanelPlacement.LegendTop + 19 : MomentY);
+            Vector2 place = new Vector2(Mathf.Round(at), portrait ? PortraitMomentY : MomentY);
             moment.rectTransform.Place(Vector2.zero, new Vector2(0.5f, 0.5f), place, new Vector2(momentWidth, 22));
             HudSoft.Lay(momentPlate, place, momentWidth);
         }

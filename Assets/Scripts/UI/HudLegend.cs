@@ -135,10 +135,8 @@ namespace Why.UI
 
         const float ProposedSize = 13.5f, ProposedHigh = 22;
 
-        /// <summary>Where that second line ends to the right (canvas units; 0 without one): the words over the line of time stand above the key as far as that.</summary>
-        public static float SecondEnds { get; private set; }
-
         RectTransform proposed;
+        CanvasGroup second;
         float proposedWide, firstWide;
 
         /// <summary>The key's own dark ground: under a second line only as wide as the first, which stands closer to the drawing.</summary>
@@ -308,8 +306,8 @@ namespace Why.UI
             proposed = UiFactory.Rect(legend, "Proposed");
             HudSoft.Under(proposed, "Plate").rectTransform.Fill(-HudSoft.SpillX, -2, -HudSoft.SpillX, -HudSoft.SpillY);
             // (the key itself takes no clicks: these words do)
-            CanvasGroup group = proposed.gameObject.AddComponent<CanvasGroup>();
-            group.ignoreParentGroups = true;
+            second = proposed.gameObject.AddComponent<CanvasGroup>();
+            second.ignoreParentGroups = true;
             TextMeshProUGUI head = HudKit.Line(proposed, "Head", "Proposed for the beginning itself, not proven:", ProposedSize, GraphStyle.TextDim);
             Vector2 size = HudKit.FitText(head);
             HudKit.PlaceTopLeft(head.rectTransform, 0, 0.5f * (ProposedHigh - size.y), size);
@@ -538,7 +536,6 @@ namespace Why.UI
             float foot = bottomTarget - Dropped;
             Director.PanelPlacement.LegendTop = beside ? foot + Height : foot + Height +
                 (SpaceHeld ? Between + space.sizeDelta.y : 0) + (read ? Between + readout.sizeDelta.y : 0);
-            SecondEnds = Dropped > 0 ? left + Width : 0;
             Director.PanelPlacement.LegendRight = left + (Dropped > 0 ? firstWide : Width) + (beside && read ? HudKit.Gap + readout.sizeDelta.x : 0);
             Director.PanelPlacement.LegendRow = rowEnd > 0 ? new Vector2(left + rowEnd, foot + Height - HudKit.Pad - TierRow * 0.5f) : default;
         }
@@ -577,6 +574,12 @@ namespace Why.UI
             }
 
             TickSpace(rig);
+            if (second != null)
+            {
+                second.alpha = 1 - HudTimeTrack.Telling;
+                second.blocksRaycasts = HudTimeTrack.Telling < 0.5f;
+            }
+
             legendFade.Tick(dt);
             readoutFade.Tick(dt);
             spaceFade.Tick(dt);

@@ -363,10 +363,11 @@ namespace Why.Causes
             if (standing < most && seen.Equals(searched) && GraphTime.Now < searchedAt + SearchAgain) return;
             while (standing < most)
             {
+                // (only among those that may stand: there are more, for the laws over the ages of people, and one of those would go again at once)
                 Formula free = null;
-                foreach (Formula f in formulas)
+                for (int i = 0; i < most; i++)
                 {
-                    if (f.Law == null) free = f;
+                    if (formulas[i].Law == null) free = formulas[i];
                 }
 
                 if (free == null) return;

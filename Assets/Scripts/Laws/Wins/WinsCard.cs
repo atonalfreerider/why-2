@@ -209,7 +209,7 @@ namespace Why.Laws
 
             if (voice.counts.Length > Counted + 1) h = More(voice.counts.Length - Counted, " more counts \u203A", h, width);
             if (voice.says.Length == 0) return h - 6;
-            h = Put("What they say for 2027", Small, FrontierUi.Quiet, h + 4, width) + 4;
+            h = Put("What they say, up to the end of 2027", Small, FrontierUi.Quiet, h + 4, width) + 4;
             int said = all || voice.says.Length <= Sayings + 1 ? voice.says.Length : Sayings;
             for (int i = 0; i < said; i++)
             {

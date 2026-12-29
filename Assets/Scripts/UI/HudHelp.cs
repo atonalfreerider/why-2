@@ -186,7 +186,7 @@ namespace Why.UI
                 Section("In the present", new[]
                 {
                     Row("Space", "the next way to see it: where, why, what next"),
-                    Row("T", "show me around, in fifteen short stops"),
+                    Row("T", "show me around, in seventeen short stops"),
                     Row("1 – 5", "one question each: people, money, power, attention, future"),
                     Row("Click", "who or what it is; twice to go there"),
                     Row("Esc", "let go of it; with nothing picked, the whole of it again"),

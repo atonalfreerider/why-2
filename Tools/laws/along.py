@@ -2,6 +2,7 @@
 
     python3 Tools/laws/along.py ask           Jev reads every pair (and three others drawn by chance beside it), writes along.json
     python3 Tools/laws/along.py ask second    the same for the second choices, where the first fell
+    python3 Tools/laws/along.py ask third     the same for the laws that took the place of one that had passed and yet did not fit
     python3 Tools/laws/along.py               says what stands and what fell
 
 The owner, 27 December 2026: "So at all points along the timeline, all of these equations should be well understood and defined and introduced
@@ -65,6 +66,22 @@ SECOND = {
     "tour population_curve": "value-by-age", "tour explosion": "people-make-ideas", "tour step_back": "chaos-horizon", "tour tetrapods": "fossil-mirror",
 }
 
+# Looked over by a second reader (28 December 2026): pairs that had passed and yet did not fit by the law's own words. The law that takes the place is asked in the same way,
+# and only it counts there.
+THIRD = {
+    "tour one_in_a_billion": "helium-fraction", "tour milky_way": "mass-luminosity", "tour great_oxidation": "light-through", "tour new_balance": "power-shares",
+    "first quark_epoch": "strong-coupling", "first hadron_epoch": "confinement", "first bbn": "helium-fraction", "first solar_system_forms": "disk-spin",
+}
+
+# Places that have none after all: four stops only say how the drawing is read, six tell of something else than the law that had passed.
+NONE = {
+    "tour tree_of_life", "tour civ_streams", "tour population_curve", "tour smv_scale",
+    "tour photosynthesis", "tour lifespans_gender", "tour alexander", "tour mongols", "tour baby_boom", "tour divorce",
+}
+
+# Against Jev, by hand: the one sentence told there does not say how machines came to answer in plain language; the law does.
+BY_HAND = {"over present ai": "scaling-laws"}
+
 
 def places():
     """key -> (what it is called, what is told there, the law chosen by hand)"""
@@ -86,13 +103,14 @@ def places():
     return out
 
 
-def ask(second):
+def ask(which):
+    second = which in ("second", "third")
     from jev import ask_whole, available, call_jev, written
     if not available():
         sys.exit("No credential for Jev on this machine.")
     L, P = laws(), places()
     tier = {e[0]: e[2] for e in plan.ERAS}
-    rng = random.Random(2813 if second else 2812)
+    rng = random.Random({"first": 2812, "second": 2813, "third": 2814}[which])
     old = {x["at"]: x for x in json.loads(OUT.read_text(encoding="utf-8"))["places"]} if second else {}
 
     def request(job):
@@ -113,7 +131,11 @@ def ask(second):
 
     jobs = []
     for k, (_, _, law) in P.items():
-        if second:
+        if which == "third":
+            if k not in THIRD:
+                continue
+            law = THIRD[k]
+        elif second:
             if k not in SECOND or old[k]["part"] >= LEAST:
                 continue
             law = SECOND[k]
@@ -126,7 +148,7 @@ def ask(second):
     rows = [dict(at=k, law=chosen[k], whole=got[k][chosen[k]][0], part=got[k][chosen[k]][1], others={i: p for i, p in got[k].items() if i != chosen[k]}) for k in got]
     if second:
         for r in rows:
-            old[r["at"]]["second"] = {k: v for k, v in r.items() if k != "at"}
+            old[r["at"]][which] = {k: v for k, v in r.items() if k != "at"}
         rows = list(old.values())
     OUT.write_text(json.dumps(dict(note="law: chosen by hand; whole: Jev's probability that the law describes a main thing told there; part: that what it describes was at work there (28 December 2026); others: the same two for three laws drawn by chance, asked in the same breath",
                                    least=LEAST, places=rows), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -138,7 +160,10 @@ def standing():
     out = {"tour": {}, "first": {}, "over": {}}
     P = places()
     for x in json.loads(OUT.read_text(encoding="utf-8"))["places"]:
-        for y in (x, x.get("second")):
+        if x["at"] in NONE:
+            continue
+        hand = [dict(law=BY_HAND[x["at"]], part=1)] if x["at"] in BY_HAND else []
+        for y in hand or ([x["third"]] if x.get("third") else (x, x.get("second"))):
             if y and y["part"] >= LEAST and x["at"] in P:
                 what, *rest = x["at"].split(" ")
                 if what == "over":
@@ -153,16 +178,17 @@ def standing():
 
 if __name__ == "__main__":
     L = laws()
-    unknown = [law for _, _, law in places().values() if law not in L] + [law for law in SECOND.values() if law not in L]
+    unknown = [law for _, _, law in places().values() if law not in L] + [law for law in [*SECOND.values(), *THIRD.values(), *BY_HAND.values()] if law not in L]
     if unknown:
         sys.exit(f"unknown: {unknown}")
     if sys.argv[1:2] == ["ask"]:
-        ask(second=sys.argv[2:3] == ["second"])
+        ask(sys.argv[2] if sys.argv[2:3] and sys.argv[2] in ("second", "third") else "first")
     d = json.loads(OUT.read_text(encoding="utf-8"))["places"]
     for n, k in enumerate(("whole", "part")):
         chance = [p[n] for x in d for p in x["others"].values()]
         print(f"  {k:5}: {sum(x[k] >= LEAST for x in d)} of {len(d)} stand; of the laws drawn by chance {sum(p >= LEAST for p in chance)} of {len(chance)}")
     for x in sorted(d, key=lambda x: x["part"]):
-        print(f"  {x['part']:.2f} {x['whole']:.2f}  {x['at']:38} {x['law']}" + (f"   second: {x['second']['part']:.2f} {x['second']['whole']:.2f} {x['second']['law']}" if x.get("second") else ""))
+        print(f"  {x['part']:.2f} {x['whole']:.2f}  {x['at']:38} {x['law']}" + (f"   second: {x['second']['part']:.2f} {x['second']['whole']:.2f} {x['second']['law']}" if x.get("second") else "")
+              + (f"   third: {x['third']['part']:.2f} {x['third']['whole']:.2f} {x['third']['law']}" if x.get("third") else "") + ("   none" if x["at"] in NONE else ""))
     s = standing()
     print("in the app:", {k: len(v) if k != "over" else sum(map(len, v.values())) for k, v in s.items()})

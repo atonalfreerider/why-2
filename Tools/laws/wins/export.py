@@ -141,8 +141,14 @@ def number(s):
     if s.get("value") is not None:
         return many(s["value"]) + (f" ({many(r[0])} to {many(r[1])})" if r else "")
     if s.get("p") is None:
-        return f"{many(r[0])} to {many(r[1])}" if r else ""
+        return "" if not r else f"{100 * r[0]:.0f} to {100 * r[1]:.0f} of 100" if max(r) <= 1 else f"{many(r[0])} to {many(r[1])}"
     return f"{100 * s['p']:.0f} of 100" + (f" ({100 * r[0]:.0f} to {100 * r[1]:.0f})" if r else "")
+
+
+def statement(text, value):
+    """What somebody says, and its number: "...: more than" belongs before the number, which stands first."""
+    m = re.search(r":? (more than|at least|less than|at most)$", text)
+    return {"text": text[:m.start()], "number": f"{m[1]} {value}"} if m and value else {"text": text, "number": value}
 
 
 def surplus(r):
@@ -203,7 +209,7 @@ def forecasters():
     out = []
     for i, (name, line) in words.FORECASTERS.items():
         r = next(x for x in d["records"] if x["id"] == i)
-        says = [{"text": plain(i, s["claim"]), "number": number(s), "for": s["for"], "said": s["said"], "url": s["url"]} for s in d["says"] if s["who"] == i and s["for"] <= "2027-12-31"] if r["grade"] in ("good", "mixed") else []
+        says = [{**statement(plain(i, s["claim"]), number(s)), "for": s["for"], "said": s["said"], "url": s["url"]} for s in d["says"] if s["who"] == i and s["for"] <= "2027-12-31"] if r["grade"] in ("good", "mixed") else []
         out.append({"id": i, "name": name, "line": line, "grade": r["grade"], "field": plain(i, r["field"]), "why": plain(i, r.get("why")), "counts": [count(i, n, s) for n, s in enumerate(r["scored"])], "says": says})
     return sorted(out, key=lambda r: list(RECORDS).index(r["grade"]))
 

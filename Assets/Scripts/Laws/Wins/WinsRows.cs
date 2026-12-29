@@ -199,7 +199,7 @@ namespace Why.Laws
             }
 
             if (carded > 0) return;
-            if (!tall && says > 0) Word("for 2027", 16, FrontierUi.Quiet, new Vector2(room.xMax, room.y - 13), FromRight);
+            if (!tall && says > 0) Word("up to the end of 2027", 16, FrontierUi.Quiet, new Vector2(room.xMax, room.y - 13), FromRight);
             if (all.Count < 2) return;
             Turns(room, before + begin, many, Book.voices.Length, tall, all.Count, room.yMax + (tall ? 8 : 20));
         }

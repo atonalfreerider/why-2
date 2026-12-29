@@ -40,6 +40,25 @@
      0.29,
      0.72
     ]
+   },
+   "third": {
+    "law": "helium-fraction",
+    "whole": 0.94,
+    "part": 0.96,
+    "others": {
+     "redshift-temperature": [
+      0.18,
+      0.69
+     ],
+     "structure-growth": [
+      0.07,
+      0.13
+     ],
+     "time-stretch": [
+      0.03,
+      0.15
+     ]
+    }
    }
   },
   {
@@ -120,6 +139,25 @@
      0.04,
      0.53
     ]
+   },
+   "third": {
+    "law": "mass-luminosity",
+    "whole": 0.18,
+    "part": 0.85,
+    "others": {
+     "redshift-temperature": [
+      0.04,
+      0.49
+     ],
+     "strong-coupling": [
+      0.02,
+      0.29
+     ],
+     "time-stretch": [
+      0.05,
+      0.35
+     ]
+    }
    }
   },
   {
@@ -299,6 +337,25 @@
      0.02,
      0.03
     ]
+   },
+   "third": {
+    "law": "light-through",
+    "whole": 0.55,
+    "part": 0.85,
+    "others": {
+     "virial": [
+      0.01,
+      0.02
+     ],
+     "gas-cooling": [
+      0.01,
+      0.02
+     ],
+     "recombination": [
+      0.03,
+      0.06
+     ]
+    }
    }
   },
   {
@@ -1227,6 +1284,25 @@
      0.02,
      0.02
     ]
+   },
+   "third": {
+    "law": "power-shares",
+    "whole": 0.8,
+    "part": 0.94,
+    "others": {
+     "farming-wave": [
+      0.02,
+      0.02
+     ],
+     "margin-fade": [
+      0.05,
+      0.1
+     ],
+     "landauer": [
+      0.01,
+      0.02
+     ]
+    }
    }
   },
   {
@@ -1562,6 +1638,25 @@
      0.01,
      0.04
     ]
+   },
+   "third": {
+    "law": "strong-coupling",
+    "whole": 0.28,
+    "part": 0.9,
+    "others": {
+     "time-temperature": [
+      0.38,
+      0.84
+     ],
+     "residual-strong-force": [
+      0.08,
+      0.22
+     ],
+     "mass-from-energy": [
+      0.37,
+      0.8
+     ]
+    }
    }
   },
   {
@@ -1582,6 +1677,25 @@
      0.12,
      0.78
     ]
+   },
+   "third": {
+    "law": "confinement",
+    "whole": 0.42,
+    "part": 0.81,
+    "others": {
+     "stefan-boltzmann": [
+      0.03,
+      0.16
+     ],
+     "chandrasekhar": [
+      0.02,
+      0.02
+     ],
+     "time-temperature": [
+      0.71,
+      0.93
+     ]
+    }
    }
   },
   {
@@ -1602,6 +1716,25 @@
      0.02,
      0.03
     ]
+   },
+   "third": {
+    "law": "helium-fraction",
+    "whole": 0.95,
+    "part": 0.96,
+    "others": {
+     "star-numbers": [
+      0.05,
+      0.04
+     ],
+     "neutron-star-limit": [
+      0.02,
+      0.02
+     ],
+     "warm-air-water": [
+      0.01,
+      0.01
+     ]
+    }
    }
   },
   {
@@ -1762,6 +1895,25 @@
      0.02,
      0.02
     ]
+   },
+   "third": {
+    "law": "disk-spin",
+    "whole": 0.77,
+    "part": 0.96,
+    "others": {
+     "impact-rate": [
+      0.03,
+      0.33
+     ],
+     "radioactive-clock": [
+      0.59,
+      0.83
+     ],
+     "cosmic-star-history": [
+      0.09,
+      0.63
+     ]
+    }
    }
   },
   {

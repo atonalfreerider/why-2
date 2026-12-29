@@ -204,7 +204,8 @@ namespace Why.Laws
         }
 
         /// <summary>Opens or closes the list of all laws of this time, where the view has times of its own.</summary>
-        void All(bool opened)
+        /// <param name="fromStart">With the laws from before time in front.</param>
+        void All(bool opened, bool fromStart = false)
         {
             if (!opened)
             {
@@ -219,7 +220,7 @@ namespace Why.Laws
                 return;
             }
 
-            times = LawDesk.Book.Times(key);
+            times = fromStart ? LawDesk.Book.TimesFromTheStart(key) : LawDesk.Book.Times(key);
             if (times.Count == 0) return;
             if (open && ScreenLayout.IsPortrait)
             {
@@ -324,7 +325,7 @@ namespace Why.Laws
             Room(out float foot, out float most);
             // made when first asked for: a wide screen never has it, and no screen has it at the start
             sheet ??= new LawSheet(transform, () => Show(false));
-            sheet.Fill(here, foot, most, Pointing, (AllWords(), () => All(true)));
+            sheet.Fill(here, foot, most, Pointing, (AllWords(), () => All(true)), key != RootsFrame.View ? () => All(true, true) : (System.Action)null);
             sheet.Open();
         }
 
@@ -847,6 +848,19 @@ namespace Why.Laws
                 float high = tight ? 26 : 32;
                 HudKit.PlaceTopLeft(Every(every, tight, out _), 4, tall + 3, new Vector2(total - 8, high));
                 tall += high + 3;
+            }
+
+            // under everything: what has held since the first instant (the view "The rules" is that itself)
+            if (key != RootsFrame.View)
+            {
+                Image bar = UiFactory.Rect(column, "Bar").gameObject.AddComponent<Image>();
+                bar.color = new Color(LawUi.Steel.r, LawUi.Steel.g, LawUi.Steel.b, 0.28f);
+                bar.raycastTarget = false;
+                HudKit.PlaceTopLeft(bar.rectTransform, Pad, tall + 2, new Vector2(total - 2 * Pad, 1.5f));
+                Button under = LawUi.UnderItAll(column, tight ? 13 : 14, () => All(true, true), out TextMeshProUGUI words);
+                float high = Mathf.Ceil(HudKit.Measure(words, words.text, total - 24).y) + (tight ? 4 : 10);
+                HudKit.PlaceTopLeft((RectTransform)under.transform, 4, tall + 6, new Vector2(total - 8, high));
+                tall += high + 6;
             }
 
             return new Vector2(total, tall + (tight ? 4 : 8));

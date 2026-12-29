@@ -35,6 +35,9 @@ namespace Why.Laws
 
         readonly Canvas canvas;
         readonly RectTransform panel, window, content, grip, way;
+        readonly Button underWay;
+        readonly TextMeshProUGUI underWords;
+        Action onUnder;
         readonly LawFade upper, lower;
         readonly ScrollRect scroll;
         readonly TextMeshProUGUI head, reads, wayWords;
@@ -101,6 +104,7 @@ namespace Why.Laws
             wayBar.raycastTarget = false;
             Button all = LawUi.Bare(panel, "All", () => onward?.Invoke());
             way = (RectTransform)all.transform;
+            underWay = LawUi.UnderItAll(panel, 15, () => onUnder?.Invoke(), out underWords);
             wayWords = all.GetComponentInChildren<TextMeshProUGUI>();
             wayWords.fontSize = 16;
             wayWords.color = new Color(0.8f, 0.83f, 0.9f);
@@ -131,7 +135,7 @@ namespace Why.Laws
         /// <summary>
         /// Writes the sheet for these laws: its foot so far from the foot of the screen, at most so high; at its foot the way on, if there is one.
         /// </summary>
-        public void Fill(IReadOnlyList<Law> laws, float foot, float most, Action<Law, bool> point, (string words, Action open) more = default)
+        public void Fill(IReadOnlyList<Law> laws, float foot, float most, Action<Law, bool> point, (string words, Action open) more = default, Action underAll = null)
         {
             this.foot = foot;
             wide = false;
@@ -140,7 +144,10 @@ namespace Why.Laws
             grip.gameObject.SetActive(true);
             head.text = "What rules here";
             onward = more.open;
-            float ways = more.words != null ? WayHigh : 0, width = UiFactory.CanvasSize.x - 16, room = most - HeadHigh - ways;
+            float ways = more.words != null ? WayHigh : 0, width = UiFactory.CanvasSize.x - 16;
+            onUnder = underAll;
+            underWay.gameObject.SetActive(underAll != null);
+            float last = underAll != null ? Mathf.Ceil(HudKit.Measure(underWords, underWords.text, width - 2 * Pad - 16).y) + 18 : 0, room = most - HeadHigh - ways - last;
             float y = Rows(laws, width, 0, point);
             // where they do not all fit, they are set closer: first the gaps, and then the tall formulas are drawn smaller
             for (int tight = 1; tight <= 2 && y + 4 > room; tight++) y = Rows(laws, width, tight, point);
@@ -160,7 +167,8 @@ namespace Why.Laws
             }
 
             long_ = y + 4;
-            Stand(0.5f, width, ways);
+            Stand(0.5f, width, ways + last);
+            if (last > 0) HudKit.PlaceTopLeft((RectTransform)underWay.transform, Pad - 8, HeadHigh + seen + ways + 4, new Vector2(width - 2 * Pad + 16, last - 8));
             wayBar.gameObject.SetActive(ways > 0);
             way.gameObject.SetActive(ways > 0);
             if (ways > 0)
@@ -308,6 +316,7 @@ namespace Why.Laws
             grip.gameObject.SetActive(!wide);
             wayBar.gameObject.SetActive(false);
             way.gameObject.SetActive(false);
+            underWay.gameObject.SetActive(false);
             Stand(wide ? 1 : 0.5f, width, 0);
             content.anchoredPosition = new Vector2(0, Mathf.Clamp(kept, 0, Mathf.Max(0, y - seen + 2)));
             Ends();

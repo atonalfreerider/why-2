@@ -259,6 +259,15 @@ namespace Why.Laws
         /// <summary>The steps whose law speaks of the cause itself, and not of what came of it.</summary>
         public HashSet<string> causes = new HashSet<string>();
 
+        /// <summary>
+        /// The laws that go along with the story (written from Tools/laws/along.py): for a stop of the guided tour, and for a first moment of
+        /// matter, the law at work there; for a view of the ages of people pairs of a turning point and its law, the foremost first. A stop or a
+        /// moment without one shows nothing.
+        /// </summary>
+        public Dictionary<string, string> tour = new Dictionary<string, string>(), first = new Dictionary<string, string>();
+
+        public Dictionary<string, string[][]> over = new Dictionary<string, string[][]>();
+
         readonly Dictionary<string, Law> byId = new Dictionary<string, Law>(StringComparer.Ordinal);
         readonly Dictionary<string, List<Law>> inView = new Dictionary<string, List<Law>>(StringComparer.Ordinal);
 
@@ -335,10 +344,43 @@ namespace Why.Laws
             }
         }
 
+        /// <summary>The time whose laws hold under all the others, since the first instant.</summary>
+        public const string BeforeTime = "before";
+
+        /// <summary>A view's times with the laws from before time in front of them, all of them: where the way "Under it all" leads.</summary>
+        public List<(LawEra era, List<Law> laws)> TimesFromTheStart(string view)
+        {
+            var found = Times(view);
+            found.RemoveAll(t => t.era.id == BeforeTime);
+            LawEra before = Array.Find(eras, e => e.id == BeforeTime);
+            List<Law> its = new List<Law>(Array.FindAll(laws, l => l.era == BeforeTime));
+            if (before != null && its.Count > 0) found.Insert(0, (before, its));
+            return found;
+        }
+
         public Law Of(string id) => id != null && byId.TryGetValue(id, out Law l) ? l : null;
 
         /// <summary>The laws at work in a view, or in a picture of the present ("where", "why", "next", "person", "machines"); never null.</summary>
         public IReadOnlyList<Law> In(string view) => view != null && inView.TryGetValue(view, out List<Law> here) ? here : none;
+
+        /// <summary>The law at work at a stop of the guided tour (its id); null where none is told.</summary>
+        public Law OfStop(string stop) => stop != null && tour.TryGetValue(stop, out string id) ? Of(id) : null;
+
+        /// <summary>The law at work at a first moment of matter (its id); null where none is told.</summary>
+        public Law OfFirst(string moment) => moment != null && first.TryGetValue(moment, out string id) ? Of(id) : null;
+
+        /// <summary>The turning points that stand over a view of the ages of people with their laws, the foremost first; never null.</summary>
+        public List<(string moment, Law law)> Over(string view)
+        {
+            var found = new List<(string, Law)>();
+            if (view == null || !over.TryGetValue(view, out string[][] pairs) || pairs == null) return found;
+            foreach (string[] p in pairs)
+            {
+                if (p != null && p.Length > 1 && byId.TryGetValue(p[1], out Law l)) found.Add((p[0], l));
+            }
+
+            return found;
+        }
 
         /// <summary>The law at work between two turning points (their ids); null where none is known.</summary>
         public Law Between(string cause, string effect) => steps.TryGetValue(cause + " > " + effect, out string id) ? Of(id) : null;

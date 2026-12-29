@@ -2,6 +2,17 @@
 
 *28 December 2026. Written by [page.py](page.py) from [forecasts-2027-06.json](forecasts-2027-06.json). How it was made and tried: [PLAN.md](PLAN.md). In July 2027 [settle.py](settle.py) counts. Worked out by Claude, a model made by Anthropic, and some of the lines and questions are about Anthropic: they go by the same rules as all others. Nothing here is advice what to buy.*
 
+## The four speeds
+
+| | A year ago | Now | June 2027, in the middle |
+|---|---:|---:|---:|
+| What a machine can do: the longest task it finishes half of the time | 4.6 hours | 40 | 77 (40 to 357) |
+| What is paid for it: the income of the two young firms together, a year | 30 billion | 131 | about 235 |
+| Who has taken it up: American firms that use it | 18 of 100 | 25 | 29 |
+| What has become of work as a whole: unemployment in the United States | 4.4 of 100 | 4.0 | 4.0 |
+
+Ability runs in months, money follows it, use takes years, and work as a whole does not show it yet. At single places it shows already: on Fiverr 2.4 million people still buy small jobs, 3.1 million a year ago.
+
 ## Misses first
 
 - **"What machines can do goes on at its usual pace" fell.** I had given it 65 of 100. In the eight past cases there are it missed more than "it stays as it is" (174 of 100). Six of the eight are one line, so this says little either way; but I may not lean on it.
@@ -42,13 +53,13 @@
 | Work at a computer screen, of 100 |  | 51.9 | **62.7** | 51.9 to 84.8 | half; whole 72.4 |
 | The hardest exam, of 100 | 38.3 | 66.3 | **77.9** | 66.3 to 87.3 |  |
 | New games without a manual, of 100 |  | 86.6 | **97.3** | 86.6 to 99.8 | half; whole 99.5 |
-| Largest training run, steps of reckoning | 5.0·10^26 | 9.4·10^26 | **1.2·10^27** | 9.4·10^26 to 4.3·10^27 |  |
+| Largest training run, calculations | 5.0·10^26 | 9.4·10^26 | **1.2·10^27** | 9.4·10^26 to 4.3·10^27 |  |
 | China's best behind America's, months | 8.4 | 8.2 | **8.2** | 2.87 to 13.5 |  |
 | Best model, all tests together, points | 150 | 175 | **185** | 175 to 216 |  |
 | Long office tasks done in full, of 100 | 21.3 | 84.2 | **91** | 84.2 to 97.8 | half; whole 95 |
 | Hard mathematics, of 100 | 74 | 95.1 | **96.7** | 95.1 to 98.9 | half; whole 97.8 |
-| The hardest exam, checked part, of 100 | 20.2 | 74.3 | **82.9** | 74.3 to 94.2 | half; whole 89.1 |
-| Puzzles, second set, of 100 | 54.2 | 95.8 | **97.7** | 95.8 to 99.5 | half; whole 98.8 |
+| The hardest exam, checked questions, of 100 | 20.2 | 74.3 | **82.9** | 74.3 to 94.2 | half; whole 89.1 |
+| Picture puzzles (ARC-AGI-2), of 100 | 54.2 | 95.8 | **97.7** | 95.8 to 99.5 | half; whole 98.8 |
 | Price of a solved puzzle, dollars |  | 0.075 | **0.0211** | 0.00216 to 0.075 | half; whole 0.00594 |
 | A made-up shop run for a year, dollars left | 5,478 | 16,840 | **29,540** | 16,840 to 67,560 |  |
 | Price of a deeper thought, dollars for a million pieces of words | 4.81 | 0.14 | **0.0659** | 0.011 to 0.14 | half; whole 0.0311 |
@@ -75,10 +86,57 @@
 | Firms that pay OpenAI, of 100 | 40.9 | 40.6 | **40.5** | 35.1 to 46 |  |
 | Firms that pay Anthropic, of 100 | 17.6 | 45.5 | **62** | 36.6 to 82.2 |  |
 
+### Wheels
+
+| | A year ago | Now | 30 June 2027, in the middle | 80 of 100 | |
+|---|---:|---:|---:|---|---|
+| Lorry miles without a driver, miles in all | 191,726 | 500,000 | **1,369,000** | 500,000 to 6,260,000 |  |
+| Miles without a driver (Waymo), million miles in all | 169 | 420 | **630** | 420 to 1,155 |  |
+| Cars without a driver (Pony.ai), cars | 1,070 | 2,768 | **5,713** | 2,549 to 12,800 |  |
+| Lorries without a driver (Kodiak), lorries | 19.6 | 37 | **79.4** | 29.4 to 214 |  |
+| Parcels brought by drones (Walmart), parcels in all | 446,533 | 2,000,000 | **3,186,000** | 2,000,000 to 11,840,000 | half; whole 5,074,000 |
+| Owners who pay for Tesla's driving, million | 1.1 | 1.74 | **2.35** | 1.57 to 3.5 |  |
+| New cars on batteries, China, of 100 | 52.4 | 66.4 | **72** | 62.3 to 80.1 |  |
+| New cars on batteries, Europe, of 100 | 17.4 | 24.2 | **28.4** | 22.2 to 35.5 |  |
+| New cars on batteries, America, of 100 | 5.92 | 6.4 | **4.75** | 2.84 to 7.84 |  |
+
+### Work
+
+| | A year ago | Now | 30 June 2027, in the middle | 80 of 100 | |
+|---|---:|---:|---:|---|---|
+| Out of work in America, of 100 | 4.41 | 4 | **4** | 3.63 to 4.37 |  |
+| Out of work at 20 to 24, of 100 | 8.21 | 7.7 | **7.7** | 6.62 to 8.78 |  |
+| Out of work fresh from college, of 100 | 5.6 | 5.23 | **5.23** | 4.81 to 5.64 |  |
+| Jobs in law, thousand people | 1,231 | 1,253 | **1,265** | 1,253 to 1,277 | by a hair; half 1,259 |
+| Jobs in accounting, thousand people | 1,130 | 1,130 | **1,128** | 1,109 to 1,147 |  |
+| Adverts for software makers, , where February 2020 was 100 | 67.1 | 82.4 | **73.8** | 60.1 to 90.7 |  |
+| Jobs cut with AI as the reason, jobs a month | 205 | 20,990 | **9,145** | 3,597 to 23,250 |  |
+| Jobs cut, all, jobs a month | 38,031 | 75,320 | **50,540** | 31,810 to 80,310 |  |
+| More made per hour of work, per cent in a year | 2.41 | 2.4 | **2.4** | 1.64 to 3.16 |  |
+| Money through Upwork, thousand dollars a quarter | 1,020,213 | 914,100 | **859,000** | 795,000 to 928,300 |  |
+| New firms likely to hire, a month | 135,545 | 144,000 | **146,800** | 138,200 to 156,100 |  |
+| New firms, all, a month | 503,323 | 513,500 | **520,300** | 466,900 to 579,900 |  |
+| Pay of the lowest paid, more by, per cent in a year | 3.51 | 3.4 | **3.4** | 2.55 to 4.25 |  |
+| Pay of the highest paid, more by, per cent in a year | 4.03 | 3.8 | **3.8** | 3.14 to 4.46 |  |
+| Jobs at makers of programs, thousand people | 657 | 656 | **655** | 646 to 664 |  |
+| Jobs of architects and engineers, thousand people | 1,746 | 1,793 | **1,806** | 1,793 to 1,837 | half; whole 1,818 |
+| Adverts for all jobs, , where February 2020 was 100 | 103 | 108 | **104** | 92.8 to 117 |  |
+| Buyers on Upwork, thousand | 785 | 717 | **676** | 614 to 743 |  |
+| All jobs in America, thousand | 158,434 | 159,200 | **159,600** | 159,100 to 160,000 |  |
+| Newly hired in a month, of 100 jobs | 3.29 | 3.4 | **3.4** | 3.13 to 3.67 |  |
+| Graduates in jobs that need no degree, of 100 | 42.2 | 42.5 | **42.5** | 40.6 to 44.4 |  |
+| Adverts that name AI, of 100 | 4.48 | 8.08 | **10.8** | 7.38 to 15.5 |  |
+| Pay offered in adverts, more by, per cent in a year | 2.35 | 2.68 | **2.68** | 1.85 to 3.51 |  |
+| People who work for themselves, thousand people | 9,844 | 9,575 | **9,561** | 9,174 to 9,966 |  |
+| Jobs in warehouses, thousand people | 1,837 | 1,836 | **1,834** | 1,794 to 1,874 |  |
+| Jobs in road haulage, thousand people | 1,467 | 1,474 | **1,476** | 1,464 to 1,488 |  |
+| Spent by one buyer on Fiverr, dollars a year | 342 | 373 | **401** | 355 to 452 |  |
+
 ### Money
 
 | | A year ago | Now | 30 June 2027, in the middle | 80 of 100 | |
 |---|---:|---:|---:|---|---|
+| What the four builders owe, billion dollars | 213 | 425 | **780** | 421 to 1,445 | by a hair; half 576 |
 | Venture money into AI, billion dollars a quarter | 55.6 | 102 | **164** | 39.5 to 684 |  |
 | AI's part of venture money, of 100 | 64.4 | 64 | **73.2** | 41.5 to 91.3 |  |
 | Google Cloud's sales, billion dollars a quarter | 17.6 | 30.7 | **37.7** | 30.7 to 69.7 | half; whole 46.4 |
@@ -93,7 +151,6 @@
 | Anthropic's sales, by the quarter, billion dollars a quarter | 2.01 | 17 | **35.2** | 17 to 210 | half; whole 73.3 |
 | What Anthropic pays for computing, billion dollars a quarter | 2.91 | 9.86 | **15.6** | 9.86 to 61.6 | half; whole 24.7 |
 | Part of their cash the four builders spend, of 100 | 66.1 | 115 | **166** | 111 to 250 | by a hair; half 138 |
-| What the four builders owe, billion dollars | 213 | 425 | **780** | 421 to 1,445 | by a hair; half 576 |
 | What Oracle owes, billion dollars | 116 | 135 | **150** | 114 to 196 |  |
 | What CoreWeave owes, billion dollars | 21.3 | 47.5 | **96.1** | 45.6 to 203 | by a hair; half 67.6 |
 | Work ordered at CoreWeave, billion dollars | 60.3 | 132 | **234** | 94.3 to 578 |  |
@@ -123,52 +180,6 @@
 | Oracle builds, billion dollars a quarter | 13.8 | 30.8 | **48.3** | 21 to 111 |  |
 | New solar power in China, gigawatts a year |  | 182 | **137** | 78.5 to 238 |  |
 
-### Work
-
-| | A year ago | Now | 30 June 2027, in the middle | 80 of 100 | |
-|---|---:|---:|---:|---|---|
-| Out of work in America, of 100 | 4.41 | 4 | **4** | 3.63 to 4.37 |  |
-| Out of work at 20 to 24, of 100 | 8.21 | 7.7 | **7.7** | 6.62 to 8.78 |  |
-| Out of work fresh from college, of 100 | 5.6 | 5.23 | **5.23** | 4.81 to 5.64 |  |
-| Jobs in law, thousand people | 1,231 | 1,253 | **1,265** | 1,253 to 1,277 | by a hair; half 1,259 |
-| Jobs in accounting, thousand people | 1,130 | 1,130 | **1,128** | 1,109 to 1,147 |  |
-| Adverts for software makers, of 100 in February 2020 | 67.1 | 82.4 | **73.8** | 60.1 to 90.7 |  |
-| Jobs cut with AI as the reason, jobs a month | 205 | 20,990 | **9,145** | 3,597 to 23,250 |  |
-| Jobs cut, all, jobs a month | 38,031 | 75,320 | **50,540** | 31,810 to 80,310 |  |
-| Made in an hour, more by, per cent in a year | 2.41 | 2.4 | **2.4** | 1.64 to 3.16 |  |
-| Money through Upwork, thousand dollars a quarter | 1,020,213 | 914,100 | **859,000** | 795,000 to 928,300 |  |
-| New firms likely to hire, a month | 135,545 | 144,000 | **146,800** | 138,200 to 156,100 |  |
-| New firms, all, a month | 503,323 | 513,500 | **520,300** | 466,900 to 579,900 |  |
-| Pay of the lowest paid, more by, per cent in a year | 3.51 | 3.4 | **3.4** | 2.55 to 4.25 |  |
-| Pay of the highest paid, more by, per cent in a year | 4.03 | 3.8 | **3.8** | 3.14 to 4.46 |  |
-| Jobs at makers of programs, thousand people | 657 | 656 | **655** | 646 to 664 |  |
-| Jobs of architects and engineers, thousand people | 1,746 | 1,793 | **1,806** | 1,793 to 1,837 | half; whole 1,818 |
-| Adverts for all jobs, of 100 in February 2020 | 103 | 108 | **104** | 92.8 to 117 |  |
-| Buyers on Upwork, thousand | 785 | 717 | **676** | 614 to 743 |  |
-| All jobs in America, thousand | 158,434 | 159,200 | **159,600** | 159,100 to 160,000 |  |
-| Newly hired in a month, of 100 jobs | 3.29 | 3.4 | **3.4** | 3.13 to 3.67 |  |
-| Graduates in jobs that need no degree, of 100 | 42.2 | 42.5 | **42.5** | 40.6 to 44.4 |  |
-| Adverts that name AI, of 100 | 4.48 | 8.08 | **10.8** | 7.38 to 15.5 |  |
-| Pay offered in adverts, more by, per cent in a year | 2.35 | 2.68 | **2.68** | 1.85 to 3.51 |  |
-| People who work for themselves, thousand people | 9,844 | 9,575 | **9,561** | 9,174 to 9,966 |  |
-| Jobs in warehouses, thousand people | 1,837 | 1,836 | **1,834** | 1,794 to 1,874 |  |
-| Jobs in road haulage, thousand people | 1,467 | 1,474 | **1,476** | 1,464 to 1,488 |  |
-| Spent by one buyer on Fiverr, dollars a year | 342 | 373 | **401** | 355 to 452 |  |
-
-### Wheels
-
-| | A year ago | Now | 30 June 2027, in the middle | 80 of 100 | |
-|---|---:|---:|---:|---|---|
-| Lorry miles without a driver, miles in all | 191,726 | 500,000 | **1,369,000** | 500,000 to 6,260,000 |  |
-| Miles without a driver (Waymo), million miles in all | 169 | 420 | **630** | 420 to 1,155 |  |
-| Cars without a driver (Pony.ai), cars | 1,070 | 2,768 | **5,713** | 2,549 to 12,800 |  |
-| Lorries without a driver (Kodiak), lorries | 19.6 | 37 | **79.4** | 29.4 to 214 |  |
-| Parcels brought by drones (Walmart), parcels in all | 446,533 | 2,000,000 | **3,186,000** | 2,000,000 to 11,840,000 | half; whole 5,074,000 |
-| Owners who pay for Tesla's driving, million | 1.1 | 1.74 | **2.35** | 1.57 to 3.5 |  |
-| New cars on batteries, China, of 100 | 52.4 | 66.4 | **72** | 62.3 to 80.1 |  |
-| New cars on batteries, Europe, of 100 | 17.4 | 24.2 | **28.4** | 22.2 to 35.5 |  |
-| New cars on batteries, America, of 100 | 5.92 | 6.4 | **4.75** | 2.84 to 7.84 |  |
-
 ### States
 
 | | A year ago | Now | 30 June 2027, in the middle | 80 of 100 | |
@@ -181,7 +192,7 @@
 | America's interest, per cent | 3.77 | 4.25 | **4.25** | 3.42 to 5.08 |  |
 | The euro lands' interest, per cent | 2 | 2.75 | **2.75** | 1.73 to 3.77 |  |
 | Japan's interest, per cent | 0.726 | 1.5 | **1.5** | 0.994 to 2.01 |  |
-| American tariffs, as paid, of 100 dollars bought | 10.6 | 6.7 | **6.7** | 0 to 14.2 |  |
+| American tariffs, as paid, dollars on each 100 of imports | 10.6 | 6.7 | **6.7** | 0 to 14.2 |  |
 | America buys from China, billion dollars a year | 310 | 290 | **265** | 186 to 376 |  |
 | America's debt, trillion dollars | 38.5 | 40.8 | **41.9** | 40.8 to 45 |  |
 | Interest America pays, billion dollars a year | 998 | 1,083 | **1,131** | 1,010 to 1,266 |  |
@@ -197,7 +208,7 @@
 | An ounce of gold, dollars | 4,287 | 3,647 | **3,647** | 2,740 to 4,854 |  |
 | A tonne of copper, dollars | 11,687 | 12,030 | **12,030** | 9,515 to 15,200 |  |
 | Gas in Europe, dollars for a million units | 9.57 | 28.4 | **28.4** | 17.9 to 45.1 |  |
-| Food on the world market, of 100 in 2010 | 109 | 118 | **118** | 106 to 131 |  |
+| Food on the world market, , where 2010 was 100 | 109 | 118 | **118** | 106 to 131 |  |
 | A bitcoin, dollars |  | 49,240 | **49,240** | 32,630 to 74,300 |  |
 | American gas, dollars for a million units | 4.2 | 3.44 | **3.44** | 2.41 to 4.93 |  |
 | The dollar against all others, points | 120 | 123 | **123** | 116 to 130 |  |
@@ -206,6 +217,21 @@
 | Prices in China, up by, per cent in a year | 0.79 | 0.6 | **0.6** | -0.546 to 1.75 |  |
 | Prices in India, up by, per cent in a year | 1.27 | 6.17 | **6.17** | 1.69 to 10.7 |  |
 | Prices in Japan, up by, per cent in a year | 2.18 | 2.5 | **2.5** | 0.537 to 4.46 |  |
+
+## Machines that do the work of hands: counted, nothing foretold
+
+| | Counted last | On | Times as much as a year before | Source |
+|---|---:|---|---:|---|
+| Robots at work in factories, thousand | 5,079 | 31 December 2025 | 1.09 | [International Federation of Robotics, World Robotics 2026 press presentation, 24 September 2026](https://ifr.org/downloads/press_docs/Market_Presentation_WR_Press_Conference_2026.pdf) |
+| New factory robots, the world, thousand a year | 603 | 31 December 2025 | 1.11 | [International Federation of Robotics, World Robotics 2026 press presentation, 24 September 2026](https://ifr.org/downloads/press_docs/Market_Presentation_WR_Press_Conference_2026.pdf) |
+| New factory robots, China, thousand a year | 354 | 31 December 2025 | 1.20 | [International Federation of Robotics, World Robotics 2026 press presentation, 24 September 2026](https://ifr.org/downloads/press_docs/Market_Presentation_WR_Press_Conference_2026.pdf) |
+| New factory robots, America, thousand a year | 38 | 31 December 2025 | 1.12 | [International Federation of Robotics, World Robotics 2026 press presentation, 24 September 2026](https://ifr.org/downloads/press_docs/Market_Presentation_WR_Press_Conference_2026.pdf) |
+| Robots shaped like people, sold in half a year | 25,000 | 30 June 2026 | 5.32 | [IDC, 29 September 2026, on the first half of 2026 (in Chinese)](https://www.idc.com/resource-center/blog/%E5%8D%8A%E5%B9%B4%E5%87%BA%E8%B4%A7-2-5-%E4%B8%87%E5%8F%B0%EF%BC%8C%E5%90%8C%E6%AF%94%E5%A2%9E%E9%95%BF432-1%EF%BC%9A%E5%85%A8%E7%90%83%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%95%86%E4%B8%9A/) |
+| Built by the largest maker, AGIBOT, robots in all | 20,000 | 24 September 2026 |  | [Humanoids Daily, 26 September 2026, on AGIBOT](https://www.humanoidsdaily.com/news/agibot-20000-robots-production-milestone) |
+| The cheapest one shaped like a person, yuan | 9,998 | 31 October 2025 | 0.14 | [TMTPost, Unitree price war (G1 and later prices)](https://en.tmtpost.com/post/7762394) |
+| Robots at Amazon, robots | 1,000,000 | 30 June 2025 | 1.18 | [Amazon, 30 June 2025](https://www.aboutamazon.com/news/operations/amazon-million-robots-ai-foundation-model) |
+| Cars without a driver (Waymo), cars | 7,000 | 22 December 2026 | 2.35 | [Waymo, 2026 year in review, 22 December 2026](https://waymo.com/blog/2026/12/2026-year-in-review/) |
+| Parcels flown by Zipline, parcels in all | 2,500,000 | 14 July 2026 | 1.54 | [Zipline, 14 July 2026](https://www.zipline.com/newsroom/zipline-accelerates-u-s-growth-with-13x-marketplace-expansion-new-leadership-hires-and-launches-in-austin-and-cleveland) |
 
 ## Yes or no by the middle of 2027
 
@@ -311,3 +337,121 @@ Said together: money on markets counts twice, forecasters with a good counted re
 | An ounce of gold costs 4,000 dollars or more on the last trading day of June. | **33** | 33 |  | 46 |  |
 
 If the chances are honest, about 27 of the 59 come true. They lean on each other, so 59 questions are fewer than 59 trials.
+
+## What is set for which day
+
+Chosen on 28 December 2026 from what the four readers gathered. Nothing here is a forecast.
+
+
+### December 2026
+
+| Day | | How sure | Source |
+|---|---|---|---|
+| 29 | **China: a licence to sell strong walking robots abroad.** It is for strong, fast or rugged machines on legs, for powerful joints and for the software of all walking robots. Most robots on two legs fall outside the rule for machines. | The day is fixed. | [Humanoids Daily, 1 December 2026, on China's export rule for legged robots](https://www.humanoidsdaily.com/news/china-export-controls-legged-robots-unitree) |
+
+### January 2027
+
+| Day | | How sure | Source |
+|---|---|---|---|
+| 1 | **New York: safety duties for the largest AI.** Makers of the largest models must publish how they keep them safe, and report what goes wrong within 72 hours. | The day is fixed. | [Davis Wright Tremaine, New York RAISE Act as amended, 14 April 2026](https://www.dwt.com/blogs/artificial-intelligence-law-advisor/2026/04/ny-overhauls-frontier-ai-transparency-law) |
+| 1 | **Illinois: a law on the safety of AI.** Yearly checks of the large makers by outsiders follow in 2028 or later. | The day is fixed. | [Skadden, Illinois AI Safety Measures Act, 22 July 2026](https://www.skadden.com/insights/publications/2026/07/illinois-enacts-ai-safety-law-becoming-first-state) |
+| 1 | **Colorado: duties where programs decide about people.** In hiring, for example. Makers owe papers on such programs from this day; some duties come later. | The day is fixed. | [Colorado General Assembly, SB26-189](https://leg.colorado.gov/bills/sb26-189) |
+| 1 | **California: a mass layoff must say when AI is the cause.** The notice of a mass layoff must say so when AI or automation is a substantial cause. | The day is fixed. | [Littler, California WARN amendment (SB 951)](https://www.littler.com/news-analysis/asap/california-amends-its-warn-act-again) |
+| 1 | **California: platforms must show where a picture comes from.** Large platforms must keep and show where content comes from. Chatbots in toys are forbidden. | The day is fixed. | [Latham & Watkins, California's newest AI laws](https://www.lw.com/en/insights/newest-slate-of-ai-laws-keeps-california-at-the-forefront-of-us-regulation) |
+| 1 | **Google: its small models cost twice as much.** Gemini 3.6 Flash and 3.8 Flash: 1.50 dollars for a million pieces of words read, 7.50 for a million written. The lower price ends with the year. | The day is fixed. | [Google, Gemini API price list (read 28 December 2026)](https://ai.google.dev/gemini-api/docs/pricing) |
+| 1 | **European Union: no more liquefied gas from Russia.** The ban now holds for long contracts too. | The day is fixed. | [European Commission, end of Russian energy imports](https://energy.ec.europa.eu/strategy/repowereu-phase-out-russian-energy-imports_en) |
+| 1 | **America: higher tariffs on furniture.** For lands without a deal: upholstered furniture 25 to 30 per cent, kitchen cupboards 25 to 50. So it stood on 3 November 2026. | Announced; the day may move. | [Reed Smith, tracker of US tariffs, state of 3 November 2026](https://www.tradecomplianceresourcehub.com/2026/11/03/trump-2-0-tariff-tracker/) |
+| 1 | **Britain: a charge on carbon at the border.** Records are kept from now on; registration follows in 2028. | The day is fixed. | [UK government, carbon border charge](https://www.gov.uk/government/collections/carbon-border-adjustment-mechanism) |
+| 1 | **China: no more tax rebate on batteries sold abroad.** It ends in January; the day is not named. Batteries could get dearer by it. | Announced; the day may move. | [BNEF battery price survey 2026, as reported by Charged EVs](https://chargedevs.com/newswire/bnef-survey-finds-battery-pack-prices-rose-5-in-2026-to-117-kwh/) |
+| 3 | **America: a new Congress, both houses Democratic.** The 120th Congress opens, with Democratic majorities in both houses. | The day is fixed. | [Wikipedia, 120th United States Congress](https://en.wikipedia.org/wiki/120th_United_States_Congress) |
+| 5 | **Waymo tells its plans in Las Vegas.** On how its cars run, and on the cities to come. | Announced; the day may move. | [Waymo, 2026 year in review, 22 December 2026](https://waymo.com/blog/2026/12/2026-year-in-review/) |
+| 6 | **Agility shows its robot Digit 5.** At the fair in Las Vegas, 6 to 9 January. The firm promises first customers in the first half of 2027 and open sale by the end of the year. | The day is fixed. | [Humanoids Daily, 15 December 2026, on Agility](https://www.humanoidsdaily.com/news/agility-digit-5-ces-2027-world-premiere) |
+| 7 | **Job cuts of 2026, and how many name AI.** Challenger counts every month what American firms announce. This count closes the year. | The day is fixed. | [Challenger, release days for 2027](https://www.challengergray.com/blog/2027-challenger-report-release-dates/) |
+| 8 | **America's jobs in December.**  | The day is fixed. | [BLS schedule, Employment Situation](https://www.bls.gov/schedule/news_release/empsit.htm) |
+| 12 | **European Union: leaving a cloud costs nothing.** Under the Data Act a cloud may no longer charge for taking one's data elsewhere. | The day is fixed. | [ERP Today, EU Data Act switching charges](https://erp.today/eu-data-act-bans-cloud-switching-charges-starting-january-12-2027/) |
+| 13 | **xAI: the training of its next model should end.** It is to have 3.6 trillion parameters. The day is worked out from what Musk said on 24 December; earlier dates of his slipped. | Expected; no day is fixed. | [ForkLog, 24 December 2026, Musk on Grok 4.8 and a larger model](https://forklog.com/en/musk-revises-grok-4-8-plans-announces-beta-version/) |
+| 14 | **TSMC reports on its year.** What it sold in the last quarter of 2026. | The day is fixed. | [TSMC investor relations, Q4 2026 conference](https://investor.tsmc.com/english/quarterly-results/2026/q4) |
+| 15 | **Anthropic begins to train its next large model.** Put off by at least six weeks from November, to gain time for safety. Only the month is known. | Announced; the day may move. | [TechCrunch, 30 November 2026, Anthropic delays pretraining](https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/) |
+| 15 | **Meta's plant Prometheus: about 0.9 gigawatts.** One more hall in Ohio. Epoch AI reads the day off pictures from above and off filings; it is not the firm's own. | Expected; no day is fixed. | [Epoch AI, data center timelines](https://epoch.ai/data/data_centers/data_center_timelines.csv) |
+| 16 | **Nigeria elects its president.** And its parliament. The governors of its states follow on 6 February. | The day is fixed. | [Wikipedia, 2027 national electoral calendar](https://en.wikipedia.org/wiki/2027_national_electoral_calendar) |
+| 20 | **European Union: new rules for machines.** The Machinery Regulation applies from this day. | The day is fixed. | [EU-OSHA, Machinery Regulation 2023/1230](https://osha.europa.eu/de/legislation/directive/regulation-20231230eu-machinery) |
+| 22 | **South Korea: fines under its AI law may begin.** The time without fines was to last at least a year. No official end was found. | Expected; no day is fixed. | [US Department of Commerce (trade.gov), South Korea AI Basic Act, 29 May 2026](https://www.trade.gov/market-intelligence/south-korea-ai-basic-act) |
+| 27 | **Microsoft and Meta report.** No day is named yet; this is where the same report fell a year ago. | Expected; no day is fixed. | [Microsoft investor relations, earnings call pages (latest: FY27 Q1)](https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1) |
+| 27 | **America's central bank sets its rate.**  | The day is fixed. | [Federal Reserve, FOMC calendar](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm) |
+| 30 | **Germany elects its president.** The Federal Convention votes, not the people. | The day is fixed. | [Wikipedia, 2027 national electoral calendar](https://en.wikipedia.org/wiki/2027_national_electoral_calendar) |
+| 31 | **XPENG promises: its robot IRON in series.** Building in series begins in January, it says; firms get the first ones in the second quarter. | Announced; the day may move. | [Humanoids Daily, 25 November 2026, on XPENG](https://www.humanoidsdaily.com/news/xpeng-details-mass-production-iron-humanoid-at-ai-day-2026-confirms-unisex-form-factor-and-vla-3-0) |
+
+### February 2027
+
+| Day | | How sure | Source |
+|---|---|---|---|
+| 3 | **Alphabet reports.** No day is named yet; this is where the same report fell a year ago. | Expected; no day is fixed. | [Google blog: Alphabet earnings Q3 2026](https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/) |
+| 4 | **Amazon reports.** No day is named yet; this is where the same report fell a year ago. | Expected; no day is fixed. | [Amazon investor relations, quarterly releases](https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Fourth-Quarter-Results/default.aspx) |
+| 5 | **America's jobs in January.** With it the counts of last year are set right. | The day is fixed. | [BLS schedule, Employment Situation](https://www.bls.gov/schedule/news_release/empsit.htm) |
+| 5 | **Colossus 2: about 1.5 gigawatts.** The plant of SpaceX for xAI. Epoch AI reads the day off pictures from above and off filings; it is not the firm's own. | Expected; no day is fixed. | [Epoch AI, data center timelines](https://epoch.ai/data/data_centers/data_center_timelines.csv) |
+| 9 | **America: a tariff on parts of drones.** 25 per cent on certain parts. | Announced; the day may move. | [Reed Smith, tracker of US tariffs, state of 3 November 2026](https://www.tradecomplianceresourcehub.com/2026/11/03/trump-2-0-tariff-tracker/) |
+| 10 | **DeepSeek may ask to sell shares in Shanghai.** Sources of Reuters speak of early February and of about 250 billion dollars. Nothing is final. | Expected; no day is fixed. | [Sulat: DeepSeek listing plans (Reuters report)](https://news.sulat.com/2026/12/11/deepseek-ipo/) |
+| 15 | **India: Uttar Pradesh votes.** In February or March; the day is not set. | Expected; no day is fixed. | [Wikipedia, next Uttar Pradesh assembly election](https://en.wikipedia.org/wiki/Next_Uttar_Pradesh_Legislative_Assembly_election) |
+| 24 | **NVIDIA reports on its year.** No day is named yet; this is where the same report fell a year ago. | Expected; no day is fixed. | [NVIDIA newsroom, quarterly results (latest: Q3 FY27)](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) |
+| 28 | **Aurora promises 200 lorries without a driver.** More than 200 by the end of February, it told its owners. | Announced; the day may move. | [Aurora Q3 2026 shareholder letter](https://www.sec.gov/Archives/edgar/data/0001828108/000182810826000092/aurora26q3shareholderlet.htm) |
+| 28 | **SK hynix opens its first hall at Yongin.** Its first wafers come late in 2027 or later. | Announced; the day may move. | [Japan Semiconductor Signals: memory fab roadmap](https://japansemiconductorsignals.substack.com/p/the-memory-fab-roadmap-when-will) |
+
+### March 2027
+
+| Day | | How sure | Source |
+|---|---|---|---|
+| 1 | **OpenAI's plant at Lordstown: about 0.2 gigawatts.** A part of Stargate. Epoch AI reads the day off pictures from above and off filings; it is not the firm's own. | Expected; no day is fixed. | [Epoch AI, data center timelines](https://epoch.ai/data/data_centers/data_center_timelines.csv) |
+| 5 | **China: the People's Congress opens.** The day is expected, not yet announced. | Expected; no day is fixed. | [NPC Observer, December 2026 session of China's legislature](https://npcobserver.com/2026/12/23/china-npc-ai-criminal-procedure-finance-pricing-teaher-highway-law/) |
+| 5 | **Colossus 2: about 1.8 gigawatts.** The plant of SpaceX for xAI. Epoch AI reads the day off pictures from above and off filings; it is not the firm's own. | Expected; no day is fixed. | [Epoch AI, data center timelines](https://epoch.ai/data/data_centers/data_center_timelines.csv) |
+| 5 | **America's jobs in February.**  | The day is fixed. | [BLS schedule, Employment Situation](https://www.bls.gov/schedule/news_release/empsit.htm) |
+| 15 | **NVIDIA shows what comes next.** Its own fair, GTC, in San Jose, 15 to 18 March. | Announced; the day may move. | [NVIDIA GTC](https://www.nvidia.com/gtc/home.html) |
+| 17 | **America's central bank sets its rate.** And tells what it expects for the years ahead. | The day is fixed. | [Federal Reserve, FOMC calendar](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm) |
+| 19 | **America: money for part of the government runs out.** And with it the law on surface transport. | The day is fixed. | [Committee for a Responsible Federal Budget, deadlines ahead, 21 December 2026](https://www.crfb.org/blogs/upcoming-congressional-fiscal-policy-deadlines) |
+| 29 | **America against Amazon: the trial begins.** The trade commission brought it, over competition. | Announced; the day may move. | [MLex, FTC v Amazon trial](https://www.mlex.com/mlex/articles/2422758) |
+| 31 | **ARC-AGI-4, a new test for machines.** Its makers aim at the first quarter. | Announced; the day may move. | [ARC Prize, 2026 results, 4 December 2026](https://arcprize.org/blog/arc-prize-2026-results-analysis) |
+| 31 | **Tesla hopes: its driving allowed in all of the EU.** With a driver who watches. No later than the first quarter, it said. | Expected; no day is fixed. | [Yahoo Finance transcript, Tesla Q3 2026 call](https://finance.yahoo.com/markets/stocks/articles/tesla-tsla-q3-2026-earnings-075846970.html) |
+| 31 | **Anthropic's plant Lake Mariner: about 0.4 gigawatts.** Epoch AI reads the day off pictures from above and off filings; it is not the firm's own. | Expected; no day is fixed. | [Epoch AI, data center timelines](https://epoch.ai/data/data_centers/data_center_timelines.csv) |
+
+### April 2027
+
+| Day | | How sure | Source |
+|---|---|---|---|
+| 2 | **America's jobs in March.**  | The day is fixed. | [BLS schedule, Employment Situation](https://www.bls.gov/schedule/news_release/empsit.htm) |
+| 5 | **Hanover: the fair of factories.** 5 to 8 April. | Announced; the day may move. | [Hannover Messe, opening hours](https://www.hannovermesse.de/en/for-visitors/opening-hours/) |
+| 11 | **France elects its president: the first round.** The Élysée named the day on 23 December 2026; the decree is still to come. | Announced; the day may move. | [Euronews, France moves its 2027 election](https://euronews.com/2026/12/23/france-reschedules-2027-presidential-election-following-may-day-concerns) |
+| 18 | **Finland elects its parliament.**  | The day is fixed. | [Wikipedia, 2027 national electoral calendar](https://en.wikipedia.org/wiki/2027_national_electoral_calendar) |
+| 25 | **France elects its president.** The second round. The Élysée named the day on 23 December 2026; the decree is still to come. | Announced; the day may move. | [Euronews, France moves its 2027 election](https://euronews.com/2026/12/23/france-reschedules-2027-presidential-election-following-may-day-concerns) |
+| 26 | **America: the report on tariffs for robots is due.** On the talks about imported robots and machines for factories. Tariffs can follow. | Announced; the day may move. | [Reed Smith, tracker of US tariffs, state of 3 November 2026](https://www.tradecomplianceresourcehub.com/2026/11/03/trump-2-0-tariff-tracker/) |
+| 28 | **Microsoft, Meta and Alphabet report.** No day is named yet; this is where the same report fell a year ago. | Expected; no day is fixed. | [Microsoft investor relations, earnings call pages (latest: FY27 Q1)](https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1) |
+| 28 | **America's central bank sets its rate.**  | The day is fixed. | [Federal Reserve, FOMC calendar](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm) |
+| 30 | **Tesla hopes: its robot Optimus with a new chip.** In about April, it said. | Expected; no day is fixed. | [Yahoo Finance transcript, Tesla Q3 2026 call](https://finance.yahoo.com/markets/stocks/articles/tesla-tsla-q3-2026-earnings-075846970.html) |
+
+### May 2027
+
+| Day | | How sure | Source |
+|---|---|---|---|
+| 1 | **California: who may check AI.** By this day the state must say what an outside checker of AI has to be able to do. | The day is fixed. | [Latham & Watkins, California AI laws, October 2026](https://www.lw.com/en/insights/newest-slate-of-ai-laws-keeps-california-at-the-forefront-of-us-regulation) |
+| 6 | **Meta's plant Prometheus: about 1.2 gigawatts.** Six more buildings in Ohio. Epoch AI reads the day off pictures from above and off filings; it is not the firm's own. | Expected; no day is fixed. | [Epoch AI, data center timelines](https://epoch.ai/data/data_centers/data_center_timelines.csv) |
+| 7 | **America's jobs in April.**  | The day is fixed. | [BLS schedule, Employment Situation](https://www.bls.gov/schedule/news_release/empsit.htm) |
+| 16 | **Figure hopes: a robot for the chores at home.** Its head said on 16 November 2026 that within six months it does long chores in any home. He called it a hope, not a promise. | Expected; no day is fixed. | [Humanoids Daily, 17 November 2026, on Figure](https://www.humanoidsdaily.com/news/brett-adcock-moonshots-helix-3-homes-six-months) |
+| 17 | **Anthropic's people may sell their shares.** About 180 days after the listing the bar ends for staff and some holders. The founders wait 365 days. | Expected; no day is fixed. | [PPC Land: Anthropic amended filing, third-quarter loss and commitments](https://ppc.land/anthropic-swings-to-567m-q3-operating-loss-on-5bn-of-short-term-compute/) |
+| 19 | **NVIDIA reports.** No day is named yet; this is where the same report fell a year ago. | Expected; no day is fixed. | [NVIDIA newsroom, quarterly results (latest: Q3 FY27)](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) |
+| 23 | **Spain: towns and regions vote.**  | Announced; the day may move. | [Wikipedia, 2027 Spanish local elections](https://en.wikipedia.org/wiki/2027_Spanish_local_elections) |
+| 24 | **America names its tariff on Chinese chips.** About the latest day to say how high it is. It begins on 23 June. | Announced; the day may move. | [Covington, Section 301 actions](https://www.cov.com/en/news-and-insights/insights/2026/08/current-and-forthcoming-section-301-trade-actions-by-the-trump-administration) |
+
+### June 2027
+
+| Day | | How sure | Source |
+|---|---|---|---|
+| 1 | **Taipei: the fair of chips.** Computex, 1 to 4 June. | Announced; the day may move. | [Computex](https://www.computextaipei.com.tw/en/news/035C3CADA83D9EAA/info.html) |
+| 4 | **America's jobs in May.**  | The day is fixed. | [BLS schedule, Employment Situation](https://www.bls.gov/schedule/news_release/empsit.htm) |
+| 6 | **Mexico elects its lower house.**  | The day is fixed. | [Wikipedia, 2027 national electoral calendar](https://en.wikipedia.org/wiki/2027_national_electoral_calendar) |
+| 9 | **America's central bank sets its rate.** And tells what it expects for the years ahead. | The day is fixed. | [Federal Reserve, FOMC calendar](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm) |
+| 21 | **Geneva: the states talk about AI.** The AI summit of 2027, on 21 and 22 June. | The day is fixed. | [Swiss Federal Office of Communications, Geneva AI Summit 2027](https://www.bakom.admin.ch/en/geneva-ai-summit-2027-international-summit-on-artificial-intelligence-in-geneva) |
+| 23 | **America: the tariff on Chinese chips begins.** How high it is must be said about a month before. | Announced; the day may move. | [Covington, Section 301 actions](https://www.cov.com/en/news-and-insights/insights/2026/08/current-and-forthcoming-section-301-trade-actions-by-the-trump-administration) |
+| 30 | **OpenAI may sell its first shares.** Put off from 2026 to 2027. It hopes for the first half of the year; there is no day and no price. | Expected; no day is fixed. | [stockanalysis: OpenAI targets first-half 2027 listing (FT report)](https://stockanalysis.com/news/openai-aims-ipo-first-half-2027/) |
+| 30 | **Micron: the first wafers from Idaho.** About the middle of the year. | Announced; the day may move. | [Japan Semiconductor Signals: memory fab roadmap](https://japansemiconductorsignals.substack.com/p/the-memory-fab-roadmap-when-will) |
+| 30 | **Volvo promises robots at work in Ghent.** The robots AEON of Hexagon, by the middle of the year. How many is not said. | Announced; the day may move. | [Humanoids Daily, 26 November 2026, on Volvo Cars](https://www.humanoidsdaily.com/news/volvo-cars-begins-training-hexagon-s-aeon-humanoids-at-ghent-plant-ahead-of-2027-production-target) |
+| 30 | **Tesla hopes: owners' cars drive for others.** Around the second quarter, if the offices allow it. | Expected; no day is fixed. | [Yahoo Finance transcript, Tesla Q3 2026 call](https://finance.yahoo.com/markets/stocks/articles/tesla-tsla-q3-2026-earnings-075846970.html) |
+| 30 | **America's highest court: the last rulings.** Apple against Epic, heard on 11 January, is expected to be among them. | Expected; no day is fixed. | [SCOTUSblog, calendar of the Supreme Court](https://www.scotusblog.com/calendar/) |
+| 30 | **America reaches the limit of its debt.** 41.1 trillion dollars, some time between winter and midsummer. Special measures can then put off a default by months. | Expected; no day is fixed. | [Committee for a Responsible Federal Budget, deadlines ahead, 21 December 2026](https://www.crfb.org/blogs/upcoming-congressional-fiscal-policy-deadlines) |

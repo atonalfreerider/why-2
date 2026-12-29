@@ -54,7 +54,7 @@ namespace Why.Laws
             if (shown.Count == 0) return;
             float today = Book.today, start = today - 2;
             // the row of names decides what is left for the picture
-            float names = tall ? canvas.x - 207 : canvas.x - 24 - Mathf.Clamp(0.225f * canvas.x, 420, 470), right = names - (tall ? 19 : 62), left = tall ? 74 : 132;
+            float names = tall ? canvas.x - 215 : canvas.x - 24 - Mathf.Clamp(0.225f * canvas.x, 420, 470), right = names - (tall ? 19 : 62), left = tall ? 74 : 132;
             float ground = foot - (tall ? 20 : 26), high = tall ? 80 : canvas.y / 6, middle = tall ? canvas.x * 0.345f : Mathf.Lerp(left, right, 0.60f);
 
             // one scale for all: ten times and a hundredth are always on it, and what has grown faster still

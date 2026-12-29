@@ -193,9 +193,17 @@ namespace Why.Laws
             t.lineSpacing = -4;
             t.text = say.Text;
             t.color = s.Word.Rest = say.Tone;
+            t.margin = Vector4.zero;
             s.Word.Act = say.Act;
             s.Word.Reach = ScreenLayout.IsPortrait ? 1 : 5;
             Vector2 size = say.Wrap > 0 ? FrontierUi.Balanced(t, say.Wrap) : HudKit.Measure(t, say.Text);
+            if (say.Room.x > 0)
+            {
+                // the letters keep their width; what is over is target
+                t.margin = new Vector4(0, 0, Mathf.Max(0, say.Room.x - say.Wrap), 0);
+                size = say.Room;
+            }
+
             s.Word.Rect.sizeDelta = size;
         }
 

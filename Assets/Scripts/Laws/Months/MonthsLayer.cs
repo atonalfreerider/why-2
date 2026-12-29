@@ -11,14 +11,14 @@ namespace Why.Laws
     /// The picture "Six months", the first word in the row under "What next" (order S34): what runs today and what stands still. At a
     /// glance fourteen lines run as roads of cut plates into the back of a head, where each stands at "today", and out of its forehead come
     /// their futures as loose shards. The groups lay their lines out in lanes; a line asked about stands alone, large, with what the same law
-    /// said before; and the questions that end with yes or no are plates over their chance. This file holds what they share: the state, the
+    /// said before; the dates of the half year are plates over their week; and the questions that end with yes or no are plates over their chance. This file holds what they share: the state, the
     /// stage, the pointer. Each picture has a file of its own; the words on the screen are <see cref="MonthsBar"/>'s, the card <see cref="MonthsCard"/>'s.
     /// </summary>
     [GraphScenes(GraphScene.Why)]
     public sealed partial class MonthsLayer : GraphLayer, INextView
     {
         /// <summary>The kinds of the picks made here: a line, a question.</summary>
-        public const string Kind = "month-line", AskKind = "month-ask";
+        public const string Kind = "month-line", AskKind = "month-ask", DueKind = "month-date";
 
         /// <summary>The picture faces the viewer; so high is the screen in units of the stage.</summary>
         const float StageHigh = 6.6f;
@@ -35,8 +35,8 @@ namespace Why.Laws
 
         public override IEnumerable<string> RequiredTexts => new[] { MonthsBook.Path };
 
-        /// <summary>What is seen: fourteen lines at a glance, a group in lanes, one line alone, the questions.</summary>
-        internal enum Page { Glance, Lanes, One, Asks }
+        /// <summary>What is seen: fourteen lines at a glance, a group in lanes, one line alone, the questions, the dates.</summary>
+        internal enum Page { Glance, Lanes, One, Asks, Dates }
 
         /// <summary>A line, and where its road lies in the picture that is shown.</summary>
         internal sealed class Road
@@ -68,6 +68,9 @@ namespace Why.Laws
             public float Size, Wrap;
             public Color Tone;
 
+            /// <summary>So large is its target, where that is more than its letters take; nought: as large as they are.</summary>
+            public Vector2 Room;
+
             /// <summary>In canvas units from the top left; which point of its letters lies there (0 0 the lower left).</summary>
             public Vector2 At, Pivot;
 
@@ -89,13 +92,27 @@ namespace Why.Laws
 
         internal MonthsBook Book { get; private set; }
 
-        /// <summary>The words of the row over the pictures: at a glance, the groups, yes or no.</summary>
+        /// <summary>The words of the row over the pictures: at a glance, the groups, the dates, yes or no.</summary>
         internal string[] Groups { get; private set; }
 
         internal int Chosen { get; private set; }
 
         /// <summary>The word of the row that is lit: a question that was opened from the card of a line stands among the questions.</summary>
-        internal int Lit => FrontierState.Picked?.Data is Plate ? Groups.Length - 1 : Chosen;
+        internal int Lit => FrontierState.Picked != null ? PageOf(FrontierState.Picked.Data) : Chosen;
+
+        /// <summary>The page of the row that something belongs to: a question and a date theirs, a line that of its group.</summary>
+        int PageOf(object of) => of is Plate ? Groups.Length - 1 : of is Due ? Groups.Length - 2 : of is Road r ? Mathf.Max(0, Array.IndexOf(Groups, r.Data.group)) : Chosen;
+
+        /// <summary>Words on a card that lead on: the page goes along, so that closing what was opened leaves one on it.</summary>
+        internal void Lead(Pick to)
+        {
+            Chosen = PageOf(to.Data);
+            sheet = to.Data is Road r ? SheetOf(r) : 0;
+            FrontierState.Picked = to;
+        }
+
+        /// <summary>The sheet of its group on which a line stands.</summary>
+        int SheetOf(Road r) => Chosen > 0 ? Array.FindAll(roads, x => x.Data.group == r.Data.group && x.Index < r.Index).Length / Most : 0;
 
         internal bool Open { get; private set; }
 
@@ -156,9 +173,10 @@ namespace Why.Laws
         {
             Now = null;
             if (Book == null || Book.lines.Length == 0 || NextStage.Transform == null || Shader.Find("Why/LwClock") == null) return;
-            Groups = new string[Book.groups.Length + 2];
+            Groups = new string[Book.groups.Length + 3];
             Groups[0] = "At a glance";
             Array.Copy(Book.groups, 0, Groups, 1, Book.groups.Length);
+            Groups[Groups.Length - 2] = "Dates";
             Groups[Groups.Length - 1] = "Yes or no";
             card = new MonthsCard();
             FrontierPicks.Clear(this);
@@ -187,12 +205,28 @@ namespace Why.Laws
                 FrontierPicks.Add(this, p.Pick, 3, 0, float.PositiveInfinity, () => Open && p.Stands && NextStage.Alone, Mode.Next);
             }
 
+            dues = new Due[Book.dates.Length];
+            for (int i = 0; i < dues.Length; i++)
+            {
+                Due d = new Due { Data = Book.dates[i], Index = i, Tier = MonthsBook.Tier(Book.dates[i].made) };
+                d.Pick = new Pick { Kind = DueKind, Id = "month:" + d.Data.id, Name = d.Data.name, Data = d, Named = () => true, AtName = Nowhere, Stand = () => World(Inside(d)) };
+                d.Found = new Pick { Kind = DueKind, Name = d.Data.name, Clicked = () => Go(d) };
+                dues[i] = d;
+                FrontierPicks.Add(this, d.Pick, 3, 0, float.PositiveInfinity, () => Open && d.Stands && NextStage.Alone, Mode.Next);
+            }
+
             Now = this;
             NextPictures.Stand(NextPicture.Months, this);
             NextState.OpenPicture(NextPicture.Months);
             FrontierCards.Register(Kind, p => p.Data is Road r ? card.Line(Book, r) : null);
             FrontierCards.Register(AskKind, p => p.Data is Plate a ? card.Question(Book, a) : null);
-            FrontierSearchables.Register("six months", () => Array.ConvertAll(roads, r => r.Found));
+            FrontierCards.Register(DueKind, p => p.Data is Due d ? card.Date(Book, d) : null);
+            FrontierSearchables.Register("six months", () =>
+            {
+                Pick[] all = new Pick[roads.Length + dues.Length];
+                for (int i = 0; i < all.Length; i++) all[i] = i < roads.Length ? roads[i].Found : dues[i - roads.Length].Found;
+                return all;
+            });
             FrontierState.PickedChanged += Picked;
             Settings();
         }
@@ -263,27 +297,57 @@ namespace Why.Laws
 
         const string Head0 = "<b><cspace=-0.04em><color=#FFFFFF>", Head1 = "</color></cspace></b>";
 
-        string INextView.Sentence => shownPage == Page.Asks ? Head0 + "Yes or no." + Head1 : Head0 + "What runs, and what stands still." + Head1;
+        /// <summary>What the page that is asked for says at its top: white, and grey under it.</summary>
+        string[] Title()
+        {
+            (Page page, Road one) = Wanted();
+            // a line that stands alone says its own name: the answer of its group may be about another line
+            if (page == Page.One) return OwnTitle(one);
+            string key = page == Page.Asks ? Groups[Groups.Length - 1] : page == Page.Dates ? Groups[Groups.Length - 2] : Groups[Chosen];
+            return Book.titles.TryGetValue(key, out string[] t) && t.Length > 1 ? t : NoTitle;
+        }
 
-        Page shownPage => Wanted().page;
+        static readonly string[] NoTitle = { "", "" };
 
-        string score;
-        Page scored = (Page)(-1);
+        readonly Dictionary<Road, string[]> own = new Dictionary<Road, string[]>();
+
+        string[] OwnTitle(Road r)
+        {
+            if (!own.TryGetValue(r, out string[] t)) own[r] = t = new[] { r.Data.name + ".", "" };
+            return t;
+        }
+
+        string[] titled;
+        string sentence, score;
+
+        string INextView.Sentence
+        {
+            get
+            {
+                Tells();
+                return sentence;
+            }
+        }
 
         /// <summary>The grey line under the title. Once one is asked about, the path to it stands there.</summary>
         string INextView.Score
         {
             get
             {
-                if (Appear <= 0 || Its(FrontierState.Picked)) return "";
-                Page now = shownPage;
-                if (now == scored) return score;
-                scored = now;
-                string until = MonthsNumbers.Day(Book.until);
-                return score = (Book.trial ? "Trial numbers. " : "") + (now == Page.Asks
-                    ? Book.asks.Length + " questions, answered by the middle of " + until.Substring(until.Length - 4) + ". The looser a plate hangs, the less sure it is."
-                    : (now == Page.Glance ? Array.FindAll(roads, r => r.Data.glance > 0).Length + " counts around AI. Today is 1 for each." : "Each on a scale of its own.") + " Solid:\u00A0counted. Thin:\u00A0not\u00A0counted. Loose:\u00A0what may come by " + until + ".");
+                // upright the name of a date that is pointed at takes the place of the grey words
+                if (Appear <= 0 || Its(FrontierState.Picked) || page == Page.Dates && ScreenLayout.IsPortrait && Tip.Text != null) return "";
+                Tells();
+                return score;
             }
+        }
+
+        void Tells()
+        {
+            string[] t = Title();
+            if (t == titled) return;
+            titled = t;
+            sentence = Head0 + t[0] + Head1;
+            score = (Book.trial ? "Trial numbers. " : "") + t[1];
         }
 
         /// <summary>The years of the lands: the year the river was left at stays as it was.</summary>
@@ -305,7 +369,7 @@ namespace Why.Laws
         // ------------------------------------------------------------------ what one can do
 
         /// <summary>A pick that belongs to this picture: the river need not look for it, and no camera flies to it.</summary>
-        public static bool Its(Pick p) => p != null && (p.Kind == Kind || p.Kind == AskKind);
+        public static bool Its(Pick p) => p != null && (p.Kind == Kind || p.Kind == AskKind || p.Kind == DueKind);
 
         internal Road RoadOf(string id) => Array.Find(roads, r => r.Data.id == id);
 
@@ -319,16 +383,20 @@ namespace Why.Laws
             sheet = 0;
         }
 
-        /// <summary>Opens this picture and one line in it.</summary>
-        void Go(Road r)
+        /// <summary>This picture has the screen, from wherever one is.</summary>
+        static void Arrive()
         {
             FrontierMode.Now = Mode.Next;
             if (!FrontierRoot.Here) GraphRoot.Instance.Focus(GraphRoot.Frontier, 3f);
             NextState.OpenPicture(NextPicture.Months);
+        }
+
+        /// <summary>Opens this picture and one line in it.</summary>
+        void Go(Road r)
+        {
+            Arrive();
             // its card closed, one stands in the group it belongs to
-            Chosen = Mathf.Max(0, Array.IndexOf(Groups, r.Data.group));
-            sheet = Chosen > 0 ? Array.FindAll(roads, x => x.Data.group == r.Data.group && x.Index < r.Index).Length / Most : 0;
-            FrontierState.Picked = r.Pick;
+            Lead(r.Pick);
         }
 
         /// <summary>What is asked for: a line that is picked stands alone, a question among the questions, else the group that is chosen.</summary>
@@ -336,7 +404,8 @@ namespace Why.Laws
         {
             object of = FrontierState.Picked?.Data;
             if (of is Road r) return (Page.One, r);
-            if (of is Plate || Chosen == Groups.Length - 1) return (Page.Asks, null);
+            if (of is Plate || !(of is Due) && Chosen == Groups.Length - 1) return (Page.Asks, null);
+            if (of is Due || Chosen == Groups.Length - 2) return (Page.Dates, null);
             return (Chosen == 0 ? Page.Glance : Page.Lanes, null);
         }
 
@@ -344,7 +413,7 @@ namespace Why.Laws
         {
             Pointed = -1;
             // the plate that is asked about is cut larger; every other pick brings another picture
-            if (page == Page.Asks) dirty = true;
+            if (page == Page.Asks || page == Page.Dates) dirty = true;
         }
 
         // ------------------------------------------------------------------ the pointer
@@ -442,13 +511,13 @@ namespace Why.Laws
             Appear = still ? here ? 1 : 0 : Mathf.MoveTowards(Appear, here && (arrived || Appear > 0) ? 1 : 0, dt / (here ? 0.3f : 0.2f));
 
             // another of its pictures: the one that is there goes, then the other comes
-            bool other = want != page || road != one || Chosen != shownChosen && want != Page.One && want != Page.Asks || sheet != shownSheet;
+            bool other = want != page || road != one || Chosen != shownChosen && want != Page.One && want != Page.Asks && want != Page.Dates || sheet != shownSheet;
             turn = still ? 1 : Mathf.MoveTowards(turn, other ? 0 : 1, dt / (other ? 0.14f : 0.2f));
             if (other && (still || turn <= 0 || Appear <= 0))
             {
                 (page, one, shownChosen, shownSheet) = (want, road, Chosen, sheet);
                 time = 0;
-                carded = page == Page.Asks && FrontierState.Picked != null ? 1 : 0;
+                carded = (page == Page.Asks || page == Page.Dates) && FrontierState.Picked != null ? 1 : 0;
                 dirty = true;
             }
             else if (!other) shownChosen = Chosen;
@@ -457,7 +526,7 @@ namespace Why.Laws
 
             // the questions step aside for the card; a line that stands alone has kept its place from the start
             Pick picked = Its(FrontierState.Picked) ? FrontierState.Picked : null;
-            float to = picked != null && page == Page.Asks ? 1 : 0;
+            float to = picked != null && (page == Page.Asks || page == Page.Dates) ? 1 : 0;
             carded = still ? to : Mathf.MoveTowards(carded, to, dt / 0.45f);
             bool tall = ScreenLayout.IsPortrait;
             // upright the card comes up from below and grows when more is asked of it
@@ -482,7 +551,8 @@ namespace Why.Laws
         {
             // a line that stands alone is all there is: nothing steps back for it
             object on = FrontierPicks.Hovered?.Data;
-            int of = page == Page.One ? -1 : Pointed >= 0 ? Pointed : on is Road r ? r.Index : on is Plate p ? p.Index : FrontierState.Picked?.Data is Plate q ? q.Index : -1;
+            object held = FrontierState.Picked?.Data;
+            int of = page == Page.One ? -1 : Pointed >= 0 ? Pointed : on is Road r ? r.Index : on is Plate p ? p.Index : on is Due d ? d.Index : held is Plate q ? q.Index : held is Due h ? h.Index : -1;
             if (page == Page.One) PointOf();
             float shown = Shown * Mathf.Clamp01(NextStage.Shown * NextStage.Shown);
             bool any = shown > 0.002f;
@@ -492,6 +562,7 @@ namespace Why.Laws
                 Hot = hot = of;
                 look.SetFloat(HotId, hot);
                 if (page == Page.Asks) Ask(of);
+                else if (page == Page.Dates) PointDate(of);
             }
 
             if (shown != shownWas)
@@ -535,6 +606,7 @@ namespace Why.Laws
             }
 
             foreach (Plate p in plates) p.Stands = false;
+            foreach (Due d in dues) d.Stands = false;
         }
 
         /// <summary>Lays the picture out in canvas units (from the top left, 1080 high on a wide screen) and cuts it anew.</summary>
@@ -550,17 +622,20 @@ namespace Why.Laws
             Tell(default);
             hot = -2;
             look.SetFloat(UnitId, 0.5f * Unit);
-            Others = page == Page.Glance ? 0.25f : page == Page.Asks ? 0.45f : 0.4f;
+            Others = page == Page.Glance ? 0.25f : page == Page.Asks || page == Page.Dates ? 0.45f : 0.4f;
             look.SetFloat(OthersId, Others);
             HudKit.SafeInsets(UiFactory.CanvasScale, out float below, out float above);
             // under the heading, over the groups and the row
             // upright the grey lines give way to the path once one is asked about
-            float top = tall ? (page == Page.One || page == Page.Asks && Its(FrontierState.Picked) ? 198 : 224) + above : 166, foot = canvas.y - (tall ? 150 + below + extra + 34 : 176);
+            // at a glance on a wide screen the second grey line needs air over the roads
+            float top = tall ? (page == Page.One || (page == Page.Asks || page == Page.Dates) && Its(FrontierState.Picked) ? 198 : 224) + above : page == Page.Glance ? 184 : 166, foot = canvas.y - (tall ? 150 + below + extra + 34 : 176);
             switch (page)
             {
                 case Page.Glance: Glance(canvas, tall, top, foot); break;
                 case Page.Lanes: Lanes(canvas, tall, top, foot); break;
                 case Page.One: One(canvas, tall, top, tall && cardTop > 0 ? Mathf.Min(foot, canvas.y - cardTop - 12) : foot); break;
+                // upright its list may reach a little nearer to the row of pages
+                case Page.Dates: Dates(canvas, tall, top, tall ? cardTop > 0 ? Mathf.Lerp(foot + 14, Mathf.Min(foot, canvas.y - cardTop - 12), carded) : foot + 14 : foot); break;
                 default: Asks(canvas, tall, top, tall && cardTop > 0 ? Mathf.Lerp(foot, Mathf.Min(foot, canvas.y - cardTop - 12), carded) : foot); break;
             }
 

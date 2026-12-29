@@ -4,7 +4,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const tint = made => ({ mind: 'var(--mind)', matter: 'var(--matter)', life: 'var(--life)' }[made] || 'var(--money)');
 const LINES = MONTHS.lines, ASKS = [...MONTHS.asks].sort((a, b) => a.said - b.said), today = MONTHS.today, end = MONTHS.end;
-const lineOf = id => LINES.find(l => l.id === id), askOf = id => ASKS.find(a => a.id === id);
+const lineOf = id => LINES.find(l => l.id === id && !l.counted), askOf = id => ASKS.find(a => a.id === id);
 const link = (url, words) => /^https?:/.test(url || '') ? `<a href="${esc(url)}">${esc(words)}</a>` : esc(words);
 
 // ------------------------------------------------------------------ a word beside the pointer
@@ -45,7 +45,7 @@ function unit(l) {
 const behind = (n, u) => !u || u[0] === ',' ? n + u : `${n} ${u}`;
 function count(l, v) {
   const x = Math.fround(v) / unit(l)[0], // the app keeps its numbers in single precision, and a half falls the same way here
-    still = tens(l) && l.eighty[0] > 0 && l.eighty[1] / l.eighty[0] < 1.06;
+    still = tens(l) && l.eighty?.[0] > 0 && l.eighty[1] / l.eighty[0] < 1.06;
   return digits(x, still || Math.abs(x) >= 1000 && Math.abs(x) < 1e12 ? 4 : 3);
 }
 function rounded(l, v) {
@@ -154,9 +154,10 @@ $('glance').onpointerleave = hush;
 
 // ------------------------------------------------------------------ all lines, a group at a time
 
-let group = MONTHS.groups[0], picked = 'metr-50-nov';
-$('groups').innerHTML = MONTHS.groups.map(g => `<button data-g="${g}">${g} <small>${LINES.filter(l => l.group === g).length}</small></button>`).join('');
-$('groups').onclick = e => { const b = e.target.closest('button'); if (b) { group = b.dataset.g; show(LINES.find(l => l.group === group).id); } };
+const foretold = LINES.filter(l => !l.counted), groups = MONTHS.groups.filter(g => foretold.some(l => l.group === g));
+let group = groups[0], picked = 'metr-50-nov';
+$('groups').innerHTML = groups.map(g => `<button data-g="${g}">${g} <small>${foretold.filter(l => l.group === g).length}</small></button>`).join('');
+$('groups').onclick = e => { const b = e.target.closest('button'); if (b) { group = b.dataset.g; show(foretold.find(l => l.group === group).id); } };
 $('lines').onclick = e => { const b = e.target.closest('.row'); if (b) show(b.dataset.id, true); };
 
 function spark(l, W, H) {
@@ -183,7 +184,7 @@ ${asks.map(a => `<p><a href="#${a.id}"><b>${of(a.said)} of 100</b></a> ${raised(
 <p class="small">${esc(l.full)}. Last counted on ${day(l.of)}. Source: ${link(l.url, l.source)}</p></div></div>`;
   plot(l);
   const W = innerWidth < 700 ? 92 : 240;
-  $('lines').innerHTML = LINES.filter(x => x.group === group).map(x => `<button class="row" data-id="${x.id}" aria-pressed="${x.id === id}"><span><b>${esc(x.name)}</b><br><small>${esc(nowIs(x))} now</small></span>${spark(x, W, 34)}<span><b>${esc(coarse(x, x.middle))}</b> <small>by ${by}, ${esc(range(x))}</small></span></button>`).join('');
+  $('lines').innerHTML = foretold.filter(x => x.group === group).map(x => `<button class="row" data-id="${x.id}" aria-pressed="${x.id === id}"><span><b>${esc(x.name)}</b><br><small>${esc(nowIs(x))} now</small></span>${spark(x, W, 34)}<span><b>${esc(coarse(x, x.middle))}</b> <small>by ${by}, ${esc(range(x))}</small></span></button>`).join('');
   if (go) $('one').scrollIntoView({ behavior: quiet ? 'auto' : 'smooth', block: 'start' });
 }
 
@@ -226,6 +227,98 @@ function plot(l) {
   };
   svg.onpointerleave = hush;
 }
+
+// ------------------------------------------------------------------ the machines that do the work of hands: counted, nothing foretold
+
+/** How many times as much as a year before, between two counts on a scale of tens; null where no count is a year older. */
+function yearly(l) {
+  const P = l.points, then = P[P.length - 1][0] - 1;
+  if (P[0][0] > then + 0.004) return null;
+  const k = Math.max(1, P.findIndex(p => p[0] >= then)), [a, b] = [P[k - 1], P[k]], f = Math.max(0, Math.min(1, (then - a[0]) / (b[0] - a[0])));
+  const x = P[P.length - 1][1] / Math.exp(Math.log(a[1]) + f * (Math.log(b[1]) - Math.log(a[1])));
+  return `× ${times(x, x < 1.35)} in a year`;
+}
+function hands() {
+  const some = LINES.filter(l => l.counted && l.group === 'Robots');
+  $('hands').innerHTML = some.map(l => `<div class="hand" id="${l.id}"><b>${esc(l.name)}</b><span class="is">${esc(nowIs(l))}</span><span>${yearly(l) || ''}</span><svg data-line="${l.id}"></svg><p class="small">${esc(l.say)}</p><p class="small">Counted on ${day(l.of)}. ${link(l.url, l.source)}</p></div>`).join('');
+  drawHands();
+}
+function drawHands() {
+  const from = Math.floor(Math.min(...LINES.filter(l => l.counted && l.group === 'Robots').map(l => l.points[0][0])) + 0.01) - 0.02;
+  document.querySelectorAll('#hands svg').forEach(svg => {
+    const l = LINES.find(x => x.id === svg.dataset.line), W = svg.clientWidth, H = 60, values = [...l.points.map(p => deep(l, p[1])), deep(l, l.now)];
+    const low = Math.min(...values), high = Math.max(...values), X = t => 2 + (t - from) / (today - from) * (W - 8), Y = v => 40 - (v - low) / (high - low || 1) * 34;
+    const P = l.points.map(p => [p[0], X(p[0]), Y(deep(l, p[1]))]), last = P[P.length - 1];
+    let solid = `M${P[0][1]} ${P[0][2]}`, thin = '';
+    // counted once a year: only then may more than a year lie between two counts of a solid road
+    const limit = P.every((p, k) => !k || p[0] - P[k - 1][0] > 0.9) ? 1.2 : 0.8;
+    for (let k = 1; k < P.length; k++) if (P[k][0] - P[k - 1][0] <= limit) solid += `L${P[k][1]} ${P[k][2]}`; else thin += `M${P[k - 1][1]} ${P[k - 1][2]}L${P[k][1]} ${P[k][2]}`, solid += `M${P[k][1]} ${P[k][2]}`;
+    thin += `M${last[1]} ${last[2]}H${X(today)}`;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', `${l.name}: ${nowIs(l)}, counted from ${Math.floor(l.points[0][0])} to today`);
+    svg.innerHTML = `<path d="${solid}" fill="none" stroke="${tint(l.made)}" stroke-width="4"/><path d="${thin}" fill="none" stroke="${tint(l.made)}" stroke-width="1.6" stroke-dasharray="5 4"/><path d="M${X(today)} 2V42" stroke="var(--ink)" stroke-width="2"/><text x="${Math.min(P[0][1], W - 90)}" y="54">${Math.floor(l.points[0][0] + 0.01)}</text><text class="strong" x="${W - 2}" y="54" text-anchor="end">today</text>`;
+  });
+}
+
+// ------------------------------------------------------------------ what is set for which day
+
+const DAYS = MONTHS.dates, first = Date.UTC(2026, 11, 28), week = d => Math.max(0, Math.min(26, Math.floor((Date.parse(d.day + 'T00:00:00Z') - first) / 6048e5)));
+const hangs = d => {
+  const a = askOf(d.hangs), l = LINES.find(x => x.id === d.hangs);
+  if (a) return `What hangs on it: <a href="#${a.id}"><b>${of(a.said)} of 100</b> ${raised(a.text)}</a>`;
+  if (!l) return '';
+  return `What hangs on it: ${l.counted && l.group !== 'Robots' ? esc(l.name) : `<a href="#${l.id}">${esc(l.name)}</a>`}: ${esc(nowIs(l))}${l.counted ? '' : ` now, ${esc(coarse(l, l.middle))} by 30 June`}`;
+};
+function calendar() {
+  const W = $('calendar').clientWidth, wide = W / 27, small = W < 700, pitch = small ? 11 : 18;
+  const stacks = Array.from({ length: 27 }, () => []);
+  DAYS.forEach(d => stacks[week(d)].push(d));
+  const most = Math.max(...stacks.map(s => s.length)), H = most * pitch + 46, ground = H - 26, top = ground - most * pitch, at = [];
+  let s = `<text class="strong" x="0" y="${top - 6}">today</text><text x="${W}" y="${top - 6}" text-anchor="end">30 June</text><path d="M1 ${ground - most * pitch}V${ground}" stroke="var(--ink)" stroke-width="3"/><path d="M${W - 1} ${ground - most * pitch}V${ground}" stroke="var(--hush)"/><path d="M0 ${ground}H${W}" stroke="var(--hush)" stroke-width="2"/>`;
+  stacks.forEach((some, w) => some.forEach((d, k) => {
+    const loose = d.sure === 'fixed' ? 0 : d.sure === 'announced' ? 0.4 : 1, n = DAYS.indexOf(d), turn = loose * (((n * 7) % 9) / 8 - 0.5) * 2;
+    const cx = (w + 0.5) * wide + loose * (((n * 5) % 7) / 6 - 0.5) * wide * 0.3, cy = ground - 4 - (k + 0.5) * pitch;
+    at.push([cx, cy, d.id]);
+    s += `<path data-day="${d.id}" d="${chip(cx, cy, wide * (small ? 0.4 : 0.36), pitch * 0.32)}" fill="${tint(d.made)}" transform="rotate(${(turn * 24 + Math.sign(turn) * loose * 6).toFixed(1)} ${cx.toFixed(1)} ${cy.toFixed(1)})"/>`;
+  }));
+  for (const [y, m] of [[2027, 1], [2027, 2], [2027, 3], [2027, 4], [2027, 5], [2027, 6]]) {
+    const x = (Date.UTC(y, m - 1, 1) - first) / 6048e5 * wide;
+    s += `<path d="M${x} ${ground}v6" stroke="var(--soft)"/><text x="${x}" y="${H - 6}">${small ? months[m - 1].slice(0, 3) : months[m - 1]}</text>`;
+  }
+  plates = at;
+  $('calendar').innerHTML = `<svg height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="${DAYS.length} dates, one plate each, stacked by week from today to 30 June 2027">${s}</svg>`;
+}
+function days() {
+  let s = '', month = '';
+  for (const d of DAYS) {
+    const [y, m] = d.day.split('-'), name = d.day < '2027' ? 'Still in December' : `${months[m - 1]} ${y}`;
+    if (name !== month) month = name, s += `<p class="month">${name}</p>`;
+    s += `<div class="day" id="d-${d.id}"><time datetime="${d.day}">${day(d.day).replace(/ \d{4}$/, '')}</time><div><b style="color:var(--ink)">${esc(d.name)}</b><small>${esc(MONTHS.sure[d.sure])}</small>${d.say ? `<p>${esc(d.say)}</p>` : ''}${hangs(d) ? `<p>${hangs(d)}</p>` : ''}<small>${link(d.url, d.source)}</small></div></div>`;
+  }
+  $('days').innerHTML = s;
+}
+// a plate is small under a finger: the one nearest to the press counts, within so far
+let plates = [];
+function nearest(e) {
+  const svg = $('calendar').firstElementChild.getBoundingClientRect(), x = e.clientX - svg.left, y = e.clientY - svg.top;
+  let best = null, least = 22;
+  for (const [px, py, id] of plates) {
+    const far = Math.hypot(px - x, py - y);
+    if (far <= least) least = far, best = id;
+  }
+  return best;
+}
+$('calendar').onpointermove = e => { const id = nearest(e); if (!id) return hush(); const d = DAYS.find(x => x.id === id); say(e, `${day(d.day)}\n${d.name}`); };
+$('calendar').onpointerleave = hush;
+$('calendar').onclick = e => {
+  const id = nearest(e);
+  if (!id) return;
+  document.querySelectorAll('.day.on').forEach(x => x.classList.remove('on'));
+  const row = $('d-' + id);
+  row.classList.add('on');
+  row.scrollIntoView({ behavior: quiet ? 'auto' : 'smooth', block: 'center' });
+};
 
 // ------------------------------------------------------------------ yes or no
 
@@ -332,13 +425,17 @@ function fromHash() {
   const id = location.hash.slice(1);
   if (askOf(id)) { askOpen = id; askGroup = ''; pile = -1; questions(); $(id).scrollIntoView({ block: 'start' }); }
   else if (lineOf(id)) show(id, true);
+  else if (id && $(id)) $(id).scrollIntoView({ block: 'start' });
 }
 addEventListener('hashchange', fromHash);
 for (const id of ['piles']) $(id).addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const g = e.target.closest('.stack'); if (g) { e.preventDefault(); pile = pile === +g.dataset.k ? -1 : +g.dataset.k; askGroup = ''; questions(); } } });
 let width = 0;
-new ResizeObserver(() => { const w = $('glance').clientWidth; if (w !== width) { width = w; glance(); show(picked); questions(); sieve(); } }).observe($('glance'));
+new ResizeObserver(() => { const w = $('glance').clientWidth; if (w !== width) { width = w; glance(); show(picked); drawHands(); calendar(); questions(); sieve(); } }).observe($('glance'));
 glance();
 show(picked);
+hands();
+calendar();
+days();
 questions();
 speakers();
 ideas();

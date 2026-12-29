@@ -980,8 +980,9 @@ namespace Why.Causes
                 }
                 else if (unrolled)
                 {
+                    // the moments a law stands over come first: its line ends at their mark, and there their name is to stand
+                    if (OverHere) for (int i = 0; i < moments.Count; i++) AddName(moments[i].at, 47 - 0.1f * i);
                     foreach (TurningPoint p in kept) AddName(p, 26 - 0.1f * p.Rank);
-                    if (OverHere) foreach ((TurningPoint p, Law _) in moments) AddName(p, 46);
                     foreach (TurningPoint p in beside) AddName(p, 45); // over a strand's name, which stands along the strand as well
                     foreach (TurningPoint p in beside)
                     {

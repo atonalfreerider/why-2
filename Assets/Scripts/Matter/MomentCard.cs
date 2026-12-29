@@ -22,6 +22,7 @@ namespace Why.Matter
         string moment, view;
         Law law;
         int openedAt;
+        bool upright;
 
         /// <summary>Where the name last stood (canvas units): the card stays there when the name leaves the picture or gives way to others.</summary>
         Rect stood;
@@ -48,8 +49,8 @@ namespace Why.Matter
             if (current == this) current = null;
         }
 
-        /// <summary>Opens the card of a moment (matter.json's id) beside a name.</summary>
-        public static void Open(string id, LabelSpec name)
+        /// <summary>Opens the card of a moment (matter.json's id) beside a name; <paramref name="when"/>: its time in words, where the years ago do not tell it.</summary>
+        public static void Open(string id, LabelSpec name, string when = null)
         {
             MomentCard c = current;
             if (c == null || !Anchors.TryGet("epoch:" + id, out Anchor anchor)) return;
@@ -63,7 +64,9 @@ namespace Why.Matter
             c.law = LawDesk.Book?.OfFirst(id);
             c.view = c.root.CurrentPreset?.Id;
             c.openedAt = Time.frameCount;
-            c.card.ShowAnchor(c.of, anchor, anchor.Label);
+            c.upright = ScreenLayout.IsPortrait;
+            if (when == null) c.card.ShowAnchor(c.of, anchor, anchor.Label);
+            else c.card.Show(c.of, anchor.Label, HudKit.LevelName(anchor.Level).ToUpperInvariant() + "    " + when, anchor.Blurb, true);
             c.card.Hold(c.law == null ? null : "The law at work: " + LawUi.Plain(c.law.name) + " \u203a", c.Follow, c.Close);
         }
 
@@ -97,7 +100,7 @@ namespace Why.Matter
             {
                 bool elsewhere = PointerInput.Available && PointerInput.ReleasedThisFrame && Time.frameCount > openedAt + 1
                     && !HudKit.PointerOverUi() && root.Labels.Hovered != of && !root.Rig.DraggedGround;
-                if (root.TourActive || LawDesk.Shown != null || root.CurrentPreset?.Id != view || elsewhere) Close();
+                if (root.TourActive || LawDesk.Shown != null || root.CurrentPreset?.Id != view || ScreenLayout.IsPortrait != upright || elsewhere) Close();
             }
 
             float unit = Mathf.Max(UiFactory.CanvasScale, 1e-4f);

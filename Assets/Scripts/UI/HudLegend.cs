@@ -127,10 +127,11 @@ namespace Why.UI
         const string RulesWords = "The whiter an equation, the better it is proven.";
         string ownWords;
 
-        /// <summary>What is only proposed for the beginning itself, each a way to its card (in "The rules", on a wide screen).</summary>
-        public static readonly (string words, string law)[] Proposed =
+        /// <summary>What was proposed for the beginning itself, each a way to its card (in "The rules", on a wide screen), and in grey before it what became of it.</summary>
+        public static readonly (string before, string words, string law)[] Proposed =
         {
-            ("E8 as the root of all particles", "e8-symmetry"), ("the holofractal proton", "holofractal"), ("a universe without a first edge", "universe-models")
+            ("Proposed for the beginning itself, and fell when tested:", "E8 as the root of all particles", "e8-symmetry"), (null, "the holofractal proton", "holofractal"),
+            ("Still open:", "a universe without a first edge", "universe-models")
         };
 
         const float ProposedSize = 13.5f, ProposedHigh = 22;
@@ -308,14 +309,19 @@ namespace Why.UI
             // (the key itself takes no clicks: these words do)
             second = proposed.gameObject.AddComponent<CanvasGroup>();
             second.ignoreParentGroups = true;
-            TextMeshProUGUI head = HudKit.Line(proposed, "Head", "Proposed for the beginning itself, not proven:", ProposedSize, GraphStyle.TextDim);
-            Vector2 size = HudKit.FitText(head);
-            HudKit.PlaceTopLeft(head.rectTransform, 0, 0.5f * (ProposedHigh - size.y), size);
-            float x = size.x + 8;
-            foreach ((string words, string id) in Proposed)
+            float x = 0;
+            foreach ((string before, string words, string id) in Proposed)
             {
                 Why.Laws.Law law = Why.Laws.LawDesk.Book.Of(id);
                 if (law == null) continue;
+                if (before != null)
+                {
+                    TextMeshProUGUI head = HudKit.Line(proposed, "Head", before, ProposedSize, GraphStyle.TextDim);
+                    Vector2 size = HudKit.FitText(head);
+                    HudKit.PlaceTopLeft(head.rectTransform, x > 0 ? x += 6 : 0, 0.5f * (ProposedHigh - size.y), size);
+                    x += size.x + 8;
+                }
+
                 Button b = Why.Laws.LawUi.Bare(proposed, id, () => Why.Laws.LawDesk.Show(law));
                 TextMeshProUGUI t = b.GetComponentInChildren<TextMeshProUGUI>();
                 t.text = words + "\u00A0\u203A";

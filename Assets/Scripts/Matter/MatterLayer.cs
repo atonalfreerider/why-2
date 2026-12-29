@@ -347,7 +347,8 @@ namespace Why.Matter
                 // a press brings the moment's card, with the law that was at work
                 LabelSpec Pressed(LabelSpec spec)
                 {
-                    if (!first) spec.OnClick = () => MomentCard.Open(e.Id, spec);
+                    // (the first moments all lie 13.8 billion years back: what tells them apart is how soon after the beginning they came)
+                    if (!first) spec.OnClick = () => MomentCard.Open(e.Id, spec, (ladder || foot) && after > 0 ? SinceBigBang(after) + " after the Big Bang" : null);
                     return spec;
                 }
                 bool shown = EpochViews.TryGetValue(e.Id, out string[] views);

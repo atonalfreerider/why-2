@@ -110,6 +110,10 @@ namespace Why.Humans.Smv
             }
 
             if (byAge == null || typical.Count == 0) return;
+            // (a law's card opens where it stands: there it goes, or its upper half would look out over the card)
+            bool free = LawDesk.Shown == null;
+            if (byAge.Box.gameObject.activeSelf != free) byAge.Box.gameObject.SetActive(free);
+            if (!free) return;
             LabelSpec man = typical[typical.Count - 1];
             Vector2 start = At(man.Data) + man.PixelOffset;
             float end = start.x + HudKit.Measure(byAge.Name, man.Text).x * man.SizePx / byAge.Name.fontSize + 14;

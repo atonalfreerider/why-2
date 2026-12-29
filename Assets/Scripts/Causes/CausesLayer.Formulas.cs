@@ -524,7 +524,10 @@ namespace Why.Causes
         }
 
         /// <summary>What a law says at a bead, in words: where the beads have no names, the bead's own first.</summary>
-        static string WordsOf(TurningPoint p, Law law) => GraphWarp.Current.Unroll > 0.5f ? Wrap(law.name, 30) : p.Name + "\n" + Wrap(law.name, 30);
+        static string WordsOf(TurningPoint p, Law law, int letters = 30) => SaysMoment ? p.Name + "\n" + Wrap(law.name, letters) : Wrap(law.name, letters);
+
+        /// <summary>Whether the words begin with the moment's own name: on the clock, and over the streams of an upright screen, where under our line there is no room for it.</summary>
+        static bool SaysMoment => GraphWarp.Current.Unroll <= 0.5f || ScreenLayout.IsPortrait && Current != null && Current.OverHere;
 
         /// <summary>How much room words take on the screen (px).</summary>
         Vector2 SizeOf(string words)
@@ -822,8 +825,9 @@ namespace Why.Causes
             }
 
             // (one over the streams may have found room only for its name in one line)
-            string words = f.Spot.Say == Say.After || OverHere && f.Spot.Words.y < (WordsGap + 2 * WordsLine) * ScreenLayout.LabelScale ? f.Law.name : WordsOf(f.At, f.Law);
-            int first = GraphWarp.Current.Unroll > 0.5f ? -1 : words.IndexOf('\n');
+            string words = f.Spot.Say == Say.After ? f.Law.name
+                : WordsOf(f.At, f.Law, OverHere && f.Spot.Words.y < (WordsGap + (SaysMoment ? 3 : 2) * WordsLine) * ScreenLayout.LabelScale ? OneLine : 30);
+            int first = SaysMoment ? words.IndexOf('\n') : -1;
             f.Words.text = first < 0 ? LawUi.Rich(words) : "<color=#FFFFFF>" + words.Substring(0, first) + "</color>" + LawUi.Rich(words.Substring(first));
             f.Words.fontSize = WordsPx * ScreenLayout.LabelScale / UiFactory.CanvasScale;
         }

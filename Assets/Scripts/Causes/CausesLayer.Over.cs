@@ -16,6 +16,9 @@ namespace Why.Causes
         /// <summary>So many at most on a wide screen, and on an upright one.</summary>
         const int MostOver = 4, MostOverTall = 2;
 
+        /// <summary>So many letters are never broken into two lines.</summary>
+        const int OneLine = 99;
+
         /// <summary>A plumb line at least so long is one (px at 1080p), and so far inside its formula it leaves its foot.</summary>
         const float LeastPlumb = 60f, PlumbInside = 14f;
 
@@ -39,11 +42,11 @@ namespace Why.Causes
         void Moments()
         {
             ViewPreset view = root.CurrentPreset;
-            if (view == momentsOf) return;
+            LawBook book = LawDesk.Book;
+            if (view == momentsOf || book == null) return; // (a book not read yet is asked again)
             momentsOf = view;
             moments.Clear();
-            LawBook book = LawDesk.Book;
-            if (book == null || view == null) return;
+            if (view == null) return;
             foreach ((string id, Law law) in book.Over(view.Id))
             {
                 TurningPoint p = Web.Points.Find(x => x.Id == id);
@@ -97,9 +100,12 @@ namespace Why.Causes
                 standing += f.Want ? 1 : 0;
             }
 
+            // where some found no place, they are not looked for again before something has changed
+            (int, int, int, int) seen = (root.Rig.Version, GraphWarp.Version, root.Labels.Layouts, standing);
+            if (standing >= most || seen.Equals(searched) && GraphTime.Now < searchedAt + SearchAgain) return;
             foreach ((TurningPoint p, Law law) in moments)
             {
-                if (standing >= most) return;
+                if (standing >= most) break;
                 if (Hung(law) || !dots[p.Index].InView) continue;
                 Formula free = null;
                 foreach (Formula f in formulas)
@@ -120,6 +126,9 @@ namespace Why.Causes
                 Write(free);
                 standing++;
             }
+
+            searched = (root.Rig.Version, GraphWarp.Version, root.Labels.Layouts, standing);
+            searchedAt = GraphTime.Now;
         }
 
         /// <summary>As high as there is room, straight over the moment, else a little aside as long as the line still leaves its foot.</summary>
@@ -129,11 +138,11 @@ namespace Why.Causes
             LawFormula f = law.formula;
             float s = Mathf.Clamp(FormulaHeight / Mathf.Max(f.h, 1), LeastEm / LawFormula.Letter, MostEm / LawFormula.Letter);
             if (f.w * s > WidestFormula) s = WidestFormula / f.w;
-            spot = new Spot { Half = new Vector2(f.w * s, f.h * s) * (0.5f * px), Words = SizeOf(Wrap(law.name, 30)), Say = Say.Under };
+            spot = new Spot { Half = new Vector2(f.w * s, f.h * s) * (0.5f * px), Words = SizeOf(WordsOf(p, law)), Say = Say.Under };
             if (Highest(cam, p, ref spot)) return true;
             // where the streams leave little dark over them: the least letters, and the name in one line
             s = Mathf.Min(s, LeastEm / LawFormula.Letter);
-            spot = new Spot { Half = new Vector2(f.w * s, f.h * s) * (0.5f * px), Words = SizeOf(law.name), Say = Say.Under };
+            spot = new Spot { Half = new Vector2(f.w * s, f.h * s) * (0.5f * px), Words = SizeOf(WordsOf(p, law, OneLine)), Say = Say.Under };
             return Highest(cam, p, ref spot);
         }
 

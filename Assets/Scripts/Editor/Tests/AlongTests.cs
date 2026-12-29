@@ -65,6 +65,14 @@ namespace Why.Tests
         }
 
         [Test]
+        public void TheEquationsOnTheWhiteLineAndTheProposalsAreInTheBook()
+        {
+            LawBook book = Book();
+            foreach (string id in Why.Laws.RootsLayer.FirstLaws) Assert.IsNotNull(book.Of(id)?.formula, id + " has no formula to hang");
+            foreach ((string words, string law) in Why.UI.HudLegend.Proposed) Assert.IsNotNull(book.Of(law), words + " opens a law the book does not have");
+        }
+
+        [Test]
         public void UnderItAllStandTheLawsFromBeforeTime()
         {
             LawBook book = Book();

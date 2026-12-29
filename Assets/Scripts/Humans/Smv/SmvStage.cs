@@ -22,7 +22,7 @@ namespace Why.Humans.Smv
     /// highest value run nearest the middle, couples run side by side and children leave their mothers' lines.</para>
     /// <para>The bands lean back so that they face the view's own camera: heights are true there, and equal for both.</para>
     /// </summary>
-    public sealed class SmvStage : GraphLayer
+    public sealed partial class SmvStage : GraphLayer
     {
         const string PresetId = "smv", LodContext = "United States 1950 - now";
 
@@ -612,6 +612,7 @@ namespace Why.Humans.Smv
             famous.Tick(rig, ctx.Labels, alpha * standing, on && standing > 0.5f);
             Show(alpha > 0.002f);
             ShowLabels(ctx, !on ? 0 : lie && down > 0.5f ? generation ? 3 : 2 : !lie && down < 0.5f ? 1 : 0, DirectorMode.Current?.AttentionTarget?.Key);
+            TickLaws(rig, dt);
             if (on && alpha > 0.5f)
             {
                 HumansLod.Publish(fine > 0.5f ? SmvLayer.PeoplePerLine : more > 0.5f ? SmvLayer.PeoplePerCoarseLine : SmvLayer.PeoplePerCoarseLine * FewStride, LodContext);

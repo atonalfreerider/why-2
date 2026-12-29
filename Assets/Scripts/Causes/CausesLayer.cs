@@ -251,6 +251,7 @@ namespace Why.Causes
                 dirty = labelsDirty = true;
             }
 
+            Moments();
             if (Shown <= 0)
             {
                 if (view.enabled) view.enabled = false;
@@ -512,6 +513,7 @@ namespace Why.Causes
                 if (unrolled && last.Step < Web.Chain.Count - 1) Chain(last, Web.Chain[last.Step + 1]);
             }
 
+            LightMoments();
             foreach (TurningPoint p in beside)
             {
                 LightDot(p, 1, BesideBead);
@@ -978,6 +980,7 @@ namespace Why.Causes
                 else if (unrolled)
                 {
                     foreach (TurningPoint p in kept) AddName(p, 26 - 0.1f * p.Rank);
+                    if (OverHere) foreach ((TurningPoint p, Law _) in moments) AddName(p, 46);
                     foreach (TurningPoint p in beside) AddName(p, 45); // over a strand's name, which stands along the strand as well
                     foreach (TurningPoint p in beside)
                     {

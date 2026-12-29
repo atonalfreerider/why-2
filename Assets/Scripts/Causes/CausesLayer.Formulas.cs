@@ -125,7 +125,7 @@ namespace Why.Causes
 
         int foundOn = -1;
 
-        readonly Formula[] formulas = new Formula[MaxFormulas];
+        readonly Formula[] formulas = new Formula[MostOver];
         readonly Vector3[] quad = new Vector3[4];
         readonly Vector2[] quadUv = new Vector2[4], quadOff = new Vector2[4];
         readonly Color[] quadColor = new Color[4];
@@ -236,6 +236,7 @@ namespace Why.Causes
                 formulas[i] = f;
             }
 
+            if (material != null) plumb = new Material(material) { renderQueue = PlumbQueue };
             LawDesk.PointedChanged += LawPointedChanged;
             LawDesk.ShownChanged += LawPointedChanged;
         }
@@ -244,6 +245,7 @@ namespace Why.Causes
         {
             LawDesk.PointedChanged -= LawPointedChanged;
             LawDesk.ShownChanged -= LawPointedChanged;
+            if (plumb != null) Destroy(plumb);
             foreach (Formula f in formulas)
             {
                 if (f == null) continue;
@@ -282,7 +284,8 @@ namespace Why.Causes
             else if (GraphTime.Now >= nextSeek)
             {
                 nextSeek = GraphTime.Now + 0.3f;
-                Seek(rig);
+                if (OverHere) SeekOver(rig.Cam);
+                else Seek(rig);
             }
 
             foreach (Formula f in formulas)
@@ -728,7 +731,9 @@ namespace Why.Causes
             // the line: a narrow quad in pixels about the bead's point
             float half = StemWide * 0.5f * ScreenLayout.UiScale + 1;
             Vector2 along = (spot.Far - spot.Near).normalized, across = new Vector2(-along.y, along.x) * half;
-            Color grey = StemInk.linear;
+            bool down = OverHere;
+            f.StemView.sharedMaterial = down ? plumb : material;
+            Color grey = (f == pointedFormula ? Color.white : down ? PlumbInk : StemInk).linear;
             grey.a = alpha;
             for (int i = 0; i < 4; i++)
             {
@@ -813,7 +818,8 @@ namespace Why.Causes
                 f.Words.enabled = false;
             }
 
-            string words = f.Spot.Say == Say.After ? f.Law.name : WordsOf(f.At, f.Law);
+            // (one over the streams may have found room only for its name in one line)
+            string words = f.Spot.Say == Say.After || OverHere && f.Spot.Words.y < (WordsGap + 2 * WordsLine) * ScreenLayout.LabelScale ? f.Law.name : WordsOf(f.At, f.Law);
             int first = GraphWarp.Current.Unroll > 0.5f ? -1 : words.IndexOf('\n');
             f.Words.text = first < 0 ? LawUi.Rich(words) : "<color=#FFFFFF>" + words.Substring(0, first) + "</color>" + LawUi.Rich(words.Substring(first));
             f.Words.fontSize = WordsPx * ScreenLayout.LabelScale / UiFactory.CanvasScale;

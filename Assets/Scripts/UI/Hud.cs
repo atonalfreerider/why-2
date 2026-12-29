@@ -667,7 +667,7 @@ namespace Why.UI
             {
                 // one step back at a time: the sheet, the card a tap holds, the thing one has come near to
                 if (help.Open) help.Show(false);
-                else if (tour || SpacePointer.LetGo()) return;
+                else if (tour || MomentCard.LetGo() || SpacePointer.LetGo()) return;
                 else if (near) GoBack();
                 else
                 {
@@ -961,7 +961,7 @@ namespace Why.UI
                     tooltip.Show(presetBar, "On to the economy", null,
                         "The newest link of the chain: one country's economy, the United States, where every dollar is someone's choice.");
             }
-            else if (!help.Open && !root.TourActive && !(Universe && Underway) && TryHoveredAnchor(out LabelSpec label, out Anchor anchor))
+            else if (!help.Open && !root.TourActive && !MomentCard.IsOpen && !(Universe && Underway) && TryHoveredAnchor(out LabelSpec label, out Anchor anchor))
             {
                 tooltip.ShowAnchor(label, anchor, label.Text);
                 if (!PointerInput.IsXr) thing = root.Labels.Where(label);

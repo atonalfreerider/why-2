@@ -679,34 +679,39 @@ namespace Why.Laws
             // the heads of who stays are no words to mind, yet they are the picture
             bool heads = present && key == "stays";
             (int across, bool tight, bool bare)[] shapes = heads ? Small : next ? SmallFirst : Shapes;
-            for (int i = 0; i < shapes.Length && !found; i++)
+            // the last line, what holds under all of it, stands at the foot of the column; where that leaves it no room (on the map), it goes
+            // into the head's row, and where there is none for it there either, the column does without it
+            for (int pass = 0; pass < 2 && !found; pass++)
             {
-                (int across, bool tight, bool bare) = shapes[i];
-                int columns = across == 0 ? most : across;
-                float wide = across == 0 ? 250f : Wide;
-                if (columns > 1 && (most < 3 && across != 0 || columns * wide > screen.x - 2 * HudKit.Margin)) continue;
-                if (columns == 1 && across == 0) continue;
-                // without the present's words to mind, the column is what it is, and as wide as its longest formula asks
-                if (!present && i > 0) break;
-                if (!present) wide = Widest(most);
-                // beside the year's strands, which begin close by
-                else if (next) wide = Wide - FromStrands;
-                Vector2 size = Fill(most, columns, wide, tight, bare);
-                for (int side = 0; side < 2 && !found; side++)
+                for (int i = 0; i < shapes.Length && !found; i++)
                 {
-                    bool left = side == 0 ? lineFound && lineLeft : !(lineFound && lineLeft);
-                    // under the year's head there is room down to the foot
-                    bool head = present && key == "next-year" && left;
-                    float from = heads ? 6f : next && left ? 12f : low;
-                    for (int up = 0; up < (heads ? 1 : 10) && !found; up++)
+                    (int across, bool tight, bool bare) = shapes[i];
+                    int columns = across == 0 ? most : across;
+                    float wide = across == 0 ? 250f : Wide;
+                    if (columns > 1 && (most < 3 && across != 0 || columns * wide > screen.x - 2 * HudKit.Margin)) continue;
+                    if (columns == 1 && across == 0) continue;
+                    // without the present's words to mind, the column is what it is, and as wide as its longest formula asks
+                    if (!present && i > 0) break;
+                    if (!present) wide = Widest(most);
+                    // beside the year's strands, which begin close by
+                    else if (next) wide = Wide - FromStrands;
+                    Vector2 size = Fill(most, columns, wide, tight, bare, pass == 0);
+                    for (int side = 0; side < 2 && !found; side++)
                     {
-                        float y = from + up * (head ? 4f : 20f);
-                        if (y + size.y > screen.y - 80) break;
-                        // under the head that looks along the tree
-                        if (head && y + size.y > 0.31f * screen.y) break;
-                        Place(column, left ? HudKit.Margin : screen.x - HudKit.Margin - size.x, y, size);
-                        found = !present || Under(column) == 0;
-                        there = left;
+                        bool left = side == 0 ? lineFound && lineLeft : !(lineFound && lineLeft);
+                        // under the year's head there is room down to the foot
+                        bool head = present && key == "next-year" && left;
+                        float from = heads ? 6f : next && left ? 12f : low;
+                        for (int up = 0; up < (heads ? 1 : 10) && !found; up++)
+                        {
+                            float y = from + up * (head ? 4f : 20f);
+                            if (y + size.y > screen.y - 80) break;
+                            // under the head that looks along the tree
+                            if (head && y + size.y > 0.31f * screen.y) break;
+                            Place(column, left ? HudKit.Margin : screen.x - HudKit.Margin - size.x, y, size);
+                            found = !present || Under(column) == 0;
+                            there = left;
+                        }
                     }
                 }
             }
@@ -751,7 +756,7 @@ namespace Why.Laws
         /// The column's rows in so many columns; returns its size. In each: how sure the law is, its formula, its name; bare the name and under
         /// it how sure it is. The way on to all rules stands at the foot, with several columns in the row of the head: there every line counts.
         /// </summary>
-        Vector2 Fill(int count, int columns, float wide, bool tight, bool bare)
+        Vector2 Fill(int count, int columns, float wide, bool tight, bool bare, bool atFoot)
         {
             rows.Clear();
             for (int i = column.childCount - 1; i >= 1; i--)
@@ -767,10 +772,22 @@ namespace Why.Laws
             Button close = HudKit.Button(column, "Close", "\u00D7", 18, () => Show(false));
             ((RectTransform)close.transform).Place(Vector2.one, Vector2.one, new Vector2(-6, tight ? -4 : -8), new Vector2(28, 28));
             string every = AllWords();
+            float taken = 46;
             if (every != null && columns > 1)
             {
                 RectTransform on = Every(every, tight, out float need);
                 HudKit.PlaceTopLeft(on, total - 46 - need, tight ? 5 : 9, new Vector2(need, 26));
+                taken += need + 8;
+            }
+
+            // (the view "The rules" is what holds under all of it)
+            bool underIt = key != RootsFrame.View;
+            if (underIt && !atFoot)
+            {
+                float from = Pad + HudKit.Measure(head, head.text).x + 16, room = total - from - taken;
+                Button under = LawUi.UnderItAll(column, tight ? 13 : 14, () => All(true, true), out TextMeshProUGUI words);
+                if (HudKit.Measure(words, words.text).x + 18 <= room) HudKit.PlaceTopLeft((RectTransform)under.transform, from, tight ? 5 : 9, new Vector2(room, 26));
+                else under.gameObject.SetActive(false);
             }
 
             int per = (count + columns - 1) / columns;
@@ -850,8 +867,8 @@ namespace Why.Laws
                 tall += high + 3;
             }
 
-            // under everything: what has held since the first instant (the view "The rules" is that itself)
-            if (key != RootsFrame.View)
+            // under everything: what has held since the first instant
+            if (underIt && atFoot)
             {
                 Image bar = UiFactory.Rect(column, "Bar").gameObject.AddComponent<Image>();
                 bar.color = new Color(LawUi.Steel.r, LawUi.Steel.g, LawUi.Steel.b, 0.28f);

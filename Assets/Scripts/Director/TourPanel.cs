@@ -180,10 +180,19 @@ namespace Why.Director
 
             Button law = LawUi.Bare(root, "AtWork", () => content?.OpenLaw?.Invoke(content.AtWork));
             law.navigation = new Navigation { mode = Navigation.Mode.None };
+            // no box: in linear light the least white over dark is seen as one
+            law.transition = Selectable.Transition.None;
+            law.targetGraphic.color = Color.clear;
             lawLine = (RectTransform)law.transform;
             lawGroup = law.gameObject.AddComponent<CanvasGroup>();
             lawAt = UiFactory.Text(lawLine, "Words", "At work", AtWorkSize, GraphStyle.TextDim, TextAlignmentOptions.TopLeft);
-            lawName = UiFactory.Text(lawLine, "Name", "", LawNameSize, GraphStyle.Text, TextAlignmentOptions.TopLeft);
+            lawName = UiFactory.Text(lawLine, "Name", "", LawNameSize, Color.white, TextAlignmentOptions.TopLeft);
+            // under the pointer the grey words turn white with the name, and the name is underlined
+            LawUi.Hover(law.gameObject, on =>
+            {
+                lawAt.color = on ? Color.white : GraphStyle.TextDim;
+                lawName.fontStyle = on ? FontStyles.Underline : FontStyles.Normal;
+            });
             lawFormula = LawUi.Formula(lawLine, "Formula");
 
             back = FooterButton("Back", "\u2039 Back", 15, onBack, out _);

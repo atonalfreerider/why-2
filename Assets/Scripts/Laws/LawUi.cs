@@ -111,6 +111,10 @@ namespace Why.Laws
         public static Button UnderItAll(Transform parent, float size, System.Action click, out TextMeshProUGUI words)
         {
             Button b = Bare(parent, "Under it all", click);
+            b.transition = Selectable.Transition.None;
+            Image ground = (Image)b.targetGraphic;
+            ground.color = new Color(1, 1, 1, 0);
+            Hover(b.gameObject, on => ground.color = new Color(1, 1, 1, on ? 0.1f : 0));
             words = b.GetComponentInChildren<TextMeshProUGUI>();
             words.text = "<color=#" + UiFactory.Hex(GraphStyle.TextDim) + ">Under it all since the first instant:</color> nothing\u00A0is\u00A0lost \u00B7 "
                 + "nothing\u00A0outruns\u00A0light \u00B7 disorder\u00A0grows\u00A0\u203A";

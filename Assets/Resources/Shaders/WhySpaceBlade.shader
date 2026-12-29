@@ -201,11 +201,12 @@ Shader "Why/SpaceBlade"
         return frac((q.x + q.y) * q.z);
     }
 
-    // none of a blade shows in the room the small rules have before it (RootsLayer)
+    // none of a blade shows in the room the small rules have before it, and it comes back slowly round that room's corner (RootsLayer.Open)
     float Kept(float4 posCS)
     {
-        float2 off = max(abs(GetNormalizedScreenSpaceUV(posCS) - _WhySpaceKept.xy) - _WhySpaceKept.zw, 0.0) * float2(_ScreenParams.x / _ScreenParams.y, 1.0) / max(_WhySpaceKeptBy.xy, 1e-4);
-        return lerp(1.0, smoothstep(0.0, 1.0, length(off)), _WhySpaceKeptBy.z);
+        float2 off = max((abs(GetNormalizedScreenSpaceUV(posCS) - _WhySpaceKept.xy) - _WhySpaceKept.zw) * float2(_ScreenParams.x / _ScreenParams.y, 1.0) / max(_WhySpaceKeptBy.xy, 1e-4) + _WhySpaceKeptBy.w, 0.0);
+        float back = smoothstep(0.0, 1.0, length(off) - _WhySpaceKeptBy.w);
+        return lerp(1.0, back * back, _WhySpaceKeptBy.z);
     }
 
     // the share of its light a blade keeps so deep under its rim (BladeForm.Light)

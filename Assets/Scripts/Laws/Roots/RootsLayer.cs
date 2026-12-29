@@ -444,8 +444,8 @@ namespace Why.Laws
 
         static readonly int KeptId = Shader.PropertyToID("_WhySpaceKept"), KeptById = Shader.PropertyToID("_WhySpaceKeptBy");
 
-        /// <summary>How far over them and beside them the blades of space come back (canvas units).</summary>
-        const float DuskOver = 150, DuskBeside = 190;
+        /// <summary>How far over them and beside them the blades of space come back (canvas units), and how round the corner of that room is (a share of these).</summary>
+        const float DuskOver = 150, DuskBeside = 190, DuskRound = 0.75f;
 
         Vector4 keptRoom, keptBy;
 
@@ -463,9 +463,10 @@ namespace Why.Laws
                 }
 
                 Vector2 size = UiFactory.CanvasSize;
-                all = Rect.MinMaxRect(Mathf.Min(0, all.xMin), Mathf.Min(0, all.yMin), all.xMax, all.yMax);
+                // its other three corners lie off the screen
+                all = Rect.MinMaxRect(Mathf.Min(0, all.xMin) - DuskBeside, Mathf.Min(0, all.yMin) - DuskOver, all.xMax, all.yMax);
                 room = new Vector4(all.center.x / size.x, all.center.y / size.y, 0.5f * all.width / size.x, 0.5f * all.height / size.y);
-                by = new Vector4(DuskBeside / size.y, DuskOver / size.y, alpha, 0);
+                by = new Vector4(DuskBeside / size.y, DuskOver / size.y, alpha, DuskRound);
             }
 
             if (room == keptRoom && by == keptBy) return;
@@ -478,9 +479,10 @@ namespace Why.Laws
         {
             if (current == null || current.keptBy.z <= 0) return 1;
             Vector4 room = current.keptRoom, by = current.keptBy;
-            Vector2 off = new Vector2(Mathf.Max(Mathf.Abs(screen.x / Screen.width - room.x) - room.z, 0) * Screen.width / Screen.height / Mathf.Max(by.x, 1e-4f),
-                Mathf.Max(Mathf.Abs(screen.y / Screen.height - room.y) - room.w, 0) / Mathf.Max(by.y, 1e-4f));
-            return Mathf.Lerp(1, Mathf.SmoothStep(0, 1, off.magnitude), by.z);
+            Vector2 off = new Vector2(Mathf.Max((Mathf.Abs(screen.x / Screen.width - room.x) - room.z) * Screen.width / Screen.height / Mathf.Max(by.x, 1e-4f) + by.w, 0),
+                Mathf.Max((Mathf.Abs(screen.y / Screen.height - room.y) - room.w) / Mathf.Max(by.y, 1e-4f) + by.w, 0));
+            float back = Mathf.SmoothStep(0, 1, off.magnitude - by.w);
+            return Mathf.Lerp(1, back * back, by.z);
         }
 
         /// <summary>How far under E8 its name reaches (canvas units).</summary>

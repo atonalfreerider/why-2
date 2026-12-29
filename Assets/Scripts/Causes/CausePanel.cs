@@ -127,7 +127,8 @@ namespace Why.Causes
             captionText = HudKit.Line(caption, "Name", "", 16, GraphStyle.Text, FontStyles.Normal, TextAlignmentOptions.Center);
             captionText.rectTransform.Fill();
             captionFade = new UiFade(caption.gameObject, 0, 6f, false);
-            captionRoom = UiFactory.Rect(canvas.transform, "Light's room");
+            // (a little wider than the plate: a name a few units into it read as cut by it)
+            captionRoom = UiFactory.Rect(caption, "Light's room").Fill(-6, -9, -6, -9);
             captionRoom.gameObject.SetActive(false);
             LabelSystem.KeepClear(captionRoom);
             SmokeChecks.Register("first glance", FirstGlance.Check);
@@ -748,7 +749,6 @@ namespace Why.Causes
             // under the pointer the labels around make room for it; for the light that passes they stay where they are
             asked &= show;
             if (captionRoom.gameObject.activeSelf != asked) captionRoom.gameObject.SetActive(asked);
-            if (asked) captionRoom.Place(Vector2.zero, caption.pivot, caption.anchoredPosition, caption.sizeDelta);
             captionFade.Show(show);
             captionFade.Tick(dt);
         }

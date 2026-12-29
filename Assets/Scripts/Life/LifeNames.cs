@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using Why.Matter;
 
 namespace Why.Life
 {
@@ -109,7 +110,7 @@ namespace Why.Life
 
         static readonly Name[] Shown =
         {
-            new Name("overview", On.Clade, "life", 4100, "Life begins"),
+            new Name("overview", On.Clade, "life", 3700, "Life begins"),
 
             new Name("earth", On.Clade, "life", 4100, "Life begins"),
 
@@ -263,7 +264,7 @@ namespace Why.Life
                 return;
             }
 
-            float u = DeepTime.Arc(name.Mya * 1e6), rho = 0;
+            float u = DeepTime.Arc(name.Mya * 1e6), rho = 0, y = GraphStyle.LifeY;
             Vector2? upright = null; // where a tall screen has its name, if not there
             LabelSpec label = new LabelSpec
             {
@@ -286,10 +287,12 @@ namespace Why.Life
                         label.Beside = OffOurs;
                         if (name.View == "overview")
                         {
-                            // (over it the lines of the Sun and the Earth come down to our own line: MatterBodiesLayer)
-                            label.Beside = 0;
-                            label.PixelOffset = new Vector2(20, -28);
+                            // under our own line, by the point of that moment: over it the lines of the Sun and the Earth come down (MatterBodiesLayer)
+                            label.Beside = -OffOurs;
+                            label.LineHalf = SpaceThread.HalfBreadth(u);
                             label.Align = TextAlignmentOptions.Left;
+                            label.Room = 26;
+                            y = GraphStyle.MatterY;
                         }
                         else if (name.View == "earth")
                         {
@@ -335,7 +338,7 @@ namespace Why.Life
                     break;
             }
 
-            label.Data = new Vector3(u, GraphStyle.LifeY, rho);
+            label.Data = new Vector3(u, y, rho);
             bool named = !string.IsNullOrEmpty(name.Text);
             if (named) names.Own(ctx, label, name.View);
             if (named && name.Narrow is Narrow.Unnamed or Narrow.Out) names.Wide(label);

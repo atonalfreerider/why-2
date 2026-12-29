@@ -539,7 +539,7 @@ namespace Why
                     Id = "modern", Title = "Modern era",
                     Subtitle = "1776 to now \u00B7 width: share of power (of world GDP from 1949) \u00B7 streams run west to east",
                     Key = KeyCode.Alpha6, YaOld = Ya(1770), YaNew = 0, LogOffset = 400, Length = 8.9f, YScale = 0.6f, StrataEmphasis = 0f,
-                    TargetRho = 1.72f, TargetY = GraphStyle.HumansY, Pitch = 56, Distance = 7.3f, TargetYear = 1924,
+                    TargetRho = 1.72f, TargetY = GraphStyle.HumansY, NarrowTargetY = 0.55f, Pitch = 56, Distance = 7.3f, TargetYear = 1924,
                     Portrait = PortraitFraming.Narrow
                 },
                 new ViewPreset
@@ -558,14 +558,14 @@ namespace Why
                     Subtitle = "Women and men \u00B7 each line is a life, rising and falling with its social market value",
                     Key = KeyCode.Alpha7, YaOld = Ya(1938), YaNew = 0, LogOffset = 600, Length = 10.735f, PopulationDetail = true,
                     RhoScale = 4f, YScale = 0.5f, StrataEmphasis = 0f,
-                    TargetRho = 0.475f, TargetY = GraphStyle.HumansY, Pitch = 60, Distance = 8.6f, TargetYear = 1986,
+                    TargetRho = 0.475f, TargetY = GraphStyle.HumansY, NarrowTargetY = 0.47f, Pitch = 60, Distance = 8.6f, TargetYear = 1986,
                     Portrait = PortraitFraming.Narrow
                 },
                 new ViewPreset
                 {
                     Id = "present", Title = "Lives today", Subtitle = "Where every line arrives",
                     Key = KeyCode.Alpha8, YaOld = Ya(1900), YaNew = 0, LogOffset = 80, Length = 6.8f, YScale = 0.8f, StrataEmphasis = 0f,
-                    TargetRho = 1.4f, TargetY = GraphStyle.HumansY, Pitch = 48, Distance = 6.4f, TargetYear = 1991,
+                    TargetRho = 1.4f, TargetY = GraphStyle.HumansY, NarrowTargetY = 0.59f, Pitch = 48, Distance = 6.4f, TargetYear = 1991,
                     Portrait = PortraitFraming.Narrow
                 },
                 new ViewPreset

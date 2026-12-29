@@ -74,7 +74,7 @@ namespace Why.Laws
         int tries, placedOn;
 
         readonly List<(RectTransform row, Image ground)> rows = new List<(RectTransform, Image)>();
-        readonly List<Rect> taken = new List<Rect>(256);
+        readonly List<Rect> taken = new List<Rect>(256), pictured = new List<Rect>(64);
         IReadOnlyList<Law> here;
         string key;
         bool open, forced, wasQuiet, lineLeft, hidPeople, sought;
@@ -396,7 +396,8 @@ namespace Why.Laws
         {
             int s = ScreenLayout.Version * 397 + 1;
             // on an upright screen the line stands over the key to the colours, which grows and shrinks
-            if (ScreenLayout.IsPortrait && !FrontierHud.Shown) s = s * 31 + Mathf.RoundToInt(Director.PanelPlacement.LegendTop);
+            if (ScreenLayout.IsPortrait && !FrontierHud.Shown)
+                s = (s * 31 + Mathf.RoundToInt(Director.PanelPlacement.LegendTop)) * 31 + Mathf.RoundToInt(Director.PanelPlacement.LegendRow.x);
             if (!FrontierHud.Shown) return s;
             s = s * 31 + (int)FrontierState.Lens;
             s = s * 31 + FrontierState.YearOf(FrontierState.Year);
@@ -655,8 +656,9 @@ namespace Why.Laws
             bool next = present && (key == "next" || key == "next-year") && PersonState.Self == null;
             bool leftFirst = present && (next || key == "stays");
 
-            // the line: at the right over the bar, a little higher where words stand there, else at the left
-            bool lineFound = Stand(leftFirst) || Stand(!leftFirst);
+            // the line: upright beside the key to the colours, where that leaves it room, and so on nothing of the picture; else at the right over the bar, a little higher where words
+            // stand there, else at the left
+            bool lineFound = portrait && !present && BesideKey() || Stand(leftFirst) || Stand(!leftFirst);
             // on the clock it always stands somewhere
             if (!lineFound && !present)
             {
@@ -715,6 +717,19 @@ namespace Why.Laws
             // where the column has none the line leads to the list of all, which stands over the picture; without a list there is no line
             roomy = found;
             placed = lineFound && (found || AllWords() != null);
+
+            bool BesideKey()
+            {
+                // (a little over the middle of the key's first row: what is written under that may be longer)
+                const float over = 7, off = 16;
+                Vector2 row = Director.PanelPlacement.LegendRow;
+                float x = screen.x - HudKit.Margin - lineSize.x;
+                if (row.x <= 0 || row.x + off > x) return false;
+                Place(line, x, row.y - 0.5f * LineHigh + over, lineSize);
+                lineLeft = false;
+                // (the names of the picture make way for it)
+                return Under(line, false) == 0;
+            }
 
             bool Stand(bool left)
             {
@@ -870,6 +885,7 @@ namespace Why.Laws
         void Gather()
         {
             taken.Clear();
+            pictured.Clear();
             Camera cam = root.Rig.Cam;
             foreach (TMP_Text t in FindObjectsByType<TMP_Text>(FindObjectsInactive.Exclude))
             {
@@ -886,17 +902,21 @@ namespace Why.Laws
                     if (lo.z <= 0 || hi.z <= 0) continue;
                 }
 
-                taken.Add(Rect.MinMaxRect(Mathf.Min(lo.x, hi.x), Mathf.Min(lo.y, hi.y), Mathf.Max(lo.x, hi.x), Mathf.Max(lo.y, hi.y)));
+                (world ? pictured : taken).Add(Rect.MinMaxRect(Mathf.Min(lo.x, hi.x), Mathf.Min(lo.y, hi.y), Mathf.Max(lo.x, hi.x), Mathf.Max(lo.y, hi.y)));
             }
         }
 
-        /// <summary>How many of those words, and of the names in the picture, a panel would lie on.</summary>
-        int Under(RectTransform t)
+        /// <summary>How many of those words, and of the names in the picture, a panel would lie on; or only of the words of the panels.</summary>
+        int Under(RectTransform t, bool names = true)
         {
             t.GetWorldCorners(corners);
-            Rect r = Rect.MinMaxRect(corners[0].x - 4, corners[0].y - 4, corners[2].x + 4, corners[2].y + 4);
-            int n = root.Labels.Meets(r) ? 1 : 0;
+            float off = 4 * Mathf.Min(1, UiFactory.CanvasScale);
+            Rect r = Rect.MinMaxRect(corners[0].x - off, corners[0].y - off, corners[2].x + off, corners[2].y + off);
+            int n = 0;
             foreach (Rect word in taken) n += word.Overlaps(r) ? 1 : 0;
+            if (!names) return n;
+            n += root.Labels.Meets(r) ? 1 : 0;
+            foreach (Rect word in pictured) n += word.Overlaps(r) ? 1 : 0;
             return n;
         }
     }

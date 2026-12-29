@@ -119,6 +119,9 @@ namespace Why.UI
         // the universe's key: a dot and a name for each tier; the tier shown (-1: all three), none yet
         readonly Image[] tierDots;
         readonly TextMeshProUGUI[] tierNames;
+
+        /// <summary>Where the row of the tiers ends (canvas units from the key's left edge); 0 without one.</summary>
+        float rowEnd;
         int shownTier = int.MinValue;
 
         const string RulesWords = "The whiter an equation, the better it is proven.";
@@ -213,6 +216,7 @@ namespace Why.UI
         {
             bool all = shownTier < 0, below = false, own = ownWords != null;
             float width = 0;
+            rowEnd = 0;
             // where the view says one thing of its own instead, no tier stands there
             for (int i = 0; i < Tiers.Length; i++)
             {
@@ -247,6 +251,7 @@ namespace Why.UI
                 below = true;
             }
 
+            rowEnd = width;
             string laws = below ? Tiers[shownTier].laws : "";
             string reading = ownWords ?? (all ? SpaceWords : laws.Length > 0 ? char.ToUpperInvariant(laws[0]) + laws.Substring(1) : "");
             grammar.gameObject.SetActive(reading.Length > 0);
@@ -455,6 +460,7 @@ namespace Why.UI
             Director.PanelPlacement.LegendTop = beside ? bottomTarget + Height : bottomTarget + Height +
                 (SpaceHeld ? Between + space.sizeDelta.y : 0) + (read ? Between + readout.sizeDelta.y : 0);
             Director.PanelPlacement.LegendRight = left + Width + (beside && read ? HudKit.Gap + readout.sizeDelta.x : 0);
+            Director.PanelPlacement.LegendRow = rowEnd > 0 ? new Vector2(left + rowEnd, bottomTarget + Height - HudKit.Pad - TierRow * 0.5f) : default;
         }
 
         /// <summary>Room between blocks that stand over each other: none for the universe's, which have no frames but the same rims.</summary>

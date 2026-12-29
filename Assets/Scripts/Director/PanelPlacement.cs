@@ -54,6 +54,10 @@ namespace Why.Director
         /// <summary>Where that block ends on the right, canvas units from the left edge.</summary>
         public static float LegendRight { get; set; }
 
+        /// <summary>The clock's key: where its first row, the three tiers, ends on the right, and how high its middle is over the bottom edge (canvas units). Nothing where another
+        /// key stands.</summary>
+        public static Vector2 LegendRow { get; set; }
+
         /// <summary>So little (canvas units) to the right of that block something in its lines reads as part of it.</summary>
         const float LegendRoom = 70f;
 

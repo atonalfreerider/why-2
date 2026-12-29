@@ -49,7 +49,7 @@ namespace Why.Life
         const float Efficiency = 0.1f;
 
         /// <summary>How far the eye looks down on a pyramid (degrees), and its names.</summary>
-        const float Above = 27, NamePx = 15, NameGapPx = 27, NameRowPx = 27;
+        const float Above = 27, NamePx = 15, NameGapPx = 27, NameRowPx = 30;
 
         static readonly string[] StepNames = { "Plants", "Plant eaters", "Hunters" };
 
@@ -82,7 +82,7 @@ namespace Why.Life
             new Spot("complex_life", "jurassic", 60, -14, 34, false, -16),
             new Spot("complex_life", "miocene", 54, 0, 30, false),
             new Spot("mammals", "jurassic", 96, -46, 56, true, 26),
-            new Spot("mammals", "miocene", 68, 0, 36, false)
+            new Spot("mammals", "miocene", 56, 0, 30, false)
         };
 
         /// <summary>One link of a food chain: a leaf family whose lineage at the slice stands for its level.</summary>

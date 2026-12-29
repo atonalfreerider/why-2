@@ -657,12 +657,14 @@ namespace Why.Causes
             return !MatterBodiesLayer.Covers(r);
         }
 
-        /// <summary>A formula or its words stand somewhere in a part of the screen (pixels from the bottom left).</summary>
+        /// <summary>A formula, its words or the line to it stand somewhere in a part of the screen (pixels from the bottom left).</summary>
         public bool FormulaIn(Rect r)
         {
             foreach (Formula f in formulas)
             {
-                if (f != null && f.Law != null && f.Fade > 0.1f && f.Spot.Rect(dots[f.At.Index].Screen).Overlaps(r)) return true;
+                if (f == null || f.Law == null || f.Fade <= 0.1f) continue;
+                Vector2 bead = dots[f.At.Index].Screen;
+                if (f.Spot.Rect(bead).Overlaps(r) || Crosses(r, bead + f.Spot.Near, bead + f.Spot.Far)) return true;
             }
 
             return false;

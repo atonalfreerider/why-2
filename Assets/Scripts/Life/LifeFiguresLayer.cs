@@ -26,9 +26,9 @@ namespace Why.Life
         /// <summary>Living green and the yellower green of what ended (linear light).</summary>
         static readonly Color Living = new Color(0.045f, 0.62f, 0.10f), Ended = new Color(0.26f, 0.72f, 0.06f);
 
-        /// <summary>Its name keeps this far from it (px at 1080p), and by this share of its size further: it turns, and away from the middle of the picture its front
-        /// leans out.</summary>
-        const float NameGapPx = 9, NameGapShare = 0.08f;
+        /// <summary>Its name keeps this far from it (px at 1080p), and by shares of its size further: for its turning, and for its front, which leans out the more the
+        /// further from the middle of the picture it stands.</summary>
+        const float NameGapPx = 9, TurnShare = 0.06f, LeanShare = 0.5f;
 
         /// <summary>So much air other names leave it (px at 1080p).</summary>
         const float AirPx = 3;
@@ -262,14 +262,17 @@ namespace Why.Life
         {
             LabelSpec name = kind.Now.Value.Name;
             int side = kind.Now.Value.Side;
-            float r = kind.Standing.OnScreen(rig, out Vector2 at), gap = NameGapPx + NameGapShare * r;
+            float r = kind.Standing.OnScreen(rig, out Vector2 at);
+            Vector3 seen = rig.Cam.transform.InverseTransformPoint(kind.Standing.Place);
             return Standing.Beside(name, side, at + side switch
             {
-                1 => new Vector2(kind.Max.x * r + gap, 0),
-                2 => new Vector2(kind.Min.x * r - gap, 0),
-                3 => new Vector2(0, kind.Max.y * r + gap + 0.5f * name.SizePx),
-                _ => new Vector2(0, kind.Min.y * r - gap - 0.5f * name.SizePx)
+                1 => new Vector2(kind.Max.x * r + Gap(seen.x), 0),
+                2 => new Vector2(kind.Min.x * r - Gap(-seen.x), 0),
+                3 => new Vector2(0, kind.Max.y * r + Gap(seen.y) + 0.5f * name.SizePx),
+                _ => new Vector2(0, kind.Min.y * r - Gap(-seen.y) - 0.5f * name.SizePx)
             });
+
+            float Gap(float outward) => NameGapPx + r * (TurnShare + LeanShare * Mathf.Max(0, outward / Mathf.Max(seen.z, 0.001f)));
         }
     }
 }

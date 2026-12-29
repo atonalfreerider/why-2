@@ -68,6 +68,9 @@ namespace Why.Laws
             public float Size, Wrap;
             public Color Tone;
 
+            /// <summary>So large is its target, where that is more than its letters take; nought: as large as they are.</summary>
+            public Vector2 Room;
+
             /// <summary>In canvas units from the top left; which point of its letters lies there (0 0 the lower left).</summary>
             public Vector2 At, Pivot;
 
@@ -95,7 +98,21 @@ namespace Why.Laws
         internal int Chosen { get; private set; }
 
         /// <summary>The word of the row that is lit: a question that was opened from the card of a line stands among the questions.</summary>
-        internal int Lit => FrontierState.Picked?.Data is Plate ? Groups.Length - 1 : FrontierState.Picked?.Data is Due ? Groups.Length - 2 : Chosen;
+        internal int Lit => FrontierState.Picked != null ? PageOf(FrontierState.Picked.Data) : Chosen;
+
+        /// <summary>The page of the row that something belongs to: a question and a date theirs, a line that of its group.</summary>
+        int PageOf(object of) => of is Plate ? Groups.Length - 1 : of is Due ? Groups.Length - 2 : of is Road r ? Mathf.Max(0, Array.IndexOf(Groups, r.Data.group)) : Chosen;
+
+        /// <summary>Words on a card that lead on: the page goes along, so that closing what was opened leaves one on it.</summary>
+        internal void Lead(Pick to)
+        {
+            Chosen = PageOf(to.Data);
+            sheet = to.Data is Road r ? SheetOf(r) : 0;
+            FrontierState.Picked = to;
+        }
+
+        /// <summary>The sheet of its group on which a line stands.</summary>
+        int SheetOf(Road r) => Chosen > 0 ? Array.FindAll(roads, x => x.Data.group == r.Data.group && x.Index < r.Index).Length / Most : 0;
 
         internal bool Open { get; private set; }
 
@@ -284,11 +301,21 @@ namespace Why.Laws
         string[] Title()
         {
             (Page page, Road one) = Wanted();
-            string key = page == Page.Asks ? Groups[Groups.Length - 1] : page == Page.Dates ? Groups[Groups.Length - 2] : page == Page.One ? one.Data.group : Groups[Chosen];
+            // a line that stands alone says its own name: the answer of its group may be about another line
+            if (page == Page.One) return OwnTitle(one);
+            string key = page == Page.Asks ? Groups[Groups.Length - 1] : page == Page.Dates ? Groups[Groups.Length - 2] : Groups[Chosen];
             return Book.titles.TryGetValue(key, out string[] t) && t.Length > 1 ? t : NoTitle;
         }
 
         static readonly string[] NoTitle = { "", "" };
+
+        readonly Dictionary<Road, string[]> own = new Dictionary<Road, string[]>();
+
+        string[] OwnTitle(Road r)
+        {
+            if (!own.TryGetValue(r, out string[] t)) own[r] = t = new[] { r.Data.name + ".", "" };
+            return t;
+        }
 
         string[] titled;
         string sentence, score;
@@ -307,7 +334,8 @@ namespace Why.Laws
         {
             get
             {
-                if (Appear <= 0 || Its(FrontierState.Picked)) return "";
+                // upright the name of a date that is pointed at takes the place of the grey words
+                if (Appear <= 0 || Its(FrontierState.Picked) || page == Page.Dates && ScreenLayout.IsPortrait && Tip.Text != null) return "";
                 Tells();
                 return score;
             }
@@ -368,9 +396,7 @@ namespace Why.Laws
         {
             Arrive();
             // its card closed, one stands in the group it belongs to
-            Chosen = Mathf.Max(0, Array.IndexOf(Groups, r.Data.group));
-            sheet = Chosen > 0 ? Array.FindAll(roads, x => x.Data.group == r.Data.group && x.Index < r.Index).Length / Most : 0;
-            FrontierState.Picked = r.Pick;
+            Lead(r.Pick);
         }
 
         /// <summary>What is asked for: a line that is picked stands alone, a question among the questions, else the group that is chosen.</summary>
@@ -601,13 +627,15 @@ namespace Why.Laws
             HudKit.SafeInsets(UiFactory.CanvasScale, out float below, out float above);
             // under the heading, over the groups and the row
             // upright the grey lines give way to the path once one is asked about
-            float top = tall ? (page == Page.One || (page == Page.Asks || page == Page.Dates) && Its(FrontierState.Picked) ? 198 : 224) + above : 166, foot = canvas.y - (tall ? 150 + below + extra + 34 : 176);
+            // at a glance on a wide screen the second grey line needs air over the roads
+            float top = tall ? (page == Page.One || (page == Page.Asks || page == Page.Dates) && Its(FrontierState.Picked) ? 198 : 224) + above : page == Page.Glance ? 184 : 166, foot = canvas.y - (tall ? 150 + below + extra + 34 : 176);
             switch (page)
             {
                 case Page.Glance: Glance(canvas, tall, top, foot); break;
                 case Page.Lanes: Lanes(canvas, tall, top, foot); break;
                 case Page.One: One(canvas, tall, top, tall && cardTop > 0 ? Mathf.Min(foot, canvas.y - cardTop - 12) : foot); break;
-                case Page.Dates: Dates(canvas, tall, top, tall && cardTop > 0 ? Mathf.Lerp(foot, Mathf.Min(foot, canvas.y - cardTop - 12), carded) : foot); break;
+                // upright its list may reach a little nearer to the row of pages
+                case Page.Dates: Dates(canvas, tall, top, tall ? cardTop > 0 ? Mathf.Lerp(foot + 14, Mathf.Min(foot, canvas.y - cardTop - 12), carded) : foot + 14 : foot); break;
                 default: Asks(canvas, tall, top, tall && cardTop > 0 ? Mathf.Lerp(foot, Mathf.Min(foot, canvas.y - cardTop - 12), carded) : foot); break;
             }
 

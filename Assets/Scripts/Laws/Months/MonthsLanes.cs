@@ -32,7 +32,7 @@ namespace Why.Laws
             int from = sheet * most, many = Mathf.Min(most, all.Count - from);
             if (many <= 0) return;
             // the two grey lines of a page's answer may reach down to where the columns are named
-            if (!tall) top += 26;
+            if (!tall) top += 40;
 
             float ground = foot - (tall ? 20 : 26), lane = Mathf.Min((ground - 6 - top) / many, tall ? 92 : 100);
             // a page of what is only counted stands on one long axis, and right of today is no room for what may come: only how much it grew
@@ -115,6 +115,9 @@ namespace Why.Laws
 
             if (long_) Years(start, left, now, ground, tall);
             else Ground(left, now, now, right, ground, foot, tall, now);
+            // what the thin lines and the loose pieces are, for who comes straight here
+            Word(long_ ? "Thin: not counted." : "Thin: not counted. Loose: what may come.", 14, FrontierUi.Quiet,
+                tall ? new Vector2(14, ground + 31) : new Vector2(HudKit.Margin, ground + (sheets < 2 ? 21 : 43)), FromLeft);
             if (sheets < 2) return;
             bool last = sheet == sheets - 1;
             string turns = (from + many) + " of " + all.Count + " \u00B7 " + (last ? "from the first \u203A" : "more \u203A");
@@ -132,7 +135,9 @@ namespace Why.Laws
                 float x = Mathf.Lerp(left, now, (year - start) / (today - start));
                 if (x > from + 3) mesh.Plank(new Vector2(from + 1.5f, ground), new Vector2(x - 1.5f, ground), tall ? 2.4f : 5, line);
                 from = x;
-                if (year % 2 == 1 && now - x > (tall ? 42 : 66)) Word(year.ToString(System.Globalization.CultureInfo.InvariantCulture), size, FrontierUi.Quiet, new Vector2(x, under), Centred);
+                // the first may stand so near the edge that its middle cannot lie on its tick
+                bool edge = x - left < 22;
+                if (year % 2 == 1 && now - x > (tall ? 42 : 66)) Word(year.ToString(System.Globalization.CultureInfo.InvariantCulture), size, FrontierUi.Quiet, new Vector2(edge ? left : x, under), edge ? FromLeft : Centred);
             }
 
             mesh.Plank(new Vector2(from + 1.5f, ground), new Vector2(now - 1.5f, ground), tall ? 2.4f : 5, line);

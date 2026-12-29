@@ -14,7 +14,7 @@ namespace Why.Laws
         public const int Weeks = 27;
 
         /// <summary>A wide screen's names: so wide, so far from the edges, rows of this height; upright the list's rows.</summary>
-        public const float Wide = 236, Edge = 26, RowHigh = 58, NameSize = 15, ListRow = 52;
+        public const float Wide = 236, Edge = 26, RowHigh = 58, NameSize = 15, ListRow = 56;
 
         /// <summary>Where a name stands: its box (from the top left) and the hairline to its plate, from the foot of the box down and in.</summary>
         public sealed class Name
@@ -26,6 +26,12 @@ namespace Why.Laws
         public sealed class Layout
         {
             public float Left, Right, Top, Ground, Column, Pitch;
+
+            /// <summary>The blades of today and of the last day: half a column clear of the first and the last pile.</summary>
+            public float Today, Last;
+
+            /// <summary>So many rows of names a wide screen has: a squarer one needs one more.</summary>
+            public int Rows;
 
             /// <summary>The middle and the size of each plate, by the place of its date in the book.</summary>
             public Vector2[] At;
@@ -41,12 +47,22 @@ namespace Why.Laws
         /// <summary>The day of the file's today, on which the first column begins.</summary>
         public static DateTime First(MonthsBook book) => MonthsNumbers.Date(book.today);
 
+        /// <summary>Upright: how high the list of the named is.</summary>
+        static float List(MonthsBook book)
+        {
+            int many = 0;
+            foreach (MonthsBook.Date d in book.dates) many += d.named ? 1 : 0;
+            return ((many + 1) / 2) * ListRow + 8;
+        }
+
+        /// <param name="room">Upright: how much of its room the list takes, 0 to 1; it gives it to the card bit by bit.</param>
         /// <param name="top">From where the names (upright: the plates) may stand, and to where the list and the months under the plates may reach.</param>
-        public static Layout Of(MonthsBook book, Vector2 canvas, bool tall, float top, float foot, bool names = true)
+        public static Layout Of(MonthsBook book, Vector2 canvas, bool tall, float top, float foot, bool names = true, float room = 1)
         {
             MonthsBook.Date[] dates = book.dates;
             DateTime first = First(book);
-            Layout l = new Layout { Left = tall ? 16 : 72, Right = canvas.x - (tall ? 16 : 72), At = new Vector2[dates.Length], Names = new Name[dates.Length] };
+            Layout l = new Layout { Left = tall ? 22 : 96, Right = canvas.x - (tall ? 22 : 96), At = new Vector2[dates.Length], Names = new Name[dates.Length], Rows = canvas.x < 1540 ? 4 : 3 };
+            (l.Today, l.Last) = (l.Left - (tall ? 6 : 24), l.Right + (tall ? 6 : 24));
             l.Column = (l.Right - l.Left) / Weeks;
             List<int>[] stacks = new List<int>[Weeks];
             for (int i = 0; i < Weeks; i++) stacks[i] = new List<int>();
@@ -56,14 +72,13 @@ namespace Why.Laws
             foreach (List<int> s in stacks) most = Mathf.Max(most, s.Count);
 
             // upright the list stands under the picture, on a wide screen the names over it
-            int many = 0;
-            foreach (MonthsBook.Date d in dates) many += d.named ? 1 : 0;
-            float list = tall && names ? ((many + 1) / 2) * ListRow + 8 : 0;
+            float list = tall ? List(book) * Mathf.Clamp01(room) : 0;
             l.Top = top;
             l.Ground = foot - list - (tall ? 22 : 34);
-            float under = tall ? top : top + 3 * RowHigh + 10;
-            l.Pitch = Mathf.Min(tall ? 20 : 40, (l.Ground - under - 10) / (most + 0.3f));
-            l.Size = new Vector2(l.Column * (tall ? 0.84f : 0.80f), l.Pitch * 0.78f);
+            float under = tall ? top : top + l.Rows * RowHigh + 10;
+            // never nought or less, whatever stands over it
+            l.Pitch = Mathf.Clamp((l.Ground - under - 10) / (most + 0.3f), 6, tall ? 20 : 40);
+            l.Size = new Vector2(l.Column * (tall ? 0.84f : 0.80f), l.Pitch * (tall ? 0.84f : 0.78f));
             for (int w = 0; w < Weeks; w++)
             {
                 for (int k = 0; k < stacks[w].Count; k++)
@@ -73,12 +88,15 @@ namespace Why.Laws
             if (!names) return l;
             if (tall)
             {
-                float wide = 0.5f * (canvas.x - 28), y = l.Ground + 30;
-                int rows = (many + 1) / 2, n = 0;
+                // a row is one target, from day to day, over half the screen
+                float wide = 0.5f * (canvas.x - 28), y = l.Ground + 28;
+                int many = 0, n = 0;
+                foreach (MonthsBook.Date d in dates) many += d.named ? 1 : 0;
+                int rows = (many + 1) / 2;
                 for (int i = 0; i < dates.Length; i++)
                 {
                     if (!dates[i].named) continue;
-                    l.Names[i] = new Name { Box = new Rect(14 + (n / rows) * wide, y + (n % rows) * ListRow, wide - 8, ListRow - 4) };
+                    l.Names[i] = new Name { Box = new Rect(14 + (n / rows) * wide, y + (n % rows) * ListRow, wide - 0.5f, ListRow - 0.5f) };
                     n++;
                 }
             }
@@ -95,7 +113,7 @@ namespace Why.Laws
         }
 
         /// <summary>
-        /// The names over the piles, in up to three rows: each over its plate or near it, no two on one another, no hairline through a name.
+        /// The names over the piles, in up to three rows (four on a squarer screen): each over its plate or near it, no two on one another, no hairline through a name.
         /// A hairline goes straight down to the top plate of a week, else down the gap beside the column and in from the side. Where there is no
         /// room for all, the last give way.
         /// </summary>
@@ -126,7 +144,7 @@ namespace Why.Laws
                 bool highest = stacks[week][stacks[week].Count - 1] == i;
                 float high = High(book.dates[i]);
                 float[] leads = highest ? new[] { at.x } : new[] { at.x - 0.5f * l.Column, at.x + 0.5f * l.Column };
-                foreach (int row in new[] { 2, 1, 0 })
+                for (int row = l.Rows - 1; row >= 0; row--)
                 {
                     float y = l.Top + row * RowHigh;
                     foreach (float x in leads)

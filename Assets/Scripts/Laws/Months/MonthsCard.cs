@@ -102,7 +102,7 @@ namespace Why.Laws
             {
                 MonthsLayer.Plate p = MonthsLayer.Now.PlateOf(id);
                 if (p == null || asks++ >= 3) continue;
-                h = Link("<color=#FFFFFF>" + MonthsNumbers.Chance(p.Data.said) + "</color>  " + MonthsNumbers.Raised(p.Data.text) + " \u203A", Usual, FrontierUi.Plain, h, width, () => FrontierState.Picked = p.Pick) + 9;
+                h = Link("<color=#FFFFFF>" + MonthsNumbers.Chance(p.Data.said) + "</color>  " + MonthsNumbers.Raised(p.Data.text) + " \u203A", Usual, FrontierUi.Plain, h, width, () => MonthsLayer.Now.Lead(p.Pick)) + 9;
             }
 
             h = SetFor(l.id, h, width);
@@ -133,7 +133,7 @@ namespace Why.Laws
             {
                 MonthsLayer.Due of = MonthsLayer.Now.DueOf(d.id);
                 if (of == null) continue;
-                h = Link("Set for it: <color=#FFFFFF>" + MonthsNumbers.DayAlone(d.day) + ", " + d.name + "</color> \u203A", Usual, FrontierUi.Plain, h, width, () => FrontierState.Picked = of.Pick) + 9;
+                h = Link("Set for it: <color=#FFFFFF>" + MonthsNumbers.DayAlone(d.day) + ", " + d.name + "</color> \u203A", Usual, FrontierUi.Plain, h, width, () => MonthsLayer.Now.Lead(of.Pick)) + 9;
             }
 
             return h;
@@ -143,27 +143,49 @@ namespace Why.Laws
         float OfDate(float width)
         {
             MonthsBook.Date d = due.Data;
-            float h = Put(MonthsNumbers.Day(d.day), Large, FrontierUi.Bright, 0, width) + 3;
+            // on a wide screen the arrows stand at the top, where they stay from card to card; upright the card grows upward and they stay at its foot
+            float h = 0;
+            if (!ScreenLayout.IsPortrait) h = Arrows(StaysAt(width - 24), width) + 8;
+            h = Put(MonthsNumbers.Day(d.day), Large, FrontierUi.Bright, h, width) + 3;
             if (book.sure.TryGetValue(d.sure, out string sure)) h = Put(sure, Usual, FrontierUi.Quiet, h, width) + 10;
             h = Put(d.say, Usual, FrontierUi.Plain, h, width) + (d.say.Length > 0 ? 12 : 0);
             MonthsLayer.Plate asked = MonthsLayer.Now.PlateOf(d.hangs);
             MonthsLayer.Road line = MonthsLayer.Now.RoadOf(d.hangs);
             if (asked != null || line != null) h = Put("What hangs on it", Small, FrontierUi.Quiet, h, width) + 4;
             if (asked != null)
-                h = Link("<color=#FFFFFF>" + MonthsNumbers.Chance(asked.Data.said) + "</color>  " + MonthsNumbers.Raised(asked.Data.text) + " \u203A", Usual, FrontierUi.Plain, h, width, () => FrontierState.Picked = asked.Pick) + 12;
+                h = Link("<color=#FFFFFF>" + MonthsNumbers.Chance(asked.Data.said) + "</color>  " + MonthsNumbers.Raised(asked.Data.text) + " \u203A", Usual, FrontierUi.Plain, h, width, () => MonthsLayer.Now.Lead(asked.Pick)) + 12;
             else if (line != null)
             {
                 MonthsBook.Line l = line.Data;
                 string what = l.counted ? MonthsNumbers.Now(l) : MonthsNumbers.Today(l) + ", " + MonthsNumbers.Middle(l, false) + " by " + MonthsNumbers.DayAlone(book.until);
-                h = Link("<color=#FFFFFF>" + l.name + "</color>: " + what + " \u203A", Usual, FrontierUi.Plain, h, width, () => FrontierState.Picked = line.Pick) + 12;
+                h = Link("<color=#FFFFFF>" + l.name + "</color>: " + what + " \u203A", Usual, FrontierUi.Plain, h, width, () => MonthsLayer.Now.Lead(line.Pick)) + 12;
             }
 
-            h = Source(d.source, d.url, h, width) + 14;
-            // the date before and the date after
+            h = Source(d.source, d.url, h, width);
+            return ScreenLayout.IsPortrait ? Arrows(h + 14, width) : h;
+        }
+
+        /// <summary>How far down in its sheet the arrows stand: as low as under a name of two lines, whatever the name takes.</summary>
+        float StaysAt(float wide)
+        {
+            TextMeshProUGUI probe = Text("Ag", 22, Color.clear);
+            float line = HudKit.Measure(probe, "Ag").y;
+            probe.text = due.Data.name;
+            float name = HudKit.Measure(probe, due.Data.name, wide).y;
+            probe.gameObject.SetActive(false);
+            return name < 1.5f * line ? line : 0;
+        }
+
+        /// <summary>The date before and the date after.</summary>
+        float Arrows(float h, float width)
+        {
+            MonthsBook.Date d = due.Data;
             MonthsLayer.Due before = MonthsLayer.Now.Beside(due, -1), after = MonthsLayer.Now.Beside(due, 1);
             float foot = h;
-            if (before != due) foot = Link("\u2039 " + MonthsNumbers.DayAlone(before.Data.day), Large, FrontierUi.Plain, h, 0.5f * width, () => FrontierState.Picked = before.Pick);
-            if (after != due) foot = Mathf.Max(foot, Link(MonthsNumbers.DayAlone(after.Data.day) + " \u203A", Large, FrontierUi.Plain, h, width, () => FrontierState.Picked = after.Pick, 0.55f * width));
+            // of one day with this one it says so, or both would say the same
+            string Says(MonthsLayer.Due to) => to.Data.day == d.day ? "same day" : MonthsNumbers.DayAlone(to.Data.day);
+            if (before != due) foot = Link("\u2039 " + Says(before), Large, FrontierUi.Plain, h, 0.5f * width, () => MonthsLayer.Now.Lead(before.Pick));
+            if (after != due) foot = Mathf.Max(foot, Link(Says(after) + " \u203A", Large, FrontierUi.Plain, h, width, () => MonthsLayer.Now.Lead(after.Pick), 0.55f * width));
             return foot;
         }
 
@@ -187,9 +209,9 @@ namespace Why.Laws
             MonthsLayer.Road of = a.from != null ? MonthsLayer.Now.RoadOf(a.from) : null;
             string other = a.whole.HasValue ? "Half of that line's step is counted in; with the whole of it " + MonthsNumbers.Chance(a.whole.Value) + "."
                 : a.halved.HasValue ? "With half of that line's step " + MonthsNumbers.Chance(a.halved.Value) + "." : "";
-            if (of != null) h = Link("It hangs on: <color=#FFFFFF>" + of.Data.name + "</color> \u203A", Usual, FrontierUi.Plain, h, width, () => FrontierState.Picked = of.Pick) + (tells && other.Length > 0 ? 3 : 9);
+            if (of != null) h = Link("It hangs on: <color=#FFFFFF>" + of.Data.name + "</color> \u203A", Usual, FrontierUi.Plain, h, width, () => MonthsLayer.Now.Lead(of.Pick)) + (tells && other.Length > 0 ? 3 : 9);
             if (of != null && tells) h = Put(other, Usual, FrontierUi.Plain, h, width) + (other.Length > 0 ? 9 : 0);
-            if (tells && !Turned) h = SetFor(a.id, h, width);
+            if (!Turned) h = SetFor(a.id, h, width);
             if (tells && !Turned && a.odd.Length == 0 && a.who.Length == 0) return h - 6;
             if (!more) return More("more \u203A", h);
             h = Put(a.odd, Small, FrontierUi.Quiet, h + 2, width) + 8;

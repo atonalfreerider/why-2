@@ -45,10 +45,10 @@ namespace Why.Laws
         void Dates(Vector2 canvas, bool tall, float top, float foot)
         {
             bool asked = FrontierState.Picked?.Data is Due;
-            float e = tall ? 0 : carded * carded * (3 - 2 * carded);
-            // with a card open the wall is narrower and the card tells of the one: no names
-            bool names = tall ? !asked : e <= 0.5f;
-            calendar = MonthsCalendar.Of(Book, new Vector2(canvas.x - (card.Wide + 12) * e, canvas.y), tall, top, foot, names);
+            // with a card open there are no names: they go as soon as it is asked for, and come back when it is more than half gone.
+            // The wall keeps its width, or another plate would come to lie under the pointer that has just pressed one
+            bool names = !asked && carded < 0.5f;
+            calendar = MonthsCalendar.Of(Book, canvas, tall, top, foot, names, 1 - carded);
             MonthsCalendar.Layout l = calendar;
 
             DateTime first = MonthsCalendar.First(Book);
@@ -56,9 +56,9 @@ namespace Why.Laws
             line.Move = ClockMesh.Move.Glint;
             for (int w = 0; w < MonthsCalendar.Weeks; w++)
                 mesh.Plank(new Vector2(l.Left + w * l.Column + 1, l.Ground), new Vector2(l.Left + (w + 1) * l.Column - 1, l.Ground), tall ? 2.4f : 5, line);
-            float highest = l.Ground - 13 * l.Pitch;
-            Blade(l.Left, highest, l.Ground, tall ? 3 : 6);
-            Blade(l.Right, highest, l.Ground, tall ? 1.4f : 2);
+            float highest = Mathf.Max(l.Top, l.Ground - 13 * l.Pitch);
+            Blade(l.Today, highest, l.Ground, tall ? 3 : 6);
+            Blade(l.Last, highest, l.Ground, tall ? 1.4f : 2);
 
             foreach (Due d in dues)
             {
@@ -93,18 +93,19 @@ namespace Why.Laws
             {
                 float x = l.Left + (m - first).Days / 7f * l.Column;
                 string word = m.ToString(tall ? "MMM" : "MMMM", CultureInfo.InvariantCulture);
-                // upright the first month begins so soon after today that its word must step aside
-                Word(word, size, FrontierUi.Quiet, new Vector2(tall ? Mathf.Max(x, l.Left + 44) : x, under), FromLeft);
-                Hair(new Vector2(x, l.Ground + 3), new Vector2(x, l.Ground + 9), 0.5f, -1, 0.2f, -2);
+                // the first month may begin so soon after today that its word must step aside: then it has no tick, which would seem to be today's
+                float clear = l.Today + (tall ? 50 : 56), at = Mathf.Max(x, clear);
+                Word(word, size, FrontierUi.Quiet, new Vector2(at, under), FromLeft);
+                if (x >= clear) Hair(new Vector2(x, l.Ground + 2), new Vector2(x, l.Ground + (tall ? 4 : 9)), 0.5f, -1, 0.2f, -2);
             }
 
-            Word("today", size, FrontierUi.Bright, new Vector2(l.Left, under), tall ? FromLeft : Centred);
+            Word("today", size, FrontierUi.Bright, new Vector2(tall ? l.Today - 4 : l.Today, under), tall ? FromLeft : Centred);
 
             if (names) Names(l, tall, canvas);
             if (!tall) Lone(l, canvas);
         }
 
-        /// <summary>The names at rest; each answers to a press. On a wide screen a hairline leads to the plate.</summary>
+        /// <summary>The names at rest; each answers to a press. On a wide screen a hairline leads to the plate. The others grow dim while one is pointed at.</summary>
         void Names(MonthsCalendar.Layout l, bool tall, Vector2 canvas)
         {
             foreach (Due d in dues)
@@ -114,27 +115,38 @@ namespace Why.Laws
                 Action open = () => FrontierState.Picked = d.Pick;
                 if (tall)
                 {
-                    Word(Quiet(MonthsNumbers.DayAlone(d.Data.day)) + "\n" + d.Data.name, 14, FrontierUi.Bright, new Vector2(name.Box.x, name.Box.y), Hanging, d.Index, 0, open, name.Box.width);
+                    Word(Quiet(MonthsNumbers.DayAlone(d.Data.day)) + "\n" + d.Data.name, 14, FrontierUi.Bright, new Vector2(name.Box.x, name.Box.y), Hanging, d.Index, 0, open, name.Box.width - 18);
+                    // the whole row is the target, not only its letters
+                    Say row = Says[Says.Count - 1];
+                    row.Room = name.Box.size;
+                    Says[Says.Count - 1] = row;
                     continue;
                 }
 
-                string says = Quiet(MonthsNumbers.DayAlone(d.Data.day)) + "  " + d.Data.name;
-                Vector2 at = new Vector2(name.Box.center.x, name.Box.y);
-                Word(says, MonthsCalendar.NameSize, FrontierUi.Bright, at, Under, d.Index, 3, open, MonthsCalendar.Wide);
-                Word(says, MonthsCalendar.NameSize, FrontierUi.Bright, at, Under, d.Index, 1, open, MonthsCalendar.Wide);
-                for (int i = 0; i + 1 < name.Lead.Length; i++) Hair(name.Lead[i], name.Lead[i + 1], 0.42f, ClockMesh.OnlyWith(d.Index), 0.7f, 8);
+                Word(Quiet(MonthsNumbers.DayAlone(d.Data.day)) + "  " + d.Data.name, MonthsCalendar.NameSize, FrontierUi.Bright, new Vector2(name.Box.center.x, name.Box.y), Under, d.Index, 0, open, MonthsCalendar.Wide);
+                for (int i = 0; i + 1 < name.Lead.Length; i++) Hair(name.Lead[i], name.Lead[i + 1], 0.42f, d.Index, 0.7f, 8);
             }
         }
 
-        /// <summary>A date without a name has its place for one over its column, and a hairline that comes with the pointer.</summary>
+        /// <summary>
+        /// On a wide screen the name of a date that is pointed at stands in a row of its own under the named ones. With a card open a plate under
+        /// that card has its name lower, between the card and the piles.
+        /// </summary>
+        float TipFoot(Due d, Vector2 canvas) => FrontierState.Picked?.Data is Due && d.At.x + 0.5f * AskWide > canvas.x - card.Wide - 36
+            ? UnderCard : calendar.Top + calendar.Rows * MonthsCalendar.RowHigh + 36;
+
+        /// <summary>Under the longest card of a date and over the piles that stand under it.</summary>
+        const float UnderCard = 548;
+
+        /// <summary>A date without a name has a hairline from its place for one, which comes with the pointer.</summary>
         void Lone(MonthsCalendar.Layout l, Vector2 canvas)
         {
             foreach (Due d in dues)
             {
                 if (l.Names[d.Index] != null || FrontierState.Picked?.Data == d) continue;
-                float x = d.At.x - 0.5f * l.Column;
-                Vector2 end = new Vector2(x + 0.5f * l.Column - 0.5f * d.Size.x - 2, d.At.y);
-                Hair(new Vector2(x, l.Top + 3 * MonthsCalendar.RowHigh - 2), new Vector2(x, end.y), 0.6f, ClockMesh.ComesWith(d.Index), 0, 8);
+                float x = d.At.x - 0.5f * l.Column, from = TipFoot(d, canvas) + 4;
+                Vector2 end = new Vector2(d.At.x - 0.3f * d.Size.x, d.At.y);
+                if (from < end.y) Hair(new Vector2(x, from), new Vector2(x, end.y), 0.6f, ClockMesh.ComesWith(d.Index), 0, 8);
                 Hair(new Vector2(x, end.y), end, 0.6f, ClockMesh.ComesWith(d.Index), 0, 8);
             }
         }
@@ -151,11 +163,14 @@ namespace Why.Laws
             }
 
             string says = Quiet(MonthsNumbers.DayAlone(d.Data.day)) + "  " + d.Data.name;
-            float column = calendar.Column, x = Mathf.Clamp(d.At.x - 0.5f * column, 24 + 0.5f * AskWide, UiFactory.CanvasSize.x - 24 - 0.5f * AskWide);
-            // upright under the heading; on a wide screen where the named ones stand, at the foot of their band
+            Vector2 canvas = UiFactory.CanvasSize;
+            bool asked = FrontierState.Picked?.Data is Due;
+            float right = canvas.x - 24 - (asked && TipFoot(d, canvas) != UnderCard ? card.Wide + 12 : 0);
+            float x = Mathf.Clamp(d.At.x - 0.5f * calendar.Column, 24 + 0.5f * AskWide, right - 0.5f * AskWide);
+            // upright in the place of the grey words, which give way while it is there (INextView.Score)
             Tell(tall
-                ? new Say { Text = says, Size = 14, Tone = FrontierUi.Bright, Id = -1, Wrap = UiFactory.CanvasSize.x - 28, At = new Vector2(14, calendar.Top), Pivot = Hanging, Align = TextAlignmentOptions.TopLeft }
-                : new Say { Text = says, Size = 17, Tone = FrontierUi.Bright, Id = -1, Wrap = AskWide, At = new Vector2(x, calendar.Top + 3 * MonthsCalendar.RowHigh - 8), Pivot = new Vector2(0.5f, 0), Align = TextAlignmentOptions.Top });
+                ? new Say { Text = says, Size = 15, Tone = FrontierUi.Bright, Id = -1, Wrap = canvas.x - 28, At = new Vector2(14, FrontierWalk.RowAt.y + 2), Pivot = Hanging, Align = TextAlignmentOptions.TopLeft }
+                : new Say { Text = says, Size = 17, Tone = FrontierUi.Bright, Id = -1, Wrap = AskWide, At = new Vector2(x, TipFoot(d, canvas)), Pivot = new Vector2(0.5f, 0), Align = TextAlignmentOptions.Top });
         }
 
         /// <summary>Where the pointer is while it is on the plate; else the plate's nearest edge.</summary>

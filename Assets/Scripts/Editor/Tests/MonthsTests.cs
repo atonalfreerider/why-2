@@ -75,6 +75,22 @@ namespace Why.Tests
         }
 
         [Test]
+        public void TheWallGivesItsListsRoomBitByBitAndNeverTurnsOver()
+        {
+            MonthsBook b = Book;
+            (Vector2 canvas, bool tall, float top, float foot) = Screens[1];
+            float before = MonthsCalendar.Of(b, canvas, tall, top, foot).Ground;
+            for (int i = 1; i <= 10; i++)
+            {
+                MonthsCalendar.Layout l = MonthsCalendar.Of(b, canvas, tall, top, foot, false, 1 - i / 10f);
+                Assert.That(l.Ground - before, Is.InRange(0, 40), "no jump");
+                before = l.Ground;
+            }
+
+            Assert.Greater(MonthsCalendar.Of(b, canvas, tall, top, top + 100).Pitch, 0, "too little room");
+        }
+
+        [Test]
         public void NoTwoNamesAtRestLieOnOneAnother()
         {
             MonthsBook b = Book;

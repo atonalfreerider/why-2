@@ -136,6 +136,7 @@ Ability runs in months, money follows it, use takes years, and work as a whole d
 
 | | A year ago | Now | 30 June 2027, in the middle | 80 of 100 | |
 |---|---:|---:|---:|---|---|
+| What the four builders owe, billion dollars | 213 | 425 | **780** | 421 to 1,445 | by a hair; half 576 |
 | Venture money into AI, billion dollars a quarter | 55.6 | 102 | **164** | 39.5 to 684 |  |
 | AI's part of venture money, of 100 | 64.4 | 64 | **73.2** | 41.5 to 91.3 |  |
 | Google Cloud's sales, billion dollars a quarter | 17.6 | 30.7 | **37.7** | 30.7 to 69.7 | half; whole 46.4 |
@@ -150,7 +151,6 @@ Ability runs in months, money follows it, use takes years, and work as a whole d
 | Anthropic's sales, by the quarter, billion dollars a quarter | 2.01 | 17 | **35.2** | 17 to 210 | half; whole 73.3 |
 | What Anthropic pays for computing, billion dollars a quarter | 2.91 | 9.86 | **15.6** | 9.86 to 61.6 | half; whole 24.7 |
 | Part of their cash the four builders spend, of 100 | 66.1 | 115 | **166** | 111 to 250 | by a hair; half 138 |
-| What the four builders owe, billion dollars | 213 | 425 | **780** | 421 to 1,445 | by a hair; half 576 |
 | What Oracle owes, billion dollars | 116 | 135 | **150** | 114 to 196 |  |
 | What CoreWeave owes, billion dollars | 21.3 | 47.5 | **96.1** | 45.6 to 203 | by a hair; half 67.6 |
 | Work ordered at CoreWeave, billion dollars | 60.3 | 132 | **234** | 94.3 to 578 |  |

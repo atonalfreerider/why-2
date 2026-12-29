@@ -89,6 +89,7 @@ namespace Why.Laws
             Word("no", words, FrontierUi.Bright, new Vector2(left + (tall ? 0 : 4), under), FromLeft);
             Word("as likely as not", tall ? 14 : 15, FrontierUi.Quiet, new Vector2(0.5f * (left + right), under), Centred);
             Word("yes", words, FrontierUi.Bright, new Vector2(right - (tall ? 0 : 4), under), FromRight);
+            Word("The looser a plate hangs, the nearer to even.", 14, FrontierUi.Quiet, new Vector2(0.5f * (left + right), under + (tall ? 18 : 24)), Centred);
             if (tall) NamesUpright(named, asked, top);
             else
             {
@@ -135,6 +136,10 @@ namespace Why.Laws
                     if (i >= 0 && i < all.Count && !found.Contains(all[i])) found.Add(all[i]);
                 }
             }
+
+            // a squarer screen has room for fewer names side by side: the surest give way, the last first
+            float room = UiFactory.CanvasSize.x - 2 * HudKit.Margin + 18;
+            while (!tall && found.Count * 224 > room && found.Exists(p => p.Data.matters == 0)) found.RemoveAt(found.FindLastIndex(p => p.Data.matters == 0));
 
             found.Sort((a, b) => a.Data.said != b.Data.said ? a.Data.said.CompareTo(b.Data.said) : a.Index.CompareTo(b.Index));
             return found;

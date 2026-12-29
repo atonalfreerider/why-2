@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using UnityEngine;
 using Why.Frontier;
 using Why.UI;
@@ -108,7 +109,10 @@ namespace Why.Laws
             ClockMesh.Style line = ClockMesh.Style.Of(ClockMesh.Steel, 0.9f);
             line.Move = ClockMesh.Move.Glint;
             float under = ground + (tall ? 13 : 21), from = left;
-            for (int year = Mathf.CeilToInt(start + 0.02f); year < today - 0.2f; year++)
+            // a road of less than two years has its months below it, else one could not tell over what time it ran
+            bool months = today - start < 2;
+            if (months) from = Months(start, today, X, left, now, ground, under, word, tall);
+            for (int year = Mathf.CeilToInt(start + 0.02f); !months && year < today - 0.2f; year++)
             {
                 mesh.Plank(new Vector2(from + 1.5f, ground), new Vector2(X(year) - 1.5f, ground), tall ? 2.4f : 5, line);
                 // of a long axis every second year is named, and none beside "today"
@@ -125,6 +129,33 @@ namespace Why.Laws
             string key = l.past.Length == 0 || only ? "" : tall && thins ? "Hollow: where our rule pointed before." : "Hollow: where our rule would have pointed, three to six months before.";
             if (thins) key = "Thin: not counted. " + key;
             if (key.Length > 0) Word(key, word, FrontierUi.Quiet, new Vector2(tall ? 14 : left, under + (tall ? 18 : 25)), FromLeft);
+        }
+
+        /// <summary>The ground of a short road, a plank for each month, and under it their names, the year at each January and at the first that is named.</summary>
+        float Months(float start, float today, Func<float, float> x, float left, float now, float ground, float under, float word, bool tall)
+        {
+            ClockMesh.Style line = ClockMesh.Style.Of(ClockMesh.Steel, 0.9f);
+            line.Move = ClockMesh.Move.Glint;
+            DateTime m = MonthsNumbers.Date(start);
+            m = new DateTime(m.Year, m.Month, 1).AddMonths(1);
+            float from = left, free = left - 1;
+            bool first = true;
+            for (; (m.Year + (m.Month - 1) / 12f) < today - 0.02f; m = m.AddMonths(1))
+            {
+                float at = x(m.Year + (m.Month - 1) / 12f);
+                if (at <= from + 3) continue;
+                mesh.Plank(new Vector2(from + 1.5f, ground), new Vector2(at - 1.5f, ground), tall ? 2.4f : 5, line);
+                from = at;
+                string says = m.ToString(first || m.Month == 1 ? "MMM yyyy" : "MMM", CultureInfo.InvariantCulture);
+                float half = 0.3f * word * says.Length;
+                // none on another, and none beside "today"
+                if (at - half < free || at + half > now - (tall ? 24 : 30)) continue;
+                free = at + half + 8;
+                first = false;
+                Word(says, word, FrontierUi.Quiet, new Vector2(at, under), Centred);
+            }
+
+            return from;
         }
 
         static Vector2 Corner(int i) => (i & 3) == 0 ? new Vector2(0, -1) : (i & 3) == 1 ? new Vector2(1, 0) : (i & 3) == 2 ? new Vector2(0, 1) : new Vector2(-1, 0);

@@ -77,6 +77,9 @@ namespace Why.Laws
             r.Way.Add(a);
             float before = p[0][0];
             thins = last < today;
+            // counted once a year: only then may more than a year lie between two counts of a solid road
+            bool yearly = r.Data.counted;
+            for (int i = 1; yearly && i < p.Length; i++) yearly = p[i][0] - p[i - 1][0] > 0.9f;
             foreach (float[] c in p)
             {
                 float since = c[0] - before;
@@ -95,7 +98,7 @@ namespace Why.Laws
                 }
 
                 if ((b - a).magnitude < shortest && c[0] < last) continue;
-                if (since > (r.Data.counted ? YearlyUncounted : LongUncounted)) Over(a, b, c[0] - since >= first);
+                if (since > (yearly ? YearlyUncounted : LongUncounted)) Over(a, b, c[0] - since >= first);
                 else Piece(a, b);
                 r.Way.Add(b);
                 a = b;

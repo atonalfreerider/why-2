@@ -89,7 +89,7 @@ namespace Why.Laws
             Word("no", words, FrontierUi.Bright, new Vector2(left + (tall ? 0 : 4), under), FromLeft);
             Word("as likely as not", tall ? 14 : 15, FrontierUi.Quiet, new Vector2(0.5f * (left + right), under), Centred);
             Word("yes", words, FrontierUi.Bright, new Vector2(right - (tall ? 0 : 4), under), FromRight);
-            Word("The looser a plate hangs, the nearer to even.", 14, FrontierUi.Quiet, new Vector2(0.5f * (left + right), under + (tall ? 18 : 24)), Centred);
+            if (!asked) Word("The looser a plate hangs, the nearer to even.", 14, FrontierUi.Quiet, new Vector2(0.5f * (left + right), under + (tall ? 18 : 24)), Centred);
             if (tall) NamesUpright(named, asked, top);
             else
             {

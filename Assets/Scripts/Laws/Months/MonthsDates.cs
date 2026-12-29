@@ -105,7 +105,10 @@ namespace Why.Laws
             if (!tall) Lone(l, canvas);
         }
 
-        /// <summary>The names at rest; each answers to a press. On a wide screen a hairline leads to the plate. The others grow dim while one is pointed at.</summary>
+        /// <summary>
+        /// The names at rest; each answers to a press. On a wide screen a hairline leads to the plate. While a date is pointed at the others
+        /// grow dim and their hairlines go, so that none runs through the name that comes.
+        /// </summary>
         void Names(MonthsCalendar.Layout l, bool tall, Vector2 canvas)
         {
             foreach (Due d in dues)
@@ -124,7 +127,7 @@ namespace Why.Laws
                 }
 
                 Word(Quiet(MonthsNumbers.DayAlone(d.Data.day)) + "  " + d.Data.name, MonthsCalendar.NameSize, FrontierUi.Bright, new Vector2(name.Box.center.x, name.Box.y), Under, d.Index, 0, open, MonthsCalendar.Wide);
-                for (int i = 0; i + 1 < name.Lead.Length; i++) Hair(name.Lead[i], name.Lead[i + 1], 0.42f, d.Index, 0.7f, 8);
+                for (int i = 0; i + 1 < name.Lead.Length; i++) Hair(name.Lead[i], name.Lead[i + 1], 0.42f, ClockMesh.OnlyWith(d.Index), 0.7f, 8);
             }
         }
 

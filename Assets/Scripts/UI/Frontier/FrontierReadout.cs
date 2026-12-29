@@ -546,8 +546,9 @@ namespace Why.UI
             y += portrait ? 25 : 32;
             Vector2 s = FrontierUi.Balanced(sentence.Text, width);
             HudKit.PlaceTopLeft(sentence.Rect, 0, y, s);
-            // on a wide screen nothing stands under the next year's one line but its grey words: they come close
-            if (!(FrontierMode.Now == Mode.Next && NextState.Away && !portrait && !FrontierWalk.Running)) s.y = Mathf.Max(s.y, block);
+            // on a wide screen nothing stands under the next year's one line but its grey words: they come close. So on a phone under the
+            // answer of a page of "Six months", which is often one line and needs the room for its picture
+            if (!(FrontierMode.Now == Mode.Next && NextState.Away && (!portrait || NextState.Picture == NextPicture.Months) && !FrontierWalk.Running)) s.y = Mathf.Max(s.y, block);
             tall = s.y;
             y += s.y + (portrait ? 12 : 18);
             // (the path, or how many people there are, stands on that line)

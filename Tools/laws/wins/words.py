@@ -353,7 +353,7 @@ SAY = {
         ("For 2025 his dates were about a third too fast. Watch which date he uses: the podcast of 1 December 2026 repeats his August numbers, his team's text of 10 November is earlier by a year.",
          "For 2025 the dates were about a third too fast. Watch which date is meant: the podcast of 1 December 2026 repeats the numbers of August, the team's text of 10 November is earlier by a year."),
         ("from his essay", "from the essay"),
-        ("(his middle date)", "(Kokotajlo's middle date)")],
+        ("without AI (his middle date)", "without AI (Kokotajlo's middle date)"), ("top experts (his middle date)", "top experts (Kokotajlo's middle date)")],
     "cotra": [
         ("says plainly where she was too slow. She gives no number for 2027, because she may have seen confidential information.", "says plainly where the forecasts were too slow. There is no number for 2027, because Cotra may have seen confidential information."),
         ("faster than she had foretold", "faster than foretold"),

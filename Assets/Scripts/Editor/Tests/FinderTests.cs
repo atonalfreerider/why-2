@@ -64,10 +64,11 @@ namespace Why.Tests
             finder.Add("What begins", "begins a further word", Finder.Kind.Person, new[] { "marsupials" });
             finder.Add("What has it", "a further word", Finder.Kind.Person, new[] { "the Mars rover" });
             finder.Add("Marsala wine", "begins a word of the name", Finder.Kind.Person);
+            finder.Add("A red world", "a name it is known by", Finder.Kind.Person, new[] { "planets", "Mars, by day" }, null, 1);
             finder.Add("Water on Mars", "a word of the name", Finder.Kind.Person);
             finder.Add("Mars", "the name", Finder.Kind.Person);
             // a part of a word is not asked while something fits better
-            CollectionAssert.AreEqual(new[] { "Mars", "Water on Mars", "Marsala wine", "What has it", "What begins" }, Names(finder, "mars"));
+            CollectionAssert.AreEqual(new[] { "Mars", "Water on Mars", "A red world", "Marsala wine", "What has it", "What begins" }, Names(finder, "mars"));
             CollectionAssert.AreEqual(new[] { "Andromarsupial" }, Names(finder, "romarsupi"));
             Assert.IsEmpty(Names(finder, "roma"), "a few letters in the middle of a word are no word");
         }
@@ -215,6 +216,19 @@ namespace Why.Tests
             finder.Clock = true;
             Assert.AreEqual("Isaac Newton", Names(finder, "Newton")[0]);
             Assert.IsTrue(found.Count > 1 && found.Skip(1).All(e => e.Note == "law"));
+        }
+
+        [Test]
+        public void ALawByItsAuthorBeforeWhatOnlyBeginsLikeThem()
+        {
+            Finder finder = WithLaws();
+            finder.Add("Nashville", "city", Finder.Kind.Firm);
+            finder.Add("Leopold Aschenbrenner", "a life, 2001", Finder.Kind.Life);
+            Assert.AreEqual("nash", ((Law)finder.Find("nash", 7)[0].Tag).id);
+            Assert.AreEqual("nash", ((Law)finder.Find("Nash equilibrium", 7)[0].Tag).id);
+            Assert.AreEqual("Nashville", Names(finder, "nashv")[0]);
+            Assert.AreEqual("tribal-copying", ((Law)finder.Find("asch", 7)[0].Tag).id);
+            Assert.AreEqual("Leopold Aschenbrenner", Names(finder, "asche")[0]);
         }
 
         [Test]

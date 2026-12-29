@@ -11,8 +11,8 @@ using Why.UI;
 namespace Why.Frontier
 {
     /// <summary>
-    /// "Show me around": the present in fifteen stops, for whoever sees it first: the tree of causes, the map of power, one person
-    /// in the river of money, what may come. Each stop is one thought. It turns to where that is plain to see, asks the lens for it, and
+    /// "Show me around": the present in seventeen stops, for whoever sees it first: the tree of causes, the map of power, one person
+    /// in the river of money, what may come, who wins. Each stop is one thought. It turns to where that is plain to see, asks the lens for it, and
     /// says it where the frontier always speaks (its sentence, top left), so what is learnt there stays of use. Nothing plays by
     /// itself: the viewer goes on when they like, may look around and click at every stop, and ends at their own place. A stop
     /// whose part is not there is left out. It has no narration.
@@ -307,6 +307,17 @@ namespace Why.Frontier
             },
             new Stop
             {
+                Mode = Mode.Next, Lens = Lens.People, Go = () => See(NextPicture.Months), There = () => NextPictures.Ready(NextPicture.Months),
+                // the middles of Tools/laws/now/forecasts-2027-06.json: tokens 2.1 times, the longest task 1.9; programmers 0.99, call centres 0.97, electricity 1.02
+                Says = () => Say("What is counted today, carried on to the end of June 2027:", "what machines do may double. Jobs and electricity hardly move.")
+            },
+            new Stop
+            {
+                Mode = Mode.Next, Lens = Lens.People, Go = () => See(NextPicture.Holds), There = () => Holding() != null,
+                Says = () => Say("Who wins while all this changes? The answers people give, each held against its tests.", Holding())
+            },
+            new Stop
+            {
                 Mode = Mode.Where, Lens = Lens.People, Go = FrontierPlaces.GoWorld,
                 Says = () => Say("You stand in this too.", "Find your place, and the ways that lead up.")
             }
@@ -366,6 +377,16 @@ namespace Why.Frontier
             }
 
             return $"Of {all} leaders of states about {Mathf.RoundToInt(still)} may be left at the {states.dates[states.dates.Length - 1].name}.";
+        }
+
+        /// <summary>How many of the ideas on who wins stand well, and one that fell; null: the picture is not there.</summary>
+        static string Holding()
+        {
+            WinsBook book = NextPictures.Ready(NextPicture.Holds) ? (NextPictures.Of(NextPicture.Holds) as WinsLayer)?.Book : null;
+            if (book == null) return null;
+            int well = Array.FindAll(book.ideas, i => i.grade == "strong").Length;
+            WinsBook.Idea first = Array.Find(book.ideas, i => i.grade == "fell" && i.first && i.about == "firm");
+            return $"Of {book.ideas.Length} ideas {well} are well tested." + (first != null ? $" \u201C{first.name}\u201D fell." : "");
         }
 
         static bool Known(string id) => ChainState.Net?.Of(id) is ChainNet.Node n && n.Here;

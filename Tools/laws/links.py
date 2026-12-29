@@ -60,6 +60,7 @@ SECOND = {
 THIRD = {
     "oxygen > land_plants": ["light-through"], "photosynthesis > oxygen": ["stock-and-flow"], "farming > cities": ["stock-and-flow"], "writing > written_law": ["what-is-copied"],
     "written_law > rome": ["one-for-all"], "algebra > science": ["every-knob", "one-for-all"], "printing > science": ["what-is-copied", "watch-enough"], "science > germs": ["watch-enough"],
+    "coins > ethics": ["one-for-all", "reciprocity"], "writing > ethics": ["what-is-copied"],          # 28 December: moral codes had no law of their own
 }
 
 
@@ -90,7 +91,8 @@ def ask(second=False, third=False):
         fell = {x["step"] for x in json.loads(OUT.read_text(encoding="utf-8"))["steps"] if x["law"] and x["part"] < LEAST}
         S = [s for s in S if s["key"] in fell and s["key"] in SECOND]
     if third:
-        S = [s for s in S if s["key"] in THIRD and s["key"] not in standing(rounds=("second",))]
+        asked = {x["step"] for x in json.loads(OUT.read_text(encoding="utf-8"))["steps"] if x.get("third")}
+        S = [s for s in S if s["key"] in THIRD and s["key"] not in standing(rounds=("second",)) and s["key"] not in asked]
 
     def request(job):
         s, ids = job

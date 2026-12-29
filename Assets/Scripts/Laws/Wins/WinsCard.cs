@@ -206,7 +206,7 @@ namespace Why.Laws
 
             if (voice.counts.Length > Counted + 1) h = More(voice.counts.Length - Counted, " more counts \u203A", h, width);
             if (voice.says.Length == 0) return h - 6;
-            h = Put("What they say for the next half-year", Small, FrontierUi.Quiet, h + 4, width) + 4;
+            h = Put("What they say for 2027", Small, FrontierUi.Quiet, h + 4, width) + 4;
             foreach (WinsBook.Said s in voice.says)
             {
                 string number = s.number.Length > 0 ? "<color=#FFFFFF>" + s.number + "</color>  " : "";

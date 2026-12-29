@@ -56,6 +56,10 @@ Likes: clouds of points with outlines and real occlusion; strong metaphors from 
 
 ## The messages
 
+### 12. On 28 December 2026, in the evening
+
+> bring this work to a stopping point with all commits merged to main
+
 ### 11. On 28 December 2026, about noon
 
 > let's make the fan blades extend to infinity in the negative y dimension but also fade out so that they are only apparent for maybe 100m. from the grid lines it should be clear that there are 3 orders of magnitude between each layer

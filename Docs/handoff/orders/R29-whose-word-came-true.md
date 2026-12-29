@@ -24,7 +24,7 @@ From track 1, 28 December 2026, a little before nine · for track 4 · done, 28 
 
 **Also.** Firms' outlooks for their own next quarter need no search: they are in the lines (`nvda-outlook`, `avgo-ai-outlook`, `capex-outlook`), and track 1 counts them.
 
-**Hand over** `/home/john/.cache/why2-forms/scratch/now28/promises.json`: `{"kept": {"tesla": [k, n], ...}, "sources": [...], "rows": [{"group", "firm", "promise", "made", "due", "kept": true|false, "came": day or null, "late_months": number or null, "note", "src_made", "src_came"}]}`.
+**Hand over** `promises.json`: `{"kept": {"tesla": [k, n], ...}, "sources": [...], "rows": [{"group", "firm", "promise", "made", "due", "kept": true|false, "came": day or null, "late_months": number or null, "note", "src_made", "src_came"}]}`.
 
 **Good enough.** Ten rows a group at least, each with the address of the promise and the address of what came of it. A second reader opens one in three.
 

@@ -97,4 +97,5 @@ It is cut from solid stone since 28 December ([S30](../orders/S30-economy-solid.
 3. In "Who keeps it" the two smallest rings have no name (seen).
 4. "The present, taken apart" and "Advantage" keep their older drawing (seen).
 5. Parts that no view shows any more are still built for every year (read); it costs time at the change of a year, not in a picture.
-6. What becomes of the scene is the owner's to say ([1-theory.md](../1-theory.md), part 7).
+6. Upright "What if?" covers half of the picture while it is open; its first sentence runs up to its ×, and a name of the scene shows through its edge ("Class", seen).
+7. What becomes of the scene is the owner's to say ([1-theory.md](../1-theory.md), part 7).

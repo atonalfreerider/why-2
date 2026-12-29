@@ -116,7 +116,8 @@ namespace Why.Economy.UI
             // the tour's cards carry their own key and caveats; a scenario chip over them only competed for the eye
             bool show=!root.TourActive&&LandView.PresetId!="section";
             panel.gameObject.SetActive(show);
-            if(!show){Occupied=Button=UiBox.Empty;Beside=0;foldRequested=false;return;}
+            // (what the reading asked for during the tour holds while its view stands, not in another one later)
+            if(!show){if(LandView.PresetId!="you")foldRequested=false;Occupied=Button=UiBox.Empty;Beside=0;return;}
             if(Program==null||snapshot==null)return;
             if(foldRequested){foldRequested=false;expanded=false;}
             // "you" asks about the viewer: a scenario left open in another view is folded on the way in

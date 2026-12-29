@@ -111,10 +111,9 @@ namespace Why
         /// <summary>The body's radius and its shift from its point, in the pixels labels are placed in.</summary>
         public float OnScreen(CameraRig rig, out Vector2 shift)
         {
-            float px = rig.PixelsPerUnit(Place) / LabelSystem.UiScale;
-            Transform eye = rig.Cam.transform;
-            shift = new Vector2(Vector3.Dot(Shift, eye.right), Vector3.Dot(Shift, eye.up)) * px;
-            return Radius * px;
+            Vector3 place = Place;
+            shift = (rig.Cam.WorldToScreenPoint(place) - rig.Cam.WorldToScreenPoint(place - Shift)) / LabelSystem.UiScale;
+            return Radius * rig.PixelsPerUnit(place) / LabelSystem.UiScale;
         }
 
         /// <summary>Puts a name on a side of its body (0 under it, 1 right, 2 left, 3 over); true once it has moved more than the eye

@@ -45,6 +45,18 @@ The last line of the column of rules, in every view of the clock and of the pres
 
 Under a law's plain name, small and grey, stands the name by which it is known (`title` in the book: "Nash: each side's choice is a best reply to the other", "Hamilton's rule of kin selection"), on the front of the card, wide and upright. Where both are the same it is left out.
 
+## 6. What is only proposed for the beginning
+
+For the place before the Big Bang the owner named four things: E8, the holofractal, the cones of light of past and future, models of whole universes. All four are in the book of laws. In **The rules** one sees the cone of light and the E8 chain; the other two stand behind "+4 more", dark, because they are not proven, and nobody finds them.
+
+At the lower left of The rules, under "The whiter an equation, the better it is proven." (`UI/HudLegend.cs`), stands a second line, small and grey: **"Proposed for the beginning itself, not proven:"** and after it, white, each with "›" and each pressable:
+
+- **"E8 as the root of all particles"** opens the card `e8-symmetry` (which says what was seen in two magnets and what fell)
+- **"the holofractal proton"** opens `holofractal`
+- **"a universe without a first edge"** opens `universe-models`
+
+A press on one also lights its place in the picture, where it stands on a twig or behind "more". Upright the line breaks into four short ones under each other if there is room under the last equation; if there is none, it is left out there and the search finds them as before.
+
 ## Tests
 
 Unit tests for what can be tested without a picture (every law of `tour`, `first` and `over` is in the book; every stop's id exists; the choice of places leaves no two on each other), `look.py race`, the four suites. Pictures wide (1920x1080, 1600x900), upright (1080x1920, 1080x2160), on a phone's width: all 67 stops of the tour on two sheets, each view of parts 2 and 3 at rest and with one formula pointed at, a card opened out of the tour and closed again. Before each picture is called good, somebody who has not built it looks at it.

@@ -10,8 +10,9 @@ Nobody has tried these: a real phone, a finger, a headset, a stranger. Upright w
 ## The rules and the blades of space
 
 1. **At 1280 x 720 the small equations round E8 are at the edge of what can be read** (seen); a click on "The rules" brings one near.
-2. **Not every blade has its number in every picture** (seen): they look for one row together, off names, icons and their lines. Upright in Cosmos all ten stand; in
-   Everything six neighbours; in a small window every second one. Pointing at a blade always says its size.
+2. **Not every blade has its number in every picture** (seen). The numbers look for their places together, off names, icons and their lines: a row along the tips, and where
+   that is full a second one further in. At 1920 x 1080 seven of the ten stand in Everything (from 1 m to 10^18 m without a gap; the greater blades run into the dark round the
+   small rules), eight in Cosmos, eight of nine in Stars, nine in Early Earth; upright all ten in Cosmos. Pointing at a blade always says its size.
 3. **A blade has no end downward, only its light has** (seen): two fifths of it are left five units under the rim, a tenth at fifty, nothing at about 110. "100 metres"
    was read as 100 units of the scene (Unity counts a unit as a metre); the owner may have meant another length. One number changes it (`BladeForm.Light`).
 4. What the drawing no longer shows is still said by the voice at seven places: they are listed in [3-video.md](../3-video.md), V2. Words only the owner can change.
@@ -39,7 +40,7 @@ What else was left on purpose stands at the end of [S33](../orders/S33-laws-one-
 
 ## What holds
 
-1. Many counts stand on a long card (seen); it scrolls, and only two or three stand there at first.
+1. Many counts stand on a long card (seen); it scrolls, and only two or three stand there at first, and of what somebody says for 2027 the six nearest in time.
 2. Upright the gates are plain bars (seen).
 3. **How well an idea is tested was judged from its tests**, not counted by a rule alone; the card says so. Most tests are American, and many were read as abstracts only (`Tools/laws/wins/RESULT.md`).
 

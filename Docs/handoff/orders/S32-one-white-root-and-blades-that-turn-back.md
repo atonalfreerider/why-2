@@ -62,10 +62,11 @@ of *The rules* on the line of time becomes a small white E8. The silent stop `ru
 place stand the rules that have held ever since: one white drawing, five questions, and at the end of every branch an equation, one for each law, with its
 test. When you look round by yourself, some of them stand beside the moments they rule."
 
-Built on 28 December 2026: the white E8 of 6,720 edges stands in *The rules*, small in *Everything* and smaller in *Cosmos*; five branches, fifteen kinds and
-all 255 laws hang on it, each with its equation in the near look at its question and as many as there is room for in the whole; light, pointer, card, "Go
-there", drag, wheel and Esc work, wide and upright. Left: the white-hot beginning of our line comes with the thread of G2, an upright screen has no E8 in
-*Cosmos* (there is no room beside the first blade), and `Docs/images/rules.jpg` still shows the old picture.
+Built on 28 December 2026: the white E8 of 6,720 edges stands in *The rules*, small in *Everything* and smaller in *Cosmos*; our own line comes white hot out of
+its topmost point; five branches, fifteen kinds and all 255 laws hang on it, each with its equation in the near look at its question. The whole writes, on a wide
+screen, the fifteen kinds with their plain words and the 87 laws best proven, and says under each kind how many more there are ("+18 more ›"); on an upright one
+the fifteen kinds, their words and those numbers. Light, pointer, card, "Go there", drag, wheel and Esc work, wide and upright. Left: an upright and a nearly
+square screen have no E8 in *Cosmos* (there is no room beside the first blade).
 
 ## G2 The blades, our own thread, the icons
 
@@ -109,8 +110,10 @@ up, with the card as now; click flies there. `SpaceChain` may search the places 
 
 Built on 28 December 2026: the blades run with our line first, turn over and fall back against the clock, in every view and on the way between two; our own thread runs from
 the Big Bang to the present, the cloud, the disc, the Sun and the Earth small on it; the icons float over the middle of the fan, each with a grey line to the moment our matter
-was that, their places found together by `SpaceChain`. Ladders, diamonds and swinging strands are gone. Left: once the white E8 and the curve without arcs are joined, look
-again where "Everything we can see" and the names on the curve stand, make the small pictures on the sheet of views anew, and run the Editor's tests.
+was that, their places found together by `SpaceChain`. Ladders, diamonds and swinging strands are gone. After the join: the lines of the Sun and the Earth end at their own small
+bodies on the curve; icons, their lines, names, dates and formulas know of each other on every shape of the screen, and what finds no good place there stays away
+(our supercluster in *Everything*, and on an upright or nearly square screen in *Cosmos* too); a card at the pointer never covers what it speaks of; Esc leads back from an icon one flew to. Left: names stand over
+the broad blades, where the picture has nothing darker beside them.
 
 ## G3 No arcs
 
@@ -125,7 +128,7 @@ in a view, over nothing else. Pointer and click as now.
 **The rules are white and grey in every panel:** law card, list, column "rules at work here", old formulas. In a law's picture the law's curve is white, what was
 measured grey points, the miss a darker band; no tier colours. What a law is about may still be said in words.
 
-Built on 28 December 2026: the arcs are gone from every view, with their mesh and their part of the shader; each turning point is a bead on the curve itself, one light runs along it, a touched bead lights the stretch to its causes and effects, and at most three formulas stand in white beside their moments (none in "Everything", as the sketch shows none). The law card, the list, the column and the laws' pictures are white and grey. Left: where names and dates crowd a flat view there is room for one formula or none; on an upright screen in "Cosmos" the two formulas stand over the ladder glass of the blades.
+Built on 28 December 2026: the arcs are gone from every view, with their mesh and their part of the shader; each turning point is a bead on the curve itself, one light runs along it, a touched bead lights the stretch to its causes and effects, and at most three formulas stand in white beside their moments (none in "Everything", as the sketch shows none). The law card, the list, the column and the laws' pictures are white and grey. After the join: under each formula stands in words what it says, or after it in one row where the room under the names is low; it keeps off names, dates, icons and their lines, and where a view has no room it waits until one comes nearer. Left: on an upright screen "Cosmos" has no room for a formula, and the one in "Stars" stands over the blades on a dark ground of its own.
 
 ## G4 The map: gold, fading to grey
 
@@ -144,8 +147,9 @@ Change what follows from it: the walk through the present (`frontier-narration` 
 `Docs/handoff/forms.md` where the map's colours are named. List every sentence you changed.
 
 Built on 28 December 2026: on the map the lands, lights, stars, rivers of money and of states and the closed companies now go from dark grey to gold by what is
-owned, held or watched, the key is one bar, and red, green and blue are left to goods at sea, an opened company and the cards. Left: under Power and Attention
-the sparks of single owners still hang gold over every land, and among single people on poor ground the grey is dim.
+owned, held or watched, the key is one bar, and red, green and blue are left to goods at sea, an opened company and the cards. After the join: under Power and Attention the sparks
+of single owners are grey too, and the sea falls when the lens changes. Left: among single people on poor ground
+the grey is dim.
 
 ## G5 Every human head is blue
 
@@ -157,5 +161,5 @@ litre (green, a small blue mind) to 1.35 litres (all blue); *Homo sapiens* is al
 follows when order S30 is in: do not touch `Economy/*` now, but list its heads that are not blue, with file and line.
 
 Built on 28 December 2026: every human head outside `Economy/*` is blue with a pale edge (Who stays, map, tribe, Tree folk, people in the Tree, You), with gold or steel rings at the neck in Who stays,
-a gold heart for wealth in a mind, and forebears turning from green to blue with their brains. All heads in `Economy/*` were already blue (`Economy/Layers/Hill*Layer.cs`).
+a gold heart for wealth in a mind, and forebears turning from green to blue with their brains; what they made, the hand axe and the hearth, is blue as well. All heads in `Economy/*` were already blue (`Economy/Layers/Hill*Layer.cs`).
 Left: the flat heads of map, tribe and Tree folk have less form than the 3D heads; the gold in a founder's mind reads as a flat disc.

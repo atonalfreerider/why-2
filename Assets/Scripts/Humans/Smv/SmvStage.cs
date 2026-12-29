@@ -38,9 +38,6 @@ namespace Why.Humans.Smv
         /// <summary>World units a value of 10 rises over the base line, and the rho of the two base lines.</summary>
         const float Rise = 2.0f, WomenRho = 0.1f, MenRho = 0.7875f;
 
-        /// <summary>The value the lines of the most sought after reach.</summary>
-        const float MostSought = 0.9f;
-
         /// <summary>Where the stream's middle runs while the lines lie in it (rho).</summary>
         const float StreamRho = 0.475f;
 
@@ -131,8 +128,9 @@ namespace Why.Humans.Smv
             Follow(woman, womanPeak);
             Follow(man, manPeak);
             AddFamous(ctx);
-            // (no man's name lies on the lines of the women below)
-            famous = new FamousLives(white, ctx.Labels, 2, 0.5f, 3) { Bar = new[] { On(true, EraStart, MostSought), On(true, sim.NowYear, MostSought) } };
+            famous = new FamousLives(white, ctx.Labels, 2, 0.5f, 3);
+            // no man's name lies on the lines of the women below: on the upper half of their part
+            famous.Bar = new[] { On(true, EraStart, 0.5f), On(true, sim.NowYear, 0.5f), On(true, sim.NowYear, 0.9f), On(true, EraStart, 0.9f) };
             BuildGround();
             AddLabels(ctx, woman, womanPeak, man, manPeak);
             HumanWorld world = ctx.Shared<HumanWorld>(HumanWorld.SharedKey);

@@ -54,6 +54,16 @@ namespace Why.Director
         /// <summary>Where that block ends on the right, canvas units from the left edge.</summary>
         public static float LegendRight { get; set; }
 
+        /// <summary>So little (canvas units) to the right of that block something in its lines reads as part of it.</summary>
+        const float LegendRoom = 70f;
+
+        /// <summary>Whether something (pixels from the bottom left) would stand in the lines of that block, among its words or so near to them that it reads as one.</summary>
+        public static bool BesideLegend(Rect r)
+        {
+            float k = UiFactory.CanvasScale;
+            return r.yMin < LegendTop * k && r.xMin < (LegendRight + LegendRoom) * k;
+        }
+
         /// <summary>
         /// Landscape: where left-side panels begin, canvas units from the left edge, while something holds the screen's left
         /// edge for the stop on screen (the tour's picture cards, <see cref="UI.TourPictures"/>, which set it); 0, or anything

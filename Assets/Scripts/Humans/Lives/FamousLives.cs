@@ -168,8 +168,11 @@ namespace Why.Humans.Lives
         /// <summary>The streams' names, which the lives' names keep clear of (null: none).</summary>
         public StreamNames StreamNames;
 
-        /// <summary>A line of the view that no name crosses, from one place in data space to another (null: none).</summary>
+        /// <summary>What no name of the view touches (data space, null: nothing): a line, from one end to the other, or a part of the picture between four corners.</summary>
         public Vector3[] Bar;
+
+        /// <summary>The same on the screen (pixels).</summary>
+        readonly Vector2[] bar = new Vector2[4];
 
         /// <summary>Makes the labels for the pointed life (worker thread).</summary>
         public FamousLives(List<FamousLife> lives, LabelSystem labels, int rows = 1, float strength = 1, int finer = 1)
@@ -613,7 +616,7 @@ namespace Why.Humans.Lives
             taken.Clear();
             StreamNames?.Rects(cam, taken);
             rings.Find(cam);
-            Vector2 from = Bar != null ? cam.WorldToScreenPoint(GraphWarp.ToWorld(Bar[0])) : default, to = Bar != null ? cam.WorldToScreenPoint(GraphWarp.ToWorld(Bar[1])) : default;
+            for (int i = 0; Bar != null && i < Bar.Length; i++) bar[i] = cam.WorldToScreenPoint(GraphWarp.ToWorld(Bar[i]));
             int room = subject >= 0 ? 0 : Mathf.RoundToInt(Mathf.Lerp(FewNames, ManyNames, Mathf.InverseLerp(ManyFromPx * 0.5f, ManyFromPx, longest)));
             for (int pass = 0; pass < 2 * NamedFrom.Length && room > 0; pass++)
             {
@@ -624,10 +627,10 @@ namespace Why.Humans.Lives
                     int i = order[j];
                     FamousLife life = lives[i];
                     if (life.Label == null || !life.BornHere || refused[i] || i == told || NameTier(life) != tier || (wasNamed[i] && !afresh) != kept || lengthPx[i] < NamedFrom[tier]) continue;
-                    if (kept) named[i] = Room(i, drop[i], cam, scale, w, h, from, to);
+                    if (kept) named[i] = Room(i, drop[i], cam, scale, w, h);
                     foreach (float below in drops)
                     {
-                        if (!named[i]) named[i] = Room(i, below, cam, scale, w, h, from, to);
+                        if (!named[i]) named[i] = Room(i, below, cam, scale, w, h);
                     }
 
                     if (named[i]) room--;
@@ -644,13 +647,13 @@ namespace Why.Humans.Lives
         /// Takes this place of a life's name if it lies in the picture, no other name is near, and no line that stands out crosses
         /// it: neither one of those named so far, nor the bar, nor the life's own, which may not cross another name either.
         /// </summary>
-        bool Room(int i, float below, Camera cam, float scale, float w, float h, Vector2 barFrom, Vector2 barTo)
+        bool Room(int i, float below, Camera cam, float scale, float w, float h)
         {
             Rect letters = Letters(i, below, scale), rect = Rect.MinMaxRect(births[i].x - RoleRadius * scale, letters.yMin, letters.xMax, letters.yMax);
             if (rect.xMin < 12 * scale || rect.xMax > w - 12 * scale || rect.yMin < LowestPlace * h || rect.yMax > HighestPlace * h) return false;
             float x = RoomX * scale, y = RoomY * scale;
             if (Taken(Rect.MinMaxRect(rect.xMin - x, rect.yMin - y, rect.xMax + x, rect.yMax + y)) || rings.Meet(rect, lives[i].Label.AnchorKey)) return false;
-            if (Bar != null && Cuts(letters, barFrom, barTo) || Crosses(i, letters, cam)) return false;
+            if (OnBar(letters) || Crosses(i, letters, cam)) return false;
             foreach (int other in lit)
             {
                 if (Crosses(other, letters, cam)) return false;
@@ -683,6 +686,22 @@ namespace Why.Humans.Lives
             }
 
             return false;
+        }
+
+        /// <summary>Whether a place on the screen touches what no name touches (<see cref="Bar"/>).</summary>
+        bool OnBar(Rect letters)
+        {
+            int n = Bar?.Length ?? 0;
+            Vector2 middle = letters.center;
+            bool inside = false;
+            for (int i = 0, j = n - 1; i < n; j = i++)
+            {
+                Vector2 a = bar[i], b = bar[j];
+                if (Cuts(letters, a, b)) return true;
+                if (n > 2 && a.y > middle.y != b.y > middle.y && middle.x < (b.x - a.x) * (middle.y - a.y) / (b.y - a.y) + a.x) inside = !inside;
+            }
+
+            return inside;
         }
 
         /// <summary>Whether the line of a life runs through a place on the screen.</summary>

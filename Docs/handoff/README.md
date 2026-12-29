@@ -155,7 +155,7 @@ Write down the first click, the first question, every place where somebody stops
 | 39 old clocks and the forecasts from 27 December 2026, as a page: every clock can be pulled, every head pressed | [clocks/index.html](../theory/clocks/index.html), `python3 Tools/laws/clock/page.py` writes its data |
 | One year ahead: 46 old years forecast from older data, then 2027 | [YEAR.md](../theory/YEAR.md), [year/index.html](../theory/year/index.html), `Tools/frontier/predict/year/` |
 | What the forecasts can and cannot do | [PREDICTION.md](../frontier-review/PREDICTION.md) |
-| The language of forms: facets, blades, planks, where a river may run | [forms.md](forms.md), orders S1 to S37; what strangers read in it: [1-theory.md](1-theory.md), part 6 |
+| The language of forms: facets, blades, planks, where a river may run | [forms.md](forms.md), orders S1 to S39; what strangers read in it: [1-theory.md](1-theory.md), part 6 |
 | Why the present looks as it does, and what was tried | [REVIEW.md](../frontier-review/REVIEW.md), [design/](design/) |
 | What is still wrong, part by part | [findings/](findings/) |
 | The eye of every session: check, build, pictures, test | `python3 Tools/look/look.py --help` |

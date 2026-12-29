@@ -158,8 +158,8 @@ def ideas():
         sys.exit(f"words.py names ideas that are not there: {lost}")
     names.update({r["id"]: words.SHORT.get(r["id"], clean(r["name"])) for r in rows})
     # in times of change: tested ones that do not live from calm, the better tested first, then those with more tests for them than against, then those
-    # that the change makes count more, then what one can act on
-    pick = lambda r: (ORDER.index(r["grade"]), -surplus(r), {"changing": 0, "both": 1}[r["when"]], -r["more"], not r["act"])
+    # that the change makes count more, then what one can act on, then those the picture names first
+    pick = lambda r: (ORDER.index(r["grade"]), -surplus(r), {"changing": 0, "both": 1}[r["when"]], -r["more"], not r["act"], r["id"] not in words.FIRST)
     change = {}
     for about in KINDS:
         some = sorted((r for r in rows if r["about"] == about and r["grade"] in ("strong", "fair") and r["when"] != "calm" and r["more"] >= 0 and r["act"] and r.get("practice")), key=pick)
@@ -203,7 +203,7 @@ def forecasters():
     out = []
     for i, (name, line) in words.FORECASTERS.items():
         r = next(x for x in d["records"] if x["id"] == i)
-        says = [{"text": plain(i, s["claim"]), "number": number(s), "for": s["for"], "said": s["said"], "url": s["url"]} for s in d["says"] if s["who"] == i and s["for"] <= "2027-07-31"] if r["grade"] in ("good", "mixed") else []
+        says = [{"text": plain(i, s["claim"]), "number": number(s), "for": s["for"], "said": s["said"], "url": s["url"]} for s in d["says"] if s["who"] == i and s["for"] <= "2027-12-31"] if r["grade"] in ("good", "mixed") else []
         out.append({"id": i, "name": name, "line": line, "grade": r["grade"], "field": plain(i, r["field"]), "why": plain(i, r.get("why")), "counts": [count(i, n, s) for n, s in enumerate(r["scored"])], "says": says})
     return sorted(out, key=lambda r: list(RECORDS).index(r["grade"]))
 

@@ -111,6 +111,11 @@ namespace Why.Director
         /// <summary>The ring at the arrow's tip as a block that moves the graph's labels aside (LabelSystem.MoveAside) while it shows; the arrow itself does so by <see cref="ArrowInTheWay"/>.</summary>
         RectTransform ringKeepOut;
 
+        /// <summary>On the clock names and dates stand close together: there none comes so near to the arrow (its breadth) or to its ring (the room about it) that it would be read as theirs (canvas units).</summary>
+        const float ClockBreadth = 30f, ClockRoom = 12f;
+
+        static bool OnClock => GraphWarp.Target.Unroll < 0.5f;
+
         /// <summary>How broad the arrow is with its head, and a little (canvas units).</summary>
         const float ArrowBreadth = 16f;
 
@@ -354,8 +359,6 @@ namespace Why.Director
             ringKeepOut = UiFactory.Rect(layer, "RingKeepOut");
             ringKeepOut.anchorMin = ringKeepOut.anchorMax = Vector2.zero;
             ringKeepOut.pivot = new Vector2(0.5f, 0.5f);
-            // the ring breathes 1.4 units past its radius, its stroke 1.1 wide (AttentionArrow.DrawTarget)
-            ringKeepOut.sizeDelta = Vector2.one * 2f * (AttentionArrow.RingRadius + 2f);
             ringKeepOut.gameObject.SetActive(false);
             LabelSystem.MoveAside(ringKeepOut);
             root.Labels.Obstacles.Add(ArrowInTheWay);
@@ -1199,6 +1202,8 @@ namespace Why.Director
                 arrow.SetArrow(start, outward, tip, offscreenDir, clamped, alpha, arrowReveal);
                 // the ring stands at a target on screen (a clamped one gets none)
                 ringKeepOut.anchoredPosition = tip;
+                // (the ring breathes 1.4 units past its radius, its stroke 1.1 wide, AttentionArrow.DrawTarget; where no caption names the thing, its own name stands at the ring)
+                ringKeepOut.sizeDelta = Vector2.one * 2f * (AttentionArrow.RingRadius + (OnClock && captionWidth > 0 ? ClockRoom : 2f));
                 if (ringKeepOut.gameObject.activeSelf == clamped) ringKeepOut.gameObject.SetActive(!clamped);
                 float captionAlpha = alpha * Smooth(Mathf.InverseLerp(0.5f, 1f, arrowReveal));
                 PlaceCaption(start, outward, tip, clamped, offscreenDir, captionAlpha, size);
@@ -1310,7 +1315,7 @@ namespace Why.Director
             for (int i = 1; i <= pieces; i++)
             {
                 Vector2 next = arrow.On(i / (float)pieces) * scale;
-                into.Add(new Obstacle { From = last, To = next, Half = 0.5f * ArrowBreadth * scale * Vector2.one, MovesAside = true });
+                into.Add(new Obstacle { From = last, To = next, Half = 0.5f * (OnClock ? ClockBreadth : ArrowBreadth) * scale * Vector2.one, MovesAside = true });
                 last = next;
             }
         }

@@ -79,14 +79,11 @@ namespace Why.Matter
 
         static readonly HashSet<string> UnderTheAxis = new HashSet<string> { "ice_ages", "holocene", "oldest_rocks" };
 
-        /// <summary>Names that end so far from their moment (px): to the left of it, where the lines of our own bodies run to the right (<see cref="SpaceLeads"/>), or under our line, which these reach from above.</summary>
-        static readonly Dictionary<string, Vector2> EndsAt = new Dictionary<string, Vector2>
-        {
-            ["first_stars"] = new Vector2(-17, 39), ["dark_energy"] = new Vector2(62, -54)
-        };
+        /// <summary>The name of the first stars in Cosmos ends so far from their moment (px): to the left of it, where the lines of the greatest things run to the right (<see cref="SpaceLeads"/>).</summary>
+        static readonly Vector2 FirstStarsEnd = new Vector2(-17, 39);
 
-        /// <summary>What a blade of space names already, in plainer words (<see cref="SpaceShells"/>): no second name on our line.</summary>
-        static readonly HashSet<string> SaidBySpace = new HashSet<string> { "laniakea" };
+        /// <summary>No name on our own line for gas and galaxies that never became us (the blades of space say what is far, <see cref="SpaceShells"/>), nor a second one for the first stars, which their moment names.</summary>
+        static readonly HashSet<string> NotOnOurLine = new HashSet<string> { "intergalactic_gas", "laniakea", "virgo_supercluster", "local_group", "first_stars" };
 
         /// <summary>What the green layer names as well, and the views in which it does.</summary>
         static readonly Dictionary<string, string[]> SaidByLife = new Dictionary<string, string[]>
@@ -289,7 +286,7 @@ namespace Why.Matter
                 YearsAgo = item.StartYa, EndYearsAgo = Math.Max(0, item.EndYa), Y = GraphStyle.MatterY, Ids = ids, Tier = tier
             };
             Anchors.Register(a);
-            if (SaidBySpace.Contains(item.Id)) return;
+            if (NotOnOurLine.Contains(item.Id)) return;
             names.Bare(names.Fine(ctx, new LabelSpec
             {
                 Text = a.Label, Data = new Vector3(Mathf.Max(a.U, GraphStyle.HandoffFadeStartArc), GraphStyle.MatterY, 0), Priority = priority, SizePx = tier == 1 ? 15 : 14, Color = tier == 1 ? GraphStyle.Text : Quiet,
@@ -332,19 +329,19 @@ namespace Why.Matter
                     {
                         // (to the right of its point and under it: there the clock's face is empty; the lines of the greatest things come from the left)
                         Text = name, Data = new Vector3(mark.U, GraphStyle.MatterY, 0), Priority = 58, SizePx = EpochPx + 1, Color = GraphStyle.Text,
-                        Align = TextAlignmentOptions.Left, PixelOffset = BesideTheBang, AnchorKey = a.Key, Ids = a.Ids, Glance = FirstGlance.Rank(name)
+                        Align = TextAlignmentOptions.Left, PixelOffset = BesideTheBang, Room = 20, AnchorKey = a.Key, Ids = a.Ids, Plate = OnTheLine, Glance = FirstGlance.Rank(name)
                     }, "overview");
                 }
 
                 // the first moments stand in a ladder beside the Big Bang; every later one over its tick on the axis, or under it
                 // in the views where life's and our own line run close above
-                bool under = UnderTheAxis.Contains(e.Id), left = EndsAt.TryGetValue(e.Id, out Vector2 endsAt);
+                bool under = UnderTheAxis.Contains(e.Id);
                 LabelSpec Label() => new LabelSpec
                 {
                     Text = name, Data = new Vector3(mark.U, GraphStyle.MatterY, ladder || under ? EpochRho : TickOuter),
                     Priority = first ? 58 : tier == 1 ? 34 : tier == 2 ? 26 : 20, SizePx = first ? EpochPx + 2 : under ? 14 : EpochPx,
-                    Color = first ? GraphStyle.Text : Quiet, Align = ladder || under || left ? TextAlignmentOptions.Right : TextAlignmentOptions.Left,
-                    PixelOffset = ladder ? new Vector2(-10, mark.LabelOffsetY + LadderFoot) : endsAt, Beside = ladder || left ? 0 : under ? -6 : 8,
+                    Color = first ? GraphStyle.Text : Quiet, Align = ladder || under || foot ? TextAlignmentOptions.Right : TextAlignmentOptions.Left,
+                    PixelOffset = ladder ? new Vector2(-10, mark.LabelOffsetY + LadderFoot) : foot ? FirstStarsEnd : default, Beside = ladder || foot ? 0 : under ? -6 : 8,
                     LineHalf = SpaceThread.HalfBreadth(mark.U), AnchorKey = a.Key, Ids = a.Ids
                 };
                 bool shown = EpochViews.TryGetValue(e.Id, out string[] views);
@@ -358,6 +355,14 @@ namespace Why.Matter
                     LabelSpec near = Label();
                     near.Text = plainly;
                     near.Plate = OnTheLine;
+                    if (foot)
+                    {
+                        // (no ladder there: on the inner side of our own line, clear of its crystals however near one comes)
+                        near.Data = new Vector3(mark.U, GraphStyle.MatterY, 0);
+                        near.PixelOffset = default;
+                        near.Beside = -8;
+                    }
+
                     names.Bare(names.Fine(ctx, near, SaidByLife.TryGetValue(e.Id, out string[] life) ? life : views));
                 }
             }

@@ -27,6 +27,9 @@ namespace Why.Laws
 
         static int Counted => Larger > 1 ? 2 : 3;
 
+        /// <summary>So many statements of a forecaster stand on the card at first, the nearest in time: some hold forty.</summary>
+        static int Sayings => Larger > 1 ? 4 : 6;
+
         /// <summary>As light as a plate in the picture is that speaks for an idea, a mixed one, and one against it.</summary>
         static readonly Color White = new Color(0.93f, 0.95f, 1), Half = new Color(0.50f, 0.52f, 0.57f), Dark = new Color(0.23f, 0.24f, 0.28f);
 
@@ -206,14 +209,17 @@ namespace Why.Laws
 
             if (voice.counts.Length > Counted + 1) h = More(voice.counts.Length - Counted, " more counts \u203A", h, width);
             if (voice.says.Length == 0) return h - 6;
-            h = Put("What they say for the next half-year", Small, FrontierUi.Quiet, h + 4, width) + 4;
-            foreach (WinsBook.Said s in voice.says)
+            h = Put("What they say for 2027", Small, FrontierUi.Quiet, h + 4, width) + 4;
+            int said = all || voice.says.Length <= Sayings + 1 ? voice.says.Length : Sayings;
+            for (int i = 0; i < said; i++)
             {
+                WinsBook.Said s = voice.says[i];
                 string number = s.number.Length > 0 ? "<color=#FFFFFF>" + s.number + "</color>  " : "";
                 h = Put(number + MonthsNumbers.Raised(s.text), Usual, FrontierUi.Plain, h, width) + 1;
                 h = Link("by " + MonthsNumbers.Day(s.until) + ", said on " + MonthsNumbers.Day(s.said) + (s.url.Length > 0 ? " \u203A" : ""), Small, FrontierUi.Quiet, h, width, Opens(s.url)) + 11;
             }
 
+            if (voice.says.Length > Sayings + 1) h = More(voice.says.Length - Sayings, " more statements \u203A", h, width);
             return h;
         }
 

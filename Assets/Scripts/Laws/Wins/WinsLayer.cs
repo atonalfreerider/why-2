@@ -113,7 +113,7 @@ namespace Why.Laws
         MeshRenderer body;
         Material look;
         WinsCard card;
-        float time, since, carded, cardTop, extra, shownWas = -1, timeWas = -1, wasCarded = -1, wasTop = -1;
+        float time, since, carded, cardTop, extra, walked, shownWas = -1, timeWas = -1, wasCarded = -1, wasTop = -1;
         int screen = -1, hot = -2;
         bool dirty = true, wasOpen, reshaped;
 
@@ -450,12 +450,14 @@ namespace Why.Laws
             if (picked == null && carded <= 0) cardTop = 0;
             float above = NextBar.RowExtra;
             if (screen != ScreenLayout.Version || above != extra) dirty = reshaped = true;
+            if (walked != FrontierWalk.Reaches) dirty = true;
             if (dirty || carded != wasCarded || cardTop != wasTop)
             {
                 screen = ScreenLayout.Version;
                 extra = above;
                 wasCarded = carded;
                 wasTop = cardTop;
+                walked = FrontierWalk.Reaches;
                 Build();
             }
 
@@ -558,6 +560,8 @@ namespace Why.Laws
             Vector2 canvas = UiFactory.CanvasSize;
             HudKit.SafeInsets(UiFactory.CanvasScale, out float below, out float above);
             float side = tall ? 14 : HudKit.Margin, top = tall ? 224 + above : 166, foot = canvas.y - (tall ? 150 + below + NextBar.RowExtra + 34 : 176);
+            // under the words and the buttons of who is shown around
+            if (FrontierWalk.Reaches > 0) top = Mathf.Max(top, FrontierWalk.Reaches + (tall ? 40 : 46));
             return new Rect(side, top, canvas.x - 2 * side, foot - top);
         }
 

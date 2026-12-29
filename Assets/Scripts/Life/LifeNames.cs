@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using Why.Matter;
 
 namespace Why.Life
 {
@@ -35,7 +36,7 @@ namespace Why.Life
         {
             public readonly string View, Id, Text, Figure;
             public readonly On On;
-            public readonly double Mya;
+            public readonly double Mya, TallMya;
             public readonly float Px, FigurePx, Across;
             public readonly int Side;
             public readonly Vector2 Shift;
@@ -43,14 +44,15 @@ namespace Why.Life
 
             /// <summary>A name of a view, and beside it the figure of what it names: its radius in pixels, on which side of it the name
             /// goes (0 under it, 1 right, 2 left, 3 over), how far across its branch it stands, its shift from there in pixels, and what
-            /// a narrow screen makes of it.</summary>
+            /// a narrow screen makes of it. A name along a line may stand at another time on a tall screen (<paramref name="tallMya"/>).</summary>
             public Name(string view, On on, string id, double mya, string text, float px = 16, string figure = null, float figurePx = 0, int side = 0, float across = 0.5f,
-                float x = 0, float y = 0, Narrow narrow = Narrow.Under)
+                float x = 0, float y = 0, Narrow narrow = Narrow.Under, double tallMya = 0)
             {
                 View = view;
                 On = on;
                 Id = id;
                 Mya = mya;
+                TallMya = tallMya > 0 ? tallMya : mya;
                 Text = text;
                 Px = px;
                 Figure = figure;
@@ -109,7 +111,7 @@ namespace Why.Life
 
         static readonly Name[] Shown =
         {
-            new Name("overview", On.Clade, "life", 4100, "Life begins"),
+            new Name("overview", On.Clade, "life", 3700, "Life begins"),
 
             new Name("earth", On.Clade, "life", 4100, "Life begins"),
 
@@ -125,7 +127,7 @@ namespace Why.Life
             new Name("life", On.Clade, "birds", 19, "Birds", 16, "swallow", 30, 1, narrow: Narrow.Right),
             new Name("life", On.Clade, "placentals", 12, "Mammals", 16, "whale", 32, 1, narrow: Narrow.Right),
 
-            new Name("complex_life", On.Clade, Ours, 140, "Our ancestors", 15),
+            new Name("complex_life", On.Clade, Ours, 140, "Our ancestors", 15, tallMya: 180), // over the back of the dinosaur there
             new Name("complex_life", On.Lost, "ediacarans", 550, "", 0, "frond", 30, 0, 0.5f, 0, 14),
             new Name("complex_life", On.Lost, "trilobites", 330, "Trilobites", 16, "trilobite", 42, narrow: Narrow.Unnamed),
             new Name("complex_life", On.Lost, "armoured_fish", 384, "", 0, "armoured_fish", 32),
@@ -150,7 +152,7 @@ namespace Why.Life
             new Name("permian_triassic", On.Lost, "dinosaurs", 185, "Dinosaurs", 18, "sauropod", 54, 1),
             new Name("permian_triassic", On.Clade, "mammals", 215, "First mammals", 16, "shrew", 30, 2, narrow: Narrow.Right),
 
-            new Name("mammals", On.Clade, Ours, 130, "Our ancestors", 15),
+            new Name("mammals", On.Clade, Ours, 130, "Our ancestors", 15, tallMya: 163),
             new Name("mammals", On.Lost, "dinosaurs", 110, "Dinosaurs", 18, "sauropod", 58, 1),
             new Name("mammals", On.Lost, "ammonites", 112, "", 0, "ammonite", 36),
             new Name("mammals", On.Event, "end_cretaceous_extinction", 66, "The asteroid", 18),
@@ -263,7 +265,7 @@ namespace Why.Life
                 return;
             }
 
-            float u = DeepTime.Arc(name.Mya * 1e6), rho = 0;
+            float u = DeepTime.Arc(name.Mya * 1e6), rho = 0, y = GraphStyle.LifeY;
             Vector2? upright = null; // where a tall screen has its name, if not there
             LabelSpec label = new LabelSpec
             {
@@ -286,10 +288,12 @@ namespace Why.Life
                         label.Beside = OffOurs;
                         if (name.View == "overview")
                         {
-                            // (over it the lines of the Sun and the Earth come down to our own line: MatterBodiesLayer)
-                            label.Beside = 0;
-                            label.PixelOffset = new Vector2(20, -28);
+                            // under our own line, by the point of that moment: over it the lines of the Sun and the Earth come down (MatterBodiesLayer)
+                            label.Beside = -OffOurs;
+                            label.LineHalf = SpaceThread.HalfBreadth(u);
                             label.Align = TextAlignmentOptions.Left;
+                            label.Room = 26;
+                            y = GraphStyle.MatterY;
                         }
                         else if (name.View == "earth")
                         {
@@ -335,7 +339,7 @@ namespace Why.Life
                     break;
             }
 
-            label.Data = new Vector3(u, GraphStyle.LifeY, rho);
+            label.Data = new Vector3(u, y, rho);
             bool named = !string.IsNullOrEmpty(name.Text);
             if (named) names.Own(ctx, label, name.View);
             if (named && name.Narrow is Narrow.Unnamed or Narrow.Out) names.Wide(label);
@@ -346,7 +350,7 @@ namespace Why.Life
                 names.Tall(names.Own(ctx, new LabelSpec
                 {
                     Text = label.Beside > 0 ? name.Text.Replace(' ', '\n') : name.Text, Priority = label.Priority, SizePx = label.SizePx, Color = label.Color, Align = label.Align, AnchorKey = key, Ids = label.Ids,
-                    HandoffFade = true, Data = label.Data, Beside = 1.6f * label.Beside, PixelOffset = upright ?? default
+                    HandoffFade = true, Data = new Vector3(DeepTime.Arc(name.TallMya * 1e6), y, rho), Beside = 1.6f * label.Beside, PixelOffset = upright ?? default
                 }, name.View));
             }
 

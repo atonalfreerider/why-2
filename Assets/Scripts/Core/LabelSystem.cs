@@ -45,6 +45,7 @@ namespace Why
         public float Beside;              // a name keeps its letters so far (px at 1080p) from the line that runs round the clock through its point, on the outer side of that (less than 0: on the inner), whatever way it runs on the screen: each layout sets PixelOffset by it; 0: PixelOffset as it is given
         public float LineHalf;            // half the breadth of that line about the path itself (world units), which such a name keeps off as well
         public float Along;               // so far (px at 1080p) such a name stands further along that line, to the right on the screen (less than 0: to the left)
+        public float Room;                // so much room (px at 1080p) over it and under it no other name takes: a date there would be read as its own
         public TextAlignmentOptions Align = TextAlignmentOptions.Left;
         public string AnchorKey;          // tooltip/blurb source, optional
         public IdRange Ids = IdRange.Empty; // label brightens when these ids are highlighted
@@ -52,6 +53,7 @@ namespace Why
         public bool Twin;                 // another name on screen says the same (CausesLayer): not shown, whatever Hidden says
         public LabelSpec With;            // stands only while this one does too ("Women" with "Men")
         public LabelSpec SaidBy;          // stands only while this one does not stand with the same text (a stream's two names)
+        public bool NotAside;             // stands at its own places or not at all, also where something moves names aside (a date off its mark would tell another time)
         public bool HandoffFade;          // life/matter labels dissolve before the human branch
         public string Icon;               // optional icon id (see Icons), drawn left of the text; Text may then be empty
         public bool Fixed;                // Data is a world position (a diagram beside the timeline), not data space
@@ -636,6 +638,14 @@ namespace Why
             measuredHud.Clear();
             Measure(clearBlocks, measuredBlocks, measuredWorld, cam, strip, w, h);
             Measure(asideBlocks, measuredAside, null, cam, strip, w, h);
+            // (these stand over the names and would cut off what the letters may reach under another block)
+            for (int i = 0; i < measuredAside.Count; i++)
+            {
+                Rect r = measuredAside[i];
+                float slack = BlockSlackPx * UiScale;
+                measuredAside[i] = new Rect(r.x - slack, r.y - slack, r.width + 2 * slack, r.height + 2 * slack);
+            }
+
             Action<List<Rect>> hud = HudRects;
             if (hud != null)
             {
@@ -1369,7 +1379,7 @@ namespace Why
                 return true;
             }
 
-            if (!role && !s.Candidates && !aside) return false;
+            if (!role && !s.Candidates && (!aside || s.NotAside)) return false;
             Vector2 own = Offset(s, 0) * unit;
             float step = CandidateEm * em;
             for (int c = 0; c < CandidateDirections.Length; c++)
@@ -1429,10 +1439,13 @@ namespace Why
             if (!b.OnScreen(x, y, w, h) || Under(blockRects, letters)) return NoRoom;
             if (role && (Under(worldRects, letters) || Under(hudRects, letters))) return NoRoom;
             int fit = Under(asideRects, letters) ? Aside : Free;
+            // (the dark ground of a name would cut the line it lies on, though its letters are clear of it)
+            Rect ground = s.Plate.a > 0 ? b.Line(x, y) : letters;
             for (int i = 0; i < obstacles.Count; i++)
             {
                 Obstacle o = obstacles[i];
-                if (o.Of == s || !SegmentMeets(o.From, o.To, new Rect(letters.position - o.Half, letters.size + 2 * o.Half))) continue;
+                Rect takes = o.MovesAside ? letters : ground;
+                if (o.Of == s || !SegmentMeets(o.From, o.To, new Rect(takes.position - o.Half, takes.size + 2 * o.Half))) continue;
                 if (!o.MovesAside) return NoRoom;
                 fit = Aside;
             }
@@ -1463,8 +1476,8 @@ namespace Why
             int t = 4 * takenCount++;
             taken[t] = r.xMin;
             taken[t + 1] = r.xMax;
-            taken[t + 2] = r.yMin;
-            taken[t + 3] = r.yMax;
+            taken[t + 2] = r.yMin - s.Room * UiScale;
+            taken[t + 3] = r.yMax + s.Room * UiScale;
             if (leader) leaders.Add((from, to));
             placed.Add(new Placed
             {

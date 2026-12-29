@@ -134,7 +134,7 @@ namespace Why.Axis
         int first = -1, last = -1, settle = -1;
         bool verify;
         readonly HashSet<int> refused = new HashSet<int>(); // marks that found no room with the words, in this view
-        float keyTop, lastKeyTop = -1;                      // the top of the key on an upright screen (px), 0 on a wide one
+        float keyTop, lastKeyTop = -1;                      // the top of the key (px)
         readonly Dictionary<LabelSpec, int> mine = new Dictionary<LabelSpec, int>(512);
         readonly List<(LabelSpec spec, Rect letters, float em)> laid = new List<(LabelSpec, Rect, float)>(256);
 
@@ -323,6 +323,7 @@ namespace Why.Axis
                     // hover tooltip and click-to-focus through the core's dynamic "time:" anchors
                     AnchorKey = "time:" + t.YearsAgo.ToString("R", CultureInfo.InvariantCulture),
                     Fallbacks = new Vector2[1], // set with the offset in PlaceLabel
+                    NotAside = true,
                     Tier = GlanceTier.Line
                 };
                 nudge[i] = t.YearsAgo >= DeepTime.AgeU;
@@ -423,8 +424,7 @@ namespace Why.Axis
             if (settle >= 0 && settle-- == 0) Words(ctx, rig.Cam);
 
             int width = Screen.width, height = Screen.height;
-            // on an upright screen the key and the strip of time take the foot of the picture: no date stands among their words
-            keyTop = ScreenLayout.IsPortrait ? Director.PanelPlacement.LegendTop * height / Mathf.Max(UiFactory.CanvasSize.y, 1) : 0;
+            keyTop = Director.PanelPlacement.LegendTop * height / Mathf.Max(UiFactory.CanvasSize.y, 1);
             // (a tour that begins or ends changes what stands beside the Big Bang's date, though nothing moves)
             bool tour = GraphRoot.Instance != null && GraphRoot.Instance.TourActive;
             // (nor does it when the pointer on the line brings its dates: one of them has to carry "years ago" then)
@@ -475,7 +475,8 @@ namespace Why.Axis
                 if (label.Hidden ? fade > LabelShowAbove : fade < LabelHideBelow) label.Hidden = !label.Hidden;
                 if (label.Hidden) continue;
                 Rect letters = PlaceLabel(i, label, cam);
-                if (letters.yMin < keyTop || letters.xMin < EdgeClear * ui || letters.xMax > width - EdgeClear * ui)
+                // no date stands among the words of the key, nor on an upright screen anywhere so low, for there the strip of time goes from edge to edge
+                if (ScreenLayout.IsPortrait && letters.yMin < keyTop || Director.PanelPlacement.BesideLegend(letters) || letters.xMin < EdgeClear * ui || letters.xMax > width - EdgeClear * ui)
                 {
                     label.Hidden = true;
                     continue;
@@ -583,13 +584,11 @@ namespace Why.Axis
             if (last >= 0 && last != oldest && last != youngest) Bare(ctx, last, cam);
             first = oldest;
             last = youngest;
-            // upright screens have no room beside the line for the words in one row
-            string words = ScreenLayout.IsPortrait ? "\nyears ago" : " years ago";
             for (int k = 0; k < 2; k++)
             {
                 int i = k == 0 ? first : last;
                 if (i < 0 || k == 1 && last == first) continue;
-                ctx.Labels.SetText(labels[i], said[i] + words);
+                ctx.Labels.SetText(labels[i], said[i] + (InTwoRows(i) ? "\nyears ago" : " years ago"));
                 PlaceLabel(i, labels[i], cam);
             }
 
@@ -597,6 +596,10 @@ namespace Why.Axis
             verify = true;
             settle = Settle;
         }
+
+        /// <summary>Whether mark i has the words "years ago" in a row of their own: on an upright screen, which has no room beside the line for both in one, and at the Big Bang on
+        /// the clock, where our own line bends back close beside its date.</summary>
+        bool InTwoRows(int i) => ScreenLayout.IsPortrait || nudge[i] && GraphWarp.Target.Unroll < 0.5f;
 
         /// <summary>Whether mark i may carry the words "years ago".</summary>
         bool Takes(int i) => ticks[i].YearsAgo >= 1e4 && !refused.Contains(i) && RoomForWords(i);
@@ -612,10 +615,11 @@ namespace Why.Axis
         /// <summary>Whether a mark with the words after or under it would still be on the screen.</summary>
         bool RoomForWords(int i)
         {
-            // in two rows, as on an upright screen, a date as long as "years ago" grows no wider: it has room where it stands
-            if (ScreenLayout.IsPortrait && said[i].Length >= 9) return true;
+            // in two rows a date as long as "years ago" grows no wider: it has room where it stands
+            bool two = InTwoRows(i);
+            if (two && said[i].Length >= 9) return true;
             float ui = LabelSystem.UiScale;
-            int letters = ScreenLayout.IsPortrait ? 9 : said[i].Length + 10;
+            int letters = two ? 9 : said[i].Length + 10;
             float wide = letters * 0.55f * labels[i].SizePx, side = labels[i].PixelOffset.x, x = screen[i].x;
             float left = side < -1 ? x - (wide + 10) * ui : x - 0.5f * wide * ui, right = side > 1 ? x + (wide + 10) * ui : x + 0.5f * wide * ui;
             return left >= EdgeClear * ui && (side < -1 || right <= Screen.width - EdgeClear * ui);
@@ -675,14 +679,15 @@ namespace Why.Axis
 
             if (nudge[i])
             {
-                // step toward the present so the date keeps clear of the name "Big Bang"
+                bool unrolled = GraphWarp.Target.Unroll >= 0.5f;
+                // step toward the present so the date keeps clear of the name "Big Bang"; on the clock that way leads onto our own line, and the date stands over its point
                 Vector3 ahead = cam.WorldToScreenPoint(GraphWarp.ToWorld(d.x - 0.003f, d.y, d.z));
                 // (by half the date's own width, not the words': a step that grew with them carried them off their point; and half a
                 // row more for two rows, which reach that much further back up)
                 float step = (said[i] != null ? said[i].Length * 0.275f * label.SizePx : halfW) + LabelGapPx + (label.Text.IndexOf('\n') < 0 ? 0 : 0.575f * label.SizePx);
-                if (ahead.z > 0) offset += Direction(end, ahead, Vector2.zero) * step;
+                if (unrolled && ahead.z > 0) offset += Direction(end, ahead, Vector2.zero) * step;
                 // our line is at its broadest there, and bends: on along its normal until the date is clear of it
-                SeeBeginning(cam);
+                SeeBeginning(cam, unrolled ? 0.004f : 0.015f);
                 for (int k = 0; k < 20 && OnBeginning(new Rect((Vector2)end + offset * LabelSystem.UiScale - half, 2 * half)); k++) offset += 6 * normal;
             }
 
@@ -704,12 +709,11 @@ namespace Why.Axis
             return letters;
         }
 
-        /// <summary>The first stretch of our own line on the screen, from the Big Bang on: its middle, and half its breadth there (px; less than nothing: behind the camera).</summary>
+        /// <summary>The first stretch of our own line on the screen, from the Big Bang on, on the clock its whole bend there: its middle, and half its breadth (px; less than nothing: behind the camera).</summary>
         readonly Vector3[] beginning = new Vector3[16];
 
-        void SeeBeginning(Camera cam)
+        void SeeBeginning(Camera cam, float step)
         {
-            const float step = 0.004f;
             for (int k = 0; k < beginning.Length; k++)
             {
                 float u = 1 - k * step;

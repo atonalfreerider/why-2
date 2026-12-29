@@ -8,8 +8,8 @@ namespace Why.UI
 {
     /// <summary>
     /// The finding behind the search box, with no screen: it takes entries and a typed word and gives them in order. How well a word
-    /// fits comes first: the whole name, a whole word of the name, the beginning of one, a whole search word, the beginning of one, and
-    /// only where nothing has it so, a part of a word. Hyphens count as blanks, accents and capitals do not count, and a plural finds its
+    /// fits comes first: the whole name, a whole word of the name, one of the name or the author a law is known by, the beginning of a
+    /// word of the name, a whole search word, the beginning of one, and only where nothing has it so, a part of a word. Hyphens count as blanks, accents and capitals do not count, and a plural finds its
     /// singular. Among those that fit as well it is the kind of thing that counts, in one order for the present and another for the clock,
     /// where who is famous today, goods, what may come and mere guesses stand behind all that was; among laws how well they are proven.
     /// </summary>
@@ -38,7 +38,7 @@ namespace Why.UI
             /// <summary>The further word it was found by last, where its name does not have what was typed; else null.</summary>
             public string By;
 
-            internal string name, nameOne, bare, more, moreOne;
+            internal string name, nameOne, bare, known, more, moreOne;
             internal string[] words;
             internal int order;
         }
@@ -53,8 +53,11 @@ namespace Why.UI
         /// <summary>Forgets all but the first so many.</summary>
         public void Keep(int first) => entries.RemoveRange(first, entries.Count - first);
 
-        /// <summary>Takes an entry: its name as it is shown, and further words it is found by (a title, an author, search words).</summary>
-        public Entry Add(string name, string note, Kind kind, string[] words = null, object tag = null)
+        /// <summary>
+        /// Takes an entry: its name as it is shown, and further words it is found by; the last of them, so many, are names too (the title a law
+        /// is known by, its authors): "nash" asks for Nash's law before Nashville.
+        /// </summary>
+        public Entry Add(string name, string note, Kind kind, string[] words = null, object tag = null, int names = 0)
         {
             Entry e = new Entry { Name = name, Note = note, Kind = kind, Tag = tag, words = words ?? Array.Empty<string>(), order = entries.Count };
             string folded = Fold(name);
@@ -64,13 +67,16 @@ namespace Why.UI
             int article = folded.StartsWith("a ", StringComparison.Ordinal) ? 2 : folded.StartsWith("an ", StringComparison.Ordinal) ? 3 : folded.StartsWith("the ", StringComparison.Ordinal) ? 4 : 0;
             e.bare = article > 0 ? Singular(folded.Substring(article)) : null;
             StringBuilder raw = new StringBuilder(" "), one = new StringBuilder(" ");
-            foreach (string w in e.words)
+            e.known = "";
+            for (int i = 0; i < e.words.Length; i++)
             {
-                string f = Fold(w);
+                string f = Fold(e.words[i]);
                 if (f.Length == 0) continue;
                 // the bar keeps a phrase from running on into the next
                 raw.Append(f).Append(" | ");
-                one.Append(Singular(f)).Append(" | ");
+                string single = Singular(f);
+                one.Append(single).Append(" | ");
+                if (i >= e.words.Length - names) e.known += " " + single + " |";
             }
 
             e.more = raw.ToString();
@@ -85,15 +91,17 @@ namespace Why.UI
             if (book == null) return;
             foreach (Law l in book.laws)
             {
-                List<string> words = new List<string>(l.words.Split('\u00B7')) { LawUi.Plain(l.title) };
+                List<string> words = new List<string>(l.words.Split('\u00B7'));
+                int given = words.Count;
+                words.Add(LawUi.Plain(l.title));
                 words.AddRange(l.who.Split(';'));
                 Kind kind = l.Grade == LawGrade.Conjecture ? Kind.Guess : Kind.Law;
-                Add(LawUi.Plain(l.name), "law", kind, words.ToArray(), tag != null ? tag(l) : l).Proof = 10 - (int)l.Grade;
+                Add(LawUi.Plain(l.name), "law", kind, words.ToArray(), tag != null ? tag(l) : l, words.Count - given).Proof = 10 - (int)l.Grade;
             }
         }
 
         /// <summary>How well a word fits: from the whole name down to a part of a word.</summary>
-        const float Whole = 6, Word = 5, Begun = 4, Further = 3, ShortBegun = 2.5f, FurtherBegun = 2, Part = 1;
+        const float Whole = 6, Word = 5, KnownFirst = 4.6f, Known = 4.5f, Begun = 4, FurtherFirst = 3.1f, Further = 3, ShortBegun = 2.5f, FurtherBegun = 2, Part = 1;
 
         /// <summary>From so many letters on a part of a word counts: fewer stand in the middle of too many ("rome" in "Andromeda").</summary>
         const int LeastPart = 5;
@@ -141,16 +149,19 @@ namespace Why.UI
         int Rank(Kind kind) => Clock ? Array.IndexOf(Past, kind) : (int)kind;
 
         /// <summary>It has the word whole.</summary>
-        static bool Has(float fit) => fit == Whole || fit == Word || fit == Further;
+        static bool Has(float fit) => fit == Whole || fit == Word || fit == KnownFirst || fit == Known || fit == FurtherFirst || fit == Further;
 
         static float Fit(Entry e, string q, string one, string begins)
         {
             if (e.name.Length == q.Length + 2 && e.name.Contains(q) || e.nameOne.Length == one.Length + 2 && e.nameOne.Contains(one) || e.bare == one) return Whole;
             string word = " " + one + " ";
             if (e.nameOne.Contains(word)) return Word;
+            // "Nash: each side's choice ..." before a law that only builds on it
+            if (q.Length > 3 && e.known.Contains(word)) return e.known.StartsWith(word, StringComparison.Ordinal) ? KnownFirst : Known;
             // a short word that only begins a longer one ("war", "warm") comes after the things that have it whole
             if (Starts(e.name, e.nameOne, q, begins)) return q.Length <= 3 ? ShortBegun : Begun;
-            if (e.moreOne.Contains(word)) return Further;
+            // of two laws with "Nash equilibrium" among their words the one that is called after Nash
+            if (e.moreOne.Contains(word)) return one.IndexOf(' ') > 3 && e.known.StartsWith(" " + one.Substring(0, one.IndexOf(' ') + 1), StringComparison.Ordinal) ? FurtherFirst : Further;
             if (Starts(e.more, e.moreOne, q, begins)) return FurtherBegun;
             return q.Length >= LeastPart && (e.name.Contains(q) || e.more.Contains(q)) ? Part : 0;
         }

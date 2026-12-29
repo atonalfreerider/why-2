@@ -301,7 +301,7 @@ namespace Why.Matter
                 foreach (Body body in current.bodies)
                 {
                     if (!body.Now.HasValue || !body.Leads || body.Alpha < 0.5f) continue;
-                    Vector3 a = cam.WorldToScreenPoint(body.Place.position), b = cam.WorldToScreenPoint(body.End);
+                    Vector3 a = cam.WorldToScreenPoint(body.Start), b = cam.WorldToScreenPoint(body.End);
                     if (a.z <= 0 || b.z <= 0) continue;
                     float off = SpaceChain.FromSegment(pointer, a, b);
                     if (off >= least) continue;
@@ -554,8 +554,8 @@ namespace Why.Matter
             public float Was;
             public bool Leads;
 
-            /// <summary>Where its line ends in the world, and how much it is pointed at (0 to 1).</summary>
-            public Vector3 End;
+            /// <summary>Where its line begins (a flat one's on its rim, a round one's in its middle) and ends in the world, and how much it is pointed at (0 to 1).</summary>
+            public Vector3 Start, End;
             public float Lit;
 
             /// <summary>How much of it is there as an icon over the fan, and how much of its line is drawn (0 to 1).</summary>
@@ -810,8 +810,7 @@ namespace Why.Matter
             CameraPose pose = preset.Pose();
             look = Standing.Look(pose);
             string view = ViewNames.Like(preset);
-            bool tour = GraphRoot.Instance != null && GraphRoot.Instance.TourActive;
-            if (tour && director == null)
+            if (director == null && GraphRoot.Instance != null && GraphRoot.Instance.TourActive)
                 foreach (GraphModule module in GraphRoot.Instance.Modules)
                     if (module is DirectorMode found) director = found;
             eyeRight = Quaternion.Euler(0, pose.Yaw, 0) * Vector3.right;
@@ -835,17 +834,15 @@ namespace Why.Matter
             }
 
             lastView = view;
-            Lay(view, preset, warp, pose, tour);
+            Lay(view, preset, warp, pose);
             earth ??= before; // a view without an Earth: the old one carries the Moon while both go out
         }
 
         /// <summary>Gives every body of a view its place: over the fan as it was found (none yet: it comes when it is), or on our own line.</summary>
-        void Lay(string view, ViewPreset preset, in WarpState warp, in CameraPose pose, bool tour)
+        void Lay(string view, ViewPreset preset, in WarpState warp, in CameraPose pose)
         {
             Vector3 ahead = look * Vector3.forward;
             SpaceChain.Place[] chain = places.Of(view);
-            foreach (Body body in bodies)
-                if (body.Thing != null) body.Thing.Fixed = null;
             foreach (Body body in bodies)
             {
                 body.Now = null;
@@ -870,8 +867,6 @@ namespace Why.Matter
                     float depth = pose.Distance + Vector3.Dot(at - pose.Target, ahead);
                     body.ToRadius = spot.Px * Standing.Narrow * depth * 2 * Mathf.Tan(CameraRig.FieldOfView * 0.5f * Mathf.Deg2Rad) / 1080f;
                     if (body.Look is Look.Earth or Look.YoungEarth) earth = body;
-                    // what the tour speaks of is seen at its icon there; the Sun and the Earth are our own line, and the whole graph is about that
-                    if (tour && body.Thing != null && view != "overview" && body.Look is not (Look.Sun or Look.Earth or Look.YoungEarth)) body.Thing.Fixed = at;
                     break;
                 }
             }
@@ -898,7 +893,7 @@ namespace Why.Matter
             ViewPreset preset = GraphRoot.Instance.CurrentPreset;
             Body before = earth;
             earth = null;
-            Lay(ViewNames.Like(preset), preset, preset.Warp(), preset.Pose(), GraphRoot.Instance.TourActive);
+            Lay(ViewNames.Like(preset), preset, preset.Warp(), preset.Pose());
             earth ??= before;
         }
 
@@ -935,10 +930,10 @@ namespace Why.Matter
                     all.Add(new SpaceChain.Body
                     {
                         Size = body.Size, ToU = LiesAt(body, view), Radius = across * Edge(body.Look), Height = across * Edge(body.Look) * (Flat(body.Look) ? Mathf.Sin(spot.Above * Mathf.Deg2Rad) : 1),
-                        Name = body.Names.ContainsKey(view) && (view != "overview" || FirstGlance.Rank(body.Shell.Name) > 0) ? body.Shell.Name.Length * letter : 0,
-                        Said = Mathf.Max(body.Shell.Name.Length, 0.78f * body.Shell.Width.Length) * letter,
+                        Name = body.Names.ContainsKey(view) && (view != "overview" || FirstGlance.Rank(body.Shell.Name) > 0)
+                            ? Mathf.Max(body.Shell.Name.Length, 0.78f * body.Shell.Width.Length) * letter : 0,
                         Ride = mooned ? MoonWay * across : 0, Moon = mooned ? rides.Px * scale : 0,
-                        Needed = body.Look is Look.Sky or Look.Galaxy or Look.Sun or Look.Earth or Look.YoungEarth
+                        Needed = body.Look is Look.Sky or Look.Galaxy or Look.Sun or Look.Earth or Look.YoungEarth || body.Look == Look.Nebula && view == "stars"
                     });
                     looks.Add(body.Look);
                 }
@@ -1040,7 +1035,9 @@ namespace Why.Matter
                 bool shown = alpha > 0.002f;
                 if (body.Renderer.enabled != shown) body.Renderer.enabled = shown;
                 if (body.Head != null) body.Head.Shown = shown;
-                if (body.Name != null && body.Name.Hidden == (here && !leaving && alpha > 0.5f && names.There && (every || body.Name.Glance > 0) && !(moonHid && body == moon) && !Said(body)))
+                // (while the graph grows an icon has its name once it has ridden out)
+                if (body.Name != null && body.Name.Hidden == (here && !leaving && alpha > 0.5f && names.There && (every || body.Name.Glance > 0) && !(moonHid && body == moon) &&
+                    !(grows && body.Leads && body.S < 0.9f * body.To.S) && !Said(body)))
                 {
                     body.Name.Hidden = !body.Name.Hidden;
                     moved = true;
@@ -1079,10 +1076,11 @@ namespace Why.Matter
                 Set(body, at, rig.Cam);
                 if (body.Leads)
                 {
-                    float edge = body.Drawn * Edge(body.Look), there = body.Line = alpha * (grows ? Mathf.Clamp01(3 * body.S / body.To.S - 2) : 1);
+                    float edge = body.Drawn * Edge(body.Look);
+                    body.Line = alpha * (grows ? Mathf.Clamp01(3 * body.S / body.To.S - 2) : 1);
                     body.Floats = alpha;
-                    if (Flat(body.Look)) leads.Add(at + Vector3.ProjectOnPlane(body.End - at, body.Turn * Vector3.up).normalized * edge, 0, body.End, there, body.Lit);
-                    else leads.Add(at, edge, body.End, there, body.Lit);
+                    body.Start = Flat(body.Look) ? at + Vector3.ProjectOnPlane(body.End - at, body.Turn * Vector3.up).normalized * edge : at;
+                    leads.Add(body.Start, Flat(body.Look) ? 0 : edge, body.End, body.Line, body.Lit);
                 }
 
                 if (body.Fine != null)
@@ -1163,19 +1161,21 @@ namespace Why.Matter
 
         int ticked;
 
-        /// <summary>No name but its own lies on an icon that floats over the fan, or on the line that leads from it.</summary>
+        /// <summary>No name but its own lies on an icon that floats over the fan, or on the line that leads from it; not even its own on that in the whole graph, where a name has other
+        /// places (<see cref="Names"/>).</summary>
         void InTheWay(List<Obstacle> into)
         {
             if (Time.frameCount - ticked > 1) return;
+            bool whole = lastView == "overview";
             Camera cam = GraphRoot.Instance.Rig.Cam;
             float px = LabelSystem.UiScale;
             foreach (Body body in bodies)
             {
                 if (body.Floats < 0.3f || !body.Now.HasValue) continue;
-                Vector3 at = cam.WorldToScreenPoint(body.Place.position), end = cam.WorldToScreenPoint(body.End);
+                Vector3 at = cam.WorldToScreenPoint(body.Place.position), start = cam.WorldToScreenPoint(body.Start), end = cam.WorldToScreenPoint(body.End);
                 if (at.z <= 0) continue;
                 into.Add(new Obstacle { From = at, To = at, Half = 0.8f * Oval(body.Look, body.Now.Value, body.Drawn * GraphRoot.Instance.Rig.PixelsPerUnit(body.Place.position), px), Of = body.Name });
-                if (body.Line > 0.3f && end.z > 0) into.Add(new Obstacle { From = at, To = end, Half = 2 * px * Vector2.one, Of = body.Name });
+                if (body.Line > 0.3f && start.z > 0 && end.z > 0) into.Add(new Obstacle { From = start, To = end, Half = 2 * px * Vector2.one, Of = whole ? null : body.Name });
             }
         }
 
@@ -1208,8 +1208,11 @@ namespace Why.Matter
                 float high = Flat(body.Look) ? r * Edge(body.Look) * Mathf.Sqrt(s * s + t * t) : r * Edge(body.Look);
                 float half = r * Edge(body.Look);
                 if (body.Head != null) high = (half = 0.5f * HeadHigh * r) + 14;
+                // the search found a place for the names of the first picture; one that comes later stands on the side of its icon that its own line does not take
+                bool whole = lastView == "overview" && body != moon;
+                float toOurs = (rig.Cam.WorldToScreenPoint(body.End).x - rig.Cam.WorldToScreenPoint(body.Place.position).x) / LabelSystem.UiScale, away = toOurs > 0 ? -1 : 1;
+                int side = body == moon ? 0 : !whole || body.Name.Glance > 0 ? body.To.Side : away > 0 ? 1 : 2;
                 // two lines of a name: the lower hangs under the point the label stands at
-                int side = body == moon ? 0 : body.To.Side;
                 moved |= Standing.Beside(body.Name, side, way + side switch
                 {
                     1 => new Vector2(half + 12, 0),
@@ -1217,18 +1220,23 @@ namespace Why.Matter
                     3 => new Vector2(0, high + 28),
                     _ => new Vector2(0, -high - 22)
                 }, body == moon ? 0 : 1.5f);
-                // a name of the first picture must stand: where its place is cut by the edge or taken, it slides to a side, or goes over; one that comes later, for which no place was
-                // looked for, takes the first side of its icon that is free
-                if (lastView != "overview" || body == moon) body.Name.Fallbacks = null;
-                else if (side is 0 or 3)
+                // where that is cut by the edge or taken, it goes under its icon, a little aside, first to where its line does not run, or over it, or to the other side; there under its line or over
+                // that, if it does not come as far as ours
+                if (!whole)
                 {
-                    Vector2[] others = body.Name.Fallbacks ??= new Vector2[3];
-                    float wide = 0.5f * body.Name.Width;
-                    bool first = body.Name.Glance > 0;
-                    others[0] = first ? new Vector2(wide, -high - 22) : new Vector2(half + 12 + wide, 0);
-                    others[1] = first ? new Vector2(-wide, -high - 22) : new Vector2(-half - 12 - wide, 0);
-                    others[2] = new Vector2(0, high + 28);
+                    body.Name.Fallbacks = null;
+                    continue;
                 }
+
+                Vector2[] others = body.Name.Fallbacks ??= new Vector2[5];
+                float wide = 0.5f * body.Name.Width, beside = side == 1 ? 1 : side == 2 ? -1 : 0, past = beside == 0 ? -away * (half + 12 + wide) : -beside * (half + 12 + 2 * wide);
+                bool free = Mathf.Abs(toOurs) > half + 2 * wide + 50;
+                if (Flat(body.Look)) high *= 1.25f; // (far from the middle of the screen one looks at a flat one from farther above)
+                others[0] = new Vector2(beside == 0 ? away * wide : 0, -high - 22);
+                others[1] = beside == 0 ? new Vector2(-away * wide, -high - 22) : new Vector2(-beside * wide, high + 28);
+                others[2] = beside == 0 ? new Vector2(0, high + 28) : free ? new Vector2(past, 0) : others[0];
+                others[3] = free ? new Vector2(past, -high - 22) : others[0];
+                others[4] = free ? new Vector2(past, high + 28) : others[0];
             }
 
             if (moved) names.Moved(ctx);

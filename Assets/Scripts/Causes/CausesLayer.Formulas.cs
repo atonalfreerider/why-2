@@ -28,15 +28,15 @@ namespace Why.Causes
 
         /// <summary>
         /// How far everything else stays from a formula and its words, so that nothing is read as part of it (px at 1080p), how short its line may be seen,
-        /// and its width.
+        /// its width, and how far that keeps off what else is written.
         /// </summary>
-        const float NameRoom = 24f, LeastStem = 10f, StemWide = 1.6f;
+        const float NameRoom = 24f, LeastStem = 10f, StemWide = 1.6f, StemRoom = 4f;
 
         /// <summary>How far everything over it and under it stays from one that is written in one row: that is read as a line of its own.</summary>
         const float RowRoom = 14f;
 
         /// <summary>The words under a formula: their letters, about how broad one is, a line of them, and how far they keep from the signs (px at 1080p).</summary>
-        const float WordsPx = 15f, WordsLetter = 7.2f, WordsLine = 18f, WordsGap = 5f;
+        const float WordsPx = 15f, WordsLine = 18f, WordsGap = 5f;
 
         /// <summary>This near its bead a formula's line may meet the lines that come down to our own there (px at 1080p).</summary>
         const float AtBead = 30f;
@@ -470,7 +470,7 @@ namespace Why.Causes
             bool smaller = s > 1.1f * least;
             if (Place(cam, p, f, s, words, self, out spot) || smaller && Place(cam, p, f, least, words, self, out spot)) return true;
             if (upright || GraphWarp.Current.Unroll < 0.5f) return false;
-            words = new Vector2(RowGap + law.name.Length * WordsLetter, WordsLine) * ScreenLayout.LabelScale;
+            words = new Vector2(RowGap + Breadth(law.name), WordsLine) * ScreenLayout.LabelScale;
             return Row(cam, p, f, s, words, self, out spot) || smaller && Row(cam, p, f, least, words, self, out spot);
         }
 
@@ -522,23 +522,33 @@ namespace Why.Causes
         /// <summary>What a law says at a bead, in words: where the beads have no names, the bead's own first.</summary>
         static string WordsOf(TurningPoint p, Law law) => GraphWarp.Current.Unroll > 0.5f ? Wrap(law.name, 30) : p.Name + "\n" + Wrap(law.name, 30);
 
-        /// <summary>About how much room words take on the screen (px).</summary>
-        static Vector2 SizeOf(string words)
+        /// <summary>How much room words take on the screen (px).</summary>
+        Vector2 SizeOf(string words)
         {
-            int lines = 1, longest = 0, letters = 0;
-            foreach (char c in words)
+            int lines = 1;
+            foreach (char c in words) lines += c == '\n' ? 1 : 0;
+            return new Vector2(Breadth(words), WordsGap + lines * WordsLine + 4) * ScreenLayout.LabelScale;
+        }
+
+        /// <summary>How broad words are, their longest line (px at 1080p); each measured once.</summary>
+        float Breadth(string words)
+        {
+            if (breadths.TryGetValue(words, out float known)) return known;
+            if (ruler == null)
             {
-                lines += c == '\n' ? 1 : 0;
-                letters = c == '\n' ? 0 : letters + 1;
-                longest = Mathf.Max(longest, letters);
+                ruler = HudKit.Line(WordsCanvas.transform, "Ruler", "", WordsPx, Color.white);
+                ruler.enabled = false;
             }
 
-            return new Vector2(longest * WordsLetter, WordsGap + lines * WordsLine + 4) * ScreenLayout.LabelScale;
+            return breadths[words] = HudKit.Measure(ruler, LawUi.Rich(words)).x;
         }
+
+        readonly Dictionary<string, float> breadths = new Dictionary<string, float>();
+        TextMeshProUGUI ruler;
 
         /// <summary>
         /// The short line from a formula to its bead: from just off its letters to the bead, or to the bead's own name where that
-        /// stands between them. It passes no other name, no formula, no icon and no line of one.
+        /// stands between them. It touches no other name, no formula, no icon and no line of one.
         /// </summary>
         bool Stem(TurningPoint p, Formula self, ref Spot spot)
         {
@@ -560,15 +570,15 @@ namespace Why.Causes
                     return t - 3 * px >= LeastStem * px;
                 }
 
-                Rect dot = new Rect(at.x - px, at.y - px, 2 * px, 2 * px);
+                Rect dot = new Rect(at.x - px, at.y - px, 2 * px, 2 * px), wide = new Rect(at.x - StemRoom * px, at.y - StemRoom * px, 2 * StemRoom * px, 2 * StemRoom * px);
                 foreach (Formula f in formulas)
                 {
-                    if (f != self && f.Law != null && f.Want && f.Spot.Rect(dots[f.At.Index].Screen).Overlaps(dot)) return false;
+                    if (f != self && f.Law != null && f.Want && f.Spot.Rect(dots[f.At.Index].Screen).Overlaps(wide)) return false;
                 }
 
                 foreach ((LabelSpec spec, Rect letters, float _) in shownNames)
                 {
-                    if (spec.Color.a > 0 && spec.Soft != 0 && letters.Overlaps(dot)) return false;
+                    if (spec.Color.a > 0 && spec.Soft != 0 && letters.Overlaps(wide)) return false;
                 }
 
                 if ((at - bead).sqrMagnitude > AtBead * AtBead * px * px && MatterBodiesLayer.Covers(dot)) return false;
@@ -596,11 +606,14 @@ namespace Why.Causes
             return all;
         }
 
-        /// <summary>A bead behind a card or the column: nothing can be joined to it.</summary>
+        /// <summary>So far up (px) reach the bar of views and the whole line of the key: what stands in that reads as part of it.</summary>
+        static float Foot => Mathf.Max(98f, Director.PanelPlacement.LegendTop + 6) * UiFactory.CanvasScale;
+
+        /// <summary>A bead behind the key, a card or the column: nothing can be joined to it.</summary>
         static bool Covered(Vector2 at)
         {
             Rect r = new Rect(at.x - 2, at.y - 2, 4, 4);
-            return CausePanel.Current != null && CausePanel.Current.Covers(r) || LawCard.Current != null && LawCard.Current.Open && LawCard.Current.OnScreen.Overlaps(r)
+            return at.y < Foot || CausePanel.Current != null && CausePanel.Current.Covers(r) || LawCard.Current != null && LawCard.Current.Open && LawCard.Current.OnScreen.Overlaps(r)
                 || LawColumn.Current != null && LawColumn.Current.Covers(r);
         }
 
@@ -610,8 +623,7 @@ namespace Why.Causes
             Rect r = Padded(spot.Rect(bead));
             float ui = ScreenLayout.UiScale, w = cam.pixelWidth, h = cam.pixelHeight, canvas = UiFactory.CanvasScale;
             if (r.xMin < 8 * ui || r.xMax > w - 8 * ui || r.yMax > h - 8 * ui) return false;
-            // over the bar of views, and over the whole line of the key: what stands in it reads as part of it
-            if (r.yMin < Mathf.Max(98f, Director.PanelPlacement.LegendTop + 6) * canvas) return false;
+            if (r.yMin < Foot) return false;
             // the title at the top left, and the buttons at the top right
             if (r.yMax > h - 110 * canvas && (r.xMin < 640 * canvas || r.xMax > w - 390 * canvas)) return false;
             Vector2 room = new Vector2(NameRoom, spot.Say == Say.After ? RowRoom : NameRoom) * ScreenLayout.LabelScale;
@@ -790,13 +802,14 @@ namespace Why.Causes
 
         static readonly Color WordsInk = new Color(0.78f, 0.80f, 0.84f);
 
+        Canvas WordsCanvas => wordsCanvas != null ? wordsCanvas : wordsCanvas = UiFactory.CreateCanvas("Law names", 39, transform);
+
         /// <summary>Gives a formula its words.</summary>
         void Write(Formula f)
         {
-            if (wordsCanvas == null) wordsCanvas = UiFactory.CreateCanvas("Law names", 39, transform);
             if (f.Words == null)
             {
-                f.Words = HudKit.Line(wordsCanvas.transform, "Words", "", WordsPx, Color.white);
+                f.Words = HudKit.Line(WordsCanvas.transform, "Words", "", WordsPx, Color.white);
                 f.Words.enabled = false;
             }
 

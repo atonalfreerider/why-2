@@ -356,6 +356,25 @@ namespace Why.Life
                 p.Standing = new Standing(AddMesh("Food chain " + p.Slice, p.Facets.ToMesh("Food chain " + p.Slice, new Bounds(Vector3.zero, Vector3.one * 6)), material), material);
                 p.Facets = null;
             }
+
+            ctx.Labels?.Obstacles.Add(InTheWay);
+        }
+
+        /// <summary>No name lies on a pyramid: neither on its broad lowest step nor on those above it.</summary>
+        void InTheWay(List<Obstacle> into)
+        {
+            CameraRig rig = GraphRoot.Instance.Rig;
+            float up = Mathf.Cos(Above * Mathf.Deg2Rad), deep = Mathf.Sin(Above * Mathf.Deg2Rad);
+            foreach (Pyramid p in pyramids)
+            {
+                if (p.Standing == null || !p.Now.HasValue) continue;
+                Vector3 place = p.Standing.Goal, at = rig.Cam.WorldToScreenPoint(place);
+                if (at.z <= 0) continue;
+                float radius = p.Standing.GoalRadius * rig.PixelsPerUnit(place);
+                Vector2 foot = at, rise = Vector2.up * (up * radius), half = new Vector2(1, deep) * radius;
+                into.Add(new Obstacle { From = foot, To = foot + rise * FoodPyramid.TopOf(0), Half = half });
+                into.Add(new Obstacle { From = foot, To = foot + rise * FoodPyramid.TopOf(FoodPyramid.Steps - 1), Half = half * FoodPyramid.RadiusOf(1) });
+            }
         }
 
         public override void OnFocus(ViewPreset preset)

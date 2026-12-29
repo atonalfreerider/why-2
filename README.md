@@ -136,7 +136,7 @@ More pictures stand in the same row:
 ![Set the clock to 1980: how warm will the Earth be?](Docs/images/clocks.jpg)
 
 Five questions stand at the foot of each way (keys 1 to 5): people, money, power, attention, future. **Show me around** (T) explains all of it in
-fifteen short stops.
+seventeen short stops.
 
 What is measured, what was judged and what is assumed is written down in [FRONTIER.md](Docs/FRONTIER.md) (the map), [CHAIN.md](Docs/CHAIN.md) (the
 Tree) and [DATA.md](Docs/DATA.md); how the forms were chosen, with the ones that lost, in [REVIEW.md](Docs/frontier-review/REVIEW.md).
@@ -207,14 +207,14 @@ In the present (0 or Tab), which opens in the Tree:
 | Drag the year | in the Tree seven years from 1900 to today, on the map 1980 to 2050, in What next the year the forecast starts from |
 | Drag the ring at the left | on the map: raise the sea to an amount of money; whoever is still dry owns more |
 | 0 | back to the whole view |
-| T | show me around, in fifteen short stops |
+| T | show me around, in seventeen short stops |
 
 ## Narration
 
 The whole model has a spoken, guided walkthrough in John's own voice (an ElevenLabs clone, "JohnV4"), top to
 bottom: it opens with why the graph exists - understand cause and effect and you can build a working model of the
 universe from the Big Bang to this moment - walks the three levels across 67 stops (63 of them spoken), and at its end leads into the
-present, where a walk of fifteen stops goes on in writing. The older economy scene has a tour of its own (T there), 21 stops, from families through time to
+present, where a walk of seventeen stops goes on in writing. The older economy scene has a tour of its own (T there), 21 stops, from families through time to
 where you stand. Its six newest stops (`hills_money`,
 `hills_regimes`, `hills_strategy`, `hills_attention`, `hills_mobility`, `hills_you`) are written and checked but not yet
 voiced, so they read their on-screen text until `python3 Tools/synthesize-narration-elevenlabs.py --only economy_narration`

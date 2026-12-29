@@ -1227,6 +1227,31 @@
       0.07
      ]
     }
+   },
+   "third": {
+    "law": "one-for-all",
+    "whole": 0.73,
+    "part": 0.87,
+    "beside": {
+     "reciprocity": [
+      0.5,
+      0.46
+     ]
+    },
+    "others": {
+     "what-is-copied": [
+      0.06,
+      0.12
+     ],
+     "tribal-copying": [
+      0.23,
+      0.35
+     ],
+     "people-make-ideas": [
+      0.12,
+      0.4
+     ]
+    }
    }
   },
   {
@@ -1247,6 +1272,26 @@
      0.03,
      0.11
     ]
+   },
+   "third": {
+    "law": "what-is-copied",
+    "whole": 0.31,
+    "part": 0.64,
+    "beside": {},
+    "others": {
+     "reputation": [
+      0.14,
+      0.26
+     ],
+     "nash": [
+      0.03,
+      0.06
+     ],
+     "wealth-tail": [
+      0.02,
+      0.05
+     ]
+    }
    }
   },
   {

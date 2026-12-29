@@ -44,3 +44,14 @@ On a wide screen the chance stands over the words also at rest, not only while p
 ## Tests
 
 `export.py --check`, `page.py --check`, `site.py --check`, the unit tests of `Months` with new ones (a counted line comes through and draws nothing of what may come; every date has its plate; no two names at rest on each other, wide and upright; a title whose number is wrong is refused), `look.py race`, the four suites. Pictures wide (1920x1080, 1600x900), upright (1080x1920, 1080x2160), on a phone's width; of every page, of five dates, of three counted lines large, of the way there and back (Escape, V, another view).
+
+## What was built
+
+All five parts, on 28 December 2026. Different from the order, or added:
+
+- **A day that nobody has named is told in words.** Of the 78 dates 32 are fixed, 13 are announced for a day and 33 only expected; many of these said a day that only our own list had chosen. `dates.py` now has the words for 34 of them ("January", "about 24 February", "by 31 March", "not before 22 January", "February or March"), and they stand everywhere: over the plates, on the card, at the arrows, under "Set for it", in the search, in `RESULT.md` and on the web page. What is only an aim of its makers is "expected", no longer "announced".
+- **"What hangs on it" is empty where nothing does.** The tariff on Chinese chips and the talks in Geneva decide none of our questions; that had been said, and it was not true.
+- The search finds the 59 questions too, each by all its words, and leads from anywhere to its card.
+- A number that lies just between two is rounded up from its own digits, the same in the app, on the page and in the table (45.55 is 45.6). The locked numbers did not change.
+
+**Open.** Between two pages the grey line stands alone for a moment (small; seen). Upright at 1080 x 1920 the twelve named dates are a small wall of words (seen). At 1024 x 768 the search field covers "Views" (seen).

@@ -44,6 +44,8 @@ Ability runs in months, money follows it, use takes years, and work as a whole d
 
 
 def short(v):
+    # a number that lies just between two is rounded up from its own digits (45.55 is 45.6, though a computer keeps it a hair lower), as in the app
+    v *= 1 + 1e-12
     a = abs(v)
     if a >= 1e15:
         m, e = f"{v:.1e}".split("e")

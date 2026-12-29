@@ -24,9 +24,12 @@ addEventListener('scroll', hush, { passive: true });
 
 const plain = (v, most, least = 0) => v.toLocaleString('en-GB', { maximumFractionDigits: most, minimumFractionDigits: least }).replace('-', '−');
 const power = n => '10' + [...String(n)].map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('');
+/** A number that lies just between two is rounded up from its own digits, though a computer may keep it a hair lower: 45.55 is 45.6, here as in the app. */
+const own = v => v * (1 + 1e-12);
 const raised = s => esc(s).replace(/10\^(\d+)/g, (m, n) => power(n));
 function digits(v, n) {
   if (!v) return '0';
+  v = own(v);
   let size = Math.floor(Math.log10(Math.abs(v)));
   if (+(Math.abs(v) / 10 ** size).toFixed(Math.max(0, n - 1)) >= 10) size++;
   if (size >= 12) return `${+(v / 10 ** size).toFixed(Math.max(0, n - 1))} × ${power(size)}`;
@@ -44,13 +47,12 @@ function unit(l) {
 }
 const behind = (n, u) => !u || u[0] === ',' ? n + u : `${n} ${u}`;
 function count(l, v) {
-  const x = Math.fround(v) / unit(l)[0], // the app keeps its numbers in single precision, and a half falls the same way here
-    still = tens(l) && l.eighty?.[0] > 0 && l.eighty[1] / l.eighty[0] < 1.06;
+  const x = v / unit(l)[0], still = tens(l) && l.eighty?.[0] > 0 && l.eighty[1] / l.eighty[0] < 1.06;
   return digits(x, still || Math.abs(x) >= 1000 && Math.abs(x) < 1e12 ? 4 : 3);
 }
 function rounded(l, v) {
   const by = unit(l)[0], [low, high] = l.eighty;
-  v = Math.fround(v);
+  v = own(v);
   if (!tens(l)) { const wide = Math.abs(high - low) / by, n = wide >= 15 ? 0 : wide >= 1.5 ? 1 : 2; return plain(+(v / by).toFixed(n), n, n); }
   const ratio = low > 0 ? high / low : 10;
   if (ratio >= 1.4) return digits(v / by, 2);

@@ -170,6 +170,16 @@ namespace Why.Tests
         }
 
         [Test]
+        public void ANumberBetweenTwoIsRoundedUpFromItsOwnDigits()
+        {
+            // in single precision both lie a hair lower
+            Assert.AreEqual("51.9", MonthsNumbers.Digits(51.85f, 3));
+            Assert.AreEqual("45.6", MonthsNumbers.Digits(45.55f, 3));
+            Assert.AreEqual("2,416", MonthsNumbers.Digits(2416f, 4));
+            Assert.AreEqual("0", MonthsNumbers.Digits(0f, 3));
+        }
+
+        [Test]
         public void PowersOfTenAreWrittenAsSuch()
         {
             StringAssert.StartsWith("1 \u00D7 10<sup>", MonthsNumbers.Digits(9.9999998e26, 4), "not ten times the power below");

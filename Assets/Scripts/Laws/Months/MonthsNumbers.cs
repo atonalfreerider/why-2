@@ -47,10 +47,14 @@ namespace Why.Laws
 
         static bool Cheap(MonthsBook.Line l) => l.now > 0 && l.now < 1 && (l.unit == Dollars || l.unit.StartsWith(Dollars + " ", StringComparison.Ordinal));
 
+        /// <summary>A number that lies just between two is rounded up from its own digits, though the machine keeps it a hair lower: 45.55 is 45.6, here as on the page of results.</summary>
+        static double Own(double v) => v * (1 + 3e-7);
+
         /// <summary>A number with so many digits that count: 0.175, 2.35, 90.8, 2,416, 9.4 × 10 to the 26.</summary>
         public static string Digits(double v, int digits)
         {
             if (v == 0 || double.IsNaN(v)) return "0";
+            v = Own(v);
             double size = Math.Floor(Math.Log10(Math.Abs(v)));
             // a hair under the next ten it is written as that
             if (Math.Round(Math.Abs(v) / Math.Pow(10, size), Math.Max(0, Math.Min(digits - 1, 12))) >= 10) size++;
@@ -94,14 +98,14 @@ namespace Why.Laws
             {
                 float wide = Math.Abs(high - low) / by;
                 string form = wide >= 15 ? "#,0" : wide >= 1.5f ? "#,0.0" : "#,0.00";
-                return Math.Round(value / by, wide >= 15 ? 0 : wide >= 1.5f ? 1 : 2).ToString(form, Plain);
+                return Math.Round(Own(value / by), wide >= 15 ? 0 : wide >= 1.5f ? 1 : 2).ToString(form, Plain);
             }
 
             float ratio = low > 0 ? high / low : 10;
             if (ratio >= 1.4f) return Digits(value / by, 2);
             // a narrow range: its ends and its middle all end on the same place
             int after = (ratio >= 1.06f ? 2 : 3) - (int)Math.Floor(Math.Log10(Math.Max(1e-12, l.middle / by)));
-            return after > 0 && after < 10 ? Math.Round(value / by, after).ToString("#,0." + new string('0', after), Plain) : Digits(value / by, ratio >= 1.06f ? 3 : 4);
+            return after > 0 && after < 10 ? Math.Round(Own(value / by), after).ToString("#,0." + new string('0', after), Plain) : Digits(value / by, ratio >= 1.06f ? 3 : 4);
         }
 
         /// <summary>A value with its unit behind it: "40.3 hours", "24.7 of 100", "82, where February 2020 was 100".</summary>

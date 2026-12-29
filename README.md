@@ -21,8 +21,8 @@ nearest. Out of it grow five branches, one for each question (*What stays the sa
 grows? What reaches what?*), along them the equations of fifteen kinds, and on their twigs those of **255 laws**, from the light cone
 to the odds that a firm is still there in ten years, as many as there is room for ("+18 more ›" leads to the rest). Every one has its formula and a function that runs, and all but four a number
 somebody measured, so that the card says how far off the law is ("It says 33,000. Measured 49,000. 33 in 100 too low."). The whiter an
-equation, the better it is proven; the ten that failed are the darkest. Nobody knows whether nature is built on E8: here it stands for all rules. Where the chain of causes runs along the clock, the formula of the law that brought a turning point about stands beside it, and in
-every view one quiet line says how many rules are at work there. On 162 of the cards one number can be turned (the mass of a star, the price of a
+equation, the better it is proven; the ten that failed are the darkest. Nobody knows whether nature is built on E8: here it stands for all rules. Where the chain of causes runs along the clock, the formula of the law that brought a turning point about stands beside it. The first minutes, the ages of
+people and 41 stops of the guided tour carry the law at work there too, one press from its card. And in every view one quiet line says how many rules are at work there. On 162 of the cards one number can be turned (the mass of a star, the price of a
 loan, how many share a wall): the curve answers at once. The book itself: [Tools/laws](Tools/laws/README.md); what it
 adds up to: [THEORY-4.md](Docs/theory/THEORY-4.md).
 
@@ -112,9 +112,10 @@ the richest hundredth it does not, and only for the number of people is it prove
 
 More pictures stand in the same row:
 
-* **Six months.** What runs, and what stands still? 148 lines that are counted today, from the longest task a machine finishes alone to the buyers of small
-  jobs, run into a head; what may come by 30 June 2027 leaves it as loose plates, with the middle and the room that holds 80 of 100. Beside them 59
-  questions that will be answered with yes or no. Each line is carried on by a law that was tried on its kind at six clocks before. All of it was
+* **Six months.** What machines do may double by June; jobs and electricity hardly move. 148 lines that are counted today, from the longest task a machine
+  finishes alone to the buyers of small jobs, run into a head; what may come by 30 June 2027 leaves it as loose plates, with the middle and the room that
+  holds 80 of 100. Beside them stand 59 questions that will be answered with yes or no, the robots as they are counted, with nothing foretold, and a calendar
+  of 78 days for which something is set. Each line is carried on by a law that was tried on its kind at six clocks before. All of it was
   locked before the new year and will be counted from July on ([RESULT.md](Tools/laws/now/RESULT.md)). The same as one page to open in a browser:
   [Docs/theory/six-months](Docs/theory/six-months/index.html).
 * **What holds.** Why do firms, states and persons win? 165 ideas that are praised, and how each did when somebody tested it: few are well tested, and some

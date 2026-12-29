@@ -34,9 +34,11 @@ What else was left on purpose stands at the end of [S33](../orders/S33-laws-one-
 
 ## Six months
 
-1. Upright only the first of the ten groups is whole at a glance; the others are reached by the row of words (seen).
+1. Upright a page shows as many lines of a group as there is room for; "7 of 20 · more ›" leads on (seen).
 2. A line whose range is wider than its picture is cut with a mark at the edge, and the card gives the number (seen).
 3. **Two numbers for one jump.** Where a line had just jumped, the middle holds half of the jump; what the whole jump would give stands beside it on the card. Which of the two was right is known in July 2027 at the latest: `python3 Tools/laws/now/settle.py`.
+4. **Robots are only counted.** No rule of ours was tried on counts that come once a year, so nothing is foretold of them (read; [S38](../orders/S38-the-answer-the-robots-and-the-dates.md), part 2). **Do:** once the yearly count for 2026 is out (autumn 2027), try the rules on it at old clocks as on the other kinds.
+5. The dates will be overtaken one by one from 29 December 2026 on; none is taken away by itself. `Tools/laws/now/dates.py` is not locked and can be brought up to date.
 
 ## What holds
 

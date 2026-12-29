@@ -31,7 +31,7 @@ Ability runs in months, money follows it, use takes years, and work as a whole d
 |---|---:|---:|---:|---|---|
 | Longest task a machine finishes, minutes | 275 | 2,416 | **4,600** | 2,416 to 21,420 | half; whole 8,757 |
 | What Google's machines read and write, trillion pieces of words a month | 1,698 | 3,200 | **6,713** | 3,200 to 39,640 | half; whole 14,080 |
-| Income of Anthropic, billion dollars a year | 8.9 | 81 | **154** | 81 to 746 | half; whole 292 |
+| Income of Anthropic, billion dollars a year | 8.9 | 81 | **154** | 81 to 747 | half; whole 292 |
 | Rides without a driver (Waymo), a week | 375,651 | 925,000 | **1,378,000** | 750,500 to 2,529,000 |  |
 | Income of OpenAI, billion dollars a year | 20.8 | 50 | **81.3** | 45.6 to 145 |  |
 | NVIDIA's sales to data centres, billion dollars a quarter | 58.6 | 108 | **161** | 99.1 to 262 |  |
@@ -51,7 +51,7 @@ Ability runs in months, money follows it, use takes years, and work as a whole d
 | Longest task it finishes surely, minutes | 136 | 1,321 | **2,723** | 1,321 to 14,680 | half; whole 5,616 |
 | Paid remote projects done well, of 100 | 3.75 | 52.9 | **69.7** | 52.9 to 91.6 | half; whole 82.5 |
 | Work at a computer screen, of 100 |  | 51.9 | **62.7** | 51.9 to 84.8 | half; whole 72.4 |
-| The hardest exam, of 100 | 38.3 | 66.3 | **77.9** | 66.3 to 87.3 |  |
+| The hardest exam, of 100 | 38.3 | 66.3 | **77.9** | 66.3 to 87.4 |  |
 | New games without a manual, of 100 |  | 86.6 | **97.3** | 86.6 to 99.8 | half; whole 99.5 |
 | Largest training run, calculations | 5.0·10^26 | 9.4·10^26 | **1.2·10^27** | 9.4·10^26 to 4.3·10^27 |  |
 | China's best behind America's, months | 8.4 | 8.2 | **8.2** | 2.87 to 13.5 |  |
@@ -62,13 +62,13 @@ Ability runs in months, money follows it, use takes years, and work as a whole d
 | Picture puzzles (ARC-AGI-2), of 100 | 54.2 | 95.8 | **97.7** | 95.8 to 99.5 | half; whole 98.8 |
 | Price of a solved puzzle, dollars |  | 0.075 | **0.0211** | 0.00216 to 0.075 | half; whole 0.00594 |
 | A made-up shop run for a year, dollars left | 5,478 | 16,840 | **29,540** | 16,840 to 67,560 |  |
-| Price of a deeper thought, dollars for a million pieces of words | 4.81 | 0.14 | **0.0659** | 0.011 to 0.14 | half; whole 0.0311 |
+| Price of a deeper thought, dollars for a million pieces of words | 4.81 | 0.14 | **0.066** | 0.011 to 0.14 | half; whole 0.0311 |
 
 ### Use
 
 | | A year ago | Now | 30 June 2027, in the middle | 80 of 100 | |
 |---|---:|---:|---:|---|---|
-| Large American firms that use AI, of 100 | 32.7 | 48.1 | **59** | 44.5 to 72.2 |  |
+| Large American firms that use AI, of 100 | 32.7 | 48.1 | **59.1** | 44.5 to 72.2 |  |
 | Americans who use AI at work daily, of 100 | 12.4 | 16 | **21.3** | 13.3 to 32.3 |  |
 | What passes through OpenRouter, trillion pieces of words a week | 6.83 | 250 | **651** | 250 to 4,702 | half; whole 1,695 |
 | What China's machines read and write, trillion pieces of words a day | 98.1 | 1,200 | **2,282** | 1,200 to 12,200 | half; whole 4,340 |
@@ -81,21 +81,21 @@ Ability runs in months, money follows it, use takes years, and work as a whole d
 | Workers who use AI daily, second survey, of 100 | 12.2 | 9.69 | **8.68** | 6.25 to 11.9 |  |
 | New songs made by a machine, of 100 | 36.9 | 50 | **61.1** | 50 to 83.9 | half; whole 71.2 |
 | People who pay for ChatGPT, million | 45.2 | 100 | **149** | 83 to 266 |  |
-| People on AI apps in China each month, million | 338 | 546 | **774** | 499 to 1,202 |  |
+| People on AI apps in China each month, million | 338 | 546 | **775** | 499 to 1,202 |  |
 | American firms that pay for AI, of 100 | 44.4 | 57.8 | **63.9** | 55.8 to 71.3 |  |
 | Firms that pay OpenAI, of 100 | 40.9 | 40.6 | **40.5** | 35.1 to 46 |  |
-| Firms that pay Anthropic, of 100 | 17.6 | 45.5 | **62** | 36.6 to 82.2 |  |
+| Firms that pay Anthropic, of 100 | 17.6 | 45.6 | **62** | 36.6 to 82.2 |  |
 
 ### Wheels
 
 | | A year ago | Now | 30 June 2027, in the middle | 80 of 100 | |
 |---|---:|---:|---:|---|---|
 | Lorry miles without a driver, miles in all | 191,726 | 500,000 | **1,369,000** | 500,000 to 6,260,000 |  |
-| Miles without a driver (Waymo), million miles in all | 169 | 420 | **630** | 420 to 1,155 |  |
+| Miles without a driver (Waymo), million miles in all | 169 | 420 | **631** | 420 to 1,155 |  |
 | Cars without a driver (Pony.ai), cars | 1,070 | 2,768 | **5,713** | 2,549 to 12,800 |  |
 | Lorries without a driver (Kodiak), lorries | 19.6 | 37 | **79.4** | 29.4 to 214 |  |
 | Parcels brought by drones (Walmart), parcels in all | 446,533 | 2,000,000 | **3,186,000** | 2,000,000 to 11,840,000 | half; whole 5,074,000 |
-| Owners who pay for Tesla's driving, million | 1.1 | 1.74 | **2.35** | 1.57 to 3.5 |  |
+| Owners who pay for Tesla's driving, million | 1.1 | 1.74 | **2.35** | 1.58 to 3.51 |  |
 | New cars on batteries, China, of 100 | 52.4 | 66.4 | **72** | 62.3 to 80.1 |  |
 | New cars on batteries, Europe, of 100 | 17.4 | 24.2 | **28.4** | 22.2 to 35.5 |  |
 | New cars on batteries, America, of 100 | 5.92 | 6.4 | **4.75** | 2.84 to 7.84 |  |
@@ -106,7 +106,7 @@ Ability runs in months, money follows it, use takes years, and work as a whole d
 |---|---:|---:|---:|---|---|
 | Out of work in America, of 100 | 4.41 | 4 | **4** | 3.63 to 4.37 |  |
 | Out of work at 20 to 24, of 100 | 8.21 | 7.7 | **7.7** | 6.62 to 8.78 |  |
-| Out of work fresh from college, of 100 | 5.6 | 5.23 | **5.23** | 4.81 to 5.64 |  |
+| Out of work fresh from college, of 100 | 5.6 | 5.23 | **5.23** | 4.81 to 5.65 |  |
 | Jobs in law, thousand people | 1,231 | 1,253 | **1,265** | 1,253 to 1,277 | by a hair; half 1,259 |
 | Jobs in accounting, thousand people | 1,130 | 1,130 | **1,128** | 1,109 to 1,147 |  |
 | Adverts for software makers, where February 2020 was 100 | 67.1 | 82.4 | **73.8** | 60.1 to 90.7 |  |
@@ -137,10 +137,10 @@ Ability runs in months, money follows it, use takes years, and work as a whole d
 | | A year ago | Now | 30 June 2027, in the middle | 80 of 100 | |
 |---|---:|---:|---:|---|---|
 | What the four builders owe, billion dollars | 213 | 425 | **780** | 421 to 1,445 | by a hair; half 576 |
-| Venture money into AI, billion dollars a quarter | 55.6 | 102 | **164** | 39.5 to 684 |  |
+| Venture money into AI, billion dollars a quarter | 55.6 | 102 | **165** | 39.5 to 684 |  |
 | AI's part of venture money, of 100 | 64.4 | 64 | **73.2** | 41.5 to 91.3 |  |
 | Google Cloud's sales, billion dollars a quarter | 17.6 | 30.7 | **37.7** | 30.7 to 69.7 | half; whole 46.4 |
-| Growth of Microsoft's cloud, per cent a year | 39 | 48 | **48** | 39.5 to 56.5 |  |
+| Growth of Microsoft's cloud, per cent a year | 39 | 48 | **48** | 39.6 to 56.5 |  |
 | Growth of Amazon's cloud, per cent a year | 23.5 | 39.3 | **39.3** | 25.8 to 52.8 |  |
 | Growth of Google's cloud, per cent a year | 47.5 | 103 | **103** | 62.4 to 144 |  |
 | Work ordered at Microsoft, billion dollars | 616 | 677 | **931** | 592 to 1,466 |  |
@@ -148,7 +148,7 @@ Ability runs in months, money follows it, use takes years, and work as a whole d
 | Work ordered at Google, billion dollars | 239 | 568 | **1,199** | 557 to 2,582 | by a hair; half 825 |
 | Work ordered at Amazon, billion dollars | 242 | 578 | **1,074** | 567 to 2,034 | by a hair; half 788 |
 | Venture money, all, billion dollars a quarter | 112 | 159 | **212** | 86.6 to 520 |  |
-| Anthropic's sales, by the quarter, billion dollars a quarter | 2.01 | 17 | **35.2** | 17 to 210 | half; whole 73.3 |
+| Anthropic's sales, by the quarter, billion dollars a quarter | 2.01 | 17 | **35.3** | 17 to 210 | half; whole 73.3 |
 | What Anthropic pays for computing, billion dollars a quarter | 2.91 | 9.86 | **15.6** | 9.86 to 61.6 | half; whole 24.7 |
 | Part of their cash the four builders spend, of 100 | 66.1 | 115 | **166** | 111 to 250 | by a hair; half 138 |
 | What Oracle owes, billion dollars | 116 | 135 | **150** | 114 to 196 |  |
@@ -168,17 +168,17 @@ Ability runs in months, money follows it, use takes years, and work as a whole d
 | Orders for turbines (GE Vernova), billion dollars | 150 | 197 | **245** | 184 to 325 |  |
 | Power of the large AI halls, gigawatts | 6.93 | 16.5 | **24.3** | 16.5 to 56.1 |  |
 | Thinking chips delivered, million H100 chips' worth a quarter | 4.39 | 6.33 | **11** | 5.33 to 22.9 |  |
-| SpaceX builds, billion dollars a quarter | 6.85 | 19.6 | **36.1** | 16.1 to 80.8 |  |
+| SpaceX builds, billion dollars a quarter | 6.85 | 19.6 | **36.1** | 16.1 to 80.9 |  |
 | New orders for turbines, billion dollars a quarter | 21.9 | 29.3 | **44** | 25.4 to 76.3 |  |
 | AMD's sales to data centres, billion dollars a quarter | 5.38 | 8.55 | **12.8** | 7.47 to 21.9 |  |
-| Memory chips, all makers, billion dollars a quarter | 53.1 | 193 | **302** | 193 to 980 | half; whole 472 |
-| Profit of SK hynix, trillion won a quarter | 18.9 | 83.3 | **104** | 83.3 to 160 | half; whole 125 |
-| Amazon builds, billion dollars a quarter | 39.4 | 77.3 | **122** | 73.2 to 205 |  |
+| Memory chips, all makers, billion dollars a quarter | 53.1 | 193 | **302** | 193 to 980 | half; whole 473 |
+| Profit of SK hynix, trillion won a quarter | 18.9 | 83.3 | **104** | 83.3 to 161 | half; whole 125 |
+| Amazon builds, billion dollars a quarter | 39.4 | 77.3 | **123** | 73.2 to 205 |  |
 | Google builds, billion dollars a quarter | 27.7 | 51.4 | **80.2** | 49.6 to 130 | by a hair; half 64.2 |
 | Microsoft builds, billion dollars a quarter | 29.5 | 39.4 | **48.4** | 39.4 to 87 | half; whole 59.5 |
 | Meta builds, billion dollars a quarter | 22 | 34.9 | **49.2** | 25.6 to 94.8 |  |
 | Oracle builds, billion dollars a quarter | 13.8 | 30.8 | **48.3** | 21 to 111 |  |
-| New solar power in China, gigawatts a year |  | 182 | **137** | 78.5 to 238 |  |
+| New solar power in China, gigawatts a year |  | 182 | **137** | 78.6 to 238 |  |
 
 ### States
 
@@ -193,7 +193,7 @@ Ability runs in months, money follows it, use takes years, and work as a whole d
 | The euro lands' interest, per cent | 2 | 2.75 | **2.75** | 1.73 to 3.77 |  |
 | Japan's interest, per cent | 0.726 | 1.5 | **1.5** | 0.994 to 2.01 |  |
 | American tariffs, as paid, dollars on each 100 of imports | 10.6 | 6.7 | **6.7** | 0 to 14.2 |  |
-| America buys from China, billion dollars a year | 310 | 290 | **265** | 186 to 376 |  |
+| America buys from China, billion dollars a year | 310 | 290 | **265** | 187 to 376 |  |
 | America's debt, trillion dollars | 38.5 | 40.8 | **41.9** | 40.8 to 45 |  |
 | Interest America pays, billion dollars a year | 998 | 1,083 | **1,131** | 1,010 to 1,266 |  |
 
@@ -208,7 +208,7 @@ Ability runs in months, money follows it, use takes years, and work as a whole d
 | An ounce of gold, dollars | 4,287 | 3,647 | **3,647** | 2,740 to 4,854 |  |
 | A tonne of copper, dollars | 11,687 | 12,030 | **12,030** | 9,515 to 15,200 |  |
 | Gas in Europe, dollars for a million units | 9.57 | 28.4 | **28.4** | 17.9 to 45.1 |  |
-| Food on the world market, where 2010 was 100 | 109 | 118 | **118** | 106 to 131 |  |
+| Food on the world market, where 2010 was 100 | 109 | 118 | **118** | 107 to 131 |  |
 | A bitcoin, dollars |  | 49,240 | **49,240** | 32,630 to 74,300 |  |
 | American gas, dollars for a million units | 4.2 | 3.44 | **3.44** | 2.41 to 4.93 |  |
 | The dollar against all others, points | 120 | 123 | **123** | 116 to 130 |  |

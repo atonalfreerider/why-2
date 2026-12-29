@@ -213,8 +213,9 @@
       "title": "Our galaxy, the Milky Way",
       "text": "One of those galaxies became ours. From about 13.6 billion years ago the Milky Way grew by merging with smaller galaxies, and generation after generation of its stars lived and died, enriching its gas with the carbon, oxygen and iron that would one day build the Sun, the Earth and you.",
       "focus": "cosmos",
+      "side": "bottom left",
       "hide": ["epoch:milky_way_forms"],
-      "tall": {"down": 0.03},
+      "tall": {"down": -0.03},
       "anchor": "matter:milky_way",
       "highlight": [
         "epoch:milky_way_forms",
@@ -232,6 +233,7 @@
       "title": "A cloud collapses",
       "text": "4.6 billion years ago, a cold cloud of gas and dust in the Milky Way's disk, enriched by all those earlier stars, collapsed under its own gravity. Most of it fell inward to form the Sun, and the rest flattened into a spinning disk where the planets would grow.",
       "focus": "stars",
+      "side": "bottom left",
       "anchor": "matter:solar_nebula",
       "highlight": [
         "epoch:solar_nebula_collapse"
@@ -247,6 +249,7 @@
       "title": "The Sun and its planets",
       "text": "The Sun ignited and now holds 99.86% of the solar system's mass; it has shone steadily for over 4.5 billion years and powers nearly all life on Earth. The leftover disk built Jupiter and the other planets, which split off here onto their own outer tracks.",
       "focus": "stars",
+      "side": "bottom left",
       "anchor": "matter:sun",
       "highlight": [
         "epoch:solar_system_forms",
@@ -263,6 +266,8 @@
       "title": "Earth takes shape",
       "text": "In that disk, about 4.54 billion years ago, colliding planetesimals built the Earth, at just the right distance from the Sun for liquid water. It melted and separated into an iron core and a rocky mantle, and the churning core would later power a magnetic field that shields the air and oceans.",
       "focus": "earth",
+      "side": "bottom left",
+      "tall": {"down": -0.04},
       "anchor": "matter:earth",
       "highlight": [
         "epoch:earth_accretion"

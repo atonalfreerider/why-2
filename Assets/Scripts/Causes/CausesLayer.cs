@@ -266,14 +266,15 @@ namespace Why.Causes
             warpVersion = GraphWarp.Version;
             camVersion = rig.Version;
             screenVersion = ScreenLayout.Version;
-            // the names beside our line keep off what stands there: looked for again once that and the picture rest
+            // the names beside our line keep off what stands there: looked for again once that and the picture rest (a picture pulled
+            // down and up again has its names again)
             if (moved || iconsVersion != MatterBodiesLayer.Version) restsAt = GraphTime.Now + 0.25f;
             iconsVersion = MatterBodiesLayer.Version;
             if (restsAt > 0 && GraphTime.Now >= restsAt && !rig.Flying)
             {
                 restsAt = 0;
                 dirty = true; // (the first light of the green line waits for it)
-                labelsDirty |= upright || turned;
+                labelsDirty |= turned || GraphWarp.Current.Unroll > 0.5f;
                 turned = false;
             }
 

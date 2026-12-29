@@ -57,7 +57,7 @@ namespace Why.Economy.UI
             Add("Next year",()=>{Bring(false);Step();}); Add("Play / pause",()=>{playing=!playing;if(playing)Bring(false);}); Add("Reset",Reset);
             Add("Sellers push +",Pressure);
             Add("Sources",()=>dataBasis=!dataBasis);
-            toggle=UiFactory.Button(panel,"Inspect","What if?  ›",12,()=>{expanded=!expanded;if(expanded)HillExplorer.Instance?.Fold();});
+            toggle=UiFactory.Button(panel,"Inspect","What if?  ›",12,()=>{expanded=!expanded;if(expanded){HillExplorer.Instance?.Fold();YouPanel.Fold();}});
             var tr=(RectTransform)toggle.transform;tr.anchorMin=tr.anchorMax=new Vector2(1,1);tr.pivot=new Vector2(1,1);
             tr.anchoredPosition=new Vector2(-8,-8);tr.sizeDelta=new Vector2(116,23);
         }

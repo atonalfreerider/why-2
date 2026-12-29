@@ -39,6 +39,9 @@ namespace Why.Economy.UI
         HudBlocks hud;
         /// <summary>Upright the panel is folded to one sentence until the steppers or the reading are asked for.</summary>
         bool more, change;
+        /// <summary>Folds the sheet to its sentence ("What if?" opened: upright the two would stand over each other).</summary>
+        public static void Fold() => foldRequested = true;
+        static bool foldRequested;
         /// <summary>The inputs' width, the height of the rows above the reading and the folded panel's height, in the panel's
         /// own units.</summary>
         const float InputsWidth = 390, ReadingTop = 272, FoldedHigh = 100;
@@ -95,10 +98,10 @@ namespace Why.Economy.UI
             scroll.viewport = window; scroll.content = reading.rectTransform; scroll.horizontal = false;
             scroll.scrollSensitivity = 30; scroll.movementType = ScrollRect.MovementType.Clamped;
             median = UiFactory.Button(panel, "Median", "Start from the median household", 11, Seed);
-            unfold = UiFactory.Button(panel, "Unfold", "", 11, () => { more = !more; change = false; });
+            unfold = UiFactory.Button(panel, "Unfold", "", 11, () => { more = !more; change = false; if (more) HillControls.Fold(); });
             unfoldLabel = unfold.GetComponentInChildren<TextMeshProUGUI>();
             household = Text("Household", 13, 12, 36, 396, 20);
-            edit = UiFactory.Button(panel, "Change", "", 13, () => change = !change);
+            edit = UiFactory.Button(panel, "Change", "", 13, () => { change = !change; if (change) HillControls.Fold(); });
             editLabel = edit.GetComponentInChildren<TextMeshProUGUI>();
         }
 
@@ -116,7 +119,7 @@ namespace Why.Economy.UI
             if (!root || !root.IsLoaded) return;
             bool show = LandView.PresetId == "you";   // also during the tour: its "you" stop asks the viewer to use it
             panel.gameObject.SetActive(show);
-            if (!show) { more = change = false; return; }
+            if (foldRequested || !show) { more = change = foldRequested = false; if (!show) return; }
             var r = YouState.Reading;
             if (!seeded && r != null && !YouState.Entered) Seed();
             Vector2 canvas = UiFactory.CanvasSize;

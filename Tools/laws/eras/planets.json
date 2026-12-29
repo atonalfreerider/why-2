@@ -1038,7 +1038,7 @@
    ],
    "hands_on": [],
    "check": {
-    "question": "By what activation energy does the whole Earth's rock weathering speed up with warmth?",
+    "question": "How strongly does the weathering of the Earth's rocks speed up with warmth? (as an energy barrier)",
     "measured": 22.0,
     "error": 0,
     "unit": "kJ/mol",

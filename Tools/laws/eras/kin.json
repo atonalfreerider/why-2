@@ -119,7 +119,7 @@
    "why_grade": "Workers do tilt the young toward females where their kinship says so, but by about two to one on average, not three. As a reason why workers exist at all, three quarters kinship is no longer thought enough.",
    "tex": "\\frac{F}{M} = \\frac{3/4}{1/4} = 3",
    "line": "females : males = 3 : 1",
-   "says": "In ants, bees and wasps a full sister shares 3/4 of a worker's genes by descent, a brother only 1/4.",
+   "says": "An ant queen lays, sisters work, males only mate: a sister shares 3/4 of a worker's genes, a brother 1/4.",
    "symbols": [
     [
      "F",
@@ -196,7 +196,7 @@
    "why_grade": "Bodies often do lie near lines and triangles between a few extremes. The statistics used to find such shapes give false hits often, and relatedness between species can make them; the tasks at the corners are not always shown.",
    "tex": "v = \\sum_i w_i a_i, \\quad w_i \\ge 0, \\quad \\sum_i w_i = 1",
    "line": "design = mix of the best design for each task",
-   "says": "If a body must do two or three jobs, the best bodies lie on a line or triangle between the specialists.",
+   "says": "If a body must do two or three jobs, the best lie between the specialists: in an ant nest, between its castes.",
    "symbols": [
     [
      "v",

@@ -664,7 +664,7 @@
     "predator-prey-mass"
    ],
    "check": {
-    "question": "Across all life with a cell nucleus, with what power of body weight does abundance change?",
+    "question": "How fast do living things get rarer as they get bigger? (the power of body weight, all life with a cell nucleus)",
     "measured": -0.95,
     "error": 0.008,
     "unit": "power",
@@ -762,7 +762,7 @@
     "pace-of-life"
    ],
    "check": {
-    "question": "What energy barrier does the middle one of many measured warmth responses show?",
+    "question": "How strongly does living speed up with warmth, in the middle one of many measurements? (as an energy barrier)",
     "measured": 0.55,
     "error": 0,
     "unit": "eV",

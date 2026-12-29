@@ -263,7 +263,7 @@
     "neuron-count"
    ],
    "check": {
-    "question": "White matter grows as what power of grey matter, across 59 mammals?",
+    "question": "How fast does a brain's wiring grow with its grey matter? (the power, across 59 mammals)",
     "measured": 1.23,
     "error": 0.01,
     "unit": "power",
@@ -811,7 +811,7 @@
     "signal-detection"
    ],
    "check": {
-    "question": "With what power does the rods' smallest visible step rise with background light (tiny, brief spots)?",
+    "question": "How much stronger must a faint spot be to be seen as the light around it grows? (the power of the curve)",
     "measured": 0.56,
     "error": 0.04,
     "unit": "power",
@@ -889,7 +889,7 @@
     "signal-detection"
    ],
    "check": {
-    "question": "What share must a tone gain to be noticed at 80 dB above the faintest heard, the share at 40 dB being known?",
+    "question": "How much louder must a loud tone become before one notices, foretold from a quiet one?",
     "measured": 0.123,
     "error": 0,
     "unit": "share",
@@ -1325,7 +1325,7 @@
     "lotka-volterra"
    ],
    "check": {
-    "question": "What gain do attacking peregrine falcons steer with (median of 42 attacks)?",
+    "question": "How sharply does an attacking falcon turn with its prey? (for each turn of its line of sight, the middle of 42 attacks)",
     "measured": 2.6,
     "error": 0.24,
     "unit": "none",

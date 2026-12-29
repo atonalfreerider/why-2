@@ -473,7 +473,7 @@
    ],
    "hands_on": [],
    "check": {
-    "question": "How much work, in units of kT, does the slow erasure of one bit need at least?",
+    "question": "How much heat does it cost at the very least to wipe out one bit slowly? (in units of kT)",
     "measured": 0.71,
     "error": 0.03,
     "unit": "kT per erased bit",

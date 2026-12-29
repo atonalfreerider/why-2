@@ -22,6 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import check  # noqa: E402
 import core  # noqa: E402
+import along  # noqa: E402
 import links  # noqa: E402
 import plan  # noqa: E402
 import plates  # noqa: E402
@@ -733,7 +734,11 @@ def build():
         views=shown.VIEWS,
         times=shown.TIMES,
         steps=steps,
-        causes=[s for s in steps if s in links.OF_THE_CAUSE])
+        causes=[s for s in steps if s in links.OF_THE_CAUSE],
+        # along the story: the law at work at each stop of the guided tour, at each of the first moments, and over the ages of people
+        # (view -> [turning point, law], the most telling first, no law twice in one view)
+        **{k: {a: b for a, b in v.items()} for k, v in along.standing().items() if k != "over"},
+        over={view: [r for n, r in enumerate(rows) if r[1] not in {x[1] for x in rows[:n]}] for view, rows in along.standing()["over"].items()})
 
 
 def main():

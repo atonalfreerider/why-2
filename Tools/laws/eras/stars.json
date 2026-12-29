@@ -638,7 +638,7 @@
     "cosmic-star-history"
    ],
    "check": {
-    "question": "With what power do the newborn stars from 15 to 200 Suns in the 30 Doradus nursery thin out?",
+    "question": "How fast do stars get rarer with weight in a nursery of giants, 30 Doradus? (the power of the curve)",
     "measured": 1.9,
     "error": 0.32,
     "unit": "exponent",

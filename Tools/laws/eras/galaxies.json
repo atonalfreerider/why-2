@@ -650,7 +650,7 @@
     "cosmic-star-history"
    ],
    "check": {
-    "question": "How many solar masses of stars form in a billion years on a square parsec of disc near the Sun?",
+    "question": "How much weight in new stars forms near the Sun in a billion years, on each square of 3.26 by 3.26 light-years?",
     "measured": 2.4,
     "error": 0,
     "unit": "solar masses per pc² per billion years",
@@ -735,7 +735,7 @@
     "how-many-others"
    ],
    "check": {
-    "question": "How many solar masses of stars formed per year in a cubic megaparsec about 300 million years after the start?",
+    "question": "How much weight in new stars formed each year in a cube 3.26 million light-years wide, 300 million years after the start?",
     "measured": 0.000296,
     "error": 0.00011,
     "unit": "solar masses per year per Mpc³",

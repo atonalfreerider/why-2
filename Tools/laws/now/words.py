@@ -6,7 +6,48 @@ prices are grey). The first of a group stand first. A sentence stands on the car
 A unit that begins with a comma is said after "now": "82 now, where February 2020 was 100".
 """
 PIECE = "A piece is about three quarters of an English word."
-GROUPS = ["Machines", "Use", "Money", "Building", "Work", "Wheels", "States", "Prices"]
+GROUPS = ["Machines", "Use", "Robots", "Wheels", "Work", "Money", "Building", "States", "Prices"]
+
+# Lines that are counted and of which nothing is foretold: the machines that do the work of hands. They came in after the lock, so they carry no
+# forecast; the same tuple as in W. Their data are those of data/P3.json.
+COUNTED = {
+    "robots_stock_world": ("Robots at work in factories", "Robots", "matter", "thousand", "Industrial robots at work in the whole world at the end of a year. They grow by 9 to 16 of 100 a year, and the new machines that think have not bent this line yet."),
+    "robots_world": ("New factory robots, the world", "Robots", "matter", "thousand a year", ""),
+    "robots_china": ("New factory robots, China", "Robots", "matter", "thousand a year", "Of 100 new robots in the world 59 go to China."),
+    "robots_us": ("New factory robots, America", "Robots", "matter", "thousand a year", "No more than in 2018."),
+    "humanoids_half": ("Robots shaped like people", "Robots", "matter", "sold in half a year", "As IDC counts them. Of those of early 2026 about 69 of 100 went to research, to shows and to the gathering of data, says Counterpoint."),
+    "agibot_made": ("Built by the largest maker, AGIBOT", "Robots", "matter", "robots in all", "Built, not sold or at work; some run on wheels. About 5,000 more each quarter: steady, not faster and faster."),
+    "humanoid_cheapest": ("The cheapest one shaped like a person", "Robots", "money", "yuan", "The list price of a new robot on two legs. The last one is as small as a child, so the prices are not quite of the same thing."),
+    "amazon_robots": ("Robots at Amazon", "Robots", "matter", "robots", "As the firm tells it, always as \"more than\". What it counts as a robot has changed."),
+    "waymo_fleet": ("Cars without a driver (Waymo)", "Wheels", "matter", "cars", "As the firm tells it, mostly as \"more than\". Each gives about 19 paid rides a day."),
+    "zipline": ("Parcels flown by Zipline", "Wheels", "matter", "parcels in all", "One lands every 15 seconds, the firm says."),
+}
+
+# What each page of "Six months" says at its top, and grey under it. The numbers in them are checked against the lines by export.py:
+# (line, "now" | "middle" | "times" | "year", from, to): what is written must lie between the two.
+TITLES = {
+    "At a glance": ("What machines do may double by June.", "Jobs and electricity hardly move. Today is 1 for each. Solid: counted. Thin: not counted. Loose: what may come by 30 June 2027.",
+                    [("metr-50-nov", "times", 1.8, 2.2), ("tokens-google", "times", 1.8, 2.2), ("jobs_computer_services", "times", .97, 1.03), ("us-electricity-generation", "times", .97, 1.03)]),
+    "Machines": ("A task of 40 hours today, of 77 by June.", "The hardest work a machine gets right half of the time, by how long a person needs for it.",
+                 [("metr-50-nov", "now", 2370, 2430), ("metr-50-nov", "middle", 4590, 4650)]),
+    "Use": ("Machines get twice as much to do. Firms follow slowly.", "What Google's machines read and write: 2.1 times as much by June. American firms that use AI: 25 of 100 today, 29 then.",
+            [("tokens-google", "times", 2.05, 2.15), ("us_firms_ai_now", "now", 24.5, 25.5), ("us_firms_ai_now", "middle", 28.5, 29.5)]),
+    "Robots": ("Factory robots grow steadily. Those shaped like people have only begun.", "Five million stand in factories, 9 of 100 more than a year before. Only what was counted is shown here; nothing is foretold.",
+               [("robots_stock_world", "now", 4900, 5100), ("robots_stock_world", "year", 1.085, 1.095)]),
+    "Wheels": ("Half as many rides again without a driver.", "Waymo: 925,000 a week today, nearly 1.4 million by June, if it goes on a little more slowly each month.",
+               [("waymo_weekly", "now", 924000, 926000), ("waymo_weekly", "middle", 1350000, 1400000), ("waymo_weekly", "times", 1.45, 1.55)]),
+    "Work": ("Jobs stay. The small ones sold on the web fade.", "Out of work in America: 4 of 100, today and by June. Buyers on Fiverr: 2.4 million today, 2.1 then.",
+             [("unemp_all", "now", 3.95, 4.05), ("unemp_all", "middle", 3.95, 4.05), ("fiverr_buyers", "now", 2350, 2450), ("fiverr_buyers", "middle", 2050, 2150)]),
+    "Money": ("Income nearly doubles, and so do the debts.", "Anthropic: 81 billion dollars a year today, 154 by June. What the four builders owe: 425 billion today, 780 then.",
+              [("rev-anthropic", "now", 80.5, 81.5), ("rev-anthropic", "middle", 153.5, 154.5), ("debt-big4", "now", 424.5, 425.5), ("debt-big4", "middle", 775, 785)]),
+    "Building": ("Half as much again is built. Electricity hardly grows.", "The four builders: 203 billion dollars a quarter today, 311 by June. Electricity made in America: 2 of 100 more.",
+                 [("capex-four", "now", 202.5, 203.5), ("capex-four", "middle", 310.5, 311.5), ("us-electricity-generation", "times", 1.012, 1.024)]),
+    "States": ("Growth and interest: our guess is that they stay.", "America grows by 2.3 per cent a year, China by 4.5. For such numbers we know no better guess than today's.",
+               [("gdp_us", "now", 2.25, 2.35), ("gdp_us", "times", .999, 1.001), ("gdp_cn", "now", 4.45, 4.55), ("rate_fed", "times", .999, 1.001)]),
+    "Prices": ("For a price we know no better guess than today's.", "What is loose shows how far a price usually runs in half a year.", []),
+    "Dates": ("What is set for which day.", "Each plate is a day until the end of June. Tight: the day is fixed. Loose: expected or promised. Blue: rules, votes and models. Red: machines and plants. Grey: money.", []),
+    "Yes or no": ("Yes or no by the end of June.", "Each plate is a question, set over the chance that it comes true. Blue: mind. Red: matter. Grey: money.", []),
+}
 W = {
     # what machines can do
     "metr-50-nov": ("Longest task a machine finishes", "Machines", "mind", "minutes", "How long a person needs for the hardest work that a machine gets right half of the time."),

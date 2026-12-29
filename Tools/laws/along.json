@@ -1,0 +1,2143 @@
+{
+ "note": "law: chosen by hand; whole: Jev's probability that the law describes a main thing told there; part: that what it describes was at work there (28 December 2026); others: the same two for three laws drawn by chance, asked in the same breath",
+ "least": 0.5,
+ "places": [
+  {
+   "at": "tour big_bang",
+   "law": "inflation",
+   "whole": 0.9,
+   "part": 0.95,
+   "others": {
+    "recombination": [
+     0.44,
+     0.89
+    ],
+    "disk-spin": [
+     0.03,
+     0.1
+    ],
+    "dirac-qed": [
+     0.06,
+     0.79
+    ]
+   }
+  },
+  {
+   "at": "tour one_in_a_billion",
+   "law": "nuclear-binding",
+   "whole": 0.21,
+   "part": 0.82,
+   "others": {
+    "planck-radiation": [
+     0.06,
+     0.28
+    ],
+    "rock-thermostat": [
+     0.02,
+     0.01
+    ],
+    "confinement": [
+     0.29,
+     0.72
+    ]
+   }
+  },
+  {
+   "at": "tour first_light",
+   "law": "recombination",
+   "whole": 0.92,
+   "part": 0.97,
+   "others": {
+    "hubble-lemaitre": [
+     0.1,
+     0.48
+    ],
+    "horizon-entropy": [
+     0.03,
+     0.07
+    ],
+    "moon-tides": [
+     0.02,
+     0.03
+    ]
+   }
+  },
+  {
+   "at": "tour first_stars",
+   "law": "jeans-mass",
+   "whole": 0.6,
+   "part": 0.91,
+   "others": {
+    "friedmann": [
+     0.06,
+     0.54
+    ],
+    "redshift-temperature": [
+     0.05,
+     0.59
+    ],
+    "horizon-entropy": [
+     0.02,
+     0.06
+    ]
+   }
+  },
+  {
+   "at": "tour galaxies_split",
+   "law": "friedmann",
+   "whole": 0.73,
+   "part": 0.95,
+   "others": {
+    "star-formation-law": [
+     0.06,
+     0.28
+    ],
+    "atom-size": [
+     0.03,
+     0.08
+    ],
+    "star-numbers": [
+     0.04,
+     0.21
+    ]
+   }
+  },
+  {
+   "at": "tour milky_way",
+   "law": "structure-growth",
+   "whole": 0.37,
+   "part": 0.78,
+   "others": {
+    "coulomb": [
+     0.05,
+     0.76
+    ],
+    "free-fall": [
+     0.08,
+     0.66
+    ],
+    "virial": [
+     0.04,
+     0.53
+    ]
+   }
+  },
+  {
+   "at": "tour solar_nebula",
+   "law": "cloud-collapse",
+   "whole": 0.84,
+   "part": 0.94,
+   "others": {
+    "entropy": [
+     0.11,
+     0.5
+    ],
+    "light-through": [
+     0.02,
+     0.07
+    ],
+    "impact-rate": [
+     0.03,
+     0.12
+    ]
+   }
+  },
+  {
+   "at": "tour sun_planets",
+   "law": "fusion-energy",
+   "whole": 0.72,
+   "part": 0.96,
+   "others": {
+    "mass-luminosity": [
+     0.19,
+     0.42
+    ],
+    "inflation": [
+     0.02,
+     0.16
+    ],
+    "sea-floor": [
+     0.01,
+     0.02
+    ]
+   }
+  },
+  {
+   "at": "tour earth_forms",
+   "law": "planet-temperature",
+   "whole": 0.23,
+   "part": 0.62,
+   "others": {
+    "light-through": [
+     0.04,
+     0.08
+    ],
+    "snow-line": [
+     0.29,
+     0.47
+    ],
+    "kepler-newton": [
+     0.06,
+     0.24
+    ]
+   }
+  },
+  {
+   "at": "tour moon",
+   "law": "moon-tides",
+   "whole": 0.18,
+   "part": 0.63,
+   "others": {
+    "time-temperature": [
+     0.02,
+     0.06
+    ],
+    "gamow-tunnel": [
+     0.01,
+     0.04
+    ],
+    "air-escape": [
+     0.04,
+     0.11
+    ]
+   }
+  },
+  {
+   "at": "tour origin_of_life",
+   "law": "cell-doubling",
+   "whole": 0.27,
+   "part": 0.76,
+   "others": {
+    "division-of-labour": [
+     0.04,
+     0.07
+    ],
+    "turing-pattern": [
+     0.02,
+     0.07
+    ],
+    "endosymbiosis-energy": [
+     0.05,
+     0.17
+    ]
+   }
+  },
+  {
+   "at": "tour tree_of_life",
+   "law": "molecular-clock",
+   "whole": 0.09,
+   "part": 0.53,
+   "others": {
+    "homeostasis": [
+     0.04,
+     0.11
+    ],
+    "rank-order": [
+     0.22,
+     0.41
+    ],
+    "division-of-labour": [
+     0.1,
+     0.28
+    ]
+   }
+  },
+  {
+   "at": "tour photosynthesis",
+   "law": "monod",
+   "whole": 0.1,
+   "part": 0.33,
+   "others": {
+    "cue-combination": [
+     0.01,
+     0.02
+    ],
+    "clone-cooperation": [
+     0.03,
+     0.1
+    ],
+    "diffusion-time": [
+     0.03,
+     0.25
+    ]
+   },
+   "second": {
+    "law": "selection-step",
+    "whole": 0.12,
+    "part": 0.59,
+    "others": {
+     "clone-cooperation": [
+      0.04,
+      0.12
+     ],
+     "trophic-tenth": [
+      0.03,
+      0.12
+     ],
+     "square-cube": [
+      0.02,
+      0.02
+     ]
+    }
+   }
+  },
+  {
+   "at": "tour great_oxidation",
+   "law": "stock-and-flow",
+   "whole": 0.14,
+   "part": 0.65,
+   "others": {
+    "gas-cooling": [
+     0.01,
+     0.01
+    ],
+    "greenhouse": [
+     0.03,
+     0.06
+    ],
+    "mass-luminosity": [
+     0.02,
+     0.03
+    ]
+   }
+  },
+  {
+   "at": "tour eukaryotes",
+   "law": "endosymbiosis-energy",
+   "whole": 0.85,
+   "part": 0.92,
+   "others": {
+    "epidemic": [
+     0.02,
+     0.02
+    ],
+    "caste-pareto": [
+     0.03,
+     0.08
+    ],
+    "pursuit": [
+     0.01,
+     0.01
+    ]
+   }
+  },
+  {
+   "at": "tour multicellular",
+   "law": "shared-walls",
+   "whole": 0.26,
+   "part": 0.69,
+   "others": {
+    "cue-combination": [
+     0.02,
+     0.03
+    ],
+    "functional-response": [
+     0.02,
+     0.02
+    ],
+    "pursuit": [
+     0.01,
+     0.02
+    ]
+   }
+  },
+  {
+   "at": "tour cambrian",
+   "law": "lotka-volterra",
+   "whole": 0.4,
+   "part": 0.84,
+   "others": {
+    "cell-packing": [
+     0.03,
+     0.51
+    ],
+    "michaelis-menten": [
+     0.03,
+     0.37
+    ],
+    "predator-prey-mass": [
+     0.08,
+     0.58
+    ]
+   }
+  },
+  {
+   "at": "tour vertebrates",
+   "law": "short-wires",
+   "whole": 0.49,
+   "part": 0.85,
+   "others": {
+    "reward-learning": [
+     0.03,
+     0.14
+    ],
+    "clone-cooperation": [
+     0.08,
+     0.52
+    ],
+    "weber-fechner": [
+     0.06,
+     0.19
+    ]
+   }
+  },
+  {
+   "at": "tour land_plants",
+   "law": "rock-thermostat",
+   "whole": 0.2,
+   "part": 0.6,
+   "others": {
+    "greenhouse": [
+     0.06,
+     0.36
+    ],
+    "bell-test": [
+     0.01,
+     0.02
+    ],
+    "schwarzschild": [
+     0.01,
+     0.01
+    ]
+   }
+  },
+  {
+   "at": "tour tetrapods",
+   "law": "predicted-forms",
+   "whole": 0.19,
+   "part": 0.49,
+   "others": {
+    "human-share": [
+     0.02,
+     0.03
+    ],
+    "pace-of-life": [
+     0.03,
+     0.07
+    ],
+    "caste-pareto": [
+     0.1,
+     0.41
+    ]
+   },
+   "second": {
+    "law": "fossil-mirror",
+    "whole": 0.36,
+    "part": 0.78,
+    "others": {
+     "reward-learning": [
+      0.03,
+      0.06
+     ],
+     "photon-noise": [
+      0.01,
+      0.03
+     ],
+     "shared-walls": [
+      0.02,
+      0.1
+     ]
+    }
+   }
+  },
+  {
+   "at": "tour amniotes",
+   "law": "size-number",
+   "whole": 0.07,
+   "part": 0.14,
+   "others": {
+    "parent-offspring": [
+     0.03,
+     0.05
+    ],
+    "diffusion-time": [
+     0.04,
+     0.17
+    ],
+    "ph-growth": [
+     0.02,
+     0.02
+    ]
+   },
+   "second": {
+    "law": "surface-volume",
+    "whole": 0.04,
+    "part": 0.18,
+    "others": {
+     "human-share": [
+      0.02,
+      0.03
+     ],
+     "signal-detection": [
+      0.02,
+      0.03
+     ],
+     "fitness-power-law": [
+      0.05,
+      0.21
+     ]
+    }
+   }
+  },
+  {
+   "at": "tour great_dying",
+   "law": "greenhouse",
+   "whole": 0.2,
+   "part": 0.71,
+   "others": {
+    "gas-cooling": [
+     0.01,
+     0.02
+    ],
+    "sky-dipole": [
+     0.01,
+     0.03
+    ],
+    "friedmann": [
+     0.02,
+     0.08
+    ]
+   }
+  },
+  {
+   "at": "tour dinosaurs",
+   "law": "kleiber",
+   "whole": 0.06,
+   "part": 0.32,
+   "others": {
+    "hamilton": [
+     0.02,
+     0.17
+    ],
+    "photon-noise": [
+     0.07,
+     0.4
+    ],
+    "caste-pareto": [
+     0.09,
+     0.28
+    ]
+   },
+   "second": {
+    "law": "competitive-exclusion",
+    "whole": 0.06,
+    "part": 0.13,
+    "others": {
+     "shared-walls": [
+      0.03,
+      0.09
+     ],
+     "sex-ratio": [
+      0.02,
+      0.14
+     ],
+     "functional-response": [
+      0.04,
+      0.18
+     ]
+    }
+   }
+  },
+  {
+   "at": "tour chicxulub",
+   "law": "impact-rate",
+   "whole": 0.15,
+   "part": 0.91,
+   "others": {
+    "hubble-lemaitre": [
+     0.02,
+     0.03
+    ],
+    "redshift-temperature": [
+     0.02,
+     0.04
+    ],
+    "gas-cooling": [
+     0.01,
+     0.02
+    ]
+   }
+  },
+  {
+   "at": "tour mammals_radiate",
+   "law": "diversity-recovery",
+   "whole": 0.88,
+   "part": 0.96,
+   "others": {
+    "selection-step": [
+     0.21,
+     0.56
+    ],
+    "gompertz-ageing": [
+     0.03,
+     0.05
+    ],
+    "choice-time": [
+     0.03,
+     0.03
+    ]
+   }
+  },
+  {
+   "at": "tour calorie_flow",
+   "law": "trophic-tenth",
+   "whole": 0.98,
+   "part": 0.98,
+   "others": {
+    "short-wires": [
+     0.02,
+     0.02
+    ],
+    "brain-allometry": [
+     0.02,
+     0.02
+    ],
+    "brain-energy": [
+     0.03,
+     0.04
+    ]
+   }
+  },
+  {
+   "at": "tour primates",
+   "law": "hamilton",
+   "whole": 0.08,
+   "part": 0.3,
+   "others": {
+    "photon-noise": [
+     0.04,
+     0.19
+    ],
+    "neuron-count": [
+     0.37,
+     0.75
+    ],
+    "monod": [
+     0.02,
+     0.04
+    ]
+   },
+   "second": {
+    "law": "life-history-pace",
+    "whole": 0.26,
+    "part": 0.54,
+    "others": {
+     "stability-complexity": [
+      0.03,
+      0.07
+     ],
+     "surface-volume": [
+      0.03,
+      0.1
+     ],
+     "nernst": [
+      0.01,
+      0.27
+     ]
+    }
+   }
+  },
+  {
+   "at": "tour hominins",
+   "law": "selection-step",
+   "whole": 0.05,
+   "part": 0.37,
+   "others": {
+    "patch-leaving": [
+     0.03,
+     0.07
+    ],
+    "short-wires": [
+     0.02,
+     0.1
+    ],
+    "fitness-power-law": [
+     0.05,
+     0.14
+    ]
+   },
+   "second": {
+    "law": "fossil-mirror",
+    "whole": 0.49,
+    "part": 0.78,
+    "others": {
+     "hardy-weinberg": [
+      0.02,
+      0.08
+     ],
+     "monod": [
+      0.02,
+      0.02
+     ],
+     "short-wires": [
+      0.02,
+      0.11
+     ]
+    }
+   }
+  },
+  {
+   "at": "tour tools_fire",
+   "law": "brain-energy",
+   "whole": 0.76,
+   "part": 0.93,
+   "others": {
+    "division-of-labour": [
+     0.05,
+     0.1
+    ],
+    "costly-signal": [
+     0.02,
+     0.06
+    ],
+    "cell-doubling": [
+     0.03,
+     0.18
+    ]
+   }
+  },
+  {
+   "at": "tour homo_sapiens",
+   "law": "culture-size",
+   "whole": 0.62,
+   "part": 0.77,
+   "others": {
+    "punishment": [
+     0.05,
+     0.18
+    ],
+    "value-by-age": [
+     0.02,
+     0.05
+    ],
+    "heritable-temper": [
+     0.04,
+     0.16
+    ]
+   }
+  },
+  {
+   "at": "tour out_of_africa",
+   "law": "out-of-africa",
+   "whole": 0.53,
+   "part": 0.91,
+   "others": {
+    "what-is-copied": [
+     0.14,
+     0.46
+    ],
+    "leader-survival": [
+     0.01,
+     0.01
+    ],
+    "farming-wave": [
+     0.03,
+     0.04
+    ]
+   }
+  },
+  {
+   "at": "tour agriculture",
+   "law": "farming-wave",
+   "whole": 0.11,
+   "part": 0.58,
+   "others": {
+    "growth-fade": [
+     0.03,
+     0.04
+    ],
+    "culture-size": [
+     0.31,
+     0.61
+    ],
+    "weak-ties": [
+     0.02,
+     0.03
+    ]
+   }
+  },
+  {
+   "at": "tour farm_rises",
+   "law": "human-share",
+   "whole": 0.39,
+   "part": 0.81,
+   "others": {
+    "molecular-clock": [
+     0.03,
+     0.41
+    ],
+    "kleiber": [
+     0.04,
+     0.16
+    ],
+    "hamilton": [
+     0.03,
+     0.16
+    ]
+   }
+  },
+  {
+   "at": "tour matter_rises",
+   "law": "rebound",
+   "whole": 0.21,
+   "part": 0.61,
+   "others": {
+    "power-queue": [
+     0.03,
+     0.06
+    ],
+    "lanchester": [
+     0.02,
+     0.04
+    ],
+    "empire-lifetime": [
+     0.03,
+     0.08
+    ]
+   }
+  },
+  {
+   "at": "tour civ_streams",
+   "law": "chain-of-command",
+   "whole": 0.03,
+   "part": 0.18,
+   "others": {
+    "group-against-group": [
+     0.06,
+     0.64
+    ],
+    "moore": [
+     0.02,
+     0.02
+    ],
+    "reputation": [
+     0.03,
+     0.13
+    ]
+   },
+   "second": {
+    "law": "power-shares",
+    "whole": 0.4,
+    "part": 0.83,
+    "others": {
+     "follower-growth": [
+      0.12,
+      0.51
+     ],
+     "gravity-trade": [
+      0.04,
+      0.39
+     ],
+     "adoption-curve": [
+      0.03,
+      0.07
+     ]
+    }
+   }
+  },
+  {
+   "at": "tour population_curve",
+   "law": "sex-ratio",
+   "whole": 0.33,
+   "part": 0.41,
+   "others": {
+    "nerve-speed": [
+     0.02,
+     0.1
+    ],
+    "shared-walls": [
+     0.03,
+     0.08
+    ],
+    "monod": [
+     0.04,
+     0.06
+    ]
+   },
+   "second": {
+    "law": "value-by-age",
+    "whole": 0.64,
+    "part": 0.78,
+    "others": {
+     "few-sellers": [
+      0.31,
+      0.52
+     ],
+     "ladder-of-income": [
+      0.17,
+      0.47
+     ],
+     "empire-cycles": [
+      0.21,
+      0.34
+     ]
+    }
+   }
+  },
+  {
+   "at": "tour lifespans_gender",
+   "law": "gompertz-ageing",
+   "whole": 0.23,
+   "part": 0.62,
+   "others": {
+    "costly-signal": [
+     0.03,
+     0.07
+    ],
+    "hardy-weinberg": [
+     0.02,
+     0.04
+    ],
+    "luria-delbruck": [
+     0.03,
+     0.03
+    ]
+   }
+  },
+  {
+   "at": "tour bronze_age",
+   "law": "lanchester",
+   "whole": 0.05,
+   "part": 0.25,
+   "others": {
+    "inequality-frontier": [
+     0.03,
+     0.14
+    ],
+    "city-scaling": [
+     0.03,
+     0.12
+    ],
+    "task-automation": [
+     0.02,
+     0.05
+    ]
+   },
+   "second": {
+    "law": "moral-equilibrium",
+    "whole": 0.13,
+    "part": 0.35,
+    "others": {
+     "every-knob": [
+      0.03,
+      0.06
+     ],
+     "power-queue": [
+      0.02,
+      0.03
+     ],
+     "food-sharing": [
+      0.05,
+      0.07
+     ]
+    }
+   }
+  },
+  {
+   "at": "tour axial_age",
+   "law": "moral-equilibrium",
+   "whole": 0.03,
+   "part": 0.1,
+   "others": {
+    "arms-race": [
+     0.02,
+     0.03
+    ],
+    "culture-size": [
+     0.14,
+     0.49
+    ],
+    "nash": [
+     0.02,
+     0.02
+    ]
+   },
+   "second": {
+    "law": "what-is-copied",
+    "whole": 0.18,
+    "part": 0.72,
+    "others": {
+     "crowd-forecast": [
+      0.02,
+      0.03
+     ],
+     "random-walk-prices": [
+      0.02,
+      0.03
+     ],
+     "nash": [
+      0.02,
+      0.02
+     ]
+    }
+   }
+  },
+  {
+   "at": "tour alexander",
+   "law": "empire-lifetime",
+   "whole": 0.08,
+   "part": 0.39,
+   "others": {
+    "agent-owner": [
+     0.03,
+     0.11
+    ],
+    "group-against-group": [
+     0.15,
+     0.54
+    ],
+    "firm-survival": [
+     0.02,
+     0.07
+    ]
+   },
+   "second": {
+    "law": "leader-survival",
+    "whole": 0.12,
+    "part": 0.51,
+    "others": {
+     "power-queue": [
+      0.02,
+      0.03
+     ],
+     "city-ranks": [
+      0.02,
+      0.05
+     ],
+     "task-length": [
+      0.02,
+      0.02
+     ]
+    }
+   }
+  },
+  {
+   "at": "tour rome",
+   "law": "one-for-all",
+   "whole": 0.87,
+   "part": 0.92,
+   "others": {
+    "follower-growth": [
+     0.11,
+     0.45
+    ],
+    "production-growth": [
+     0.05,
+     0.26
+    ],
+    "chain-of-command": [
+     0.03,
+     0.45
+    ]
+   }
+  },
+  {
+   "at": "tour faiths",
+   "law": "what-is-copied",
+   "whole": 0.25,
+   "part": 0.75,
+   "others": {
+    "agent-owner": [
+     0.03,
+     0.13
+    ],
+    "wealth-tail": [
+     0.03,
+     0.08
+    ],
+    "rank-two-ways": [
+     0.1,
+     0.63
+    ]
+   }
+  },
+  {
+   "at": "tour fall_of_rome",
+   "law": "empire-cycles",
+   "whole": 0.14,
+   "part": 0.28,
+   "others": {
+    "rank-two-ways": [
+     0.07,
+     0.53
+    ],
+    "moore": [
+     0.01,
+     0.01
+    ],
+    "firm-sizes": [
+     0.04,
+     0.08
+    ]
+   },
+   "second": {
+    "law": "empire-lifetime",
+    "whole": 0.07,
+    "part": 0.35,
+    "others": {
+     "rebound": [
+      0.02,
+      0.03
+     ],
+     "arms-race": [
+      0.03,
+      0.18
+     ],
+     "learning-curve": [
+      0.01,
+      0.02
+     ]
+    }
+   }
+  },
+  {
+   "at": "tour mongols",
+   "law": "epidemic",
+   "whole": 0.12,
+   "part": 0.83,
+   "others": {
+    "species-area": [
+     0.02,
+     0.06
+    ],
+    "mutation-balance": [
+     0.02,
+     0.09
+    ],
+    "costly-signal": [
+     0.02,
+     0.11
+    ]
+   }
+  },
+  {
+   "at": "tour printing",
+   "law": "adoption-curve",
+   "whole": 0.42,
+   "part": 0.81,
+   "others": {
+    "crowd-forecast": [
+     0.02,
+     0.02
+    ],
+    "brokers": [
+     0.51,
+     0.73
+    ],
+    "choke-point": [
+     0.07,
+     0.17
+    ]
+   }
+  },
+  {
+   "at": "tour revolutions",
+   "law": "production-growth",
+   "whole": 0.48,
+   "part": 0.83,
+   "others": {
+    "one-for-all": [
+     0.05,
+     0.24
+    ],
+    "circles-of-friends": [
+     0.02,
+     0.05
+    ],
+    "empire-lifetime": [
+     0.03,
+     0.14
+    ]
+   }
+  },
+  {
+   "at": "tour longer_lives",
+   "law": "people-make-ideas",
+   "whole": 0.13,
+   "part": 0.29,
+   "others": {
+    "wealth-tail": [
+     0.03,
+     0.05
+    ],
+    "ideas-harder": [
+     0.14,
+     0.39
+    ],
+    "people-by-age": [
+     0.44,
+     0.78
+    ]
+   },
+   "second": {
+    "law": "epidemic",
+    "whole": 0.16,
+    "part": 0.65,
+    "others": {
+     "hawk-dove": [
+      0.04,
+      0.12
+     ],
+     "harem-skew": [
+      0.02,
+      0.03
+     ],
+     "predator-prey-mass": [
+      0.04,
+      0.11
+     ]
+    }
+   }
+  },
+  {
+   "at": "tour world_wars",
+   "law": "war-sizes",
+   "whole": 0.3,
+   "part": 0.84,
+   "others": {
+    "power-queue": [
+     0.03,
+     0.06
+    ],
+    "moral-equilibrium": [
+     0.03,
+     0.25
+    ],
+    "leader-survival": [
+     0.01,
+     0.07
+    ]
+   }
+  },
+  {
+   "at": "tour new_balance",
+   "law": "growth-fade",
+   "whole": 0.2,
+   "part": 0.51,
+   "others": {
+    "city-scaling": [
+     0.04,
+     0.09
+    ],
+    "out-of-africa": [
+     0.01,
+     0.01
+    ],
+    "mate-reach": [
+     0.02,
+     0.02
+    ]
+   }
+  },
+  {
+   "at": "tour explosion",
+   "law": "malthus",
+   "whole": 0.3,
+   "part": 0.43,
+   "others": {
+    "nash": [
+     0.02,
+     0.03
+    ],
+    "circles-of-friends": [
+     0.02,
+     0.04
+    ],
+    "incumbent-vote": [
+     0.02,
+     0.02
+    ]
+   },
+   "second": {
+    "law": "people-make-ideas",
+    "whole": 0.14,
+    "part": 0.47,
+    "others": {
+     "food-sharing": [
+      0.03,
+      0.06
+     ],
+     "production-growth": [
+      0.08,
+      0.48
+     ],
+     "supply-demand": [
+      0.12,
+      0.56
+     ]
+    }
+   }
+  },
+  {
+   "at": "tour people_threads",
+   "law": "success-by-luck",
+   "whole": 0.05,
+   "part": 0.11,
+   "others": {
+    "every-knob": [
+     0.02,
+     0.05
+    ],
+    "firm-sizes": [
+     0.03,
+     0.07
+    ],
+    "power-shares": [
+     0.02,
+     0.04
+    ]
+   },
+   "second": {
+    "law": "culture-size",
+    "whole": 0.17,
+    "part": 0.38,
+    "others": {
+     "follower-growth": [
+      0.14,
+      0.5
+     ],
+     "moore": [
+      0.02,
+      0.02
+     ],
+     "men-few-women-many": [
+      0.05,
+      0.17
+     ]
+    }
+   }
+  },
+  {
+   "at": "tour smv_intro",
+   "law": "people-by-age",
+   "whole": 0.83,
+   "part": 0.93,
+   "others": {
+    "war-onset": [
+     0.03,
+     0.05
+    ],
+    "money-prices": [
+     0.03,
+     0.07
+    ],
+    "stars-and-luck": [
+     0.03,
+     0.06
+    ]
+   }
+  },
+  {
+   "at": "tour smv_lifelines",
+   "law": "value-by-age",
+   "whole": 0.5,
+   "part": 0.72,
+   "others": {
+    "hidden-knowledge": [
+     0.05,
+     0.15
+    ],
+    "compute-growth": [
+     0.02,
+     0.02
+    ],
+    "gravity-trade": [
+     0.02,
+     0.03
+    ]
+   }
+  },
+  {
+   "at": "tour smv_scale",
+   "law": "watch-enough",
+   "whole": 0.05,
+   "part": 0.13,
+   "others": {
+    "heritable-temper": [
+     0.02,
+     0.05
+    ],
+    "empire-cycles": [
+     0.04,
+     0.08
+    ],
+    "compute-growth": [
+     0.02,
+     0.05
+    ]
+   },
+   "second": {
+    "law": "matching-market",
+    "whole": 0.34,
+    "part": 0.71,
+    "others": {
+     "out-of-africa": [
+      0.02,
+      0.04
+     ],
+     "scaling-laws": [
+      0.02,
+      0.02
+     ],
+     "signalling": [
+      0.12,
+      0.23
+     ]
+    }
+   }
+  },
+  {
+   "at": "tour baby_boom",
+   "law": "people-by-age",
+   "whole": 0.34,
+   "part": 0.5,
+   "others": {
+    "wealth-tail": [
+     0.03,
+     0.02
+    ],
+    "scaling-laws": [
+     0.02,
+     0.02
+    ],
+    "stars-and-luck": [
+     0.03,
+     0.07
+    ]
+   }
+  },
+  {
+   "at": "tour divorce",
+   "law": "matching-market",
+   "whole": 0.15,
+   "part": 0.65,
+   "others": {
+    "ladder-of-income": [
+     0.03,
+     0.06
+    ],
+    "punishment": [
+     0.02,
+     0.04
+    ],
+    "every-knob": [
+     0.03,
+     0.07
+    ]
+   }
+  },
+  {
+   "at": "tour branch_tip",
+   "law": "chaos-horizon",
+   "whole": 0.06,
+   "part": 0.1,
+   "others": {
+    "light-horizon": [
+     0.11,
+     0.2
+    ],
+    "core-collapse": [
+     0.03,
+     0.23
+    ],
+    "hydrostatic-balance": [
+     0.02,
+     0.22
+    ]
+   },
+   "second": {
+    "law": "people-by-age",
+    "whole": 0.09,
+    "part": 0.28,
+    "others": {
+     "one-complexity": [
+      0.04,
+      0.09
+     ],
+     "success-by-luck": [
+      0.04,
+      0.06
+     ],
+     "every-knob": [
+      0.02,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "at": "tour convergence",
+   "law": "hoyle-state",
+   "whole": 0.62,
+   "part": 0.94,
+   "others": {
+    "schwarzschild": [
+     0.02,
+     0.07
+    ],
+    "acceleration": [
+     0.06,
+     0.35
+    ],
+    "star-numbers": [
+     0.27,
+     0.88
+    ]
+   }
+  },
+  {
+   "at": "tour step_back",
+   "law": "entropy",
+   "whole": 0.1,
+   "part": 0.47,
+   "others": {
+    "star-numbers": [
+     0.05,
+     0.59
+    ],
+    "einstein-field": [
+     0.09,
+     0.61
+    ],
+    "gas-cooling": [
+     0.04,
+     0.31
+    ]
+   },
+   "second": {
+    "law": "chaos-horizon",
+    "whole": 0.08,
+    "part": 0.21,
+    "others": {
+     "atom-size": [
+      0.04,
+      0.55
+     ],
+     "least-action": [
+      0.11,
+      0.37
+     ],
+     "residual-strong-force": [
+      0.03,
+      0.49
+     ]
+    }
+   }
+  },
+  {
+   "at": "first inflation",
+   "law": "inflation",
+   "whole": 0.92,
+   "part": 0.96,
+   "others": {
+    "fusion-energy": [
+     0.02,
+     0.03
+    ],
+    "least-action": [
+     0.07,
+     0.47
+    ],
+    "cosmic-star-history": [
+     0.03,
+     0.04
+    ]
+   }
+  },
+  {
+   "at": "first quark_epoch",
+   "law": "confinement",
+   "whole": 0.25,
+   "part": 0.85,
+   "others": {
+    "recombination": [
+     0.05,
+     0.06
+    ],
+    "redshift-temperature": [
+     0.14,
+     0.76
+    ],
+    "galaxy-merger": [
+     0.01,
+     0.04
+    ]
+   }
+  },
+  {
+   "at": "first hadron_epoch",
+   "law": "strong-coupling",
+   "whole": 0.17,
+   "part": 0.7,
+   "others": {
+    "stock-and-flow": [
+     0.08,
+     0.16
+    ],
+    "horizon-entropy": [
+     0.03,
+     0.07
+    ],
+    "redshift-temperature": [
+     0.12,
+     0.78
+    ]
+   }
+  },
+  {
+   "at": "first bbn",
+   "law": "nuclear-binding",
+   "whole": 0.42,
+   "part": 0.95,
+   "others": {
+    "hill-radius": [
+     0.01,
+     0.02
+    ],
+    "gamow-tunnel": [
+     0.4,
+     0.67
+    ],
+    "core-collapse": [
+     0.02,
+     0.03
+    ]
+   }
+  },
+  {
+   "at": "first matter_radiation_equality",
+   "law": "matter-radiation",
+   "whole": 0.93,
+   "part": 0.96,
+   "others": {
+    "event-horizon": [
+     0.02,
+     0.05
+    ],
+    "schwarzschild": [
+     0.02,
+     0.03
+    ],
+    "rock-thermostat": [
+     0.01,
+     0.02
+    ]
+   }
+  },
+  {
+   "at": "first recombination",
+   "law": "recombination",
+   "whole": 0.94,
+   "part": 0.97,
+   "others": {
+    "strong-coupling": [
+     0.02,
+     0.06
+    ],
+    "sea-floor": [
+     0.02,
+     0.02
+    ],
+    "event-horizon": [
+     0.04,
+     0.12
+    ]
+   }
+  },
+  {
+   "at": "first dark_ages",
+   "law": "structure-growth",
+   "whole": 0.89,
+   "part": 0.95,
+   "others": {
+    "kepler-newton": [
+     0.02,
+     0.06
+    ],
+    "halo-numbers": [
+     0.6,
+     0.9
+    ],
+    "rotation-curve": [
+     0.06,
+     0.1
+    ]
+   }
+  },
+  {
+   "at": "first first_stars",
+   "law": "jeans-mass",
+   "whole": 0.61,
+   "part": 0.91,
+   "others": {
+    "einstein-field": [
+     0.23,
+     0.88
+    ],
+    "light-through": [
+     0.02,
+     0.15
+    ],
+    "atom-size": [
+     0.05,
+     0.65
+    ]
+   }
+  },
+  {
+   "at": "first cosmic_noon",
+   "law": "cosmic-star-history",
+   "whole": 0.95,
+   "part": 0.98,
+   "others": {
+    "recombination": [
+     0.07,
+     0.26
+    ],
+    "sky-dipole": [
+     0.03,
+     0.1
+    ],
+    "orbit-ice-ages": [
+     0.02,
+     0.03
+    ]
+   }
+  },
+  {
+   "at": "first dark_energy",
+   "law": "acceleration",
+   "whole": 0.89,
+   "part": 0.94,
+   "others": {
+    "gamow-tunnel": [
+     0.02,
+     0.03
+    ],
+    "rotation-curve": [
+     0.06,
+     0.12
+    ],
+    "free-fall": [
+     0.04,
+     0.12
+    ]
+   }
+  },
+  {
+   "at": "first solar_nebula_collapse",
+   "law": "cloud-collapse",
+   "whole": 0.76,
+   "part": 0.92,
+   "others": {
+    "chaos-horizon": [
+     0.03,
+     0.14
+    ],
+    "light-cone": [
+     0.08,
+     0.62
+    ],
+    "recombination": [
+     0.07,
+     0.1
+    ]
+   }
+  },
+  {
+   "at": "first solar_system_forms",
+   "law": "fusion-energy",
+   "whole": 0.07,
+   "part": 0.75,
+   "others": {
+    "universe-models": [
+     0.03,
+     0.06
+    ],
+    "coulomb": [
+     0.08,
+     0.75
+    ],
+    "neutron-star-limit": [
+     0.02,
+     0.02
+    ]
+   }
+  },
+  {
+   "at": "first moon_impact",
+   "law": "moon-tides",
+   "whole": 0.34,
+   "part": 0.74,
+   "others": {
+    "structure-growth": [
+     0.05,
+     0.33
+    ],
+    "star-numbers": [
+     0.02,
+     0.04
+    ],
+    "atom-size": [
+     0.02,
+     0.3
+    ]
+   }
+  },
+  {
+   "at": "over civilizations written_law",
+   "law": "moral-equilibrium",
+   "whole": 0.15,
+   "part": 0.32,
+   "others": {
+    "food-sharing": [
+     0.11,
+     0.14
+    ],
+    "chain-of-command": [
+     0.07,
+     0.1
+    ],
+    "city-scaling": [
+     0.06,
+     0.08
+    ]
+   },
+   "second": {
+    "law": "punishment",
+    "whole": 0.2,
+    "part": 0.22,
+    "others": {
+     "out-of-africa": [
+      0.05,
+      0.09
+     ],
+     "watch-enough": [
+      0.07,
+      0.08
+     ],
+     "gravity-trade": [
+      0.12,
+      0.14
+     ]
+    }
+   }
+  },
+  {
+   "at": "over civilizations coins",
+   "law": "supply-demand",
+   "whole": 0.09,
+   "part": 0.44,
+   "others": {
+    "agent-bargain": [
+     0.08,
+     0.13
+    ],
+    "war-onset": [
+     0.03,
+     0.06
+    ],
+    "weak-link": [
+     0.03,
+     0.08
+    ]
+   },
+   "second": {
+    "law": "one-for-all",
+    "whole": 0.83,
+    "part": 0.94,
+    "others": {
+     "food-sharing": [
+      0.07,
+      0.07
+     ],
+     "reputation": [
+      0.15,
+      0.12
+     ],
+     "inequality-frontier": [
+      0.04,
+      0.09
+     ]
+    }
+   }
+  },
+  {
+   "at": "over civilizations plague",
+   "law": "malthus",
+   "whole": 0.91,
+   "part": 0.94,
+   "others": {
+    "price-of-thought": [
+     0.04,
+     0.03
+    ],
+    "democracy-survival": [
+     0.03,
+     0.05
+    ],
+    "compounding-luck": [
+     0.11,
+     0.32
+    ]
+   }
+  },
+  {
+   "at": "over civilizations science",
+   "law": "people-make-ideas",
+   "whole": 0.03,
+   "part": 0.06,
+   "others": {
+    "watch-enough": [
+     0.05,
+     0.13
+    ],
+    "weak-ties": [
+     0.02,
+     0.02
+    ],
+    "gravity-trade": [
+     0.04,
+     0.03
+    ]
+   },
+   "second": {
+    "law": "kepler-newton",
+    "whole": 0.45,
+    "part": 0.77,
+    "others": {
+     "quantum-wave": [
+      0.04,
+      0.08
+     ],
+     "hubble-lemaitre": [
+      0.05,
+      0.05
+     ],
+     "planet-temperature": [
+      0.05,
+      0.04
+     ]
+    }
+   }
+  },
+  {
+   "at": "over civilizations rome",
+   "law": "one-for-all",
+   "whole": 0.85,
+   "part": 0.93,
+   "others": {
+    "people-make-ideas": [
+     0.28,
+     0.7
+    ],
+    "food-sharing": [
+     0.03,
+     0.11
+    ],
+    "scaling-laws": [
+     0.02,
+     0.03
+    ]
+   }
+  },
+  {
+   "at": "over modern mass_production",
+   "law": "learning-curve",
+   "whole": 0.77,
+   "part": 0.81,
+   "others": {
+    "earnings-by-school": [
+     0.06,
+     0.09
+    ],
+    "agent-owner": [
+     0.21,
+     0.59
+    ],
+    "random-walk-prices": [
+     0.04,
+     0.08
+    ]
+   }
+  },
+  {
+   "at": "over modern germs",
+   "law": "epidemic",
+   "whole": 0.22,
+   "part": 0.65,
+   "others": {
+    "michaelis-menten": [
+     0.02,
+     0.09
+    ],
+    "surface-volume": [
+     0.02,
+     0.05
+    ],
+    "price-equation": [
+     0.04,
+     0.2
+    ]
+   }
+  },
+  {
+   "at": "over modern billions",
+   "law": "people-make-ideas",
+   "whole": 0.36,
+   "part": 0.57,
+   "others": {
+    "empire-cycles": [
+     0.07,
+     0.14
+    ],
+    "gravity-trade": [
+     0.02,
+     0.06
+    ],
+    "city-scaling": [
+     0.21,
+     0.32
+    ]
+   }
+  },
+  {
+   "at": "over modern transistor",
+   "law": "moore",
+   "whole": 0.72,
+   "part": 0.86,
+   "others": {
+    "cost-disease": [
+     0.19,
+     0.2
+    ],
+    "growth-fade": [
+     0.04,
+     0.06
+    ],
+    "war-sizes": [
+     0.02,
+     0.03
+    ]
+   }
+  },
+  {
+   "at": "over present web",
+   "law": "adoption-curve",
+   "whole": 0.09,
+   "part": 0.48,
+   "others": {
+    "men-few-women-many": [
+     0.02,
+     0.02
+    ],
+    "scaling-laws": [
+     0.02,
+     0.04
+    ],
+    "agent-owner": [
+     0.09,
+     0.35
+    ]
+   },
+   "second": {
+    "law": "follower-growth",
+    "whole": 0.21,
+    "part": 0.71,
+    "others": {
+     "landauer": [
+      0.02,
+      0.13
+     ],
+     "money-prices": [
+      0.02,
+      0.02
+     ],
+     "power-shares": [
+      0.03,
+      0.06
+     ]
+    }
+   }
+  },
+  {
+   "at": "over present ai",
+   "law": "scaling-laws",
+   "whole": 0.07,
+   "part": 0.33,
+   "others": {
+    "gravity-trade": [
+     0.02,
+     0.03
+    ],
+    "stars-and-luck": [
+     0.04,
+     0.14
+    ],
+    "compute-growth": [
+     0.04,
+     0.43
+    ]
+   },
+   "second": {
+    "law": "compute-growth",
+    "whole": 0.04,
+    "part": 0.45,
+    "others": {
+     "men-few-women-many": [
+      0.02,
+      0.02
+     ],
+     "sales-fade": [
+      0.02,
+      0.03
+     ],
+     "random-walk-prices": [
+      0.03,
+      0.04
+     ]
+    }
+   }
+  },
+  {
+   "at": "over present china_opens",
+   "law": "comparative-advantage",
+   "whole": 0.31,
+   "part": 0.85,
+   "others": {
+    "farming-wave": [
+     0.03,
+     0.04
+    ],
+    "moral-equilibrium": [
+     0.06,
+     0.37
+    ],
+    "task-length": [
+     0.02,
+     0.06
+    ]
+   }
+  },
+  {
+   "at": "over permian_triassic great_dying",
+   "law": "greenhouse",
+   "whole": 0.41,
+   "part": 0.77,
+   "others": {
+    "hoyle-state": [
+     0.02,
+     0.06
+    ],
+    "young-sun": [
+     0.03,
+     0.05
+    ],
+    "inflation": [
+     0.02,
+     0.05
+    ]
+   }
+  }
+ ]
+}

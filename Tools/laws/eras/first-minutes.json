@@ -75,7 +75,7 @@
   "gamow-tunnel"
  ],
  "check": {
-  "question": "By how much does the power of the distance differ from 2, in units of 10⁻¹⁶?",
+  "question": "Twice as far away, exactly a quarter as strong? How far the power of the distance is from 2, in units of 10⁻¹⁶",
   "measured": 2.7,
   "error": 3.1,
   "unit": "1e-16",
@@ -175,7 +175,7 @@
   "confinement"
  ],
  "check": {
-  "question": "How strong is the strong force at the energy of the Z particle, carried there from the tau lepton?",
+  "question": "How strong is the glue between quarks at a very high energy, worked out from a measurement at a low one?",
   "measured": 0.1183,
   "error": 0.0009,
   "unit": "(a pure number)",
@@ -282,7 +282,7 @@
   "residual-strong-force"
  ],
  "check": {
-  "question": "How much energy lies between the lowest and the next level of a bottom quark and antiquark?",
+  "question": "Two heavy quarks hold each other. How much energy lifts them from the lowest step to the next?",
   "measured": 562.81,
   "error": 0.11,
   "unit": "MeV",
@@ -370,7 +370,7 @@
   "schwarzschild"
  ],
  "check": {
-  "question": "Mass lost times c², divided by the energy of the gamma ray given off in catching a neutron?",
+  "question": "A nucleus that catches a neutron weighs less than its parts. How large is that loss, as energy, against the flash it gives off?",
   "measured": 1.00000014,
   "error": 4.4e-07,
   "unit": "ratio",
@@ -486,7 +486,7 @@
   "nuclear-binding"
  ],
  "check": {
-  "question": "What mass of carrier does the reach of the force between two protons point to?",
+  "question": "The glue between two protons fades fast with distance. How heavy a carrier does that point to?",
   "measured": 135.6,
   "error": 1.0,
   "unit": "MeV",
@@ -602,7 +602,7 @@
   "radioactive-clock"
  ],
  "check": {
-  "question": "How much energy does oganesson-294, element 118, set free when it throws out a helium nucleus?",
+  "question": "How much energy does the heaviest element known, oganesson, set free when it throws out a helium nucleus?",
   "measured": 11.8,
   "error": 0.06,
   "unit": "MeV",
@@ -836,7 +836,7 @@
   "deuterium-left"
  ],
  "check": {
-  "question": "How many kinds of neutrino does the expansion of the young universe feel?",
+  "question": "How many kinds of neutrino, the lightest particles of matter, does the first growth of space point to?",
   "measured": 2.99,
   "error": 0.07,
   "unit": "kinds",
@@ -1177,7 +1177,7 @@
   "halo-numbers"
  ],
  "check": {
-  "question": "At what stretch z (distances 1 + z times smaller) did matter draw level with radiation?",
+  "question": "How much smaller were all distances when matter drew level with light? (times smaller, less one)",
   "measured": 3402,
   "error": 26,
   "unit": "z",
@@ -1298,7 +1298,7 @@
   "gas-cooling"
  ],
  "check": {
-  "question": "At what stretch z (distances 1 + z times smaller) did the fog clear, so that light met one electron on average since?",
+  "question": "How much smaller were all distances when the fog cleared and light flew free? (times smaller, less one)",
   "measured": 1089.92,
   "error": 0.25,
   "unit": "z",
@@ -1411,7 +1411,7 @@
   "hubble-lemaitre"
  ],
  "check": {
-  "question": "How many ripple lengths away are galaxies whose light was stretched 1.934 times?",
+  "question": "How far away are galaxies whose light was stretched 1.934 times, counted in lengths of the first ripples?",
   "measured": 21.576,
   "error": 0.152,
   "unit": "D_M / r_d",

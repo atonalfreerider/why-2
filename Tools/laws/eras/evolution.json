@@ -323,7 +323,7 @@
     "breeders-equation"
    ],
    "check": {
-    "question": "Yearly change in August body weight of female Soay sheep, from the printed parts of the change",
+    "question": "By how much does the weight of the wild sheep of Soay change each year, added up from its printed parts?",
     "measured": -81,
     "error": 0,
     "unit": "grams per year",
@@ -580,7 +580,7 @@
     "out-of-africa"
    ],
    "check": {
-    "question": "Mean chance that two gene copies differ in 104 fly cultures of 16 after 19 generations, started at one half",
+    "question": "After 19 generations in 104 small groups of 16 flies, how likely are two copies of a gene to differ? (it began at one half)",
     "measured": 0.204,
     "error": 0.02,
     "unit": "share",
@@ -834,7 +834,7 @@
     "parent-offspring"
    ],
    "check": {
-    "question": "Boys among 100 babies born in the United States in 2024",
+    "question": "How many of 100 babies born in the United States in 2024 were boys?",
     "measured": 51.1,
     "error": 0.026,
     "unit": "per 100",
@@ -1372,7 +1372,7 @@
    ],
    "hands_on": [],
    "check": {
-    "question": "Mean yearly warmth in Wyoming 53 million years ago, from leaf edges, checked against oxygen in teeth and fish scales",
+    "question": "How warm was Wyoming 53 million years ago, told from the edges of fossil leaves? (checked by teeth and fish scales)",
     "measured": 18.3,
     "error": 5.5,
     "unit": "°C",

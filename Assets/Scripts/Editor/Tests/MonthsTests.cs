@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
@@ -58,8 +60,24 @@ namespace Why.Tests
         static readonly (Vector2 canvas, bool tall, float top, float foot)[] Screens =
         {
             (new Vector2(1920, 1080), false, 166, 904), (new Vector2(500, 889), true, 224, 705), (new Vector2(1728, 1080), false, 166, 904), (new Vector2(1620, 1080), false, 166, 904),
-            (new Vector2(1440, 1080), false, 166, 904)
+            (new Vector2(1554, 1080), false, 166, 904), (new Vector2(1512, 1080), false, 166, 904), (new Vector2(1440, 1080), false, 166, 904)
         };
+
+        /// <summary>A question leads to the day that answers it, however many days come before; and a line to the days of its questions.</summary>
+        [Test]
+        public void AQuestionLeadsToTheDayThatAnswersIt()
+        {
+            MonthsBook b = Book;
+            foreach (MonthsBook.Ask a in b.asks)
+            {
+                List<MonthsBook.Date> set = b.SetFor(a.id, 2);
+                Assert.LessOrEqual(set.Count, 2, a.id);
+                if (Array.Exists(b.dates, d => d.hangs == a.id && d.day == a.by)) Assert.IsTrue(set.Exists(d => d.day == a.by), a.id + " does not name " + a.by);
+            }
+
+            Assert.AreEqual("2027-01-27 2027-06-09", string.Join(" ", b.SetFor("fed-475", 2).ConvertAll(d => d.day)));
+            Assert.IsNotEmpty(b.SetFor("rate_fed", 2), "the line is met on the days of its question");
+        }
 
         [Test]
         public void EveryDateHasItsPlateOverItsWeek()

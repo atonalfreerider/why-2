@@ -123,7 +123,8 @@ namespace Why
             if (ya >= 30)
             {
                 double year = Math.Round(nowYear - ya);
-                return year < 1 ? (1 - year).ToString("0", c) + " BCE" : year.ToString("0", c);
+                // (a year of three figures or fewer says that it is one)
+                return year < 1 ? (1 - year).ToString("0", c) + " BCE" : year.ToString("0", c) + (year < 1000 ? " CE" : "");
             }
 
             // the economy is all recent years, read by the calendar: an age there ("28 years ago", "22 months ago")

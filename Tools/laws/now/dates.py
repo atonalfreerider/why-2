@@ -37,7 +37,7 @@ D = [
     ("P4", 23, "2027-01-20", "European Union: new rules for machines", "mind", "The Machinery Regulation applies from this day.", ""),
     ("P1", 10, "2027-01-22", "South Korea: fines under its AI law may begin", "mind", "The time without fines was to last at least a year. No official end was found.", ""),
     ("P2", 10, "2027-01-27", "Microsoft and Meta report", "money", YEAR_AGO, "capex-four"),
-    ("P4", 25, "2027-01-27", "America's central bank sets its rate", "money", "", "rate_fed"),
+    ("P4", 25, "2027-01-27", "America's central bank sets its rate", "money", "", "fed-475"),
     ("P4", 28, "2027-01-30", "Germany elects its president", "mind", "The Federal Convention votes, not the people.", ""),
     ("P3", 12, "2027-01-31", "XPENG promises: its robot IRON in series", "matter", "Building in series begins in January, it says; firms get the first ones in the second quarter.", "humanoids_half"),
     # February
@@ -57,7 +57,7 @@ D = [
     ("P2", 25, "2027-03-05", "Colossus 2: about 1.8 gigawatts", "matter", "The plant of SpaceX for xAI. " + EPOCH, "ai-dc-power"),
     ("P3", 21, "2027-03-05", "America's jobs in February", "mind", "", "unemp_all"),
     ("P4", 37, "2027-03-15", "NVIDIA shows what comes next", "matter", "Its own fair, GTC, in San Jose, 15 to 18 March.", "nvda-dc"),
-    ("P4", 38, "2027-03-17", "America's central bank sets its rate", "money", "And tells what it expects for the years ahead.", "rate_fed"),
+    ("P4", 38, "2027-03-17", "America's central bank sets its rate", "money", "And tells what it expects for the years ahead.", "fed-475"),
     ("P4", 41, "2027-03-19", "America: money for part of the government runs out", "money", "And with it the law on surface transport.", "us_debt"),
     ("P4", 42, "2027-03-29", "America against Amazon: the trial begins", "mind", "The trade commission brought it, over competition.", ""),
     ("P1", 11, "2027-03-31", "ARC-AGI-4, a new test for machines", "mind", "Its makers aim at the first quarter.", ""),
@@ -71,7 +71,7 @@ D = [
     ("P4", 48, "2027-04-25", "France elects its president", "mind", "The second round. The Élysée named the day on 23 December 2026; the decree is still to come.", "le-pen"),
     ("P4", 49, "2027-04-26", "America: the report on tariffs for robots is due", "mind", "On the talks about imported robots and machines for factories. Tariffs can follow.", "robots_us"),
     ("P2", 32, "2027-04-28", "Microsoft, Meta and Alphabet report", "money", YEAR_AGO, "builders-250"),
-    ("P4", 50, "2027-04-28", "America's central bank sets its rate", "money", "", "rate_fed"),
+    ("P4", 50, "2027-04-28", "America's central bank sets its rate", "money", "", "fed-475"),
     ("P3", 29, "2027-04-30", "Tesla hopes: its robot Optimus with a new chip", "matter", "In about April, it said.", "humanoids_half"),
     # May
     ("P1", 12, "2027-05-01", "California: who may check AI", "mind", "By this day the state must say what an outside checker of AI has to be able to do.", ""),

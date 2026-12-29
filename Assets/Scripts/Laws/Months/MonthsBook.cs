@@ -199,15 +199,23 @@ namespace Why.Laws
 
         public Ask Asked(string id) => Array.Find(asks, a => a.id == id);
 
-        /// <summary>What is set for this line or question from today on, the next first, at most so many.</summary>
+        /// <summary>
+        /// What is set for this line or question from today on, the next first, at most so many. The day that answers a question is always among
+        /// them, and a line is met on the days of its questions too.
+        /// </summary>
         public List<Date> SetFor(string id, int most)
         {
             List<Date> found = new List<Date>();
+            Ask ask = Asked(id);
             foreach (Date d in dates)
             {
-                if (found.Count < most && d.hangs == id) found.Add(d);
+                if (d.hangs == id || ask == null && d.hangs.Length > 0 && Asked(d.hangs)?.from == id) found.Add(d);
             }
 
+            if (found.Count <= most) return found;
+            Date answers = ask == null ? null : found.Find(d => d.day == ask.by);
+            if (answers != null && found.IndexOf(answers) >= most) found[most - 1] = answers;
+            found.RemoveRange(most, found.Count - most);
             return found;
         }
 

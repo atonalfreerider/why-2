@@ -42,7 +42,8 @@ namespace Why.Tests
             string Told(double year) => DeepTime.FormatYearsAgo(DeepTime.YearsAgoFromCalendar(year, now), now);
             Assert.AreEqual("431 BCE", Told(-431));
             Assert.AreEqual("1 BCE", Told(-1));
-            Assert.AreEqual("1", Told(1));
+            Assert.AreEqual("1 CE", Told(1));
+            Assert.AreEqual("476 CE", Told(476));
             Assert.AreEqual("1453", Told(1453));
         }
 

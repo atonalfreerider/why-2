@@ -625,7 +625,7 @@ namespace Why.Director
         {
             // someone else re-scaled the graph while the tour runs: let the viewer look around
             if (!active || focusing) return;
-            stoodAside = false;
+            stoodAside = aboveSheet = false;
             if (autoplay) SetAutoplay(false, true);
         }
 

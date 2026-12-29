@@ -85,10 +85,20 @@ namespace Why.UI
             fade.Show(true); // activates the panel before its text is measured
             title.text = heading ?? "";
             meta.text = metaText ?? "";
-            body.text = bodyText ?? "";
+            Body(bodyText ?? "");
             Free();
             Layout();
         }
+
+        /// <summary>The words are data, never markup; only a power of ten ("10^-12") is raised, as people write it.</summary>
+        void Body(string words)
+        {
+            bool powers = words.Contains("10^");
+            body.richText = powers;
+            body.text = powers ? Power.Replace(words.Replace('<', '\u2039'), m => "10" + Matter.SpaceLod.Raised(m.Groups[1].Value)) : words;
+        }
+
+        static readonly System.Text.RegularExpressions.Regex Power = new System.Text.RegularExpressions.Regex(@"10\^(-?\d+)");
 
         /// <summary>The card of what is shown stays, takes clicks, and gets a word that leads there (null: none) and a cross.</summary>
         public void Hold(string there, Action onGo, Action onDrop)

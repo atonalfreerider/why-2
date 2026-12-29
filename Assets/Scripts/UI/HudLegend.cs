@@ -135,8 +135,14 @@ namespace Why.UI
 
         const float ProposedSize = 13.5f, ProposedHigh = 22;
 
+        /// <summary>Where that second line ends to the right (canvas units; 0 without one): the words over the line of time stand above the key as far as that.</summary>
+        public static float SecondEnds { get; private set; }
+
         RectTransform proposed;
         float proposedWide, firstWide;
+
+        /// <summary>The key's own dark ground: under a second line only as wide as the first, which stands closer to the drawing.</summary>
+        readonly RectTransform ground;
         readonly UiFade legendFade;
         bool shown = true;
 
@@ -165,6 +171,7 @@ namespace Why.UI
             float small = why ? HudKit.SizeBody : HudKit.SizeSmall;
             legend = Panel(parent, "Legend");
             legend.Place(Vector2.zero, Vector2.zero, new Vector2(HudKit.Margin, HudKit.Margin), Vector2.one);
+            ground = (RectTransform)legend.Find("Plate");
             grammar = UiFactory.Text(legend, "Grammar", "", why ? small : small - 0.5f, Color.Lerp(GraphStyle.TextDim, GraphStyle.Text, why ? 0.6f : 0.4f));
             grammar.overflowMode = TextOverflowModes.Ellipsis;
             firstLine = HudKit.Measure(grammar, "Ag").y;
@@ -299,6 +306,7 @@ namespace Why.UI
         void BuildProposed()
         {
             proposed = UiFactory.Rect(legend, "Proposed");
+            HudSoft.Under(proposed, "Plate").rectTransform.Fill(-HudSoft.SpillX, -2, -HudSoft.SpillX, -HudSoft.SpillY);
             // (the key itself takes no clicks: these words do)
             CanvasGroup group = proposed.gameObject.AddComponent<CanvasGroup>();
             group.ignoreParentGroups = true;
@@ -334,6 +342,7 @@ namespace Why.UI
             Width = width;
             Height = height;
             legend.sizeDelta = new Vector2(Width, Height);
+            ground.Fill(-HudSoft.SpillX, Dropped - HudSoft.SpillY, (Dropped > 0 ? Width - firstWide : 0) - HudSoft.SpillX, -HudSoft.SpillY);
             if (readout != null && space != null) ApplyBottom();
             return resized;
         }
@@ -529,6 +538,7 @@ namespace Why.UI
             float foot = bottomTarget - Dropped;
             Director.PanelPlacement.LegendTop = beside ? foot + Height : foot + Height +
                 (SpaceHeld ? Between + space.sizeDelta.y : 0) + (read ? Between + readout.sizeDelta.y : 0);
+            SecondEnds = Dropped > 0 ? left + Width : 0;
             Director.PanelPlacement.LegendRight = left + (Dropped > 0 ? firstWide : Width) + (beside && read ? HudKit.Gap + readout.sizeDelta.x : 0);
             Director.PanelPlacement.LegendRow = rowEnd > 0 ? new Vector2(left + rowEnd, foot + Height - HudKit.Pad - TierRow * 0.5f) : default;
         }

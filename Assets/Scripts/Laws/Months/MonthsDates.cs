@@ -170,9 +170,11 @@ namespace Why.Laws
             bool asked = FrontierState.Picked?.Data is Due;
             float right = canvas.x - 24 - (asked && TipFoot(d, canvas) != UnderCard ? card.Wide + 12 : 0);
             float x = Mathf.Clamp(d.At.x - 0.5f * calendar.Column, 24 + 0.5f * AskWide, right - 0.5f * AskWide);
-            // upright in the place of the grey words, which give way while it is there (INextView.Score); on the walk its buttons stand there, and the name comes under them
+            // upright in the place of the grey words, which give way while it is there (INextView.Score); on the walk its buttons stand there, and the name comes
+            // under them, right of the first week's pile, which reaches up to them
+            Vector2 high = FrontierWalk.Reaches > 0 ? new Vector2(calendar.Left + calendar.Column + 6, FrontierWalk.Reaches + 4) : new Vector2(14, FrontierWalk.RowAt.y + 2);
             Tell(tall
-                ? new Say { Text = says, Size = 15, Tone = FrontierUi.Bright, Id = -1, Wrap = canvas.x - 28, At = new Vector2(14, FrontierWalk.Reaches > 0 ? FrontierWalk.Reaches + 4 : FrontierWalk.RowAt.y + 2), Pivot = Hanging, Align = TextAlignmentOptions.TopLeft }
+                ? new Say { Text = says, Size = 15, Tone = FrontierUi.Bright, Id = -1, Wrap = canvas.x - 14 - high.x, At = high, Pivot = Hanging, Align = TextAlignmentOptions.TopLeft }
                 : new Say { Text = says, Size = 17, Tone = FrontierUi.Bright, Id = -1, Wrap = AskWide, At = new Vector2(x, TipFoot(d, canvas)), Pivot = new Vector2(0.5f, 0), Align = TextAlignmentOptions.Top });
         }
 

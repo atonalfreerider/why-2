@@ -507,7 +507,9 @@ namespace Why.UI
 
             float at = dragging ? grab : over.OnLine ? pointer.x : over.Stop.Word.X, margin = portrait ? HudKit.PortraitMargin : HudKit.Margin;
             at = Mathf.Clamp(at, margin + momentWidth * 0.5f, Rect.sizeDelta.x - margin - momentWidth * 0.5f);
-            Vector2 place = new Vector2(Mathf.Round(at), portrait ? PortraitMomentY : MomentY);
+            // (in "The rules" the key's second line hangs where these words would stand: over the key, then)
+            bool above = !portrait && at - momentWidth * 0.5f < HudLegend.SecondEnds;
+            Vector2 place = new Vector2(Mathf.Round(at), portrait ? PortraitMomentY : above ? Director.PanelPlacement.LegendTop + 19 : MomentY);
             moment.rectTransform.Place(Vector2.zero, new Vector2(0.5f, 0.5f), place, new Vector2(momentWidth, 22));
             HudSoft.Lay(momentPlate, place, momentWidth);
         }

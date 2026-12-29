@@ -23,6 +23,12 @@ namespace Why.Matter
         Law law;
         int openedAt;
 
+        /// <summary>Where the name last stood (canvas units): the card stays there when the name leaves the picture or gives way to others.</summary>
+        Rect stood;
+
+        /// <summary>Escape closes this card and nothing that lies behind it.</summary>
+        readonly EscapeShield escape = new EscapeShield();
+
         /// <summary>The card stands.</summary>
         public static bool IsOpen => current != null && current.of != null;
 
@@ -38,6 +44,7 @@ namespace Why.Matter
 
         void OnDestroy()
         {
+            escape.Drop();
             if (current == this) current = null;
         }
 
@@ -46,7 +53,11 @@ namespace Why.Matter
         {
             MomentCard c = current;
             if (c == null || !Anchors.TryGet("epoch:" + id, out Anchor anchor)) return;
+            // one card at a time: a law's, or what a tap on a blade holds, goes first
+            LawDesk.Show(null);
+            SpacePointer.LetGo();
             c.card.Hide();
+            c.stood = default;
             c.of = name ?? new LabelSpec();
             c.moment = id;
             c.law = LawDesk.Book?.OfFirst(id);
@@ -80,6 +91,8 @@ namespace Why.Matter
         void Update()
         {
             if (card == null || root == null || !root.IsLoaded) return;
+            escape.Stand(of != null && !HudKit.TypingInField() && !Hud.SheetUp);
+            if (escape.Pressed) Close();
             if (of != null)
             {
                 bool elsewhere = PointerInput.Available && PointerInput.ReleasedThisFrame && Time.frameCount > openedAt + 1
@@ -89,8 +102,9 @@ namespace Why.Matter
 
             float unit = Mathf.Max(UiFactory.CanvasScale, 1e-4f);
             Rect thing = of == null ? default : root.Labels.Where(of);
+            if (thing.width > 0) stood = new Rect(thing.position / unit, thing.size / unit);
             Vector2 at = PointerInput.Available ? PointerInput.Position : Vector2.zero;
-            card.Tick(at / unit, UiFactory.CanvasSize, GraphTime.Delta, new Rect(thing.position / unit, thing.size / unit));
+            card.Tick(at / unit, UiFactory.CanvasSize, GraphTime.Delta, stood);
         }
     }
 }

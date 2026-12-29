@@ -76,7 +76,7 @@ namespace Why.Laws
             l.Top = top;
             l.Ground = foot - list - (tall ? 22 : 34);
             // (under the names one more row for that of a date without one, clear of the highest pile: MonthsLayer.TipFoot)
-            float under = tall ? top : top + l.Rows * RowHigh + 24;
+            float under = tall ? top : top + l.Rows * RowHigh + 28;
             // never nought or less, whatever stands over it
             l.Pitch = Mathf.Clamp((l.Ground - under - 10) / (most + 0.3f), 6, tall ? 20 : 40);
             l.Size = new Vector2(l.Column * (tall ? 0.84f : 0.80f), l.Pitch * (tall ? 0.84f : 0.78f));

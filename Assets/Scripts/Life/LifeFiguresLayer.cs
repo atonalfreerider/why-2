@@ -26,7 +26,9 @@ namespace Why.Life
         /// <summary>Living green and the yellower green of what ended (linear light).</summary>
         static readonly Color Living = new Color(0.045f, 0.62f, 0.10f), Ended = new Color(0.26f, 0.72f, 0.06f);
 
-        const float NameGapPx = 9;
+        /// <summary>Its name keeps this far from it (px at 1080p), and by this share of its size further: it turns, and away from the middle of the picture its front
+        /// leans out.</summary>
+        const float NameGapPx = 9, NameGapShare = 0.08f;
 
         /// <summary>So much air other names leave it (px at 1080p).</summary>
         const float AirPx = 3;
@@ -93,6 +95,7 @@ namespace Why.Life
             }
 
             ctx.Labels?.Things.Add(Under);
+            ctx.Labels?.Obstacles.Add(InTheWay);
             Frontier.FrontierShots.Setting("specimen", v => specimen = v == "none" ? null : v);
         }
 
@@ -108,18 +111,31 @@ namespace Why.Life
         {
             CameraRig rig = GraphRoot.Instance != null ? GraphRoot.Instance.Rig : null;
             if (current == null || rig == null) return false;
+            float air = AirPx * LabelSystem.UiScale;
             foreach (Kind kind in current.kinds)
-            {
-                Standing s = kind.Standing;
-                if (s == null || kind.Now == null) continue;
-                Vector3 place = s.Goal, at = rig.Cam.WorldToScreenPoint(place);
-                if (at.z <= 0) continue;
-                float radius = s.GoalRadius * rig.PixelsPerUnit(place), air = AirPx * LabelSystem.UiScale;
-                Rect all = Rect.MinMaxRect(at.x + kind.Min.x * radius - air, at.y + kind.Min.y * radius - air, at.x + kind.Max.x * radius + air, at.y + kind.Max.y * radius + air);
-                if (all.Overlaps(r)) return true;
-            }
-
+                if (Room(kind, rig, out Rect all) && new Rect(all.x - air, all.y - air, all.width + 2 * air, all.height + 2 * air).Overlaps(r)) return true;
             return false;
+        }
+
+        /// <summary>What a figure of the open view takes of the screen where it stands or is about to (pixels from the bottom left).</summary>
+        static bool Room(Kind kind, CameraRig rig, out Rect room)
+        {
+            room = default;
+            Standing s = kind.Standing;
+            if (s == null || kind.Now == null) return false;
+            Vector3 place = s.Goal, at = rig.Cam.WorldToScreenPoint(place);
+            if (at.z <= 0) return false;
+            float radius = s.GoalRadius * rig.PixelsPerUnit(place);
+            room = Rect.MinMaxRect(at.x + kind.Min.x * radius, at.y + kind.Min.y * radius, at.x + kind.Max.x * radius, at.y + kind.Max.y * radius);
+            return true;
+        }
+
+        /// <summary>No name but its own lies on a figure (nor, but for the corners it leaves empty, in its box).</summary>
+        void InTheWay(List<Obstacle> into)
+        {
+            CameraRig rig = GraphRoot.Instance.Rig;
+            foreach (Kind kind in kinds)
+                if (Room(kind, rig, out Rect r)) into.Add(new Obstacle { From = r.center, To = r.center, Half = 0.4f * r.size, Of = kind.Now.Value.Name });
         }
 
         /// <summary>A figure under the pointer answers as its name does: the same card opens.</summary>
@@ -246,13 +262,13 @@ namespace Why.Life
         {
             LabelSpec name = kind.Now.Value.Name;
             int side = kind.Now.Value.Side;
-            float r = kind.Standing.OnScreen(rig, out Vector2 at);
+            float r = kind.Standing.OnScreen(rig, out Vector2 at), gap = NameGapPx + NameGapShare * r;
             return Standing.Beside(name, side, at + side switch
             {
-                1 => new Vector2(kind.Max.x * r + NameGapPx, 0),
-                2 => new Vector2(kind.Min.x * r - NameGapPx, 0),
-                3 => new Vector2(0, kind.Max.y * r + NameGapPx + 0.5f * name.SizePx),
-                _ => new Vector2(0, kind.Min.y * r - NameGapPx - 0.5f * name.SizePx)
+                1 => new Vector2(kind.Max.x * r + gap, 0),
+                2 => new Vector2(kind.Min.x * r - gap, 0),
+                3 => new Vector2(0, kind.Max.y * r + gap + 0.5f * name.SizePx),
+                _ => new Vector2(0, kind.Min.y * r - gap - 0.5f * name.SizePx)
             });
         }
     }

@@ -141,7 +141,8 @@ namespace Why.Economy.UI
 
         /// <summary>Wide, the right column under the year, everything open. Upright, a sheet that ends above the key, so that
         /// the views' names stay open (during the tour above its card): one sentence, the steppers, or the sentence and the
-        /// reading, which leave the "What if?" button free.</summary>
+        /// reading, which leave the "What if?" button free. Outside the tour the reading lies over the key: above it there was
+        /// no room for its last lines, and nothing told that they were missing.</summary>
         void Layout(Vector2 canvas, bool portrait)
         {
             bool open = !portrait || more, folded = portrait && !more && !change, steppers = !portrait || change;
@@ -154,12 +155,17 @@ namespace Why.Economy.UI
                 top = Mathf.Max(top, HudBlocks.Chip.y / UiFactory.CanvasScale) + f.Gap;
                 var director = Why.Director.DirectorMode.Current;
                 if (root.TourActive && director != null && director.TryGetCardRect(out Rect card)) bottom = Mathf.Max(bottom, card.yMax + f.Gap);
+                // (the picture keeps the room it has over the folded panel, whatever is opened)
+                float ends = bottom + FoldedHigh;
+                bool over = more && !root.TourActive;
+                if (over) bottom = hud.AboveViews(canvasRect, canvas);
                 width = Mathf.Min(420, canvas.x - 16);
                 height = Mathf.Min(more ? from + reading.rectTransform.sizeDelta.y + 48 : folded ? FoldedHigh : ReadingTop - lift + 40, canvas.y - bottom - top);
                 x = Mathf.Max(0, (width - InputsWidth) * .5f);
+                if (over) { x += (canvas.x - 16 - width) * .5f; width = canvas.x - 16; }
                 panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, 0); panel.anchoredPosition = new Vector2(0, bottom);
                 float head = root.TourActive ? 24f * Screen.width / 1080 : Mathf.Max(hud.HeadingFoot, HudBlocks.Chip.y);
-                Stand(new Vector2(head, (canvas.y - bottom - FoldedHigh) * UiFactory.CanvasScale));
+                Stand(new Vector2(head, (canvas.y - ends) * UiFactory.CanvasScale));
                 Sheet = folded ? 0 : (canvas.y - bottom - height) * UiFactory.CanvasScale;
             }
             else

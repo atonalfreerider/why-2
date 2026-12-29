@@ -38,7 +38,8 @@ namespace Why.Economy
             // year's split of the dollar is printed once, in the scene over a bar of its parts (HillCaptureLayer): there it
             // follows a what-if program as the drawing does, and it shows during the tour too, when this subtitle is hidden.
             Add("capture", "Who keeps the money", "Where each household dollar goes at the market: to wages, to owners, to upkeep, to imports and to taxes.", KeyCode.Alpha4, new Vector3(120, 40, crest - 14), 150, 28, 150);
-            Add("people", "Class is height on the hill that pays you", "Groups of households stand on the hill of the industry that pays them, higher with more income; the top 1% float above.", KeyCode.Alpha5, new Vector3(80, 20, crest - 14), 152, 34, 135);
+            // Lower and farther than the views of the slopes, so that the whole hill and the top 1% floating over it are in frame.
+            Add("people", "Class is height on the hill that pays you", "Groups of households stand on the hill of the industry that pays them, higher with more income; the top 1% float above.", KeyCode.Alpha5, new Vector3(98, 30, crest - 14), 152, 20, 175);
             Add("rivers", "Rivers of desire and fear", "Household spending flows to the industries that sell what it buys, in two colours: rose for wants, ice blue for fears.", KeyCode.Alpha6, new Vector3(100, 24, crest - 18), 150, 42, 175);
             Add("mind", "Inside one decision", "One mind deciding: what is wanted ahead, what is feared behind, and what becomes of the money.", KeyCode.Alpha7, HillLandscapeLayer.MindOrigin + new Vector3(0, 1, 0), 0, 4, 15);
             Add("society", "Repeated encounters", "Groups of households meet again and again and choose to cooperate or cheat; most copy what the other did last time.", KeyCode.Alpha8, new Vector3(90, 20, crest - 14), 150, 46, 150);
@@ -187,6 +188,8 @@ namespace Why.Economy
             // upright the season's panel lies over the foot of the encounters: the pair that is named, at the near corner, stands above it
             else if (id == "society" || id == "betrayal") preset.PortraitTarget = f.World(target + new Vector3(-16, -18, 12));
             else if (id == "strategy") preset.PortraitTarget = f.World(new Vector3(128, -44, HillLandscape.Z(EconomyState.Year) - 8));
+            // upright there is room for the top 1% also over slopes seen more from above
+            else if (id == "people") { preset.PortraitTarget = f.World(new Vector3(80, 20, target.z)); preset.PortraitPitch = 34; }
             else if (id == HillRegimeLayer.View)
             {
                 // upright the block is turned, so that its long face recedes and the camera comes nearer

@@ -591,8 +591,8 @@ namespace Why.Economy.Layers
         void Pick(Camera camera,bool mind)
         {
             HoverIndustry=HoverPlayer=hoverTie=nearHill=roadUnder=-1; HoverOwner=null;
-            // the families' view hides the hills: nothing of them answers there
-            if(!PointerInput.Available||mind||LandView.PresetId=="section"||UI.HillExplorer.Depth>=3||EventSystem.current&&EventSystem.current.IsPointerOverGameObject())return;
+            // the families' view and the ladder of who moved hide the hills: nothing of them answers there
+            if(!PointerInput.Available||mind||LandView.PresetId is "section" or "mobility"||UI.HillExplorer.Depth>=3||EventSystem.current&&EventSystem.current.IsPointerOverGameObject())return;
             Vector2 pointer=PointerInput.Position; float best=18*camera.pixelHeight/1080f;
             var moving=HillActivityLayer.Positions;
             for(int i=0;i<(moving?.Length??Current.People.Length);i++)

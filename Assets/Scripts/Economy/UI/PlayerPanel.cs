@@ -333,8 +333,8 @@ namespace Why.Economy.UI
             }
 
             bool socialSheet = ScreenLayout.IsPortrait && HudBlocks.SocialPanelShown && EconomyControls.IsLandView(root.CurrentPreset);
-            // "you" is the viewer's own: a group's card stood through the panel there
-            bool show = !tour && facts != null && Covers && !socialSheet && LandView.PresetId != "you";
+            // "you" is the viewer's own, and the ladder of who moved draws no groups: a group's card stood over both
+            bool show = !tour && facts != null && Covers && !socialSheet && !(LandView.PresetId is "you" or "mobility");
             if (show != fade.Shown)
             {
                 fade.Show(show);

@@ -215,12 +215,12 @@ namespace Why.Economy.Layers
         const float EveryDecadeSpan = 40;
 
         /// <summary>
-        /// The portrait cards' column as <see cref="HistoryPopups"/> lays it out (canvas units: its left, its top, a card's
-        /// width and height, the gap between cards), which the camera's fit keeps clear of; and how many cards stand in it:
-        /// the president and the three most senior holders on a landscape screen, at most the president's on a portrait one,
-        /// where four tall cards would cover the view.
+        /// The portrait cards' column as <see cref="HistoryPopups"/> lays it out from its <see cref="HistoryPopups.Corner"/>
+        /// (canvas units: a card's width and height, the gap between cards), which the camera's fit keeps clear of; and how
+        /// many cards stand in it: the president and the three most senior holders on a landscape screen, at most the
+        /// president's on a portrait one, where four tall cards would cover the view.
         /// </summary>
-        const float CardLeft = 24, CardTop = 176, CardWidth = 330, CardHeight = 96, CardGap = 10;
+        const float CardWidth = 330, CardHeight = 96, CardGap = 10;
 
         const int LandscapeCards = 4;
 
@@ -1826,8 +1826,8 @@ namespace Why.Economy.Layers
         /// <see cref="HistoryPopups"/> stands them on a canvas scaled as every HUD canvas is.</summary>
         Rect CardsRect(int cards)
         {
-            float s = UiFactory.CanvasScale, top = screenH - CardTop * s;
-            return Rect.MinMaxRect(CardLeft * s, top - (cards * (CardHeight + CardGap) - CardGap) * s, (CardLeft + CardWidth) * s, top);
+            float s = UiFactory.CanvasScale, left = HistoryPopups.Corner.x * s, top = screenH - HistoryPopups.Corner.y * s;
+            return Rect.MinMaxRect(left, top - (cards * (CardHeight + CardGap) - CardGap) * s, left + CardWidth * s, top);
         }
 
         /// <summary>Measures the HUD's blocks shown now as the labels keep out of them (<see cref="LabelSystem.HudRects"/>: the

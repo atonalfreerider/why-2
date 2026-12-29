@@ -626,7 +626,15 @@ namespace Why.Laws
             }
 
             TextMeshProUGUI name = Text("Name", l.name, 25, Color.white);
-            return y + Para(name, Pad, y, inner) + 6;
+            y += Para(name, Pad, y, inner);
+            // the name it is known by, where that is another one
+            if (!string.IsNullOrEmpty(l.title) && l.title != l.name)
+            {
+                TextMeshProUGUI known = Text("Known as", l.title, 14, Quietly);
+                y += 2 + Para(known, Pad, y + 2, inner);
+            }
+
+            return y + 6;
         }
 
         /// <summary>What scrolls under the name; with the two ways on from the card at its end, where they do not stand under it.</summary>
@@ -975,7 +983,7 @@ namespace Why.Laws
             y = Section("How far it sees", l.sees, y, inner);
             y = Section("What ends that", l.ends, y, inner);
             if (l.Grade != LawGrade.Fell) y = Section("How sure", l.why, y, inner);
-            y = Section("Named", l.title + (string.IsNullOrEmpty(l.who) ? "" : ". " + l.who), y, inner);
+            y = Section("Named", l.who, y, inner);
             if (l.check != null) y = Section(l.check.Estimate ? "Estimated by" : "Measured by", l.check.source, y, inner);
             if (l.curve != null && !string.IsNullOrEmpty(l.curve.source) && l.curve.source != l.check?.source) y = Section("The drawing", l.curve.source, y, inner);
             return y;

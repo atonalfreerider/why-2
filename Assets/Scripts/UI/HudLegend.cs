@@ -126,6 +126,17 @@ namespace Why.UI
 
         const string RulesWords = "The whiter an equation, the better it is proven.";
         string ownWords;
+
+        /// <summary>What is only proposed for the beginning itself, each a way to its card (in "The rules", on a wide screen).</summary>
+        public static readonly (string words, string law)[] Proposed =
+        {
+            ("E8 as the root of all particles", "e8-symmetry"), ("the holofractal proton", "holofractal"), ("a universe without a first edge", "universe-models")
+        };
+
+        const float ProposedSize = 13.5f, ProposedHigh = 22;
+
+        RectTransform proposed;
+        float proposedWide, firstWide;
         readonly UiFade legendFade;
         bool shown = true;
 
@@ -269,7 +280,52 @@ namespace Why.UI
                 y += RowGap - 1 + g.y;
             }
 
+            // (upright the drawing is longer than the screen and there is no room under its last equation: the search finds them there)
+            bool more = own && !ScreenLayout.IsPortrait && Why.Laws.LawDesk.Book != null;
+            if (more && proposed == null) BuildProposed();
+            if (proposed != null) proposed.gameObject.SetActive(more);
+            if (more)
+            {
+                HudKit.PlaceTopLeft(proposed, HudKit.Pad, y + 2, new Vector2(proposedWide, ProposedHigh));
+                // (what keeps off the key goes by its first line: the second hangs below where the key stood)
+                firstWide = Mathf.Ceil(width + HudKit.Pad);
+                width = Mathf.Max(width, HudKit.Pad + proposedWide);
+                y += 2 + ProposedHigh;
+            }
+
             return Resize(Mathf.Ceil(width + HudKit.Pad), Mathf.Ceil(y + HudKit.Pad));
+        }
+
+        void BuildProposed()
+        {
+            proposed = UiFactory.Rect(legend, "Proposed");
+            // (the key itself takes no clicks: these words do)
+            CanvasGroup group = proposed.gameObject.AddComponent<CanvasGroup>();
+            group.ignoreParentGroups = true;
+            TextMeshProUGUI head = HudKit.Line(proposed, "Head", "Proposed for the beginning itself, not proven:", ProposedSize, GraphStyle.TextDim);
+            Vector2 size = HudKit.FitText(head);
+            HudKit.PlaceTopLeft(head.rectTransform, 0, 0.5f * (ProposedHigh - size.y), size);
+            float x = size.x + 8;
+            foreach ((string words, string id) in Proposed)
+            {
+                Why.Laws.Law law = Why.Laws.LawDesk.Book.Of(id);
+                if (law == null) continue;
+                Button b = Why.Laws.LawUi.Bare(proposed, id, () => Why.Laws.LawDesk.Show(law));
+                TextMeshProUGUI t = b.GetComponentInChildren<TextMeshProUGUI>();
+                t.text = words + "\u00A0\u203A";
+                t.fontSize = ProposedSize;
+                t.color = Color.white;
+                float wide = Mathf.Ceil(HudKit.Measure(t, t.text).x) + 10;
+                HudKit.PlaceTopLeft((RectTransform)b.transform, x, 0, new Vector2(wide, ProposedHigh));
+                Why.Laws.LawUi.Hover(b.gameObject, on =>
+                {
+                    if (on) Why.Laws.LawDesk.Point(law);
+                    else Why.Laws.LawDesk.Unpoint(law);
+                });
+                x += wide + 8;
+            }
+
+            proposedWide = x;
         }
 
         bool Resize(float width, float height)
@@ -432,8 +488,8 @@ namespace Why.UI
         /// or both to its right, their one line level with its first.</summary>
         void ApplyBottom()
         {
-            float y = Mathf.Round(bottom);
-            Rising = bottomTarget - y;
+            Rising = bottomTarget - Mathf.Round(bottom);
+            float y = Mathf.Round(bottom) - Dropped;
             legend.anchoredPosition = new Vector2(left, y);
             if (beside)
             {
@@ -454,6 +510,9 @@ namespace Why.UI
             ReportTop();
         }
 
+        /// <summary>The second line hangs under the key's own place, so that the key reaches no higher into the drawing of the rules than before.</summary>
+        float Dropped => proposed != null && proposed.gameObject.activeSelf ? ProposedHigh + 2 : 0;
+
         /// <summary>
         /// True while the space readout holds its slot above the key: while it shows, and after it hides until it has faded
         /// out, so the lifeline readout above it moves down into the slot only once the panel is gone, never over it while it
@@ -467,10 +526,11 @@ namespace Why.UI
         void ReportTop()
         {
             bool read = readoutFade != null && readoutFade.Shown;
-            Director.PanelPlacement.LegendTop = beside ? bottomTarget + Height : bottomTarget + Height +
+            float foot = bottomTarget - Dropped;
+            Director.PanelPlacement.LegendTop = beside ? foot + Height : foot + Height +
                 (SpaceHeld ? Between + space.sizeDelta.y : 0) + (read ? Between + readout.sizeDelta.y : 0);
-            Director.PanelPlacement.LegendRight = left + Width + (beside && read ? HudKit.Gap + readout.sizeDelta.x : 0);
-            Director.PanelPlacement.LegendRow = rowEnd > 0 ? new Vector2(left + rowEnd, bottomTarget + Height - HudKit.Pad - TierRow * 0.5f) : default;
+            Director.PanelPlacement.LegendRight = left + (Dropped > 0 ? firstWide : Width) + (beside && read ? HudKit.Gap + readout.sizeDelta.x : 0);
+            Director.PanelPlacement.LegendRow = rowEnd > 0 ? new Vector2(left + rowEnd, foot + Height - HudKit.Pad - TierRow * 0.5f) : default;
         }
 
         /// <summary>Room between blocks that stand over each other: none for the universe's, which have no frames but the same rims.</summary>

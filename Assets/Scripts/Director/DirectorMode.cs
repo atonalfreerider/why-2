@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using Why.Laws;
 using Debug = UnityEngine.Debug;
 
 namespace Why.Director
@@ -163,6 +164,9 @@ namespace Why.Director
         bool active, startRequested, autoplay, pausedByViewer, focusing, savedPresetKeys, attentionShown;
         float stepAge, autoClock, stepDuration, relocateTimer;
         TourNarrator narrator;
+
+        /// <summary>A law's card is open over the tour, which waits; and it was the stop's own line that opened it.</summary>
+        bool reading, askedLaw;
 
         // what the step wants the arrow to show, and what it currently shows (switched while invisible)
         Anchor target, arrowTarget;
@@ -450,6 +454,7 @@ namespace Why.Director
         {
             if (!active) return;
             active = false;
+            CloseLaw();
             if (stoodAside) root.Rig.FlyTo(root.CurrentPreset.Pose(), 0.8f);
             stoodAside = false;
             root.TourActive = false;
@@ -495,6 +500,38 @@ namespace Why.Director
             {
                 showAround = false;
                 if (!Frontier.FrontierWalk.Running) Frontier.FrontierWalk.Current.Begin();
+            }
+        }
+
+        /// <summary>The stop's line of the law at work was pressed: its card, as the search opens it.</summary>
+        void OpenLaw(Law law)
+        {
+            ReleaseUiFocus();
+            askedLaw = true;
+            LawDesk.Show(law);
+        }
+
+        void CloseLaw()
+        {
+            if (askedLaw && LawDesk.Shown != null) LawDesk.Show(null);
+            askedLaw = false;
+        }
+
+        /// <summary>
+        /// While a law's card is open the tour waits: its panel and arrow step aside, voice and clock stand. Once the card is closed it
+        /// goes on where it was.
+        /// </summary>
+        void Wait()
+        {
+            bool open = active && LawDesk.Shown != null;
+            if (open == reading) return;
+            reading = open;
+            panel.SetAside(open);
+            if (open) narrator?.Pause();
+            else
+            {
+                askedLaw = false;
+                if (active && autoplay) narrator?.Resume();
             }
         }
 
@@ -646,6 +683,7 @@ namespace Why.Director
             Genesis genesis = Genesis;
             if (genesis != null && genesis.Playing) genesis.Stop();
             ClearCues();
+            CloseLaw();
             root.Labels.Narrow(null, null);
             targetOverTop = false;
 
@@ -751,7 +789,10 @@ namespace Why.Director
                 Body = s.Step.Text,
                 Footnote = Evidence(s.Step),
                 Typewriter = true,
-                Transport = true
+                Transport = true,
+                // (the stories and the economy's tour have stops of their own)
+                AtWork = TourScript.Story == null && !GraphScene.IsEconomy ? LawDesk.Book?.OfStop(s.Step.Id) : null,
+                OpenLaw = OpenLaw
             }, size => PanelPlacement.Choose(size, CanvasSize, hasTarget, placeAt, false, side));
         }
 
@@ -1057,8 +1098,10 @@ namespace Why.Director
         {
             if (root == null) return;
             float dt = GraphTime.Delta;
-            HandleKeys();
-            if (active) TickAutoplay(dt);
+            Wait();
+            // the keys are the card's while it is open (it takes Escape to itself)
+            if (!reading) HandleKeys();
+            if (active && !reading) TickAutoplay(dt);
             if (showAround) ShowAround();
             panel.Tick(dt);
         }

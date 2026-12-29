@@ -209,6 +209,14 @@ namespace Why.UI
             Vector2 m = hasMeta ? HudKit.Measure(meta, meta.text, inner) : Vector2.zero;
             Vector2 b = hasBody ? HudKit.Measure(body, body.text, inner) : Vector2.zero;
             float width = Mathf.Clamp(Mathf.Max(t.x + corner, Mathf.Max(m.x, b.x)), MinWidth - 2 * HudKit.Pad, inner);
+            // (the word that leads there is never cut: the card is as wide as it)
+            float goWide = 0;
+            if (Held && go.gameObject.activeSelf)
+            {
+                TextMeshProUGUI word = go.GetComponentInChildren<TextMeshProUGUI>(true);
+                goWide = HudKit.Measure(word, word.text).x + 26;
+                width = Mathf.Max(width, goWide);
+            }
 
             float y = HudKit.Pad - 2;
             y = Stack(title, t, width, y);
@@ -219,8 +227,7 @@ namespace Why.UI
                 ((RectTransform)cross.transform).Place(Vector2.one, Vector2.one, Vector2.zero, Vector2.one * CrossWide);
                 if (go.gameObject.activeSelf)
                 {
-                    TextMeshProUGUI word = go.GetComponentInChildren<TextMeshProUGUI>(true);
-                    HudKit.PlaceTopLeft((RectTransform)go.transform, HudKit.Pad, y + LineGap + 2, new Vector2(HudKit.Measure(word, word.text).x + 26, GoHigh));
+                    HudKit.PlaceTopLeft((RectTransform)go.transform, HudKit.Pad, y + LineGap + 2, new Vector2(goWide, GoHigh));
                     y += LineGap + 2 + GoHigh + LineGap;
                 }
             }

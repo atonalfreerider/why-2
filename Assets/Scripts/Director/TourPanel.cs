@@ -2,6 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Why.Laws;
 
 namespace Why.Director
 {
@@ -26,6 +27,11 @@ namespace Why.Director
         public string Reading;
 
         public string Body;
+
+        /// <summary>The law at work at this stop, under the body as a line that leads to its card (<see cref="OpenLaw"/>); null: none.</summary>
+        public Law AtWork;
+
+        public Action<Law> OpenLaw;
 
         /// <summary>Small dim lines under the body: the keyboard controls on a card, where a stop's evidence comes from on a step.</summary>
         public string Footnote;
@@ -68,6 +74,13 @@ namespace Why.Director
         const float KeySize = 14f;
         const float FootnoteSize = 13f;
         const float FooterHeight = 32f;
+
+        /// <summary>The line of the law at work: its words, its formula at most so high (and at most drawn at this share of its picture), and
+        /// never under half that height; how long after the card is in it comes, and how softly.</summary>
+        const float AtWorkSize = 13f, LawNameSize = 15.5f, LawHigh = 26f, LawScale = 0.3125f, LawAfter = 1.5f, LawFades = 0.7f;
+
+        /// <summary>How fast the card steps aside for a law's card, and comes back.</summary>
+        const float AsideSeconds = 0.25f;
 
         /// <summary>Card buttons: at least this wide, and wider when their label needs it (padding on each side).</summary>
         const float CardButtonWidth = 150f, CardButtonPadding = 20f;
@@ -114,6 +127,13 @@ namespace Why.Director
         readonly RectTransform progressTrack, progressFill;
         readonly Image progressImage;
 
+        readonly RectTransform lawLine;
+        readonly CanvasGroup lawGroup;
+        readonly TextMeshProUGUI lawAt, lawName;
+        readonly RawImage lawFormula;
+        float lawClock, aside;
+        bool asideWanted;
+
         Phase phase = Phase.Hidden;
         float visibility, typeClock;
         int totalCharacters;
@@ -158,6 +178,23 @@ namespace Why.Director
             status.textWrappingMode = TextWrappingModes.NoWrap;
             status.overflowMode = TextOverflowModes.Ellipsis;
 
+            Button law = LawUi.Bare(root, "AtWork", () => content?.OpenLaw?.Invoke(content.AtWork));
+            law.navigation = new Navigation { mode = Navigation.Mode.None };
+            // no box: in linear light the least white over dark is seen as one
+            law.transition = Selectable.Transition.None;
+            law.targetGraphic.color = Color.clear;
+            lawLine = (RectTransform)law.transform;
+            lawGroup = law.gameObject.AddComponent<CanvasGroup>();
+            lawAt = UiFactory.Text(lawLine, "Words", "At work", AtWorkSize, GraphStyle.TextDim, TextAlignmentOptions.TopLeft);
+            lawName = UiFactory.Text(lawLine, "Name", "", LawNameSize, Color.white, TextAlignmentOptions.TopLeft);
+            // under the pointer the grey words turn white with the name, and the name is underlined
+            LawUi.Hover(law.gameObject, on =>
+            {
+                lawAt.color = on ? Color.white : GraphStyle.TextDim;
+                lawName.fontStyle = on ? FontStyles.Underline : FontStyles.Normal;
+            });
+            lawFormula = LawUi.Formula(lawLine, "Formula");
+
             back = FooterButton("Back", "\u2039 Back", 15, onBack, out _);
             play = FooterButton("PlayPause", "Pause", 15, onPlayPause, out playLabel);
             next = FooterButton("Next", "Next \u203A", 15, onNext, out _);
@@ -187,7 +224,7 @@ namespace Why.Director
         }
 
         /// <summary>0..1 eased visibility (the arrow fades with the panel).</summary>
-        public float Visibility => Smooth(visibility);
+        public float Visibility => Smooth(visibility) * (1 - aside);
 
         public bool IsHidden => phase == Phase.Hidden;
 
@@ -224,13 +261,18 @@ namespace Why.Director
             Present(moving, placement);
         }
 
-        /// <summary>Slides the panel out and deactivates it.</summary>
+        /// <summary>Slides the panel out and deactivates it; one that has stepped aside is gone at once.</summary>
         public void Hide()
         {
             pendingContent = null;
             pendingPlacement = null;
-            if (phase != Phase.Hidden) phase = Phase.Out;
+            if (phase == Phase.Hidden) return;
+            phase = Phase.Out;
+            if (aside >= 1) visibility = 0;
         }
+
+        /// <summary>The panel steps out of sight while another card is read, and comes back as it was.</summary>
+        public void SetAside(bool away) => asideWanted = away;
 
         /// <summary>Reveals the whole text at once.</summary>
         public void CompleteTyping() => typeClock = Mathf.Max(typeClock, (totalCharacters + 1) / CharactersPerSecond);
@@ -299,7 +341,17 @@ namespace Why.Director
                     break;
             }
 
-            if (phase == Phase.Hidden) return;
+            if (phase == Phase.Hidden)
+            {
+                aside = asideWanted ? 1 : 0;
+                return;
+            }
+
+            aside = Mathf.MoveTowards(aside, asideWanted ? 1 : 0, dt / AsideSeconds);
+            if (phase == Phase.Shown) lawClock += dt;
+            float line = Smooth(Mathf.Clamp01((lawClock - LawAfter) / LawFades));
+            lawGroup.alpha = line;
+            lawGroup.interactable = lawGroup.blocksRaycasts = line > 0.5f;
 
             if (content != null && content.Typewriter && (phase == Phase.In || phase == Phase.Shown))
             {
@@ -309,8 +361,8 @@ namespace Why.Director
             }
 
             float e = Smooth(visibility);
-            group.alpha = e;
-            group.interactable = group.blocksRaycasts = phase != Phase.Out;
+            group.alpha = e * (1 - aside);
+            group.interactable = group.blocksRaycasts = phase != Phase.Out && !asideWanted;
             // a panel on its way out stays where it is: its slot may move for the next stop (the picture cards take the left
             // edge, PanelPlacement.LeftInset), and it would sweep across the screen as it fades
             if (phase != Phase.Out) offset = Vector2.Lerp(offset, PanelPlacement.SlotOffset(slot), 1f - Mathf.Exp(-OffsetRate * dt));
@@ -334,6 +386,7 @@ namespace Why.Director
             if (changed)
             {
                 typeClock = c.Typewriter ? -TypeDelay : 0;
+                lawClock = 0;
                 totalCharacters = CountCharacters();
                 body.maxVisibleCharacters = c.Typewriter ? 0 : 99999;
             }
@@ -434,6 +487,9 @@ namespace Why.Director
                 y += bodyHeight + 12;
             }
 
+            lawLine.gameObject.SetActive(c.AtWork != null);
+            if (c.AtWork != null) y += LayoutLaw(c.AtWork, pad, y, inner) + 12;
+
             bool hasFootnote = !string.IsNullOrEmpty(c.Footnote);
             footnote.gameObject.SetActive(hasFootnote);
             if (hasFootnote)
@@ -454,6 +510,34 @@ namespace Why.Director
             progressTrack.anchoredPosition = new Vector2(pad, 12);
             progressTrack.sizeDelta = new Vector2(inner, 2);
             return new Vector2(width, Mathf.Ceil(y));
+        }
+
+        /// <summary>
+        /// "At work", the law's plain name, and under them its formula, small: one button. A formula wider than the panel shrinks to fit;
+        /// one that would have to be drawn under half its height is left to the card. Returns the height.
+        /// </summary>
+        float LayoutLaw(Law law, float x, float y, float wide)
+        {
+            float said = Mathf.Ceil(lawAt.GetPreferredValues(lawAt.text).x) + 8;
+            lawName.text = LawUi.Rich(law.name) + "\u00A0\u203A";
+            float high = Mathf.Ceil(lawName.GetPreferredValues(lawName.text, wide - said, Unbounded).y);
+            // (the small grey words stand on the name's line of writing)
+            Put(lawAt.rectTransform, 0, (LawNameSize - AtWorkSize) * 0.9f, said, AtWorkSize * 1.4f);
+            Put(lawName.rectTransform, said, 0, wide - said, high);
+
+            LawFormula f = law.formula;
+            float scale = f == null ? 0 : Mathf.Min(LawScale, LawHigh / Mathf.Max(f.h, 1), wide / Mathf.Max(f.w, 1));
+            bool drawn = f != null && scale * f.h >= 0.5f * LawHigh;
+            lawFormula.gameObject.SetActive(drawn);
+            if (drawn)
+            {
+                LawUi.Write(lawFormula, law);
+                Put(lawFormula.rectTransform, 0, high + 4, f.w * scale, f.h * scale);
+                high += 4 + Mathf.Ceil(f.h * scale);
+            }
+
+            Put(lawLine, x, y, wide, high);
+            return high;
         }
 
         void LayoutFooter(PanelContent c, float width, float pad, float y)

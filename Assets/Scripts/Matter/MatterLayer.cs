@@ -344,11 +344,17 @@ namespace Why.Matter
                     PixelOffset = ladder ? new Vector2(-10, mark.LabelOffsetY + LadderFoot) : foot ? FirstStarsEnd : default, Beside = ladder || foot ? 0 : under ? -6 : 8,
                     LineHalf = SpaceThread.HalfBreadth(mark.U), AnchorKey = a.Key, Ids = a.Ids
                 };
+                // a press brings the moment's card, with the law that was at work
+                LabelSpec Pressed(LabelSpec spec)
+                {
+                    if (!first) spec.OnClick = () => MomentCard.Open(e.Id, spec);
+                    return spec;
+                }
                 bool shown = EpochViews.TryGetValue(e.Id, out string[] views);
-                LabelSpec label = shown ? names.Own(ctx, Label(), views) : null;
+                LabelSpec label = shown ? names.Own(ctx, Pressed(Label()), views) : null;
                 if (TooMany.Contains(e.Id)) names.Wide(label);
                 if (SaidByCauses.Contains(e.Id)) names.InTour(label);
-                if (ladder) label ??= names.Fine(ctx, Label(), null, "cosmos");
+                if (ladder) label ??= names.Fine(ctx, Pressed(Label()), null, "cosmos");
                 if (ladder || foot) names.Bare(label);
                 if (!ladder)
                 {
@@ -363,7 +369,7 @@ namespace Why.Matter
                         near.Beside = -8;
                     }
 
-                    names.Bare(names.Fine(ctx, near, SaidByLife.TryGetValue(e.Id, out string[] life) ? life : views));
+                    names.Bare(names.Fine(ctx, Pressed(near), SaidByLife.TryGetValue(e.Id, out string[] life) ? life : views));
                 }
             }
         }

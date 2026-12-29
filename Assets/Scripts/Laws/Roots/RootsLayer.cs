@@ -553,6 +553,7 @@ namespace Why.Laws
             Keys(root, rig);
             Grow(rig, share, dt);
             Put(ctx, rig.Cam, visible);
+            TickFirst(rig, away, dt);
             Pointer(root, rig, visible);
             TickLight(rig, away, dt);
             words.Tick(this, rig, here || visible);

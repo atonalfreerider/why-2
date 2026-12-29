@@ -104,6 +104,28 @@ namespace Why.Laws
             return b;
         }
 
+        /// <summary>
+        /// The last line of what rules here: what holds under all of it, a button to the laws from before time. It wraps at its width; the
+        /// words of one saying stay together.
+        /// </summary>
+        public static Button UnderItAll(Transform parent, float size, System.Action click, out TextMeshProUGUI words)
+        {
+            Button b = Bare(parent, "Under it all", click);
+            b.transition = Selectable.Transition.None;
+            Image ground = (Image)b.targetGraphic;
+            ground.color = new Color(1, 1, 1, 0);
+            Hover(b.gameObject, on => ground.color = new Color(1, 1, 1, on ? 0.1f : 0));
+            words = b.GetComponentInChildren<TextMeshProUGUI>();
+            words.text = "<color=#" + UiFactory.Hex(GraphStyle.TextDim) + ">Under it all since the first instant:</color> nothing\u00A0is\u00A0lost \u00B7 "
+                + "nothing\u00A0outruns\u00A0light \u00B7 disorder\u00A0grows\u00A0\u203A";
+            words.fontSize = size;
+            words.color = Color.white;
+            words.alignment = TextAlignmentOptions.Left;
+            words.textWrappingMode = TextWrappingModes.Normal;
+            words.rectTransform.Fill(8, 0, 8, 0);
+            return b;
+        }
+
         /// <summary>A word the pointer turns into a hand over (the cursor is the frontier's to draw; here it only brightens).</summary>
         public static void Hover(GameObject thing, System.Action<bool> changed) => thing.AddComponent<HoverRelay>().Changed = changed;
     }

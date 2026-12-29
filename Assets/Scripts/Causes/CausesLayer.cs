@@ -4,6 +4,7 @@ using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
+using Why.Director;
 using Why.Laws;
 using Why.Life;
 using Why.Matter;
@@ -153,8 +154,14 @@ namespace Why.Causes
         /// <summary>When the picture will have been at rest for a moment; 0: it has been.</summary>
         float restsAt;
 
+        /// <summary>Where the key ended when the names were given out (its right end and its top, canvas units).</summary>
+        Vector2 keyAt;
+
         /// <summary>Time is unrolled and our line runs up the screen, as on a tall one: what belongs to it stands to the right of it, where else it hangs under it.</summary>
         bool upright;
+
+        /// <summary>The screen was turned, and the names have not been given out since the picture came to rest.</summary>
+        bool turned;
 
         // the light on the chain: the stretch of the route it is on, how far along it, and its rest at the end
         int lightStretch;
@@ -265,7 +272,17 @@ namespace Why.Causes
             if (restsAt > 0 && GraphTime.Now >= restsAt && !rig.Flying)
             {
                 restsAt = 0;
-                labelsDirty |= upright;
+                dirty = true; // (the first light of the green line waits for it)
+                labelsDirty |= upright || turned;
+                turned = false;
+            }
+
+            // and off the key, whose words come with the view
+            Vector2 key = new Vector2(PanelPlacement.LegendRight, PanelPlacement.LegendTop);
+            if ((key - keyAt).sqrMagnitude > 1)
+            {
+                keyAt = key;
+                labelsDirty = true;
             }
 
             Touch();
@@ -309,7 +326,9 @@ namespace Why.Causes
             bool unrolled = GraphWarp.Current.Unroll > 0.5f;
             Screen(m, GraphWarp.OnPath(-1, 0, 0), w, h, out Vector2 before);
             Screen(m, GraphWarp.OnPath(1, 0, 0), w, h, out Vector2 after);
-            upright = unrolled && RunsUp(before, after);
+            bool up = unrolled && RunsUp(before, after);
+            if (up != upright) turned = labelsDirty = true;
+            upright = up;
             for (int i = 0; i < dots.Length; i++)
             {
                 bool ahead = Screen(m, dots[i].World, w, h, out Vector2 at);
@@ -335,20 +354,23 @@ namespace Why.Causes
                 if (s.z <= 0 || s.x < 4 || s.x > wide - 4 || s.y < 4 || s.y > high - 4 || Mathf.Abs(GraphWarp.UnrolledS(p.Arc, warp)) > half) continue;
                 if (at.Exists(o => (o - (Vector2)s).sqrMagnitude < gap * gap)) continue;
                 at.Add(s);
-                Rect at_ = Aside(p, s, BesideTheLine[0]);
+                Rect room = Aside(p, s, BesideTheLine[0]);
                 foreach (Vector2 offset in BesideTheLine)
                 {
                     if (taken(Aside(p, s, offset))) continue;
-                    at_ = Aside(p, s, offset);
+                    room = Aside(p, s, offset);
                     break;
                 }
 
-                into.Add(at_);
+                into.Add(room);
             }
         }
 
         /// <summary>Where a name stands beside our line where that runs up the screen, the first of these that is free (px at 1080p).</summary>
         static readonly Vector2[] BesideTheLine = { new Vector2(20, -15), new Vector2(20, 15), new Vector2(20, -34), new Vector2(20, 34) };
+
+        /// <summary>And the rows under it where it lies across the screen, how far down and how far aside.</summary>
+        static readonly (float, float)[] UnderTheLine = { (-52, 0), (-52, -22), (-52, 22), (-74, 0), (-74, -22), (-74, 22), (-96, 0), (-118, 0) };
 
         /// <summary>The room a turning point's name takes beside our line, so far from its light.</summary>
         Rect Aside(TurningPoint p, Vector2 light, Vector2 offset)
@@ -1082,8 +1104,8 @@ namespace Why.Causes
             }
             else if (!clock && inside.y < -0.7f)
             {
-                // under the axis, on the first row that has room, a little aside before one row lower; at the screen's edge it
-                // leans away from it, and where the line runs aslant a long name slides along until neither end meets that
+                // under the axis, on the first row that has room, a little aside before one row lower, but not beside the key; at the screen's
+                // edge it leans away from it, and where the line runs aslant a long name slides along until neither end meets that
                 int edge = Edge(p);
                 if (edge > 0) label.Align = edge == 1 ? TextAlignmentOptions.Left : TextAlignmentOptions.Right;
                 Vector2 At(float row, float aside)
@@ -1092,8 +1114,15 @@ namespace Why.Causes
                     return new Vector2(edge > 0 || x == 0 ? x + aside : x + Mathf.Sign(x) * (aside + Mathf.Abs(aside)), row);
                 }
 
-                label.PixelOffset = At(-52, 0);
-                label.Fallbacks = new[] { At(-52, -22), At(-52, 22), At(-74, 0), At(-74, -22), At(-74, 22), At(-96, 0), At(-118, 0) };
+                List<Vector2> places = new List<Vector2>();
+                foreach ((float row, float aside) in UnderTheLine)
+                {
+                    Rect room = Aside(p, dots[p.Index].Screen, At(row, aside));
+                    room.x -= edge == 1 ? 0 : edge == 2 ? room.width : 0.5f * room.width;
+                    if (touched || !PanelPlacement.BesideLegend(room)) places.Add(At(row, aside));
+                }
+
+                if (!Offer(label, places)) return;
             }
             else if (upright && !touched)
             {
@@ -1104,9 +1133,7 @@ namespace Why.Causes
                 List<Vector2> places = new List<Vector2>();
                 foreach (Vector2 offset in BesideTheLine)
                     if (!Taken(Aside(p, dots[p.Index].Screen, offset))) places.Add(offset);
-                if (places.Count == 0) return;
-                label.PixelOffset = places[0];
-                label.Fallbacks = places.GetRange(1, places.Count - 1).ToArray();
+                if (!Offer(label, places)) return;
             }
             else
             {
@@ -1122,6 +1149,15 @@ namespace Why.Causes
             }
 
             Put(label, p);
+        }
+
+        /// <summary>Gives a name its places, the best first; false when there is none.</summary>
+        static bool Offer(LabelSpec label, List<Vector2> places)
+        {
+            if (places.Count == 0) return false;
+            label.PixelOffset = places[0];
+            label.Fallbacks = places.GetRange(1, places.Count - 1).ToArray();
+            return true;
         }
 
         /// <summary>How far aside of its light (px at 1080p) the middle of a name stands in a row so far under that, so that our line, which may run aslant over it, keeps off both its ends.</summary>

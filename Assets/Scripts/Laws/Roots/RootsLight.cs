@@ -408,20 +408,20 @@ namespace Why.Laws
 
         static float Frac(float x) => x - Mathf.Floor(x);
 
-        /// <summary>The light on its way: a cut stone of light and smaller ones behind it.</summary>
+        /// <summary>The light on its way: a cut stone of light and smaller ones behind it, as far back as it has come.</summary>
         void Comet(ref int q, Camera cam, float run, float show)
         {
             float gone = run * routeAll;
             // (so many pixels apart wherever it is: the stones of the light overlap and make a tail;
             // beside the small E8 it is smaller too)
             float big = Mathf.Clamp(place.Radius * pixels / Mathf.Max(0.5f, LabelSystem.UiScale) / 190, 0.45f, 1), step = Pixels(cam, AlongRoute(gone), 6.5f * big);
-            for (int k = 0; k < Tail; k++)
+            float tail = Mathf.Min(Tail, 1 + gone / step);
+            for (int k = 0; k < tail; k++)
             {
-                float back = gone - k * step;
-                if (back < 0) break;
-                Vector3 p = AlongRoute(back, out bool hidden);
+                Vector3 p = AlongRoute(gone - k * step, out bool hidden);
+                float left = 1 - k / tail;
                 if (hidden) continue;
-                Quad(ref q, p, p, Pixels(cam, p, (17 - 0.7f * k) * big), new Color(1, 1, 1, show * (k == 0 ? 1 : 0.6f * (1 - k / (float)Tail))), false);
+                Quad(ref q, p, p, Pixels(cam, p, (4.4f + 12.6f * left) * big), new Color(1, 1, 1, show * (k == 0 ? 1 : 0.6f * left)), false);
             }
         }
 

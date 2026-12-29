@@ -176,7 +176,8 @@ namespace Why.Frontier
         {
             foreach (FrontierSky.Name n in names) n.Hide();
             foreach (FrontierSky.Name n in counts) n.Hide();
-            if (!FrontierSky.Here) return;
+            // (where the tour shows the whole graph the map names its lands, not who owns most)
+            if (!FrontierSky.Here || GraphRoot.Instance.TourActive && GraphRoot.Instance.CurrentPreset?.Id == "overview") return;
             FrontierSky.Owner picked = Of(FrontierState.Picked);
             FrontierSky.DarkPlaces dark = sky.Dark;
             if (picked != null) dark.Place(names[picked.Index], 1, true);

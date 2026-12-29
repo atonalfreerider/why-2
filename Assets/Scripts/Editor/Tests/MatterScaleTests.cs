@@ -251,6 +251,51 @@ namespace Why.Tests
             Assert.That(lines, Is.GreaterThan(15));
         }
 
+        /// <summary>The search for the places of the icons of the whole graph: each that must stand there does, none lies on another, and none stands in the line of another, on wide
+        /// screens and on squarish ones.</summary>
+        [Test]
+        public void EveryIconHasAPlaceOfItsOwn()
+        {
+            MatterFile file = MatterFile.Parse(Resources.Load<TextAsset>(MatterLayer.DataPath).text, out _);
+            Dictionary<string, float> ends = MatterBodiesLayer.Ends(file).Where(e => e.view == "overview").ToDictionary(e => e.thing, e => e.u);
+            // (the size of each, half of its picture and half of its name: px at 1080p, 0 for one that has none there and that the picture can do without)
+            (string thing, double size, float half, float name)[] things =
+            {
+                ("everything", 27, 37, 89), ("supercluster", 24.02, 39, 0), ("milky_way", 20.98, 40, 63), ("cloud", 14.98, 31, 0), ("rocky", 12, 34, 0), ("sun", 9.14, 27, 40),
+                ("earth", 7.11, 25, 30), ("village", 3, 29, 0), ("you", 0.2, 29, 0)
+            };
+            (string _, SpaceLaw law, WarpState warp) = Laws().First(l => l.view == "overview");
+            CameraPose pose = ViewPresets.Get("overview").Pose();
+            foreach ((float wide, float high) in new[] { (1920f, 1080f), (1280f, 720f), (1600f, 1200f) })
+            {
+                SpaceChain.Room room = new SpaceChain.Room { Wide = wide, High = high, Ui = Mathf.Min(wide, high) / 1080 };
+                room.Keep = room.Part(0.02f, 0.05f, 0.98f, 0.93f);
+                List<SpaceChain.Body> bodies = things.Select(t => new SpaceChain.Body
+                {
+                    Size = t.size, ToU = ends[t.thing], Radius = t.half * room.Ui, Height = t.half * room.Ui, Name = t.name * room.Ui, Needed = t.name > 0
+                }).ToList();
+                SpaceChain.Place[] places = new SpaceChain.Place[things.Length];
+                SpaceChain.Solve(bodies, law, warp, pose, room, places);
+                for (int a = 0; a < things.Length; a++)
+                {
+                    if (places[a].Screen.z <= 0)
+                    {
+                        Assert.That(bodies[a].Needed, Is.False, $"{things[a].thing} has no place, {wide} by {high}");
+                        continue;
+                    }
+
+                    Vector2 at = places[a].Screen, end = SpaceChain.Project(GraphWarp.ToWorld(ends[things[a].thing], GraphStyle.MatterY, 0, warp), pose, wide, high);
+                    for (int b = 0; b < things.Length; b++)
+                    {
+                        if (b == a || places[b].Screen.z <= 0) continue;
+                        Vector2 other = places[b].Screen;
+                        Assert.That((at - other).magnitude, Is.GreaterThan(bodies[a].Radius + bodies[b].Radius), $"{things[a].thing} lies on {things[b].thing}, {wide} by {high}");
+                        Assert.That(SpaceChain.FromSegment(other, at, end), Is.GreaterThan(bodies[b].Radius), $"the line of {things[a].thing} runs through {things[b].thing}, {wide} by {high}");
+                    }
+                }
+            }
+        }
+
         /// <summary>Every blade is a thousand times wider than the next, and that is what is said of them.</summary>
         [Test]
         public void EveryBladeIsAThousandTimesWiderThanTheNext() =>

@@ -15,13 +15,13 @@ namespace Why.Matter
     {
         /// <summary>
         /// An icon to be placed: its size (log10 of the metres across), the moment on our line its own line leads to, the radius of the room it wants on the screen
-        /// (pixels), half its height there, half the breadth of its name (0: it has none in this view) and of the longer of that and the size under it, and how far to both
-        /// sides the moon rides that goes round it, with the radius of that (0: it has none). One that is <see cref="Needed"/> always gets a place.
+        /// (pixels), half its height there, half the breadth of the longer line of its name (0: it has none in this view), and how far to both sides the moon rides that
+        /// goes round it, with the radius of that (0: it has none). One that is <see cref="Needed"/> always gets a place.
         /// </summary>
         public struct Body
         {
             public double Size;
-            public float ToU, Radius, Height, Name, Said, Ride, Moon;
+            public float ToU, Radius, Height, Name, Ride, Moon;
             public bool Needed;
         }
 
@@ -49,6 +49,9 @@ namespace Why.Matter
             public int Side;
         }
 
+        /// <summary>Of two names that stand nearer over each other than this (px, whatever the size of the letters) only one is shown (<see cref="LabelSystem.Padding"/>, that of both).</summary>
+        const float BetweenNames = 8;
+
         /// <summary>The fan ends, for the eye, so many e-folds before the blades do. Icons float between these shares of its depth.</summary>
         const double SeenShort = 0.35, From = 0.3, To = 0.7;
 
@@ -60,18 +63,19 @@ namespace Why.Matter
 
         const int Outward = 9, Along = 21;
 
-        /// <summary>From so many beginnings, always the same ones; and at most so many times they all move.</summary>
-        const int Beginnings = 18, Rounds = 8, Seed = 7;
+        /// <summary>From so many beginnings, always the same ones, and from so many where only one is taken away; and at most so many times they all move.</summary>
+        const int Beginnings = 24, Again = 6, Rounds = 8, Seed = 7;
 
         /// <summary>So many places of an icon are tried, with the sides of its name.</summary>
         const int Tries = 340;
 
         /// <summary>What speaks against a place, in the same coin as all the rest: a disc or a line that lies on another icon, on the way from the rules to the Big Bang or on
-        /// words; a line that crosses our own. An icon the picture can do without stays away when more than so much speaks against its best place.</summary>
+        /// words; a line that crosses our own. An icon the picture can do without stays away where the whole of it stands so much better without it.</summary>
         const float OnAnother = 70, OverOurs = 34, TooMuch = 45;
 
-        /// <summary>And two that stand the wrong way round, the larger over the smaller blade: the fan is a scale.</summary>
-        const float Swapped = 30;
+        /// <summary>And two whose places do not say which is the larger: the fan is a scale. In full where the larger stands over the smaller blade or both over one, nothing
+        /// from where they are apart by this share of what their own blades are.</summary>
+        const float Swapped = 30, InOrder = 0.3f;
 
         /// <summary>A name this near (px at 1080p) to an icon that is not its own reads as that one's.</summary>
         const float Mistaken = 44;
@@ -130,57 +134,60 @@ namespace Why.Matter
                 tries[b] = Find(bodies[b], ends[b], law, warp, pose, room, line, lines);
             }
 
+            bool[] there = new bool[n];
+            for (int b = 0; b < n; b++) there[b] = tries[b] != null && tries[b].Length > 0;
+            // (they begin each at its own best place)
             int[] way = new int[n];
+            float all = Settle(way, Beginnings);
             while (!stop.IsCancellationRequested)
             {
-                Settle(tries, way, stop);
                 // the one the picture can best do without goes, and the others have its room
-                int worst = -1;
-                float most = TooMuch;
+                int without = -1;
+                float least = all - TooMuch;
+                int[] then = null;
                 for (int b = 0; b < n; b++)
                 {
-                    if (bodies[b].Needed || tries[b].Length == 0) continue;
-                    float cost = Against(b, way);
-                    if (cost <= most) continue;
-                    most = cost;
-                    worst = b;
+                    if (bodies[b].Needed || !there[b]) continue;
+                    int[] at = (int[])way.Clone();
+                    there[b] = false;
+                    float cost = Settle(at, Again);
+                    there[b] = true;
+                    if (cost >= least) continue;
+                    least = cost;
+                    without = b;
+                    then = at;
                 }
 
-                if (worst < 0) break;
-                tries[worst] = System.Array.Empty<Try>();
+                if (without < 0) break;
+                there[without] = false;
+                way = then;
+                all = Settle(way, Beginnings);
             }
 
-            for (int b = 0; b < n; b++) into[b] = tries[b] == null || tries[b].Length == 0 ? default : tries[b][way[b]].Place;
+            for (int b = 0; b < n; b++) into[b] = there[b] ? tries[b][way[b]].Place : default;
 
-            float Against(int b, int[] at)
-            {
-                float cost = tries[b][at[b]].Cost;
-                for (int o = 0; o < n; o++)
-                    if (o != b && tries[o].Length > 0) cost += Pair(b, tries[b][at[b]], o, tries[o][at[o]]);
-                return cost;
-            }
-
-            void Settle(Try[][] all, int[] best, CancellationToken cancel)
+            // moves those that are there until none finds a better place, from where they are and from other beginnings, and says what then speaks against the whole
+            float Settle(int[] best, int beginnings)
             {
                 float cheapest = float.MaxValue;
-                int[] at = new int[n];
+                int[] at = (int[])best.Clone();
                 System.Random chance = new System.Random(Seed);
-                for (int beginning = 0; beginning < Beginnings && !cancel.IsCancellationRequested; beginning++)
+                for (int beginning = 0; beginning < beginnings && !stop.IsCancellationRequested; beginning++)
                 {
-                    // (the first time each at its own best place)
-                    for (int b = 0; b < n; b++) at[b] = beginning == 0 || all[b].Length == 0 ? 0 : chance.Next(all[b].Length / 2 + 1);
+                    for (int b = 0; b < n && beginning > 0; b++) at[b] = there[b] ? chance.Next(tries[b].Length / 2 + 1) : 0;
                     for (int round = 0; round < Rounds; round++)
                     {
                         bool better = false;
                         for (int b = 0; b < n; b++)
                         {
+                            if (!there[b]) continue;
                             float least = float.MaxValue;
                             int place = at[b];
-                            for (int i = 0; i < all[b].Length && all[b][i].Cost < least; i++)
+                            for (int i = 0; i < tries[b].Length && tries[b][i].Cost < least; i++)
                             {
-                                float cost = all[b][i].Cost;
+                                float cost = tries[b][i].Cost;
                                 for (int o = 0; o < n && cost < least; o++)
-                                    if (o != b && all[o].Length > 0) cost += Pair(b, all[b][i], o, all[o][at[o]]);
+                                    if (o != b && there[o]) cost += Pair(b, tries[b][i], o, tries[o][at[o]]);
                                 if (cost >= least) continue;
                                 least = cost;
                                 place = i;
@@ -196,16 +203,18 @@ namespace Why.Matter
                     float whole = 0;
                     for (int b = 0; b < n; b++)
                     {
-                        if (all[b].Length == 0) continue;
-                        whole += all[b][at[b]].Cost;
+                        if (!there[b]) continue;
+                        whole += tries[b][at[b]].Cost;
                         for (int o = 0; o < b; o++)
-                            if (all[o].Length > 0) whole += Pair(b, all[b][at[b]], o, all[o][at[o]]);
+                            if (there[o]) whole += Pair(b, tries[b][at[b]], o, tries[o][at[o]]);
                     }
 
                     if (whole >= cheapest) continue;
                     cheapest = whole;
                     at.CopyTo(best, 0);
                 }
+
+                return cheapest;
             }
 
             // the name of a and what b puts in its way: b's line, b's icon; and near b's icon it reads as the name of that
@@ -218,7 +227,8 @@ namespace Why.Matter
 
             float Pair(int a, in Try here, int b, in Try there)
             {
-                float cost = (bodies[a].Size - bodies[b].Size) * (here.Place.Size - there.Place.Size) < 0 ? Swapped : 0, ra = bodies[a].Radius, rb = bodies[b].Radius;
+                double larger = bodies[a].Size - bodies[b].Size;
+                float cost = larger == 0 ? 0 : Swapped * Mathf.Clamp01(1 - (float)((here.Place.Size - there.Place.Size) / larger) / InOrder), ra = bodies[a].Radius, rb = bodies[b].Radius;
                 float wants = ra + rb + 26 * px, airy = ra + rb + 80 * px, apart = (here.At - there.At).magnitude;
                 if (apart < airy) cost += 6 * (1 - apart / airy);
                 if (apart < wants) cost += 30 + 40 * (1 - apart / wants);
@@ -228,7 +238,7 @@ namespace Why.Matter
                 if (bodies[a].Name > 0) cost += Covers(a, here, b, there);
                 if (bodies[b].Name > 0) cost += Covers(b, there, a, here);
                 if (bodies[a].Name > 0 && bodies[b].Name > 0 && Mathf.Abs(here.Name.x - there.Name.x) < bodies[a].Name + bodies[b].Name + 10 * px &&
-                    Mathf.Abs(here.Name.y - there.Name.y) < 2 * lines) cost += 30;
+                    Mathf.Abs(here.Name.y - there.Name.y) < 2 * lines + BetweenNames) cost += 30;
                 return cost;
             }
         }
@@ -251,8 +261,8 @@ namespace Why.Matter
                 if (place.Screen.z <= 0 || !keep.Contains(at)) continue;
                 // over its own blade, in the middle of the fan
                 float cost = 0.7f * (float)(aside * aside) + 2 * Mathf.Abs(2f * i / (Outward - 1) - 1);
-                float side_ = Mathf.Max(1.2f * r, body.Ride + body.Moon);
-                float outside = Mathf.Max(0, keep.xMin - (at.x - side_)) + Mathf.Max(0, at.x + side_ - keep.xMax) + Mathf.Max(0, keep.yMin - (at.y - r)) + Mathf.Max(0, at.y + r - keep.yMax);
+                float broad = Mathf.Max(1.2f * r, body.Ride + body.Moon);
+                float outside = Mathf.Max(0, keep.xMin - (at.x - broad)) + Mathf.Max(0, at.x + broad - keep.xMax) + Mathf.Max(0, keep.yMin - (at.y - r)) + Mathf.Max(0, at.y + r - keep.yMax);
                 if (outside > 0) cost += 30 + 200 * outside / r;
                 foreach (Rect c in room.Clear)
                 {
@@ -318,9 +328,7 @@ namespace Why.Matter
                     if (On(line, name, half + new Vector2(8, 12) * px)) said += 34;
                     foreach (Vector2[] way in room.Ways)
                         if (On(way, name, half + new Vector2(8, 6) * px)) said += 60;
-                    // (of two lines the longer; a name at a side of its icon begins or ends there)
-                    float left = side == 1 ? half.x : side == 2 ? 2 * body.Said - half.x : body.Said, right = 2 * body.Said - left;
-                    if (name.x < left + 8 * px || name.x > wide - right - 8 * px || name.y < 0.14f * high || name.y + half.y > keep.yMax + 0.015f * high) said += 40;
+                    if (name.x < half.x + 8 * px || name.x > wide - half.x - 8 * px || name.y < 0.14f * high || name.y + half.y > keep.yMax + 0.015f * high) said += 40;
                     place.Side = side;
                     all.Add(new Try { Place = place, At = at, Last = last, Name = name, Cost = said });
                 }

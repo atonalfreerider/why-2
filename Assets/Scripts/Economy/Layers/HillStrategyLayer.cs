@@ -69,7 +69,7 @@ namespace Why.Economy.Layers
         string json;
         LandSnapshot snapshot; HillLandscape land; CorporatePrograms programs; GameObject content;
         int focused = -2;
-        bool named;
+        bool named, upright;
         Vector3 attention;
         /// <summary>What the AI build-out's name says, and where it stands (null without it).</summary>
         HillLabel buildOut;
@@ -102,7 +102,7 @@ namespace Why.Economy.Layers
                 if (clicked >= 0 && preset != null && preset.Id == View) rig.FlyTo(preset.Pose(), 1.1f);
             }
             int f = Focus(out _);
-            if (f != focused) { focused = f; Focused = f; DrawFocus(); Unname(); }
+            if (f != focused || upright != ScreenLayout.IsPortrait) { focused = f; Focused = f; upright = ScreenLayout.IsPortrait; DrawFocus(); Unname(); }
             for (int i = 0; i < pieces.Length; i++) pieces[i]?.Follow(Keys[i]);
             if (tips.Look(rig.Cam, transform)) { tip.Clear(); var l = tips.Label(); if (l != null) tip.Add(l); HillLabels.Set(tips, tip); }
             if (!named) { HillLabels.Set(this, names); named = true; }
@@ -245,8 +245,11 @@ namespace Why.Economy.Layers
             Piece(Part.Focus);
             tips.Add(stone - new Vector3(size, size, 0), stone + new Vector3(size, size, 0), "<b>" + p.Name + "</b>\n" + p.Period +
                 (double.IsNaN(p.Revenue) ? "" : " · revenue " + LandFacts.Money(p.Revenue)));
-            Name("<b>" + p.Name + "</b>" + (p.Judged ? "\n≈ " + Goes[p.Main] + ", " + LandFacts.Percent(p.Direction[p.Main]) : ""),
-                stone + Vector3.up * (size + 1), White, 46, 18, 1000);
+            // upright its name alone: with more words it lay over its own stone, its roads and the white arrow, which the panel
+            // puts into words. Under the "What if?" button it moves up to the right, clear of the road to the owners
+            Name("<b>" + p.Name + "</b>" + (p.Judged && !upright ? "\n≈ " + Goes[p.Main] + ", " + LandFacts.Percent(p.Direction[p.Main]) : ""),
+                stone + Vector3.up * (size + 1), White, upright ? 34 : 46, 18, 1000);
+            if (upright) names[names.Count - 1].Fallbacks = new[] { new Vector2(134, 62), new Vector2(110, 0) };
 
             var bySupplier = new double[land.Hills.Length];
             CorporatePrograms.SplitOperations(p, ValueCapture.Get(), out double suppliers, out double workers, bySupplier);
@@ -305,21 +308,22 @@ namespace Why.Economy.Layers
             Piece(Part.Streams);
             Key = HillPresets.StrategyKey(suppliersRoads.Count, (float)shown);
 
-            // the words where the roads end, and what the pointer is told there
-            void End(Vector3 at, string words, string told, Color colour, float lift)
+            // the words where the roads end, and what the pointer is told there; upright a road that ends beside the stone has
+            // its number in the panel and under the pointer alone, there is no free place for its words
+            void End(Vector3 at, string words, string told, Color colour, float lift, bool beside = false)
             {
-                Name(words, at, Color.Lerp(colour, White, .35f), lift, 15, 500);
+                if (!(beside && upright)) Name(words, at, Color.Lerp(colour, White, .35f), lift, 15, 500);
                 tips.Add(at - new Vector3(3.5f, 2.5f, 0), at + new Vector3(3.5f, 2.5f, 0), told);
             }
             if (order.Count > 0)
                 End(land.Market(order[0]), "suppliers ≈ " + LandFacts.Money(suppliers), "<b>Suppliers</b> ≈ " + LandFacts.Money(suppliers) +
                     "\nthe largest: " + data.Industries[order[0]].Name + " (from its industry's accounts)", Amber, 26);
             if (workers > 0 && p.Industry >= 0)
-                End(staff, "workers ≈ " + LandFacts.Money(workers), "<b>Workers</b> ≈ " + LandFacts.Money(workers) + "\nits own, from its industry's accounts", Blue, -26);
+                End(staff, "workers ≈ " + LandFacts.Money(workers), "<b>Workers</b> ≈ " + LandFacts.Money(workers) + "\nits own, from its industry's accounts", Blue, -26, true);
             if (future > 0)
                 End(ahead, "invests " + LandFacts.Money(future) + "\n≈ " + LandFacts.Percent(p.Defensive) + " so as not to fall behind",
                     "<b>Invests " + LandFacts.Money(p.Invest) + (p.Research > 0 ? " and researches " + LandFacts.Money(p.Research) : "") + "</b>\n≈ " +
-                    LandFacts.Percent(p.Defensive) + " so as not to fall behind, " + LandFacts.Percent(1 - p.Defensive) + " for new demand (Jev)", Ice, -34);
+                    LandFacts.Percent(p.Defensive) + " so as not to fall behind, " + LandFacts.Percent(1 - p.Defensive) + " for new demand (Jev)", Ice, -34, true);
             if (p.Owners > 0)
                 End(land.CloudCenter, "owners " + LandFacts.Money(p.Owners), "<b>Owners</b> " + LandFacts.Money(p.Owners) + "\nbuybacks and dividends", Gold, 24);
             if (state > 0)
@@ -443,7 +447,10 @@ namespace Why.Economy.Layers
                 string words = "<b>" + y.Year + "</b>" + (y.Judged ? " " + CorporatePrograms.DirectionShort[y.Main] : "");
                 tips.Add(c - new Vector3(width * .5f, .5f, .5f), c + new Vector3(width * .5f, 2 * gold + 1.5f, .5f), words + "\ninvests " + LandFacts.Money(future) +
                     " · owners " + LandFacts.Money(y.Owners) + (y.Judged ? "\n≈ defensive " + LandFacts.Percent(y.Defensive) + " · AI " + LandFacts.Percent(y.Ai) + " (Jev)" : ""));
-                if (k == 0) Name("its years since " + y.Year, c + Vector3.up * (2 * gold + 1), Color.Lerp(White, Steel, .3f), 14, 14, 50);
+                if (k > 0) continue;
+                Name("its years since " + y.Year, c + Vector3.up * (2 * gold + 1), Color.Lerp(White, Steel, .3f), 14, 14, 50);
+                // (upright under the road to the owners, not on it)
+                if (upright) names[names.Count - 1].PixelOffset = new Vector2(110, 0);
             }
             Piece(Part.Trail);
         }

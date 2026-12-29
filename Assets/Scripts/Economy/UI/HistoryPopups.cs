@@ -34,6 +34,11 @@ namespace Why.Economy.UI
 
         readonly List<Card> cards = new List<Card>();
 
+        /// <summary>Where the column of cards begins (canvas units from the top left): upright it stands beside the
+        /// "What if?" button, which hangs where the column begins on a wide screen.</summary>
+        public static Vector2 Corner => ScreenLayout.IsPortrait && !HillControls.Occupied.IsEmpty
+            ? new Vector2(HillControls.Occupied.Right + Gap, HillControls.Occupied.Y) : new Vector2(Left, Top);
+
         /// <summary>Shows these people or organisations (id, name, a line about them), replacing the cards shown; an empty list
         /// clears them.</summary>
         public static void Show(IList<(string id, string name, string line)> items)
@@ -184,14 +189,17 @@ namespace Why.Economy.UI
         void Update()
         {
             if (root == null || !root.IsLoaded) return;
-            float dt = GraphTime.Delta, top = Top;
+            Vector2 corner = Corner;
+            // (beside the opened panel of "What if?" there is no room for them: they wait until it is closed)
+            bool room = corner.x + CardW <= UiFactory.CanvasSize.x;
+            float dt = GraphTime.Delta, top = corner.y;
             for (int i = 0; i < cards.Count; i++)
             {
                 var card = cards[i];
-                card.Alpha = Mathf.MoveTowards(card.Alpha, card.Target, dt * 2.5f);
+                card.Alpha = Mathf.MoveTowards(card.Alpha, room ? card.Target : 0, dt * 2.5f);
                 card.Group.alpha = Mathf.SmoothStep(0, 1, card.Alpha);
                 // a card slides in from the left as it appears
-                card.Rect.anchoredPosition = new Vector2(Left - 40 * (1 - card.Group.alpha), -top);
+                card.Rect.anchoredPosition = new Vector2(corner.x - 40 * (1 - card.Group.alpha), -top);
                 top += card.Height + Gap;
             }
         }

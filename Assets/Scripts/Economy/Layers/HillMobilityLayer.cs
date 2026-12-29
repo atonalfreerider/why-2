@@ -120,7 +120,7 @@ namespace Why.Economy.Layers
                 text.gameObject.SetActive(show); if (show) text.transform.rotation = rig.Cam.transform.rotation;
             }
             if (builtUpright && view == "mobility") PointAtRung(rig);
-            NameDrift(view == "people", view == "people" || view == "mobility" ? selection : -1);
+            NameDrift(view == "people", view == "people" ? selection : -1);
         }
 
         /// <summary>The names over the hills: the two largest moves in the class view, and the chosen or pointed cohort's own;

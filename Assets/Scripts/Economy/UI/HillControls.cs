@@ -120,8 +120,8 @@ namespace Why.Economy.UI
             if(!show){if(LandView.PresetId!="you")foldRequested=false;Occupied=Button=UiBox.Empty;Beside=0;return;}
             if(Program==null||snapshot==null)return;
             if(foldRequested){foldRequested=false;expanded=false;}
-            // "you" asks about the viewer: a scenario left open in another view is folded on the way in
-            if(shownIn!=LandView.PresetId){shownIn=LandView.PresetId;if(shownIn=="you")expanded=false;}
+            // "you" asks about the viewer and the ladder counts everybody: a scenario left open in another view is folded on the way in
+            if(shownIn!=LandView.PresetId){shownIn=LandView.PresetId;if(shownIn is "you" or "mobility")expanded=false;}
             // a group picked on the land opens the scenario on it; one picked inside the explorer leaves the explorer open
             if(selected!=EconomyState.SelectedPlayer){selected=EconomyState.SelectedPlayer;if(selected>=0&&HillExplorer.Depth==0&&!(LandView.PresetId is "mind" or "atom" or "dilemma" or "you")){expanded=true;HillExplorer.Instance?.Fold();}}
             int i=Group();if(i<0||i>=Program.Players.Length)return;

@@ -148,6 +148,13 @@ namespace Why.Economy.UI
             return f.Legend.IsEmpty ? 8 : Mathf.Max(8, f.Canvas.y - f.Legend.Y + f.Gap + HudLegend.Rising);
         }
 
+        /// <summary>The same for a sheet that lies over the key: it ends above the views' names.</summary>
+        public float AboveViews(RectTransform canvas, Vector2 canvasSize)
+        {
+            HudFrame f = Measure(canvas, canvasSize);
+            return f.PresetBar.IsEmpty ? 8 : Mathf.Max(8, f.Canvas.y - f.PresetBar.Y + f.Gap);
+        }
+
         /// <summary>How low the heading reaches (screen pixels from the top) at the tallest it grows to for this view
         /// (<see cref="Hud.TitleBottom"/>, the one place that knows it): a form of a view stands under this.</summary>
         public float HeadingFoot => heading == null ? 0 : heading.TitleBottom * UiFactory.CanvasScale;

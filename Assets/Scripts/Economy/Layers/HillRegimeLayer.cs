@@ -498,8 +498,9 @@ namespace Why.Economy.Layers
         void Gauge(Regimes.Regime r)
         {
             var m = r.StateFirms;
-            // from the future +x runs to the left: the bar fills from its left end (x0) toward x1
-            float x0 = upright ? BedrockLabelX + 40 : LabelX + 88, x1 = upright ? BedrockLabelX - 40 : LabelX + 18, y = land.CloudY + (upright ? 36 : 6), z = land.CrestZ + 4;
+            // from the future +x runs to the left: the bar fills from its left end (x0) toward x1; upright that end stands
+            // right of the heading, whose shade lay over a small share
+            float x0 = upright ? BedrockLabelX + 16 : LabelX + 88, x1 = upright ? BedrockLabelX - 124 : LabelX + 18, y = land.CloudY + (upright ? 36 : 6), z = land.CrestZ + 4;
             float share = m.Has ? Mathf.Clamp01((float)m.Value) : 0, filled = Mathf.Lerp(x0, x1, share);
             cut.Clear(); cut.Fill = .3f;
             Face(filled, x1, y - 1, y + 1, z, Grey * .22f);
@@ -511,9 +512,9 @@ namespace Why.Economy.Layers
                 : "<b>THE STATE HOLDS " + LandFacts.Percent(m.Value) + " OF THE VALUE OF " + (r.Baseline ? "US" : Possessive(r).ToUpperInvariant()) + " LISTED FIRMS</b> (" + m.Year + ")";
             tips.Add(new Vector3(x1, y - 2, z), new Vector3(x0, y + 2, z), "The steel part of the bar: the state's share of the value of the country's listed firms");
             Label(head, new Vector3((x0 + x1) * .5f, y + 4f, z), 1.35f, Color.Lerp(Steel, White, .5f));
-            // over the bar they met the heading, and in the tour the screen's head
+            // under the bar, from its left end: over it they met, in the tour, the screen's head
             if (upright) SayBeside(!m.Has ? "<b>THE STATE'S SHARE</b> of its\nlisted firms: not found" : m.Basis == "by law" ? "<b>EVERY SUMMIT\nTHE STATE'S</b> by law"
-                : "<b>THE STATE HOLDS " + LandFacts.Percent(m.Value) + "</b>\nof the value of listed firms", new Vector3(x1, y, z), Color.Lerp(Steel, White, .5f), 800);
+                : "<b>THE STATE HOLDS " + LandFacts.Percent(m.Value) + "</b>\nof the value of listed firms", new Vector3(x0, y - 1.2f, z), Color.Lerp(Steel, White, .5f), 800, -26);
         }
 
         /// <summary>At the foot of each hill on the cut face: a steel plate as high as the state's rules bind it, a gold one
@@ -916,11 +917,12 @@ namespace Why.Economy.Layers
             Fallbacks = new[] { new Vector2(0, lift + 30), new Vector2(0, lift - 30), new Vector2(0, lift + 56) }
         });
 
-        /// <summary>One thing said upright at the right of its point (on the screen, the land's -x), on a plate.</summary>
-        void SayBeside(string text, Vector3 at, Color color, float rank) => words.Add(new HillLabel
+        /// <summary>One thing said upright at the right of its point (on the screen, the land's -x), on a plate;
+        /// <paramref name="lift"/> pixels above it (below when negative).</summary>
+        void SayBeside(string text, Vector3 at, Color color, float rank, float lift = 0) => words.Add(new HillLabel
         {
             Text = text, At = at, Color = color, Role = LabelRole.Title, SizePx = 14, Rank = rank, Plate = Roles.Encoded(Roles.InkBacking),
-            Align = TextAlignmentOptions.Left, OnTop = true, Undimmed = true, PixelOffset = new Vector2(10, 0), Fallbacks = new[] { new Vector2(10, -20), new Vector2(10, 20) }
+            Align = TextAlignmentOptions.Left, OnTop = true, Undimmed = true, PixelOffset = new Vector2(10, lift), Fallbacks = new[] { new Vector2(10, lift - 20), new Vector2(10, lift + 20) }
         });
 
         TextMeshPro Plate(TextMeshPro t)

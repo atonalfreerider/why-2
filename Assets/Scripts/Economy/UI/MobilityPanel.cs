@@ -10,7 +10,8 @@ namespace Why.Economy.UI
     /// The mobility view's switch of whom the ladder counts (<see cref="HillMobilityLayer.AllAdults"/>): adults 25 and
     /// older ranked among themselves, as the tax records rank them (the default, which the records' outlines and dot plots
     /// compare like for like), or every adult, young adults leaving home included. Buttons, not keys, so it works by pinch
-    /// in the headset. Bottom right, clear of the ladder's labels; hidden during the tour, which shows the default.
+    /// in the headset. Bottom right, clear of the ladder's labels; hidden during the tour, which shows the default, and
+    /// upright while a card stands in the key's place.
     /// </summary>
     [GraphScenes(EconomyLayouts.HillsScene)]
     public sealed class MobilityPanel : GraphModule
@@ -47,8 +48,10 @@ namespace Why.Economy.UI
         {
             if (!root || !root.IsLoaded) return;
             bool show = LandView.PresetId == "mobility" && !root.TourActive;
-            panel.gameObject.SetActive(show);
-            if (!show) return;
+            // (without the key it would sink onto the views' names; the ladder keeps the room it had)
+            bool away = ScreenLayout.IsPortrait && (PlayerPanel.SheetShown || PersonInspector.SheetShown);
+            panel.gameObject.SetActive(show && !away);
+            if (!show || away) return;
             // portrait: above the key in the middle; landscape: the bottom right corner, below the ladder's labels
             if (ScreenLayout.IsPortrait)
             {

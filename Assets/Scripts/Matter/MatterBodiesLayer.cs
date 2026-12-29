@@ -810,8 +810,7 @@ namespace Why.Matter
             CameraPose pose = preset.Pose();
             look = Standing.Look(pose);
             string view = ViewNames.Like(preset);
-            bool tour = GraphRoot.Instance != null && GraphRoot.Instance.TourActive;
-            if (tour && director == null)
+            if (director == null && GraphRoot.Instance != null && GraphRoot.Instance.TourActive)
                 foreach (GraphModule module in GraphRoot.Instance.Modules)
                     if (module is DirectorMode found) director = found;
             eyeRight = Quaternion.Euler(0, pose.Yaw, 0) * Vector3.right;
@@ -835,17 +834,15 @@ namespace Why.Matter
             }
 
             lastView = view;
-            Lay(view, preset, warp, pose, tour);
+            Lay(view, preset, warp, pose);
             earth ??= before; // a view without an Earth: the old one carries the Moon while both go out
         }
 
         /// <summary>Gives every body of a view its place: over the fan as it was found (none yet: it comes when it is), or on our own line.</summary>
-        void Lay(string view, ViewPreset preset, in WarpState warp, in CameraPose pose, bool tour)
+        void Lay(string view, ViewPreset preset, in WarpState warp, in CameraPose pose)
         {
             Vector3 ahead = look * Vector3.forward;
             SpaceChain.Place[] chain = places.Of(view);
-            foreach (Body body in bodies)
-                if (body.Thing != null) body.Thing.Fixed = null;
             foreach (Body body in bodies)
             {
                 body.Now = null;
@@ -870,8 +867,6 @@ namespace Why.Matter
                     float depth = pose.Distance + Vector3.Dot(at - pose.Target, ahead);
                     body.ToRadius = spot.Px * Standing.Narrow * depth * 2 * Mathf.Tan(CameraRig.FieldOfView * 0.5f * Mathf.Deg2Rad) / 1080f;
                     if (body.Look is Look.Earth or Look.YoungEarth) earth = body;
-                    // what the tour speaks of is seen at its icon there; the Sun and the Earth are our own line, and the whole graph is about that
-                    if (tour && body.Thing != null && view != "overview" && body.Look is not (Look.Sun or Look.Earth or Look.YoungEarth)) body.Thing.Fixed = at;
                     break;
                 }
             }
@@ -898,7 +893,7 @@ namespace Why.Matter
             ViewPreset preset = GraphRoot.Instance.CurrentPreset;
             Body before = earth;
             earth = null;
-            Lay(ViewNames.Like(preset), preset, preset.Warp(), preset.Pose(), GraphRoot.Instance.TourActive);
+            Lay(ViewNames.Like(preset), preset, preset.Warp(), preset.Pose());
             earth ??= before;
         }
 

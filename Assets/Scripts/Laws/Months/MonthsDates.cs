@@ -118,7 +118,7 @@ namespace Why.Laws
                 Action open = () => FrontierState.Picked = d.Pick;
                 if (tall)
                 {
-                    Word(Quiet(MonthsNumbers.DayAlone(d.Data.day)) + "\n" + d.Data.name, 14, FrontierUi.Bright, new Vector2(name.Box.x, name.Box.y), Hanging, d.Index, 0, open, name.Box.width - 18);
+                    Word(Quiet(MonthsNumbers.WhenFirst(d.Data)) + "\n" + d.Data.name, 14, FrontierUi.Bright, new Vector2(name.Box.x, name.Box.y), Hanging, d.Index, 0, open, name.Box.width - 18);
                     // the whole row is the target, not only its letters
                     Say row = Says[Says.Count - 1];
                     row.Room = name.Box.size;
@@ -126,7 +126,7 @@ namespace Why.Laws
                     continue;
                 }
 
-                Word(Quiet(MonthsNumbers.DayAlone(d.Data.day)) + "  " + d.Data.name, MonthsCalendar.NameSize, FrontierUi.Bright, new Vector2(name.Box.center.x, name.Box.y), Under, d.Index, 0, open, MonthsCalendar.Wide);
+                Word(Quiet(MonthsNumbers.WhenFirst(d.Data)) + "  " + d.Data.name, MonthsCalendar.NameSize, FrontierUi.Bright, new Vector2(name.Box.center.x, name.Box.y), Under, d.Index, 0, open, MonthsCalendar.Wide);
                 for (int i = 0; i + 1 < name.Lead.Length; i++) Hair(name.Lead[i], name.Lead[i + 1], 0.42f, ClockMesh.OnlyWith(d.Index), 0.7f, 8);
             }
         }
@@ -165,7 +165,7 @@ namespace Why.Laws
                 return;
             }
 
-            string says = Quiet(MonthsNumbers.DayAlone(d.Data.day)) + "  " + d.Data.name;
+            string says = Quiet(MonthsNumbers.WhenFirst(d.Data)) + "  " + d.Data.name;
             Vector2 canvas = UiFactory.CanvasSize;
             bool asked = FrontierState.Picked?.Data is Due;
             float right = canvas.x - 24 - (asked && TipFoot(d, canvas) != UnderCard ? card.Wide + 12 : 0);

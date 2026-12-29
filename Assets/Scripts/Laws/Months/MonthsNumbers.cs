@@ -222,6 +222,19 @@ namespace Why.Laws
         /// <summary>A day of the file ("2027-06-30") as it is said: "30 June 2027".</summary>
         public static string Day(string iso) => DateTime.TryParseExact(iso, "yyyy-MM-dd", Plain, DateTimeStyles.None, out DateTime d) ? Day(d) : iso;
 
+        /// <summary>When a date is, within a sentence: its day, or what was said of the time where nobody has named one: "about 24 February".</summary>
+        public static string When(MonthsBook.Date d) => d.when.Length > 0 ? d.when : DayAlone(d.day);
+
+        /// <summary>The same at the head of a line: "About 24 February".</summary>
+        public static string WhenFirst(MonthsBook.Date d)
+        {
+            string when = When(d);
+            return char.ToUpperInvariant(when[0]) + when.Substring(1);
+        }
+
+        /// <summary>And with its year, as it stands on its card.</summary>
+        public static string WhenFull(MonthsBook.Date d) => WhenFirst(d) + d.At.ToString(" yyyy", Plain);
+
         /// <summary>The same without its year: "30 June".</summary>
         public static string DayAlone(string iso)
         {

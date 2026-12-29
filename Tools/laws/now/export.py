@@ -135,7 +135,8 @@ def calendar(lines, asks):
         if hangs and hangs not in ids:
             sys.exit(f"{package}-{n} \"{name}\": nothing called {hangs} hangs on it")
         s = sources_of[k][e["src"]]
-        out.append({"id": f"{package}-{n}", "day": day, "sure": e["sure"], "name": name, "made": made, "say": say, "hangs": hangs, "named": (package, n) in dates.NAMED,
+        sure, when = dates.told(package, n, day, e["sure"])
+        out.append({"id": f"{package}-{n}", "day": day, "when": when, "sure": sure, "name": name, "made": made, "say": say, "hangs": hangs, "named": (package, n) in dates.NAMED,
                     "source": s.get("name", ""), "url": s.get("url", "")})
     return sorted(out, key=lambda d: d["day"])
 

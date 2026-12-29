@@ -56,7 +56,7 @@ namespace Why.Laws
         {
             public MonthsBook.Ask Data;
             public int Index, Tier;
-            public Pick Pick;
+            public Pick Pick, Found;
             public Vector2 At, Size;
             public bool Stands;
         }
@@ -156,7 +156,7 @@ namespace Why.Laws
         MeshRenderer body;
         Material look;
         MonthsCard card;
-        float time, since, carded, cardTop, extra, shownWas = -1, timeWas = -1, wasCarded = -1, wasTop = -1;
+        float time, since, carded, cardTop, extra, walked, shownWas = -1, timeWas = -1, wasCarded = -1, wasTop = -1;
         int screen = -1, hot = -2;
         bool dirty = true, wasOpen, seen;
 
@@ -201,6 +201,7 @@ namespace Why.Laws
                     // the pointer is on the plate, not near its middle: the plates are wide and low
                     Stand = () => World(Inside(p))
                 };
+                p.Found = new Pick { Kind = AskKind, Name = Short(p.Data.text), Also = p.Data.text, Clicked = () => Go(p) };
                 plates[i] = p;
                 FrontierPicks.Add(this, p.Pick, 3, 0, float.PositiveInfinity, () => Open && p.Stands && NextStage.Alone, Mode.Next);
             }
@@ -210,7 +211,7 @@ namespace Why.Laws
             {
                 Due d = new Due { Data = Book.dates[i], Index = i, Tier = MonthsBook.Tier(Book.dates[i].made) };
                 d.Pick = new Pick { Kind = DueKind, Id = "month:" + d.Data.id, Name = d.Data.name, Data = d, Named = () => true, AtName = Nowhere, Stand = () => World(Inside(d)) };
-                d.Found = new Pick { Kind = DueKind, Name = d.Data.name, Clicked = () => Go(d) };
+                d.Found = new Pick { Kind = DueKind, Name = MonthsNumbers.WhenFirst(d.Data) + ": " + d.Data.name, Clicked = () => Go(d) };
                 dues[i] = d;
                 FrontierPicks.Add(this, d.Pick, 3, 0, float.PositiveInfinity, () => Open && d.Stands && NextStage.Alone, Mode.Next);
             }
@@ -227,6 +228,7 @@ namespace Why.Laws
                 for (int i = 0; i < all.Length; i++) all[i] = i < roads.Length ? roads[i].Found : dues[i - roads.Length].Found;
                 return all;
             });
+            FrontierSearchables.Register("yes or no", () => Array.ConvertAll(plates, p => p.Found));
             FrontierState.PickedChanged += Picked;
             Settings();
         }
@@ -399,6 +401,14 @@ namespace Why.Laws
             Lead(r.Pick);
         }
 
+        /// <summary>Opens this picture, its questions, and one of them.</summary>
+        void Go(Plate p)
+        {
+            Arrive();
+            (Chosen, sheet) = (Groups.Length - 1, 0);
+            FrontierState.Picked = p.Pick;
+        }
+
         /// <summary>What is asked for: a line that is picked stands alone, a question among the questions, else the group that is chosen.</summary>
         (Page page, Road one) Wanted()
         {
@@ -534,11 +544,12 @@ namespace Why.Laws
             if (tall && picked != null && top > 0) cardTop = still || cardTop <= 0 ? top : Mathf.MoveTowards(cardTop, top, dt * 1600);
             if (picked == null && carded <= 0) cardTop = 0;
             float above = NextBar.RowExtra;
-            if (screen != ScreenLayout.Version || above != extra) dirty = true;
+            if (screen != ScreenLayout.Version || above != extra || walked != FrontierWalk.Reaches) dirty = true;
             if (dirty || carded != wasCarded || cardTop != wasTop)
             {
                 screen = ScreenLayout.Version;
                 extra = above;
+                walked = FrontierWalk.Reaches;
                 wasCarded = carded;
                 wasTop = cardTop;
                 Build();
@@ -629,6 +640,8 @@ namespace Why.Laws
             // upright the grey lines give way to the path once one is asked about
             // at a glance on a wide screen the second grey line needs air over the roads
             float top = tall ? (page == Page.One || (page == Page.Asks || page == Page.Dates) && Its(FrontierState.Picked) ? 198 : 224) + above : page == Page.Glance ? 184 : 166, foot = canvas.y - (tall ? 150 + below + extra + 34 : 176);
+            // and under the words of who is shown around
+            if (FrontierWalk.Reaches > 0) top = Mathf.Max(top, FrontierWalk.Reaches + (tall ? 12 : 16));
             switch (page)
             {
                 case Page.Glance: Glance(canvas, tall, top, foot); break;

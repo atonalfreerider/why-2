@@ -108,7 +108,7 @@ namespace Why.Laws
         /// <summary>How high a name is, about: the day and the name run on in so wide a room.</summary>
         public static float High(MonthsBook.Date d)
         {
-            float letters = d.name.Length + MonthsNumbers.Day(d.day).Length - 3;
+            float letters = d.name.Length + MonthsNumbers.When(d).Length + 2;
             return Mathf.Clamp(Mathf.Ceil(letters * 0.53f * NameSize / Wide), 1, 3) * 18.5f;
         }
 
@@ -158,8 +158,9 @@ namespace Why.Laws
                             Vector2[] lead = highest
                                 ? new[] { new Vector2(x, box.yMax + 4), new Vector2(x, at.y - 0.5f * l.Size.y - 2) }
                                 : new[] { new Vector2(x, box.yMax + 4), new Vector2(x, at.y), new Vector2(at.x + Mathf.Sign(x - at.x) * (0.5f * l.Size.x + 2), at.y) };
-                            if (!Fits(box, lead, placed, k)) continue;
+                            // every trial counts, or a window with little room would search for a second in one frame
                             if (++tries > 40000) return false;
+                            if (!Fits(box, lead, placed, k)) continue;
                             placed[k] = new Name { Box = box, Lead = lead };
                             if (Try(k + 1)) return true;
                             placed[k] = null;

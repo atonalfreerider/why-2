@@ -270,6 +270,8 @@ const hangs = d => {
   if (!l) return '';
   return `What hangs on it: ${l.counted && l.group !== 'Robots' ? esc(l.name) : `<a href="#${l.id}">${esc(l.name)}</a>`}: ${esc(nowIs(l))}${l.counted ? '' : ` now, ${esc(coarse(l, l.middle))} by 30 June`}`;
 };
+// the day, or the words for the time where nobody has named one
+const whenOf = d => d.when ? d.when[0].toUpperCase() + d.when.slice(1) : day(d.day).replace(/ \d{4}$/, '');
 function calendar() {
   const W = $('calendar').clientWidth, wide = W / 27, small = W < 700, pitch = small ? 11 : 18;
   const stacks = Array.from({ length: 27 }, () => []);
@@ -294,7 +296,7 @@ function days() {
   for (const d of DAYS) {
     const [y, m] = d.day.split('-'), name = d.day < '2027' ? 'Still in December' : `${months[m - 1]} ${y}`;
     if (name !== month) month = name, s += `<p class="month">${name}</p>`;
-    s += `<div class="day" id="d-${d.id}"><time datetime="${d.day}">${day(d.day).replace(/ \d{4}$/, '')}</time><div><b style="color:var(--ink)">${esc(d.name)}</b><small>${esc(MONTHS.sure[d.sure])}</small>${d.say ? `<p>${esc(d.say)}</p>` : ''}${hangs(d) ? `<p>${hangs(d)}</p>` : ''}<small>${link(d.url, d.source)}</small></div></div>`;
+    s += `<div class="day" id="d-${d.id}"><time datetime="${d.day}">${esc(whenOf(d))}</time><div><b style="color:var(--ink)">${esc(d.name)}</b><small>${esc(MONTHS.sure[d.sure])}</small>${d.say ? `<p>${esc(d.say)}</p>` : ''}${hangs(d) ? `<p>${hangs(d)}</p>` : ''}<small>${link(d.url, d.source)}</small></div></div>`;
   }
   $('days').innerHTML = s;
 }
@@ -309,7 +311,7 @@ function nearest(e) {
   }
   return best;
 }
-$('calendar').onpointermove = e => { const id = nearest(e); if (!id) return hush(); const d = DAYS.find(x => x.id === id); say(e, `${day(d.day)}\n${d.name}`); };
+$('calendar').onpointermove = e => { const id = nearest(e); if (!id) return hush(); const d = DAYS.find(x => x.id === id); say(e, `${whenOf(d)} ${d.day.slice(0, 4)}\n${d.name}`); };
 $('calendar').onpointerleave = hush;
 $('calendar').onclick = e => {
   const id = nearest(e);
@@ -428,6 +430,11 @@ function fromHash() {
   else if (id && $(id)) $(id).scrollIntoView({ block: 'start' });
 }
 addEventListener('hashchange', fromHash);
+// a second press on the same link changes no address, and the browser says nothing of it
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (a && a.hash === location.hash && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); fromHash(); }
+});
 for (const id of ['piles']) $(id).addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const g = e.target.closest('.stack'); if (g) { e.preventDefault(); pile = pile === +g.dataset.k ? -1 : +g.dataset.k; askGroup = ''; questions(); } } });
 let width = 0;
 new ResizeObserver(() => { const w = $('glance').clientWidth; if (w !== width) { width = w; glance(); show(picked); drawHands(); calendar(); questions(); sieve(); } }).observe($('glance'));

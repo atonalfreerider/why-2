@@ -81,14 +81,14 @@ D = [
     ("P2", 36, "2027-05-17", "Anthropic's people may sell their shares", "money", "About 180 days after the listing the bar ends for staff and some holders. The founders wait 365 days.", "rev-anthropic"),
     ("P2", 37, "2027-05-19", "NVIDIA reports", "money", YEAR_AGO, "nvidia-140"),
     ("P4", 55, "2027-05-23", "Spain: towns and regions vote", "mind", "", ""),
-    ("P4", 57, "2027-05-24", "America names its tariff on Chinese chips", "mind", "About the latest day to say how high it is. It begins on 23 June.", "tariff-8"),
+    ("P4", 57, "2027-05-24", "America names its tariff on Chinese chips", "mind", "About the latest day to say how high it is. It begins on 23 June.", ""),
     # June
     ("P4", 58, "2027-06-01", "Taipei: the fair of chips", "matter", "Computex, 1 to 4 June.", "nvda-dc"),
     ("P3", 39, "2027-06-04", "America's jobs in May", "mind", "", "jobless-45"),
     ("P4", 59, "2027-06-06", "Mexico elects its lower house", "mind", "", ""),
     ("P4", 61, "2027-06-09", "America's central bank sets its rate", "money", "And tells what it expects for the years ahead.", "fed-475"),
-    ("P4", 65, "2027-06-21", "Geneva: the states talk about AI", "mind", "The AI summit of 2027, on 21 and 22 June.", "one-ai-law"),
-    ("P4", 66, "2027-06-23", "America: the tariff on Chinese chips begins", "mind", "How high it is must be said about a month before.", "tariff-8"),
+    ("P4", 65, "2027-06-21", "Geneva: the states talk about AI", "mind", "The AI summit of 2027, on 21 and 22 June.", ""),
+    ("P4", 66, "2027-06-23", "America: the tariff on Chinese chips begins", "mind", "How high it is must be said about a month before.", ""),
     ("P2", 42, "2027-06-30", "OpenAI may sell its first shares", "money", "Put off from 2026 to 2027. It hopes for the first half of the year; there is no day and no price.", "openai-listed"),
     ("P2", 45, "2027-06-30", "Micron: the first wafers from Idaho", "matter", "About the middle of the year.", "micron-revenue"),
     ("P3", 43, "2027-06-30", "Volvo promises robots at work in Ghent", "matter", "The robots AEON of Hexagon, by the middle of the year. How many is not said.", "humanoids_half"),
@@ -99,6 +99,31 @@ D = [
 
 # (package, number): the twelve with names at rest, two for each month
 NAMED = [("P3", 4), ("P4", 15), ("P2", 20), ("P3", 18), ("P4", 35), ("P4", 42), ("P4", 48), ("P4", 49), ("P3", 35), ("P4", 57), ("P4", 65), ("P2", 42)]
+
+# Nobody has named these days: the plate stands at the day in the list, the words say what was said (a year is put behind them on the card). What is
+# "expected" and does not stand here reads "about" and its day. The third part is there where the data call a day "announced" of which only the
+# month, the quarter or the half year was announced.
+WHEN = {
+    ("P1", 9): ("January", "expected"), ("P3", 12): ("January", "expected"), ("P4", 14): ("January", "expected"),
+    ("P1", 10): ("not before 22 January",), ("P2", 18): ("early February",), ("P4", 33): ("February or March",),
+    ("P2", 21): ("about 28 February", "expected"), ("P3", 18): ("by 28 February",),
+    ("P1", 11): ("by 31 March", "expected"), ("P3", 25): ("by 31 March",), ("P3", 29): ("about April",), ("P3", 35): ("by 16 May",),
+    ("P4", 57): ("about 24 May", "expected"), ("P2", 42): ("by 30 June",), ("P2", 45): ("about 30 June", "expected"), ("P3", 42): ("about April to June",),
+    ("P3", 43): ("by 30 June", "expected"), ("P4", 68): ("by about 30 June",), ("P4", 69): ("by about 30 June",),
+}
+
+
+def told(package, n, day, sure):
+    """How sure the day is, and the words for the time where nobody has named the day; no words where the day itself is meant."""
+    words = WHEN.get((package, n), ())
+    sure = words[1] if len(words) > 1 else sure
+    if words:
+        return sure, words[0]
+    y, m, d = day.split("-")
+    return sure, f"about {int(d)} {MONTHS[int(m) - 1]}" if sure == "expected" else ""
+
+
+MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
 
 # how sure the day is, in the words of the card
 SURE = {"fixed": "The day is fixed.", "announced": "Announced; the day may move.", "expected": "Expected; no day is fixed."}

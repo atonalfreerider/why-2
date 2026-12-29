@@ -51,6 +51,11 @@ def short(v):
     return f"{v:,.0f}" if a >= 100 else f"{v:.3g}"
 
 
+def named(name, unit):
+    """A line and what it is counted in; an index brings its own comma (", where 2010 was 100")."""
+    return name + (unit if unit.startswith(",") else ", " + unit)
+
+
 def table(ids, book, lines):
     out = ["| | A year ago | Now | 30 June 2027, in the middle | 80 of 100 | |", "|---|---:|---:|---:|---|---|"]
     for i in ids:
@@ -58,7 +63,7 @@ def table(ids, book, lines):
         r = [p for p in x.seen(now.TODAY) if p[0] <= now.at(BEFORE) + 1e-6]
         was = None if x.closed else now.when(x.seen(now.TODAY), now.at(BEFORE)) if not x.best else (r[-1][1] if r else None)
         name, _, _, unit, _ = words.W[i]
-        out.append(f"| {name}, {unit} | {short(now.out(was, x.scale)) if was is not None else ''} | {short(f['now'])} | **{short(f['middle'])}** | {short(f['eighty'][0])} to {short(f['eighty'][1])} | {f"half; whole {short(f['whole'])}" if 'whole' in f else f"by a hair; half {short(f['halved'])}" if 'halved' in f else ''} |")
+        out.append(f"| {named(name, unit)} | {short(now.out(was, x.scale)) if was is not None else ''} | {short(f['now'])} | **{short(f['middle'])}** | {short(f['eighty'][0])} to {short(f['eighty'][1])} | {f"half; whole {short(f['whole'])}" if 'whole' in f else f"by a hair; half {short(f['halved'])}" if 'halved' in f else ''} |")
     return out
 
 
@@ -88,7 +93,7 @@ def counted():
     for x in export.counted():
         times = export.year_on_year(x)
         source = f"[{x['source']}]({x['url']})" if x["url"] else x["source"]
-        out.append(f"| {x['name']}, {x['unit']} | {short(x['now'])} | {day(x['of'])} | {f'{times:.2f}' if times else ''} | {source} |")
+        out.append(f"| {named(x['name'], x['unit'])} | {short(x['now'])} | {day(x['of'])} | {f'{times:.2f}' if times else ''} | {source} |")
     return out
 
 
@@ -108,7 +113,7 @@ def calendar(book):
             month = (at.year, at.month)
             out += ["", f"### {at:%B %Y}", "", "| Day | | How sure | Source |", "|---|---|---|---|"]
         source = f"[{d['source']}]({d['url']})" if d["url"] else d["source"]
-        out.append(f"| {at.day} | **{d['name']}.** {d['say']} | {dates.SURE[d['sure']]} | {source} |")
+        out.append(f"| {d['when'] or at.day} | **{d['name']}.** {d['say']} | {dates.SURE[d['sure']]} | {source} |")
     return out
 
 

@@ -45,7 +45,7 @@ TITLES = {
     "States": ("Growth: our guess is that it stays.", "America grows by 2.3 per cent a year, China by 4.5. For such numbers we know no better guess than today's.",
                [("gdp_us", "now", 2.25, 2.35), ("gdp_us", "times", .999, 1.001), ("gdp_cn", "now", 4.45, 4.55)]),
     "Prices": ("For a price we know no better guess than today's.", "What is loose shows how far a price usually runs in half a year.", []),
-    "Dates": ("What is set for which day.", "Each plate is a day until the end of June. Tight: the day is fixed. Loose: expected or promised. Blue: rules, votes and models. Red: machines and plants. Grey: money.", []),
+    "Dates": ("What is set for which day.", "Tight: the day is fixed. Loose: expected or promised. Blue: rules, votes, work, models. Red: machines and plants. Grey: money.", []),
     "Yes or no": ("Yes or no by the end of June.", "Each plate is a question, set over the chance that it comes true. Blue: mind. Red: matter. Grey: money.", []),
 }
 W = {

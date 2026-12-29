@@ -89,6 +89,9 @@ namespace Why.Laws
         {
             public string id = "", day = "", sure = "", name = "", made = "", say = "", hangs = "", source = "", url = "";
 
+            /// <summary>The words for the time where nobody has named the day ("January", "about 24 February", "by 31 March"); empty where the day itself is meant.</summary>
+            public string when = "";
+
             /// <summary>One of those whose names stand in the picture at rest.</summary>
             public bool named;
 

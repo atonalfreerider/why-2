@@ -133,7 +133,7 @@ namespace Why.Laws
             {
                 MonthsLayer.Due of = MonthsLayer.Now.DueOf(d.id);
                 if (of == null) continue;
-                h = Link("Set for it: <color=#FFFFFF>" + MonthsNumbers.DayAlone(d.day) + ", " + d.name + "</color> \u203A", Usual, FrontierUi.Plain, h, width, () => MonthsLayer.Now.Lead(of.Pick)) + 9;
+                h = Link("Set for it: <color=#FFFFFF>" + MonthsNumbers.When(d) + ", " + d.name + "</color> \u203A", Usual, FrontierUi.Plain, h, width, () => MonthsLayer.Now.Lead(of.Pick)) + 9;
             }
 
             return h;
@@ -146,7 +146,7 @@ namespace Why.Laws
             // on a wide screen the arrows stand at the top, where they stay from card to card; upright the card grows upward and they stay at its foot
             float h = 0;
             if (!ScreenLayout.IsPortrait) h = Arrows(StaysAt(width - 24), width) + 8;
-            h = Put(MonthsNumbers.Day(d.day), Large, FrontierUi.Bright, h, width) + 3;
+            h = Put(MonthsNumbers.WhenFull(d), Large, FrontierUi.Bright, h, width) + 3;
             if (book.sure.TryGetValue(d.sure, out string sure)) h = Put(sure, Usual, FrontierUi.Quiet, h, width) + 10;
             h = Put(d.say, Usual, FrontierUi.Plain, h, width) + (d.say.Length > 0 ? 12 : 0);
             MonthsLayer.Plate asked = MonthsLayer.Now.PlateOf(d.hangs);
@@ -183,9 +183,10 @@ namespace Why.Laws
             MonthsLayer.Due before = MonthsLayer.Now.Beside(due, -1), after = MonthsLayer.Now.Beside(due, 1);
             float foot = h;
             // of one day with this one it says so, or both would say the same
-            string Says(MonthsLayer.Due to) => to.Data.day == d.day ? "same day" : MonthsNumbers.DayAlone(to.Data.day);
-            if (before != due) foot = Link("\u2039 " + Says(before), Large, FrontierUi.Plain, h, 0.5f * width, () => MonthsLayer.Now.Lead(before.Pick));
-            if (after != due) foot = Mathf.Max(foot, Link(Says(after) + " \u203A", Large, FrontierUi.Plain, h, width, () => MonthsLayer.Now.Lead(after.Pick), 0.55f * width));
+            string own = MonthsNumbers.When(d);
+            string Says(MonthsLayer.Due to) => MonthsNumbers.When(to.Data) is string when && when != own ? when : d.when.Length > 0 ? "same time" : "same day";
+            if (before != due) foot = Link("\u2039 " + Says(before), Usual, FrontierUi.Plain, h, 0.5f * width - 6, () => MonthsLayer.Now.Lead(before.Pick));
+            if (after != due) foot = Mathf.Max(foot, Link(Says(after) + " \u203A", Usual, FrontierUi.Plain, h, width, () => MonthsLayer.Now.Lead(after.Pick), 0.5f * width + 6));
             return foot;
         }
 

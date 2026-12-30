@@ -285,7 +285,9 @@ namespace Why.CauseGraph
             bool names = Open(book.GroupOf("names")), streams = Open(book.GroupOf("streams"));
             // (the players by name stand over firms and states, the streams under the swarms: those come along)
             bool Seen(string level) => Open(book.GroupOf(level)) || names && (level == "firm" || level == "state") || streams && level == "swarm";
-            return CgPlaces.Box(n => n.Kind == CgKind.Player ? Seen(n.id) : n.Kind == CgKind.Drive ? Seen(n.level) : n.Group >= 0 && Open(n.Group), 1);
+            Bounds box = CgPlaces.Box(n => n.Kind == CgKind.Player ? Seen(n.id) : n.Kind == CgKind.Drive ? Seen(n.level) : n.Group >= 0 && Open(n.Group), 1);
+            if (streams) CgStreams.Whole(book, ref box);
+            return box;
 
             static bool Open(int g) => g >= 0 && CgState.Asked[g];
         }

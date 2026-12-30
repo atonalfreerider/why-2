@@ -131,6 +131,7 @@ namespace Why.CauseGraph
             {
                 p.Head("Of 100 such tries");
                 p.Columns(c => Hundred(c, "After a year", q.tries.year), c => Hundred(c, "After three years", q.tries.three));
+                p.Gaps(4);
                 p.Small("A month: a little is under $1,000, some up to $5,000, a living more. From what small sellers earned before.");
             }
 

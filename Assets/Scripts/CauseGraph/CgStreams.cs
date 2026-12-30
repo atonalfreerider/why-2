@@ -406,6 +406,20 @@ namespace Why.CauseGraph
             if (Names) Name(there && CgState.Open[group] > 0.9f && CgState.Blend > 0.9f);
         }
 
+        /// <summary>All throats with those who sell behind them. For the camera.</summary>
+        public static void Whole(CgBook book, ref Bounds box)
+        {
+            CgNode swarm = book.Of("swarm");
+            if (swarm == null) return;
+            Vector3 h = CgPlaces.InGraph(swarm.Index, true);
+            foreach (CgNode n in book.nodes)
+            {
+                if (n.Kind != CgKind.Good) continue;
+                Vector3 g = CgPlaces.InGraph(n.Index, true);
+                box.Encapsulate(g + new Vector3(g.x - h.x, g.y - h.y, 0).normalized * (SellerFar + 0.35f) * Unit);
+            }
+        }
+
         /// <summary>What belongs to a chosen good or proposal: the drives that press there, the throat, and those who sell. For the camera.</summary>
         public static Bounds Around(CgBook book, CgNode n)
         {
@@ -464,7 +478,7 @@ namespace Why.CauseGraph
                 var s = new LabelSpec
                 {
                     Text = n.name.Replace("<", "‹"), Fixed = true, Data = Where(node), SizePx = 14, Priority = priority,
-                    Align = gold || Way(node).x > 0.45f ? TextAlignmentOptions.Left : TextAlignmentOptions.Center,
+                    Align = gold || Way(node).x > 0.7f ? TextAlignmentOptions.Left : TextAlignmentOptions.Center,
                     Color = new Color(colour.r, colour.g, colour.b, shows), OnTop = true,
                     Fallbacks = gold ? new[] { new Vector2(0, -20), new Vector2(0, 20), new Vector2(0, -40), new Vector2(-230, 0) }
                         : new[] { new Vector2(0, -16), new Vector2(0, 16), new Vector2(70, 0), new Vector2(-70, 0), new Vector2(0, -34), new Vector2(0, 34) },

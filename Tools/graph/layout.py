@@ -75,7 +75,7 @@ def relax(p, r, ends, pull, want_y, wide, fixed=None, steps=900, seed=1, push=0.
     return p
 
 
-def laws(nodes, links, seed=3):
+def laws(nodes, links, seed=3, shapes=tuple(SHAPE)):
     """nodes: [(id, tier 0..2, weight)], links: [(below, above)] -> {id: (x, y, z)} for each shape, height of the topmost law"""
     ids = [n[0] for n in nodes]
     at = {x: i for i, x in enumerate(ids)}
@@ -120,7 +120,8 @@ def laws(nodes, links, seed=3):
     degree = np.bincount(ends.ravel(), minlength=len(ids))
     pull = 0.30 / np.minimum(degree[ends[:, 0]], degree[ends[:, 1]]).clip(1)
     out = {}
-    for shape, s in SHAPE.items():
+    for shape in shapes:
+        s, rng = SHAPE[shape], np.random.default_rng([seed, len(shape)])
         wide = np.array([envelope(share[i], band[x]) for i, x in enumerate(ids)]) * s["laws"]
         turn, far = rng.uniform(0, 2 * math.pi, len(ids)), np.sqrt(rng.uniform(0, 1, len(ids))) * wide
         p = np.stack([far * np.cos(turn), y * s["up"], far * np.sin(turn)], 1)

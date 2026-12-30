@@ -86,7 +86,7 @@ namespace Why.Matter
                 Click(rig, at, ui || label != null);
                 named = numbered ?? MatterBodiesLayer.Named(label);
                 // (an equation before a blade or an icon has the pointer, and so has the map of the present)
-                bool answers = !ui && label == null && !dragged && rig.Cam.pixelRect.Contains(at) && !RootsLayer.Pointed && !CausesLayer.OnFormula &&
+                bool answers = !ui && label == null && !dragged && !CauseGraph.CgState.On && rig.Cam.pixelRect.Contains(at) && !RootsLayer.Pointed && !CausesLayer.OnFormula &&
                                !FirstGlance.OnLand(rig, rig.Cam.ScreenPointToRay(at));
                 SpaceShell thing = null;
                 bool onBody = answers && MatterBodiesLayer.Under(rig, at, out thing);

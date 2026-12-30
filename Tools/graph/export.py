@@ -100,7 +100,7 @@ def graph():
     for s in streams.streams():
         i = f"good:{s['id']}"
         nodes[i] = {"id": i, "kind": "good", "level": "swarm", "tier": 2, "ago": 0, **{k: s[k] for k in ("name", "says", "few", "open", "giant", "room", "pay", "number", "source", "url")},
-                    "who": [{"name": w["name"], "sells": w["sells"], "price": w["price"], "income": w["income"] if "not found" not in w["income"] else "", "url": w["url"]} for w in s["who"]],
+                    "sellers": [{"name": w["name"], "sells": w["sells"], "price": w["price"], "income": w["income"] if "not found" not in w["income"] else "", "url": w["url"]} for w in s["who"]],
                     "past": [{"name": q["name"], "text": q["throat"], "since": q["since"] or 0, "broke": q["broke_by"] or "", "url": q["url"]} for q in s["past"]]}
         links += [(f"swarm:{d}", i, "stream", "", share, 1 if any(d == w[0] and w[2] == "want" for w in players.drives("swarm")) else -1) for d, share in s["push"].items()]
         links += [(x, i, "works", why, 1.0, 1) for x, why in s["rules"].items()]
@@ -160,13 +160,15 @@ def carried(nodes, links):
 
 
 def arc(rows, shape, level, head, when):
-    """The players by name on arcs above their kind: left shrinking, right growing, the crowded ones further out."""
-    flat = 1.15 if shape == "wide" else 0.80
+    """The players by name on arcs above their kind: left shrinking, right growing, the crowded ones further out. Most grow, so growing has the larger part
+    of the arc: who neither grows nor shrinks stands left of the top."""
+    flat = 1.45 if shape == "wide" else 0.95
     out, taken = {}, []
     for r in sorted(rows, key=lambda r: -r["when"][when]["sold"]):
         w = r["when"][when]
         size = r["sizes"][when]
-        turn = math.radians(90 - 78 * named.along(level, w["growth"]))
+        way = named.along(level, w["growth"])
+        turn = math.radians(90 + 22 - (100 if way > 0 else 56) * way)
         far = 0.95
         while True:
             p = np.array([math.cos(turn) * far * flat, math.sin(turn) * far])
@@ -190,12 +192,28 @@ def necks(shape, head, goods, place):
     return out
 
 
+def _laws(job):
+    return layout.laws(*job[:2], shapes=(job[2],))
+
+
+def _crown(job):
+    return layout.crown(*job)
+
+
 def build():
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(8) as pool:
+        return _build(pool)
+
+
+def _build(pool):
     nodes, links = graph()
     count, above = carried(nodes, links)
     lawlike = [i for i, n in nodes.items() if n["kind"] in ("law", "rule", "open")]
     stands = [(a, b) for a, b, kind, *_ in links if kind == "stands" and nodes[a]["kind"] in ("law", "rule", "open") and nodes[b]["kind"] in ("law", "rule", "open")]
-    at, top, size = layout.laws([(i, nodes[i]["tier"], count[i]) for i in lawlike], stands)
+    at, top, size = {}, {}, {}
+    for a, b, c in pool.map(_laws, [([(i, nodes[i]["tier"], count[i]) for i in lawlike], stands, shape) for shape in layout.SHAPE]):
+        at.update(a), top.update(b), size.update(c)
     for i in lawlike:
         nodes[i].update(size=round(float(size[i]), 4), wide=r3(at["wide"][i]), tall=r3(at["tall"][i]))
     for i, n in nodes.items():
@@ -219,6 +237,7 @@ def build():
     for a, b, kind, why, part, sign in links:
         if kind == "through":
             through[b][a] = part
+    jobs = []
     for shape in layout.SHAPE:
         for level in players.PLAYERS:
             hx, hy, hz = layout.SHAPE[shape][level]
@@ -228,9 +247,11 @@ def build():
             rows = [(i, k % 5, nodes[i]["side"], nodes[i]["size"]) for k, i in enumerate(drives)]
             outcomes = [i for i, n in nodes.items() if n["kind"] == "outcome" and n["level"] == level]
             mine = [(i, n["size"], n["side"], n["strength"], through[i], n["for"]) for i, n in nodes.items() if n["kind"] == "cause" and n["level"] == level]
-            opened, shut = layout.crown(shape, head, rows, outcomes, mine)
-            for i in (*drives, *outcomes, *(c[0] for c in mine)):
-                nodes[i][shape], nodes[i][shape + "Open"] = r3(shut[i]), r3(opened[i])
+            jobs.append((shape, head, rows, outcomes, mine))
+    for job, (opened, shut) in zip(jobs, pool.map(_crown, jobs)):
+        for i in opened:
+            nodes[i][job[0]], nodes[i][job[0] + "Open"] = r3(shut[i]), r3(opened[i])
+    for shape in layout.SHAPE:
         for level in ("firm", "state"):
             rows = [n for n in nodes.values() if n["kind"] == "named" and n["level"] == level]
             for k in range(3):

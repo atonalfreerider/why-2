@@ -145,6 +145,16 @@ namespace Why.Laws
             Hud.Say(this, null);
         }
 
+        /// <summary>Where the white star stands in the world just now, and its radius; false where there is none.</summary>
+        public static bool StarNow(out Vector3 at, out float radius)
+        {
+            (at, radius) = (default, 0);
+            if (current == null || !current.built || current.stage == null) return false;
+            at = current.stage.TransformPoint(current.place.At);
+            radius = current.place.Radius;
+            return radius > 0;
+        }
+
         static void OpenView()
         {
             GraphRoot root = GraphRoot.Instance;
@@ -524,6 +534,8 @@ namespace Why.Laws
             float want = away || stand == Stand.None || FrontierRoot.Here && !rig.Flying ? 0 : 1;
             // leaving "The rules" they go along for half the way, so that the flight does not pass through a black screen
             if (!away && fromRules && stand == Stand.None && rig.Flying && share < 0.5f) want = alpha;
+            // under the graph of causes it stands as far as the stair, whose lowest laws stand on it
+            want *= Mathf.Clamp01(2.4f - 2.4f * CauseGraph.CgState.Blend);
             if (!rig.Flying || share >= 0.5f) fromRules = false;
             if (alpha <= 0 && want > 0 && stand != Stand.Rules && !crowded) AimHere(root.CurrentPreset, rig.Goal);
             // once a hand has come so near that they run over an edge or the key, they go, and come back with their room

@@ -48,7 +48,7 @@ def states():
 def along(level, growth):
     """-1 the left end of the arc (shrinking), 0 the middle (as large as before), +1 the right end"""
     x = growth / REACH[level]
-    return max(-1.0, min(1.0, math.copysign(math.sqrt(abs(x)), x)))
+    return max(-1.0, min(1.0, math.copysign(abs(x) ** 0.62, x)))
 
 
 def tone(size, largest):

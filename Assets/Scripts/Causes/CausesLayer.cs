@@ -243,7 +243,7 @@ namespace Why.Causes
         {
             if (view == null) return;
             float dt = GraphTime.Delta;
-            bool show = !root.TourActive && !GraphReveal.On && !AtFrontier(rig) && root.CurrentPreset?.Id != Laws.RootsFrame.View;
+            bool show = !root.TourActive && !GraphReveal.On && !AtFrontier(rig) && !CauseGraph.CgState.On && root.CurrentPreset?.Id != Laws.RootsFrame.View;
             float shown = Mathf.MoveTowards(Shown, show ? 1 : 0, dt * (show ? 1.8f : 4f));
             if (shown != Shown)
             {

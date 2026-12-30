@@ -455,6 +455,7 @@ namespace Why.Frontier
 
         static bool HasScreen(CameraRig rig)
         {
+            if (CauseGraph.CgState.On) return false;
             bool turned = shape != ScreenLayout.OrientationVersion;
             shape = ScreenLayout.OrientationVersion;
             GraphRoot root = GraphRoot.Instance;
@@ -562,7 +563,7 @@ namespace Why.Frontier
         public static void Tick(CameraRig rig)
         {
             float dt = GraphTime.Delta;
-            bool here = GraphWarp.Current.Unroll < 0.02f && (!GraphReveal.On || GraphReveal.Front > GraphReveal.Length), moves = false;   // while the graph grows, not before it has come to the present
+            bool here = !CauseGraph.CgState.On && GraphWarp.Current.Unroll < 0.02f && (!GraphReveal.On || GraphReveal.Front > GraphReveal.Length), moves = false;   // while the graph grows, not before it has come to the present
             Open = Mathf.MoveTowards(Open, here ? 1 : 0, dt * (here ? 1.2f : 3f));
             FrontierMode.Tick();
             FrontierView.Set();

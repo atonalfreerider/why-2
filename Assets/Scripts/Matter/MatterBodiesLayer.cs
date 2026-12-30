@@ -995,7 +995,8 @@ namespace Why.Matter
             bool every = lastView != "overview" || !FirstGlance.Held && !GraphRoot.Instance.TourActive;
             foreach (Body body in bodies)
             {
-                bool here = body.Now.HasValue && (body.Look != Look.Moon || earth != null), lights = here && body.Alpha <= 0;
+                // (under the graph of causes, whose great red stones they would be taken for, they go)
+                bool here = body.Now.HasValue && (body.Look != Look.Moon || earth != null) && CauseGraph.CgState.Blend < 0.06f, lights = here && body.Alpha <= 0;
                 float alpha, grown = 1;
                 body.Floats = body.Line = 0;
                 if (grows && here)
@@ -1154,7 +1155,7 @@ namespace Why.Matter
             head.Root.localScale = Vector3.one * size;
             // the dusk stays behind it from wherever one looks
             body.Place.localRotation = Quaternion.Inverse(body.Frame.rotation) * Quaternion.LookRotation(at - eye.position, eye.up);
-            head.Alpha = alpha;
+            head.Alpha = alpha * (1 - Mathf.Clamp01(3 * CauseGraph.CgState.Blend));
             head.Bright = 1.15f;
             head.Tick();
         }

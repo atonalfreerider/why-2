@@ -73,6 +73,33 @@ followed people (the social graph behind Unity-FDG) live as faint blue lines in 
 Asia (China and Japan), South Asia (India), Europe, and a band for the rest of the world - and arrive at the present in one bundle
 per region; from close by each opens into a cloud laid out by who follows whom.
 
+## What rests on what
+
+![The graph of causes: every law stands on what it cannot do without](Docs/images/graph.jpg)
+
+The clock says *since when* a thing has been. One switch at the top (or **K**) turns it into its other half, which says *on what it stands*: a graph in
+three dimensions with one direction, from the bottom to the top. **Each thing stands on what it cannot do without.** Half way there every law hangs over its
+own moment on the clock; then it goes to its place among the others. Clock and graph were made apart, and in 81 of 100 links the older law is the lower one.
+
+* **Laws.** 245 of the book, 16 rules for dealing with many and with strangers, and one open step, in the same red, green and blue. The larger a body, the
+  more rests on it, near or far: on "Many ways win" (entropy) stand 217 laws. **"Without it"** takes a body away, and all that has nothing to stand on goes dark.
+* **Four kinds of players** stand at the human end: a person, an organisation, a swarm of agents, a state. Each is moved along one axis, five fears at the left
+  (dark, with a bright rim) and five wants at the right. Those of a person are the ones this project began with: food, collective, law, shelter, sex;
+  starvation, isolation, murder, exposure, childless. An organisation fears to shrink and wants to grow; a state fears its own people and other states.
+* **556 causes** come out when a group is opened: what lifts or lowers a person's money, a firm's trust, a swarm's true input, a state's peace. Each says
+  how much, how sure that is, what speaks against it and who found it, and hangs on the law at work.
+* **By name.** 44 firms and 29 states as a cloud over their kind, the faster growing the further right, now, in 2027 and in 2029, by the forecasts locked in
+  December 2026.
+* **Streams.** Swarms of agents are the new player. What they cannot make for themselves they must buy: fifteen streams run from their fears and wants through
+  a throat. The narrower it is, the fewer can supply it; the more gold on its walls, the more room is left; where they are broken, a giant may give it away.
+  Gold rings are businesses that would stand there. The app comes with three made-up ones; whoever keeps an own list (`~/.why-personal/proposals.json`) sees that
+  one, on their own computer only.
+
+![Streams: what swarms buy, and how narrow the place is where they get it](Docs/images/graph-streams.jpg)
+
+It shows ways and foretells nothing: on 71 shocks of the past its links named the direction no better than knowing whether the news was good or bad. What it
+adds up to: [THEORY-5.md](Docs/theory/THEORY-5.md). The data and how they were judged: [Tools/graph](Tools/graph/README.md).
+
 ## The present
 
 ![The Tree: everything stands on what it needs](Docs/images/tree.jpg)
@@ -185,9 +212,10 @@ their own life, on their own computer only: nothing is sent anywhere, and a run 
 | C | all the ways to see, a picture each; click one to go there |
 | U | unroll the timeline around what you are looking at (again to roll back up) |
 | [ / ] | widen / narrow the unrolled time window |
+| K | from the clock to the graph of causes and back; there a click chooses a body, a drag turns the graph, a drag on a body pulls it, Esc goes one step back |
 | L | what rules here: the laws at work in the view, each a click from its card (in the unrolled window, after [ or ]: log, mixed, linear time; in the Tree: the laws of competition) |
 | , / . | on a law's card: turn its number down or up |
-| / | find anything by name: a law, a moment, a view, a life, a person or a firm of today |
+| / | find anything by name: a law, a cause, a moment, a view, a life, a person or a firm of today |
 | T | guided tour (director mode): Space / Right next, Left back, P pause, M mute the narration, Esc exit; it ends by continuing into the present, where you are shown around |
 | Tab | down into the present and back up to the clock |
 | R | in the economy scene: play the years, from the one shown on, with what changed in each (again to pause, Shift + R from 1950; also the play button on the year chip) |

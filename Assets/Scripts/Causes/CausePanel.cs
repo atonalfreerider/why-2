@@ -645,7 +645,7 @@ namespace Why.Causes
             cardFade.Show(Open && here && !Behind);
             walkFade.Show(Open && here && !Behind);
             // (whoever has come nearer looks at something: the button would lie on it)
-            startFade.Show(!Open && here && !root.Rig.Flying && root.CurrentPreset != null && root.CurrentPreset.Id == "overview" && (FirstGlance.Held || Xr.XrSession.Active));
+            startFade.Show(!Open && here && !CauseGraph.CgState.On && !root.Rig.Flying && root.CurrentPreset != null && root.CurrentPreset.Id == "overview" && (FirstGlance.Held || Xr.XrSession.Active));
             cardFade.Tick(dt);
             walkFade.Tick(dt);
             startFade.Tick(dt);

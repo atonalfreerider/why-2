@@ -1,0 +1,34 @@
+# The streams of the graph of causes: what swarms buy, their throats, and the proposals (order S43). The made-up example shows.
+x0 view=overview arrive=0 wait=3
+open graph=1 gopen=streams wait=5
+both gopen=streams,swarm wait=4
+good gopen=streams gnode=good:reputation wait=4
+low gnode=good:memory wait=4
+prop gnode=proposal:record-of-sellers wait=4
+hot gnode=none ghot=proposal:deposit-promise wait=3
+back ghot=none wait=3
+without gnode=entropy gwithout=1 wait=5
+stair gwithout=0 gnode=none graph=0.5 wait=4
+
+# near: two more throats, and one seen from the side
+x1 view=overview arrive=0 wait=3
+narrow graph=1 gopen=streams gnode=good:payment wait=5
+wide-one gnode=good:tools wait=4
+turned gnode=good:reputation wait=4
+turned2 gturn=28,14 wait=2
+
+# six moments of the opening
+x2 view=overview arrive=0 wait=3
+m0 graph=1 gopen=none wait=3
+m1 gopen=streams wait=0.1 cost=0
+m2 wait=0.15 cost=0
+m3 wait=0.15 cost=0
+m4 wait=0.15 cost=0
+m5 wait=0.15 cost=0
+m6 wait=1.5 cost=0
+
+@1080x2160
+x3 view=overview arrive=0 wait=3
+u-open graph=1 gopen=streams wait=5
+u-good gnode=good:reputation wait=4
+u-prop gnode=proposal:record-of-sellers wait=4

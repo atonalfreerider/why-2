@@ -118,6 +118,24 @@ namespace Why.UI
             leads = back;
         }
 
+        static string headName, headWhen, keyWords;
+
+        /// <summary>A part that draws a state over the open view gives the title its own name and the small words beside it; null gives it back.</summary>
+        public static void Head(string name, string small)
+        {
+            headName = name;
+            headWhen = small;
+        }
+
+        /// <summary>Such a part's own second line of the key; null gives it back.</summary>
+        public static void Key(string words) => keyWords = words;
+
+        /// <summary>How far down the title's block reaches (canvas units from the top), at the tallest it grows to.</summary>
+        public static float TitleFoot => current != null ? current.TitleBottom : HudKit.Margin;
+
+        /// <summary>How far to the right the key at the lower left reaches (canvas units).</summary>
+        public static float KeyReach => current != null && current.legend != null ? HudKit.Margin + current.legend.Width : HudKit.Margin;
+
         /// <summary>The camera has come near to one thing of the open view, by a click on it: what it is stands under the view's name, and the word there, Escape and
         /// Backspace lead back to the whole view.</summary>
         public static void Near(string sentence)
@@ -141,7 +159,9 @@ namespace Why.UI
         /// <summary>A sheet (the help, the ways to see) is open, or was closed just now: the keys and clicks are its own.</summary>
         public static bool SheetUp => Time.frameCount - sheetFrame <= 1;
 
-        string saidShown, leadsShown;
+        string saidShown, leadsShown, headShown;
+        /// <summary>The graph has risen over the clock: the bar of time and its moments mean nothing then.</summary>
+        bool graphAway;
         HudStats stats;
 
         Vector2 laidOutSize, brandSize;
@@ -184,6 +204,7 @@ namespace Why.UI
             root = graphRoot;
             current = this;
             goBack = GoBack;
+            (headName, headWhen, keyWords) = (null, null, null);
             hudCanvas = UiFactory.CreateCanvas("Hud", SortingOrder, transform);
             canvasRect = (RectTransform)hudCanvas.transform;
             RectTransform content = UiFactory.Rect(canvasRect, "Content").Fill();
@@ -326,9 +347,9 @@ namespace Why.UI
             HudKit.PlaceTopLeft(presetTitle.rectTransform, TitlePad, TitlePad + titleRow, new Vector2(Mathf.Max(title, 1), titleHeight + titleExtra));
 
             bool subtitled = presetSubtitle.text.Length > 0;
-            float row = subtitleRow + titleExtra - (Universe && titleWhen != null && presetTitle.text == titleName ? WhenRise : 0);
+            float row = subtitleRow + titleExtra - (Universe && (headName != null ? headWhen : titleWhen) != null && presetTitle.text == (headName ?? titleName) ? WhenRise : 0);
             Vector2 sub = subtitled ? HudKit.Measure(presetSubtitle, presetSubtitle.text, wide) : Vector2.zero;
-            sub.y = Mathf.Min(sub.y, Tall ? subtitleSixLines : ScreenLayout.IsPortrait ? subtitleThreeLines : subtitleTwoLines);
+            sub.y = Mathf.Min(sub.y, (Tall ? subtitleSixLines : ScreenLayout.IsPortrait ? subtitleThreeLines : subtitleTwoLines) + HeadRow);
             HudKit.PlaceTopLeft(presetSubtitle.rectTransform, TitlePad, TitlePad + row, new Vector2(Mathf.Max(sub.x, 1), Mathf.Max(sub.y, 1)));
 
             float width = Mathf.Max(brandSize.x, Mathf.Max(title, sub.x)) + 2 * TitlePad;
@@ -347,6 +368,9 @@ namespace Why.UI
             titleBlock.sizeDelta = new Vector2(Mathf.Ceil(Mathf.Min(width, wide + 2 * TitlePad)), Mathf.Ceil(height));
         }
 
+        /// <summary>A part's own title on a phone has its small words on a line of their own: the sentence keeps its lines under it.</summary>
+        float HeadRow => headName != null && ScreenLayout.IsPortrait ? WhenRow : 0;
+
         /// <summary>The room of the word that leads back to the whole view.</summary>
         const float BackHigh = 28;
 
@@ -359,12 +383,13 @@ namespace Why.UI
         /// </summary>
         void WriteTitle(float room)
         {
-            presetTitle.text = titleName;
+            string name = headName ?? titleName, small = headName != null ? headWhen : titleWhen;
+            presetTitle.text = name;
             string sentence = said ?? titleSentence;
             presetSubtitle.text = sentence;
-            if (titleWhen == null) return;
-            string when = "<color=#" + UiFactory.Hex(Color.Lerp(GraphStyle.TextDim, GraphStyle.Text, 0.3f)) + ">" + titleWhen + "</color>";
-            string both = titleName + "<space=14><size=" + presetSubtitle.fontSize.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + ">" + when + "</size>";
+            if (small == null) return;
+            string when = "<color=#" + UiFactory.Hex(Color.Lerp(GraphStyle.TextDim, GraphStyle.Text, 0.3f)) + ">" + small + "</color>";
+            string both = name + "<space=14><size=" + presetSubtitle.fontSize.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + ">" + when + "</size>";
             if (!ScreenLayout.IsPortrait && HudKit.Measure(presetTitle, both).x <= room) presetTitle.text = both;
             else presetSubtitle.text = "<line-height=" + WhenRow + ">" + when + "\n</line-height>" + sentence;
         }
@@ -485,6 +510,13 @@ namespace Why.UI
                 StepAside();
             }
 
+            bool graph = CauseGraph.CgState.Blend > 0.5f;
+            if (graph != graphAway)
+            {
+                graphAway = graph;
+                StepAside();
+            }
+
             if (track != null) FollowFrontier(tour);
             HandleKeys(tour);
             HandleClicks(tour);
@@ -498,7 +530,7 @@ namespace Why.UI
         {
             bool show = !root.TourActive && !FrontierShown && !aside;
             titleFade.Show(show && !(track != null && root.CurrentPreset?.Id == GraphRoot.Frontier && Underway));
-            presetFade.Show(show);
+            presetFade.Show(show && !graphAway);
             legend.Show(!aside && !sheeted && (root.TourActive || !FrontierShown));
             legend.SetBottom(LegendBottom, false);
         }
@@ -602,8 +634,9 @@ namespace Why.UI
                 FollowTier();
             }
 
-            if (said != saidShown || leadsTo != leadsShown)
+            if (said != saidShown || leadsTo != leadsShown || headName != headShown)
             {
+                headShown = headName;
                 saidShown = said;
                 leadsShown = leadsTo;
                 LayoutTitle();
@@ -629,6 +662,14 @@ namespace Why.UI
         /// </summary>
         void FollowTier()
         {
+            if (keyWords != null)
+            {
+                legend.SetTier(-1);
+                legend.SetReading(keyWords);
+                return;
+            }
+
+            legend.SetReading(null);
             if (root.Rig.UserActive) wandered = true;
             // "The rules" is no moment on the line, and has words of its own there
             if (root.CurrentPreset != null && root.CurrentPreset.Id == Why.Laws.RootsFrame.View)
@@ -913,7 +954,7 @@ namespace Why.UI
         }
 
         /// <summary>The legend only makes room for the preset bar while the bar is shown (not during the tour).</summary>
-        float LegendBottom => root.TourActive ? legendBottomAlone : legendBottomWithBar;
+        float LegendBottom => root.TourActive || graphAway ? legendBottomAlone : legendBottomWithBar;
 
         /// <summary>
         /// The bottom of the view title's block, canvas units down from the top of the screen, at the tallest it grows to on this
@@ -924,7 +965,7 @@ namespace Why.UI
         public float TitleBottom => titleBlock == null
             ? HudKit.Margin + TitleHeight
             : -titleBlock.anchoredPosition.y + Mathf.Max(titleBlock.sizeDelta.y,
-                TitlePad + subtitleRow + titleExtra + (ScreenLayout.IsPortrait ? subtitleThreeLines : subtitleTwoLines) + TitlePad);
+                TitlePad + subtitleRow + titleExtra + (ScreenLayout.IsPortrait ? subtitleThreeLines : subtitleTwoLines) + HeadRow + TitlePad);
 
         /// <summary>
         /// Preset buttons explain their view; labels with an anchor explain what they mark, except while the tour runs: as

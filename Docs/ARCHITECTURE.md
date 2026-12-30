@@ -369,6 +369,26 @@ about a law is written there. `LawsLayer` reads them and lays them on the **desk
 
 A picture of "What next" that is no river stands on the river's stage: it implements `INextView` and takes its place with `NextPictures.Stand` (`Frontier/Next/NextPictures.cs`).
 
+## What rests on what (`Assets/Scripts/CauseGraph`, `Why.CauseGraph`)
+
+The graph of causes and the way to it from the clock. Its bodies, links and places are finished data ([Tools/graph](../Tools/graph/README.md) writes
+`Data/graph/graph.json`); nothing is laid out in C#. `CgState` is all that others may ask and tell: where the switch stands (0 the clock, 0.5 "the stair", 1 the
+graph), which groups are open, what is chosen, what is taken away. The view under it is always "Everything".
+
+| Part | What it is |
+| --- | --- |
+| `CgLayer` | the layer (Order 66): the switch's flight, the camera (`Pose`, `Looked`, `Fit`: near what is open, clear of the panels), the pointer, the list of parts (`ICgPart`) |
+| `CgBook` | the data, with what stands below, above and beside each body, and what falls when one is taken away |
+| `CgPlaces` | where every body is: over its moment on the clock, on the stair, in the graph, each hung there on a spring; asleep at rest |
+| `CgDraw`, `CgStone`, `CgLink`, `CgBranch` | cut stones, links and branches, each kind one mesh. All read place, size, colour and light of a body from one small table (`CgTable.hlsl`), so nothing is built anew while things move |
+| `CgCuts` | the forms of the stones |
+| `CgHeads`, `CgNames` | the players' heads, and the names and equations at the bodies: at most fourteen at a time |
+| `CgStreams`, `CgProposals`, `CgStreamCards`, `CgScreenList` | what swarms buy: streams, throats, sellers, the gold rings of the proposals with their numbers, and the list that names them |
+| `CgScreen…` | the switch, the groups and years at the foot, the card (`CgScreen.Fill[kind]` writes a page with `CgPage`), Escape and K |
+| `CgWords`, `CgProof` | words for lists of pictures, and what the round of the app checks |
+
+`CgProposals` asks `PersonalProfile.Pictured` before it opens an own file, and nothing that stands in such a file goes into a log. `_WhyBack` dims the clock behind the graph.
+
 ## One's own life (`Assets/Scripts/Personal/Ahead`)
 
 The scene `personal` shows four pictures (`LifePicture`: ways ahead, narrow places, how one came here, and the drawing of November 2026). `LifeStage` reads whose
@@ -381,5 +401,5 @@ life it is and lays it on `LifeDesk`; one layer for each picture draws from ther
 `matter.json`, `life_traits.json`, `life_clades.json`, `civilizations.json` (+ `../powerByYearsAgo.json`),
 `demography.json`, `figures.json`, `tour.json`, and `smv/*.csv` (UN US population pyramids, marriage,
 divorce, partners, single-parent homes), `frontier/` (the present), `laws/` (the book of laws, the old clocks, the
-forecasts locked on 27 December 2026) and `personal/` (the made-up person). Schemas are documented in `Docs/DATA.md`, those of
-`laws/` at the head of the script that writes each file.
+forecasts locked on 27 December 2026), `graph/` (the graph of causes, and three made-up proposals) and `personal/` (the made-up person). Schemas are
+documented in `Docs/DATA.md`, those of `laws/` and `graph/` at the head of the script that writes each file.

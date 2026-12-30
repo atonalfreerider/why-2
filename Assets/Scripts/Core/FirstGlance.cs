@@ -72,7 +72,7 @@ namespace Why
         {
             GraphRoot root = GraphRoot.Instance;
             ViewPreset view = root != null ? root.CurrentPreset : null;
-            Here = view != null && view.Id == "overview" && GraphScene.Current == GraphScene.Why && !root.TourActive && !Xr.XrSession.Active;
+            Here = view != null && view.Id == "overview" && GraphScene.Current == GraphScene.Why && !root.TourActive && !Xr.XrSession.Active && !CauseGraph.CgState.On;
             Held = Here && rig.Pose.Distance > Nearer * view.Pose().Distance;
             GlanceTier under = Held ? Under(labels, rig) : GlanceTier.None;
             since = under != GlanceTier.None ? 0 : since + GraphTime.Delta;

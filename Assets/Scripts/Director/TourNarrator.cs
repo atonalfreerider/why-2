@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace Why.Director
 {
@@ -16,6 +18,17 @@ namespace Why.Director
         public const float PauseAfter = 1.5f;
 
         readonly AudioSource source;
+
+        /// <summary>
+        /// A run that tests or takes pictures is not heard: its clips run their time without a sound, for somebody may be sitting at the
+        /// machine. (Tools/look/look.py gives such a run no way to the loudspeaker either.)
+        /// </summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        static void Hush()
+        {
+            if (Array.Exists(Environment.GetCommandLineArgs(), a => a == "-frshots" || a == "-screenshots" || a.StartsWith("-smoke", StringComparison.Ordinal)))
+                AudioListener.volume = 0f;
+        }
 
         public TourNarrator(GameObject host, Camera camera)
         {

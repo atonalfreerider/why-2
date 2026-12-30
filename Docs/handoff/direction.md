@@ -36,6 +36,11 @@ The owner's own words, newest first. When a document, a design note or a model d
 27. **Red, green and blue say what a thing is made of: matter, living matter, intelligence, and nothing else** (28 December 2026). On the map of the Earth people stand from gold (the most powerful and the most visible) down to greys. A human head is blue, everywhere.
 28. **What makes firms, states and persons win in a changing world** (28 December 2026): the best hypotheses of business people, scholars and researchers, weighed; exact trend lines of today, above all of technology; the people whose forecasts have come true; from these the next six months, and the best way forward for one person while machines take over the work of head and hand.
 
+29. **One graph of all causes** (30 December 2026): "a simple three-dimensional force-directed graph" of what depends on what, from the bottom to the top, in the colours of the three tiers. The size of a body says how fundamental it is. At its human end hundreds of further causes can be opened, down to a single person, an organisation, a state.
+30. **The clock and the graph are two states of one thing** (30 December 2026): each law stands in both, and there is a passage between the two.
+31. **One axis of fear and desire for every kind of player** (30 December 2026). For a person it stays as first defined: food, collective, law, shelter, sex; starvation, isolation, murder, exposure, childless. An organisation fears getting smaller and desires getting bigger, with what else moves it "at a superconscious state". A state fears that its own people or other states overthrow it, and desires stability, prosperity and growth.
+32. **Swarms of agents are a new player** (30 December 2026), where organisations stand. The assumption to work with: people and swarms buy from and sell to other swarms.
+
 ## What the owner likes and dislikes in pictures
 
 Dislikes, said again and again: too much line clutter; frozen moments; wireframes, cones, flat hillsides and other geometric primitives; views that are hard to understand or hard to handle.
@@ -43,7 +48,7 @@ Likes: clouds of points with outlines and real occlusion; strong metaphors from 
 
 ## Standing permissions and limits
 
-- **No video and no audio is recorded or recorded again** (27 December 2026: "just complete the graphics, coding, predictions"; said again on 28 December: "just feature completion"). Single frames to look at the work are fine. No calls to the voice service. The seven silent films stay as they are, although they show the old look.
+- **No video and no audio is recorded or recorded again** (27 December 2026: "just complete the graphics, coding, predictions"; said again on 28 December: "just feature completion", and on 30 December: "do not render any more videos or record any more narrations"). Single frames to look at the work are fine. No calls to the voice service. The seven silent films stay as they are, although they show the old look.
 - **Real people**: as told lives only Elon Musk, Donald Trump and Oprah Winfrey. "Any other real person is a proposal until the user approves it." Others appear only with public figures' public data (the public list of
   the richest, the most followed, heads and owners of companies), at a company's seat, never at a home.
 - **Portraits**: public domain or free licence only, each with its source in the manifest.
@@ -55,6 +60,16 @@ Likes: clouds of points with outlines and real occlusion; strong metaphors from 
 - **Jev** is there for classification; since 27 December 2026 also "to be able to make predictive assessments" about public people, organisations and states. **Git**: "You have full Git control of main."
 
 ## The messages
+
+### 13. On 30 December 2026, a little before eight in the morning
+
+*Left out, marked […]: the part on the owner's own plans, which stays on the owner's computer.*
+
+> Let's create a super view state which reduces all of the fundamental cause-effect relationships to a simple three-dimensional force-directed graph that retains the color coding of the physical laws of the universe, the biosphere laws, and then the civilizational intelligence laws, and creates a cause-effect dependency graph. The size of those nodes should encapsulate the most fundamental important laws and equations of cause and effect, but we should be able to, on the far end of the graph, the human end of the graph, we should be able to add hundreds of other causes to get down to an atomic level, organizational level, or a state level, the cause effect of those players. And so there should be directionality to the graph that goes from the bottom to the top. For the individual atomic motivations, I still want to retain this desire, fear dimensionality. And I still want the desires and fears defined as they were originally defined in terms of the basic desires and fears that people have and how these are the motivating factors along this axis. We should also look at organizations in the same light that they fear getting smaller and they desire getting bigger. And we can think about other nuances to that basic fear and desire motivation for an organization at a superconscious state. And then for states, they will fear the overthrow of their power by either their own population or other states. And they will desire stability, prosperity, and growth. Going back to the force-directed graph that is three-dimensional, it should be clear that the default graph, which is the universe clock that we have created, that is a superstate, or the node graph is a superstate of that graph, and that we can map the force-directed graph onto that superstate graph, or superset, whatever it's called, whichever way it goes. And there's a transition between those two view states. I want to continue to explore the current time slice that we're in and look forward at the future, because there's a new player on the table that would be agentic swarms. So I think agentic swarms can fit in where organizations fit in. And I want to go forward with the assumption that people and swarms are buying and selling to other swarms. […]
+>
+> you have full git control of main
+>
+> do not render any more videos or record any more narrations. just build functionality and do the necessary thinking and research to design everything. send screenshots and also deliver the proposed ideas I asked for
 
 ### 12. On 28 December 2026, in the evening
 

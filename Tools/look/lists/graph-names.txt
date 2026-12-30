@@ -1,0 +1,38 @@
+# The names, equations and heads of the graph of causes (order S42).
+x0 view=overview arrive=0 wait=3
+shut graph=1 wait=2.5
+person graph=1 gopen=person wait=2.5
+firm graph=1 gopen=firm wait=2.5
+state graph=1 gopen=state wait=2.5
+swarm graph=1 gopen=swarm wait=2.5
+
+x0b view=overview arrive=0 wait=3
+several graph=1 gopen=person,firm,swarm,state wait=2.5
+names graph=1 gopen=names wait=2.5
+streams graph=1 gopen=streams wait=2.5
+hot graph=1 gopen=none ghot=entropy wait=2.5
+hotlaw graph=1 gopen=none ghot=supply-demand wait=2.5
+chosen graph=1 ghot=none gnode=selection-step wait=2.5
+stair graph=0.5 gnode=none gopen=none wait=2.5
+
+x0c view=overview arrive=0 wait=3
+warm graph=1 gopen=none wait=2.5
+h-person graph=1 gopen=none gnear=person,3.4 wait=2
+h-firm graph=1 gnear=firm,4 wait=2
+h-swarm graph=1 gnear=swarm,4 wait=1
+h-swarm2 graph=1 gnear=swarm,4 then=2.5 wait=1
+h-swarm3 graph=1 gnear=swarm,4 then=2.5 wait=1
+h-swarm4 graph=1 gnear=swarm,4 then=2.5 wait=1
+h-state graph=1 gnear=state,5 wait=2
+turned graph=1 gturn=55,12 wait=2
+out graph=1 gturn=0,7 gnode=entropy gwithout=1 wait=3
+
+@1080x2160
+x1 view=overview arrive=0 wait=3
+u-shut graph=1 wait=2.5
+u-person graph=1 gopen=person wait=2.5
+u-names graph=1 gopen=names wait=2.5
+u-streams graph=1 gopen=streams wait=2.5
+u-hot graph=1 gopen=none ghot=entropy wait=2.5
+u-chosen graph=1 ghot=none gnode=selection-step wait=2.5
+u-stair graph=0.5 gnode=none gopen=none wait=2.5

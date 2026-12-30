@@ -1,7 +1,7 @@
 # Track 1: theory, prediction, and the design as a whole
 
 *For the deep session (Opus 5.6, effort xhigh; max for a single hard question). It thinks, tests and decides; it writes no app code, no narration and gathers no data itself. What it needs from
-the others it orders (see "Orders" in [README.md](README.md)). State of 27 December 2026: three sessions of this track are done. What they did and what comes next: [part 8](#8-where-to-start).*
+the others it orders (see "Orders" in [README.md](README.md)). State of 30 December 2026: five sessions of this track are done. What they did and what comes next: [part 8](#8-where-to-start).*
 
 What this track is for: **turn a picture that explains the present into a theory that can be wrong.** The app now shows a hierarchy of causes, moats, laws, a
 shifting field and fields of chances. Only a part of that has been tested, and the tests were humbling. The next step is not more pictures. It is to find which
@@ -380,13 +380,15 @@ with the accounts of others, and a wrong conclusion about the chain; all mended,
 
 **Done in the fourth session (28 December 2026):** the clock drawn anew after the owner's word: one white line drawing of E8 with equations only, blades that run along and bend back, our own matter on the inner curve, icons that point to it, the map from gold to grey, heads blue everywhere (order [S32](orders/S32-one-white-root-and-blades-that-turn-back.md)); the next six months: trend lines read twice, 59 forecasters with their records, 148 lines and 59 questions locked ([now](../../Tools/laws/now/RESULT.md)); why firms, states and persons win: what is known and how well it was tested, and a test of our own ([wins](../../Tools/laws/wins/IDEAS.md)); 162 laws with a number one can turn (order [S33](orders/S33-laws-one-can-turn-find-and-meet.md)); the four orders of 22 December that nobody had built, the phone, and the older economy scene in solid stone (orders [S30](orders/S30-economy-solid.md), [S31](orders/S31-ordered-and-never-built.md)); 57 faults found by a walk through the whole app (order [S35](orders/S35-what-the-walk-found.md)).
 
+**Done in the fifth session (30 December 2026):** one graph of what rests on what, from the smallest laws to a person, an organisation, a swarm and a state ([THEORY-5.md](../theory/THEORY-5.md), [Tools/graph](../../Tools/graph/README.md)), into which the clock turns and back; what swarms buy, where each stream gets narrow, and which narrow places last; a count of where small sellers are really paid, which did not bear out what we had judged (part 6 there); 11 lines of the trade of swarms and 10 questions locked for 2027, and 15 guesses on what a large platform will give away by the end of 2028 ([plan](../../Tools/laws/swarms/PLAN.md)); orders S40 to S45.
+
 **Next session, in this order:**
 
-1. Read this page, then [THEORY-4.md](../theory/THEORY-4.md), then [THEORY-3.md](../theory/THEORY-3.md), parts 3 and 6.
+1. Read this page, then [THEORY-5.md](../theory/THEORY-5.md), [THEORY-4.md](../theory/THEORY-4.md), then [THEORY-3.md](../theory/THEORY-3.md), parts 3 and 6.
 2. **Numbers from elsewhere** (the best lead now). Q1 and Q4 say the same from two sides. Next: for each line, find beforehand the nearest lines that are not of its own kind, and see whether the gain grows with their number. The plan first, on lines that were in none of the tests.
 3. **Breaks.** A pace holds in calm years and fails in 2009, 2020, 2021. The next question is not when a break comes, but what then falls and how far: rule R2 on the breaks since 1970, with the plan written first.
 4. **Experiment 6**, who is not here yet. It needs nothing new, and "one bud without a name" may be the most honest thing we could draw.
 5. **The hint about causes**: they helped for unemployment, output and jobs in building, and were picked out afterwards. A new plan, other countries' data, the same signs.
 6. Look at what research has brought in [orders/](orders/): R3 opens 5b, R12 the chain, R11 the peak, R13 the shelves.
 7. **Experiment 4**, the thousand Trees: a pace is now four fifths of the usual one.
-8. **From July 2027** `python3 Tools/laws/now/settle.py --due` says what to look up for the half-year. In January 2028 `python3 Tools/laws/today/settle.py --due 2027` counts the first of the 522. Every quarter a new edition of the register (the next in March 2027), and `python3 Tools/frontier/predict/register/score.py 2026-12 due`.
+8. **From July 2027** `python3 Tools/laws/now/settle.py --due` says what to look up for the half-year. `Tools/laws/swarms/PLAN.md` says the same for the trade of swarms. In January 2028 `python3 Tools/laws/today/settle.py --due 2027` counts the first of the 522. Every quarter a new edition of the register (the next in March 2027), and `python3 Tools/frontier/predict/register/score.py 2026-12 due`.

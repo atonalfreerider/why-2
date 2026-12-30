@@ -565,7 +565,7 @@ namespace Why.Matter
         }
 
         /// <summary>True when the blades may be read out at all, in the middle of the screen or by the probe (G).</summary>
-        public bool Readable => shells != null && shown > 0f && !Xr.XrSession.Active && !GraphReveal.On;
+        public bool Readable => shells != null && shown > 0f && !Xr.XrSession.Active && !GraphReveal.On && !CauseGraph.CgState.On;
 
         /// <summary>True when the blade of a reading shows strongly enough to read out.</summary>
         public bool Shows(SpaceLod.Reading reading) => Readable && shown * reading.Fade >= ReadoutVisibility;
@@ -632,7 +632,7 @@ namespace Why.Matter
         /// <summary>A number at a blade that has found its place must also stand there.</summary>
         IEnumerable<string> Numbers(ViewPreset view)
         {
-            if (Current == null || view == null || GraphRoot.Instance is not { } root || Current.tens.Missing(root.Context, out bool wrong) is not { } who) yield break;
+            if (Current == null || view == null || CauseGraph.CgState.On || GraphRoot.Instance is not { } root || Current.tens.Missing(root.Context, out bool wrong) is not { } who) yield break;
             Debug.Log($"[Why] {TensCheck} {view.Id}: a power of ten stands at {who}");
             if (wrong) yield return $"in the {view.Id} view a power of ten is pushed out by another name: {who}";
         }
@@ -690,7 +690,7 @@ namespace Why.Matter
         IEnumerable<string> SameSight(ViewPreset view)
         {
             GraphRoot root = GraphRoot.Instance;
-            if (Current == null || view == null || Array.IndexOf(OwnViews, view.Id) < 0 || GraphWarp.Animating || root == null || root.TourActive || Xr.XrSession.Active || !shellRenderer.enabled) yield break;
+            if (Current == null || view == null || Array.IndexOf(OwnViews, view.Id) < 0 || GraphWarp.Animating || CauseGraph.CgState.On || root == null || root.TourActive || Xr.XrSession.Active || !shellRenderer.enabled) yield break;
             int pass = shells.FindPass("WhySpaceSeen");
             if (pass < 0)
             {

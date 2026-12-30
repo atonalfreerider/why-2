@@ -454,7 +454,8 @@ namespace Why.Laws
                 seen = at;
             }
 
-            string now = quiet && !forced ? null : View();
+            // (over the graph of causes the clock's rules say nothing, nor beside its card)
+            string now = quiet && !forced || CauseGraph.CgState.Blend > 0.5f || CauseGraph.CgState.Chosen >= 0 ? null : View();
             int sign = now == null ? 0 : Signature();
             if (sign != signature || now != key)
             {

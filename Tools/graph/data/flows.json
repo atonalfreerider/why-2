@@ -1,0 +1,329 @@
+{
+ "note": "Dollars taken in the thirty days before 30 December 2026 by small products that a program can call or that are made for agents. Chosen, not drawn at random; sorted by Jev, every row read again. Incomes as TrustMRR reads them from the payment provider (two figures kept).",
+ "source": "TrustMRR",
+ "url": "https://trustmrr.com",
+ "looked": 132,
+ "sold": 45,
+ "sum": {
+  "facts": 2000.0,
+  "fresh": 121000.0,
+  "private": 10000.0,
+  "compute": 1035000.0,
+  "memory": 0,
+  "tools": 892000.0,
+  "access": 272000.0,
+  "payment": 0,
+  "checking": 1237000.0,
+  "reputation": 0,
+  "guarantee": 0,
+  "hands": 13000.0,
+  "signature": 0,
+  "disputes": 0,
+  "found": 56000.0
+ },
+ "streams": {
+  "facts": {
+   "read": 1,
+   "earn": 1,
+   "middle": 2300,
+   "most": 2300
+  },
+  "fresh": {
+   "read": 12,
+   "earn": 12,
+   "middle": 1600,
+   "most": 64000
+  },
+  "private": {
+   "read": 2,
+   "earn": 2,
+   "middle": 4800,
+   "most": 5300
+  },
+  "compute": {
+   "read": 7,
+   "earn": 7,
+   "middle": 40000,
+   "most": 550000
+  },
+  "memory": {
+   "read": 0,
+   "earn": 0,
+   "middle": 0,
+   "most": 0
+  },
+  "tools": {
+   "read": 14,
+   "earn": 14,
+   "middle": 5000,
+   "most": 630000
+  },
+  "access": {
+   "read": 3,
+   "earn": 2,
+   "middle": 140000,
+   "most": 250000
+  },
+  "payment": {
+   "read": 0,
+   "earn": 0,
+   "middle": 0,
+   "most": 0
+  },
+  "checking": {
+   "read": 4,
+   "earn": 4,
+   "middle": 310000,
+   "most": 610000
+  },
+  "reputation": {
+   "read": 0,
+   "earn": 0,
+   "middle": 0,
+   "most": 0
+  },
+  "guarantee": {
+   "read": 0,
+   "earn": 0,
+   "middle": 0,
+   "most": 0
+  },
+  "hands": {
+   "read": 1,
+   "earn": 1,
+   "middle": 13000,
+   "most": 13000
+  },
+  "signature": {
+   "read": 0,
+   "earn": 0,
+   "middle": 0,
+   "most": 0
+  },
+  "disputes": {
+   "read": 0,
+   "earn": 0,
+   "middle": 0,
+   "most": 0
+  },
+  "found": {
+   "read": 1,
+   "earn": 1,
+   "middle": 56000,
+   "most": 56000
+  }
+ },
+ "shop": {
+  "note": "Uses of small tools in Apify's shop in the thirty days before 30 December 2026; the shop's own tools left out. Sorted by Jev.",
+  "source": "Apify Store, open interface",
+  "url": "https://docs.apify.com/api/v2/store-get",
+  "places": 34000,
+  "of": 146089,
+  "living": 6415,
+  "paid_out": 1900000,
+  "each": 1.74,
+  "grew": [
+   [
+    "2026-04-09",
+    23938,
+    2000,
+    1.0
+   ],
+   [
+    "2026-12-30",
+    165042,
+    10100,
+    1.9
+   ]
+  ],
+  "whole": {
+   "makers": 10100,
+   "over500": 233,
+   "bands": [
+    {
+     "from": 1,
+     "to": 9,
+     "makers": 5990.0,
+     "over500": 0.008,
+     "low": 0.003,
+     "high": 0.016
+    },
+    {
+     "from": 10,
+     "to": 49,
+     "makers": 2990.0,
+     "over500": 0.027,
+     "low": 0.016,
+     "high": 0.046
+    },
+    {
+     "from": 50,
+     "to": 99,
+     "makers": 310.0,
+     "over500": 0.074,
+     "low": 0.0,
+     "high": 0.189
+    },
+    {
+     "from": 100,
+     "to": 1000000,
+     "makers": 280.0,
+     "over500": 0.295,
+     "low": 0.164,
+     "high": 0.523
+    }
+   ]
+  },
+  "streams": {
+   "facts": {
+    "tools": 2276,
+    "makers": 512,
+    "users": 290000,
+    "middle": 53,
+    "largest": 0.17
+   },
+   "fresh": {
+    "tools": 2402,
+    "makers": 571,
+    "users": 350000,
+    "middle": 60,
+    "largest": 0.13
+   },
+   "private": {
+    "tools": 274,
+    "makers": 145,
+    "users": 24000,
+    "middle": 40,
+    "largest": 0.17
+   },
+   "compute": {
+    "tools": 129,
+    "makers": 75,
+    "users": 10000,
+    "middle": 36,
+    "largest": 0.07
+   },
+   "memory": {
+    "tools": 0,
+    "makers": 0,
+    "users": 0,
+    "middle": 0,
+    "largest": 0
+   },
+   "tools": {
+    "tools": 1073,
+    "makers": 356,
+    "users": 260000,
+    "middle": 62,
+    "largest": 0.27
+   },
+   "access": {
+    "tools": 16,
+    "makers": 14,
+    "users": 1100,
+    "middle": 46,
+    "largest": 0.26
+   },
+   "payment": {
+    "tools": 0,
+    "makers": 0,
+    "users": 0,
+    "middle": 0,
+    "largest": 0
+   },
+   "checking": {
+    "tools": 176,
+    "makers": 114,
+    "users": 14000,
+    "middle": 38,
+    "largest": 0.28
+   },
+   "reputation": {
+    "tools": 22,
+    "makers": 20,
+    "users": 710,
+    "middle": 30,
+    "largest": 0.11
+   },
+   "guarantee": {
+    "tools": 0,
+    "makers": 0,
+    "users": 0,
+    "middle": 0,
+    "largest": 0
+   },
+   "hands": {
+    "tools": 1,
+    "makers": 1,
+    "users": 13,
+    "middle": 13,
+    "largest": 1.0
+   },
+   "signature": {
+    "tools": 0,
+    "makers": 0,
+    "users": 0,
+    "middle": 0,
+    "largest": 0
+   },
+   "disputes": {
+    "tools": 0,
+    "makers": 0,
+    "users": 0,
+    "middle": 0,
+    "largest": 0
+   },
+   "found": {
+    "tools": 46,
+    "makers": 34,
+    "users": 4000,
+    "middle": 36,
+    "largest": 0.21
+   }
+  },
+  "whence": {
+   "social": {
+    "tools": 1680,
+    "makers": 455,
+    "users": 340000,
+    "middle": 64,
+    "largest": 0.16
+   },
+   "persons": {
+    "tools": 1374,
+    "makers": 387,
+    "users": 320000,
+    "middle": 74,
+    "largest": 0.21
+   },
+   "platform": {
+    "tools": 1863,
+    "makers": 388,
+    "users": 170000,
+    "middle": 48,
+    "largest": 0.07
+   },
+   "own": {
+    "tools": 326,
+    "makers": 186,
+    "users": 28000,
+    "middle": 38,
+    "largest": 0.14
+   },
+   "public": {
+    "tools": 264,
+    "makers": 121,
+    "users": 12000,
+    "middle": 31,
+    "largest": 0.18
+   },
+   "rest": {
+    "tools": 908,
+    "makers": 343,
+    "users": 81000,
+    "middle": 56,
+    "largest": 0.06
+   }
+  }
+ }
+}

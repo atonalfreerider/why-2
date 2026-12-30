@@ -1,0 +1,203 @@
+{
+ "shocks": 72,
+ "readings": 236,
+ "up": 85,
+ "down": 123,
+ "none": 28,
+ "shocks without a first push": 23,
+ "right": {
+  "all": {
+   "the graph": [
+    0.53,
+    208,
+    71
+   ],
+   "all the same": [
+    0.545,
+    208,
+    71
+   ],
+   "good news, bad news": [
+    0.704,
+    208,
+    71
+   ],
+   "asked outright": [
+    0.692,
+    208,
+    71
+   ],
+   "links by chance": [
+    0.543,
+    0.567,
+    0.16
+   ]
+  },
+  "not struck at once": {
+   "the graph": [
+    0.51,
+    191,
+    70
+   ],
+   "all the same": [
+    0.556,
+    191,
+    70
+   ],
+   "good news, bad news": [
+    0.694,
+    191,
+    70
+   ],
+   "asked outright": [
+    0.685,
+    191,
+    70
+   ],
+   "links by chance": [
+    0.525,
+    0.551,
+    0.146
+   ]
+  },
+  "struck at once": {
+   "the graph": [
+    0.714,
+    17,
+    14
+   ],
+   "all the same": [
+    0.5,
+    17,
+    14
+   ],
+   "good news, bad news": [
+    0.857,
+    17,
+    14
+   ],
+   "asked outright": [
+    0.821,
+    17,
+    14
+   ],
+   "links by chance": [
+    0.714,
+    0.714,
+    0.0
+   ]
+  }
+ },
+ "the graph, 9 in 10": [
+  0.474,
+  0.583
+ ],
+ "graph less good news, 9 in 10": [
+  -0.258,
+  -0.094
+ ],
+ "graph less all the same, 9 in 10": [
+  -0.121,
+  0.086
+ ],
+ "by size of the push": {
+  "small": [
+   0.5,
+   40
+  ],
+  "middle": [
+   0.55,
+   40
+  ],
+  "large": [
+   0.65,
+   40
+  ]
+ },
+ "by outcome": {
+  "person:=money": [
+   0.38,
+   45
+  ],
+  "person:=health": [
+   0.29,
+   28
+  ],
+  "state:=wealth": [
+   0.32,
+   22
+  ],
+  "firm:=size": [
+   0.32,
+   19
+  ],
+  "person:=skill": [
+   0.22,
+   18
+  ],
+  "state:=people": [
+   0.64,
+   11
+  ],
+  "person:=safety": [
+   0.44,
+   9
+  ],
+  "person:=children": [
+   0.25,
+   8
+  ],
+  "person:=company": [
+   0.0,
+   8
+  ],
+  "firm:=cash": [
+   0.14,
+   7
+  ],
+  "state:=knowledge": [
+   0.17,
+   6
+  ],
+  "firm:=lasting": [
+   0.0,
+   6
+  ],
+  "firm:=offspring": [
+   0.5,
+   4
+  ],
+  "firm:=people": [
+   0.5,
+   4
+  ],
+  "state:=order": [
+   0.75,
+   4
+  ],
+  "state:=weight": [
+   0.0,
+   2
+  ],
+  "firm:=control": [
+   0.5,
+   2
+  ],
+  "person:=freedom": [
+   0.5,
+   2
+  ],
+  "state:=unity": [
+   0.0,
+   1
+  ],
+  "firm:=name": [
+   1.0,
+   1
+  ],
+  "person:=standing": [
+   1.0,
+   1
+  ]
+ }
+}

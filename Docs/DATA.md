@@ -268,6 +268,19 @@ Written by scripts in `Tools/laws` as finished text and finished places: the app
 | `clocks.json` | `clock/export.py` | 39 cases in which the clock was set back: what was known, what each law and the simple guesses said, what came, why the nearest was the nearest; which law of the book each voice is (`book`), from where `laws.json` takes its `clocks`: write this file first | Scores **measured** ([clock/RESULT.md](../Tools/laws/clock/RESULT.md)); the reasons are ours |
 | `today.json` | `today/export.py` | 522 forecasts locked on 27 December 2026: 29 leaders, 44 firms and their chiefs, the ten richest, 29 states | Counted from past cases ([today/README.md](../Tools/laws/today/README.md)); the word of a reading model stands beside it and has no weight. Its China is the UN's, without Hong Kong and Macao; "What next" and the map count these with it |
 
+## What rests on what (`Data/graph/*`)
+
+Written by `Tools/graph` as finished bodies in finished places ([what each step does, and how it was tried](../Tools/graph/README.md)). The app does no sums with
+them. `python3 Tools/graph/export.py --check` says whether the file still is what would be written; the head of that script says what each field means.
+
+| File | Written by | What it holds | Where it comes from |
+|---|---|---|---|
+| `graph.json` | `export.py` | 982 bodies and 2,847 links. 246 laws and 16 more rules, four kinds of players with ten wants and fears and eight outcomes each, 556 causes, 44 firms and 29 states by name at three moments, 15 goods that swarms buy. Every body: where it stands shut and opened, wide and upright; its size; how many laws and causes rest on it | What a law stands on: `laws.py`, **judged**, then tried against 3,893 lines of the old clocks. How strongly a want pulls: for a person counted from households' spending and surveys, for the other three **judged** from what is counted (chiefs' surveys, 41 counts and 26 incidents of agents, the ends of 3,025 leaders and 223 regimes). Causes: read from studies, each with its source and how well it was shown. Firms and states: their own reports and the forecasts locked in December 2026. Streams: how few can supply, how open the need is and whether a giant gives it away are **judged** (`streams.py`); what small sellers take there (`taken`, `paid`) is counted: 132 products whose income TrustMRR reads from the payment provider, and the uses of 34,000 tools in Apify's shop, sorted into the streams by Jev (`flows.py`; only sums are kept) |
+| `sample-proposals.json` | by hand | Three businesses that do not exist, to show what the app does with a list of one's own | **Made up**; the counts of a hundred tries and the three incomes from `market.py`, through `proposals.py --write` |
+
+One's own list lies in `~/.why-personal/proposals.json` and nowhere else; `python3 Tools/graph/proposals.py` says how it is written, checks it and makes a page of it.
+A run that takes pictures or tests never opens it.
+
 ## One person's own years (`Data/personal/`)
 
 `sample-ahead.json` (`Tools/personal/ahead.mjs` from `sample.json`) holds the five years ahead of a person who does not exist: each way with a hundred lives and

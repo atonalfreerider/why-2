@@ -39,6 +39,8 @@ namespace Why.UI
             public Law Law;
             public TurningPoint Moment;
             public Figure Life;
+            /// <summary>A body of the graph of causes, by its id.</summary>
+            public string Body;
         }
 
         sealed class Hit
@@ -376,6 +378,7 @@ namespace Why.UI
                 laws = finder.Count;
             }
 
+            Bodies();
             FrontierLand land = FrontierRoot.Land;
             if (land != null) Present(land);
             if (CausesLayer.Current?.Web != null)
@@ -398,6 +401,23 @@ namespace Why.UI
                 List<string> homes = new List<string>(FigureTracker.Current.Home(f));
                 if (CountryOf.TryGetValue(homes[0], out string country)) homes.Insert(0, country);
                 finder.Add(f.name, "a life, " + born, Finder.Kind.Life, homes.ToArray(), new Target { Life = f }).Size = f.prominence;
+            }
+        }
+
+        /// <summary>What only the graph of causes has: its causes, wants and fears, players, players by name, goods and proposals. Laws are found above.</summary>
+        void Bodies()
+        {
+            CauseGraph.CgBook book = CauseGraph.CgBook.Current;
+            if (book == null) return;
+            foreach (CauseGraph.CgNode n in book.nodes)
+            {
+                if (n.IsLaw || n.Kind == CauseGraph.CgKind.Outcome) continue;
+                CauseGraph.CgNode of = n.level.Length > 0 ? book.Of(n.level) : null;
+                string note = n.Kind == CauseGraph.CgKind.Cause ? "cause" : n.Kind == CauseGraph.CgKind.Drive ? (n.side < 0 ? "a fear" : "a want")
+                    : n.Kind == CauseGraph.CgKind.Player ? "in the graph of causes" : n.Kind == CauseGraph.CgKind.Named ? (n.level == "state" ? "a state by name" : "a firm by name")
+                    : n.Kind == CauseGraph.CgKind.Good ? "a stream swarms buy" : "a proposal";
+                if (of != null && (n.Kind == CauseGraph.CgKind.Cause || n.Kind == CauseGraph.CgKind.Drive)) note += ", " + of.name.ToLowerInvariant();
+                finder.Add(Why.Laws.LawUi.Plain(n.name), note, Finder.Kind.Other, null, new Target { Body = n.id });
             }
         }
 
@@ -556,7 +576,10 @@ namespace Why.UI
             found.Clear();
             if (t == null) return;
             HudViews.Close();
-            if (t.View != null) HudViews.Lead(t.View, null);
+            if (t.Body != null) CauseGraph.CgState.Choose(t.Body);
+            else if (t.View != null) HudViews.Lead(t.View, null);
+            // a law found while the graph is on the screen: to its stone
+            else if (t.Law != null && CauseGraph.CgState.On && CauseGraph.CgBook.Current?.Of(t.Law.id) != null) CauseGraph.CgState.Choose(t.Law.id);
             else if (t.Law != null)
             {
                 LawDesk.Show(null);

@@ -201,11 +201,13 @@ namespace Why.CauseGraph
             rig.FlyTo(Pose(1), 1.3f);
         }
 
-        /// <summary>What the camera looks at, as one number: the groups that are open.</summary>
+        /// <summary>What the camera looks at, as one number: the groups that are open, and whether a card stands.</summary>
         static int Frame()
         {
             int f = 0;
             for (int g = 0; g < CgState.Asked.Length; g++) if (CgState.Asked[g]) f |= 1 << g;
+            // a card takes a side of the screen
+            if (CgState.Chosen >= 0) f |= 1 << 16;
             return f;
         }
 

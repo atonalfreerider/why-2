@@ -125,7 +125,7 @@ namespace Why.UI
         int shownTier = int.MinValue;
 
         const string RulesWords = "The whiter an equation, the better it is proven.";
-        string ownWords;
+        string ownWords, secondWords;
 
         /// <summary>What was proposed for the beginning itself, each a way to its card (in "The rules", on a wide screen), and in grey before it what became of it.</summary>
         public static readonly (string before, string words, string law)[] Proposed =
@@ -232,6 +232,14 @@ namespace Why.UI
             return shown && LayoutTiers();
         }
 
+        /// <summary>The second line said by someone else, under the dots of all three tiers (the graph of causes); null: the key's own.</summary>
+        public bool SetReading(string words)
+        {
+            if (words == secondWords) return false;
+            secondWords = words;
+            return tierNames != null && shown && LayoutTiers();
+        }
+
         /// <summary>The tiers in one line, the laws beside the one that holds; on a screen too narrow for that, under them.</summary>
         bool LayoutTiers()
         {
@@ -274,7 +282,7 @@ namespace Why.UI
 
             rowEnd = width;
             string laws = below ? Tiers[shownTier].laws : "";
-            string reading = ownWords ?? (all ? SpaceWords : laws.Length > 0 ? char.ToUpperInvariant(laws[0]) + laws.Substring(1) : "");
+            string reading = ownWords ?? secondWords ?? (all ? SpaceWords : laws.Length > 0 ? char.ToUpperInvariant(laws[0]) + laws.Substring(1) : "");
             grammar.gameObject.SetActive(reading.Length > 0);
             float y = own ? HudKit.Pad + 1 - RowGap : HudKit.Pad + TierRow;
             if (reading.Length > 0)

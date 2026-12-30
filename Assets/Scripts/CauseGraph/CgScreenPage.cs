@@ -77,6 +77,9 @@ namespace Why.CauseGraph
             if (!string.IsNullOrEmpty(words)) Write(head, ref headY, left, width - 28, words, 14, Quiet, 4);
         }
 
+        /// <summary>Bright words under the name, always in sight.</summary>
+        internal void Notice(string words) => Write(head, ref headY, left, width - 4, words, 14.5f, Color.white, 4);
+
         public void Text(string words, float size = 15f)
         {
             if (string.IsNullOrEmpty(words)) return;

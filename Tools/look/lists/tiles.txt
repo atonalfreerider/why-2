@@ -12,6 +12,10 @@ modern view=modern bare=1 wait=2.5
 present view=present bare=1 wait=2.5
 
 @1024x576
+graphbefore view=overview bare=1 wait=2.5
+graph graph=1 bare=1 wait=5
+
+@1024x576
 where view=frontier bare=1 wait=2.5
 money view=frontier lens=money bare=1 wait=3
 power view=frontier lens=power bare=1 wait=2.5

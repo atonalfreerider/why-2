@@ -383,7 +383,7 @@ graph), which groups are open, what is chosen, what is taken away. The view unde
 | `CgDraw`, `CgStone`, `CgLink`, `CgBranch` | cut stones, links and branches, each kind one mesh. All read place, size, colour and light of a body from one small table (`CgTable.hlsl`), so nothing is built anew while things move |
 | `CgCuts` | the forms of the stones |
 | `CgHeads`, `CgNames` | the players' heads, and the names and equations at the bodies: at most fourteen at a time |
-| `CgStreams`, `CgProposals`, `CgStreamCards` | what swarms buy: streams, throats, sellers, and the gold rings of the proposals |
+| `CgStreams`, `CgProposals`, `CgStreamCards`, `CgScreenList` | what swarms buy: streams, throats, sellers, the gold rings of the proposals with their numbers, and the list that names them |
 | `CgScreen…` | the switch, the groups and years at the foot, the card (`CgScreen.Fill[kind]` writes a page with `CgPage`), Escape and K |
 | `CgWords`, `CgProof` | words for lists of pictures, and what the round of the app checks |
 

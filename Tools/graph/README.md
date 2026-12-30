@@ -41,7 +41,7 @@ Every law counts one, every want or fear one, a kind of player four, a cause a f
 
 ## A list of your own
 
-A business that stands in the throat of a stream is a gold ring in the app. Three made-up ones come with it (`sample-proposals.json`). Your own list goes into `~/.why-personal/proposals.json`, on your computer and nowhere else; the app then shows it instead. A run that takes pictures or tests never opens it.
+A business that stands in the throat of a stream is a gold ring in the app. Three made-up ones come with it (`sample-proposals.json`). Your own list goes into `~/.why-personal/proposals.json`, on your computer and nowhere else; the app then shows it instead: a ring with a number for each, and a list beside the picture. A run that takes pictures or tests never opens it.
 
 ```bash
 python3 Tools/graph/proposals.py ~/.why-personal/proposals.json --write --page ~/.why-personal/proposals.html

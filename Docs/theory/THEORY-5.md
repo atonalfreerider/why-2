@@ -84,6 +84,8 @@ Both ends move. Thinking gets [about thirteen times cheaper a year](https://epoc
 | **A body and a name** | the law wants a person; a door wants a hand | signature, errands, a guarantee | notaries, insurers |
 | **A permission** | the gate belongs to somebody else | access, payment | Visa, certificates for web sites |
 
+The first of the four is weaker than it looks: what changes in public is already written down by somebody (part 6). *Yesterday* holds only where it arose because one stood in the path oneself.
+
 Facts, memory and tools rest on none of the four: there everybody can stand, and what can be asked for one piece falls from month to month. Chips are matter, which no thinking makes either, but so much of it that only giants hold it.
 
 ## 6. Streams, throats, and what is left for one person
@@ -113,19 +115,20 @@ A *stream* runs from the wants and fears that push it to those who can supply it
 | Memory | 0.00 | nobody found | none |  |  |
 
 - **The narrow places are dry.** For a guarantee, a signature, a settled quarrel nobody was found who earns, neither here nor there. 94 of 100 uses run through three streams in which many can stand: fresh data, facts and search, tools.
-- **The crowd follows the flow.** Over the nine streams with ten makers or more, the makers grow with the uses to the power 0.57 (r = 0.99). So the one in the middle has 30 to 62 users wherever he stands, and the narrow streams treat him no better than the wide ones; what a wide stream gives is a higher ceiling for the luckiest. (A maker lives there if one of his tools has ten users; that threshold makes some of the sameness.)
+- **The crowd follows the flow.** Over the nine streams with ten makers or more, the makers grow with the uses to the power 0.57 (r = 0.99). So the one in the middle has 30 to 62 users in every stream, and the narrow streams treat a maker no better than the wide ones; what a wide stream gives is a higher ceiling for the luckiest. (A maker lives there if one of his tools has ten users; that threshold makes some of the sameness.)
 - **Few get anywhere.** Of 10,100 makers 2 in 100 have 500 users a month; of those with 10 to 49 tools ≈ 3 in 100 (2 to 5), of those with 100 or more ≈ 30 (16 to 52, from two small samples). An earlier count of ours said 26 and 70: it had read only the best used places, and so counted the survivors.
 - **The crowd grows faster than the flow.** From April to December the shop went from [2,000 makers with 24,000 tools](https://web.archive.org/web/20260409215423/https://apify.com/partners/actor-developers) to [10,100 with 165,000](https://apify.com/partners/actor-developers), and what it pays them in a month from 1 to 1.9 million dollars. That is 500 dollars for each maker then and 190 now. A hundred makers hold 72 of 100 uses.
+- **What changes in public is already watched.** A newcomer might sell what a public page said on a past day. We looked at 18 honest subjects for that, one by one: 17 fell at once, because they are crowded, free elsewhere or not allowed. The last was the British list of licensed visa sponsors, which writes over itself almost every working day; at least three sites already keep its past, [one since August 2013](https://uk-sponsors.getborderless.co.uk/).
 - **Most of the flow comes from doubtful wells.** 69 of 100 uses copy social networks or single persons' data. 4 of 100 work on what the caller hands in or on a public register.
 
 So a throat is worth something only where something flows. In the app the rocks are gold where few can supply, and the strands behind them turn gold where small sellers are paid: *stand where both are gold.* That is today at checks, data nobody else has, fresh data, being let in, and hands.
 
-What these counts cannot see: a guarantee or a signature may be sold by contract and not in a shop; who shows his income wants to be seen; it is one shop in one month; and a dry bed can fill.
+What these counts cannot see: a guarantee or a signature may be sold by contract and not in a shop; who shows an income wants to be seen; it is one shop in one month; and a dry bed can fill.
 
 **What 58 throats of the past teach** (own count):
 
 - All eight that kept 50 or more of every 100 dollars rest on a law, a standard or a network with two sides. One person cannot start with those.
-- Of 17 begun or run by one to three people, 11 hold *a record that grew by use*. That is the way in for one person.
+- Of 17 begun or run by one to three people, 11 hold *a record that grew by use*. That is the way in for one person: sell a service, and keep the record of what only you were there to see.
 - Of 15 that broke, 6 were closed by the owner of the ground they stood on, 4 by something free.
 
 **What such a business earns, honestly.** Nobody has counted sellers to swarms, but small products of one or a few people have been counted: of those under a year old [42 in 100 earn anything and 2 to 3 in 100 take 5,000 dollars a month or more](https://techstartups.com/2026/09/28/what-percentage-of-indie-hacker-products-make-100k-in-arr/); half of the young ones that earn take [less than about 150](https://www.indiehackers.com/post/i-analyzed-5-079-stripe-verified-startups-f0f6bd053f). Our [simulation](../../Tools/graph/market.py) starts from that count and lets price, hours, platforms, rivals and the number of possible customers move it (no more than a third of them ever come, ≈); where nobody is seen to earn it gives one chance in three that there is a market at all (≈). It was not told how founders with four or more products fare, and foretells it well: 73 in 100 earn something, 29 have one at 1,000 dollars or more, 12 one at 5,000 or more; counted are 78, 31 and 14.

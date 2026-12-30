@@ -80,7 +80,7 @@ namespace Why.CauseGraph
             int laws = 0, players = 0;
             foreach (CgNode n in of.Book.nodes)
             {
-                if (n.Kind == CgKind.Law || n.Kind == CgKind.Open) laws++;
+                if (n.IsLaw) laws++;
                 if (n.Kind == CgKind.Player) players++;
             }
 

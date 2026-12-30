@@ -62,12 +62,12 @@ Why, as I read it (≈): a shock pushes on several wants at once, with opposite 
 
 ## 5. What a swarm is short of
 
-Four counted laws make the difference between one machine and many.
+Three counted rules make the difference between one machine and many, and one that everybody quotes fell.
 
-- **A long chain breaks easily.** If each step succeeds with chance *p*, *n* steps succeed with *p<sup>n</sup>*: at 95 in 100 a step, twenty steps come through in 36 of 100 cases.
 - **A second look helps only if it differs.** Nine machine judges were worth about [two votes](https://arxiv.org/abs/2605.29800), because they err together.
-- **Talk grows faster than heads:** *n* heads have *n(n − 1)/2* pairs. Over 260 set-ups teams did between [81% better and 70% worse](https://arxiv.org/abs/2512.08296) than one agent alone.
-- **A false word at step one spoils all that follow**, and it can pass from agent to agent.
+- **Talk grows faster than heads:** *n* heads have *n(n − 1)/2* pairs, and the talk was measured to grow with [the power 1.7 of their number](https://arxiv.org/html/2512.08296). Over 260 set-ups teams did between 81% better and 70% worse than one agent alone.
+- **A false word at step one spoils what follows**, and it can pass from agent to agent.
+- **Fell: "twenty steps, and most chains break."** If each step succeeds on its own with chance *p*, *n* steps succeed with *p<sup>n</sup>*. Where that sum foretold 41 of 100 chains of twenty to pass, [74 passed](https://arxiv.org/pdf/2608.29128): agents notice and mend some of their own slips. The fear of long chains is greater than the loss.
 
 From this follows what a swarm would pay for: *avoided failure*. The most it can give is the chance of the failure that goes away, times what that failure costs. And the most a seller can take is the smaller of that and of what the way round him costs:
 

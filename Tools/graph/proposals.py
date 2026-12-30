@@ -8,9 +8,11 @@ gold ring in its stream (key K, "Streams"); without such a file it shows the mad
     python3 Tools/graph/proposals.py FILE --page OUT      a page to read, with nothing in it that comes from elsewhere
 
 One proposal: id, name, line (one sentence), stream (a good of graph.json, without "good:") must stand there; everything else may be missing:
-    rank, throat, sells, buyer, price, found_by, run_by_swarm, holds, killed_by, law, start_cost, cheap_test       text
+    rank, throat, cannot_make (yesterday, an outsider, a body and a name, a permission), sells, buyer, price, worth, found_by, run_by_swarm,
+    holds, killed_by, law, start_cost, cheap_test, doubt, later                                                    text
+    face         {tool, says, asks, answers, unit}: what a passing swarm sees; asks and answers are the text of a JSON object
     pushed_by    [{drive: "swarm:poisoned", share: of 100}]
-    first_30_days, sources [{name, url}], marks [{name, of100}]
+    first_30_days, sources [{name, url}], marks [{name, of100}], neighbours [{name, what, price, url}]: who sells next to it (page only)
     income       {low, middle, high, why}: dollars a month, a year after the start
     sum          {a: dollars a month of one customer, hours: of the owner for each, cost: share, grows: 0 to 1, word: 0 to 10}: what market.py asks
     tries        {year: [nothing, under 1,000 dollars a month, up to 5,000, more], three: the same after three years}, in 100: written here
@@ -27,8 +29,9 @@ sys.path.insert(0, str(HERE))
 import market  # noqa: E402
 import streams  # noqa: E402
 
-PARTS = (("throat", "The throat"), ("sells", "Sells"), ("buyer", "Buyer"), ("price", "Price"), ("worth", "What it is worth to them"), ("found_by", "How swarms find it"),
-         ("run_by_swarm", "What the own swarm does"), ("holds", "What holds it"), ("killed_by", "What kills it"), ("law", "Law"), ("start_cost", "To start"))
+PARTS = (("throat", "The throat"), ("cannot_make", "What no swarm can make for itself"), ("sells", "Sells"), ("buyer", "Buyer"), ("price", "Price"), ("worth", "What it is worth to them"),
+         ("found_by", "How swarms find it"), ("run_by_swarm", "What the own swarm does"), ("holds", "What holds it"), ("killed_by", "What kills it"), ("doubt", "The best word against it"),
+         ("later", "When swarms carry a purse"), ("law", "Law"), ("start_cost", "To start"))
 
 
 def checked(book):
@@ -80,6 +83,7 @@ th{color:var(--soft);font-weight:500;font-size:14px}.scroll{overflow-x:auto}.one
 .two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:10px 44px}.hundred{display:grid;grid-template-columns:repeat(10,11px);gap:4px;margin:6px 0 8px}.hundred i{width:11px;height:11px;border-radius:2px;background:var(--dim)}
 .hundred .b{background:var(--some)}.hundred .c{background:var(--more)}.hundred .d{background:var(--gold)}.pair{display:flex;gap:34px;flex-wrap:wrap}.bar{height:6px;background:var(--dim);border-radius:3px;margin:3px 0 9px}.bar i{display:block;height:6px;border-radius:3px;background:var(--ink)}
 .bar .fear{background:none;border:1.5px solid var(--ink)}ol,ul{padding-left:20px;margin:4px 0 12px}li{margin:0 0 5px;max-width:66ch}.strip{display:flex;height:14px;min-width:150px;border-radius:3px;overflow:hidden}.strip i{background:var(--dim)}.strip .b{background:var(--some)}.strip .c{background:var(--more)}.strip .d{background:var(--gold)}
+.face{border-left:2px solid var(--mind);padding:2px 0 2px 14px;font-size:14.5px;line-height:1.45}.face p{margin:2px 0 8px}.face dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 12px;margin:0 0 8px}.face dt{color:var(--soft)}.face dd{margin:0;overflow-wrap:anywhere}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}@media print{.one{break-inside:avoid-page}body{font-size:12.5px}}"""
 
 
@@ -103,6 +107,16 @@ def page(book):
 
     strip = lambda t: "<span class=strip>" + "".join(f"<i class='{c}' style='flex:{v}'></i>" for c, v in zip(("a", "b", "c", "d"), t)) + "</span>"
     dots = lambda t: "<div class=hundred>" + "".join(f"<i class='{c}'></i>" * v for c, v in zip(("a", "b", "c", "d"), t)) + "</div><small>" + ", ".join(f"{v} {w}" for v, w in zip(t, ("nothing", "a little", "some", "a living"))) + "</small>"
+    def fields(head, text):
+        if not text:
+            return ""
+        try:
+            some = json.loads(text)
+        except ValueError:
+            some = {"": text}
+        some = some if isinstance(some, dict) else {"": text}
+        return f"<small>{head}</small><dl>" + "".join(f"<dt>{e(k.replace('_', ' '))}</dt><dd>{e(v if isinstance(v, str) else json.dumps(v, ensure_ascii=False))}</dd>" for k, v in some.items()) + "</dl>"
+
     parts(book.get("before"))
     out.append("<div class=scroll><table><tr><th></th><th>Proposal</th><th>Stream</th><th>Price</th><th>Of 100 such tries, after a year</th></tr>")
     ranked = sorted(book["proposals"], key=lambda p: p.get("rank", 99))
@@ -129,11 +143,16 @@ def page(book):
         t = p.get("tries")
         if t:
             out.append(f"<h3>Of 100 such tries</h3><div class=pair><div><small>After a year</small>{dots(t['year'])}</div><div><small>After three years</small>{dots(t['three'])}</div></div>")
+        n = p.get("face")
+        if n and n.get("tool"):
+            out.append(f"<h3>What another swarm sees</h3><div class=face><b>{e(n['tool'])}</b><p>{e(n.get('says', ''))}</p>{fields('asks', n.get('asks'))}{fields('hears', n.get('answers'))}<small>{e(n.get('unit', ''))}</small></div>")
         if p.get("cheap_test"):
             out.append(f"<h3>The cheap test first</h3><p>{e(p['cheap_test'])}</p>")
         if p.get("first_30_days"):
             out.append("<h3>First 30 days</h3><ol>" + "".join(f"<li>{e(x)}</li>" for x in p["first_30_days"]) + "</ol>")
         out.append("</div></div>")
+        if p.get("neighbours"):
+            out.append("<h3>Who sells next to it</h3><p class=soft>" + " · ".join((f"<a href='{e(b['url'])}'>{e(b['name'])}</a>" if str(b.get("url", "")).startswith("http") else e(b["name"])) + (f", {e(b['what'])}" if b.get("what") else "") + (f": {e(b['price'])}" if b.get("price") else "") for b in p["neighbours"]) + "</p>")
         if p.get("sources"):
             out.append("<p class=soft>Sources: " + " · ".join(f"<a href='{e(s['url'])}'>{e(s.get('name') or 'Source')}</a>" for s in p["sources"]) + "</p>")
         out.append("</section>")

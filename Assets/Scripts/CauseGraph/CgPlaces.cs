@@ -339,7 +339,8 @@ namespace Why.CauseGraph
                 for (int k = 0; k < moments; k++)
                 {
                     float r = (moments > 1 ? n.sizes[k] : n.size) * Unit;
-                    var one = new Bounds(moments > 1 ? World(Given(n.when[k].wide, n.when[k].tall)) : Rest(n.Index, blend, true), new Vector3(2 * r, 2 * r, 2 * r));
+                    Vector3 size = n.Kind == CgKind.Player ? 2 * CgHeads.Room(n) : new Vector3(2 * r, 2 * r, 2 * r);
+                    var one = new Bounds(moments > 1 ? World(Given(n.when[k].wide, n.when[k].tall)) : Rest(n.Index, blend, true), size);
                     if (!any) b = one;
                     else b.Encapsulate(one);
                     any = true;

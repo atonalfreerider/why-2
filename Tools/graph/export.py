@@ -195,17 +195,22 @@ def carried(nodes, links):
     return count, {x: (len(r & laws), len(r & people)) for x, r in reach.items()}
 
 
+# half the height of the heads that stand over names, in units of the graph (the app: CgHeads.High is the whole height, CgPlaces.Unit = 0.8 one unit)
+HEAD = {"firm": 0.5 * 1.35 / 0.8, "state": 0.5 * 1.75 / 0.8}
+
+
 def cloud(rows, shape, level, head, when):
     """The players by name as a cloud over their kind: from left to right how fast they grow (as large as before stands left of the head, for most grow), the
-    largest lowest. Whoever finds the place taken settles as near to it as there is room."""
+    largest lowest. Whoever finds the place taken settles as near to it as there is room. The head is an upright oval none of them may touch."""
     broad = {"wide": {"firm": 3.4, "state": 2.6}, "tall": {"firm": 2.0, "state": 1.7}}[shape][level]
     dx, dy = np.meshgrid(np.arange(-1.5, 1.51, 0.03), np.arange(0, 3.01, 0.03))
     cost = (1.5 * dx) ** 2 + dy ** 2
+    tall = HEAD[level]
     out, taken = {}, []
     for k, r in enumerate(sorted(rows, key=lambda r: -r["when"][when]["sold"])):
         size = r["sizes"][when]
         x, y = (named.along(level, r["when"][when]["growth"]) - 0.35) * broad + dx, 0.62 + size + dy
-        free = np.ones(cost.shape, bool)
+        free = (x / (0.80 * tall + size)) ** 2 + (y / (tall + size + 0.06)) ** 2 > 1
         for a, b, s in taken:
             free &= (x - a) ** 2 + (y - b) ** 2 > ((size + s) * 1.15 + 0.03) ** 2
         best = np.unravel_index(np.where(free, cost, np.inf).argmin(), cost.shape)

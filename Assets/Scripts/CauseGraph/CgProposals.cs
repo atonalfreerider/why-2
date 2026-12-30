@@ -41,13 +41,42 @@ namespace Why.CauseGraph
         [JsonIgnore] public bool Good => year != null && three != null && year.Length == 4 && three.Length == 4 && year.Sum() == 100 && three.Sum() == 100;
     }
 
+    /// <summary>What a passing swarm sees of it: a call with its description, and one question with its answer (each the text of a JSON object).</summary>
+    public sealed class CgFace
+    {
+        public string tool = "", says = "", asks = "", answers = "", unit = "";
+
+        /// <summary>The fields of a question or an answer, one by one; the whole text as one if it is no object.</summary>
+        public static List<(string name, string value)> Fields(string json)
+        {
+            var found = new List<(string, string)>();
+            if (string.IsNullOrWhiteSpace(json)) return found;
+            try
+            {
+                foreach (JProperty p in JObject.Parse(json).Properties())
+                    found.Add((p.Name, p.Value is JValue v ? Convert.ToString(v.Value, System.Globalization.CultureInfo.InvariantCulture) : p.Value.ToString(Formatting.None)));
+            }
+            catch (JsonException)
+            {
+                found.Add(("", json));
+            }
+
+            return found;
+        }
+    }
+
     /// <summary>A business that would stand in the throat of one stream. Everything but id, name, line and stream may be missing.</summary>
     public sealed class CgProposal
     {
         public string id = "", name = "", line = "", stream = "";
         public int rank;
         public string throat = "", sells = "", buyer = "", price = "", found_by = "", run_by_swarm = "", holds = "", killed_by = "", law = "";
-        public string start_cost = "", cheap_test = "";
+        public string start_cost = "", cheap_test = "", worth = "", doubt = "", later = "";
+
+        /// <summary>Which of the four things it sells that no swarm can make for itself: yesterday, an outsider, a body and a name, a permission.</summary>
+        public string cannot_make = "";
+
+        public CgFace face;
         public CgShare[] pushed_by = Array.Empty<CgShare>();
         public string[] first_30_days = Array.Empty<string>();
         public CgIncome income;

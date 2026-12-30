@@ -106,6 +106,7 @@ namespace Why.CauseGraph
             }
 
             if (q.throat.Length > 0) p.Text(Plain(q.throat));
+            if (q.cannot_make.Length > 0) p.Text("<b>What no swarm can make for itself: " + Plain(q.cannot_make) + "</b>");
             foreach (CgShare s in q.pushed_by)
             {
                 CgNode drive = book.Of(s.drive);
@@ -117,6 +118,9 @@ namespace Why.CauseGraph
             p.Pair("Buyer", Plain(q.buyer));
             p.Pair("Price", Plain(q.price));
             p.Pair("Found by", Plain(q.found_by));
+
+            Part("What it is worth to them", q.worth);
+            Face(q.face, p);
 
             CgIncome m = q.income;
             if (m != null && m.high > 0)
@@ -137,6 +141,8 @@ namespace Why.CauseGraph
 
             Part("What holds it", q.holds);
             Part("What kills it", q.killed_by);
+            Part("The best word against it", q.doubt);
+            Part("When swarms carry a purse", q.later);
             Part("A cheap test first", q.cheap_test);
             if (q.first_30_days.Length > 0)
             {
@@ -164,6 +170,27 @@ namespace Why.CauseGraph
                 if (string.IsNullOrEmpty(text)) return;
                 p.Head(head);
                 p.Text(Plain(text));
+            }
+        }
+
+        /// <summary>Where two swarms meet: the call as it stands in a directory, and one question with its answer.</summary>
+        static void Face(CgFace f, CgPage p)
+        {
+            if (f == null || string.IsNullOrEmpty(f.tool)) return;
+            p.Head("What another swarm sees");
+            p.Text("<b>" + Plain(f.tool) + "</b>");
+            p.Small(Plain(f.says));
+            Fields("Asks", f.asks);
+            Fields("Hears", f.answers);
+            if (!string.IsNullOrEmpty(f.unit)) p.Pair("A call", Plain(f.unit));
+
+            void Fields(string head, string json)
+            {
+                var all = CgFace.Fields(json);
+                if (all.Count == 0) return;
+                p.Gaps(2);
+                p.Small(head);
+                foreach ((string name, string value) in all) p.Pair(Plain(name.Replace('_', ' ')), Plain(value));
             }
         }
 

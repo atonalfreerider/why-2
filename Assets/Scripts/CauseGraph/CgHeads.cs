@@ -32,6 +32,13 @@ namespace Why.CauseGraph
             public Vector4 told;
         }
 
+        /// <summary>Half the room a player's head takes when it stands full: for the camera.</summary>
+        internal static Vector3 Room(CgNode player)
+        {
+            float half = 0.5f * High(player.id), broad = (player.id == "swarm" ? 1.15f : 0.75f) * half;
+            return new Vector3(broad, half, broad);
+        }
+
         /// <summary>Half the breadth such a head takes, as a part of half its height (a swarm's shards reach farther out).</summary>
         internal static float Broad(int node) => CgPlaces.Node(node).id == "swarm" ? 1.0f : 0.72f;
 

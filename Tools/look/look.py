@@ -292,7 +292,16 @@ def desktop(stop):
     env = dict(os.environ, DISPLAY=name, XAUTHORITY=key, XDG_CONFIG_HOME=os.path.join(CACHE, "config"))
     env.pop("WAYLAND_DISPLAY", None)
     os.makedirs(env["XDG_CONFIG_HOME"], exist_ok=True)
-    return env
+    return silent(env)
+
+
+def silent(env):
+    """No run that is started here is heard: the tours speak while they are tested, and somebody may be sitting at the machine. None of the three
+    ways to the loudspeaker leads anywhere, so the app runs without sound, whatever build it is (a newer one is mute in every test besides:
+    TourNarrator.cs)."""
+    nothing = os.path.join(CACHE, "no-sound.conf")
+    open(nothing, "w").close()                                         # an empty book of devices: ALSA finds none, not even the card itself
+    return dict(env, PULSE_SERVER="unix:/nonexistent/pulse", PIPEWIRE_REMOTE="/nonexistent/pipewire", ALSA_CONFIG_PATH=nothing)
 
 
 def built(args):

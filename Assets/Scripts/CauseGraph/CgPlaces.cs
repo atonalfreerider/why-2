@@ -161,8 +161,11 @@ namespace Why.CauseGraph
             return (Ease((2 * blend - Lag * d) / (1 - Lag)), Ease((2 * blend - 1 - Lag * (1 - d)) / (1 - Lag)));
         }
 
-        /// <summary>Its place in the graph itself, with its group so far open and the players by name so far on their way between two moments.</summary>
-        public static Vector3 InGraph(int i)
+        /// <summary>
+        /// Its place in the graph itself, with its group so far open and the players by name so far on their way between two moments; asked: as it will be when
+        /// all groups have done what they were asked.
+        /// </summary>
+        public static Vector3 InGraph(int i, bool asked = false)
         {
             CgNode n = book.nodes[i];
             if (n.Kind == CgKind.Named)
@@ -170,27 +173,28 @@ namespace Why.CauseGraph
                 float w = CgState.WhenShown;
                 int k = Mathf.Clamp((int)w, 0, n.when.Length - 1), m = Mathf.Min(k + 1, n.when.Length - 1);
                 Vector3 p = Vector3.Lerp(World(Given(n.when[k].wide, n.when[k].tall)), World(Given(n.when[m].wide, n.when[m].tall)), Ease(w - k));
-                return Vector3.Lerp(InGraph(head[i]), p, Ease(Opened(n)));
+                return Vector3.Lerp(InGraph(head[i], asked), p, n.Group < 0 ? 1 : Opened(n.Group, asked));
             }
 
             Vector3 shut = World(Given(n.wide, n.tall));
             if (n.wideOpen == null) return shut;
             int g = n.Group >= 0 ? n.Group : book.GroupOf(n.level);
-            return g < 0 ? shut : Vector3.Lerp(shut, World(Given(n.wideOpen, n.tallOpen)), Ease(CgState.Open[g]));
+            return g < 0 ? shut : Vector3.Lerp(shut, World(Given(n.wideOpen, n.tallOpen)), Opened(g, asked));
         }
 
-        static float Opened(CgNode n) => n.Group < 0 ? 1 : CgState.Open[n.Group];
+        /// <summary>How far a group is open now, or will be.</summary>
+        static float Opened(int g, bool asked) => asked ? CgState.Asked[g] ? 1 : 0 : Ease(CgState.Open[g]);
 
-        /// <summary>Where a body belongs at this blend, without what its springs do.</summary>
-        public static Vector3 Rest(int i, float blend)
+        /// <summary>Where a body belongs at this blend, without what its springs do; asked: when all groups have done what they were asked.</summary>
+        public static Vector3 Rest(int i, float blend, bool asked = false)
         {
             CgNode n = book.nodes[i];
-            Vector3 g = InGraph(i);
+            Vector3 g = InGraph(i, asked);
             if (blend >= 1) return g;
             (float up, float across) = Legs(i, blend);
             Vector3 c = clock[i];
             Vector3 s = n.ago < 0 && n.IsLaw ? new Vector3(Early.x + over[i].x, g.y, Early.y + over[i].y) : new Vector3(c.x + over[i].x, g.y, c.z + over[i].y);
-            if (n.Kind != CgKind.Player && head[i] >= 0) s = new Vector3(c.x, InGraph(head[i]).y, c.z);
+            if (n.Kind != CgKind.Player && head[i] >= 0) s = new Vector3(c.x, InGraph(head[i], asked).y, c.z);
             return Vector3.Lerp(Vector3.Lerp(c, s, up), g, across);
         }
 
@@ -208,7 +212,7 @@ namespace Why.CauseGraph
 
             (float up, float across) = Legs(i, blend);
             float there = n.IsLaw || n.Kind == CgKind.Player ? Mathf.Clamp01(blend * 12) * Mathf.Lerp(0.3f, 1, up) : across;
-            return r * there * Ease(Opened(n));
+            return r * there * (n.Group < 0 ? 1 : Opened(n.Group, false));
         }
 
         /// <summary>A hand pulls a body to a place in the world; <see cref="LetGo"/> gives it back to its springs.</summary>
@@ -322,7 +326,7 @@ namespace Why.CauseGraph
         /// <summary>How many of the bodies that are on the screen have fallen or will (for the card).</summary>
         public static (int laws, int causes) Lost(int node) => (book.nodes[node].laws, book.nodes[node].people);
 
-        /// <summary>The middle and half the size of the box around some bodies as they will rest at a blend: for the camera.</summary>
+        /// <summary>The middle and half the size of the box around some bodies as they will rest at a blend, all groups open or shut as asked: for the camera.</summary>
         public static Bounds Box(Func<CgNode, bool> which, float blend)
         {
             Bounds b = default;
@@ -330,11 +334,16 @@ namespace Why.CauseGraph
             foreach (CgNode n in book.nodes)
             {
                 if (!which(n)) continue;
-                float r = n.size * Unit;
-                var one = new Bounds(Rest(n.Index, blend), new Vector3(2 * r, 2 * r, 2 * r));
-                if (!any) b = one;
-                else b.Encapsulate(one);
-                any = true;
+                // who moves from one year to another has room for all of them: the camera stands still while they go
+                int moments = n.Kind == CgKind.Named && blend >= 1 ? n.when.Length : 1;
+                for (int k = 0; k < moments; k++)
+                {
+                    float r = (moments > 1 ? n.sizes[k] : n.size) * Unit;
+                    var one = new Bounds(moments > 1 ? World(Given(n.when[k].wide, n.when[k].tall)) : Rest(n.Index, blend, true), new Vector3(2 * r, 2 * r, 2 * r));
+                    if (!any) b = one;
+                    else b.Encapsulate(one);
+                    any = true;
+                }
             }
 
             return b;

@@ -16,7 +16,7 @@ While the group "Streams" stands open, no body is chosen and there is at least o
 
 ## 2. Numbers at the rings
 
-At rest every ring carries its rank as a small gold number, wide and upright; the number is what joins ring and row. The name of the best ring at rest goes. A ring that is pointed at or chosen, and those of a chosen stream, say number and name: "3  Old Model, New Model". Numbers may not lie on each other or on a name of a stream; they may lie on strands and rocks.
+At rest every ring carries its rank as a small gold number, wide and upright; the number is what joins ring and row. The name of the best ring at rest goes. A ring that is pointed at or chosen, and those of a chosen stream, say number and name: "3  A second look". Numbers may not lie on each other or on a name of a stream; they may lie on strands and rocks.
 
 ## 3. One way back
 

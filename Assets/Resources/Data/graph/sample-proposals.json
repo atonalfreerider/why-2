@@ -16,7 +16,8 @@
       "law": "A good name earns a premium",
       "start_cost": "$600 and five weeks of evenings",
       "first_30_days": [ "Pick 20 sellers agents already pay", "Buy from each every day and check the answer", "Publish the record", "Ask three teams to read it before paying" ],
-      "income": { "low": 0, "middle": 9000, "high": 80000, "why": "Few teams pay for this yet." },
+      "income": { "low": 0, "middle": 750, "high": 6500, "why": "Few teams pay for this yet." },
+      "tries": { "year": [56, 26, 10, 8], "three": [45, 29, 13, 13] },
       "cheap_test": "Show a week of the record to ten teams. Go on if two ask to have it by machine.",
       "marks": [ { "name": "Need", "of100": 75 }, { "name": "Room", "of100": 60 }, { "name": "Fit for Alex", "of100": 55 } ],
       "sources": [ { "name": "TRM Labs, who is actually paying", "url": "https://www.trmlabs.com/trm-tech-blog/whos-actually-paying-measuring-ai-agent-payments-onchain" } ]
@@ -36,7 +37,8 @@
       "law": "Who pays the checker decides what the check is worth",
       "start_cost": "$300 and three weeks",
       "first_30_days": [ "Collect 100 real mistakes", "Build the check", "Run it free for two firms", "Count what it caught" ],
-      "income": { "low": 0, "middle": 14000, "high": 60000, "why": "Many free checks exist." },
+      "income": { "low": 0, "middle": 1100, "high": 5000, "why": "Many free checks exist." },
+      "tries": { "year": [67, 22, 7, 4], "three": [57, 26, 10, 7] },
       "cheap_test": "Check one firm's last 200 messages by hand and show what was wrong.",
       "marks": [ { "name": "Need", "of100": 70 }, { "name": "Room", "of100": 35 }, { "name": "Fit for Alex", "of100": 70 } ],
       "sources": [ { "name": "Measuring Agents in Production", "url": "https://arxiv.org/html/2512.04123v3" } ]
@@ -53,7 +55,7 @@
       "killed_by": "Disputes cost more than the goods",
       "start_cost": "$2,000, most of it for a lawyer",
       "first_30_days": [ "Ask ten new sellers whether they would lay money down", "Settle claims by hand" ],
-      "income": { "low": 0, "middle": 4000, "high": 40000 },
+      "income": { "low": 0, "middle": 300, "high": 3300 },
       "cheap_test": "Five sellers put down $50 each.",
       "marks": [ { "name": "Need", "of100": 50 }, { "name": "Room", "of100": 55 } ]
     }

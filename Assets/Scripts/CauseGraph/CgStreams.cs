@@ -37,13 +37,12 @@ namespace Why.CauseGraph
 
         CgBook book;
         CgLayer graph;
-        CgStandInCard card;
         MeshRenderer strands, stones;
         readonly List<int> goods = new List<int>(), proposals = new List<int>();
         readonly Dictionary<LabelSpec, int> names = new Dictionary<LabelSpec, int>();
         int group = -1, head = -1;
-        int namedFor = -1, framedFor = -1;
-        bool named, ours, hushed;
+        int namedFor = -1;
+        bool named, hushed;
 
         public void Build(CgLayer of)
         {
@@ -52,7 +51,9 @@ namespace Why.CauseGraph
             goods.Clear();
             proposals.Clear();
             names.Clear();
-            (namedFor, framedFor, named, ours, card, strands, stones) = (-1, -1, false, false, null, null, null);
+            (namedFor, named, strands, stones) = (-1, false, null, null);
+            CgScreen.Fill[CgKind.Good] = CgStreamCards.Good;
+            CgScreen.Fill[CgKind.Proposal] = CgStreamCards.Proposal;
             group = book.GroupOf("streams");
             CgNode swarm = book.Of("swarm");
             foreach (CgNode n in book.nodes)
@@ -402,66 +403,24 @@ namespace Why.CauseGraph
             if (strands == null) return;
             bool there = on && CgState.Blend > 0.5f && CgState.Open[group] > 0;
             Show(there);
-            int chosen = CgState.Chosen;
-            bool mine = chosen >= 0 && (book.nodes[chosen].Kind == CgKind.Good || book.nodes[chosen].Kind == CgKind.Proposal);
-            Frame(rig, mine ? chosen : -1);
-            if (CgStandInCard.On) Card(mine && CgState.Blend > 0.75f ? chosen : -1);
             if (Names) Name(there && CgState.Open[group] > 0.9f && CgState.Blend > 0.9f);
         }
 
-        void Card(int node)
+        /// <summary>What belongs to a chosen good or proposal: the drives that press there, the throat, and those who sell. For the camera.</summary>
+        public static Bounds Around(CgBook book, CgNode n)
         {
-            if (card == null)
-            {
-                if (node < 0) return;
-                card = new CgStandInCard(graph.transform);
-                card.Cross(() => CgState.Choose(-1));
-            }
-
-            card.Show(book, node);
-        }
-
-        /// <summary>A good or a proposal that is chosen is looked at from near: its drives, its throat and those who sell, clear of the card.</summary>
-        void Frame(CameraRig rig, int node)
-        {
-            if (CgState.Blend < 0.99f || CgState.Held)
-            {
-                // the layer leads the camera between the stops
-                if (CgState.Want < 1) (framedFor, ours) = (-1, false);
-                return;
-            }
-
-            int want = node < 0 ? -1 : node * 2 + (ScreenLayout.IsPortrait ? 1 : 0);
-            if (want == framedFor) return;
-            framedFor = want;
-            if (node < 0)
-            {
-                if (ours) rig.FlyTo(CgLayer.Pose(1), 1.3f);
-                ours = false;
-                return;
-            }
-
-            ours = true;
-            CgNode n = book.nodes[node];
-            CgNode good = n.Kind == CgKind.Good ? n : book.Of("good:" + CgProposals.Of(n)?.stream);
-            if (good == null) return;
-            Vector3 g = CgPlaces.InGraph(good.Index), h = CgPlaces.InGraph(head);
+            CgNode good = n.Kind == CgKind.Good ? n : book.Of("good:" + CgProposals.Of(n)?.stream) ?? n, swarm = book.Of("swarm");
+            Vector3 g = CgPlaces.InGraph(good.Index, true), h = CgPlaces.InGraph(swarm.Index, true);
             Vector3 way = new Vector3(g.x - h.x, g.y - h.y, 0).normalized;
             var box = new Bounds(g, Vector3.one * 1.1f);
             box.Encapsulate(g + way * (SellerFar + 0.2f) * Unit);
             foreach (int k in good.Beside)
             {
                 CgLink l = book.links[k];
-                if (l.B == good.Index && book.nodes[l.A].Kind == CgKind.Drive && l.part >= 0.15f) box.Encapsulate(CgPlaces.InGraph(l.A));
+                if (l.B == good.Index && book.nodes[l.A].Kind == CgKind.Drive && l.part >= 0.15f) box.Encapsulate(CgPlaces.InGraph(l.A, true));
             }
 
-            Vector4 wide = CgLayer.Room, tall = CgLayer.RoomTall;
-            float side = Mathf.Min(0.45f, (CgStandInCard.Wide + 40) / UiFactory.CanvasSize.x);
-            CgLayer.Room = new Vector4(wide.x, side, wide.z, wide.w);
-            CgLayer.RoomTall = new Vector4(tall.x, tall.y, CgStandInCard.TallShare + 0.03f, tall.w);
-            CameraPose pose = CgLayer.Fit(box, 0, 7);
-            (CgLayer.Room, CgLayer.RoomTall) = (wide, tall);
-            rig.FlyTo(pose, 1.3f);
+            return box;
         }
 
         /// <summary>The names at the throats and at the best rings. Made anew only when what is looked at changes; moved while the bodies move.</summary>
@@ -556,8 +515,6 @@ namespace Why.CauseGraph
         public void Drop()
         {
             if (hushed) Hush(false);
-            card?.Drop();
-            card = null;
             if (graph != null && graph.Root != null && graph.Root.Labels != null) graph.Root.Labels.Clear(this);
             foreach (MeshRenderer r in new[] { strands, stones })
             {

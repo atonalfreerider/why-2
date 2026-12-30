@@ -209,6 +209,8 @@ namespace Why.CauseGraph
             // a card takes a side of the screen
             if (CgState.Chosen >= 0) f |= 1 << 16;
             if (AtLaws) f |= 1 << 17;
+            // every stream has its own place to be seen from
+            if (AtStream) f |= (CgState.Chosen + 1) << 18;
             return f;
         }
 
@@ -268,6 +270,9 @@ namespace Why.CauseGraph
             return Fit(Looked(), 0, 7);
         }
 
+        /// <summary>A good or a proposal is chosen: its stream is looked at from near.</summary>
+        static bool AtStream => CgState.Chosen >= 0 && (CgPlaces.Node(CgState.Chosen).Kind == CgKind.Good || CgPlaces.Node(CgState.Chosen).Kind == CgKind.Proposal);
+
         /// <summary>A law is chosen: what rests on it reaches through the whole graph.</summary>
         static bool AtLaws => CgState.Chosen >= 0 && CgPlaces.Node(CgState.Chosen).IsLaw;
 
@@ -275,6 +280,7 @@ namespace Why.CauseGraph
         static Bounds Looked()
         {
             CgBook book = CgBook.Current;
+            if (AtStream) return CgStreams.Around(book, book.nodes[CgState.Chosen]);
             if (AtLaws || Array.TrueForAll(CgState.Asked, a => !a)) return Extent(1);
             bool names = Open(book.GroupOf("names")), streams = Open(book.GroupOf("streams"));
             // (the players by name stand over firms and states, the streams under the swarms: those come along)

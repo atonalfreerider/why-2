@@ -26,10 +26,19 @@ namespace Why.CauseGraph
         public string name = "", url = "";
     }
 
+    /// <summary>Dollars a month, a year after the start.</summary>
     public sealed class CgIncome
     {
         public double low, middle, high;
         public string why = "";
+    }
+
+    /// <summary>What a hundred such tries came to after one year and after three: nothing, under $1,000 a month, up to $5,000, more.</summary>
+    public sealed class CgTries
+    {
+        public int[] year = Array.Empty<int>(), three = Array.Empty<int>();
+
+        [JsonIgnore] public bool Good => year != null && three != null && year.Length == 4 && three.Length == 4 && year.Sum() == 100 && three.Sum() == 100;
     }
 
     /// <summary>A business that would stand in the throat of one stream. Everything but id, name, line and stream may be missing.</summary>
@@ -42,6 +51,7 @@ namespace Why.CauseGraph
         public CgShare[] pushed_by = Array.Empty<CgShare>();
         public string[] first_30_days = Array.Empty<string>();
         public CgIncome income;
+        public CgTries tries;
         public CgMark[] marks = Array.Empty<CgMark>();
         public CgSource[] sources = Array.Empty<CgSource>();
     }

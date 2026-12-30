@@ -18,6 +18,9 @@ namespace Why.CauseGraph
     {
         public static readonly Color Bright = new Color(0.95f, 0.96f, 0.98f), Plain = new Color(0.84f, 0.86f, 0.90f), Quiet = new Color(0.64f, 0.67f, 0.74f);
 
+        /// <summary>Only for wealth: the room in a stream, what a proposal could bring.</summary>
+        public static readonly Color Gold = new Color(1f, 0.78f, 0.36f);
+
         public const float Gap = 10f;
 
         public CgNode Node { get; }
@@ -119,10 +122,10 @@ namespace Why.CauseGraph
         }
 
         /// <summary>One line of a list: a name and under it, in grey, why or what. With a press it leads there.</summary>
-        public void Row(string name, string note = null, Action press = null)
+        public void Row(string name, string note = null, Action press = null, bool gold = false)
         {
             float from = y;
-            Write(body, ref y, left, width - (press != null ? 18 : 0), name, 15, Bright, 2);
+            Write(body, ref y, left, width - (press != null ? 18 : 0), name, 15, gold ? Gold : Bright, 2);
             if (press != null)
             {
                 TextMeshProUGUI go = UiFactory.Text(body, "Go", "\u203A", 17, Quiet, TextAlignmentOptions.TopRight);
@@ -140,8 +143,48 @@ namespace Why.CauseGraph
             if (to != null) Row(to.name, note, () => Go(to.Index));
         }
 
+        /// <summary>A small grey label at the left, and what belongs to it beside it.</summary>
+        public void Pair(string label, string words, float column = 82)
+        {
+            if (string.IsNullOrEmpty(words)) return;
+            float a = y, b = y;
+            Write(body, ref a, left, column - 6, label, 14, Quiet, 6);
+            Write(body, ref b, left + column, width - column, words, 15, Plain, 6);
+            y = Mathf.Max(a, b);
+        }
+
+        /// <summary>A line with a coloured dot before it.</summary>
+        public void Dotted(Color dot, string words)
+        {
+            Dot(left, y + 5, 9, dot);
+            Write(body, ref y, left + 16, width - 16, words, 14, Plain, 1);
+        }
+
+        /// <summary>A hundred dots in ten rows: so many of each colour, the first kind first.</summary>
+        public void Hundred(int[] many, Color[] colours)
+        {
+            const int row = 10;
+            float step = Mathf.Min(15, Mathf.Floor(width / row));
+            int kind = 0, left_ = many.Length > 0 ? many[0] : 0;
+            for (int i = 0; i < 100; i++)
+            {
+                while (left_ <= 0 && kind < many.Length - 1) left_ = many[++kind];
+                left_--;
+                Dot(left + i % row * step, y + i / row * step, step - 4, colours[Mathf.Min(kind, colours.Length - 1)]);
+            }
+
+            y += row * step + 6;
+        }
+
+        void Dot(float x, float from, float size, Color colour)
+        {
+            Image dot = UiFactory.Panel(body, "Dot", colour, false);
+            dot.pixelsPerUnitMultiplier = 5;
+            HudKit.PlaceTopLeft(dot.rectTransform, x, from, new Vector2(size, size));
+        }
+
         /// <summary>A name, a number at its right, and a short bar of this share (0..1) under it. Hollow: a rim only (a fear).</summary>
-        public void Bars(string label, float share, string value = null, Action press = null, bool hollow = false)
+        public void Bars(string label, float share, string value = null, Action press = null, bool hollow = false, bool gold = false)
         {
             float from = y, wide = width;
             float taken = 0;
@@ -153,18 +196,18 @@ namespace Why.CauseGraph
             }
 
             Write(body, ref y, left, width - taken, label, 14.5f, Bright, 3);
-            Track(Mathf.Clamp01(share), hollow, wide);
+            Track(Mathf.Clamp01(share), hollow, wide, gold);
             if (press != null) Press(from, press);
             y += 8;
         }
 
-        void Track(float share, bool hollow, float wide)
+        void Track(float share, bool hollow, float wide, bool gold = false)
         {
             Image track = UiFactory.Panel(body, "Track", new Color(1, 1, 1, 0.10f), false);
             track.pixelsPerUnitMultiplier = 6;
             HudKit.PlaceTopLeft(track.rectTransform, left, y, new Vector2(wide, 6));
             float high = Mathf.Max(4, wide * share);
-            Image fill = UiFactory.Panel(body, "Fill", hollow ? new Color(0.92f, 0.94f, 0.98f, 0.95f) : new Color(0.86f, 0.88f, 0.92f, 0.95f), false);
+            Image fill = UiFactory.Panel(body, "Fill", hollow ? new Color(0.92f, 0.94f, 0.98f, 0.95f) : gold ? Gold : new Color(0.86f, 0.88f, 0.92f, 0.95f), false);
             fill.pixelsPerUnitMultiplier = 6;
             HudKit.PlaceTopLeft(fill.rectTransform, left, y, new Vector2(high, 6));
             if (hollow && high > 5)
@@ -179,17 +222,17 @@ namespace Why.CauseGraph
 
         /// <summary>What could come: a bar from <paramref name="low"/> over <paramref name="middle"/> to <paramref name="high"/>, on a scale whose full
         /// width is <paramref name="most"/>, with the words for it under.</summary>
-        public void Range(string label, float low, float middle, float high, float most, string value)
+        public void Range(string label, float low, float middle, float high, float most, string value, bool gold = false)
         {
             if (!string.IsNullOrEmpty(label)) Write(body, ref y, left, width, label, 14.5f, Bright, 4);
             float k = width / Mathf.Max(most, 1e-6f);
             Image track = UiFactory.Panel(body, "Track", new Color(1, 1, 1, 0.10f), false);
             track.pixelsPerUnitMultiplier = 6;
             HudKit.PlaceTopLeft(track.rectTransform, left, y + 3, new Vector2(width, 6));
-            Image span = UiFactory.Panel(body, "Span", new Color(0.6f, 0.64f, 0.72f, 0.9f), false);
+            Image span = UiFactory.Panel(body, "Span", gold ? new Color(0.62f, 0.49f, 0.24f, 0.95f) : new Color(0.6f, 0.64f, 0.72f, 0.9f), false);
             span.pixelsPerUnitMultiplier = 6;
             HudKit.PlaceTopLeft(span.rectTransform, left + Mathf.Clamp(low * k, 0, width), y + 3, new Vector2(Mathf.Max(4, Mathf.Min(high, most) * k - low * k), 6));
-            Image mid = UiFactory.Panel(body, "Middle", Color.white, false);
+            Image mid = UiFactory.Panel(body, "Middle", gold ? Gold : Color.white, false);
             mid.pixelsPerUnitMultiplier = 8;
             HudKit.PlaceTopLeft(mid.rectTransform, left + Mathf.Clamp(middle * k, 1, width - 1) - 1.5f, y, new Vector2(3, 12));
             y += 16;

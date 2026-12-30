@@ -199,10 +199,11 @@ def carried(nodes, links):
 HEAD = {"firm": 0.5 * 1.35 / 0.8, "state": 0.5 * 1.75 / 0.8}
 
 
-#: So many players are named while "By name" is open (CgNames says as many), and what their names take there, in units of the graph: the breadth
-#: of a letter and the height of a line with the gap over it, at the distance from which the open group is seen.
+#: So many players are named while "By name" is open (CgNames says as many), and what their names take there, in units of the graph at the distance
+#: from which the open group is seen: the breadth of a letter, what the plate adds on each side, the height of a line with the gap over it, and the
+#: gap the app keeps between two names (measured in the app: a name of n letters is 7 n + 14.6 px broad, the gap is 8.5 px).
 SAID = {"wide": {"firm": 12, "state": 8}, "tall": {"firm": 6, "state": 4}}
-LETTER = {"wide": (0.064, 0.19), "tall": (0.084, 0.24)}
+LETTER = {"wide": (0.058, 0.062, 0.19, 0.075), "tall": (0.084, 0.09, 0.24, 0.09)}
 
 
 def cloud(rows, shape, level, head, when):
@@ -221,12 +222,14 @@ def cloud(rows, shape, level, head, when):
     for k, r in enumerate(sorted(rows, key=lambda r: -r["when"][when]["sold"])):
         size = r["sizes"][when]
         named_ = k < SAID[shape][level]
-        half, line = (0.5 * LETTER[shape][0] * len(r["name"]) + 0.03, LETTER[shape][1]) if named_ else (0, 0)
+        half, line = (0.5 * LETTER[shape][0] * len(r["name"]) + LETTER[shape][1], LETTER[shape][2]) if named_ else (0, 0)
         x, y = (named.along(level, r["when"][when]["growth"]) - 0.35) * broad + dx, 0.62 + size + dy
         free = clear(x, y, size)
         if named_:
-            for side in (-half, 0, half):
-                free &= clear(x + side, y - size - line, 0)
+            # the app keeps names off the box round the head (CgNames.Lay; its breadth is CgHeads.Broad), and the head's own name stands beside it
+            foot = y - size - line
+            free &= (np.abs(x) - half > 0.72 * tall + 0.08) | (foot > tall + 0.08)
+            free &= foot > 0.6 * tall
         for a, b, s, h, l in taken:
             # stone from stone; the name of either from the stone of the other; name from name
             free &= (x - a) ** 2 + (y - b) ** 2 > ((size + s) * 1.12 + 0.03) ** 2
@@ -237,7 +240,7 @@ def cloud(rows, shape, level, head, when):
                 gx, gy = np.abs(x - a) - half, np.abs(y - size - 0.5 * line - b) - 0.5 * line
                 free &= np.maximum(gx, 0) ** 2 + np.maximum(gy, 0) ** 2 > (s + 0.02) ** 2
             if h and named_:
-                free &= (np.abs(x - a) > half + h + 0.05) | (np.abs(y - size - 0.5 * line - (b - s - 0.5 * l)) > 0.5 * (line + l) + 0.02)
+                free &= (np.abs(x - a) > half + h + LETTER[shape][3]) | (np.abs(y - size - 0.5 * line - (b - s - 0.5 * l)) > 0.5 * (line + l) + 0.02)
         best = np.unravel_index(np.where(free, cost, np.inf).argmin(), cost.shape)
         taken.append((x[best], y[best], size, half, line))
         out[r["id"]] = (head[0] + x[best], head[1] + y[best], head[2] + 0.18 * math.sin(2.4 * k))

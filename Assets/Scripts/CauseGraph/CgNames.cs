@@ -220,7 +220,8 @@ namespace Why.CauseGraph
             foreach (CgNode n in b.nodes)
                 if (n.Kind == CgKind.Player && (open.Count != 1 || n.id == open[0]))
                 {
-                    add(n.Index, 18, 95, PlayerInk, true);
+                    // (over the heads of the organisation and the state each stone has one good place for its name; the head has many, so it waits)
+                    add(n.Index, 18, byName && (n.id == "firm" || n.id == "state") ? 35 : 95, PlayerInk, true);
                     players++;
                 }
 
@@ -467,8 +468,8 @@ namespace Why.CauseGraph
                         if (!Free(name, w, h, k, e.node, least) || with && !Free(eq, w, h, k, e.node, least)) continue;
                         if (place >= LedFrom && !Leads(p, name, aside, e.node, k)) continue;
                         // (each place later in the list is a little worse than the one before; the cloud of the players by name has its room for
-                        // names under the stones)
-                        int crossed = Crossed(name) + (e.chain != 0 && place == UnderPlace ? -1 : place) + (under ? 1 : 0) - (place == e.place && under == e.under ? 6 : 0);
+                        // names under the stones: there a name goes as soon as it can, also from a place it kept)
+                        int crossed = Crossed(name) + (e.chain != 0 && place == UnderPlace ? -9 : place) + (under ? 1 : 0) - (place == e.place && under == e.under ? 6 : 0);
                         if (crossed >= fewest) continue;
                         (best, fewest, bestUnder) = (place, crossed, under);
                     }
@@ -612,7 +613,8 @@ namespace Why.CauseGraph
             float edge = 10 * k;
             if (r.xMin < edge || r.yMin < edge || r.xMax > w - edge || r.yMax > h - edge) return false;
             if (graph.Root.Labels.UnderHud(r)) return false;
-            float pad = 6 * k;
+            // (never nearer than the label system lets two names stand, or one that has its place here would be dropped there)
+            float pad = Mathf.Max(6 * k, 2 * graph.Root.Labels.Padding + 0.5f);
             for (int i = 0; i < takenCount; i++)
             {
                 Rect t = taken[i];

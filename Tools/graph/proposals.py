@@ -13,13 +13,15 @@ One proposal: id, name, line (one sentence), stream (a good of graph.json, witho
     face         {tool, says, asks, answers, unit}: what a passing swarm sees; asks and answers are the text of a JSON object
     pushed_by    [{drive: "swarm:poisoned", share: of 100}]
     first_30_days, sources [{name, url}], marks [{name, of100}], neighbours [{name, what, price, url}]: who sells next to it (page only)
-    income       {low, middle, high, why}: dollars a month, a year after the start
+    income       {low, middle, high, why}: dollars a month, a year after the start. With a sum the three numbers are written here: of ten tries one brings
+                 no more than low, one more than high
     sum          {a: dollars a month of one customer, hours: of the owner for each, cost: share, grows: 0 to 1, word: 0 to 10, pond: how many such customers there are}: what market.py asks
     tries        {year: [nothing, under 1,000 dollars a month, up to 5,000, more], three: the same after three years}, in 100: written here
 The file itself may hold `title`, `before` and `after` for the page: [{head, text: [paragraphs], rows: [[cells]]}].
 """
 import html
 import json
+import math
 import pathlib
 import sys
 
@@ -59,9 +61,16 @@ def checked(book):
         i = p.get("income")
         if i and not i["low"] <= i["middle"] <= i["high"]:
             wrong.append(f"number {k}: low, middle and high of the income stand in the wrong order")
+        if i and not p.get("sum") and i["middle"] > 0 and ((p.get("tries") or {}).get("year") or [0])[0] >= 50:
+            wrong.append(f"number {k}: the middle one earns, though half or more of the tries earn nothing")
     if not book.get("proposals"):
         wrong.append("no list of proposals")
     return wrong
+
+
+def near(d):
+    """two figures are enough for a guess"""
+    return 0 if d < 1 else int(round(d, 1 - math.floor(math.log10(d))))
 
 
 def counted(book):
@@ -69,7 +78,9 @@ def counted(book):
     for p in book["proposals"]:
         if p.get("sum"):
             rows = market.tries({"id": p["id"], "stream": p["stream"], **p["sum"]}, S)
-            p["tries"] = {"year": market.dots(market.told(rows, 0)), "three": market.dots(market.told(rows, 1))}
+            a = market.told(rows, 0)
+            p["tries"] = {"year": market.dots(a), "three": market.dots(market.told(rows, 1))}
+            p["income"] = {**(p.get("income") or {}), "low": near(a["p10"]), "middle": near(a["p50"]), "high": near(a["p90"])}
 
 
 # ---------------------------------------------------------------------------------------------------------------- the page
@@ -145,7 +156,7 @@ def page(book):
                 out.append(f"<small>{e(n['name'])}, a {'fear' if n['side'] < 0 else 'want'}: ≈ {round(d['share'])} of 100</small><div class=bar><i class='{'fear' if n['side'] < 0 else ''}' style='width:{d['share']}%'></i></div>")
         i = p.get("income")
         if i:
-            out.append(f"<h3>A month, a year after the start</h3><p>≈ {money(i['middle'])}, between {money(i['low'])} and {money(i['high'])}" + (f"<br><small>{e(i['why'])}</small>" if i.get("why") else "") + "</p>")
+            out.append(f"<h3>A month, a year after the start</h3><p>≈ {money(i['middle'])}, between {money(i['low'])} and {money(i['high'])}" + (". One try in ten brings more." if p.get("sum") else "") + (f"<br><small>{e(i['why'])}</small>" if i.get("why") else "") + "</p>")
         t = p.get("tries")
         if t:
             out.append(f"<h3>Of 100 such tries</h3><div class=pair><div><small>After a year</small>{dots(t['year'])}</div><div><small>After three years</small>{dots(t['three'])}</div></div>")

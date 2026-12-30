@@ -35,22 +35,22 @@
    ],
    "income": {
     "low": 0,
-    "middle": 750,
-    "high": 6500,
+    "middle": 0,
+    "high": 840,
     "why": "Few teams pay for this yet."
    },
    "tries": {
     "year": [
-     56,
-     26,
-     10,
-     8
+     58,
+     33,
+     6,
+     3
     ],
     "three": [
-     45,
-     29,
-     13,
-     13
+     47,
+     38,
+     9,
+     6
     ]
    },
    "cheap_test": "Show a week of the record to ten teams. Go on if two ask to have it by machine.",
@@ -73,7 +73,14 @@
      "name": "TRM Labs, who is actually paying",
      "url": "https://www.trmlabs.com/trm-tech-blog/whos-actually-paying-measuring-ai-agent-payments-onchain"
     }
-   ]
+   ],
+   "sum": {
+    "a": 40,
+    "hours": 0.1,
+    "cost": 0.3,
+    "grows": 1,
+    "word": 6
+   }
   },
   {
    "id": "second-look",
@@ -109,22 +116,22 @@
    ],
    "income": {
     "low": 0,
-    "middle": 1100,
-    "high": 5000,
+    "middle": 0,
+    "high": 740,
     "why": "Many free checks exist."
    },
    "tries": {
     "year": [
-     67,
-     22,
-     7,
-     4
+     64,
+     28,
+     5,
+     3
     ],
     "three": [
-     57,
-     26,
-     10,
-     7
+     54,
+     33,
+     8,
+     5
     ]
    },
    "cheap_test": "Check one firm's last 200 messages by hand and show what was wrong.",
@@ -147,7 +154,14 @@
      "name": "Measuring Agents in Production",
      "url": "https://arxiv.org/html/2512.04123v3"
     }
-   ]
+   ],
+   "sum": {
+    "a": 49,
+    "hours": 0.5,
+    "cost": 0.2,
+    "grows": 0.4,
+    "word": 5
+   }
   },
   {
    "id": "deposit-promise",

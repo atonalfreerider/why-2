@@ -126,7 +126,7 @@ def told(rows, at=0):
     v = sorted(x[at] for x in rows)
     n = len(v)
     share = lambda lo, hi=1e18: sum(lo <= x < hi for x in v) / n
-    return {"nothing": share(-1, 1), "some": share(1, 1000), "good": share(1000, 5000), "living": share(5000), "over3000": share(3000), "p50": v[n // 2], "p75": v[int(n * .75)], "p90": v[int(n * .9)], "mean95": statistics.mean(v[:int(n * .95)])}
+    return {"nothing": share(-1, 1), "some": share(1, 1000), "good": share(1000, 5000), "living": share(5000), "over3000": share(3000), "p10": v[n // 10], "p50": v[n // 2], "p75": v[int(n * .75)], "p90": v[int(n * .9)], "mean95": statistics.mean(v[:int(n * .95)])}
 
 
 def several(S, how, keep, near, idea=None, n=20000, seed=11):

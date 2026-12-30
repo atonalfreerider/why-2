@@ -523,3 +523,133 @@ def discount_curve(k=0.016):
     return dict(x="delay before reward arrives", xunit="days", y="present value of $50", yunit="dollars",
                 line=[(d, hyperbolic_value(50.0, d, k)) for d in linspace(0.0, 180.0, 37)],
                 points=[(30.0, 34.0)], source="Kirby 1997, JEP: General (median adult hyperbolic rate k = 0.016/day)")
+
+
+# ---------------------------------------------------------------- loss aversion
+
+@law("loss-aversion")
+def loss_ratio(lam=2.25):
+    """Tversky and Kahneman (1992) limbic loss aversion factor lambda."""
+    return lam
+
+
+@check("loss-aversion")
+def pooled_loss_ratio():
+    return loss_ratio(2.25)
+
+
+@curve("loss-aversion", turn=dict(name="loss aversion lambda", unit="ratio", values=(1.5, 2.0, 2.25, 2.75, 3.5), start=2.25,
+                                  tell=lambda l: ("gain needed to offset a $100 loss", 100.0 * l, "dollars")))
+def value_kink(l=2.25):
+    pts = []
+    for x in linspace(-100.0, 100.0, 41):
+        v = (x ** 0.88) if x >= 0 else -l * ((-x) ** 0.88)
+        pts.append((x, v))
+    return dict(x="change in wealth", xunit="dollars", y="felt value", yunit="utils",
+                line=pts, points=[(-100.0, -2.0 * (100.0 ** 0.88))],
+                source="Tversky and Kahneman 1992; Brown et al. 2024 (607 empirical estimates)")
+
+
+# ---------------------------------------------------------------- hormone state switch
+
+@law("hormone-state-switch")
+def hormone_gain(delta_h=1.0, beta=0.18):
+    """Multiplicative shift in behavioural gain G_eff / G_0 = 1 + beta * delta_H."""
+    return 1.0 + beta * delta_h
+
+
+@check("hormone-state-switch")
+def oxytocin_trust_lift():
+    return hormone_gain(delta_h=1.0, beta=0.18)
+
+
+@curve("hormone-state-switch", turn=dict(name="circuit sensitivity beta", unit="per sd", values=(0.08, 0.12, 0.18, 0.25, 0.35), start=0.18,
+                                         tell=lambda b: ("response multiplier at +1 sd hormone surge", hormone_gain(1.0, b), "times")))
+def hormone_curve(b=0.18):
+    return dict(x="hormone shift from baseline", xunit="sd", y="behavioural gain multiplier", yunit="times",
+                line=[(h, hormone_gain(h, b)) for h in linspace(-2.0, 3.0, 26)],
+                points=[(1.0, 1.17)], source="Kosfeld and others 2005, Nature (oxytocin trust transfer +17%)")
+
+
+# ---------------------------------------------------------------- anchoring pull
+
+@law("anchoring-pull")
+def anchor_index(alpha=0.50):
+    """Share of anchor gap retained after insufficient adjustment: 1 - alpha."""
+    return 1.0 - alpha
+
+
+@check("anchoring-pull")
+def fifteen_item_anchor():
+    return anchor_index(0.50)
+
+
+@curve("anchoring-pull", turn=dict(name="adjustment share alpha", unit="of 1", values=(0.2, 0.35, 0.5, 0.65, 0.8), start=0.5,
+                                   tell=lambda a: ("estimate when truth is 100 and anchor is 300", 300.0 + a * (100.0 - 300.0), "number")))
+def anchor_curve(a=0.5):
+    return dict(x="initial anchor shown (true value 100)", xunit="number", y="final estimate", yunit="number",
+                line=[(anc, anc + a * (100.0 - anc)) for anc in linspace(20.0, 300.0, 29)],
+                points=[(300.0, 198.0)], source="Jacowitz and Kahneman 1995 (mean anchoring index 0.49)")
+
+
+# ---------------------------------------------------------------- availability bias
+
+@law("availability-bias")
+def perceived_ratio(true_ratio=100.0, beta=0.5):
+    """Square-root compression of judged mortality ratio: R_hat = R^beta."""
+    return true_ratio ** beta
+
+
+@check("availability-bias")
+def hundred_to_one_killer():
+    return perceived_ratio(100.0, 0.5)
+
+
+@curve("availability-bias", turn=dict(name="compression exponent beta", unit="exponent", values=(0.35, 0.45, 0.5, 0.65, 0.85), start=0.5,
+                                      tell=lambda b: ("felt ratio when true risk is 100x higher", perceived_ratio(100.0, b), "times")))
+def availability_curve(b=0.5):
+    return dict(x="true annual death ratio", xunit="times", y="judged risk ratio", yunit="times",
+                line=[(r, perceived_ratio(r, b)) for r in linspace(1.0, 200.0, 40)],
+                points=[(100.0, 10.0)], source="Lichtenstein and others 1978, JEP: HLM (41 causes of death)")
+
+
+# ---------------------------------------------------------------- sunk cost trap
+
+@law("sunk-cost-trap")
+def sunk_stay_prob(sunk=100.0, dv=-1.0, kappa=0.012):
+    """Logistic probability of staying with an inferior option given sunk spend S."""
+    return 1.0 / (1.0 + exp(-(dv + kappa * sunk)))
+
+
+@check("sunk-cost-trap")
+def arkes_ski_trip():
+    return sunk_stay_prob(sunk=100.0, dv=-1.0, kappa=0.012)
+
+
+@curve("sunk-cost-trap", turn=dict(name="sunk-cost weight kappa", unit="per dollar", values=(0.005, 0.008, 0.012, 0.018, 0.025), start=0.012,
+                                   tell=lambda k: ("chance of picking inferior paid option at $100 sunk", 100 * sunk_stay_prob(100.0, -1.0, k), "of 100")))
+def sunk_curve(k=0.012):
+    return dict(x="unrecoverable spend already paid", xunit="dollars", y="share choosing inferior option", yunit="of 1",
+                line=[(s, sunk_stay_prob(s, -1.0, k)) for s in linspace(0.0, 250.0, 26)],
+                points=[(100.0, 0.54)], source="Arkes and Blumer 1985, OBHDP (54% chose inferior paid ski trip)")
+
+
+# ---------------------------------------------------------------- endowment gap
+
+@law("endowment-gap")
+def wta_wtp_ratio(lam=2.25):
+    """Ratio of minimum selling price to maximum buying price predicted by loss aversion."""
+    return lam
+
+
+@check("endowment-gap")
+def cornell_mug_ratio():
+    return wta_wtp_ratio(2.25)
+
+
+@curve("endowment-gap", turn=dict(name="loss aversion lambda", unit="ratio", values=(1.4, 1.8, 2.25, 2.8, 3.4), start=2.25,
+                                  tell=lambda l: ("seller ask for a mug buyers value at $3.12", 3.12 * l, "dollars")))
+def mug_curve(l=2.25):
+    return dict(x="buyer willingness to pay", xunit="dollars", y="owner willingness to accept", yunit="dollars",
+                line=[(p, p * l) for p in linspace(1.0, 10.0, 19)],
+                points=[(3.12, 7.12)], source="Kahneman, Knetsch and Thaler 1990, JPE ($7.12 vs $3.12 mug)")

@@ -713,3 +713,68 @@ def weight_curve(g=0.61):
     return dict(x="true objective probability", xunit="of 1", y="felt decision weight", yunit="of 1",
                 line=[(p, prospect_weight(p, g)) for p in linspace(0.01, 0.99, 50)],
                 points=[(0.01, 0.055)], source="Gonzalez and Wu 1999 (Cognitive Psychology); Tversky and Kahneman 1992")
+
+
+# ---------------------------------------------------------------- framing flip
+
+@law("framing-flip")
+def frame_reversal(p_gain=0.72, p_loss=0.22):
+    """Percentage-point reversal in sure-option choice between gain and loss frames."""
+    return 100.0 * (p_gain - p_loss)
+
+
+@check("framing-flip")
+def asian_disease_flip():
+    return frame_reversal(0.72, 0.22)
+
+
+@curve("framing-flip", turn=dict(name="gain-frame sure share", unit="of 100", values=(55, 65, 72, 80, 90), start=72,
+                                 tell=lambda g: ("point swing from gain to loss frame", g - 22, "of 100")))
+def framing_curve(g=72):
+    return dict(x="loss-frame sure share", xunit="of 100", y="preference reversal swing", yunit="of 100",
+                line=[(l, g - l) for l in linspace(10.0, 60.0, 26)],
+                points=[(22.0, 50.0)], source="Tversky and Kahneman 1981, Science (72% saved vs 22% die)")
+
+
+# ---------------------------------------------------------------- overconfidence gap
+
+@law("overconfidence-gap")
+def above_median_share(shift_sd=0.84):
+    """Share rating themselves above the 50th percentile given upward self-shift in SDs."""
+    return 0.5 * (1.0 + erf(shift_sd / sqrt(2.0)))
+
+
+@check("overconfidence-gap")
+def svenson_drivers():
+    return above_median_share(0.84)
+
+
+@curve("overconfidence-gap", turn=dict(name="self-rating shift", unit="sd", values=(0.0, 0.4, 0.84, 1.2, 1.6), start=0.84,
+                                       tell=lambda s: ("people rating themselves in the top half", 100 * above_median_share(s), "of 100")))
+def overconf_curve(s=0.84):
+    return dict(x="upward self-rating bias", xunit="sd", y="share claiming top half", yunit="of 1",
+                line=[(x, above_median_share(x)) for x in linspace(0.0, 2.0, 26)],
+                points=[(0.84, 0.88)], source="Svenson 1981, Acta Psychologica (88% US drivers top half)")
+
+
+# ---------------------------------------------------------------- survivorship blind
+
+@law("survivorship-blind")
+def truncation_lift(sigma=3.5, z_cut=-0.6745):
+    """Inverse Mills phantom return boost when bottom tail below z_cut is dropped from view."""
+    phi = exp(-0.5 * z_cut * z_cut) / sqrt(2.0 * pi)
+    surv = 0.5 * (1.0 - erf(z_cut / sqrt(2.0)))
+    return sigma * (phi / surv)
+
+
+@check("survivorship-blind")
+def malkiel_mutual_funds():
+    return truncation_lift(sigma=3.5, z_cut=-0.6745)
+
+
+@curve("survivorship-blind", turn=dict(name="fund return spread sigma", unit="percent a year", values=(2.0, 3.0, 3.5, 5.0, 8.0), start=3.5,
+                                       tell=lambda s: ("phantom annual return lift when bottom 25% vanish", truncation_lift(s, -0.6745), "percent a year")))
+def survivor_curve(s=3.5):
+    return dict(x="hidden failure cutoff (z-score)", xunit="sd", y="phantom annual return lift", yunit="percent a year",
+                line=[(z, truncation_lift(s, z)) for z in linspace(-1.5, 0.5, 21)],
+                points=[(-0.6745, 1.4)], source="Malkiel 1995, Journal of Finance (+1.4%/yr US mutual funds)")

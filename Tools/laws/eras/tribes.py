@@ -484,3 +484,129 @@ def shield_curve(m=2.0):
     return dict(x="selfish share when fully transparent", xunit="of 1", y="selfish share behind story shield", yunit="of 1",
                 line=[(s, shielded_selfishness(s, m)) for s in linspace(0.05, 0.45, 21)],
                 points=[(0.26, 0.53)], source="Larson and Capra 2009 replicating Dana, Weber and Kuang 2007")
+
+
+# ---------------------------------------------------------------- in-group bias
+
+@law("in-group-bias")
+def ingroup_superiority(d=0.32):
+    """Common-language probability favouring an in-group member over an outsider from effect size d."""
+    return 0.5 * (1.0 + erf(d / 2.0))
+
+
+@check("in-group-bias")
+def balliet_212_studies():
+    return ingroup_superiority(0.32)
+
+
+@curve("in-group-bias", turn=dict(name="tribal rivalry multiplier", unit="times", values=(0.5, 1.0, 1.5, 2.0, 3.0), start=1.0,
+                                  tell=lambda m: ("chance favouring insider over outsider", 100 * ingroup_superiority(0.32 * m), "of 100")))
+def ingroup_curve(m=1.0):
+    return dict(x="group salience effect size d", xunit="sd", y="probability favouring insider", yunit="of 1",
+                line=[(d, ingroup_superiority(d * m)) for d in linspace(0.0, 1.2, 25)],
+                points=[(0.32, 0.59)], source="Balliet, Wu and De Dreu 2014, Psychological Bulletin (212 studies)")
+
+
+# ---------------------------------------------------------------- confirmation filter
+
+@law("confirmation-filter")
+def congenial_share(ratio=2.0):
+    """Share of information choices favouring belief-confirming evidence at ratio R:1."""
+    return ratio / (ratio + 1.0)
+
+
+@check("confirmation-filter")
+def hart_91_studies():
+    return congenial_share(2.0)
+
+
+@curve("confirmation-filter", turn=dict(name="tribal stakes multiplier", unit="times", values=(0.5, 0.75, 1.0, 1.5, 2.0), start=1.0,
+                                        tell=lambda m: ("share picking confirming evidence", 100 * congenial_share(2.0 * m), "of 100")))
+def confirm_curve(m=1.0):
+    return dict(x="confirming-to-challenging ratio", xunit="ratio", y="share picking friendly proof", yunit="of 1",
+                line=[(r, congenial_share(r * m)) for r in linspace(0.5, 5.0, 28)],
+                points=[(2.0, 0.67)], source="Hart and others 2009, Psychological Bulletin (91 studies)")
+
+
+# ---------------------------------------------------------------- halo spillover
+
+@law("halo-spillover")
+def halo_r(d=0.68):
+    """Correlation r from standardised halo shift d: r = d / sqrt(d^2 + 4)."""
+    return d / sqrt(d * d + 4.0)
+
+
+@check("halo-spillover")
+def eagly_76_studies():
+    return halo_r(0.68)
+
+
+@curve("halo-spillover", turn=dict(name="halo correlation r", unit="correlation", values=(0.15, 0.25, 0.32, 0.45, 0.60), start=0.32,
+                                   tell=lambda r: ("perceived skill lift for +2 sd beauty or fame", 2.0 * r, "sd")))
+def halo_curve(r=0.32):
+    return dict(x="visible beauty or status", xunit="sd", y="inferred competence lift", yunit="sd",
+                line=[(z, r * z) for z in linspace(-2.0, 2.5, 28)],
+                points=[(1.0, 0.32)], source="Eagly and others 1991, Psychological Bulletin (76 studies, d = 0.68)")
+
+
+# ---------------------------------------------------------------- story simulation
+
+@law("story-simulation")
+def story_endorphin_lift(stakes=1.0, base_lift=13.5):
+    """Percent lift in endorphin pain threshold from high-stakes emotional storytelling."""
+    return base_lift * stakes
+
+
+@check("story-simulation")
+def dunbar_tragedy_film():
+    return story_endorphin_lift(stakes=1.0, base_lift=13.5)
+
+
+@curve("story-simulation", turn=dict(name="narrative stakes intensity", unit="times", values=(0.25, 0.5, 1.0, 1.5, 2.0), start=1.0,
+                                     tell=lambda s: ("endorphin pain-tolerance lift", story_endorphin_lift(s, 13.5), "percent")))
+def story_curve(s=1.0):
+    return dict(x="emotional conflict stakes", xunit="times", y="endorphin tolerance lift", yunit="percent",
+                line=[(x, story_endorphin_lift(x * s, 13.5)) for x in linspace(0.0, 2.0, 21)],
+                points=[(1.0, 13.1)], source="Dunbar and others 2016, Royal Society Open Science (+13.1% vs -4.6% flat)")
+
+
+# ---------------------------------------------------------------- status quo inertia
+
+@law("status-quo-inertia")
+def default_share(p_active=0.42, mult=2.0):
+    """Share keeping an option when set as the default vs opt-in share."""
+    return min(1.0, p_active * mult)
+
+
+@check("status-quo-inertia")
+def organ_donor_opt_out():
+    return default_share(p_active=0.42, mult=2.0)
+
+
+@curve("status-quo-inertia", turn=dict(name="default multiplier", unit="times", values=(1.2, 1.5, 2.0, 2.5, 3.0), start=2.0,
+                                       tell=lambda m: ("opt-out consent from 42% opt-in baseline", 100 * default_share(0.42, m), "of 100")))
+def default_curve(m=2.0):
+    return dict(x="opt-in active choice share", xunit="of 1", y="opt-out default share", yunit="of 1",
+                line=[(p, default_share(p, m)) for p in linspace(0.05, 0.55, 26)],
+                points=[(0.42, 0.86)], source="Johnson and Goldstein 2003, Science (organ donation defaults)")
+
+
+# ---------------------------------------------------------------- fundamental blame
+
+@law("fundamental-blame")
+def trait_carryover(w=0.40):
+    """Share of free-choice attitude inference that persists even under zero-choice assignment."""
+    return w
+
+
+@check("fundamental-blame")
+def jones_harris_no_choice():
+    return trait_carryover(0.40)
+
+
+@curve("fundamental-blame", turn=dict(name="character-blame weight", unit="of 1", values=(0.15, 0.30, 0.40, 0.55, 0.70), start=0.40,
+                                      tell=lambda w: ("attitude attributed when actor had zero choice", 100 * w, "of 100")))
+def blame_curve(w=0.40):
+    return dict(x="observed shift in actor's statement", xunit="of 1", y="inferred true character under zero choice", yunit="of 1",
+                line=[(x, w * x) for x in linspace(0.0, 1.0, 21)],
+                points=[(1.0, 0.42)], source="Jones and Harris 1967, JESP (no-choice essay attribution)")

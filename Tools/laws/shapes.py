@@ -426,8 +426,8 @@ def tour_tall(book):
 # (the places of its stems, the kinds, the room to either side of a stem), the largest letters and the air between two laws
 NEAR = dict(
     wide=dict(stays=((70, 600), .55, 312, [((345,), ["symmetry"], 312), ((960, 1576), ["balance"], 304)], 18.5, 11),
-              cheapest=((812, 880), .55, 180, [((520,), ["least"], 330), ((1400,), ["game"], 330)], 19, 12),
-              likely=((640, 870), .55, 204, [((258, 726), ["chance"], 234), ((1194,), ["disorder"], 234), ((1662,), ["information"], 234)], 16.5, 9),
+              cheapest=((812, 880), .55, 180, [((360,), ["least"], 280), ((1040, 1580), ["game"], 260)], 18, 10),
+              likely=((640, 870), .55, 204, [((258, 726), ["chance"], 234), ((1194,), ["disorder"], 234), ((1662,), ["information"], 234)], 14.5, 6),
               grows=((1010, 870), .55, 156, [((258, 726), ["growth"], 234), ((1194,), ["limit"], 234), ((1662,), ["selection", "chase"], 234)], 15.0, 7),
               reaches=((1570, 660), .55, 84, [((252,), ["pull"], 236), ((658,), ["spread"], 169), ((974,), ["network"], 146), ((1316, 1707), ["scaling"], 194)], 14.5, 6)),
     tall=dict(stays=((120, 580), .6, 240), cheapest=((250, 580), .6, 180), likely=((170, 580), .6, 204), grows=((380, 580), .6, 120), reaches=((330, 580), .6, 156)))

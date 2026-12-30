@@ -68,7 +68,10 @@ namespace Why.Tests
                 Assert.AreEqual(CgKind.Good, g.Kind);
             }
 
-            foreach (string id in new[] { "synapse-wiring", "present-bias", "gossip-ostracism", "male-reproductive-skew", "story-shield", "tail-overweight" })
+            foreach (string id in new[] { "synapse-wiring", "present-bias", "gossip-ostracism", "male-reproductive-skew", "story-shield", "tail-overweight",
+                "loss-aversion", "hormone-state-switch", "anchoring-pull", "availability-bias", "sunk-cost-trap", "endowment-gap",
+                "in-group-bias", "confirmation-filter", "halo-spillover", "story-simulation", "status-quo-inertia", "fundamental-blame",
+                "framing-flip", "overconfidence-gap", "survivorship-blind" })
             {
                 CgNode n = book.Of(id);
                 Assert.IsNotNull(n, $"behavioural/evolutionary law '{id}' must stand in graph.json");

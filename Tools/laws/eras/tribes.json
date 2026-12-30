@@ -1812,6 +1812,501 @@
           "url": "https://www.hachettebookgroup.com/titles/robert-trivers/the-folly-of-fools/9780465027552/"
         }
       ]
+    },
+    {
+      "id": "in-group-bias",
+      "name": "Insiders beat outsiders",
+      "title": "Minimal-group and tribal favouritism in cooperation",
+      "words": [
+        "in-group bias",
+        "tribalism",
+        "Dunbar's number",
+        "kinship",
+        "oxytocin",
+        "out-group",
+        "us vs them"
+      ],
+      "who": "Tajfel 1970; Balliet, Wu and De Dreu 2014",
+      "forms": [
+        "game",
+        "network"
+      ],
+      "grade": "rule",
+      "why_grade": "Meta-analysis of 212 studies confirms steady cooperation bias toward in-group members (d = 0.32), rising sharply when reputation is visible or groups compete for scarce stakes.",
+      "tex": "P_{\\mathrm{in}} - P_{\\mathrm{out}} \\approx \\Phi(d / \\sqrt{2}) - 0.5",
+      "line": "even trivial tribe tags tilt trust toward insiders",
+      "says": "Wired for 150-person tribal survival, people favour perceived insiders over outsiders even on trivial badges.",
+      "symbols": [
+        [
+          "P_{\\mathrm{in}}",
+          "probability of cooperating with an in-group member",
+          "of 1"
+        ],
+        [
+          "P_{\\mathrm{out}}",
+          "probability of cooperating with an outsider",
+          "of 1"
+        ],
+        [
+          "d",
+          "standardised in-group favouritism size (~0.32)",
+          "sd"
+        ]
+      ],
+      "starts": {
+        "years_ago": 300000
+      },
+      "still": true,
+      "foretells": "Sports teams, alumni networks, political parties and nation-states inherit kin-band loyalty, driving preferential hiring, trading and moral double standards.",
+      "sees": {
+        "how_far": "from minimal lab tags to ethnic, alumni and national politics",
+        "what_ends_it": "shared superordinate threats or binding market contracts bridge rival tags"
+      },
+      "holds": "212 social-dilemma cooperation studies, oxytocin-boosted parochial altruism, and hiring/lending affinity bias.",
+      "breaks": "When out-group trade gains are huge, verifiable and protected by neutral law.",
+      "needs": [
+        "hamilton",
+        "circles-of-friends",
+        "hormone-state-switch"
+      ],
+      "hands_on": [
+        "confirmation-filter",
+        "group-against-group"
+      ],
+      "check": {
+        "question": "In Balliet et al.'s 212-study meta-analysis, what probability favours an in-group partner over an outsider?",
+        "measured": 0.59,
+        "error": 0.03,
+        "unit": "of 1",
+        "basis": "study",
+        "fitted": false,
+        "source": "Balliet, Wu and De Dreu 2014, Psychological Bulletin (212 studies)",
+        "url": "https://doi.org/10.1037/a0037737",
+        "read": "2026-12-30",
+        "note": "Effect size d = 0.32 corresponds to common-language superiority Phi(0.32 / sqrt(2)) = 0.59, i.e., ~59% vs 50% baseline favouring insiders."
+      },
+      "sources": [
+        {
+          "what": "212-study meta-analysis of in-group favouritism in cooperation (d = 0.32)",
+          "source": "Balliet, Wu and De Dreu 2014, Psychological Bulletin",
+          "url": "https://doi.org/10.1037/a0037737"
+        },
+        {
+          "what": "Original minimal group paradigm",
+          "source": "Tajfel 1970, Scientific American",
+          "url": "https://doi.org/10.1038/scientificamerican1170-96"
+        }
+      ]
+    },
+    {
+      "id": "confirmation-filter",
+      "name": "Seek proof for what you believe",
+      "title": "Argumentative confirmation bias in tribal reasoning",
+      "words": [
+        "confirmation bias",
+        "motivated reasoning",
+        "echo chamber",
+        "tribal reasoning",
+        "argument",
+        "ideology"
+      ],
+      "who": "Wason 1960; Hart and others 2009; Mercier and Sperber 2011",
+      "forms": [
+        "information",
+        "game"
+      ],
+      "grade": "rule",
+      "why_grade": "Meta-analysis of 91 studies finds people select congenial over challenging evidence roughly two to one (d = 0.36), because human reason evolved to win tribal arguments rather than seek raw truth.",
+      "tex": "\\frac{N_{\\mathrm{agree}}}{N_{\\mathrm{check}}} \\approx 2",
+      "line": "people seek roughly twice as much friendly proof as disproof",
+      "says": "Reason evolved to win tribal standing, so minds hunt friendly proof and ignore disproof.",
+      "symbols": [
+        [
+          "N_{\\mathrm{agree}}",
+          "pieces of confirming evidence sought",
+          "count"
+        ],
+        [
+          "N_{\\mathrm{check}}",
+          "pieces of disconfirming evidence sought",
+          "count"
+        ]
+      ],
+      "starts": {
+        "years_ago": 300000
+      },
+      "still": true,
+      "foretells": "Partisan media, podcasts and executive consulting decks thrive by supplying ammunition for beliefs audiences already hold rather than changing minds.",
+      "sees": {
+        "how_far": "from personal arguments to science, investing and politics",
+        "what_ends_it": "adversarial review by rival groups or betting real money against forecasts"
+      },
+      "holds": "91 selective-exposure studies, Wason card-selection tests, partisan news consumption, and investor thesis lock-in.",
+      "breaks": "When people inspect arguments made by rivals, where reasoning sharply spots flaws.",
+      "needs": [
+        "in-group-bias",
+        "story-shield",
+        "reputation"
+      ],
+      "hands_on": [
+        "overconfidence-gap"
+      ],
+      "check": {
+        "question": "In Hart et al.'s 91-study meta-analysis, what share of choices favoured congenial over challenging information?",
+        "measured": 0.67,
+        "error": 0.04,
+        "unit": "of 1",
+        "basis": "study",
+        "fitted": false,
+        "source": "Hart, Albarracin, Eagly, Brechan, Lindberg and Merrill 2009, Psychological Bulletin",
+        "url": "https://doi.org/10.1037/a0015701",
+        "read": "2026-12-30",
+        "note": "A 2:1 congenial-to-challenging ratio predicts 2/(2+1) = 0.667 share choosing confirming information; Hart et al. (2009) measured ~67% (d = 0.36)."
+      },
+      "sources": [
+        {
+          "what": "91-study meta-analysis of congeniality / confirmation bias",
+          "source": "Hart and others 2009, Psychological Bulletin",
+          "url": "https://doi.org/10.1037/a0015701"
+        },
+        {
+          "what": "Argumentative theory of reasoning",
+          "source": "Mercier and Sperber 2011, Behavioral and Brain Sciences",
+          "url": "https://doi.org/10.1017/S0140525X10000968"
+        }
+      ]
+    },
+    {
+      "id": "halo-spillover",
+      "name": "One high trait lifts the rest",
+      "title": "Attractiveness and status halo across unrelated judgments",
+      "words": [
+        "halo effect",
+        "attractiveness",
+        "beauty premium",
+        "fame",
+        "celebrity",
+        "status",
+        "mating"
+      ],
+      "who": "Thorndike 1920; Dion, Berscheid and Walster 1972; Eagly and others 1991",
+      "forms": [
+        "information",
+        "selection"
+      ],
+      "grade": "rule",
+      "why_grade": "Meta-analysis of 76 studies confirms physical beauty and status strongly lift perceived competence and warmth (d = 0.68), though the spillover weakens for integrity or parenting judgments.",
+      "tex": "\\hat{z}_2 = r_{\\mathrm{halo}}\\,z_1, \\quad r_{\\mathrm{halo}} \\approx 0.32",
+      "line": "beauty or high rank spills a third into unrelated ratings",
+      "says": "Beauty or tribal fame lifts perceived intelligence and trust across unrelated traits.",
+      "symbols": [
+        [
+          "\\hat{z}_2",
+          "perceived score on an unrelated trait (e.g. skill)",
+          "sd"
+        ],
+        [
+          "z_1",
+          "visible score on attractiveness or fame",
+          "sd"
+        ],
+        [
+          "r_{\\mathrm{halo}}",
+          "halo correlation (~0.32)",
+          "correlation"
+        ]
+      ],
+      "starts": {
+        "years_ago": 300000
+      },
+      "still": true,
+      "foretells": "Attractive or famous figures command outsized trust, wages, endorsements and political influence far beyond their actual domain skill.",
+      "sees": {
+        "how_far": "from mate choice and hiring to celebrity brand clouds",
+        "what_ends_it": "blind auditions and objective test scores strip out visual halo"
+      },
+      "holds": "76 attractiveness-stereotype studies, hiring interviews, courtroom sentencing leniency, and influencer ad conversion.",
+      "breaks": "Under blind evaluation where faces, names and status badges are hidden.",
+      "needs": [
+        "rank-two-ways",
+        "cue-combination",
+        "signalling"
+      ],
+      "hands_on": [
+        "stars-and-luck"
+      ],
+      "check": {
+        "question": "What correlation links physical attractiveness to perceived social competence across 76 studies?",
+        "measured": 0.32,
+        "error": 0.05,
+        "unit": "correlation",
+        "basis": "study",
+        "fitted": false,
+        "source": "Eagly, Ashmore, Makhijani and Longo 1991, Psychological Bulletin",
+        "url": "https://doi.org/10.1037/0033-2909.110.1.109",
+        "read": "2026-12-30",
+        "note": "Eagly et al.'s meta-analysis of 76 studies found mean beauty-halo d = 0.68, converting to correlation r = d / sqrt(d^2 + 4) = 0.32."
+      },
+      "sources": [
+        {
+          "what": "76-study meta-analysis of physical attractiveness halo (d = 0.68)",
+          "source": "Eagly and others 1991, Psychological Bulletin",
+          "url": "https://doi.org/10.1037/0033-2909.110.1.109"
+        },
+        {
+          "what": "Original halo error in officer ratings",
+          "source": "Thorndike 1920, Journal of Applied Psychology",
+          "url": "https://doi.org/10.1037/h0071663"
+        }
+      ]
+    },
+    {
+      "id": "story-simulation",
+      "name": "Stories train survival and mates",
+      "title": "Neurochemical rehearsal of threat, mates and gossip",
+      "words": [
+        "storytelling",
+        "film",
+        "reality TV",
+        "romance",
+        "sports",
+        "myths",
+        "dopamine",
+        "endorphins",
+        "gossip"
+      ],
+      "who": "Boyd 2009; Gottschall 2012; Dunbar and others 2016",
+      "forms": [
+        "information",
+        "selection"
+      ],
+      "grade": "rule",
+      "why_grade": "Dramatic stories measurably elevate endorphins and group bonding versus neutral facts, and audience genre splits mirror ancestral survival, mate-capture, infidelity and gossip rehearsals.",
+      "tex": "\\Delta E_{\\mathrm{story}} = E_{\\mathrm{drama}} - E_{\\mathrm{flat}} > 0",
+      "line": "stories fire dopamine and endorphins to rehearse survival",
+      "says": "Myths, films, sports and reality TV fire dopamine and endorphins to rehearse survival and gossip.",
+      "symbols": [
+        [
+          "\\Delta E_{\\mathrm{story}}",
+          "endorphin / pain-threshold lift from dramatic narrative",
+          "percent"
+        ],
+        [
+          "E_{\\mathrm{drama}}",
+          "change after an emotional drama",
+          "percent"
+        ],
+        [
+          "E_{\\mathrm{flat}}",
+          "change after a neutral factual film",
+          "percent"
+        ]
+      ],
+      "starts": {
+        "years_ago": 300000
+      },
+      "still": true,
+      "foretells": "Men gravitate toward survival, bear-attack and sports status arcs while women gravitate toward unattainable-mate romance, partner-infidelity vigilance and reality-TV gossip hierarchies.",
+      "sees": {
+        "how_far": "from campfire legends to streaming cinema and reality TV",
+        "what_ends_it": "predictable plots without stakes stop firing dopamine prediction error"
+      },
+      "holds": "Endorphin pain-threshold lifts after tragic drama, cross-cultural romance vs combat genre skews, and reality-TV gossip engagement.",
+      "breaks": "Dry instructional texts without high-stakes agents or social conflict.",
+      "needs": [
+        "hormone-state-switch",
+        "gossip-ostracism",
+        "availability-bias"
+      ],
+      "hands_on": [
+        "what-is-copied",
+        "culture-size"
+      ],
+      "check": {
+        "question": "By what percent did an emotional drama lift endorphin pain tolerance relative to baseline in Dunbar et al. (2016)?",
+        "measured": 13.1,
+        "error": 3.0,
+        "unit": "percent",
+        "basis": "study",
+        "fitted": false,
+        "source": "Dunbar, Teasdale, Thompson, Budelmann, Duncan, van Emde Boas and Maguire 2016, Royal Society Open Science",
+        "url": "https://doi.org/10.1098/rsos.160288",
+        "read": "2026-12-30",
+        "note": "Viewers of an emotional tragedy showed a +13.1% pain-threshold (endorphin) increase and stronger group bonding, while neutral documentary viewers fell -4.6%."
+      },
+      "sources": [
+        {
+          "what": "Emotional drama lifts endorphins (+13.1%) and group bonding",
+          "source": "Dunbar and others 2016, Royal Society Open Science",
+          "url": "https://doi.org/10.1098/rsos.160288"
+        },
+        {
+          "what": "Sex differences in jealousy over sexual vs resource-diversion infidelity",
+          "source": "Buss, Larsen, Westen and Semmelroth 1992, Psychological Science",
+          "url": "https://doi.org/10.1111/j.1467-9280.1992.tb00038.x"
+        },
+        {
+          "what": "Evolutionary function of fiction as flight simulator for social life",
+          "source": "Gottschall 2012, The Storytelling Animal",
+          "url": "https://www.hmhbooks.com/"
+        }
+      ]
+    },
+    {
+      "id": "status-quo-inertia",
+      "name": "Keep what has not killed you",
+      "title": "Default and status-quo bias in choice architecture",
+      "words": [
+        "status quo bias",
+        "default effect",
+        "inertia",
+        "subscription",
+        "opt-out",
+        "fear of regret"
+      ],
+      "who": "Samuelson and Zeckhauser 1988; Johnson and Goldstein 2003",
+      "forms": [
+        "balance",
+        "least"
+      ],
+      "grade": "rule",
+      "why_grade": "Switching a single policy from opt-in to opt-out regularly doubles participation across pensions, organ donation and software plans because acting risks regret and tribal blame.",
+      "tex": "P_{\\mathrm{default}} \\approx 2\\,P_{\\mathrm{active}}",
+      "line": "setting an option as default roughly doubles who keeps it",
+      "says": "Because changing course risks regret and blame, people keep whatever default already stands.",
+      "symbols": [
+        [
+          "P_{\\mathrm{default}}",
+          "share keeping an option when set as default",
+          "of 1"
+        ],
+        [
+          "P_{\\mathrm{active}}",
+          "share choosing the same option when opt-in",
+          "of 1"
+        ]
+      ],
+      "starts": {
+        "years_ago": 300000
+      },
+      "still": true,
+      "foretells": "Auto-renewing subscriptions, default 401(k) plans, legacy enterprise software and incumbent institutions capture massive rents simply by standing as the default.",
+      "sees": {
+        "how_far": "from personal habits to national organ donation and SaaS churn",
+        "what_ends_it": "automated switching agents cancel idle subscriptions without regret"
+      },
+      "holds": "European opt-out vs opt-in organ consent rates, 401(k) auto-enrollment, and consumer SaaS renewal curves.",
+      "breaks": "When stakes are huge and active dissatisfaction triggers a crisis.",
+      "needs": [
+        "endowment-gap",
+        "sunk-cost-trap",
+        "gossip-ostracism"
+      ],
+      "hands_on": [
+        "firm-survival"
+      ],
+      "check": {
+        "question": "What share consented to organ donation under opt-out default compared with 42% opt-in?",
+        "measured": 0.86,
+        "error": 0.06,
+        "unit": "of 1",
+        "basis": "study",
+        "fitted": false,
+        "source": "Johnson and Goldstein 2003, Science",
+        "url": "https://doi.org/10.1126/science.1091721",
+        "read": "2026-12-30",
+        "note": "Doubling the 42% opt-in rate predicts 84% under opt-out default; Johnson and Goldstein measured 86% effective consent in opt-out countries."
+      },
+      "sources": [
+        {
+          "what": "Status quo bias in decision making",
+          "source": "Samuelson and Zeckhauser 1988, JRU",
+          "url": "https://doi.org/10.1007/BF00055564"
+        },
+        {
+          "what": "Defaults double organ-donation consent (42% opt-in vs 86% opt-out)",
+          "source": "Johnson and Goldstein 2003, Science",
+          "url": "https://doi.org/10.1126/science.1091721"
+        }
+      ]
+    },
+    {
+      "id": "fundamental-blame",
+      "name": "Blame their heart, excuse your spot",
+      "title": "Correspondence bias in judging others versus oneself",
+      "words": [
+        "fundamental attribution error",
+        "blame",
+        "gossip",
+        "character",
+        "excuse",
+        "reputation"
+      ],
+      "who": "Jones and Harris 1967; Ross 1977",
+      "forms": [
+        "information",
+        "game"
+      ],
+      "grade": "rule",
+      "why_grade": "Observers systematically infer fixed character traits from forced or situational behaviour in others while citing circumstances for themselves, especially for negative moral acts.",
+      "tex": "A_{\\mathrm{trait}} - A_{\\mathrm{sit}} > 0",
+      "line": "others' errors read as character; ours read as bad luck",
+      "says": "To police a 150-person tribe fast, minds blame others' character while excusing their own luck.",
+      "symbols": [
+        [
+          "A_{\\mathrm{trait}}",
+          "weight placed on another person's character",
+          "of 1"
+        ],
+        [
+          "A_{\\mathrm{sit}}",
+          "weight placed on the situation forcing their act",
+          "of 1"
+        ]
+      ],
+      "starts": {
+        "years_ago": 300000
+      },
+      "still": true,
+      "foretells": "Gossip, public shaming, politics and CEO firings pin complex outcomes onto one person's character while actors themselves deploy situational story shields.",
+      "sees": {
+        "how_far": "across gossip networks, courtrooms and corporate reviews",
+        "what_ends_it": "structured base-rate statistics and blinded process audits"
+      },
+      "holds": "Jones and Harris forced-essay attribution experiments, negative-behaviour actor-observer asymmetry, and blame politics.",
+      "breaks": "For close kin or allies, where in-group bias extends situational excuses to insiders.",
+      "needs": [
+        "gossip-ostracism",
+        "story-shield",
+        "reputation"
+      ],
+      "hands_on": [
+        "incumbent-vote"
+      ],
+      "check": {
+        "question": "In Jones and Harris (1967), what share of the rating scale shift persisted even when writers had NO choice of side?",
+        "measured": 0.42,
+        "error": 0.08,
+        "unit": "of 1",
+        "basis": "study",
+        "fitted": false,
+        "source": "Jones and Harris 1967, Journal of Experimental Social Psychology",
+        "url": "https://doi.org/10.1016/0022-1031(67)90034-0",
+        "read": "2026-12-30",
+        "note": "Even when told an essay stance was assigned by coin flip, observers attributed 42% as much true personal attitude as under free choice (predicted ~0.40)."
+      },
+      "sources": [
+        {
+          "what": "Attribution of attitudes under zero-choice assignment",
+          "source": "Jones and Harris 1967, JESP",
+          "url": "https://doi.org/10.1016/0022-1031(67)90034-0"
+        },
+        {
+          "what": "The intuitive psychologist and fundamental attribution error",
+          "source": "Ross 1977, Advances in Experimental Social Psychology",
+          "url": "https://doi.org/10.1016/S0065-2601(08)60357-3"
+        }
+      ]
     }
   ]
 }

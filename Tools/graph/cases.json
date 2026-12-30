@@ -425,6 +425,59 @@
         "graph_fix_applied": "Added person:*witnessed-reputation-altruism and state:*strategic-aid-and-survival-coalitions.",
         "law_gap_resolved": "Added gossip-ostracism and story-shield to Book of Laws and graph.json."
       }
+    },
+    {
+      "id": "case-11-storytelling-hormones-and-biases",
+      "title": "Storytelling, Neurochemical Hormones & Tribal Bias Rehearsal",
+      "levels": [
+        "person",
+        "firm"
+      ],
+      "apparent_story": "Films, reality television, sports, myths and romance novels are purely harmless entertainment, art, or escapism.",
+      "true_desire_fear": {
+        "desire": "Dopamine pattern-learning and endorphin bonding reward brains for rehearsing ancestral survival and mating scenarios without dying: men pattern bear-encounter/combat/sports survival; women pattern capturing unattainable high-status mates, detecting resource-diversion infidelity, and navigating reality-TV gossip hierarchies.",
+        "fear": "Mortal survival fear of predators, physical danger, mate-resource loss, and Dunbar-150 village ostracism—exploited by media and social platforms that deliberately spike cortisol, adrenaline, oxytocin in-group outrage and confirmation loops."
+      },
+      "graph_causes": [
+        "person:*survival-story-training",
+        "person:*mate-hierarchy-story-training",
+        "firm:*outrage-hormone-engagement"
+      ],
+      "governing_laws": [
+        "story-simulation",
+        "hormone-state-switch",
+        "gossip-ostracism",
+        "availability-bias",
+        "in-group-bias",
+        "confirmation-filter",
+        "male-reproductive-skew"
+      ],
+      "drives": [
+        "person:murder",
+        "person:exposure",
+        "person:sex",
+        "person:isolation",
+        "person:collective",
+        "firm:income",
+        "firm:moat"
+      ],
+      "empirical_evidence": [
+        "Dunbar et al. (2016, RSOS): Emotional tragedy film lifted endorphin pain tolerance +13.1% vs -4.6% for neutral documentary.",
+        "Brady et al. (2017, PNAS): Moral-outrage words raise social-media sharing ~20% per word across 563,312 posts.",
+        "Buss et al. (1992, Psych. Sci.): Documented sex-linked vigilance to resource-diversion and sexual infidelity."
+      ],
+      "law_audit": {
+        "covered_well": [
+          "story-simulation",
+          "hormone-state-switch",
+          "gossip-ostracism",
+          "availability-bias",
+          "in-group-bias",
+          "confirmation-filter",
+          "male-reproductive-skew"
+        ],
+        "graph_fix_applied": "Added 15 categorized limbic/tribal/market cognitive-bias laws and 3 storytelling/hormone engagement causes directly into graph.json."
+      }
     }
   ]
 }

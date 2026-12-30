@@ -1643,6 +1643,240 @@
           "url": "https://doi.org/10.1006/cogp.1998.0710"
         }
       ]
+    },
+    {
+      "id": "framing-flip",
+      "name": "Same odds, opposite choice",
+      "title": "Risk reversal under gain versus loss framing",
+      "words": [
+        "framing effect",
+        "Asian disease",
+        "risk aversion",
+        "marketing",
+        "politics",
+        "prospect theory"
+      ],
+      "who": "Tversky and Kahneman 1981; Kuhberger 1998",
+      "forms": [
+        "balance",
+        "information"
+      ],
+      "grade": "rule",
+      "why_grade": "Across 136 studies, wording identical odds as gains makes people prefer certainty while wording them as losses flips them to gamble; the shift averages 30 to 50 points.",
+      "tex": "\\Delta P_{\\mathrm{sure}} = P_{\\mathrm{sure}}(\\mathrm{gain}) - P_{\\mathrm{sure}}(\\mathrm{loss}) \\approx 0.50",
+      "line": "rewording gains as losses flips half of people's choices",
+      "says": "Calling the exact same odds a gain makes people play safe; calling them a loss makes them gamble.",
+      "symbols": [
+        [
+          "P_{\\mathrm{sure}}(\\mathrm{gain})",
+          "share picking the sure thing in a gain frame",
+          "of 1"
+        ],
+        [
+          "P_{\\mathrm{sure}}(\\mathrm{loss})",
+          "share picking the sure thing in a loss frame",
+          "of 1"
+        ]
+      ],
+      "starts": {
+        "years_ago": 10000
+      },
+      "still": true,
+      "foretells": "Advertisers, politicians and salespeople flip public choices without changing a single underlying fact simply by framing offers as losses avoided rather than gains won.",
+      "sees": {
+        "how_far": "from medical consent to tax policy and ad copy",
+        "what_ends_it": "showing both frames side-by-side or delegating to expected-value software"
+      },
+      "holds": "Tversky and Kahneman medical-choice experiments, 136-study meta-analysis, and political/marketing A/B tests.",
+      "breaks": "When decision makers compute explicit net expected values in a table.",
+      "needs": [
+        "loss-aversion",
+        "anchoring-pull"
+      ],
+      "hands_on": [
+        "incumbent-vote"
+      ],
+      "check": {
+        "question": "By how many percentage points did sure-option choice drop when identical odds moved from lives saved to lives lost?",
+        "measured": 50.0,
+        "error": 6.0,
+        "unit": "of 100",
+        "basis": "study",
+        "fitted": false,
+        "source": "Tversky and Kahneman 1981, Science (Asian Disease problem)",
+        "url": "https://doi.org/10.1126/science.7455683",
+        "read": "2026-12-30",
+        "note": "72% chose the sure option under '200 saved' vs 22% under '400 die' (exact 50-point reversal)."
+      },
+      "sources": [
+        {
+          "what": "50-point preference reversal under identical odds",
+          "source": "Tversky and Kahneman 1981, Science",
+          "url": "https://doi.org/10.1126/science.7455683"
+        },
+        {
+          "what": "Meta-analysis of 136 framing experiments",
+          "source": "Kuhberger 1998, OBHDP",
+          "url": "https://doi.org/10.1006/obhd.1998.2781"
+        }
+      ]
+    },
+    {
+      "id": "overconfidence-gap",
+      "name": "Most rate themselves above half",
+      "title": "Better-than-average illusion and excess market entry",
+      "words": [
+        "overconfidence",
+        "better than average",
+        "Dunning-Kruger",
+        "hubris",
+        "excess entry",
+        "trading"
+      ],
+      "who": "Svenson 1981; Camerer and Lovallo 1999; Moore and Healy 2008",
+      "forms": [
+        "game",
+        "chance"
+      ],
+      "grade": "rule",
+      "why_grade": "Most adults place themselves above median on familiar valued skills and enter competitive markets too readily, though the effect reverses on openly hard unfamiliar tasks.",
+      "tex": "P(\\mathrm{self} > \\mathrm{median}) \\approx 0.80 > 0.50",
+      "line": "about 80 in 100 rate themselves above half on valued skills",
+      "says": "Because confidence wins tribal rank, most people overrate their skill and over-enter markets.",
+      "symbols": [
+        [
+          "P(\\mathrm{self} > \\mathrm{median})",
+          "share rating themselves above the 50th percentile",
+          "of 1"
+        ]
+      ],
+      "starts": {
+        "years_ago": 10000
+      },
+      "still": true,
+      "foretells": "Retail traders overtrade, founders flood crowded businesses, and leaders start avoidable wars because each side genuinely believes it sits in the top quartile.",
+      "sees": {
+        "how_far": "from driving and stock picking to startup entry and war onset",
+        "what_ends_it": "scored base-rate feedback and calibrated probability tracking"
+      },
+      "holds": "Svenson driving ratings, Camerer-Lovallo excess market entry, Barber-Odean retail trading losses, and war hubris.",
+      "breaks": "On difficult unfamiliar tasks where people underrate themselves relative to peers.",
+      "needs": [
+        "confirmation-filter",
+        "story-shield",
+        "rank-two-ways"
+      ],
+      "hands_on": [
+        "firm-survival",
+        "war-onset"
+      ],
+      "check": {
+        "question": "What share of US drivers rated their own driving skill above the median (top 50%)?",
+        "measured": 0.88,
+        "error": 0.08,
+        "unit": "of 1",
+        "basis": "study",
+        "fitted": false,
+        "source": "Svenson 1981, Acta Psychologica",
+        "url": "https://doi.org/10.1016/0001-6918(81)90005-6",
+        "read": "2026-12-30",
+        "note": "Model baseline 0.80 vs Svenson's measured 0.88 of US drivers (and 0.77 of Swedish drivers) placing themselves in the top half."
+      },
+      "sources": [
+        {
+          "what": "88% of US drivers rate themselves above median",
+          "source": "Svenson 1981, Acta Psychologica",
+          "url": "https://doi.org/10.1016/0001-6918(81)90005-6"
+        },
+        {
+          "what": "Overconfidence and excess market entry",
+          "source": "Camerer and Lovallo 1999, AER",
+          "url": "https://doi.org/10.1257/aer.89.1.306"
+        }
+      ]
+    },
+    {
+      "id": "survivorship-blind",
+      "name": "Only the winners stay visible",
+      "title": "Selection truncation inflating observed returns",
+      "words": [
+        "survivorship bias",
+        "hidden failures",
+        "mutual funds",
+        "startups",
+        "podcasts",
+        "crypto"
+      ],
+      "who": "Wald 1943; Brown, Goetzmann, Ibbotson and Ross 1992; Malkiel 1995",
+      "forms": [
+        "selection",
+        "chance"
+      ],
+      "grade": "rule",
+      "why_grade": "Dropping failed funds, firms or bettors mathematically inflates average returns of the visible survivors; in US mutual funds alone it added +1.4% a year to apparent performance.",
+      "tex": "\\langle X \\mid X > c \\rangle = \\mu + \\sigma\\,\\frac{\\phi(z)}{1 - \\Phi(z)}",
+      "line": "counting only survivors adds a phantom bonus to returns",
+      "says": "Dead funds, failed founders and losing bettors vanish, making risky paths look far richer.",
+      "symbols": [
+        [
+          "\\langle X \\mid X > c \\rangle",
+          "average result among visible survivors above cutoff c",
+          "percent a year"
+        ],
+        [
+          "\\mu",
+          "true unconditional average across all entrants",
+          "percent a year"
+        ],
+        [
+          "\\sigma",
+          "spread of results",
+          "percent a year"
+        ]
+      ],
+      "starts": {
+        "years_ago": 10000
+      },
+      "still": true,
+      "foretells": "Fund rankings, crypto influencers, self-help testimonials and startup legends systematically overstate true odds by hiding the silent graveyard beneath them.",
+      "sees": {
+        "how_far": "from warplane armour to mutual funds and social media fame",
+        "what_ends_it": "full-cohort registries that track every entrant from day zero"
+      },
+      "holds": "US mutual fund databases (Malkiel 1995), hedge-fund indices, startup cohort survival, and social-media wealth feeds.",
+      "breaks": "When complete longitudinal registries include every failed and closed entrant.",
+      "needs": [
+        "watch-enough",
+        "tail-overweight"
+      ],
+      "hands_on": [
+        "success-by-luck",
+        "sales-fade"
+      ],
+      "check": {
+        "question": "By how many percentage points per year did omitting dead US mutual funds inflate mean annual return (1982-1991)?",
+        "measured": 1.4,
+        "error": 0.25,
+        "unit": "percent a year",
+        "basis": "study",
+        "fitted": false,
+        "source": "Malkiel 1995, Journal of Finance (all US equity mutual funds, 1982-1991)",
+        "url": "https://doi.org/10.1111/j.1540-6261.1995.tb04795.x",
+        "read": "2026-12-30",
+        "note": "Normal truncation of the bottom 25% of funds with sigma = 3.5%/yr predicts an inverse-Mills phantom lift of +1.48%/yr, matching Malkiel's measured +1.40%/yr."
+      },
+      "sources": [
+        {
+          "what": "Survivorship bias in mutual funds (+1.4%/yr phantom lift)",
+          "source": "Malkiel 1995, Journal of Finance",
+          "url": "https://doi.org/10.1111/j.1540-6261.1995.tb04795.x"
+        },
+        {
+          "what": "Formal model of survivorship truncation in fund returns",
+          "source": "Brown, Goetzmann, Ibbotson and Ross 1992, RFS",
+          "url": "https://doi.org/10.1093/rfs/5.4.553"
+        }
+      ]
     }
   ]
 }

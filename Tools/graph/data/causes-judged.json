@@ -616,5 +616,8 @@
   {"level": "person", "id": "wealth-fantasy-speculation", "acts": 0.5, "laws": [["compounding-luck", 0.56, 0.5], ["supply-demand", 0.04, 0.18], ["trophic-tenth", 0.04, 0.14], ["wealth-tail", 0.06, 0.13]]},
   {"level": "state", "id": "nimby-zoning-asset-shield", "acts": 0.8, "laws": [["supply-demand", 0.6, 0.72], ["few-sellers", 0.16, 0.65], ["city-scaling", 0.07, 0.57], ["choke-point", 0.06, 0.46]]},
   {"level": "person", "id": "witnessed-reputation-altruism", "acts": 0.77, "laws": [["reputation", 0.81, 0.78], ["agent-owner", 0.17, 0.78], ["punishment", 0.02, 0.56], ["gibbs", 0.0, 0.04]]},
-  {"level": "state", "id": "strategic-aid-and-survival-coalitions", "acts": 0.85, "laws": [["group-against-group", 0.22, 0.44], ["reciprocity", 0.07, 0.43], ["hamilton", 0.4, 0.21], ["power-shares", 0.05, 0.13]]}
+  {"level": "state", "id": "strategic-aid-and-survival-coalitions", "acts": 0.85, "laws": [["group-against-group", 0.22, 0.44], ["reciprocity", 0.07, 0.43], ["hamilton", 0.4, 0.21], ["power-shares", 0.05, 0.13]]},
+  {"level": "person", "id": "survival-story-training", "acts": 0.77, "laws": [["story-simulation", 0.99, 0.84], ["hormone-state-switch", 0.01, 0.83], ["gibbs", 0.0, 0.05], ["arrhenius", 0.0, 0.03]]},
+  {"level": "person", "id": "mate-hierarchy-story-training", "acts": 0.72, "laws": [["story-simulation", 1.0, 0.88], ["gibbs", 0.0, 0.03], ["arrhenius", 0.0, 0.02], ["space-delivery", 0.0, 0.01]]},
+  {"level": "firm", "id": "outrage-hormone-engagement", "acts": 0.75, "laws": [["gossip-ostracism", 0.53, 0.86], ["hormone-state-switch", 0.16, 0.84], ["story-simulation", 0.17, 0.82], ["agent-owner", 0.07, 0.74]]}
  ]}

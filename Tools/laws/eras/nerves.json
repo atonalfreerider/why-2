@@ -1612,6 +1612,521 @@
           "url": "https://doi.org/10.1037/0096-3445.126.1.54"
         }
       ]
+    },
+    {
+      "id": "loss-aversion",
+      "name": "Losses hurt twice as much",
+      "title": "Limbic threat asymmetry between losses and gains",
+      "words": [
+        "loss aversion",
+        "limbic",
+        "amygdala",
+        "cortisol",
+        "prospect theory",
+        "fear",
+        "survival"
+      ],
+      "who": "Kahneman and Tversky 1979; Tversky and Kahneman 1992",
+      "forms": [
+        "balance",
+        "selection"
+      ],
+      "grade": "rule",
+      "why_grade": "Losses loom roughly twice as large as equal gains across hundreds of choice and neuroimaging studies, though the exact factor drops for routine small trades.",
+      "tex": "u(-x) \\approx -\\lambda\\,u(x), \\quad \\lambda \\approx 2.25",
+      "line": "losing x hurts about twice as much as gaining x feels good",
+      "says": "Limbic threat wiring makes a loss sting roughly twice as hard as an equal gain feels good.",
+      "symbols": [
+        [
+          "u(x)",
+          "felt value of a gain x",
+          "utils"
+        ],
+        [
+          "u(-x)",
+          "felt pain of an equal loss",
+          "utils"
+        ],
+        [
+          "\\lambda",
+          "loss aversion factor (~2.25)",
+          "ratio"
+        ]
+      ],
+      "starts": {
+        "years_ago": 100000000
+      },
+      "still": true,
+      "foretells": "Organisms and people reject even-money gambles unless the upside is roughly twice the downside, because in the wild losing calories or safety kills faster than surplus helps.",
+      "sees": {
+        "how_far": "from foraging animals to household and market decisions",
+        "what_ends_it": "routine commercial trading and portfolio framing dampen lambda toward 1"
+      },
+      "holds": "Risky choice gambles, stock disposition effect, wage stickiness, and animal foraging under starvation risk.",
+      "breaks": "For small repeated trades made with house money or by trained professional traders.",
+      "needs": [
+        "signal-detection",
+        "reward-learning"
+      ],
+      "hands_on": [
+        "endowment-gap",
+        "sunk-cost-trap",
+        "framing-flip",
+        "status-quo-inertia"
+      ],
+      "check": {
+        "question": "What ratio of gain to loss makes a 50-50 gamble acceptable to typical adults?",
+        "measured": 2.0,
+        "error": 0.25,
+        "unit": "ratio",
+        "basis": "study",
+        "fitted": false,
+        "source": "Brown, Imai, Vieider and Camerer 2024, Management Science (meta-analysis of 607 estimates)",
+        "url": "https://doi.org/10.1287/mnsc.2023.4892",
+        "read": "2026-12-30",
+        "note": "Tversky and Kahneman (1992) reported lambda = 2.25; Brown et al. (2024) pooled 607 empirical estimates and found a mean loss-aversion ratio near 2.0."
+      },
+      "sources": [
+        {
+          "what": "Prospect theory loss aversion lambda ~ 2.25",
+          "source": "Tversky and Kahneman 1992, JRU",
+          "url": "https://doi.org/10.1007/BF00122574"
+        },
+        {
+          "what": "Meta-analysis of 607 empirical loss aversion estimates",
+          "source": "Brown and others 2024, Management Science",
+          "url": "https://doi.org/10.1287/mnsc.2023.4892"
+        }
+      ]
+    },
+    {
+      "id": "hormone-state-switch",
+      "name": "Hormones tune the brain's bets",
+      "title": "Neurochemical gain control across brain circuits",
+      "words": [
+        "dopamine",
+        "oxytocin",
+        "cortisol",
+        "testosterone",
+        "progesterone",
+        "adrenaline",
+        "limbic"
+      ],
+      "who": "Kosfeld and others 2005; Mehta and Josephs 2010",
+      "forms": [
+        "balance",
+        "chase"
+      ],
+      "grade": "rule",
+      "why_grade": "Hormones reliably shift risk, trust and vigilance across mammals, though single-dose human lab trials show smaller, context-dependent effects than animal models.",
+      "tex": "G_{\\mathrm{eff}} = G_0\\,(1 + \\beta\\,\\Delta H)",
+      "line": "chemical state scales trust, fear, status and vigilance",
+      "says": "Dopamine, oxytocin, cortisol, testosterone, progesterone and adrenaline retune brain weights for each state.",
+      "symbols": [
+        [
+          "G_{\\mathrm{eff}}",
+          "effective circuit gain in the current state",
+          "of 1"
+        ],
+        [
+          "G_0",
+          "baseline behavioural response",
+          "of 1"
+        ],
+        [
+          "\\Delta H",
+          "shift in hormone or neuromodulator level",
+          "sd"
+        ],
+        [
+          "\\beta",
+          "sensitivity of the circuit to the chemical",
+          "per sd"
+        ]
+      ],
+      "starts": {
+        "years_ago": 200000000
+      },
+      "still": true,
+      "foretells": "The same brain chooses differently under cortisol fear, adrenaline threat, dopamine pursuit, oxytocin in-group trust, progesterone mate caution or testosterone status contests.",
+      "sees": {
+        "how_far": "minutes to hours across all vertebrates",
+        "what_ends_it": "receptor adaptation and homeostatic clearance reset the baseline"
+      },
+      "holds": "Stress cortisol vigilance, adrenaline fight-or-flight, dopamine reward prediction, oxytocin in-group trust, and dual-hormone testosterone-cortisol status contests.",
+      "breaks": "As a simple one-hormone-one-behaviour switch; oxytocin boosts in-group bonding while sharpening out-group suspicion.",
+      "needs": [
+        "homeostasis",
+        "reward-learning"
+      ],
+      "hands_on": [
+        "in-group-bias",
+        "availability-bias",
+        "story-simulation"
+      ],
+      "check": {
+        "question": "By what factor did intranasal oxytocin raise maximal trust transfers in Kosfeld et al. (2005)?",
+        "measured": 1.17,
+        "error": 0.08,
+        "unit": "times",
+        "basis": "study",
+        "fitted": false,
+        "source": "Kosfeld, Heinrichs, Zak, Fischbacher and Fehr 2005, Nature",
+        "url": "https://doi.org/10.1038/nature03701",
+        "read": "2026-12-30",
+        "note": "Investors given oxytocin transferred 17% more money to a trustee (factor 1.17x; 45% vs 21% maximal trust) without changing non-social risk."
+      },
+      "sources": [
+        {
+          "what": "Oxytocin raises interpersonal trust transfers by 17%",
+          "source": "Kosfeld and others 2005, Nature",
+          "url": "https://doi.org/10.1038/nature03701"
+        },
+        {
+          "what": "Dual-hormone testosterone x cortisol interaction in status dominance",
+          "source": "Mehta and Josephs 2010, Hormones and Behavior",
+          "url": "https://doi.org/10.1016/j.yhbeh.2010.08.020"
+        }
+      ]
+    },
+    {
+      "id": "anchoring-pull",
+      "name": "First numbers pull the guess",
+      "title": "Insufficient adjustment from an initial anchor",
+      "words": [
+        "anchoring",
+        "reference point",
+        "negotiation",
+        "pricing",
+        "cognitive bias"
+      ],
+      "who": "Tversky and Kahneman 1974; Jacowitz and Kahneman 1995",
+      "forms": [
+        "information",
+        "balance"
+      ],
+      "grade": "rule",
+      "why_grade": "Anchoring is one of the strongest and best-replicated effects in judgment psychology, even when anchors are openly random, though experts move slightly further off bad numbers.",
+      "tex": "E = A + \\alpha\\,(T - A)",
+      "line": "final estimate stops roughly halfway from anchor to truth",
+      "says": "Any first number heard pulls later estimates and prices roughly halfway toward itself.",
+      "symbols": [
+        [
+          "E",
+          "person's final numerical estimate",
+          "number"
+        ],
+        [
+          "A",
+          "initial anchor number shown first",
+          "number"
+        ],
+        [
+          "T",
+          "unanchored baseline estimate",
+          "number"
+        ],
+        [
+          "\\alpha",
+          "adjustment share away from the anchor (~0.5)",
+          "of 1"
+        ]
+      ],
+      "starts": {
+        "years_ago": 5000000
+      },
+      "still": true,
+      "foretells": "High list prices, crossed-out retail tags, opening salary bids and courtroom demands pull final settlements strongly toward the first number named.",
+      "sees": {
+        "how_far": "from lab trivia to real-estate and court sentencing",
+        "what_ends_it": "hard external comparables and algorithmic pricing engines ignore fake anchors"
+      },
+      "holds": "Numeric estimation tasks, real-estate appraisals, B2B pricing tiers, and judicial sentencing experiments.",
+      "breaks": "When a buyer already knows the exact market clearing price from frequent repeat purchases.",
+      "needs": [
+        "cue-combination",
+        "forgetting"
+      ],
+      "hands_on": [
+        "framing-flip"
+      ],
+      "check": {
+        "question": "What anchoring index (shift divided by anchor gap) appeared across 15 estimation items?",
+        "measured": 0.49,
+        "error": 0.06,
+        "unit": "of 1",
+        "basis": "study",
+        "fitted": false,
+        "source": "Jacowitz and Kahneman 1995, Personality and Social Psychology Bulletin",
+        "url": "https://doi.org/10.1177/01461672952111004",
+        "read": "2026-12-30",
+        "note": "With alpha = 0.50 adjustment, the anchor pull (1 - alpha) is 0.50; Jacowitz and Kahneman measured a mean anchoring index of 0.49 across 15 diverse questions."
+      },
+      "sources": [
+        {
+          "what": "Original anchoring and insufficient adjustment demonstration",
+          "source": "Tversky and Kahneman 1974, Science",
+          "url": "https://doi.org/10.1126/science.185.4157.1124"
+        },
+        {
+          "what": "Anchoring index 0.49 across 15 calibrated items",
+          "source": "Jacowitz and Kahneman 1995, PSPB",
+          "url": "https://doi.org/10.1177/01461672952111004"
+        }
+      ]
+    },
+    {
+      "id": "availability-bias",
+      "name": "Vivid dangers loom larger",
+      "title": "Judging risk by how easily scary cases come to mind",
+      "words": [
+        "availability heuristic",
+        "salience",
+        "fear",
+        "adrenaline",
+        "cortisol",
+        "media panic",
+        "predators"
+      ],
+      "who": "Tversky and Kahneman 1973; Lichtenstein and others 1978",
+      "forms": [
+        "information",
+        "scaling"
+      ],
+      "grade": "rule",
+      "why_grade": "People consistently compress the vast ratio between rare dramatic killers and common quiet killers onto roughly a square-root scale because vivid threat memories dominate recall.",
+      "tex": "\\hat{R} \\propto R^{\\beta}, \\quad \\beta \\approx 0.5",
+      "line": "felt danger grows only as the square root of true death rate",
+      "says": "Vivid threats burned in by adrenaline and news feel far likelier than quiet, common killers.",
+      "symbols": [
+        [
+          "\\hat{R}",
+          "perceived frequency of a fatal risk",
+          "deaths per year"
+        ],
+        [
+          "R",
+          "actual measured annual frequency",
+          "deaths per year"
+        ],
+        [
+          "\\beta",
+          "compression exponent (~0.5)",
+          "exponent"
+        ]
+      ],
+      "starts": {
+        "years_ago": 100000000
+      },
+      "still": true,
+      "foretells": "News feeds, crime clips and bear-attack tales dominate fear budgets while mundane heart disease, diabetes or slow financial drift feel unreal.",
+      "sees": {
+        "how_far": "from predator avoidance to modern news and insurance buying",
+        "what_ends_it": "actuarial base-rate tables and automated risk models restore linear odds"
+      },
+      "holds": "Lethal-risk estimation across 41 causes of death, post-crash travel panic, and sensational media attention cycles.",
+      "breaks": "When people experience a frequent hazard personally every week.",
+      "needs": [
+        "forgetting",
+        "hormone-state-switch",
+        "signal-detection"
+      ],
+      "hands_on": [
+        "story-simulation",
+        "tail-overweight"
+      ],
+      "check": {
+        "question": "If cause A kills 100 times more people than dramatic cause B, by what factor do people judge A more common?",
+        "measured": 10.0,
+        "error": 2.5,
+        "unit": "times",
+        "basis": "study",
+        "fitted": false,
+        "source": "Lichtenstein, Slovic, Fischhoff, Layman and Combs 1978, JEP: HLM",
+        "url": "https://doi.org/10.1037/0278-7393.4.6.551",
+        "read": "2026-12-30",
+        "note": "Square-root compression (beta = 0.5) turns a 100:1 true mortality ratio into 10:1 perceived frequency, matching Lichtenstein et al.'s classic curve across 41 lethal causes."
+      },
+      "sources": [
+        {
+          "what": "Availability heuristic in probability judgment",
+          "source": "Tversky and Kahneman 1973, Cognitive Psychology",
+          "url": "https://doi.org/10.1016/0010-0285(73)90033-9"
+        },
+        {
+          "what": "Judged vs actual frequencies of 41 lethal events",
+          "source": "Lichtenstein and others 1978, JEP: HLM",
+          "url": "https://doi.org/10.1037/0278-7393.4.6.551"
+        }
+      ]
+    },
+    {
+      "id": "sunk-cost-trap",
+      "name": "Past spend traps future choice",
+      "title": "Escalation of commitment to unrecoverable costs",
+      "words": [
+        "sunk cost",
+        "escalation",
+        "loss aversion",
+        "waste",
+        "relationships",
+        "wars"
+      ],
+      "who": "Arkes and Blumer 1985; Staw 1976",
+      "forms": [
+        "balance",
+        "least"
+      ],
+      "grade": "rule",
+      "why_grade": "Unrecoverable spend strongly tilts choices toward inferior projects, bad jobs and losing wars in both lab and field data, though external auditors who did not pay walk away easily.",
+      "tex": "P_{\\mathrm{stay}}(S) = \\frac{1}{1 + e^{-(\\Delta V + \\kappa S)}}",
+      "line": "already-spent cost S pulls people into the worse option",
+      "says": "Because quitting seals a felt loss, people throw good time and money after bad.",
+      "symbols": [
+        [
+          "P_{\\mathrm{stay}}",
+          "chance of sticking with the sunk-cost option",
+          "of 1"
+        ],
+        [
+          "\\Delta V",
+          "true future value gap (negative for worse option)",
+          "utils"
+        ],
+        [
+          "S",
+          "unrecoverable cost already spent",
+          "dollars"
+        ],
+        [
+          "\\kappa",
+          "weight placed on avoiding felt waste",
+          "per dollar"
+        ]
+      ],
+      "starts": {
+        "years_ago": 50000000
+      },
+      "still": true,
+      "foretells": "People stay in dead relationships, failing startups, degree paths and losing wars far past break-even because stopping turns paper loss into admitted defeat.",
+      "sees": {
+        "how_far": "from foraging mammals to corporate projects and national wars",
+        "what_ends_it": "new leadership with zero personal history in the past spend cuts losses quickly"
+      },
+      "holds": "Arkes and Blumer ski-trip choices, Concorde aviation budgets, failing software migrations, and long relationships.",
+      "breaks": "When a fresh outside operator or software rule evaluates only future net present value.",
+      "needs": [
+        "loss-aversion",
+        "reward-learning"
+      ],
+      "hands_on": [
+        "status-quo-inertia"
+      ],
+      "check": {
+        "question": "What share chose the less enjoyable ski trip solely because its non-refundable ticket cost more?",
+        "measured": 0.54,
+        "error": 0.06,
+        "unit": "of 1",
+        "basis": "study",
+        "fitted": false,
+        "source": "Arkes and Blumer 1985, Organizational Behavior and Human Decision Processes",
+        "url": "https://doi.org/10.1016/0749-5978(85)90049-4",
+        "read": "2026-12-30",
+        "note": "With rational baseline 0.0 for the less enjoyable trip, sunk-cost pull lifted choice of the costlier worse trip to 54% (33 of 61 subjects)."
+      },
+      "sources": [
+        {
+          "what": "Psychology of sunk cost across ten experiments",
+          "source": "Arkes and Blumer 1985, OBHDP",
+          "url": "https://doi.org/10.1016/0749-5978(85)90049-4"
+        },
+        {
+          "what": "Escalation of commitment in corporate capital decisions",
+          "source": "Staw 1976, OBHP",
+          "url": "https://doi.org/10.1016/0030-5073(76)90005-2"
+        }
+      ]
+    },
+    {
+      "id": "endowment-gap",
+      "name": "Owned things feel worth more",
+      "title": "Willingness to accept exceeds willingness to pay",
+      "words": [
+        "endowment effect",
+        "ownership",
+        "property",
+        "NIMBY",
+        "mug experiment",
+        "loss aversion"
+      ],
+      "who": "Thaler 1980; Kahneman, Knetsch and Thaler 1990",
+      "forms": [
+        "balance",
+        "game"
+      ],
+      "grade": "rule",
+      "why_grade": "Merely possessing an item raises its selling price roughly twofold over buying price across consumer goods and assets, though the gap vanishes for cash tokens held purely for trade.",
+      "tex": "\\frac{\\mathrm{WTA}}{\\mathrm{WTP}} \\approx \\lambda \\approx 2.25",
+      "line": "selling price of what you hold is roughly twice buying price",
+      "says": "Simply owning a home, stock or object makes parting with it feel like a loss worth twice its cash price.",
+      "symbols": [
+        [
+          "\\mathrm{WTA}",
+          "minimum price accepted to give up an owned item",
+          "dollars"
+        ],
+        [
+          "\\mathrm{WTP}",
+          "maximum price paid to acquire the same item",
+          "dollars"
+        ],
+        [
+          "\\lambda",
+          "loss aversion ratio (~2.25)",
+          "ratio"
+        ]
+      ],
+      "starts": {
+        "years_ago": 50000000
+      },
+      "still": true,
+      "foretells": "Homeowners fight fiercely to guard neighbourhood assets, founders overprice their own firms, and free trials convert because cancelling feels like losing what is already yours.",
+      "sees": {
+        "how_far": "from primate territory holding to housing markets and SaaS trials",
+        "what_ends_it": "experienced market makers treat inventory as fungible cash"
+      },
+      "holds": "Kahneman-Knetsch-Thaler mug markets, residential housing price rigidity, and subscription free-trial lock-in.",
+      "breaks": "For professional dealers holding goods strictly to resell.",
+      "needs": [
+        "loss-aversion"
+      ],
+      "hands_on": [
+        "status-quo-inertia"
+      ],
+      "check": {
+        "question": "In the Cornell mug market, what was the ratio of sellers' median asking price to buyers' median price?",
+        "measured": 2.28,
+        "error": 0.25,
+        "unit": "ratio",
+        "basis": "study",
+        "fitted": false,
+        "source": "Kahneman, Knetsch and Thaler 1990, Journal of Political Economy",
+        "url": "https://doi.org/10.1086/261737",
+        "read": "2026-12-30",
+        "note": "Loss aversion lambda = 2.25 predicts WTA/WTP = 2.25; Kahneman, Knetsch and Thaler observed median seller ask $7.12 vs buyer bid $3.12 (ratio 2.28)."
+      },
+      "sources": [
+        {
+          "what": "Experimental tests of the endowment effect (mug ratio 2.28)",
+          "source": "Kahneman, Knetsch and Thaler 1990, JPE",
+          "url": "https://doi.org/10.1086/261737"
+        },
+        {
+          "what": "Review of WTA/WTP ratios across goods",
+          "source": "Tuncel and Hammitt 2014, JEEM",
+          "url": "https://doi.org/10.1016/j.jeem.2014.06.001"
+        }
+      ]
     }
   ]
 }

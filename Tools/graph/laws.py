@@ -206,6 +206,12 @@ STANDS_ON = {
     "forgetting": {"reward-learning": "New learning changes the same links and blurs the old.", "entropy": "Traces blur."},
     "synapse-wiring": {"neuron-count": "More nerve cells mean more links to wire.", "brain-energy": "Every extra synapse costs metabolic energy.", "life-history-pace": "Denser wiring stretches childhood maturation."},
     "present-bias": {"reward-learning": "Immediate surprise drives learning hardest.", "forgetting": "Distant rewards fade in working memory."},
+    "loss-aversion": {"signal-detection": "Missing a threat kills faster than missing a bonus.", "reward-learning": "Pain updates behaviour harder than equal pleasure."},
+    "hormone-state-switch": {"homeostasis": "Chemical signals shift set points when stakes change.", "reward-learning": "Dopamine and stress chemicals tune learning gain."},
+    "anchoring-pull": {"cue-combination": "First numbers act as a strong initial prior.", "forgetting": "Adjustment stops early under working-memory limits."},
+    "availability-bias": {"forgetting": "Rare dull events fade while vivid ones stay.", "hormone-state-switch": "Adrenaline and cortisol burn threats into memory.", "signal-detection": "Better to over-fear a predator than miss one."},
+    "sunk-cost-trap": {"loss-aversion": "Quitting seals a felt loss that hurts twice.", "reward-learning": "Past effort biases minds to justify prior bets."},
+    "endowment-gap": {"loss-aversion": "Giving up what is yours feels like a loss."},
 
     # ---- kin, queens and drones
     "hamilton": {"selection-step": "A gene counts its copies."},
@@ -232,6 +238,12 @@ STANDS_ON = {
     "reputation": {"reciprocity": "Help goes to those who help, now seen by others.", "circles-of-friends": "News runs along ties."},
     "gossip-ostracism": {"circles-of-friends": "Dunbar bands of 150 track who keeps the rules.", "reputation": "Gossip spreads who can be trusted.", "safety-in-numbers": "Exile from the band meant exposure and death."},
     "story-shield": {"reputation": "Witnesses punish overt selfishness.", "gossip-ostracism": "Fear of exile forces noble cover stories.", "signalling": "Believing the cover makes the signal convincing."},
+    "in-group-bias": {"hamilton": "Kin favouritism extends to shared tribal badges.", "circles-of-friends": "Dunbar bands of 150 define trusted insiders.", "hormone-state-switch": "Oxytocin boosts insider trust and outsider wariness."},
+    "confirmation-filter": {"in-group-bias": "Minds defend their tribe's shared claims first.", "story-shield": "Friendly proof protects self-deceptive cover stories.", "reputation": "Winning arguments raises standing inside the band."},
+    "halo-spillover": {"rank-two-ways": "Visible beauty or status broadcasts general quality.", "cue-combination": "One strong cue pulls uncertain ratings along.", "signalling": "Hard-to-fake beauty or rank reads as fitness."},
+    "story-simulation": {"hormone-state-switch": "Dopamine and endorphins reward rehearsed survival plots.", "gossip-ostracism": "Stories transmit village gossip and hierarchy rules.", "availability-bias": "Vivid bear-attack and mate plots stick in memory."},
+    "status-quo-inertia": {"endowment-gap": "The current default already feels owned.", "sunk-cost-trap": "Past commitment resists switching away.", "gossip-ostracism": "Failed change draws sharper tribal blame than staying."},
+    "fundamental-blame": {"gossip-ostracism": "Tribes flag bad character fast to avoid defectors.", "story-shield": "Actors excuse their own errors as bad luck.", "reputation": "Character tags compress gossip across 150 people."},
     "tribal-copying": {"cue-combination": "When unsure, what others do counts as evidence.", "reward-learning": "Agreeing has paid off before, and standing out has cost.", "gossip-ostracism": "Fear of village exile enforces conformity."},
     "culture-size": {"what-is-copied": "A skill known to many is seldom lost altogether.", "tribal-copying": "Skill is copied.", "forgetting": "Skills fade when nobody uses or teaches them."},
     "group-against-group": {"price-equation": "Groups leave copies too.", "tribal-copying": "Copying keeps a group alike and different from its neighbours."},
@@ -304,6 +316,9 @@ STANDS_ON = {
     "power-shares": {"growth-fade": "Growth leads shrink, so shares shift ever more slowly.", "people-by-age": "Tomorrow's workers can already be counted."},
     "crowd-forecast": {"watch-enough": "Errors cancel in the many.", "tribal-copying": "Forecasters copy each other, so some errors are shared."},
     "tail-overweight": {"signal-detection": "Missing a jackpot feels costlier than small losses.", "present-bias": "Impatience pulls toward overnight windfalls.", "watch-enough": "Rare lucky winners stand out in small samples."},
+    "framing-flip": {"loss-aversion": "Losses trigger risk-seeking while gains favour safety.", "anchoring-pull": "The wording sets the reference point."},
+    "overconfidence-gap": {"confirmation-filter": "Minds collect confirming wins and forget misses.", "story-shield": "Self-deception makes projected confidence believable.", "rank-two-ways": "Confident display wins standing in the group."},
+    "survivorship-blind": {"watch-enough": "Truncated samples hide the silent graveyard below.", "tail-overweight": "Visible winners dominate felt odds."},
 
     # ---- machines that think
     "landauer": {"entropy": "To wipe is to lose a way."},

@@ -1,0 +1,273 @@
+"""Writes the graph of causes for the app: Assets/Resources/Data/graph/graph.json.
+
+    python3 Tools/graph/export.py            works everything out and writes it (about half a minute)
+    python3 Tools/graph/export.py --check    says whether the file is what would be written
+
+What stands in it:
+    laws      246 laws of the book and the one open step between matter and life (laws.py), sixteen more rules (rules.py)
+    players   a person, an organisation, a swarm, a state; ten wants and fears each; eight things each that can get better or worse
+    causes    some 550 causes at their level, each between the wants and fears it works through and the outcome it lifts or lowers
+    named     44 firms and 29 states between getting smaller and getting bigger: now, 2027, 2029
+    goods     fifteen streams of what swarms buy, with the throat of each
+
+The size of a body is what rests on it. Every law counts one, every want or fear one, a kind of player four, a cause among people a
+fifth; each hands its count down to what it stands on, in equal parts. So a law is large because much stands on it, near or far, and
+not because somebody finds it important. `size` is the radius that goes with that count: the disc on the screen grows with the count.
+"""
+import collections
+import hashlib
+import json
+import math
+import pathlib
+import sys
+
+import numpy as np
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path[:0] = [str(HERE), str(ROOT / "Tools")]
+import causes  # noqa: E402
+import judge  # noqa: E402
+import laws as own  # noqa: E402
+import layout  # noqa: E402
+import named  # noqa: E402
+import players  # noqa: E402
+import pushes  # noqa: E402
+import rules  # noqa: E402
+import streams  # noqa: E402
+
+OUT = ROOT / "Assets/Resources/Data/graph/graph.json"
+MOMENTS = ROOT / "Assets/Resources/Data/causes.json"
+TIER = {"matter": 0, "life": 1, "mind": 2}
+CAUSE, PLAYER = 0.2, 4.0
+# since when a rule that is not in the book of laws has been at work (years ago)
+SINCE = {"many-judges": 2500, "vote-each-step": 1, "talk-overhead": 10000, "agents-help-or-hurt": 1, "agent-contagion": 2, "critical-middleman": 5000,
+         "two-sellers-cost": 5000, "entry-cuts-toll": 5000, "price-scatter": 5000, "learning-prices": 5, "pay-the-checker": 500, "good-name-premium": 5000,
+         "two-sided-price": 700, "bet-a-fraction": 5000, "pay-for-certainty": 680, "queue-patience": 5000}
+GROUPS = [
+    ("person", "People", "What lifts and lowers a single life."),
+    ("firm", "Organisations", "What makes firms and other organisations grow or shrink."),
+    ("swarm", "Swarms", "What keeps a swarm of agents running, and what stops it."),
+    ("state", "States", "What holds a state up, and what brings it down."),
+    ("names", "By name", "44 large firms and 29 states, between getting smaller and getting bigger."),
+    ("streams", "Streams", "What swarms buy from others, and where each stream gets narrow."),
+]
+
+
+def r3(p):
+    return [round(float(x), 3) for x in p]
+
+
+def graph():
+    """nodes {id: dict}, links [(below, above, kind, why, part, sign)] without places"""
+    B, nodes, links = judge.book(), {}, []
+    moments = {m["id"]: m["yearsAgo"] for m in json.loads(MOMENTS.read_text(encoding="utf-8"))["nodes"]}
+    stands = {**own.STANDS_ON}
+    for i in own.order():
+        if i in B:
+            b = B[i]
+            nodes[i] = {"id": i, "kind": "law", "level": "", "tier": TIER[b["tier"]], "name": b["name"], "says": b["says"], "ago": b.get("ago") if b.get("ago") is not None else -1}
+        else:
+            o = own.OPEN[i]
+            nodes[i] = {"id": i, "kind": "open", "level": "", "tier": TIER[o["tier"]], "name": o["name"], "says": o["says"], "title": o.get("title", ""), "ago": o.get("ago", 4000000000)}
+    for i, r in rules.RULES.items():
+        nodes[i] = {"id": i, "kind": "rule", "level": "", "tier": 2, "ago": SINCE[i], **{k: r[k] for k in ("name", "says", "title", "who", "line", "said", "measured", "breaks", "source", "url")},
+                    "signs": [{"sign": a, "means": b} for a, b in r["signs"]], "grade": r["grade"]}
+        stands[i] = r["on"]
+    for child, on in stands.items():
+        links += [(p, child, "stands", why, 1.0, 1) for p, why in on.items()]
+    name = lambda x, level: x if ":" in x or x in nodes else f"{level}:{x}"
+    for level, p in players.PLAYERS.items():
+        ago = 0 if p["moment"] == "now" else moments[p["moment"]]
+        nodes[level] = {"id": level, "kind": "player", "level": level, "tier": 2, "ago": ago, **{k: p[k] for k in ("name", "says", "left", "right", "weights_how")}}
+        for i, title, side, share, says, on, face in players.drives(level):
+            d = f"{level}:{i}"
+            nodes[d] = {"id": d, "kind": "drive", "level": level, "tier": 2, "ago": ago, "name": title, "says": says, "side": 1 if side == "want" else -1, "share": round(share, 3), "faces": f"{level}:{face}"}
+            links += [(x, d, "stands", why, 1.0, 1) for x, why in on.items()]
+            links.append((d, level, "moves", "", round(share, 3), 1 if side == "want" else -1))
+        for i, title, says, feeds, quiets in players.OUTCOMES[level]:
+            o = f"{level}:={i}"
+            nodes[o] = {"id": o, "kind": "outcome", "level": level, "tier": 2, "ago": ago, "name": title, "says": says, "side": 0}
+            links += [(o, f"{level}:{d}", "feeds", "", s, 1) for d, s in feeds.items()] + [(o, f"{level}:{d}", "quiets", "", s, -1) for d, s in quiets.items()]
+    for c in causes.causes()[0]:
+        level, i = c["level"], f"{c['level']}:*{c['id']}"
+        nodes[i] = {"id": i, "kind": "cause", "level": level, "tier": 2, "ago": nodes[level]["ago"], "name": c["name"], "says": c["says"], "side": c["sign"], "strength": c["strength"], "grade": c["grade"],
+                    "acts": c["acts"], "found": c["size"], "how": c["how"], "against": c["against"], "source": c["source"], "url": c["url"], "for": f"{level}:={c['effect']}"}
+        links += [(x, i, "works", why, 1.0, 1) for x, why in zip(c["laws"], c["whys"])]
+        links += [(f"{level}:{d['id']}", i, "through", "", round(d["share"], 2), 1) for d in c["drives"]]
+        links.append((i, f"{level}:={c['effect']}", "acts", "", round(c["strength"] / 3, 2), c["sign"]))
+    links += [(a, b, "push", why, abs(w), 1 if w > 0 else -1) for a, b, w, why in pushes.LINKS]
+    for s in streams.streams():
+        i = f"good:{s['id']}"
+        nodes[i] = {"id": i, "kind": "good", "level": "swarm", "tier": 2, "ago": 0, **{k: s[k] for k in ("name", "says", "few", "open", "giant", "room", "pay", "number", "source", "url")},
+                    "who": [{"name": w["name"], "sells": w["sells"], "price": w["price"], "income": w["income"] if "not found" not in w["income"] else "", "url": w["url"]} for w in s["who"]],
+                    "past": [{"name": q["name"], "text": q["throat"], "since": q["since"] or 0, "broke": q["broke_by"] or "", "url": q["url"]} for q in s["past"]]}
+        links += [(f"swarm:{d}", i, "stream", "", share, 1 if any(d == w[0] and w[2] == "want" for w in players.drives("swarm")) else -1) for d, share in s["push"].items()]
+        links += [(x, i, "works", why, 1.0, 1) for x, why in s["rules"].items()]
+    for kind, rows in (("firm", named.firms()), ("state", named.states())):
+        largest = [max(r["size"][k] for r in rows) for k in range(3)]
+        for r in rows:
+            i = f"name:{r['id']}"
+            nodes[i] = {"id": i, "kind": "named", "level": kind, "tier": 2, "ago": 0, "name": r["name"], "says": "",
+                        "when": [{"at": named.WHEN[k], "growth": round(r["growth"][k], 4), "sold": r["size"][k], "tone": named.tone(r["size"][k], largest[k]), "says": r["said"][k]} for k in range(3)]}
+    lost = [(a, b, k) for a, b, k, *_ in links if a not in nodes or b not in nodes]
+    if lost:
+        sys.exit(f"links to nowhere: {lost[:10]}")
+    return nodes, links
+
+
+UP = ("stands", "works", "through", "moves")            # the kinds of links that mean "cannot do without"
+
+
+def carried(nodes, links):
+    """{id: count that rests on it} and {id: (laws above it, causes above it)}"""
+    below, above = collections.defaultdict(list), collections.defaultdict(list)
+    for a, b, kind, *_ in links:
+        if kind in UP and nodes[b]["kind"] != "good":
+            below[b].append(a)
+            above[a].append(b)
+    order, state = [], {}
+
+    def visit(x):
+        stack = [(x, iter(below[x]))]
+        state[x] = 1
+        while stack:
+            y, it = stack[-1]
+            for z in it:
+                if state.get(z) == 1:
+                    sys.exit(f"a ring: {z} and {y}")
+                if z not in state:
+                    state[z] = 1
+                    stack.append((z, iter(below[z])))
+                    break
+            else:
+                state[y] = 2
+                order.append(y)
+                stack.pop()
+
+    for x in nodes:
+        if x not in state:
+            visit(x)
+    count = {x: {"player": PLAYER, "cause": CAUSE, "outcome": 0.0, "named": 0.0, "good": 0.0}.get(n["kind"], 1.0) for x, n in nodes.items()}
+    reach = {x: set() for x in nodes}
+    for x in reversed(order):
+        for y in below[x]:
+            count[y] += count[x] / len(below[x])
+            reach[y] |= reach[x] | {x}
+    laws = {x for x, n in nodes.items() if n["kind"] in ("law", "rule", "open")}
+    people = {x for x, n in nodes.items() if n["kind"] == "cause"}
+    return count, {x: (len(r & laws), len(r & people)) for x, r in reach.items()}
+
+
+def arc(rows, shape, level, head, when):
+    """The players by name on arcs above their kind: left shrinking, right growing, the crowded ones further out."""
+    flat = 1.15 if shape == "wide" else 0.80
+    out, taken = {}, []
+    for r in sorted(rows, key=lambda r: -r["when"][when]["sold"]):
+        w = r["when"][when]
+        size = r["sizes"][when]
+        turn = math.radians(90 - 78 * named.along(level, w["growth"]))
+        far = 0.95
+        while True:
+            p = np.array([math.cos(turn) * far * flat, math.sin(turn) * far])
+            if all(np.hypot(*(p - q)) > (size + s) * 1.12 + 0.035 for q, s in taken):
+                break
+            far += 0.03
+        taken.append((p, size))
+        out[r["id"]] = (head[0] + p[0], head[1] + p[1], head[2] + 0.12 * math.sin(7 * far))
+    return out
+
+
+def necks(shape, head, goods, place):
+    """The throats: under and beside the head of the swarm, outside its fan, in the order in which their wants and fears stand around it."""
+    turn = lambda i: math.atan2(sum(s * -(place[d][1] - head[1]) for d, s in goods[i].items()), sum(s * (place[d][0] - head[0]) for d, s in goods[i].items()))
+    order = sorted(goods, key=turn)
+    far, flat, first, last = ((3.05, 3.85), 1.12, 2, 122) if shape == "wide" else ((2.75, 3.55), 0.52, 8, 128)
+    out = {}
+    for k, i in enumerate(order):
+        a, r = math.radians(first + (last - first) * k / (len(order) - 1)), far[k % 2]
+        out[i] = (head[0] + r * flat * math.cos(a), head[1] - r * math.sin(a), head[2] - 0.35 + 0.25 * (k % 3 - 1))
+    return out
+
+
+def build():
+    nodes, links = graph()
+    count, above = carried(nodes, links)
+    lawlike = [i for i, n in nodes.items() if n["kind"] in ("law", "rule", "open")]
+    stands = [(a, b) for a, b, kind, *_ in links if kind == "stands" and nodes[a]["kind"] in ("law", "rule", "open") and nodes[b]["kind"] in ("law", "rule", "open")]
+    at, top, size = layout.laws([(i, nodes[i]["tier"], count[i]) for i in lawlike], stands)
+    for i in lawlike:
+        nodes[i].update(size=round(float(size[i]), 4), wide=r3(at["wide"][i]), tall=r3(at["tall"][i]))
+    for i, n in nodes.items():
+        n["count"] = round(count[i], 1)
+        n["laws"], n["people"] = above[i]
+        if n["kind"] == "player":
+            n["size"] = 0.34
+        elif n["kind"] == "drive":
+            n["size"] = round(0.055 + 0.26 * n["share"], 4)
+        elif n["kind"] == "outcome":
+            n["size"] = 0.085
+        elif n["kind"] == "cause":
+            n["size"] = round((0.026 + 0.017 * n["strength"]) * (0.85 if n["grade"] == "weak" else 1), 4)
+        elif n["kind"] == "good":
+            n["size"] = round(0.05 + 0.16 * (1 - n["few"]), 4)     # half the width of the neck
+        elif n["kind"] == "named":
+            most = 797.0 if n["level"] == "firm" else 44555.0
+            n["sizes"] = [round(0.03 + 0.17 * math.sqrt(w["sold"] / most), 4) for w in n["when"]]
+            n["size"] = n["sizes"][0]
+    through = collections.defaultdict(dict)
+    for a, b, kind, why, part, sign in links:
+        if kind == "through":
+            through[b][a] = part
+    for shape in layout.SHAPE:
+        for level in players.PLAYERS:
+            hx, hy, hz = layout.SHAPE[shape][level]
+            head = (hx, top[shape] + hy, hz)
+            nodes[level][shape] = r3(head)
+            drives = [i for i, n in nodes.items() if n["kind"] == "drive" and n["level"] == level]
+            rows = [(i, k % 5, nodes[i]["side"], nodes[i]["size"]) for k, i in enumerate(drives)]
+            outcomes = [i for i, n in nodes.items() if n["kind"] == "outcome" and n["level"] == level]
+            mine = [(i, n["size"], n["side"], n["strength"], through[i], n["for"]) for i, n in nodes.items() if n["kind"] == "cause" and n["level"] == level]
+            opened, shut = layout.crown(shape, head, rows, outcomes, mine)
+            for i in (*drives, *outcomes, *(c[0] for c in mine)):
+                nodes[i][shape], nodes[i][shape + "Open"] = r3(shut[i]), r3(opened[i])
+        for level in ("firm", "state"):
+            rows = [n for n in nodes.values() if n["kind"] == "named" and n["level"] == level]
+            for k in range(3):
+                for i, p in arc(rows, shape, level, nodes[level][shape], k).items():
+                    nodes[i]["when"][k][shape] = r3(p)
+        push = {i: {a: part for a, b, kind, why, part, sign in links if kind == "stream" and b == i} for i, n in nodes.items() if n["kind"] == "good"}
+        for i, p in necks(shape, nodes["swarm"][shape], push, {d: nodes[d][shape + "Open"] for d in nodes if d.startswith("swarm:") and nodes[d]["kind"] == "drive"}).items():
+            nodes[i][shape] = r3(p)
+    result = json.loads((HERE / "test/result2.json").read_text(encoding="utf-8"))
+    book = {"note": "Written by Tools/graph/export.py. What rests on what: laws below, players above. Do not edit by hand.",
+            "made": "2026-12-30",
+            "top": {s: round(top[s], 3) for s in top},
+            "groups": [{"id": a, "name": b, "says": c, "many": sum(1 for n in nodes.values() if (n["kind"] == "cause" and n["level"] == a) or (a == "names" and n["kind"] == "named") or (a == "streams" and n["kind"] == "good"))} for a, b, c in GROUPS],
+            "tested": {"links": round(result["both"][0], 2), "news": round(result["good news, bad news"]["both"][0], 2), "shocks": result["both"][2],
+                       "says": "Tried on 71 past shocks: the links foretold the direction no better than knowing whether the news was good or bad (71 against 70 of 100). They show ways, they are no forecast."},
+            "nodes": list(nodes.values()),
+            "links": [{"from": a, "to": b, "kind": k, **({"why": why} if why else {}), **({"part": part} if part != 1.0 else {}), **({"sign": sign} if sign != 1 else {})} for a, b, k, why, part, sign in links]}
+    return book
+
+
+def written(book):
+    head = json.dumps({k: v for k, v in book.items() if k not in ("nodes", "links")}, ensure_ascii=False)[:-1]
+    rows = lambda key: f'"{key}": [\n' + ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in book[key]) + "\n]"
+    return head + ",\n" + rows("nodes") + ",\n" + rows("links") + "}\n"
+
+
+if __name__ == "__main__":
+    book = build()
+    text = written(book)
+    if sys.argv[1:] == ["--check"]:
+        if not OUT.exists() or OUT.read_text(encoding="utf-8") != text:
+            sys.exit("graph.json is not what would be written: run python3 Tools/graph/export.py")
+        print("graph.json is up to date")
+        sys.exit()
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(text, encoding="utf-8")
+    kinds = collections.Counter(n["kind"] for n in book["nodes"])
+    print(len(book["nodes"]), "nodes", dict(kinds), "|", len(book["links"]), "links", dict(collections.Counter(l["kind"] for l in book["links"])), "|", len(text) // 1024, "KB |", hashlib.sha256(text.encode()).hexdigest()[:12], "| top", book["top"])
+    for n in sorted((n for n in book["nodes"] if n["kind"] in ("law", "rule", "open")), key=lambda n: -n["count"])[:32]:
+        print(f"  {n['count']:6.1f} r {n['size']:.3f} laws {n['laws']:3} people {n['people']:3} {'RGB'[n['tier']]} {n['id']:22} {n['name']}")

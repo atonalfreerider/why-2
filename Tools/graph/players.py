@@ -81,11 +81,11 @@ PLAYERS = {
         "pairs": [
             {"want": ("budget", "Budget", 0.21, "Money, tokens and chips to run on."),
              "fear": ("run-out", "Running out", 0.21, "The bill grows and the run stops half way."),
-             "want_on": {"price-of-thought": "Thought gets cheaper, so it may do more.", "firm:income": "Its owner pays for what pays back."},
-             "fear_on": {"rebound": "Cheap thought is used up by more of it.", "power-queue": "Chips and power are waited for."}},
+             "want_on": {"price-of-thought": "Thought gets cheaper, so it may do more.", "power-queue": "Chips and power must be there.", "firm:income": "Its owner pays for what pays back."},
+             "fear_on": {"talk-overhead": "Every agent added adds talk.", "rebound": "Cheap thought is used up by more of it."}},
             {"want": ("let-in", "Let in and called", 0.17, "Doors that open, and others who call on it."),
              "fear": ("cut-off", "Cut off", 0.17, "Blocked at the gate, banned by the terms."),
-             "want_on": {"one-for-all": "Doors open to those who speak the standard.", "weak-ties": "It must be known to be called."},
+             "want_on": {"one-for-all": "Doors open to those who speak the standard.", "good-name-premium": "A known name is called first."},
              "fear_on": {"choke-point": "One gate can shut it out.", "firm:moat": "Firms guard their walls."}},
             {"want": ("mandate", "A clear mandate", 0.31, "To know what it may do, and for whom."),
              "fear": ("switched-off", "Switched off", 0.31, "It overstepped, or was hijacked, and is stopped."),
@@ -93,8 +93,8 @@ PLAYERS = {
              "fear_on": {"goodhart": "It chases the measure, not the aim.", "firm:taken-over": "Its owner fears losing control."}},
             {"want": ("truth", "True input", 0.22, "Facts, data and words it can rely on."),
              "fear": ("poisoned", "Poisoned input", 0.22, "A false word at step one spoils all that follow."),
-             "want_on": {"signal-detection": "It must tell a sign from noise.", "crowd-forecast": "Separate sources cancel each other's errors."},
-             "fear_on": {"hidden-knowledge": "The other side knows more.", "weak-link": "One bad step spoils the chain."}},
+             "want_on": {"signal-detection": "It must tell a sign from noise.", "many-judges": "A second view helps if it differs."},
+             "fear_on": {"agent-contagion": "A planted word is passed on.", "weak-link": "One bad step spoils the chain."}},
             {"want": ("run-again", "Run again", 0.09, "Kept, copied, called once more."),
              "fear": ("thrown-away", "Thrown away", 0.09, "Tried once and never opened again."),
              "want_on": {"what-is-copied": "Only what is copied lasts.", "task-length": "Longer work succeeds each year."},
@@ -159,7 +159,7 @@ OUTCOMES = {
         ("access", "Access", "Doors, tools and buyers it can reach.", {"let-in": 1.0}, {"cut-off": 1.0}),
         ("mandate", "Permission", "It is trusted to act.", {"mandate": 1.0}, {"switched-off": 1.0}),
         ("truth", "Right answers", "What it takes in and gives out is true.", {"truth": 1.0}, {"poisoned": 1.0}),
-        ("reuse", "Used again", "It is kept, copied and called again.", {"run-again": 1.0}, {"thrown-away": 1.0}),
+        ("reuse", "Called and kept", "Others choose it, call it again, copy it.", {"run-again": 1.0}, {"thrown-away": 1.0}),
         ("done", "The task done", "The work is finished, and right.", {"run-again": 0.5, "budget": 0.5}, {"thrown-away": 0.5, "run-out": 0.5}),
         ("name", "Good name", "Others rely on it.", {"let-in": 0.5, "mandate": 0.5}, {"cut-off": 0.5, "switched-off": 0.5}),
         ("speed", "Speed", "How fast the work gets done.", {"budget": 1.0}, {"run-out": 1.0}),
@@ -190,6 +190,8 @@ def drives(level):
 
 if __name__ == "__main__":
     import laws
+    import rules
+    known = {*laws.STANDS_ON, *rules.RULES}
     bad = []
     for level, p in PLAYERS.items():
         own = {d[0] for d in drives(level)}
@@ -199,7 +201,7 @@ if __name__ == "__main__":
                     low, d = x.split(":")
                     if d not in {q[0] for q in drives(low)}:
                         bad.append((level, i, x))
-                elif x not in laws.STANDS_ON:
+                elif x not in known:
                     bad.append((level, i, x))
                 if len(why.split()) > 10:
                     bad.append((level, i, x, "long"))

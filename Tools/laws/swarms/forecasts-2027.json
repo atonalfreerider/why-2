@@ -1,0 +1,420 @@
+{
+ "made": "2026-12-30",
+ "lines": {
+  "x402-organic-usd": {
+   "name": "x402 organic volume, trailing 30 days",
+   "unit": "USD/30 days",
+   "scale": "log",
+   "rule": "level",
+   "why": "It rose fourfold in five months and fell by a third twice on the way; few sellers make most of it.",
+   "now": 1700000,
+   "of": "2026-11",
+   "url": "https://x402stats.io/reports/2026-12",
+   "then": [
+    {
+     "at": "2027-06-30",
+     "middle": 1077507.5154958884,
+     "low": 336721.09859246475,
+     "high": 3367210.9859246514,
+     "rule": 725639.0287188247,
+     "word": 1600000.0,
+     "what": "x402stats, report of July 2027, thirty days to the end of June"
+    },
+    {
+     "at": "2027-11-30",
+     "middle": 1263489.5580025236,
+     "low": 287156.717727846,
+     "high": 5168820.919101222,
+     "rule": 725639.0287188247,
+     "word": 2200000.0,
+     "what": "x402stats, report of December 2027"
+    }
+   ]
+  },
+  "x402-organic-sellers": {
+   "name": "x402 sellers that really earn",
+   "unit": "sellers",
+   "scale": "log",
+   "rule": "level",
+   "why": "The number of those who really earn has not grown for half a year.",
+   "now": 88,
+   "of": "2026-11",
+   "url": "https://x402stats.io/reports/2026-12",
+   "then": [
+    {
+     "at": "2027-06-30",
+     "middle": 95.9137972644475,
+     "low": 57.548278358668455,
+     "high": 191.82759452889485,
+     "rule": 91.9945650568554,
+     "word": 100,
+     "what": "x402stats, report of July 2027"
+    },
+    {
+     "at": "2027-11-30",
+     "middle": 105.0683006754304,
+     "low": 48.15630447623895,
+     "high": 288.93782685743355,
+     "rule": 91.9945650568554,
+     "word": 120,
+     "what": "x402stats, report of December 2027"
+    }
+   ]
+  },
+  "mcp-registry-servers": {
+   "name": "Servers in the official MCP registry",
+   "unit": "servers",
+   "scale": "log",
+   "rule": "fades",
+   "why": "About a thousand new ones a day in December. Whoever keeps the list may begin to clear it.",
+   "now": 98033,
+   "of": "2026-12-18",
+   "url": "https://tray.ai/blog/mcp-statistics-2027/",
+   "then": [
+    {
+     "at": "2027-06-30",
+     "middle": 399673.6743337188,
+     "low": 214110.89696449225,
+     "high": 785073.2888698054,
+     "rule": 570496.5926979128,
+     "word": 280000.0,
+     "what": "entries of the official MCP registry"
+    },
+    {
+     "at": "2027-11-30",
+     "middle": 834200.6256014332,
+     "low": 352218.0419206051,
+     "high": 2224535.00160382,
+     "rule": 1546423.74167516,
+     "word": 450000.0,
+     "what": "the same"
+    }
+   ]
+  },
+  "mcp-npm-downloads": {
+   "name": "MCP TypeScript SDK downloads (npm)",
+   "unit": "downloads/month",
+   "scale": "log",
+   "rule": "fades",
+   "why": "Machines fetch it again at every build; it grew elevenfold in a year and by two fifths in the last two months.",
+   "now": 378566920,
+   "of": "2026-11",
+   "url": "https://tray.ai/blog/mcp-statistics-2027/",
+   "then": [
+    {
+     "at": "2027-05-31",
+     "middle": 928804275.7478343,
+     "low": 571571861.9986666,
+     "high": 1607545861.871252,
+     "rule": 1105996644.4198196,
+     "word": 780000000.0,
+     "what": "npm, @modelcontextprotocol/sdk, the month of May 2027"
+    },
+    {
+     "at": "2027-11-30",
+     "middle": 1663436192.9125314,
+     "low": 798449372.5980173,
+     "high": 3726097072.1240773,
+     "rule": 2213615974.3130803,
+     "word": 1250000000.0,
+     "what": "the same, November 2027"
+    }
+   ]
+  },
+  "openrouter-agentic-token-share": {
+   "name": "Share of OpenRouter tokens sent by agent-like keys",
+   "unit": "percent",
+   "scale": "share",
+   "rule": "fades",
+   "why": "What is left are people who chat, and they do not vanish.",
+   "now": 79,
+   "of": "2026-11",
+   "url": "https://openrouter.ai/state-of-ai",
+   "then": [
+    {
+     "at": "2027-06-30",
+     "middle": 90.8347428197978,
+     "low": 83.99200235192623,
+     "high": 95.26358848548544,
+     "rule": 94.54551290127134,
+     "word": 85,
+     "what": "OpenRouter, share of tokens sent by agent-like keys, or the next State of AI"
+    },
+    {
+     "at": "2027-11-30",
+     "middle": 94.15865799237046,
+     "low": 86.83219660424943,
+     "high": 97.66157248465139,
+     "rule": 97.2551489719846,
+     "word": 88,
+     "what": "the same"
+    }
+   ]
+  },
+  "cloudflare-bot-html-share": {
+   "name": "Share of web page requests made by bots (Cloudflare)",
+   "unit": "percent",
+   "scale": "share",
+   "rule": "fades",
+   "why": "Agents open far more pages than people for the same question.",
+   "now": 60,
+   "of": "2026-11",
+   "url": "https://blog.cloudflare.com/radar-2026-year-in-review/",
+   "then": [
+    {
+     "at": "2027-12-31",
+     "middle": 65.83410881430105,
+     "low": 58.821264160738124,
+     "high": 73.85768114222938,
+     "rule": 65.66782926183066,
+     "word": 66,
+     "what": "Cloudflare, review of the year 2027"
+    }
+   ]
+  },
+  "adyen-agentic-share": {
+   "name": "Share of Adyen online payments that were agentic",
+   "unit": "percent of transactions",
+   "scale": "share",
+   "rule": null,
+   "why": "Under 0.5 in 2026. Shops, not machines, are slow here; there is no second point for a rule.",
+   "now": 0.5,
+   "of": "2026-11",
+   "url": "https://www.adyen.com/knowledge-hub/agentic-commerce-incentives-drive-outcomes",
+   "then": [
+    {
+     "at": "2027-11-30",
+     "middle": 0.8,
+     "low": 0.19999999999999998,
+     "high": 3.0,
+     "rule": null,
+     "word": 0.8,
+     "what": "Adyen, online payments of the Black Friday weekend 2027"
+    }
+   ]
+  },
+  "adobe-ai-traffic-growth": {
+   "name": "Growth of AI-sent visits to US shops, year on year",
+   "unit": "percent",
+   "scale": "growth",
+   "rule": "fades",
+   "why": "693, 393, 91: it falls as the base grows.",
+   "now": 91,
+   "of": "2026-11",
+   "url": "https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record",
+   "then": [
+    {
+     "at": "2027-11-30",
+     "middle": 45.708477154065655,
+     "low": 12.806562957986301,
+     "high": 106.81203208964156,
+     "rule": 36.97393751327014,
+     "word": 55,
+     "what": "Adobe, Cyber Monday 2027 against 2026"
+    }
+   ]
+  },
+  "salesforce-cyberweek-ai-share": {
+   "name": "Share of world online Cyber Week sales that AI or agents touched",
+   "unit": "percent",
+   "scale": "share",
+   "rule": "fades",
+   "why": "From 19.9 to 22.0 in a year: slow.",
+   "now": 22.0,
+   "of": "2026-12",
+   "url": "https://www.salesforce.com/news/press-releases/2026/12/03/cyber-week-results-2026/",
+   "then": [
+    {
+     "at": "2027-12-05",
+     "middle": 24.282714112199415,
+     "low": 21.344292483082363,
+     "high": 30.17983772856347,
+     "rule": 23.579537972984433,
+     "word": 25,
+     "what": "Salesforce, Cyber Week 2027"
+    }
+   ]
+  },
+  "kpmg-agents-building": {
+   "name": "Large US firms building, deploying or developing agents",
+   "unit": "percent",
+   "scale": "share",
+   "rule": "fades",
+   "why": "Asked of about 300 leaders of large American firms; such answers swing by five.",
+   "now": 62,
+   "of": "2026-08",
+   "url": "https://kpmg.com/us/en/media/news/q3-ai-pulse-2026.html",
+   "then": [
+    {
+     "at": "2027-06-30",
+     "middle": 70,
+     "low": 59.0,
+     "high": 80.0,
+     "rule": null,
+     "word": 70,
+     "what": "KPMG AI Pulse, second quarter 2027"
+    }
+   ]
+  },
+  "salesforce-awu": {
+   "name": "Tasks done by Salesforce agents to date",
+   "unit": "billion 'agentic work units'",
+   "scale": "log",
+   "rule": "fades",
+   "why": "It more than doubled in the last quarter; the firm counts it itself.",
+   "now": 15.2,
+   "of": "2026-10",
+   "url": "https://www.salesforce.com/news/press-releases/2026/12/02/fy27-q3-earnings/",
+   "then": [
+    {
+     "at": "2027-04-30",
+     "middle": 38.44297940387069,
+     "low": 25.228205233790142,
+     "high": 60.06715531854795,
+     "rule": 46.18320829520079,
+     "word": 32,
+     "what": "Salesforce, agentic work units to date, quarter to April 2027, billion"
+    }
+   ]
+  }
+ },
+ "questions": {
+  "sellers-200": {
+   "text": "At least 200 sellers really earn over the payment protocol x402 in thirty days.",
+   "by": "2027-11-30",
+   "settles": "x402stats, any monthly report of 2027, organic sellers",
+   "chance": 0.22
+  },
+  "organic-5m": {
+   "text": "Real sales over x402 pass 5 million dollars in thirty days.",
+   "by": "2027-11-30",
+   "settles": "x402stats, any monthly report of 2027",
+   "chance": 0.2
+  },
+  "agents-100k": {
+   "text": "An outside study puts what agents themselves spend over x402 above 100,000 dollars a month.",
+   "by": "2027-12-31",
+   "settles": "TRM Labs or another firm that checks chains and does not sell to agents",
+   "chance": 0.35
+  },
+  "cards-count": {
+   "text": "Visa or Mastercard prints a number of payments made by agents in a quarter or a month.",
+   "by": "2027-12-31",
+   "settles": "their reports or press pages; a word such as 'hundreds' does not count",
+   "chance": 0.4
+  },
+  "public-score": {
+   "text": "A large platform shows anybody a score or a record of how well a seller to agents has delivered.",
+   "by": "2027-12-31",
+   "settles": "any of the twelve firms of part 4 of PLAN.md; stars given by people for apps do not count",
+   "chance": 0.35
+  },
+  "registry-use": {
+   "text": "The official MCP registry shows beside each server how often it is used or how well it works.",
+   "by": "2027-12-31",
+   "settles": "registry.modelcontextprotocol.io",
+   "chance": 0.25
+  },
+  "directory-charge": {
+   "text": "Anthropic or OpenAI lets any maker charge for a connector or app through its own bill.",
+   "by": "2027-12-31",
+   "settles": "their pages for makers; pilots with chosen partners do not count",
+   "chance": 0.5
+  },
+  "insurer-pays": {
+   "text": "A newspaper or an insurer reports a payment for a loss that an AI agent caused, by name of the insurer.",
+   "by": "2027-12-31",
+   "settles": "any paper of record or the insurer itself",
+   "chance": 0.35
+  },
+  "court-agent": {
+   "text": "A court of appeal in America or England decides whether a purchase or promise made by an AI agent binds its owner.",
+   "by": "2027-12-31",
+   "settles": "the judgement itself",
+   "chance": 0.2
+  },
+  "cancelled-40": {
+   "text": "Gartner, or another house with a counted survey, reports that at least 40 of 100 agent projects have been stopped.",
+   "by": "2027-12-31",
+   "settles": "a counted survey, not a forecast",
+   "chance": 0.3
+  }
+ },
+ "giants": {
+  "facts": {
+   "stream": "Facts and search",
+   "by": "2028-12-30",
+   "chance": 0.9
+  },
+  "fresh": {
+   "stream": "Fresh data",
+   "by": "2028-12-30",
+   "chance": 0.6
+  },
+  "private": {
+   "stream": "Data nobody else has",
+   "by": "2028-12-30",
+   "chance": 0.55
+  },
+  "compute": {
+   "stream": "Chips and models",
+   "by": "2028-12-30",
+   "chance": 0.85
+  },
+  "memory": {
+   "stream": "Memory",
+   "by": "2028-12-30",
+   "chance": 0.95
+  },
+  "tools": {
+   "stream": "Tools and actions",
+   "by": "2028-12-30",
+   "chance": 0.75
+  },
+  "access": {
+   "stream": "Being let in",
+   "by": "2028-12-30",
+   "chance": 0.75
+  },
+  "payment": {
+   "stream": "Paying",
+   "by": "2028-12-30",
+   "chance": 0.95
+  },
+  "checking": {
+   "stream": "Checking and tests",
+   "by": "2028-12-30",
+   "chance": 0.45
+  },
+  "reputation": {
+   "stream": "Who can be trusted",
+   "by": "2028-12-30",
+   "chance": 0.5
+  },
+  "guarantee": {
+   "stream": "A guarantee",
+   "by": "2028-12-30",
+   "chance": 0.45
+  },
+  "hands": {
+   "stream": "Hands, eyes and a voice",
+   "by": "2028-12-30",
+   "chance": 0.25
+  },
+  "signature": {
+   "stream": "A person who answers for it",
+   "by": "2028-12-30",
+   "chance": 0.4
+  },
+  "disputes": {
+   "stream": "Settling a quarrel",
+   "by": "2028-12-30",
+   "chance": 0.55
+  },
+  "found": {
+   "stream": "Being found",
+   "by": "2028-12-30",
+   "chance": 0.75
+  }
+ }
+}

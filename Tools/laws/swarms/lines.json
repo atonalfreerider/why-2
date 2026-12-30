@@ -1,0 +1,349 @@
+{
+ "note": "Lines about swarms of agents as the research of 30 December 2026 found them. basis: measured, derived, reported, claimed.",
+ "lines": {
+  "x402-organic-usd": {
+   "name": "x402 organic volume, trailing 30 days",
+   "unit": "USD/30 days",
+   "says": "Money to sellers that pass a filter against self-dealing and dust.",
+   "points": [
+    {
+     "day": "2026-06",
+     "value": 428000,
+     "basis": "measured",
+     "source": "x402stats",
+     "url": "https://x402stats.io/reports/2026-07"
+    },
+    {
+     "day": "2026-07",
+     "value": 503000,
+     "basis": "measured",
+     "source": "x402stats",
+     "url": "https://x402stats.io/reports/2026-08"
+    },
+    {
+     "day": "2026-08",
+     "value": 1200000,
+     "basis": "measured",
+     "source": "x402stats",
+     "url": "https://x402stats.io/reports/2026-09"
+    },
+    {
+     "day": "2026-09",
+     "value": 793000,
+     "basis": "measured",
+     "source": "x402stats",
+     "url": "https://x402stats.io/reports/2026-10"
+    },
+    {
+     "day": "2026-10",
+     "value": 664000,
+     "basis": "measured",
+     "source": "x402stats",
+     "url": "https://x402stats.io/reports/2026-11"
+    },
+    {
+     "day": "2026-11",
+     "value": 1700000,
+     "basis": "measured",
+     "source": "x402stats",
+     "url": "https://x402stats.io/reports/2026-12"
+    }
+   ]
+  },
+  "x402-organic-sellers": {
+   "name": "x402 sellers that really earn",
+   "unit": "sellers",
+   "says": "Number of seller wallets that pass the organic filter in 30 days.",
+   "points": [
+    {
+     "day": "2026-06",
+     "value": 173,
+     "basis": "measured",
+     "source": "x402stats",
+     "url": "https://x402stats.io/reports/2026-07"
+    },
+    {
+     "day": "2026-07",
+     "value": 124,
+     "basis": "measured",
+     "source": "x402stats",
+     "url": "https://x402stats.io/reports/2026-08"
+    },
+    {
+     "day": "2026-08",
+     "value": 78,
+     "basis": "measured",
+     "source": "x402stats",
+     "url": "https://x402stats.io/reports/2026-09"
+    },
+    {
+     "day": "2026-09",
+     "value": 91,
+     "basis": "measured",
+     "source": "x402stats",
+     "url": "https://x402stats.io/reports/2026-10"
+    },
+    {
+     "day": "2026-10",
+     "value": 93,
+     "basis": "measured",
+     "source": "x402stats",
+     "url": "https://x402stats.io/reports/2026-11"
+    },
+    {
+     "day": "2026-11",
+     "value": 88,
+     "basis": "measured",
+     "source": "x402stats",
+     "url": "https://x402stats.io/reports/2026-12"
+    }
+   ]
+  },
+  "mcp-registry-servers": {
+   "name": "Servers in the official MCP registry",
+   "unit": "servers",
+   "says": "The official list of tool servers grew about fourfold from August to December 2026.",
+   "points": [
+    {
+     "day": "2026-08-15",
+     "value": 25250,
+     "basis": "derived",
+     "source": "Stingrai: names first seen up to August",
+     "url": "https://www.stingrai.io/blog/mcp-server-registry-census-2026"
+    },
+    {
+     "day": "2026-10-31",
+     "value": 53541,
+     "basis": "measured",
+     "source": "Apideck, by API, 31 October",
+     "url": "https://www.apideck.com/blog/mcp-server-directories"
+    },
+    {
+     "day": "2026-12-09",
+     "value": 86956,
+     "basis": "measured",
+     "source": "Stingrai census, 9 December",
+     "url": "https://www.stingrai.io/blog/mcp-server-registry-census-2026"
+    },
+    {
+     "day": "2026-12-18",
+     "value": 98033,
+     "basis": "measured",
+     "source": "Tray, 18 December",
+     "url": "https://tray.ai/blog/mcp-statistics-2027/"
+    }
+   ]
+  },
+  "mcp-npm-downloads": {
+   "name": "MCP TypeScript SDK downloads (npm)",
+   "unit": "downloads/month",
+   "says": "Monthly npm downloads of the main MCP package rose about elevenfold in the year to November 2026.",
+   "points": [
+    {
+     "day": "2025-06",
+     "value": 16837593,
+     "basis": "measured",
+     "source": "npm API via Tray",
+     "url": "https://tray.ai/blog/mcp-statistics-2027/"
+    },
+    {
+     "day": "2025-11",
+     "value": 35008987,
+     "basis": "measured",
+     "source": "npm API via Tray",
+     "url": "https://tray.ai/blog/mcp-statistics-2027/"
+    },
+    {
+     "day": "2026-03",
+     "value": 141911796,
+     "basis": "measured",
+     "source": "npm API via Tray",
+     "url": "https://tray.ai/blog/mcp-statistics-2027/"
+    },
+    {
+     "day": "2026-07",
+     "value": 202755593,
+     "basis": "measured",
+     "source": "npm API via Tray",
+     "url": "https://tray.ai/blog/mcp-statistics-2027/"
+    },
+    {
+     "day": "2026-09",
+     "value": 269930250,
+     "basis": "measured",
+     "source": "npm API via Tray",
+     "url": "https://tray.ai/blog/mcp-statistics-2027/"
+    },
+    {
+     "day": "2026-11",
+     "value": 378566920,
+     "basis": "measured",
+     "source": "npm API via Tray",
+     "url": "https://tray.ai/blog/mcp-statistics-2027/"
+    }
+   ]
+  },
+  "openrouter-agentic-token-share": {
+   "name": "Share of OpenRouter tokens sent by agent-like keys",
+   "unit": "percent",
+   "says": "Agent-like use went from one token in five to four in five within a year.",
+   "points": [
+    {
+     "day": "2025-12",
+     "value": 19,
+     "basis": "measured",
+     "source": "OpenRouter State of AI 2026",
+     "url": "https://openrouter.ai/state-of-ai"
+    },
+    {
+     "day": "2026-11",
+     "value": 79,
+     "basis": "measured",
+     "source": "OpenRouter State of AI 2026",
+     "url": "https://openrouter.ai/state-of-ai"
+    }
+   ]
+  },
+  "cloudflare-bot-html-share": {
+   "name": "Share of web page requests made by bots (Cloudflare)",
+   "unit": "percent",
+   "says": "Bots made about 60 in 100 page requests on Cloudflare in 2026.",
+   "points": [
+    {
+     "day": "2025-12",
+     "value": 53,
+     "basis": "derived",
+     "source": "Cloudflare 2025 review, 100 minus 47% human on 2 December",
+     "url": "https://blog.cloudflare.com/radar-2025-year-in-review/"
+    },
+    {
+     "day": "2026-11",
+     "value": 60,
+     "basis": "measured",
+     "source": "Cloudflare 2026 review",
+     "url": "https://blog.cloudflare.com/radar-2026-year-in-review/"
+    }
+   ]
+  },
+  "adyen-agentic-share": {
+   "name": "Share of Adyen online payments that were agentic",
+   "unit": "percent of transactions",
+   "says": "Over the 2026 Black Friday weekend, under 1 in 200 Adyen online payments was agentic.",
+   "points": [
+    {
+     "day": "2026-11",
+     "value": 0.5,
+     "basis": "measured",
+     "source": "Adyen, upper bound",
+     "url": "https://www.adyen.com/knowledge-hub/agentic-commerce-incentives-drive-outcomes",
+     "note": "\"under 0.5\": an upper bound"
+    }
+   ]
+  },
+  "adobe-ai-traffic-growth": {
+   "name": "Growth of AI-sent visits to US shops, year on year",
+   "unit": "percent",
+   "says": "Visits sent by AI to US shops still grow, but far more slowly than in 2025.",
+   "points": [
+    {
+     "day": "2025-12",
+     "value": 693.4,
+     "basis": "measured",
+     "source": "Adobe, November to December 2025",
+     "url": "https://news.adobe.com/news/2026/01/adobe-holiday-shopping-season"
+    },
+    {
+     "day": "2026-03",
+     "value": 393,
+     "basis": "measured",
+     "source": "Adobe, first quarter, via TechCrunch",
+     "url": "https://techcrunch.com/2026/04/16/ai-traffic-to-us-retailers-rose-393-in-q1-and-its-boosting-their-revenue-too/"
+    },
+    {
+     "day": "2026-11",
+     "value": 91,
+     "basis": "measured",
+     "source": "Adobe, Cyber Monday, 30 November",
+     "url": "https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record"
+    }
+   ]
+  },
+  "salesforce-cyberweek-ai-share": {
+   "name": "Share of world online Cyber Week sales that AI or agents touched",
+   "unit": "percent",
+   "says": "AI or agents had a hand in about one dollar in five, then 22 in 100.",
+   "points": [
+    {
+     "day": "2025-12",
+     "value": 19.9,
+     "basis": "derived",
+     "source": "Salesforce USD 67bn of 336.6bn",
+     "url": "https://www.salesforce.com/news/press-releases/2025/12/05/cyber-week-ai-agents-sales/"
+    },
+    {
+     "day": "2026-12",
+     "value": 22.0,
+     "basis": "derived",
+     "source": "Salesforce USD 77.5bn of 352.4bn",
+     "url": "https://www.salesforce.com/news/press-releases/2026/12/03/cyber-week-results-2026/"
+    }
+   ]
+  },
+  "kpmg-agents-building": {
+   "name": "Large US firms building, deploying or developing agents",
+   "unit": "percent",
+   "says": "In the third quarter of 2026, 62 in 100 large US firms were building or running agents.",
+   "points": [
+    {
+     "day": "2026-06",
+     "value": 53,
+     "basis": "measured",
+     "source": "KPMG Q2 2026, as stated in Q3 release",
+     "url": "https://kpmg.com/us/en/media/news/q3-ai-pulse-2026.html"
+    },
+    {
+     "day": "2026-08",
+     "value": 62,
+     "basis": "measured",
+     "source": "KPMG Q3 2026, 314 leaders",
+     "url": "https://kpmg.com/us/en/media/news/q3-ai-pulse-2026.html"
+    }
+   ]
+  },
+  "salesforce-awu": {
+   "name": "Tasks done by Salesforce agents to date",
+   "unit": "billion 'agentic work units'",
+   "says": "Work units grew from 2.4 to 15.2 billion in nine months.",
+   "points": [
+    {
+     "day": "2026-01",
+     "value": 2.4,
+     "basis": "claimed",
+     "source": "Salesforce Q4 FY26",
+     "url": "https://investor.salesforce.com/news/news-details/2026/Salesforce-Delivers-Record-Fourth-Quarter-Fiscal-2026-Results/"
+    },
+    {
+     "day": "2026-04",
+     "value": 3.8,
+     "basis": "claimed",
+     "source": "Salesforce Q1 FY27",
+     "url": "https://investor.salesforce.com/news/news-details/2026/Salesforce-Delivers-Record-First-Quarter-Fiscal-2027-Results/default.aspx"
+    },
+    {
+     "day": "2026-07",
+     "value": 7.0,
+     "basis": "claimed",
+     "source": "Salesforce Q2 FY27",
+     "url": "https://www.salesforce.com/news/press-releases/2026/09/02/fy27-q2-earnings/"
+    },
+    {
+     "day": "2026-10",
+     "value": 15.2,
+     "basis": "claimed",
+     "source": "Salesforce Q3 FY27",
+     "url": "https://www.salesforce.com/news/press-releases/2026/12/02/fy27-q3-earnings/"
+    }
+   ]
+  }
+ }
+}

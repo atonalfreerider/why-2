@@ -151,7 +151,9 @@ def bring(project):
     """Copies the project into the mirror and keeps both to itself while the caller holds what this gives back."""
     os.makedirs(MIRROR, exist_ok=True)
     os.makedirs(os.path.join(CACHE, "logs"), exist_ok=True)
-    name = os.path.basename(MIRROR.rstrip("/"))
+    folder, name = os.path.split(MIRROR.rstrip("/"))
+    if folder != CACHE:
+        name = f"{os.path.basename(folder)}-{name}"                 # two mirrors that are both called "mirror" are still two
     own = open(os.path.join(CACHE, name + ".lock"), "w")           # sessions in several worktrees may share a mirror: one builds in it at a time
     fcntl.flock(own, fcntl.LOCK_EX)
     while not (turn := slot("build", BUILDS)):                      # and so many on the machine

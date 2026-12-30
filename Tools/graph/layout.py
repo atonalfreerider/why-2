@@ -20,11 +20,12 @@ FOOT = 0.0
 RIBS = (4, 22, 41, 60, 79)      # degrees below the level of the eyes at which the five wants (right) and fears (left) of a player stand
 
 SHAPE = {
-    # each player's head above the topmost law (x, y, z), reach of its fan open and shut, how much broader than high, width of the laws
-    "wide": {"person": (0.0, 2.35, 0.0), "firm": (-4.9, 3.0, 0.0), "swarm": (4.9, 3.0, 0.0), "state": (0.0, 5.0, 0.0),
-             "open": 2.35, "shut": 1.05, "flat": 1.15, "laws": 1.25, "up": 1.0},
+    # each player's head above the topmost law (x, y, z), reach of its fan open and shut, how much broader than high, width of the laws, their depth as a
+    # share of it, how far they are drawn out upwards and, when all is done, to the sides
+    "wide": {"person": (0.0, 2.45, 0.0), "firm": (-6.2, 2.6, 0.0), "swarm": (6.2, 2.6, 0.0), "state": (0.0, 5.0, 0.0),
+             "open": 2.35, "shut": 1.05, "flat": 1.15, "laws": 2.3, "deep": 0.55, "up": 0.84, "side": 1.35},
     "tall": {"person": (0.0, 2.45, 0.0), "firm": (-1.95, 5.1, 0.0), "swarm": (1.95, 5.1, 0.0), "state": (0.0, 7.6, 0.0),
-             "open": 2.2, "shut": 0.95, "flat": 0.82, "laws": 1.0, "up": 1.08},
+             "open": 2.2, "shut": 0.95, "flat": 0.82, "laws": 1.0, "deep": 1.0, "up": 1.08, "side": 1.0},
 }
 
 
@@ -39,9 +40,10 @@ def envelope(share, tier):
     return np.interp(share, [k[0] for k in knots], [k[1] for k in knots])
 
 
-def relax(p, r, ends, pull, want_y, wide, fixed=None, steps=900, seed=1, push=0.10, hold_y=1.0):
+def relax(p, r, ends, pull, want_y, wide, fixed=None, steps=900, seed=1, push=0.10, hold_y=1.0, deep=1.0):
     """The forces. p: places (n,3); r: sizes; ends: (m,2) lower and upper; pull: strength of each link;
-    want_y: the height each body is held at; wide: how far out it may go; fixed: (n,4) x, y, z and strength of a place to keep to."""
+    want_y: the height each body is held at; wide: how far out it may go, deep: the share of that it may go to the front and back;
+    fixed: (n,4) x, y, z and strength of a place to keep to."""
     n = len(p)
     p, v = p.copy(), np.zeros((n, 3))
     a, b = (ends[:, 0], ends[:, 1]) if len(ends) else (np.zeros(0, int), np.zeros(0, int))
@@ -61,7 +63,7 @@ def relax(p, r, ends, pull, want_y, wide, fixed=None, steps=900, seed=1, push=0.
             g = way / long[:, None] * ((long - 0.25 - r[a] - r[b]) * pull)[:, None]
             np.add.at(f, a, g)
             np.add.at(f, b, -g)
-        out = np.sqrt(p[:, 0] ** 2 + p[:, 2] ** 2) + 1e-6
+        out = np.sqrt(p[:, 0] ** 2 + (p[:, 2] / deep) ** 2) + 1e-6
         over = (out - wide).clip(0)
         for k in (0, 2):
             f[:, k] -= p[:, k] / out * over * 0.7
@@ -124,26 +126,39 @@ def laws(nodes, links, seed=3, shapes=tuple(SHAPE)):
         s, rng = SHAPE[shape], np.random.default_rng([seed, len(shape)])
         wide = np.array([envelope(share[i], band[x]) for i, x in enumerate(ids)]) * s["laws"]
         turn, far = rng.uniform(0, 2 * math.pi, len(ids)), np.sqrt(rng.uniform(0, 1, len(ids))) * wide
-        p = np.stack([far * np.cos(turn), y * s["up"], far * np.sin(turn)], 1)
+        p = np.stack([far * np.cos(turn), y * s["up"], far * np.sin(turn) * s["deep"]], 1)
         fixed = np.zeros((len(ids), 4))
         big = r > 0.16                              # the heavy ones keep to the middle, the neck stands in it
         fixed[big] = np.stack([np.zeros(big.sum()), y[big] * s["up"], np.zeros(big.sum()), np.full(big.sum(), 0.05)], 1)
         if "open-step" in at:
             fixed[at["open-step"]] = (0, y[at["open-step"]] * s["up"], 0, 1.0)
-        p = relax(p, r, ends, pull, y * s["up"], wide, fixed, seed=seed)
+        p = relax(p, r, ends, pull, y * s["up"], wide, fixed, seed=seed, deep=s["deep"])
+        p = upright(p)
         for i in np.argsort([level[x] + 100 * band[x] for x in ids], kind="stable"):
             under = [p[at[x], 1] for x in below[ids[i]]]     # a large neighbour can press a small law down: never below what it stands on
             p[i, 1] = max([p[i, 1]] + [u + 0.05 for u in under])
-        p = face(p, r)
+        p = face(p, r, s["deep"])
+        p[:, 0] *= s["side"]
         out[shape] = {x: p[i] for i, x in enumerate(ids)}
     return out, {s: float(max(v[1] for v in out[s].values())) for s in out}, dict(zip(ids, r))
 
 
-def face(p, r):
-    """Turns the whole about the upright so that from the front (the eye at -z) the large ones hide each other least."""
+def upright(p, blur=0.55):
+    """A tower that leans is set upright: at every height the middle of the bodies around that height comes over the foot."""
+    near = np.exp(-((p[:, None, 1] - p[None, :, 1]) / blur) ** 2)
+    near /= near.sum(1, keepdims=True)
+    q = p.copy()
+    for k in (0, 2):
+        q[:, k] -= near @ p[:, k]
+    return q
+
+
+def face(p, r, deep=1.0):
+    """Turns the whole about the upright so that from the front (the eye at -z) the large ones hide each other least; what is flatter than round may only be
+    looked at from its front or its back."""
     big = np.argsort(-r)[:26]
     best, how = None, None
-    for k in range(120):
+    for k in range(120) if deep == 1.0 else (0, 60):
         c, s = math.cos(k * math.pi / 60), math.sin(k * math.pi / 60)
         x = p[:, 0] * c - p[:, 2] * s
         z = p[:, 0] * s + p[:, 2] * c

@@ -62,3 +62,14 @@ What changes: only how the first push is found. The links stay as they were.
 The half that was looked at (33 shocks) decides which of 1, 1+2, 1+3, 1+2+3 is taken and the weight in 3 (0.1, 0.2, 0.4, 0.8).
 The other half (39 shocks) is then scored **once**, against good news or bad news alone. The graph is shown as a forecast if it is
 right more often than that on this half and overall; otherwise the app says what is true: that a plain guess does as well.
+
+### What came of the second round (30 December 2026, 09:05)
+
+On the half that was looked at the best of the ten ways was the links with the news mixed in at 0.4: 80 in 100 right, against 78 for
+the news alone (the links alone 76, with the causes 79). On the closed half, scored once: 63 in 100 for that way, 64 for the news
+alone. On all 71 shocks: 71 against 70.
+
+**Verdict: the graph does not foretell better than knowing whether the news was good or bad.** What the first round got wrong was the
+coding, not only the links (53 before, about 70 after), but the links add nothing that can be measured. So the app shows them as "what
+the links say", with this result beside them, and never as a forecast. What the graph is good for is the other question: what stands on
+what, and by which way something works.

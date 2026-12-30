@@ -13,7 +13,12 @@ Jev judges three things here, code decides:
 
     python3 Tools/graph/causes.py gather DIR       merges the gathered files into Tools/graph/data/causes-raw.json
     python3 Tools/graph/causes.py ask              asks Jev and writes Tools/graph/data/causes-judged.json
+    python3 Tools/graph/causes.py edit DIR         merges what the four editors wrote into Tools/graph/data/causes-edited.json
     python3 Tools/graph/causes.py                  prints what came of it
+
+The editors (30 December 2026, one for each kind of player) had Jev's answers before them. They gave every cause one voice, put it on
+the outcome that was measured, and named the rule at work with a reason of at most nine words. Their word stands where it differs from
+Jev's; `causes()` says how often it does.
 """
 import collections
 import json
@@ -28,11 +33,15 @@ import judge  # noqa: E402
 import laws as own  # noqa: E402
 import players  # noqa: E402
 
-RAW, JUDGED = HERE / "data/causes-raw.json", HERE / "data/causes-judged.json"
+RAW, JUDGED, EDITED = HERE / "data/causes-raw.json", HERE / "data/causes-judged.json", HERE / "data/causes-edited.json"
 LEVELS = ("person", "firm", "swarm", "state")
 GRADE = {"well": 3, "part": 2, "weak": 1, "fell": 0}
 KEEP = ("id", "cause", "effect", "sign", "says", "size", "strength", "grade", "drives", "how", "cases", "against", "source", "url", "opened")
 SAME, WORKS = 0.75, 0.6
+# looked at after the editing: no effect was found, or the row speaks of something else
+OUT = {("state", "joblessness-no-insurgency"): "no rise in attacks was found", ("state", "both-sides-nuclear"): "no effect was found"}
+SMALL = {("state", "corporate-tax-cut"), ("state", "development-aid"), ("state", "fiscal-rules"), ("state", "return-to-average"), ("firm", "growth-rarely-lasts"),
+         ("firm", "blue-ocean"), ("person", "exercise-for-mind"), ("person", "show-luxury-labels"), ("swarm", "chat-channel-for-coders")}   # next to nothing: strength 1, weak
 
 
 def gather(folder):
@@ -176,32 +185,47 @@ def alike(a, b):
     return len(x & y) >= 2
 
 
+def edit(folder):
+    rows = []
+    for level in LEVELS:
+        for r in json.loads((pathlib.Path(folder) / f"{level}-edited.json").read_text(encoding="utf-8"))["rows"]:
+            rows.append({"level": level, **{k: r[k] for k in ("id", "name", "effect", "sign", "drives", "rules", "same_as")}})
+    write(EDITED, {"note": "The causes edited on 30 December 2026 by four editors: name on the screen, outcome, sign, wants and fears it works through, rules at work with a reason, better twin."}, "rows", rows)
+    print(len(rows), "edited")
+
+
 def causes():
     """The causes that stand in the graph: rows that fell or say the same as a better one are left out."""
-    J = json.loads(JUDGED.read_text(encoding="utf-8"))
+    judged = {(x["level"], x["id"]): x for x in json.loads(JUDGED.read_text(encoding="utf-8"))["rows"]}
+    edited = {(x["level"], x["id"]): x for x in json.loads(EDITED.read_text(encoding="utf-8"))["rows"]}
     rows = raw()
-    by = {(r["level"], r["id"]): r for r in rows}
-    worth = lambda r: (GRADE[r["grade"]], r.get("opened", True) is not False, r["of"] == "new", r["strength"], r["id"])
-    gone = {}
-    for k, p in sorted(J["same"].items(), key=lambda t: -t[1]):
-        v, a, b = k.split("|")
-        if p < SAME or (v, a) in gone or (v, b) in gone:
-            continue
-        x, y = by[v, a], by[v, b]
-        less, more = sorted((x, y), key=worth)
-        gone[v, less["id"]] = more["id"]
-    judged = {(x["level"], x["id"]): x for x in J["rows"]}
     out, left = [], []
     for r in rows:
         k = (r["level"], r["id"])
-        if r["grade"] == "fell" or r["strength"] <= 0 or k in gone:
-            left.append((k, gone.get(k) or r["grade"]))
+        e = edited.get(k)
+        if r["grade"] == "fell" or r["strength"] <= 0 or k in OUT or e is None:
+            left.append((k, OUT.get(k, "it fell")))
+            continue
+        if e["same_as"] and not edited[r["level"], e["same_as"]]["same_as"]:
+            left.append((k, "the same as " + e["same_as"]))
             continue
         j = judged[k]
-        r = dict(r, laws=[i for i, p, w in j["laws"] if w >= WORKS][:2], acts=j["acts"] >= 0.5)
-        r["also"] = [i for (v, i), m in gone.items() if v == r["level"] and m == r["id"]]
+        r = dict(r, name=e["name"], effect=e["effect"], sign=1 if e["sign"] > 0 else -1, drives=e["drives"], laws=[x["id"] for x in e["rules"]], whys=[x["why"] for x in e["rules"]], acts=j["acts"] >= 0.5)
+        if k in SMALL:
+            r.update(strength=1, grade="weak")
         out.append(r)
     return out, left
+
+
+def agree():
+    """How often the editors' rule is also the one that Jev thinks likeliest, or among its four"""
+    judged = {(x["level"], x["id"]): x for x in json.loads(JUDGED.read_text(encoding="utf-8"))["rows"]}
+    first = among = n = 0
+    for c in causes()[0]:
+        if c["laws"]:
+            four = [i for i, p, w in sorted(judged[c["level"], c["id"]]["laws"], key=lambda t: -t[1])]
+            n, first, among = n + 1, first + (c["laws"][0] == four[0]), among + (c["laws"][0] in four)
+    return n, first, among
 
 
 if __name__ == "__main__":
@@ -210,8 +234,11 @@ if __name__ == "__main__":
         sys.exit()
     if sys.argv[1:] == ["ask"]:
         ask()
+    if sys.argv[1:2] == ["edit"]:
+        edit(sys.argv[2])
     C, left = causes()
     print(len(C), "causes stand;", len(left), "left out")
     print(collections.Counter(r["level"] for r in C), collections.Counter(r["grade"] for r in C))
     print("without a rule:", sum(not r["laws"] for r in C), "; can be done oneself:", sum(r["acts"] for r in C))
     print(collections.Counter(i for r in C for i in r["laws"]).most_common(25))
+    print("with a rule, the same as Jev's first, among Jev's four:", agree())

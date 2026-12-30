@@ -342,11 +342,22 @@ def nobody(env):
 def shots(args):
     player = built(args)
     out = os.path.abspath(args.out or os.path.join(ROOT, "Captures", "look", os.path.splitext(os.path.basename(args.list))[0]))
+    if args.own_proposals and not args.out:
+        sys.exit("--own-proposals: name --out, a folder outside every Git repository")
+    mine = []
+    if args.own_proposals:
+        # pictures of one's own proposals: only when the person asks, and never where Git could take them along
+        here = os.path.realpath(out)
+        while here != os.path.dirname(here):
+            if os.path.exists(os.path.join(here, ".git")):
+                sys.exit("--own-proposals: --out lies inside a Git repository; name a folder outside every one")
+            here = os.path.dirname(here)
+        mine = ["-proposalsinpictures", os.path.abspath(args.own_proposals)]
     os.makedirs(out, exist_ok=True)
     for old in glob.glob(os.path.join(out, "fr-*.png")) + glob.glob(os.path.join(out, "player-*.log")):
         os.remove(old)
     personal = args.scene == "personal"
-    env, runs = nobody(display()) if personal else display(), []
+    env, runs = nobody(display()) if personal or mine else display(), []
     groups = [g for g in re.split(r"\n\s*\n", open(args.list, encoding="utf-8").read()) if g.strip()]
     for k, group in enumerate(groups, 1):
         lines = [l for l in group.strip().split("\n") if not l.startswith("#")]
@@ -367,7 +378,7 @@ def shots(args):
                    "economy": ["-smokenotour", "-smokeextra", "economy-shots", "-ecshots", listed],
                    "why": ["-smokeextra", "frontier-shots", "-frshots", listed]}[args.scene]
         runs.append((k, [player, "-logFile", os.path.join(out, f"player-{k}.log"), "-screen-width", wide, "-screen-height", high, "-screen-fullscreen", "0",
-                         "-smoketest", "-screenshots", own, "-smokeonly", "none", "-smokescene", args.scene, *listing, *more], env))
+                         "-smoketest", "-screenshots", own, "-smokeonly", "none", "-smokescene", args.scene, *listing, *mine, *more], env))
     bad, thrown = 0, []
     for k, code in together(runs, args.limit):
         own = os.path.join(out, f".run{k}")
@@ -387,6 +398,8 @@ def shots(args):
         for line in wrong[:8]:
             print("   " + line[:200])
         bad += len(wrong) + (code != 0)
+    if mine:
+        print("your own proposals were pictured on purpose: the pictures in --out show them, do not publish them")
     pictures = sorted(glob.glob(os.path.join(out, "fr-*.png")), key=os.path.getmtime)
     print(f"{len(pictures)} pictures in {out}")
     if pictures and args.wide:
@@ -454,6 +467,7 @@ def main():
     one.add_argument("--limit", type=float, default=240, help="seconds until a run that hangs is ended")
     one.add_argument("--wide", type=int, default=640, help="how wide each picture is on the sheet (0: no sheet)")
     one.add_argument("--columns", type=int, default=3)
+    one.add_argument("--own-proposals", metavar="FILE", help="picture these proposals instead of the made-up ones; --out must lie outside Git")
     one.add_argument("--scene", choices=("why", "personal", "economy"), default="why",
                      help="personal: the scene \"Your life\" with the made-up person; economy: the older economy scene (words: EconomyShots.cs)")
     one = what.add_parser("test")

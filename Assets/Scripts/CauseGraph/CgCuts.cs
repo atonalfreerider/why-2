@@ -90,7 +90,7 @@ namespace Why.CauseGraph
         }
 
         /// <summary>The facets of the smallest body that holds all points (few points: every three are tried).</summary>
-        static List<int> Hull(List<Vector3> p)
+        internal static List<int> Hull(List<Vector3> p)
         {
             var f = new List<int>();
             for (int i = 0; i < p.Count; i++)

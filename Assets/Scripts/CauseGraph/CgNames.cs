@@ -9,7 +9,7 @@ namespace Why.CauseGraph
         static readonly string[] kept = { "Big Bang", "Life begins", "The present" };
 
         static readonly object owner = new object();
-        static readonly Func<LabelSpec, bool> silent = s => s.Owner != owner && !(CgState.Blend < 0.75f && Array.IndexOf(kept, s.Text) >= 0);
+        static readonly Func<LabelSpec, bool> silent = s => s.Owner != owner && !(s.Owner is ICgOwnNames) && !(CgState.Blend < 0.75f && Array.IndexOf(kept, s.Text) >= 0);
 
         public void Build(CgLayer graph) { }
 

@@ -425,6 +425,16 @@ namespace Why.CauseGraph
                 Vector3 p = map.Point(CgPlaces.At[i]);
                 if (p.z <= 0) continue;
                 float disc = r * rig.PixelsPerUnit(CgPlaces.At[i]), off = ((Vector2)p - at).magnitude;
+                // a head is no disc: the pointer is on it anywhere in the upright oval it is drawn in
+                float tall = CgHeads.Half(i) * rig.PixelsPerUnit(CgPlaces.At[i]);
+                if (tall > 0)
+                {
+                    float x = (at.x - p.x) / (CgHeads.Broad(i) * tall), y = (at.y - p.y) / tall;
+                    if (x * x + y * y > 1) continue;
+                    off = 0;
+                    disc = tall;
+                }
+
                 if (off > Mathf.Max(least, disc)) continue;
                 // inside a disc the nearer to the eye wins; beside small ones the nearest to the pointer
                 float score = (off <= disc ? 0 : 1000 + off) + p.z;

@@ -25,6 +25,7 @@ h-swarm3 graph=1 gnear=swarm,4 then=2.5 wait=1
 h-swarm4 graph=1 gnear=swarm,4 then=2.5 wait=1
 h-state graph=1 gnear=state,5 wait=2
 turned graph=1 gturn=55,12 wait=2
+out graph=1 gturn=0,7 gnode=entropy gwithout=1 wait=3
 
 @1080x2160
 x1 view=overview arrive=0 wait=3

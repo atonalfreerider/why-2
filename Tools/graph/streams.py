@@ -2,7 +2,7 @@
 
 A swarm wants five things and fears five (players.py). Whatever it cannot make itself it has to get from others: that is a stream.
 Each stream runs from the wants and fears that push it, through a throat (the few who can supply it), to those who supply it.
-Fifteen streams, drawn up on 30 December 2026 from 70 sellers, 46 open needs and 58 throats of the past, each read again by a
+Fifteen streams, drawn up on 30 December 2026 from 75 sellers, 46 open needs and 58 throats of the past, each read again by a
 second reader (data/streams-raw.json holds the rows used here with their sources).
 
 Three numbers of each stream are judged, not measured, and are shown with "≈":
@@ -30,14 +30,14 @@ STREAMS = {
         "sellers": ["exa", "parallel", "tavily", "firecrawl", "search1api"], "needs": ["small-language-facts", "readable-catalogue"],
         "past": ["stackoverflow", "chegg"], "rules": {"entry-cuts-toll": "Each new search service cuts the price.", "scaling-laws": "Bigger models know more by themselves."}},
     "fresh": {
-        "name": "Fresh data", "says": "What changed today: prices, stock, posts, weather.",
+        "name": "Fresh data", "says": "What changed today, and what it was before: prices, stock, posts, weather.",
         "push": {"truth": 0.6, "poisoned": 0.4}, "few": 0.45, "open": 0.6, "giant": 0.6,
-        "sellers": ["xquik", "finds", "wikimedia-ent", "contextbolt"], "needs": ["fresh-local-facts", "live-price-stock"],
+        "sellers": ["soldcomps", "xquik", "finds", "wikimedia-ent", "contextbolt"], "needs": ["fresh-local-facts", "live-price-stock"],
         "past": ["darksky", "camel", "exchangerate"], "rules": {"two-sellers-cost": "Two who sell the same end at cost.", "signal-detection": "Old facts look just like new ones."}},
     "private": {
         "name": "Data nobody else has", "says": "Records, work and knowledge that are not on the open web.",
         "push": {"truth": 0.8, "budget": 0.2}, "few": 0.85, "open": 0.5, "giant": 0.55,
-        "sellers": ["cloudflare-ppu", "tollbit", "getlead"], "needs": ["real-world-traces", "publisher-paid", "merchant-data-terms"],
+        "sellers": ["datavendor", "aidata-broker", "cloudflare-ppu", "tollbit", "getlead"], "needs": ["real-world-traces", "publisher-paid", "merchant-data-terms"],
         "past": ["carfax", "domaintools", "pushshift"], "rules": {"hidden-knowledge": "It cannot be judged before it is bought.", "critical-middleman": "There is no second copy to go to."}},
     "compute": {
         "name": "Chips and models", "says": "Thinking by the token and machines by the second.",
@@ -52,7 +52,7 @@ STREAMS = {
     "tools": {
         "name": "Tools and actions", "says": "A browser, a mailbox, a key to other programs.",
         "push": {"let-in": 0.7, "budget": 0.3}, "few": 0.2, "open": 0.4, "giant": 0.75,
-        "sellers": ["browserbase", "agentmail", "composio", "posteverywhere", "opentweet"], "needs": ["integration", "agent-ready-api"],
+        "sellers": ["conductor", "posteverywhere", "opentweet", "browserbase", "agentmail", "composio"], "needs": ["integration", "agent-ready-api"],
         "past": ["tweetbot", "apollo"], "rules": {"margin-fade": "High profit calls rivals.", "choke-point": "The platform behind the tool can close it."}},
     "access": {
         "name": "Being let in", "says": "Proof of who it is, so that a gate opens.",
@@ -67,7 +67,7 @@ STREAMS = {
     "checking": {
         "name": "Checking and tests", "says": "Somebody else who looks whether the work is right.",
         "push": {"poisoned": 0.4, "truth": 0.4, "thrown-away": 0.2}, "few": 0.45, "open": 0.6, "giant": 0.45,
-        "sellers": ["braintrust", "langsmith", "billionverify"], "needs": ["accept-work", "eval-tasks-niche", "domain-experts-check", "fake-offer-check", "tool-vetting"],
+        "sellers": ["1lookup", "braintrust", "langsmith", "billionverify"], "needs": ["accept-work", "eval-tasks-niche", "domain-experts-check", "fake-offer-check", "tool-vetting"],
         "past": ["ul", "dnv", "virustotal"], "rules": {"many-judges": "A second view helps if it differs.", "pay-the-checker": "Who pays the checker bends the check."}},
     "reputation": {
         "name": "Who can be trusted", "says": "A record of who delivered and who cheated.",
@@ -102,6 +102,17 @@ STREAMS = {
 }
 
 
+# What a card says of a seller's income: a month, and how it is known. (data/streams-raw.json holds the longer notes of the research.)
+INCOME = {
+    "exa": "about $100M a year (an estimate, September 2026)", "search1api": "$1,470 a month, 47 subscriptions, measured in November 2026",
+    "soldcomps": "$30,653 a month, 619 subscriptions, measured", "xquik": "$3,482 a month, 116 subscriptions, measured", "wikimedia-ent": "$3.4M in the year to June 2024 (reported)",
+    "contextbolt": "$1,220 a month, 68 subscriptions, measured", "getlead": "$2,522 a month, 53 subscriptions, measured", "openrouter": "about $160M a year (an estimate, August 2026)",
+    "e2b": "at least $120M a year (its own word, October 2026)", "mem0": "about $1M in 2024 (an estimate)", "conductor": "$61,828 a month, 453 subscriptions, measured",
+    "posteverywhere": "$13,167 a month, 651 subscriptions, measured", "opentweet": "$4,466 a month, 217 subscriptions, measured", "browserbase": "about $45M a year (an estimate, October 2026)",
+    "composio": "over $1M a year (its own word)", "1lookup": "$243,278 a month, 695 subscriptions, measured", "billionverify": "$1,292 a month, 24 subscriptions, measured in April 2026",
+    "blindoracle": "$11.36 in four months from 36 buyers (its own count)", "rentahuman": "$20,000 a month in its first two weeks (its own word)"}
+
+
 def raw(folder):
     folder = pathlib.Path(folder)
     B = {s["id"]: s for s in json.loads((folder / "swarm-buys.json").read_text(encoding="utf-8"))["sellers"]}
@@ -121,7 +132,7 @@ def raw(folder):
 SAID = {
     "facts": ("$1 to $15 for 1,000 searches", "Hindi questions on the same day's news: 79 of 100 right, against 89 to 91 in other languages.", "small-language-facts", 0),
     "fresh": ("$10 to $200 a month, or cents for a question", "Where a shopping assistant had the price wrong, it was off by $300 in the middle case.", "live-price-stock", 0),
-    "private": ("€20 to €200 a month from small sellers", "Makers of models pay up to seven figures a quarter for records of real work.", "real-world-traces", 0),
+    "private": ("€20 to €200 a month; $500 to $1,500 offered for one good test task", "Makers of models pay up to seven figures a quarter for records of real work.", "real-world-traces", 0),
     "compute": ("$0.05 for an hour of one processor; 5.5 in 100 on top of model credits", "Of the calls to models that failed, 60 in 100 failed because a limit was reached.", "spend-limit", 2),
     "memory": ("free, then $20 to $400 a month", "Of 20 teams studied, 85 in 100 built their own.", "memory", 0),
     "tools": ("$10 to $20 a month; $0.06 to $0.12 for an hour of browsing", "46 in 100 firms say that connecting agents to what they have is the largest obstacle.", "integration", 0),

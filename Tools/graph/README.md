@@ -19,7 +19,7 @@ writes `Assets/Resources/Data/graph/graph.json` in a few seconds; with `--check`
 | What can get better or worse | 32 | eight for each player |
 | Causes | 556 | [causes.py](causes.py): each with its size, how sure it is, what speaks against it, its source |
 | Players by name | 73 | 44 firms and 29 states between shrinking and growing, now, in 2027 and in 2029: [named.py](named.py), from the forecasts locked in December 2026 |
-| Streams | 15 | what swarms buy, and how narrow the place is where they get it: [streams.py](streams.py) |
+| Streams | 15 | what swarms buy, and how narrow the place is where they get it: [streams.py](streams.py); how much money small sellers are seen to take there: [flows.py](flows.py) |
 
 2,847 links join them. Four kinds of link mean *cannot do without* (a law on a law, a want on a law, a cause through a want, a want in a player); the others say what a cause lifts or lowers, which want an outcome feeds, what pushes what, and where a stream runs.
 
@@ -53,9 +53,10 @@ checks the list, counts a hundred tries of each from the counted incomes of smal
 
 **It foretells nothing.** On 71 shocks of the past the links alone named the right direction in 53 of 100 cases; whoever knew only whether the news was good or bad was right in 70, and both together in 71 ([test](test/PLAN.md), [pushes.py](pushes.py)). The app shows them as "what the links say", with that sentence beside them.
 
-Judged and not measured, and marked "≈": few, open and giant of every stream; what weighs how much for a swarm; the size of a push.
+Judged and not measured, and marked "≈": few, open and giant of every stream; what weighs how much for a swarm; the size of a push. Where money runs has been counted, and it does not follow what was judged ([flows.py](flows.py); [THEORY-5.md](../../Docs/theory/THEORY-5.md), part 6).
 
 ## Beside it
 
 - [market.py](market.py): what small sellers can expect in a narrow place: a hundred tries each, starting from the counted incomes of some 15,000 small products.
+- [flows.py](flows.py): two counts of where money runs, 30 December 2026: 132 small products and the largest shop of small tools. Only sums are kept here (`data/flows.json`); single incomes stay outside, as the rules of the directory they come from ask.
 - [Tools/laws/swarms](../laws/swarms/PLAN.md): where the lines of agent swarms stand in June and at the end of 2027, locked on 30 December 2026.

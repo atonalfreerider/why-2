@@ -4,8 +4,9 @@ Nobody has yet counted what small sellers to swarms earn. What is counted is wha
 age (BASE, below). So every try starts from that count, and only what is known to matter moves it:
 
     price     what one customer pays a month (income grows with the root of the price: fewer pay more)
-    stream    how few can supply it and how badly it is needed (streams.py). The whole measured gap between the poorest and the
-              richest kind of small product, 7.5 to 1, is laid over the whole gap between the poorest and the richest stream
+    stream    whether anybody is paid there at all. Where nobody was found who earns (flows.py), one try in three finds a market (judged),
+              unless others are paid for the same thing already (wet = 1). It lifts no income by itself: in the shop of small tools the
+              maker in the middle reaches 36 to 62 users in every stream, the narrow ones no better than the wide
     giant     the chance that a large platform gives it away within two years; whoever is hit keeps 15 in 100 of the income
     rivals    they come faster the easier the thing is to copy, and press the price as makers of the same medicine do
     record    where the thing grows by use, the throat narrows with every month that somebody pays
@@ -15,7 +16,7 @@ age (BASE, below). So every try starts from that count, and only what is known t
 
     python3 Tools/graph/market.py            checks the count against itself, prints the streams with one plain product each,
                                              and what it brings to test several ideas before one is built
-    python3 Tools/graph/market.py FILE       the ideas of FILE: [{id, stream, a, hours, cost, grows, word, few?, open?, giant?}]
+    python3 Tools/graph/market.py FILE       the ideas of FILE: [{id, stream, a, hours, cost, grows, word, few?, giant?, wet?}]
 """
 import json
 import math
@@ -33,7 +34,7 @@ N = statistics.NormalDist()
 BASE = {"young": (.5, .42, 148, .027), "older": (1.5, .561, 334, .067)}
 BASE_FROM = [("Tech Startups, 28 September 2026, on Mifanr's count of 10,150 products", "https://techstartups.com/2026/09/28/what-percentage-of-indie-hacker-products-make-100k-in-arr/"),
              ("Indie Hackers, 12 March 2026, count of 5,079 products", "https://www.indiehackers.com/post/i-analyzed-5-079-stripe-verified-startups-f0f6bd053f")]
-KINDS = 1170 / 156                       # richest kind of product (marketplaces) to poorest (AI), middles of the same count
+DRY = 1 / 3                              # chance that a stream where nobody is yet seen to earn has a market within the time (judged)
 MANY = {1: (.505, .129, .050), 4: (.779, .313, .141)}      # founders with one product, with four or more: earn, 1,000 or more, 5,000 or more
 COPIES = {0: 1, 1: .61, 2: .46, 3: .33, 4: .21, 6: .05}    # price left with so many equal rivals (generic medicines, FDA 2019)
 KEPT, HALF = .15, .5                     # left after a giant came; half of the growth with age counts, because the dead leave the list
@@ -87,26 +88,29 @@ def streams():
     return s.STREAMS
 
 
-def push(S):
-    """how much a stream moves the income: the measured gap of 7.5 to 1 laid over the gap between the streams (few x open)"""
-    v = {i: math.log(s["few"] * s["open"]) for i, s in S.items()}
-    lo, hi, mean = min(v.values()), max(v.values()), statistics.mean(v.values())
-    return lambda few, open_: (math.log(max(few * open_, .02)) - mean) * math.log(KINDS) / (hi - lo)
+def runs(stream):
+    """whether small sellers are seen to be paid there"""
+    import flows
+    d = flows.all_()
+    return d["streams"][stream]["earn"] > 0 or d["shop"]["streams"][stream]["makers"] >= 10
 
 
 def tries(idea, S, n=20000, seed=7, z=None):
     """[(income a month at START, at END, hit by a giant)] for n tries of one idea"""
-    r, shift = random.Random(seed), push(S)
-    s = S[idea["stream"]]
-    few, open_, giant = (idea.get(k) if idea.get(k) is not None else s[k] for k in ("few", "open", "giant"))
+    r, s = random.Random(seed), S[idea["stream"]]
+    few, giant = (idea.get(k) if idea.get(k) is not None else s[k] for k in ("few", "giant"))
+    wet = idea["wet"] if idea.get("wet") is not None else 1 if runs(idea["stream"]) else DRY
     a, hours, cost = idea["a"], idea.get("hours", 0), idea.get("cost", 0)
-    base = .5 * math.log(a / ONE) + shift(few, open_) + (idea.get("word", 5) - 5) / 5 * math.log(2) / 2
+    base = .5 * math.log(a / ONE) + (idea.get("word", 5) - 5) / 5 * math.log(2) / 2
     hazard = -math.log(1 - min(giant, .98)) / 24
     out = []
     for k in range(n):
         luck = (z[k] if z else r.gauss(0, 1)) * SPREAD
         hit = r.expovariate(hazard) if hazard > 0 else 1e9
         rivals = [poisson(r, 6 * (1 - few) * m / 12) for m in (START, END)]
+        if r.random() >= wet:
+            out.append((0, 0, hit < END))
+            continue
         row = []
         for m, q in zip((START, END), rivals):
             narrow = few + (1 - few) * .5 * idea.get("grows", 0) * m / END

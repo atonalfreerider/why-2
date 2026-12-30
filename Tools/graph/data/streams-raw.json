@@ -51,6 +51,16 @@
    "url": "https://trustmrr.com/startup/search1api",
    "opened": true
   },
+  "soldcomps": {
+   "name": "SoldComps",
+   "sells": "what things really sold for on eBay, one call",
+   "price": "free, then $9, $29 and $79 a month",
+   "income": "$30,653 MRR, 619 subscriptions, $124,743 all time, 21 months old, read 30 Dec 2026; measured (TrustMRR says it reads the payment provider)",
+   "fate": "growing",
+   "source": "TrustMRR listing",
+   "url": "https://trustmrr.com/startup/soldcomps",
+   "opened": true
+  },
   "xquik": {
    "name": "Xquik",
    "sells": "public X posts and monitors for agents",
@@ -89,6 +99,26 @@
    "fate": "growing",
    "source": "TrustMRR listing",
    "url": "https://trustmrr.com/startup/contextbolt",
+   "opened": true
+  },
+  "datavendor": {
+   "name": "DataVendor (HUD)",
+   "sells": "a market where small owners offer private code, records and test tasks to makers of models",
+   "price": "keeps 20% at withdrawal; asks for tasks at $500 to $1,500 each",
+   "income": "",
+   "fate": "no finished sale made public",
+   "source": "DataVendor, fees and what you can sell",
+   "url": "https://docs.datavendor.ai/sell/fees-and-limits.md",
+   "opened": true
+  },
+  "aidata-broker": {
+   "name": "AIData.Broker",
+   "sells": "brings a firm's records to the makers of models; its price lists can be asked by agents",
+   "price": "free for the firm; 12% where it runs the sale itself",
+   "income": "",
+   "fate": "no finished sale made public",
+   "source": "AIData.Broker, what we do",
+   "url": "https://aidata.broker/llms.txt",
    "opened": true
   },
   "cloudflare-ppu": {
@@ -191,6 +221,36 @@
    "url": "https://supermemory.ai/pricing",
    "opened": true
   },
+  "conductor": {
+   "name": "Conductor (one person)",
+   "sells": "a door for agents into an old program, QuickBooks Desktop",
+   "price": "$49 a month for each company file",
+   "income": "$61,828 MRR, 453 subscriptions, $619,024 all time, 4.5 years old, read 30 Dec 2026; measured (TrustMRR says it reads the payment provider)",
+   "fate": "growing; for sale at $2.1M",
+   "source": "TrustMRR listing",
+   "url": "https://trustmrr.com/startup/conductor",
+   "opened": true
+  },
+  "posteverywhere": {
+   "name": "PostEverywhere",
+   "sells": "posting to social networks for agents",
+   "price": "from $9 a month",
+   "income": "$13,167 MRR, 651 subscriptions, $88,180 all time, read 30 Dec 2026; measured (TrustMRR says it reads the payment provider). A directory gave $8,257 on 16 Oct 2026",
+   "fate": "growing",
+   "source": "TrustMRR listing",
+   "url": "https://trustmrr.com/startup/posteverywhere",
+   "opened": true
+  },
+  "opentweet": {
+   "name": "OpenTweet",
+   "sells": "posting layer for X for agents",
+   "price": "from $11.99 a month",
+   "income": "$4,466 MRR, 217 subscriptions, read 30 Dec 2026; measured (TrustMRR says it reads the payment provider)",
+   "fate": "growing",
+   "source": "TrustMRR listing",
+   "url": "https://trustmrr.com/startup/opentweet",
+   "opened": true
+  },
   "browserbase": {
    "name": "Browserbase",
    "sells": "cloud browsers agents drive",
@@ -219,26 +279,6 @@
    "fate": "growing",
    "source": "Composio pricing page",
    "url": "https://composio.dev/pricing",
-   "opened": true
-  },
-  "posteverywhere": {
-   "name": "PostEverywhere",
-   "sells": "posting to social networks for agents",
-   "price": "from $9 a month",
-   "income": "$13,167 MRR, 651 subscriptions, $88,180 all time, read 30 Dec 2026; measured (TrustMRR says it reads the payment provider). A directory gave $8,257 on 16 Oct 2026",
-   "fate": "growing",
-   "source": "TrustMRR listing",
-   "url": "https://trustmrr.com/startup/posteverywhere",
-   "opened": true
-  },
-  "opentweet": {
-   "name": "OpenTweet",
-   "sells": "posting layer for X for agents",
-   "price": "from $11.99 a month",
-   "income": "$4,466 MRR, 217 subscriptions, read 30 Dec 2026; measured (TrustMRR says it reads the payment provider)",
-   "fate": "growing",
-   "source": "TrustMRR listing",
-   "url": "https://trustmrr.com/startup/opentweet",
    "opened": true
   },
   "webbotauth": {
@@ -309,6 +349,16 @@
    "fate": "steady",
    "source": "Payman home page (fate 'steady' means it changed its line; the older offer is from search results)",
    "url": "https://paymanai.com/",
+   "opened": true
+  },
+  "1lookup": {
+   "name": "1Lookup",
+   "sells": "76 kinds of checks on one key: phone, mail, address, firm",
+   "price": "pay as you go, one credit a check",
+   "income": "$243,278 MRR, 695 subscriptions, $6,755,707 all time, 5 years old, read 30 Dec 2026; measured (TrustMRR says it reads the payment provider)",
+   "fate": "growing; for sale at $10M",
+   "source": "TrustMRR listing",
+   "url": "https://trustmrr.com/startup/1lookup",
    "opened": true
   },
   "braintrust": {

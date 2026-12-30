@@ -61,6 +61,9 @@ namespace Why.CauseGraph
                 p.Bars(d.name, l.part, Judged(l.part), () => CgPage.Go(d.Index), d.side < 0);
             }
 
+            p.Head("What small sellers take here");
+            Taken(n.taken, p);
+
             p.Head("What is paid");
             p.Text(n.pay);
             p.Small(n.number);
@@ -85,6 +88,28 @@ namespace Why.CauseGraph
                 headed = true;
                 p.Row(book.nodes[l.A], l.why);
             }
+        }
+
+        /// <summary>What is measured, in two places: the incomes of single sellers, and the largest shop of small tools.</summary>
+        static void Taken(CgTaken t, CgPage p)
+        {
+            bool shop = t != null && t.makers >= 10;
+            if (t != null && t.read > 0)
+            {
+                string who = t.read == 1 ? "One seller with a measured income: " + (t.earn == 1 ? Money(t.most) : "nothing") + " in 30 days."
+                    : t.read.ToString(En) + " sellers with a measured income" + (t.earn < t.read ? ", " + t.earn.ToString(En) + " of them earn: " : ": ")
+                      + "the one in the middle took " + Money(t.middle) + " in 30 days, the largest " + Money(t.most) + ".";
+                p.Text(who);
+                p.Link(t.source, t.url);
+            }
+
+            if (shop)
+            {
+                p.Text("In the largest shop of small tools " + t.makers.ToString("N0", En) + " makers live here. The one in the middle had " + t.users.ToString(En) + " users in 30 days.");
+                p.Link(t.shop, t.shopUrl);
+            }
+
+            if (!shop && (t == null || t.read == 0)) p.Text("Nobody found who is seen to earn here. A narrow place may be dry.");
         }
 
         static string Two(string a, string b) => a.Length > 0 && b.Length > 0 ? a + "\n" + b : a + b;

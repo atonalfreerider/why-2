@@ -35,6 +35,7 @@ import named  # noqa: E402
 import players  # noqa: E402
 import pushes  # noqa: E402
 import rules  # noqa: E402
+import flows  # noqa: E402
 import streams  # noqa: E402
 
 OUT = ROOT / "Assets/Resources/Data/graph/graph.json"
@@ -51,7 +52,7 @@ GROUPS = [
     ("swarm", "Swarms", "What keeps a swarm of agents running, and what stops it."),
     ("state", "States", "What holds a state up, and what brings it down."),
     ("names", "By name", "44 large firms and 29 states, between getting smaller and getting bigger."),
-    ("streams", "Streams", "What swarms buy from others, and where each stream gets narrow."),
+    ("streams", "Streams", "What swarms buy. Gold walls: few can supply it. Gold behind them: money that small sellers really take."),
 ]
 
 
@@ -103,7 +104,8 @@ def graph():
     for s in streams.streams():
         i = f"good:{s['id']}"
         nodes[i] = {"id": i, "kind": "good", "level": "swarm", "tier": 2, "ago": 0, **{k: s[k] for k in ("name", "says", "few", "open", "giant", "room", "pay", "number", "source", "url")},
-                    "sellers": [{"name": w["name"], "sells": w["sells"], "price": w["price"], "income": w["income"] if "not found" not in w["income"] else "", "url": w["url"]} for w in s["who"]],
+                    "sellers": [{"name": w["name"], "sells": w["sells"], "price": w["price"], "income": streams.INCOME.get(w["id"], ""), "url": w["url"]} for w in s["who"]],
+                    "taken": flows.taken(s["id"]), "paid": flows.paid(s["id"]),
                     "past": [{"name": q["name"], "text": q["throat"], "since": q["since"] or 0, "broke": q["broke_by"] or "", "url": q["url"]} for q in s["past"]]}
         links += [(f"swarm:{d}", i, "stream", "", share, 1 if any(d == w[0] and w[2] == "want" for w in players.drives("swarm")) else -1) for d, share in s["push"].items()]
         links += [(x, i, "works", why, 1.0, 1) for x, why in s["rules"].items()]

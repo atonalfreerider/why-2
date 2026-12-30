@@ -84,15 +84,42 @@ Both ends move. Thinking gets [about thirteen times cheaper a year](https://epoc
 | **A body and a name** | the law wants a person; a door wants a hand | signature, errands, a guarantee | notaries, insurers |
 | **A permission** | the gate belongs to somebody else | access, payment | Visa, certificates for web sites |
 
-Facts, memory and tools rest on none of the four: there everybody can stand, so nobody earns. Chips are matter, which no thinking makes either, but so much of it that only giants hold it.
+Facts, memory and tools rest on none of the four: there everybody can stand, and what can be asked for one piece falls from month to month. Chips are matter, which no thinking makes either, but so much of it that only giants hold it.
 
 ## 6. Streams, throats, and what is left for one person
 
-A *stream* runs from the wants and fears that push it to those who can supply it. A *throat* is where few can. Three numbers of each stream are judged (≈): how few can supply it, how badly it is needed today, and the chance that a large platform gives it away within two years. What is left for a small seller is
+A *stream* runs from the wants and fears that push it to those who can supply it. A *throat* is where few can. Three numbers of each stream are judged (≈): how few can supply it, how badly it is needed today, and the chance that a large platform gives it away within two years. What is left for a small seller would then be
 
 > room = few × open × (1 − giant)
 
-Largest: who can be trusted (0.32), a guarantee (0.31), settling a quarrel (0.25), a person who answers for it (0.22), data nobody else has (0.19). Smallest: memory (0.00), paying (0.01), facts and search (0.01).
+**Then we counted where money runs, and it runs elsewhere.** Two counts of 30 December 2026 ([flows.py](../../Tools/graph/flows.py)): 132 small products chosen because they sell to agents or to those who build them, 45 of which a program can call, with [what they took in 30 days](https://trustmrr.com); and the largest shop of small tools that people and agents call by the piece ([its open interface](https://docs.apify.com/api/v2/store-get)), 34,000 of its 146,000 places, which hold about 96 of 100 uses.
+
+| Stream | Room (≈, judged) | Dollars in 30 days, the seller in the middle (how many looked at) | Uses in the shop, 30 days | Makers who live there | Users of the maker in the middle |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Who can be trusted | 0.32 | nobody found | 710 | 20 | 30 |
+| A guarantee | 0.31 | nobody found | none |  |  |
+| Settling a quarrel | 0.25 | nobody found | none |  |  |
+| A person who answers for it | 0.22 | nobody found | none |  |  |
+| Data nobody else has | 0.19 | 4,800 (2) | 24,000 | 145 | 40 |
+| Hands, eyes and a voice | 0.17 | 13,000 (1) | 13 | 1 |  |
+| Checking and tests | 0.15 | 310,000 (4) | 14,000 | 114 | 38 |
+| Fresh data | 0.11 | 1,600 (12) | 350,000 | 571 | 60 |
+| Being let in | 0.09 | 140,000 (3) | 1,100 | 14 | 46 |
+| Being found | 0.07 | 56,000 (1) | 4,000 | 34 | 36 |
+| Chips and models | 0.02 | 40,000 (7) | 10,000 | 75 | 36 |
+| Tools and actions | 0.02 | 5,000 (14) | 260,000 | 356 | 62 |
+| Facts and search | 0.01 | 2,300 (1) | 290,000 | 512 | 53 |
+| Paying | 0.01 | nobody found | none |  |  |
+| Memory | 0.00 | nobody found | none |  |  |
+
+- **The narrow places are dry.** For a guarantee, a signature, a settled quarrel nobody was found who earns, neither here nor there. 94 of 100 uses run through three streams in which many can stand: fresh data, facts and search, tools.
+- **The crowd follows the flow.** Over the nine streams with ten makers or more, the makers grow with the uses to the power 0.57 (r = 0.99). So the one in the middle has 30 to 62 users wherever he stands, and the narrow streams treat him no better than the wide ones; what a wide stream gives is a higher ceiling for the luckiest. (A maker lives there if one of his tools has ten users; that threshold makes some of the sameness.)
+- **What moves a maker is how many tools he keeps alive.** Of those with one tool 1 in 100 has 500 uses a month, of those with 20 to 49 tools 26, with 100 or more 70. Some of that is luck that builds on: who sells makes more.
+- **Most of the flow comes from doubtful wells.** 69 of 100 uses copy social networks or single persons' data. 4 of 100 work on what the caller hands in or on a public register.
+
+So a throat is worth something only where something flows. In the app the rocks are gold where few can supply, and the strands behind them turn gold where small sellers are paid: *stand where both are gold.* That is today at checks, data nobody else has, fresh data, being let in, and hands.
+
+What these counts cannot see: a guarantee or a signature may be sold by contract and not in a shop; who shows his income wants to be seen; it is one shop in one month; and a dry bed can fill.
 
 **What 58 throats of the past teach** (own count):
 
@@ -100,12 +127,12 @@ Largest: who can be trusted (0.32), a guarantee (0.31), settling a quarrel (0.25
 - Of 17 begun or run by one to three people, 11 hold *a record that grew by use*. That is the way in for one person.
 - Of 15 that broke, 6 were closed by the owner of the ground they stood on, 4 by something free.
 
-**What such a business earns, honestly.** Nobody has counted sellers to swarms, but small products of one or a few people have been counted: of those under a year old [42 in 100 earn anything and 2 to 3 in 100 take 5,000 dollars a month or more](https://techstartups.com/2026/09/28/what-percentage-of-indie-hacker-products-make-100k-in-arr/); half of the young ones that earn take [less than about 150](https://www.indiehackers.com/post/i-analyzed-5-079-stripe-verified-startups-f0f6bd053f). Our [simulation](../../Tools/graph/market.py) starts from that count and lets price, stream, platforms and rivals move it. It was not told how founders with four or more products fare, and foretells it well: 74 in 100 earn something, 30 have one at 1,000 dollars or more, 12 one at 5,000 or more; counted are 78, 31 and 14.
+**What such a business earns, honestly.** Nobody has counted sellers to swarms, but small products of one or a few people have been counted: of those under a year old [42 in 100 earn anything and 2 to 3 in 100 take 5,000 dollars a month or more](https://techstartups.com/2026/09/28/what-percentage-of-indie-hacker-products-make-100k-in-arr/); half of the young ones that earn take [less than about 150](https://www.indiehackers.com/post/i-analyzed-5-079-stripe-verified-startups-f0f6bd053f). Our [simulation](../../Tools/graph/market.py) starts from that count and lets price, hours, platforms and rivals move it; where nobody is seen to earn it gives one chance in three that there is a market at all (≈). It was not told how founders with four or more products fare, and foretells it well: 73 in 100 earn something, 29 have one at 1,000 dollars or more, 12 one at 5,000 or more; counted are 78, 31 and 14.
 
 Two things follow, and they matter more than which idea is best:
 
 1. **Nobody can read off a page which idea will sell.** Experts who judged 537 young ventures told the good from the bad in hardware and medicine, but [not in software](https://ideas.repec.org/a/inm/ormnsc/v66y2020i3p1278-1299.html). So any ranking of ideas, ours too, is weak evidence.
-2. **Small tests are worth more than a good choice.** One idea picked and built reaches 5,000 dollars a month within a year in about 4 of 100 tries. Eight ideas tried in a small test first, the best two built: about 16 (≈, if a test agrees with the truth half as well as could be).
+2. **Small tests are worth more than a good choice.** One idea picked and built reaches 5,000 dollars a month within a year in about 4 of 100 tries. Eight ideas tried in a small test first, the best two built: about 15 (≈, if a test agrees with the truth half as well as could be).
 
 ## 7. The present, and the next year
 
@@ -126,4 +153,5 @@ Eleven lines, ten questions and the fifteen chances that a large platform gives 
 - If a second reader, given the same laws, links them so that other bodies carry most, the sizes are my taste and not a finding. *Not tried yet.*
 - If within two years a model without a record, an outsider or a permission does what the four rows of part 5 say it cannot, that table falls.
 - If a large platform gives away three or more of the five streams with most room by the end of 2028, "room" was wrong.
+- If by then still nobody is found who earns from a guarantee, a signature or a settled quarrel between swarms, those throats were not narrow but dry, and part 5 says where nobody can go, not where anybody should.
 - If sellers to agents, once somebody counts them, earn quite otherwise than small products do, the simulation started from the wrong count.

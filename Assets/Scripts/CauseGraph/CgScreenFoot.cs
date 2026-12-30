@@ -8,7 +8,7 @@ namespace Why.CauseGraph
 {
     /// <summary>
     /// The row at the foot of the graph: a word for each group that can be opened, each with a small stone before it and a number of the bodies
-    /// that come. With "By name" open, the three years over it and a line that says what one sees.
+    /// that come. With "By name" open, the three years over it and a line that says what one sees; with "Streams" open, a line that says what is gold.
     /// </summary>
     internal sealed class CgScreenFoot
     {
@@ -30,7 +30,7 @@ namespace Why.CauseGraph
         readonly List<Group> groups = new List<Group>();
         readonly RectTransform years;
         readonly FrontierWord[] year = new FrontierWord[3];
-        readonly TextMeshProUGUI says;
+        readonly TextMeshProUGUI says, gold;
         static readonly string[] YearWords = { "Now", "2027", "2029" };
 
         public CgScreenFoot(Transform parent, CgBook book)
@@ -62,6 +62,7 @@ namespace Why.CauseGraph
             }
 
             says = HudKit.Line(Rect, "Says", "Left: shrinking. Right: growing. Gold: the largest.", 14, CgPage.Plain, FontStyles.Normal, TextAlignmentOptions.Center);
+            gold = HudKit.Line(Rect, "Gold", "Gold rock: few can supply it. Gold stream: small sellers are paid there today.", 14, CgPage.Plain, FontStyles.Normal, TextAlignmentOptions.Center);
             LabelSystem.KeepClear(Rect);
             Fade = new UiFade(Rect.gameObject, 0, 4f, true);
         }
@@ -88,9 +89,10 @@ namespace Why.CauseGraph
                 wide = Mathf.Max(wide, widths[r]);
             }
 
-            bool named = Named();
+            bool named = Asked("names"), streams = Asked("streams");
             years.gameObject.SetActive(named);
             says.gameObject.SetActive(named);
+            gold.gameObject.SetActive(streams);
             float y = 0;
             if (named)
             {
@@ -104,6 +106,22 @@ namespace Why.CauseGraph
                 foreach (FrontierWord w in year) at = w.Place(at, RowHigh * 0.5f) + 30;
                 y += RowHigh;
                 HudKit.PlaceTopLeft(says.rectTransform, 0.5f * (wide - s.x), y, s);
+                y += s.y + 8;
+            }
+
+            if (streams)
+            {
+                // (on a narrow screen the two sentences stand under one another)
+                gold.textWrappingMode = TextWrappingModes.NoWrap;
+                Vector2 s = HudKit.FitText(gold);
+                if (s.x > room)
+                {
+                    gold.textWrappingMode = TextWrappingModes.Normal;
+                    s = HudKit.FitText(gold, room);
+                }
+
+                wide = Mathf.Max(wide, s.x);
+                HudKit.PlaceTopLeft(gold.rectTransform, 0.5f * (wide - s.x), y, s);
                 y += s.y + 8;
             }
 
@@ -124,11 +142,11 @@ namespace Why.CauseGraph
             return size;
         }
 
-        /// <summary>The players by name are open.</summary>
-        public static bool Named()
+        /// <summary>Whether a group is open.</summary>
+        public static bool Asked(string group)
         {
             CgBook b = CgBook.Current;
-            int g = b?.GroupOf("names") ?? -1;
+            int g = b?.GroupOf(group) ?? -1;
             return g >= 0 && CgState.Asked[g];
         }
 

@@ -53,7 +53,7 @@ namespace Why.CauseGraph
         bool wasOn, footShown;
         int stage, seenVersion = -1;
         (int chosen, bool without, int when, bool pushes, int layout, int low) written = (-1, false, 0, false, -1, 0);
-        (int layout, float width, bool named, int card, bool foot, int key) laid = (-1, 0, false, 0, false, 0);
+        (int layout, float width, int lines, int card, bool foot, int key) laid = (-1, 0, 0, 0, false, 0);
         string counts;
 
         /// <summary>On an upright screen with a card open: how much of its height the title takes, and the sheet.</summary>
@@ -95,9 +95,11 @@ namespace Why.CauseGraph
         /// <summary>The room the camera leaves to the frame's own panels. Said as soon as something is asked for: the camera frames by it at once.</summary>
         static void Rooms()
         {
-            bool open = CgState.Chosen >= 0, named = CgScreenFoot.Named();
-            CgLayer.Room = new Vector4(0.04f, open ? (CgScreenCard.Wide + 2 * HudKit.Margin) / UiFactory.LandscapeReference.x : 0.04f, named ? 0.16f : 0.11f, 0.11f);
-            CgLayer.RoomTall = new Vector4(0.05f, 0.05f, open ? sheetShare : named ? 0.27f : 0.20f, open ? titleShare : named ? 0.26f : 0.23f);
+            bool open = CgState.Chosen >= 0, named = CgScreenFoot.Asked("names");
+            // (the lines over the row of groups: two with the names, one with the streams)
+            float lines = (named ? 0.05f : 0) + (CgScreenFoot.Asked("streams") ? 0.024f : 0);
+            CgLayer.Room = new Vector4(0.04f, open ? (CgScreenCard.Wide + 2 * HudKit.Margin) / UiFactory.LandscapeReference.x : 0.04f, 0.11f + lines, 0.11f);
+            CgLayer.RoomTall = new Vector4(0.05f, 0.05f, open ? sheetShare : 0.20f + 1.4f * lines, open ? titleShare : named ? 0.26f : 0.23f);
         }
 
         // ------------------------------------------------------------------ words for pictures
@@ -203,7 +205,7 @@ namespace Why.CauseGraph
             Vector2 size = UiFactory.CanvasSize;
             bool portrait = ScreenLayout.IsPortrait;
             int key = Mathf.RoundToInt(portrait ? Director.PanelPlacement.LegendTop + 1000 * Hud.TitleFoot : Hud.KeyReach);
-            var now = (ScreenLayout.Version, size.x, CgScreenFoot.Named(), showCard ? 1 : 0, foot.Fade.Shown, key);
+            var now = (ScreenLayout.Version, size.x, (CgScreenFoot.Asked("names") ? 1 : 0) + (CgScreenFoot.Asked("streams") ? 2 : 0), showCard ? 1 : 0, foot.Fade.Shown, key);
             if (now == laid || (!across.Fade.Shown && !foot.Fade.Shown)) return;
             laid = now;
 

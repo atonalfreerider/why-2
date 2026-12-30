@@ -1,6 +1,7 @@
 // The streams of what swarms buy (CauseGraph/CgStreams.cs): strands of light from a fear or a want, through the narrow place, to those who sell it
 // today; and the gold thread from a proposal's ring home to the person's want for food. A corner knows the numbers of the bodies at its ends; where
-// they are stands in the table, so the strands follow them and grow with them without any work of the app.
+// they are stands in the table, so the strands follow them and grow with them without any work of the app. Behind the throat as many strands turn
+// gold as small sellers really take money there; the others run thin.
 Shader "Why/CgStream"
 {
     SubShader
@@ -29,7 +30,7 @@ Shader "Why/CgStream"
                 float3 pos : POSITION;    // how far along (0..1), side (-1, 1)
                 float4 ends : TEXCOORD0;  // from which body, to which, the whole radius (of the throat, or of the ring), a chance
                 float4 lane : TEXCOORD1;  // its lane in the throat (across, depth), its seller along and across
-                float4 kind : TEXCOORD2;  // 0 a strand, 1 a thread; a chance; how much runs; its seller in depth (a thread: its ring's place in the row)
+                float4 kind : TEXCOORD2;  // 0 a strand, 0.25 one that brings its seller money, 1 a thread; a chance; how much runs; its seller in depth (a thread: its ring's place in the row)
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -73,7 +74,8 @@ Shader "Why/CgStream"
                 int a = (int)(v.ends.x + 0.5), b = (int)(v.ends.y + 0.5);
                 float chance = v.ends.w, t = v.pos.x, whole = v.ends.z;
                 Way w = (Way)0;
-                w.thread = v.kind.x;
+                w.thread = step(0.5, v.kind.x);
+                float paid = (1 - w.thread) * step(0.1, v.kind.x);
                 float grown, shown, bright, lit, gone;
                 float3 colour;
                 w.from = CgRow(a, 0).xyz;
@@ -144,6 +146,14 @@ Shader "Why/CgStream"
                 // faint where it leaves the drive, full from the mouth of the gorge on, soft where it ends
                 float fade = w.thread > 0.5 ? 0.45 * bright : lerp(0.025, lerp(0.30, 0.55, smoothstep(0.56, 0.68, t)), smoothstep(0.26, 0.58, t)) * (1 - 0.45 * smoothstep(0.80, 1.0, t));
                 if (w.thread < 0.5) fade *= lerp(lerp(0.35, 1.0, near_), 1.0, smoothstep(0.45, 0.62, t));
+                if (w.thread < 0.5)
+                {
+                    float sold = smoothstep(THROAT - 0.03, THROAT + 0.08, t);
+                    colour = lerp(colour, float3(1.0, 0.66, 0.20), sold * paid);
+                    // what brings nothing runs dry: each strand ends somewhere on its way to the seller
+                    float dry = THROAT + 0.05 + 0.16 * frac(chance * 5.77);
+                    fade *= lerp(1.0, lerp(0.75, 1.25, paid), sold) * lerp(1.0 - 0.94 * smoothstep(dry, dry + 0.12, t), 1.0, paid);
+                }
                 o.colour = float4(colour * (w.thread > 0.5 ? 1.0 : 1.0 + 0.7 * lit), there * thinner * shown * fade * lerp(CgNear(c.w), 1.0, lit));
                 o.edge = float4(v.pos.y * halfW, max(width, 1.0) * 0.5, t * distance(w.from, w.end) * 1.15, grown < 0.999 && w.thread < 0.5 ? saturate(1 - (tip - t) * 6) : 0);
                 o.look = float2(chance, w.thread);

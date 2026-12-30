@@ -91,7 +91,8 @@ own moment on the clock; then it goes to its place among the others. Clock and g
 * **By name.** 44 firms and 29 states as a cloud over their kind, the faster growing the further right, now, in 2027 and in 2029, by the forecasts locked in
   December 2026.
 * **Streams.** Swarms of agents are the new player. What they cannot make for themselves they must buy: fifteen streams run from their fears and wants through
-  a throat. The narrower it is, the fewer can supply it; the more gold on its walls, the more room is left; where they are broken, a giant may give it away.
+  a throat. The narrower it is, the fewer can supply it; the more gold on its walls, the more room should be left; where they are broken, a giant may give it
+  away. Gold strands behind the throat are counted, not judged: there small sellers are paid today. Stand where both are gold.
   Gold rings are businesses that would stand there. The app comes with three made-up ones; whoever keeps an own list (`~/.why-personal/proposals.json`) sees that
   one, on their own computer only.
 

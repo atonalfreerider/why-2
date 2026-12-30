@@ -93,6 +93,10 @@ namespace Why.CauseGraph
 
         // goods: how few can supply it, how badly the need is met, how likely a giant gives it away, what room that leaves (all judged, 0..1)
         public float few, open, giant, room;
+
+        // what small sellers there really took in thirty days (measured), and as what share of its strands that is drawn (0..1)
+        public CgTaken taken;
+        public float paid;
         public string pay = "", number = "";
         public CgSeller[] sellers = Array.Empty<CgSeller>();
         public CgPast[] past = Array.Empty<CgPast>();
@@ -111,6 +115,17 @@ namespace Why.CauseGraph
         [JsonIgnore] public int[] Beside { get; internal set; } = Array.Empty<int>();
 
         public bool IsLaw => Kind == CgKind.Law || Kind == CgKind.Rule || Kind == CgKind.Open;
+    }
+
+    /// <summary>
+    /// Of a stream, measured: how many small sellers were looked at, how many of them earned in the last thirty days, what the middle one of these and
+    /// the largest took, in dollars; and in the largest shop of small tools how many makers live there and how many users the one in the middle had.
+    /// </summary>
+    public sealed class CgTaken
+    {
+        public int read, earn, makers, tools, users;
+        public double middle, most;
+        public string source = "", url = "", shop = "", shopUrl = "";
     }
 
     public sealed class CgLink

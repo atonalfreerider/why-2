@@ -188,8 +188,10 @@ namespace Why.CauseGraph
 
                     float turn = 2.39996f * s, wide = Mathf.Sqrt((s * 0.6180339f) % 1f);
                     Vector3 end = Seller(s % sellers, sellers);
+                    // as many of them bring money as is measured, spread evenly over the drives and the sellers
+                    float paid = (s * 0.7548777f + 0.5f) % 1f < n.paid ? 0.25f : 0;
                     Ribbon(new Vector4(d, g, n.size * Unit, Any()), new Vector4(Mathf.Cos(turn) * wide, Mathf.Sin(turn) * wide, end.x, end.y),
-                        new Vector4(0, Any(), n.open, end.z));
+                        new Vector4(paid, Any(), n.open, end.z));
                 }
             }
 
@@ -533,7 +535,7 @@ namespace Why.CauseGraph
 
         // ------------------------------------------------------------------ the names
 
-        static float Worth(CgNode good) => good.room + 0.25f * good.open;
+        static float Worth(CgNode good) => good.room + 0.25f * good.open + 0.3f * good.paid;
 
         /// <summary>
         /// Whether a good or a proposal is named now. At rest: the throats with most room and need and the best ring. While a stream is looked at:

@@ -9,6 +9,7 @@ What stands in it:
     causes    some 550 causes at their level, each between the wants and fears it works through and the outcome it lifts or lowers
     named     44 firms and 29 states between getting smaller and getting bigger: now, 2027, 2029
     goods     fifteen streams of what swarms buy, with the throat of each
+    coming    what is foretold for the lines of swarms in 2027 (Tools/laws/swarms, locked), on the card of the swarm
 
 The size of a body is what rests on it. Every law counts one, every want or fear one, a kind of player four, a cause among people a
 fifth; each hands its count down to what it stands on, in equal parts. So a law is large because much stands on it, near or far, and
@@ -80,6 +81,8 @@ def graph():
     for level, p in players.PLAYERS.items():
         ago = 0 if p["moment"] == "now" else moments[p["moment"]]
         nodes[level] = {"id": level, "kind": "player", "level": level, "tier": 2, "ago": ago, **{k: p[k] for k in ("name", "says", "left", "right", "weights_how")}}
+        if level == "swarm":
+            nodes[level]["coming"] = coming()
         for i, title, side, share, says, on, face in players.drives(level):
             d = f"{level}:{i}"
             nodes[d] = {"id": d, "kind": "drive", "level": level, "tier": 2, "ago": ago, "name": title, "says": says, "side": 1 if side == "want" else -1, "share": round(share, 3), "faces": f"{level}:{face}"}
@@ -114,6 +117,39 @@ def graph():
     if lost:
         sys.exit(f"links to nowhere: {lost[:10]}")
     return nodes, links
+
+
+# what each forecast on swarms is called on the card, and how its numbers are written (Tools/laws/swarms/ahead.py)
+AHEAD = {
+    "x402-organic-usd": ("Real sales over the payment protocol x402, in 30 days", "$"),
+    "x402-organic-sellers": ("Sellers who really earn there", ""),
+    "mcp-registry-servers": ("Tools in the official list for agents", ""),
+    "mcp-npm-downloads": ("Downloads of the tool kit in a month", ""),
+    "openrouter-agentic-token-share": ("Of 100 words machines work on, those sent by agents (OpenRouter)", ""),
+    "cloudflare-bot-html-share": ("Of 100 pages asked for on the web, those asked by bots (Cloudflare)", ""),
+    "kpmg-agents-building": ("Of 100 large American firms, those that build or run agents (KPMG)", ""),
+    "adyen-agentic-share": ("Of 100 online payments, those made by an agent (Adyen, end of November)", ""),
+}
+
+
+def plain(v, sign):
+    """1,080,000 is "$1.1 million", 401,300 is "400,000", 95.9 is "96", 0.8 stays"""
+    for lim, word in ((1e9, " billion"), (1e6, " million")):
+        if v >= lim:
+            x = v / lim
+            return f"{sign}{round(x, -1 if x >= 100 else 0):.0f}{word}" if x >= 20 else f"{sign}{x:.1f}".removesuffix(".0") + word
+    if v < 10:
+        return f"{sign}{v:.1f}".removesuffix(".0")
+    step = 10 ** max(0, math.floor(math.log10(v)) - 1)
+    return f"{sign}{round(v / step) * step:,.0f}"
+
+
+def coming():
+    """The lines of swarms: now, June and the end of 2027, as locked on 30 December 2026."""
+    F = json.loads((ROOT / "Tools/laws/swarms/forecasts-2027.json").read_text(encoding="utf-8"))["lines"]
+    said = {"2027-05-31": "May 2027", "2027-06-30": "June 2027", "2027-11-30": "November 2027", "2027-12-31": "December 2027"}
+    return [{"name": name, "now": ("under " if i == "adyen-agentic-share" else "") + plain(F[i]["now"], sign), "why": F[i]["why"], "url": F[i]["url"],
+             "then": [{"at": said[t["at"]], "middle": plain(t["middle"], sign), "low": plain(t["low"], sign), "high": plain(t["high"], sign)} for t in F[i]["then"]]} for i, (name, sign) in AHEAD.items()]
 
 
 UP = ("stands", "works", "through", "moves")            # the kinds of links that mean "cannot do without"

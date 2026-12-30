@@ -89,10 +89,13 @@ Shader "Why/CgStone"
                 float3 away = i.corner / max(fwidth(i.corner), 1e-6) / one, near3 = exp(-away * away / 1.5) * saturate(i.outline.xyz * 1.3);
                 float rim = max(near3.x, max(near3.y, near3.z)), edge = max(WhyFacetEdge(i.corner, i.outline.xyz, 1.2, 0.20), rim);
                 // a hollow one keeps its edges and loses its faces
-                float face = lerp(0.07 + 1.35 * tone, 0.025 + 0.10 * tone, hollow);
+                // hard light: a face turns bright or stays in the dark, and one that throws the lamp back into the eye flares
+                float3 back = reflect(normalize(i.at), n);
+                float flare = pow(saturate(dot(back, normalize(WHY_FACET_LAMP))), 14.0) * (1 - hollow);
+                float face = lerp(0.055 + 1.75 * tone + 0.55 * flare, 0.025 + 0.10 * tone, hollow);
                 float3 c = i.colour.rgb * (0.80 * face * (1.0 + 1.3 * lit) + edge * lerp(0.50, 1.15, hollow) * (0.8 + 0.9 * lit)) * bright;
                 // the brightest edges of a lit one go to white, a little
-                c += 0.05 * edge * (0.5 + 2.0 * lit) * bright + i.colour.rgb * rim * hollow * 0.4 * bright;
+                c += (0.05 * edge * (0.5 + 2.0 * lit) + 0.10 * flare) * bright + i.colour.rgb * rim * hollow * 0.4 * bright;
                 return half4(c, 1);
             }
             ENDHLSL

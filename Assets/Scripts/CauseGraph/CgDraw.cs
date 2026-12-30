@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Why.CauseGraph
@@ -34,7 +35,7 @@ namespace Why.CauseGraph
         /// <summary>A link another part draws itself.</summary>
         public readonly bool[] LinkElsewhere;
 
-        public readonly MeshRenderer Stones, Links;
+        public readonly MeshRenderer Stones, Links, Branches;
         int seen = -1;
         bool settled;
 
@@ -45,7 +46,7 @@ namespace Why.CauseGraph
         public static readonly Color[] Tier = { new Color(1f, 0.055f, 0.03f), new Color(0.05f, 0.80f, 0.12f), new Color(0.07f, 0.26f, 1f) };
         static readonly Vector3 Grey = new Vector3(0.42f, 0.45f, 0.52f), Gold = new Vector3(1f, 0.66f, 0.20f);
 
-        public CgDraw(CgBook of, Func<string, Mesh, Material, MeshRenderer> add, Shader stone, Shader line)
+        public CgDraw(CgBook of, Func<string, Mesh, Material, MeshRenderer> add, Shader stone, Shader line, Shader branch)
         {
             book = of;
             (nodes, links) = (of.nodes.Length, of.links.Length);
@@ -58,16 +59,21 @@ namespace Why.CauseGraph
             (colour, hollow, Elsewhere, LinkElsewhere) = (new Vector3[nodes], new float[nodes], new bool[nodes], new bool[links]);
             for (int i = 0; i < nodes; i++) Paint(i);
 
-            var ends = new (int, int)[links + Stalks];
-            for (int k = 0; k < links; k++) ends[k] = (of.links[k].A, of.links[k].B);
-            for (int s = 0; s < Stalks; s++) ends[links + s] = (nodes + 2 * s, nodes + 2 * s + 1);
+            // the limbs, from each body to its first support, are solid; all else is a thread
+            var limbs = new List<(int, int, int)>();
+            var threads = new List<(int, int, int)>();
+            for (int k = 0; k < links; k++) (Limb(of.links[k]) ? limbs : threads).Add((of.links[k].A, of.links[k].B, k));
+            for (int s = 0; s < Stalks; s++) threads.Add((nodes + 2 * s, nodes + 2 * s + 1, links + s));
             Stones = add("Stones", CgCuts.Stones(of), new Material(stone));
-            Links = add("Links", CgCuts.Links(ends), new Material(line));
+            Branches = add("Branches", CgCuts.Links(limbs), new Material(branch));
+            Links = add("Links", CgCuts.Links(threads), new Material(line));
             // over the ghost of the clock, whose blades write depth before them (Transparent - 300 .. - 297)
             Links.sharedMaterial.renderQueue = 3050;
             Shader.SetGlobalTexture(NodeId, nodeTable);
             Shader.SetGlobalTexture(LinkId, linkTable);
         }
+
+        static bool Limb(CgLink l) => l.Kind == CgLinkKind.Moves || l.Kind == CgLinkKind.Stands && l.Main;
 
         static float[] Full(int n)
         {
@@ -81,7 +87,7 @@ namespace Why.CauseGraph
 
         public void Drop()
         {
-            foreach (MeshRenderer r in new[] { Stones, Links })
+            foreach (MeshRenderer r in new[] { Stones, Links, Branches })
             {
                 if (r == null) continue;
                 UnityEngine.Object.Destroy(r.sharedMaterial);
@@ -297,6 +303,7 @@ namespace Why.CauseGraph
         {
             if (Stones.enabled != on) Stones.enabled = on;
             if (Links.enabled != on) Links.enabled = on;
+            if (Branches.enabled != on) Branches.enabled = on;
         }
     }
 }

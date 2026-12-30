@@ -10,7 +10,7 @@ namespace Why.CauseGraph
     /// </summary>
     static class CgCuts
     {
-        /// <summary>All bodies, each a stone of its own cut: causes of about 8 facets, most laws of 16, the great ones of 36.</summary>
+        /// <summary>All bodies, each a stone of its own cut: causes of about 8 facets, most laws of 12, the great ones of 22.</summary>
         public static Mesh Stones(CgBook book)
         {
             var pos = new List<Vector3>();
@@ -23,7 +23,7 @@ namespace Why.CauseGraph
             {
                 var chance = new System.Random(n.Index * 7919 + 17);
                 float Any() => (float)chance.NextDouble();
-                int points = n.Kind == CgKind.Cause ? 6 : n.Kind == CgKind.Drive ? 9 : n.size > 0.24f ? 20 : n.size > 0.12f ? 15 : 10;
+                int points = n.Kind == CgKind.Cause ? 6 : n.Kind == CgKind.Drive ? 8 : n.size > 0.24f ? 13 : n.size > 0.12f ? 11 : 8;
                 List<Vector3> p = Strewn(points, Any);
                 List<int> f = Hull(p);
 
@@ -76,13 +76,13 @@ namespace Why.CauseGraph
         static List<Vector3> Strewn(int many, System.Func<float> any)
         {
             var p = new List<Vector3>(many);
-            Quaternion turn = Quaternion.Euler(360 * any(), 360 * any(), 360 * any());
-            // a little longer one way than the others, as crystals are
-            Vector3 grown = new Vector3(0.90f + 0.12f * any(), 1.04f + 0.20f * any(), 0.90f + 0.12f * any());
+            Quaternion turn = Quaternion.Euler(50 * any() - 25, 360 * any(), 50 * any() - 25);
+            // longer one way than the others, as crystals are, and that way more or less upright
+            Vector3 grown = new Vector3(0.80f + 0.16f * any(), 1.12f + 0.26f * any(), 0.80f + 0.16f * any());
             for (int i = 0; i < many; i++)
             {
                 float y = 1 - 2 * (i + 0.5f) / many, r = Mathf.Sqrt(1 - y * y), t = 2.39996f * i;
-                Vector3 at = new Vector3(r * Mathf.Cos(t), y, r * Mathf.Sin(t)) + 0.34f * new Vector3(any() - 0.5f, any() - 0.5f, any() - 0.5f);
+                Vector3 at = new Vector3(r * Mathf.Cos(t), y, r * Mathf.Sin(t)) + 0.62f * new Vector3(any() - 0.5f, any() - 0.5f, any() - 0.5f);
                 p.Add(turn * Vector3.Scale(at.normalized, grown));
             }
 
@@ -115,8 +115,8 @@ namespace Why.CauseGraph
 
         public const int Pieces = 18;
 
-        /// <summary>All links, each a ribbon of <see cref="Pieces"/> pieces that the shader bends between its two ends.</summary>
-        public static Mesh Links(IReadOnlyList<(int a, int b)> links)
+        /// <summary>Links (its two ends, its number in the table), each a ribbon of <see cref="Pieces"/> pieces that the shader bends between its two ends.</summary>
+        public static Mesh Links(IReadOnlyList<(int a, int b, int k)> links)
         {
             int per = 2 * (Pieces + 1);
             var along = new Vector4[links.Count * per];
@@ -129,7 +129,7 @@ namespace Why.CauseGraph
                 {
                     int v = k * per + 2 * s + side;
                     pos[v] = new Vector3((float)s / Pieces, side == 0 ? -1 : 1, 0);
-                    along[v] = new Vector4(links[k].a, links[k].b, k, (k * 0.6180339f) % 1f);
+                    along[v] = new Vector4(links[k].a, links[k].b, links[k].k, (links[k].k * 0.6180339f) % 1f);
                 }
 
                 for (int s = 0; s < Pieces; s++)

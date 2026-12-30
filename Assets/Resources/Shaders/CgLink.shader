@@ -1,4 +1,5 @@
 // The links of the graph of causes (CauseGraph/CgDraw.cs): ribbons that rise from what bears to what rests on it, in the colour of the one at each end.
+// (The first support of every body is drawn solid by Why/CgBranch.)
 // A light runs along them from cause to effect. A corner knows only the numbers of its two ends; places and light stand in the tables (CgTable.hlsl).
 Shader "Why/CgLink"
 {
@@ -39,12 +40,6 @@ Shader "Why/CgLink"
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
-            float3 Curve(float3 a, float3 b, float h, float t)
-            {
-                float u = 1 - t;
-                return u * u * u * a + 3 * u * u * t * (a + float3(0, h, 0)) + 3 * u * t * t * (b - float3(0, h, 0)) + t * t * t * b;
-            }
-
             float2 Screen(float4 c) { return c.xy / max(c.w, 1e-4) * 0.5 * _ScreenParams.xy; }
 
             Varyings Vert(Attributes v)
@@ -61,7 +56,7 @@ Shader "Why/CgLink"
 
                 // from the skin of the one to the skin of the other, up out of the lower and up into the higher
                 float far = distance(A.xyz, B.xyz), h = form.x * (0.42 * abs(B.y - A.y) + 0.10 * far), t = v.pos.x, step = 1.0 / 18.0;
-                float3 p = Curve(A.xyz, B.xyz, h, t), before = Curve(A.xyz, B.xyz, h, max(0, t - step)), after = Curve(A.xyz, B.xyz, h, min(1, t + step));
+                float3 p = CgCurve(A.xyz, B.xyz, h, t), before = CgCurve(A.xyz, B.xyz, h, max(0, t - step)), after = CgCurve(A.xyz, B.xyz, h, min(1, t + step));
                 float4 c = TransformWorldToHClip(p);
                 if (c.w < _ProjectionParams.y) { o.positionCS = float4(0, 0, 0, 0); return o; }
                 float2 way = Screen(TransformWorldToHClip(after)) - Screen(TransformWorldToHClip(before));

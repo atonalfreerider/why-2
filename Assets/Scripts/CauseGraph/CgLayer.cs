@@ -60,8 +60,8 @@ namespace Why.CauseGraph
         {
             built = false;
             CgState.Reset();
-            Shader stone = Shader.Find("Why/CgStone"), line = Shader.Find("Why/CgLink");
-            if (Book == null || stone == null || line == null)
+            Shader stone = Shader.Find("Why/CgStone"), line = Shader.Find("Why/CgLink"), branch = Shader.Find("Why/CgBranch");
+            if (Book == null || stone == null || line == null || branch == null)
             {
                 Debug.LogError("[Why] the graph of causes: its data or a shader is missing");
                 return;
@@ -72,7 +72,7 @@ namespace Why.CauseGraph
             CgProposals.Join(Book);
             CgBook.Current = Book;
             CgPlaces.Build(Book, ViewPresets.Get(Home).Warp(), ScreenLayout.IsPortrait);
-            Draw = new CgDraw(Book, AddMesh, stone, line);
+            Draw = new CgDraw(Book, AddMesh, stone, line, branch);
             foreach (ICgPart p in parts) p.Build(this);
             Draw.Write();
             Draw.Show(false);

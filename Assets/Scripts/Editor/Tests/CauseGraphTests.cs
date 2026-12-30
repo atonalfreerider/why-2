@@ -69,7 +69,10 @@ namespace Why.Tests
             }
 
             foreach (string cause in new[] { "person:*elite-degree-sorting", "person:*ai-thins-credential-moat", "person:*metro-mate-market-rent",
-                "person:*fantasy-self-improvement", "firm:*ad-asymmetry-surveillance", "swarm:*agents-erode-ad-asymmetry" })
+                "person:*fantasy-self-improvement", "firm:*ad-asymmetry-surveillance", "swarm:*agents-erode-ad-asymmetry",
+                "person:*luxury-peer-status-signalling", "person:*longevity-youth-fear-spending", "firm:*consulting-diligence-shield",
+                "person:*wealth-fantasy-speculation", "state:*nimby-zoning-asset-shield", "person:*witnessed-reputation-altruism",
+                "state:*strategic-aid-and-survival-coalitions" })
             {
                 CgNode c = book.Of(cause);
                 Assert.IsNotNull(c, $"true-desire/fear case cause '{cause}' must stand in graph.json");

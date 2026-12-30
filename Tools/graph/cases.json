@@ -1,5 +1,5 @@
 {
-  "note": "Public True-Desire / True-Fear vs Apparent-Story thought-experiment test cases mapped onto the why-2 Graph of Causes. Each case contrasts the publicized/fantasy rationale with the real underlying desire/fear mechanism, links live cause/law/drive nodes in Assets/Resources/Data/graph/graph.json, and flags law gaps for future Book of Laws additions.",
+  "note": "Public True-Desire / True-Fear vs Apparent-Story thought-experiment test cases mapped onto the why-2 Graph of Causes. Each case contrasts the publicized/fantasy story shield with the real underlying desire/fear mechanism, links live cause/law/drive nodes in Assets/Resources/Data/graph/graph.json, and flags law gaps for future Book of Laws additions.",
   "cases": [
     {
       "id": "case-01-elite-university-sorting",
@@ -10,12 +10,7 @@
         "desire": "Wealthy parents buy a high-status class-sorting credential that places their offspring above the general population (and, for regulated MD/JD degrees, secures a statutory barrier to entry).",
         "fear": "Fear of downward class mobility, social exclusion, and losing protected professional status—now accelerating as AI legal and analytical systems thin white-collar credential moats."
       },
-      "graph_causes": [
-        "person:*elite-degree-sorting",
-        "person:*ai-thins-credential-moat",
-        "person:*licences",
-        "person:*schooling"
-      ],
+      "graph_causes": ["person:*elite-degree-sorting", "person:*ai-thins-credential-moat", "person:*licences", "person:*schooling"],
       "governing_laws": ["signalling", "pay-the-checker", "ladder-of-income", "few-sellers", "entry-cuts-toll"],
       "drives": ["person:collective", "person:isolation", "person:sex", "person:food", "person:starvation"],
       "empirical_evidence": [
@@ -24,7 +19,7 @@
       ],
       "law_audit": {
         "covered_well": ["signalling", "pay-the-checker", "ladder-of-income", "few-sellers", "entry-cuts-toll"],
-        "graph_fix_applied": "Previously person:*schooling pointed only to earnings-by-school (skill premium). Added person:*elite-degree-sorting and person:*ai-thins-credential-moat."
+        "graph_fix_applied": "Added person:*elite-degree-sorting and person:*ai-thins-credential-moat alongside person:*schooling."
       }
     },
     {
@@ -36,20 +31,16 @@
         "desire": "Proximity to dense, high-status social circles and attractive romantic partners (sexual selection and belonging), subsidized by family transfers or debt even when living costs exceed income.",
         "fear": "Fear of missing out (FOMO), regret of missing out (ROMO), and romantic/social irrelevance—systematically exploited by landlords, luxury bars/restaurants, beauty brands, and social-media feeds."
       },
-      "graph_causes": [
-        "person:*metro-mate-market-rent",
-        "person:*big-city",
-        "person:*house-price-renters"
-      ],
+      "graph_causes": ["person:*metro-mate-market-rent", "person:*big-city", "person:*house-price-renters"],
       "governing_laws": ["matching-market", "mate-reach", "bateman", "few-sellers", "price-scatter"],
       "drives": ["person:sex", "person:isolation", "person:childless"],
       "empirical_evidence": [
-        "Gautier, Svarer & Teulings (2010, Journal of Urban Economics): Singles explicitly pay a 2-3% urban housing rent premium for denser marriage markets and migrate out after pairing."
+        "Gautier, Svarer & Teulings (2010, Journal of Urban Economics): Singles pay a 2-3% urban housing rent premium for denser marriage markets and migrate out after pairing."
       ],
       "law_audit": {
         "covered_well": ["matching-market", "mate-reach", "bateman", "few-sellers"],
-        "law_gap_discovered": "hyperbolic-discounting / present-bias (short-term desire overriding long-term compounding savings) is not yet a dedicated law in the Book of Laws.",
-        "graph_fix_applied": "Previously mate-reach had ZERO outgoing links to any human cause and person:*big-city only modelled wages via city-scaling. Added person:*metro-mate-market-rent wiring matching-market + mate-reach + few-sellers."
+        "law_gap_discovered": "hyperbolic-discounting / present-bias (short-term desire overriding long-term compounding savings).",
+        "graph_fix_applied": "Added person:*metro-mate-market-rent wiring previously orphaned mate-reach and matching-market laws to human economic behavior."
       }
     },
     {
@@ -61,19 +52,16 @@
         "desire": "Immediate identity relief and vicarious feeling of progress—buying the IDEA of becoming a better person without enduring the sustained pain of practice.",
         "fear": "Fear of stagnation, irrelevance, and falling behind peers. Firms require only a small visible improving cohort (5-20%) to keep the promise credible while 80%+ remain repeat buyers of the dream."
       },
-      "graph_causes": [
-        "person:*fantasy-self-improvement"
-      ],
+      "graph_causes": ["person:*fantasy-self-improvement"],
       "governing_laws": ["price-scatter", "goodhart", "reward-learning"],
       "drives": ["person:isolation", "person:collective", "person:starvation"],
       "empirical_evidence": [
-        "DellaVigna & Malmendier (2006, AER): Monthly gym subscribers pay ~70% more per visit than pay-per-use because they purchase future-self aspiration rather than realized attendance.",
-        "MOOC and self-help course completion data consistently shows ~5-15% completion alongside massive repeat purchasing."
+        "DellaVigna & Malmendier (2006, AER): Monthly gym subscribers pay ~70% more per visit than pay-per-use because they buy future-self aspiration rather than realized attendance."
       ],
       "law_audit": {
         "covered_well": ["price-scatter", "goodhart"],
-        "law_gap_discovered": "hyperbolic-discounting / present-bias (buying immediate aspiration dopamine while deferring costly effort) and survivorship-tail marketing bias.",
-        "graph_fix_applied": "Added person:*fantasy-self-improvement to model negative net cashflow driven by aspirational identity consumption."
+        "law_gap_discovered": "hyperbolic-discounting / present-bias and survivorship-tail marketing bias.",
+        "graph_fix_applied": "Added person:*fantasy-self-improvement."
       }
     },
     {
@@ -85,19 +73,143 @@
         "desire": "Competitive survival compels firms to harvest user behavioural telemetry and sell information asymmetries to advertisers exploiting user desires and insecurities—the dominant 15-year internet profit engine.",
         "fear": "Fear of being replaced by rival platforms or bypassed by a new intermediation layer: agentic AI systems now begin intercepting user intent programmatically, collapsing ad-driven price scatter and relocating internet revenue to agentic execution."
       },
-      "graph_causes": [
-        "firm:*ad-asymmetry-surveillance",
-        "swarm:*agents-erode-ad-asymmetry"
-      ],
+      "graph_causes": ["firm:*ad-asymmetry-surveillance", "swarm:*agents-erode-ad-asymmetry"],
       "governing_laws": ["two-sided-price", "hidden-knowledge", "critical-middleman", "price-scatter", "entry-cuts-toll"],
       "drives": ["firm:income", "firm:moat", "firm:replaced", "swarm:truth", "swarm:budget", "swarm:mandate"],
       "empirical_evidence": [
         "Acemoglu, Makhdoumi, Malekian & Ozdaglar (2022, AER): Formal economics of data externalities and behavioural targeting rents.",
-        "Brynjolfsson, Li & Raymond (2025, QJE): Empirical evidence of AI intermediation shifting value capture from attention/search tolls to execution."
+        "Brynjolfsson, Li & Raymond (2025, QJE): AI intermediation shifting value capture from attention tolls to execution."
       ],
       "law_audit": {
         "covered_well": ["two-sided-price", "hidden-knowledge", "critical-middleman", "price-scatter", "entry-cuts-toll"],
-        "graph_fix_applied": "Added firm:*ad-asymmetry-surveillance and swarm:*agents-erode-ad-asymmetry to connect the 15-year ad-tech surveillance rent cycle directly to its agentic-AI disruption."
+        "graph_fix_applied": "Added firm:*ad-asymmetry-surveillance and swarm:*agents-erode-ad-asymmetry."
+      }
+    },
+    {
+      "id": "case-05-luxury-peer-status-signalling",
+      "title": "Luxury Watches, Designer Handbags & Private Members' Clubs",
+      "levels": ["person", "firm"],
+      "apparent_story": "Craftsmanship, heirloom quality, heritage, and curated high-value business networking.",
+      "true_desire_fear": {
+        "desire": "High-status wealth signaling serving a downstream reproductive function: men signal resources to male peers for self-importance and rank (rarely generating actual business collaboration); women invest capital proportional to their desired elite lifestyle tier and group belonging, even though outsiders cannot distinguish real pieces from replicas.",
+        "fear": "Fear of appearing low-status or excluded from elite social and mate-selection circles."
+      },
+      "graph_causes": ["person:*luxury-peer-status-signalling", "person:*show-luxury-labels"],
+      "governing_laws": ["signalling", "costly-signal", "rank-two-ways", "bateman"],
+      "drives": ["person:sex", "person:collective", "person:isolation"],
+      "empirical_evidence": [
+        "Charles, Hurst & Roussanov (2009, QJE): Visible luxury spending tracks reference-group status and inequality rather than intrinsic utility."
+      ],
+      "law_audit": {
+        "covered_well": ["signalling", "costly-signal", "rank-two-ways", "bateman"],
+        "graph_fix_applied": "Previously person:*show-luxury-labels was sidelined as weak; added person:*luxury-peer-status-signalling capturing peer-group status spend and reproductive positioning."
+      }
+    },
+    {
+      "id": "case-06-longevity-youth-fear-homeostasis",
+      "title": "Corporate Wellness, Biohacking & Longevity Clinics",
+      "levels": ["person", "firm"],
+      "apparent_story": "Evidence-based preventative medicine and scientific lifespan extension.",
+      "true_desire_fear": {
+        "desire": "Extending one's reproductive attractiveness span and buying the idea of eternal youth on a small kernel of health truth.",
+        "fear": "Primary fear of aging out of reproductive attractiveness, backed by underlying fear of death. Emotional reassurance from participating is offset by neuroticism over maintaining regimens—producing mental-wellness homeostasis with near-zero net daily lift."
+      },
+      "graph_causes": ["person:*longevity-youth-fear-spending"],
+      "governing_laws": ["homeostasis", "price-scatter"],
+      "drives": ["person:sex", "person:childless", "person:isolation"],
+      "empirical_evidence": [
+        "Brickman, Coates & Janoff-Bulman (1978, JPSP): Hedonic adaptation returns daily subjective wellbeing toward baseline.",
+        "Clinical reviews of direct-to-consumer longevity/peptide supplements show disputed efficacy outside core sleep/exercise/proven diagnostics."
+      ],
+      "law_audit": {
+        "covered_well": ["homeostasis", "price-scatter"],
+        "law_gap_discovered": "hedonic-adaptation / emotional-homeostasis currently borrows biological homeostasis; a dedicated mind-level adaptation & mortality-salience law would sharpen predictions.",
+        "graph_fix_applied": "Added person:*longevity-youth-fear-spending wired directly to homeostasis and sexual/aging drives."
+      }
+    },
+    {
+      "id": "case-07-consulting-diligence-shield",
+      "title": "Enterprise Management Consulting & 'Big 4' Diligence Theater",
+      "levels": ["firm"],
+      "apparent_story": "Hiring objective external experts to discover superior strategy and solve hard corporate problems.",
+      "true_desire_fear": {
+        "desire": "Executives purchase board-facing legitimacy and diligence cover for decisions they have already made (90-95% of the time), while consultants flatter clients and produce massive unread data dumps.",
+        "fear": "Executive fear of board blame, personal career risk, or losing internal control if a pre-chosen decision later goes wrong."
+      },
+      "graph_causes": ["firm:*consulting-diligence-shield", "firm:*one-year-consulting"],
+      "governing_laws": ["agent-owner", "pay-the-checker", "reputation"],
+      "drives": ["firm:own-will", "firm:taken-over", "firm:falling-apart"],
+      "empirical_evidence": [
+        "Sturdy (1997, JMS) & McKenna (2006, Cambridge UP): Management consulting largely supplies executive legitimation, reassurance, and blame diffusion rather than novel strategy."
+      ],
+      "law_audit": {
+        "covered_well": ["agent-owner", "pay-the-checker", "reputation"],
+        "graph_fix_applied": "Previously firm:*one-year-consulting modeled only SME skill-transfer; added firm:*consulting-diligence-shield for enterprise blame-cover & diligence theater (also noted as an AI research/automation wedge)."
+      }
+    },
+    {
+      "id": "case-08-wealth-fantasy-betting-crypto",
+      "title": "Free Retail Investing Apps, Sports Betting & Non-Sovereign Crypto",
+      "levels": ["person", "firm"],
+      "apparent_story": "Democratizing finance, entertainment, and decentralized price discovery.",
+      "true_desire_fear": {
+        "desire": "Buying a placid fantasy of overnight wealth—paying a small stake for a long-shot dream rather than enduring the psychological pain of sustained, difficult long-term work.",
+        "fear": "Fear of confronting how hard it is to earn lasting wealth. Public gambling filings show ~2/3 of users lose money while platforms spotlight big winners; non-sovereign crypto (lacking plurality/majority currency usage) reduces to greater-fool inflow math driving boom-and-bust rug-pull cycles."
+      },
+      "graph_causes": ["person:*wealth-fantasy-speculation", "person:*legal-online-sports-betting"],
+      "governing_laws": ["bet-a-fraction", "goodhart", "follower-growth"],
+      "drives": ["person:starvation", "person:food", "person:isolation"],
+      "empirical_evidence": [
+        "Public sportsbook filings & Baker et al. (2024): Majority (~2/3+) of sports bettors lose money net.",
+        "Auer et al. (2023, BIS Working Paper 1049): Across 95 countries, most retail crypto investors entered near peaks and lost money as inflows reversed."
+      ],
+      "law_audit": {
+        "covered_well": ["bet-a-fraction", "goodhart", "follower-growth"],
+        "law_gap_discovered": "prospect-theory tail-overweighting (preferring small-probability jackpots over expected value) + hyperbolic-discounting / present-bias.",
+        "graph_fix_applied": "Added person:*wealth-fantasy-speculation connecting fantasy-wealth demand and greater-fool inflow dynamics."
+      }
+    },
+    {
+      "id": "case-09-nimby-zoning-asset-shield",
+      "title": "Strict Urban Zoning, Historic Preservation & NIMBYism",
+      "levels": ["state", "person"],
+      "apparent_story": "Protecting neighborhood character, historic heritage, local democracy, and the environment.",
+      "true_desire_fear": {
+        "desire": "Incumbent asset owners erect the highest possible barrier to entry to protect accumulated property values and exclude poorer entrants—accelerating the Gini wealth gap.",
+        "fear": "Fear of asset depreciation, neighborhood change, and confronting personal hypocrisy—driving homeowners to unconsciously deploy moral story shields (preservation, nostalgia, environmentalism)."
+      },
+      "graph_causes": ["state:*nimby-zoning-asset-shield", "person:*house-price-owners", "state:*dear-homes-renters"],
+      "governing_laws": ["few-sellers", "choke-point", "wealth-tail"],
+      "drives": ["state:prosperity", "state:order", "state:ruin"],
+      "empirical_evidence": [
+        "Hsieh & Moretti (2019, AEJ: Macro): Tight housing constraints in high-productivity metros cut US aggregate GDP growth by an estimated 36% (1964-2009) while inflating incumbent home equity."
+      ],
+      "law_audit": {
+        "covered_well": ["few-sellers", "choke-point", "wealth-tail"],
+        "law_gap_discovered": "motivated-story-shield / self-deception (Trivers 2011: unconscious moral narratives deployed to hide self-interest from both witnesses and oneself).",
+        "graph_fix_applied": "Added state:*nimby-zoning-asset-shield wiring few-sellers, choke-point, and wealth-tail directly to housing-supply barriers."
+      }
+    },
+    {
+      "id": "case-10-altruism-witness-and-strategic-aid",
+      "title": "Foreign Aid, Climate Summits & Witnessed Rescue vs. Unseen Giving",
+      "levels": ["person", "state"],
+      "apparent_story": "Pure humanitarian altruism, selfless global charity, and disinterested poverty alleviation.",
+      "true_desire_fear": {
+        "desire": "Kinship, tribe, and planetary self-preservation math—no biological act is purely altruistic; climate action activates direct self/kin survival circuits, and states route foreign aid to reinforce strategic alliances.",
+        "fear": "Witness-enforced reputational penalty: walking past a drowning child in front of observers carries severe social punishment (motivating ruining one's shoes), whereas nobody witnesses skipping a $1 mosquito-net donation abroad—removing the fear mechanism hidden behind altruistic story shields."
+      },
+      "graph_causes": ["person:*witnessed-reputation-altruism", "state:*strategic-aid-and-survival-coalitions", "state:*development-aid"],
+      "governing_laws": ["hamilton", "reputation", "moral-equilibrium", "reciprocity", "group-against-group"],
+      "drives": ["person:collective", "person:isolation", "state:borders", "state:conquered", "state:ruin"],
+      "empirical_evidence": [
+        "Dana, Weber & Kuang (2007, Economic Theory) & Hoffman et al. (1996, AER): Observability and removing moral wiggle room roughly double charitable compliance.",
+        "Alesina & Dollar (2000, JEG): Strategic alliances and UN voting predict bilateral foreign aid far more strongly than recipient poverty."
+      ],
+      "law_audit": {
+        "covered_well": ["hamilton", "reputation", "moral-equilibrium", "reciprocity", "group-against-group"],
+        "law_gap_discovered": "motivated-story-shield / self-deception (explaining why conscious moral narratives disguise reputation and kinship math).",
+        "graph_fix_applied": "Added person:*witnessed-reputation-altruism and state:*strategic-aid-and-survival-coalitions."
       }
     }
   ]

@@ -609,5 +609,12 @@
   {"level": "person", "id": "metro-mate-market-rent", "acts": 0.9, "laws": [["supply-demand", 0.51, 0.69], ["agent-bargain", 0.05, 0.56], ["mate-reach", 0.1, 0.25], ["debt-spiral", 0.05, 0.22]]},
   {"level": "person", "id": "fantasy-self-improvement", "acts": 0.89, "laws": [["signalling", 0.19, 0.33], ["agent-owner", 0.11, 0.26], ["adoption-curve", 0.11, 0.11], ["wealth-tail", 0.07, 0.1]]},
   {"level": "firm", "id": "ad-asymmetry-surveillance", "acts": 0.91, "laws": [["agent-owner", 0.21, 0.49], ["supply-demand", 0.14, 0.24], ["hidden-knowledge", 0.09, 0.14], ["brokers", 0.15, 0.13]]},
-  {"level": "swarm", "id": "agents-erode-ad-asymmetry", "acts": 0.71, "laws": [["task-automation", 0.23, 0.78], ["agent-owner", 0.13, 0.4], ["agent-bargain", 0.13, 0.34], ["choke-point", 0.09, 0.28]]}
+  {"level": "swarm", "id": "agents-erode-ad-asymmetry", "acts": 0.71, "laws": [["task-automation", 0.23, 0.78], ["agent-owner", 0.13, 0.4], ["agent-bargain", 0.13, 0.34], ["choke-point", 0.09, 0.28]]},
+  {"level": "person", "id": "luxury-peer-status-signalling", "acts": 0.95, "laws": [["signalling", 0.85, 0.54], ["costly-signal", 0.12, 0.4], ["runaway-choice", 0.01, 0.16], ["gibbs", 0.0, 0.02]]},
+  {"level": "person", "id": "longevity-youth-fear-spending", "acts": 0.91, "laws": [["homeostasis", 0.45, 0.75], ["compounding-luck", 0.04, 0.32], ["reward-learning", 0.04, 0.28], ["margin-fade", 0.06, 0.07]]},
+  {"level": "firm", "id": "consulting-diligence-shield", "acts": 0.95, "laws": [["agent-owner", 0.31, 0.44], ["costly-signal", 0.05, 0.19], ["signalling", 0.22, 0.18], ["reputation", 0.14, 0.16]]},
+  {"level": "person", "id": "wealth-fantasy-speculation", "acts": 0.5, "laws": [["compounding-luck", 0.56, 0.5], ["supply-demand", 0.04, 0.18], ["trophic-tenth", 0.04, 0.14], ["wealth-tail", 0.06, 0.13]]},
+  {"level": "state", "id": "nimby-zoning-asset-shield", "acts": 0.8, "laws": [["supply-demand", 0.6, 0.72], ["few-sellers", 0.16, 0.65], ["city-scaling", 0.07, 0.57], ["choke-point", 0.06, 0.46]]},
+  {"level": "person", "id": "witnessed-reputation-altruism", "acts": 0.77, "laws": [["reputation", 0.81, 0.78], ["agent-owner", 0.17, 0.78], ["punishment", 0.02, 0.56], ["gibbs", 0.0, 0.04]]},
+  {"level": "state", "id": "strategic-aid-and-survival-coalitions", "acts": 0.85, "laws": [["group-against-group", 0.22, 0.44], ["reciprocity", 0.07, 0.43], ["hamilton", 0.4, 0.21], ["power-shares", 0.05, 0.13]]}
  ]}

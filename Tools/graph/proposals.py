@@ -14,7 +14,7 @@ One proposal: id, name, line (one sentence), stream (a good of graph.json, witho
     pushed_by    [{drive: "swarm:poisoned", share: of 100}]
     first_30_days, sources [{name, url}], marks [{name, of100}], neighbours [{name, what, price, url}]: who sells next to it (page only)
     income       {low, middle, high, why}: dollars a month, a year after the start
-    sum          {a: dollars a month of one customer, hours: of the owner for each, cost: share, grows: 0 to 1, word: 0 to 10}: what market.py asks
+    sum          {a: dollars a month of one customer, hours: of the owner for each, cost: share, grows: 0 to 1, word: 0 to 10, pond: how many such customers there are}: what market.py asks
     tries        {year: [nothing, under 1,000 dollars a month, up to 5,000, more], three: the same after three years}, in 100: written here
 The file itself may hold `title`, `before` and `after` for the page: [{head, text: [paragraphs], rows: [[cells]]}].
 """
@@ -26,6 +26,7 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
+import flows  # noqa: E402
 import market  # noqa: E402
 import streams  # noqa: E402
 
@@ -131,7 +132,12 @@ def page(book):
                 out.append(f"<h3>{head}</h3><p>{e(p[key])}</p>")
         out.append("</div><div>")
         good = names["good:" + p["stream"]]
-        out.append(f"<h3>Its stream</h3><p>{e(good['name'])}<br><small>{e(good['says'])} Room left: ≈ {round(100 * good['room'])} of 100.</small></p>")
+        t, small = flows.taken(p["stream"]), []
+        if t["read"]:
+            small.append(f"{t['read']} small sellers with a measured income: the one in the middle took {money(t['middle'])} in 30 days." if t["read"] > 1 else f"One small seller with a measured income: {money(t['most'])} in 30 days.")
+        if t["makers"] >= 10:
+            small.append(f"In the largest shop of small tools {t['makers']} makers live here; the one in the middle had {t['users']} users in 30 days.")
+        out.append(f"<h3>Its stream</h3><p>{e(good['name'])}<br><small>{e(good['says'])} Room left, judged: ≈ {round(100 * good['room'])} of 100. {' '.join(small) or 'Nobody found who is seen to earn here.'}</small></p>")
         if p.get("pushed_by"):
             out.append("<h3>What presses there</h3>")
             for d in p["pushed_by"]:

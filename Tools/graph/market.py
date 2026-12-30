@@ -11,12 +11,13 @@ age (BASE, below). So every try starts from that count, and only what is known t
     rivals    they come faster the easier the thing is to copy, and press the price as makers of the same medicine do
     record    where the thing grows by use, the throat narrows with every month that somebody pays
     hands     hours of the owner for each customer: nobody serves more than the week allows
+    pond      how many such customers there are at all: no more than a third of them ever come (judged)
     word      what readers and critics think of the idea: it moves income by at most a factor of two, because experts cannot tell
               good software ideas from bad ones when they read them (Scott, Shu and Lubynsky 2020)
 
     python3 Tools/graph/market.py            checks the count against itself, prints the streams with one plain product each,
                                              and what it brings to test several ideas before one is built
-    python3 Tools/graph/market.py FILE       the ideas of FILE: [{id, stream, a, hours, cost, grows, word, few?, giant?, wet?}]
+    python3 Tools/graph/market.py FILE       the ideas of FILE: [{id, stream, a, hours, cost, grows, word, pond?, few?, giant?, wet?}]
 """
 import json
 import math
@@ -38,7 +39,7 @@ DRY = 1 / 3                              # chance that a stream where nobody is 
 MANY = {1: (.505, .129, .050), 4: (.779, .313, .141)}      # founders with one product, with four or more: earn, 1,000 or more, 5,000 or more
 COPIES = {0: 1, 1: .61, 2: .46, 3: .33, 4: .21, 6: .05}    # price left with so many equal rivals (generic medicines, FDA 2019)
 KEPT, HALF = .15, .5                     # left after a giant came; half of the growth with age counts, because the dead leave the list
-SAME = .3                                # share of the luck that belongs to the person and not to the idea (judged). Four products of one person then end a little below what is counted for founders with four or more: 74, 30 and 12 in 100 against 78, 31 and 14
+SAME = .3                                # share of the luck that belongs to the person and not to the idea (judged). Four products of one person then end a little below what is counted for founders with four or more: 73, 29 and 12 in 100 against 78, 31 and 14
 WEEK = 25 * 4.3                          # hours a month for customers
 START, END = 12, 36
 
@@ -115,7 +116,7 @@ def tries(idea, S, n=20000, seed=7, z=None):
         for m, q in zip((START, END), rivals):
             narrow = few + (1 - few) * .5 * idea.get("grows", 0) * m / END
             v = math.exp(middle(m) + luck + base) * (narrow + (1 - narrow) * left(q)) * (KEPT if hit < m else 1)
-            v = min(v, WEEK / hours * a) if hours else v
+            v = min(v, WEEK / hours * a if hours else v, idea.get("pond", 1e9) / 3 * a)
             row.append(0 if v < a else v * (1 - cost))
         out.append((row[0], row[1], hit < END))
     return out

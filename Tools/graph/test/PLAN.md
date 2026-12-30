@@ -38,3 +38,27 @@ The share of readings whose direction is right, each shock weighing the same. Th
 only if it beats 1 and 2 by at least five in a hundred and beats 95 in 100 of the graphs of 4. If it does not, the app shows the
 spread as "what the links say" with the share it got right in this test, and says that a simple rule does as well.
 The readings that lie on an outcome that was itself struck at once are easy; the result is given with and without them.
+
+## First round: failed (30 December 2026, 08:45)
+
+72 shocks, 208 readings that went up or down. Right directions: the graph 53 in 100, always "down" 55, good news or bad news 70,
+Jev asked outright 69, links dealt by chance 54. The graph fails; as laid down above it is not shown as a forecast.
+
+One half of the shocks (33, chosen by a hash of their names, `half() == 0`) was then looked at to learn why. The main fault lies
+in the coding of the first push: asked "did the event raise this at once?" and "did it lower this at once?", Jev said yes to both
+for the same thing (the bombing of Japan: health raised 0.92, lowered 0.94). Plus and minus cancelled, and 23 shocks had no first
+push at all. The question mixed whether something was struck with which way it went.
+
+## Second round, laid down before it was run (30 December 2026, 08:55)
+
+What changes: only how the first push is found. The links stay as they were.
+1. For every outcome two questions: was it struck by the event itself (yes or no), and if so, which way did it go (better or
+   worse). Push = chance that it was struck times (chance of better less chance of worse), where the chance of a strike is at least 0.5.
+2. The causes at the human end of the graph (Tools/graph/causes.py, gathered by others, blind to the shocks) are used: is the
+   event a case of this cause? Where Jev says so with at least 0.7, the cause pushes its outcome by its sign times its strength / 3.
+   A cause whose source is also the source of a reading of that shock is not used for it.
+3. Where the links say little, good news or bad news may speak: sum = spread + weight times (good news less bad news).
+
+The half that was looked at (33 shocks) decides which of 1, 1+2, 1+3, 1+2+3 is taken and the weight in 3 (0.1, 0.2, 0.4, 0.8).
+The other half (39 shocks) is then scored **once**, against good news or bad news alone. The graph is shown as a forecast if it is
+right more often than that on this half and overall; otherwise the app says what is true: that a plain guess does as well.

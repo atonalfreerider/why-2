@@ -43,7 +43,11 @@ namespace Why.CauseGraph
         GraphRoot root;
         CgScreenSwitch across;
         CgScreenFoot foot;
-        CgScreenCard card;
+        CgScreenCard card, list;
+        /// <summary>What lights each row of the list, and how the list stands written.</summary>
+        readonly List<(int node, Action<bool> light)> lights = new List<(int, Action<bool>)>();
+        (int layout, int low) listWritten = (-1, 0);
+        int lit = -1;
         readonly EscapeShield escape = new EscapeShield();
 
         /// <summary>For pictures: the card is not shown though something is chosen; where its page stands; what it pushes is written out.</summary>
@@ -69,7 +73,10 @@ namespace Why.CauseGraph
             RectTransform content = UiFactory.Rect(canvas.transform, "Content").Fill();
             across = new CgScreenSwitch(content);
             foot = new CgScreenFoot(content, of.Book);
-            card = new CgScreenCard(content);
+            card = new CgScreenCard(content, "Card", () => CgState.Choose(-1));
+            list = new CgScreenCard(content, "List", () => CgState.ShowList(false));
+            (listWritten, lit) = ((-1, 0), -1);
+            CgState.ListGroup = of.Book.GroupOf("streams");
             int laws = 0, players = 0;
             foreach (CgNode n in of.Book.nodes)
             {
@@ -95,11 +102,15 @@ namespace Why.CauseGraph
         /// <summary>The room the camera leaves to the frame's own panels. Said as soon as something is asked for: the camera frames by it at once.</summary>
         static void Rooms()
         {
-            bool open = CgState.Chosen >= 0, named = CgScreenFoot.Asked("names");
+            CgBook book = CgBook.Current;
+            bool chosen = CgState.Chosen >= 0, named = CgScreenFoot.Asked("names"), streams = CgScreenFoot.Asked("streams");
+            // (the list of proposals stands where a card does and takes the same room)
+            bool open = chosen || CgScreenList.Shows(book, false), sheet = chosen || CgScreenList.Shows(book, true);
             // (the lines over the row of groups: two with the names, one with the streams)
-            float lines = (named ? 0.05f : 0) + (CgScreenFoot.Asked("streams") ? 0.024f : 0);
+            float lines = (named ? 0.05f : 0) + (streams ? 0.024f : 0);
+            float offered = streams && CgScreenList.Count(book) > 0 ? 0.034f : 0;
             CgLayer.Room = new Vector4(0.04f, open ? (CgScreenCard.Wide + 2 * HudKit.Margin) / UiFactory.LandscapeReference.x : 0.04f, 0.11f + lines, 0.11f);
-            CgLayer.RoomTall = new Vector4(0.05f, 0.05f, open ? sheetShare : 0.20f + 1.4f * lines, open ? titleShare : named ? 0.26f : 0.23f);
+            CgLayer.RoomTall = new Vector4(0.05f, 0.05f, sheet ? sheetShare : 0.20f + 1.4f * lines + offered, sheet ? titleShare : named ? 0.26f : 0.23f);
         }
 
         // ------------------------------------------------------------------ words for pictures
@@ -136,8 +147,10 @@ namespace Why.CauseGraph
             bool portrait = ScreenLayout.IsPortrait;
             int chosen = CgState.Chosen;
             bool showCard = chosen >= 0 && on && !quiet && !cardHidden && LawDesk.Shown == null && !Hud.SheetUp;
-            bool switchShown = !quiet && home && !(portrait && showCard);
-            footShown = on && !quiet && CgState.Blend > 0.75f && !(portrait && showCard);
+            bool showList = on && !quiet && CgState.Blend > 0.75f && LawDesk.Shown == null && !Hud.SheetUp && CgScreenList.Shows(graph.Book, portrait);
+            bool panel = showCard || showList;
+            bool switchShown = !quiet && home && !(portrait && panel);
+            footShown = on && !quiet && CgState.Blend > 0.75f && !(portrait && panel);
             across.Fade.Show(switchShown);
             foot.Fade.Show(footShown);
             if (!showCard)
@@ -152,16 +165,21 @@ namespace Why.CauseGraph
                 foot.Show();
             }
 
-            Lay(showCard);
-            if (showCard)
+            Lay(panel);
+            if (showCard) Card(chosen);
+            if (showList) List();
+            else
             {
-                Card(chosen);
-                if (portrait) Measure();
+                list.Fade.Show(false);
+                if (CgState.Listed >= 0) CgState.PointRow(-1);
             }
+
+            if (portrait && panel) Measure(showCard ? card.Rect : list.Rect);
             float dt = GraphTime.Delta;
             across.Tick(dt);
             foot.Tick(dt);
             card.Fade.Tick(dt);
+            list.Fade.Tick(dt);
         }
 
         void Keys(bool quiet)
@@ -171,8 +189,9 @@ namespace Why.CauseGraph
             escape.Stand(back);
             if (escape.Pressed)
             {
-                // one step back: the card, then the open groups, then the clock
+                // one step back: the card, on an upright screen the list, then the open groups, then the clock
                 if (CgState.Chosen >= 0) CgState.Choose(-1);
+                else if (ScreenLayout.IsPortrait && CgScreenList.Shows(graph.Book, true)) CgState.ShowList(false);
                 else if (Array.IndexOf(CgState.Asked, true) >= 0) CgState.ShutAll();
                 else CgState.Go(CgState.Clock);
             }
@@ -200,12 +219,12 @@ namespace Why.CauseGraph
             Hud.Key(now == 1 ? "Around: time. Up: rests on." : "Up: rests on. Dark with a rim: a fear. Bright: a want.");
         }
 
-        void Lay(bool showCard)
+        void Lay(bool panel)
         {
             Vector2 size = UiFactory.CanvasSize;
             bool portrait = ScreenLayout.IsPortrait;
             int key = Mathf.RoundToInt(portrait ? Director.PanelPlacement.LegendTop + 1000 * Hud.TitleFoot : Hud.KeyReach);
-            var now = (ScreenLayout.Version, size.x, (CgScreenFoot.Asked("names") ? 1 : 0) + (CgScreenFoot.Asked("streams") ? 2 : 0), showCard ? 1 : 0, foot.Fade.Shown, key);
+            var now = (ScreenLayout.Version, size.x, (CgScreenFoot.Asked("names") ? 1 : 0) + (CgScreenFoot.Asked("streams") ? 2 : 0), panel ? 1 : 0, foot.Fade.Shown, key);
             if (now == laid || (!across.Fade.Shown && !foot.Fade.Shown)) return;
             laid = now;
 
@@ -222,7 +241,7 @@ namespace Why.CauseGraph
 
             if (!foot.Fade.Shown) return;
             // wide: between the key at the left and the card at the right, in the middle of the screen where that fits
-            float cardRoom = !portrait && showCard ? CgScreenCard.Wide + HudKit.Margin : 0;
+            float cardRoom = !portrait && panel ? CgScreenCard.Wide + HudKit.Margin : 0;
             float left = portrait ? HudKit.PortraitMargin : Hud.KeyReach + 30, right = size.x - cardRoom - (portrait ? HudKit.PortraitMargin : HudKit.Margin);
             Vector2 row = foot.Lay(right - left, portrait);
             float middle = portrait ? 0.5f * size.x : Mathf.Clamp(0.5f * (size.x - cardRoom), left + 0.5f * row.x, Mathf.Max(left + 0.5f * row.x, right - 0.5f * row.x));
@@ -260,11 +279,37 @@ namespace Why.CauseGraph
             if (pushed >= 0) card.ScrollTo(pushed);
         }
 
+        // ------------------------------------------------------------------ the list of proposals
+
+        /// <summary>Written once, and again only for another screen; a change of what is asked for lights another row.</summary>
+        void List()
+        {
+            float low = Low();
+            var now = (ScreenLayout.Version, Mathf.RoundToInt(low));
+            if (now != listWritten)
+            {
+                listWritten = now;
+                WriteList(low);
+                lit = -1;
+            }
+
+            list.Fade.Show(true);
+            if (lit == CgState.Version) return;
+            lit = CgState.Version;
+            foreach ((int node, Action<bool> light) in lights) light(CgScreenList.Lit(node));
+        }
+
+        void WriteList(float low)
+        {
+            lights.Clear();
+            list.Write(null, graph.Book, (_, p) => CgScreenList.Fill(p, lights), null, low, false);
+        }
+
         /// <summary>A sheet is as high as what it says: the camera takes the room that the title and the sheet truly leave.</summary>
-        void Measure()
+        void Measure(RectTransform shown)
         {
             float high = UiFactory.CanvasSize.y;
-            float title = Hud.TitleFoot / high + 0.012f, sheet = (card.Rect.sizeDelta.y + Low()) / high + 0.012f;
+            float title = Hud.TitleFoot / high + 0.012f, sheet = (shown.sizeDelta.y + Low()) / high + 0.012f;
             if (Mathf.Abs(title - titleShare) < 0.015f && Mathf.Abs(sheet - sheetShare) < 0.02f) return;
             (titleShare, sheetShare) = (title, sheet);
             Rooms();

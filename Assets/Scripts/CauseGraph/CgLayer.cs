@@ -364,7 +364,8 @@ namespace Why.CauseGraph
             bool free = PointerInput.Available && !HudKit.PointerOverUi() && rig.Cam != null && CgState.Blend > 0.4f && !CgState.Held && (!CameraRig.InputLocked || CgPlaces.Pulled >= 0);
             if (!free && CgPlaces.Pulled < 0)
             {
-                if (!forced) CgState.Point(-1);
+                // (over the frame's panels: what a row of the list points at stays)
+                if (!forced) CgState.Point(CgState.Listed);
                 if (!PointerInput.Available || PointerInput.ReleasedThisFrame) down = false;
                 return;
             }

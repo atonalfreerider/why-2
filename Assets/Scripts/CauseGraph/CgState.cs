@@ -34,6 +34,29 @@ namespace Why.CauseGraph
         /// <summary>The chosen body is taken away: all that cannot do without it goes dark.</summary>
         public static bool Without { get; private set; }
 
+        /// <summary>The list of proposals: null as the screen has it (wide it stands, upright it waits to be asked for), true brought, false put away.</summary>
+        public static bool? List { get; private set; }
+
+        /// <summary>The group whose opening brings the list back.</summary>
+        public static int ListGroup { get; set; } = -1;
+
+        /// <summary>The body of the row of the list that the pointer is on, or -1.</summary>
+        public static int Listed { get; private set; } = -1;
+
+        public static void ShowList(bool? show)
+        {
+            if (show == List) return;
+            List = show;
+            Tell();
+        }
+
+        /// <summary>The pointer is on a row of the list (-1: on none any more): its ring is pointed at.</summary>
+        public static void PointRow(int node)
+        {
+            Listed = node;
+            Point(node);
+        }
+
         /// <summary>Which of the three moments the players by name stand at, 0 now, 1 2027, 2 2029; and how far the glide has come (moved by the layer).</summary>
         public static int When { get; private set; }
         public static float WhenShown { get; internal set; }
@@ -108,6 +131,7 @@ namespace Why.CauseGraph
         {
             if (group < 0 || group >= Asked.Length || Asked[group] == open) return;
             Asked[group] = open;
+            if (group == ListGroup) List = null;
             CgBook b = CgBook.Current;
             if (!open && Chosen >= 0 && b != null && b.nodes[Chosen].Group == group) (Chosen, Without) = (-1, false);
             Tell();
@@ -116,7 +140,7 @@ namespace Why.CauseGraph
         public static void ShutAll()
         {
             for (int g = 0; g < Asked.Length; g++) Asked[g] = false;
-            (Chosen, Without, Hot) = (-1, false, -1);
+            (Chosen, Without, Hot, List) = (-1, false, -1, null);
             Tell();
         }
 
@@ -132,6 +156,7 @@ namespace Why.CauseGraph
         internal static void Reset()
         {
             (Want, Blend, Held, Hot, Chosen, Without, When, WhenShown) = (0, 0, false, -1, -1, false, 0, 0);
+            (List, ListGroup, Listed) = (null, -1, -1);
             Array.Clear(Asked, 0, Asked.Length);
             Array.Clear(Open, 0, Open.Length);
             Changed = null;

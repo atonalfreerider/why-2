@@ -21,7 +21,7 @@ namespace Why.CauseGraph
 
         static readonly string[] CameTo = { "nothing", "a little", "some", "a living" };
 
-        static string Plain(string s) => string.IsNullOrEmpty(s) ? s : s.Replace('<', '\u2039');
+        internal static string Plain(string s) => string.IsNullOrEmpty(s) ? s : s.Replace('<', '\u2039');
 
         static string Judged(float share) => share > 0 && share < 0.005f ? "\u2248 under 1 of 100" : "\u2248 " + Mathf.RoundToInt(share * 100).ToString(En) + " of 100";
 
@@ -105,7 +105,7 @@ namespace Why.CauseGraph
 
             if (shop)
             {
-                p.Text("In the largest shop of small tools " + t.makers.ToString("N0", En) + " makers live here. The one in the middle had " + t.users.ToString(En) + " users in 30 days.");
+                p.Text("In the largest shop of small tools " + t.makers.ToString("N0", En) + " makers have a tool here that ten people used. The one in the middle had " + t.users.ToString(En) + " users in 30 days.");
                 p.Link(t.shop, t.shopUrl);
             }
 
@@ -153,6 +153,7 @@ namespace Why.CauseGraph
                 p.Head("A month, a year after the start");
                 p.Range(null, (float)m.low, (float)m.middle, (float)m.high, (float)m.high,
                     "\u2248 " + Money(m.middle) + ", between " + Money(m.low) + " and " + Money(m.high), true);
+                if (q.tries != null && q.tries.Good) p.Small("One try in ten brings more.");
                 p.Small(Plain(m.why));
             }
 
@@ -189,6 +190,8 @@ namespace Why.CauseGraph
                 bool leads = !string.IsNullOrEmpty(s.url) && s.url.StartsWith("http", StringComparison.OrdinalIgnoreCase);
                 p.Link(Plain(string.IsNullOrEmpty(s.name) ? "Source" : s.name), leads ? s.url : null);
             }
+
+            p.Button("All proposals", () => CgState.Choose(-1));
 
             void Part(string head, string text)
             {

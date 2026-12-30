@@ -46,7 +46,7 @@ namespace Why.CauseGraph
         MeshRenderer strands, stones;
         readonly List<int> goods = new List<int>(), proposals = new List<int>();
         readonly Dictionary<LabelSpec, int> names = new Dictionary<LabelSpec, int>();
-        /// <summary>The throats with most room and need, and the best ring: named while nothing is looked at.</summary>
+        /// <summary>The throats with most room and need: named while nothing is looked at.</summary>
         readonly HashSet<int> foremost = new HashSet<int>();
         int group = -1, head = -1;
         int namedFor = -1;
@@ -84,14 +84,6 @@ namespace Why.CauseGraph
             var roomy = new List<int>(goods);
             roomy.Sort((a, b) => Worth(book.nodes[b]).CompareTo(Worth(book.nodes[a])));
             for (int i = 0; i < roomy.Count && i < NamedThroats; i++) foremost.Add(roomy[i]);
-            if (proposals.Count > 0)
-            {
-                int best = proposals[0];
-                foreach (int i in proposals)
-                    if (CgProposals.Of(book.nodes[i])?.rank < CgProposals.Of(book.nodes[best])?.rank) best = i;
-                foremost.Add(best);
-            }
-
             foreach (int i in goods) of.Draw.Elsewhere[i] = true;
             foreach (int i in proposals) of.Draw.Elsewhere[i] = true;
             for (int k = 0; k < book.links.Length; k++)
@@ -538,20 +530,15 @@ namespace Why.CauseGraph
         static float Worth(CgNode good) => good.room + 0.25f * good.open + 0.3f * good.paid;
 
         /// <summary>
-        /// Whether a good or a proposal is named now. At rest: the throats with most room and need and the best ring. While a stream is looked at:
-        /// its good and its proposals alone, so that no other name lies on it. Always: what is pointed at.
+        /// Whether a good is named, or a ring carries its number, now. At rest: the throats with most room and need, and every ring. While a stream
+        /// is looked at: its good and its proposals alone, so that no other name lies on it. Always: what is pointed at.
         /// </summary>
         bool Said(int node)
         {
             int chosen = CgState.Chosen;
             if (node == CgState.Hot || node == chosen) return true;
-            if (chosen < 0) return foremost.Contains(node);
-            if (book.nodes[chosen].Kind >= CgKind.Good)
-            {
-                if (GoodOf(node) != GoodOf(chosen)) return false;
-                CgProposal q = CgProposals.Of(book.nodes[node]);
-                return q == null || q.rank <= 3;
-            }
+            if (chosen < 0) return book.nodes[node].Kind == CgKind.Proposal || foremost.Contains(node);
+            if (book.nodes[chosen].Kind >= CgKind.Good) return GoodOf(node) == GoodOf(chosen);
 
             foreach (int k in book.nodes[chosen].Beside)
             {
@@ -562,6 +549,13 @@ namespace Why.CauseGraph
             foreach (int k in book.nodes[chosen].Above)
                 if (book.links[k].B == node) return true;
             return false;
+        }
+
+        /// <summary>A ring says its name beside its number while it is pointed at or chosen, or its stream is looked at; else the number alone.</summary>
+        bool Full(int ring)
+        {
+            int chosen = CgState.Chosen;
+            return ring == CgState.Hot || chosen >= 0 && book.nodes[chosen].Kind >= CgKind.Good && GoodOf(ring) == GoodOf(chosen);
         }
 
         /// <summary>The names at the throats and at the rings. Made anew only when what is looked at changes; moved while the bodies move.</summary>
@@ -583,7 +577,8 @@ namespace Why.CauseGraph
                 foreach (int i in goods)
                     if (Said(i)) Label(i, NameOfGood, i == CgState.Hot || i == CgState.Chosen ? 40 : 30 + Worth(book.nodes[i]));
                 foreach (int i in proposals)
-                    if (Said(i)) Label(i, NameOfProposal, i == CgState.Hot || i == CgState.Chosen ? 40 : 29);
+                    // (a number takes its place before the names of the streams: it has few, they can step further out)
+                    if (Said(i)) Label(i, NameOfProposal, i == CgState.Hot || i == CgState.Chosen ? 40 : Full(i) ? 29 : 36);
                 labels.Replace(this, names.Keys);
             }
             else if (CgPlaces.Moved)
@@ -601,8 +596,12 @@ namespace Why.CauseGraph
                 // a proposal's name stands on one side of its ring, and gives way only further out on that side; a good's name stands right where its
                 // stream ends, a long one in two lines, so that it does not reach under the next stream
                 Vector2 way = ring ? Aside(node) : (Vector2)Way(node);
-                bool level = Mathf.Abs(way.x) > (ring ? 0.45f : 0.86f);
+                // a number alone stands centred close outside its ring, and gives way round it
+                bool number = ring && !Full(node);
+                bool level = !number && Mathf.Abs(way.x) > (ring ? 0.45f : 0.86f);
                 string text = n.name.Replace("<", "‹");
+                // (a long name of an own file in several lines, so that it finds room beside its ring on a narrow screen too)
+                if (ring) text = number ? CgProposals.Of(n).rank.ToString() : Lines(CgProposals.Of(n).rank + "\u2002" + text, 30);
                 Vector2 beyond = default;
                 if (!ring && !level)
                 {
@@ -612,17 +611,55 @@ namespace Why.CauseGraph
 
                 var s = new LabelSpec
                 {
-                    Text = text, Fixed = true, Data = Where(node), SizePx = 14, Priority = priority, PixelOffset = beyond,
+                    Text = text, Fixed = true, Data = Where(node), SizePx = number ? 13 : 14, Priority = priority, PixelOffset = beyond,
                     Align = !level ? TextAlignmentOptions.Center : way.x > 0 ? TextAlignmentOptions.Left : TextAlignmentOptions.Right,
                     Color = colour, OnTop = true,
-                    Fallbacks = !level ? new[] { beyond + way * 18, beyond + way * 36, beyond + way * 54 }
-                        : ring ? new[] { way * 26, way * 26 + new Vector2(0, -18), way * 26 + new Vector2(0, 18), way * 60 }
+                    Fallbacks = number ? Round(way) : !level ? new[] { beyond + way * 18, beyond + way * 36, beyond + way * 54 }
+                        : ring ? new[]
+                        {
+                            way * 26, way * 26 + new Vector2(0, -18), way * 26 + new Vector2(0, 18), way * 60, new Vector2(0, -44), new Vector2(0, 44),
+                            // the other side of the ring
+                            -way * (LetterPx * Longest(text) + 70)
+                        }
                         // where the card or the edge takes all room further out: back under or over those who sell
                         : new[] { way * 26, way * 60, new Vector2(-way.x * 90, -124), new Vector2(-way.x * 90, 124) },
                     Plate = new Color(0.01f, 0.011f, 0.016f, 0.62f)
                 };
                 names[s] = node;
             }
+        }
+
+        /// <summary>Further places for a ring's number: out, to either side, and at last far out.</summary>
+        static Vector2[] Round(Vector2 way)
+        {
+            var side = new Vector2(-way.y, way.x);
+            return new[]
+            {
+                // (never far: a number beside another ring would say what is not so)
+                way * 13, side * 17, -side * 17, way * 9 + side * 17, way * 9 - side * 17, way * 26,
+                side * 32, -side * 32, way * 22 + side * 30, way * 22 - side * 30
+            };
+        }
+
+        /// <summary>The words in lines of at most so many letters; a longer word has its own.</summary>
+        static string Lines(string words, int most)
+        {
+            var all = new System.Text.StringBuilder();
+            int line = 0;
+            foreach (string word in words.Split(' '))
+            {
+                if (all.Length > 0)
+                {
+                    bool fits = line + 1 + word.Length <= most;
+                    all.Append(fits ? ' ' : '\n');
+                    line = fits ? line + 1 : 0;
+                }
+
+                all.Append(word);
+                line += word.Length;
+            }
+
+            return all.ToString();
         }
 
         /// <summary>About the breadth of a letter of these names (px at 1080p).</summary>

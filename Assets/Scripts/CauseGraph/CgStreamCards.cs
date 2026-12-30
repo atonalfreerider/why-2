@@ -21,7 +21,7 @@ namespace Why.CauseGraph
 
         static readonly string[] CameTo = { "nothing", "a little", "some", "a living" };
 
-        static string Plain(string s) => string.IsNullOrEmpty(s) ? s : s.Replace('<', '\u2039');
+        internal static string Plain(string s) => string.IsNullOrEmpty(s) ? s : s.Replace('<', '\u2039');
 
         static string Judged(float share) => share > 0 && share < 0.005f ? "\u2248 under 1 of 100" : "\u2248 " + Mathf.RoundToInt(share * 100).ToString(En) + " of 100";
 
@@ -189,6 +189,8 @@ namespace Why.CauseGraph
                 bool leads = !string.IsNullOrEmpty(s.url) && s.url.StartsWith("http", StringComparison.OrdinalIgnoreCase);
                 p.Link(Plain(string.IsNullOrEmpty(s.name) ? "Source" : s.name), leads ? s.url : null);
             }
+
+            p.Button("All proposals", () => CgState.Choose(-1));
 
             void Part(string head, string text)
             {

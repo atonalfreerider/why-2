@@ -138,5 +138,109 @@ namespace Why.Tests
             Assert.AreEqual(CgKind.Proposal, first.Kind);
             Assert.AreEqual(book.GroupOf("streams"), first.Group);
         }
+
+        // ------------------------------------------------------------------ the list (order S45)
+
+        static CgBook Listed()
+        {
+            CgBook book = Book();
+            CgProposals.Put(book, CgProposals.Read(Example(), book, new List<string>()));
+            CgState.ShutAll();
+            CgState.ListGroup = book.GroupOf("streams");
+            CgState.Ask(CgState.ListGroup, true);
+            CgState.Go(CgState.Graph);
+            return book;
+        }
+
+        static void Left()
+        {
+            CgState.ShutAll();
+            CgState.Go(CgState.Clock);
+            CgState.ListGroup = -1;
+        }
+
+        [Test]
+        public void TheListHasEveryProposalByRankWithItsStreamAndItsShare()
+        {
+            try
+            {
+                CgBook book = Listed();
+                List<CgListed> rows = CgScreenList.Rows(book);
+                Assert.AreEqual(3, CgScreenList.Count(book));
+                Assert.AreEqual(3, rows.Count);
+                for (int i = 0; i < rows.Count; i++)
+                {
+                    Assert.AreEqual(i + 1, rows[i].Rank);
+                    Assert.IsNotEmpty(rows[i].Stream);
+                }
+
+                Assert.AreEqual(0.44f, rows[0].Share, 0.001f);
+                Assert.AreEqual("12 in this landscape", CgScreenList.Under(12, false));
+                Assert.AreEqual("Examples, made up", CgScreenList.Under(3, true));
+                Assert.AreEqual("1 proposal \u203A", CgScreenList.Line(1));
+                Assert.AreEqual("12 proposals \u203A", CgScreenList.Line(12));
+            }
+            finally
+            {
+                Left();
+            }
+        }
+
+        [Test]
+        public void ARowWithoutTriesHasNoShareAndItsNameIsNoMarkup()
+        {
+            CgBook book = Book();
+            CgProposals.Put(book, CgProposals.Read("{\"proposals\":[{\"id\":\"a\",\"name\":\"<b>x\",\"line\":\"l\",\"stream\":\"checking\"}]}", book, new List<string>()));
+            CgListed row = CgScreenList.Rows(book)[0];
+            Assert.Less(row.Share, 0);
+            StringAssert.DoesNotContain("<", row.Name);
+        }
+
+        [Test]
+        public void ARowPointsAtItsRingAndARingAtItsRow()
+        {
+            try
+            {
+                List<CgListed> rows = CgScreenList.Rows(Listed());
+                CgState.PointRow(rows[1].Node);
+                Assert.AreEqual(rows[1].Node, CgState.Hot);
+                CgState.PointRow(-1);
+                Assert.AreEqual(-1, CgState.Hot);
+                CgState.Point(rows[2].Node);
+                Assert.IsTrue(CgScreenList.Lit(rows[2].Node));
+                Assert.IsFalse(CgScreenList.Lit(rows[0].Node));
+            }
+            finally
+            {
+                Left();
+            }
+        }
+
+        [Test]
+        public void PutAwayItStaysAwayUntilTheStreamsAreOpenedAnew()
+        {
+            try
+            {
+                CgBook book = Listed();
+                Assert.IsTrue(CgScreenList.Shows(book, false));
+                Assert.IsFalse(CgScreenList.Shows(book, true));
+                CgState.ShowList(true);
+                Assert.IsTrue(CgScreenList.Shows(book, true));
+                CgState.ShowList(false);
+                Assert.IsFalse(CgScreenList.Shows(book, false));
+                // another group does not bring it back
+                CgState.Ask(book.GroupOf("swarm"), true);
+                Assert.IsFalse(CgScreenList.Shows(book, false));
+                CgState.Ask(CgState.ListGroup, false);
+                Assert.IsFalse(CgScreenList.Shows(book, false));
+                CgState.Ask(CgState.ListGroup, true);
+                Assert.IsTrue(CgScreenList.Shows(book, false));
+                Assert.IsFalse(CgScreenList.Shows(book, true));
+            }
+            finally
+            {
+                Left();
+            }
+        }
     }
 }

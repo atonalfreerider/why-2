@@ -110,17 +110,59 @@ namespace Why.CauseGraph
 
         // ------------------------------------------------------------------ things to press
 
-        /// <summary>A button without a box over what has been written since <paramref name="from"/>: a press on it does something.</summary>
-        void Press(float from, Action press)
+        /// <summary>A button without a box over what has been written since <paramref name="from"/>: a press on it does something. With
+        /// <paramref name="over"/> the pointer's coming and going is told there and the ground is not lit here.</summary>
+        Image Press(float from, Action press, Action<bool> over = null)
         {
             Button b = LawUi.Bare(body, "Press", () => press());
             b.transition = Selectable.Transition.None;
             var ground = (Image)b.targetGraphic;
             ground.color = new Color(1, 1, 1, 0.002f);
             // (faint, or the grey words go under in it)
-            LawUi.Hover(b.gameObject, on => ground.color = new Color(1, 1, 1, on ? 0.02f : 0.002f));
+            LawUi.Hover(b.gameObject, over ?? (on => ground.color = new Color(1, 1, 1, on ? 0.02f : 0.002f)));
             HudKit.PlaceTopLeft((RectTransform)b.transform, left - 6, from - 3, new Vector2(width + 12, y - from + 2));
             b.transform.SetAsFirstSibling();
+            return ground;
+        }
+
+        /// <summary>
+        /// A row of the list of proposals: the rank in gold, the name, at the right what a share says, a thin gold bar of it, and what stream it
+        /// stands in. A share below 0: neither words nor bar. Returns what lights the row.
+        /// </summary>
+        public Action<bool> Ranked(int rank, string name, string value, float share, string note, Action press, Action<bool> over)
+        {
+            const float column = 28;
+            float from = y, taken = 0;
+            TextMeshProUGUI r = UiFactory.Text(body, "Rank", rank.ToString(), 15, Gold, TextAlignmentOptions.TopLeft);
+            HudKit.PlaceTopLeft(r.rectTransform, left, y, new Vector2(column, 20));
+            if (share >= 0)
+            {
+                TextMeshProUGUI v = UiFactory.Text(body, "Value", value, 14, Quiet, TextAlignmentOptions.TopRight);
+                taken = HudKit.Measure(v, value).x + 6;
+                HudKit.PlaceTopLeft(v.rectTransform, left + width - taken, y + 1, new Vector2(taken, 20));
+            }
+
+            Write(body, ref y, left + column, width - column - taken, name, 15, Color.white, 3);
+            if (share >= 0)
+            {
+                Image track = UiFactory.Panel(body, "Track", new Color(1, 1, 1, 0.10f), false);
+                track.pixelsPerUnitMultiplier = 8;
+                HudKit.PlaceTopLeft(track.rectTransform, left + column, y, new Vector2(width - column, 4));
+                if (share > 0)
+                {
+                    Image fill = UiFactory.Panel(body, "Fill", Gold, false);
+                    fill.pixelsPerUnitMultiplier = 8;
+                    HudKit.PlaceTopLeft(fill.rectTransform, left + column, y, new Vector2(Mathf.Max(4, (width - column) * Mathf.Clamp01(share)), 4));
+                }
+
+                y += 7;
+            }
+
+            if (!string.IsNullOrEmpty(note)) Write(body, ref y, left + column, width - column, note, 14, Quiet, 2);
+            Image ground = Press(from, press, over);
+            y += 9;
+            ground.color = Color.clear;
+            return lit => ground.color = new Color(1, 1, 1, lit ? 0.022f : 0);
         }
 
         /// <summary>One line of a list: a name and under it, in grey, why or what. With a press it leads there.</summary>

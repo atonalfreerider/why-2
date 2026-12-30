@@ -31,6 +31,8 @@ namespace Why.CauseGraph
         readonly RectTransform years;
         readonly FrontierWord[] year = new FrontierWord[3];
         readonly TextMeshProUGUI says, gold;
+        /// <summary>On an upright screen the line that brings the list of proposals.</summary>
+        readonly FrontierWord list;
         static readonly string[] YearWords = { "Now", "2027", "2029" };
 
         public CgScreenFoot(Transform parent, CgBook book)
@@ -63,6 +65,8 @@ namespace Why.CauseGraph
 
             says = HudKit.Line(Rect, "Says", "Left: shrinking. Right: growing. Gold: the largest.", 14, CgPage.Plain, FontStyles.Normal, TextAlignmentOptions.Center);
             gold = HudKit.Line(Rect, "Gold", "Gold rock: few can supply it. Gold stream: small sellers are paid there today.", 14, CgPage.Plain, FontStyles.Normal, TextAlignmentOptions.Center);
+            int many = CgScreenList.Count(book);
+            if (many > 0) list = new FrontierWord(Rect, "List", CgScreenList.Line(many), 16, Color.white, () => CgState.ShowList(true)) { Reach = 8 };
             LabelSystem.KeepClear(Rect);
             Fade = new UiFade(Rect.gameObject, 0, 4f, true);
         }
@@ -125,6 +129,19 @@ namespace Why.CauseGraph
                 y += s.y + 8;
             }
 
+            if (list != null)
+            {
+                bool offered = streams && portrait;
+                list.Text.gameObject.SetActive(offered);
+                if (offered)
+                {
+                    float broad = list.Fit();
+                    wide = Mathf.Max(wide, broad);
+                    list.Place(0.5f * (wide - broad), y + RowHigh * 0.5f);
+                    y += RowHigh;
+                }
+            }
+
             for (int r = 0; r < rows.Count; r++)
             {
                 float at = Mathf.Round(0.5f * (wide - widths[r]));
@@ -173,6 +190,7 @@ namespace Why.CauseGraph
             Fade.Tick(dt);
             if (Fade.Alpha <= 0) return;
             foreach (Group g in groups) g.Word.Tick(dt);
+            list?.Tick(dt);
             if (years.gameObject.activeSelf) foreach (FrontierWord w in year) w.Tick(dt);
         }
     }

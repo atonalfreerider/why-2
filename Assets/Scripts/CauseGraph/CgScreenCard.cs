@@ -9,7 +9,7 @@ namespace Why.CauseGraph
 {
     /// <summary>
     /// The card of the chosen body: at the right, or on a phone a sheet from below. Its name stays at the top, what it says scrolls, its buttons
-    /// stand at its foot.
+    /// stand at its foot. The list of proposals is a second one of the same make.
     /// </summary>
     internal sealed class CgScreenCard
     {
@@ -26,10 +26,10 @@ namespace Why.CauseGraph
         readonly Image thumb;
         float headHigh, seenHigh, bodyHigh;
 
-        public CgScreenCard(Transform parent)
+        public CgScreenCard(Transform parent, string name, Action shut)
         {
             // wholly dark, as the law's card: in linear colour even a hundredth of a bright world shows through
-            Rect = HudKit.FramedPanel(parent, "Card", 1f, true);
+            Rect = HudKit.FramedPanel(parent, name, 1f, true);
             head = UiFactory.Rect(Rect, "Head");
             window = UiFactory.Rect(Rect, "Window");
             window.gameObject.AddComponent<RectMask2D>();
@@ -46,7 +46,7 @@ namespace Why.CauseGraph
             thumb.color = new Color(LawUi.Steel.r, LawUi.Steel.g, LawUi.Steel.b, 0.8f);
             thumb.raycastTarget = false;
             scroll.onValueChanged.AddListener(_ => Thumb());
-            Button close = HudKit.Button(Rect, "Close", "\u00D7", 18, () => CgState.Choose(-1));
+            Button close = HudKit.Button(Rect, "Close", "\u00D7", 18, () => shut());
             ((RectTransform)close.transform).Place(Vector2.one, Vector2.one, new Vector2(-10, -10), new Vector2(28, 28));
             LabelSystem.KeepClear(Rect);
             Fade = new UiFade(Rect.gameObject, 0, 6f, true);

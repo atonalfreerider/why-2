@@ -32,3 +32,6 @@ The card of a proposal gets a button at its foot, "All proposals", which chooses
 - Pictures you look at yourself, wide and upright: the list at rest; a row pointed at; a card from the list and back; the list with the three examples; and with twelve proposals from a made-up file that you write (long names among them, and one with `<b>` in its name), given with `--own-proposals`, outside the repository.
 - Nothing is made anew while nothing changes: the list is written once, not every frame.
 - **Never open the owner's own proposals**: neither `~/.why-personal/` nor `~/.cache/why2-graph/private/`.
+
+## Answer
+Done, 30 December 2026. The list is `CgScreenList.cs` in a second card. Pictured wide and upright with the three examples and with twelve made-up proposals. On the small upright view with the sheet up, or while a long name is pointed at, a ring in a crowded stack may lose its number. No finger and no real phone tried.

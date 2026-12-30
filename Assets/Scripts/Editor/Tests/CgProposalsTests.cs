@@ -31,6 +31,24 @@ namespace Why.Tests
         }
 
         [Test]
+        public void MultiAuthorAndCommercialStreamProposalsReadCleanly()
+        {
+            var faults = new List<string>();
+            CgBook book = Book();
+            string json = "{\"proposals\":[{\"id\":\"ag-1\",\"name\":\"Foundry\",\"line\":\"Migrate orgs\",\"stream\":\"migration\",\"author\":\"Antigravity\",\"mode\":\"Solo + Swarm\",\"leverage\":\"10x\",\"critique\":\"Beats micro-tools\"}]}";
+            List<CgProposal> all = CgProposals.Read(json, book, faults);
+            Assert.IsEmpty(faults);
+            Assert.AreEqual(1, all.Count);
+            Assert.AreEqual("Antigravity", all[0].author);
+            Assert.AreEqual("Solo + Swarm", all[0].mode);
+            Assert.AreEqual("10x", all[0].leverage);
+            Assert.AreEqual("Beats micro-tools", all[0].critique);
+            CgProposals.Put(book, all);
+            List<CgListed> rows = CgScreenList.Rows(book);
+            StringAssert.Contains("Antigravity", rows[0].Stream);
+        }
+
+        [Test]
         public void AllButIdNameLineAndStreamMayBeMissing()
         {
             var faults = new List<string>();

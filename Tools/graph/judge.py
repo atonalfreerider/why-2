@@ -36,8 +36,6 @@ def named_in_the_book():
     """(below, above) pairs from the eras' own lists, only between laws that stand in the graph."""
     out = set()
     for f in sorted((ROOT / "Tools/laws/eras").glob("*.json")):
-        if f.stem == "chemistry":       # waits (Docs/handoff): not read, not used
-            continue
         for x in json.loads(f.read_text(encoding="utf-8"))["laws"]:
             out |= {(n, x["id"]) for n in x.get("needs", [])} | {(x["id"], h) for h in x.get("hands_on", [])}
     return {(a, b) for a, b in out if a in own.STANDS_ON and b in own.STANDS_ON}

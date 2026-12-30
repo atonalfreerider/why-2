@@ -99,6 +99,26 @@ STREAMS = {
         "push": {"thrown-away": 0.5, "let-in": 0.3, "run-again": 0.2}, "few": 0.5, "open": 0.6, "giant": 0.75,
         "sellers": ["profound", "agentic-market", "taboola-ai"], "needs": ["tool-discovery", "agent-visibility", "buyer-agent-for-me"],
         "past": ["com", "alexa", "craigslist"], "rules": {"tribal-copying": "What many use is taken by more.", "price-scatter": "Nobody compares everything."}},
+    "migration": {
+        "name": "Moving firms onto agents", "says": "Rebuilding human workflows, CRMs and legacy stacks as managed swarms.",
+        "push": {"mandate": 0.45, "let-in": 0.35, "budget": 0.2}, "few": 0.7, "open": 0.8, "giant": 0.35,
+        "sellers": ["palantir-aip", "sierra", "decagon"], "needs": ["org-agent-migration"],
+        "past": ["accenture-cloud"], "rules": {"firm-boundary": "Inside work is messy and bespoke.", "learning-curve": "Each migrated stack makes the next faster."}},
+    "brokerage": {
+        "name": "Information & deal brokerage", "says": "Asymmetric intelligence, hidden-supply matching and success-fee deal flow.",
+        "push": {"truth": 0.55, "budget": 0.3, "let-in": 0.15}, "few": 0.75, "open": 0.75, "giant": 0.3,
+        "sellers": ["mercor", "glg", "alphasense"], "needs": ["asymmetric-deal-flow"],
+        "past": ["bloomberg"], "rules": {"brokers": "Bridges between isolated pools earn the spread.", "hidden-knowledge": "Sellers pay for buyers they cannot see."}},
+    "production": {
+        "name": "Bespoke video, 3D & creative", "says": "Commercial video, 3D/VR assets and campaigns produced at swarm speed.",
+        "push": {"budget": 0.5, "run-again": 0.3, "thrown-away": 0.2}, "few": 0.65, "open": 0.7, "giant": 0.4,
+        "sellers": ["runway-studios", "heygen", "wonder-dynamics"], "needs": ["swarm-video-production"],
+        "past": ["pixar-render"], "rules": {"cost-disease": "Swarms break the hand-crafted labour bottleneck.", "stars-and-luck": "Distinct visual taste commands a premium."}},
+    "making": {
+        "name": "Remote making & physical-digital", "says": "Zero-headcount brands pairing software IP with contract-manufactured physical goods.",
+        "push": {"let-in": 0.4, "budget": 0.35, "mandate": 0.25}, "few": 0.75, "open": 0.7, "giant": 0.2,
+        "sellers": ["xometry", "jlcpcb", "pcbway"], "needs": ["swarm-factory-loop"],
+        "past": ["swatch"], "rules": {"choke-point": "Physical tooling and brand resist instant copying.", "gravity-trade": "Remote factories supply global buyers directly."}},
 }
 
 
@@ -110,7 +130,9 @@ INCOME = {
     "e2b": "at least $120M a year (its own word, October 2026)", "mem0": "about $1M in 2024 (an estimate)", "conductor": "$61,828 a month, 453 subscriptions, measured",
     "posteverywhere": "$13,167 a month, 651 subscriptions, measured", "opentweet": "$4,466 a month, 217 subscriptions, measured", "browserbase": "about $45M a year (an estimate, October 2026)",
     "composio": "over $1M a year (its own word)", "1lookup": "$243,278 a month, 695 subscriptions, measured", "billionverify": "$1,292 a month, 24 subscriptions, measured in April 2026",
-    "blindoracle": "$11.36 in four months from 36 buyers (its own count)", "rentahuman": "$20,000 a month in its first two weeks (its own word)"}
+    "blindoracle": "$11.36 in four months from 36 buyers (its own count)", "rentahuman": "$20,000 a month in its first two weeks (its own word)",
+    "palantir-aip": "over $4B annual run rate (public filings, 2026)", "sierra": "over $100M ARR in under two years (reported)",
+    "mercor": "over $100M ARR run rate (reported, 2026)", "heygen": "over $100M ARR (reported)", "xometry": "over $550M annual revenue (public filings)"}
 
 
 def raw(folder):
@@ -145,6 +167,10 @@ SAID = {
     "signature": ("$5 for a paper delivered and signed", "68 in 100 agents at work stop for a person within ten steps.", "human-approval", 0),
     "disputes": ("about $0.50 for a claim, not confirmed", "Two thirds of merchants want one rule for who pays when an agent bought wrongly.", "merchant-dispute-proof", 1),
     "found": ("a price for each click; directories are free", "38 in 100 makers of interfaces have done nothing to be found by agents.", "tool-discovery", 0),
+    "migration": ("$10,000 to $150,000 per sprint, plus $2,500 to $15,000 a month managed", "Most mid-market firms want agentic operations but lack engineers who can wire live CRMs, data and guardrails.", "org-agent-migration", 0),
+    "brokerage": ("$5,000 to $50,000 finder fees, or 3 to 15 in 100 of deal value", "Fragmented off-market inventory, data rights, leads and specialist talent carry wide spreads that swarms can surface continuously.", "asymmetric-deal-flow", 0),
+    "production": ("$2,500 to $35,000 per commercial video or 3D/VR campaign", "Brands and creators pay for finished visual outcomes, not raw generation credits; swarm direction cuts studio cost 10x.", "swarm-video-production", 0),
+    "making": ("$150 to $1,200+ retail per unit at 55 to 75 in 100 gross margin", "Contract factories in Asia and Europe handle small-batch precision runs while a swarm runs CAD prep, QC, app sync and acquisition.", "swarm-factory-loop", 0),
 }
 
 

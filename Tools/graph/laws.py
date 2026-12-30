@@ -108,21 +108,38 @@ STANDS_ON = {
     "light-through": {"dirac-qed": "It decides how much light each atom catches."},
     "stock-and-flow": {"noether": "What is neither made nor lost can be counted."},
 
-    # ---- cells; "open-step" is the gap
-    "open-step": {"entropy": "Order must be paid for with waste heat.", "atom-size": "Lasting atoms can join into chains that can be copied.", "greenhouse": "Warming air kept the water liquid."},
-    "michaelis-menten": {"entropy": "Parts must meet by chance.", "open-step": "An enzyme is a copied tool."},
-    "cell-doubling": {"open-step": "Something had to begin to copy itself."},
+    # ---- chemistry that keeps a memory
+    "gibbs": {"entropy": "Reactions run only when heat and disorder pay."},
+    "arrhenius": {"gibbs": "Only reactions that can run have a speed.", "entropy": "Warmth lifts more molecules over the hill."},
+    "space-delivery": {"impact-rate": "Stray stones still fell after the core formed.", "snow-line": "Outer stones carried water and carbon inside."},
+    "water-origin": {"snow-line": "Cold outer ice keeps more heavy hydrogen.", "space-delivery": "Stones brought most of the sea after formation."},
+    "strecker-miller": {"gibbs": "Cheaper amino acids form in greater share.", "arrhenius": "Sparks and warmth lift simple gases over the hill."},
+    "proton-force": {"gibbs": "A concentration gap stores free chemical work.", "coulomb": "Charge across the wall pulls each proton."},
+    "membrane-assembly": {"gibbs": "Hiding oily tails in water frees disorder.", "water-origin": "Liquid water pushes oily tails together."},
+    "peptide-uphill": {"gibbs": "Drying lets steam escape and tips the balance.", "strecker-miller": "Simple amino acids must exist before chains link."},
+    "molecule-lifetime": {"arrhenius": "Warmth speeds the random cutting of long chains.", "peptide-uphill": "Chains must link before water can cut them."},
+    "autocatalytic-sets": {"peptide-uphill": "Chains of many kinds must form first.", "arrhenius": "Helpers work by lowering the hill to react."},
+    "replicator-growth": {"molecule-lifetime": "Copies must outlast the water that cuts them.", "autocatalytic-sets": "Mutual help starts the first copying circles."},
+    "mirror-hand": {"strecker-miller": "Simple reactions make both hands in equal share.", "replicator-growth": "Each hand makes itself and spoils the mirror."},
+    "error-threshold": {"replicator-growth": "Copying sets the race between true and spoilt.", "molecule-lifetime": "Decay and slips limit how much a chain keeps."},
+    "genetic-code": {"error-threshold": "Copying errors punish codes that swap unlike parts.", "strecker-miller": "The cheapest amino acids entered the code first.", "mirror-hand": "One handedness lets chains fold the same way."},
+    "how-many-others": {"star-numbers": "It starts with how many stars are born.", "planet-temperature": "Only planets of the right warmth hold liquid water."},
+
+    # ---- cells; "open-step" is the abiogenesis bridge from chemistry to living cells
+    "open-step": {"autocatalytic-sets": "Mutual help starts circles that copy parts.", "membrane-assembly": "Self-made walls keep copying sets together.", "proton-force": "A proton wall powers the first cells."},
+    "michaelis-menten": {"arrhenius": "Enzymes speed reactions by lowering the energy hill.", "entropy": "Parts must meet by chance.", "open-step": "An enzyme is a copied tool."},
+    "cell-doubling": {"replicator-growth": "Free copies grow exponentially instead of stalling.", "open-step": "Something had to begin to copy itself."},
     "monod": {"michaelis-menten": "Food comes in through busy gates.", "growth-law": "Protein builders set the top speed.", "cell-doubling": "What feeds, doubles."},
     "logistic-yeast": {"cell-doubling": "First it doubles.", "monod": "Growth slows as the food thins.", "stock-and-flow": "Then the store runs out."},
     "ph-buffer": {"entropy": "Two forms share themselves out.", "coulomb": "Electric pull sets how firmly an acid holds its proton."},
     "ph-growth": {"ph-buffer": "Sourness changes the charges on the cell's working parts.", "homeostasis": "Growth ends where the cell cannot keep its inside steady."},
     "homeostasis": {"stock-and-flow": "What comes in must match what leaves.", "michaelis-menten": "An enzyme at full speed can add up an error."},
     "diffusion-time": {"entropy": "Blind steps in all directions."},
-    "surface-volume": {"diffusion-time": "Food can only seep in through the skin."},
-    "nernst": {"entropy": "Crowded ions spread.", "coulomb": "Until their charge holds them."},
+    "surface-volume": {"diffusion-time": "Food can only seep in through the skin.", "membrane-assembly": "Self-made walls bound the cell."},
+    "nernst": {"entropy": "Crowded ions spread.", "coulomb": "Until their charge holds them.", "membrane-assembly": "A thin wall separates two pools of ions."},
     "growth-law": {"cell-doubling": "To double, all protein must double.", "michaelis-menten": "Each builder works at a set speed."},
     "luria-delbruck": {"cell-doubling": "Every copy is a new throw.", "entropy": "Copies go wrong by chance."},
-    "endosymbiosis-energy": {"nernst": "Power is made on skins.", "surface-volume": "One skin is not enough for a large cell."},
+    "endosymbiosis-energy": {"proton-force": "Power is made by pumping protons across skins.", "nernst": "Charge across skins stores energy.", "surface-volume": "One skin is not enough for a large cell."},
 
     # ---- genes, sex and selection
     "price-equation": {"open-step": "Without copying there are no parents and no young."},
@@ -131,7 +148,7 @@ STANDS_ON = {
     "breeders-equation": {"selection-step": "Genes of those who breed more gain share.", "hardy-weinberg": "Genes mix without blending, so differences last."},
     "drift-coalescent": {"hardy-weinberg": "In a small crowd the draw is uneven.", "entropy": "A few draws are never quite fair."},
     "fixation": {"drift-coalescent": "Luck decides at first.", "selection-step": "A lead helps."},
-    "molecular-clock": {"luria-delbruck": "They arise at a steady rate.", "fixation": "Neutral changes win by luck."},
+    "molecular-clock": {"luria-delbruck": "They arise at a steady rate.", "fixation": "Neutral changes win by luck.", "genetic-code": "Forgiving letters let neutral slips pass unharmed."},
     "mutation-balance": {"selection-step": "And are weeded out.", "luria-delbruck": "Mistakes keep coming.", "hardy-weinberg": "A rare gene sits almost only in single carriers."},
     "sex-cost-red-queen": {"selection-step": "Sex must pay.", "sex-ratio": "Half the young are sons, who bear none.", "epidemic": "Parasites chase the common type."},
     "sex-ratio": {"selection-step": "The rarer sex gains."},
@@ -164,7 +181,7 @@ STANDS_ON = {
     "epidemic": {"cell-doubling": "One makes several.", "stock-and-flow": "Those who can still catch it run out."},
     "species-area": {"drift-coalescent": "Small crowds die out.", "stock-and-flow": "Kinds arrive and die out until the two balance.", "competitive-exclusion": "Each kind of place keeps only a few winners."},
     "abundance-size": {"kleiber": "Large bodies need more each.", "stock-and-flow": "The land grows only so much food a year."},
-    "metabolic-temperature": {"kleiber": "Size sets the pace.", "entropy": "Warmth gives more molecules the push they need to react."},
+    "metabolic-temperature": {"kleiber": "Size sets the pace.", "arrhenius": "Warmth lifts chemical reactions over the energy hill."},
     "pace-of-life": {"kleiber": "Slow burning, slow growing.", "cell-doubling": "Living things multiply from what is already there."},
     "patch-leaving": {"functional-response": "Thinner food is eaten more slowly.", "selection-step": "Good leavers have more young."},
     "stability-complexity": {"lotka-volterra": "Each pulls at the others.", "logistic-yeast": "Crowding holds each kind back and steadies the web."},
@@ -302,8 +319,8 @@ FELL = ("baryon-surplus", "holofractal", "lithium-seven", "earth-cooling", "soci
 
 OPEN = {
     "open-step": {
-        "name": "How matter began to copy itself", "era": "cells", "tier": "life",
-        "says": "Nobody has a tested law for this step yet, and the book has none.",
+        "name": "How chemistry became a living cell", "era": "chemistry", "tier": "life",
+        "says": "Chemistry explains parts, walls and copying circles; no lab has yet watched a whole living cell start from raw soup.",
     }
 }
 

@@ -12,16 +12,16 @@ writes `Assets/Resources/Data/graph/graph.json` in a few seconds; with `--check`
 
 | | How many | Where they come from |
 | --- | ---: | --- |
-| Laws | 245, and one open step | the [book of laws](../laws/README.md) without the ten that fell; [laws.py](laws.py) says on what each one stands |
+| Laws | 260, and one open step | the [book of laws](../laws/README.md) (all 18 eras including chemistry) without the ten that fell; [laws.py](laws.py) says on what each one stands |
 | Rules for dealing with many and with strangers | 16 | [rules.py](rules.py), gathered 30 December 2026 |
 | Players | 4 | a person, an organisation, a swarm of agents, a state: [players.py](players.py) |
 | Wants and fears | 40 | five and five for each; those of a person are the first ones of this project, word for word |
 | What can get better or worse | 32 | eight for each player |
 | Causes | 556 | [causes.py](causes.py): each with its size, how sure it is, what speaks against it, its source |
 | Players by name | 73 | 44 firms and 29 states between shrinking and growing, now, in 2027 and in 2029: [named.py](named.py), from the forecasts locked in December 2026 |
-| Streams | 15 | what swarms buy, and how narrow the place is where they get it: [streams.py](streams.py); how much money small sellers are seen to take there: [flows.py](flows.py) |
+| Streams | 19 | 15 swarm-input streams plus 4 high-value swarm commercial rivers (`migration`, `brokerage`, `production`, `making`): [streams.py](streams.py); small-seller counts: [flows.py](flows.py) |
 
-2,847 links join them. Four kinds of link mean *cannot do without* (a law on a law, a want on a law, a cause through a want, a want in a player); the others say what a cause lifts or lowers, which want an outcome feeds, what pushes what, and where a stream runs.
+2,903 links join them. Four kinds of link mean *cannot do without* (a law on a law, a want on a law, a cause through a want, a want in a player); the others say what a cause lifts or lowers, which want an outcome feeds, what pushes what, and where a stream runs.
 
 ## How a link came to stand
 

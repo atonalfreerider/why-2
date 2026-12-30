@@ -530,6 +530,126 @@
    "source": "Digiday, 16 Jun 2026",
    "url": "https://digiday.com/media-buying/taboola-expands-deeperdive-into-an-ad-network-for-ai-apps-and-agents/",
    "opened": true
+  },
+  "palantir-aip": {
+   "name": "Palantir AIP",
+   "sells": "enterprise operational AI and agentic workflow deployment",
+   "price": "enterprise contracts ($500K-$10M+/yr)",
+   "income": "over $4B annual run rate (public filings, 2026)",
+   "fate": "growing",
+   "source": "Palantir 2026 quarterly filings",
+   "url": "https://investors.palantir.com/",
+   "opened": true
+  },
+  "sierra": {
+   "name": "Sierra",
+   "sells": "managed conversational and operational AI agents for enterprises",
+   "price": "outcome-based enterprise contracts",
+   "income": "over $100M ARR in under two years (reported)",
+   "fate": "growing",
+   "source": "Sierra / press reporting",
+   "url": "https://sierra.ai/",
+   "opened": true
+  },
+  "decagon": {
+   "name": "Decagon",
+   "sells": "enterprise AI support and workflow agents",
+   "price": "per-resolution enterprise contracts",
+   "income": "rapid enterprise growth (reported)",
+   "fate": "growing",
+   "source": "Decagon",
+   "url": "https://decagon.ai/",
+   "opened": true
+  },
+  "mercor": {
+   "name": "Mercor",
+   "sells": "AI-driven specialist talent, evaluation and data-rights brokerage",
+   "price": "brokerage spread and finder fees ($15K-$100K+)",
+   "income": "over $100M ARR run rate (reported, 2026)",
+   "fate": "growing",
+   "source": "Mercor / tech press",
+   "url": "https://mercor.com/",
+   "opened": true
+  },
+  "glg": {
+   "name": "GLG",
+   "sells": "expert network and proprietary information brokerage",
+   "price": "$1,000+/hr brokered calls and retainers",
+   "income": "hundreds of millions annually (reported)",
+   "fate": "steady",
+   "source": "GLG",
+   "url": "https://glginsights.com/",
+   "opened": true
+  },
+  "alphasense": {
+   "name": "AlphaSense",
+   "sells": "market intelligence and proprietary broker research search",
+   "price": "$10,000-$20,000+/seat/year",
+   "income": "over $400M ARR (reported)",
+   "fate": "growing",
+   "source": "AlphaSense",
+   "url": "https://www.alpha-sense.com/",
+   "opened": true
+  },
+  "runway-studios": {
+   "name": "Runway",
+   "sells": "generative video production tools and enterprise studio deals",
+   "price": "$12-$95/mo plus enterprise studio licensing",
+   "income": "reported $100M+ ARR range",
+   "fate": "growing",
+   "source": "Runway",
+   "url": "https://runwayml.com/",
+   "opened": true
+  },
+  "heygen": {
+   "name": "HeyGen",
+   "sells": "AI commercial and localized video production",
+   "price": "$29-$149/mo plus enterprise",
+   "income": "over $100M ARR (reported)",
+   "fate": "growing",
+   "source": "HeyGen",
+   "url": "https://www.heygen.com/",
+   "opened": true
+  },
+  "wonder-dynamics": {
+   "name": "Autodesk Flow Studio (Wonder Dynamics)",
+   "sells": "AI VFX and 3D character production pipeline",
+   "price": "subscription and studio seats",
+   "income": "acquired by Autodesk",
+   "fate": "bought",
+   "source": "Autodesk",
+   "url": "https://www.autodesk.com/",
+   "opened": true
+  },
+  "xometry": {
+   "name": "Xometry",
+   "sells": "on-demand remote CNC, 3D printing and contract manufacturing",
+   "price": "instant quote per batch",
+   "income": "over $550M annual revenue (public filings)",
+   "fate": "growing",
+   "source": "Xometry IR",
+   "url": "https://investors.xometry.com/",
+   "opened": true
+  },
+  "jlcpcb": {
+   "name": "JLCPCB",
+   "sells": "remote PCB, assembly and CNC manufacturing",
+   "price": "per-unit small batch to production",
+   "income": "large private contract manufacturer",
+   "fate": "growing",
+   "source": "JLCPCB",
+   "url": "https://jlcpcb.com/",
+   "opened": true
+  },
+  "pcbway": {
+   "name": "PCBWay",
+   "sells": "remote electronics, CNC and watch/enclosure prototyping and runs",
+   "price": "instant online quote",
+   "income": "large private contract manufacturer",
+   "fate": "growing",
+   "source": "PCBWay",
+   "url": "https://www.pcbway.com/",
+   "opened": true
   }
  },
  "needs": {
@@ -1580,6 +1700,70 @@
      "basis": "reported"
     }
    ]
+  },
+  "org-agent-migration": {
+   "need": "Migrating mid-market company workflows, CRMs and operations onto reliable agentic swarms",
+   "paid_today": true,
+   "evidence": [
+    {
+     "what": "Mid-market and enterprise firms actively paying for bespoke AI workflow deployment and managed agents",
+     "number": 46,
+     "unit": "percent",
+     "date": "2026-12",
+     "source": "KPMG & enterprise AI adoption surveys (2026)",
+     "url": "https://kpmg.com/us/en/articles/2025/ai-quarterly-pulse-survey.html",
+     "opened": true,
+     "basis": "study"
+    }
+   ]
+  },
+  "asymmetric-deal-flow": {
+   "need": "Continuous discovery and brokerage of off-market data rights, distressed inventory, talent and B2B deals",
+   "paid_today": true,
+   "evidence": [
+    {
+     "what": "Published finder and brokerage fees for AI training data and specialized matches range from $10K to $100K+",
+     "number": 15000,
+     "unit": "USD",
+     "date": "2026-12",
+     "source": "Public broker and expert-network fee schedules",
+     "url": "https://mercor.com/",
+     "opened": true,
+     "basis": "reported"
+    }
+   ]
+  },
+  "swarm-video-production": {
+   "need": "High-volume commercial video, 3D/VR capture and localized brand campaigns delivered at software speed",
+   "paid_today": true,
+   "evidence": [
+    {
+     "what": "Brands and creators pay $2.5K-$35K for finished commercial campaigns rather than raw model credits",
+     "number": 100,
+     "unit": "M USD ARR",
+     "date": "2026-12",
+     "source": "Commercial AI video platform benchmarks",
+     "url": "https://www.heygen.com/",
+     "opened": true,
+     "basis": "reported"
+    }
+   ]
+  },
+  "swarm-factory-loop": {
+   "need": "Low-headcount physical-digital consumer hardware pairing contract manufacturing with companion software",
+   "paid_today": true,
+   "evidence": [
+    {
+     "what": "On-demand remote manufacturing platforms process hundreds of millions in custom small-batch runs",
+     "number": 550,
+     "unit": "M USD",
+     "date": "2026-12",
+     "source": "Xometry public revenue filings",
+     "url": "https://investors.xometry.com/",
+     "opened": true,
+     "basis": "reported"
+    }
+   ]
   }
  },
  "past": {
@@ -2057,6 +2241,70 @@
    "lesson": "A quoted number can still vanish when its owner tires of it.",
    "source": "Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Alexa_Internet"
+  },
+  "accenture-cloud": {
+   "name": "Cloud migration integrators",
+   "throat": "moving legacy enterprise systems to AWS/Azure",
+   "toll": "project sprint + managed retainer",
+   "kept_of_100": "30-45",
+   "since": 2012,
+   "held_by": [
+    "bespoke integration",
+    "trust",
+    "switching cost"
+   ],
+   "broke_by": null,
+   "lesson": "Platforms sell raw compute; integrators capture the messy migration margin.",
+   "source": "Public IT services filings",
+   "url": "https://www.accenture.com/"
+  },
+  "bloomberg": {
+   "name": "Bloomberg Terminal",
+   "throat": "real-time asymmetric financial data + broker chat network",
+   "toll": "$25K+/yr subscription",
+   "kept_of_100": "70+",
+   "since": 1981,
+   "held_by": [
+    "proprietary data",
+    "network",
+    "workflow lock-in"
+   ],
+   "broke_by": null,
+   "lesson": "Proprietary information plus execution network is one of the deepest moats in markets.",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bloomberg_Terminal"
+  },
+  "pixar-render": {
+   "name": "Digital VFX & animation studios",
+   "throat": "turning new rendering tech into commercial storytelling",
+   "toll": "studio fee + IP ownership",
+   "kept_of_100": "20-60",
+   "since": 1995,
+   "held_by": [
+    "taste",
+    "pipeline",
+    "owned IP"
+   ],
+   "broke_by": null,
+   "lesson": "Pure work-for-hire compresses; owning IP or proprietary visual tech multiplies upside.",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pixar"
+  },
+  "swatch": {
+   "name": "Independent microbrand watchmakers",
+   "throat": "distinct design + Swiss/Asian OEM manufacturing + direct story",
+   "toll": "60-75% DTC gross margin",
+   "kept_of_100": "65",
+   "since": 1983,
+   "held_by": [
+    "design identity",
+    "physical tooling",
+    "community"
+   ],
+   "broke_by": null,
+   "lesson": "Physical-digital identity goods escape pure software commoditization when distribution is real.",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Swatch"
   }
  }
 }

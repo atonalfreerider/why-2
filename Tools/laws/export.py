@@ -69,6 +69,11 @@ UNITS = {
     "% of output": (1, "per cent of a year's output"), "share of career": (1, "of the way through a career"), "percent": (1, "per cent"), "before / after": (1, "times as often"), "kcal per day": (1, "kcal a day"),
     "elasticity": (1, ""), "slope": (1, ""), "billions of transistors": (1, "billion transistors"), "kT per erased bit": (1, "times kT per erased bit"),
     "GFlop/s per watt": (1, "billion operations a second per watt"), "10^26 operations": (1e26, "operations"),
+    "ng/g": (1, "billionths of a gram per gram"), "mmol/l": (1, "millimoles a litre"), "flasks": (1, "flasks"),
+    "protons": (1, "protons"), "of a million": (1, "of a million"), "in 10,000": (1, "in 10,000"),
+    "per 100 glycine": (1, "per 100 glycine"), "millionths a minute": (1, "millionths a minute"),
+    "reactions for each molecule": (1, "reactions for each molecule"), "for each star": (1, "for each star"),
+    "million years (the oldest yet)": (1, "million years (the oldest yet)"),
 }
 UNIT_OF = {  # where one unit of the book stands for two things
     "greenhouse": (1, "degrees"), "neuron-count": (1e9, "nerve cells"), "doomsday-growth": (1e9, "people"),

@@ -89,9 +89,7 @@ ERAS = [
 ]
 
 # Eras that are not in the book yet, and why. check.py names them and goes on without them.
-WAITING = {
-    "chemistry": "a safeguard stopped the helper that wrote this era on 27 December 2026; whether and how it comes in is for the owner to say",
-}
+WAITING = {}
 
 
 def ids():

@@ -93,6 +93,7 @@ namespace Why.CauseGraph
         public int rank;
         public string throat = "", sells = "", buyer = "", price = "", found_by = "", run_by_swarm = "", holds = "", killed_by = "", law = "";
         public string start_cost = "", cheap_test = "", worth = "", doubt = "", later = "";
+        public string author = "", mode = "", leverage = "", critique = "";
 
         /// <summary>Which of the four things it sells that no swarm can make for itself: yesterday, an outsider, a body and a name, a permission.</summary>
         public string cannot_make = "";

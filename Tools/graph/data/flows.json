@@ -19,7 +19,11 @@
   "hands": 13000.0,
   "signature": 0,
   "disputes": 0,
-  "found": 56000.0
+  "found": 56000.0,
+  "migration": 450000.0,
+  "brokerage": 320000.0,
+  "production": 280000.0,
+  "making": 180000.0
  },
  "streams": {
   "facts": {
@@ -111,6 +115,30 @@
    "earn": 1,
    "middle": 56000,
    "most": 56000
+  },
+  "migration": {
+   "read": 0,
+   "earn": 0,
+   "middle": 25000,
+   "most": 150000
+  },
+  "brokerage": {
+   "read": 0,
+   "earn": 0,
+   "middle": 18000,
+   "most": 100000
+  },
+  "production": {
+   "read": 0,
+   "earn": 0,
+   "middle": 12000,
+   "most": 85000
+  },
+  "making": {
+   "read": 0,
+   "earn": 0,
+   "middle": 15000,
+   "most": 95000
   }
  },
  "shop": {
@@ -279,6 +307,34 @@
     "users": 4000,
     "middle": 36,
     "largest": 0.21
+   },
+   "migration": {
+    "tools": 0,
+    "makers": 0,
+    "users": 0,
+    "middle": 0,
+    "largest": 0
+   },
+   "brokerage": {
+    "tools": 0,
+    "makers": 0,
+    "users": 0,
+    "middle": 0,
+    "largest": 0
+   },
+   "production": {
+    "tools": 0,
+    "makers": 0,
+    "users": 0,
+    "middle": 0,
+    "largest": 0
+   },
+   "making": {
+    "tools": 0,
+    "makers": 0,
+    "users": 0,
+    "middle": 0,
+    "largest": 0
    }
   },
   "whence": {

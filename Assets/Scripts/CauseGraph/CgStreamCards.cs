@@ -120,7 +120,10 @@ namespace Why.CauseGraph
             if (q == null) return;
             CgBook book = p.Book;
             p.Title(Plain(q.name));
-            p.Who(CgProposals.IsExample ? "An example, made up" : "Proposal " + q.rank.ToString(En));
+            string who = CgProposals.IsExample ? "An example, made up" : "Proposal " + q.rank.ToString(En);
+            if (!string.IsNullOrEmpty(q.author)) who += "  \u00B7  " + Plain(q.author);
+            if (!string.IsNullOrEmpty(q.mode)) who += "  \u00B7  " + Plain(q.mode);
+            p.Who(who);
             p.Text(Plain(q.line));
 
             CgNode good = book.Of("good:" + q.stream);
@@ -171,9 +174,11 @@ namespace Why.CauseGraph
                 p.Small("A month: a little is under $1,000, some up to $5,000, a living more. From what small sellers earned before.");
             }
 
+            Part("Agentic leverage", q.leverage);
             Part("What holds it", q.holds);
             Part("What kills it", q.killed_by);
             Part("The best word against it", q.doubt);
+            Part("Skeptical audit & comparison", q.critique);
             Part("When swarms carry a purse", q.later);
             Part("A cheap test first", q.cheap_test);
             if (q.first_30_days.Length > 0)

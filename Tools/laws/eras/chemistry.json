@@ -1,0 +1,1314 @@
+{
+ "era": "chemistry",
+ "left_out": {},
+ "laws": [
+  {
+   "id": "gibbs",
+   "name": "Which way a reaction runs",
+   "title": "Gibbs free energy",
+   "who": "J. W. Gibbs 1876",
+   "forms": [
+    "disorder"
+   ],
+   "grade": "law",
+   "why_grade": "No reaction has ever been seen to break it. Our sum with two fixed numbers misses the kiln by 63 °C, because heat and disorder themselves shift a little on the way up.",
+   "tex": "\\Delta G = \\Delta H - T\\,\\Delta S < 0",
+   "line": "ΔG = ΔH − T ΔS < 0",
+   "says": "A reaction runs by itself if the heat it gives and the disorder it makes outweigh what they cost.",
+   "symbols": [
+    [
+     "\\Delta G",
+     "work left over; below nought it runs by itself",
+     "J/mol"
+    ],
+    [
+     "\\Delta H",
+     "heat taken up",
+     "J/mol"
+    ],
+    [
+     "T",
+     "warmth above absolute zero",
+     "K"
+    ],
+    [
+     "\\Delta S",
+     "disorder won",
+     "J/(mol K)"
+    ]
+   ],
+   "starts": {
+    "years_ago": 4400000000
+   },
+   "still": true,
+   "foretells": "Whether a reaction can run by itself, from which warmth on, and how much stands on each side when it comes to rest. It does not say how fast.",
+   "sees": {
+    "how_far": "for ever, where nothing is added or taken away",
+    "what_ends_it": "the speed: a reaction that may run can still take longer than the age of the Earth"
+   },
+   "holds": "Every reaction at one warmth and one pressure, from stones to living cells.",
+   "breaks": "It is silent about speed, and it is a rule for many molecules: a single one can run uphill for a moment.",
+   "needs": [
+    "entropy"
+   ],
+   "hands_on": [
+    "arrhenius",
+    "proton-force",
+    "peptide-uphill",
+    "membrane-assembly",
+    "rock-thermostat"
+   ],
+   "check": {
+    "question": "At what warmth does limestone give off its gas against the pressure of the air?",
+    "measured": 898,
+    "error": 5,
+    "unit": "°C",
+    "basis": "measured",
+    "fitted": false,
+    "source": "CRC Handbook of Chemistry and Physics, as given in Wikipedia, Calcium carbonate",
+    "url": "https://en.wikipedia.org/wiki/Calcium_carbonate",
+    "read": "2026-12-27",
+    "note": "Worked out only from heats and disorders measured at 25 °C. The error is ours: tables differ by a few degrees."
+   },
+   "sources": [
+    {
+     "what": "heats and disorders at 25 °C",
+     "source": "Wikipedia, Calcium carbonate, Calcium oxide, Carbon dioxide (from Zumdahl, Chemical Principles)",
+     "url": "https://en.wikipedia.org/wiki/Calcium_oxide"
+    },
+    {
+     "what": "the law",
+     "source": "J. W. Gibbs, On the equilibrium of heterogeneous substances, 1876",
+     "url": ""
+    }
+   ]
+  },
+  {
+   "id": "arrhenius",
+   "name": "Warmth makes chemistry fast",
+   "title": "Arrhenius's law of reaction speed",
+   "who": "S. Arrhenius 1889",
+   "forms": [
+    "disorder"
+   ],
+   "grade": "rule",
+   "why_grade": "From two warm speeds it gave the speed at freezing, 43 times slower, to within 8 of 100. It bends for hydrogen at great cold, which slips through the hill, and for enzymes, which cook.",
+   "tex": "k = A\\, e^{-E_a / R T}",
+   "line": "k = A e^(−Ea / RT)",
+   "says": "Molecules must climb a hill before they react; a little more warmth lets far more of them over it.",
+   "symbols": [
+    [
+     "k",
+     "speed of the reaction",
+     "1/s"
+    ],
+    [
+     "A",
+     "how often they try",
+     "1/s"
+    ],
+    [
+     "E_a",
+     "height of the hill",
+     "J/mol"
+    ],
+    [
+     "R",
+     "gas constant",
+     "J/(mol K)"
+    ],
+    [
+     "T",
+     "warmth above absolute zero",
+     "K"
+    ]
+   ],
+   "starts": {
+    "years_ago": 4400000000
+   },
+   "still": true,
+   "foretells": "How long food, medicine, paint or old DNA will last at another temperature, once the speed is known at two.",
+   "sees": {
+    "how_far": "thousands of years, where one step decides",
+    "what_ends_it": "another step taking over, or a helper molecule that lowers the hill"
+   },
+   "holds": "One reaction with one slowest step, over some tens of degrees.",
+   "breaks": "At great cold, where hydrogen tunnels; in living things above their best warmth; where several steps take turns.",
+   "needs": [
+    "gibbs"
+   ],
+   "hands_on": [
+    "molecule-lifetime",
+    "michaelis-menten",
+    "metabolic-temperature"
+   ],
+   "check": {
+    "question": "How fast does nitrogen pentoxide fall apart at 0 °C, if only its speed at 25 and 65 °C is known?",
+    "measured": 47.2,
+    "error": 4,
+    "unit": "millionths a minute",
+    "basis": "measured",
+    "fitted": false,
+    "source": "F. Daniels and E. H. Johnston, J. Am. Chem. Soc. 43, 53 (1921), tables V to VII",
+    "url": "https://zenodo.org/records/2110604",
+    "read": "2026-12-27",
+    "note": "The three runs at 0 °C gave 45.6, 44.2 and 52.0; the error is their spread. The pull to 25 °C colder than any speed used."
+   },
+   "sources": [
+    {
+     "what": "the speeds",
+     "source": "Daniels and Johnston 1921",
+     "url": "https://zenodo.org/records/2110604"
+    },
+    {
+     "what": "the law",
+     "source": "S. Arrhenius, Z. Phys. Chem. 4, 226 (1889)",
+     "url": ""
+    }
+   ]
+  },
+  {
+   "id": "proton-force",
+   "name": "A wall with a push across it",
+   "title": "The proton motive force",
+   "who": "P. Mitchell 1961",
+   "forms": [
+    "disorder",
+    "balance"
+   ],
+   "grade": "rule",
+   "why_grade": "It gives the least number, 2.4; the wheel in our cells takes 8 protons for 3 ATP, a tenth more. That life began at such a wall in a warm vent is a good guess, not shown.",
+   "tex": "\\Delta p = \\Delta\\psi - \\frac{2.303\\,R T}{F}\\,\\Delta\\mathrm{pH}",
+   "line": "Δp = Δψ − 59 mV · ΔpH",
+   "says": "A wall with more acid on one side than on the other is a battery, and every living cell runs on one.",
+   "symbols": [
+    [
+     "\\Delta p",
+     "push on a proton",
+     "V"
+    ],
+    [
+     "\\Delta\\psi",
+     "charge across the wall",
+     "V"
+    ],
+    [
+     "\\Delta\\mathrm{pH}",
+     "difference in pH, inside less outside",
+     "1"
+    ],
+    [
+     "R",
+     "gas constant",
+     "J/(mol K)"
+    ],
+    [
+     "T",
+     "warmth",
+     "K"
+    ],
+    [
+     "F",
+     "charge of one mole",
+     "C/mol"
+    ]
+   ],
+   "starts": {
+    "years_ago": 4350000000
+   },
+   "still": true,
+   "foretells": "How much work a cell can get from food or light, and that vent water of pH 9 to 11 in a sea of pH 6.6 gave 140 to 260 mV for nothing: as much as a cell keeps up today.",
+   "sees": {
+    "how_far": "as long as the wall stands",
+    "what_ends_it": "a leak: if protons slip through as fast as they come, the push is gone"
+   },
+   "holds": "Any thin wall that lets protons through only at gates.",
+   "breaks": "Where the wall leaks, and where sodium does the work instead, as in some microbes.",
+   "needs": [
+    "gibbs",
+    "coulomb"
+   ],
+   "hands_on": [
+    "nernst",
+    "endosymbiosis-energy",
+    "ph-growth"
+   ],
+   "check": {
+    "question": "How many protons does it take in an animal to make one ATP?",
+    "measured": 2.667,
+    "error": 0,
+    "unit": "protons",
+    "basis": "measured",
+    "fitted": false,
+    "source": "Watt and others, PNAS 107, 16823 (2010): eight protons a turn, three ATP a turn",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2947889",
+    "read": "2026-12-27",
+    "note": "What the law gives is the least that pays: 40.2 kJ/mol for ATP against a push of 173.5 mV (Wikipedia, Proton-motive force)."
+   },
+   "sources": [
+    {
+     "what": "the push and the price of ATP",
+     "source": "Wikipedia, Proton-motive force (Chemiosmosis)",
+     "url": "https://en.wikipedia.org/wiki/Proton-motive_force"
+    },
+    {
+     "what": "pH of the sea 4 billion years ago, 6.6 (6.2 to 7.2)",
+     "source": "Krissansen-Totton and others, PNAS 115, 4105 (2018)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5910859"
+    },
+    {
+     "what": "warm vents of pH above 9",
+     "source": "Wikipedia, Lost City Hydrothermal Field",
+     "url": "https://en.wikipedia.org/wiki/Lost_City_Hydrothermal_Field"
+    }
+   ]
+  },
+  {
+   "id": "strecker-miller",
+   "name": "Amino acids from gas and sparks",
+   "title": "Strecker's synthesis; Miller's flask; the order of cost",
+   "who": "A. Strecker 1850; S. Miller 1953; P. Higgs, R. Pudritz 2009",
+   "forms": [
+    "disorder"
+   ],
+   "grade": "model",
+   "why_grade": "Asteroid Bennu, reached in 2023, has eight kinds in just the order foretold from their cost (1 in 40,320 by luck). But the dear ones are up to 6 times rarer than the formula says.",
+   "tex": "\\mathrm{CH_2O} + \\mathrm{HCN} + \\mathrm{H_2O} \\to \\mathrm{C_2H_5NO_2}, \\quad n \\propto e^{-\\Delta G / \\varepsilon}",
+   "line": "CH₂O + HCN + H₂O → glycine;  amount ∝ e^(−ΔG / 31 kJ)",
+   "says": "Simple gases, sparks and water make amino acids, and the cheapest to make come out most often.",
+   "symbols": [
+    [
+     "\\mathrm{CH_2O}",
+     "formaldehyde",
+     "1"
+    ],
+    [
+     "\\mathrm{HCN}",
+     "hydrogen cyanide; ammonia helps and is given back",
+     "1"
+    ],
+    [
+     "\\mathrm{C_2H_5NO_2}",
+     "glycine, the simplest amino acid",
+     "1"
+    ],
+    [
+     "n",
+     "how much of an amino acid there is",
+     "mol"
+    ],
+    [
+     "\\Delta G",
+     "work to make one mole of it",
+     "kJ/mol"
+    ],
+    [
+     "\\varepsilon",
+     "31.3, fitted to meteorites and flasks",
+     "kJ/mol"
+    ]
+   ],
+   "starts": {
+    "years_ago": 4500000000
+   },
+   "still": true,
+   "foretells": "Which amino acids come first, in a flask, in a meteorite or on another world, and that the ten cheapest are the ones life began with.",
+   "sees": {
+    "how_far": "for any place without life",
+    "what_ends_it": "life itself, which pays for the dear ones; and air rich in carbon dioxide, which gives almost only glycine"
+   },
+   "holds": "Gas with hydrogen in it, or ice and warm water inside small worlds.",
+   "breaks": "In air of carbon dioxide and nitrogen the yield falls; sulphur ones and the ten dear ones hardly come.",
+   "needs": [
+    "gibbs",
+    "arrhenius"
+   ],
+   "hands_on": [
+    "peptide-uphill",
+    "genetic-code",
+    "mirror-hand"
+   ],
+   "check": {
+    "question": "How much alanine does the dust of asteroid Bennu hold for each 100 of glycine?",
+    "measured": 18.0,
+    "error": 2.0,
+    "unit": "per 100 glycine",
+    "basis": "measured",
+    "fitted": false,
+    "source": "Glavin and others, Nature Astronomy 9, 199 (2025), extended data table 3",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11842271/",
+    "read": "2026-12-27",
+    "note": "44 of glycine, 4.0 and 3.9 of the two alanines, nmol/g. The formula is from 2009, fitted to older stones and flasks."
+   },
+   "sources": [
+    {
+     "what": "the formula, C = 15.8 exp(−ΔG/31.3), and the costs",
+     "source": "Higgs and Pudritz, Astrobiology 9, 483 (2009), table 2",
+     "url": "https://arxiv.org/abs/0904.0402"
+    },
+    {
+     "what": "amounts in Bennu",
+     "source": "Glavin and others 2025",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11842271/"
+    },
+    {
+     "what": "1.2 to 4.7 of 100 of the carbon becomes amino acids",
+     "source": "Schlesinger and Miller 1983, abstract",
+     "url": "https://ntrs.nasa.gov/citations/19830068403"
+    }
+   ]
+  },
+  {
+   "id": "space-delivery",
+   "name": "What fell from the sky",
+   "title": "Late accretion, told by the noble metals",
+   "who": "C.-L. Chou 1978; N. Dauphas, B. Marty 2001",
+   "forms": [
+    "symmetry"
+   ],
+   "grade": "rule",
+   "why_grade": "Platinum follows from osmium and iridium to within 4 of 100. Ruthenium and palladium come out a third to a half too high, and the Moon got far less than its share: nobody knows why.",
+   "tex": "M = M_{\\text{rock}}\\,\\frac{c_{\\text{rock}}}{c_{\\text{stones}}}",
+   "line": "M = M_rock · c_rock / c_stones",
+   "says": "Metals that should lie in the core lie in the rock instead: they tell how much fell in afterwards.",
+   "symbols": [
+    [
+     "M",
+     "mass that fell in after the core had formed",
+     "kg"
+    ],
+    [
+     "M_{\\text{rock}}",
+     "mass of the Earth's rock, 4.0e24",
+     "kg"
+    ],
+    [
+     "c_{\\text{rock}}",
+     "metal found in the rock",
+     "ng/g"
+    ],
+    [
+     "c_{\\text{stones}}",
+     "metal in the stones that fall",
+     "ng/g"
+    ]
+   ],
+   "starts": {
+    "years_ago": 4500000000
+   },
+   "still": true,
+   "foretells": "How much carbon, water and ready-made amino acids came with the stones: about 3e22 kg fell, half of 100 parts of the Earth. Bennu holds 14 of life's 20 amino acids, and sugar.",
+   "sees": {
+    "how_far": "back to the birth of the Moon",
+    "what_ends_it": "we cannot tell when it fell, nor how much was burnt on the way down"
+   },
+   "holds": "For metals that iron takes with it into the core almost completely.",
+   "breaks": "If some of the metal stayed behind when the core formed, or if a core of a fallen world was mixed in.",
+   "needs": [
+    "impact-rate",
+    "snow-line"
+   ],
+   "hands_on": [
+    "water-origin",
+    "peptide-uphill"
+   ],
+   "check": {
+    "question": "How much platinum is in the Earth's rock, if osmium and iridium came in with stones?",
+    "measured": 7.6,
+    "error": 1.3,
+    "unit": "ng/g",
+    "basis": "measured",
+    "fitted": false,
+    "source": "Walker, Phil. Trans. R. Soc. A 372, 20130258 (2014), table 1",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4128271",
+    "read": "2026-12-27",
+    "note": "The share comes from osmium (3.9 against 450) and iridium (3.5 against 424) only."
+   },
+   "sources": [
+    {
+     "what": "metals in rock and stones",
+     "source": "Walker 2014, table 1",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4128271"
+    },
+    {
+     "what": "0.7 to 2.7e22 kg fell; comets were a hundred-thousandth of it",
+     "source": "Dauphas and Marty 2001, abstract",
+     "url": "https://arxiv.org/abs/astro-ph/0109309"
+    },
+    {
+     "what": "14 of 20 amino acids, all five letters of DNA and RNA",
+     "source": "NASA on Bennu, January 2025",
+     "url": "https://www.nasa.gov/news-release/nasas-asteroid-bennu-sample-reveals-mix-of-lifes-ingredients/"
+    },
+    {
+     "what": "ribose and glucose in Bennu",
+     "source": "NASA on Furukawa and others, December 2025",
+     "url": "https://www.nasa.gov/missions/osiris-rex/sugars-gum-stardust-found-in-nasas-asteroid-bennu-samples/"
+    }
+   ]
+  },
+  {
+   "id": "water-origin",
+   "name": "Where the sea came from",
+   "title": "Heavy hydrogen as a fingerprint of water",
+   "who": "P. Hartogh and others 2011; M. Cordiner and others 2025",
+   "forms": [
+    "balance"
+   ],
+   "grade": "model",
+   "why_grade": "Stones miss the sea by 10 of 100, comets on average by 90. But two comets, one read in 2025, match the sea, so comets are no longer ruled out by this alone; argon still holds them to about 1 of 100.",
+   "tex": "f = \\frac{D_{\\text{sea}} - D_{\\text{stones}}}{D_{\\text{comets}} - D_{\\text{stones}}}",
+   "line": "f = (D_sea − D_stones) / (D_comets − D_stones)",
+   "says": "Ice made far out in the cold holds more heavy hydrogen, so water shows where it was born.",
+   "symbols": [
+    [
+     "f",
+     "share of the sea that comets can have brought",
+     "1"
+    ],
+    [
+     "D_{\\text{sea}}",
+     "heavy hydrogen for each light one in the sea",
+     "1"
+    ],
+    [
+     "D_{\\text{stones}}",
+     "the same in dark stones from the asteroids",
+     "1"
+    ],
+    [
+     "D_{\\text{comets}}",
+     "the same in comets",
+     "1"
+    ]
+   ],
+   "starts": {
+    "years_ago": 4500000000
+   },
+   "still": true,
+   "foretells": "That the sea came mostly with stones, and at most a tenth with comets from the Oort cloud. That cloud is a store, not a workshop: its ice was made nearer the Sun and thrown out.",
+   "sees": {
+    "how_far": "back to the birth of the Sun",
+    "what_ends_it": "only eleven comets have been read, and light hydrogen has been leaking into space"
+   },
+   "holds": "If the water was not much changed after it came.",
+   "breaks": "If the Earth made or lost much water itself, or if the comets we can read are the odd ones.",
+   "needs": [
+    "snow-line",
+    "space-delivery"
+   ],
+   "hands_on": [
+    "rock-thermostat",
+    "membrane-assembly"
+   ],
+   "check": {
+    "question": "How much heavy hydrogen is in the sea, if stones brought all of it?",
+    "measured": 1.558,
+    "error": 0.001,
+    "unit": "in 10,000",
+    "basis": "measured",
+    "fitted": false,
+    "source": "Hartogh and others, Nature 478, 218 (2011), abstract",
+    "url": "https://authors.library.caltech.edu/27649",
+    "read": "2026-12-27",
+    "note": "The stones themselves are 1.4 ± 0.1. Comets: 2.9 on average over eleven, with a spread of 1.4 (Cordiner and others 2025)."
+   },
+   "sources": [
+    {
+     "what": "sea, stones, comets of the Oort cloud",
+     "source": "Hartogh and others 2011, abstract at Caltech",
+     "url": "https://authors.library.caltech.edu/27649"
+    },
+    {
+     "what": "comet 12P: 1.71 ± 0.44, and the mean of eleven",
+     "source": "Cordiner and others 2025",
+     "url": "https://arxiv.org/html/2508.05925v1"
+    },
+    {
+     "what": "argon in comet 67P: at most about 1 of 100 of the water",
+     "source": "Marty and others 2016 (read in reviews, not in the paper)",
+     "url": "https://arxiv.org/pdf/2506.02721"
+    },
+    {
+     "what": "a fifth of the xenon in the air, 22 ± 5 of 100, came with comets",
+     "source": "Marty and others, Science 356, 1069 (2017)",
+     "url": "https://sci.esa.int/web/rosetta/-/59188-marty-et-al-2017"
+    }
+   ]
+  },
+  {
+   "id": "peptide-uphill",
+   "name": "Chains need a dry spell",
+   "title": "The price of a peptide bond",
+   "who": "H. Borsook 1953; M. Rodriguez-Garcia, L. Cronin 2015",
+   "forms": [
+    "disorder"
+   ],
+   "grade": "rule",
+   "why_grade": "In water 1 glycine in 400 finds a partner; dried at 130 °C half of them join, up to 20 long, and at 90 °C hardly any. The tables put the turn at 139 °C, or less where the steam blows away.",
+   "tex": "[\\mathrm{GG}] = [\\mathrm{G}]^2\\, e^{-\\Delta G / R T}",
+   "line": "[GG] = [G]² e^(−ΔG / RT)",
+   "says": "In water amino acids stay apart; let the pool dry out in the heat and they link into chains.",
+   "symbols": [
+    [
+     "[\\mathrm{GG}]",
+     "linked pairs",
+     "mol/l"
+    ],
+    [
+     "[\\mathrm{G}]",
+     "single ones",
+     "mol/l"
+    ],
+    [
+     "\\Delta G",
+     "price of the first link in water, 14.9",
+     "kJ/mol"
+    ],
+    [
+     "R",
+     "gas constant",
+     "J/(mol K)"
+    ],
+    [
+     "T",
+     "warmth",
+     "K"
+    ]
+   ],
+   "starts": {
+    "years_ago": 4400000000
+   },
+   "still": true,
+   "foretells": "That the first chains grew where wet and dry took turns, at a shore, in a pool or a hot spring, and not in the open sea; and that a cell must pay for every link.",
+   "sees": {
+    "how_far": "any time, once all is at rest",
+    "what_ends_it": "rest takes centuries in cold water, so what is seen depends on speed"
+   },
+   "holds": "Without helpers, near normal pressure.",
+   "breaks": "In very hot water under the sea it may cost less (one study says so), and in living cells, which pay with ATP.",
+   "needs": [
+    "gibbs",
+    "strecker-miller"
+   ],
+   "hands_on": [
+    "autocatalytic-sets",
+    "molecule-lifetime"
+   ],
+   "check": {
+    "question": "From what warmth does dry glycine link up by itself?",
+    "measured": 110,
+    "error": 20,
+    "unit": "°C",
+    "basis": "study",
+    "fitted": false,
+    "source": "Rodriguez-Garcia and others, Nature Communications 6, 8385 (2015)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4633627",
+    "read": "2026-12-27",
+    "note": "They saw under 1 of 100 after an hour at 90 °C and about half after 15 hours at 130 °C; 110 is our middle. Worked out from heats and disorders of dry crystals, steam at the pressure of the air."
+   },
+   "sources": [
+    {
+     "what": "price in water, 3.55 kcal/mol",
+     "source": "Gas-phase prebiotic peptide elongation, J. Phys. Chem. A (2026)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13866619/"
+    },
+    {
+     "what": "heats and disorders of glycine and its pair",
+     "source": "NIST Chemistry WebBook",
+     "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C556503&Mask=2"
+    },
+    {
+     "what": "1 in 400, then 1 in 50 for each further link",
+     "source": "Non-equilibrium odds for the emergence of life (2017)",
+     "url": "https://arxiv.org/pdf/1705.02105"
+    }
+   ]
+  },
+  {
+   "id": "molecule-lifetime",
+   "name": "How long a message lasts",
+   "title": "Decay of DNA with time and warmth",
+   "who": "T. Lindahl 1993; M. Allentoft and others 2012",
+   "forms": [
+    "chance",
+    "disorder"
+   ],
+   "grade": "model",
+   "why_grade": "In 2012 it said that readable DNA could outlast a million years in deep frost; a mammoth and a Greenland shore have shown it since. But a warm Spanish cave kept some for 400,000 years, which it rules out.",
+   "tex": "\\bar{L} = \\frac{1}{k(T)\\,t}, \\quad k = e^{41.2 - E_a / R T}",
+   "line": "L = 1 / (k t),  k = e^(41.2 − Ea / RT)",
+   "says": "Water cuts long molecules at random; cold slows the cutting, and no message lasts unless it is copied.",
+   "symbols": [
+    [
+     "\\bar{L}",
+     "mean length of the pieces",
+     "letters"
+    ],
+    [
+     "k",
+     "cuts for each letter in a year",
+     "1/year"
+    ],
+    [
+     "t",
+     "time",
+     "years"
+    ],
+    [
+     "E_a",
+     "height of the hill, 127",
+     "kJ/mol"
+    ],
+    [
+     "R",
+     "gas constant",
+     "J/(mol K)"
+    ],
+    [
+     "T",
+     "warmth of the ground",
+     "K"
+    ]
+   ],
+   "starts": {
+    "years_ago": 4350000000
+   },
+   "still": true,
+   "foretells": "How old readable DNA can be: about three million years in the coldest ground, never the time of the dinosaurs. A link of RNA lasts about 4 years at 25 °C, one of a protein 350 to 600, one of DNA millions.",
+   "sees": {
+    "how_far": "about 3 million years",
+    "what_ends_it": "warm spells, water and microbes, which are not in the formula"
+   },
+   "holds": "Bone in quiet, cool ground; fitted to one bird in New Zealand.",
+   "breaks": "In the best caves and in clay, which keep DNA ten or more times longer than the mean bone does.",
+   "needs": [
+    "arrhenius",
+    "peptide-uphill"
+   ],
+   "hands_on": [
+    "replicator-growth",
+    "error-threshold",
+    "fossil-mirror"
+   ],
+   "check": {
+    "question": "How old can DNA be and still be read, in ground at −17 °C?",
+    "measured": 2.0,
+    "error": 0.1,
+    "unit": "million years (the oldest yet)",
+    "basis": "measured",
+    "fitted": false,
+    "source": "Kjær and others, Nature 612, 283 (2022): Kap København, North Greenland",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9729109",
+    "read": "2026-12-27",
+    "note": "The law gives a limit, the find is the record so far; it holds as long as nobody finds older. Shortest piece that can be placed: 35 letters."
+   },
+   "sources": [
+    {
+     "what": "the speed of decay in 158 moa bones",
+     "source": "Allentoft and others, Proc. R. Soc. B 279, 4724 (2012)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3497090"
+    },
+    {
+     "what": "pieces under 35 letters are thrown away; mammoths over a million years old",
+     "source": "van der Valk and others, Nature 591, 265 (2021)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7116897"
+    },
+    {
+     "what": "a link of DNA: 31 million years for one kind of cut, at 25 °C",
+     "source": "Schroeder and others, PNAS 103, 4052 (2006)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1449644"
+    },
+    {
+     "what": "a link of RNA: 4 years",
+     "source": "Wolfenden and Snider 2001, BioNumbers 105354",
+     "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=105354"
+    },
+    {
+     "what": "DNA 400,000 years old at Atapuerca",
+     "source": "Wikipedia, Archaeological site of Atapuerca",
+     "url": "https://en.wikipedia.org/wiki/Archaeological_site_of_Atapuerca"
+    }
+   ]
+  },
+  {
+   "id": "replicator-growth",
+   "name": "Copies that block each other",
+   "title": "Parabolic against exponential growth of replicators",
+   "who": "G. von Kiedrowski 1986; E. Szathmáry, I. Gladkih 1989",
+   "forms": [
+    "growth",
+    "selection"
+   ],
+   "grade": "rule",
+   "why_grade": "The first molecule that copied itself, in 1986, grew by the root of its number, just as sticking copies must. Others have come nearer to full growth, 0.8 for one of them.",
+   "tex": "\\frac{dx}{dt} = k\\,x^{p}, \\quad p = \\frac{1}{2} \\to 1",
+   "line": "dx/dt = k x^p,  p from 1/2 to 1",
+   "says": "While copies stick to each other nobody dies out; only free copies start the survival of the fittest.",
+   "symbols": [
+    [
+     "x",
+     "number of copies",
+     "1"
+    ],
+    [
+     "t",
+     "time",
+     "s"
+    ],
+    [
+     "k",
+     "speed of copying",
+     "1/s"
+    ],
+    [
+     "p",
+     "power of growth: 1/2 when copies stick, 1 when they part",
+     "1"
+    ]
+   ],
+   "starts": {
+    "years_ago": 4320000000
+   },
+   "still": true,
+   "foretells": "Whether rivals live side by side or one takes all: at p = 1/2 a copier twice as fast ends with four times as many, at p = 1 with everything.",
+   "sees": {
+    "how_far": "some dozens of doublings",
+    "what_ends_it": "food running out, or a new helper that parts the strands"
+   },
+   "holds": "Molecules copied on a pattern of themselves, well stirred, one food.",
+   "breaks": "In drops or cells, where whole packets compete, and where heat and cold take turns and part the copies.",
+   "needs": [
+    "molecule-lifetime",
+    "autocatalytic-sets"
+   ],
+   "hands_on": [
+    "error-threshold",
+    "cell-doubling",
+    "competitive-exclusion"
+   ],
+   "check": {
+    "question": "By which power of their number did the first self-copying DNA strands grow?",
+    "measured": 0.5,
+    "error": 0,
+    "unit": "power",
+    "basis": "measured",
+    "fitted": false,
+    "source": "Patzke and von Kiedrowski, Self replicating systems, ARKIVOC 2007 (v) 293",
+    "url": "https://arkat-usa.org/get-file/19231",
+    "read": "2026-12-27",
+    "note": "We take a thousand copies for each one that would stand alone; with tighter sticking the law goes to exactly 1/2."
+   },
+   "sources": [
+    {
+     "what": "the root law, and 0.8 for another system",
+     "source": "Patzke and von Kiedrowski 2007",
+     "url": "https://arkat-usa.org/get-file/19231"
+    },
+    {
+     "what": "about 1/2 is what is usually seen",
+     "source": "Sakref and Rivoire 2024",
+     "url": "https://arxiv.org/html/2403.19047"
+    },
+    {
+     "what": "survival of everyone against survival of the fittest",
+     "source": "Strazewski, Life 9, 11 (2019)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6463181"
+    }
+   ]
+  },
+  {
+   "id": "autocatalytic-sets",
+   "name": "A soup that keeps itself going",
+   "title": "Autocatalytic sets (RAF theory)",
+   "who": "S. Kauffman 1971; W. Hordijk, M. Steel 2004",
+   "forms": [
+    "network"
+   ],
+   "grade": "model",
+   "why_grade": "We built 1,200 random chemistries and found the same threshold as the authors. On paper it is firm. A real soup that starts up in this way out of simple stuff has not been seen.",
+   "tex": "f(n) \\approx 1.10 + 0.019\\,n",
+   "line": "f(n) ≈ 1.10 + 0.019 n",
+   "says": "Once each molecule helps a little more than one reaction, whole circles arise that make themselves.",
+   "symbols": [
+    [
+     "f",
+     "reactions that one molecule speeds up, on average, when half of all chemistries keep going",
+     "1"
+    ],
+    [
+     "n",
+     "length of the longest chain",
+     "letters"
+    ]
+   ],
+   "starts": {
+    "years_ago": 4330000000
+   },
+   "still": true,
+   "foretells": "How much mutual help a mixture needs before it keeps itself going: hardly more in a rich mixture than in a poor one, and it comes suddenly.",
+   "sees": {
+    "how_far": "no time in it: only whether, not when",
+    "what_ends_it": "which molecule helps which cannot be told beforehand"
+   },
+   "holds": "Chains of simple parts, food always at hand, help dealt out at random.",
+   "breaks": "It says nothing about amounts and speed; a set that is possible on paper can still be too thin to live.",
+   "needs": [
+    "peptide-uphill",
+    "arrhenius"
+   ],
+   "hands_on": [
+    "replicator-growth",
+    "division-of-labour"
+   ],
+   "check": {
+    "question": "How many reactions must each molecule help before half of all chemistries keep going (chains up to 8)?",
+    "measured": 1.248,
+    "error": 0,
+    "unit": "reactions for each molecule",
+    "basis": "study",
+    "fitted": false,
+    "source": "Hordijk, Kauffman and Steel, Int. J. Mol. Sci. 12, 3085 (2011), table 1",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3116177",
+    "read": "2026-12-27",
+    "note": "Ours is a fresh simulation with our own program, theirs is the line through their own runs: two computers agree, not a flask."
+   },
+   "sources": [
+    {
+     "what": "the line and the model",
+     "source": "Hordijk, Kauffman and Steel 2011",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3116177"
+    }
+   ]
+  },
+  {
+   "id": "error-threshold",
+   "name": "How long a message can grow",
+   "title": "Eigen's error threshold",
+   "who": "M. Eigen 1971",
+   "forms": [
+    "information",
+    "selection"
+   ],
+   "grade": "model",
+   "why_grade": "With the share of deadly changes counted in another virus it comes within a factor of 2 where changes are many. For a few extra changes it says 85 of 100 still work; only 30 did.",
+   "tex": "L_{\\max} = \\frac{\\ln \\sigma}{\\varepsilon}",
+   "line": "L_max = ln σ / ε",
+   "says": "A message longer than about one letter for each copying error cannot be kept: its copies fall apart.",
+   "symbols": [
+    [
+     "L_{\\max}",
+     "longest message that lasts",
+     "letters"
+    ],
+    [
+     "\\sigma",
+     "how much better the true copy does than the spoilt ones",
+     "1"
+    ],
+    [
+     "\\varepsilon",
+     "errors for each letter copied",
+     "1"
+    ]
+   ],
+   "starts": {
+    "years_ago": 4300000000
+   },
+   "still": true,
+   "foretells": "That molecules copied without helpers stay under about 100 letters, that viruses of RNA carry about one change in every copy and hardly more, and that a medicine which adds errors can wipe them out.",
+   "sees": {
+    "how_far": "a few dozen rounds of copying",
+    "what_ends_it": "a better copier: with proofreading the limit moves up a thousand times"
+   },
+   "holds": "Simple copying, one best message, many copies.",
+   "breaks": "Where many changes do no harm, where copies mend each other, and for small numbers, where luck rules.",
+   "needs": [
+    "replicator-growth"
+   ],
+   "hands_on": [
+    "genetic-code",
+    "mutation-balance",
+    "sex-cost-red-queen"
+   ],
+   "check": {
+    "question": "With ten times the usual errors, how many of 100 copies of a virus still work?",
+    "measured": 0.71,
+    "error": 0.1,
+    "unit": "of 100",
+    "basis": "measured",
+    "fitted": false,
+    "source": "Crotty, Cameron and Andino, PNAS 98, 6895 (2001), table 2: 140 times fewer",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC34449",
+    "read": "2026-12-27",
+    "note": "The share of deadly changes, 39.6 of 100, was counted in another virus (Sanjuán and others 2004). The error of the measurement is our guess; the paper gives none."
+   },
+   "sources": [
+    {
+     "what": "errors and copies that work",
+     "source": "Crotty, Cameron and Andino 2001",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC34449"
+    },
+    {
+     "what": "share of deadly changes",
+     "source": "Sanjuán, Moya and Elena, PNAS 101, 8396 (2004)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC420405"
+    },
+    {
+     "what": "0.76 changes in each copy of an RNA virus, the middle of nine",
+     "source": "Drake and Holland, PNAS 96, 13910 (1999)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC24164/"
+    },
+    {
+     "what": "about 100 letters without helpers",
+     "source": "Wikipedia, Error threshold (evolution)",
+     "url": "https://en.wikipedia.org/wiki/Error_threshold_(evolution)"
+    }
+   ]
+  },
+  {
+   "id": "genetic-code",
+   "name": "A code that forgives",
+   "title": "Error tolerance of the genetic code",
+   "who": "D. Haig, L. Hurst 1991; S. Freeland, L. Hurst 1998",
+   "forms": [
+    "information",
+    "least"
+   ],
+   "grade": "rule",
+   "why_grade": "We shuffled the code a million times: 105 did better, 114 in the paper of 1998. That it is good is sure. Whether it was chosen for that or grew so as new amino acids were added is open.",
+   "tex": "E = \\left\\langle \\left(r_{a} - r_{b}\\right)^2 \\right\\rangle",
+   "line": "E = mean of (r_a − r_b)² over all one-letter slips",
+   "says": "Life's code puts like next to like, so that most slips of one letter do little harm.",
+   "symbols": [
+    [
+     "E",
+     "harm of one wrong letter, on average",
+     "1"
+    ],
+    [
+     "r_{a}",
+     "how much the right amino acid likes water",
+     "1"
+    ],
+    [
+     "r_{b}",
+     "the same for the one put in by mistake",
+     "1"
+    ]
+   ],
+   "starts": {
+    "years_ago": 4250000000
+   },
+   "still": true,
+   "foretells": "How much a slip of one letter will hurt, before it is seen: a change in the third place mostly nothing, one in the second most. It is used to judge changes found in patients.",
+   "sees": {
+    "how_far": "for ever: the code has hardly changed in 4 billion years",
+    "what_ends_it": "nothing so far; a few microbes read some words otherwise"
+   },
+   "holds": "Nearly all life on Earth: 64 words, 20 amino acids, 3 stops.",
+   "breaks": "What a change does also hangs on its place in the protein, which the code does not know.",
+   "needs": [
+    "error-threshold",
+    "strecker-miller"
+   ],
+   "hands_on": [
+    "molecular-clock",
+    "selection-step"
+   ],
+   "check": {
+    "question": "Of a million shuffled codes, how many do less harm than ours?",
+    "measured": 114,
+    "error": 11,
+    "unit": "of a million",
+    "basis": "study",
+    "fitted": false,
+    "source": "Freeland and Hurst 1998, as given in Buhrman and others 2009",
+    "url": "https://ar5iv.arxiv.org/html/0909.1442",
+    "read": "2026-12-27",
+    "note": "Our own million codes. With the true mix of errors only 1 in a million did better. A third team, with a newer scale, found 156."
+   },
+   "sources": [
+    {
+     "what": "114, and 156 with a newer scale",
+     "source": "Buhrman and others, Some mathematical refinements, 2009",
+     "url": "https://ar5iv.arxiv.org/html/0909.1442"
+    },
+    {
+     "what": "the paper",
+     "source": "Freeland and Hurst, The genetic code is one in a million, J. Mol. Evol. 47, 238 (1998)",
+     "url": "https://link.springer.com/doi/10.1007/PL00006381"
+    }
+   ]
+  },
+  {
+   "id": "membrane-assembly",
+   "name": "Walls that build themselves",
+   "title": "Self-assembly of soap-like molecules",
+   "who": "H. B. Klevens 1953; C. Tanford 1973",
+   "forms": [
+    "disorder"
+   ],
+   "grade": "rule",
+   "why_grade": "From tails of 8 and 10 carbons it gives the one of 14 to within 2 of 100. It bends for tails above 16 or so, and salt or a mixture shifts it.",
+   "tex": "\\ln c = a - b\\,n",
+   "line": "ln c = a − b n",
+   "says": "Molecules with a tail that hates water gather by themselves into drops and skins: the first walls.",
+   "symbols": [
+    [
+     "c",
+     "amount in the water from which they gather",
+     "mol/l"
+    ],
+    [
+     "n",
+     "carbons in the tail",
+     "1"
+    ],
+    [
+     "a",
+     "set by the head",
+     "1"
+    ],
+    [
+     "b",
+     "gain for each further carbon, about 0.69: each one halves the amount",
+     "1"
+    ]
+   ],
+   "starts": {
+    "years_ago": 4350000000
+   },
+   "still": true,
+   "foretells": "How much of a soap or fat is needed before it gathers: half as much for each carbon more in its tail. So long tails, however rare, made the first skins.",
+   "sees": {
+    "how_far": "for ever, at one warmth",
+    "what_ends_it": "salt, acid and warmth, which shift the point"
+   },
+   "holds": "One kind of molecule with one straight tail, in clean water.",
+   "breaks": "In salty or chalky water, where simple fats clot: a trouble for a start in the open sea.",
+   "needs": [
+    "gibbs"
+   ],
+   "hands_on": [
+    "surface-volume",
+    "nernst",
+    "shared-walls"
+   ],
+   "check": {
+    "question": "From what amount does a soap with 14 carbons gather, known from those with 8 and 10?",
+    "measured": 2.1,
+    "error": 0.1,
+    "unit": "mmol/l",
+    "basis": "measured",
+    "fitted": false,
+    "source": "Wikipedia, Critical micelle concentration (sodium tetradecyl sulphate)",
+    "url": "https://en.wikipedia.org/wiki/Critical_micelle_concentration",
+    "read": "2026-12-27",
+    "note": "The two short ones, 130 and 33 mmol/l, are from Abbott's table. The error is ours: tables differ by a few of 100."
+   },
+   "sources": [
+    {
+     "what": "tails of 7 to 14 carbons",
+     "source": "S. Abbott, Practical surfactants, CMC values",
+     "url": "https://www.stevenabbott.co.uk/practical-surfactants/cc-values.php"
+    },
+    {
+     "what": "the great table",
+     "source": "Mukerjee and Mysels, NSRDS-NBS 36 (1971)",
+     "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds36.pdf"
+    }
+   ]
+  },
+  {
+   "id": "mirror-hand",
+   "name": "Why life is left-handed",
+   "title": "Frank's model of spontaneous asymmetry",
+   "who": "F. C. Frank 1953; K. Soai 1995",
+   "forms": [
+    "growth",
+    "chance"
+   ],
+   "grade": "model",
+   "why_grade": "Written in 1953 without an example, found in a flask in 1995, Nobel Prize in October 2026. Only one family of reactions does it so well, and nothing like it is known from the early Earth.",
+   "tex": "\\dot{L} = L\\,(k - \\mu R), \\quad \\dot{R} = R\\,(k - \\mu L)",
+   "line": "L' = L (k − μR),  R' = R (k − μL)",
+   "says": "If each hand makes more of itself and spoils the other, a lead by luck grows until one is left.",
+   "symbols": [
+    [
+     "L",
+     "left-handed molecules",
+     "mol/l"
+    ],
+    [
+     "R",
+     "right-handed molecules",
+     "mol/l"
+    ],
+    [
+     "k",
+     "how fast each makes more of itself",
+     "1/s"
+    ],
+    [
+     "\\mu",
+     "how strongly each spoils the other",
+     "l/(mol s)"
+    ]
+   ],
+   "starts": {
+    "years_ago": 4350000000
+   },
+   "still": true,
+   "foretells": "That one hand wins, and that nobody can say which: another start could have given right-handed life. In the flask a lead of 0.00005 in 100 became 99.5 in three rounds.",
+   "sees": {
+    "how_far": "that it tips, for sure; which way, not at all",
+    "what_ends_it": "the first small lead is luck"
+   },
+   "holds": "Where copies help their own kind and block the mirror kind.",
+   "breaks": "If something outside pushes one way: some meteorites hold a small surplus of left. Bennu holds equal shares.",
+   "needs": [
+    "strecker-miller",
+    "replicator-growth"
+   ],
+   "hands_on": [
+    "genetic-code"
+   ],
+   "check": {
+    "question": "Of 37 flasks with no push from outside, how many turned left?",
+    "measured": 19,
+    "error": 3.0,
+    "unit": "flasks",
+    "basis": "measured",
+    "fitted": false,
+    "source": "K. Soai, Proc. Jpn. Acad. B 95, 89 (2019): S 19 times, R 18 times",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6541725",
+    "read": "2026-12-27",
+    "note": "That every flask took a side is the law; that they split evenly is luck. The error is the spread of 37 throws of a coin."
+   },
+   "sources": [
+    {
+     "what": "19 and 18; from 0.00005 to over 99.5 of 100 in three rounds",
+     "source": "Soai 2019",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6541725"
+    },
+    {
+     "what": "the prize, to H. Kagan and K. Soai",
+     "source": "Nobel Prize in Chemistry 2026, press release of 7 October 2026",
+     "url": "https://www.nobelprize.org/prizes/chemistry/2026/press-release/"
+    },
+    {
+     "what": "Frank's model and Soai's test of it",
+     "source": "Nobel Prize in Chemistry 2026, popular information",
+     "url": "https://www.nobelprize.org/prizes/chemistry/2026/popular-information/"
+    },
+    {
+     "what": "equal shares in Bennu",
+     "source": "NASA, January 2025",
+     "url": "https://www.nasa.gov/news-release/nasas-asteroid-bennu-sample-reveals-mix-of-lifes-ingredients/"
+    }
+   ]
+  },
+  {
+   "id": "how-many-others",
+   "name": "How many others are out there",
+   "title": "The Drake equation",
+   "who": "F. Drake 1961; A. Sandberg, E. Drexler, T. Ord 2018",
+   "forms": [
+    "chance"
+   ],
+   "grade": "conjecture",
+   "why_grade": "Of its seven numbers the first three can be measured, and the guess of 1961 for planets was fair. The last four rest on one case, us. Put in with all their doubt, being alone is no surprise.",
+   "tex": "N = R_{*}\\, f_p\\, n_e\\, f_l\\, f_i\\, f_c\\, L",
+   "line": "N = R* · fp · ne · fl · fi · fc · L",
+   "says": "Seven numbers multiplied say how many others we could hear; four of them nobody knows.",
+   "symbols": [
+    [
+     "N",
+     "others in our galaxy that could be heard now",
+     "1"
+    ],
+    [
+     "R_{*}",
+     "stars born in a year",
+     "1/year"
+    ],
+    [
+     "f_p",
+     "share of stars with planets",
+     "1"
+    ],
+    [
+     "n_e",
+     "planets of the right warmth for each such star",
+     "1"
+    ],
+    [
+     "f_l",
+     "share of these where life begins",
+     "1"
+    ],
+    [
+     "f_i",
+     "share of those where minds arise",
+     "1"
+    ],
+    [
+     "f_c",
+     "share of those that send signals",
+     "1"
+    ],
+    [
+     "L",
+     "years for which they send",
+     "years"
+    ]
+   ],
+   "starts": {
+    "years_ago": 4200000000
+   },
+   "still": true,
+   "foretells": "Where to look and what to measure next. It does not foretell a number: honest doubt runs from none to millions.",
+   "sees": {
+    "how_far": "not at all yet",
+    "what_ends_it": "one second case would change it: life on Mars, on an icy moon, or in the air of a far planet"
+   },
+   "holds": "As a list of questions.",
+   "breaks": "As a sum: when middle guesses are multiplied the answer looks full, when the doubt is carried along it can be empty.",
+   "needs": [
+    "star-numbers",
+    "planet-temperature"
+   ],
+   "hands_on": [],
+   "check": {
+    "question": "How many rocky planets of the right warmth are there for each star like the Sun?",
+    "measured": 0.47,
+    "error": 0.4,
+    "unit": "for each star",
+    "basis": "study",
+    "fitted": false,
+    "source": "Bryson and others, Astronomical Journal 161, 36 (2021): between 0.37 and 0.60",
+    "url": "https://arxiv.org/abs/2010.14812",
+    "read": "2026-12-27",
+    "note": "Tests the second and third number only: the guess of 1961 was 0.2 to 0.5 of the stars with 1 to 5 such planets each; we take the middle of both."
+   },
+   "sources": [
+    {
+     "what": "the numbers of 1961",
+     "source": "Wikipedia, Drake equation",
+     "url": "https://en.wikipedia.org/wiki/Drake_equation"
+    },
+    {
+     "what": "all doubts carried along",
+     "source": "Sandberg, Drexler and Ord, Dissolving the Fermi paradox (2018)",
+     "url": "https://arxiv.org/abs/1806.02404"
+    },
+    {
+     "what": "planets of the right warmth",
+     "source": "Bryson and others 2021",
+     "url": "https://arxiv.org/abs/2010.14812"
+    }
+   ]
+  }
+ ]
+}

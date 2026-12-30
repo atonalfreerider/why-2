@@ -32,8 +32,10 @@ import flows  # noqa: E402
 import market  # noqa: E402
 import streams  # noqa: E402
 
-PARTS = (("throat", "The throat"), ("cannot_make", "What no swarm can make for itself"), ("sells", "Sells"), ("buyer", "Buyer"), ("price", "Price"), ("worth", "What it is worth to them"),
-         ("found_by", "How swarms find it"), ("run_by_swarm", "What the own swarm does"), ("holds", "What holds it"), ("killed_by", "What kills it"), ("doubt", "The best word against it"),
+PARTS = (("throat", "The throat"), ("cannot_make", "What no swarm can make for itself"), ("leverage", "Agentic leverage"),
+         ("sells", "Sells"), ("buyer", "Buyer"), ("price", "Price"), ("worth", "What it is worth to them"),
+         ("found_by", "How swarms find it"), ("run_by_swarm", "What the own swarm does"), ("holds", "What holds it"), ("killed_by", "What kills it"),
+         ("doubt", "The best word against it"), ("critique", "Skeptical audit & comparison"),
          ("later", "When swarms carry a purse"), ("law", "Law"), ("start_cost", "To start"))
 
 
@@ -143,14 +145,27 @@ def page(book):
         return f"<small>{head}</small><dl>" + "".join(f"<dt>{e(k.replace('_', ' '))}</dt><dd>{e(words(v))}</dd>" for k, v in some.items()) + "</dl>"
 
     parts(book.get("before"))
-    out.append("<h2 id='c-list'>The proposals</h2><div class=scroll><table><tr><th></th><th>Proposal</th><th>Stream</th><th>Price</th><th>Of 100 such tries, after a year</th></tr>")
+    authors = sorted({p.get("author") for p in book["proposals"] if p.get("author")})
+    if len(authors) > 1:
+        out.append("<h2 id='c-compare'>Side-by-side record by author</h2><div class=scroll><table><tr><th>Author</th><th>Proposals</th><th>Median of 1-yr mid</th><th>Median of 1-yr p90</th><th>Avg share reaching $5,000+/mo (yr 1)</th><th>Avg share reaching $5,000+/mo (yr 3)</th></tr>")
+        for a in authors:
+            mine = [p for p in book["proposals"] if p.get("author") == a]
+            mids = sorted((p.get("income") or {}).get("middle", 0) for p in mine)
+            highs = sorted((p.get("income") or {}).get("high", 0) for p in mine)
+            y1_live = sum(((p.get("tries") or {}).get("year") or [0, 0, 0, 0])[3] for p in mine) / max(1, len(mine))
+            y3_live = sum(((p.get("tries") or {}).get("three") or [0, 0, 0, 0])[3] for p in mine) / max(1, len(mine))
+            out.append(f"<tr><td><b>{e(a)}</b></td><td>{len(mine)}</td><td>{money(mids[len(mids)//2])}</td><td>{money(highs[len(highs)//2])}</td><td>{y1_live:.1f} of 100</td><td>{y3_live:.1f} of 100</td></tr>")
+        out.append("</table></div>")
+    out.append("<h2 id='c-list'>The proposals</h2><div class=scroll><table><tr><th></th><th>Proposal</th><th>Author / Mode</th><th>Stream</th><th>Price</th><th>Of 100 such tries, after a year</th></tr>")
     ranked = sorted(book["proposals"], key=lambda p: p.get("rank", 99))
     for p in ranked:
         t = (p.get("tries") or {}).get("year")
-        out.append(f"<tr><td>{p.get('rank', '')}</td><td><a href='#{e(p['id'])}'><b>{e(p['name'])}</b></a><br><small>{e(p['line'])}</small></td><td>{e(names['good:' + p['stream']]['name'])}</td><td>{e(p.get('price', ''))}</td><td>{strip(t) if t else ''}</td></tr>")
-    out.append("</table></div><p class=soft>Grey: nothing, then under $1,000 a month. Gold: up to $5,000, then more. Simulated from what small products really earned.</p>")
+        tag = " · ".join(x for x in (p.get("author"), p.get("mode")) if x)
+        out.append(f"<tr><td>{p.get('rank', '')}</td><td><a href='#{e(p['id'])}'><b>{e(p['name'])}</b></a><br><small>{e(p['line'])}</small></td><td><small>{e(tag)}</small></td><td>{e(names['good:' + p['stream']]['name'])}</td><td>{e(p.get('price', ''))}</td><td>{strip(t) if t else ''}</td></tr>")
+    out.append("</table></div><p class=soft>Grey: nothing, then under $1,000 a month. Gold: up to $5,000, then more.</p>")
     for p in ranked:
-        out.append(f"<section class=one id='{e(p['id'])}'><h2>{p.get('rank', '')}. {e(p['name'])}</h2><p class=lead>{e(p['line'])}</p><div class=two><div>")
+        badge = " · ".join(x for x in (p.get("author"), p.get("mode")) if x)
+        out.append(f"<section class=one id='{e(p['id'])}'><h2>{p.get('rank', '')}. {e(p['name'])}</h2>" + (f"<p class=soft>{e(badge)}</p>" if badge else "") + f"<p class=lead>{e(p['line'])}</p><div class=two><div>")
         for key, head in PARTS:
             if p.get(key):
                 out.append(f"<h3>{head}</h3><p>{e(p[key])}</p>")

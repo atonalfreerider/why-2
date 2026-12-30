@@ -1,6 +1,6 @@
 # The book of laws
 
-*Track 1, 27 December 2026. 255 equations, from what was fixed before time began to the machines of this year, each with a function that runs, and all but four with one number it says and the number that somebody measured.*
+*Track 1, updated 30 December 2026. 270 equations across all 18 eras (including Chemistry that keeps a memory), from what was fixed before time began to the machines of this year, each with a function that runs, and all but four with one number it says and the number that somebody measured.*
 
 ```bash
 python3 Tools/laws/check.py                 # works every check out anew (about six seconds)
@@ -16,7 +16,7 @@ python3 Tools/laws/check.py --table         # the table below, counted anew
 | Galaxies gather | 10 | 7 | 3 | 56 |
 | Stars live and die | 13 | 11 | 2 | 18 |
 | A sun, planets, an Earth | 20 | 13 | 6 + 1 fell | 7 |
-| Chemistry that keeps a memory | | | | *waits, see below* |
+| Chemistry that keeps a memory | 15 | 8 | 6 + 1 untried | 9 |
 | Cells | 13 | 9 | 4 | 8 |
 | Genes, sex and selection | 17 | 9 | 7 + 1 untried | 19 |
 | Many cells, one body | 10 | 5 | 5 | 14 |
@@ -29,10 +29,10 @@ python3 Tools/laws/check.py --table         # the table below, counted anew
 | People, firms and states today | 19 | 10 | 8 + 1 fell | 15 |
 | Machines that think | 13 | 5 | 7 + 1 fell | 76 |
 
-**The middle miss** is taken over the numbers a law was *not* fitted to: half the checks of that era missed by less. A miss is how much larger the larger of the two numbers is, so half as much and twice as much miss by the same. Over all of matter it is **3 in 100**, over all of life **20**, over all of mind **27**; within a tenth of the truth came 65, 37 and 31 of 100. The checks were picked by the people who wrote the entries, one for each law, so this
+**The middle miss** is taken over the numbers a law was *not* fitted to: half the checks of that era missed by less. A miss is how much larger the larger of the two numbers is, so half as much and twice as much miss by the same. Over all of matter it is **3 in 100**, over all of life **18**, over all of mind **27**; within a tenth of the truth came 65, 39 and 31 of 100. The checks were picked by the people who wrote the entries, one for each law, so this
 is a picture of the book and no measurement of nature.
 
-**What a grade means:** *law* tested to the last digit and never seen to fail where it applies (27) · *rule* holds on the whole, with a known miss, also on cases it was not made from (123) · *model* explains what was seen, its forecasts are mixed or untried (91) · *conjecture* nobody could test it (4) · *fell* tested and failed, kept because the failure teaches something (10).
+**What a grade means:** *law* tested to the last digit and never seen to fail where it applies (28) · *rule* holds on the whole, with a known miss, also on cases it was not made from (130) · *model* explains what was seen, its forecasts are mixed or untried (97) · *conjecture* nobody could test it (5) · *fell* tested and failed, kept because the failure teaches something (10).
 
 **Fell:** Why anything is left at all; A proton as a tiny black hole; The lithium that is not there; Kelvin's age of the Earth; A brain for about 150 friends; Alpha, beta, gamma, delta; The day numbers were to be endless; Worth of a network; How often coups are tried; More computing for the same power.
 
@@ -55,6 +55,6 @@ is a picture of the book and no measurement of nature.
 | [export.py](export.py), [plates.py](plates.py), [shapes.py](shapes.py), [links.py](links.py) | the book as data, its formulas as pictures, and where each of them stands round E8 (`shapes.py --draw DIR` shows it), for the app |
 | `@curve(…, turn=…)` in `eras/<era>.py`, [shown.py](shown.py) | which number of a law can be turned, from where to where, and what stands beside its line (162 laws, 20 with a second line), and the words that find a law; which laws stand first in which view, and where one looks for the value that fits (`SEEK`). [see.py](see.py) draws them all (`--turn --era planets`), [find.py](find.py) asks for the owner's own words |
 
-**Not in the book yet:** chemistry: a safeguard stopped the helper that wrote this era on 27 December 2026; whether and how it comes in is for the owner to say.
+**All 18 eras integrated:** Chemistry (`Tools/laws/eras/chemistry.json` and `.py`, 15 laws) was integrated on 30 December 2026 and connected into both the E8/clock layouts and the Graph of Causes.
 
 The order it was written from: [R20](../../Docs/handoff/orders/R20-the-book-of-laws.md).

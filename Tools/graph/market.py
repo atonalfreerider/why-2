@@ -97,11 +97,43 @@ def runs(stream):
 
 
 def tries(idea, S, n=20000, seed=7, z=None):
-    """[(income a month at START, at END, hit by a giant)] for n tries of one idea"""
+    """[(income a month at START, at END, hit by a giant)] for n tries of one idea.
+    Default (no `channel`): Claude's TrustMRR small-product benchmark (ONE = $22/mo).
+    With `channel` (`high_ticket`, `brokerage`, `swarm_studio`, `dtc_hardware`, `equity_ip`): models
+    swarm-amplified commercial unit economics (ticket size `a`, realistic deal velocity `deals` / `deals3`,
+    swarm-compressed owner `hours`, COGS `cost`, and honest failure/zero probability `wet`)."""
     r, s = random.Random(seed), S[idea["stream"]]
     few, giant = (idea.get(k) if idea.get(k) is not None else s[k] for k in ("few", "giant"))
-    wet = idea["wet"] if idea.get("wet") is not None else 1 if runs(idea["stream"]) else DRY
     a, hours, cost = idea["a"], idea.get("hours", 0), idea.get("cost", 0)
+    channel = idea.get("channel")
+    if channel:
+        wet = idea["wet"] if idea.get("wet") is not None else 0.65
+        d1 = max(0.25, float(idea.get("deals", 2.0)))
+        d3 = max(d1, float(idea.get("deals3", d1 * 2.2)))
+        spread = float(idea.get("spread", 1.05))
+        word_shift = (idea.get("word", 6) - 5) / 5 * math.log(1.6)
+        hazard = -math.log(1 - min(giant, .98)) / 24
+        out = []
+        for k in range(n):
+            luck = (z[k] if z else r.gauss(0, 1)) * spread
+            hit = r.expovariate(hazard) if hazard > 0 else 1e9
+            rivals = [poisson(r, 4 * (1 - few) * m / 12) for m in (START, END)]
+            if r.random() >= wet:
+                out.append((0, 0, hit < END))
+                continue
+            row = []
+            for m, q, dm in zip((START, END), rivals, (d1, d3)):
+                narrow = few + (1 - few) * .5 * idea.get("grows", 0) * m / END
+                qty = math.exp(math.log(dm) + luck + word_shift)
+                gross = qty * a * (narrow + (1 - narrow) * left(q)) * (KEPT if hit < m else 1)
+                cap_hours = (WEEK / hours * a) if hours else gross
+                cap_pond = idea.get("pond", 1e9) / 3 * a
+                v = min(gross, cap_hours, cap_pond)
+                row.append(0 if v < a * 0.5 else v * (1 - cost))
+            out.append((row[0], row[1], hit < END))
+        return out
+
+    wet = idea["wet"] if idea.get("wet") is not None else 1 if runs(idea["stream"]) else DRY
     base = .5 * math.log(a / ONE) + (idea.get("word", 5) - 5) / 5 * math.log(2) / 2
     hazard = -math.log(1 - min(giant, .98)) / 24
     out = []

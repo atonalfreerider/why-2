@@ -51,9 +51,11 @@ namespace Why.CauseGraph
                 CgProposal q = CgProposals.Of(n);
                 if (q == null) continue;
                 CgNode good = book.Of("good:" + q.stream);
+                string streamLabel = good != null ? CgStreamCards.Plain(good.name) : "";
+                if (!string.IsNullOrEmpty(q.author)) streamLabel = streamLabel.Length > 0 ? streamLabel + "  \u00B7  " + CgStreamCards.Plain(q.author) : CgStreamCards.Plain(q.author);
                 rows.Add(new CgListed
                 {
-                    Node = n.Index, Rank = q.rank, Name = CgStreamCards.Plain(q.name), Stream = good != null ? CgStreamCards.Plain(good.name) : "",
+                    Node = n.Index, Rank = q.rank, Name = CgStreamCards.Plain(q.name), Stream = streamLabel,
                     Share = q.tries != null && q.tries.Good ? (100 - q.tries.year[0]) / 100f : -1
                 });
             }

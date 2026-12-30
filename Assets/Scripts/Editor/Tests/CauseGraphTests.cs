@@ -49,6 +49,27 @@ namespace Why.Tests
         }
 
         [Test]
+        public void ChemistryLawsAndCommercialSwarmStreamsAreConnected()
+        {
+            string[] chemistry = { "gibbs", "arrhenius", "proton-force", "strecker-miller", "space-delivery", "water-origin", "peptide-uphill",
+                "molecule-lifetime", "replicator-growth", "autocatalytic-sets", "error-threshold", "genetic-code", "membrane-assembly", "mirror-hand", "how-many-others" };
+            foreach (string id in chemistry)
+            {
+                CgNode n = book.Of(id);
+                Assert.IsNotNull(n, $"chemistry law '{id}' must stand in graph.json");
+                Assert.Greater(n.Below.Length, 0, $"chemistry law '{id}' must stand on lower laws");
+            }
+
+            Assert.Greater(book.Of("gibbs").laws, 100, "Gibbs free energy must support life and chemistry above it");
+            foreach (string stream in new[] { "migration", "brokerage", "production", "making" })
+            {
+                CgNode g = book.Of("good:" + stream);
+                Assert.IsNotNull(g, $"commercial swarm stream '{stream}' must stand in graph.json");
+                Assert.AreEqual(CgKind.Good, g.Kind);
+            }
+        }
+
+        [Test]
         public void WhatCannotDoWithoutSomething_NeverComesRoundToItself()
         {
             // take away, again and again, whatever stands on nothing that is left

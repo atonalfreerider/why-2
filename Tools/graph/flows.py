@@ -52,7 +52,11 @@ KINDS = {           # the streams as a stranger would know them from what a prod
     "hands": "Something done in the real world: letters posted, signs put up, people who test or go there.",
     "signature": "A person or a firm that signs, approves or stands in where the law wants one.",
     "disputes": "A judge for a quarrel, or money held until the work is done.",
-    "found": "Being found or chosen: a place in search, in directories or in the answers of assistants, and advertising."}
+    "found": "Being found or chosen: a place in search, in directories or in the answers of assistants, and advertising.",
+    "migration": "High-ticket migration of firms, CRMs and operations onto managed agentic swarms.",
+    "brokerage": "Information, data-rights, inventory or deal brokerage run by an agentic swarm for fees or spreads.",
+    "production": "Finished commercial video, 3D/VR or bespoke creative assets produced at swarm speed for paying clients.",
+    "making": "Remote-manufactured physical-digital products where swarms run sourcing, QC, software sync and sales."}
 
 
 def take(file, to):

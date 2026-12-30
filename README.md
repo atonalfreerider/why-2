@@ -18,7 +18,7 @@ say what may come next: every forecast can be turned back and tested on what rea
 
 **The rules.** There was no before. In its place stands, under the Big Bang, one white drawing: E8, 240 points in eight dimensions, each joined to its 56
 nearest. Out of it grow five branches, one for each question (*What stays the same? What is the best way? What is likely? What
-grows? What reaches what?*), along them the equations of fifteen kinds, and on their twigs those of **255 laws**, from the light cone
+grows? What reaches what?*), along them the equations of fifteen kinds, and on their twigs those of **270 laws**, from the light cone
 to the odds that a firm is still there in ten years, as many as there is room for ("+18 more ›" leads to the rest). Every one has its formula and a function that runs, and all but four a number
 somebody measured, so that the card says how far off the law is ("It says 33,000. Measured 49,000. 33 in 100 too low."). The whiter an
 equation, the better it is proven; the ten that failed are the darkest. Nobody knows whether nature is built on E8: here it stands for all rules. Where the chain of causes runs along the clock, the formula of the law that brought a turning point about stands beside it. The first minutes, the ages of
@@ -26,7 +26,7 @@ people and 41 stops of the guided tour carry the law at work there too, one pres
 loan, how many share a wall): the curve answers at once. The book itself: [Tools/laws](Tools/laws/README.md); what it
 adds up to: [THEORY-4.md](Docs/theory/THEORY-4.md).
 
-![The rules: E8, five questions, fifteen kinds of equation, 255 laws](Docs/images/rules.jpg)
+![The rules: E8, five questions, fifteen kinds of equation, 270 laws](Docs/images/rules.jpg)
 
 **Red - matter.** Space is the wheel of a compressor. Ten blades leave our own line, and **each is a
 thousand times wider than the next**: everything we can see, our supercluster, the Milky Way, the stars around us, the cloud the
@@ -81,8 +81,8 @@ The clock says *since when* a thing has been. One switch at the top (or **K**) t
 three dimensions with one direction, from the bottom to the top. **Each thing stands on what it cannot do without.** Half way there every law hangs over its
 own moment on the clock; then it goes to its place among the others. Clock and graph were made apart, and in 81 of 100 links the older law is the lower one.
 
-* **Laws.** 245 of the book, 16 rules for dealing with many and with strangers, and one open step, in the same red, green and blue. The larger a body, the
-  more rests on it, near or far: on "Many ways win" (entropy) stand 217 laws. **"Without it"** takes a body away, and all that has nothing to stand on goes dark.
+* **Laws.** 260 of the book (all 18 eras, including prebiotic & physical chemistry), 16 rules for dealing with many and with strangers, and one open step, in the same red, green and blue. The larger a body, the
+  more rests on it, near or far: on "Many ways win" (entropy) stand 232 laws. **"Without it"** takes a body away, and all that has nothing to stand on goes dark.
 * **Four kinds of players** stand at the human end: a person, an organisation, a swarm of agents, a state. Each is moved along one axis, five fears at the left
   (dark, with a bright rim) and five wants at the right. Those of a person are the ones this project began with: food, collective, law, shelter, sex;
   starvation, isolation, murder, exposure, childless. An organisation fears to shrink and wants to grow; a state fears its own people and other states.
@@ -90,10 +90,8 @@ own moment on the clock; then it goes to its place among the others. Clock and g
   how much, how sure that is, what speaks against it and who found it, and hangs on the law at work.
 * **By name.** 44 firms and 29 states as a cloud over their kind, the faster growing the further right, now, in 2027 and in 2029, by the forecasts locked in
   December 2026.
-* **Streams.** Swarms of agents are the new player. What they cannot make for themselves they must buy: fifteen streams run from their fears and wants through
-  a throat. The narrower it is, the fewer can supply it; the more gold on its walls, the more room should be left; where they are broken, a giant may give it
-  away. Gold strands behind the throat are counted, not judged: there small sellers are paid today. Stand where both are gold.
-  Gold rings are businesses that would stand there, each with a number; a list beside the picture names them in the order in which one would try them, with
+* **Streams.** Swarms of agents are the new player. Nineteen streams run from their fears and wants through throats—fifteen covering what swarms buy, plus four high-value commercial rivers where an operator's swarm earns directly (enterprise migration, information & deal brokerage, bespoke video/3D production, and remote physical-digital making). The narrower a throat is, the fewer can supply it; the more gold on its walls, the more room should be left; where they are broken, a giant may give it away. Gold strands behind the throat reflect measured small-seller and commercial benchmarks.
+  Gold rings are businesses that would stand there, each with a number; a list beside the picture names them in rank order (with author & mode tags when comparing competing proposals), with
   how many of 100 such tries earn anything after a year. The app comes with three made-up ones; whoever keeps an own list (`~/.why-personal/proposals.json`)
   sees that one, on their own computer only.
 

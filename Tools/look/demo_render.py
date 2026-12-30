@@ -176,29 +176,29 @@ def scale_segs(weights, total_sec):
     return vals
 
 
-def build_film_lists(durations):
+def build_film_lists(durations, only=None):
     lists_dir = OUT_DIR / "lists"
     lists_dir.mkdir(parents=True, exist_ok=True)
     paths = []
 
-    # Video 1: Universe & Governing Laws (Big Bang -> Rules -> Cosmos -> Earth/Gibbs -> Life -> Hominins -> Civilizations -> Overview)
+    # Video 1 (Pass 2): Clean isolated chapter focal points (Overview -> Rules zoom -> Stars/disk -> Early Earth (clean) -> Complex Life -> Hominins -> Prehistory/Out-of-Africa -> Modern -> Overview)
     t1 = round(durations["01-universe-cause-and-effect"] + 1.6, 2)
-    d = scale_segs([8.5, 9.0, 8.0, 8.5, 8.0, 9.0, 9.0], t1)
+    d = scale_segs([8.0, 8.5, 8.0, 8.5, 8.5, 11.0, 12.4], t1)
     p1 = lists_dir / "01-universe-cause-and-effect.txt"
     p1.write_text("\n".join([
         "@1080x1920",
         "set view=overview arrive=0 wait=5",
-        f"s0 film={d[0]} cue=0.5:fly={d[0]-1:.1f},turn:10,closer:0.92",
-        f"s1 film={d[1]} cue=0.2:view=rules,2.4",
-        f"s2 film={d[2]} cue=0.2:view=cosmos,2.4",
-        f"s3 film={d[3]} cue=0.2:view=earth,2.2 cue=3.4:lawcard=gibbs",
-        f"s4 film={d[4]} cue=0.1:lawcard=none cue=0.3:view=life,2.4",
-        f"s5 film={d[5]} cue=0.2:view=hominins,2.4",
-        f"s6 film={d[6]} cue=0.2:view=civilizations,2.2 cue={max(3.8, d[6]-3.6):.1f}:view=overview,2.8",
+        f"s0 film={d[0]} cue=0.4:fly={d[0]-1:.1f},turn:10,closer:0.86",
+        f"s1 film={d[1]} cue=0.2:view=rules,2.0 cue=3.0:fly={d[1]-3.5:.1f},closer:0.82",
+        f"s2 film={d[2]} cue=0.2:view=stars,2.0 cue=2.6:fly={d[2]-3.0:.1f},closer:0.88",
+        f"s3 film={d[3]} cue=0.2:view=earth,2.0 cue=2.6:fly={d[3]-3.0:.1f},closer:0.88",
+        f"s4 film={d[4]} cue=0.2:view=complex_life,2.0 cue=2.6:fly={d[4]-3.0:.1f},closer:0.88",
+        f"s5 film={d[5]} cue=0.2:view=hominins,2.0 cue=5.4:view=prehistory,2.0",
+        f"s6 film={d[6]} cue=0.2:view=modern,2.0 cue={max(5.5, d[6]-4.2):.1f}:view=overview,2.8",
     ]) + "\n", encoding="utf-8")
     paths.append((p1, t1))
 
-    # Video 2: 3D Causal Node Graph + HDR Bloom Highlights & Perturbation (Clock -> Stair -> Full Graph -> Entropy Collapse -> Gibbs -> Dunbar -> 4 Players -> Predictive Orbit)
+    # Video 2: 3D Causal Node Graph + HDR Bloom Highlights & Perturbation (locked — approved Pass 1)
     t2 = round(durations["02-3d-causal-node-graph"] + 1.6, 2)
     d = scale_segs([8.5, 9.5, 11.0, 10.0, 11.5, 9.5], t2)
     p2 = lists_dir / "02-3d-causal-node-graph.txt"
@@ -214,23 +214,23 @@ def build_film_lists(durations):
     ]) + "\n", encoding="utf-8")
     paths.append((p2, t2))
 
-    # Video 3: Economic Topology, Supply-Chain Dependencies & 4th Player (Frontier -> Dependency Tree / Nvidia -> TSMC Moat -> 2026-2027 Wave -> Swarm 19 Streams)
+    # Video 3 (Pass 2): Bright golden Economic Topology -> Dependency Tree + NVIDIA -> TSMC 11-yr Moat -> Live Taiwan Choke-Point Shock -> AI-at-Work Push -> Isolated Swarm Commercial Streams
     t3 = round(durations["03-economic-topology-and-players"] + 1.6, 2)
-    d = scale_segs([10.0, 11.0, 11.0, 10.0, 9.5, 8.5], t3)
+    d = scale_segs([9.5, 9.5, 9.0, 9.5, 9.0, 10.9], t3)
     p3 = lists_dir / "03-economic-topology-and-players.txt"
     p3.write_text("\n".join([
         "@1080x1920",
-        "set view=frontier lens=power wait=5",
-        f"s0 film={d[0]} cue=0.4:fly={d[0]-1:.1f},turn:16,closer:0.90",
-        f"s1 film={d[1]} cue=0.2:mode=why cue=4.2:node=nvidia",
-        f"s2 film={d[2]} cue=0.3:node=none cue=0.5:moat=tsmc",
-        f"s3 film={d[3]} cue=0.2:moat=none cue=0.5:mode=next cue=2.5:tab=stays",
-        f"s4 film={d[4]} cue=0.2:view=overview,0 cue=0.5:gcard=0 cue=0.7:graph=1 cue=1.5:gopen=streams",
-        f"s5 film={d[5]} cue=0.4:gturn=16,4",
+        "set view=frontier lens=money wait=5",
+        f"s0 film={d[0]} cue=0.4:fly={d[0]-1:.1f},turn:14,closer:0.84",
+        f"s1 film={d[1]} cue=0.2:mode=why cue=0.2:lens=power cue=3.8:node=nvidia",
+        f"s2 film={d[2]} cue=0.2:node=none cue=0.4:moat=tsmc",
+        f"s3 film={d[3]} cue=0.2:moat=none cue=0.4:stop=TWN cue=0.5:month=6",
+        f"s4 film={d[4]} cue=0.2:stop=none cue=0.4:push=ai-work cue=0.5:pushtime=4",
+        f"s5 film={d[5]} cue=0.1:push=none cue=0.2:view=overview,0 cue=0.6:gcard=0 cue=0.7:graph=1 cue=1.2:gopen=streams cue=1.5:gnode=good:migration cue=6.2:gnode=good:brokerage",
     ]) + "\n", encoding="utf-8")
     paths.append((p3, t3))
 
-    # Video 4: Individual Actor, Agentic Helpers & Upward Mobility (Tree -> Teacher -> Find/Bargain -> Pay/Make -> 800 Futures -> Made-Once Lift)
+    # Video 4: Individual Actor, Agentic Helpers & Upward Mobility
     t4 = round(durations["04-individual-mobility-and-agents"] + 1.6, 2)
     d = scale_segs([10.0, 12.0, 12.0, 13.0, 13.0], t4)
     p4 = lists_dir / "04-individual-mobility-and-agents.txt"
@@ -246,6 +246,8 @@ def build_film_lists(durations):
     ]) + "\n", encoding="utf-8")
     paths.append((p4, t4))
 
+    if only:
+        paths = [(p, t) for p, t in paths if any(tok in p.stem for tok in only)]
     return paths
 
 
@@ -253,20 +255,22 @@ def render_and_mux(durations, film_paths):
     silent_dir = OUT_DIR / "silent"
     silent_dir.mkdir(parents=True, exist_ok=True)
     cmd = [sys.executable, str(HERE / "film.py")] + [str(p) for p, _ in film_paths] + ["--out", str(silent_dir)]
-    print("Rendering 4 vertical 1080x1920 films via Tools/look/film.py ...")
+    print(f"Rendering {len(film_paths)} vertical 1080x1920 film(s) via Tools/look/film.py ...")
     subprocess.run(cmd, check=True)
 
     audio_dir = OUT_DIR / "audio"
     preview_dir = OUT_DIR / "previews"
     preview_dir.mkdir(parents=True, exist_ok=True)
+    wanted = {p.stem for p, _ in film_paths}
     for s in SCRIPTS:
         sid = s["id"]
+        if sid not in wanted:
+            continue
         silent_mp4 = silent_dir / f"{sid}.mp4"
         raw_mp3 = audio_dir / f"{sid}.mp3"
         final_mp4 = OUT_DIR / f"{sid}.mp4"
         if not silent_mp4.exists():
             raise RuntimeError(f"Missing rendered silent video: {silent_mp4}")
-        # Mux silent 1080x1920 video with loudness-normalized JohnV4 voiceover (0.4s lead-in)
         subprocess.run([
             "ffmpeg", "-v", "error", "-y",
             "-i", str(silent_mp4),
@@ -282,11 +286,10 @@ def render_and_mux(durations, film_paths):
         vdur = probe_duration(final_mp4)
         mb = final_mp4.stat().st_size / 1e6
         print(f"FINAL: {final_mp4.name} | {vdur:.2f} s | {mb:.1f} MB")
-        # Extract 4-frame contact sheet preview for visual inspection
         subprocess.run([
             "ffmpeg", "-v", "error", "-y",
             "-i", str(final_mp4),
-            "-vf", "select='isnan(prev_selected_t)+gte(t-prev_selected_t\\,14)',scale=360:640,tile=4x1",
+            "-vf", "fps=1/5,scale=360:640,drawtext=text='%{pts\\:hms}':x=10:y=10:fontsize=24:fontcolor=yellow:box=1:boxcolor=black@0.7,tile=6x2",
             "-frames:v", "1",
             str(preview_dir / f"{sid}-strip.png"),
         ], check=True)
@@ -296,10 +299,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--voice-only", action="store_true")
     ap.add_argument("--render", action="store_true")
+    ap.add_argument("--only", nargs="+", help="Substrings of video IDs to render (e.g. 01 03)")
     args = ap.parse_args()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     durations = voice_all()
-    film_paths = build_film_lists(durations)
+    film_paths = build_film_lists(durations, only=args.only)
     if args.render:
         render_and_mux(durations, film_paths)
 

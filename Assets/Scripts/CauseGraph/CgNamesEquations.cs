@@ -78,15 +78,28 @@ namespace Why.CauseGraph
 
         readonly List<One> pool = new List<One>(8);
         readonly Transform parent;
+        readonly Shader shader;
+        readonly HashSet<string> missing = new HashSet<string>();
 
-        public CgNameEquations(Transform under) => parent = under;
+        public CgNameEquations(Transform under)
+        {
+            parent = under;
+            shader = Shader.Find("Why/LwFormula");
+            if (shader == null) Debug.LogError("[Why] the graph of causes: the shader Why/LwFormula is missing, no equation can be shown");
+        }
 
         /// <summary>An equation for a law, or null where it has none.</summary>
         public One Take(Law law)
         {
-            Texture2D picture = law?.formula != null ? LawDesk.Picture(law.formula) : null;
-            Shader shader = Shader.Find("Why/LwFormula");
-            if (picture == null || shader == null) return null;
+            if (shader == null || law?.formula == null || missing.Contains(law.id)) return null;
+            Texture2D picture = LawDesk.Picture(law.formula);
+            if (picture == null)
+            {
+                missing.Add(law.id);
+                Debug.LogError($"[Why] the graph of causes: the picture of the formula of {law.id} is missing");
+                return null;
+            }
+
             One one = pool.Find(o => !o.used);
             if (one == null)
             {

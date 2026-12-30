@@ -187,7 +187,13 @@ namespace Why.CauseGraph
             (float up, float across) = Legs(i, blend);
             Vector3 c = clock[i];
             Vector3 s = n.ago < 0 && n.IsLaw ? new Vector3(Early.x + over[i].x, g.y, Early.y + over[i].y) : new Vector3(c.x + over[i].x, g.y, c.z + over[i].y);
-            if (n.Kind != CgKind.Player && head[i] >= 0) s = new Vector3(c.x, InGraph(head[i]).y, c.z);
+            // the four players are all of the present: at the stair they stand apart over it as they do in the graph, and their own with them
+            if (n.Kind == CgKind.Player) s = new Vector3(c.x + g.x, g.y, c.z + g.z);
+            else if (head[i] >= 0)
+            {
+                Vector3 h = InGraph(head[i]);
+                s = new Vector3(c.x + h.x, h.y, c.z + h.z);
+            }
             return Vector3.Lerp(Vector3.Lerp(c, s, up), g, across);
         }
 

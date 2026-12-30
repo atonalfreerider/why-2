@@ -18,7 +18,12 @@ namespace Why.CauseGraph
         readonly Image lit;
         public readonly UiFade Fade;
 
-        bool held;
+        /// <summary>How far a pointer moves before a press is a drag (canvas units).</summary>
+        const float Slack = 6f;
+
+        bool pressed, held;
+        /// <summary>Where on the track the pointer went down, and where the switch stood then.</summary>
+        float down, grip;
         float shown = -1;
 
         public float Width { get; private set; }
@@ -32,6 +37,8 @@ namespace Why.CauseGraph
             track = UiFactory.Rect(Rect, "Track");
             Image hit = track.gameObject.AddComponent<Image>();
             hit.color = Color.clear;
+            // the knob at either end reaches out of the track, and is gripped there too
+            hit.raycastPadding = new Vector4(-Knob * 0.5f, 0, -Knob * 0.5f, 0);
             var drag = track.gameObject.AddComponent<FrontierDrag>();
             drag.Moved = Drag;
             drag.Ended = Let;
@@ -63,15 +70,25 @@ namespace Why.CauseGraph
         void Drag(Vector2 screen, Camera cam)
         {
             if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(track, screen, cam, out Vector2 at)) return;
+            float along = (at.x - track.rect.xMin) / TrackWide;
+            if (!pressed)
+            {
+                (pressed, down, grip) = (true, along, CgState.Blend);
+                return;
+            }
+
+            if (!held && Mathf.Abs(along - down) * TrackWide < Slack) return;
+            // the knob goes as far as the hand has gone, it never jumps to it
             held = true;
-            CgState.Hold(Mathf.Clamp01((at.x - track.rect.xMin) / TrackWide));
+            CgState.Hold(Mathf.Clamp01(grip + along - down));
         }
 
         void Let()
         {
-            if (!held) return;
-            held = false;
-            CgState.Go(CgState.Want);
+            if (!pressed) return;
+            // a press without a drag: fly to the stop that was pressed
+            CgState.Go(held ? CgState.Want : Mathf.Clamp01(down));
+            pressed = held = false;
         }
 
         public void Tick(float dt)

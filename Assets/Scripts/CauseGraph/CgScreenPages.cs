@@ -38,7 +38,42 @@ namespace Why.CauseGraph
 
         static string Count(int n, string one, string many = null) => n.ToString("N0", Us) + " " + (n == 1 ? one : many ?? one + "s");
 
-        public static string Carries(CgNode n) => "Carries " + Count(n.laws, "law") + " and " + Count(n.people, "cause");
+        /// <summary>"3 laws", "68 causes" and so on; what is none is left out.</summary>
+        static List<string> Borne(CgNode n)
+        {
+            var some = new List<string>();
+            if (n.laws > 0) some.Add(Count(n.laws, "law"));
+            if (n.people > 0) some.Add(Count(n.people, "cause"));
+            return some;
+        }
+
+        static string All(List<string> some) =>
+            some.Count < 2 ? string.Concat(some) : string.Join(", ", some.Take(some.Count - 1)) + " and " + some[some.Count - 1];
+
+        public static string Carries(CgNode n)
+        {
+            var some = Borne(n);
+            return some.Count == 0 ? "Nothing rests on it yet." : "Carries " + All(some);
+        }
+
+        /// <summary>What goes dark when it is taken away: the laws, the causes, and by name the players, who show first.</summary>
+        public static string Falls(CgNode n, CgBook book)
+        {
+            var some = Borne(n);
+            int[] far = book.RestsOn(n.Index);
+            var players = book.nodes.Where(o => o.Kind == CgKind.Player && far[o.Index] > 0).Select(o => Lower(o.name)).ToList();
+            bool one = some.Count + players.Count == 1 && (players.Count == 1 || n.laws + n.people == 1);
+            if (players.Count == 4) some.Add("all 4 kinds of players");
+            else some.AddRange(players);
+            return some.Count == 0 ? "Nothing rests on it yet." : "Without it, " + All(some) + (one ? " has" : " have") + " nothing to stand on.";
+        }
+
+        static string Stop(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return s;
+            s = s.TrimEnd();
+            return ".!?\u2026".IndexOf(s[s.Length - 1]) >= 0 ? s : s + ".";
+        }
 
         static string Upper(string s) => string.IsNullOrEmpty(s) ? s : char.ToUpperInvariant(s[0]) + s.Substring(1);
 
@@ -87,7 +122,6 @@ namespace Why.CauseGraph
         static void Open(CgNode n, CgPage p)
         {
             p.Title(n.name);
-            p.Who("Nobody has shown this step yet.");
             p.Text(n.says);
             p.Text("<b>" + Carries(n) + "</b>");
             Stands(n, p);
@@ -114,7 +148,15 @@ namespace Why.CauseGraph
             p.Text(n.says);
             var drives = n.Below.Select(k => p.Book.links[k]).Where(l => l.Kind == CgLinkKind.Moves).ToArray();
             float most = drives.Length > 0 ? drives.Max(l => l.part) : 1;
-            p.Columns(c => Drives(c, n.left, drives.Where(l => l.sign < 0), most, true), c => Drives(c, n.right, drives.Where(l => l.sign >= 0), most, false));
+            var fears = drives.Where(l => l.sign < 0).OrderByDescending(l => l.part).ToArray();
+            var wants = drives.Where(l => l.sign >= 0).OrderByDescending(l => l.part).ToArray();
+            // the two ends of its line, where they say more than the heading and the first row do; a column without one keeps its place
+            bool person = n.id == "person";
+            string End(string words, CgLink[] rows) =>
+                person || rows.Length > 0 && string.Equals(words, p.Book.nodes[rows[0].A].name, StringComparison.OrdinalIgnoreCase) ? null : words;
+            string left = End(n.left, fears), right = End(n.right, wants);
+            if (left != null || right != null) (left, right) = (left ?? "\u00A0", right ?? "\u00A0");
+            p.Columns(c => Drives(c, person ? "Fears" : "It fears", left, fears, most, true), c => Drives(c, person ? "Wants" : "It wants", right, wants, most, false));
             if (drives.Length > 0) p.Small("Each number: its share of the pull, in 100.");
             if (n.coming.Length > 0)
             {
@@ -130,10 +172,11 @@ namespace Why.CauseGraph
             p.Small(n.weights_how);
         }
 
-        static void Drives(CgPage c, string head, IEnumerable<CgLink> ties, float most, bool fear)
+        static void Drives(CgPage c, string head, string end, CgLink[] ties, float most, bool fear)
         {
             c.Head(head);
-            foreach (CgLink l in ties.OrderByDescending(l => l.part))
+            if (end != null) c.Small(end);
+            foreach (CgLink l in ties)
             {
                 CgNode d = c.Book.nodes[l.A];
                 c.Bars(d.name, l.part / most, Mathf.RoundToInt(l.part * 100).ToString(Us), () => CgPage.Go(d.Index), fear);
@@ -169,9 +212,9 @@ namespace Why.CauseGraph
         // ------------------------------------------------------------------ outcomes and causes
 
         /// <summary>weak, middling, strong.</summary>
-        static string Strength(int s) => s >= 3 ? "Strong" : s == 2 ? "Middling" : "Weak";
+        static string Strength(int s) => (s >= 3 ? "Strong" : s == 2 ? "Middling" : "Weak") + " effect";
 
-        static string Grade(string g) => g == "well" ? "well shown" : g == "partly" ? "partly shown" : "thin";
+        static string Grade(string g) => g == "well" ? "well shown" : g == "partly" ? "partly shown" : "thin evidence";
 
         static int Sure(string g) => g == "well" ? 2 : g == "partly" ? 1 : 0;
 
@@ -199,17 +242,17 @@ namespace Why.CauseGraph
             if (outcome != null) p.Who((n.side >= 0 ? "Lifts " : "Lowers ") + Lower(outcome.name));
             p.Text(n.says);
             p.Text("<b>" + Strength(n.strength) + "</b>, " + Grade(n.grade));
-            p.Small(n.found);
+            p.Small(Stop(n.found));
             if (!string.IsNullOrEmpty(n.how))
             {
                 p.Head("How");
-                p.Text(n.how);
+                p.Text(Stop(n.how));
             }
 
             if (!string.IsNullOrEmpty(n.against))
             {
                 p.Head("Against it");
-                p.Text(n.against);
+                p.Text(Stop(n.against));
             }
 
             var through = n.Below.Select(k => p.Book.links[k]).Where(l => l.Kind == CgLinkKind.Through).OrderByDescending(l => l.part).ToArray();
@@ -263,13 +306,25 @@ namespace Why.CauseGraph
             int k = Mathf.Clamp(CgState.When, 0, n.when.Length - 1);
             CgWhen w = n.when.Length > 0 ? n.when[k] : null;
             p.Title(n.name);
-            p.Who(n.level == "state" ? "A state" : "A firm");
+            bool state = n.level == "state";
+            p.Who(state ? "A state" : "A firm");
             if (w == null) return;
-            p.Head(w.at == "Now" ? "Now" : "By " + w.at);
-            p.Text(w.says);
-            p.Text("<b>Growth: " + (w.growth * 100).ToString("0.#", Us) + " in 100 a year</b>" + (k > 0 ? " \u2248" : ""));
+            // (billions of dollars a year: what a firm sells, what a state makes by what money buys there)
+            string money = w.sold >= 1000 ? (w.sold / 1000).ToString("0.0", Us) + " trillion" : w.sold.ToString("0", Us) + " billion";
+            string growth = (w.growth * 100).ToString("0.#", Us).Replace('-', '\u2212') + " in 100 a year";
+            string about = k > 0 ? "\u2248 " : "", when = k > 0 ? " in " + w.at : "";
+            p.Text((state ? "Makes " : "Sells ") + about + money + (state ? " dollars worth a year" : " dollars a year") + when + ".");
+            if (k == 0) p.Text("<b>Growth: " + growth + "</b>, over the last " + (state ? "five years." : "year."));
+            else
+            {
+                p.Text("<b>Growth \u2248 " + growth + "</b>");
+                // the forecast's own sentence without the number that stands above: its span, then the range
+                int colon = w.says.IndexOf(": ", StringComparison.Ordinal), range = w.says.IndexOf("eight times", StringComparison.Ordinal);
+                p.Small(colon > 0 && range > colon ? w.says.Substring(0, colon) + ", " + w.says.Substring(range) : w.says);
+            }
+
             p.Gaps(4);
-            p.Small(n.level == "state" ? "Output in steady prices. The years ahead are forecasts locked in December 2026."
+            p.Small(state ? "Output in today\u2019s prices, by what money buys there. The years ahead are forecasts locked in December 2026."
                 : "Sales from the firm\u2019s own reports. The years ahead are forecasts locked in December 2026.");
         }
 

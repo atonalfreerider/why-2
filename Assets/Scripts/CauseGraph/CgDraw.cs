@@ -269,7 +269,8 @@ namespace Why.CauseGraph
                 int row = 2 * (k / LinkWide) * LinkWide + k % LinkWide;
                 bool stalk = k >= links;
                 CgLink l = stalk ? null : book.links[k];
-                float shown = show[k] * come * (stalk ? 1 : LinkElsewhere[k] ? 0 : (1 - CgPlaces.Fallen[l.A]) * (1 - CgPlaces.Fallen[l.B]));
+                // a stalk says "over its moment": it belongs to the stair and is gone in the graph, where it would cross everything
+                float shown = show[k] * come * (stalk ? Stalk(k == links ? CgState.Hot : CgState.Chosen) : LinkElsewhere[k] ? 0 : (1 - CgPlaces.Fallen[l.A]) * (1 - CgPlaces.Fallen[l.B]));
                 // as thick as what rests on it
                 float broad = stalk ? 1.1f : (l.Main ? 0.9f + 0.62f * Mathf.Log(1 + book.nodes[l.B].count, 2) : 1) + 1.1f * glow[k];
                 bool against = !stalk && (l.Kind == CgLinkKind.Push || l.Kind == CgLinkKind.Acts || l.Kind == CgLinkKind.Quiets) && l.sign < 0;
@@ -281,6 +282,9 @@ namespace Why.CauseGraph
             nodeTable.Apply(false, false);
             linkTable.SetPixelData(link, 0);
             linkTable.Apply(false, false);
+
+            // a law from before the Big Bang has its moment on the white star, which lies outside the stair's frame: its stalk would point at nothing
+            float Stalk(int of) => of >= 0 && book.nodes[of].ago < 0 && blend > 0.25f ? 0 : 1 - Mathf.SmoothStep(0, 1, (blend - 0.5f) / 0.3f);
 
             void End(int stalk, int of)
             {

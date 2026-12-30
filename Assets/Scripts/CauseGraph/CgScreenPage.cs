@@ -111,9 +111,11 @@ namespace Why.CauseGraph
         void Press(float from, Action press)
         {
             Button b = LawUi.Bare(body, "Press", () => press());
+            b.transition = Selectable.Transition.None;
             var ground = (Image)b.targetGraphic;
             ground.color = new Color(1, 1, 1, 0.002f);
-            LawUi.Hover(b.gameObject, on => ground.color = new Color(1, 1, 1, on ? 0.06f : 0.002f));
+            // (faint, or the grey words go under in it)
+            LawUi.Hover(b.gameObject, on => ground.color = new Color(1, 1, 1, on ? 0.02f : 0.002f));
             HudKit.PlaceTopLeft((RectTransform)b.transform, left - 6, from - 3, new Vector2(width + 12, y - from + 2));
             b.transform.SetAsFirstSibling();
         }

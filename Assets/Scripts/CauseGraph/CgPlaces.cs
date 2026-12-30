@@ -159,35 +159,40 @@ namespace Why.CauseGraph
         }
 
         /// <summary>Its place in the graph itself, with its group so far open and the players by name so far on their way between two moments.</summary>
-        public static Vector3 InGraph(int i)
+        public static Vector3 InGraph(int i) => InGraph(i, false);
+
+        /// <summary>asked: with every group as open, and the names at the moment, that have been asked for, not as far as they have come.</summary>
+        static Vector3 InGraph(int i, bool asked)
         {
             CgNode n = book.nodes[i];
             if (n.Kind == CgKind.Named)
             {
-                float w = CgState.WhenShown;
+                float w = asked ? CgState.When : CgState.WhenShown;
                 int k = Mathf.Clamp((int)w, 0, n.when.Length - 1), m = Mathf.Min(k + 1, n.when.Length - 1);
                 Vector3 p = Vector3.Lerp(World(Given(n.when[k].wide, n.when[k].tall)), World(Given(n.when[m].wide, n.when[m].tall)), Ease(w - k));
-                return Vector3.Lerp(InGraph(head[i]), p, Ease(Opened(n)));
+                return Vector3.Lerp(InGraph(head[i], asked), p, Ease(Opened(n.Group, asked)));
             }
 
             Vector3 shut = World(Given(n.wide, n.tall));
             if (n.wideOpen == null) return shut;
             int g = n.Group >= 0 ? n.Group : book.GroupOf(n.level);
-            return g < 0 ? shut : Vector3.Lerp(shut, World(Given(n.wideOpen, n.tallOpen)), Ease(CgState.Open[g]));
+            return g < 0 ? shut : Vector3.Lerp(shut, World(Given(n.wideOpen, n.tallOpen)), Ease(Opened(g, asked)));
         }
 
-        static float Opened(CgNode n) => n.Group < 0 ? 1 : CgState.Open[n.Group];
+        static float Opened(int group, bool asked) => group < 0 ? 1 : asked ? CgState.Asked[group] ? 1 : 0 : CgState.Open[group];
 
         /// <summary>Where a body belongs at this blend, without what its springs do.</summary>
-        public static Vector3 Rest(int i, float blend)
+        public static Vector3 Rest(int i, float blend) => Rest(i, blend, false);
+
+        static Vector3 Rest(int i, float blend, bool asked)
         {
             CgNode n = book.nodes[i];
-            Vector3 g = InGraph(i);
+            Vector3 g = InGraph(i, asked);
             if (blend >= 1) return g;
             (float up, float across) = Legs(i, blend);
             Vector3 c = clock[i];
             Vector3 s = n.ago < 0 && n.IsLaw ? new Vector3(Early.x + over[i].x, g.y, Early.y + over[i].y) : new Vector3(c.x + over[i].x, g.y, c.z + over[i].y);
-            if (n.Kind != CgKind.Player && head[i] >= 0) s = new Vector3(c.x, InGraph(head[i]).y, c.z);
+            if (n.Kind != CgKind.Player && head[i] >= 0) s = new Vector3(c.x, InGraph(head[i], asked).y, c.z);
             return Vector3.Lerp(Vector3.Lerp(c, s, up), g, across);
         }
 
@@ -205,7 +210,7 @@ namespace Why.CauseGraph
 
             (float up, float across) = Legs(i, blend);
             float there = n.IsLaw || n.Kind == CgKind.Player ? Mathf.Clamp01(blend * 12) * Mathf.Lerp(0.3f, 1, up) : across;
-            return r * there * Ease(Opened(n));
+            return r * there * Ease(Opened(n.Group, false));
         }
 
         /// <summary>A hand pulls a body to a place in the world; <see cref="LetGo"/> gives it back to its springs.</summary>
@@ -319,7 +324,7 @@ namespace Why.CauseGraph
         /// <summary>How many of the bodies that are on the screen have fallen or will (for the card).</summary>
         public static (int laws, int causes) Lost(int node) => (book.nodes[node].laws, book.nodes[node].people);
 
-        /// <summary>The middle and half the size of the box around some bodies as they will rest at a blend: for the camera.</summary>
+        /// <summary>The middle and half the size of the box around some bodies as they will rest at a blend, once what was asked for has come: for the camera.</summary>
         public static Bounds Box(Func<CgNode, bool> which, float blend)
         {
             Bounds b = default;
@@ -327,8 +332,8 @@ namespace Why.CauseGraph
             foreach (CgNode n in book.nodes)
             {
                 if (!which(n)) continue;
-                float r = n.size * Unit;
-                var one = new Bounds(Rest(n.Index, blend), new Vector3(2 * r, 2 * r, 2 * r));
+                float r = (n.Kind == CgKind.Named && n.sizes.Length == 3 ? n.sizes[CgState.When] : n.size) * Unit;
+                var one = new Bounds(Rest(n.Index, blend, true), new Vector3(2 * r, 2 * r, 2 * r));
                 if (!any) b = one;
                 else b.Encapsulate(one);
                 any = true;

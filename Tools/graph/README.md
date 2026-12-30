@@ -39,6 +39,16 @@ Every law counts one, every want or fear one, a kind of player four, a cause a f
 
 [layout.py](layout.py): springs along the links, everything pushes everything else away, and height is kept: whatever stands on another stands above it. The app keeps these places as places of rest and hangs every body on a spring there.
 
+## A list of your own
+
+A business that stands in the throat of a stream is a gold ring in the app. Three made-up ones come with it (`sample-proposals.json`). Your own list goes into `~/.why-personal/proposals.json`, on your computer and nowhere else; the app then shows it instead. A run that takes pictures or tests never opens it.
+
+```bash
+python3 Tools/graph/proposals.py ~/.why-personal/proposals.json --write --page ~/.why-personal/proposals.html
+```
+
+checks the list, counts a hundred tries of each from the counted incomes of small products ([market.py](market.py)), writes them into it, and makes a page to read. The fields stand at the head of [proposals.py](proposals.py).
+
 ## What it cannot do
 
 **It foretells nothing.** On 71 shocks of the past the links alone named the right direction in 53 of 100 cases; whoever knew only whether the news was good or bad was right in 70, and both together in 71 ([test](test/PLAN.md), [pushes.py](pushes.py)). The app shows them as "what the links say", with that sentence beside them.

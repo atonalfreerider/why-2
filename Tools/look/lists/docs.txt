@@ -34,6 +34,14 @@ smv view=smv wait=6
 footprint view=footprint wait=6
 
 @1600x900
+z9 view=overview arrive=0 wait=3
+graph graph=1 wait=7
+graph-stair graph=0.5 wait=6
+graph-person graph=1 gnode=person wait=6
+graph-without gnode=entropy gwithout=1 wait=5
+graph-streams gwithout=0 gnode=none gopen=streams wait=7
+
+@1600x900
 z5 view=overview wait=3
 z6 key=T then=5
 z7 key=RightArrow,RightArrow,RightArrow,RightArrow then=3

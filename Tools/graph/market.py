@@ -6,7 +6,7 @@ age (BASE, below). So every try starts from that count, and only what is known t
     price     what one customer pays a month (income grows with the root of the price: fewer pay more)
     stream    whether anybody is paid there at all. Where nobody was found who earns (flows.py), one try in three finds a market (judged),
               unless others are paid for the same thing already (wet = 1). It lifts no income by itself: in the shop of small tools the
-              maker in the middle reaches 36 to 62 users in every stream, the narrow ones no better than the wide
+              maker in the middle reaches 30 to 62 users in every stream, the narrow ones no better than the wide
     giant     the chance that a large platform gives it away within two years; whoever is hit keeps 15 in 100 of the income
     rivals    they come faster the easier the thing is to copy, and press the price as makers of the same medicine do
     record    where the thing grows by use, the throat narrows with every month that somebody pays

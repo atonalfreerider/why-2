@@ -92,7 +92,7 @@ A *stream* runs from the wants and fears that push it to those who can supply it
 
 > room = few × open × (1 − giant)
 
-**Then we counted where money runs, and it runs elsewhere.** Two counts of 30 December 2026 ([flows.py](../../Tools/graph/flows.py)): 132 small products chosen because they sell to agents or to those who build them, 45 of which a program can call, with [what they took in 30 days](https://trustmrr.com); and the largest shop of small tools that people and agents call by the piece ([its open interface](https://docs.apify.com/api/v2/store-get)), 34,000 of its 146,000 places, which hold about 96 of 100 uses.
+**Then we counted where money runs, and it runs elsewhere.** Two counts of 30 December 2026 ([flows.py](../../Tools/graph/flows.py)): 132 small products chosen because they sell to agents or to those who build them, 45 of which a program can call, with [what they took in 30 days](https://trustmrr.com); and the largest shop of small tools that people and agents call by the piece ([its open interface](https://docs.apify.com/api/v2/store-get)), the 34,000 best used of its 146,000 places, which hold about 95 of 100 uses.
 
 | Stream | Room (≈, judged) | Dollars in 30 days, the seller in the middle (how many looked at) | Uses in the shop, 30 days | Makers who live there | Users of the maker in the middle |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -114,7 +114,8 @@ A *stream* runs from the wants and fears that push it to those who can supply it
 
 - **The narrow places are dry.** For a guarantee, a signature, a settled quarrel nobody was found who earns, neither here nor there. 94 of 100 uses run through three streams in which many can stand: fresh data, facts and search, tools.
 - **The crowd follows the flow.** Over the nine streams with ten makers or more, the makers grow with the uses to the power 0.57 (r = 0.99). So the one in the middle has 30 to 62 users wherever he stands, and the narrow streams treat him no better than the wide ones; what a wide stream gives is a higher ceiling for the luckiest. (A maker lives there if one of his tools has ten users; that threshold makes some of the sameness.)
-- **What moves a maker is how many tools he keeps alive.** Of those with one tool 1 in 100 has 500 uses a month, of those with 20 to 49 tools 26, with 100 or more 70. Some of that is luck that builds on: who sells makes more.
+- **Few get anywhere.** Of 10,100 makers 2 in 100 have 500 users a month; of those with 10 to 49 tools ≈ 3 in 100 (2 to 5), of those with 100 or more ≈ 30 (16 to 52, from two small samples). An earlier count of ours said 26 and 70: it had read only the best used places, and so counted the survivors.
+- **The crowd grows faster than the flow.** From April to December the shop went from [2,000 makers with 24,000 tools](https://web.archive.org/web/20260409215423/https://apify.com/partners/actor-developers) to [10,100 with 165,000](https://apify.com/partners/actor-developers), and what it pays them in a month from 1 to 1.9 million dollars. That is 500 dollars for each maker then and 190 now. A hundred makers hold 72 of 100 uses.
 - **Most of the flow comes from doubtful wells.** 69 of 100 uses copy social networks or single persons' data. 4 of 100 work on what the caller hands in or on a public register.
 
 So a throat is worth something only where something flows. In the app the rocks are gold where few can supply, and the strands behind them turn gold where small sellers are paid: *stand where both are gold.* That is today at checks, data nobody else has, fresh data, being let in, and hands.

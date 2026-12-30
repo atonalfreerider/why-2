@@ -3,10 +3,14 @@
 streams.py judges where the neck is narrow and the need open. That says nothing about money.
 
 THE SHOP. Apify runs the largest shop of small tools that people and agents call by the piece; its open interface gives of every tool how
-many used it in the last thirty days. The first 34,000 of its 146,089 places were read (by twelve samples the rest holds about 4 in 100 of
-all uses). Jev said of each of the 6,486 tools with ten users or more in which stream it stands and where its data come from; tools of the
-shop's own house are left out of the sums for makers. Apify says it paid its makers $1.9 million in the last month, which is about $1.90 for
-each user of a tool in a month.
+many used it in the last thirty days. The first 34,000 of its 146,089 places were read, the best used ones (by samples the rest holds about 8
+in 100 of the uses of other makers' tools, and none of a thousand looked at there has more than three users). Jev said of each of the 6,486
+tools with ten users or more in which stream it stands and where its data come from; tools of the shop's own house are left out of the sums
+for makers. Apify says it paid its makers $1.9 million in the last month, about $1.74 for each user of a tool; most of it goes to a few, and a
+new maker should reckon with less.
+
+WHO GETS THERE. A table of makers by the number of their tools, made from the places read, counts survivors: it said that 26 in 100 of those
+with 20 to 49 tools have 500 users a month. A sceptic showed the fault. whole() answers for all makers of the shop from two small draws.
 
 THE SELLERS. 132 products that the research had looked at one by one, with what they took in the last thirty days as TrustMRR reads it from
 the payment provider. They were chosen because they sell to agents or to those who build them, not drawn at random, and who shows his income
@@ -21,6 +25,7 @@ sums stand here and the single incomes stay outside.
 import json
 import math
 import pathlib
+import random
 import statistics
 import sys
 
@@ -78,7 +83,11 @@ def take(file, to):
 
 # ---------------------------------------------------------------- the shop
 LIVES = 10          # users in thirty days from which on a tool counts as living
-EACH = 1.9          # dollars that a user of a tool brings its maker in a month: $1.9M paid out over 1.0M uses of tools that are not the shop's own
+EACH = 1.74         # dollars that a user of a tool brings its maker in a month, on the average: $1.9M paid out over 1.01M uses read and about 0.08M in the rest
+DRAWN = [3, 4, 5, 5, 5, 6, 8, 10, 11, 11, 12, 15, 15, 16, 16, 26, 36, 38, 48, 50, 63, 66, 66, 90, 101, 109, 110, 140, 145, 145, 210, 235, 266, 329, 418, 1344]
+                    # 36 places drawn at random from the whole shop: how many tools the maker of each keeps there (a maker of many is drawn more often)
+BIG = [3, 3, 4, 6, 11, 26, 33, 35, 39, 42, 42, 58, 77, 109, 212, 229, 266, 342, 422, 840]        # the same of 20 drawn from the makers with 500 users or more
+GREW = [["2026-04-09", 23938, 2000, 1.0], ["2026-12-30", 165042, 10100, 1.9]]    # tools, makers, millions of dollars paid out in a month, as the shop says of itself
 HOUSE = "apify"
 WHERE = {
     "public": "Does `tool` take its data from a government office, a court, a public register or another body that publishes them for everybody to use?",
@@ -113,17 +122,35 @@ def whence(x):
     return "persons" if x["persons"] >= .5 else "social" if x["social"] >= .5 else "platform" if x["platform"] >= .5 else "rest"
 
 
+def whole(read, makers):
+    """of all makers in the shop, how many keep how many tools and which share of them has 500 users a month: from the two draws, with the span of 80 in 100 when the draws are drawn again"""
+    big, bands = sum(u >= 500 for u in makers.values()), ((1, 9), (10, 49), (50, 99), (100, 10 ** 6))
+
+    def of(drawn, some):
+        return [(146089 / len(drawn) * sum(1 / n for n in drawn if lo <= n <= hi), big * sum(lo <= n <= hi for n in some) / len(some)) for lo, hi in bands]
+
+    dice, again = random.Random(5), [[] for _ in bands]
+    for _ in range(4000):
+        for k, (m, g) in enumerate(of(dice.choices(DRAWN, k=len(DRAWN)), dice.choices(BIG, k=len(BIG)))):
+            if m:
+                again[k].append(g / m)
+    out = []
+    for (lo, hi), (m, g), a in zip(bands, of(DRAWN, BIG), again):
+        a.sort()
+        out.append({"from": lo, "to": hi, "makers": round(m, -1), "over500": round(g / m, 3), "low": round(a[len(a) // 10], 3), "high": round(a[9 * len(a) // 10], 3)})
+    return {"makers": GREW[-1][2], "over500": big, "bands": out}
+
+
 def count(folder, sorted_file):
-    """the shop added up: each stream; where the data come from; what a maker reaches by the number of his tools"""
+    """the shop added up: each stream; where the data come from; who gets to 500 users"""
     said, all_ = json.loads(pathlib.Path(sorted_file).read_text(encoding="utf-8")), shop(folder)
     live = [dict(x, **said[x["id"]]) for x in all_ if x["id"] in said and x["by"] != HOUSE]
-    makers, tools = {}, {}
+    makers = {}
     for x in all_:
         if x["by"] != HOUSE:
-            tools[x["by"]] = tools.get(x["by"], 0) + 1
+            makers[x["by"]] = makers.get(x["by"], 0) + x["u30"]
     for x in live:
         x["from"] = whence(x)
-        makers.setdefault(x["by"], []).append(x)
     two = lambda v: int(float(f"{v:.2g}")) if v >= 10 else round(v)
 
     def of(xs):
@@ -132,19 +159,10 @@ def count(folder, sorted_file):
             m[x["by"]] = m.get(x["by"], 0) + x["u30"]
         return {"tools": len(xs), "makers": len(m), "users": two(sum(m.values())), "middle": two(statistics.median(m.values())) if m else 0, "largest": round(max(m.values()) / sum(m.values()), 2) if m else 0}
 
-    free = {"own", "public", "rest"}
-    share = lambda v: sum(x["u30"] for x in v if x["from"] in free) / sum(x["u30"] for x in v)
-    steps = []
-    for lo, hi in ((1, 1), (2, 4), (5, 9), (10, 19), (20, 49), (50, 99), (100, 10 ** 6)):
-        row = {"from": lo, "to": hi}
-        for name, ok in (("all", lambda k: True), ("free", lambda k: k in makers and share(makers[k]) >= .7)):
-            g = [sum(x["u30"] for x in makers.get(k, [])) for k, n in tools.items() if lo <= n <= hi and ok(k)]
-            row[name] = {"makers": len(g), "middle": two(statistics.median(g)), "over500": round(sum(u >= 500 for u in g) / len(g), 3), "over2600": round(sum(u >= 2600 for u in g) / len(g), 3)}
-        steps.append(row)
     return {"note": "Uses of small tools in Apify's shop in the thirty days before 30 December 2026; the shop's own tools left out. Sorted by Jev.", "source": "Apify Store, open interface", "url": "https://docs.apify.com/api/v2/store-get",
-            "places": len(all_), "of": 146089, "living": len(live), "paid_out": 1900000, "each": EACH,
+            "places": len(all_), "of": 146089, "living": len(live), "paid_out": 1900000, "each": EACH, "grew": GREW, "whole": whole(len(all_), makers),
             "streams": {s: of([x for x in live if x["stream"] == s]) for s in KINDS},
-            "whence": {w: of([x for x in live if x["from"] == w]) for w in ("social", "persons", "platform", "own", "public", "rest")}, "by_tools": steps}
+            "whence": {w: of([x for x in live if x["from"] == w]) for w in ("social", "persons", "platform", "own", "public", "rest")}}
 
 
 def add(raw, folder, sorted_file):
@@ -197,8 +215,10 @@ def told():
     place = lambda v: [sum(v[j] < v[i] for j in ran) for i in ran]
     print(f"few x open against the uses of the middle maker, {len(ran)} streams: rank correlation {statistics.correlation(place({i: S[i]['few'] * S[i]['open'] for i in ran}), place({i: d['shop']['streams'][i]['middle'] for i in ran})):.2f}")
     print("where the data come from:", ", ".join(f"{w} {m['users']:,} ({m['makers']} makers, middle {m['middle']})" for w, m in d["shop"]["whence"].items()))
-    for r in d["shop"]["by_tools"]:
-        print(f"  makers with {r['from']} to {r['to']} tools:", "; ".join(f"{n}: {r[n]['makers']}, middle {r[n]['middle']}, 500 uses or more {r[n]['over500']:.0%}, 2,600 or more {r[n]['over2600']:.1%}" for n in ("all", "free")))
+    w = d["shop"]["whole"]
+    print(f"of {w['makers']:,} makers {w['over500']} have 500 users a month or more, {w['over500'] / w['makers']:.1%}")
+    for r in w["bands"]:
+        print(f"  with {r['from']} to {r['to']} tools: about {r['makers']:,.0f} makers, of whom {r['over500']:.1%} get there ({r['low']:.1%} to {r['high']:.1%})")
 
 
 if __name__ == "__main__":

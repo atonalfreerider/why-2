@@ -1,6 +1,6 @@
 # S45: the list of proposals in the landscape
 
-The owner, 30 December 2026: "I want a list of proposals for this kind of business model, and I want it graphed inside of this landscape." The rings are there (S43). But at rest only the best ring has a name, and nowhere does one see them all together. Read [S43](S43-streams-and-proposals.md) for the rings and [S41](S41-frame-and-card.md) for the frame. All code: `Assets/Scripts/CauseGraph/`.
+The owner, 30 December 2026: "I want a list of proposals for this kind of business model, and I want it graphed inside of this landscape." The rings are there (S43). But at rest only the best ring has a name, and nowhere does one see them all together. Read [S43](S43-the-graph-streams-and-throats.md) for the rings and [S41](S41-the-graph-its-frame.md) for the frame. All code: `Assets/Scripts/CauseGraph/`.
 
 ## 1. The list
 

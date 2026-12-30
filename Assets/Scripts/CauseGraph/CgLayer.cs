@@ -201,13 +201,14 @@ namespace Why.CauseGraph
             rig.FlyTo(Pose(1), 1.3f);
         }
 
-        /// <summary>What the camera looks at, as one number: the groups that are open, and whether a card stands.</summary>
+        /// <summary>What the camera looks at, as one number: the groups that are open, whether a card stands, and whether it is that of a law.</summary>
         static int Frame()
         {
             int f = 0;
             for (int g = 0; g < CgState.Asked.Length; g++) if (CgState.Asked[g]) f |= 1 << g;
             // a card takes a side of the screen
             if (CgState.Chosen >= 0) f |= 1 << 16;
+            if (AtLaws) f |= 1 << 17;
             return f;
         }
 
@@ -257,12 +258,30 @@ namespace Why.CauseGraph
             Distance = Mathf.Exp(Mathf.Lerp(Mathf.Log(a.Distance), Mathf.Log(b.Distance), t))
         };
 
-        /// <summary>Where the stair and the graph are seen from: all that is open, whole, clear of the frame's own panels.</summary>
+        /// <summary>
+        /// Where the stair and the graph are seen from: the whole; when groups are open, what was opened, near enough to read it. Always clear of the frame's own panels.
+        /// </summary>
         public static CameraPose Pose(float stop)
         {
             bool tall = ScreenLayout.IsPortrait;
             if (stop < 0.75f) return Fit(CgPlaces.Box(n => n.IsLaw || n.Kind == CgKind.Player, 0.5f), 0, tall ? 30 : 24);
-            return Fit(Extent(1), 0, 7);
+            return Fit(Looked(), 0, 7);
+        }
+
+        /// <summary>A law is chosen: what rests on it reaches through the whole graph.</summary>
+        static bool AtLaws => CgState.Chosen >= 0 && CgPlaces.Node(CgState.Chosen).IsLaw;
+
+        /// <summary>The box around what one came to see: the open groups with their players, or everything.</summary>
+        static Bounds Looked()
+        {
+            CgBook book = CgBook.Current;
+            if (AtLaws || Array.TrueForAll(CgState.Asked, a => !a)) return Extent(1);
+            bool names = Open(book.GroupOf("names")), streams = Open(book.GroupOf("streams"));
+            // (the players by name stand over firms and states, the streams under the swarms: those come along)
+            bool Seen(string level) => Open(book.GroupOf(level)) || names && (level == "firm" || level == "state") || streams && level == "swarm";
+            return CgPlaces.Box(n => n.Kind == CgKind.Player ? Seen(n.id) : n.Kind == CgKind.Drive ? Seen(n.level) : n.Group >= 0 && Open(n.Group), 1);
+
+            static bool Open(int g) => g >= 0 && CgState.Asked[g];
         }
 
         /// <summary>The box around all that stands or is asked to open, at its place of rest.</summary>

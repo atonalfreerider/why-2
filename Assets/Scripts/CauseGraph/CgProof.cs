@@ -92,12 +92,14 @@ namespace Why.CauseGraph
         {
             var map = new ScreenMap(root.Rig.Cam);
             Rect picture = root.Rig.Cam.pixelRect;
+            bool near = CgState.Blend > 0.75f && !System.Array.TrueForAll(CgState.Asked, a => !a) && !(CgState.Chosen >= 0 && layer.Book.nodes[CgState.Chosen].IsLaw);
             int missing = 0, outside = 0;
             string who = null, where = null;
             foreach (CgNode n in layer.Book.nodes)
             {
-                bool stair = CgState.Blend < 0.75f;
-                if (!(n.IsLaw || n.Kind == CgKind.Player || !stair && (n.Group < 0 || CgState.Asked[n.Group]))) continue;
+                // at the stair laws and players show; in the graph the wants and fears too; and of an open group everything, near enough to read it
+                bool stair = CgState.Blend < 0.75f, own = n.Group >= 0 && CgState.Asked[n.Group];
+                if (!(own || n.IsLaw || n.Kind == CgKind.Player || !stair && n.Group < 0)) continue;
                 float r = CgPlaces.Radius[n.Index];
                 if (r <= 0.0005f)
                 {
@@ -108,6 +110,7 @@ namespace Why.CauseGraph
 
                 Vector3 p = map.Point(CgPlaces.At[n.Index]);
                 float px = r * root.Rig.PixelsPerUnit(CgPlaces.At[n.Index]) * (1 - Over);
+                if (near && !own) continue;
                 if (p.z > 0 && p.x - px >= picture.xMin && p.x + px <= picture.xMax && p.y - px >= picture.yMin && p.y + px <= picture.yMax) continue;
                 outside++;
                 where ??= $"{n.id} at {p.x:0}, {p.y:0} of {picture.width:0} by {picture.height:0}";

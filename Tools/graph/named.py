@@ -13,7 +13,7 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DATA = ROOT / "Assets/Resources/Data"
 WHEN = ("Now", "2027", "2029")
-REACH = {"firm": 0.70, "state": 0.09}       # growth a year at which a name stands at the very end of its arc
+REACH = {"firm": (0.03, 12.0), "state": (0.02, 0.10)}       # growth a year up to which the line runs evenly, and at which it ends
 
 
 def firms():
@@ -46,9 +46,9 @@ def states():
 
 
 def along(level, growth):
-    """-1 the left end of the arc (shrinking), 0 the middle (as large as before), +1 the right end"""
-    x = growth / REACH[level]
-    return max(-1.0, min(1.0, math.copysign(abs(x) ** 0.62, x)))
+    """-1 the left end of the line (shrinking), 0 as large as before, +1 the right end. Slow growth has most of the room, for most grow slowly."""
+    even, end = REACH[level]
+    return max(-1.0, min(1.0, math.asinh(growth / even) / math.asinh(end / even)))
 
 
 def tone(size, largest):

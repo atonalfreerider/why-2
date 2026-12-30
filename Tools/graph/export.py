@@ -195,24 +195,22 @@ def carried(nodes, links):
     return count, {x: (len(r & laws), len(r & people)) for x, r in reach.items()}
 
 
-def arc(rows, shape, level, head, when):
-    """The players by name on arcs above their kind: left shrinking, right growing, the crowded ones further out. Most grow, so growing has the larger part
-    of the arc: who neither grows nor shrinks stands left of the top."""
-    flat = 1.45 if shape == "wide" else 0.95
+def cloud(rows, shape, level, head, when):
+    """The players by name as a cloud over their kind: from left to right how fast they grow (as large as before stands left of the head, for most grow), the
+    largest lowest. Whoever finds the place taken settles as near to it as there is room."""
+    broad = {"wide": {"firm": 3.4, "state": 2.6}, "tall": {"firm": 2.0, "state": 1.7}}[shape][level]
+    dx, dy = np.meshgrid(np.arange(-1.5, 1.51, 0.03), np.arange(0, 3.01, 0.03))
+    cost = (1.5 * dx) ** 2 + dy ** 2
     out, taken = {}, []
-    for r in sorted(rows, key=lambda r: -r["when"][when]["sold"]):
-        w = r["when"][when]
+    for k, r in enumerate(sorted(rows, key=lambda r: -r["when"][when]["sold"])):
         size = r["sizes"][when]
-        way = named.along(level, w["growth"])
-        turn = math.radians(90 + 22 - (100 if way > 0 else 56) * way)
-        far = 0.95
-        while True:
-            p = np.array([math.cos(turn) * far * flat, math.sin(turn) * far])
-            if all(np.hypot(*(p - q)) > (size + s) * 1.12 + 0.035 for q, s in taken):
-                break
-            far += 0.03
-        taken.append((p, size))
-        out[r["id"]] = (head[0] + p[0], head[1] + p[1], head[2] + 0.12 * math.sin(7 * far))
+        x, y = (named.along(level, r["when"][when]["growth"]) - 0.35) * broad + dx, 0.62 + size + dy
+        free = np.ones(cost.shape, bool)
+        for a, b, s in taken:
+            free &= (x - a) ** 2 + (y - b) ** 2 > ((size + s) * 1.15 + 0.03) ** 2
+        best = np.unravel_index(np.where(free, cost, np.inf).argmin(), cost.shape)
+        taken.append((x[best], y[best], size))
+        out[r["id"]] = (head[0] + x[best], head[1] + y[best], head[2] + 0.18 * math.sin(2.4 * k))
     return out
 
 
@@ -291,7 +289,7 @@ def _build(pool):
         for level in ("firm", "state"):
             rows = [n for n in nodes.values() if n["kind"] == "named" and n["level"] == level]
             for k in range(3):
-                for i, p in arc(rows, shape, level, nodes[level][shape], k).items():
+                for i, p in cloud(rows, shape, level, nodes[level][shape], k).items():
                     nodes[i]["when"][k][shape] = r3(p)
         push = {i: {a: part for a, b, kind, why, part, sign in links if kind == "stream" and b == i} for i, n in nodes.items() if n["kind"] == "good"}
         for i, p in necks(shape, nodes["swarm"][shape], push, {d: nodes[d][shape + "Open"] for d in nodes if d.startswith("swarm:") and nodes[d]["kind"] == "drive"}).items():

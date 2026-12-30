@@ -18,6 +18,18 @@ namespace Why.CauseGraph
         void Drop();
     }
 
+    /// <summary>A part that knows from where its own things are looked at while the graph stands.</summary>
+    public interface ICgView
+    {
+        bool Look(out CameraPose pose);
+    }
+
+    /// <summary>A part whose own shapes can be pointed at: asked before the discs of the stones. -1: none of them.</summary>
+    public interface ICgHits
+    {
+        int Under(CameraRig rig, Vector2 at);
+    }
+
     /// <summary>
     /// The graph of causes over the clock: everything that has a cause here, reduced to bodies and links, from the laws of matter at its foot to four
     /// kinds of players at its top (Tools/graph, Docs/theory/THEORY-5.md). It is a state on top of the view "Everything", not a view of its own: the clock
@@ -201,11 +213,18 @@ namespace Why.CauseGraph
             rig.FlyTo(Pose(1), 1.3f);
         }
 
-        /// <summary>What the camera looks at, as one number: the groups that are open.</summary>
+        /// <summary>
+        /// What the camera looks at, as one number: the groups that are open, and, with the streams open, a chosen good or proposal, or that something
+        /// else is chosen (whose way goes down the graph).
+        /// </summary>
         static int Frame()
         {
             int f = 0;
             for (int g = 0; g < CgState.Asked.Length; g++) if (CgState.Asked[g]) f |= 1 << g;
+            int c = CgState.Chosen;
+            CgBook b = CgBook.Current;
+            int streams = b?.GroupOf("streams") ?? -1;
+            if (c >= 0 && streams >= 0 && CgState.Asked[streams]) f |= b.nodes[c].Kind >= CgKind.Good ? (c + 1) << 8 : 1 << 30;
             return f;
         }
 
@@ -260,6 +279,9 @@ namespace Why.CauseGraph
         {
             bool tall = ScreenLayout.IsPortrait;
             if (stop < 0.75f) return Fit(CgPlaces.Box(n => n.IsLaw || n.Kind == CgKind.Player, 0.5f), 0, tall ? 30 : 24);
+            if (Current != null)
+                foreach (ICgPart p in Current.parts)
+                    if (p is ICgView view && view.Look(out CameraPose own)) return own;
             return Fit(Extent(1), 0, 7);
         }
 
@@ -369,6 +391,8 @@ namespace Why.CauseGraph
         /// <summary>The body under a point of the screen: the nearest whose disc, or a little room around a small one, holds the point. -1: none.</summary>
         public int Under(CameraRig rig, Vector2 at)
         {
+            foreach (ICgPart p in parts)
+                if (p is ICgHits hits && hits.Under(rig, at) is int own && own >= 0) return own;
             var map = new ScreenMap(rig.Cam);
             float best = float.MaxValue;
             int found = -1;

@@ -158,6 +158,8 @@ namespace Why.CauseGraph
                         (glowTo[k], showTo[k]) = (0.7f, 0.7f);
                         int o = l.A == chosen ? l.B : l.A;
                         (lightTo[o], dimTo[o]) = (Mathf.Max(lightTo[o], 0.45f), 1);
+                        // a ring lights its whole stream: who is buying stands two steps from it
+                        if (book.nodes[chosen].Kind == CgKind.Proposal && book.nodes[o].Kind == CgKind.Good) LightBeside(o, 0.45f);
                     }
                 }
             }
@@ -167,6 +169,16 @@ namespace Why.CauseGraph
                 if (chosen < 0) for (int i = 0; i < nodes; i++) dimTo[i] = 0.42f;
                 Touch(book.nodes[hot].Below);
                 Touch(book.nodes[hot].Above);
+                // a good and a ring are tied to their drives beside, not below
+                if (book.nodes[hot].Kind >= CgKind.Good)
+                {
+                    LightBeside(hot, 0.35f);
+                    foreach (int k in book.nodes[hot].Beside)
+                    {
+                        CgLink l = book.links[k];
+                        if (book.nodes[l.A].Kind == CgKind.Good && l.B == hot) LightBeside(l.A, 0.35f);
+                    }
+                }
                 (lightTo[hot], dimTo[hot]) = (0.8f, 1);
 
                 void Touch(int[] ties)
@@ -181,8 +193,25 @@ namespace Why.CauseGraph
                 }
             }
 
-            (glowTo[links], showTo[links]) = (0.5f, hot >= 0 && hot != chosen ? 0.8f : 0);
-            (glowTo[links + 1], showTo[links + 1]) = (0.5f, chosen >= 0 ? 0.8f : 0);
+            // the rules that reach a throat from below stay thin: broad lines out of the picture say nothing
+            for (int k = 0; k < links; k++)
+                if (book.links[k].Kind == CgLinkKind.Works && book.nodes[book.links[k].B].Kind == CgKind.Good)
+                    (glowTo[k], showTo[k]) = (Mathf.Min(glowTo[k], 0.05f), Mathf.Min(showTo[k], 0.22f));
+
+            // no stalk to the clock for a good or a ring: today's trade has no moment there that says anything
+            (glowTo[links], showTo[links]) = (0.5f, hot >= 0 && hot != chosen && book.nodes[hot].Kind < CgKind.Good ? 0.8f : 0);
+            (glowTo[links + 1], showTo[links + 1]) = (0.5f, chosen >= 0 && book.nodes[chosen].Kind < CgKind.Good ? 0.8f : 0);
+        }
+
+        /// <summary>Lights all that is tied to a body beside.</summary>
+        void LightBeside(int node, float much)
+        {
+            foreach (int k in book.nodes[node].Beside)
+            {
+                CgLink l = book.links[k];
+                int o = l.A == node ? l.B : l.A;
+                (lightTo[o], dimTo[o]) = (Mathf.Max(lightTo[o], much), 1);
+            }
         }
 
         /// <summary>How much of a link shows while nothing is looked at.</summary>

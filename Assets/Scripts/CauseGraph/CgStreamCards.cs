@@ -52,28 +52,6 @@ namespace Why.CauseGraph
             Share(page, "A giant may give it away", n.giant);
             Share(page, "Room left", n.room, true);
 
-            page.Row("What is paid");
-            if (n.pay.Length > 0) page.Text(n.pay);
-            if (n.number.Length > 0) page.Text(n.number, true);
-            if (n.url.Length > 0) page.Link(n.source.Length > 0 ? n.source : "Source", n.url);
-
-            if (n.sellers.Length > 0) page.Row("Who stands here today");
-            foreach (CgSeller s in n.sellers)
-            {
-                page.Text(s.name);
-                if (s.price.Length > 0) page.Text(s.price, true);
-                if (s.income.Length > 0) page.Text(s.income, true);
-                if (s.url.Length > 0) page.Link("Source", s.url);
-            }
-
-            if (n.past.Length > 0) page.Row("Who stood in such a place before");
-            foreach (CgPast p in n.past)
-            {
-                page.Text(p.since > 0 ? p.name + ", since " + p.since.ToString(En) : p.name);
-                page.Text(p.broke.Length > 0 ? "Broken by: " + p.broke : "Still standing", true);
-                if (p.url.Length > 0) page.Link("Source", p.url);
-            }
-
             bool headed = false;
             foreach (CgNode other in book.nodes)
             {
@@ -82,7 +60,27 @@ namespace Why.CauseGraph
                 if (!headed) page.Row(CgProposals.IsExample ? "Proposals at this throat (examples)" : "Proposals at this throat");
                 headed = true;
                 int at = other.Index;
-                page.Row(q.rank.ToString(En), q.name + "  ›", () => CgState.Choose(at));
+                page.Row(q.name + "  ›", null, () => CgState.Choose(at));
+            }
+
+            page.Row("What is paid");
+            if (n.pay.Length > 0) page.Text(n.pay);
+            if (n.number.Length > 0) page.Text(n.number, true);
+            if (n.url.Length > 0) page.Link(n.source.Length > 0 ? n.source : "Source", n.url);
+
+            if (n.sellers.Length > 0) page.Row("Who stands here today");
+            foreach (CgSeller s in n.sellers)
+            {
+                Named(s.name, s.url);
+                if (s.price.Length > 0) page.Text(s.price, true);
+                if (s.income.Length > 0) page.Text(s.income, true);
+            }
+
+            if (n.past.Length > 0) page.Row("Who stood in such a place before");
+            foreach (CgPast p in n.past)
+            {
+                Named(p.since > 0 ? p.name + ", since " + p.since.ToString(En) : p.name, p.url);
+                page.Text(p.broke.Length > 0 ? "Broken by: " + p.broke : "Still standing", true);
             }
 
             // the rules of the book that work in this throat: the bright lines that reach it from below
@@ -95,6 +93,13 @@ namespace Why.CauseGraph
                 ruled = true;
                 int at = l.A;
                 page.Row(LawUi.Plain(book.nodes[at].name) + "  ›", null, () => CgState.Choose(at));
+            }
+
+            // the name is itself the way to its source
+            void Named(string name, string url)
+            {
+                if (url.Length > 0) page.Link(name, url);
+                else page.Text(name);
             }
         }
 
@@ -180,7 +185,7 @@ namespace Why.CauseGraph
 
         public const float Wide = 400, TallShare = 0.52f;
 
-        static readonly Color Quiet = new Color(0.62f, 0.65f, 0.72f), Gold = new Color(1f, 0.78f, 0.36f), Bed = new Color(1f, 1f, 1f, 0.09f);
+        static readonly Color Way = new Color(0.55f, 0.72f, 1f), Quiet = new Color(0.62f, 0.65f, 0.72f), Gold = new Color(1f, 0.78f, 0.36f), Bed = new Color(1f, 1f, 1f, 0.09f);
 
         readonly Canvas canvas;
         readonly RectTransform panel, content;
@@ -257,7 +262,7 @@ namespace Why.CauseGraph
         {
             if (right == null && press != null)
             {
-                TextMeshProUGUI link = Put(left, 15, Gold, 0, width);
+                TextMeshProUGUI link = Put(left, 15, Way, 0, width);
                 Click(link, press);
                 y += High(link) + 6;
                 return;
@@ -271,7 +276,7 @@ namespace Why.CauseGraph
             }
 
             const float column = 96;
-            TextMeshProUGUI a = Put(left, 14, Quiet, 0, column - 8), b = Put(right, 15, press != null ? Gold : GraphStyle.Text, column, width - column);
+            TextMeshProUGUI a = Put(left, 14, Quiet, 0, column - 8), b = Put(right, 15, press != null ? Way : GraphStyle.Text, column, width - column);
             float high = Mathf.Max(High(a), High(b));
             if (press != null) Click(b, press);
             y += high + 6;
@@ -307,7 +312,7 @@ namespace Why.CauseGraph
 
         public void Link(string words, string url)
         {
-            TextMeshProUGUI t = Put(words + "  ↗", 14, new Color(0.55f, 0.72f, 1f), 0, width);
+            TextMeshProUGUI t = Put(words + "  ↗", 15, Way, 0, width);
             if (url.StartsWith("http", StringComparison.OrdinalIgnoreCase)) Click(t, () => Application.OpenURL(url));
             y += High(t) + 6;
         }

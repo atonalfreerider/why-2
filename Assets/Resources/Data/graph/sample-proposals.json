@@ -3,7 +3,7 @@
   "proposals": [
     {
       "id": "record-of-sellers", "name": "Record of who delivers", "stream": "reputation", "rank": 1,
-      "line": "An example: a public record of which sellers to agents delivered what they sold.",
+      "line": "A public record of which sellers to agents delivered what they sold.",
       "throat": "A swarm cannot see whom it pays. A record only grows where many purchases pass the same place.",
       "pushed_by": [ { "drive": "swarm:poisoned", "share": 60 }, { "drive": "swarm:truth", "share": 40 } ],
       "sells": "A score for a seller, with the purchases behind it",
@@ -23,7 +23,7 @@
     },
     {
       "id": "second-look", "name": "A second look", "stream": "checking", "rank": 2,
-      "line": "An example: a paid check of an agent's work before it is sent.",
+      "line": "A paid check of an agent's work before it is sent.",
       "throat": "Who did the work cannot be the one who checks it.",
       "pushed_by": [ { "drive": "swarm:poisoned", "share": 50 }, { "drive": "swarm:truth", "share": 50 } ],
       "sells": "A pass or a fail with the reason",
@@ -43,7 +43,7 @@
     },
     {
       "id": "deposit-promise", "name": "Promise with a deposit", "stream": "reputation", "rank": 3,
-      "line": "An example: a seller lays down money that the buyer gets if the answer was wrong.",
+      "line": "A seller lays down money that the buyer gets if the answer was wrong.",
       "throat": "A promise counts where breaking it costs something.",
       "pushed_by": [ { "drive": "swarm:poisoned", "share": 100 } ],
       "sells": "Holding the deposit and judging the claim",

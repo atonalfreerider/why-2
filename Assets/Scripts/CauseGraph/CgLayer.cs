@@ -143,7 +143,7 @@ namespace Why.CauseGraph
 
         float from;
         bool leading;
-        int framed = -1;
+        (int what, Vector4 room) framed = (-1, default);
 
         static float Smooth(float t) => t * t * t * (t * (t * 6 - 15) + 10);
 
@@ -170,6 +170,9 @@ namespace Why.CauseGraph
 
         float wanted;
 
+        /// <summary>The room has changed: the camera is asked again in the next frame.</summary>
+        internal void Reframe() => seen = -1;
+
         /// <summary>Something else is asked for: go there.</summary>
         void Steer(CameraRig rig)
         {
@@ -193,16 +196,21 @@ namespace Why.CauseGraph
                 return;
             }
 
-            if (wanted < 1) return;
-            // a group opened or shut, or something chosen: look at it
-            int now = Frame();
+            if (wanted <= 0) return;
+            // a group opened or shut, another year, something chosen: look at it
+            var now = Frame();
             if (now == framed) return;
             framed = now;
-            rig.FlyTo(Pose(1), 1.3f);
+            // (a flight between two stops goes on from where it has come to)
+            if (leading) from = CgState.Blend;
+            rig.FlyTo(Pose(wanted), 1.3f);
         }
 
-        /// <summary>What the camera looks at, as one number: the groups that are open, whether a card stands, and whether it is that of a law.</summary>
-        static int Frame()
+        /// <summary>
+        /// What the camera looks at: the groups that are open, whether a card stands, whether it is that of a law or a stream, and the room that is left.
+        /// (The players by name have room for all their years from the beginning.)
+        /// </summary>
+        static (int, Vector4) Frame()
         {
             int f = 0;
             for (int g = 0; g < CgState.Asked.Length; g++) if (CgState.Asked[g]) f |= 1 << g;
@@ -211,7 +219,7 @@ namespace Why.CauseGraph
             if (AtLaws) f |= 1 << 17;
             // every stream has its own place to be seen from
             if (AtStream) f |= (CgState.Chosen + 1) << 18;
-            return f;
+            return (f, ScreenLayout.IsPortrait ? RoomTall : Room);
         }
 
         /// <summary>For tests and pictures, after <see cref="CgState.Snap"/>: the camera and all bodies stand where they belong, without a flight.</summary>

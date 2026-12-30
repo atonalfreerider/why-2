@@ -56,9 +56,13 @@ namespace Why.CauseGraph
         (int layout, float width, bool named, int card, bool foot, int key) laid = (-1, 0, false, 0, false, 0);
         string counts;
 
+        /// <summary>On an upright screen with a card open: how much of its height the title takes, and the sheet.</summary>
+        static float titleShare = 0.13f, sheetShare = CgScreenCard.SheetShare + 0.04f;
+
         public void Build(CgLayer of)
         {
             Current = this;
+            (titleShare, sheetShare) = (0.13f, CgScreenCard.SheetShare + 0.04f);
             graph = of;
             root = of.Root;
             var canvas = UiFactory.CreateCanvas("Graph", SortingOrder, of.transform);
@@ -93,7 +97,7 @@ namespace Why.CauseGraph
         {
             bool open = CgState.Chosen >= 0, named = CgScreenFoot.Named();
             CgLayer.Room = new Vector4(0.04f, open ? (CgScreenCard.Wide + 2 * HudKit.Margin) / UiFactory.LandscapeReference.x : 0.04f, named ? 0.16f : 0.11f, 0.11f);
-            CgLayer.RoomTall = new Vector4(0.05f, 0.05f, open ? CgScreenCard.SheetShare + 0.04f : named ? 0.27f : 0.20f, named ? 0.26f : 0.23f);
+            CgLayer.RoomTall = new Vector4(0.05f, 0.05f, open ? sheetShare : named ? 0.27f : 0.20f, open ? titleShare : named ? 0.26f : 0.23f);
         }
 
         // ------------------------------------------------------------------ words for pictures
@@ -124,7 +128,8 @@ namespace Why.CauseGraph
 
             wasOn = on;
             Keys(quiet);
-            Words(!on || quiet ? 0 : CgState.Want < 0.25f ? 0 : CgState.Want < 0.75f ? 1 : 2);
+            // by where the picture is, not by where it is going: the words are true of what is seen
+            Words(!on || quiet || CgState.Blend < 0.25f ? 0 : CgState.Blend <= 0.75f ? 1 : 2);
 
             bool portrait = ScreenLayout.IsPortrait;
             int chosen = CgState.Chosen;
@@ -146,7 +151,11 @@ namespace Why.CauseGraph
             }
 
             Lay(showCard);
-            if (showCard) Card(chosen);
+            if (showCard)
+            {
+                Card(chosen);
+                if (portrait) Measure();
+            }
             float dt = GraphTime.Delta;
             across.Tick(dt);
             foot.Tick(dt);
@@ -185,7 +194,8 @@ namespace Why.CauseGraph
 
             Hud.Head("What rests on what", counts);
             Hud.Say(this, now == 1 ? "Every law over the moment it began to rule." : "Each thing stands on what it cannot do without. The larger, the more rests on it.");
-            Hud.Key("Up: rests on. Dark with a rim: a fear. Bright: a want.");
+            // (no want or fear is drawn at the stair)
+            Hud.Key(now == 1 ? "Around: time. Up: rests on." : "Up: rests on. Dark with a rim: a fear. Bright: a want.");
         }
 
         void Lay(bool showCard)
@@ -230,9 +240,7 @@ namespace Why.CauseGraph
             {
                 bool anew = written.chosen != chosen;
                 written = now;
-                float pushed = -1;
-                card.Write(n, graph.Book, Filler(n), p => Foot(n, p, ref pushed), low, anew);
-                if (pushed >= 0) card.ScrollTo(pushed);
+                WriteCard(n, low, anew);
             }
 
             if (scrollTo >= 0)
@@ -240,6 +248,25 @@ namespace Why.CauseGraph
                 card.Scroll(scrollTo);
                 scrollTo = -1;
             }
+        }
+
+        /// <summary>A method of its own: what it hands to the card is made only when the card is written, not every frame.</summary>
+        void WriteCard(CgNode n, float low, bool anew)
+        {
+            float pushed = -1;
+            card.Write(n, graph.Book, Filler(n), p => Foot(n, p, ref pushed), low, anew);
+            if (pushed >= 0) card.ScrollTo(pushed);
+        }
+
+        /// <summary>A sheet is as high as what it says: the camera takes the room that the title and the sheet truly leave.</summary>
+        void Measure()
+        {
+            float high = UiFactory.CanvasSize.y;
+            float title = Hud.TitleFoot / high + 0.012f, sheet = (card.Rect.sizeDelta.y + Low()) / high + 0.012f;
+            if (Mathf.Abs(title - titleShare) < 0.015f && Mathf.Abs(sheet - sheetShare) < 0.02f) return;
+            (titleShare, sheetShare) = (title, sheet);
+            Rooms();
+            graph.Reframe();
         }
 
         static float Low()
@@ -259,8 +286,7 @@ namespace Why.CauseGraph
         {
             if (CgState.Without)
             {
-                p.Notice(n.laws + n.people == 0 ? "Without it, what stands on it is dark."
-                    : "Without it, " + n.laws + (n.laws == 1 ? " law" : " laws") + " and " + n.people + (n.people == 1 ? " cause" : " causes") + " have nothing to stand on.");
+                p.Notice(CgScreenPages.Falls(n, p.Book));
             }
 
             if (pushes)

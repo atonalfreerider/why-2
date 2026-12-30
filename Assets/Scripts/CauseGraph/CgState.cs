@@ -75,7 +75,10 @@ namespace Why.CauseGraph
             Tell();
         }
 
-        /// <summary>Choose a body (-1: none). A body of a shut group opens its group; from the clock it goes to the graph.</summary>
+        /// <summary>
+        /// Choose a body (-1: none). A body of a shut group opens its group; from the clock it goes to the graph, and from the stair too unless the body
+        /// stands there (only laws and players do).
+        /// </summary>
         public static void Choose(int node)
         {
             CgBook b = CgBook.Current;
@@ -86,7 +89,7 @@ namespace Why.CauseGraph
             {
                 int g = b.nodes[node].Group;
                 if (g >= 0) Asked[g] = true;
-                if (Want <= 0) Want = Graph;
+                if (Want <= 0 || Want < Graph && !b.nodes[node].IsLaw && b.nodes[node].Kind != CgKind.Player) (Want, Held) = (Graph, false);
             }
 
             Tell();

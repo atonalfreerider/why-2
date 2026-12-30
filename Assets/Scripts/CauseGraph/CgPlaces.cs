@@ -170,7 +170,7 @@ namespace Why.CauseGraph
             CgNode n = book.nodes[i];
             if (n.Kind == CgKind.Named)
             {
-                float w = CgState.WhenShown;
+                float w = asked ? CgState.When : CgState.WhenShown;
                 int k = Mathf.Clamp((int)w, 0, n.when.Length - 1), m = Mathf.Min(k + 1, n.when.Length - 1);
                 Vector3 p = Vector3.Lerp(World(Given(n.when[k].wide, n.when[k].tall)), World(Given(n.when[m].wide, n.when[m].tall)), Ease(w - k));
                 return Vector3.Lerp(InGraph(head[i], asked), p, n.Group < 0 ? 1 : Opened(n.Group, asked));

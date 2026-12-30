@@ -5,11 +5,12 @@ namespace Why.CauseGraph
     /// <summary>The names and equations at the bodies. (Order S42.)</summary>
     public sealed class CgNames : ICgPart
     {
-        /// <summary>The names of the clock that stay at the stair.</summary>
+        /// <summary>The names of the clock that stay while the graph rises out of it; at the stair only the first, the others would lie under its stones.</summary>
         static readonly string[] kept = { "Big Bang", "Life begins", "The present" };
 
         static readonly object owner = new object();
-        static readonly Func<LabelSpec, bool> silent = s => s.Owner != owner && !(s.Owner is ICgOwnNames) && !(CgState.Blend < 0.75f && Array.IndexOf(kept, s.Text) >= 0);
+        static readonly Func<LabelSpec, bool> silent = s => s.Owner != owner && !(s.Owner is ICgOwnNames)
+            && !(CgState.Blend < 0.25f && Array.IndexOf(kept, s.Text) >= 0 || CgState.Blend < 0.75f && s.Text == kept[0]);
 
         public void Build(CgLayer graph) { }
 

@@ -171,6 +171,7 @@ namespace Why.Frontier
             Land = land;
             FrontierWorldLands.Use(null);
             land.Stir = null;
+            FrontierGlobe.Reset();
             Year = WantYear = asked = FrontierState.Today;
             Perch = null;
             Touch = null;
@@ -455,7 +456,7 @@ namespace Why.Frontier
 
         static bool HasScreen(CameraRig rig)
         {
-            if (CauseGraph.CgState.On) return false;
+            if (CauseGraph.CgState.On || Director.Genesis.SpiralActive) return false;
             bool turned = shape != ScreenLayout.OrientationVersion;
             shape = ScreenLayout.OrientationVersion;
             GraphRoot root = GraphRoot.Instance;
@@ -566,9 +567,14 @@ namespace Why.Frontier
             bool here = !CauseGraph.CgState.On && GraphWarp.Current.Unroll < 0.02f && (!GraphReveal.On || GraphReveal.Front > GraphReveal.Length), moves = false;   // while the graph grows, not before it has come to the present
             Open = Mathf.MoveTowards(Open, here ? 1 : 0, dt * (here ? 1.2f : 3f));
             FrontierMode.Tick();
+            FrontierGlobe.Tick(dt);
+            // G wraps/unwraps the West-to-East economic map into a 3D globe (model view state)
+            if (Here && FrontierMode.Now == Mode.Where && !UI.HudKit.TypingInField() && Keyboard.current != null && Keyboard.current.gKey.wasPressedThisFrame)
+                FrontierGlobe.Toggle();
             FrontierView.Set();
             bool gone = Presence <= 0;
-            Presence = Open * FrontierMode.Shown(Mode.Where);
+            float mapShare = ChainRoot.Assembling ? 1f - Mathf.SmoothStep(0.28f, 0.88f, ChainRoot.Assemble) : FrontierMode.Shown(Mode.Where);
+            Presence = Open * mapShare;
             Away = Presence <= 0 && gone;
             Carried = Vector3.zero;
             Focus = ToFrontier(rig.Pose.Target);
@@ -630,7 +636,7 @@ namespace Why.Frontier
                 moves = true;
             }
 
-            float lift = LiftAt(Distance);
+            float lift = LiftAt(Distance) * Mathf.Lerp(0.02f, 1f, FrontierGlobe.Spikes);
             // where people stand far apart one is still among them from further off: there the ground bears the richest as well
             float among = Mathf.Log(Distance) + (float.IsNaN(crowdHome) ? 0 : Mathf.Log(Land.PersonSide) - crowdHome);
             float end = Mathf.Lerp(4.3f, 3.0f, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(Mathf.Log(0.03f), Mathf.Log(0.6f), among)));
@@ -660,7 +666,7 @@ namespace Why.Frontier
             PixelsAtOne = cam != null ? cam.pixelHeight / (2 * Mathf.Tan(cam.fieldOfView * Mathf.Deg2Rad * 0.5f)) : 1300;
             FocusTile = Land.NearestTile(new Vector2(Focus.x, Focus.z));
             Here = HasScreen(rig);
-            GraphRoot.Instance.Mirror = Presence > 0.02f && True < 0.98f && (Here || Across < 2 * FarFrom) && WaterInSight(cam);
+            GraphRoot.Instance.Mirror = Presence > 0.02f && True < 0.98f && FrontierGlobe.Globe < 0.05f && (Here || Across < 2 * FarFrom) && WaterInSight(cam);
             Between = Mathf.MoveTowards(Between, 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(WholeTo, QuietFrom, Across)), 1.5f * dt);
             bool own = GraphRoot.Instance.CurrentPreset != null && GraphRoot.Instance.CurrentPreset.Id == View;
             float over = Mathf.Max(!own ? 0 : ScreenLayout.IsPortrait ? BackLeastTall : BackLeast, BackMost * Mathf.SmoothStep(0, 1, Mathf.InverseLerp(BackFrom, BackTo, Across)));

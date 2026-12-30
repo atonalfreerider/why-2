@@ -25,6 +25,17 @@ namespace Why.Laws
         public override int Order => 63;
         public override string[] Needs => Nothing;
 
+        /// <summary>
+        /// Driven by Genesis during the God's-Eye unfold: shows E8 glowing in HDR bloom with its surrounding equations
+        /// softly visible even while the rest of the graph is still hidden behind the Big Bang. All zero by default.
+        /// </summary>
+        public static float GenesisShowcase { get; set; }
+        public static float GenesisBloom { get; set; }
+        public static float GenesisEquations { get; set; }
+        public static float GenesisCenter { get; set; }
+
+        static readonly int E8HdrId = Shader.PropertyToID("_WhyE8Hdr");
+
         public override IEnumerable<string> RequiredTexts => new[] { RootsData.Path };
 
         /// <summary>Where the rules stand: not at all, small at the lower left, small under the Big Bang, or whole.</summary>
@@ -138,6 +149,8 @@ namespace Why.Laws
             LawDesk.ShownChanged -= OnShown;
             if (silencing) LabelSystem.Silenced = null;
             Shader.SetGlobalVector(KeptById, default);
+            Shader.SetGlobalFloat(E8HdrId, 0f);
+            GenesisShowcase = GenesisBloom = GenesisEquations = GenesisCenter = 0f;
             DropSheets();
             eight?.Drop();
             Shine(0);
@@ -528,27 +541,41 @@ namespace Why.Laws
             }
 
             // while a tour or the opening runs, nothing of this shows by itself; the tour's stop at "The rules" asks for it
-            bool away = root.TourActive && stand != Stand.Rules || GraphReveal.On || GraphScene.Current != GraphScene.Why;
+            bool showcase = GenesisShowcase > 0.004f && GraphScene.Current == GraphScene.Why;
+            Shader.SetGlobalFloat(E8HdrId, showcase ? Mathf.Max(0f, GenesisBloom) : 0f);
+            bool away = root.TourActive && stand != Stand.Rules || (GraphReveal.On && !showcase) || GraphScene.Current != GraphScene.Why;
             float dt = GraphTime.Delta, share = rig.Flying ? rig.FlightShare : 1;
+            if (showcase && stand != Stand.Everything) Aim(ViewPresets.Get("overview"), ViewPresets.Get("overview").Pose());
             // in the present the rules have no place: the money's scale stands there
-            float want = away || stand == Stand.None || FrontierRoot.Here && !rig.Flying ? 0 : 1;
+            float want = away || stand == Stand.None || FrontierRoot.Here && !rig.Flying ? 0 : showcase ? Mathf.Clamp01(GenesisShowcase) : 1;
             // leaving "The rules" they go along for half the way, so that the flight does not pass through a black screen
             if (!away && fromRules && stand == Stand.None && rig.Flying && share < 0.5f) want = alpha;
             // under the graph of causes it stands as far as the stair, whose lowest laws stand on it
             want *= Mathf.Clamp01(2.4f - 2.4f * CauseGraph.CgState.Blend);
             if (!rig.Flying || share >= 0.5f) fromRules = false;
-            if (alpha <= 0 && want > 0 && stand != Stand.Rules && !crowded) AimHere(root.CurrentPreset, rig.Goal);
+            if (alpha <= 0 && want > 0 && stand != Stand.Rules && !crowded && !showcase) AimHere(root.CurrentPreset, rig.Goal);
             // once a hand has come so near that they run over an edge or the key, they go, and come back with their room
-            if (round != null && (stand == Stand.Everything || stand == Stand.Cosmos))
+            if (round != null && (stand == Stand.Everything || stand == Stand.Cosmos) && !showcase)
             {
                 if (!leading) crowded = Past(rig.Cam) > (crowded ? 4 : 14);
                 if (crowded) want = 0;
             }
 
-            alpha = Mathf.MoveTowards(alpha, want, dt * (want < alpha ? 2.4f : 1.2f));
+            alpha = showcase ? want : Mathf.MoveTowards(alpha, want, dt * (want < alpha ? 2.4f : 1.2f));
             if (!rig.Flying) leading = false;
             // (a flight that a hand broke off goes on softly from where it is)
-            place = leading ? Place.Move(from, aim, Smooth(share)) : (place.At - aim.At).sqrMagnitude < 1e-6f ? aim : Place.Move(place, aim, 1 - Mathf.Exp(-6 * dt));
+            if (showcase)
+            {
+                float c01 = Mathf.Clamp01(GenesisCenter);
+                float rCenter = ScreenLayout.IsPortrait ? 0.28f : 0.34f;
+                // Offset E8 slightly left so E8 + its surrounding equations sit dead-center in the frame
+                Place centered = new Place { At = new Vector2(-rCenter * 1.12f, 0f), Radius = rCenter, Unit = aim.Unit };
+                place = Place.Move(aim, centered, c01);
+            }
+            else
+            {
+                place = leading ? Place.Move(from, aim, Smooth(share)) : (place.At - aim.At).sqrMagnitude < 1e-6f ? aim : Place.Move(place, aim, 1 - Mathf.Exp(-6 * dt));
+            }
 
             bool visible = alpha > 0.004f;
             bool here = stand == Stand.Rules && !away;
@@ -589,10 +616,10 @@ namespace Why.Laws
                 }
                 else if (stand != Stand.None)
                 {
-                    round.Show = 1;
+                    round.Show = GenesisShowcase > 0.004f ? Mathf.Clamp01(GenesisEquations) : 1;
                     round.Written = whole != null && whole.Show > 0 && whole.Go > 0 ? 0 : 1;
                     // (its strand ends in the Big Bang only where it stands: it comes when E8 has come to rest)
-                    round.Rest = Mathf.MoveTowards(round.Rest, !leading || share > 0.9f ? 1 : 0, dt * 3);
+                    round.Rest = GenesisShowcase > 0.004f ? Mathf.Clamp01(GenesisEquations) : Mathf.MoveTowards(round.Rest, !leading || share > 0.9f ? 1 : 0, dt * 3);
                 }
                 else if (alpha <= 0) round.Show = 0;
             }
@@ -688,7 +715,7 @@ namespace Why.Laws
                 s.Tick(at, size, size * pixels, alpha, bright, dim);
             }
 
-            bool named = (stand == Stand.Everything || stand == Stand.Cosmos) && alpha > 0.5f && !leading;
+            bool named = (stand == Stand.Everything || stand == Stand.Cosmos) && alpha > 0.5f && !leading && GenesisShowcase <= 0.004f;
             if (label.Hidden == named)
             {
                 label.Hidden = !named;

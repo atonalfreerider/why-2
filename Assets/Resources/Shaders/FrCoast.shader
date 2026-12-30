@@ -81,9 +81,9 @@ Shader "Why/FrCoast"
                 o.posCS = float4(0, 0, -10, 1);
                 if (max(how.x, how.w) <= 0.002) return o;
                 float3 p = float3(at.x, FrHeight(_FrSea.x) + 0.003, at.y);
-                float wide = how.y + (how.w > 0 ? GLOW : 1), px = FrPixel(p) * FrDots();
+                float wide = how.y + (how.w > 0 ? GLOW : 1), px = FrPixel(FrGlobePos(p)) * FrDots();
                 p.xz += way * (v.pos.w * wide * px);
-                float3 ws = TransformObjectToWorld(p);
+                float3 ws = TransformObjectToWorld(FrGlobePos(p));
                 o.posCS = TransformWorldToHClip(ws);
                 o.line_ = float4(v.pos.w * wide, how.y, float2(how.x, how.w) * (_FrShow.x * (1 - FrHaze(ws)) * (1 - _FrSea.z)));
                 return o;

@@ -57,6 +57,14 @@ namespace Why.Frontier
 
         static FrontierCompaniesLayer instance;
 
+        /// <summary>When true, highlights the major global company HQs on the West-to-East map with clear seat threads and labels.</summary>
+        public static bool HqShowcase { get; set; }
+
+        static readonly HashSet<string> HqLeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "nvidia", "tsmc", "asml", "apple", "microsoft", "alphabet", "amazon", "sk_hynix", "samsung", "meta"
+        };
+
         FrontierLand land;
         readonly List<Company> companies = new List<Company>(), byRank = new List<Company>();
         readonly List<CompanyLink> links = new List<CompanyLink>();
@@ -220,6 +228,7 @@ namespace Why.Frontier
             FrontierCards.Register(Kind, Write);
             FrontierSearchables.Register(Kind, All);
             FrontierState.PickedChanged += OnPicked;
+            FrontierShots.Setting("hq", v => HqShowcase = v != "0");
             FrontierShots.Setting("company", id => waiting += _ =>
             {
                 if (id == "none") FrontierState.Picked = null;
@@ -257,6 +266,7 @@ namespace Why.Frontier
         void OnDestroy()
         {
             FrontierState.PickedChanged -= OnPicked;
+            HqShowcase = false;
             if (instance == this) instance = null;
             if (data != null) Destroy(data);
             if (lifeTexture != null) Destroy(lifeTexture);
@@ -320,7 +330,8 @@ namespace Why.Frontier
         {
             Vector2 centre = land.Centre(c.tile);
             float g = land.Grow(c.tile), y = FrontierLaw.Shown(c.Steps) * FrontierLaw.StepHeight * lift;
-            return new Vector3(centre.x + c.bu * g, Mathf.Max(y, c.Body.Scale * 0.9f * FrontierRoot.True), centre.y + c.bv * g);
+            Vector3 p = new Vector3(centre.x + c.bu * g, Mathf.Max(y, c.Body.Scale * 0.9f * FrontierRoot.True), centre.y + c.bv * g);
+            return FrontierGlobe.Wrap(p, FrontierGlobe.Globe, FrontierGlobe.Spin);
         }
 
         /// <summary>Where the eye rests on a body, from its middle: between the crown and the ends of its arms.</summary>
@@ -477,8 +488,8 @@ namespace Why.Frontier
                 int i = c.Index;
                 float away = (at[i] - eye).magnitude, p = px[i] = c.Body.Scale * wide / Mathf.Max(1e-4f, away);
                 Vector4 v = life[i];
-                bool there = v.x > 0.5f, own = c == picked, tie = tied[i];
-                bool looked = own || c == hovered || c == resting;
+                bool there = v.x > 0.5f, own = c == picked, tie = tied[i], hq = HqShowcase && HqLeaders.Contains(c.id);
+                bool looked = own || c == hovered || c == resting || hq;
                 spot[i] = On(view, at[i], half);
                 broad[i] = p * Stretch(spot[i] / wide);
                 bool seen = looked || tie || Asked(c, lens) && !FrontierSky.Is(FrontierState.Picked) && (c.Rank < 5 || c.LandRank == 0 && p > 5 || near > 0 && p > (c.LandRank < 5 ? Mathf.Lerp(16, 7, near) : need) * (there ? 1 : 1.12f));
@@ -489,7 +500,7 @@ namespace Why.Frontier
                 if (seen && !looked && !tie && (Covered(i, there ? 0.62f : 0.76f) || Before(i, eye, there ? 0.7f : 0.85f))) seen = false;
                 if (seen) taken[drawn++] = i;
                 v.x = Mathf.MoveTowards(v.x, seen && today > 0.01f ? 1 : 0, dt * 2.2f);
-                float light = picked == null ? level : own || tie ? Mathf.Max(level, 0.95f) : 0.12f;
+                float light = picked == null ? (hq ? 1.15f : level) : own || tie ? Mathf.Max(level, 0.95f) : 0.12f;
                 if (c == hovered) light = Mathf.Max(light * 1.3f, 0.9f);
                 if (p > OpenFromPx) light = Mathf.Lerp(light, Mathf.Max(light, 1), Mathf.InverseLerp(OpenFromPx, OpenPx, p));
                 v.y = Mathf.MoveTowards(v.y, light * today, dt * 2.2f);
@@ -727,7 +738,7 @@ namespace Why.Frontier
             if (life[i].x < 0.6f || !(FrontierRoot.Here || GraphRoot.Instance.TourActive && FrontierRoot.Distance < 15)) return false; // from the clock they are lights, no names
             // on a screen held upright the card right under an opened body names it, and its name would lie on its gold
             if (c == picked && worded && c == insideOf && ScreenLayout.IsPortrait) return false;
-            if (c == picked || c == hovered) return true;
+            if (c == picked || c == hovered || (HqShowcase && HqLeaders.Contains(c.id))) return true;
             if (picked != null) return tied[i];
             return opened > 0.3f ? life[i].z > 0 : chosen[i];
         }

@@ -27,6 +27,44 @@ float4 _FrSea;                    // where the sea stands in steps, how far it i
 float _FrHold[FR_TILES];          // by zone row: the steps of money that its share of the world's power is coloured like (FrontierGroundLayer)
 float _FrHeld;                    // how far the lands are coloured by that share instead of by what their people own, 0..1
 float _FrMost;                    // the steps of money above which the land's colour rises no further: under the Attention lens no land is gold
+float4 _FrGlobe;                  // x: globe wrap 0..1 (0 = flat West-to-East, 1 = 3D sphere), y: spin rad, z: radius, w: spikes scale 0..1
+
+// Exact GPU mirror of FrontierGlobe.Wrap: wraps frontier space smoothly between flat West-to-East (0) and 3D Earth globe (1).
+float3 FrGlobePos(float3 p)
+{
+    float k = saturate(_FrGlobe.x);
+    if (k <= 0.0001) return p;
+    float spin = _FrGlobe.y * k;
+    float R = _FrGlobe.z;
+    float dx = p.x - 0.35, dz = p.z - 0.05;
+    float uLon = clamp(dx / 6.2, -1.0, 1.0) * 3.14159265;
+    float uLat = clamp(dz / 3.0, -1.0, 1.0) * 1.15;
+
+    float ang = k * uLon + spin;
+    float rArc = 6.2 / max(k * 3.14159265, 1e-4);
+    float bendZ = (1.0 - cos(ang)) * min(rArc, R * 1.8);
+    float3 peelP = float3(
+        0.35 + sin(ang) * lerp(rArc, R, k * k),
+        p.y + k * 0.35 * sin(uLat) * R + k * (1.0 - k) * 0.85,
+        0.05 + dz * lerp(1.0, 0.45, k) + bendZ * 0.65);
+
+    float lon = uLon + spin;
+    float r = R + p.y * 0.50;
+    float3 center = float3(0.35, R * 0.92, 0.05 - 0.15);
+    float3 sphereP = center + r * float3(cos(uLat) * sin(lon), sin(uLat), -cos(uLat) * cos(lon));
+
+    float om = 1.0 - k;
+    return om * om * p + 2.0 * om * k * peelP + k * k * sphereP;
+}
+
+float3 FrGlobeNormal(float3 p, float3 flatN)
+{
+    float k = saturate(_FrGlobe.x);
+    if (k <= 0.0001) return flatN;
+    float3 center = float3(0.35, _FrGlobe.z * 0.92, 0.05 - 0.15);
+    float3 radN = normalize(FrGlobePos(p) - center);
+    return normalize(lerp(flatN, radN, smoothstep(0.15, 0.95, k)));
+}
 
 // The clock's three tiers say what a thing is made of, and on the map nothing but goods on their way and what lies open wears them. The same
 // numbers as in the network of causes (WhyMountain.hlsl), and as light: green held back until none outshines the others, yet a step lighter

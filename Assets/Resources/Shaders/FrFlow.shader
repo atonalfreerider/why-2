@@ -94,7 +94,7 @@ Shader "Why/FrFlow"
                     float high = rise == 1 ? b.y : a.y;
                     p.y = lerp(ground, max(high, ground), w) + FrHeight(v.q.w) * (0.35 + 0.65 * mid);
                 }
-                return p;
+                return FrGlobePos(p);
             }
 
             Varyings vert(Attributes v)
@@ -102,6 +102,11 @@ Shader "Why/FrFlow"
                 Varyings o = (Varyings)0;
                 UNITY_SETUP_INSTANCE_ID(v);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
+                if (_FrGlobe.x > 0.20)
+                {
+                    o.posCS = float4(0, 0, -10, 1);
+                    return o;
+                }
                 float3 a = End(v.a), b = End(v.b);
                 int kind = (int)round(v.c.z);
                 float s = kind >= 2 ? v.t.x : frac(v.t.x + v.t.y * _FrShow.w);
@@ -145,7 +150,8 @@ Shader "Why/FrFlow"
                 float light = max(_FrZone[ta].y, _FrZone[tb].y);
                 float haze = 1 - FrHaze(TransformObjectToWorld(p));
                 if (kind != 3 && v.color.r > 0.5 && v.color.g > 0.4 && v.color.b < 0.5) light *= _Gold;
-                o.color = float4(kind == 3 ? v.color.rgb : v.color.rgb * v.color.a * _Boost, _Alpha * ends * light * haze * _FrShow.x);
+                float flatFade = 1 - smoothstep(0.02, 0.20, _FrGlobe.x);
+                o.color = float4(kind == 3 ? v.color.rgb : v.color.rgb * v.color.a * _Boost, _Alpha * ends * light * haze * flatFade * _FrShow.x);
                 o.uv = float4(v.c.xy, kind, kind == 3 ? size / FrDots() : stretch);
                 o.shine = v.color.a * _Boost;
                 o.along = float2(s, v.c.w);

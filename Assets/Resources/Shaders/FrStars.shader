@@ -82,7 +82,8 @@ Shader "Why/FrStars"
                 float2 light = kind == 2 ? float2(1, 0) : LOAD_TEXTURE2D_LOD(_Light, int2(n & 63, n >> 6), 0).rg;
                 bool heart = kind == 0 && dot(v.place.xyz, v.place.xyz) == 0;
                 // who is picked shines under every lens
-                float alpha = lerp(_Alpha, 1, light.y) * light.x * _FrShow.x * (heart || kind == 2 ? 1 : lerp(_Dust, 1, light.y));
+                float flatStars = 1 - smoothstep(0.02, 0.22, _FrGlobe.x);
+                float alpha = lerp(_Alpha, 1, light.y) * light.x * _FrShow.x * flatStars * (heart || kind == 2 ? 1 : lerp(_Dust, 1, light.y));
                 // followers are no money: at true height the sky of the famous goes out
                 if (_Follow > 0.5) alpha *= saturate(1 - 1.8 * _FrSea.z);
                 int tile = (int)round(v.at.x);
@@ -91,7 +92,7 @@ Shader "Why/FrStars"
                 if (alpha <= 0.002) return o;
 
                 float t = _FrShow.w, chance = v.how.z;
-                float3 p = TransformObjectToWorld(FrPlace(tile, v.at.yz * _FrTile[tile].w, v.at.w));
+                float3 p = TransformObjectToWorld(FrGlobePos(FrPlace(tile, v.at.yz * _FrTile[tile].w, v.at.w)));
                 float turn = 6.2832 * (chance + t * v.how.w);
                 // at true height a fortune is one light on its thread: its specks draw together and go out
                 float gather = 1 - 0.9 * _FrSea.z;

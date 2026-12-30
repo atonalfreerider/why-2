@@ -81,8 +81,9 @@ Shader "Why/FrGround"
                 // off the coast the ground runs out under shallow water
                 float off = min(0, r0.y);
                 p.y = y + off * 0.8 * _FrLook.x;
-                o.normal = normalize(float3(-dx, cell, -dz));
-                o.posWS = TransformObjectToWorld(p);
+                float3 flatN = normalize(float3(-dx, cell, -dz));
+                o.normal = FrGlobeNormal(p, flatN);
+                o.posWS = TransformObjectToWorld(FrGlobePos(p));
                 o.posCS = TransformWorldToHClip(o.posWS);
                 o.h = float4(steps, r0.y, tile, r0.x);
                 o.m = m;

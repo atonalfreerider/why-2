@@ -48,8 +48,8 @@ namespace Why.Frontier
         int[] farIndices;
         Texture2DArray field, crest;
         Texture2D curve;
-        Material far, near, across, sea;
-        MeshRenderer farRenderer, nearRenderer, acrossRenderer, seaRenderer;
+        Material far, near, across, sea, globeOceanMat;
+        MeshRenderer farRenderer, nearRenderer, acrossRenderer, seaRenderer, globeOceanRenderer;
         readonly Material[] ring = new Material[Rings];
         readonly MeshRenderer[] ringRenderers = new MeshRenderer[Rings];
         readonly Vector4[] tiles = new Vector4[32], zones = new Vector4[32];
@@ -236,6 +236,14 @@ namespace Why.Frontier
             plane.SetUVs(0, new[] { new Vector2(0, 0), new Vector2(1, 0), new Vector2(0, 1), new Vector2(1, 1) });
             plane.SetIndices(new[] { 0, 2, 1, 1, 2, 3 }, MeshTopology.Triangles, 0);
             seaRenderer = AddMesh("Sea", plane, sea);
+            Shader globeShader = Shader.Find("Why/FrGlobeOcean");
+            if (globeShader != null)
+            {
+                globeOceanMat = new Material(globeShader) { name = "FrontierGlobeOcean" };
+                globeOceanRenderer = AddMesh("GlobeOcean", FrontierGlobe.BuildOceanSphere(), globeOceanMat);
+                globeOceanRenderer.enabled = false;
+            }
+            FrontierGlobe.RegisterShots();
             Debug.Log($"[Why] FrontierGroundLayer: {land.Tiles.Count} tiles of {land.Zones.Count} zones, {farVertices.Length} ground points, one patch {land.PersonSide * 1e6f:0.0} millionths wide");
             farVertices = null;
             farIndices = null;
@@ -310,8 +318,9 @@ namespace Why.Frontier
             Shader.SetGlobalVector(ShowId, new Vector4(show, 1, Mathf.Clamp01(Loose), FlowClock.Wrapped));
             Shader.SetGlobalVector(SeaId, new Vector4(FrontierRoot.Sea, Mathf.SmoothStep(0, 1, FrontierRoot.Sea / 0.35f), FrontierRoot.True, FrontierRoot.Goal));
 
-            // the finer square round the focus, on the land the camera looks at
-            bool close = d < NearFrom;
+            // the finer square round the focus, on the land the camera looks at (disabled while wrapped as a 3D globe)
+            if (globeOceanRenderer != null) globeOceanRenderer.enabled = FrontierGlobe.Globe > 0.02f;
+            bool close = d < NearFrom && FrontierGlobe.Globe < 0.05f;
             nearRenderer.enabled = close;
             int tile = close ? FrontierRoot.FocusTile : -1;
             // and on the land across the water, when its coast comes into the square

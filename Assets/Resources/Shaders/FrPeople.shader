@@ -123,7 +123,7 @@ Shader "Why/FrPeople"
                 float free = p.y - FrHeight(FrGroundSteps(zone, r.x));
                 float way = 6.2832 * FrHash(c.x, c.y, 11u);
                 p.xz += max(0, free) * (0.15 + 0.75 * FrHash(c.x, c.y, 12u)) * float2(cos(way), sin(way));
-                float3 ws = TransformObjectToWorld(p);
+                float3 ws = TransformObjectToWorld(FrGlobePos(p));
                 // stand clear of the ground's facets: a step of about one patch toward the eye
                 ws += normalize(_WorldSpaceCameraPos - ws) * side * 1.2;
                 float4 cs = TransformWorldToHClip(ws);

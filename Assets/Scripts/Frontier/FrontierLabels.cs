@@ -82,14 +82,27 @@ namespace Why.Frontier
         internal static void Tick(LabelSystem labels, bool here)
         {
             float d = FrontierRoot.Distance;
-            bool move = version != FrontierRoot.Version;
+            float g = FrontierGlobe.Globe;
+            bool move = version != FrontierRoot.Version || g > 0.0005f;
             version = FrontierRoot.Version;
             bool changed = false;
+            Vector3 camFrontier = g > 0.0005f && GraphRoot.Instance != null ? FrontierRoot.ToFrontier(GraphRoot.Instance.Rig.Cam.transform.position) : default;
+            Vector3 globeCenter = new Vector3(FrontierGlobe.CentreX, FrontierGlobe.DefaultRadius * 0.92f, FrontierGlobe.CentreZ - 0.15f);
             foreach (List<Pin> pins in groups.Values)
             {
                 foreach (Pin p in pins)
                 {
                     bool show = here && d >= p.From && d < p.To && (p.When == null || p.When());
+                    // While wrapped as a globe, hide floating billionaire/city clutter so the continents read cleanly
+                    if (show && g > 0.15f && p.Spec.Role == LabelRole.Value) show = false;
+                    Vector2 m = FrontierRoot.Land.Scaled(p.Tile, p.U, p.V);
+                    Vector3 at = float.IsNaN(p.Steps) ? FrontierRoot.Land.Point(p.Tile, m) : FrontierRoot.Land.PointAt(p.Tile, m, p.Steps);
+                    at.y = Mathf.Max(0, at.y) + p.Above * FrontierLaw.StepHeight * FrontierRoot.Land.Lift;
+                    if (g > 0.0005f)
+                    {
+                        at = FrontierGlobe.Wrap(at, g, FrontierGlobe.Spin);
+                        if (show && g > 0.35f && Vector3.Dot((at - globeCenter).normalized, (camFrontier - at).normalized) < 0.08f) show = false;
+                    }
                     if (p.Spec.Hidden == show)
                     {
                         p.Spec.Hidden = !show;
@@ -97,9 +110,6 @@ namespace Why.Frontier
                     }
 
                     if (!show && !move) continue;
-                    Vector2 m = FrontierRoot.Land.Scaled(p.Tile, p.U, p.V);
-                    Vector3 at = float.IsNaN(p.Steps) ? FrontierRoot.Land.Point(p.Tile, m) : FrontierRoot.Land.PointAt(p.Tile, m, p.Steps);
-                    at.y = Mathf.Max(0, at.y) + p.Above * FrontierLaw.StepHeight * FrontierRoot.Land.Lift;
                     at = FrontierRoot.ToWorld(at);
                     if ((at - p.Spec.Data).sqrMagnitude < 1e-12f) continue;
                     p.Spec.Data = at;

@@ -42,6 +42,12 @@ namespace Why.Matter
         /// <summary>The blades of the running scene (null before they are built).</summary>
         public static ExpansionGridLayer Current { get; private set; }
 
+        /// <summary>
+        /// When >= 0, drives successive blade-by-blade fan-out (0 = all closed, 1 = all fanned open in order from the largest horizon inward)
+        /// during the Genesis God's-Eye unfold; negative leaves the normal peel untouched.
+        /// </summary>
+        public static float GenesisPeel { get; set; } = -1f;
+
         const string ShaderName = "Why/SpaceBlade", DepthShaderName = "Why/SpaceDepth";
 
         const int Queue = GraphMaterials.QueueMatter - 300;
@@ -370,6 +376,24 @@ namespace Why.Matter
         /// view to another the law carries them, and none is ever away.</summary>
         void Peel(float dt)
         {
+            if (GenesisPeel >= 0f)
+            {
+                float p = Mathf.Clamp01(GenesisPeel);
+                int count = all.Count;
+                for (int rank = 0; rank < count; rank++)
+                {
+                    // largest blade (rank = count - 1) fans out first, then each successive blade down to the smallest
+                    float k = (count - 1 - rank) / (float)Mathf.Max(count, 1);
+                    float start = k * 0.74f;
+                    open[rank] = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((p - start) / 0.26f));
+                }
+
+                pushOpen = true;
+                Shader.SetGlobalFloatArray(OpenId, open);
+                readCamera = -1;
+                return;
+            }
+
             if (GraphReveal.On) peel = PeelLasts; // the opening grows them itself
             bool done = peel >= PeelLasts;
             if (done && !pushOpen) return;

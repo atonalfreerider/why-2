@@ -30,6 +30,8 @@ namespace Why.Frontier
         readonly ChainNet net;
         readonly Texture2D nodes, links, ways, before, slots;
         readonly Vector4[] node, link, way, was;
+        Vector4[] liveWay;
+        bool usingLiveWays;
 
         /// <summary>Where the middle of each node is now, in chain space: on its way from the map, from another year, or where the form stands it.</summary>
         public readonly Vector3[] At;
@@ -193,6 +195,60 @@ namespace Why.Frontier
             ways.Apply(false, false);
             before.SetPixelData(was, 0);
             before.Apply(false, false);
+            usingLiveWays = false;
+        }
+
+        /// <summary>
+        /// Computes live root dependency branch curves stretching continuously between the moving geographic HQ nodes
+        /// (<paramref name="currentAt"/>) and smoothly blending into the canonical 3D Dependency Tree wood paths as
+        /// <paramref name="assemble01"/> goes from 0 (geographic map) to 1 (assembled tree).
+        /// </summary>
+        public void WriteAssembleWays(Vector3[] currentAt, float assemble01)
+        {
+            if (liveWay == null) liveWay = new Vector4[way.Length];
+            float treeBlend = Mathf.SmoothStep(0.32f, 1.0f, Mathf.Clamp01(assemble01));
+            float archScale = 1f - Mathf.SmoothStep(0.55f, 1.0f, Mathf.Clamp01(assemble01));
+            for (int i = 0; i < net.Links.Count; i++)
+            {
+                ChainNet.Link l = net.Links[i];
+                int baseIdx = i * WaySteps;
+                if (l.Moment != net.Now || !had[i])
+                {
+                    Array.Copy(way, baseIdx, liveWay, baseIdx, WaySteps);
+                    continue;
+                }
+
+                Vector3 pTo = currentAt[l.to], pFrom = currentAt[l.from];
+                float dist = Vector3.Distance(pTo, pFrom);
+                float lift = (0.28f + 0.22f * dist) * archScale;
+                Vector3 c1 = Vector3.Lerp(pTo, pFrom, 0.33f) + Vector3.up * lift;
+                Vector3 c2 = Vector3.Lerp(pTo, pFrom, 0.67f) + Vector3.up * lift;
+                float length = 0f;
+                Vector3 prev = default;
+                for (int s = 0; s < WaySteps; s++)
+                {
+                    float u = s / (WaySteps - 1f), om = 1f - u;
+                    Vector3 geo = om * om * om * pTo + 3f * om * om * u * c1 + 3f * om * u * u * c2 + u * u * u * pFrom;
+                    Vector3 tree = way[baseIdx + s];
+                    Vector3 pt = Vector3.Lerp(geo, tree, treeBlend);
+                    if (s > 0) length += (pt - prev).magnitude;
+                    prev = pt;
+                    liveWay[baseIdx + s] = new Vector4(pt.x, pt.y, pt.z, length);
+                }
+            }
+
+            ways.SetPixelData(liveWay, 0);
+            ways.Apply(false, false);
+            usingLiveWays = true;
+        }
+
+        /// <summary>Restores the canonical 3D Dependency Tree branch paths after live geographic assembly finishes.</summary>
+        public void RestoreTreeWays()
+        {
+            if (!usingLiveWays) return;
+            ways.SetPixelData(way, 0);
+            ways.Apply(false, false);
+            usingLiveWays = false;
         }
 
         /// <summary>Whether a link is drawn this moment, also one that is still going.</summary>
@@ -248,7 +304,8 @@ namespace Why.Frontier
                 // money flows as long as the buyer works and the seller can deliver; goods as long as the seller can make them
                 link[i] = new Vector4(now ? ChainState.LinkGlow[i] * ChainState.Running01 : 0, a.Gate, (float)a.Size, a.need);
                 link[l + i] = new Vector4(ChainState.Left(a.to), ChainState.Made(a.from), a.from, a.to);
-                link[2 * l + i] = new Vector4(thick[i], way[i * WaySteps + WaySteps - 1].w, Grown[i], wood[i]);
+                float len = usingLiveWays && liveWay != null ? liveWay[i * WaySteps + WaySteps - 1].w : way[i * WaySteps + WaySteps - 1].w;
+                link[2 * l + i] = new Vector4(thick[i], len, Grown[i], wood[i]);
                 if (now) link[3 * l + i] = form.Made(a);
                 link[3 * l + i].w = now ? ChainState.Dry(a) : 0;
                 link[4 * l + i] = new Vector4(Glided[a.to], Glided[a.from], Fibre[a.from], net.Nodes[a.to].gate);

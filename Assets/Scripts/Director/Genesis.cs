@@ -1,11 +1,156 @@
 using System;
 using System.Collections;
+using System.Globalization;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Why.Laws;
+using Why.Matter;
 
 namespace Why.Director
 {
+    /// <summary>
+    /// Pure deterministic curves for the God's-Eye Genesis Unfold and the continuous 3D Spiral Navigation rail.
+    /// Kept pure so EditMode unit tests can verify monotonicity, phase boundaries, and smoothness without launching a scene.
+    /// </summary>
+    public static class GenesisFlight
+    {
+        public struct UnfoldSample
+        {
+            public float Front;
+            public float FrontWidth;
+            public float Glow;
+            public float BladePeel;
+            public float E8Showcase;
+            public float E8Bloom;
+            public float E8Equations;
+            public float E8Center;
+            public float Pullback;
+            public float Flash;
+            public float AxisAlpha;
+            public float BloomBoost;
+            public bool ShowPeople;
+        }
+
+        public static float Smoother(float x)
+        {
+            x = Mathf.Clamp01(x);
+            return x * x * x * (x * (6f * x - 15f) + 10f);
+        }
+
+        /// <summary>
+        /// Evaluates the 4-stage God's-Eye Genesis Unfold for normalized progress <paramref name="u"/> in [0, 1]:
+        /// [0.00..0.24] Pure black + HDR E8 star with equations softly blooming + Big Bang flash + smooth pullback to God's-Eye;
+        /// [0.24..0.58] Cosmos fan blades fanning out one after the other successively;
+        /// [0.58..0.79] Biosphere Tree of Life rapidly exploding outward;
+        /// [0.79..1.00] Human Civilization braided streams rapidly exploding down to Today.
+        /// </summary>
+        public static UnfoldSample EvaluateUnfold(float u, float sigmaLife, float sigmaHandoff, float frontEnd)
+        {
+            u = Mathf.Clamp01(u);
+            const float before = -0.05f;
+            float e8Eq = Mathf.Lerp(0.75f, 0.95f, Smoother(Mathf.InverseLerp(0.0f, 0.14f, u)));
+            float pull = Smoother(Mathf.InverseLerp(0.11f, 0.27f, u));
+            float e8Center = 1f - pull;
+            float e8Bloom = Mathf.Lerp(4.6f, 0.40f, Smoother(Mathf.InverseLerp(0.14f, 0.34f, u))) * (1f - Smoother(Mathf.InverseLerp(0.88f, 1.0f, u)));
+
+            // Big Bang ignition flash peaking right as pullback begins and cosmos blades launch
+            float flashRise = Smoother(Mathf.InverseLerp(0.09f, 0.19f, u));
+            float flashFall = 1f - Smoother(Mathf.InverseLerp(0.20f, 0.35f, u));
+            float flash = flashRise * flashFall;
+
+            // Sequential Cosmos fan blades (0 -> 1 across 0.24..0.58)
+            float bladePeel = u < 0.23f ? 0f : Smoother(Mathf.InverseLerp(0.24f, 0.58f, u));
+
+            // Growth front along the base path:
+            //   0.00..0.22: held before Big Bang (NOTHING on screen except HDR E8 + soft equations)
+            //   0.22..0.58: sweeps through Matter/Cosmos up to Earth & origin of life (sigmaLife)
+            //   0.58..0.79: rapidly explodes through Biosphere Tree of Life (sigmaLife -> sigmaHandoff)
+            //   0.79..1.00: rapidly explodes down Human Civilization branch to Today (sigmaHandoff -> frontEnd)
+            float front;
+            float glow;
+            if (u < 0.22f)
+            {
+                front = before;
+                glow = 8.5f;
+            }
+            else if (u < 0.58f)
+            {
+                float k = Smoother(Mathf.InverseLerp(0.22f, 0.58f, u));
+                front = Mathf.Lerp(before, sigmaLife, k);
+                glow = Mathf.Lerp(9.0f, 7.5f, k);
+            }
+            else if (u < 0.79f)
+            {
+                float k = Smoother(Mathf.InverseLerp(0.58f, 0.79f, u));
+                front = Mathf.Lerp(sigmaLife, sigmaHandoff, k);
+                glow = Mathf.Lerp(10.5f, 8.5f, k);
+            }
+            else
+            {
+                float k = Smoother(Mathf.InverseLerp(0.79f, 1.0f, u));
+                front = Mathf.Lerp(sigmaHandoff, frontEnd, k);
+                glow = 8.5f * (1f - Smoother(Mathf.InverseLerp(0.90f, 1.0f, u)));
+            }
+
+            float width = Mathf.Clamp(0.001f + 0.28f * Mathf.Max(front, 0f), 0.001f, 0.45f);
+            float axisAlpha = Smoother(Mathf.InverseLerp(0.32f, 0.62f, u));
+            float bloomBoost = Mathf.Max(flash * 1.15f, e8Bloom * 0.14f);
+
+            return new UnfoldSample
+            {
+                Front = front,
+                FrontWidth = width,
+                Glow = glow,
+                BladePeel = bladePeel,
+                E8Showcase = u < 0.995f ? 1f : 0f,
+                E8Bloom = e8Bloom,
+                E8Equations = e8Eq,
+                E8Center = e8Center,
+                Pullback = pull,
+                Flash = flash,
+                AxisAlpha = axisAlpha,
+                BloomBoost = bloomBoost,
+                ShowPeople = u > 0.92f
+            };
+        }
+
+        /// <summary>Evaluates a smooth Catmull-Rom spline through camera poses (unwrapped yaw, log-interpolated distance).</summary>
+        public static CameraPose SampleRail(CameraPose[] knots, float u)
+        {
+            int n = knots.Length;
+            if (n == 0) return default;
+            if (n == 1) return knots[0];
+            float scaled = Mathf.Clamp01(u) * (n - 1);
+            int i1 = Mathf.Min((int)scaled, n - 2);
+            float t = scaled - i1;
+            int i0 = Mathf.Max(i1 - 1, 0);
+            int i2 = i1 + 1;
+            int i3 = Mathf.Min(i1 + 2, n - 1);
+
+            Vector3 target = Catmull(knots[i0].Target, knots[i1].Target, knots[i2].Target, knots[i3].Target, t);
+            float yaw = Catmull(knots[i0].Yaw, knots[i1].Yaw, knots[i2].Yaw, knots[i3].Yaw, t);
+            float pitch = Mathf.Clamp(Catmull(knots[i0].Pitch, knots[i1].Pitch, knots[i2].Pitch, knots[i3].Pitch, t), 15f, 82f);
+            float logDist = Catmull(
+                Mathf.Log(Mathf.Max(knots[i0].Distance, 0.1f)),
+                Mathf.Log(Mathf.Max(knots[i1].Distance, 0.1f)),
+                Mathf.Log(Mathf.Max(knots[i2].Distance, 0.1f)),
+                Mathf.Log(Mathf.Max(knots[i3].Distance, 0.1f)), t);
+            return new CameraPose { Target = target, Yaw = yaw, Pitch = pitch, Distance = Mathf.Exp(logDist) };
+        }
+
+        static float Catmull(float p0, float p1, float p2, float p3, float t)
+        {
+            float t2 = t * t, t3 = t2 * t;
+            return 0.5f * ((2f * p1) + (-p0 + p2) * t + (2f * p0 - 5f * p1 + 4f * p2 - p3) * t2 + (-p0 + 3f * p1 - 3f * p2 + p3) * t3);
+        }
+
+        static Vector3 Catmull(Vector3 p0, Vector3 p1, Vector3 p2, Vector3 p3, float t)
+        {
+            float t2 = t * t, t3 = t2 * t;
+            return 0.5f * ((2f * p1) + (-p0 + p2) * t + (2f * p0 - 5f * p1 + 4f * p2 - p3) * t2 + (-p0 + 3f * p1 - 3f * p2 + p3) * t3);
+        }
+    }
     /// <summary>
     /// The opening of the causality graph, on screens and in a headset: darkness, a point of light at the Big Bang (6 o'clock on the
     /// clock of deep time), and out of the point space opens inside space - blade after blade leaves our line, runs with it, turns over and falls back,
@@ -71,6 +216,12 @@ namespace Why.Director
         /// <summary>True while the graph is growing.</summary>
         public bool Playing { get; private set; }
 
+        /// <summary>True while the continuous 3D spiral rail is running (keeps the Frontier HUD from stealing the screen near Today).</summary>
+        public static bool SpiralActive { get; private set; }
+
+        static readonly Func<LabelSpec, bool> SilenceAll = _ => true;
+        bool silencedAll;
+
         GraphRoot root;
         Coroutine running;
         Transform flare;
@@ -93,11 +244,196 @@ namespace Why.Director
         public override void OnLoaded(GraphRoot graphRoot)
         {
             // a list of pictures can let the graph grow again, over so many seconds, into the view it shows
-            Frontier.FrontierShots.Setting("grow", v => Play(float.Parse(v, System.Globalization.CultureInfo.InvariantCulture), root.CurrentPreset, false));
+            graphRoot.FocusChanged += p => { if (p != null && p.Id == GraphRoot.Frontier) SpiralActive = false; };
+            Frontier.FrontierShots.Setting("grow", v => Play(float.Parse(v, CultureInfo.InvariantCulture), root.CurrentPreset, false));
+            Frontier.FrontierShots.Setting("unfold", v => PlayUnfold(float.Parse(v, CultureInfo.InvariantCulture)));
+            Frontier.FrontierShots.Setting("unfoldat", v => ApplyUnfoldAt(float.Parse(v, CultureInfo.InvariantCulture)));
+            Frontier.FrontierShots.Setting("spiralfly", v => PlaySpiral(float.Parse(v, CultureInfo.InvariantCulture)));
+            Frontier.FrontierShots.Setting("spiralat", v => ApplySpiralAt(float.Parse(v, CultureInfo.InvariantCulture)));
             if (Disabled) return;
             DirectorMode director = root.Modules.OfType<DirectorMode>().FirstOrDefault();
             if (director != null && director.TourRunning) return; // the tour's first stop plays it
             Play(IntroSeconds, null, true);
+        }
+
+        /// <summary>Plays the God's-Eye sequential unfold over <paramref name="seconds"/>: HDR E8 + Big Bang -> Cosmos fan blades -> Biosphere -> Civilization.</summary>
+        public void PlayUnfold(float seconds)
+        {
+            Stop();
+            running = StartCoroutine(RunUnfold(Mathf.Max(seconds, 3f)));
+        }
+
+        /// <summary>Plays the continuous 3D spiral camera glide along the 13.8-billion-year Polar spiral from Big Bang to Today.</summary>
+        public void PlaySpiral(float seconds)
+        {
+            Stop();
+            running = StartCoroutine(RunSpiral(Mathf.Max(seconds, 4f)));
+        }
+
+        static float SigmaLife => GraphWarp.BasePath.Sigma(DeepTime.Arc(4.2e9), 4.2e9f);
+
+        void ApplyUnfoldSample(float u, CameraPose overviewPose, Vector3 bang)
+        {
+            GenesisFlight.UnfoldSample s = GenesisFlight.EvaluateUnfold(u, SigmaLife, GraphWarp.BasePath.SigmaHandoff, FrontEnd);
+            RootsLayer.GenesisShowcase = s.E8Showcase;
+            RootsLayer.GenesisBloom = s.E8Bloom;
+            RootsLayer.GenesisEquations = s.E8Equations;
+            RootsLayer.GenesisCenter = s.E8Center;
+            ExpansionGridLayer.GenesisPeel = u >= 0.999f ? -1f : s.BladePeel;
+
+            if (u >= 0.999f)
+            {
+                GraphReveal.Off();
+                Axis.TimeAxisLayer.SceneAlpha = 1f;
+                if (flareMat != null) flareMat.SetFloat(LightId, 0f);
+                if (root.Bloom != null && bloomBase > 0f) root.Bloom.intensity.Override(bloomBase);
+                Arrived();
+            }
+            else
+            {
+                GraphReveal.Set(s.Front, s.FrontWidth, s.Glow, LagPerRho, LagSpread, Trail);
+                Axis.TimeAxisLayer.SceneAlpha = s.AxisAlpha;
+                if (flareMat != null) flareMat.SetFloat(LightId, s.Flash);
+                if (root.Bloom != null && bloomBase > 0f) root.Bloom.intensity.Override(bloomBase * (1f + s.BloomBoost));
+                if (s.ShowPeople) Arrived();
+            }
+
+            // Silence ALL clock labels while only E8 + equations are on screen so zero stray text floats over pure black
+            bool wantSilence = u < 0.30f;
+            if (wantSilence != silencedAll)
+            {
+                silencedAll = wantSilence;
+                if (wantSilence) LabelSystem.Silenced = SilenceAll;
+                else if (LabelSystem.Silenced == SilenceAll) LabelSystem.Silenced = null;
+                root.Labels.MarkDirty();
+            }
+
+            // Camera starts close-in framing ONLY E8 + its surrounding equations on pure black, then pulls smoothly out to God's-Eye
+            float closeDist = ScreenLayout.IsPortrait ? 2.65f : 2.15f;
+            CameraPose closePose = new CameraPose { Target = bang, Yaw = overviewPose.Yaw, Pitch = 18f, Distance = closeDist };
+            float d = Mathf.Exp(Mathf.Lerp(Mathf.Log(closePose.Distance), Mathf.Log(overviewPose.Distance), s.Pullback));
+            root.Rig.SetPose(new CameraPose
+            {
+                Target = Vector3.Lerp(closePose.Target, overviewPose.Target, s.Pullback),
+                Yaw = Mathf.Lerp(closePose.Yaw, overviewPose.Yaw, s.Pullback),
+                Pitch = Mathf.Lerp(closePose.Pitch, overviewPose.Pitch, s.Pullback),
+                Distance = d
+            });
+        }
+
+        void PrepareUnfold(out CameraPose overviewPose, out Vector3 bang)
+        {
+            Playing = true;
+            labelsWereHidden = root.Labels.DataLabelsHidden && !Frontier.FrontierRoot.Here;
+            root.Labels.DataLabelsHidden = true;
+            ViewPreset end = ViewPresets.Get("overview");
+            root.Focus(end, 0.01f);
+            GraphWarp.Set(end.Warp());
+            overviewPose = end.Pose();
+            bang = Tip(0);
+            GraphLayer popular = root.Layers.FirstOrDefault(l => l.GetType().Name == WaitsForPeople);
+            waiting = popular != null ? popular.gameObject : null;
+            if (waiting != null) waiting.SetActive(false);
+            BuildFlash(bang, overviewPose.Distance * 0.14f);
+            if (root.Bloom != null && bloomBase <= 0f) bloomBase = root.Bloom.intensity.value;
+        }
+
+        void ApplyUnfoldAt(float u)
+        {
+            Stop();
+            PrepareUnfold(out CameraPose overviewPose, out Vector3 bang);
+            ApplyUnfoldSample(u, overviewPose, bang);
+            if (u >= 0.999f) Finish();
+        }
+
+        IEnumerator RunUnfold(float seconds)
+        {
+            PrepareUnfold(out CameraPose overviewPose, out Vector3 bang);
+            float t = 0f;
+            while (t < seconds)
+            {
+                float step = Mathf.Min(GraphTime.Delta, MaxStep);
+                t += step;
+                ApplyUnfoldSample(t / seconds, overviewPose, bang);
+                yield return null;
+            }
+
+            running = null;
+            Finish();
+            root.Rig.SetPose(overviewPose);
+        }
+
+        /// <summary>Builds smooth continuous camera waypoints along the 13.8-billion-year Polar spiral from Big Bang to Today.</summary>
+        CameraPose[] BuildSpiralKnots()
+        {
+            ViewPreset ov = ViewPresets.Get("overview");
+            CameraPose over = ov.Pose();
+            WarpState polar = WarpState.Polar;
+            bool tall = ScreenLayout.IsPortrait;
+            float distScale = tall ? 1.18f : 1.0f;
+
+            Vector3 At(double yearsAgo, float y, float rho) => GraphWarp.ToWorld(DeepTime.Arc(yearsAgo), y, rho, polar);
+            Vector3 AtU(float u, float y, float rho) => GraphWarp.ToWorld(u, y, rho, polar);
+
+            // Unwrapped yaw angles sweep gently without ever flipping or snapping
+            return new[]
+            {
+                // 0: God's-Eye Overview (seamless handoff from Unfold finale)
+                over,
+                // 1: Sweep in toward Big Bang + E8 + inner cosmic fan blades (6 o'clock -> 8 o'clock)
+                new CameraPose { Target = AtU(0.92f, GraphStyle.MatterY, 1.8f), Yaw = -12f, Pitch = 48f, Distance = 11.2f * distScale },
+                // 2: Glide clockwise over Galaxies, Stars & Solar Nebula (9 o'clock, ~4.6-8 Ga)
+                new CameraPose { Target = At(5.2e9, GraphStyle.MatterY, 2.2f), Yaw = -26f, Pitch = 50f, Distance = 10.6f * distScale },
+                // 3: Early Earth & Chemistry -> Threshold of Life (10:30, ~4.0 Ga)
+                new CameraPose { Target = At(3.8e9, Mathf.Lerp(GraphStyle.MatterY, GraphStyle.LifeY, 0.55f), 1.3f), Yaw = -18f, Pitch = 52f, Distance = 9.2f * distScale },
+                // 4: Lush Biosphere Tree of Life — Cambrian, Dinosaurs & Mammals (12:30 -> 2 o'clock)
+                new CameraPose { Target = At(2.2e8, GraphStyle.LifeY, 1.2f), Yaw = 4f, Pitch = 54f, Distance = 9.0f * distScale },
+                // 5: 3 o'clock Handoff — Hominins, Synaptic Wiring & Dunbar-150
+                new CameraPose { Target = At(1.2e5, GraphStyle.HumansY, 0.9f), Yaw = 14f, Pitch = 50f, Distance = 8.4f * distScale },
+                // 6: Glide smoothly South down the blue Human Civilization streams toward Modern Era & Today
+                new CameraPose { Target = At(220.0, GraphStyle.HumansY, 1.4f), Yaw = 8f, Pitch = 48f, Distance = 9.4f * distScale },
+                // 7: Pull gracefully back up to the sweeping God's-Eye Overview of the entire unbroken chain
+                over
+            };
+        }
+
+        void ApplySpiralAt(float u)
+        {
+            Stop();
+            SpiralActive = true;
+            ViewPreset ov = ViewPresets.Get("overview");
+            root.Focus(ov, 0.01f);
+            GraphWarp.Set(WarpState.Polar);
+            CameraPose[] knots = BuildSpiralKnots();
+            root.Rig.SetPose(GenesisFlight.SampleRail(knots, u));
+        }
+
+        IEnumerator RunSpiral(float seconds)
+        {
+            SpiralActive = true;
+            ViewPreset ov = ViewPresets.Get("overview");
+            if (root.CurrentPreset == null || root.CurrentPreset.Id != "overview")
+            {
+                root.Focus(ov, 0.01f);
+                GraphWarp.Set(WarpState.Polar);
+            }
+
+            CameraPose[] knots = BuildSpiralKnots();
+            float t = 0f;
+            while (t < seconds)
+            {
+                float step = Mathf.Min(GraphTime.Delta, MaxStep);
+                t += step;
+                float u = Mathf.Clamp01(t / seconds);
+                // Smooth ease-in at the start and ease-out at the finale, steady glide through the middle
+                float eased = Mathf.Lerp(u, GenesisFlight.Smoother(u), 0.35f);
+                root.Rig.SetPose(GenesisFlight.SampleRail(knots, eased));
+                yield return null;
+            }
+
+            root.Rig.SetPose(knots[knots.Length - 1]);
+            SpiralActive = false;
+            running = null;
         }
 
         /// <summary>Plays the opening over some seconds, ending on a view (the overview by default).</summary>
@@ -237,10 +573,19 @@ namespace Why.Director
 
         void Finish()
         {
+            SpiralActive = false;
+            if (silencedAll)
+            {
+                silencedAll = false;
+                if (LabelSystem.Silenced == SilenceAll) LabelSystem.Silenced = null;
+                root.Labels.MarkDirty();
+            }
             if (!Playing) return;
             Playing = false;
             Arrived();
             GraphReveal.Off();
+            ExpansionGridLayer.GenesisPeel = -1f;
+            RootsLayer.GenesisShowcase = RootsLayer.GenesisBloom = RootsLayer.GenesisEquations = RootsLayer.GenesisCenter = 0f;
             Axis.TimeAxisLayer.SceneAlpha = 1;
             root.Labels.DataLabelsHidden = labelsWereHidden || Frontier.FrontierRoot.Here;
             if (root.Bloom != null && bloomBase > 0) root.Bloom.intensity.Override(bloomBase);

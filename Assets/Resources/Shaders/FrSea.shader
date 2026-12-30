@@ -65,10 +65,11 @@ Shader "Why/FrSea"
                 float3 eye = normalize(GetCameraPositionWS() - i.posWS);
                 half4 mirror = GetScreenSpaceReflection(GetNormalizedScreenSpaceUV(i.posCS), i.posWS, ROUGH);
                 c += mirror.rgb * (mirror.a * lerp(FROM_ABOVE, FROM_LOW, pow(1 - saturate(eye.y), 3)));
-                // the water has no rim: it thins out into the dark on every side
+                // the water has no rim: it thins out into the dark on every side (fades out while wrapped as a 3D globe)
                 float edge = 1 - smoothstep(0.60, 1.0, length((i.uv - 0.5) * 2));
+                float flatSea = 1 - smoothstep(0.08, 0.45, _FrGlobe.x);
                 // raised, the water is clear enough to see who stands under it
-                return float4(c, lerp(0.90, 0.55, _FrSea.y) * edge * _FrShow.x);
+                return float4(c, lerp(0.90, 0.55, _FrSea.y) * edge * flatSea * _FrShow.x);
             }
             ENDHLSL
         }

@@ -103,6 +103,30 @@ namespace Why.Frontier
                 Years = () => (1, 0), Stops = stops.Length > 1 ? stops : null, YearNote = () => "", YearPlace = () => ChainTree.Land
             };
             FrontierShots.Setting("mode", v => FrontierMode.Set((Mode)Enum.Parse(typeof(Mode), v, true), 0));
+            FrontierShots.Setting("modefly", v =>
+            {
+                string[] p = v.Split(',');
+                Mode m = (Mode)Enum.Parse(typeof(Mode), p[0], true);
+                float sec = p.Length > 1 ? float.Parse(p[1], CultureInfo.InvariantCulture) : 2.6f;
+                FrontierMode.Set(m, sec);
+            });
+            FrontierShots.Setting("assemble", v =>
+            {
+                float a = float.Parse(v, CultureInfo.InvariantCulture);
+                ChainRoot.SetAssemble(a);
+                if (a >= 0f)
+                {
+                    Leave();
+                }
+            });
+            FrontierShots.Setting("assemblefly", v =>
+            {
+                string[] p = v.Split(',');
+                float target = float.Parse(p[0], CultureInfo.InvariantCulture);
+                float sec = p.Length > 1 ? float.Parse(p[1], CultureInfo.InvariantCulture) : 7.5f;
+                if (!ChainRoot.Assembling) Leave();
+                ChainRoot.FlyAssemble(target, sec, true);
+            });
             FrontierShots.Setting("node", v => FrontierState.Picked = v == "none" ? null : PickOf(net.Of(v)));
             FrontierShots.Setting("land", v => FrontierState.Picked = UI.FrontierPlaces.Land(FrontierRoot.Land.ZoneOf(v)));
             FrontierShots.Setting("recite", Recite);
@@ -424,21 +448,35 @@ namespace Why.Frontier
             ChainView.Tick(rig);
 
             // from the map to the chain: the wood grows up from the ground, and everyone comes to it, those who stand lowest first
-            float way = ChainRoot.Shown, top = Mathf.Max(1, net.Top);
+            bool assembling = ChainRoot.Assembling;
+            float way = assembling ? ChainRoot.Assemble : ChainRoot.Shown, top = Mathf.Max(1, net.Top);
             for (int i = 0; i < stand.Length; i++)
             {
-                float wait = 0.45f * Mathf.Clamp01(net.Nodes[i].level / top), t = Mathf.SmoothStep(0, 1, Mathf.Clamp01((way - wait) / 0.55f));
+                float wait = (assembling ? 0.24f : 0.45f) * Mathf.Clamp01(net.Nodes[i].level / top);
+                float span = assembling ? 0.76f : 0.55f;
+                float t = Mathf.SmoothStep(0, 1, Mathf.Clamp01((way - wait) / span));
                 ChainForm.Body b = ChainForm.Body.Mix(was[i], stand[i], gpu.Glided[i] = Glided(i));
-                b.At = Vector3.Lerp(from[i], b.At, t);
-                b.At.y += 0.6f * t * (1 - t);
+                Vector3 arch = Vector3.up * ((assembling ? 0.85f : 0.6f) * t * (1 - t));
+                b.At = Vector3.Lerp(from[i], b.At, t) + arch;
+                if (assembling)
+                {
+                    b.Foot = Vector3.Lerp(from[i], b.Foot, t) + arch;
+                    // On the map (t = 0) keep crowns sleek and crisp so geographic HQs don't swallow the continents
+                    float s = Mathf.Lerp(0.55f, 1.0f, t);
+                    b.Broad *= s;
+                    b.Tall *= s;
+                }
                 gpu.Put(i, b);
                 if (Passage.Took(i)) gpu.Reach[i] = gpu.Tall[i] = 0; // its crown has come loose (Passage)
             }
 
             foreach (ChainNet.Link l in net.Links)
             {
-                gpu.Grown[l.Index] = way >= 1 ? 1 : Mathf.SmoothStep(0, 1, Mathf.Clamp01((way - 0.55f * Mathf.Clamp01(l.From.level / top)) / 0.4f));
+                gpu.Grown[l.Index] = assembling || way >= 1 ? 1 : Mathf.SmoothStep(0, 1, Mathf.Clamp01((way - 0.55f * Mathf.Clamp01(l.From.level / top)) / 0.4f));
             }
+
+            if (assembling) gpu.WriteAssembleWays(gpu.At, ChainRoot.Assemble);
+            else gpu.RestoreTreeWays();
 
             gpu.Write(form);
         }

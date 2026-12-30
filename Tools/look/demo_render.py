@@ -37,18 +37,19 @@ SCRIPTS = [
         "id": "01-universe-cause-and-effect",
         "title": "Part 1 — Cause and Effect From the Big Bang to You",
         "narration": (
-            "Everything that has ever happened, from the Big Bang to this exact second of your life, "
-            "is one unbroken chain of cause and effect. "
-            "This is Why: an interactive causal map of reality. "
-            "At the base sit nearly three hundred empirically tested laws. "
-            "First, the physical universe: symmetry, least action, gravity, and entropy sculpting galaxies, stars, and Earth. "
-            "Then Gibbs free energy and chemistry cross the threshold into living cells. "
-            "Inside the biosphere, self-replicating life competes in food chains, tunes brains with hormones, "
-            "and wires every mammal with limbic fear and desire. "
+            "Start with nothing but the rules beneath the Big Bang: "
+            "E8 glowing at the root, surrounded by the equations that govern everything. "
+            "Now watch thirteen point eight billion years unfold from a God's-eye view. "
+            "Scale after scale fans outward across the cosmos. "
+            "Then the emerald biosphere explodes into a branching tree of life. "
+            "Then human civilization erupts toward the present. "
+            "Now glide along that spiral from the beginning to this exact second of your existence. "
+            "Symmetry, gravity, and entropy sculpt galaxies, stars, and Earth. "
+            "Chemistry and Gibbs free energy cross the threshold into living cells, "
+            "where organisms compete in food chains and hormones wire every mammal with fear and desire. "
             "Out of that crucible rise humans: doubled synaptic wiring, Dunbar bands of one hundred and fifty, "
-            "language, gossip, storytelling, and tribal hierarchy. "
-            "Every civilization, market, and institution flows directly out of those older layers. "
-            "Nothing in your world is random. It all stands on what came before."
+            "language, gossip, and tribal hierarchy. "
+            "Every empire, market, and moment in your life flows unbroken from what came before."
         ),
     },
     {
@@ -72,17 +73,20 @@ SCRIPTS = [
         "id": "03-economic-topology-and-players",
         "title": "Part 3 — The Live Economic Topology and Four Players",
         "narration": (
-            "Built directly on top of physics, biology, and civilization is the living economic topology of today. "
-            "Here we map the United States, the European Union, and China not as static charts, "
-            "but as competing layers of supply chains, energy, silicon, software, and capital. "
-            "Zoom into the dependency tree and you see where real leverage concentrates. "
-            "Every firm fights inside a Darwinian landscape of Pareto frontiers, critical choke points, and moats. "
-            "Follow a single semiconductor bottleneck and you see how corporations and governments interlock to defend power "
-            "as the economic wave pushes forward into twenty twenty-six and twenty twenty-seven. "
-            "And now a fourth player has entered the topology alongside individuals, firms, and states: "
-            "autonomous agent swarms. "
-            "Across nineteen commercial streams, intelligence is reorganizing how value flows, "
-            "collapsing old information asymmetries and opening brand-new lanes of capture."
+            "Now step onto the living economic topology of today. "
+            "Start with the world wrapped as a globe, then unwrap it smoothly along the west-to-east axis: "
+            "the United States, Europe, and China laid side by side. "
+            "Rescale the surface upward and wealth spikes rise out of the geography, "
+            "exposing where capital and power concentrate. "
+            "Now light up the real geographic headquarters of the world's dominant companies: "
+            "NVIDIA in Silicon Valley, ASML in Europe, TSMC in Taiwan, Samsung in Korea, "
+            "already wired together by live global supply links. "
+            "Watch those headquarters lift off the map and assemble straight into the three-dimensional dependency tree, "
+            "keeping every root connection intact. "
+            "Lock onto the semiconductor NVIDIA AI tower. "
+            "Above it stand Microsoft, Meta, and the global server fleets. "
+            "Beneath it sit TSMC, SK hynix, ASML, and raw energy, all anchored back to America. "
+            "This is how firms, states, and agent swarms interlock to push the economic frontier forward."
         ),
     },
     {
@@ -181,20 +185,16 @@ def build_film_lists(durations, only=None):
     lists_dir.mkdir(parents=True, exist_ok=True)
     paths = []
 
-    # Video 1 (Pass 2): Clean isolated chapter focal points (Overview -> Rules zoom -> Stars/disk -> Early Earth (clean) -> Complex Life -> Hominins -> Prehistory/Out-of-Africa -> Modern -> Overview)
+    # Video 1 (Pass 3): Pure HDR E8 + soft equations (0-6.5s) -> Rapid ~9.5s God's-Eye sequential unfold (6.5-18s: Cosmos blades -> Biosphere -> Civilization) -> Graceful continuous 3D Spiral Navigation (18-55s)
     t1 = round(durations["01-universe-cause-and-effect"] + 1.6, 2)
-    d = scale_segs([8.0, 8.5, 8.0, 8.5, 8.5, 11.0, 12.4], t1)
+    d1 = scale_segs([6.5, 11.5, max(14.0, t1 - 18.0)], t1)
     p1 = lists_dir / "01-universe-cause-and-effect.txt"
     p1.write_text("\n".join([
         "@1080x1920",
-        "set view=overview arrive=0 wait=5",
-        f"s0 film={d[0]} cue=0.4:fly={d[0]-1:.1f},turn:10,closer:0.86",
-        f"s1 film={d[1]} cue=0.2:view=rules,2.0 cue=3.0:fly={d[1]-3.5:.1f},closer:0.82",
-        f"s2 film={d[2]} cue=0.2:view=stars,2.0 cue=2.6:fly={d[2]-3.0:.1f},closer:0.88",
-        f"s3 film={d[3]} cue=0.2:view=earth,2.0 cue=2.6:fly={d[3]-3.0:.1f},closer:0.88",
-        f"s4 film={d[4]} cue=0.2:view=complex_life,2.0 cue=2.6:fly={d[4]-3.0:.1f},closer:0.88",
-        f"s5 film={d[5]} cue=0.2:view=hominins,2.0 cue=5.4:view=prehistory,2.0",
-        f"s6 film={d[6]} cue=0.2:view=modern,2.0 cue={max(5.5, d[6]-4.2):.1f}:view=overview,2.8",
+        "set view=overview arrive=0 unfoldat=0.05 wait=2",
+        f"s0 film={d1[0]}",
+        f"s1 film={d1[1]} cue=0.1:unfold={max(8.5, d1[1] - 0.5):.2f}",
+        f"s2 film={d1[2]} cue=0.1:spiralfly={max(10.0, d1[2] - 1.2):.2f}",
     ]) + "\n", encoding="utf-8")
     paths.append((p1, t1))
 
@@ -214,19 +214,19 @@ def build_film_lists(durations, only=None):
     ]) + "\n", encoding="utf-8")
     paths.append((p2, t2))
 
-    # Video 3 (Pass 2): Bright golden Economic Topology -> Dependency Tree + NVIDIA -> TSMC 11-yr Moat -> Live Taiwan Choke-Point Shock -> AI-at-Work Push -> Isolated Swarm Commercial Streams
+    # Video 3 (Pass 3): 3D Globe (0-14.5s) -> Smooth West-to-East Unwrap -> Wealth Spikes Rescale (14.5-22.5s) -> Geographic Company HQs + Root Links (22.5-34s) -> Live Assembly into Dependency Tree (34-43.5s) -> Clear NVIDIA/AI Tower (43.5-56.5s) -> AI Frontier Push (56.5-64.2s)
     t3 = round(durations["03-economic-topology-and-players"] + 1.6, 2)
-    d = scale_segs([9.5, 9.5, 9.0, 9.5, 9.0, 10.9], t3)
+    d = scale_segs([14.5, 8.0, 11.5, 9.5, 13.0, 7.7], t3)
     p3 = lists_dir / "03-economic-topology-and-players.txt"
     p3.write_text("\n".join([
         "@1080x1920",
-        "set view=frontier lens=money wait=5",
-        f"s0 film={d[0]} cue=0.4:fly={d[0]-1:.1f},turn:14,closer:0.84",
-        f"s1 film={d[1]} cue=0.2:mode=why cue=0.2:lens=power cue=3.8:node=nvidia",
-        f"s2 film={d[2]} cue=0.2:node=none cue=0.4:moat=tsmc",
-        f"s3 film={d[3]} cue=0.2:moat=none cue=0.4:stop=TWN cue=0.5:month=6",
-        f"s4 film={d[4]} cue=0.2:stop=none cue=0.4:push=ai-work cue=0.5:pushtime=4",
-        f"s5 film={d[5]} cue=0.1:push=none cue=0.2:view=overview,0 cue=0.6:gcard=0 cue=0.7:graph=1 cue=1.2:gopen=streams cue=1.5:gnode=good:migration cue=6.2:gnode=good:brokerage",
+        "set view=frontier lens=people spikes=0.02 globe=1,-24 x=0.35 y=2.15 z=-0.10 yaw=0 pitch=16 dist=10.4 wait=3",
+        f"s0 film={d[0]} cue=0.1:globefly=1,5.0,10 cue=5.2:globefly=0,7.5,0 cue=5.2:view=frontier,7.5",
+        f"s1 film={d[1]} cue=0.2:spikesfly=1,5.2 cue=0.4:fly={d[1]-1.0:.1f},turn:8,closer:0.94",
+        f"s2 film={d[2]} cue=0.2:lens=power cue=0.3:hq=1 cue=3.4:assemble=0",
+        f"s3 film={d[3]} cue=0.2:assemblefly=1,{max(5.5, d[3]-1.2):.1f}",
+        f"s4 film={d[4]} cue=0.1:hq=0 cue=0.3:node=nvidia",
+        f"s5 film={d[5]} cue=0.2:node=none cue=0.8:push=ai-work cue=1.0:pushtime=4",
     ]) + "\n", encoding="utf-8")
     paths.append((p3, t3))
 

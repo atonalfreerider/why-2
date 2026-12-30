@@ -26,6 +26,7 @@ Shader "Why/LwRootStar"
         float4 _LwStar;     // the light of one line, points of the picture to a pixel, how much of it shows, how much brighter it is under the pointer
         float4 _LwPart;     // how much of the picture is used, across and up
         CBUFFER_END
+        float _WhyE8Hdr;    // optional HDR bloom boost during Genesis opening (0 = normal)
         ENDHLSL
 
         Pass
@@ -70,9 +71,11 @@ Shader "Why/LwRootStar"
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 // (between the threads of the lace it stays dark)
-                float white = pow(saturate(SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv).r), 1.35) * (1.0 + _LwStar.w);
+                float raw = saturate(SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv).r);
+                float white = pow(raw, 1.35) * (1.0 + _LwStar.w);
                 float seen = _LwStar.z * LwRootRoom(i.at);
-                return half4(LwWhite(white) * seen, saturate(white) * seen);
+                float3 rgb = LwWhite(white) * (1.0 + max(_WhyE8Hdr, 0.0) * (0.45 + 1.85 * raw));
+                return half4(rgb * seen, saturate(white) * seen);
             }
             ENDHLSL
         }

@@ -127,6 +127,7 @@ Shader "Why/FrCompany"
             o.at = FrPlace(tile, at.yz * _FrTile[tile].w, at.w);
             // true height lays most of them on the floor: they rest on it, not in it
             o.at.y = max(o.at.y, size.x * 0.9 * _FrSea.z);
+            o.at = FrGlobePos(o.at);
             float ph = size.y * TURN;
             o.at += size.x * 0.05 * float3(sin(t * TURN * Rate(0.031) + ph), sin(t * TURN * Rate(0.047) + ph * 2.3), cos(t * TURN * Rate(0.027) + ph * 1.7));
             o.lean = 0.09 * float2(sin(t * TURN * Rate(0.036) + ph * 3.1), cos(t * TURN * Rate(0.029) + ph * 1.3));
@@ -607,6 +608,7 @@ Shader "Why/FrCompany"
                     float2 r = FrRank(tile, m, FrPixelNear(_FrTile[tile].xy + m));
                     float3 seat = FrPlace(tile, m, FrGroundSteps((int)round(_FrZone[tile].x), r.x));
                     seat.y = max(seat.y, 0) + 0.002;
+                    seat = FrGlobePos(seat);
                     float3 from = Place(body, float3(0, Bell(body, 0, 1, 0).y + 0.05, 0));
                     alpha = max(Of(b, CO_SEAT).x, _FrSea.z) * _CoLook.z * max(smoothstep(7, 14, body.px), _CoLook.w * smoothstep(2, 5, body.px)); // from afar small ones are tied too
                     float4 top = TransformWorldToHClip(TransformObjectToWorld(from));

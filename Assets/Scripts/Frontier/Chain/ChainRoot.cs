@@ -18,6 +18,58 @@ namespace Why.Frontier
         /// <summary>How much of the chain is there, 0 to 1: the map gives way to it and it gives way to the map.</summary>
         public static float Shown { get; private set; }
 
+        /// <summary>
+        /// Live assembly progress from geographic company HQs on the West-to-East map (0) up into the 3D Dependency Tree (1),
+        /// while maintaining all root dependency links continuously. Negative (-1) disables the override (default).
+        /// </summary>
+        public static float Assemble { get; private set; } = -1f;
+
+        /// <summary>True while the geographic-HQ-to-Tree live assembly animation is active.</summary>
+        public static bool Assembling => Assemble >= 0f;
+
+        static float assembleFrom, assembleTo, assembleT = 1f, assembleDur = 1f;
+        static bool assembleFinishToWhy;
+
+        public static void SetAssemble(float value)
+        {
+            if (value < 0f)
+            {
+                Assemble = -1f;
+                assembleT = 1f;
+                assembleFinishToWhy = false;
+                return;
+            }
+
+            Assemble = assembleFrom = assembleTo = Mathf.Clamp01(value);
+            assembleT = 1f;
+            assembleFinishToWhy = false;
+        }
+
+        public static void FlyAssemble(float target, float seconds, bool finishToWhy = true)
+        {
+            float start = Assemble >= 0f ? Assemble : 0f;
+            assembleFrom = start;
+            assembleTo = Mathf.Clamp01(target);
+            Assemble = start;
+            assembleFinishToWhy = finishToWhy && assembleTo >= 0.999f;
+            if (seconds <= 0.001f)
+            {
+                Assemble = assembleTo;
+                assembleT = 1f;
+            }
+            else
+            {
+                assembleDur = seconds;
+                assembleT = 0f;
+            }
+
+            GraphRoot root = GraphRoot.Instance;
+            if (root != null && assembleTo > 0.5f)
+            {
+                root.Rig.FlyTo(Opening(), Mathf.Max(seconds, 0.01f));
+            }
+        }
+
         /// <summary>Half the width and the whole height of the stage, for the screen's shape.</summary>
         public static float HalfWidth => Upright ? 3.45f : 5.8f;
 
@@ -103,6 +155,9 @@ namespace Why.Frontier
             go.SetActive(false);
             Transform = go.transform;
             Shown = turned = Back = 0;
+            Assemble = -1f;
+            assembleT = 1f;
+            assembleFinishToWhy = false;
             Aside = false;
             Shader.SetGlobalFloat(AwayId, 0);
             Shader.SetGlobalFloat(SmallId, 0);
@@ -190,8 +245,22 @@ namespace Why.Frontier
 
         internal static void Tick(CameraRig rig)
         {
+            if (Assembling && assembleT < 1f)
+            {
+                assembleT = Mathf.Min(1f, assembleT + GraphTime.Delta / Mathf.Max(assembleDur, 1e-4f));
+                float e = assembleT * assembleT * assembleT * (assembleT * (6f * assembleT - 15f) + 10f);
+                Assemble = Mathf.Lerp(assembleFrom, assembleTo, e);
+                if (assembleT >= 1f && assembleFinishToWhy)
+                {
+                    assembleFinishToWhy = false;
+                    Assemble = -1f;
+                    FrontierMode.Set(Mode.Why, 0f);
+                }
+            }
+
             // during a passage the whole tree stands, and sinks into the ground or rises out of it (Passage)
-            Shown = Passage.HoldsTree ? 1 : FrontierRoot.Open * Mathf.Min(FrontierMode.Shown(Mode.Why), Passage.TreeMost);
+            Shown = Assembling ? FrontierRoot.Open * Mathf.Lerp(0.95f, 1f, Assemble)
+                : Passage.HoldsTree ? 1 : FrontierRoot.Open * Mathf.Min(FrontierMode.Shown(Mode.Why), Passage.TreeMost);
             if (Back <= 0) Transform.localPosition = Place + Vector3.down * (Passage.Sunk * (Height + 4));
             bool on = Shown > 0.002f && !Aside;
             if (Transform.gameObject.activeSelf != on) Transform.gameObject.SetActive(on);

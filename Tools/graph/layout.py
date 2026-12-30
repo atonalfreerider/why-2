@@ -131,6 +131,9 @@ def laws(nodes, links, seed=3, shapes=tuple(SHAPE)):
         if "open-step" in at:
             fixed[at["open-step"]] = (0, y[at["open-step"]] * s["up"], 0, 1.0)
         p = relax(p, r, ends, pull, y * s["up"], wide, fixed, seed=seed)
+        for i in np.argsort([level[x] + 100 * band[x] for x in ids], kind="stable"):
+            under = [p[at[x], 1] for x in below[ids[i]]]     # a large neighbour can press a small law down: never below what it stands on
+            p[i, 1] = max([p[i, 1]] + [u + 0.05 for u in under])
         p = face(p, r)
         out[shape] = {x: p[i] for i, x in enumerate(ids)}
     return out, {s: float(max(v[1] for v in out[s].values())) for s in out}, dict(zip(ids, r))

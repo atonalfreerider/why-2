@@ -432,7 +432,7 @@ thinks, and `film=8,.25` takes eight frames a quarter of a second apart.
 
 For the graph of causes (list `graph`): `graph=0..1` sets the switch at once and `gfly=0..1` lets it fly, `gopen=person,firm,swarm,state,names,streams` opens
 groups (`none` shuts them), `gnode=entropy` chooses a body and `ghot=` points at one, `gwithout=1` takes it away, `gwhen=0|1|2` is now, 2027 or 2029,
-`gturn=30,15` turns it, `gcard=0` hides the card, `gscroll=0..1` moves its page. Ids stand in `graph.json`: `person`, `person:food`, `person:=money`,
+`gturn=30,15` turns it, `gcard=0` hides the card, `glist=0|1` puts the list of proposals away or brings it, `gscroll=0..1` moves its page. Ids stand in `graph.json`: `person`, `person:food`, `person:=money`,
 `person:*union-membership`, `good:reputation`, `name:apple`.
 In a film things can happen while it runs: `cue=2.5:year=2035` at its second 2.5, any word a list knows, `cue=0.1:view=earth,6` (a flight of six seconds
 to a view of the clock) or `cue=1:fly=5,closer:0.8,turn:12` (to a place: `x: y: z: yaw: pitch: dist:`, or by a share `closer:` and degrees `turn:`).

@@ -19,6 +19,10 @@ void CgsWay(float3 throat, out float3 along, out float3 across)
 // 0 while its group is shut, 1 when it stands: the body's radius now against its whole radius.
 float CgsGrown(int body, float whole) { return saturate(CgRow(body, 2).w / max(whole, 1e-4)); }
 
+// How far a body has lost its hold because what it stands on was taken away (0 stands, 1 fallen): its own fall or that of the swarm's head,
+// from which every stream runs. (None of those asked about here is hollow, so the table's number is the fall.)
+float CgsGone(int body) { return saturate(max(CgRow(body, 2).y, CgRow((int)(_CgsHead + 0.5), 2).y)); }
+
 // How much of it shows while something else is looked at.
 float CgsShown(int body) { return lerp(0.035, 1.0, pow(saturate((CgRow(body, 2).x - 0.16) / 0.84), 1.5)); }
 

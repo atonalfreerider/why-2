@@ -29,7 +29,7 @@ Shader "Why/CgStream"
                 float3 pos : POSITION;    // how far along (0..1), side (-1, 1)
                 float4 ends : TEXCOORD0;  // from which body, to which, the whole radius (of the throat, or of the ring), a chance
                 float4 lane : TEXCOORD1;  // its lane in the throat (across, depth), its seller along and across
-                float4 kind : TEXCOORD2;  // 0 a strand, 1 a thread; a chance; how much runs; its seller in depth
+                float4 kind : TEXCOORD2;  // 0 a strand, 1 a thread; a chance; how much runs; its seller in depth (a thread: its ring's place in the row)
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -74,7 +74,7 @@ Shader "Why/CgStream"
                 float chance = v.ends.w, t = v.pos.x, whole = v.ends.z;
                 Way w = (Way)0;
                 w.thread = v.kind.x;
-                float grown, shown, bright, lit;
+                float grown, shown, bright, lit, gone;
                 float3 colour;
                 w.from = CgRow(a, 0).xyz;
                 if (w.thread > 0.5)
@@ -89,6 +89,9 @@ Shader "Why/CgStream"
                     lit = CgRow(a, 1).w;
                     bright = v.kind.z;
                     colour = float3(1.0, 0.66, 0.20);
+                    gone = max(CgsGone(a), CgsGone((int)(v.lane.x + 0.5)));
+                    // beyond the third ring a thread shows only of the one pointed at or chosen
+                    if (v.kind.w > 2.5) shown *= step(0.6, lit);
                 }
                 else
                 {
@@ -111,6 +114,7 @@ Shader "Why/CgStream"
                     lit = CgRow(b, 1).w;
                     bright = v.kind.z;
                     colour = CgRow(a, 1).rgb;
+                    gone = CgsGone(b);
                 }
 
                 // it grows from where it starts to the throat and on
@@ -118,20 +122,28 @@ Shader "Why/CgStream"
                 float there = w.thread > 0.5 ? saturate((grown - 0.7) * 4.0) : saturate((tip - t) * 8.0);
                 if (grown <= 0.001 || (w.thread > 0.5 && there <= 0)) { o.positionCS = float4(0, 0, 0, 0); return o; }
 
+                // what was taken away takes its trade along: the streams break off at the throat and fall
+                if (w.thread < 0.5 && t > THROAT) there *= 1.0 - saturate(gone * 2.0);
+                shown *= 1.0 - saturate(gone * 1.25);
                 float flow = WhyFlowCycles(0.055), step = 1.0 / 32.0;
                 float3 p = At(w, t, chance, flow);
+                p.y -= gone * gone * t * 1.2 * CG_UNIT;
                 float4 c = TransformWorldToHClip(p);
                 if (c.w < _ProjectionParams.y) { o.positionCS = float4(0, 0, 0, 0); return o; }
                 float2 way = Screen(TransformWorldToHClip(At(w, min(1, t + step), chance, flow))) - Screen(TransformWorldToHClip(At(w, max(0, t - step), chance, flow)));
                 float l = length(way);
                 way = l > 1e-3 ? way / l : float2(0, 1);
                 float one = max(1.0, min(_ScreenParams.x, _ScreenParams.y) / 1080.0);
+                // seen from far the strands would run into one mass: then only some are drawn, faint up to the mouth of the gorge
+                float near_ = saturate((CG_UNIT * 0.5 * _ScreenParams.y * abs(UNITY_MATRIX_P._m11) / c.w / one - 170.0) / 130.0);
+                if (w.thread < 0.5 && lit < 0.2 && frac(chance * 7.31) > lerp(0.4, 1.0, near_)) { o.positionCS = float4(0, 0, 0, 0); return o; }
                 float width = (w.thread > 0.5 ? 1.2 : 0.75 + 0.55 * bright) * one * (1.0 + 0.8 * lit), thinner = saturate(width);
                 float halfW = max(width, 1.0) * 0.5 + 1.0;
                 c.xy += float2(-way.y, way.x) * v.pos.y * halfW * 2.0 / _ScreenParams.xy * c.w;
                 o.positionCS = c;
                 // faint where it leaves the drive, full from the mouth of the gorge on, soft where it ends
                 float fade = w.thread > 0.5 ? 0.45 * bright : lerp(0.025, lerp(0.30, 0.55, smoothstep(0.56, 0.68, t)), smoothstep(0.26, 0.58, t)) * (1 - 0.45 * smoothstep(0.80, 1.0, t));
+                if (w.thread < 0.5) fade *= lerp(lerp(0.35, 1.0, near_), 1.0, smoothstep(0.45, 0.62, t));
                 o.colour = float4(colour * (w.thread > 0.5 ? 1.0 : 1.0 + 0.7 * lit), there * thinner * shown * fade * lerp(CgNear(c.w), 1.0, lit));
                 o.edge = float4(v.pos.y * halfW, max(width, 1.0) * 0.5, t * distance(w.from, w.end) * 1.15, grown < 0.999 && w.thread < 0.5 ? saturate(1 - (tip - t) * 6) : 0);
                 o.look = float2(chance, w.thread);

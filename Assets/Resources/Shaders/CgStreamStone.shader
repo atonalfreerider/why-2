@@ -63,14 +63,22 @@ Shader "Why/CgStreamStone"
                 float grown = CgsGrown(body, v.of.z), from = kind == 1 ? 0.75 : kind == 2 ? 0.6 : 0.30;
                 float size = smoothstep(from, from + 0.25, grown);
                 if (size <= 0.001) { o.positionCS = float4(0, 0, 0, 0); return o; }
-                // what steps back also draws itself in, so that it does not stand in the way of what is looked at
                 float shows = min(CgsShown(body), CgsShown(good));   // a ring goes dark with its stream
-                size *= lerp(0.22, 1.0, shows);
+                // what steps back behind a chosen one is not drawn at all: dark chips before the bright stream look like holes. Under the pointer all
+                // keep their size (their light there is 0.42). What was taken away stays as dark rock and falls.
+                float gone = CgsGone(good), back = smoothstep(0.17, 0.40, min(CgRow(body, 2).x, CgRow(good, 2).x));
+                size *= lerp(back, 0.6, saturate(gone * 2.0));
+                shows *= 1.0 - 0.8 * gone;
+                if (size <= 0.001) { o.positionCS = float4(0, 0, 0, 0); return o; }
 
                 float3 g = CgRow(good, 0).xyz, base = CgRow(body, 0).xyz;
                 CgsWay(g, along, across);
                 side = v.of.w;
                 float3 middle = v.middle.xyz;
+                // upright the streams stand close: there the rocks and sellers are cut smaller, until their throat is looked at or pointed at
+                float cut = kind != 2 && _ScreenParams.x < _ScreenParams.y ? lerp(0.6, 1.0, saturate(CgRow(good, 1).w * 2.5)) : 1.0;
+                size *= cut;
+                if (kind == 0 || kind == 3) middle *= cut;
                 float chance = frac(v.middle.x * 37.1 + v.middle.y * 91.7 + v.middle.z * 53.3), broken = v.middle.w;
                 if (kind == 0) middle += broken * 0.018 * float3(sin(WHY_TWO_PI * (WhyFlowCycles(0.05) + chance)), sin(WHY_TWO_PI * (WhyFlowCycles(0.07) + chance * 3.0)), 0);
                 if (kind == 3)

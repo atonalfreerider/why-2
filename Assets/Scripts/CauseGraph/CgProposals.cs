@@ -97,8 +97,11 @@ namespace Why.CauseGraph
         const long MostBytes = 512 * 1024;
         const int Most = 40;
 
-        /// <summary>How far behind the narrow place the best ring stands, and how far behind it each next one (units of the graph).</summary>
-        public const float FirstRing = 0.36f, NextRing = 0.22f;
+        /// <summary>
+        /// How far behind the narrow place the best ring stands, how far behind it each next one, and how far the last may stand, so that none
+        /// reaches those who sell (units of the graph).
+        /// </summary>
+        public const float FirstRing = 0.36f, NextRing = 0.22f, LastRing = 0.76f;
 
         /// <summary>What shows is the made-up example (the cards say so).</summary>
         public static bool IsExample { get; private set; } = true;
@@ -234,7 +237,7 @@ namespace Why.CauseGraph
             {
                 List<CgProposal> all = Load(paths, example != null ? example.text : null, book, pictured, (bad, line) =>
                 {
-                    if (bad) Debug.LogWarning("[Why] " + line);
+                    if (bad) Debug.LogError("[Why] " + line);
                     else Debug.Log("[Why] " + line);
                 }, out bool own);
                 (Own, IsExample) = (own, !own);
@@ -254,12 +257,13 @@ namespace Why.CauseGraph
             var links = new List<CgLink>();
             var taken = new Dictionary<string, int>();
             CgNode swarm = book.Of("swarm"), food = book.Of("person:food");
+            var many = all.GroupBy(p => p.stream).ToDictionary(g => g.Key, g => g.Count());
             foreach (CgProposal p in all)
             {
                 CgNode good = book.Of("good:" + p.stream);
                 taken.TryGetValue(p.stream, out int k);
                 taken[p.stream] = k + 1;
-                float far = FirstRing + NextRing * k;
+                float far = FirstRing + Mathf.Min(NextRing, (LastRing - FirstRing) / Mathf.Max(1, many[p.stream] - 1)) * k;
                 var n = new CgNode
                 {
                     id = NodeId(p), kind = "proposal", level = "swarm", tier = 2, ago = 0, name = p.name, says = p.line, size = 0.10f,

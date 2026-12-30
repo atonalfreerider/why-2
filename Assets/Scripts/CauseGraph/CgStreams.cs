@@ -18,7 +18,7 @@ namespace Why.CauseGraph
     /// them as gold rings. (Order S43.) Two static meshes: their corners know the numbers of their bodies, and the shaders work the places, the growth
     /// and the light out of the graph's table. So nothing is worked out here while nothing changes.
     /// </summary>
-    public sealed class CgStreams : ICgPart, ICgOwnNames
+    public sealed class CgStreams : ICgPart, ICgOwnNames, ICgHits
     {
         /// <summary>
         /// The names of goods and proposals are written here. Set to false if <see cref="CgNames"/> writes them.
@@ -32,6 +32,12 @@ namespace Why.CauseGraph
 
         const int Pieces = 32;
 
+        /// <summary>How many throats are named while nothing is looked at.</summary>
+        const int NamedThroats = 8;
+
+        /// <summary>How far outside the narrow place a ring lies (units of the graph).</summary>
+        const float RingOut = 0.17f;
+
         static readonly int HeadId = Shader.PropertyToID("_CgsHead");
         static readonly Color NameOfGood = new Color(0.88f, 0.90f, 0.96f), NameOfProposal = new Color(1f, 0.80f, 0.40f);
 
@@ -40,6 +46,8 @@ namespace Why.CauseGraph
         MeshRenderer strands, stones;
         readonly List<int> goods = new List<int>(), proposals = new List<int>();
         readonly Dictionary<LabelSpec, int> names = new Dictionary<LabelSpec, int>();
+        /// <summary>The throats with most room and need, and the best ring: named while nothing is looked at.</summary>
+        readonly HashSet<int> foremost = new HashSet<int>();
         int group = -1, head = -1;
         int namedFor = -1;
         bool named, hushed;
@@ -52,6 +60,7 @@ namespace Why.CauseGraph
             proposals.Clear();
             names.Clear();
             (namedFor, named, strands, stones) = (-1, false, null, null);
+            foremost.Clear();
             CgScreen.Fill[CgKind.Good] = CgStreamCards.Good;
             CgScreen.Fill[CgKind.Proposal] = CgStreamCards.Proposal;
             group = book.GroupOf("streams");
@@ -70,6 +79,17 @@ namespace Why.CauseGraph
                 Debug.LogError("[Why] the graph's streams: a shader is missing");
                 group = -1;
                 return;
+            }
+
+            var roomy = new List<int>(goods);
+            roomy.Sort((a, b) => Worth(book.nodes[b]).CompareTo(Worth(book.nodes[a])));
+            for (int i = 0; i < roomy.Count && i < NamedThroats; i++) foremost.Add(roomy[i]);
+            if (proposals.Count > 0)
+            {
+                int best = proposals[0];
+                foreach (int i in proposals)
+                    if (CgProposals.Of(book.nodes[i])?.rank < CgProposals.Of(book.nodes[best])?.rank) best = i;
+                foremost.Add(best);
             }
 
             foreach (int i in goods) of.Draw.Elsewhere[i] = true;
@@ -174,14 +194,17 @@ namespace Why.CauseGraph
             }
 
             CgNode food = book.Of("person:food");
+            var before = new Dictionary<string, int>();
             foreach (int p in proposals)
             {
                 CgProposal q = CgProposals.Of(book.nodes[p]);
                 if (q == null || food == null) continue;
                 float bright = Mathf.Max(0.4f, 1.15f - 0.25f * (q.rank - 1));
+                before.TryGetValue(q.stream, out int place);
+                before[q.stream] = place + 1;
                 // (a thread's lane says which stream it takes from)
                 Ribbon(new Vector4(p, food.Index, book.nodes[p].size * Unit, (p * 0.6180339f) % 1f), new Vector4(book.Of("good:" + q.stream).Index, 0, 0, 0),
-                    new Vector4(1, 0.5f, bright, 0));
+                    new Vector4(1, 0.5f, bright, place));
             }
 
             var mesh = new Mesh { name = "Graph streams", indexFormat = IndexFormat.UInt32 };
@@ -363,13 +386,17 @@ namespace Why.CauseGraph
                 }
             }
 
+            var behind = new Dictionary<string, int>();
             foreach (int i in proposals)
             {
                 CgProposal q = CgProposals.Of(book.nodes[i]);
                 CgNode good = q == null ? null : book.Of("good:" + q.stream);
                 if (good == null) continue;
+                behind.TryGetValue(q.stream, out int place);
+                behind[q.stream] = place + 1;
+                float thick = Mathf.Max(0.4f, 1 - 0.15f * place);
                 var chance = new System.Random(i * 577 + 1);
-                float round = good.size + 0.17f, bright = Mathf.Max(0.45f, 1.25f - 0.3f * (q.rank - 1));
+                float round = good.size + RingOut, bright = Mathf.Max(0.45f, 1.25f - 0.3f * (q.rank - 1));
                 var bodies = new Vector4(i, good.Index, book.nodes[i].size * Unit, 1);
                 // a ring round the stream, leaned so that it is seen as a ring: its two ways across, and the way through it
                 Vector3 u = Vector3.up, v = new Vector3(0.55f, 0, 0.84f), through = Vector3.Cross(u, v);
@@ -378,13 +405,13 @@ namespace Why.CauseGraph
                 {
                     float from = 2 * Mathf.PI * (k + 0.07f) / plates, to = 2 * Mathf.PI * (k + 0.93f) / plates;
                     p.Clear();
-                    Vector3 middle = Around(0.5f * (from + to), round + 0.025f);
+                    Vector3 middle = Around(0.5f * (from + to), round + 0.025f * thick);
                     foreach (float a in new[] { from, to })
                     {
-                        p.Add(Around(a, round) + 0.022f * through - middle);
-                        p.Add(Around(a, round) - 0.022f * through - middle);
-                        p.Add(Around(a, round + 0.06f) + 0.012f * through - middle);
-                        p.Add(Around(a, round + 0.06f) - 0.012f * through - middle);
+                        p.Add(Around(a, round) + 0.022f * thick * through - middle);
+                        p.Add(Around(a, round) - 0.022f * thick * through - middle);
+                        p.Add(Around(a, round + 0.06f * thick) + 0.012f * thick * through - middle);
+                        p.Add(Around(a, round + 0.06f * thick) - 0.012f * thick * through - middle);
                     }
 
                     cut.Stone(p, middle, Ring, bodies, 0, 1, bright, chance, 0);
@@ -437,7 +464,105 @@ namespace Why.CauseGraph
             return box;
         }
 
-        /// <summary>The names at the throats and at the best rings. Made anew only when what is looked at changes; moved while the bodies move.</summary>
+        // ------------------------------------------------------------------ what the pointer hits
+
+        static Vector3 Out(Vector3 from, Vector3 to) => new Vector3(to.x - from.x, to.y - from.y, 0).normalized;
+
+        /// <summary>One sees the gold ring, the rocks, the sellers and the names, so these are what can be pointed at. Rings before goods.</summary>
+        public int Under(CameraRig rig, Vector2 at)
+        {
+            if (strands == null || !strands.enabled || CgState.Blend < 0.9f) return -1;
+            LabelSpec over = graph.Root.Labels.Hovered;
+            if (over != null && names.TryGetValue(over, out int said)) return said;
+            var map = new ScreenMap(rig.Cam);
+            float best = float.MaxValue;
+            int found = -1;
+            foreach (int i in proposals)
+            {
+                // what has stepped back is not drawn, so it is not hit
+                if (CgPlaces.Radius[i] <= 0.001f || graph.Draw.Dim(i) < 0.3f) continue;
+                CgNode good = book.nodes[GoodOf(i)];
+                Vector3 along = Way(good.Index), across = new Vector3(-along.y, along.x, 0), lean = along * 0.55f + Vector3.forward * 0.84f;
+                float round = (good.size + RingOut + 0.03f) * Unit;
+                float band = Mathf.Max(9 * LabelSystem.UiScale, 0.05f * Unit * rig.PixelsPerUnit(CgPlaces.At[i]));
+                Vector3 last = map.Point(CgPlaces.At[i] + across * round);
+                for (int k = 1; k <= 24; k++)
+                {
+                    float a = 2 * Mathf.PI * k / 24;
+                    Vector3 next = map.Point(CgPlaces.At[i] + (across * Mathf.Cos(a) + lean * Mathf.Sin(a)) * round);
+                    float off = last.z > 0 && next.z > 0 ? From(at, last, next) : float.MaxValue;
+                    last = next;
+                    if (off > band || off >= best) continue;
+                    (best, found) = (off, i);
+                }
+            }
+
+            if (found >= 0) return found;
+            foreach (int i in goods)
+            {
+                if (CgPlaces.Radius[i] <= 0.001f || graph.Draw.Dim(i) < 0.3f) continue;
+                CgNode n = book.nodes[i];
+                Near(i, CgPlaces.At[i], (n.size + 0.34f) * Unit);
+                Vector3 along = Way(i), across = new Vector3(-along.y, along.x, 0);
+                for (int k = 0; k < n.sellers.Length; k++)
+                {
+                    Vector3 s = Seller(k, n.sellers.Length);
+                    Near(i, CgPlaces.At[i] + (along * s.x + across * s.y + Vector3.forward * s.z) * Unit, 0.09f * Unit);
+                }
+            }
+
+            return found;
+
+            // (of discs that hold the point, the one whose middle it is nearest to, as a share of its size)
+            void Near(int i, Vector3 middle, float reach)
+            {
+                Vector3 p = map.Point(middle);
+                if (p.z <= 0) return;
+                float off = ((Vector2)p - at).magnitude / Mathf.Max(7 * LabelSystem.UiScale, reach * rig.PixelsPerUnit(middle));
+                if (off > 1 || off >= best) return;
+                (best, found) = (off, i);
+            }
+        }
+
+        static float From(Vector2 p, Vector2 a, Vector2 b)
+        {
+            Vector2 d = b - a;
+            float t = Mathf.Clamp01(Vector2.Dot(p - a, d) / Mathf.Max(1e-4f, d.sqrMagnitude));
+            return (p - a - d * t).magnitude;
+        }
+
+        // ------------------------------------------------------------------ the names
+
+        static float Worth(CgNode good) => good.room + 0.25f * good.open;
+
+        /// <summary>
+        /// Whether a good or a proposal is named now. At rest: the throats with most room and need and the best ring. While a stream is looked at:
+        /// its good and its proposals alone, so that no other name lies on it. Always: what is pointed at.
+        /// </summary>
+        bool Said(int node)
+        {
+            int chosen = CgState.Chosen;
+            if (node == CgState.Hot || node == chosen) return true;
+            if (chosen < 0) return foremost.Contains(node);
+            if (book.nodes[chosen].Kind >= CgKind.Good)
+            {
+                if (GoodOf(node) != GoodOf(chosen)) return false;
+                CgProposal q = CgProposals.Of(book.nodes[node]);
+                return q == null || q.rank <= 3;
+            }
+
+            foreach (int k in book.nodes[chosen].Beside)
+            {
+                CgLink l = book.links[k];
+                if (l.A == node || l.B == node) return true;
+            }
+
+            foreach (int k in book.nodes[chosen].Above)
+                if (book.links[k].B == node) return true;
+            return false;
+        }
+
+        /// <summary>The names at the throats and at the rings. Made anew only when what is looked at changes; moved while the bodies move.</summary>
         void Name(bool on)
         {
             LabelSystem labels = graph.Root.Labels;
@@ -445,6 +570,7 @@ namespace Why.CauseGraph
             {
                 if (named) labels.Clear(this);
                 named = false;
+                names.Clear();
                 return;
             }
 
@@ -452,14 +578,10 @@ namespace Why.CauseGraph
             {
                 (named, namedFor) = (true, CgState.Version);
                 names.Clear();
-                // a good is named at the far end of its stream, so that its narrow place stays clear
-                foreach (int i in goods) Label(i, NameOfGood, 20);
+                foreach (int i in goods)
+                    if (Said(i)) Label(i, NameOfGood, i == CgState.Hot || i == CgState.Chosen ? 40 : 30 + Worth(book.nodes[i]));
                 foreach (int i in proposals)
-                {
-                    CgProposal q = CgProposals.Of(book.nodes[i]);
-                    if (q != null && (q.rank <= 3 || i == CgState.Hot || i == CgState.Chosen)) Label(i, NameOfProposal, i == CgState.Hot || i == CgState.Chosen ? 40 : 30);
-                }
-
+                    if (Said(i)) Label(i, NameOfProposal, i == CgState.Hot || i == CgState.Chosen ? 40 : 29);
                 labels.Replace(this, names.Keys);
             }
             else if (CgPlaces.Moved)
@@ -473,34 +595,23 @@ namespace Why.CauseGraph
             void Label(int node, Color colour, float priority)
             {
                 CgNode n = book.nodes[node];
-                bool gold = n.Kind == CgKind.Proposal;
-                float shows = Mathf.Lerp(0.25f, 1, Mathf.InverseLerp(0.16f, 1, Dimmed(node)));
+                bool ring = n.Kind == CgKind.Proposal;
+                // a name stands on one side of what it names, and gives way only further out on that side
+                Vector2 way = ring ? Aside(node) : (Vector2)Way(node);
+                bool level = Mathf.Abs(way.x) > 0.45f;
                 var s = new LabelSpec
                 {
                     Text = n.name.Replace("<", "‹"), Fixed = true, Data = Where(node), SizePx = 14, Priority = priority,
-                    Align = gold || Way(node).x > 0.7f ? TextAlignmentOptions.Left : TextAlignmentOptions.Center,
-                    Color = new Color(colour.r, colour.g, colour.b, shows), OnTop = true,
-                    Fallbacks = gold ? new[] { new Vector2(0, -20), new Vector2(0, 20), new Vector2(0, -40), new Vector2(-230, 0) }
-                        : new[] { new Vector2(0, -16), new Vector2(0, 16), new Vector2(70, 0), new Vector2(-70, 0), new Vector2(0, -34), new Vector2(0, 34) },
-                    Plate = new Color(0.01f, 0.011f, 0.016f, 0.62f * shows)
+                    Align = !level ? TextAlignmentOptions.Center : way.x > 0 ? TextAlignmentOptions.Left : TextAlignmentOptions.Right,
+                    Color = colour, OnTop = true,
+                    Fallbacks = !level ? new[] { way * 18, way * 36, way * 54 }
+                        : ring ? new[] { way * 26, way * 26 + new Vector2(0, -18), way * 26 + new Vector2(0, 18), way * 60 }
+                        // where the card or the edge takes all room further out: back under or over those who sell
+                        : new[] { way * 26, way * 60, new Vector2(-way.x * 90, -124), new Vector2(-way.x * 90, 124) },
+                    Plate = new Color(0.01f, 0.011f, 0.016f, 0.62f)
                 };
                 names[s] = node;
             }
-        }
-
-        /// <summary>How much of a body will show once the light has settled: its own light goes there softly.</summary>
-        float Dimmed(int node)
-        {
-            int chosen = CgState.Chosen, hot = CgState.Hot;
-            if (chosen < 0) chosen = hot;
-            if (chosen < 0 || chosen == node || hot == node) return 1;
-            foreach (int k in book.nodes[chosen].Beside)
-            {
-                CgLink l = book.links[k];
-                if (l.A == node || l.B == node) return 1;
-            }
-
-            return 0.16f;
         }
 
         /// <summary>The good of a good or of a proposal.</summary>
@@ -511,19 +622,22 @@ namespace Why.CauseGraph
         }
 
         /// <summary>The way the stream of a good runs, in the picture.</summary>
-        Vector3 Way(int node)
+        Vector3 Way(int node) => Out(CgPlaces.At[head], CgPlaces.At[node]);
+
+        /// <summary>Across the stream of a ring: over a stream that runs sideways, to the right of one that runs up or down.</summary>
+        Vector2 Aside(int node)
         {
-            Vector3 d = CgPlaces.At[node] - CgPlaces.At[head];
-            return new Vector3(d.x, d.y, 0).normalized;
+            Vector3 along = Way(GoodOf(node));
+            var across = new Vector2(-along.y, along.x);
+            bool sideways = Mathf.Abs(along.x) > Mathf.Abs(along.y);
+            return (sideways ? across.y : across.x) < 0 ? -across : across;
         }
 
-        /// <summary>A good's name where its stream ends, a proposal's beside its ring.</summary>
+        /// <summary>A good's name where its stream ends, a proposal's beyond the edge of its ring.</summary>
         Vector3 Where(int node)
         {
-            CgNode n = book.nodes[node];
-            CgProposal q = CgProposals.Of(n);
-            CgNode good = q == null ? null : book.Of("good:" + q.stream);
-            return CgPlaces.At[node] + (good != null ? new Vector3(good.size + 0.30f, 0, 0) : Way(node) * (SellerFar + 0.28f)) * Unit;
+            if (book.nodes[node].Kind != CgKind.Proposal) return CgPlaces.At[node] + Way(node) * (SellerFar + 0.26f) * Unit;
+            return CgPlaces.At[node] + (Vector3)Aside(node) * (book.nodes[GoodOf(node)].size + RingOut + 0.11f) * Unit;
         }
 
         public void Drop()

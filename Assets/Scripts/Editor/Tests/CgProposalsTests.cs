@@ -66,7 +66,14 @@ namespace Why.Tests
                 {
                     File.WriteAllText(path, broken);
                     var said = new List<string>();
-                    List<CgProposal> all = CgProposals.Load(new[] { path }, Example(), Book(), false, (bad, line) => said.Add(line), out bool own);
+                    var loud = new List<bool>();
+                    List<CgProposal> all = CgProposals.Load(new[] { path }, Example(), Book(), false, (bad, line) =>
+                    {
+                        said.Add(line);
+                        loud.Add(bad);
+                    }, out bool own);
+                    // a file that cannot be read is an error; that the example shows instead is not
+                    CollectionAssert.AreEqual(new[] { true, false }, loud);
                     Assert.IsFalse(own);
                     Assert.AreEqual(3, all.Count);
                     Assert.AreEqual(2, said.Count);
@@ -99,6 +106,25 @@ namespace Why.Tests
             Assert.IsEmpty(CgProposals.Paths(true, new[] { "app", CgProposals.Switch }, "/home"));
             CollectionAssert.AreEqual(new[] { "/a/mine.json" }, CgProposals.Paths(true, new[] { "app", CgProposals.Switch, "/a/mine.json" }, "/home"));
             CollectionAssert.AreEqual(new[] { Path.Combine("/home", "proposals.json") }, CgProposals.Paths(false, new[] { "app" }, "/home"));
+        }
+
+        [Test]
+        public void SixRingsAtOneThroatStayBetweenTheNarrowPlaceAndTheSellers()
+        {
+            CgBook book = Book();
+            var six = new List<string>();
+            for (int i = 0; i < 6; i++) six.Add(Bare("p" + i, "reputation"));
+            CgProposals.Put(book, CgProposals.Read("{\"proposals\":[" + string.Join(",", six) + "]}", book, new List<string>()));
+            CgNode good = book.Of("good:reputation");
+            float before = 0;
+            for (int i = 0; i < 6; i++)
+            {
+                CgNode n = book.Of("proposal:p" + i);
+                float far = Vector2.Distance(new Vector2(n.wide[0], n.wide[1]), new Vector2(good.wide[0], good.wide[1]));
+                Assert.Greater(far, before);
+                Assert.LessOrEqual(far, CgProposals.LastRing + 0.001f);
+                before = far;
+            }
         }
 
         [Test]

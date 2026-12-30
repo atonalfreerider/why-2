@@ -18,6 +18,12 @@ namespace Why.CauseGraph
         void Drop();
     }
 
+    /// <summary>A part whose own shapes can be pointed at: asked before the discs of the stones. -1: none of them.</summary>
+    public interface ICgHits
+    {
+        int Under(CameraRig rig, Vector2 at);
+    }
+
     /// <summary>
     /// The graph of causes over the clock: everything that has a cause here, reduced to bodies and links, from the laws of matter at its foot to four
     /// kinds of players at its top (Tools/graph, Docs/theory/THEORY-5.md). It is a state on top of the view "Everything", not a view of its own: the clock
@@ -406,6 +412,8 @@ namespace Why.CauseGraph
         /// <summary>The body under a point of the screen: the nearest whose disc, or a little room around a small one, holds the point. -1: none.</summary>
         public int Under(CameraRig rig, Vector2 at)
         {
+            foreach (ICgPart p in parts)
+                if (p is ICgHits hits && hits.Under(rig, at) is int own && own >= 0) return own;
             var map = new ScreenMap(rig.Cam);
             float best = float.MaxValue;
             int found = -1;

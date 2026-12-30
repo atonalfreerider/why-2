@@ -603,5 +603,11 @@
   {"level": "state", "id": "health", "acts": 0.1, "laws": [["people-by-age", 0.05, 0.45], ["malthus", 0.26, 0.23], ["people-make-ideas", 0.41, 0.19], ["one-complexity", 0.08, 0.16]]},
   {"level": "state", "id": "next-giants", "acts": 0.77, "laws": [["earnings-by-school", 0.03, 0.32], ["power-shares", 0.83, 0.3], ["one-complexity", 0.06, 0.27], ["people-make-ideas", 0.03, 0.22]]},
   {"level": "state", "id": "hands-heads-capital", "acts": 0.84, "laws": [["earnings-by-school", 0.28, 0.63], ["production-growth", 0.35, 0.28], ["malthus", 0.29, 0.19], ["growth-law", 0.03, 0.04]]},
-  {"level": "state", "id": "factories", "acts": 0.84, "laws": [["production-growth", 0.16, 0.46], ["logistic-yeast", 0.06, 0.28], ["power-shares", 0.14, 0.22], ["division-of-labour", 0.28, 0.15]]}
+  {"level": "state", "id": "factories", "acts": 0.84, "laws": [["production-growth", 0.16, 0.46], ["logistic-yeast", 0.06, 0.28], ["power-shares", 0.14, 0.22], ["division-of-labour", 0.28, 0.15]]},
+  {"level": "person", "id": "elite-degree-sorting", "acts": 0.71, "laws": [["costly-signal", 0.22, 0.68], ["signalling", 0.74, 0.45], ["rank-two-ways", 0.01, 0.29], ["reputation", 0.01, 0.08]]},
+  {"level": "person", "id": "ai-thins-credential-moat", "acts": 0.11, "laws": [["task-automation", 0.71, 0.91], ["price-of-thought", 0.04, 0.83], ["supply-demand", 0.07, 0.75], ["signalling", 0.16, 0.74]]},
+  {"level": "person", "id": "metro-mate-market-rent", "acts": 0.9, "laws": [["supply-demand", 0.51, 0.69], ["agent-bargain", 0.05, 0.56], ["mate-reach", 0.1, 0.25], ["debt-spiral", 0.05, 0.22]]},
+  {"level": "person", "id": "fantasy-self-improvement", "acts": 0.89, "laws": [["signalling", 0.19, 0.33], ["agent-owner", 0.11, 0.26], ["adoption-curve", 0.11, 0.11], ["wealth-tail", 0.07, 0.1]]},
+  {"level": "firm", "id": "ad-asymmetry-surveillance", "acts": 0.91, "laws": [["agent-owner", 0.21, 0.49], ["supply-demand", 0.14, 0.24], ["hidden-knowledge", 0.09, 0.14], ["brokers", 0.15, 0.13]]},
+  {"level": "swarm", "id": "agents-erode-ad-asymmetry", "acts": 0.71, "laws": [["task-automation", 0.23, 0.78], ["agent-owner", 0.13, 0.4], ["agent-bargain", 0.13, 0.34], ["choke-point", 0.09, 0.28]]}
  ]}

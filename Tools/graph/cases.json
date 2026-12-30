@@ -1,0 +1,104 @@
+{
+  "note": "Public True-Desire / True-Fear vs Apparent-Story thought-experiment test cases mapped onto the why-2 Graph of Causes. Each case contrasts the publicized/fantasy rationale with the real underlying desire/fear mechanism, links live cause/law/drive nodes in Assets/Resources/Data/graph/graph.json, and flags law gaps for future Book of Laws additions.",
+  "cases": [
+    {
+      "id": "case-01-elite-university-sorting",
+      "title": "Elite University & Advanced Degree Categorization Premium",
+      "levels": ["person", "firm"],
+      "apparent_story": "Families pay hundreds of thousands of dollars for university and advanced degrees to acquire scarce intellectual skills and meritocratic expertise.",
+      "true_desire_fear": {
+        "desire": "Wealthy parents buy a high-status class-sorting credential that places their offspring above the general population (and, for regulated MD/JD degrees, secures a statutory barrier to entry).",
+        "fear": "Fear of downward class mobility, social exclusion, and losing protected professional status—now accelerating as AI legal and analytical systems thin white-collar credential moats."
+      },
+      "graph_causes": [
+        "person:*elite-degree-sorting",
+        "person:*ai-thins-credential-moat",
+        "person:*licences",
+        "person:*schooling"
+      ],
+      "governing_laws": ["signalling", "pay-the-checker", "ladder-of-income", "few-sellers", "entry-cuts-toll"],
+      "drives": ["person:collective", "person:isolation", "person:sex", "person:food", "person:starvation"],
+      "empirical_evidence": [
+        "Chetty, Deming & Friedman (2023, NBER w31492): Top-1% children are 2.2x more likely to attend Ivy-Plus colleges at identical SAT scores.",
+        "Eloundou et al. (2024, Science): ~80% of legal and white-collar knowledge tasks show direct LLM exposure, compressing non-statutory degree rents."
+      ],
+      "law_audit": {
+        "covered_well": ["signalling", "pay-the-checker", "ladder-of-income", "few-sellers", "entry-cuts-toll"],
+        "graph_fix_applied": "Previously person:*schooling pointed only to earnings-by-school (skill premium). Added person:*elite-degree-sorting and person:*ai-thins-credential-moat."
+      }
+    },
+    {
+      "id": "case-02-high-col-metro-mate-market",
+      "title": "Young Graduates Paying Unsustainable High-COL Metro Rents",
+      "levels": ["person", "firm"],
+      "apparent_story": "New graduates move to hyper-expensive metropolitan cores strictly for higher wages, career growth, and cultural vibrancy.",
+      "true_desire_fear": {
+        "desire": "Proximity to dense, high-status social circles and attractive romantic partners (sexual selection and belonging), subsidized by family transfers or debt even when living costs exceed income.",
+        "fear": "Fear of missing out (FOMO), regret of missing out (ROMO), and romantic/social irrelevance—systematically exploited by landlords, luxury bars/restaurants, beauty brands, and social-media feeds."
+      },
+      "graph_causes": [
+        "person:*metro-mate-market-rent",
+        "person:*big-city",
+        "person:*house-price-renters"
+      ],
+      "governing_laws": ["matching-market", "mate-reach", "bateman", "few-sellers", "price-scatter"],
+      "drives": ["person:sex", "person:isolation", "person:childless"],
+      "empirical_evidence": [
+        "Gautier, Svarer & Teulings (2010, Journal of Urban Economics): Singles explicitly pay a 2-3% urban housing rent premium for denser marriage markets and migrate out after pairing."
+      ],
+      "law_audit": {
+        "covered_well": ["matching-market", "mate-reach", "bateman", "few-sellers"],
+        "law_gap_discovered": "hyperbolic-discounting / present-bias (short-term desire overriding long-term compounding savings) is not yet a dedicated law in the Book of Laws.",
+        "graph_fix_applied": "Previously mate-reach had ZERO outgoing links to any human cause and person:*big-city only modelled wages via city-scaling. Added person:*metro-mate-market-rent wiring matching-market + mate-reach + few-sellers."
+      }
+    },
+    {
+      "id": "case-03-fantasy-self-improvement",
+      "title": "Podcasts, Books & Self-Improvement Fantasy Industry",
+      "levels": ["person", "firm"],
+      "apparent_story": "Self-improvement podcasts, books, courses, and memberships sell repeatable, demonstrable transformation in health, wealth, and competence.",
+      "true_desire_fear": {
+        "desire": "Immediate identity relief and vicarious feeling of progress—buying the IDEA of becoming a better person without enduring the sustained pain of practice.",
+        "fear": "Fear of stagnation, irrelevance, and falling behind peers. Firms require only a small visible improving cohort (5-20%) to keep the promise credible while 80%+ remain repeat buyers of the dream."
+      },
+      "graph_causes": [
+        "person:*fantasy-self-improvement"
+      ],
+      "governing_laws": ["price-scatter", "goodhart", "reward-learning"],
+      "drives": ["person:isolation", "person:collective", "person:starvation"],
+      "empirical_evidence": [
+        "DellaVigna & Malmendier (2006, AER): Monthly gym subscribers pay ~70% more per visit than pay-per-use because they purchase future-self aspiration rather than realized attendance.",
+        "MOOC and self-help course completion data consistently shows ~5-15% completion alongside massive repeat purchasing."
+      ],
+      "law_audit": {
+        "covered_well": ["price-scatter", "goodhart"],
+        "law_gap_discovered": "hyperbolic-discounting / present-bias (buying immediate aspiration dopamine while deferring costly effort) and survivorship-tail marketing bias.",
+        "graph_fix_applied": "Added person:*fantasy-self-improvement to model negative net cashflow driven by aspirational identity consumption."
+      }
+    },
+    {
+      "id": "case-04-ad-asymmetry-to-agentic-shift",
+      "title": "Ad-Funded 'Social Connection' Platforms -> Agentic AI Regime Shift",
+      "levels": ["firm", "swarm"],
+      "apparent_story": "Free internet and social platforms exist to connect friends, democratize information, and empower communities.",
+      "true_desire_fear": {
+        "desire": "Competitive survival compels firms to harvest user behavioural telemetry and sell information asymmetries to advertisers exploiting user desires and insecurities—the dominant 15-year internet profit engine.",
+        "fear": "Fear of being replaced by rival platforms or bypassed by a new intermediation layer: agentic AI systems now begin intercepting user intent programmatically, collapsing ad-driven price scatter and relocating internet revenue to agentic execution."
+      },
+      "graph_causes": [
+        "firm:*ad-asymmetry-surveillance",
+        "swarm:*agents-erode-ad-asymmetry"
+      ],
+      "governing_laws": ["two-sided-price", "hidden-knowledge", "critical-middleman", "price-scatter", "entry-cuts-toll"],
+      "drives": ["firm:income", "firm:moat", "firm:replaced", "swarm:truth", "swarm:budget", "swarm:mandate"],
+      "empirical_evidence": [
+        "Acemoglu, Makhdoumi, Malekian & Ozdaglar (2022, AER): Formal economics of data externalities and behavioural targeting rents.",
+        "Brynjolfsson, Li & Raymond (2025, QJE): Empirical evidence of AI intermediation shifting value capture from attention/search tolls to execution."
+      ],
+      "law_audit": {
+        "covered_well": ["two-sided-price", "hidden-knowledge", "critical-middleman", "price-scatter", "entry-cuts-toll"],
+        "graph_fix_applied": "Added firm:*ad-asymmetry-surveillance and swarm:*agents-erode-ad-asymmetry to connect the 15-year ad-tech surveillance rent cycle directly to its agentic-AI disruption."
+      }
+    }
+  ]
+}

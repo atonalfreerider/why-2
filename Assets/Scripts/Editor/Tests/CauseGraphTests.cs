@@ -67,6 +67,15 @@ namespace Why.Tests
                 Assert.IsNotNull(g, $"commercial swarm stream '{stream}' must stand in graph.json");
                 Assert.AreEqual(CgKind.Good, g.Kind);
             }
+
+            foreach (string cause in new[] { "person:*elite-degree-sorting", "person:*ai-thins-credential-moat", "person:*metro-mate-market-rent",
+                "person:*fantasy-self-improvement", "firm:*ad-asymmetry-surveillance", "swarm:*agents-erode-ad-asymmetry" })
+            {
+                CgNode c = book.Of(cause);
+                Assert.IsNotNull(c, $"true-desire/fear case cause '{cause}' must stand in graph.json");
+                Assert.AreEqual(CgKind.Cause, c.Kind);
+                Assert.Greater(c.Below.Length, 0, $"cause '{cause}' must connect to drives and laws");
+            }
         }
 
         [Test]

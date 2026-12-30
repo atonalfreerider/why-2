@@ -131,7 +131,13 @@ namespace Why.CauseGraph
             }
 
             if (q.throat.Length > 0) p.Text(Plain(q.throat));
-            if (q.cannot_make.Length > 0) p.Text("<b>What no swarm can make for itself: " + Plain(q.cannot_make) + "</b>");
+            if (q.cannot_make.Length > 0)
+            {
+                p.Gaps(2);
+                p.Small("What no swarm can make for itself");
+                p.Text(Plain(q.cannot_make));
+            }
+
             foreach (CgShare s in q.pushed_by)
             {
                 CgNode drive = book.Of(s.drive);

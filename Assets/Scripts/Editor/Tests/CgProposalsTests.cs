@@ -172,9 +172,12 @@ namespace Why.Tests
                 {
                     Assert.AreEqual(i + 1, rows[i].Rank);
                     Assert.IsNotEmpty(rows[i].Stream);
+                    // (the examples are counted anew now and then: the number is read, not written here)
+                    CgTries tries = CgProposals.Of(book.nodes[rows[i].Node]).tries;
+                    Assert.AreEqual(tries != null && tries.Good ? (100 - tries.year[0]) / 100f : -1, rows[i].Share, 0.001f);
                 }
 
-                Assert.AreEqual(0.44f, rows[0].Share, 0.001f);
+                Assert.That(rows[0].Share, Is.GreaterThan(0).And.LessThan(1));
                 Assert.AreEqual("12 in this landscape", CgScreenList.Under(12, false));
                 Assert.AreEqual("Examples, made up", CgScreenList.Under(3, true));
                 Assert.AreEqual("1 proposal \u203A", CgScreenList.Line(1));
@@ -214,6 +217,16 @@ namespace Why.Tests
             {
                 Left();
             }
+        }
+
+        [Test]
+        public void AnAnswerWithListsInItIsToldInWords()
+        {
+            var all = CgFace.Fields("{\"days\":3,\"found\":[{\"store\":\"search_index\",\"people\":3}],\"clean\":[\"copy\",\"memory\"],\"sealed\":true,\"price\":null}");
+            var told = new List<string>();
+            foreach ((string name, string value) in all) told.Add(name + "=" + value);
+            Assert.AreEqual("days=3|found=store search_index, people 3|clean=copy, memory|sealed=yes|price=none", string.Join("|", told));
+            Assert.AreEqual("no object", CgFace.Fields("no object")[0].value);
         }
 
         [Test]

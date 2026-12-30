@@ -150,10 +150,10 @@ namespace Why.CauseGraph
             float most = drives.Length > 0 ? drives.Max(l => l.part) : 1;
             var fears = drives.Where(l => l.sign < 0).OrderByDescending(l => l.part).ToArray();
             var wants = drives.Where(l => l.sign >= 0).OrderByDescending(l => l.part).ToArray();
-            // the two ends of its line, where they say more than the heading and the first row do; a column without one keeps its place
+            // the two ends of its line, where they say more than the heading and the rows do; a column without one keeps its place
             bool person = n.id == "person";
             string End(string words, CgLink[] rows) =>
-                person || rows.Length > 0 && string.Equals(words, p.Book.nodes[rows[0].A].name, StringComparison.OrdinalIgnoreCase) ? null : words;
+                person || rows.Any(l => string.Equals(words, p.Book.nodes[l.A].name, StringComparison.OrdinalIgnoreCase)) ? null : words;
             string left = End(n.left, fears), right = End(n.right, wants);
             if (left != null || right != null) (left, right) = (left ?? "\u00A0", right ?? "\u00A0");
             p.Columns(c => Drives(c, person ? "Fears" : "It fears", left, fears, most, true), c => Drives(c, person ? "Wants" : "It wants", right, wants, most, false));

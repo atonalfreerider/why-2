@@ -54,7 +54,7 @@ namespace Why.CauseGraph
             try
             {
                 foreach (JProperty p in JObject.Parse(json).Properties())
-                    found.Add((p.Name, p.Value is JValue v ? Convert.ToString(v.Value, System.Globalization.CultureInfo.InvariantCulture) : p.Value.ToString(Formatting.None)));
+                    found.Add((p.Name, Words(p.Value)));
             }
             catch (JsonException)
             {
@@ -62,6 +62,25 @@ namespace Why.CauseGraph
             }
 
             return found;
+        }
+
+        /// <summary>A value in words: lists and objects inside an answer without brackets.</summary>
+        static string Words(JToken value)
+        {
+            var parts = new List<string>();
+            switch (value)
+            {
+                case JArray many:
+                    foreach (JToken one in many) parts.Add(Words(one));
+                    return string.Join(", ", parts);
+                case JObject inner:
+                    foreach (JProperty p in inner.Properties()) parts.Add(p.Name.Replace('_', ' ') + " " + Words(p.Value));
+                    return string.Join(", ", parts);
+                default:
+                    if (value.Type == JTokenType.Null) return "none";
+                    if (value.Type == JTokenType.Boolean) return (bool)value ? "yes" : "no";
+                    return Convert.ToString(((JValue)value).Value, System.Globalization.CultureInfo.InvariantCulture);
+            }
         }
     }
 

@@ -124,6 +124,14 @@ def page(book):
 
     strip = lambda t: "<span class=strip>" + "".join(f"<i class='{c}' style='flex:{v}'></i>" for c, v in zip(("a", "b", "c", "d"), t)) + "</span>"
     dots = lambda t: "<div class=hundred>" + "".join(f"<i class='{c}'></i>" * v for c, v in zip(("a", "b", "c", "d"), t)) + "</div><small>" + ", ".join(f"{v} {w}" for v, w in zip(t, ("nothing", "a little", "some", "a living"))) + "</small>"
+    def words(v):
+        # lists and objects inside an answer in words, not in brackets
+        if isinstance(v, list):
+            return ", ".join(words(x) for x in v)
+        if isinstance(v, dict):
+            return ", ".join(f"{k.replace('_', ' ')} {words(x)}" for k, x in v.items())
+        return v if isinstance(v, str) else {True: "yes", False: "no", None: "none"}[v] if v is None or isinstance(v, bool) else str(v)
+
     def fields(head, text):
         if not text:
             return ""
@@ -132,7 +140,7 @@ def page(book):
         except ValueError:
             some = {"": text}
         some = some if isinstance(some, dict) else {"": text}
-        return f"<small>{head}</small><dl>" + "".join(f"<dt>{e(k.replace('_', ' '))}</dt><dd>{e(v if isinstance(v, str) else json.dumps(v, ensure_ascii=False))}</dd>" for k, v in some.items()) + "</dl>"
+        return f"<small>{head}</small><dl>" + "".join(f"<dt>{e(k.replace('_', ' '))}</dt><dd>{e(words(v))}</dd>" for k, v in some.items()) + "</dl>"
 
     parts(book.get("before"))
     out.append("<h2 id='c-list'>The proposals</h2><div class=scroll><table><tr><th></th><th>Proposal</th><th>Stream</th><th>Price</th><th>Of 100 such tries, after a year</th></tr>")

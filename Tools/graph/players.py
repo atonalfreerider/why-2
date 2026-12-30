@@ -104,7 +104,7 @@ PLAYERS = {
     "state": {
         "name": "A state",
         "says": "It wants peace, riches and growth. It fears its own people and other states.",
-        "left": "Overthrow", "right": "Stability and growth",
+        "left": "Losing power", "right": "Stability and growth",
         "moment": "cities",
         "weights_how": "Judged from how 3,025 leaders and 223 regimes ended and from what states spend.",
         "pairs": [

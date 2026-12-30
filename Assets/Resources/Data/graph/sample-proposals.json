@@ -1,0 +1,61 @@
+{
+  "note": "Made-up proposals for a made-up person, Alex Mercer. Each is an example, not advice.",
+  "proposals": [
+    {
+      "id": "record-of-sellers", "name": "Record of who delivers", "stream": "reputation", "rank": 1,
+      "line": "An example: a public record of which sellers to agents delivered what they sold.",
+      "throat": "A swarm cannot see whom it pays. A record only grows where many purchases pass the same place.",
+      "pushed_by": [ { "drive": "swarm:poisoned", "share": 60 }, { "drive": "swarm:truth", "share": 40 } ],
+      "sells": "A score for a seller, with the purchases behind it",
+      "buyer": "Teams whose agents pay for answers and tools",
+      "price": "$0.002 a question",
+      "found_by": "A list that agent kits read before they pay",
+      "run_by_swarm": "Agents buy small test goods, check them and write the record",
+      "holds": "The history of past purchases, which a newcomer does not have",
+      "killed_by": "A large payment firm shows the same score for nothing",
+      "law": "A good name earns a premium",
+      "start_cost": "$600 and five weeks of evenings",
+      "first_30_days": [ "Pick 20 sellers agents already pay", "Buy from each every day and check the answer", "Publish the record", "Ask three teams to read it before paying" ],
+      "income": { "low": 0, "middle": 9000, "high": 80000, "why": "Few teams pay for this yet." },
+      "cheap_test": "Show a week of the record to ten teams. Go on if two ask to have it by machine.",
+      "marks": [ { "name": "Need", "of100": 75 }, { "name": "Room", "of100": 60 }, { "name": "Fit for Alex", "of100": 55 } ],
+      "sources": [ { "name": "TRM Labs, who is actually paying", "url": "https://www.trmlabs.com/trm-tech-blog/whos-actually-paying-measuring-ai-agent-payments-onchain" } ]
+    },
+    {
+      "id": "second-look", "name": "A second look", "stream": "checking", "rank": 2,
+      "line": "An example: a paid check of an agent's work before it is sent.",
+      "throat": "Who did the work cannot be the one who checks it.",
+      "pushed_by": [ { "drive": "swarm:poisoned", "share": 50 }, { "drive": "swarm:truth", "share": 50 } ],
+      "sells": "A pass or a fail with the reason",
+      "buyer": "Small firms whose agents write to their customers",
+      "price": "$49 a month",
+      "found_by": "Written examples of mistakes it caught",
+      "run_by_swarm": "One agent checks, a second samples the checker",
+      "holds": "A growing set of real mistakes to test against",
+      "killed_by": "The makers of models check their own work well enough",
+      "law": "Who pays the checker decides what the check is worth",
+      "start_cost": "$300 and three weeks",
+      "first_30_days": [ "Collect 100 real mistakes", "Build the check", "Run it free for two firms", "Count what it caught" ],
+      "income": { "low": 0, "middle": 14000, "high": 60000, "why": "Many free checks exist." },
+      "cheap_test": "Check one firm's last 200 messages by hand and show what was wrong.",
+      "marks": [ { "name": "Need", "of100": 70 }, { "name": "Room", "of100": 35 }, { "name": "Fit for Alex", "of100": 70 } ],
+      "sources": [ { "name": "Measuring Agents in Production", "url": "https://arxiv.org/html/2512.04123v3" } ]
+    },
+    {
+      "id": "deposit-promise", "name": "Promise with a deposit", "stream": "reputation", "rank": 3,
+      "line": "An example: a seller lays down money that the buyer gets if the answer was wrong.",
+      "throat": "A promise counts where breaking it costs something.",
+      "pushed_by": [ { "drive": "swarm:poisoned", "share": 100 } ],
+      "sells": "Holding the deposit and judging the claim",
+      "buyer": "New sellers who have no good name yet",
+      "price": "3 in 100 of the deposit a year",
+      "holds": "Trust in the judge",
+      "killed_by": "Disputes cost more than the goods",
+      "start_cost": "$2,000, most of it for a lawyer",
+      "first_30_days": [ "Ask ten new sellers whether they would lay money down", "Settle claims by hand" ],
+      "income": { "low": 0, "middle": 4000, "high": 40000 },
+      "cheap_test": "Five sellers put down $50 each.",
+      "marks": [ { "name": "Need", "of100": 50 }, { "name": "Room", "of100": 55 } ]
+    }
+  ]
+}

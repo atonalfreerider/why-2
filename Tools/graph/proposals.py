@@ -125,11 +125,11 @@ def page(book):
     strip = lambda t: "<span class=strip>" + "".join(f"<i class='{c}' style='flex:{v}'></i>" for c, v in zip(("a", "b", "c", "d"), t)) + "</span>"
     dots = lambda t: "<div class=hundred>" + "".join(f"<i class='{c}'></i>" * v for c, v in zip(("a", "b", "c", "d"), t)) + "</div><small>" + ", ".join(f"{v} {w}" for v, w in zip(t, ("nothing", "a little", "some", "a living"))) + "</small>"
     def words(v):
-        # lists and objects inside an answer in words, not in brackets
+        # lists and objects inside an answer in words, not in brackets; an empty one says so
         if isinstance(v, list):
-            return ", ".join(words(x) for x in v)
+            return ", ".join(words(x) for x in v) or "none"
         if isinstance(v, dict):
-            return ", ".join(f"{k.replace('_', ' ')} {words(x)}" for k, x in v.items())
+            return ", ".join(f"{k.replace('_', ' ')} {words(x)}" for k, x in v.items()) or "none"
         return v if isinstance(v, str) else {True: "yes", False: "no", None: "none"}[v] if v is None or isinstance(v, bool) else str(v)
 
     def fields(head, text):

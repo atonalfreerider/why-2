@@ -222,10 +222,10 @@ namespace Why.Tests
         [Test]
         public void AnAnswerWithListsInItIsToldInWords()
         {
-            var all = CgFace.Fields("{\"days\":3,\"found\":[{\"store\":\"search_index\",\"people\":3}],\"clean\":[\"copy\",\"memory\"],\"sealed\":true,\"price\":null}");
+            var all = CgFace.Fields("{\"days\":3,\"found\":[{\"store\":\"search_index\",\"people\":3}],\"clean\":[\"copy\",\"memory\"],\"sealed\":true,\"price\":null,\"missing\":[]}");
             var told = new List<string>();
             foreach ((string name, string value) in all) told.Add(name + "=" + value);
-            Assert.AreEqual("days=3|found=store search_index, people 3|clean=copy, memory|sealed=yes|price=none", string.Join("|", told));
+            Assert.AreEqual("days=3|found=store search_index, people 3|clean=copy, memory|sealed=yes|price=none|missing=none", string.Join("|", told));
             Assert.AreEqual("no object", CgFace.Fields("no object")[0].value);
         }
 

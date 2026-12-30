@@ -64,7 +64,7 @@ namespace Why.CauseGraph
             return found;
         }
 
-        /// <summary>A value in words: lists and objects inside an answer without brackets.</summary>
+        /// <summary>A value in words: lists and objects inside an answer without brackets, an empty one as "none".</summary>
         static string Words(JToken value)
         {
             var parts = new List<string>();
@@ -72,15 +72,17 @@ namespace Why.CauseGraph
             {
                 case JArray many:
                     foreach (JToken one in many) parts.Add(Words(one));
-                    return string.Join(", ", parts);
+                    break;
                 case JObject inner:
                     foreach (JProperty p in inner.Properties()) parts.Add(p.Name.Replace('_', ' ') + " " + Words(p.Value));
-                    return string.Join(", ", parts);
+                    break;
                 default:
                     if (value.Type == JTokenType.Null) return "none";
                     if (value.Type == JTokenType.Boolean) return (bool)value ? "yes" : "no";
                     return Convert.ToString(((JValue)value).Value, System.Globalization.CultureInfo.InvariantCulture);
             }
+
+            return parts.Count == 0 ? "none" : string.Join(", ", parts);
         }
     }
 

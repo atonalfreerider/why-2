@@ -596,15 +596,24 @@ namespace Why.CauseGraph
             {
                 CgNode n = book.nodes[node];
                 bool ring = n.Kind == CgKind.Proposal;
-                // a name stands on one side of what it names, and gives way only further out on that side
+                // a proposal's name stands on one side of its ring, and gives way only further out on that side; a good's name stands right where its
+                // stream ends, a long one in two lines, so that it does not reach under the next stream
                 Vector2 way = ring ? Aside(node) : (Vector2)Way(node);
-                bool level = Mathf.Abs(way.x) > 0.45f;
+                bool level = Mathf.Abs(way.x) > (ring ? 0.45f : 0.86f);
+                string text = n.name.Replace("<", "‹");
+                Vector2 beyond = default;
+                if (!ring && !level)
+                {
+                    text = CgNames.TwoLines(text, 15);
+                    beyond = way * (0.5f * LetterPx * Longest(text) * Mathf.Abs(way.x) + (text.IndexOf('\n') >= 0 ? 16 : 8) * Mathf.Abs(way.y));
+                }
+
                 var s = new LabelSpec
                 {
-                    Text = n.name.Replace("<", "‹"), Fixed = true, Data = Where(node), SizePx = 14, Priority = priority,
+                    Text = text, Fixed = true, Data = Where(node), SizePx = 14, Priority = priority, PixelOffset = beyond,
                     Align = !level ? TextAlignmentOptions.Center : way.x > 0 ? TextAlignmentOptions.Left : TextAlignmentOptions.Right,
                     Color = colour, OnTop = true,
-                    Fallbacks = !level ? new[] { way * 18, way * 36, way * 54 }
+                    Fallbacks = !level ? new[] { beyond + way * 18, beyond + way * 36, beyond + way * 54 }
                         : ring ? new[] { way * 26, way * 26 + new Vector2(0, -18), way * 26 + new Vector2(0, 18), way * 60 }
                         // where the card or the edge takes all room further out: back under or over those who sell
                         : new[] { way * 26, way * 60, new Vector2(-way.x * 90, -124), new Vector2(-way.x * 90, 124) },
@@ -612,6 +621,16 @@ namespace Why.CauseGraph
                 };
                 names[s] = node;
             }
+        }
+
+        /// <summary>About the breadth of a letter of these names (px at 1080p).</summary>
+        const float LetterPx = 7f;
+
+        static int Longest(string text)
+        {
+            int most = 0;
+            foreach (string line in text.Split('\n')) most = Mathf.Max(most, line.Length);
+            return most;
         }
 
         /// <summary>The good of a good or of a proposal.</summary>

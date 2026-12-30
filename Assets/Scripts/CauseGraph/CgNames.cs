@@ -37,7 +37,6 @@ namespace Why.CauseGraph
         /// <summary>A player by name stands among its like: its line may be this long, and it may pass over stones smaller than this (px at 1080p).</summary>
         const float LongestLeadNamed = 210, Passed = 6;
 
-
         /// <summary>A stone this near a far-off name (px at 1080p) must be of the same colour as the name's own, or the name seems to be its.</summary>
         const float Company = 40;
 
@@ -316,9 +315,9 @@ namespace Why.CauseGraph
         static float EmOf(LawFormula f) => Mathf.Min(EmLarge, EquationWide * LawFormula.Letter / Mathf.Max(1, f.w));
 
         /// <summary>A long name broken at the space nearest its middle.</summary>
-        static string TwoLines(string text)
+        internal static string TwoLines(string text, int from = 20)
         {
-            if (text.Length < 20 || text.IndexOf('<') >= 0) return text;
+            if (text.Length < from || text.IndexOf('<') >= 0) return text;
             int at = -1;
             for (int i = 0; i < text.Length; i++)
                 if (text[i] == ' ' && (at < 0 || Mathf.Abs(2 * i - text.Length) < Mathf.Abs(2 * at - text.Length))) at = i;
@@ -467,8 +466,9 @@ namespace Why.CauseGraph
                         Try(place, p, disc, aside, middle, wide, high, with ? wideEq : 0, with ? highEq : 0, under, k, out name, out eq, out align);
                         if (!Free(name, w, h, k, e.node, least) || with && !Free(eq, w, h, k, e.node, least)) continue;
                         if (place >= LedFrom && !Leads(p, name, aside, e.node, k)) continue;
-                        // (each place later in the list is a little worse than the one before)
-                        int crossed = Crossed(name) + place + (under ? 1 : 0) - (place == e.place && under == e.under ? 6 : 0);
+                        // (each place later in the list is a little worse than the one before; the cloud of the players by name has its room for
+                        // names under the stones)
+                        int crossed = Crossed(name) + (e.chain != 0 && place == UnderPlace ? -1 : place) + (under ? 1 : 0) - (place == e.place && under == e.under ? 6 : 0);
                         if (crossed >= fewest) continue;
                         (best, fewest, bestUnder) = (place, crossed, under);
                     }
@@ -543,7 +543,7 @@ namespace Why.CauseGraph
         /// The first eight places stand by the stone, the last two of them a little out, with a line back to it as all after them; those are
         /// farther off.
         /// </summary>
-        const int Places = 24, NearPlaces = 8, LedFrom = 6;
+        const int Places = 24, NearPlaces = 8, LedFrom = 6, UnderPlace = 5;
 
         /// <summary>For a player by name after those: so many ways all round, so many times farther out.</summary>
         const int Round = 16, Rings = 5;
@@ -555,7 +555,7 @@ namespace Why.CauseGraph
         static void Try(int place, Vector3 p, float disc, float aside, float middle, float wide, float high, float wideEq, float highEq, bool under,
             float k, out Rect name, out Rect eq, out TextAlignmentOptions align)
         {
-            float side = p.x >= middle ? 1 : -1, gap = aside + 8 * k, over = disc + 8 * k, y = p.y, block = high + (highEq > 0 ? highEq + 3 * k : 0), x;
+            float side = p.x >= middle ? 1 : -1, gap = aside + 8 * k, over = disc + (place == UnderPlace ? 3 : 8) * k, y = p.y, block = high + (highEq > 0 ? highEq + 3 * k : 0), x;
             align = TextAlignmentOptions.Left;
             switch (place)
             {
@@ -564,7 +564,7 @@ namespace Why.CauseGraph
                 case 2: y -= Mathf.Max(0.7f * disc, block); break;
                 case 3: side = -side; break;
                 case 4: side = 0; y = p.y + over + 0.5f * high; break;
-                case 5: side = 0; y = p.y - over - block + 0.5f * high; break;
+                case UnderPlace: side = 0; y = p.y - over - block + 0.5f * high; break;
                 case 6: gap += 34 * k; break;
                 case 7: side = -side; gap += 34 * k; break;
                 case int c when c >= 20:

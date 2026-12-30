@@ -199,22 +199,47 @@ def carried(nodes, links):
 HEAD = {"firm": 0.5 * 1.35 / 0.8, "state": 0.5 * 1.75 / 0.8}
 
 
+#: So many players are named while "By name" is open (CgNames says as many), and what their names take there, in units of the graph: the breadth
+#: of a letter and the height of a line with the gap over it, at the distance from which the open group is seen.
+SAID = {"wide": {"firm": 12, "state": 8}, "tall": {"firm": 6, "state": 4}}
+LETTER = {"wide": (0.064, 0.19), "tall": (0.084, 0.24)}
+
+
 def cloud(rows, shape, level, head, when):
     """The players by name as a cloud over their kind: from left to right how fast they grow (as large as before stands left of the head, for most grow), the
-    largest lowest. Whoever finds the place taken settles as near to it as there is room. The head is an upright oval none of them may touch."""
-    broad = {"wide": {"firm": 3.4, "state": 2.6}, "tall": {"firm": 2.0, "state": 1.7}}[shape][level]
-    dx, dy = np.meshgrid(np.arange(-1.5, 1.51, 0.03), np.arange(0, 3.01, 0.03))
+    largest lowest. Whoever finds the place taken settles as near to it as there is room. The head is an upright oval none of them may touch, and under each
+    of the largest there is room for its name."""
+    broad = {"wide": {"firm": 3.6, "state": 2.9}, "tall": {"firm": 2.1, "state": 1.8}}[shape][level]
+    dx, dy = np.meshgrid(np.arange(-1.8, 1.81, 0.03), np.arange(0, 3.61, 0.03))
     cost = (1.5 * dx) ** 2 + dy ** 2
     tall = HEAD[level]
     out, taken = {}, []
+
+    def clear(x, y, more):
+        return (x / (0.80 * tall + more)) ** 2 + (y / (tall + more + 0.06)) ** 2 > 1
+
     for k, r in enumerate(sorted(rows, key=lambda r: -r["when"][when]["sold"])):
         size = r["sizes"][when]
+        named_ = k < SAID[shape][level]
+        half, line = (0.5 * LETTER[shape][0] * len(r["name"]) + 0.03, LETTER[shape][1]) if named_ else (0, 0)
         x, y = (named.along(level, r["when"][when]["growth"]) - 0.35) * broad + dx, 0.62 + size + dy
-        free = (x / (0.80 * tall + size)) ** 2 + (y / (tall + size + 0.06)) ** 2 > 1
-        for a, b, s in taken:
-            free &= (x - a) ** 2 + (y - b) ** 2 > ((size + s) * 1.15 + 0.03) ** 2
+        free = clear(x, y, size)
+        if named_:
+            for side in (-half, 0, half):
+                free &= clear(x + side, y - size - line, 0)
+        for a, b, s, h, l in taken:
+            # stone from stone; the name of either from the stone of the other; name from name
+            free &= (x - a) ** 2 + (y - b) ** 2 > ((size + s) * 1.12 + 0.03) ** 2
+            if h:
+                gx, gy = np.abs(x - a) - h, np.abs(y - (b - s - 0.5 * l)) - 0.5 * l
+                free &= np.maximum(gx, 0) ** 2 + np.maximum(gy, 0) ** 2 > (size + 0.02) ** 2
+            if named_:
+                gx, gy = np.abs(x - a) - half, np.abs(y - size - 0.5 * line - b) - 0.5 * line
+                free &= np.maximum(gx, 0) ** 2 + np.maximum(gy, 0) ** 2 > (s + 0.02) ** 2
+            if h and named_:
+                free &= (np.abs(x - a) > half + h + 0.05) | (np.abs(y - size - 0.5 * line - (b - s - 0.5 * l)) > 0.5 * (line + l) + 0.02)
         best = np.unravel_index(np.where(free, cost, np.inf).argmin(), cost.shape)
-        taken.append((x[best], y[best], size))
+        taken.append((x[best], y[best], size, half, line))
         out[r["id"]] = (head[0] + x[best], head[1] + y[best], head[2] + 0.18 * math.sin(2.4 * k))
     return out
 

@@ -93,7 +93,7 @@ namespace Why.CauseGraph
         {
             bool open = CgState.Chosen >= 0, named = CgScreenFoot.Named();
             CgLayer.Room = new Vector4(0.04f, open ? (CgScreenCard.Wide + 2 * HudKit.Margin) / UiFactory.LandscapeReference.x : 0.04f, named ? 0.16f : 0.11f, 0.11f);
-            CgLayer.RoomTall = new Vector4(0.05f, 0.05f, open ? CgScreenCard.SheetShare + 0.04f : named ? 0.27f : 0.20f, 0.23f);
+            CgLayer.RoomTall = new Vector4(0.05f, 0.05f, open ? CgScreenCard.SheetShare + 0.04f : named ? 0.27f : 0.20f, named ? 0.26f : 0.23f);
         }
 
         // ------------------------------------------------------------------ words for pictures
@@ -128,7 +128,7 @@ namespace Why.CauseGraph
 
             bool portrait = ScreenLayout.IsPortrait;
             int chosen = CgState.Chosen;
-            bool showCard = chosen >= 0 && on && !quiet && !cardHidden && LawDesk.Shown == null;
+            bool showCard = chosen >= 0 && on && !quiet && !cardHidden && LawDesk.Shown == null && !Hud.SheetUp;
             bool switchShown = !quiet && home && !(portrait && showCard);
             footShown = on && !quiet && CgState.Blend > 0.75f && !(portrait && showCard);
             across.Fade.Show(switchShown);

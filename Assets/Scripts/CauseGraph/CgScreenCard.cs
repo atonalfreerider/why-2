@@ -85,7 +85,7 @@ namespace Why.CauseGraph
                     Button b = HudKit.Button(foot, "Button", words, 14.5f, () => act());
                     // dark enough for white words; brighter while what it did stands
                     var ground = (Image)b.targetGraphic;
-                    ground.color = on ? new Color(0.20f, 0.24f, 0.34f, 1) : new Color(0.075f, 0.085f, 0.125f, 1);
+                    ground.color = on ? new Color(0.20f, 0.24f, 0.34f, 1) : new Color(0.12f, 0.14f, 0.21f, 1);
                     ColorBlock tint = b.colors;
                     tint.colorMultiplier = 1;
                     tint.highlightedColor = new Color(1.5f, 1.5f, 1.5f, 1);

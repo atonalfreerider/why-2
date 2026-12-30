@@ -99,6 +99,10 @@ own moment on the clock; then it goes to its place among the others. Clock and g
 
 ![Streams: what swarms buy, and how narrow the place is where they get it](Docs/images/graph-streams.jpg)
 
+| ![Half way between clock and graph](Docs/images/graph-stair.jpg) | ![A person with ten drives](Docs/images/graph-person.jpg) | ![The graph without entropy](Docs/images/graph-without.jpg) |
+| --- | --- | --- |
+| Half way: every law over the moment on the clock at which it began to rule. | A person: five fears at the left, five wants at the right, and all they stand on. | "Without it": entropy is taken away, and 217 laws have nothing to stand on. |
+
 It shows ways and foretells nothing: on 71 shocks of the past its links named the direction no better than knowing whether the news was good or bad. What it
 adds up to: [THEORY-5.md](Docs/theory/THEORY-5.md). The data and how they were judged: [Tools/graph](Tools/graph/README.md).
 

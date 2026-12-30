@@ -68,6 +68,13 @@ namespace Why.Tests
                 Assert.AreEqual(CgKind.Good, g.Kind);
             }
 
+            foreach (string id in new[] { "synapse-wiring", "present-bias", "gossip-ostracism", "male-reproductive-skew", "story-shield", "tail-overweight" })
+            {
+                CgNode n = book.Of(id);
+                Assert.IsNotNull(n, $"behavioural/evolutionary law '{id}' must stand in graph.json");
+                Assert.Greater(n.Below.Length, 0, $"law '{id}' must stand on lower laws");
+            }
+
             foreach (string cause in new[] { "person:*elite-degree-sorting", "person:*ai-thins-credential-moat", "person:*metro-mate-market-rent",
                 "person:*fantasy-self-improvement", "firm:*ad-asymmetry-surveillance", "swarm:*agents-erode-ad-asymmetry",
                 "person:*luxury-peer-status-signalling", "person:*longevity-youth-fear-spending", "firm:*consulting-diligence-shield",

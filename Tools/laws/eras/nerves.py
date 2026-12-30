@@ -481,3 +481,45 @@ def what_is_left():
                 line=[(t, saved(t)) for t in logspace(10, 50000, 40)],
                 points=list(zip(INTERVALS, [0.472, 0.373, 0.276, 0.317, 0.230, 0.168, 0.041])),
                 source="Murre and Dros 2015, table 3 (subject Dros)")
+
+
+# ---------------------------------------------------------------- doubled brain wiring (SRGAP2C)
+
+@law("synapse-wiring")
+def srgap2c_density(ancestral=1.0, factor=2.0):
+    """Human-specific SRGAP2C duplication slows spine maturation and roughly doubles cortical dendritic spine density."""
+    return ancestral * factor
+
+
+@check("synapse-wiring")
+def mouse_srgap2c_spines():
+    return srgap2c_density(ancestral=1.0, factor=2.0)
+
+
+@curve("synapse-wiring", turn=dict(name="synaptic wiring multiplier", unit="times", values=(1.0, 1.5, 2.0, 2.5, 3.0), start=2.0,
+                                   tell=lambda f: ("childhood wiring maturation stretch", f, "times")))
+def wiring_tradeoff(f=2.0):
+    return dict(x="ancestral spine density", xunit="spines per um", y="human spine density", yunit="spines per um",
+                line=[(a, srgap2c_density(a, f)) for a in linspace(0.5, 2.5, 21)],
+                points=[(1.0, 1.85)], source="Charrier and others 2012, Cell: mouse cortical neurons expressing human SRGAP2C")
+
+
+# ---------------------------------------------------------------- present bias (hyperbolic discounting)
+
+@law("present-bias")
+def hyperbolic_value(amount, delay_days, k=0.016):
+    """Mazur (1987) hyperbolic discounting: subjective present value V(D) = A / (1 + k D)."""
+    return amount / (1.0 + k * delay_days)
+
+
+@check("present-bias")
+def fifty_dollars_thirty_days():
+    return hyperbolic_value(amount=50.0, delay_days=30.0, k=0.016)
+
+
+@curve("present-bias", turn=dict(name="impatience rate k", unit="per day", values=(0.004, 0.008, 0.016, 0.032, 0.064), start=0.016,
+                                 tell=lambda k: ("value today of $50 in 30 days", hyperbolic_value(50.0, 30.0, k), "dollars")))
+def discount_curve(k=0.016):
+    return dict(x="delay before reward arrives", xunit="days", y="present value of $50", yunit="dollars",
+                line=[(d, hyperbolic_value(50.0, d, k)) for d in linspace(0.0, 180.0, 37)],
+                points=[(30.0, 34.0)], source="Kirby 1997, JEP: General (median adult hyperbolic rate k = 0.016/day)")

@@ -1,1434 +1,1617 @@
 {
- "era": "nerves",
- "left_out": {},
- "laws": [
-  {
-   "id": "nerve-speed",
-   "name": "How fast a nerve pulse runs",
-   "title": "The Hodgkin and Huxley equations of the nerve pulse",
-   "words": [
-    "action potential",
-    "neurons",
-    "axons",
-    "ion channels",
-    "nerve signal",
-    "nervous system",
-    "squid",
-    "spikes"
-   ],
-   "who": "Hodgkin and Huxley 1952",
-   "forms": [
-    "spread"
-   ],
-   "grade": "rule",
-   "why_grade": "Channels measured with the voltage held still foretold a travelling pulse of 18.8 m/s against 21.2 m/s on the nerve, 11 of 100 short. A 2004 study says error and variation cannot explain it, but too short a piece of nerve might.",
-   "tex": "C \\frac{\\partial V}{\\partial t} = \\frac{a}{2 R_i} \\frac{\\partial^2 V}{\\partial x^2} - \\sum_k g_k (V - E_k)",
-   "line": "C ∂V/∂t = (a/2Rᵢ) ∂²V/∂x² − Σ g (V − E)",
-   "says": "A pulse is charged atoms rushing through gates, patch setting off patch, at a speed one can work out.",
-   "symbols": [
-    [
-     "V",
-     "voltage across the wall",
-     "V"
-    ],
-    [
-     "t",
-     "time",
-     "s"
-    ],
-    [
-     "x",
-     "distance along the fibre",
-     "m"
-    ],
-    [
-     "C",
-     "charge the wall holds per volt and area",
-     "F/m²"
-    ],
-    [
-     "a",
-     "radius of the fibre",
-     "m"
-    ],
-    [
-     "R_i",
-     "resistance of the inside",
-     "Ω m"
-    ],
-    [
-     "g_k",
-     "how open the gates for salt k are",
-     "S/m²"
-    ],
-    [
-     "E_k",
-     "voltage at which salt k stops flowing",
-     "V"
-    ]
-   ],
-   "starts": {
-    "years_ago": 600000000
-   },
-   "still": true,
-   "foretells": "Whether a fibre carries a pulse, how fast, and what warmth, a drug or a broken gate will do to it.",
-   "sees": {
-    "how_far": "milliseconds: one pulse and its recovery",
-    "what_ends_it": "not enough known: every kind of cell has its own set of gates, which must be measured first"
-   },
-   "holds": "Bare fibres whose gates have been measured; with more kinds of gates also heart and brain cells.",
-   "breaks": "Single gates open by chance, so very thin fibres fire or fail at random; myelin needs a different geometry; very warm nerves stop.",
-   "needs": [
-    "nernst"
-   ],
-   "hands_on": [
-    "speed-diameter",
-    "choice-time",
-    "pursuit"
-   ],
-   "check": {
-    "question": "How fast does the pulse run along a squid's giant nerve fibre at 18.5 °C?",
-    "measured": 21.2,
-    "error": 0,
-    "unit": "m/s",
-    "basis": "measured",
-    "fitted": false,
-    "source": "Hodgkin and Huxley 1952, J Physiol 117:500, page 528: the velocity found in the same fibre",
-    "url": "https://www.its.caltech.edu/~jkenny/nb250c/papers/Hodgkin-1952e.pdf",
-    "read": "2026-12-27",
-    "note": "Radius 238 µm, 35.4 ohm cm, 18.5 °C and the wall's charge per volt were measured on that same fibre (page 528). The authors got 18.8 m/s by hand, Lindsay and others 18.76. No error is given for the 21.2."
-   },
-   "sources": [
+  "era": "nerves",
+  "left_out": {},
+  "laws": [
     {
-     "what": "the law",
-     "source": "Hodgkin and Huxley 1952, J Physiol 117:500 (also PMC1392413)",
-     "url": "https://www.its.caltech.edu/~jkenny/nb250c/papers/Hodgkin-1952e.pdf"
+      "id": "nerve-speed",
+      "name": "How fast a nerve pulse runs",
+      "title": "The Hodgkin and Huxley equations of the nerve pulse",
+      "words": [
+        "action potential",
+        "neurons",
+        "axons",
+        "ion channels",
+        "nerve signal",
+        "nervous system",
+        "squid",
+        "spikes"
+      ],
+      "who": "Hodgkin and Huxley 1952",
+      "forms": [
+        "spread"
+      ],
+      "grade": "rule",
+      "why_grade": "Channels measured with the voltage held still foretold a travelling pulse of 18.8 m/s against 21.2 m/s on the nerve, 11 of 100 short. A 2004 study says error and variation cannot explain it, but too short a piece of nerve might.",
+      "tex": "C \\frac{\\partial V}{\\partial t} = \\frac{a}{2 R_i} \\frac{\\partial^2 V}{\\partial x^2} - \\sum_k g_k (V - E_k)",
+      "line": "C ∂V/∂t = (a/2Rᵢ) ∂²V/∂x² − Σ g (V − E)",
+      "says": "A pulse is charged atoms rushing through gates, patch setting off patch, at a speed one can work out.",
+      "symbols": [
+        [
+          "V",
+          "voltage across the wall",
+          "V"
+        ],
+        [
+          "t",
+          "time",
+          "s"
+        ],
+        [
+          "x",
+          "distance along the fibre",
+          "m"
+        ],
+        [
+          "C",
+          "charge the wall holds per volt and area",
+          "F/m²"
+        ],
+        [
+          "a",
+          "radius of the fibre",
+          "m"
+        ],
+        [
+          "R_i",
+          "resistance of the inside",
+          "Ω m"
+        ],
+        [
+          "g_k",
+          "how open the gates for salt k are",
+          "S/m²"
+        ],
+        [
+          "E_k",
+          "voltage at which salt k stops flowing",
+          "V"
+        ]
+      ],
+      "starts": {
+        "years_ago": 600000000
+      },
+      "still": true,
+      "foretells": "Whether a fibre carries a pulse, how fast, and what warmth, a drug or a broken gate will do to it.",
+      "sees": {
+        "how_far": "milliseconds: one pulse and its recovery",
+        "what_ends_it": "not enough known: every kind of cell has its own set of gates, which must be measured first"
+      },
+      "holds": "Bare fibres whose gates have been measured; with more kinds of gates also heart and brain cells.",
+      "breaks": "Single gates open by chance, so very thin fibres fire or fail at random; myelin needs a different geometry; very warm nerves stop.",
+      "needs": [
+        "nernst"
+      ],
+      "hands_on": [
+        "speed-diameter",
+        "choice-time",
+        "pursuit"
+      ],
+      "check": {
+        "question": "How fast does the pulse run along a squid's giant nerve fibre at 18.5 °C?",
+        "measured": 21.2,
+        "error": 0,
+        "unit": "m/s",
+        "basis": "measured",
+        "fitted": false,
+        "source": "Hodgkin and Huxley 1952, J Physiol 117:500, page 528: the velocity found in the same fibre",
+        "url": "https://www.its.caltech.edu/~jkenny/nb250c/papers/Hodgkin-1952e.pdf",
+        "read": "2026-12-27",
+        "note": "Radius 238 µm, 35.4 ohm cm, 18.5 °C and the wall's charge per volt were measured on that same fibre (page 528). The authors got 18.8 m/s by hand, Lindsay and others 18.76. No error is given for the 21.2."
+      },
+      "sources": [
+        {
+          "what": "the law",
+          "source": "Hodgkin and Huxley 1952, J Physiol 117:500 (also PMC1392413)",
+          "url": "https://www.its.caltech.edu/~jkenny/nb250c/papers/Hodgkin-1952e.pdf"
+        },
+        {
+          "what": "computed and measured speed",
+          "source": "Lindsay, Rosenberg and Tucker 2004, J Theor Biol 230:39 (abstract)",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?resultType=core&format=json&query=EXT_ID:15275998"
+        },
+        {
+          "what": "radius, inner resistance, warmth, calculated and found speed of the fibre",
+          "source": "Hodgkin and Huxley 1952, page 528",
+          "url": "https://www.its.caltech.edu/~jkenny/nb250c/papers/Hodgkin-1952e.pdf"
+        }
+      ]
     },
     {
-     "what": "computed and measured speed",
-     "source": "Lindsay, Rosenberg and Tucker 2004, J Theor Biol 230:39 (abstract)",
-     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?resultType=core&format=json&query=EXT_ID:15275998"
+      "id": "speed-diameter",
+      "name": "Thicker fibres are faster",
+      "title": "Conduction speed against fibre diameter",
+      "words": [
+        "nerves",
+        "myelin",
+        "axons",
+        "reflexes",
+        "reaction time",
+        "white matter",
+        "nerve conduction"
+      ],
+      "who": "Hursh 1939; Rushton 1951",
+      "forms": [
+        "scaling"
+      ],
+      "grade": "rule",
+      "why_grade": "The cat's factor of 5.7 gives the shrew's largest fibres 40 m/s (measured 42) but the elephant's 86 m/s against 70, in the one Asian elephant tried. Bare fibres go only with the root of their width.",
+      "tex": "v_{\\text{myelin}} \\approx k d, \\quad v_{\\text{bare}} \\propto \\sqrt{d}",
+      "line": "wrapped: v ≈ 5.7 d ; bare: v ∝ √d",
+      "says": "A wrapped nerve fibre twice as thick is twice as fast; a bare one needs four times the width for that.",
+      "symbols": [
+        [
+          "v",
+          "speed of the pulse",
+          "m/s"
+        ],
+        [
+          "d",
+          "outer diameter of the fibre",
+          "µm"
+        ],
+        [
+          "k",
+          "speed gained per width, about 5.7",
+          "m/s per µm"
+        ]
+      ],
+      "starts": {
+        "years_ago": 550000000
+      },
+      "still": true,
+      "foretells": "How long a signal takes from toe to head in an animal nobody has measured, from the width of its fibres and the length of its legs.",
+      "sees": {
+        "how_far": "for as long as the fibres are built the same way",
+        "what_ends_it": "a break: another kind of wrapping or gate changes the factor"
+      },
+      "holds": "Healthy fibres of mammals at body warmth; the root rule for bare fibres of one animal and one warmth.",
+      "breaks": "Very small fibres (factor about 4.6), cold animals, growing or healing nerves; some shrimp fibres are far faster than their width promises.",
+      "needs": [
+        "nerve-speed"
+      ],
+      "hands_on": [
+        "short-wires",
+        "pursuit"
+      ],
+      "check": {
+        "question": "How fast are the fastest fibres of an Asian elephant's leg nerve, about 15 µm thick?",
+        "measured": 70,
+        "error": 0,
+        "unit": "m/s",
+        "basis": "study",
+        "fitted": false,
+        "source": "More and others 2010, Scaling of sensorimotor control in terrestrial mammals",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2982245/",
+        "read": "2026-12-27",
+        "note": "The factor 5.7 is from cat leg nerves (Boyd and Kalu 1979). The same paper gives the shrew: 7 µm, 42 ± 6 m/s. One elephant only; the width is given as 'approximately 15 µm', and no spread for the 70."
+      },
+      "sources": [
+        {
+          "what": "factor 5.7 m/s per µm",
+          "source": "Arbuthnott, Boyd and Kalu 1980, J Physiol 308:125, quoting Boyd and Kalu 1979",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1274542/"
+        },
+        {
+          "what": "shrew and elephant",
+          "source": "More and others 2010, Proc R Soc B 277:3563",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2982245/"
+        }
+      ]
     },
     {
-     "what": "radius, inner resistance, warmth, calculated and found speed of the fibre",
-     "source": "Hodgkin and Huxley 1952, page 528",
-     "url": "https://www.its.caltech.edu/~jkenny/nb250c/papers/Hodgkin-1952e.pdf"
+      "id": "short-wires",
+      "name": "Nerve cells huddle to save wire",
+      "title": "The principle of least wiring",
+      "words": [
+        "cephalization",
+        "cephalisation",
+        "heads",
+        "neurons",
+        "brains",
+        "ganglia",
+        "wiring economy",
+        "connectome"
+      ],
+      "who": "Cajal about 1900; Cherniak 1994; Chklovskii 2002",
+      "forms": [
+        "least",
+        "network"
+      ],
+      "grade": "model",
+      "why_grade": "White against grey matter: power 1.33 derived, 1.23 measured; the measured thickening of the cortex (0.10) closes the gap. Worm neurons sit mostly near the least-wire places, some far off. The data were known when it was derived.",
+      "tex": "\\min L = \\sum_{i<j} w_{ij} \\left| x_i - x_j \\right|",
+      "line": "min L = Σ wᵢⱼ |xᵢ − xⱼ|",
+      "says": "Nerve cells that must talk to each other sit close: a ball needs far less wire than a long string of cells.",
+      "symbols": [
+        [
+          "L",
+          "length of all the wire",
+          "m"
+        ],
+        [
+          "w_{ij}",
+          "number of links between cell i and cell j",
+          "none"
+        ],
+        [
+          "x_i",
+          "place of cell i",
+          "m"
+        ],
+        [
+          "x_j",
+          "place of cell j",
+          "m"
+        ]
+      ],
+      "starts": {
+        "years_ago": 540000000
+      },
+      "still": true,
+      "foretells": "Where nerve cells, eyes' relay stations and brain areas will lie; why the lump sits in the head, beside the eyes and nose that send the most.",
+      "sees": {
+        "how_far": "for any body that pays for wire and for delay",
+        "what_ends_it": "not enough known: who must be linked to whom is not foretold by the law"
+      },
+      "holds": "Cells with many links to places far apart: with 302 cells linked at random a ball needs about a twentieth of a string's wire. Delay is path divided by speed, so the lump goes by the senses.",
+      "breaks": "Where each cell talks only to its neighbours a string or net is as good (nerve nets of jellyfish); growth paths and history leave some cells far from the best place.",
+      "needs": [
+        "speed-diameter"
+      ],
+      "hands_on": [
+        "brain-allometry",
+        "neuron-count"
+      ],
+      "check": {
+        "question": "How fast does a brain's wiring grow with its grey matter? (the power, across 59 mammals)",
+        "measured": 1.23,
+        "error": 0.01,
+        "unit": "power",
+        "basis": "study",
+        "fitted": false,
+        "source": "Zhang and Sejnowski 2000, PNAS 97:5621",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC25878/",
+        "read": "2026-12-27",
+        "note": "4/3 follows from long wires in step with cortex area and as long as the lump is wide, at a fixed thickness. The authors measured that thickness grows with the power 0.10 ± 0.02 (22 species), and 1.33 less 0.10 is 1.23. They knew the data. Their 0.01 is given as a standard deviation."
+      },
+      "sources": [
+        {
+          "what": "white against grey matter",
+          "source": "Zhang and Sejnowski 2000",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC25878/"
+        },
+        {
+          "what": "wire as 3/5 of grey matter, predicted and found close",
+          "source": "Chklovskii, Schikorski and Stevens 2002, Neuron 34:341 (abstract)",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?resultType=core&format=json&query=TITLE:%22Wiring%20optimization%20in%20cortical%20circuits%22"
+        },
+        {
+          "what": "the worm's nerve cells",
+          "source": "Chen, Hall and Chklovskii 2006, PNAS (abstract)",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?resultType=core&format=json&query=TITLE:%22Wiring%20optimization%20can%20relate%20neuronal%20structure%20and%20function%22"
+        }
+      ]
+    },
+    {
+      "id": "brain-allometry",
+      "name": "Big bodies, bigger brains, but less so",
+      "title": "Brain and body allometry",
+      "words": [
+        "brain size",
+        "cephalization",
+        "encephalization",
+        "intelligence",
+        "dolphins",
+        "elephants",
+        "body weight"
+      ],
+      "who": "Snell 1892; Jerison 1973",
+      "forms": [
+        "scaling"
+      ],
+      "grade": "rule",
+      "why_grade": "Brains grow slower than bodies in all mammals studied. The old line with power 2/3 gives ten African elephants 2.8 kg against 4.4 kg, and humans a seventh of what they have; larger data sets find a power near 3/4.",
+      "tex": "M_{\\text{brain}} = k M_{\\text{body}}^{b}",
+      "line": "M_brain = 0.12 M_body^(2/3)  (grams)",
+      "says": "A body ten times as heavy has a brain only about five times as heavy.",
+      "symbols": [
+        [
+          "M_{\\text{brain}}",
+          "mass of the brain",
+          "g"
+        ],
+        [
+          "M_{\\text{body}}",
+          "mass of the body",
+          "g"
+        ],
+        [
+          "k",
+          "0.12 for mammals in Jerison's line",
+          "g^(1−b)"
+        ],
+        [
+          "b",
+          "power, 2/3 in Jerison's line",
+          "none"
+        ]
+      ],
+      "starts": {
+        "years_ago": 500000000
+      },
+      "still": true,
+      "foretells": "Roughly how heavy the brain of a mammal is from its weight, also of one known only from bones, and which species stand out.",
+      "sees": {
+        "how_far": "within a group of animals, a factor of about two",
+        "what_ends_it": "a break: whole lines of animals move to their own curve, as primates and humans did"
+      },
+      "holds": "Averages over many mammal species of very different sizes.",
+      "breaks": "Single species can lie several times off (humans, dolphins); inside one group the power is often lower; a 2024 study finds the line bends at large sizes.",
+      "needs": [
+        "kleiber"
+      ],
+      "hands_on": [
+        "neuron-count",
+        "social-brain"
+      ],
+      "check": {
+        "question": "How heavy is an African elephant's brain (geometric mean of ten animals)?",
+        "measured": 4379,
+        "error": 353,
+        "unit": "g",
+        "basis": "study",
+        "fitted": false,
+        "source": "Benoit and others 2019, table 1, taking the figures of Benoit and others 2013",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6597534/",
+        "read": "2026-12-27",
+        "note": "Geometric means of the ten Loxodonta rows. The table gives brain and skull volume in one fixed ratio (0.919), so most brains seem worked out from the skull, not weighed; one (8,274 g) lies far above the rest. Whether an elephant was among Jerison's mammals I did not see."
+      },
+      "sources": [
+        {
+          "what": "the line 0.12 M^(2/3)",
+          "source": "Jerison 1973, as given under 'Encephalization quotient'",
+          "url": "https://en.wikipedia.org/wiki/Encephalization_quotient"
+        },
+        {
+          "what": "elephant brains and bodies",
+          "source": "Benoit and others 2019, Sci Rep 9:9323",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6597534/"
+        },
+        {
+          "what": "power near 3/4 in 1,552 species",
+          "source": "Burger and others 2019, J Mammal 100:276 (abstract of the preprint)",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?resultType=core&format=json&query=TITLE:%22The%20allometry%20of%20brain%20size%20in%20mammals%22"
+        }
+      ]
+    },
+    {
+      "id": "neuron-count",
+      "name": "Counting a brain's nerve cells",
+      "title": "Neuronal scaling rule of primate brains",
+      "words": [
+        "number of neurons",
+        "cortex",
+        "human brain",
+        "apes",
+        "monkeys",
+        "brain cells"
+      ],
+      "who": "Herculano-Houzel and others 2007",
+      "forms": [
+        "scaling"
+      ],
+      "grade": "rule",
+      "why_grade": "A line through six small primates (brains up to 90 g) reaches 17 times further to the human brain: the whole-brain line says 104 billion, the authors' sum by parts 93, the count is 86.",
+      "tex": "M = a N^{b}",
+      "line": "M = 3.7·10⁻⁹ g · N^1.054",
+      "says": "In primates, a brain twice as heavy holds nearly twice as many nerve cells; in rodents far fewer.",
+      "symbols": [
+        [
+          "M",
+          "mass of the brain",
+          "g"
+        ],
+        [
+          "N",
+          "number of nerve cells",
+          "none"
+        ],
+        [
+          "a",
+          "3.7·10⁻⁹ g for primates",
+          "g"
+        ],
+        [
+          "b",
+          "power, 1.054 for primates",
+          "none"
+        ]
+      ],
+      "starts": {
+        "years_ago": 60000000
+      },
+      "still": true,
+      "foretells": "How many nerve cells a primate brain holds from its weight, also for species and fossil skulls nobody can count.",
+      "sees": {
+        "how_far": "within one order of mammals",
+        "what_ends_it": "a break: each order of mammals has its own rule, and birds pack far more cells"
+      },
+      "holds": "Primate brains without the smell bulbs.",
+      "breaks": "Rodents, whose cells get bigger as brains grow; elephants, birds; and the rule says nothing about what the cells can do.",
+      "needs": [
+        "brain-allometry"
+      ],
+      "hands_on": [
+        "brain-energy"
+      ],
+      "check": {
+        "question": "How many nerve cells does a human brain of 1.5 kg hold?",
+        "measured": 86.1,
+        "error": 4.05,
+        "unit": "billion",
+        "basis": "study",
+        "fitted": false,
+        "source": "Azevedo and others 2009 (four adult men); brain mass 1,508 g from Herculano-Houzel 2009",
+        "url": "https://doi.org/10.1002/cne.21974",
+        "read": "2026-12-27",
+        "note": "The 2007 line used galago, marmoset, owl monkey, squirrel monkey, capuchin, macaque and a tree shrew. 4.05 is the standard deviation 8.1 over the root of four brains. The authors' own estimate by parts is 93 billion."
+      },
+      "sources": [
+        {
+          "what": "the rule",
+          "source": "Herculano-Houzel, Collins, Wong and Kaas 2007, PNAS 104:3562",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1805542/"
+        },
+        {
+          "what": "93 billion expected, 1,508 g",
+          "source": "Herculano-Houzel 2009, Front Hum Neurosci 3:31",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2776484/"
+        },
+        {
+          "what": "86.1 billion counted",
+          "source": "Azevedo and others 2009, J Comp Neurol 513:532 (abstract)",
+          "url": "https://doi.org/10.1002/cne.21974"
+        }
+      ]
+    },
+    {
+      "id": "brain-energy",
+      "name": "What a thinking cell costs",
+      "title": "Fixed energy budget per neuron",
+      "words": [
+        "neurons",
+        "brain cells",
+        "glucose",
+        "sugar",
+        "calories",
+        "metabolism"
+      ],
+      "who": "Herculano-Houzel 2011",
+      "forms": [
+        "scaling"
+      ],
+      "grade": "model",
+      "why_grade": "Six mammals from mouse to man burn about the same per nerve cell, within some 40 of 100. But the number was made from these six, and the one test outside them, in pigeons, found a third of it.",
+      "tex": "E = e N",
+      "line": "E = e N ,  e ≈ 6 kcal a day per billion cells",
+      "says": "In mammals each nerve cell costs about the same, so a brain's bill goes by how many cells it has.",
+      "symbols": [
+        [
+          "E",
+          "energy the brain burns",
+          "kcal/day"
+        ],
+        [
+          "e",
+          "cost of one nerve cell",
+          "kcal/day"
+        ],
+        [
+          "N",
+          "number of nerve cells",
+          "none"
+        ]
+      ],
+      "starts": {
+        "years_ago": 520000000
+      },
+      "still": true,
+      "foretells": "What a mammal's brain will eat from its number of cells: about 500 kcal a day for a human, and why a bigger brain must be paid for in food.",
+      "sees": {
+        "how_far": "as long as the cells stay of one kind",
+        "what_ends_it": "a break: other lines of animals run their cells more cheaply"
+      },
+      "holds": "Whole brains of awake mammals: mouse, rat, squirrel, macaque, baboon, human.",
+      "breaks": "Birds (a third of the cost), cold animals, sleep and anaesthesia; the cortex costs far more per cell than the cerebellum.",
+      "needs": [
+        "neuron-count",
+        "kleiber"
+      ],
+      "hands_on": [
+        "social-brain",
+        "life-history-pace"
+      ],
+      "check": {
+        "question": "How much glucose does one nerve cell of an awake pigeon burn in a minute?",
+        "measured": 1.86,
+        "error": 0.2,
+        "unit": "10⁻⁹ µmol",
+        "basis": "study",
+        "fitted": false,
+        "source": "von Eugen and others 2022, Current Biology (abstract)",
+        "url": "https://doi.org/10.1016/j.cub.2022.07.070",
+        "read": "2026-12-27",
+        "note": "The mammal value 5.79 includes the human. The pigeon is a test outside mammals, where the rule was never claimed to hold; it fails by a factor of three."
+      },
+      "sources": [
+        {
+          "what": "the mammal value",
+          "source": "Herculano-Houzel 2011, PLoS One 6:e17514",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0017514"
+        },
+        {
+          "what": "pigeons",
+          "source": "von Eugen and others 2022 (abstract)",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?resultType=core&format=json&query=TITLE:%22Avian%20neurons%20consume%20three%20times%20less%20glucose%22"
+        }
+      ]
+    },
+    {
+      "id": "eye-steps",
+      "name": "How quickly an eye can be made",
+      "title": "Nilsson and Pelger's estimate for the camera eye",
+      "words": [
+        "light-sensitive",
+        "eyes",
+        "evolution of the eye",
+        "vision",
+        "sensory organs",
+        "photoreceptors",
+        "natural selection"
+      ],
+      "who": "Nilsson and Pelger 1994",
+      "forms": [
+        "selection",
+        "growth"
+      ],
+      "grade": "model",
+      "why_grade": "A slow pace chosen on purpose, never watched happening: 1,829 steps of 1 in 100, under 364,000 generations. The pace it assumes (0.005 spreads a generation) is close to the middle one measured in the wild, though such paces seldom last.",
+      "tex": "n = \\frac{\\ln X}{\\ln (1 + h^2 i V)}",
+      "line": "n = ln X / ln(1 + h² i V)",
+      "says": "Tiny gains pile up like interest: a flat light spot could become a lens eye in about 364,000 generations.",
+      "symbols": [
+        [
+          "n",
+          "generations needed",
+          "none"
+        ],
+        [
+          "X",
+          "how many times the shape changes in all",
+          "none"
+        ],
+        [
+          "h^2",
+          "share of the difference that is inherited",
+          "none"
+        ],
+        [
+          "i",
+          "strength of selection",
+          "none"
+        ],
+        [
+          "V",
+          "spread of the trait divided by its mean",
+          "none"
+        ]
+      ],
+      "starts": {
+        "years_ago": 540000000
+      },
+      "still": true,
+      "foretells": "An upper bound on the time a shape needs under steady selection: the eye is no puzzle of time.",
+      "sees": {
+        "how_far": "as far as the selection stays steady, at most some hundred thousand generations",
+        "what_ends_it": "not enough known: selection in nature turns back and forth"
+      },
+      "holds": "A trait that varies, is inherited, and pays at every small step in one direction.",
+      "breaks": "Where a step brings no gain, the world changes its mind, or new parts (lens proteins, nerves) must arise first; it says nothing of the brain behind the eye.",
+      "needs": [
+        "breeders-equation",
+        "selection-step"
+      ],
+      "hands_on": [
+        "eye-sharpness"
+      ],
+      "check": {
+        "question": "By how much does a trait typically move in one generation in the wild, in spreads of the trait?",
+        "measured": 0.0058,
+        "error": 0,
+        "unit": "haldanes",
+        "basis": "study",
+        "fitted": false,
+        "source": "median of Kinnison and Hendry's field rates, as quoted in a 2014 study of evolutionary rates",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4084537/",
+        "read": "2026-12-27",
+        "note": "The estimate assumes h2 i = 0.005 haldanes. The measured median is mostly over short spans, so it cannot show that such a pace lasts 364,000 generations. Nilsson and Pelger's values were seen in a page quoting them, not in the paper."
+      },
+      "sources": [
+        {
+          "what": "the estimate",
+          "source": "Nilsson and Pelger 1994, Proc R Soc B 256:53 (abstract)",
+          "url": "https://lup.lub.lu.se/record/1728468"
+        },
+        {
+          "what": "h2 0.5, i 0.01, V 0.01, 1,829 steps",
+          "source": "an opponent's page that quotes the paper",
+          "url": "https://uncommondescent.com/intelligent-design/could-the-eye-have-evolved-by-natural-selection-in-a-geological-blink/"
+        },
+        {
+          "what": "median pace in the wild",
+          "source": "Evolutionary rates for multivariate traits: the role of selection and genetic variation (2014)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4084537/"
+        }
+      ]
+    },
+    {
+      "id": "eye-sharpness",
+      "name": "How fine an eye can see",
+      "title": "Diffraction and sampling limits of eyes",
+      "words": [
+        "visual acuity",
+        "vision",
+        "sensory organs",
+        "eagles",
+        "retina",
+        "resolution",
+        "pupil",
+        "cones"
+      ],
+      "who": "Helmholtz; Snyder and others 1977",
+      "forms": [
+        "information"
+      ],
+      "grade": "rule",
+      "why_grade": "The wave limit of light is never beaten by a still lens. The cone-grid limit is: 16 people with corrected optics saw gaps of 24.1 arc seconds where their cones promise 29, because the eye drifts and samples more places.",
+      "tex": "\\theta = \\max\\left( \\frac{\\lambda}{2 D}, \\frac{\\sqrt{3}}{2} s \\right)",
+      "line": "θ = max( λ/2D , (√3/2)·s )",
+      "says": "An eye's opening and the spacing of its light catchers set how fine it sees, so sharp eyes must be big.",
+      "symbols": [
+        [
+          "\\theta",
+          "finest stripe told apart",
+          "rad"
+        ],
+        [
+          "\\lambda",
+          "wavelength of the light",
+          "m"
+        ],
+        [
+          "D",
+          "width of the pupil",
+          "m"
+        ],
+        [
+          "s",
+          "angle between neighbouring light catchers",
+          "rad"
+        ]
+      ],
+      "starts": {
+        "years_ago": 520000000
+      },
+      "still": true,
+      "foretells": "How far off a given eye can spot prey or a face, and why eagles and people have big eyes while a fly sees coarsely.",
+      "sees": {
+        "how_far": "for as long as eyes use light",
+        "what_ends_it": "a limit of physics, bent only by moving the eye or pooling over time"
+      },
+      "holds": "A still eye looking at fine stripes in good light.",
+      "breaks": "Moving eyes and flies' twitching photoreceptors resolve somewhat finer; a single dot or a misaligned line can be placed far more finely; in dim light noise sets the limit.",
+      "needs": [
+        "photon-noise"
+      ],
+      "hands_on": [
+        "pursuit"
+      ],
+      "check": {
+        "question": "What is the finest gap people see when the optics of the eye are corrected?",
+        "measured": 24.1,
+        "error": 0.6,
+        "unit": "seconds of arc",
+        "basis": "study",
+        "fitted": false,
+        "source": "Witten, Lukyanova and Harmening 2024, eLife: mean of 16 people at 788 nm",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11521370/",
+        "read": "2026-12-27",
+        "note": "The law is fed the mean cone density where these eyes looked, 13,149 per square degree, from the same study. The row spacing of a six-sided grid is also the authors' own limit; they find people 18 of 100 better on average. 0.6 = SD 2.4 over the root of 16."
+      },
+      "sources": [
+        {
+          "what": "sharpness against cones in living eyes",
+          "source": "Witten and others 2024",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11521370/"
+        },
+        {
+          "what": "199,000 cones per mm², for the picture",
+          "source": "Curcio and others 1990 (abstract)",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?resultType=core&format=json&query=EXT_ID:2324310"
+        },
+        {
+          "what": "an eagle near both limits: 132 to 143 cycles per degree, optics pass 157",
+          "source": "Reymond 1985, Vision Res (abstract)",
+          "url": "https://doi.org/10.1016/0042-6989(85)90226-3"
+        }
+      ]
+    },
+    {
+      "id": "photon-noise",
+      "name": "Light comes in grains",
+      "title": "The de Vries and Rose square-root law",
+      "words": [
+        "light-sensitive",
+        "night vision",
+        "seeing in the dark",
+        "dim light",
+        "photons",
+        "rods",
+        "shot noise",
+        "sensory organs"
+      ],
+      "who": "Hecht, Shlaer and Pirenne 1942; de Vries 1943; Rose 1948",
+      "forms": [
+        "chance",
+        "information"
+      ],
+      "grade": "rule",
+      "why_grade": "For tiny brief spots the measured rise of the threshold with background has the power 0.56 ± 0.04, near the counted 0.5. For large long spots it reaches 0.77: other limits take over.",
+      "tex": "\\Delta I = k \\sqrt{I + I_d}",
+      "line": "ΔI = k √(I + I_dark)",
+      "says": "In dim light the smallest change you can see grows with the square root of the light, as raindrops would.",
+      "symbols": [
+        [
+          "\\Delta I",
+          "smallest extra light seen",
+          "quanta"
+        ],
+        [
+          "I",
+          "background light caught",
+          "quanta"
+        ],
+        [
+          "I_d",
+          "dark light: false sparks of the eye itself",
+          "quanta"
+        ],
+        [
+          "k",
+          "how many times the scatter is needed",
+          "none"
+        ]
+      ],
+      "starts": {
+        "years_ago": 540000000
+      },
+      "still": true,
+      "foretells": "What can be seen at all in dim light, how big a night eye must be, and why cold animals can see dimmer things.",
+      "sees": {
+        "how_far": "for any detector that counts",
+        "what_ends_it": "a limit: the scatter of single events cannot be removed, only averaged over more space or time"
+      },
+      "holds": "Small, short flashes seen with the rods in dim light; any counting detector.",
+      "breaks": "Bright light, where the threshold grows in step with the background; large or long targets; where the brain throws counts away.",
+      "needs": [
+        "planck-radiation"
+      ],
+      "hands_on": [
+        "eye-sharpness",
+        "signal-detection"
+      ],
+      "check": {
+        "question": "How much stronger must a faint spot be to be seen as the light around it grows? (the power of the curve)",
+        "measured": 0.56,
+        "error": 0.04,
+        "unit": "power",
+        "basis": "study",
+        "fitted": false,
+        "source": "Sharpe, Stockman, Fach and Markstahler 1993, J Physiol 463:325",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1175346/",
+        "read": "2026-12-27",
+        "note": "The paper's summary gives the 0.56 in the same paragraph as the targets of 10 arcminutes and 10 ms. Two people with normal sight and one without working cones."
+      },
+      "sources": [
+        {
+          "what": "the threshold slopes",
+          "source": "Sharpe and others 1993",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1175346/"
+        }
+      ]
+    },
+    {
+      "id": "weber-fechner",
+      "name": "Noticing goes by ratios",
+      "title": "Weber's law and Fechner's logarithm",
+      "words": [
+        "perception",
+        "senses",
+        "sensory organs",
+        "just noticeable difference",
+        "loudness",
+        "hearing",
+        "psychophysics",
+        "stimulus"
+      ],
+      "who": "Weber 1834; Fechner 1860",
+      "forms": [
+        "scaling",
+        "information"
+      ],
+      "grade": "rule",
+      "why_grade": "Good over middle ranges for weight, light and many more. For pure tones it misses: the noticeable share halves from 40 to 80 dB, the 'near miss'. Fechner's log scale of sensation itself is disputed.",
+      "tex": "\\frac{\\Delta I}{I} = k",
+      "line": "ΔI / I = k",
+      "says": "What you notice is a share, not an amount: a gram shows on a letter and not on a suitcase.",
+      "symbols": [
+        [
+          "\\Delta I",
+          "smallest change noticed",
+          "as I"
+        ],
+        [
+          "I",
+          "strength of what is there",
+          "weight, light, sound"
+        ],
+        [
+          "k",
+          "share needed, fixed for one sense and task",
+          "none"
+        ]
+      ],
+      "starts": {
+        "years_ago": 540000000
+      },
+      "still": true,
+      "foretells": "Whether a change will be noticed: a price rise, a dimmed lamp, a mate's extra call.",
+      "sees": {
+        "how_far": "within the middle range of a sense",
+        "what_ends_it": "a limit: near the threshold and at the extremes the share changes"
+      },
+      "holds": "Middle strengths of one sense and one task; also choices of frogs, birds and apes between amounts.",
+      "breaks": "Faint and very strong signals; loudness of tones; the share k depends on the method and cannot be carried from one task to another.",
+      "needs": [
+        "homeostasis"
+      ],
+      "hands_on": [
+        "signal-detection"
+      ],
+      "check": {
+        "question": "How much louder must a loud tone become before one notices, foretold from a quiet one?",
+        "measured": 0.123,
+        "error": 0,
+        "unit": "share",
+        "basis": "reported",
+        "fitted": false,
+        "source": "Jesteadt, Wier and Green 1977, their equation dI/I = 0.463 (I/I0)^-0.072, as quoted under 'Weber-Fechner law'",
+        "url": "https://en.wikipedia.org/wiki/Weber%E2%80%93Fechner_law",
+        "read": "2026-12-27",
+        "note": "The law's k is read at 40 dB from the same equation (0.239) and carried to 80 dB. The 'measured' value is the equation the authors fitted to their data, not a single data point. In the step itself this is a power of 0.93 where Weber says 1."
+      },
+      "sources": [
+        {
+          "what": "the near miss and its equation",
+          "source": "Weber-Fechner law, quoting Jesteadt, Wier and Green 1977",
+          "url": "https://en.wikipedia.org/wiki/Weber%E2%80%93Fechner_law"
+        },
+        {
+          "what": "the paper behind the equation (not opened)",
+          "source": "Jesteadt, Wier and Green 1977, J Acoust Soc Am 61:169",
+          "url": "https://doi.org/10.1121/1.381278"
+        }
+      ]
+    },
+    {
+      "id": "signal-detection",
+      "name": "When to flee",
+      "title": "Signal detection theory",
+      "words": [
+        "perception",
+        "fight or flight",
+        "false alarms",
+        "danger",
+        "fear",
+        "vigilance",
+        "radar"
+      ],
+      "who": "Peterson, Birdsall and Fox 1954; Green and Swets 1966",
+      "forms": [
+        "information"
+      ],
+      "grade": "model",
+      "why_grade": "Splitting what one can tell from how ready one is to say yes serves widely. But with targets at 2 in 100 it foretells 72 of 100 missed; searchers missed 46. The gap closes only if their sharpness is taken from the rare-target run itself.",
+      "tex": "\\text{say yes if} \\; \\frac{p(x \\mid s)}{p(x \\mid n)} > \\frac{1 - p}{p} \\cdot \\frac{c_f}{c_m}",
+      "line": "flee if p(x|danger)/p(x|calm) > (1−p)/p · c_false/c_miss",
+      "says": "When to jump depends on how sure you are, how common the danger is, and what each mistake costs.",
+      "symbols": [
+        [
+          "x",
+          "what is seen or heard",
+          "any"
+        ],
+        [
+          "s",
+          "there is a danger",
+          "none"
+        ],
+        [
+          "n",
+          "there is none",
+          "none"
+        ],
+        [
+          "p",
+          "share of cases with a danger",
+          "none"
+        ],
+        [
+          "c_f",
+          "points lost by a false alarm instead of a right no",
+          "as c_m"
+        ],
+        [
+          "c_m",
+          "points lost by a miss instead of a hit",
+          "energy, food, life"
+        ]
+      ],
+      "starts": {
+        "years_ago": 540000000
+      },
+      "still": true,
+      "foretells": "Which way an alarm will err: rare dangers are missed more often and false alarms grow rarer, in guards, doctors and baggage checkers alike.",
+      "sees": {
+        "how_far": "one decision; the shares of hits and false alarms over many",
+        "what_ends_it": "not enough known: the true odds and costs, and people who weigh them their own way"
+      },
+      "holds": "Choices under noise where the watcher knows the odds and costs; how far a criterion moves in direction.",
+      "breaks": "The size of the move: people and animals shift their line less than the ideal; costs are seldom known; sensitivity itself can shift with practice and fatigue.",
+      "needs": [
+        "photon-noise"
+      ],
+      "hands_on": [
+        "cue-combination",
+        "patch-leaving"
+      ],
+      "check": {
+        "question": "Searching X-ray-like bags for guns and knives, what share is missed when only 2 in 100 bags hold one?",
+        "measured": 0.46,
+        "error": 0.035,
+        "unit": "share",
+        "basis": "study",
+        "fitted": false,
+        "source": "Wolfe and others 2007, experiment 1a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2662480/",
+        "read": "2026-12-27",
+        "note": "The law gets d' = 1.97 from the same searchers when half the bags held a target, and the points of the game: false alarm -75, right no +5, miss -150, hit +25, so 80 against 175. With d' = 2.55, seen in the rare run, it would say 0.48. 0.035 = SD 0.15 over the root of 18 observers."
+      },
+      "sources": [
+        {
+          "what": "rare targets are missed",
+          "source": "Wolfe and others 2007, J Exp Psychol Gen 136:623",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2662480/"
+        }
+      ]
+    },
+    {
+      "id": "cue-combination",
+      "name": "Two senses are better than one",
+      "title": "Optimal cue combination",
+      "words": [
+        "perception",
+        "sensory organs",
+        "multisensory",
+        "Bayesian brain",
+        "sense of balance",
+        "touch",
+        "sensor fusion"
+      ],
+      "who": "Gauss; Ernst and Banks 2002",
+      "forms": [
+        "information",
+        "least"
+      ],
+      "grade": "rule",
+      "why_grade": "Foretold from each sense alone, the scatter of both together came out close in people and monkeys (here 2.2° said, 2.1° found). Other tasks and other labs find people falling short of the best.",
+      "tex": "\\frac{1}{\\sigma^2} = \\frac{1}{\\sigma_1^2} + \\frac{1}{\\sigma_2^2}",
+      "line": "1/σ² = 1/σ₁² + 1/σ₂²",
+      "says": "The brain can weigh each sense by how reliable it is, and so be surer than with either alone.",
+      "symbols": [
+        [
+          "\\sigma",
+          "scatter of the joint guess",
+          "as the guess"
+        ],
+        [
+          "\\sigma_1",
+          "scatter with the first sense alone",
+          "as the guess"
+        ],
+        [
+          "\\sigma_2",
+          "scatter with the second alone",
+          "as the guess"
+        ]
+      ],
+      "starts": {
+        "years_ago": 520000000
+      },
+      "still": true,
+      "foretells": "How sure an animal will be when it sees and feels or hears at once, and which sense it will follow when they disagree.",
+      "sees": {
+        "how_far": "one judgement",
+        "what_ends_it": "not enough known: the brain must know its own reliabilities and whether the two signals share one cause"
+      },
+      "holds": "Two signals from the same thing with errors that do not depend on each other.",
+      "breaks": "Signals with different causes, shared errors, new tasks without feedback. The gain is never more than a factor of √2, reached when both senses are equally good.",
+      "needs": [
+        "signal-detection"
+      ],
+      "hands_on": [
+        "crowd-forecast"
+      ],
+      "check": {
+        "question": "A monkey judges its heading with a scatter of 3.2° by sight and 3.1° by balance. What is it with both?",
+        "measured": 2.1,
+        "error": 0.06,
+        "unit": "degrees",
+        "basis": "study",
+        "fitted": false,
+        "source": "Gu, Angelaki and DeAngelis 2008, monkey C, 57 sessions",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2713666/",
+        "read": "2026-12-27",
+        "note": "Nothing is fitted to the combined value. The second monkey: 0.8 foretold, 0.9 found."
+      },
+      "sources": [
+        {
+          "what": "monkeys' heading",
+          "source": "Gu, Angelaki and DeAngelis 2008, Nat Neurosci 11:1201",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2713666/"
+        },
+        {
+          "what": "cases where people fall short",
+          "source": "Rahnev and Denison 2018, Behav Brain Sci (abstract)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6110994/"
+        }
+      ]
+    },
+    {
+      "id": "reward-learning",
+      "name": "Learning from surprise",
+      "title": "Rescorla and Wagner's rule; reward prediction error",
+      "words": [
+        "dopamine",
+        "conditioning",
+        "Pavlov",
+        "habits",
+        "reinforcement learning",
+        "expectation",
+        "behaviour",
+        "behavior"
+      ],
+      "who": "Bush and Mosteller 1951; Rescorla and Wagner 1972",
+      "forms": [
+        "balance"
+      ],
+      "grade": "model",
+      "why_grade": "Dopamine cells of monkeys later behaved much like the surprise term, at least for good surprises. But the showcase forecast, that a known cue blocks learning about a second, failed in 15 experiments with rats and mice, while many others report it.",
+      "tex": "\\Delta V = \\alpha \\left( \\lambda - \\sum V \\right)",
+      "line": "ΔV = α (λ − ΣV)",
+      "says": "We learn only as far as we are surprised: what is already expected teaches nothing new.",
+      "symbols": [
+        [
+          "\\Delta V",
+          "change in what a cue is worth",
+          "reward"
+        ],
+        [
+          "V",
+          "what each present cue is worth",
+          "reward"
+        ],
+        [
+          "\\lambda",
+          "reward that came",
+          "reward"
+        ],
+        [
+          "\\alpha",
+          "speed of learning",
+          "none"
+        ]
+      ],
+      "starts": {
+        "years_ago": 520000000
+      },
+      "still": true,
+      "foretells": "How fast a habit forms and fades, what a creature will expect, and when a reward will please or disappoint.",
+      "sees": {
+        "how_far": "some tens of trials",
+        "what_ends_it": "people and animals who change how fast they learn, and who infer hidden causes"
+      },
+      "holds": "Simple pairing of signals and rewards in animals and people; how dopamine bursts answer outcomes better than expected (for worse ones the cited study found no such match).",
+      "breaks": "Forgotten habits return on their own, learning happens without surprise, speed of learning changes with how uncertain the world is, and some studies read dopamine differently.",
+      "needs": [
+        "signal-detection"
+      ],
+      "hands_on": [
+        "patch-leaving",
+        "tribal-copying"
+      ],
+      "check": {
+        "question": "In how many of 15 experiments with rats and mice built to show blocking did it fail to appear?",
+        "measured": 15,
+        "error": 0,
+        "unit": "experiments",
+        "basis": "study",
+        "fitted": false,
+        "source": "Maes and others 2016, J Exp Psychol Gen 145:e49 (abstract)",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?resultType=core&format=json&query=TITLE:%22The%20elusive%20nature%20of%20the%20blocking%20effect%22",
+        "read": "2026-12-27",
+        "note": "The rule foretells blocking in every one, so none without it. The rule was made to explain blocking as first found (Kamin); these are later tries. Critics (Soto 2018) point out that ten used two cues of the same sense and three had responses too low to show it."
+      },
+      "sources": [
+        {
+          "what": "15 failures",
+          "source": "Maes and others 2016 (abstract)",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?resultType=core&format=json&query=TITLE:%22The%20elusive%20nature%20of%20the%20blocking%20effect%22"
+        },
+        {
+          "what": "dopamine and prediction error",
+          "source": "Bayer and Glimcher 2005, Neuron 47:129",
+          "url": "https://doi.org/10.1016/j.neuron.2005.05.020"
+        },
+        {
+          "what": "rats and mice; the critics' points",
+          "source": "Strawman argument characterises critique of Kamin blocking effect (review)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10119895/"
+        }
+      ]
+    },
+    {
+      "id": "choice-time",
+      "name": "More choices, slower answers",
+      "title": "Hick and Hyman's law",
+      "words": [
+        "reaction time",
+        "response time",
+        "decision time",
+        "too many options",
+        "menu design"
+      ],
+      "who": "Hick 1952; Hyman 1953",
+      "forms": [
+        "information"
+      ],
+      "grade": "rule",
+      "why_grade": "Holds for keys and other arbitrary links, and the slope carried from one group to another (90 and 91 ms). It vanishes for eye jumps and pointing at a seen target, and after long practice with natural links.",
+      "tex": "T = a + b \\log_2 n",
+      "line": "T = a + b·log₂ n",
+      "says": "Each doubling of the choices adds about the same short time, when the answer has to be looked up.",
+      "symbols": [
+        [
+          "T",
+          "time to answer",
+          "ms"
+        ],
+        [
+          "a",
+          "time with no choice",
+          "ms"
+        ],
+        [
+          "b",
+          "time for each doubling",
+          "ms"
+        ],
+        [
+          "n",
+          "number of equally likely choices",
+          "none"
+        ]
+      ],
+      "starts": {
+        "years_ago": 500000000
+      },
+      "still": true,
+      "foretells": "How much slower people will be with more buttons, signals or options of equal chance.",
+      "sees": {
+        "how_far": "one answer, for a practised task whose a and b are measured",
+        "what_ends_it": "not enough known: the two numbers differ with task, practice and person"
+      },
+      "holds": "Choosing among a few to a dozen signals that have no natural link to the answer.",
+      "breaks": "Eye jumps to a light and reaching to it (no rise at all), very practised or natural pairings, searching an unsorted list (rises in step with its length).",
+      "needs": [
+        "signal-detection"
+      ],
+      "hands_on": [],
+      "check": {
+        "question": "In a second group pressing keys, how much does each doubling of the choices add?",
+        "measured": 91.2,
+        "error": 10.4,
+        "unit": "ms",
+        "basis": "study",
+        "fitted": false,
+        "source": "Wright, Marino, Chubb and Rose 2011, experiment 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3063872/",
+        "read": "2026-12-27",
+        "note": "The law gets b = 89.7 ms from experiment 1 (10 people) and is tried on experiment 2 (8 people); 2 against 6 choices, so this tests the slope, not the logarithm. 10.4 is read from the 95% interval. Pointing in the same study: 1.0 and 3.3 ms."
+      },
+      "sources": [
+        {
+          "what": "keys rise, pointing does not",
+          "source": "Wright and others 2011, Atten Percept Psychophys 73:854",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3063872/"
+        },
+        {
+          "what": "eye jumps break the law",
+          "source": "Kveraga, Boucher and Hughes 2002, Exp Brain Res 146:307 (abstract)",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?resultType=core&format=json&query=TITLE:%22Saccades%20operate%20in%20violation%20of%20Hick%27s%20law%22"
+        },
+        {
+          "what": "forms of the law and exceptions",
+          "source": "Hick's law",
+          "url": "https://en.wikipedia.org/wiki/Hick%27s_law"
+        }
+      ]
+    },
+    {
+      "id": "pursuit",
+      "name": "How a hunter heads off its prey",
+      "title": "Proportional navigation",
+      "words": [
+        "predators",
+        "falcons",
+        "hawks",
+        "hunting",
+        "chase",
+        "interception",
+        "missiles"
+      ],
+      "who": "missile guidance 1940s; Brighton and others 2017",
+      "forms": [
+        "chase"
+      ],
+      "grade": "model",
+      "why_grade": "Attacks of peregrines on lures are matched closely by the missile rule, with a median gain of 2.6 where guidance theory says 3 is cheapest. Other hunters (some hawks, flies, bats) mix or use other rules.",
+      "tex": "\\dot{\\gamma} = N \\dot{\\lambda}",
+      "line": "dγ/dt = N · dλ/dt",
+      "says": "Turn about three times as fast as your line of sight to the prey swings, and you will head it off.",
+      "symbols": [
+        [
+          "\\dot{\\gamma}",
+          "rate at which the hunter turns",
+          "rad/s"
+        ],
+        [
+          "\\dot{\\lambda}",
+          "rate at which the line of sight turns",
+          "rad/s"
+        ],
+        [
+          "N",
+          "gain of the steering",
+          "none"
+        ]
+      ],
+      "starts": {
+        "years_ago": 520000000
+      },
+      "still": true,
+      "foretells": "The path a hunter will fly in the next second or two, and whether a given dodge can still save the prey.",
+      "sees": {
+        "how_far": "seconds: the last attack run",
+        "what_ends_it": "people, or prey, that react: a late sharp turn can beat the hunter's delay and turning limit"
+      },
+      "holds": "Peregrine attacks on still and moving targets; guided missiles.",
+      "breaks": "Long chases, clutter and hiding prey; hunters that add the bearing itself to the rule; where the turn needed is more than the body can make.",
+      "needs": [
+        "nerve-speed",
+        "eye-sharpness"
+      ],
+      "hands_on": [
+        "lotka-volterra"
+      ],
+      "check": {
+        "question": "How sharply does an attacking falcon turn with its prey? (for each turn of its line of sight, the middle of 42 attacks)",
+        "measured": 2.6,
+        "error": 0.24,
+        "unit": "none",
+        "basis": "study",
+        "fitted": false,
+        "source": "Brighton, Thomas and Taylor 2017, PNAS 114:13495",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5754800/",
+        "read": "2026-12-27",
+        "note": "The law's 3 is the least-effort value of linear guidance theory against a target that does not manoeuvre, worked out in the function, not fitted to birds; strictly it is for the gain corrected for closing speed. 0.24 is my estimate from the quartiles 1.5 to 3.2."
+      },
+      "sources": [
+        {
+          "what": "falcons and the missile rule",
+          "source": "Brighton, Thomas and Taylor 2017",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5754800/"
+        }
+      ]
+    },
+    {
+      "id": "forgetting",
+      "name": "How memories fade",
+      "title": "Ebbinghaus's forgetting curve",
+      "words": [
+        "memory",
+        "learning",
+        "remembering",
+        "spaced repetition",
+        "studying",
+        "recall"
+      ],
+      "who": "Ebbinghaus 1885; repeated by Murre and Dros 2015",
+      "forms": [
+        "information"
+      ],
+      "grade": "rule",
+      "why_grade": "A 2015 repeat matched the shape: 32 saved against 30 foretold at one day, but 17 against 25 at six days and 4 against 21 at a month. One person in each study, so the numbers are not a law of everybody.",
+      "tex": "Q = \\frac{k}{(\\log_{10} t)^{c} + k}",
+      "line": "Q = 1.84 / ((log₁₀ t)^1.25 + 1.84)",
+      "says": "Most of what is learnt once is lost fast, the rest slowly: a quick fall and a long tail.",
+      "symbols": [
+        [
+          "Q",
+          "share of the learning work saved",
+          "none"
+        ],
+        [
+          "t",
+          "time since learning, at least some minutes",
+          "min"
+        ],
+        [
+          "k",
+          "1.84, fitted by Ebbinghaus",
+          "none"
+        ],
+        [
+          "c",
+          "1.25, fitted by Ebbinghaus",
+          "none"
+        ]
+      ],
+      "starts": {
+        "years_ago": 520000000
+      },
+      "still": true,
+      "foretells": "About how much of a once-learnt list will still help after an hour, a day or a week, and when to repeat it.",
+      "sees": {
+        "how_far": "about a month in the tested data",
+        "what_ends_it": "not enough known: sleep, meaning, repeats and earlier lists change the speed"
+      },
+      "holds": "Meaningless syllables learnt once to perfection; the fall-then-tail shape for much other memory.",
+      "breaks": "Meaningful things, skills like cycling, strong events; repeated learning flattens the curve; a jump upwards after a night's sleep.",
+      "needs": [
+        "reward-learning"
+      ],
+      "hands_on": [
+        "culture-size",
+        "word-lifetime"
+      ],
+      "check": {
+        "question": "What share of the learning work was saved, on average over seven waits from 20 minutes to 31 days, in 2015?",
+        "measured": 0.268,
+        "error": 0,
+        "unit": "share",
+        "basis": "study",
+        "fitted": false,
+        "source": "Murre and Dros 2015, table 3, subject Dros",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928/",
+        "read": "2026-12-27",
+        "note": "Mean over all seven waits, so none is picked. One subject, no standard error. The authors say the 31-day value (0.041) rises to 0.137 when corrected for faster learning over the months."
+      },
+      "sources": [
+        {
+          "what": "the replication",
+          "source": "Murre and Dros 2015, PLoS One 10:e0120644",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928/"
+        },
+        {
+          "what": "Ebbinghaus's formula",
+          "source": "the same article",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0120644"
+        }
+      ]
+    },
+    {
+      "id": "synapse-wiring",
+      "name": "Doubled brain wiring",
+      "title": "Human synaptic density and slow childhood (SRGAP2C)",
+      "words": [
+        "SRGAP2C",
+        "synapses",
+        "dendritic spines",
+        "neoteny",
+        "autism",
+        "Asperger",
+        "savant",
+        "childhood"
+      ],
+      "who": "Charrier and others 2012; Dennis and others 2012",
+      "forms": [
+        "scaling",
+        "limit"
+      ],
+      "grade": "rule",
+      "why_grade": "Adding human SRGAP2C to mouse cortex raises spine density almost twofold and slows maturation in replicate labs; the exact human trade-off with autism-spectrum social cue reading is still measured across cohorts.",
+      "tex": "\\rho_{\\mathrm{human}} \\approx 2\\,\\rho_{\\mathrm{ancestral}}, \\quad T_{\\mathrm{mature}} \\propto \\rho",
+      "line": "twice the synapses, slower childhood, wider mind range",
+      "says": "Human SRGAP2C doubles brain wiring, slowing childhood and trading social ease for technical insight.",
+      "symbols": [
+        [
+          "\\rho_{\\mathrm{human}}",
+          "cortical dendritic spine density with SRGAP2C",
+          "spines per um"
+        ],
+        [
+          "\\rho_{\\mathrm{ancestral}}",
+          "ancestral primate spine density",
+          "spines per um"
+        ],
+        [
+          "T_{\\mathrm{mature}}",
+          "time for cortical wiring to mature",
+          "years"
+        ]
+      ],
+      "starts": {
+        "years_ago": 2400000
+      },
+      "still": true,
+      "foretells": "More synaptic wiring buys memory and technical insight at the price of a longer helpless childhood; at the dense tail, over-wiring penalises social cue reading while enabling rare breakthroughs.",
+      "sees": {
+        "how_far": "across hominins and across the human wiring tail",
+        "what_ends_it": "metabolic energy caps and social selection against extreme cue-blindness"
+      },
+      "holds": "Human cortical pyramidal neurons versus non-human primates, transgenic SRGAP2C models, and neurodevelopmental connectivity studies.",
+      "breaks": "As a single-gene story for intelligence or autism; hundreds of loci and environment shape the final wiring.",
+      "needs": [
+        "neuron-count",
+        "brain-energy"
+      ],
+      "hands_on": [
+        "social-brain",
+        "culture-size",
+        "people-make-ideas"
+      ],
+      "check": {
+        "question": "How many times denser are cortical dendritic spines when human SRGAP2C is expressed?",
+        "measured": 1.85,
+        "error": 0.15,
+        "unit": "times",
+        "basis": "study",
+        "fitted": false,
+        "source": "Charrier and others 2012, Cell",
+        "url": "https://doi.org/10.1016/j.cell.2012.03.034",
+        "read": "2026-12-30",
+        "note": "Transgenic expression of human SRGAP2C in mouse cortical neurons slowed spine maturation and roughly doubled spine density (1.7 to 2.0x across cortical layers)."
+      },
+      "sources": [
+        {
+          "what": "SRGAP2C doubles dendritic spine density and delays maturation",
+          "source": "Charrier and others 2012, Cell",
+          "url": "https://doi.org/10.1016/j.cell.2012.03.034"
+        },
+        {
+          "what": "Dating the human-specific SRGAP2C duplication to ~2.4 Ma",
+          "source": "Dennis and others 2012, Cell",
+          "url": "https://doi.org/10.1016/j.cell.2012.03.033"
+        },
+        {
+          "what": "Hyper-connectivity and social-cognitive trade-offs in autism spectrum",
+          "source": "Baron-Cohen and others 2009, Phil Trans R Soc B",
+          "url": "https://doi.org/10.1098/rstb.2008.0337"
+        }
+      ]
+    },
+    {
+      "id": "present-bias",
+      "name": "Now weighs more than later",
+      "title": "Hyperbolic discounting of delayed rewards",
+      "words": [
+        "hyperbolic discounting",
+        "present bias",
+        "impatience",
+        "short-term desire",
+        "willpower",
+        "temptation"
+      ],
+      "who": "Mazur 1987; Green, Fry and Myerson 1994; Laibson 1997",
+      "forms": [
+        "balance",
+        "least"
+      ],
+      "grade": "rule",
+      "why_grade": "Hyperbolic decay beats constant exponential discounting in hundreds of human and animal choice experiments, though the rate k varies sharply with stakes, age and uncertainty.",
+      "tex": "V(D) = \\frac{A}{1 + k D}",
+      "line": "value today = reward / (1 + k * wait)",
+      "says": "A near desire outweighs a larger reward that waits, so people trade future savings or health for relief today.",
+      "symbols": [
+        [
+          "V(D)",
+          "present value of a delayed reward",
+          "dollars"
+        ],
+        [
+          "A",
+          "full size of the reward",
+          "dollars"
+        ],
+        [
+          "D",
+          "delay before the reward arrives",
+          "days"
+        ],
+        [
+          "k",
+          "individual impatience rate",
+          "per day"
+        ]
+      ],
+      "starts": {
+        "years_ago": 300000
+      },
+      "still": true,
+      "foretells": "People overpay for immediate proximity, distraction or aspirational dopamine while deferring painful long-term saving or practice.",
+      "sees": {
+        "how_far": "days to years across consumer, health and mating choices",
+        "what_ends_it": "binding pre-commitments, automatic deductions and older age lower k"
+      },
+      "holds": "Laboratory delay-discounting tasks, gym contract overpayments, credit-card borrowing and short-term lifestyle spend.",
+      "breaks": "When stakes are huge and framed as distant future choices, where people act far more patiently until the temptation arrives.",
+      "needs": [
+        "reward-learning",
+        "forgetting"
+      ],
+      "hands_on": [
+        "tail-overweight"
+      ],
+      "check": {
+        "question": "What is $50 delayed 30 days worth today at a typical adult discount rate k = 0.016/day?",
+        "measured": 34.0,
+        "error": 3.0,
+        "unit": "dollars",
+        "basis": "study",
+        "fitted": false,
+        "source": "Kirby 1997, Journal of Experimental Psychology: General",
+        "url": "https://doi.org/10.1037/0096-3445.126.1.54",
+        "read": "2026-12-30",
+        "note": "Median adult hyperbolic discount parameter k = 0.016/day for modest monetary rewards gives 50 / (1 + 0.016 * 30) = $33.8, matching observed ~$34 indifference."
+      },
+      "sources": [
+        {
+          "what": "Hyperbolic discounting model V = A / (1 + kD)",
+          "source": "Mazur 1987, Quantitative Analyses of Behavior",
+          "url": "https://doi.org/10.4324/9781315825502"
+        },
+        {
+          "what": "Human hyperbolic discounting across lifespan",
+          "source": "Green, Fry and Myerson 1994, Psychological Science",
+          "url": "https://doi.org/10.1111/j.1467-9280.1994.tb00610.x"
+        },
+        {
+          "what": "Bidding hyperbolic discount rates in adults",
+          "source": "Kirby 1997, JEP: General",
+          "url": "https://doi.org/10.1037/0096-3445.126.1.54"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "speed-diameter",
-   "name": "Thicker fibres are faster",
-   "title": "Conduction speed against fibre diameter",
-   "words": [
-    "nerves",
-    "myelin",
-    "axons",
-    "reflexes",
-    "reaction time",
-    "white matter",
-    "nerve conduction"
-   ],
-   "who": "Hursh 1939; Rushton 1951",
-   "forms": [
-    "scaling"
-   ],
-   "grade": "rule",
-   "why_grade": "The cat's factor of 5.7 gives the shrew's largest fibres 40 m/s (measured 42) but the elephant's 86 m/s against 70, in the one Asian elephant tried. Bare fibres go only with the root of their width.",
-   "tex": "v_{\\text{myelin}} \\approx k d, \\quad v_{\\text{bare}} \\propto \\sqrt{d}",
-   "line": "wrapped: v ≈ 5.7 d ; bare: v ∝ √d",
-   "says": "A wrapped nerve fibre twice as thick is twice as fast; a bare one needs four times the width for that.",
-   "symbols": [
-    [
-     "v",
-     "speed of the pulse",
-     "m/s"
-    ],
-    [
-     "d",
-     "outer diameter of the fibre",
-     "µm"
-    ],
-    [
-     "k",
-     "speed gained per width, about 5.7",
-     "m/s per µm"
-    ]
-   ],
-   "starts": {
-    "years_ago": 550000000
-   },
-   "still": true,
-   "foretells": "How long a signal takes from toe to head in an animal nobody has measured, from the width of its fibres and the length of its legs.",
-   "sees": {
-    "how_far": "for as long as the fibres are built the same way",
-    "what_ends_it": "a break: another kind of wrapping or gate changes the factor"
-   },
-   "holds": "Healthy fibres of mammals at body warmth; the root rule for bare fibres of one animal and one warmth.",
-   "breaks": "Very small fibres (factor about 4.6), cold animals, growing or healing nerves; some shrimp fibres are far faster than their width promises.",
-   "needs": [
-    "nerve-speed"
-   ],
-   "hands_on": [
-    "short-wires",
-    "pursuit"
-   ],
-   "check": {
-    "question": "How fast are the fastest fibres of an Asian elephant's leg nerve, about 15 µm thick?",
-    "measured": 70,
-    "error": 0,
-    "unit": "m/s",
-    "basis": "study",
-    "fitted": false,
-    "source": "More and others 2010, Scaling of sensorimotor control in terrestrial mammals",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2982245/",
-    "read": "2026-12-27",
-    "note": "The factor 5.7 is from cat leg nerves (Boyd and Kalu 1979). The same paper gives the shrew: 7 µm, 42 ± 6 m/s. One elephant only; the width is given as 'approximately 15 µm', and no spread for the 70."
-   },
-   "sources": [
-    {
-     "what": "factor 5.7 m/s per µm",
-     "source": "Arbuthnott, Boyd and Kalu 1980, J Physiol 308:125, quoting Boyd and Kalu 1979",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1274542/"
-    },
-    {
-     "what": "shrew and elephant",
-     "source": "More and others 2010, Proc R Soc B 277:3563",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2982245/"
-    }
-   ]
-  },
-  {
-   "id": "short-wires",
-   "name": "Nerve cells huddle to save wire",
-   "title": "The principle of least wiring",
-   "words": [
-    "cephalization",
-    "cephalisation",
-    "heads",
-    "neurons",
-    "brains",
-    "ganglia",
-    "wiring economy",
-    "connectome"
-   ],
-   "who": "Cajal about 1900; Cherniak 1994; Chklovskii 2002",
-   "forms": [
-    "least",
-    "network"
-   ],
-   "grade": "model",
-   "why_grade": "White against grey matter: power 1.33 derived, 1.23 measured; the measured thickening of the cortex (0.10) closes the gap. Worm neurons sit mostly near the least-wire places, some far off. The data were known when it was derived.",
-   "tex": "\\min L = \\sum_{i<j} w_{ij} \\left| x_i - x_j \\right|",
-   "line": "min L = Σ wᵢⱼ |xᵢ − xⱼ|",
-   "says": "Nerve cells that must talk to each other sit close: a ball needs far less wire than a long string of cells.",
-   "symbols": [
-    [
-     "L",
-     "length of all the wire",
-     "m"
-    ],
-    [
-     "w_{ij}",
-     "number of links between cell i and cell j",
-     "none"
-    ],
-    [
-     "x_i",
-     "place of cell i",
-     "m"
-    ],
-    [
-     "x_j",
-     "place of cell j",
-     "m"
-    ]
-   ],
-   "starts": {
-    "years_ago": 540000000
-   },
-   "still": true,
-   "foretells": "Where nerve cells, eyes' relay stations and brain areas will lie; why the lump sits in the head, beside the eyes and nose that send the most.",
-   "sees": {
-    "how_far": "for any body that pays for wire and for delay",
-    "what_ends_it": "not enough known: who must be linked to whom is not foretold by the law"
-   },
-   "holds": "Cells with many links to places far apart: with 302 cells linked at random a ball needs about a twentieth of a string's wire. Delay is path divided by speed, so the lump goes by the senses.",
-   "breaks": "Where each cell talks only to its neighbours a string or net is as good (nerve nets of jellyfish); growth paths and history leave some cells far from the best place.",
-   "needs": [
-    "speed-diameter"
-   ],
-   "hands_on": [
-    "brain-allometry",
-    "neuron-count"
-   ],
-   "check": {
-    "question": "How fast does a brain's wiring grow with its grey matter? (the power, across 59 mammals)",
-    "measured": 1.23,
-    "error": 0.01,
-    "unit": "power",
-    "basis": "study",
-    "fitted": false,
-    "source": "Zhang and Sejnowski 2000, PNAS 97:5621",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC25878/",
-    "read": "2026-12-27",
-    "note": "4/3 follows from long wires in step with cortex area and as long as the lump is wide, at a fixed thickness. The authors measured that thickness grows with the power 0.10 ± 0.02 (22 species), and 1.33 less 0.10 is 1.23. They knew the data. Their 0.01 is given as a standard deviation."
-   },
-   "sources": [
-    {
-     "what": "white against grey matter",
-     "source": "Zhang and Sejnowski 2000",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC25878/"
-    },
-    {
-     "what": "wire as 3/5 of grey matter, predicted and found close",
-     "source": "Chklovskii, Schikorski and Stevens 2002, Neuron 34:341 (abstract)",
-     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?resultType=core&format=json&query=TITLE:%22Wiring%20optimization%20in%20cortical%20circuits%22"
-    },
-    {
-     "what": "the worm's nerve cells",
-     "source": "Chen, Hall and Chklovskii 2006, PNAS (abstract)",
-     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?resultType=core&format=json&query=TITLE:%22Wiring%20optimization%20can%20relate%20neuronal%20structure%20and%20function%22"
-    }
-   ]
-  },
-  {
-   "id": "brain-allometry",
-   "name": "Big bodies, bigger brains, but less so",
-   "title": "Brain and body allometry",
-   "words": [
-    "brain size",
-    "cephalization",
-    "encephalization",
-    "intelligence",
-    "dolphins",
-    "elephants",
-    "body weight"
-   ],
-   "who": "Snell 1892; Jerison 1973",
-   "forms": [
-    "scaling"
-   ],
-   "grade": "rule",
-   "why_grade": "Brains grow slower than bodies in all mammals studied. The old line with power 2/3 gives ten African elephants 2.8 kg against 4.4 kg, and humans a seventh of what they have; larger data sets find a power near 3/4.",
-   "tex": "M_{\\text{brain}} = k M_{\\text{body}}^{b}",
-   "line": "M_brain = 0.12 M_body^(2/3)  (grams)",
-   "says": "A body ten times as heavy has a brain only about five times as heavy.",
-   "symbols": [
-    [
-     "M_{\\text{brain}}",
-     "mass of the brain",
-     "g"
-    ],
-    [
-     "M_{\\text{body}}",
-     "mass of the body",
-     "g"
-    ],
-    [
-     "k",
-     "0.12 for mammals in Jerison's line",
-     "g^(1−b)"
-    ],
-    [
-     "b",
-     "power, 2/3 in Jerison's line",
-     "none"
-    ]
-   ],
-   "starts": {
-    "years_ago": 500000000
-   },
-   "still": true,
-   "foretells": "Roughly how heavy the brain of a mammal is from its weight, also of one known only from bones, and which species stand out.",
-   "sees": {
-    "how_far": "within a group of animals, a factor of about two",
-    "what_ends_it": "a break: whole lines of animals move to their own curve, as primates and humans did"
-   },
-   "holds": "Averages over many mammal species of very different sizes.",
-   "breaks": "Single species can lie several times off (humans, dolphins); inside one group the power is often lower; a 2024 study finds the line bends at large sizes.",
-   "needs": [
-    "kleiber"
-   ],
-   "hands_on": [
-    "neuron-count",
-    "social-brain"
-   ],
-   "check": {
-    "question": "How heavy is an African elephant's brain (geometric mean of ten animals)?",
-    "measured": 4379,
-    "error": 353,
-    "unit": "g",
-    "basis": "study",
-    "fitted": false,
-    "source": "Benoit and others 2019, table 1, taking the figures of Benoit and others 2013",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6597534/",
-    "read": "2026-12-27",
-    "note": "Geometric means of the ten Loxodonta rows. The table gives brain and skull volume in one fixed ratio (0.919), so most brains seem worked out from the skull, not weighed; one (8,274 g) lies far above the rest. Whether an elephant was among Jerison's mammals I did not see."
-   },
-   "sources": [
-    {
-     "what": "the line 0.12 M^(2/3)",
-     "source": "Jerison 1973, as given under 'Encephalization quotient'",
-     "url": "https://en.wikipedia.org/wiki/Encephalization_quotient"
-    },
-    {
-     "what": "elephant brains and bodies",
-     "source": "Benoit and others 2019, Sci Rep 9:9323",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6597534/"
-    },
-    {
-     "what": "power near 3/4 in 1,552 species",
-     "source": "Burger and others 2019, J Mammal 100:276 (abstract of the preprint)",
-     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?resultType=core&format=json&query=TITLE:%22The%20allometry%20of%20brain%20size%20in%20mammals%22"
-    }
-   ]
-  },
-  {
-   "id": "neuron-count",
-   "name": "Counting a brain's nerve cells",
-   "title": "Neuronal scaling rule of primate brains",
-   "words": [
-    "number of neurons",
-    "cortex",
-    "human brain",
-    "apes",
-    "monkeys",
-    "brain cells"
-   ],
-   "who": "Herculano-Houzel and others 2007",
-   "forms": [
-    "scaling"
-   ],
-   "grade": "rule",
-   "why_grade": "A line through six small primates (brains up to 90 g) reaches 17 times further to the human brain: the whole-brain line says 104 billion, the authors' sum by parts 93, the count is 86.",
-   "tex": "M = a N^{b}",
-   "line": "M = 3.7·10⁻⁹ g · N^1.054",
-   "says": "In primates, a brain twice as heavy holds nearly twice as many nerve cells; in rodents far fewer.",
-   "symbols": [
-    [
-     "M",
-     "mass of the brain",
-     "g"
-    ],
-    [
-     "N",
-     "number of nerve cells",
-     "none"
-    ],
-    [
-     "a",
-     "3.7·10⁻⁹ g for primates",
-     "g"
-    ],
-    [
-     "b",
-     "power, 1.054 for primates",
-     "none"
-    ]
-   ],
-   "starts": {
-    "years_ago": 60000000
-   },
-   "still": true,
-   "foretells": "How many nerve cells a primate brain holds from its weight, also for species and fossil skulls nobody can count.",
-   "sees": {
-    "how_far": "within one order of mammals",
-    "what_ends_it": "a break: each order of mammals has its own rule, and birds pack far more cells"
-   },
-   "holds": "Primate brains without the smell bulbs.",
-   "breaks": "Rodents, whose cells get bigger as brains grow; elephants, birds; and the rule says nothing about what the cells can do.",
-   "needs": [
-    "brain-allometry"
-   ],
-   "hands_on": [
-    "brain-energy"
-   ],
-   "check": {
-    "question": "How many nerve cells does a human brain of 1.5 kg hold?",
-    "measured": 86.1,
-    "error": 4.05,
-    "unit": "billion",
-    "basis": "study",
-    "fitted": false,
-    "source": "Azevedo and others 2009 (four adult men); brain mass 1,508 g from Herculano-Houzel 2009",
-    "url": "https://doi.org/10.1002/cne.21974",
-    "read": "2026-12-27",
-    "note": "The 2007 line used galago, marmoset, owl monkey, squirrel monkey, capuchin, macaque and a tree shrew. 4.05 is the standard deviation 8.1 over the root of four brains. The authors' own estimate by parts is 93 billion."
-   },
-   "sources": [
-    {
-     "what": "the rule",
-     "source": "Herculano-Houzel, Collins, Wong and Kaas 2007, PNAS 104:3562",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1805542/"
-    },
-    {
-     "what": "93 billion expected, 1,508 g",
-     "source": "Herculano-Houzel 2009, Front Hum Neurosci 3:31",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2776484/"
-    },
-    {
-     "what": "86.1 billion counted",
-     "source": "Azevedo and others 2009, J Comp Neurol 513:532 (abstract)",
-     "url": "https://doi.org/10.1002/cne.21974"
-    }
-   ]
-  },
-  {
-   "id": "brain-energy",
-   "name": "What a thinking cell costs",
-   "title": "Fixed energy budget per neuron",
-   "words": [
-    "neurons",
-    "brain cells",
-    "glucose",
-    "sugar",
-    "calories",
-    "metabolism"
-   ],
-   "who": "Herculano-Houzel 2011",
-   "forms": [
-    "scaling"
-   ],
-   "grade": "model",
-   "why_grade": "Six mammals from mouse to man burn about the same per nerve cell, within some 40 of 100. But the number was made from these six, and the one test outside them, in pigeons, found a third of it.",
-   "tex": "E = e N",
-   "line": "E = e N ,  e ≈ 6 kcal a day per billion cells",
-   "says": "In mammals each nerve cell costs about the same, so a brain's bill goes by how many cells it has.",
-   "symbols": [
-    [
-     "E",
-     "energy the brain burns",
-     "kcal/day"
-    ],
-    [
-     "e",
-     "cost of one nerve cell",
-     "kcal/day"
-    ],
-    [
-     "N",
-     "number of nerve cells",
-     "none"
-    ]
-   ],
-   "starts": {
-    "years_ago": 520000000
-   },
-   "still": true,
-   "foretells": "What a mammal's brain will eat from its number of cells: about 500 kcal a day for a human, and why a bigger brain must be paid for in food.",
-   "sees": {
-    "how_far": "as long as the cells stay of one kind",
-    "what_ends_it": "a break: other lines of animals run their cells more cheaply"
-   },
-   "holds": "Whole brains of awake mammals: mouse, rat, squirrel, macaque, baboon, human.",
-   "breaks": "Birds (a third of the cost), cold animals, sleep and anaesthesia; the cortex costs far more per cell than the cerebellum.",
-   "needs": [
-    "neuron-count",
-    "kleiber"
-   ],
-   "hands_on": [
-    "social-brain",
-    "life-history-pace"
-   ],
-   "check": {
-    "question": "How much glucose does one nerve cell of an awake pigeon burn in a minute?",
-    "measured": 1.86,
-    "error": 0.2,
-    "unit": "10⁻⁹ µmol",
-    "basis": "study",
-    "fitted": false,
-    "source": "von Eugen and others 2022, Current Biology (abstract)",
-    "url": "https://doi.org/10.1016/j.cub.2022.07.070",
-    "read": "2026-12-27",
-    "note": "The mammal value 5.79 includes the human. The pigeon is a test outside mammals, where the rule was never claimed to hold; it fails by a factor of three."
-   },
-   "sources": [
-    {
-     "what": "the mammal value",
-     "source": "Herculano-Houzel 2011, PLoS One 6:e17514",
-     "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0017514"
-    },
-    {
-     "what": "pigeons",
-     "source": "von Eugen and others 2022 (abstract)",
-     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?resultType=core&format=json&query=TITLE:%22Avian%20neurons%20consume%20three%20times%20less%20glucose%22"
-    }
-   ]
-  },
-  {
-   "id": "eye-steps",
-   "name": "How quickly an eye can be made",
-   "title": "Nilsson and Pelger's estimate for the camera eye",
-   "words": [
-    "light-sensitive",
-    "eyes",
-    "evolution of the eye",
-    "vision",
-    "sensory organs",
-    "photoreceptors",
-    "natural selection"
-   ],
-   "who": "Nilsson and Pelger 1994",
-   "forms": [
-    "selection",
-    "growth"
-   ],
-   "grade": "model",
-   "why_grade": "A slow pace chosen on purpose, never watched happening: 1,829 steps of 1 in 100, under 364,000 generations. The pace it assumes (0.005 spreads a generation) is close to the middle one measured in the wild, though such paces seldom last.",
-   "tex": "n = \\frac{\\ln X}{\\ln (1 + h^2 i V)}",
-   "line": "n = ln X / ln(1 + h² i V)",
-   "says": "Tiny gains pile up like interest: a flat light spot could become a lens eye in about 364,000 generations.",
-   "symbols": [
-    [
-     "n",
-     "generations needed",
-     "none"
-    ],
-    [
-     "X",
-     "how many times the shape changes in all",
-     "none"
-    ],
-    [
-     "h^2",
-     "share of the difference that is inherited",
-     "none"
-    ],
-    [
-     "i",
-     "strength of selection",
-     "none"
-    ],
-    [
-     "V",
-     "spread of the trait divided by its mean",
-     "none"
-    ]
-   ],
-   "starts": {
-    "years_ago": 540000000
-   },
-   "still": true,
-   "foretells": "An upper bound on the time a shape needs under steady selection: the eye is no puzzle of time.",
-   "sees": {
-    "how_far": "as far as the selection stays steady, at most some hundred thousand generations",
-    "what_ends_it": "not enough known: selection in nature turns back and forth"
-   },
-   "holds": "A trait that varies, is inherited, and pays at every small step in one direction.",
-   "breaks": "Where a step brings no gain, the world changes its mind, or new parts (lens proteins, nerves) must arise first; it says nothing of the brain behind the eye.",
-   "needs": [
-    "breeders-equation",
-    "selection-step"
-   ],
-   "hands_on": [
-    "eye-sharpness"
-   ],
-   "check": {
-    "question": "By how much does a trait typically move in one generation in the wild, in spreads of the trait?",
-    "measured": 0.0058,
-    "error": 0,
-    "unit": "haldanes",
-    "basis": "study",
-    "fitted": false,
-    "source": "median of Kinnison and Hendry's field rates, as quoted in a 2014 study of evolutionary rates",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4084537/",
-    "read": "2026-12-27",
-    "note": "The estimate assumes h2 i = 0.005 haldanes. The measured median is mostly over short spans, so it cannot show that such a pace lasts 364,000 generations. Nilsson and Pelger's values were seen in a page quoting them, not in the paper."
-   },
-   "sources": [
-    {
-     "what": "the estimate",
-     "source": "Nilsson and Pelger 1994, Proc R Soc B 256:53 (abstract)",
-     "url": "https://lup.lub.lu.se/record/1728468"
-    },
-    {
-     "what": "h2 0.5, i 0.01, V 0.01, 1,829 steps",
-     "source": "an opponent's page that quotes the paper",
-     "url": "https://uncommondescent.com/intelligent-design/could-the-eye-have-evolved-by-natural-selection-in-a-geological-blink/"
-    },
-    {
-     "what": "median pace in the wild",
-     "source": "Evolutionary rates for multivariate traits: the role of selection and genetic variation (2014)",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4084537/"
-    }
-   ]
-  },
-  {
-   "id": "eye-sharpness",
-   "name": "How fine an eye can see",
-   "title": "Diffraction and sampling limits of eyes",
-   "words": [
-    "visual acuity",
-    "vision",
-    "sensory organs",
-    "eagles",
-    "retina",
-    "resolution",
-    "pupil",
-    "cones"
-   ],
-   "who": "Helmholtz; Snyder and others 1977",
-   "forms": [
-    "information"
-   ],
-   "grade": "rule",
-   "why_grade": "The wave limit of light is never beaten by a still lens. The cone-grid limit is: 16 people with corrected optics saw gaps of 24.1 arc seconds where their cones promise 29, because the eye drifts and samples more places.",
-   "tex": "\\theta = \\max\\left( \\frac{\\lambda}{2 D}, \\frac{\\sqrt{3}}{2} s \\right)",
-   "line": "θ = max( λ/2D , (√3/2)·s )",
-   "says": "An eye's opening and the spacing of its light catchers set how fine it sees, so sharp eyes must be big.",
-   "symbols": [
-    [
-     "\\theta",
-     "finest stripe told apart",
-     "rad"
-    ],
-    [
-     "\\lambda",
-     "wavelength of the light",
-     "m"
-    ],
-    [
-     "D",
-     "width of the pupil",
-     "m"
-    ],
-    [
-     "s",
-     "angle between neighbouring light catchers",
-     "rad"
-    ]
-   ],
-   "starts": {
-    "years_ago": 520000000
-   },
-   "still": true,
-   "foretells": "How far off a given eye can spot prey or a face, and why eagles and people have big eyes while a fly sees coarsely.",
-   "sees": {
-    "how_far": "for as long as eyes use light",
-    "what_ends_it": "a limit of physics, bent only by moving the eye or pooling over time"
-   },
-   "holds": "A still eye looking at fine stripes in good light.",
-   "breaks": "Moving eyes and flies' twitching photoreceptors resolve somewhat finer; a single dot or a misaligned line can be placed far more finely; in dim light noise sets the limit.",
-   "needs": [
-    "photon-noise"
-   ],
-   "hands_on": [
-    "pursuit"
-   ],
-   "check": {
-    "question": "What is the finest gap people see when the optics of the eye are corrected?",
-    "measured": 24.1,
-    "error": 0.6,
-    "unit": "seconds of arc",
-    "basis": "study",
-    "fitted": false,
-    "source": "Witten, Lukyanova and Harmening 2024, eLife: mean of 16 people at 788 nm",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11521370/",
-    "read": "2026-12-27",
-    "note": "The law is fed the mean cone density where these eyes looked, 13,149 per square degree, from the same study. The row spacing of a six-sided grid is also the authors' own limit; they find people 18 of 100 better on average. 0.6 = SD 2.4 over the root of 16."
-   },
-   "sources": [
-    {
-     "what": "sharpness against cones in living eyes",
-     "source": "Witten and others 2024",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11521370/"
-    },
-    {
-     "what": "199,000 cones per mm², for the picture",
-     "source": "Curcio and others 1990 (abstract)",
-     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?resultType=core&format=json&query=EXT_ID:2324310"
-    },
-    {
-     "what": "an eagle near both limits: 132 to 143 cycles per degree, optics pass 157",
-     "source": "Reymond 1985, Vision Res (abstract)",
-     "url": "https://doi.org/10.1016/0042-6989(85)90226-3"
-    }
-   ]
-  },
-  {
-   "id": "photon-noise",
-   "name": "Light comes in grains",
-   "title": "The de Vries and Rose square-root law",
-   "words": [
-    "light-sensitive",
-    "night vision",
-    "seeing in the dark",
-    "dim light",
-    "photons",
-    "rods",
-    "shot noise",
-    "sensory organs"
-   ],
-   "who": "Hecht, Shlaer and Pirenne 1942; de Vries 1943; Rose 1948",
-   "forms": [
-    "chance",
-    "information"
-   ],
-   "grade": "rule",
-   "why_grade": "For tiny brief spots the measured rise of the threshold with background has the power 0.56 ± 0.04, near the counted 0.5. For large long spots it reaches 0.77: other limits take over.",
-   "tex": "\\Delta I = k \\sqrt{I + I_d}",
-   "line": "ΔI = k √(I + I_dark)",
-   "says": "In dim light the smallest change you can see grows with the square root of the light, as raindrops would.",
-   "symbols": [
-    [
-     "\\Delta I",
-     "smallest extra light seen",
-     "quanta"
-    ],
-    [
-     "I",
-     "background light caught",
-     "quanta"
-    ],
-    [
-     "I_d",
-     "dark light: false sparks of the eye itself",
-     "quanta"
-    ],
-    [
-     "k",
-     "how many times the scatter is needed",
-     "none"
-    ]
-   ],
-   "starts": {
-    "years_ago": 540000000
-   },
-   "still": true,
-   "foretells": "What can be seen at all in dim light, how big a night eye must be, and why cold animals can see dimmer things.",
-   "sees": {
-    "how_far": "for any detector that counts",
-    "what_ends_it": "a limit: the scatter of single events cannot be removed, only averaged over more space or time"
-   },
-   "holds": "Small, short flashes seen with the rods in dim light; any counting detector.",
-   "breaks": "Bright light, where the threshold grows in step with the background; large or long targets; where the brain throws counts away.",
-   "needs": [
-    "planck-radiation"
-   ],
-   "hands_on": [
-    "eye-sharpness",
-    "signal-detection"
-   ],
-   "check": {
-    "question": "How much stronger must a faint spot be to be seen as the light around it grows? (the power of the curve)",
-    "measured": 0.56,
-    "error": 0.04,
-    "unit": "power",
-    "basis": "study",
-    "fitted": false,
-    "source": "Sharpe, Stockman, Fach and Markstahler 1993, J Physiol 463:325",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1175346/",
-    "read": "2026-12-27",
-    "note": "The paper's summary gives the 0.56 in the same paragraph as the targets of 10 arcminutes and 10 ms. Two people with normal sight and one without working cones."
-   },
-   "sources": [
-    {
-     "what": "the threshold slopes",
-     "source": "Sharpe and others 1993",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1175346/"
-    }
-   ]
-  },
-  {
-   "id": "weber-fechner",
-   "name": "Noticing goes by ratios",
-   "title": "Weber's law and Fechner's logarithm",
-   "words": [
-    "perception",
-    "senses",
-    "sensory organs",
-    "just noticeable difference",
-    "loudness",
-    "hearing",
-    "psychophysics",
-    "stimulus"
-   ],
-   "who": "Weber 1834; Fechner 1860",
-   "forms": [
-    "scaling",
-    "information"
-   ],
-   "grade": "rule",
-   "why_grade": "Good over middle ranges for weight, light and many more. For pure tones it misses: the noticeable share halves from 40 to 80 dB, the 'near miss'. Fechner's log scale of sensation itself is disputed.",
-   "tex": "\\frac{\\Delta I}{I} = k",
-   "line": "ΔI / I = k",
-   "says": "What you notice is a share, not an amount: a gram shows on a letter and not on a suitcase.",
-   "symbols": [
-    [
-     "\\Delta I",
-     "smallest change noticed",
-     "as I"
-    ],
-    [
-     "I",
-     "strength of what is there",
-     "weight, light, sound"
-    ],
-    [
-     "k",
-     "share needed, fixed for one sense and task",
-     "none"
-    ]
-   ],
-   "starts": {
-    "years_ago": 540000000
-   },
-   "still": true,
-   "foretells": "Whether a change will be noticed: a price rise, a dimmed lamp, a mate's extra call.",
-   "sees": {
-    "how_far": "within the middle range of a sense",
-    "what_ends_it": "a limit: near the threshold and at the extremes the share changes"
-   },
-   "holds": "Middle strengths of one sense and one task; also choices of frogs, birds and apes between amounts.",
-   "breaks": "Faint and very strong signals; loudness of tones; the share k depends on the method and cannot be carried from one task to another.",
-   "needs": [
-    "homeostasis"
-   ],
-   "hands_on": [
-    "signal-detection"
-   ],
-   "check": {
-    "question": "How much louder must a loud tone become before one notices, foretold from a quiet one?",
-    "measured": 0.123,
-    "error": 0,
-    "unit": "share",
-    "basis": "reported",
-    "fitted": false,
-    "source": "Jesteadt, Wier and Green 1977, their equation dI/I = 0.463 (I/I0)^-0.072, as quoted under 'Weber-Fechner law'",
-    "url": "https://en.wikipedia.org/wiki/Weber%E2%80%93Fechner_law",
-    "read": "2026-12-27",
-    "note": "The law's k is read at 40 dB from the same equation (0.239) and carried to 80 dB. The 'measured' value is the equation the authors fitted to their data, not a single data point. In the step itself this is a power of 0.93 where Weber says 1."
-   },
-   "sources": [
-    {
-     "what": "the near miss and its equation",
-     "source": "Weber-Fechner law, quoting Jesteadt, Wier and Green 1977",
-     "url": "https://en.wikipedia.org/wiki/Weber%E2%80%93Fechner_law"
-    },
-    {
-     "what": "the paper behind the equation (not opened)",
-     "source": "Jesteadt, Wier and Green 1977, J Acoust Soc Am 61:169",
-     "url": "https://doi.org/10.1121/1.381278"
-    }
-   ]
-  },
-  {
-   "id": "signal-detection",
-   "name": "When to flee",
-   "title": "Signal detection theory",
-   "words": [
-    "perception",
-    "fight or flight",
-    "false alarms",
-    "danger",
-    "fear",
-    "vigilance",
-    "radar"
-   ],
-   "who": "Peterson, Birdsall and Fox 1954; Green and Swets 1966",
-   "forms": [
-    "information"
-   ],
-   "grade": "model",
-   "why_grade": "Splitting what one can tell from how ready one is to say yes serves widely. But with targets at 2 in 100 it foretells 72 of 100 missed; searchers missed 46. The gap closes only if their sharpness is taken from the rare-target run itself.",
-   "tex": "\\text{say yes if} \\; \\frac{p(x \\mid s)}{p(x \\mid n)} > \\frac{1 - p}{p} \\cdot \\frac{c_f}{c_m}",
-   "line": "flee if p(x|danger)/p(x|calm) > (1−p)/p · c_false/c_miss",
-   "says": "When to jump depends on how sure you are, how common the danger is, and what each mistake costs.",
-   "symbols": [
-    [
-     "x",
-     "what is seen or heard",
-     "any"
-    ],
-    [
-     "s",
-     "there is a danger",
-     "none"
-    ],
-    [
-     "n",
-     "there is none",
-     "none"
-    ],
-    [
-     "p",
-     "share of cases with a danger",
-     "none"
-    ],
-    [
-     "c_f",
-     "points lost by a false alarm instead of a right no",
-     "as c_m"
-    ],
-    [
-     "c_m",
-     "points lost by a miss instead of a hit",
-     "energy, food, life"
-    ]
-   ],
-   "starts": {
-    "years_ago": 540000000
-   },
-   "still": true,
-   "foretells": "Which way an alarm will err: rare dangers are missed more often and false alarms grow rarer, in guards, doctors and baggage checkers alike.",
-   "sees": {
-    "how_far": "one decision; the shares of hits and false alarms over many",
-    "what_ends_it": "not enough known: the true odds and costs, and people who weigh them their own way"
-   },
-   "holds": "Choices under noise where the watcher knows the odds and costs; how far a criterion moves in direction.",
-   "breaks": "The size of the move: people and animals shift their line less than the ideal; costs are seldom known; sensitivity itself can shift with practice and fatigue.",
-   "needs": [
-    "photon-noise"
-   ],
-   "hands_on": [
-    "cue-combination",
-    "patch-leaving"
-   ],
-   "check": {
-    "question": "Searching X-ray-like bags for guns and knives, what share is missed when only 2 in 100 bags hold one?",
-    "measured": 0.46,
-    "error": 0.035,
-    "unit": "share",
-    "basis": "study",
-    "fitted": false,
-    "source": "Wolfe and others 2007, experiment 1a",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2662480/",
-    "read": "2026-12-27",
-    "note": "The law gets d' = 1.97 from the same searchers when half the bags held a target, and the points of the game: false alarm -75, right no +5, miss -150, hit +25, so 80 against 175. With d' = 2.55, seen in the rare run, it would say 0.48. 0.035 = SD 0.15 over the root of 18 observers."
-   },
-   "sources": [
-    {
-     "what": "rare targets are missed",
-     "source": "Wolfe and others 2007, J Exp Psychol Gen 136:623",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2662480/"
-    }
-   ]
-  },
-  {
-   "id": "cue-combination",
-   "name": "Two senses are better than one",
-   "title": "Optimal cue combination",
-   "words": [
-    "perception",
-    "sensory organs",
-    "multisensory",
-    "Bayesian brain",
-    "sense of balance",
-    "touch",
-    "sensor fusion"
-   ],
-   "who": "Gauss; Ernst and Banks 2002",
-   "forms": [
-    "information",
-    "least"
-   ],
-   "grade": "rule",
-   "why_grade": "Foretold from each sense alone, the scatter of both together came out close in people and monkeys (here 2.2° said, 2.1° found). Other tasks and other labs find people falling short of the best.",
-   "tex": "\\frac{1}{\\sigma^2} = \\frac{1}{\\sigma_1^2} + \\frac{1}{\\sigma_2^2}",
-   "line": "1/σ² = 1/σ₁² + 1/σ₂²",
-   "says": "The brain can weigh each sense by how reliable it is, and so be surer than with either alone.",
-   "symbols": [
-    [
-     "\\sigma",
-     "scatter of the joint guess",
-     "as the guess"
-    ],
-    [
-     "\\sigma_1",
-     "scatter with the first sense alone",
-     "as the guess"
-    ],
-    [
-     "\\sigma_2",
-     "scatter with the second alone",
-     "as the guess"
-    ]
-   ],
-   "starts": {
-    "years_ago": 520000000
-   },
-   "still": true,
-   "foretells": "How sure an animal will be when it sees and feels or hears at once, and which sense it will follow when they disagree.",
-   "sees": {
-    "how_far": "one judgement",
-    "what_ends_it": "not enough known: the brain must know its own reliabilities and whether the two signals share one cause"
-   },
-   "holds": "Two signals from the same thing with errors that do not depend on each other.",
-   "breaks": "Signals with different causes, shared errors, new tasks without feedback. The gain is never more than a factor of √2, reached when both senses are equally good.",
-   "needs": [
-    "signal-detection"
-   ],
-   "hands_on": [
-    "crowd-forecast"
-   ],
-   "check": {
-    "question": "A monkey judges its heading with a scatter of 3.2° by sight and 3.1° by balance. What is it with both?",
-    "measured": 2.1,
-    "error": 0.06,
-    "unit": "degrees",
-    "basis": "study",
-    "fitted": false,
-    "source": "Gu, Angelaki and DeAngelis 2008, monkey C, 57 sessions",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2713666/",
-    "read": "2026-12-27",
-    "note": "Nothing is fitted to the combined value. The second monkey: 0.8 foretold, 0.9 found."
-   },
-   "sources": [
-    {
-     "what": "monkeys' heading",
-     "source": "Gu, Angelaki and DeAngelis 2008, Nat Neurosci 11:1201",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2713666/"
-    },
-    {
-     "what": "cases where people fall short",
-     "source": "Rahnev and Denison 2018, Behav Brain Sci (abstract)",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6110994/"
-    }
-   ]
-  },
-  {
-   "id": "reward-learning",
-   "name": "Learning from surprise",
-   "title": "Rescorla and Wagner's rule; reward prediction error",
-   "words": [
-    "dopamine",
-    "conditioning",
-    "Pavlov",
-    "habits",
-    "reinforcement learning",
-    "expectation",
-    "behaviour",
-    "behavior"
-   ],
-   "who": "Bush and Mosteller 1951; Rescorla and Wagner 1972",
-   "forms": [
-    "balance"
-   ],
-   "grade": "model",
-   "why_grade": "Dopamine cells of monkeys later behaved much like the surprise term, at least for good surprises. But the showcase forecast, that a known cue blocks learning about a second, failed in 15 experiments with rats and mice, while many others report it.",
-   "tex": "\\Delta V = \\alpha \\left( \\lambda - \\sum V \\right)",
-   "line": "ΔV = α (λ − ΣV)",
-   "says": "We learn only as far as we are surprised: what is already expected teaches nothing new.",
-   "symbols": [
-    [
-     "\\Delta V",
-     "change in what a cue is worth",
-     "reward"
-    ],
-    [
-     "V",
-     "what each present cue is worth",
-     "reward"
-    ],
-    [
-     "\\lambda",
-     "reward that came",
-     "reward"
-    ],
-    [
-     "\\alpha",
-     "speed of learning",
-     "none"
-    ]
-   ],
-   "starts": {
-    "years_ago": 520000000
-   },
-   "still": true,
-   "foretells": "How fast a habit forms and fades, what a creature will expect, and when a reward will please or disappoint.",
-   "sees": {
-    "how_far": "some tens of trials",
-    "what_ends_it": "people and animals who change how fast they learn, and who infer hidden causes"
-   },
-   "holds": "Simple pairing of signals and rewards in animals and people; how dopamine bursts answer outcomes better than expected (for worse ones the cited study found no such match).",
-   "breaks": "Forgotten habits return on their own, learning happens without surprise, speed of learning changes with how uncertain the world is, and some studies read dopamine differently.",
-   "needs": [
-    "signal-detection"
-   ],
-   "hands_on": [
-    "patch-leaving",
-    "tribal-copying"
-   ],
-   "check": {
-    "question": "In how many of 15 experiments with rats and mice built to show blocking did it fail to appear?",
-    "measured": 15,
-    "error": 0,
-    "unit": "experiments",
-    "basis": "study",
-    "fitted": false,
-    "source": "Maes and others 2016, J Exp Psychol Gen 145:e49 (abstract)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?resultType=core&format=json&query=TITLE:%22The%20elusive%20nature%20of%20the%20blocking%20effect%22",
-    "read": "2026-12-27",
-    "note": "The rule foretells blocking in every one, so none without it. The rule was made to explain blocking as first found (Kamin); these are later tries. Critics (Soto 2018) point out that ten used two cues of the same sense and three had responses too low to show it."
-   },
-   "sources": [
-    {
-     "what": "15 failures",
-     "source": "Maes and others 2016 (abstract)",
-     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?resultType=core&format=json&query=TITLE:%22The%20elusive%20nature%20of%20the%20blocking%20effect%22"
-    },
-    {
-     "what": "dopamine and prediction error",
-     "source": "Bayer and Glimcher 2005, Neuron 47:129",
-     "url": "https://doi.org/10.1016/j.neuron.2005.05.020"
-    },
-    {
-     "what": "rats and mice; the critics' points",
-     "source": "Strawman argument characterises critique of Kamin blocking effect (review)",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10119895/"
-    }
-   ]
-  },
-  {
-   "id": "choice-time",
-   "name": "More choices, slower answers",
-   "title": "Hick and Hyman's law",
-   "words": [
-    "reaction time",
-    "response time",
-    "decision time",
-    "too many options",
-    "menu design"
-   ],
-   "who": "Hick 1952; Hyman 1953",
-   "forms": [
-    "information"
-   ],
-   "grade": "rule",
-   "why_grade": "Holds for keys and other arbitrary links, and the slope carried from one group to another (90 and 91 ms). It vanishes for eye jumps and pointing at a seen target, and after long practice with natural links.",
-   "tex": "T = a + b \\log_2 n",
-   "line": "T = a + b·log₂ n",
-   "says": "Each doubling of the choices adds about the same short time, when the answer has to be looked up.",
-   "symbols": [
-    [
-     "T",
-     "time to answer",
-     "ms"
-    ],
-    [
-     "a",
-     "time with no choice",
-     "ms"
-    ],
-    [
-     "b",
-     "time for each doubling",
-     "ms"
-    ],
-    [
-     "n",
-     "number of equally likely choices",
-     "none"
-    ]
-   ],
-   "starts": {
-    "years_ago": 500000000
-   },
-   "still": true,
-   "foretells": "How much slower people will be with more buttons, signals or options of equal chance.",
-   "sees": {
-    "how_far": "one answer, for a practised task whose a and b are measured",
-    "what_ends_it": "not enough known: the two numbers differ with task, practice and person"
-   },
-   "holds": "Choosing among a few to a dozen signals that have no natural link to the answer.",
-   "breaks": "Eye jumps to a light and reaching to it (no rise at all), very practised or natural pairings, searching an unsorted list (rises in step with its length).",
-   "needs": [
-    "signal-detection"
-   ],
-   "hands_on": [],
-   "check": {
-    "question": "In a second group pressing keys, how much does each doubling of the choices add?",
-    "measured": 91.2,
-    "error": 10.4,
-    "unit": "ms",
-    "basis": "study",
-    "fitted": false,
-    "source": "Wright, Marino, Chubb and Rose 2011, experiment 2",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3063872/",
-    "read": "2026-12-27",
-    "note": "The law gets b = 89.7 ms from experiment 1 (10 people) and is tried on experiment 2 (8 people); 2 against 6 choices, so this tests the slope, not the logarithm. 10.4 is read from the 95% interval. Pointing in the same study: 1.0 and 3.3 ms."
-   },
-   "sources": [
-    {
-     "what": "keys rise, pointing does not",
-     "source": "Wright and others 2011, Atten Percept Psychophys 73:854",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3063872/"
-    },
-    {
-     "what": "eye jumps break the law",
-     "source": "Kveraga, Boucher and Hughes 2002, Exp Brain Res 146:307 (abstract)",
-     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?resultType=core&format=json&query=TITLE:%22Saccades%20operate%20in%20violation%20of%20Hick%27s%20law%22"
-    },
-    {
-     "what": "forms of the law and exceptions",
-     "source": "Hick's law",
-     "url": "https://en.wikipedia.org/wiki/Hick%27s_law"
-    }
-   ]
-  },
-  {
-   "id": "pursuit",
-   "name": "How a hunter heads off its prey",
-   "title": "Proportional navigation",
-   "words": [
-    "predators",
-    "falcons",
-    "hawks",
-    "hunting",
-    "chase",
-    "interception",
-    "missiles"
-   ],
-   "who": "missile guidance 1940s; Brighton and others 2017",
-   "forms": [
-    "chase"
-   ],
-   "grade": "model",
-   "why_grade": "Attacks of peregrines on lures are matched closely by the missile rule, with a median gain of 2.6 where guidance theory says 3 is cheapest. Other hunters (some hawks, flies, bats) mix or use other rules.",
-   "tex": "\\dot{\\gamma} = N \\dot{\\lambda}",
-   "line": "dγ/dt = N · dλ/dt",
-   "says": "Turn about three times as fast as your line of sight to the prey swings, and you will head it off.",
-   "symbols": [
-    [
-     "\\dot{\\gamma}",
-     "rate at which the hunter turns",
-     "rad/s"
-    ],
-    [
-     "\\dot{\\lambda}",
-     "rate at which the line of sight turns",
-     "rad/s"
-    ],
-    [
-     "N",
-     "gain of the steering",
-     "none"
-    ]
-   ],
-   "starts": {
-    "years_ago": 520000000
-   },
-   "still": true,
-   "foretells": "The path a hunter will fly in the next second or two, and whether a given dodge can still save the prey.",
-   "sees": {
-    "how_far": "seconds: the last attack run",
-    "what_ends_it": "people, or prey, that react: a late sharp turn can beat the hunter's delay and turning limit"
-   },
-   "holds": "Peregrine attacks on still and moving targets; guided missiles.",
-   "breaks": "Long chases, clutter and hiding prey; hunters that add the bearing itself to the rule; where the turn needed is more than the body can make.",
-   "needs": [
-    "nerve-speed",
-    "eye-sharpness"
-   ],
-   "hands_on": [
-    "lotka-volterra"
-   ],
-   "check": {
-    "question": "How sharply does an attacking falcon turn with its prey? (for each turn of its line of sight, the middle of 42 attacks)",
-    "measured": 2.6,
-    "error": 0.24,
-    "unit": "none",
-    "basis": "study",
-    "fitted": false,
-    "source": "Brighton, Thomas and Taylor 2017, PNAS 114:13495",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5754800/",
-    "read": "2026-12-27",
-    "note": "The law's 3 is the least-effort value of linear guidance theory against a target that does not manoeuvre, worked out in the function, not fitted to birds; strictly it is for the gain corrected for closing speed. 0.24 is my estimate from the quartiles 1.5 to 3.2."
-   },
-   "sources": [
-    {
-     "what": "falcons and the missile rule",
-     "source": "Brighton, Thomas and Taylor 2017",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5754800/"
-    }
-   ]
-  },
-  {
-   "id": "forgetting",
-   "name": "How memories fade",
-   "title": "Ebbinghaus's forgetting curve",
-   "words": [
-    "memory",
-    "learning",
-    "remembering",
-    "spaced repetition",
-    "studying",
-    "recall"
-   ],
-   "who": "Ebbinghaus 1885; repeated by Murre and Dros 2015",
-   "forms": [
-    "information"
-   ],
-   "grade": "rule",
-   "why_grade": "A 2015 repeat matched the shape: 32 saved against 30 foretold at one day, but 17 against 25 at six days and 4 against 21 at a month. One person in each study, so the numbers are not a law of everybody.",
-   "tex": "Q = \\frac{k}{(\\log_{10} t)^{c} + k}",
-   "line": "Q = 1.84 / ((log₁₀ t)^1.25 + 1.84)",
-   "says": "Most of what is learnt once is lost fast, the rest slowly: a quick fall and a long tail.",
-   "symbols": [
-    [
-     "Q",
-     "share of the learning work saved",
-     "none"
-    ],
-    [
-     "t",
-     "time since learning, at least some minutes",
-     "min"
-    ],
-    [
-     "k",
-     "1.84, fitted by Ebbinghaus",
-     "none"
-    ],
-    [
-     "c",
-     "1.25, fitted by Ebbinghaus",
-     "none"
-    ]
-   ],
-   "starts": {
-    "years_ago": 520000000
-   },
-   "still": true,
-   "foretells": "About how much of a once-learnt list will still help after an hour, a day or a week, and when to repeat it.",
-   "sees": {
-    "how_far": "about a month in the tested data",
-    "what_ends_it": "not enough known: sleep, meaning, repeats and earlier lists change the speed"
-   },
-   "holds": "Meaningless syllables learnt once to perfection; the fall-then-tail shape for much other memory.",
-   "breaks": "Meaningful things, skills like cycling, strong events; repeated learning flattens the curve; a jump upwards after a night's sleep.",
-   "needs": [
-    "reward-learning"
-   ],
-   "hands_on": [
-    "culture-size",
-    "word-lifetime"
-   ],
-   "check": {
-    "question": "What share of the learning work was saved, on average over seven waits from 20 minutes to 31 days, in 2015?",
-    "measured": 0.268,
-    "error": 0,
-    "unit": "share",
-    "basis": "study",
-    "fitted": false,
-    "source": "Murre and Dros 2015, table 3, subject Dros",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928/",
-    "read": "2026-12-27",
-    "note": "Mean over all seven waits, so none is picked. One subject, no standard error. The authors say the 31-day value (0.041) rises to 0.137 when corrected for faster learning over the months."
-   },
-   "sources": [
-    {
-     "what": "the replication",
-     "source": "Murre and Dros 2015, PLoS One 10:e0120644",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928/"
-    },
-    {
-     "what": "Ebbinghaus's formula",
-     "source": "the same article",
-     "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0120644"
-    }
-   ]
-  }
- ]
+  ]
 }

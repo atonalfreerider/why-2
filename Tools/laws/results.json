@@ -1821,6 +1821,28 @@
    "sigmas": null,
    "curve": true
   },
+  "synapse-wiring": {
+   "era": "nerves",
+   "predicted": 2.0,
+   "measured": 1.85,
+   "error": 0.15,
+   "unit": "times",
+   "fitted": false,
+   "miss_percent": 8.11,
+   "sigmas": 1.0,
+   "curve": true
+  },
+  "present-bias": {
+   "era": "nerves",
+   "predicted": 33.7838,
+   "measured": 34.0,
+   "error": 3.0,
+   "unit": "dollars",
+   "fitted": false,
+   "miss_percent": -0.64,
+   "sigmas": 0.1,
+   "curve": true
+  },
   "hamilton": {
    "era": "kin",
    "predicted": 10.0,
@@ -2113,6 +2135,39 @@
    "fitted": false,
    "miss_percent": -0.7,
    "sigmas": null,
+   "curve": true
+  },
+  "gossip-ostracism": {
+   "era": "tribes",
+   "predicted": 0.788976,
+   "measured": 0.8,
+   "error": 0.05,
+   "unit": "of 1",
+   "fitted": false,
+   "miss_percent": -1.38,
+   "sigmas": 0.2,
+   "curve": true
+  },
+  "male-reproductive-skew": {
+   "era": "tribes",
+   "predicted": 0.4,
+   "measured": 0.4,
+   "error": 0.05,
+   "unit": "of 1",
+   "fitted": false,
+   "miss_percent": 0.0,
+   "sigmas": 0.0,
+   "curve": true
+  },
+  "story-shield": {
+   "era": "tribes",
+   "predicted": 0.52,
+   "measured": 0.53,
+   "error": 0.06,
+   "unit": "of 1",
+   "fitted": false,
+   "miss_percent": -1.89,
+   "sigmas": 0.2,
    "curve": true
   },
   "farming-wave": {
@@ -2781,6 +2836,17 @@
    "fitted": false,
    "miss_percent": -1.03,
    "sigmas": 0.1,
+   "curve": true
+  },
+  "tail-overweight": {
+   "era": "actors",
+   "predicted": 0.0552661,
+   "measured": 0.055,
+   "error": 0.01,
+   "unit": "of 1",
+   "fitted": false,
+   "miss_percent": 0.48,
+   "sigmas": 0.0,
    "curve": true
   },
   "moore": {

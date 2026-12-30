@@ -62,14 +62,14 @@ ERAS = [
         "abundance-size", "metabolic-temperature", "pace-of-life", "patch-leaving", "stability-complexity", "human-share"]),
     ("nerves", "Nerves, eyes, brains", "life", [
         "nerve-speed", "speed-diameter", "short-wires", "brain-allometry", "neuron-count", "brain-energy", "eye-steps", "eye-sharpness",
-        "photon-noise", "weber-fechner", "signal-detection", "cue-combination", "reward-learning", "choice-time", "pursuit"]),
+        "photon-noise", "weber-fechner", "signal-detection", "cue-combination", "reward-learning", "choice-time", "pursuit", "synapse-wiring", "present-bias"]),
     ("kin", "Kin, queens and drones", "life", [
         "hamilton", "haplodiploid", "caste-pareto", "size-number", "parent-offspring", "harem-skew", "hawk-dove", "rank-order",
         "reciprocity", "safety-in-numbers", "social-brain", "life-history-pace"]),
     ("tribes", "Tribes and tempers", "mind", [
         "heritable-temper", "rank-two-ways", "four-tempers", "matching-market", "value-by-age", "mate-reach", "men-few-women-many",
         "circles-of-friends", "reputation", "tribal-copying", "culture-size", "group-against-group", "punishment", "food-sharing",
-        "out-of-africa", "word-lifetime"]),
+        "out-of-africa", "word-lifetime", "gossip-ostracism", "male-reproductive-skew", "story-shield"]),
     ("civilisation", "Farms, cities, states", "mind", [
         "farming-wave", "malthus", "people-make-ideas", "doomsday-growth", "city-scaling", "city-ranks", "chain-of-command",
         "empire-lifetime", "empire-cycles", "lanchester", "war-sizes", "arms-race", "moral-equilibrium", "inequality-frontier",
@@ -82,7 +82,7 @@ ERAS = [
     ("actors", "People, firms and states today", "mind", [
         "people-by-age", "earnings-by-school", "career-steps", "ladder-of-income", "success-by-luck", "weak-ties", "brokers",
         "follower-growth", "firm-survival", "sales-fade", "margin-fade", "leader-survival", "incumbent-vote", "democracy-survival",
-        "war-onset", "coup-risk", "growth-fade", "power-shares", "crowd-forecast"]),
+        "war-onset", "coup-risk", "growth-fade", "power-shares", "crowd-forecast", "tail-overweight"]),
     ("machines", "Machines that think", "mind", [
         "moore", "scaling-laws", "task-length", "price-of-thought", "landauer", "rebound", "weak-link", "task-automation",
         "agent-bargain", "power-queue", "goodhart"]),

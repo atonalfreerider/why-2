@@ -204,6 +204,8 @@ STANDS_ON = {
     "choice-time": {"signal-detection": "Each choice needs proof.", "nerve-speed": "Proof takes pulses."},
     "pursuit": {"eye-sharpness": "It must see the turn.", "nerve-speed": "And answer in time.", "selection-step": "Hunters that head prey off eat and breed more."},
     "forgetting": {"reward-learning": "New learning changes the same links and blurs the old.", "entropy": "Traces blur."},
+    "synapse-wiring": {"neuron-count": "More nerve cells mean more links to wire.", "brain-energy": "Every extra synapse costs metabolic energy.", "life-history-pace": "Denser wiring stretches childhood maturation."},
+    "present-bias": {"reward-learning": "Immediate surprise drives learning hardest.", "forgetting": "Distant rewards fade in working memory."},
 
     # ---- kin, queens and drones
     "hamilton": {"selection-step": "A gene counts its copies."},
@@ -223,11 +225,14 @@ STANDS_ON = {
     "rank-two-ways": {"rank-order": "One yields to the strong.", "reputation": "Admired people are those known for skill or help.", "bateman": "Men gain more children from more mates."},
     "matching-market": {"nash": "Pairs last when nobody can do better by leaving.", "sex-ratio": "About as many of each, so most can find somebody."},
     "value-by-age": {"life-history-pace": "Women's fertile years end earlier than men's.", "bateman": "The sexes gain differently from mates, so they seek differently."},
-    "mate-reach": {"matching-market": "The other side chooses too, so high aims often fail.", "signal-detection": "A message costs little, a missed chance costs more."},
+    "mate-reach": {"matching-market": "The other side chooses too, so high aims often fail.", "signal-detection": "A message costs little, a missed chance costs more.", "male-reproductive-skew": "Male skew raises competition for top mates."},
     "men-few-women-many": {"harem-skew": "Few men had many children.", "drift-coalescent": "Lines die out."},
+    "male-reproductive-skew": {"men-few-women-many": "Over history far fewer men than women reproduced.", "harem-skew": "Top status captures disproportionate mates.", "rank-two-ways": "Tribal chief standing buys reproductive access."},
     "circles-of-friends": {"forgetting": "Ties fade when unused.", "reciprocity": "Ties last only between people who keep meeting and helping."},
     "reputation": {"reciprocity": "Help goes to those who help, now seen by others.", "circles-of-friends": "News runs along ties."},
-    "tribal-copying": {"cue-combination": "When unsure, what others do counts as evidence.", "reward-learning": "Agreeing has paid off before, and standing out has cost."},
+    "gossip-ostracism": {"circles-of-friends": "Dunbar bands of 150 track who keeps the rules.", "reputation": "Gossip spreads who can be trusted.", "safety-in-numbers": "Exile from the band meant exposure and death."},
+    "story-shield": {"reputation": "Witnesses punish overt selfishness.", "gossip-ostracism": "Fear of exile forces noble cover stories.", "signalling": "Believing the cover makes the signal convincing."},
+    "tribal-copying": {"cue-combination": "When unsure, what others do counts as evidence.", "reward-learning": "Agreeing has paid off before, and standing out has cost.", "gossip-ostracism": "Fear of village exile enforces conformity."},
     "culture-size": {"what-is-copied": "A skill known to many is seldom lost altogether.", "tribal-copying": "Skill is copied.", "forgetting": "Skills fade when nobody uses or teaches them."},
     "group-against-group": {"price-equation": "Groups leave copies too.", "tribal-copying": "Copying keeps a group alike and different from its neighbours."},
     "punishment": {"reciprocity": "Cheats are answered.", "reward-learning": "Shirkers learn from being fined.", "group-against-group": "Groups that fine shirkers can outlast groups that do not."},
@@ -238,7 +243,7 @@ STANDS_ON = {
     # ---- farms, cities, states
     "farming-wave": {"logistic-yeast": "Farmers fill the land.", "diffusion-time": "Children settle a little further on."},
     "malthus": {"logistic-yeast": "Land is the wall.", "supply-demand": "Where hands are many, each is paid less."},
-    "people-make-ideas": {"culture-size": "More heads, more finds.", "malthus": "More food, more heads."},
+    "people-make-ideas": {"culture-size": "More heads, more finds.", "malthus": "More food, more heads.", "synapse-wiring": "Doubled brain wiring sparks rare technical breakthroughs."},
     "city-scaling": {"division-of-labour": "Each does one thing.", "weak-ties": "News and chances travel through many passing acquaintances."},
     "city-ranks": {"compounding-luck": "Towns grow by chance shares, whatever their size."},
     "chain-of-command": {"circles-of-friends": "One can know only a few.", "rank-two-ways": "People follow those they fear or respect."},
@@ -247,7 +252,7 @@ STANDS_ON = {
     "lanchester": {"stock-and-flow": "Each side is a store that shrinks as fighters fall.", "group-against-group": "People fight as groups, at risk to themselves."},
     "arms-race": {"hawk-dove": "Neither dares to yield.", "stock-and-flow": "Arms are paid from one purse.", "group-against-group": "Rivalry has made groups wary of outsiders."},
     "war-sizes": {"compounding-luck": "Wars that go on can grow by chance multiples.", "arms-race": "Each side answers the other, so wars can grow."},
-    "moral-equilibrium": {"reciprocity": "They will meet again.", "nash": "A promise holds when neither gains by breaking it."},
+    "moral-equilibrium": {"reciprocity": "They will meet again.", "nash": "A promise holds when neither gains by breaking it.", "story-shield": "Norms hold best where witnesses strip excuses."},
     "inequality-frontier": {"malthus": "Full land keeps most people near bare need.", "kleiber": "Every body needs its food, even at rest.", "chain-of-command": "Ranks let a few collect what is left over."},
     "one-complexity": {"chain-of-command": "Size needs ranks.", "one-for-all": "Many who deal together need shared money and writing.", "people-make-ideas": "And brings tools."},
     "one-for-all": {"comparative-advantage": "Trade gives many people reason to deal together.", "nash": "Once all use one rule, nobody gains by leaving."},
@@ -298,6 +303,7 @@ STANDS_ON = {
     "growth-fade": {"goodhart": "Part of a very good decade was luck.", "production-growth": "Copying gets harder near the front."},
     "power-shares": {"growth-fade": "Growth leads shrink, so shares shift ever more slowly.", "people-by-age": "Tomorrow's workers can already be counted."},
     "crowd-forecast": {"watch-enough": "Errors cancel in the many.", "tribal-copying": "Forecasters copy each other, so some errors are shared."},
+    "tail-overweight": {"signal-detection": "Missing a jackpot feels costlier than small losses.", "present-bias": "Impatience pulls toward overnight windfalls.", "watch-enough": "Rare lucky winners stand out in small samples."},
 
     # ---- machines that think
     "landauer": {"entropy": "To wipe is to lose a way."},

@@ -421,3 +421,66 @@ def verbs(f=1):
     return dict(x="year", xunit="", y="Old English irregular verbs still irregular", yunit="verbs",
                 line=[(y, still_there(177, y - 800, rate)) for y in linspace(800, 2500, 35)],
                 points=[(800, 177), (1200, 145), (2000, 98)], source="Lieberman and others 2007")
+
+
+# ---------------------------------------------------------------- gossip and ostracism
+
+@law("gossip-ostracism")
+def exile_cooperation(p_exile=0.75, c0=0.35, dread=1.5):
+    """Cooperation share lifted by gossip-enabled ostracism from baseline c0."""
+    return c0 + (1.0 - c0) * (1.0 - exp(-dread * p_exile))
+
+
+@check("gossip-ostracism")
+def public_goods_with_ostracism():
+    return exile_cooperation(p_exile=0.75, c0=0.35, dread=1.5)
+
+
+@curve("gossip-ostracism", turn=dict(name="survival dread of exile", unit="number", values=(0.5, 1.0, 1.5, 2.5, 4.0), start=1.5,
+                                     tell=lambda d: ("group contribution when exile chance is 75%", 100 * exile_cooperation(0.75, 0.35, d), "of 100")))
+def gossip_curve(d=1.5):
+    return dict(x="chance gossip triggers exile", xunit="of 1", y="group contribution", yunit="of 1",
+                line=[(p, exile_cooperation(p, 0.35, d)) for p in linspace(0.0, 1.0, 21)],
+                points=[(0.75, 0.80)], source="Feinberg, Willer and Schultz 2014, Psychological Science")
+
+
+# ---------------------------------------------------------------- male reproductive skew
+
+@law("male-reproductive-skew")
+def reproducing_male_share(ratio_mf=2.0, f_female=0.80):
+    """Share of men leaving descendants given female reproducing share and female-to-male ancestor ratio."""
+    return min(1.0, f_female / ratio_mf)
+
+
+@check("male-reproductive-skew")
+def long_run_male_share():
+    return reproducing_male_share(ratio_mf=2.0, f_female=0.80)
+
+
+@curve("male-reproductive-skew", turn=dict(name="reproducing share of women", unit="of 1", values=(0.6, 0.7, 0.8, 0.9, 1.0), start=0.8,
+                                           tell=lambda ff: ("reproducing men at 2:1 long-run ratio", 100 * reproducing_male_share(2.0, ff), "of 100")))
+def skew_curve(ff=0.8):
+    return dict(x="female-to-male ancestor ratio", xunit="ratio", y="reproducing share of men", yunit="of 1",
+                line=[(r, reproducing_male_share(r, ff)) for r in linspace(1.0, 17.0, 33)],
+                points=[(2.0, 0.40), (17.0, 0.05)], source="Wilder et al. 2004 (2:1 long-run); Karmin et al. 2015 (17:1 Neolithic peak)")
+
+
+# ---------------------------------------------------------------- story shield (motivated self-deception)
+
+@law("story-shield")
+def shielded_selfishness(s_open=0.26, mult=2.0):
+    """Share taking the self-interested choice once a plausible moral story shield hides it."""
+    return min(1.0, s_open * mult)
+
+
+@check("story-shield")
+def moral_wiggle_room_replication():
+    return shielded_selfishness(s_open=0.26, mult=2.0)
+
+
+@curve("story-shield", turn=dict(name="wiggle-room multiplier", unit="times", values=(1.2, 1.6, 2.0, 2.4, 2.8), start=2.0,
+                                 tell=lambda m: ("selfish share behind a story shield", 100 * shielded_selfishness(0.26, m), "of 100")))
+def shield_curve(m=2.0):
+    return dict(x="selfish share when fully transparent", xunit="of 1", y="selfish share behind story shield", yunit="of 1",
+                line=[(s, shielded_selfishness(s, m)) for s in linspace(0.05, 0.45, 21)],
+                points=[(0.26, 0.53)], source="Larson and Capra 2009 replicating Dana, Weber and Kuang 2007")

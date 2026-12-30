@@ -686,3 +686,30 @@ def gain_of_four():
 def floor(rho=RHO):
     return dict(x="forecasts averaged", xunit="number", y="error left, against one forecaster", yunit="percent", logx=True,
                 line=[(k, 100 * error_left(k, rho)) for k in logspace(1, 100, 40)], ground=50)
+
+
+# ---------------------------------------------------------------- tail overweighting (prospect theory)
+
+@law("tail-overweight")
+def prospect_weight(p, gamma=0.61):
+    """Tversky and Kahneman (1992) cumulative prospect theory probability weighting w(p)."""
+    if p <= 0.0:
+        return 0.0
+    if p >= 1.0:
+        return 1.0
+    pg = p ** gamma
+    qg = (1.0 - p) ** gamma
+    return pg / ((pg + qg) ** (1.0 / gamma))
+
+
+@check("tail-overweight")
+def one_percent_long_shot():
+    return prospect_weight(p=0.01, gamma=0.61)
+
+
+@curve("tail-overweight", turn=dict(name="weighting curvature gamma", unit="number", values=(0.50, 0.56, 0.61, 0.70, 0.85), start=0.61,
+                                    tell=lambda g: ("felt chance of a 1-in-100 jackpot", 100 * prospect_weight(0.01, g), "of 100")))
+def weight_curve(g=0.61):
+    return dict(x="true objective probability", xunit="of 1", y="felt decision weight", yunit="of 1",
+                line=[(p, prospect_weight(p, g)) for p in linspace(0.01, 0.99, 50)],
+                points=[(0.01, 0.055)], source="Gonzalez and Wu 1999 (Cognitive Psychology); Tversky and Kahneman 1992")

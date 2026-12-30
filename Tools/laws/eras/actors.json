@@ -1,1564 +1,1648 @@
 {
- "era": "actors",
- "left_out": {},
- "laws": [
-  {
-   "id": "people-by-age",
-   "name": "Who will be how old",
-   "title": "The cohort-component method",
-   "words": [
-    "demography",
-    "population forecast",
-    "ageing",
-    "pensions",
-    "life expectancy",
-    "prediction",
-    "old people"
-   ],
-   "who": "Cannan 1895; Leslie 1945",
-   "forms": [
-    "growth"
-   ],
-   "grade": "rule",
-   "why_grade": "Good while deaths and migration stay as assumed; UN forecasts rest on it, and its 1968 figure for 1980 was 4.46 billion, 4.44 came. With the US life table of 2000 frozen and no migrants it falls 12 % short of those 65 and over in 2020.",
-   "tex": "N_{a+h}(t+h) = N_a(t)\\,\\frac{L_{a+h}}{L_a} + M",
-   "line": "those aged a, h years on = now × share surviving",
-   "says": "Everybody gets one year older each year, so tomorrow's old are already here and can be counted.",
-   "symbols": [
-    [
-     "N_a(t)",
-     "people of age a in year t",
-     "people"
-    ],
-    [
-     "L_a",
-     "survivors at age a in the life table",
-     "people"
-    ],
-    [
-     "h",
-     "years ahead",
-     "years"
-    ],
-    [
-     "M",
-     "newcomers less leavers",
-     "people"
-    ]
-   ],
-   "starts": {
-    "years_ago": 330
-   },
-   "still": true,
-   "foretells": "How many people of each age above h there will be h years from now, and so how many pensioners, school leavers and workers.",
-   "sees": {
-    "how_far": "about 20 to 30 years for adults; for the unborn only as far as births can be guessed",
-    "what_ends_it": "births not yet decided, war, epidemics, migration and changes in death rates"
-   },
-   "holds": "Large populations, ages already born, and death and migration rates that move slowly.",
-   "breaks": "Wars, epidemics, sudden migration, and death rates that keep falling while the table is held still.",
-   "needs": [
-    "gompertz-ageing"
-   ],
-   "hands_on": [
-    "power-shares"
-   ],
-   "check": {
-    "question": "From the US census of 2000 by age, how many would be 65 or over in 2020?",
-    "measured": 55.8,
-    "error": 0,
-    "unit": "million people",
-    "basis": "measured",
-    "fitted": false,
-    "source": "US Census Bureau, The Older Population: 2020",
-    "url": "https://www.census.gov/library/publications/2023/decennial/c2020br-07.html",
-    "read": "2026-12-27",
-    "note": "Inputs: census 2000 counts by age and the US life table of 2000, both frozen; no migration."
-   },
-   "sources": [
+  "era": "actors",
+  "left_out": {},
+  "laws": [
     {
-     "what": "counts by age in 2000",
-     "source": "US Census Bureau, Age: 2000 (C2KBR/01-12)",
-     "url": "https://www2.census.gov/library/publications/decennial/2000/briefs/c2kbr01-12.pdf"
+      "id": "people-by-age",
+      "name": "Who will be how old",
+      "title": "The cohort-component method",
+      "words": [
+        "demography",
+        "population forecast",
+        "ageing",
+        "pensions",
+        "life expectancy",
+        "prediction",
+        "old people"
+      ],
+      "who": "Cannan 1895; Leslie 1945",
+      "forms": [
+        "growth"
+      ],
+      "grade": "rule",
+      "why_grade": "Good while deaths and migration stay as assumed; UN forecasts rest on it, and its 1968 figure for 1980 was 4.46 billion, 4.44 came. With the US life table of 2000 frozen and no migrants it falls 12 % short of those 65 and over in 2020.",
+      "tex": "N_{a+h}(t+h) = N_a(t)\\,\\frac{L_{a+h}}{L_a} + M",
+      "line": "those aged a, h years on = now × share surviving",
+      "says": "Everybody gets one year older each year, so tomorrow's old are already here and can be counted.",
+      "symbols": [
+        [
+          "N_a(t)",
+          "people of age a in year t",
+          "people"
+        ],
+        [
+          "L_a",
+          "survivors at age a in the life table",
+          "people"
+        ],
+        [
+          "h",
+          "years ahead",
+          "years"
+        ],
+        [
+          "M",
+          "newcomers less leavers",
+          "people"
+        ]
+      ],
+      "starts": {
+        "years_ago": 330
+      },
+      "still": true,
+      "foretells": "How many people of each age above h there will be h years from now, and so how many pensioners, school leavers and workers.",
+      "sees": {
+        "how_far": "about 20 to 30 years for adults; for the unborn only as far as births can be guessed",
+        "what_ends_it": "births not yet decided, war, epidemics, migration and changes in death rates"
+      },
+      "holds": "Large populations, ages already born, and death and migration rates that move slowly.",
+      "breaks": "Wars, epidemics, sudden migration, and death rates that keep falling while the table is held still.",
+      "needs": [
+        "gompertz-ageing"
+      ],
+      "hands_on": [
+        "power-shares"
+      ],
+      "check": {
+        "question": "From the US census of 2000 by age, how many would be 65 or over in 2020?",
+        "measured": 55.8,
+        "error": 0,
+        "unit": "million people",
+        "basis": "measured",
+        "fitted": false,
+        "source": "US Census Bureau, The Older Population: 2020",
+        "url": "https://www.census.gov/library/publications/2023/decennial/c2020br-07.html",
+        "read": "2026-12-27",
+        "note": "Inputs: census 2000 counts by age and the US life table of 2000, both frozen; no migration."
+      },
+      "sources": [
+        {
+          "what": "counts by age in 2000",
+          "source": "US Census Bureau, Age: 2000 (C2KBR/01-12)",
+          "url": "https://www2.census.gov/library/publications/decennial/2000/briefs/c2kbr01-12.pdf"
+        },
+        {
+          "what": "life table of 2000",
+          "source": "NCHS, National Vital Statistics Reports 51-3",
+          "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr51/nvsr51_03.pdf"
+        },
+        {
+          "what": "how the UN's 1968 projection for 1980 came out",
+          "source": "Our World in Data, population projections",
+          "url": "https://ourworldindata.org/population-projections"
+        }
+      ]
     },
     {
-     "what": "life table of 2000",
-     "source": "NCHS, National Vital Statistics Reports 51-3",
-     "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr51/nvsr51_03.pdf"
+      "id": "earnings-by-school",
+      "name": "What school adds to pay",
+      "title": "Mincer's earnings equation",
+      "words": [
+        "wages",
+        "education",
+        "university",
+        "salary",
+        "degrees",
+        "human capital",
+        "income"
+      ],
+      "who": "Mincer 1974",
+      "forms": [
+        "growth"
+      ],
+      "grade": "rule",
+      "why_grade": "Pay rises with schooling and with experience in country after country. Mincer's 10.7 % a year, from white US men of 1960, puts a bachelor's at 1.53 times a high-school diploma; in 2025 it was 1.63. How much is school and how much the person is argued.",
+      "tex": "\\ln Y = a + r S + b t - c t^2",
+      "line": "log pay = a + r·school + b·years − c·years²",
+      "says": "Each year of school is followed by higher pay, about a tenth more, and pay grows fast early in working life.",
+      "symbols": [
+        [
+          "Y",
+          "yearly earnings",
+          "money"
+        ],
+        [
+          "S",
+          "years of school",
+          "years"
+        ],
+        [
+          "t",
+          "years of work",
+          "years"
+        ],
+        [
+          "r",
+          "gain in log pay per year of school (.107)",
+          "1/year"
+        ],
+        [
+          "b",
+          ".081",
+          "1/year"
+        ],
+        [
+          "c",
+          ".0012",
+          "1/year²"
+        ]
+      ],
+      "starts": {
+        "years_ago": 150
+      },
+      "still": true,
+      "foretells": "The usual pay of a group some years on, from its schooling and years of work, with prices and the general rise held still.",
+      "sees": {
+        "how_far": "a working life, as averages; not for one person",
+        "what_ends_it": "what schools and skills are paid changes with supply and demand and with technology"
+      },
+      "holds": "Averages over many wage earners with some years of school.",
+      "breaks": "One person's pay; the self-employed; times when the pay for a degree moves; and it does not show that school alone causes the gap.",
+      "needs": [],
+      "hands_on": [
+        "career-steps",
+        "ladder-of-income"
+      ],
+      "check": {
+        "question": "How many times a high-school diploma's weekly pay did a bachelor's degree bring in the United States in 2025?",
+        "measured": 1.633,
+        "error": 0,
+        "unit": "times",
+        "basis": "derived",
+        "fitted": false,
+        "source": "BLS, earnings and unemployment by education, table 5.1 (1578 / 966 dollars a week)",
+        "url": "https://www.bls.gov/emp/tables/unemployment-earnings-education.htm",
+        "read": "2026-12-27",
+        "note": "Four more years of school at .107. Full-time weekly pay, age not held equal. 2025 is an 11-month average."
+      },
+      "sources": [
+        {
+          "what": "the equation and its numbers (1960 census, white men), equation 26a",
+          "source": "Polachek, IZA discussion paper 3181",
+          "url": "https://docs.iza.org/dp3181.pdf"
+        }
+      ]
     },
     {
-     "what": "how the UN's 1968 projection for 1980 came out",
-     "source": "Our World in Data, population projections",
-     "url": "https://ourworldindata.org/population-projections"
+      "id": "career-steps",
+      "name": "How far pay wanders",
+      "title": "Lasting and passing shocks to earnings",
+      "words": [
+        "wages",
+        "salary",
+        "careers",
+        "income risk",
+        "job loss",
+        "promotion",
+        "volatility"
+      ],
+      "who": "Friedman 1957; MaCurdy 1982",
+      "forms": [
+        "chance"
+      ],
+      "grade": "model",
+      "why_grade": "Set on US men's 1 and 5 year spread of 1997, it gives 0.78 for five years; Norwegian men had 0.81, women 0.92. A pure random walk would give 1.12. But real changes are far from a bell curve: most people move little, a few very far.",
+      "tex": "\\mathrm{var}(\\ln y_{t+h} - \\ln y_t) = h\\,s^2 + 2 e^2",
+      "line": "var of h-year pay change = h·s² + 2·e²",
+      "says": "Some jumps in pay stay and some pass, so people's pay drifts apart, but slower than one year's jumps suggest.",
+      "symbols": [
+        [
+          "y",
+          "yearly earnings",
+          "money"
+        ],
+        [
+          "h",
+          "years between",
+          "years"
+        ],
+        [
+          "s²",
+          "variance of the lasting part per year",
+          "log units²"
+        ],
+        [
+          "e²",
+          "variance of the passing part",
+          "log units²"
+        ]
+      ],
+      "starts": {
+        "years_ago": 200
+      },
+      "still": true,
+      "foretells": "The chance that a person's pay is more than a given share higher or lower some years from now.",
+      "sees": {
+        "how_far": "5 to 10 years, as a chance",
+        "what_ends_it": "lost jobs, illness, recessions; and the two variances change from age to age and country to country"
+      },
+      "holds": "People of working age who go on working.",
+      "breaks": "The bell curve: small and very large changes are much more common than it says. Young and old, and leaving work, need their own numbers.",
+      "needs": [
+        "earnings-by-school"
+      ],
+      "hands_on": [
+        "ladder-of-income"
+      ],
+      "check": {
+        "question": "How widely did Norwegian men's log earnings changes over five years spread around 2005?",
+        "measured": 0.81,
+        "error": 0,
+        "unit": "standard deviation",
+        "basis": "study",
+        "fitted": false,
+        "source": "Halvorsen, Ozkan, Salgado, St. Louis Fed working paper 2021-015B",
+        "url": "https://s3.amazonaws.com/real.stlouisfed.org/wp/2021/2021-015.pdf",
+        "read": "2026-12-27",
+        "note": "Printed on their figure C.3 for men in 2005 (women 0.92); no error is given. Their one-year figure is 0.50 (US 0.51). It tests whether the US numbers travel to another country, not the shape of the curve over other spans."
+      },
+      "sources": [
+        {
+          "what": "US 1997 spread of 1 and 5 year changes (men aged 25 to 60), used to set the two variances",
+          "source": "Guvenen, Karahan, Ozkan, Song, NY Fed Staff Report 710",
+          "url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr710.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ladder-of-income",
+      "name": "How fast a family's rank fades",
+      "title": "Intergenerational persistence",
+      "words": [
+        "social mobility",
+        "American dream",
+        "rich and poor",
+        "inheritance",
+        "rags to riches",
+        "class",
+        "born poor"
+      ],
+      "who": "Galton 1886; Becker and Tomes 1979",
+      "forms": [
+        "balance",
+        "chance"
+      ],
+      "grade": "model",
+      "why_grade": "One step fits: the slope alone gives a US child from the bottom fifth 7.9 % to reach the top; 7.5 were counted. Multiplying steps does not: in Malmö the third generation had 0.18, the product 0.11 (1.5 standard errors), and most studies lean the same way.",
+      "tex": "\\beta_n \\approx \\beta^n",
+      "line": "persistence over n generations ≈ β to the n",
+      "says": "Children of richer parents tend to earn more, but part of the lead is lost with every generation.",
+      "symbols": [
+        [
+          "β",
+          "share of the parents' lead that a child keeps",
+          ""
+        ],
+        [
+          "n",
+          "generations",
+          ""
+        ]
+      ],
+      "starts": {
+        "years_ago": 10000
+      },
+      "still": true,
+      "foretells": "The chance that a child, or a grandchild, of a family at the bottom reaches the top fifth.",
+      "sees": {
+        "how_far": "two or three generations, as chances",
+        "what_ends_it": "schools, taxes, wars and discrimination change the share that is kept"
+      },
+      "holds": "Averages over many families in one country and time.",
+      "breaks": "Over several generations the lead lasts longer than the product says; one family can go anywhere.",
+      "needs": [
+        "earnings-by-school"
+      ],
+      "hands_on": [],
+      "check": {
+        "question": "How strongly did grandsons' earnings follow their grandfathers' in Malmö, against the product of the two steps?",
+        "measured": 0.184,
+        "error": 0.044,
+        "unit": "elasticity",
+        "basis": "study",
+        "fitted": false,
+        "source": "Lindahl, Palme, Sandgren Massih, Sjögren, IZA discussion paper 6463",
+        "url": "https://docs.iza.org/dp6463.pdf",
+        "read": "2026-12-27",
+        "note": "Steps 0.356 and 0.303 from the same families (men's earnings); the law multiplies them. The product has an error of its own: the authors' test of the gap gives 1.5 to 1.6, so this one case is not firm by itself."
+      },
+      "sources": [
+        {
+          "what": "rank slopes and bottom-to-top chances for the US, Denmark and Canada",
+          "source": "Chetty, Hendren, Kline, Saez, QJE 2014",
+          "url": "https://eml.berkeley.edu/%7Esaez/chetty-friedman-kline-saezQJE14mobility.pdf"
+        },
+        {
+          "what": "three generations",
+          "source": "Lindahl and others, IZA 6463",
+          "url": "https://docs.iza.org/dp6463.pdf"
+        },
+        {
+          "what": "most studies find more persistence over several generations than the product",
+          "source": "Stuhler, Multigenerational inequality, arXiv 2509.16734 (2025)",
+          "url": "https://arxiv.org/html/2509.16734v1"
+        }
+      ]
+    },
+    {
+      "id": "success-by-luck",
+      "name": "When the best work comes",
+      "title": "The random impact rule",
+      "words": [
+        "creativity",
+        "genius",
+        "careers",
+        "masterpieces",
+        "scientists",
+        "artists",
+        "hot streak"
+      ],
+      "who": "Simonton; Sinatra and others 2016",
+      "forms": [
+        "chance"
+      ],
+      "grade": "rule",
+      "why_grade": "Held up in science, film, music and books. In 12,227 open-source careers the best work sat on average 0.550 of the way where lot says 0.562: close, but all 54 ways of testing rejected an exact lot, with a small lean to early. Hot streaks exist too.",
+      "tex": "\\Pr(\\text{best still ahead}) = \\frac{N-n}{N}",
+      "line": "chance the best is still to come = works left / all",
+      "says": "Somebody's biggest success is about equally likely to be any one of their works, early or late.",
+      "symbols": [
+        [
+          "N",
+          "works in the whole career",
+          ""
+        ],
+        [
+          "n",
+          "works already done",
+          ""
+        ]
+      ],
+      "starts": {
+        "years_ago": 5000
+      },
+      "still": true,
+      "foretells": "The chance that a person's most successful work is still to come, given how many works are done and how many are likely to follow.",
+      "sees": {
+        "how_far": "the rest of a career, as a chance",
+        "what_ends_it": "people stop working; the number of works to come is itself unknown"
+      },
+      "holds": "Creative careers with many works whose success can be counted.",
+      "breaks": "It says nothing on how big the best will be, which differs much between people. Some studies find hot streaks and an early lean.",
+      "needs": [],
+      "hands_on": [
+        "follower-growth"
+      ],
+      "check": {
+        "question": "Where in a career of five works or more does the biggest hit sit, on average (0 first, 1 last)?",
+        "measured": 0.55,
+        "error": 0.0027,
+        "unit": "share of career",
+        "basis": "study",
+        "fitted": false,
+        "source": "Ibrahim and Zaki, open-source package careers, arXiv 2609.09687v1 (held-out half)",
+        "url": "https://arxiv.org/html/2609.09687v1",
+        "read": "2026-12-27",
+        "note": "The law gives (N+1)/2N, averaged over the true career lengths: 0.562, worked out by the authors. They do not print the lengths, so our function uses the one length (8.06 works) that gives their average. Preprint. Error: 0.29 over the root of 12,227."
+      },
+      "sources": [
+        {
+          "what": "the rule",
+          "source": "Sinatra, Wang, Deville, Song, Barabási, Science 354:aaf5239 (2016)",
+          "url": "https://www.robertasinatra.com/pdf/Science_quantifying_aaf5239_Sinatra.pdf"
+        },
+        {
+          "what": "test on software careers",
+          "source": "Ibrahim and Zaki, arXiv 2609.09687",
+          "url": "https://arxiv.org/abs/2609.09687"
+        }
+      ]
+    },
+    {
+      "id": "weak-ties",
+      "name": "Work comes through acquaintances",
+      "title": "The strength of weak ties",
+      "words": [
+        "finding a job",
+        "networking",
+        "contacts",
+        "friends of friends",
+        "job hunting",
+        "social networks",
+        "LinkedIn"
+      ],
+      "who": "Granovetter 1973",
+      "forms": [
+        "network"
+      ],
+      "grade": "rule",
+      "why_grade": "Seen again at scale: in 6 million US Facebook users over 90 % of job passes went through very weak ties, and a test on 20 million LinkedIn members (2022) found moderately weak ties move most people. One close tie still helps more than one weak one.",
+      "tex": "\\Pr(\\text{weak}) = \\frac{n_{\\text{weak}}}{n_{\\text{all}}}",
+      "line": "about 5 in 6 job leads came from non-close contacts",
+      "says": "News of jobs comes mostly from people you do not see often, because there are so many of them.",
+      "symbols": [
+        [
+          "n_weak",
+          "jobs found through contacts seen sometimes or rarely",
+          ""
+        ],
+        [
+          "n_all",
+          "jobs found through contacts",
+          ""
+        ]
+      ],
+      "starts": {
+        "years_ago": 10000
+      },
+      "still": true,
+      "foretells": "The chance that the contact who leads somebody to a new job is not a close one.",
+      "sees": {
+        "how_far": "as long as people pass on news of jobs by word of mouth",
+        "what_ends_it": "job boards, matching software and agents may change who carries the news"
+      },
+      "holds": "Job finding through personal contacts.",
+      "breaks": "Not one acquaintance against one friend: per tie the strong one helps more. Very weak ties (no shared contacts) help less than middling ones.",
+      "needs": [
+        "circles-of-friends"
+      ],
+      "hands_on": [
+        "brokers"
+      ],
+      "check": {
+        "question": "What share of job passes among US Facebook friends went through very weak ties?",
+        "measured": 91,
+        "error": 0,
+        "unit": "percent",
+        "basis": "study",
+        "fitted": false,
+        "source": "Gee, dissertation, University of California San Diego 2013 (later Gee, Jones, Burke, J. Labor Economics 2017)",
+        "url": "https://escholarship.org/content/qt9hc9t57g/qt9hc9t57g.pdf",
+        "read": "2026-12-27",
+        "note": "Granovetter's 55.6 + 27.8 of 100 (54 people) against another measure of weakness (no shared tags); the study says over 90 %."
+      },
+      "sources": [
+        {
+          "what": "the 54 job changers (16.7, 55.6, 27.8 %)",
+          "source": "Granovetter 1973, as quoted by Wikipedia, Interpersonal ties",
+          "url": "https://en.wikipedia.org/wiki/Interpersonal_ties"
+        },
+        {
+          "what": "test on 20 million people",
+          "source": "Rajkumar, Saint-Jacques, Bojinov, Brynjolfsson, Aral, Science 377:1304 (2022)",
+          "url": "https://ide.mit.edu/wp-content/uploads/2022/09/abl4476.pdf"
+        },
+        {
+          "what": "the many weak ties, and the worth of one strong one",
+          "source": "Gee, Jones, Burke, abstract",
+          "url": "https://dl.tufts.edu/concern/pdfs/zk51vt87x"
+        }
+      ]
+    },
+    {
+      "id": "brokers",
+      "name": "Who bridges gets ahead",
+      "title": "Structural holes",
+      "words": [
+        "networking",
+        "go-between",
+        "middlemen",
+        "organisations",
+        "silos",
+        "connections",
+        "social capital"
+      ],
+      "who": "Burt 1992, 2004",
+      "forms": [
+        "network"
+      ],
+      "grade": "model",
+      "why_grade": "People between groups that do not talk are often paid and rated better. But Burt's -0.41 is one American firm; over 35 studies of firms' innovation the link was 0.17 and varied widely. Cause is not shown: able people may also build such links.",
+      "tex": "C_i = \\sum_j \\left(p_{ij} + \\sum_q p_{iq}\\,p_{qj}\\right)^2",
+      "line": "constraint = sum of (direct + indirect share)²",
+      "says": "Who knows people that do not know each other tends to hear more, and sooner, and can pass it on.",
+      "symbols": [
+        [
+          "C_i",
+          "how much i's contacts are tied among themselves",
+          ""
+        ],
+        [
+          "p_ij",
+          "share of i's time or ties that goes to j",
+          ""
+        ],
+        [
+          "q",
+          "a third person",
+          ""
+        ]
+      ],
+      "starts": {
+        "years_ago": 5000
+      },
+      "still": true,
+      "foretells": "Which of two members of an organisation is more likely to be paid above the others, from who talks to whom.",
+      "sees": {
+        "how_far": "a few years",
+        "what_ends_it": "the gaps close as others bridge them; reorganisations"
+      },
+      "holds": "Managers and experts in large organisations where ties can be mapped.",
+      "breaks": "Routine work, settings where trust in a closed group matters more, and any claim that making new bridges will cause the gain.",
+      "needs": [
+        "weak-ties"
+      ],
+      "hands_on": [],
+      "check": {
+        "question": "How strong is the link between brokerage and success, outside Burt's firm (correlation, firms' innovation)?",
+        "measured": 0.17,
+        "error": 0.02,
+        "unit": "correlation",
+        "basis": "study",
+        "fitted": false,
+        "source": "Meta-analysis of structural holes and firm innovation, Systems 14(11):1459 (2026), 35 studies",
+        "url": "https://www.mdpi.com/2079-8954/14/11/1459",
+        "read": "2026-12-27",
+        "note": "A different outcome (innovation by firms, not pay of managers), so only a test of how far the number carries. New studies may fall between -0.09 and 0.43. A review of 138 samples found that being sought out by many goes with success more than bridging does."
+      },
+      "sources": [
+        {
+          "what": "salary against constraint, r = -0.41",
+          "source": "Burt 2004, American Journal of Sociology 110:349",
+          "url": "https://snap.stanford.edu/class/cs224w-readings/Burt04StructureHole.pdf"
+        },
+        {
+          "what": "meta-analysis",
+          "source": "Systems 14:1459",
+          "url": "https://www.mdpi.com/2079-8954/14/11/1459"
+        },
+        {
+          "what": "being sought out counts for more than brokerage, 138 samples",
+          "source": "Fang and others, Organization Science 26:1243 (2015), abstract",
+          "url": "https://ideas.repec.org/a/inm/ororsc/v26y2015i4p1243-1260.html"
+        }
+      ]
+    },
+    {
+      "id": "follower-growth",
+      "name": "Those with many get more",
+      "title": "Preferential attachment",
+      "words": [
+        "rich get richer",
+        "Matthew effect",
+        "social media",
+        "influencers",
+        "popularity",
+        "scale-free networks",
+        "fame",
+        "followers"
+      ],
+      "who": "Simon 1955; Price 1976; Barabási, Albert 1999",
+      "forms": [
+        "growth",
+        "network"
+      ],
+      "grade": "model",
+      "why_grade": "New links do favour the already linked, but seldom exactly in proportion: measured powers were 0.79 to 1.05, and in 47 networks about 70 % were below 1. Early and fit newcomers can overtake.",
+      "tex": "\\frac{dk}{dt} \\propto k^{\\alpha}, \\quad \\alpha = 1",
+      "line": "new links per year ∝ links already there",
+      "says": "The more followers you have, the faster new ones come.",
+      "symbols": [
+        [
+          "k",
+          "followers or links",
+          ""
+        ],
+        [
+          "α",
+          "how strongly the big are favoured (1 in the rule)",
+          ""
+        ],
+        [
+          "t",
+          "time",
+          "years"
+        ]
+      ],
+      "starts": {
+        "years_ago": 5000
+      },
+      "still": true,
+      "foretells": "Roughly how many followers or links an account will have some years on, from how many it has and gained last year.",
+      "sees": {
+        "how_far": "1 or 2 years",
+        "what_ends_it": "platforms change their ranking, fashions turn, growth meets the number of people there are"
+      },
+      "holds": "Growing networks where newcomers see and copy what is already linked.",
+      "breaks": "Compound growth is not kept up for long; ranking, ageing and limits bend it. For firms it fails: giants grow no faster than others.",
+      "needs": [
+        "replicator-growth"
+      ],
+      "hands_on": [
+        "stars-and-luck"
+      ],
+      "check": {
+        "question": "By what power of the links already there did new links grow in scientific collaboration?",
+        "measured": 0.79,
+        "error": 0.1,
+        "unit": "power",
+        "basis": "study",
+        "fitted": false,
+        "source": "Jeong, Néda, Barabási, Europhysics Letters 61:567 (2003), arXiv cond-mat/0104131",
+        "url": "https://arxiv.org/abs/cond-mat/0104131",
+        "read": "2026-12-27",
+        "note": "The same paper: citations 0.95, actors 0.81, Internet 1.05. The rule says exactly 1."
+      },
+      "sources": [
+        {
+          "what": "the rule",
+          "source": "Barabási and Albert, Science 286:509 (1999)",
+          "url": "https://arxiv.org/abs/cond-mat/9910332"
+        },
+        {
+          "what": "measured powers",
+          "source": "Jeong, Néda, Barabási",
+          "url": "https://arxiv.org/abs/cond-mat/0104131"
+        },
+        {
+          "what": "47 networks",
+          "source": "Kunegis, Blattner, Moser 2013",
+          "url": "https://ar5iv.arxiv.org/html/1303.6271"
+        }
+      ]
+    },
+    {
+      "id": "firm-survival",
+      "name": "How long a young firm lasts",
+      "title": "Survival of new establishments",
+      "words": [
+        "start-ups",
+        "small business",
+        "bankruptcy",
+        "companies",
+        "company",
+        "founders",
+        "failure rate",
+        "startups"
+      ],
+      "who": "Gibrat tradition; BLS series",
+      "forms": [
+        "selection",
+        "chance"
+      ],
+      "grade": "rule",
+      "why_grade": "Young ones die fastest, and the curve is much alike from year to year: of 28 cohorts, 45 to 52 % lasted five years. Set on the cohort of 1994 it says 50.2 %; of that of March 2021, 47.2 % did. It counts establishments (places of work), not firms.",
+      "tex": "S(a) = e^{-(a/\\tau)^k}, \\quad k < 1",
+      "line": "chance still open at age a = exp(−(a/τ)^k)",
+      "says": "In the US about one new workplace in five is gone in a year, half in five years; old ones are steadier.",
+      "symbols": [
+        [
+          "S",
+          "share still open",
+          ""
+        ],
+        [
+          "a",
+          "age",
+          "years"
+        ],
+        [
+          "τ",
+          "time scale (about 8.6)",
+          "years"
+        ],
+        [
+          "k",
+          "shape (about 0.68)",
+          ""
+        ]
+      ],
+      "starts": {
+        "years_ago": 400
+      },
+      "still": true,
+      "foretells": "The chance that a US business of a given age is still open some years on.",
+      "sees": {
+        "how_far": "about 10 years, as a chance",
+        "what_ends_it": "recessions, pandemics, changes in law; and what is true of the average is not true of one firm"
+      },
+      "holds": "US private establishments; other countries have other numbers.",
+      "breaks": "One business whose owner, money and market you know; crises that hit all cohorts at once.",
+      "needs": [
+        "selection-step"
+      ],
+      "hands_on": [],
+      "check": {
+        "question": "What share of US establishments opened in the year to March 2021 were still open five years on?",
+        "measured": 47.2,
+        "error": 0,
+        "unit": "percent",
+        "basis": "measured",
+        "fitted": false,
+        "source": "BLS Business Employment Dynamics, table 7",
+        "url": "https://www.bls.gov/bdm/us_age_naics_00_table7.txt",
+        "read": "2026-12-27",
+        "note": "Curve fitted to the 1994 cohort only."
+      },
+      "sources": [
+        {
+          "what": "the survival table by year of opening",
+          "source": "BLS Business Employment Dynamics, table 7",
+          "url": "https://www.bls.gov/bdm/us_age_naics_00_table7.txt"
+        }
+      ]
+    },
+    {
+      "id": "sales-fade",
+      "name": "Fast growth does not last",
+      "title": "Persistence of growth rates",
+      "words": [
+        "revenue",
+        "growth stocks",
+        "companies",
+        "company",
+        "winning streak",
+        "regression to the mean",
+        "turnover"
+      ],
+      "who": "Chan, Karceski, Lakonishok 2003",
+      "forms": [
+        "balance",
+        "chance"
+      ],
+      "grade": "rule",
+      "why_grade": "Long runs of fast growth are rare. Set on US listed firms of 1951-98, it says 6 % stay above the middle five years running; SEC accounts of 2011-25 gave 10 %, with cohorts from 6 to 13 % and the latest at 6 to 9. The shape holds, the number moves.",
+      "tex": "\\Pr(\\text{above the middle } n \\text{ years}) = \\tfrac12 q^{\\,n-1}",
+      "line": "above the middle n years running ≈ ½ · 0.6^(n−1)",
+      "says": "A firm that grew fast last year will probably grow only a little faster than others next year.",
+      "symbols": [
+        [
+          "n",
+          "years running",
+          "years"
+        ],
+        [
+          "q",
+          "chance to stay above the middle one more year",
+          ""
+        ]
+      ],
+      "starts": {
+        "years_ago": 400
+      },
+      "still": true,
+      "foretells": "The chance that a firm keeps growing faster than the middle one, and its expected sales growth a few years on.",
+      "sees": {
+        "how_far": "1 to 3 years with a little skill; after that close to the average",
+        "what_ends_it": "new products, takeovers, price swings and recessions"
+      },
+      "holds": "Listed firms with more than about 10 million dollars of sales.",
+      "breaks": "A few firms with network effects or a new technology grow fast for many years; which ones is not told beforehand by past growth alone.",
+      "needs": [],
+      "hands_on": [
+        "margin-fade"
+      ],
+      "check": {
+        "question": "What share of US firms grew their sales faster than the middle firm five years running, 2011-2025?",
+        "measured": 10.1,
+        "error": 1.5,
+        "unit": "percent",
+        "basis": "derived",
+        "fitted": false,
+        "source": "Our count in SEC XBRL frames (firms with over 10 million dollars of sales the year before)",
+        "url": "https://data.sec.gov/api/xbrl/frames",
+        "read": "2026-12-27",
+        "note": "All starting years pooled; only firms that filed all five years. Error: a rough figure for the spread between cohorts."
+      },
+      "sources": [
+        {
+          "what": "6.3 % at five years against 3.1 % by chance, 1951-1998",
+          "source": "Chan, Karceski, Lakonishok, Journal of Finance 58:643",
+          "url": "https://www.lsvasset.com/pdf/research-papers/Level+Persistence_of_Growth_Rates_FINAL.pdf"
+        },
+        {
+          "what": "accounts 2011-2025",
+          "source": "SEC XBRL frames",
+          "url": "https://data.sec.gov/api/xbrl/frames"
+        }
+      ]
+    },
+    {
+      "id": "margin-fade",
+      "name": "High profits drift back",
+      "title": "Mean reversion of profitability",
+      "words": [
+        "competition",
+        "moats",
+        "monopoly",
+        "profit margins",
+        "competitive advantage",
+        "barriers to entry"
+      ],
+      "who": "Stigler 1963; Fama and French 2000",
+      "forms": [
+        "balance",
+        "game"
+      ],
+      "grade": "model",
+      "why_grade": "Profits drift to the middle, but slower than the best known number: Fama and French had 38 % of the gap closed a year; SEC accounts of 2011-25 give 18 %. Ours is the gap to the common mean, not to each firm's own level, so it is not the same test.",
+      "tex": "x_{t+h} - \\bar{x} \\approx (1-\\lambda)^h (x_t - \\bar{x}), \\quad \\lambda = 0.38",
+      "line": "gap after h years ≈ (1−λ)^h × gap now",
+      "says": "A firm that earns far more, or far less, than usual tends to move back towards the usual.",
+      "symbols": [
+        [
+          "x",
+          "operating profit over assets",
+          ""
+        ],
+        [
+          "x̄",
+          "usual level",
+          ""
+        ],
+        [
+          "λ",
+          "share of the gap closed in a year (0.38 by Fama and French; the forecast function uses our SEC fit, gap left = 0.86·0.953^h)",
+          "1/year"
+        ],
+        [
+          "h",
+          "years ahead",
+          "years"
+        ]
+      ],
+      "starts": {
+        "years_ago": 400
+      },
+      "still": true,
+      "foretells": "The expected profit rate of a firm some years on, from its profit now and the usual level.",
+      "sees": {
+        "how_far": "about 5 years",
+        "what_ends_it": "moats, takeovers, accounting changes, booms and busts"
+      },
+      "holds": "Averages over many listed firms.",
+      "breaks": "Firms with network effects, patents or a monopoly keep high profits for long; one firm can do anything.",
+      "needs": [
+        "sales-fade"
+      ],
+      "hands_on": [],
+      "check": {
+        "question": "What share of a firm's gap to the usual operating profit on assets was closed one year later, 2011-2025?",
+        "measured": 18.1,
+        "error": 1.3,
+        "unit": "percent",
+        "basis": "derived",
+        "fitted": false,
+        "source": "Our count in SEC XBRL frames (assets over 10 million dollars, ratios cut at plus and minus 0.5)",
+        "url": "https://data.sec.gov/api/xbrl/frames",
+        "read": "2026-12-27",
+        "note": "Gap to the mean of all firms that year; 5 years closed 35 %, 10 years 48 %."
+      },
+      "sources": [
+        {
+          "what": "38 % a year",
+          "source": "Fama and French, Journal of Business 73:161",
+          "url": "https://ideas.repec.org/a/ucp/jnlbus/v73y2000i2p161-75.html"
+        },
+        {
+          "what": "accounts 2011-2025",
+          "source": "SEC XBRL frames",
+          "url": "https://data.sec.gov/api/xbrl/frames"
+        }
+      ]
+    },
+    {
+      "id": "leader-survival",
+      "name": "How long leaders last",
+      "title": "Survival of leaders in office",
+      "words": [
+        "government",
+        "presidents",
+        "prime ministers",
+        "dictators",
+        "heads of state",
+        "politicians"
+      ],
+      "who": "Archigos; Goemans and others 2009",
+      "forms": [
+        "chance"
+      ],
+      "grade": "model",
+      "why_grade": "Set on the middle and the mean time in office of leaders 1875-2004. Tried on the 19 national G20 leaders of 2019: it expected 27 % still in office at end 2026, 37 % were (7 of 19, within chance). It ignores term limits, elections, age and regime.",
+      "tex": "\\Pr(T > a+h \\mid T > a) = e^{(a/\\tau)^k - ((a+h)/\\tau)^k}",
+      "line": "chance to last h more years after a years in office",
+      "says": "Many leaders fall early; who has lasted long is, per year, a little less likely to go.",
+      "symbols": [
+        [
+          "a",
+          "years already in office",
+          "years"
+        ],
+        [
+          "h",
+          "years ahead",
+          "years"
+        ],
+        [
+          "τ",
+          "time scale (about 3.3)",
+          "years"
+        ],
+        [
+          "k",
+          "shape (about 0.71)",
+          ""
+        ]
+      ],
+      "starts": {
+        "years_ago": 5000
+      },
+      "still": true,
+      "foretells": "The chance that a head of government who has served a years is still there h years later.",
+      "sees": {
+        "how_far": "some years, as a chance",
+        "what_ends_it": "known election dates and term limits, age, coups and crises, which all beat this curve"
+      },
+      "holds": "All heads of government taken together.",
+      "breaks": "A single leader with a fixed term or a set election date; strong autocracies, where leaders last longer.",
+      "needs": [],
+      "hands_on": [
+        "coup-risk",
+        "incumbent-vote"
+      ],
+      "check": {
+        "question": "Of the 19 national G20 leaders of June 2019, what share still held office without a break on 27 December 2026?",
+        "measured": 0.368,
+        "error": 0.11,
+        "unit": "share",
+        "basis": "derived",
+        "fitted": false,
+        "source": "Wikipedia: the 2019 Osaka summit, each leader's page, and the G20 page for who serves now",
+        "url": "https://en.wikipedia.org/wiki/2019_G20_Osaka_summit",
+        "read": "2026-12-27",
+        "note": "In office: Xi, Macron, Modi, Putin, King Salman (his son went to the summit), Ramaphosa, Erdogan. For Mexico the president is counted, who stayed at home. Trump left in 2021 and came back. Error: sampling of 19 cases."
+      },
+      "sources": [
+        {
+          "what": "median 729 and mean 1523 days in office, 1875-2004",
+          "source": "Goemans, Gleditsch, Chiozza, Journal of Peace Research 2009",
+          "url": "https://www.rochester.edu/college/faculty/hgoemans/GGC_finalsubmission.pdf"
+        },
+        {
+          "what": "the leaders of 2019",
+          "source": "Wikipedia, 2019 G20 Osaka summit",
+          "url": "https://en.wikipedia.org/wiki/2019_G20_Osaka_summit"
+        },
+        {
+          "what": "who is in office now",
+          "source": "Wikipedia, G20",
+          "url": "https://en.wikipedia.org/wiki/G20"
+        }
+      ]
+    },
+    {
+      "id": "incumbent-vote",
+      "name": "Governing costs votes",
+      "title": "The cost of ruling",
+      "words": [
+        "elections",
+        "government",
+        "democracy",
+        "incumbents",
+        "voting",
+        "political parties",
+        "political party",
+        "midterms"
+      ],
+      "who": "Nannestad and Paldam 1999",
+      "forms": [
+        "balance",
+        "game"
+      ],
+      "grade": "rule",
+      "why_grade": "In 282 elections of 19 democracies, 1948-97, governments lost 2.5 points on average, with a spread of 6. The US midterm of 2026 took 8, not 2, from the president's party: one case, one spread off. Some hold that the loss comes in one crash, not term by term.",
+      "tex": "v_{t+1} = v_t - c + \\varepsilon",
+      "line": "next share = share now − about 2¼ + luck",
+      "says": "Who governs usually gets a smaller share of the vote the next time.",
+      "symbols": [
+        [
+          "v",
+          "governing side's share of the vote",
+          "percent"
+        ],
+        [
+          "c",
+          "usual loss per term (2.25 to 2.5)",
+          "points"
+        ],
+        [
+          "ε",
+          "everything else",
+          "points"
+        ]
+      ],
+      "starts": {
+        "years_ago": 200
+      },
+      "still": true,
+      "foretells": "The chance that the governing side still gets a given share of the vote at the next election.",
+      "sees": {
+        "how_far": "one election, as a chance",
+        "what_ends_it": "crises, wars, scandals, new parties and turnout"
+      },
+      "holds": "Parliamentary democracies with national elections; averaged over many.",
+      "breaks": "US midterms, landslides and collapses; countries where elections are not free.",
+      "needs": [],
+      "hands_on": [
+        "democracy-survival"
+      ],
+      "check": {
+        "question": "What share of the US House vote did the president's party get in November 2026, after 50.15 % in 2024?",
+        "measured": 41.94,
+        "error": 0,
+        "unit": "percent",
+        "basis": "reported",
+        "fitted": false,
+        "source": "The Green Papers, House vote by party 2026 (2024 from the same site)",
+        "url": "https://www.thegreenpapers.com/G26/HouseVoteByParty.phtml",
+        "read": "2026-12-27",
+        "note": "One election, and a hard case: a midterm is not the next vote on the government itself, and the entry lists midterms where the law breaks. Unofficial count. 2024: https://www.thegreenpapers.com/G24/HouseVoteByParty.phtml. Wikipedia gives 42.1 % for 2026."
+      },
+      "sources": [
+        {
+          "what": "loss of 2.54 points, spread 5.97, 282 elections",
+          "source": "Nannestad and Paldam, Aarhus working paper 1999-9",
+          "url": "https://repec.econ.au.dk/repec/afn/wp/99/wp99_9.pdf"
+        },
+        {
+          "what": "US 2026",
+          "source": "The Green Papers",
+          "url": "https://www.thegreenpapers.com/G26/HouseVoteByParty.phtml"
+        },
+        {
+          "what": "the loss as one crash of about a fifth of the vote",
+          "source": "Cuzán, A general path of incumbencies (2025), abstract",
+          "url": "https://www.cambridge.org/core/product/F3FF764B933A61915BCC6BB55328F538/core-reader"
+        }
+      ]
+    },
+    {
+      "id": "democracy-survival",
+      "name": "Richer democracies die less often",
+      "title": "Income and the survival of democracy",
+      "words": [
+        "dictatorships",
+        "regime change",
+        "government",
+        "autocracy",
+        "states",
+        "poverty"
+      ],
+      "who": "Lipset 1959; Przeworski, Limongi",
+      "forms": [
+        "balance"
+      ],
+      "grade": "rule",
+      "why_grade": "Risk falls with income in longer data too, less steeply (factor 0.54 against 0.41 from 1950-90). That none dies above a set income fell: some did at over twice it. With the strength of the state counted too, income's part is no longer clear.",
+      "tex": "h(y) = A\\,y^{-b}, \\quad b \\approx 0.9",
+      "line": "yearly risk of breakdown ∝ income^(−0.9)",
+      "says": "The poorer a democracy is, the more likely it is to stop being one.",
+      "symbols": [
+        [
+          "h",
+          "chance of breaking down in a year",
+          "1/year"
+        ],
+        [
+          "y",
+          "income per head (1985 PPP dollars)",
+          "dollars"
+        ],
+        [
+          "b",
+          "steepness",
+          ""
+        ]
+      ],
+      "starts": {
+        "years_ago": 200
+      },
+      "still": true,
+      "foretells": "The chance that a democracy of a given income breaks down within some years.",
+      "sees": {
+        "how_far": "about 10 to 20 years, as a chance",
+        "what_ends_it": "wars, outside powers, a leader who bends the rules; age and history of the democracy matter too"
+      },
+      "holds": "Averages over many democracies, 1950-90, and roughly after.",
+      "breaks": "Rich old democracies, where the curve gives too high a risk; slow erosion that is not a breakdown; cases driven by one person or a war.",
+      "needs": [
+        "growth-fade"
+      ],
+      "hands_on": [
+        "coup-risk",
+        "war-onset"
+      ],
+      "check": {
+        "question": "By what factor does the yearly risk of breakdown change when income per head is e times higher (other data, 1800-2018)?",
+        "measured": 0.54,
+        "error": 0.084,
+        "unit": "times",
+        "basis": "study",
+        "fitted": false,
+        "source": "Treisman, Is democracy in danger?, draft of September 2021, table 2, model 1 (Polity)",
+        "url": "https://static1.squarespace.com/static/5a4d2512a803bb1a5d9aca35/t/61fec5ddc443042350d29490/1644086750993/draft+sept+2021.pdf",
+        "read": "2026-12-27",
+        "note": "His model also holds age and growth fixed, which takes some of income's weight; other measures of democracy gave 0.59 to 0.72, and with state capacity and inequality added none of the five is clear."
+      },
+      "sources": [
+        {
+          "what": "risk by income band, 1950-90",
+          "source": "Przeworski, Democracy and economic development",
+          "url": "https://as.nyu.edu/content/dam/nyu-as/faculty/documents/sisson.pdf"
+        },
+        {
+          "what": "later data and breakdowns at higher incomes",
+          "source": "Treisman, draft 2021 (Comparative Political Studies 2023)",
+          "url": "https://static1.squarespace.com/static/5a4d2512a803bb1a5d9aca35/t/61fec5ddc443042350d29490/1644086750993/draft+sept+2021.pdf"
+        },
+        {
+          "what": "US GDP price index 1985 and 2011",
+          "source": "BEA through FRED, A191RD3A086NBEA",
+          "url": "https://fred.stlouisfed.org/data/A191RD3A086NBEA.txt"
+        }
+      ]
+    },
+    {
+      "id": "war-onset",
+      "name": "Where civil wars start",
+      "title": "Fearon and Laitin's model of onset",
+      "words": [
+        "rebellion",
+        "insurgency",
+        "failed states",
+        "conflict",
+        "unrest"
+      ],
+      "who": "Fearon and Laitin 2003",
+      "forms": [
+        "network",
+        "chance"
+      ],
+      "grade": "model",
+      "why_grade": "It fits where wars started in 1945-99 but forecasts poorly: run forward to 2000-09 it gave even odds or more to only 2 of the 33 starts (Ward and others 2012). Our check tests only the average rate without traits, which said 30 for that decade.",
+      "tex": "\\ln\\frac{p}{1-p} = b_0 + \\sum_i b_i x_i",
+      "line": "log odds of a start = sum of weighted traits",
+      "says": "Civil wars start more often in countries that are poor, large, new, unsettled or full of mountains.",
+      "symbols": [
+        [
+          "p",
+          "chance of a start in a year",
+          "1/year"
+        ],
+        [
+          "x_i",
+          "income, size, terrain, oil and other traits",
+          ""
+        ],
+        [
+          "b_i",
+          "weights fitted to 1945-99",
+          ""
+        ]
+      ],
+      "starts": {
+        "years_ago": 5000
+      },
+      "still": true,
+      "foretells": "The chance that a civil war starts in a country within some years.",
+      "sees": {
+        "how_far": "a few years, only as a low chance",
+        "what_ends_it": "rare events; war depends on choices and on outsiders"
+      },
+      "holds": "Countries of at least half a million people.",
+      "breaks": "Picking which country is next: at low thresholds it raises mostly false alarms. Ongoing wars are a different question.",
+      "needs": [
+        "democracy-survival"
+      ],
+      "hands_on": [],
+      "check": {
+        "question": "How many civil wars started from 2000 to 2009, against the average rate of 1945-99?",
+        "measured": 33,
+        "error": 0,
+        "unit": "starts",
+        "basis": "study",
+        "fitted": false,
+        "source": "Ward and others, draft of 5 December 2012 (later International Studies Review 2013)",
+        "url": "https://strathprints.strath.ac.uk/57198/1/Ward_etal_ISR_2013_toward_a_new_generation_of_conflict_prediction.pdf",
+        "read": "2026-12-27",
+        "note": "Tests the average rate, not the weights: 122 starts in 6,610 country-years times 161 countries times 10 years. Their count may code wars a little differently. Weights and counts are from the preprint of August 2002; the printed paper may differ slightly."
+      },
+      "sources": [
+        {
+          "what": "rates, traits and weights (2002 preprint of the APSR paper)",
+          "source": "Fearon and Laitin",
+          "url": "https://cpi.stanford.edu/_media/pdf/Reference%20Media/Fearon%20and%20Laitin_2003_Conflict,%20War,%20and%20Instability.pdf"
+        },
+        {
+          "what": "the forward test on 2000-09",
+          "source": "Ward and others",
+          "url": "https://strathprints.strath.ac.uk/57198/1/Ward_etal_ISR_2013_toward_a_new_generation_of_conflict_prediction.pdf"
+        }
+      ]
+    },
+    {
+      "id": "coup-risk",
+      "name": "How often coups are tried",
+      "title": "The base rate of coup attempts",
+      "words": [
+        "coup d'état",
+        "putsch",
+        "military takeover",
+        "junta",
+        "government",
+        "states"
+      ],
+      "who": "Powell and Thyne 2011",
+      "forms": [
+        "chance"
+      ],
+      "grade": "fell",
+      "why_grade": "As a fixed rate it fails: the 7.6 a year of 1950-2009 say about 50 attempts for January 2020 to August 2026, and 21 were made. The decades ran from 30 to 123, so the average was never steady. Coups still cluster in poor states and after earlier coups.",
+      "tex": "\\Pr(\\text{attempt within } h) = 1 - e^{-r h}",
+      "line": "chance of an attempt = 1 − e^(−rate × years)",
+      "says": "Over sixty years coups were tried seven or eight times a year, but that average no longer holds.",
+      "symbols": [
+        [
+          "r",
+          "attempts per state and year",
+          "1/year"
+        ],
+        [
+          "h",
+          "years ahead",
+          "years"
+        ]
+      ],
+      "starts": {
+        "years_ago": 3000
+      },
+      "still": true,
+      "foretells": "The chance that a state sees at least one coup attempt within some years, at the recent rate.",
+      "sees": {
+        "how_far": "a few years, as a chance",
+        "what_ends_it": "the rate itself moves with the Cold War, the Sahel, and outside backing"
+      },
+      "holds": "Short spans in which the world's rate is steady, and as an average over states.",
+      "breaks": "Long spans; states with a recent coup, which are far more exposed than the average.",
+      "needs": [],
+      "hands_on": [],
+      "check": {
+        "question": "How many coup attempts were there from January 2020 to August 2026, if the rate of 1950-2009 had held?",
+        "measured": 21,
+        "error": 0,
+        "unit": "attempts",
+        "basis": "measured",
+        "fitted": false,
+        "source": "Powell and Thyne, Global Instances of Coups V2026.08.29, through DataHub",
+        "url": "https://datahub.io/core/coups",
+        "read": "2026-12-27",
+        "note": "13 of the 21 succeeded (62 %) against 49 % in 1950-2009."
+      },
+      "sources": [
+        {
+          "what": "counts by decade",
+          "source": "Powell and Thyne data, DataHub core/coups (CC BY 4.0)",
+          "url": "https://datahub.io/core/coups"
+        },
+        {
+          "what": "poorest fifth of countries 28 %, richest under 5 % (span of years not stated); repeats",
+          "source": "IMF working paper 2024/034",
+          "url": "https://www.imf.org/-/media/files/publications/wp/2024/english/wpiea2024034-print-pdf.pdf.md"
+        }
+      ]
+    },
+    {
+      "id": "growth-fade",
+      "name": "Fast growth fades",
+      "title": "Regression to the mean in growth",
+      "words": [
+        "economic growth",
+        "GDP",
+        "China",
+        "catch-up",
+        "emerging markets",
+        "prediction",
+        "middle-income trap"
+      ],
+      "who": "Pritchett and Summers 2014",
+      "forms": [
+        "balance"
+      ],
+      "grade": "rule",
+      "why_grade": "Fast growth drifts back, and saying so beat carrying it on for China and India from 2013 (5.0 and 4.2 % said; 5.7 and 4.8 came; 9.7 and 6.0 carried on). But how much stays moves: 0.2 of the lead from the 1990s to the 2000s, 0.42 from 2005-15 to 2015-25.",
+      "tex": "g_{next} = \\bar{g} + \\beta\\,(g_{last} - \\bar{g}), \\quad \\beta \\approx 0.2 \\text{ to } 0.4",
+      "line": "next decade = world + β × (last − world)",
+      "says": "A country that grew much faster than the world will probably grow only a little faster in the next ten years.",
+      "symbols": [
+        [
+          "g",
+          "growth of output per head per year, over a decade",
+          "1/year"
+        ],
+        [
+          "ḡ",
+          "world's growth",
+          "1/year"
+        ],
+        [
+          "β",
+          "share of the lead kept (0.21 to 0.38 between neighbouring decades in Pritchett and Summers; the forecast function uses 0.3)",
+          ""
+        ]
+      ],
+      "starts": {
+        "years_ago": 200
+      },
+      "still": true,
+      "foretells": "The likely growth of a country over the next ten years, from the last ten.",
+      "sees": {
+        "how_far": "one to two decades, with a wide spread",
+        "what_ends_it": "crises, wars, reforms and new technology"
+      },
+      "holds": "Averages over countries; decade by decade.",
+      "breaks": "Single countries, which scatter widely (a few percent a year); long runs of fast growth, which do happen.",
+      "needs": [
+        "production-growth"
+      ],
+      "hands_on": [
+        "power-shares"
+      ],
+      "check": {
+        "question": "How much of one decade's lead in growth did countries keep in the next, 2005-15 to 2015-25?",
+        "measured": 0.42,
+        "error": 0.078,
+        "unit": "slope",
+        "basis": "derived",
+        "fitted": false,
+        "source": "Our regression over 151 countries, World Bank GDP per person (constant 2015 dollars, table of 16 December 2026)",
+        "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.KD?format=json&per_page=20000",
+        "read": "2026-12-27",
+        "note": "Law: 0.205, their newest pair (1990-2000 to 2000-10), known before 2015; their older pairs gave 0.29 to 0.38. Countries of over a million people. In the same World Bank table earlier pairs gave from -0.08 to 0.46."
+      },
+      "sources": [
+        {
+          "what": "slopes 0.2 to 0.4 and the forecasts for China and India",
+          "source": "Pritchett and Summers, Asiaphoria meets regression to the mean",
+          "url": "https://www.frbsf.org/wp-content/uploads/Asiaphoria-Meet-Regression-to-the-Mean.pdf"
+        },
+        {
+          "what": "GDP per person",
+          "source": "World Bank, NY.GDP.PCAP.KD (CC BY 4.0)",
+          "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.KD"
+        }
+      ]
+    },
+    {
+      "id": "power-shares",
+      "name": "Whose share of world output grows",
+      "title": "Shares from faded growth",
+      "words": [
+        "great powers",
+        "superpowers",
+        "states",
+        "China",
+        "hegemony",
+        "GDP",
+        "balance of power"
+      ],
+      "who": "from Pritchett and Summers 2014",
+      "forms": [
+        "growth",
+        "balance"
+      ],
+      "grade": "model",
+      "why_grade": "Shares are sums, so this is bookkeeping on top of growth that fades. Set to the world of 2015 it put China at 17.1 % of world output in 2025; China had 19.7 % (market prices, constant 2015 dollars). Exchange rates and data revisions can move shares a lot.",
+      "tex": "s_i(t+h) = \\frac{s_i(t)\\,(1+g_i)^h}{\\sum_j s_j(t)\\,(1+g_j)^h}",
+      "line": "share = own growth against everybody's growth",
+      "says": "Who grows faster than the rest takes a larger share, but the growth itself tends to slow.",
+      "symbols": [
+        [
+          "s_i",
+          "share of actor i",
+          ""
+        ],
+        [
+          "g_i",
+          "its growth of total output per year, faded towards the world's",
+          "1/year"
+        ],
+        [
+          "h",
+          "years ahead",
+          "years"
+        ]
+      ],
+      "starts": {
+        "years_ago": 500
+      },
+      "still": true,
+      "foretells": "The shares of world output of countries some years on.",
+      "sees": {
+        "how_far": "about 10 years",
+        "what_ends_it": "wars, crises, exchange rates, sanctions and revisions of the accounts"
+      },
+      "holds": "Large economies, measured in constant market prices.",
+      "breaks": "Counted at purchasing power or in current dollars the shares differ; sharp breaks (collapse of a state, a war) are not foreseen.",
+      "needs": [
+        "growth-fade",
+        "people-by-age"
+      ],
+      "hands_on": [],
+      "check": {
+        "question": "What share of world output did China have in 2025, forecast from the state of 2015?",
+        "measured": 19.7,
+        "error": 0,
+        "unit": "percent",
+        "basis": "derived",
+        "fitted": false,
+        "source": "Our sum over 151 countries, World Bank GDP per person times population",
+        "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.KD",
+        "read": "2026-12-27",
+        "note": "Countries of over a million people. Keeping each growth rate as it was would give 25.8 %; no change 15.1 %. The fading constant (0.205) was not fitted to these years."
+      },
+      "sources": [
+        {
+          "what": "how fast growth fades",
+          "source": "Pritchett and Summers",
+          "url": "https://www.frbsf.org/wp-content/uploads/Asiaphoria-Meet-Regression-to-the-Mean.pdf"
+        },
+        {
+          "what": "output and people",
+          "source": "World Bank, World Development Indicators (CC BY 4.0)",
+          "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.KD"
+        }
+      ]
+    },
+    {
+      "id": "crowd-forecast",
+      "name": "Averaging several forecasts",
+      "title": "Combination of forecasts",
+      "words": [
+        "wisdom of crowds",
+        "experts",
+        "prediction markets",
+        "consensus",
+        "superforecasters",
+        "forecasting"
+      ],
+      "who": "Galton 1907; Bates and Granger 1969",
+      "forms": [
+        "information",
+        "chance"
+      ],
+      "grade": "rule",
+      "why_grade": "In 30 comparisons averaging cut error by 12.5 %; the formula gives 12.4, or 8 to 17 if errors are more or less alike. Shared mistakes set a floor. In this project's own test, by rules fixed beforehand, averaging passed in none of 13 groups.",
+      "tex": "\\frac{\\mathrm{MSE}_{k}}{\\mathrm{MSE}_{1}} = \\rho + \\frac{1-\\rho}{k}",
+      "line": "error² of the average = ρ + (1−ρ)/k",
+      "says": "The average of several guesses is never worse than the typical one, but shared mistakes do not cancel.",
+      "symbols": [
+        [
+          "k",
+          "forecasts averaged",
+          ""
+        ],
+        [
+          "ρ",
+          "how strongly their errors go together",
+          ""
+        ],
+        [
+          "MSE",
+          "mean square error",
+          ""
+        ]
+      ],
+      "starts": {
+        "years_ago": 120
+      },
+      "still": true,
+      "foretells": "How much smaller the error of an average of several independent forecasts is than that of one of them.",
+      "sees": {
+        "how_far": "as far as the forecasts themselves see",
+        "what_ends_it": "all forecasters sharing one blind spot or one source"
+      },
+      "holds": "Forecasts made separately about the same thing, with no way to know beforehand who is best.",
+      "breaks": "When one forecaster is known to be much better; when all copy each other; and averaging can be worse than the best one.",
+      "needs": [],
+      "hands_on": [],
+      "check": {
+        "question": "By what share did averaging cut error, on average over 30 comparisons?",
+        "measured": 12.5,
+        "error": 1.1,
+        "unit": "percent",
+        "basis": "study",
+        "fitted": false,
+        "source": "Armstrong, Combining forecasts, in Principles of Forecasting 2001",
+        "url": "https://marketing.wharton.upenn.edu/wp-content/uploads/2020/07/96-JSA-Combining-Forecasts.pdf",
+        "read": "2026-12-27",
+        "note": "Law: errors correlated 0.69 (mean of growth, 0.80, and inflation, 0.58, in one US survey) and 4 forecasts (median of the 30). The near hit is partly luck: 0.80 alone gives 8 %, 0.58 gives 17. Armstrong mostly uses percentage errors. Error: scatter of the 30."
+      },
+      "sources": [
+        {
+          "what": "30 comparisons",
+          "source": "Armstrong 2001",
+          "url": "https://marketing.wharton.upenn.edu/wp-content/uploads/2020/07/96-JSA-Combining-Forecasts.pdf"
+        },
+        {
+          "what": "how strongly survey forecasters' errors go together",
+          "source": "On the wisdom of crowds, arXiv 2503.09287",
+          "url": "https://arxiv.org/html/2503.09287v3"
+        }
+      ]
+    },
+    {
+      "id": "tail-overweight",
+      "name": "Long shots feel far likelier",
+      "title": "Prospect-theory overweighting of small probabilities",
+      "words": [
+        "prospect theory",
+        "long shots",
+        "gambling",
+        "lottery",
+        "crypto",
+        "self-help",
+        "survivorship bias"
+      ],
+      "who": "Tversky and Kahneman 1992; Gonzalez and Wu 1999",
+      "forms": [
+        "chance",
+        "information"
+      ],
+      "grade": "rule",
+      "why_grade": "Inverted-S probability weighting replicates across stakes and cultures, though exact curvature gamma varies from 0.55 to 0.75 across individuals and experience levels.",
+      "tex": "w(p) = \\frac{p^{\\gamma}}{\\left(p^{\\gamma} + (1 - p)^{\\gamma}\\right)^{1/\\gamma}}",
+      "line": "a 1-in-100 jackpot feels about five times as likely",
+      "says": "People inflate tiny jackpot odds, making long-shot bets, crypto and rare self-help tails easy to sell.",
+      "symbols": [
+        [
+          "w(p)",
+          "subjective decision weight given to probability p",
+          "of 1"
+        ],
+        [
+          "p",
+          "true objective probability of the win",
+          "of 1"
+        ],
+        [
+          "\\gamma",
+          "curvature parameter (~0.61 for gains)",
+          "number"
+        ]
+      ],
+      "starts": {
+        "years_ago": 10000
+      },
+      "still": true,
+      "foretells": "Platforms need only spotlight a tiny tail of big winners in betting, crypto or self-improvement to keep the losing majority buying the fantasy.",
+      "sees": {
+        "how_far": "from lotteries and sportsbooks to venture-style retail speculation",
+        "what_ends_it": "repeated feedback and algorithmic agents evaluate true expected value"
+      },
+      "holds": "Lottery sales, sports-betting long-shot bias, retail option and crypto mania, and aspirational course marketing.",
+      "breaks": "When decisions are delegated to calibrated software agents or repeated high-feedback professionals.",
+      "needs": [
+        "signal-detection",
+        "present-bias",
+        "watch-enough"
+      ],
+      "hands_on": [
+        "compounding-luck"
+      ],
+      "check": {
+        "question": "What decision weight do people assign to an objective 1% jackpot chance (p = 0.01)?",
+        "measured": 0.055,
+        "error": 0.01,
+        "unit": "of 1",
+        "basis": "study",
+        "fitted": false,
+        "source": "Gonzalez and Wu 1999, Cognitive Psychology",
+        "url": "https://doi.org/10.1006/cogp.1998.0710",
+        "read": "2026-12-30",
+        "note": "Tversky and Kahneman (1992) gamma = 0.61 predicts w(0.01) = 0.055 (5.5x objective odds), matching Gonzalez and Wu's independent non-parametric median ~0.055."
+      },
+      "sources": [
+        {
+          "what": "Cumulative prospect theory weighting curve gamma = 0.61",
+          "source": "Tversky and Kahneman 1992, Journal of Risk and Uncertainty",
+          "url": "https://doi.org/10.1007/BF00122574"
+        },
+        {
+          "what": "Independent non-parametric measurement of probability weighting",
+          "source": "Gonzalez and Wu 1999, Cognitive Psychology",
+          "url": "https://doi.org/10.1006/cogp.1998.0710"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "earnings-by-school",
-   "name": "What school adds to pay",
-   "title": "Mincer's earnings equation",
-   "words": [
-    "wages",
-    "education",
-    "university",
-    "salary",
-    "degrees",
-    "human capital",
-    "income"
-   ],
-   "who": "Mincer 1974",
-   "forms": [
-    "growth"
-   ],
-   "grade": "rule",
-   "why_grade": "Pay rises with schooling and with experience in country after country. Mincer's 10.7 % a year, from white US men of 1960, puts a bachelor's at 1.53 times a high-school diploma; in 2025 it was 1.63. How much is school and how much the person is argued.",
-   "tex": "\\ln Y = a + r S + b t - c t^2",
-   "line": "log pay = a + r·school + b·years − c·years²",
-   "says": "Each year of school is followed by higher pay, about a tenth more, and pay grows fast early in working life.",
-   "symbols": [
-    [
-     "Y",
-     "yearly earnings",
-     "money"
-    ],
-    [
-     "S",
-     "years of school",
-     "years"
-    ],
-    [
-     "t",
-     "years of work",
-     "years"
-    ],
-    [
-     "r",
-     "gain in log pay per year of school (.107)",
-     "1/year"
-    ],
-    [
-     "b",
-     ".081",
-     "1/year"
-    ],
-    [
-     "c",
-     ".0012",
-     "1/year²"
-    ]
-   ],
-   "starts": {
-    "years_ago": 150
-   },
-   "still": true,
-   "foretells": "The usual pay of a group some years on, from its schooling and years of work, with prices and the general rise held still.",
-   "sees": {
-    "how_far": "a working life, as averages; not for one person",
-    "what_ends_it": "what schools and skills are paid changes with supply and demand and with technology"
-   },
-   "holds": "Averages over many wage earners with some years of school.",
-   "breaks": "One person's pay; the self-employed; times when the pay for a degree moves; and it does not show that school alone causes the gap.",
-   "needs": [],
-   "hands_on": [
-    "career-steps",
-    "ladder-of-income"
-   ],
-   "check": {
-    "question": "How many times a high-school diploma's weekly pay did a bachelor's degree bring in the United States in 2025?",
-    "measured": 1.633,
-    "error": 0,
-    "unit": "times",
-    "basis": "derived",
-    "fitted": false,
-    "source": "BLS, earnings and unemployment by education, table 5.1 (1578 / 966 dollars a week)",
-    "url": "https://www.bls.gov/emp/tables/unemployment-earnings-education.htm",
-    "read": "2026-12-27",
-    "note": "Four more years of school at .107. Full-time weekly pay, age not held equal. 2025 is an 11-month average."
-   },
-   "sources": [
-    {
-     "what": "the equation and its numbers (1960 census, white men), equation 26a",
-     "source": "Polachek, IZA discussion paper 3181",
-     "url": "https://docs.iza.org/dp3181.pdf"
-    }
-   ]
-  },
-  {
-   "id": "career-steps",
-   "name": "How far pay wanders",
-   "title": "Lasting and passing shocks to earnings",
-   "words": [
-    "wages",
-    "salary",
-    "careers",
-    "income risk",
-    "job loss",
-    "promotion",
-    "volatility"
-   ],
-   "who": "Friedman 1957; MaCurdy 1982",
-   "forms": [
-    "chance"
-   ],
-   "grade": "model",
-   "why_grade": "Set on US men's 1 and 5 year spread of 1997, it gives 0.78 for five years; Norwegian men had 0.81, women 0.92. A pure random walk would give 1.12. But real changes are far from a bell curve: most people move little, a few very far.",
-   "tex": "\\mathrm{var}(\\ln y_{t+h} - \\ln y_t) = h\\,s^2 + 2 e^2",
-   "line": "var of h-year pay change = h·s² + 2·e²",
-   "says": "Some jumps in pay stay and some pass, so people's pay drifts apart, but slower than one year's jumps suggest.",
-   "symbols": [
-    [
-     "y",
-     "yearly earnings",
-     "money"
-    ],
-    [
-     "h",
-     "years between",
-     "years"
-    ],
-    [
-     "s²",
-     "variance of the lasting part per year",
-     "log units²"
-    ],
-    [
-     "e²",
-     "variance of the passing part",
-     "log units²"
-    ]
-   ],
-   "starts": {
-    "years_ago": 200
-   },
-   "still": true,
-   "foretells": "The chance that a person's pay is more than a given share higher or lower some years from now.",
-   "sees": {
-    "how_far": "5 to 10 years, as a chance",
-    "what_ends_it": "lost jobs, illness, recessions; and the two variances change from age to age and country to country"
-   },
-   "holds": "People of working age who go on working.",
-   "breaks": "The bell curve: small and very large changes are much more common than it says. Young and old, and leaving work, need their own numbers.",
-   "needs": [
-    "earnings-by-school"
-   ],
-   "hands_on": [
-    "ladder-of-income"
-   ],
-   "check": {
-    "question": "How widely did Norwegian men's log earnings changes over five years spread around 2005?",
-    "measured": 0.81,
-    "error": 0,
-    "unit": "standard deviation",
-    "basis": "study",
-    "fitted": false,
-    "source": "Halvorsen, Ozkan, Salgado, St. Louis Fed working paper 2021-015B",
-    "url": "https://s3.amazonaws.com/real.stlouisfed.org/wp/2021/2021-015.pdf",
-    "read": "2026-12-27",
-    "note": "Printed on their figure C.3 for men in 2005 (women 0.92); no error is given. Their one-year figure is 0.50 (US 0.51). It tests whether the US numbers travel to another country, not the shape of the curve over other spans."
-   },
-   "sources": [
-    {
-     "what": "US 1997 spread of 1 and 5 year changes (men aged 25 to 60), used to set the two variances",
-     "source": "Guvenen, Karahan, Ozkan, Song, NY Fed Staff Report 710",
-     "url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr710.pdf"
-    }
-   ]
-  },
-  {
-   "id": "ladder-of-income",
-   "name": "How fast a family's rank fades",
-   "title": "Intergenerational persistence",
-   "words": [
-    "social mobility",
-    "American dream",
-    "rich and poor",
-    "inheritance",
-    "rags to riches",
-    "class",
-    "born poor"
-   ],
-   "who": "Galton 1886; Becker and Tomes 1979",
-   "forms": [
-    "balance",
-    "chance"
-   ],
-   "grade": "model",
-   "why_grade": "One step fits: the slope alone gives a US child from the bottom fifth 7.9 % to reach the top; 7.5 were counted. Multiplying steps does not: in Malmö the third generation had 0.18, the product 0.11 (1.5 standard errors), and most studies lean the same way.",
-   "tex": "\\beta_n \\approx \\beta^n",
-   "line": "persistence over n generations ≈ β to the n",
-   "says": "Children of richer parents tend to earn more, but part of the lead is lost with every generation.",
-   "symbols": [
-    [
-     "β",
-     "share of the parents' lead that a child keeps",
-     ""
-    ],
-    [
-     "n",
-     "generations",
-     ""
-    ]
-   ],
-   "starts": {
-    "years_ago": 10000
-   },
-   "still": true,
-   "foretells": "The chance that a child, or a grandchild, of a family at the bottom reaches the top fifth.",
-   "sees": {
-    "how_far": "two or three generations, as chances",
-    "what_ends_it": "schools, taxes, wars and discrimination change the share that is kept"
-   },
-   "holds": "Averages over many families in one country and time.",
-   "breaks": "Over several generations the lead lasts longer than the product says; one family can go anywhere.",
-   "needs": [
-    "earnings-by-school"
-   ],
-   "hands_on": [],
-   "check": {
-    "question": "How strongly did grandsons' earnings follow their grandfathers' in Malmö, against the product of the two steps?",
-    "measured": 0.184,
-    "error": 0.044,
-    "unit": "elasticity",
-    "basis": "study",
-    "fitted": false,
-    "source": "Lindahl, Palme, Sandgren Massih, Sjögren, IZA discussion paper 6463",
-    "url": "https://docs.iza.org/dp6463.pdf",
-    "read": "2026-12-27",
-    "note": "Steps 0.356 and 0.303 from the same families (men's earnings); the law multiplies them. The product has an error of its own: the authors' test of the gap gives 1.5 to 1.6, so this one case is not firm by itself."
-   },
-   "sources": [
-    {
-     "what": "rank slopes and bottom-to-top chances for the US, Denmark and Canada",
-     "source": "Chetty, Hendren, Kline, Saez, QJE 2014",
-     "url": "https://eml.berkeley.edu/%7Esaez/chetty-friedman-kline-saezQJE14mobility.pdf"
-    },
-    {
-     "what": "three generations",
-     "source": "Lindahl and others, IZA 6463",
-     "url": "https://docs.iza.org/dp6463.pdf"
-    },
-    {
-     "what": "most studies find more persistence over several generations than the product",
-     "source": "Stuhler, Multigenerational inequality, arXiv 2509.16734 (2025)",
-     "url": "https://arxiv.org/html/2509.16734v1"
-    }
-   ]
-  },
-  {
-   "id": "success-by-luck",
-   "name": "When the best work comes",
-   "title": "The random impact rule",
-   "words": [
-    "creativity",
-    "genius",
-    "careers",
-    "masterpieces",
-    "scientists",
-    "artists",
-    "hot streak"
-   ],
-   "who": "Simonton; Sinatra and others 2016",
-   "forms": [
-    "chance"
-   ],
-   "grade": "rule",
-   "why_grade": "Held up in science, film, music and books. In 12,227 open-source careers the best work sat on average 0.550 of the way where lot says 0.562: close, but all 54 ways of testing rejected an exact lot, with a small lean to early. Hot streaks exist too.",
-   "tex": "\\Pr(\\text{best still ahead}) = \\frac{N-n}{N}",
-   "line": "chance the best is still to come = works left / all",
-   "says": "Somebody's biggest success is about equally likely to be any one of their works, early or late.",
-   "symbols": [
-    [
-     "N",
-     "works in the whole career",
-     ""
-    ],
-    [
-     "n",
-     "works already done",
-     ""
-    ]
-   ],
-   "starts": {
-    "years_ago": 5000
-   },
-   "still": true,
-   "foretells": "The chance that a person's most successful work is still to come, given how many works are done and how many are likely to follow.",
-   "sees": {
-    "how_far": "the rest of a career, as a chance",
-    "what_ends_it": "people stop working; the number of works to come is itself unknown"
-   },
-   "holds": "Creative careers with many works whose success can be counted.",
-   "breaks": "It says nothing on how big the best will be, which differs much between people. Some studies find hot streaks and an early lean.",
-   "needs": [],
-   "hands_on": [
-    "follower-growth"
-   ],
-   "check": {
-    "question": "Where in a career of five works or more does the biggest hit sit, on average (0 first, 1 last)?",
-    "measured": 0.55,
-    "error": 0.0027,
-    "unit": "share of career",
-    "basis": "study",
-    "fitted": false,
-    "source": "Ibrahim and Zaki, open-source package careers, arXiv 2609.09687v1 (held-out half)",
-    "url": "https://arxiv.org/html/2609.09687v1",
-    "read": "2026-12-27",
-    "note": "The law gives (N+1)/2N, averaged over the true career lengths: 0.562, worked out by the authors. They do not print the lengths, so our function uses the one length (8.06 works) that gives their average. Preprint. Error: 0.29 over the root of 12,227."
-   },
-   "sources": [
-    {
-     "what": "the rule",
-     "source": "Sinatra, Wang, Deville, Song, Barabási, Science 354:aaf5239 (2016)",
-     "url": "https://www.robertasinatra.com/pdf/Science_quantifying_aaf5239_Sinatra.pdf"
-    },
-    {
-     "what": "test on software careers",
-     "source": "Ibrahim and Zaki, arXiv 2609.09687",
-     "url": "https://arxiv.org/abs/2609.09687"
-    }
-   ]
-  },
-  {
-   "id": "weak-ties",
-   "name": "Work comes through acquaintances",
-   "title": "The strength of weak ties",
-   "words": [
-    "finding a job",
-    "networking",
-    "contacts",
-    "friends of friends",
-    "job hunting",
-    "social networks",
-    "LinkedIn"
-   ],
-   "who": "Granovetter 1973",
-   "forms": [
-    "network"
-   ],
-   "grade": "rule",
-   "why_grade": "Seen again at scale: in 6 million US Facebook users over 90 % of job passes went through very weak ties, and a test on 20 million LinkedIn members (2022) found moderately weak ties move most people. One close tie still helps more than one weak one.",
-   "tex": "\\Pr(\\text{weak}) = \\frac{n_{\\text{weak}}}{n_{\\text{all}}}",
-   "line": "about 5 in 6 job leads came from non-close contacts",
-   "says": "News of jobs comes mostly from people you do not see often, because there are so many of them.",
-   "symbols": [
-    [
-     "n_weak",
-     "jobs found through contacts seen sometimes or rarely",
-     ""
-    ],
-    [
-     "n_all",
-     "jobs found through contacts",
-     ""
-    ]
-   ],
-   "starts": {
-    "years_ago": 10000
-   },
-   "still": true,
-   "foretells": "The chance that the contact who leads somebody to a new job is not a close one.",
-   "sees": {
-    "how_far": "as long as people pass on news of jobs by word of mouth",
-    "what_ends_it": "job boards, matching software and agents may change who carries the news"
-   },
-   "holds": "Job finding through personal contacts.",
-   "breaks": "Not one acquaintance against one friend: per tie the strong one helps more. Very weak ties (no shared contacts) help less than middling ones.",
-   "needs": [
-    "circles-of-friends"
-   ],
-   "hands_on": [
-    "brokers"
-   ],
-   "check": {
-    "question": "What share of job passes among US Facebook friends went through very weak ties?",
-    "measured": 91,
-    "error": 0,
-    "unit": "percent",
-    "basis": "study",
-    "fitted": false,
-    "source": "Gee, dissertation, University of California San Diego 2013 (later Gee, Jones, Burke, J. Labor Economics 2017)",
-    "url": "https://escholarship.org/content/qt9hc9t57g/qt9hc9t57g.pdf",
-    "read": "2026-12-27",
-    "note": "Granovetter's 55.6 + 27.8 of 100 (54 people) against another measure of weakness (no shared tags); the study says over 90 %."
-   },
-   "sources": [
-    {
-     "what": "the 54 job changers (16.7, 55.6, 27.8 %)",
-     "source": "Granovetter 1973, as quoted by Wikipedia, Interpersonal ties",
-     "url": "https://en.wikipedia.org/wiki/Interpersonal_ties"
-    },
-    {
-     "what": "test on 20 million people",
-     "source": "Rajkumar, Saint-Jacques, Bojinov, Brynjolfsson, Aral, Science 377:1304 (2022)",
-     "url": "https://ide.mit.edu/wp-content/uploads/2022/09/abl4476.pdf"
-    },
-    {
-     "what": "the many weak ties, and the worth of one strong one",
-     "source": "Gee, Jones, Burke, abstract",
-     "url": "https://dl.tufts.edu/concern/pdfs/zk51vt87x"
-    }
-   ]
-  },
-  {
-   "id": "brokers",
-   "name": "Who bridges gets ahead",
-   "title": "Structural holes",
-   "words": [
-    "networking",
-    "go-between",
-    "middlemen",
-    "organisations",
-    "silos",
-    "connections",
-    "social capital"
-   ],
-   "who": "Burt 1992, 2004",
-   "forms": [
-    "network"
-   ],
-   "grade": "model",
-   "why_grade": "People between groups that do not talk are often paid and rated better. But Burt's -0.41 is one American firm; over 35 studies of firms' innovation the link was 0.17 and varied widely. Cause is not shown: able people may also build such links.",
-   "tex": "C_i = \\sum_j \\left(p_{ij} + \\sum_q p_{iq}\\,p_{qj}\\right)^2",
-   "line": "constraint = sum of (direct + indirect share)²",
-   "says": "Who knows people that do not know each other tends to hear more, and sooner, and can pass it on.",
-   "symbols": [
-    [
-     "C_i",
-     "how much i's contacts are tied among themselves",
-     ""
-    ],
-    [
-     "p_ij",
-     "share of i's time or ties that goes to j",
-     ""
-    ],
-    [
-     "q",
-     "a third person",
-     ""
-    ]
-   ],
-   "starts": {
-    "years_ago": 5000
-   },
-   "still": true,
-   "foretells": "Which of two members of an organisation is more likely to be paid above the others, from who talks to whom.",
-   "sees": {
-    "how_far": "a few years",
-    "what_ends_it": "the gaps close as others bridge them; reorganisations"
-   },
-   "holds": "Managers and experts in large organisations where ties can be mapped.",
-   "breaks": "Routine work, settings where trust in a closed group matters more, and any claim that making new bridges will cause the gain.",
-   "needs": [
-    "weak-ties"
-   ],
-   "hands_on": [],
-   "check": {
-    "question": "How strong is the link between brokerage and success, outside Burt's firm (correlation, firms' innovation)?",
-    "measured": 0.17,
-    "error": 0.02,
-    "unit": "correlation",
-    "basis": "study",
-    "fitted": false,
-    "source": "Meta-analysis of structural holes and firm innovation, Systems 14(11):1459 (2026), 35 studies",
-    "url": "https://www.mdpi.com/2079-8954/14/11/1459",
-    "read": "2026-12-27",
-    "note": "A different outcome (innovation by firms, not pay of managers), so only a test of how far the number carries. New studies may fall between -0.09 and 0.43. A review of 138 samples found that being sought out by many goes with success more than bridging does."
-   },
-   "sources": [
-    {
-     "what": "salary against constraint, r = -0.41",
-     "source": "Burt 2004, American Journal of Sociology 110:349",
-     "url": "https://snap.stanford.edu/class/cs224w-readings/Burt04StructureHole.pdf"
-    },
-    {
-     "what": "meta-analysis",
-     "source": "Systems 14:1459",
-     "url": "https://www.mdpi.com/2079-8954/14/11/1459"
-    },
-    {
-     "what": "being sought out counts for more than brokerage, 138 samples",
-     "source": "Fang and others, Organization Science 26:1243 (2015), abstract",
-     "url": "https://ideas.repec.org/a/inm/ororsc/v26y2015i4p1243-1260.html"
-    }
-   ]
-  },
-  {
-   "id": "follower-growth",
-   "name": "Those with many get more",
-   "title": "Preferential attachment",
-   "words": [
-    "rich get richer",
-    "Matthew effect",
-    "social media",
-    "influencers",
-    "popularity",
-    "scale-free networks",
-    "fame",
-    "followers"
-   ],
-   "who": "Simon 1955; Price 1976; Barabási, Albert 1999",
-   "forms": [
-    "growth",
-    "network"
-   ],
-   "grade": "model",
-   "why_grade": "New links do favour the already linked, but seldom exactly in proportion: measured powers were 0.79 to 1.05, and in 47 networks about 70 % were below 1. Early and fit newcomers can overtake.",
-   "tex": "\\frac{dk}{dt} \\propto k^{\\alpha}, \\quad \\alpha = 1",
-   "line": "new links per year ∝ links already there",
-   "says": "The more followers you have, the faster new ones come.",
-   "symbols": [
-    [
-     "k",
-     "followers or links",
-     ""
-    ],
-    [
-     "α",
-     "how strongly the big are favoured (1 in the rule)",
-     ""
-    ],
-    [
-     "t",
-     "time",
-     "years"
-    ]
-   ],
-   "starts": {
-    "years_ago": 5000
-   },
-   "still": true,
-   "foretells": "Roughly how many followers or links an account will have some years on, from how many it has and gained last year.",
-   "sees": {
-    "how_far": "1 or 2 years",
-    "what_ends_it": "platforms change their ranking, fashions turn, growth meets the number of people there are"
-   },
-   "holds": "Growing networks where newcomers see and copy what is already linked.",
-   "breaks": "Compound growth is not kept up for long; ranking, ageing and limits bend it. For firms it fails: giants grow no faster than others.",
-   "needs": [
-    "replicator-growth"
-   ],
-   "hands_on": [
-    "stars-and-luck"
-   ],
-   "check": {
-    "question": "By what power of the links already there did new links grow in scientific collaboration?",
-    "measured": 0.79,
-    "error": 0.1,
-    "unit": "power",
-    "basis": "study",
-    "fitted": false,
-    "source": "Jeong, Néda, Barabási, Europhysics Letters 61:567 (2003), arXiv cond-mat/0104131",
-    "url": "https://arxiv.org/abs/cond-mat/0104131",
-    "read": "2026-12-27",
-    "note": "The same paper: citations 0.95, actors 0.81, Internet 1.05. The rule says exactly 1."
-   },
-   "sources": [
-    {
-     "what": "the rule",
-     "source": "Barabási and Albert, Science 286:509 (1999)",
-     "url": "https://arxiv.org/abs/cond-mat/9910332"
-    },
-    {
-     "what": "measured powers",
-     "source": "Jeong, Néda, Barabási",
-     "url": "https://arxiv.org/abs/cond-mat/0104131"
-    },
-    {
-     "what": "47 networks",
-     "source": "Kunegis, Blattner, Moser 2013",
-     "url": "https://ar5iv.arxiv.org/html/1303.6271"
-    }
-   ]
-  },
-  {
-   "id": "firm-survival",
-   "name": "How long a young firm lasts",
-   "title": "Survival of new establishments",
-   "words": [
-    "start-ups",
-    "small business",
-    "bankruptcy",
-    "companies",
-    "company",
-    "founders",
-    "failure rate",
-    "startups"
-   ],
-   "who": "Gibrat tradition; BLS series",
-   "forms": [
-    "selection",
-    "chance"
-   ],
-   "grade": "rule",
-   "why_grade": "Young ones die fastest, and the curve is much alike from year to year: of 28 cohorts, 45 to 52 % lasted five years. Set on the cohort of 1994 it says 50.2 %; of that of March 2021, 47.2 % did. It counts establishments (places of work), not firms.",
-   "tex": "S(a) = e^{-(a/\\tau)^k}, \\quad k < 1",
-   "line": "chance still open at age a = exp(−(a/τ)^k)",
-   "says": "In the US about one new workplace in five is gone in a year, half in five years; old ones are steadier.",
-   "symbols": [
-    [
-     "S",
-     "share still open",
-     ""
-    ],
-    [
-     "a",
-     "age",
-     "years"
-    ],
-    [
-     "τ",
-     "time scale (about 8.6)",
-     "years"
-    ],
-    [
-     "k",
-     "shape (about 0.68)",
-     ""
-    ]
-   ],
-   "starts": {
-    "years_ago": 400
-   },
-   "still": true,
-   "foretells": "The chance that a US business of a given age is still open some years on.",
-   "sees": {
-    "how_far": "about 10 years, as a chance",
-    "what_ends_it": "recessions, pandemics, changes in law; and what is true of the average is not true of one firm"
-   },
-   "holds": "US private establishments; other countries have other numbers.",
-   "breaks": "One business whose owner, money and market you know; crises that hit all cohorts at once.",
-   "needs": [
-    "selection-step"
-   ],
-   "hands_on": [],
-   "check": {
-    "question": "What share of US establishments opened in the year to March 2021 were still open five years on?",
-    "measured": 47.2,
-    "error": 0,
-    "unit": "percent",
-    "basis": "measured",
-    "fitted": false,
-    "source": "BLS Business Employment Dynamics, table 7",
-    "url": "https://www.bls.gov/bdm/us_age_naics_00_table7.txt",
-    "read": "2026-12-27",
-    "note": "Curve fitted to the 1994 cohort only."
-   },
-   "sources": [
-    {
-     "what": "the survival table by year of opening",
-     "source": "BLS Business Employment Dynamics, table 7",
-     "url": "https://www.bls.gov/bdm/us_age_naics_00_table7.txt"
-    }
-   ]
-  },
-  {
-   "id": "sales-fade",
-   "name": "Fast growth does not last",
-   "title": "Persistence of growth rates",
-   "words": [
-    "revenue",
-    "growth stocks",
-    "companies",
-    "company",
-    "winning streak",
-    "regression to the mean",
-    "turnover"
-   ],
-   "who": "Chan, Karceski, Lakonishok 2003",
-   "forms": [
-    "balance",
-    "chance"
-   ],
-   "grade": "rule",
-   "why_grade": "Long runs of fast growth are rare. Set on US listed firms of 1951-98, it says 6 % stay above the middle five years running; SEC accounts of 2011-25 gave 10 %, with cohorts from 6 to 13 % and the latest at 6 to 9. The shape holds, the number moves.",
-   "tex": "\\Pr(\\text{above the middle } n \\text{ years}) = \\tfrac12 q^{\\,n-1}",
-   "line": "above the middle n years running ≈ ½ · 0.6^(n−1)",
-   "says": "A firm that grew fast last year will probably grow only a little faster than others next year.",
-   "symbols": [
-    [
-     "n",
-     "years running",
-     "years"
-    ],
-    [
-     "q",
-     "chance to stay above the middle one more year",
-     ""
-    ]
-   ],
-   "starts": {
-    "years_ago": 400
-   },
-   "still": true,
-   "foretells": "The chance that a firm keeps growing faster than the middle one, and its expected sales growth a few years on.",
-   "sees": {
-    "how_far": "1 to 3 years with a little skill; after that close to the average",
-    "what_ends_it": "new products, takeovers, price swings and recessions"
-   },
-   "holds": "Listed firms with more than about 10 million dollars of sales.",
-   "breaks": "A few firms with network effects or a new technology grow fast for many years; which ones is not told beforehand by past growth alone.",
-   "needs": [],
-   "hands_on": [
-    "margin-fade"
-   ],
-   "check": {
-    "question": "What share of US firms grew their sales faster than the middle firm five years running, 2011-2025?",
-    "measured": 10.1,
-    "error": 1.5,
-    "unit": "percent",
-    "basis": "derived",
-    "fitted": false,
-    "source": "Our count in SEC XBRL frames (firms with over 10 million dollars of sales the year before)",
-    "url": "https://data.sec.gov/api/xbrl/frames",
-    "read": "2026-12-27",
-    "note": "All starting years pooled; only firms that filed all five years. Error: a rough figure for the spread between cohorts."
-   },
-   "sources": [
-    {
-     "what": "6.3 % at five years against 3.1 % by chance, 1951-1998",
-     "source": "Chan, Karceski, Lakonishok, Journal of Finance 58:643",
-     "url": "https://www.lsvasset.com/pdf/research-papers/Level+Persistence_of_Growth_Rates_FINAL.pdf"
-    },
-    {
-     "what": "accounts 2011-2025",
-     "source": "SEC XBRL frames",
-     "url": "https://data.sec.gov/api/xbrl/frames"
-    }
-   ]
-  },
-  {
-   "id": "margin-fade",
-   "name": "High profits drift back",
-   "title": "Mean reversion of profitability",
-   "words": [
-    "competition",
-    "moats",
-    "monopoly",
-    "profit margins",
-    "competitive advantage",
-    "barriers to entry"
-   ],
-   "who": "Stigler 1963; Fama and French 2000",
-   "forms": [
-    "balance",
-    "game"
-   ],
-   "grade": "model",
-   "why_grade": "Profits drift to the middle, but slower than the best known number: Fama and French had 38 % of the gap closed a year; SEC accounts of 2011-25 give 18 %. Ours is the gap to the common mean, not to each firm's own level, so it is not the same test.",
-   "tex": "x_{t+h} - \\bar{x} \\approx (1-\\lambda)^h (x_t - \\bar{x}), \\quad \\lambda = 0.38",
-   "line": "gap after h years ≈ (1−λ)^h × gap now",
-   "says": "A firm that earns far more, or far less, than usual tends to move back towards the usual.",
-   "symbols": [
-    [
-     "x",
-     "operating profit over assets",
-     ""
-    ],
-    [
-     "x̄",
-     "usual level",
-     ""
-    ],
-    [
-     "λ",
-     "share of the gap closed in a year (0.38 by Fama and French; the forecast function uses our SEC fit, gap left = 0.86·0.953^h)",
-     "1/year"
-    ],
-    [
-     "h",
-     "years ahead",
-     "years"
-    ]
-   ],
-   "starts": {
-    "years_ago": 400
-   },
-   "still": true,
-   "foretells": "The expected profit rate of a firm some years on, from its profit now and the usual level.",
-   "sees": {
-    "how_far": "about 5 years",
-    "what_ends_it": "moats, takeovers, accounting changes, booms and busts"
-   },
-   "holds": "Averages over many listed firms.",
-   "breaks": "Firms with network effects, patents or a monopoly keep high profits for long; one firm can do anything.",
-   "needs": [
-    "sales-fade"
-   ],
-   "hands_on": [],
-   "check": {
-    "question": "What share of a firm's gap to the usual operating profit on assets was closed one year later, 2011-2025?",
-    "measured": 18.1,
-    "error": 1.3,
-    "unit": "percent",
-    "basis": "derived",
-    "fitted": false,
-    "source": "Our count in SEC XBRL frames (assets over 10 million dollars, ratios cut at plus and minus 0.5)",
-    "url": "https://data.sec.gov/api/xbrl/frames",
-    "read": "2026-12-27",
-    "note": "Gap to the mean of all firms that year; 5 years closed 35 %, 10 years 48 %."
-   },
-   "sources": [
-    {
-     "what": "38 % a year",
-     "source": "Fama and French, Journal of Business 73:161",
-     "url": "https://ideas.repec.org/a/ucp/jnlbus/v73y2000i2p161-75.html"
-    },
-    {
-     "what": "accounts 2011-2025",
-     "source": "SEC XBRL frames",
-     "url": "https://data.sec.gov/api/xbrl/frames"
-    }
-   ]
-  },
-  {
-   "id": "leader-survival",
-   "name": "How long leaders last",
-   "title": "Survival of leaders in office",
-   "words": [
-    "government",
-    "presidents",
-    "prime ministers",
-    "dictators",
-    "heads of state",
-    "politicians"
-   ],
-   "who": "Archigos; Goemans and others 2009",
-   "forms": [
-    "chance"
-   ],
-   "grade": "model",
-   "why_grade": "Set on the middle and the mean time in office of leaders 1875-2004. Tried on the 19 national G20 leaders of 2019: it expected 27 % still in office at end 2026, 37 % were (7 of 19, within chance). It ignores term limits, elections, age and regime.",
-   "tex": "\\Pr(T > a+h \\mid T > a) = e^{(a/\\tau)^k - ((a+h)/\\tau)^k}",
-   "line": "chance to last h more years after a years in office",
-   "says": "Many leaders fall early; who has lasted long is, per year, a little less likely to go.",
-   "symbols": [
-    [
-     "a",
-     "years already in office",
-     "years"
-    ],
-    [
-     "h",
-     "years ahead",
-     "years"
-    ],
-    [
-     "τ",
-     "time scale (about 3.3)",
-     "years"
-    ],
-    [
-     "k",
-     "shape (about 0.71)",
-     ""
-    ]
-   ],
-   "starts": {
-    "years_ago": 5000
-   },
-   "still": true,
-   "foretells": "The chance that a head of government who has served a years is still there h years later.",
-   "sees": {
-    "how_far": "some years, as a chance",
-    "what_ends_it": "known election dates and term limits, age, coups and crises, which all beat this curve"
-   },
-   "holds": "All heads of government taken together.",
-   "breaks": "A single leader with a fixed term or a set election date; strong autocracies, where leaders last longer.",
-   "needs": [],
-   "hands_on": [
-    "coup-risk",
-    "incumbent-vote"
-   ],
-   "check": {
-    "question": "Of the 19 national G20 leaders of June 2019, what share still held office without a break on 27 December 2026?",
-    "measured": 0.368,
-    "error": 0.11,
-    "unit": "share",
-    "basis": "derived",
-    "fitted": false,
-    "source": "Wikipedia: the 2019 Osaka summit, each leader's page, and the G20 page for who serves now",
-    "url": "https://en.wikipedia.org/wiki/2019_G20_Osaka_summit",
-    "read": "2026-12-27",
-    "note": "In office: Xi, Macron, Modi, Putin, King Salman (his son went to the summit), Ramaphosa, Erdogan. For Mexico the president is counted, who stayed at home. Trump left in 2021 and came back. Error: sampling of 19 cases."
-   },
-   "sources": [
-    {
-     "what": "median 729 and mean 1523 days in office, 1875-2004",
-     "source": "Goemans, Gleditsch, Chiozza, Journal of Peace Research 2009",
-     "url": "https://www.rochester.edu/college/faculty/hgoemans/GGC_finalsubmission.pdf"
-    },
-    {
-     "what": "the leaders of 2019",
-     "source": "Wikipedia, 2019 G20 Osaka summit",
-     "url": "https://en.wikipedia.org/wiki/2019_G20_Osaka_summit"
-    },
-    {
-     "what": "who is in office now",
-     "source": "Wikipedia, G20",
-     "url": "https://en.wikipedia.org/wiki/G20"
-    }
-   ]
-  },
-  {
-   "id": "incumbent-vote",
-   "name": "Governing costs votes",
-   "title": "The cost of ruling",
-   "words": [
-    "elections",
-    "government",
-    "democracy",
-    "incumbents",
-    "voting",
-    "political parties",
-    "political party",
-    "midterms"
-   ],
-   "who": "Nannestad and Paldam 1999",
-   "forms": [
-    "balance",
-    "game"
-   ],
-   "grade": "rule",
-   "why_grade": "In 282 elections of 19 democracies, 1948-97, governments lost 2.5 points on average, with a spread of 6. The US midterm of 2026 took 8, not 2, from the president's party: one case, one spread off. Some hold that the loss comes in one crash, not term by term.",
-   "tex": "v_{t+1} = v_t - c + \\varepsilon",
-   "line": "next share = share now − about 2¼ + luck",
-   "says": "Who governs usually gets a smaller share of the vote the next time.",
-   "symbols": [
-    [
-     "v",
-     "governing side's share of the vote",
-     "percent"
-    ],
-    [
-     "c",
-     "usual loss per term (2.25 to 2.5)",
-     "points"
-    ],
-    [
-     "ε",
-     "everything else",
-     "points"
-    ]
-   ],
-   "starts": {
-    "years_ago": 200
-   },
-   "still": true,
-   "foretells": "The chance that the governing side still gets a given share of the vote at the next election.",
-   "sees": {
-    "how_far": "one election, as a chance",
-    "what_ends_it": "crises, wars, scandals, new parties and turnout"
-   },
-   "holds": "Parliamentary democracies with national elections; averaged over many.",
-   "breaks": "US midterms, landslides and collapses; countries where elections are not free.",
-   "needs": [],
-   "hands_on": [
-    "democracy-survival"
-   ],
-   "check": {
-    "question": "What share of the US House vote did the president's party get in November 2026, after 50.15 % in 2024?",
-    "measured": 41.94,
-    "error": 0,
-    "unit": "percent",
-    "basis": "reported",
-    "fitted": false,
-    "source": "The Green Papers, House vote by party 2026 (2024 from the same site)",
-    "url": "https://www.thegreenpapers.com/G26/HouseVoteByParty.phtml",
-    "read": "2026-12-27",
-    "note": "One election, and a hard case: a midterm is not the next vote on the government itself, and the entry lists midterms where the law breaks. Unofficial count. 2024: https://www.thegreenpapers.com/G24/HouseVoteByParty.phtml. Wikipedia gives 42.1 % for 2026."
-   },
-   "sources": [
-    {
-     "what": "loss of 2.54 points, spread 5.97, 282 elections",
-     "source": "Nannestad and Paldam, Aarhus working paper 1999-9",
-     "url": "https://repec.econ.au.dk/repec/afn/wp/99/wp99_9.pdf"
-    },
-    {
-     "what": "US 2026",
-     "source": "The Green Papers",
-     "url": "https://www.thegreenpapers.com/G26/HouseVoteByParty.phtml"
-    },
-    {
-     "what": "the loss as one crash of about a fifth of the vote",
-     "source": "Cuzán, A general path of incumbencies (2025), abstract",
-     "url": "https://www.cambridge.org/core/product/F3FF764B933A61915BCC6BB55328F538/core-reader"
-    }
-   ]
-  },
-  {
-   "id": "democracy-survival",
-   "name": "Richer democracies die less often",
-   "title": "Income and the survival of democracy",
-   "words": [
-    "dictatorships",
-    "regime change",
-    "government",
-    "autocracy",
-    "states",
-    "poverty"
-   ],
-   "who": "Lipset 1959; Przeworski, Limongi",
-   "forms": [
-    "balance"
-   ],
-   "grade": "rule",
-   "why_grade": "Risk falls with income in longer data too, less steeply (factor 0.54 against 0.41 from 1950-90). That none dies above a set income fell: some did at over twice it. With the strength of the state counted too, income's part is no longer clear.",
-   "tex": "h(y) = A\\,y^{-b}, \\quad b \\approx 0.9",
-   "line": "yearly risk of breakdown ∝ income^(−0.9)",
-   "says": "The poorer a democracy is, the more likely it is to stop being one.",
-   "symbols": [
-    [
-     "h",
-     "chance of breaking down in a year",
-     "1/year"
-    ],
-    [
-     "y",
-     "income per head (1985 PPP dollars)",
-     "dollars"
-    ],
-    [
-     "b",
-     "steepness",
-     ""
-    ]
-   ],
-   "starts": {
-    "years_ago": 200
-   },
-   "still": true,
-   "foretells": "The chance that a democracy of a given income breaks down within some years.",
-   "sees": {
-    "how_far": "about 10 to 20 years, as a chance",
-    "what_ends_it": "wars, outside powers, a leader who bends the rules; age and history of the democracy matter too"
-   },
-   "holds": "Averages over many democracies, 1950-90, and roughly after.",
-   "breaks": "Rich old democracies, where the curve gives too high a risk; slow erosion that is not a breakdown; cases driven by one person or a war.",
-   "needs": [
-    "growth-fade"
-   ],
-   "hands_on": [
-    "coup-risk",
-    "war-onset"
-   ],
-   "check": {
-    "question": "By what factor does the yearly risk of breakdown change when income per head is e times higher (other data, 1800-2018)?",
-    "measured": 0.54,
-    "error": 0.084,
-    "unit": "times",
-    "basis": "study",
-    "fitted": false,
-    "source": "Treisman, Is democracy in danger?, draft of September 2021, table 2, model 1 (Polity)",
-    "url": "https://static1.squarespace.com/static/5a4d2512a803bb1a5d9aca35/t/61fec5ddc443042350d29490/1644086750993/draft+sept+2021.pdf",
-    "read": "2026-12-27",
-    "note": "His model also holds age and growth fixed, which takes some of income's weight; other measures of democracy gave 0.59 to 0.72, and with state capacity and inequality added none of the five is clear."
-   },
-   "sources": [
-    {
-     "what": "risk by income band, 1950-90",
-     "source": "Przeworski, Democracy and economic development",
-     "url": "https://as.nyu.edu/content/dam/nyu-as/faculty/documents/sisson.pdf"
-    },
-    {
-     "what": "later data and breakdowns at higher incomes",
-     "source": "Treisman, draft 2021 (Comparative Political Studies 2023)",
-     "url": "https://static1.squarespace.com/static/5a4d2512a803bb1a5d9aca35/t/61fec5ddc443042350d29490/1644086750993/draft+sept+2021.pdf"
-    },
-    {
-     "what": "US GDP price index 1985 and 2011",
-     "source": "BEA through FRED, A191RD3A086NBEA",
-     "url": "https://fred.stlouisfed.org/data/A191RD3A086NBEA.txt"
-    }
-   ]
-  },
-  {
-   "id": "war-onset",
-   "name": "Where civil wars start",
-   "title": "Fearon and Laitin's model of onset",
-   "words": [
-    "rebellion",
-    "insurgency",
-    "failed states",
-    "conflict",
-    "unrest"
-   ],
-   "who": "Fearon and Laitin 2003",
-   "forms": [
-    "network",
-    "chance"
-   ],
-   "grade": "model",
-   "why_grade": "It fits where wars started in 1945-99 but forecasts poorly: run forward to 2000-09 it gave even odds or more to only 2 of the 33 starts (Ward and others 2012). Our check tests only the average rate without traits, which said 30 for that decade.",
-   "tex": "\\ln\\frac{p}{1-p} = b_0 + \\sum_i b_i x_i",
-   "line": "log odds of a start = sum of weighted traits",
-   "says": "Civil wars start more often in countries that are poor, large, new, unsettled or full of mountains.",
-   "symbols": [
-    [
-     "p",
-     "chance of a start in a year",
-     "1/year"
-    ],
-    [
-     "x_i",
-     "income, size, terrain, oil and other traits",
-     ""
-    ],
-    [
-     "b_i",
-     "weights fitted to 1945-99",
-     ""
-    ]
-   ],
-   "starts": {
-    "years_ago": 5000
-   },
-   "still": true,
-   "foretells": "The chance that a civil war starts in a country within some years.",
-   "sees": {
-    "how_far": "a few years, only as a low chance",
-    "what_ends_it": "rare events; war depends on choices and on outsiders"
-   },
-   "holds": "Countries of at least half a million people.",
-   "breaks": "Picking which country is next: at low thresholds it raises mostly false alarms. Ongoing wars are a different question.",
-   "needs": [
-    "democracy-survival"
-   ],
-   "hands_on": [],
-   "check": {
-    "question": "How many civil wars started from 2000 to 2009, against the average rate of 1945-99?",
-    "measured": 33,
-    "error": 0,
-    "unit": "starts",
-    "basis": "study",
-    "fitted": false,
-    "source": "Ward and others, draft of 5 December 2012 (later International Studies Review 2013)",
-    "url": "https://strathprints.strath.ac.uk/57198/1/Ward_etal_ISR_2013_toward_a_new_generation_of_conflict_prediction.pdf",
-    "read": "2026-12-27",
-    "note": "Tests the average rate, not the weights: 122 starts in 6,610 country-years times 161 countries times 10 years. Their count may code wars a little differently. Weights and counts are from the preprint of August 2002; the printed paper may differ slightly."
-   },
-   "sources": [
-    {
-     "what": "rates, traits and weights (2002 preprint of the APSR paper)",
-     "source": "Fearon and Laitin",
-     "url": "https://cpi.stanford.edu/_media/pdf/Reference%20Media/Fearon%20and%20Laitin_2003_Conflict,%20War,%20and%20Instability.pdf"
-    },
-    {
-     "what": "the forward test on 2000-09",
-     "source": "Ward and others",
-     "url": "https://strathprints.strath.ac.uk/57198/1/Ward_etal_ISR_2013_toward_a_new_generation_of_conflict_prediction.pdf"
-    }
-   ]
-  },
-  {
-   "id": "coup-risk",
-   "name": "How often coups are tried",
-   "title": "The base rate of coup attempts",
-   "words": [
-    "coup d'état",
-    "putsch",
-    "military takeover",
-    "junta",
-    "government",
-    "states"
-   ],
-   "who": "Powell and Thyne 2011",
-   "forms": [
-    "chance"
-   ],
-   "grade": "fell",
-   "why_grade": "As a fixed rate it fails: the 7.6 a year of 1950-2009 say about 50 attempts for January 2020 to August 2026, and 21 were made. The decades ran from 30 to 123, so the average was never steady. Coups still cluster in poor states and after earlier coups.",
-   "tex": "\\Pr(\\text{attempt within } h) = 1 - e^{-r h}",
-   "line": "chance of an attempt = 1 − e^(−rate × years)",
-   "says": "Over sixty years coups were tried seven or eight times a year, but that average no longer holds.",
-   "symbols": [
-    [
-     "r",
-     "attempts per state and year",
-     "1/year"
-    ],
-    [
-     "h",
-     "years ahead",
-     "years"
-    ]
-   ],
-   "starts": {
-    "years_ago": 3000
-   },
-   "still": true,
-   "foretells": "The chance that a state sees at least one coup attempt within some years, at the recent rate.",
-   "sees": {
-    "how_far": "a few years, as a chance",
-    "what_ends_it": "the rate itself moves with the Cold War, the Sahel, and outside backing"
-   },
-   "holds": "Short spans in which the world's rate is steady, and as an average over states.",
-   "breaks": "Long spans; states with a recent coup, which are far more exposed than the average.",
-   "needs": [],
-   "hands_on": [],
-   "check": {
-    "question": "How many coup attempts were there from January 2020 to August 2026, if the rate of 1950-2009 had held?",
-    "measured": 21,
-    "error": 0,
-    "unit": "attempts",
-    "basis": "measured",
-    "fitted": false,
-    "source": "Powell and Thyne, Global Instances of Coups V2026.08.29, through DataHub",
-    "url": "https://datahub.io/core/coups",
-    "read": "2026-12-27",
-    "note": "13 of the 21 succeeded (62 %) against 49 % in 1950-2009."
-   },
-   "sources": [
-    {
-     "what": "counts by decade",
-     "source": "Powell and Thyne data, DataHub core/coups (CC BY 4.0)",
-     "url": "https://datahub.io/core/coups"
-    },
-    {
-     "what": "poorest fifth of countries 28 %, richest under 5 % (span of years not stated); repeats",
-     "source": "IMF working paper 2024/034",
-     "url": "https://www.imf.org/-/media/files/publications/wp/2024/english/wpiea2024034-print-pdf.pdf.md"
-    }
-   ]
-  },
-  {
-   "id": "growth-fade",
-   "name": "Fast growth fades",
-   "title": "Regression to the mean in growth",
-   "words": [
-    "economic growth",
-    "GDP",
-    "China",
-    "catch-up",
-    "emerging markets",
-    "prediction",
-    "middle-income trap"
-   ],
-   "who": "Pritchett and Summers 2014",
-   "forms": [
-    "balance"
-   ],
-   "grade": "rule",
-   "why_grade": "Fast growth drifts back, and saying so beat carrying it on for China and India from 2013 (5.0 and 4.2 % said; 5.7 and 4.8 came; 9.7 and 6.0 carried on). But how much stays moves: 0.2 of the lead from the 1990s to the 2000s, 0.42 from 2005-15 to 2015-25.",
-   "tex": "g_{next} = \\bar{g} + \\beta\\,(g_{last} - \\bar{g}), \\quad \\beta \\approx 0.2 \\text{ to } 0.4",
-   "line": "next decade = world + β × (last − world)",
-   "says": "A country that grew much faster than the world will probably grow only a little faster in the next ten years.",
-   "symbols": [
-    [
-     "g",
-     "growth of output per head per year, over a decade",
-     "1/year"
-    ],
-    [
-     "ḡ",
-     "world's growth",
-     "1/year"
-    ],
-    [
-     "β",
-     "share of the lead kept (0.21 to 0.38 between neighbouring decades in Pritchett and Summers; the forecast function uses 0.3)",
-     ""
-    ]
-   ],
-   "starts": {
-    "years_ago": 200
-   },
-   "still": true,
-   "foretells": "The likely growth of a country over the next ten years, from the last ten.",
-   "sees": {
-    "how_far": "one to two decades, with a wide spread",
-    "what_ends_it": "crises, wars, reforms and new technology"
-   },
-   "holds": "Averages over countries; decade by decade.",
-   "breaks": "Single countries, which scatter widely (a few percent a year); long runs of fast growth, which do happen.",
-   "needs": [
-    "production-growth"
-   ],
-   "hands_on": [
-    "power-shares"
-   ],
-   "check": {
-    "question": "How much of one decade's lead in growth did countries keep in the next, 2005-15 to 2015-25?",
-    "measured": 0.42,
-    "error": 0.078,
-    "unit": "slope",
-    "basis": "derived",
-    "fitted": false,
-    "source": "Our regression over 151 countries, World Bank GDP per person (constant 2015 dollars, table of 16 December 2026)",
-    "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.KD?format=json&per_page=20000",
-    "read": "2026-12-27",
-    "note": "Law: 0.205, their newest pair (1990-2000 to 2000-10), known before 2015; their older pairs gave 0.29 to 0.38. Countries of over a million people. In the same World Bank table earlier pairs gave from -0.08 to 0.46."
-   },
-   "sources": [
-    {
-     "what": "slopes 0.2 to 0.4 and the forecasts for China and India",
-     "source": "Pritchett and Summers, Asiaphoria meets regression to the mean",
-     "url": "https://www.frbsf.org/wp-content/uploads/Asiaphoria-Meet-Regression-to-the-Mean.pdf"
-    },
-    {
-     "what": "GDP per person",
-     "source": "World Bank, NY.GDP.PCAP.KD (CC BY 4.0)",
-     "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.KD"
-    }
-   ]
-  },
-  {
-   "id": "power-shares",
-   "name": "Whose share of world output grows",
-   "title": "Shares from faded growth",
-   "words": [
-    "great powers",
-    "superpowers",
-    "states",
-    "China",
-    "hegemony",
-    "GDP",
-    "balance of power"
-   ],
-   "who": "from Pritchett and Summers 2014",
-   "forms": [
-    "growth",
-    "balance"
-   ],
-   "grade": "model",
-   "why_grade": "Shares are sums, so this is bookkeeping on top of growth that fades. Set to the world of 2015 it put China at 17.1 % of world output in 2025; China had 19.7 % (market prices, constant 2015 dollars). Exchange rates and data revisions can move shares a lot.",
-   "tex": "s_i(t+h) = \\frac{s_i(t)\\,(1+g_i)^h}{\\sum_j s_j(t)\\,(1+g_j)^h}",
-   "line": "share = own growth against everybody's growth",
-   "says": "Who grows faster than the rest takes a larger share, but the growth itself tends to slow.",
-   "symbols": [
-    [
-     "s_i",
-     "share of actor i",
-     ""
-    ],
-    [
-     "g_i",
-     "its growth of total output per year, faded towards the world's",
-     "1/year"
-    ],
-    [
-     "h",
-     "years ahead",
-     "years"
-    ]
-   ],
-   "starts": {
-    "years_ago": 500
-   },
-   "still": true,
-   "foretells": "The shares of world output of countries some years on.",
-   "sees": {
-    "how_far": "about 10 years",
-    "what_ends_it": "wars, crises, exchange rates, sanctions and revisions of the accounts"
-   },
-   "holds": "Large economies, measured in constant market prices.",
-   "breaks": "Counted at purchasing power or in current dollars the shares differ; sharp breaks (collapse of a state, a war) are not foreseen.",
-   "needs": [
-    "growth-fade",
-    "people-by-age"
-   ],
-   "hands_on": [],
-   "check": {
-    "question": "What share of world output did China have in 2025, forecast from the state of 2015?",
-    "measured": 19.7,
-    "error": 0,
-    "unit": "percent",
-    "basis": "derived",
-    "fitted": false,
-    "source": "Our sum over 151 countries, World Bank GDP per person times population",
-    "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.KD",
-    "read": "2026-12-27",
-    "note": "Countries of over a million people. Keeping each growth rate as it was would give 25.8 %; no change 15.1 %. The fading constant (0.205) was not fitted to these years."
-   },
-   "sources": [
-    {
-     "what": "how fast growth fades",
-     "source": "Pritchett and Summers",
-     "url": "https://www.frbsf.org/wp-content/uploads/Asiaphoria-Meet-Regression-to-the-Mean.pdf"
-    },
-    {
-     "what": "output and people",
-     "source": "World Bank, World Development Indicators (CC BY 4.0)",
-     "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.KD"
-    }
-   ]
-  },
-  {
-   "id": "crowd-forecast",
-   "name": "Averaging several forecasts",
-   "title": "Combination of forecasts",
-   "words": [
-    "wisdom of crowds",
-    "experts",
-    "prediction markets",
-    "consensus",
-    "superforecasters",
-    "forecasting"
-   ],
-   "who": "Galton 1907; Bates and Granger 1969",
-   "forms": [
-    "information",
-    "chance"
-   ],
-   "grade": "rule",
-   "why_grade": "In 30 comparisons averaging cut error by 12.5 %; the formula gives 12.4, or 8 to 17 if errors are more or less alike. Shared mistakes set a floor. In this project's own test, by rules fixed beforehand, averaging passed in none of 13 groups.",
-   "tex": "\\frac{\\mathrm{MSE}_{k}}{\\mathrm{MSE}_{1}} = \\rho + \\frac{1-\\rho}{k}",
-   "line": "error² of the average = ρ + (1−ρ)/k",
-   "says": "The average of several guesses is never worse than the typical one, but shared mistakes do not cancel.",
-   "symbols": [
-    [
-     "k",
-     "forecasts averaged",
-     ""
-    ],
-    [
-     "ρ",
-     "how strongly their errors go together",
-     ""
-    ],
-    [
-     "MSE",
-     "mean square error",
-     ""
-    ]
-   ],
-   "starts": {
-    "years_ago": 120
-   },
-   "still": true,
-   "foretells": "How much smaller the error of an average of several independent forecasts is than that of one of them.",
-   "sees": {
-    "how_far": "as far as the forecasts themselves see",
-    "what_ends_it": "all forecasters sharing one blind spot or one source"
-   },
-   "holds": "Forecasts made separately about the same thing, with no way to know beforehand who is best.",
-   "breaks": "When one forecaster is known to be much better; when all copy each other; and averaging can be worse than the best one.",
-   "needs": [],
-   "hands_on": [],
-   "check": {
-    "question": "By what share did averaging cut error, on average over 30 comparisons?",
-    "measured": 12.5,
-    "error": 1.1,
-    "unit": "percent",
-    "basis": "study",
-    "fitted": false,
-    "source": "Armstrong, Combining forecasts, in Principles of Forecasting 2001",
-    "url": "https://marketing.wharton.upenn.edu/wp-content/uploads/2020/07/96-JSA-Combining-Forecasts.pdf",
-    "read": "2026-12-27",
-    "note": "Law: errors correlated 0.69 (mean of growth, 0.80, and inflation, 0.58, in one US survey) and 4 forecasts (median of the 30). The near hit is partly luck: 0.80 alone gives 8 %, 0.58 gives 17. Armstrong mostly uses percentage errors. Error: scatter of the 30."
-   },
-   "sources": [
-    {
-     "what": "30 comparisons",
-     "source": "Armstrong 2001",
-     "url": "https://marketing.wharton.upenn.edu/wp-content/uploads/2020/07/96-JSA-Combining-Forecasts.pdf"
-    },
-    {
-     "what": "how strongly survey forecasters' errors go together",
-     "source": "On the wisdom of crowds, arXiv 2503.09287",
-     "url": "https://arxiv.org/html/2503.09287v3"
-    }
-   ]
-  }
- ]
+  ]
 }

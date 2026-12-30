@@ -8,7 +8,7 @@ namespace Why.CauseGraph
     /// <summary>
     /// The words by which a list of pictures and the tests move the graph (Tools/look/lists): graph=0..1 where the switch stands, at once; gfly=0..1 the same with its
     /// flight; gopen=person,firm,... (or none) the groups; gnode=ID (or none) what is chosen; ghot=ID what the pointer is on; gwithout=0|1; gwhen=0|1|2;
-    /// gturn=YAW,PITCH how far it was turned. (Order S44.)
+    /// gturn=YAW,PITCH how far it was turned; gcard=0|1 whether the card shows; gpushes=1 what it pushes; gscroll=0..1 how far down the card. (Order S44.)
     /// </summary>
     public sealed class CgWords : ICgPart
     {
@@ -25,6 +25,9 @@ namespace Why.CauseGraph
             FrontierShots.Setting("gwithout", v => CgState.TakeAway(v == "1"));
             FrontierShots.Setting("gwhen", v => { if (Number("gwhen", v, out float w)) CgState.At(Mathf.RoundToInt(w)); });
             FrontierShots.Setting("gturn", Turn);
+            FrontierShots.Setting("gcard", v => CgScreen.Current?.HideCard(v == "0"));
+            FrontierShots.Setting("gpushes", v => CgScreen.Current?.ShowPushes(v == "1"));
+            FrontierShots.Setting("gscroll", v => { if (Number("gscroll", v, out float s)) CgScreen.Current?.ScrollCard(s); });
         }
 
         static bool Number(string word, string v, out float n)

@@ -187,7 +187,7 @@ namespace Why.UI
             }),
             ("Why it is as it is", new[]
             {
-                Clock("rules", "The rules", "What has held since the first moment?"), Tree("why", "The Tree", "What stands on what, and who is paid?", Subject.People), Tree("moats", "Moats", "Who is hard to push out?", Subject.Power),
+                Clock("rules", "The rules", "What has held since the first moment?"), Graph(), Tree("why", "The Tree", "What stands on what, and who is paid?", Subject.People), Tree("moats", "Moats", "Who is hard to push out?", Subject.Power),
                 Told("laws", "The laws", "What holds in every trade?", "law", "erode", () => ChainScene.Now == ChainShow.Law), Told("pushes", "The shifting field", "What pushes it right now?", "push", "ai-work", () => ChainScene.Now == ChainShow.Push),
                 Told("person", "One person", "What stays in one mind?", "person", "hospital-nurse", () => ChainRoot.Back > 0)
             }),
@@ -220,7 +220,14 @@ namespace Why.UI
 
         View Clock(string preset, string name, string asks, string brief = null) => new View
         {
-            Id = preset, Name = name, Brief = brief, Asks = asks, There = () => ViewPresets.Get(preset) != null, Here = () => !Hud.FrontierShown && root.CurrentPreset?.Id == preset, Go = () => root.Focus(preset)
+            Id = preset, Name = name, Brief = brief, Asks = asks, There = () => ViewPresets.Get(preset) != null, Here = () => !Hud.FrontierShown && root.CurrentPreset?.Id == preset && CauseGraph.CgState.Want <= 0, Go = () => root.Focus(preset)
+        };
+
+        /// <summary>The graph of causes is no view of its own: it rises over "Everything".</summary>
+        View Graph() => new View
+        {
+            Id = "graph", Name = "What rests on what", Brief = "Causes", Asks = "What leads to what?", There = () => CauseGraph.CgBook.Current != null,
+            Here = () => CauseGraph.CgState.Want > 0, Go = () => CauseGraph.CgState.Go(CauseGraph.CgState.Graph)
         };
 
         View Scene(string id, string name, string asks, string scene) => new View { Id = id, Name = name, Asks = asks, There = () => true, Here = () => false, Go = () => GraphRoot.OpenScene(scene) };

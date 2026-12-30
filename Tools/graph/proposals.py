@@ -105,11 +105,16 @@ def page(book):
     money = lambda d: "$" + format(round(d), ",")
     out = [f"<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>{e(book.get('title', 'Proposals'))}</title><style>{STYLE}</style><main>",
            f"<h1>{e(book.get('title', 'Proposals'))}</h1>"]
+    anchor = lambda head: "c-" + "-".join("".join(c if c.isalnum() else " " for c in head.lower()).split())
+    heads = [[s["head"] for s in book.get(k) or [] if s.get("head")] for k in ("before", "after")]
+    if sum(map(len, heads)) > 3:
+        way = [(anchor(h), h) for h in heads[0]] + [("c-list", "The proposals")] + [(anchor(h), h) for h in heads[1]]
+        out.append("<p class=soft>" + " · ".join(f"<a href='#{a}'>{e(h)}</a>" for a, h in way) + "</p>")
 
     def parts(some):
         for s in some or []:
             if s.get("head"):
-                out.append(f"<h2>{e(s['head'])}</h2>")
+                out.append(f"<h2 id='{anchor(s['head'])}'>{e(s['head'])}</h2>")
             out.extend(f"<p>{e(t)}</p>" for t in s.get("text", []))
             if s.get("rows"):
                 head, *rest = s["rows"]
@@ -130,7 +135,7 @@ def page(book):
         return f"<small>{head}</small><dl>" + "".join(f"<dt>{e(k.replace('_', ' '))}</dt><dd>{e(v if isinstance(v, str) else json.dumps(v, ensure_ascii=False))}</dd>" for k, v in some.items()) + "</dl>"
 
     parts(book.get("before"))
-    out.append("<div class=scroll><table><tr><th></th><th>Proposal</th><th>Stream</th><th>Price</th><th>Of 100 such tries, after a year</th></tr>")
+    out.append("<h2 id='c-list'>The proposals</h2><div class=scroll><table><tr><th></th><th>Proposal</th><th>Stream</th><th>Price</th><th>Of 100 such tries, after a year</th></tr>")
     ranked = sorted(book["proposals"], key=lambda p: p.get("rank", 99))
     for p in ranked:
         t = (p.get("tries") or {}).get("year")
@@ -147,7 +152,7 @@ def page(book):
         if t["read"]:
             small.append(f"{t['read']} small sellers with a measured income: the one in the middle took {money(t['middle'])} in 30 days." if t["read"] > 1 else f"One small seller with a measured income: {money(t['most'])} in 30 days.")
         if t["makers"] >= 10:
-            small.append(f"In the largest shop of small tools {t['makers']} makers live here; the one in the middle had {t['users']} users in 30 days.")
+            small.append(f"In the largest shop of small tools {t['makers']} makers have a tool here that ten people used; the one in the middle had {t['users']} users in 30 days.")
         out.append(f"<h3>Its stream</h3><p>{e(good['name'])}<br><small>{e(good['says'])} Room left, judged: ≈ {round(100 * good['room'])} of 100. {' '.join(small) or 'Nobody found who is seen to earn here.'}</small></p>")
         if p.get("pushed_by"):
             out.append("<h3>What presses there</h3>")

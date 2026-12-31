@@ -266,7 +266,8 @@ namespace Why.Laws
         /// </summary>
         public Dictionary<string, string> tour = new Dictionary<string, string>(), first = new Dictionary<string, string>();
 
-        public Dictionary<string, string[][]> over = new Dictionary<string, string[][]>();
+        // Nested Lists instead of string[][] to avoid Unity 6000.7 IL2CPP Type.FullName SIGSEGV on jagged arrays in generic arguments.
+        public Dictionary<string, List<List<string>>> over = new Dictionary<string, List<List<string>>>();
 
         readonly Dictionary<string, Law> byId = new Dictionary<string, Law>(StringComparer.Ordinal);
         readonly Dictionary<string, List<Law>> inView = new Dictionary<string, List<Law>>(StringComparer.Ordinal);
@@ -373,10 +374,10 @@ namespace Why.Laws
         public List<(string moment, Law law)> Over(string view)
         {
             var found = new List<(string, Law)>();
-            if (view == null || !over.TryGetValue(view, out string[][] pairs) || pairs == null) return found;
-            foreach (string[] p in pairs)
+            if (view == null || !over.TryGetValue(view, out List<List<string>> pairs) || pairs == null) return found;
+            foreach (List<string> p in pairs)
             {
-                if (p != null && p.Length > 1 && byId.TryGetValue(p[1], out Law l)) found.Add((p[0], l));
+                if (p != null && p.Count > 1 && byId.TryGetValue(p[1], out Law l)) found.Add((p[0], l));
             }
 
             return found;

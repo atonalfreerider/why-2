@@ -55,11 +55,11 @@ namespace Why.Tests
             LawBook book = Book();
             HashSet<string> points = Ids("Data/causes", "nodes");
             Assert.Greater(book.over.Count, 0);
-            foreach (KeyValuePair<string, string[][]> view in book.over)
+            foreach (KeyValuePair<string, List<List<string>>> view in book.over)
             {
                 Assert.IsTrue(book.views.ContainsKey(view.Key), "no view is called " + view.Key);
                 List<(string moment, Law law)> here = book.Over(view.Key);
-                Assert.AreEqual(view.Value.Length, here.Count, view.Key + " names a law the book does not have");
+                Assert.AreEqual(view.Value.Count, here.Count, view.Key + " names a law the book does not have");
                 foreach ((string moment, Law _) in here) Assert.IsTrue(points.Contains(moment), "no turning point is called " + moment);
             }
         }

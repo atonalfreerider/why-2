@@ -29,6 +29,10 @@ import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import karaoke_captions  # noqa: E402
+
 ROOT = HERE.parents[1]
 OUT_DIR = ROOT / "Captures" / "demo-v1"
 VOICE_ID = "7NoxJCAEPTXbnfIvyaF6"  # JohnV4 (natural cloned voice)
@@ -456,21 +460,33 @@ def build_film_lists(durations, ts_paths, only=None):
     return jobs
 
 
-def render_and_mux(durations, jobs):
+def prepare_captions_only(jobs, ts_paths):
+    """Builds karaoke-style active-word highlighted ASS subtitles for all demo videos without re-recording."""
+    captions_dir = OUT_DIR / "captions"
+    captions_dir.mkdir(parents=True, exist_ok=True)
+    for sid, _ in jobs:
+        stats = karaoke_captions.write_karaoke_ass(ts_paths[sid], captions_dir / f"{sid}.ass", audio_delay=AUDIO_DELAY)
+        print(f"DRY-RUN READY {sid}: karaoke ASS ({stats['words']} words, {stats['chunks']} chunks)")
+
+
+def render_and_mux(durations, jobs, ts_paths, mux_only=False):
     silent_dir = OUT_DIR / "silent"
     silent_dir.mkdir(parents=True, exist_ok=True)
     audio_dir = OUT_DIR / "audio"
+    captions_dir = OUT_DIR / "captions"
+    captions_dir.mkdir(parents=True, exist_ok=True)
     preview_dir = OUT_DIR / "previews"
     preview_dir.mkdir(parents=True, exist_ok=True)
 
     # Batch by scene to minimize Unity player startups
-    for scene in ("why", "economy"):
-        scene_lists = [str(p) for _, parts in jobs for sc, p in parts if sc == scene]
-        if not scene_lists:
-            continue
-        cmd = [sys.executable, str(HERE / "film.py")] + scene_lists + ["--scene", scene, "--out", str(silent_dir)]
-        print(f"Rendering {len(scene_lists)} vertical 1080x1920 film(s) in scene '{scene}' via Tools/look/film.py ...")
-        subprocess.run(cmd, check=True)
+    if not mux_only:
+        for scene in ("why", "economy"):
+            scene_lists = [str(p) for _, parts in jobs for sc, p in parts if sc == scene]
+            if not scene_lists:
+                continue
+            cmd = [sys.executable, str(HERE / "film.py")] + scene_lists + ["--scene", scene, "--out", str(silent_dir)]
+            print(f"Rendering {len(scene_lists)} vertical 1080x1920 film(s) in scene '{scene}' via Tools/look/film.py ...")
+            subprocess.run(cmd, check=True)
 
     for sid, parts in jobs:
         if len(parts) == 1:
@@ -479,28 +495,36 @@ def render_and_mux(durations, jobs):
             # Smooth 0.8s cross-dissolve between Part A (Economy landscape) and Part B (Actor stage)
             part_a = silent_dir / f"{parts[0][1].stem}.mp4"
             part_b = silent_dir / f"{parts[1][1].stem}.mp4"
-            dur_a = probe_duration(part_a)
-            offset = max(0.5, round(dur_a - 0.80, 2))
             silent_mp4 = silent_dir / f"{sid}.mp4"
-            subprocess.run([
-                "ffmpeg", "-v", "error", "-y",
-                "-i", str(part_a), "-i", str(part_b),
-                "-filter_complex", f"[0:v][1:v]xfade=transition=fade:duration=0.80:offset={offset}[v]",
-                "-map", "[v]", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-r", str(RATE),
-                str(silent_mp4),
-            ], check=True)
+            if not mux_only or not silent_mp4.exists():
+                dur_a = probe_duration(part_a)
+                offset = max(0.5, round(dur_a - 0.80, 2))
+                subprocess.run([
+                    "ffmpeg", "-v", "error", "-y",
+                    "-i", str(part_a), "-i", str(part_b),
+                    "-filter_complex", f"[0:v][1:v]xfade=transition=fade:duration=0.80:offset={offset}[v]",
+                    "-map", "[v]", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-r", str(RATE),
+                    str(silent_mp4),
+                ], check=True)
 
         raw_mp3 = audio_dir / f"{sid}.mp3"
         final_mp4 = OUT_DIR / f"{sid}.mp4"
         if not silent_mp4.exists():
             raise RuntimeError(f"Missing rendered silent video: {silent_mp4}")
+
+        ass_path = captions_dir / f"{sid}.ass"
+        karaoke_captions.write_karaoke_ass(ts_paths[sid], ass_path, audio_delay=AUDIO_DELAY)
+
         subprocess.run([
             "ffmpeg", "-v", "error", "-y",
             "-i", str(silent_mp4),
             "-i", str(raw_mp3),
-            "-filter_complex", f"[1:a]adelay={int(AUDIO_DELAY * 1000)}|{int(AUDIO_DELAY * 1000)},loudnorm=I=-16:TP=-1.5:LRA=11,apad=pad_dur=3[aout]",
-            "-map", "0:v:0", "-map", "[aout]",
-            "-c:v", "copy",
+            "-filter_complex", (
+                f"[0:v]{karaoke_captions.ffmpeg_ass_filter(ass_path)}[vout];"
+                f"[1:a]adelay={int(AUDIO_DELAY * 1000)}|{int(AUDIO_DELAY * 1000)},loudnorm=I=-16:TP=-1.5:LRA=11,apad=pad_dur=3[aout]"
+            ),
+            "-map", "[vout]", "-map", "[aout]",
+            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-r", str(RATE),
             "-c:a", "aac", "-b:a", "192k", "-ar", "44100",
             "-shortest",
             "-movflags", "+faststart",
@@ -508,7 +532,7 @@ def render_and_mux(durations, jobs):
         ], check=True)
         vdur = probe_duration(final_mp4)
         mb = final_mp4.stat().st_size / 1e6
-        print(f"FINAL: {final_mp4.name} | {vdur:.2f} s | {mb:.1f} MB")
+        print(f"FINAL: {final_mp4.name} | {vdur:.2f} s | {mb:.1f} MB | karaoke captions")
         subprocess.run([
             "ffmpeg", "-v", "error", "-y",
             "-i", str(final_mp4),
@@ -521,14 +545,19 @@ def render_and_mux(durations, jobs):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--voice-only", action="store_true")
+    ap.add_argument("--dry-run-assets", action="store_true", help="Generate karaoke ASS subtitles without re-recording video")
     ap.add_argument("--render", action="store_true")
+    ap.add_argument("--mux-only", action="store_true", help="Re-mux existing silent renders with karaoke captions without re-running Unity")
     ap.add_argument("--only", nargs="+", help="Substrings of video IDs to process (e.g. 01 03)")
     args = ap.parse_args()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     durations, ts_paths = voice_all(only=args.only)
     jobs = build_film_lists(durations, ts_paths, only=args.only)
-    if args.render:
-        render_and_mux(durations, jobs)
+    if args.dry_run_assets:
+        prepare_captions_only(jobs, ts_paths)
+        return
+    if args.render or args.mux_only:
+        render_and_mux(durations, jobs, ts_paths, mux_only=args.mux_only)
 
 
 if __name__ == "__main__":

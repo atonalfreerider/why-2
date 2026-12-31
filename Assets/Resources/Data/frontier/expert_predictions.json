@@ -1,0 +1,576 @@
+{
+  "schema_version": "1.0",
+  "title": "Expert-Input Causal Prediction Future (2026–2029)",
+  "updated": "2026-12-30",
+  "horizon": "2026–2029",
+  "methodology": "Synthesized from 45 late-2026 20VC interviews (19 full verbatim transcripts of AI company founders, frontier CEOs, and compute/infrastructure builders), public founder forecasts (Anthropic, OpenAI, NVIDIA, Microsoft, Mistral, Scale, Anduril, Cursor), and late-December 2026 peer-reviewed preprints and open-weight releases. Linked directly to why-2 empirical causal laws (Assets/Resources/Data/graph/graph.json) and macro future shocks (Assets/Resources/Data/frontier/future.json).",
+  "sources_summary": {
+    "20vc_episodes_indexed": 45,
+    "20vc_full_transcripts_mined": 19,
+    "date_range": "2026-09-12 to 2026-12-28",
+    "open_research_releases_indexed": 16
+  },
+  "predictions": [
+    {
+      "id": "pred-energy-memory-wall",
+      "domain": "Energy, Compute & Memory Bandwidth Bottleneck",
+      "horizon": "2026–2029",
+      "consensus_prob_2027": 0.91,
+      "consensus_prob_2029": 0.88,
+      "expert_divergence": "Low on energy/memory scarcity; high on whether neocloud equity survives CapEx refinancing cycles.",
+      "thesis": "Tokens are converted electricity, and physical power generation plus HBM memory bandwidth—not algorithmic ideas—are the hard rate-limiters through 2029. The US can realistically add ~10 GW/yr (~$500B CapEx) against multi-tens-of-GW demand; Jevons paradox keeps total inference volume expanding even as per-token prices fall.",
+      "economic_transmission": "Grid power + silicon fabrication + HBM memory capture durable physical rents; over-leveraged asset-heavy neoclouds face cyclical refinancing squeezes while specialized inference silicon and power-adjacent infrastructure gain pricing leverage.",
+      "named_expert_sources": [
+        {
+          "speaker": "Naveen Rao (CEO, Unconventional AI)",
+          "venue": "20VC (2026-10-24, id:4UmFfI8CWuA)",
+          "claim": "US runs short of excess power capacity (~10 GW/yr realistic vs 40 GW wishlists); inference becomes a $10T market within 10 years; energy-first co-designed hardware wins."
+        },
+        {
+          "speaker": "Satya Nadella (CEO, Microsoft)",
+          "venue": "20VC (2026-10-26, id:24XUcWhqY_4)",
+          "claim": "Infinite demand for inference collides with long-lead physical power and silicon fab shortages that cannot be snapped into existence."
+        },
+        {
+          "speaker": "Anjney Midha (Early Anthropic angel / ex-a16z GP)",
+          "venue": "20VC (2026-11-23, id:mg4yo5HUMuQ)",
+          "claim": "Frontier AI is fundamentally an energy business turning zero-sum electricity into productive tokens; China's gigawatt buildout is a structural advantage."
+        },
+        {
+          "speaker": "Thomas Sohmers (CTO, Positron AI) & Walter Goodwin (CEO, Fractile)",
+          "venue": "20VC (2026-09-19 id:6ohZuFkq-aU; 2026-11-14 id:UZ8eYaAf08M)",
+          "claim": "Memory bandwidth per megawatt is the acute inference bottleneck; serving multi-trillion-parameter models at thousands of tok/s demands full-stack hardware/software efficiency."
+        },
+        {
+          "speaker": "Chase Lochmiller (CEO, Crusoe)",
+          "venue": "20VC (2026-10-03, id:Ko7nU1Img40)",
+          "claim": "AI infrastructure decentralizes toward abundant low-cost energy; GPU depreciation risk forces disciplined utilization."
+        }
+      ],
+      "linked_why2_laws": [
+        "compute-growth",
+        "rebound",
+        "choke-point",
+        "weak-link",
+        "landauer",
+        "price-of-thought",
+        "scaling-laws"
+      ],
+      "linked_future_events": [
+        "taiwan",
+        "hormuz",
+        "crash"
+      ],
+      "falsifiable_2027_triggers": [
+        "US hyperscaler + neocloud grid-interconnect queue delays remain >= 3 years",
+        "At least two heavily debt-financed neoclouds restructure or consolidate in 2027",
+        "Token throughput per megawatt becomes primary datacenter procurement KPI"
+      ],
+      "winner_archetypes": [
+        "Zero-rented-GPU local-first operators running 4B–30B open weights on owned hardware",
+        "Energy-adjacent compute & memory-efficient inference stacks",
+        "High-margin software workflows that only rent cloud GPUs behind >=75% gross-margin paid contracts"
+      ],
+      "loser_archetypes": [
+        "Unhedged GPU-rental wrappers burning cloud compute on low-ticket $20/mo consumer plans",
+        "Over-leveraged commodity neoclouds without locked anchor power or demand"
+      ]
+    },
+    {
+      "id": "pred-seat-saas-to-agent-outcomes",
+      "domain": "Seat-Based SaaS Collapse Into Agentic Consumption & Outcome Budgets",
+      "horizon": "2026–2028",
+      "consensus_prob_2027": 0.87,
+      "consensus_prob_2029": 0.93,
+      "expert_divergence": "Moderate on speed of system-of-record churn (Mike Cannon-Brookes argues UIs persist while Rory O'Driscoll / Jason Lemkin see value draining into horizontal agents).",
+      "thesis": "Per-seat human SaaS is undergoing structural repricing ('Judgment Day', exemplified by Miro selling at $1.36B after a $17.5B peak). Enterprise spend is shifting from human seats to token consumption, resolved tasks, and outcome-priced autonomous workflows—with tech firms targeting 25–50% leaner headcounts while growing faster.",
+      "economic_transmission": "As autonomous agents handle 50–80% of routine CRUD, support, outreach, and coding work, buyers stop paying per human seat and instead buy verified output, recovered dollars, or consumed agent work—compressing mid-market SaaS multiples and expanding margins for AI-native lean operators.",
+      "named_expert_sources": [
+        {
+          "speaker": "Matteo Franceschetti (CEO, Eight Sleep)",
+          "venue": "20VC (2026-09-12, id:KHwaNKfiASw)",
+          "claim": "Engineers stopped hand-coding a year ago and now direct hundreds of AI engineers; AI runs a $100M email marketing engine with zero employees; AI spend rises from 5% toward 25–50% of engineering budgets."
+        },
+        {
+          "speaker": "Marcello Gallo (CRO, Factory — $100M ARR in 11 months)",
+          "venue": "20VC (2026-12-12, id:YpNnUfXKhHI)",
+          "claim": "Enterprise AI sales compensation is shifting from land-only seat contracts to realized token consumption so customers see measurable ROI."
+        },
+        {
+          "speaker": "Jason Lemkin (SaaStr) & Rory O'Driscoll (Scale VP)",
+          "venue": "20VC (2026-12-17 id:twwbpWMRvv8; 2026-12-28 id:rv0w5sCEPkI)",
+          "claim": "2027 is the year of horizontal agents; legacy systems of record bleed workflow share; tech companies cut ~30% headcount (50%+ in select functions) while accelerating output."
+        },
+        {
+          "speaker": "Mike Cannon-Brookes (CEO, Atlassian)",
+          "venue": "20VC (2026-10-12, id:_qRv_CveLik)",
+          "claim": "Purely 'headless' SaaS without evolving human oversight interfaces loses; deep company context graphs become the real enterprise moat."
+        },
+        {
+          "speaker": "Bret Taylor (Co-founder, Sierra / OpenAI Chair)",
+          "venue": "20VC & public talks (2026)",
+          "claim": "Outcome-based pricing on enterprise application workflows and tool-calling guardrails defeats generic pre-training for startups."
+        }
+      ],
+      "linked_why2_laws": [
+        "task-automation",
+        "task-length",
+        "firm-boundary",
+        "division-of-labour",
+        "agent-owner",
+        "margin-fade",
+        "cost-disease"
+      ],
+      "linked_future_events": [
+        "machines",
+        "crash"
+      ],
+      "falsifiable_2027_triggers": [
+        "Public B2B SaaS median net dollar retention drops further while AI-native consumption ARR exceeds $100M+ in <18 months for multiple startups",
+        "Major enterprises shift >35% of new software contracts from per-seat to consumption or resolved-outcome pricing",
+        "Average headcount per $10M ARR at top-quartile AI-native companies falls below 8 FTEs"
+      ],
+      "winner_archetypes": [
+        "Outcome-priced / contingency-fee agentic operators (code rescue, org migration, revenue recovery, RFP capture)",
+        "Deep company-context workflow harnesses with human-oversight command UIs"
+      ],
+      "loser_archetypes": [
+        "Per-seat CRUD SaaS wrappers with no proprietary context graph or verifiable outcome guarantee",
+        "Thin $20/mo prosumer chat/UI wrappers easily subsumed by frontier labs"
+      ]
+    },
+    {
+      "id": "pred-reliability-verification-moat",
+      "domain": "Reliability, Calibrated System-One Decisions & Zero-Trust Agent Verification",
+      "horizon": "2026–2029",
+      "consensus_prob_2027": 0.90,
+      "consensus_prob_2029": 0.94,
+      "expert_divergence": "Very low — near-universal founder agreement that probabilistic failure modes are THE enterprise adoption bottleneck.",
+      "thesis": "Frontier LLMs behave like 'Einstein 95% of the time and Mr. Bean 5% of the time.' Enterprise autonomy stalls without deterministic verification harnesses, zero-trust containment, calibrated System-One decision models (TypeSafe Jev, MOBIUS 1.0), and small human-audited ground-truth validation loops (preventing LLM-regressor hallucinations proved in arXiv:2612.33933).",
+      "economic_transmission": "Organizations pay steep premiums for reliability, observability, audit logs, AST/formal proof gates, and calibrated probability routing—making verification & zero-trust containment one of the highest-margin enterprise software layers (and explaining why cybersecurity/observability stocks surge alongside agents).",
+      "named_expert_sources": [
+        {
+          "speaker": "Diogo Almeida (Co-Founder & CEO, TypeSafe AI / Jev)",
+          "venue": "20VC (2026-11-16, id:BE2JqjsN4aY)",
+          "claim": "Reliability is the single largest bottleneck to AI automation; scaling raw compute alone hit diminishing returns—high-signal curated data and calibrated confidence outputs unlock real software automation."
+        },
+        {
+          "speaker": "Satya Nadella (CEO, Microsoft)",
+          "venue": "20VC (2026-10-26, id:24XUcWhqY_4)",
+          "claim": "Assume AI models are compromised and chains-of-thought are unreliable; enterprises must run agents inside engineered zero-trust containment architectures."
+        },
+        {
+          "speaker": "Daniel Dines (Co-Founder, UiPath)",
+          "venue": "20VC (2026-09-21, id:N9U-RoNXYZE)",
+          "claim": "Probabilistic AI cannot replace deterministic exactness in enterprise financial/operational pipelines; AI must translate intent into verified code and deterministic execution."
+        },
+        {
+          "speaker": "Harrison Chase (CEO, LangChain)",
+          "venue": "20VC (2026-10-17, id:1jDCPEHwQfI)",
+          "claim": "Non-deterministic black-box agents fail constantly; observability, evals, and harness-level context engineering dominate real-world vertical agent reliability."
+        },
+        {
+          "speaker": "AI-Generated Regressors Study & MOBIUS 1.0",
+          "venue": "arXiv:2612.33933 (Dec 2026) & vllm-sr.ai MOBIUS 1.0 (Dec 2026)",
+          "claim": "Unvalidated LLM labels can create spurious signals that vanish on audit, whereas pairing fast calibrated decision models (Jev / MOBIUS 1.0 at ECE 0.03) with small human-audited ground-truth samples cuts estimator variance by 53%."
+        }
+      ],
+      "linked_why2_laws": [
+        "error-threshold",
+        "signal-detection",
+        "goodhart",
+        "weak-link",
+        "watch-enough",
+        "overconfidence-gap",
+        "confirmation-filter"
+      ],
+      "linked_future_events": [
+        "machines"
+      ],
+      "falsifiable_2027_triggers": [
+        "Major enterprise agent security/data-exfiltration incidents accelerate zero-trust agent-containment budgets by >50%",
+        "Cybersecurity and agent-observability vendors outperform generic SaaS indices in 2027",
+        "Hybrid calibrated decision models + deterministic code gates become standard enterprise production architecture"
+      ],
+      "winner_archetypes": [
+        "Hybrid System-One (Jev / local MOBIUS) + human-audited ground-truth signal pipelines",
+        "Deterministic AST/compiler/formal-proof migration and verification factories",
+        "Zero-trust agent observability, audit, and family/enterprise wire-fraud sentinels"
+      ],
+      "loser_archetypes": [
+        "Unverified prompt-and-pray autonomous workflows in finance, law, health, or code",
+        "Pure uncalibrated LLM-as-a-judge data brokers whose signals fail client backtests"
+      ]
+    },
+    {
+      "id": "pred-open-weight-margin-inversion",
+      "domain": "Open-Weight Local Models vs Closed Frontier APIs (80% vs 25% Gross Margin Split)",
+      "horizon": "2026–2028",
+      "consensus_prob_2027": 0.86,
+      "consensus_prob_2029": 0.89,
+      "expert_divergence": "Moderate on Western enterprise willingness to adopt Chinese open weights (Mike Cannon-Brookes & Jason Lemkin see strict CIO bans; Richard Socher notes post-trained local forks proliferate).",
+      "thesis": "Open-weight model share on multi-model routers surged from <30% to >60% in 2026. Running strong Western/Apache-2.0 open weights locally (Meta Muse Glimmer 1.5 30B 1M ctx, NVIDIA Nemotron Cascade-3 30B/3B active, Dory2.0 4B, Mistral Large 4, MOBIUS 1.0) yields ~80% gross margins versus 20–30% on closed frontier APIs—while Western enterprises enforce strict provenance bans on unvetted Chinese hosted APIs.",
+      "economic_transmission": "Application builders who route 85–95% of volume to local/open Western weights and reserve closed frontier models strictly for hard reasoning edge cases capture SaaS-like 80%+ gross margins, while closed-API-only wrappers get margin-crushed by token bills.",
+      "named_expert_sources": [
+        {
+          "speaker": "Alex Mashrabov (CEO, Higgsfield — $1B ARR)",
+          "venue": "20VC (2026-09-28, id:jszn8rFtxm4)",
+          "claim": "OpenRouter open-source share jumped from <30% to >60% in one year; builders achieve ~80% gross margins on open models vs 20–30% on closed APIs."
+        },
+        {
+          "speaker": "Arthur Mensch (CEO, Mistral) & Mike Cannon-Brookes (CEO, Atlassian)",
+          "venue": "20VC (2026-11-09 id:KotQbLX8pOw; 2026-10-12 id:_qRv_CveLik)",
+          "claim": "Western enterprises and regulated sectors (defense, finance, manufacturing, public sector) refuse Chinese production models, creating durable sovereign Western open-weight demand."
+        },
+        {
+          "speaker": "Erik Bernhardsson (CEO, Modal — $1B ARR)",
+          "venue": "20VC (2026-11-02, id:1dwyL6Iz_PU)",
+          "claim": "Massive multi-model inference demand continues scaling 30–40% MoM; specialized fine-tuned open models create $100B+ infrastructure opportunities."
+        },
+        {
+          "speaker": "GrokBot High-Alpha Releases (Dec 2026)",
+          "venue": "Meta Muse Glimmer 1.5 (Apache 2.0), NVIDIA Cascade-3 & Dory2.0 4B, MOBIUS 1.0 (Apache 2.0)",
+          "claim": "Frontier-grade 30B multimodal/SWE/decision models now run on a single local 24GB GPU with commercial Apache-2.0 licenses, eliminating default API/cloud GPU COGS."
+        }
+      ],
+      "linked_why2_laws": [
+        "learning-curve",
+        "price-of-thought",
+        "margin-fade",
+        "in-group-bias",
+        "few-sellers",
+        "comparative-advantage"
+      ],
+      "linked_future_events": [
+        "truce",
+        "machines"
+      ],
+      "falsifiable_2027_triggers": [
+        "Open-weight token share exceeds 65% of aggregate enterprise + developer router volume",
+        "US/EU sovereign procurement mandates explicitly bar non-allied hosted AI APIs in defense/finance/health",
+        "Local 24GB-GPU models surpass 75%+ on real-world SWE/vision production tasks"
+      ],
+      "winner_archetypes": [
+        "Western Apache-2.0 local-first hybrid stacks (Muse Glimmer 1.5 + Cascade-3 + Jev + selective Claude/GPT escalation)",
+        "Private sovereign on-prem family/SMB AI stacks with zero external data leakage"
+      ],
+      "loser_archetypes": [
+        "High-burn closed-API wrappers paying $4M/mo in frontier token bills for commoditized tasks",
+        "Western B2B vendors relying on unvetted non-allied hosted APIs for regulated client data"
+      ]
+    },
+    {
+      "id": "pred-spatial-3d-world-models",
+      "domain": "Spatial AI, Instant 3D Gaussian Splatting & Procedural Video Code-Gen",
+      "horizon": "2026–2029",
+      "consensus_prob_2027": 0.84,
+      "consensus_prob_2029": 0.91,
+      "expert_divergence": "Low on rapid technical collapse in 3D/video production cost; moderate on consumer XR headset mass adoption speed vs enterprise/commercial video demand.",
+      "thesis": "Spatial AI crossed into M&A hyper-scale with AMD's $8.2B acquisition of Fei-Fei Li's World Labs (Oct 2026), while late-2026 open releases (InstantGS training 3DGS in 0.31–0.60s, Delta3R/WorldMirror 3 streaming video-to-3D, NVIDIA nano-code2video cutting procedural 3D film code/cost by >50%) collapse traditional 3D commercial and physical-skill capture costs by 10–100x.",
+      "economic_transmission": "Legacy VFX/commercial houses locked into slow manual Blender/Maya/photogrammetry pipelines lose 80%+ margin advantage to tiny agentic 3D studios producing camera-controllable commercials, digital twins, and interactive 3D physical-skill libraries on a single workstation.",
+      "named_expert_sources": [
+        {
+          "speaker": "20VC / Jack Altman (Benchmark)",
+          "venue": "20VC (2026-10-01, id:UNH5YtuK5UE)",
+          "claim": "AMD acquires Fei-Fei Li's World Labs for $8.2B—cementing spatial 3D world models as a Tier-1 strategic frontier alongside language models."
+        },
+        {
+          "speaker": "Alex Mashrabov (CEO, Higgsfield — $1B ARR)",
+          "venue": "20VC (2026-09-28, id:jszn8rFtxm4)",
+          "claim": "Most social and commercial media shifts to AI-assisted/AI-generated video; single enterprise accounts expand from $99/mo to $6M/yr when given controllable brand-consistent visual harnesses."
+        },
+        {
+          "speaker": "Jensen Huang (NVIDIA) & Palmer Luckey (Anduril)",
+          "venue": "Public 2026 keynotes & interviews",
+          "claim": "Physical AI—connecting simulation, spatial 3D geometry, robotics, and defense hardware—is the next multi-trillion-dollar wave beyond text."
+        },
+        {
+          "speaker": "InstantGS, Delta3R, WorldMirror 3, NVIDIA nano-code2video",
+          "venue": "arXiv:2612.29510, arXiv:2612.31363, arXiv:2612.30758, NVlabs/nanolize (Dec 2026)",
+          "claim": "Sub-second 3DGS training (0.31–0.60s), streaming video-to-3D pose/geometry, and editable procedural 3D film code (-53% cost) eliminate legacy 3D labor bottlenecks."
+        }
+      ],
+      "linked_why2_laws": [
+        "learning-curve",
+        "task-automation",
+        "story-simulation",
+        "costly-signal",
+        "adoption-curve"
+      ],
+      "linked_future_events": [
+        "machines"
+      ],
+      "falsifiable_2027_triggers": [
+        "AI-assisted/procedural 3D commercial video exceeds 35% of mid-market brand social ad creatives",
+        "Sub-second 3DGS + streaming video-to-3D enters standard Unity/Unreal commercial pipelines",
+        "Spatial/physical-AI enterprise contracts grow >2x YoY across defense, robotics, and commercial media"
+      ],
+      "winner_archetypes": [
+        "Zero-overhead AI commercial 3D/VR production studios using local InstantGS + Delta3R + nano-code2video + Unity",
+        "3DGS physical-skill & embodied-movement interactive publishing engines (dance, sport, surgery, mechanics)"
+      ],
+      "loser_archetypes": [
+        "High-headcount traditional commercial VFX/production retainers charging for manual keyframing",
+        "Uncontrollable text-to-video gimmick tools that cannot preserve product geometry or brand identity"
+      ]
+    },
+    {
+      "id": "pred-ads-to-agent-commerce",
+      "domain": "Erosion of Human-Eyeball Ads & Rise of Agent-Native Discovery/Brokerage",
+      "horizon": "2026–2029",
+      "consensus_prob_2027": 0.68,
+      "consensus_prob_2029": 0.85,
+      "expert_divergence": "High on timeline—Parag Agrawal predicts structural dissolution of banner/search ads as agents shop directly, while Alex Mashrabov & Matteo Franceschetti show short-form social video & TikTok/creator hooks still dominate human desire-capture through 2027–2028.",
+      "thesis": "Human-eyeball search/banner ads and opaque attribution (e.g., Meta Ads) are eroding as personal and B2B agents bypass UIs to query structured web/signal APIs directly. Meanwhile, for human-facing status/lifestyle purchases, short-form storytelling and viral creator hooks remain potent precisely because they trigger Dunbar-village social proof and dopamine story circuits.",
+      "economic_transmission": "Two bifurcated distribution channels win: (1) machine-readable, calibrated API data/signal feeds sold directly to agent swarms and B2B buyers, and (2) high-retention narrative video & creator partnerships that bypass broken banner ads for human status/desire purchases.",
+      "named_expert_sources": [
+        {
+          "speaker": "Parag Agrawal (CEO, Parallel — $230M raised)",
+          "venue": "20VC (2026-09-26, id:wTxb_whJR00)",
+          "claim": "When agents execute shopping, booking, and vendor discovery, human banner/search ads become worthless; web search shifts to high-precision context compression for agents."
+        },
+        {
+          "speaker": "Matteo Franceschetti (CEO, Eight Sleep)",
+          "venue": "20VC (2026-09-12, id:KHwaNKfiASw)",
+          "claim": "You cannot trust Meta ad attribution anymore; 40% of revenue comes from word-of-mouth plus disciplined TikTok/short-form hooks."
+        },
+        {
+          "speaker": "Online Storytelling Study & TikTok Hawkes Virality Model",
+          "venue": "arXiv:2612.31017 & arXiv:2612.39556 (Dec 2026)",
+          "claim": "66–82% of short-form virality is self-exciting post-triggers-post within a 0.5–1.2 hr decay window; narrative hooks drive shares while structured contrast converts reasoning."
+        }
+      ],
+      "linked_why2_laws": [
+        "story-simulation",
+        "circles-of-friends",
+        "gossip-ostracism",
+        "costly-signal",
+        "brokers",
+        "hidden-knowledge",
+        "availability-bias"
+      ],
+      "linked_future_events": [
+        "machines",
+        "online"
+      ],
+      "falsifiable_2027_triggers": [
+        "Agent-initiated B2B/consumer API lookups surpass 15% of commercial search intent in tech/travel/procurement",
+        "Major publishers implement paid agent-access licensing or bot-blocking paywalls",
+        "Paid social ROAS volatility forces D2C/B2B brands further into creator + AI video creative testing"
+      ],
+      "winner_archetypes": [
+        "Structured, calibrated signal feeds & deal brokerages sold directly to enterprises and agent swarms",
+        "High-velocity AI-native short-form narrative studios targeting true human status/desire triggers"
+      ],
+      "loser_archetypes": [
+        "SEO-dependent affiliate blogs and banner-ad middlemen",
+        "D2C brands relying solely on unverified paid social ad attribution"
+      ]
+    },
+    {
+      "id": "pred-sovereign-defense-reindustrialization",
+      "domain": "Sovereign AI, Defense/NATO Re-Industrialization & Western Procurement Moats",
+      "horizon": "2026–2029",
+      "consensus_prob_2027": 0.92,
+      "consensus_prob_2029": 0.94,
+      "expert_divergence": "Very low — bipartisan geopolitical reality across US, EU, NATO, and allied industrial bases.",
+      "thesis": "Geopolitical bifurcation (US–China chip/model controls, EU/Poland/NATO rearmament, sovereign data laws) makes defense, public sector, financial services, and industrial manufacturing the stickiest, highest-trust enterprise buyers of compliant Western AI systems.",
+      "economic_transmission": "Government and prime-contractor procurement cycles reward compliant, auditable, bilingual/cross-border operators who automate massive RFP/compliance/proposal bottlenecks—creating durable multi-year contracts insulated from consumer AI churn.",
+      "named_expert_sources": [
+        {
+          "speaker": "Arthur Mensch (CEO, Mistral)",
+          "venue": "20VC (2026-11-09, id:KotQbLX8pOw)",
+          "claim": "Sovereign AI is an economic necessity, not just politics; Mistral focuses tightly on four durable enterprise verticals: defense, public sector, financial services, and manufacturing."
+        },
+        {
+          "speaker": "Palmer Luckey (Anduril) & Alexandr Wang (Scale AI)",
+          "venue": "Public 2026 interviews",
+          "claim": "Western re-industrialization and autonomous defense hardware-software integration command multi-year sovereign budgets immune to SaaS fashion cycles."
+        },
+        {
+          "speaker": "Jason Lemkin & Rory O'Driscoll",
+          "venue": "20VC (2026-12-10 id:Ygv9N0p7CL8; 2026-12-28 id:rv0w5sCEPkI)",
+          "claim": "US–China semiconductor export scrutiny and state-level cyber threats drive massive sovereign cybersecurity and domestic industrial spend."
+        }
+      ],
+      "linked_why2_laws": [
+        "arms-race",
+        "in-group-bias",
+        "choke-point",
+        "war-onset",
+        "leader-survival",
+        "group-against-group"
+      ],
+      "linked_future_events": [
+        "taiwan",
+        "truce",
+        "debt"
+      ],
+      "falsifiable_2027_triggers": [
+        "NATO/EU defense procurement budgets expand further with dedicated AI/autonomy tender lines in Poland/EU/US",
+        "Export controls and sovereign data residency rules tighten on cross-border AI inference"
+      ],
+      "winner_archetypes": [
+        "Autonomous Gov / Defense / NATO RFP capture & compliance swarms operating across US–EU/Warsaw corridors",
+        "Sovereign on-prem / Western-weight vertical compliance tools"
+      ],
+      "loser_archetypes": [
+        "Globalist 'one API fits all' vendors ignoring data residency and defense compliance provenance"
+      ]
+    },
+    {
+      "id": "pred-wealth-bifurcation-capital-vs-wage",
+      "domain": "Extreme K-Shaped Wealth Bifurcation: Orchestrators & Asset Owners vs Displaced Knowledge Labor",
+      "horizon": "2026–2029",
+      "consensus_prob_2027": 0.89,
+      "consensus_prob_2029": 0.92,
+      "expert_divergence": "Low on near-term dispersion; high on long-term policy redistribution response.",
+      "thesis": "As coding, marketing, and clerical white-collar labor compresses (Microsoft cutting 27,000 roles while Meta spends $95B on CapEx; top AI startups hitting $100M–$1B ARR with tiny teams), economic returns concentrate sharply in (1) capital/asset owners, (2) agent-swarm orchestrators capturing outcome-linked fees, and (3) scarce trust/relationship/physical-world bottlenecks.",
+      "economic_transmission": "The concentric wage orbit flattens or shrinks for routine digital employees, while high-agency solo/small-team operators wielding swarms achieve 5–20x revenue-per-person—accelerating Gini stratification and driving affluent older asset-holders (Boomers) to pay for trusted private AI adoption & fraud protection.",
+      "named_expert_sources": [
+        {
+          "speaker": "20VC News & Predictions Panels (Lemkin, O'Driscoll, Murphy)",
+          "venue": "20VC (2026-10-29 id:2-aUmDMZgLE; 2026-12-28 id:rv0w5sCEPkI)",
+          "claim": "Microsoft cuts 27,000 jobs while hyperscalers spend ~$100B/yr each on CapEx; companies cut 30% of workforce while growing faster; top AI sales & engineering orchestrators command record comp."
+        },
+        {
+          "speaker": "Leopold Aschenbrenner & Dario Amodei (discussed on 20VC)",
+          "venue": "20VC (2026-12-03 id:fhVLtBTbe9A; 2026-11-19 id:27925v)",
+          "claim": "Frontier AI revenue races toward hundreds of billions / $1T combined run-rate trajectory, raising acute white-collar displacement and capital-share questions."
+        },
+        {
+          "speaker": "why-2 Causal Graph & Economic World Models",
+          "venue": "arXiv:2612.31123 (Dec 2026) & why-2 future.json",
+          "claim": "Owners gain first during office-work automation while routine wages lag; Pareto wealth tails steepen unless individuals shift from time-for-wage to owned leverage."
+        }
+      ],
+      "linked_why2_laws": [
+        "wealth-tail",
+        "inequality-frontier",
+        "caste-pareto",
+        "task-automation",
+        "compounding-luck",
+        "tail-overweight",
+        "story-shield",
+        "status-quo-inertia"
+      ],
+      "linked_future_events": [
+        "machines",
+        "births",
+        "debt"
+      ],
+      "falsifiable_2027_triggers": [
+        "Tech and white-collar corporate headcounts stay flat or fall >10% YoY even as S&P/tech operating margins reach highs",
+        "Revenue per employee among top-decile AI-native firms exceeds $1.5M–$3M/FTE",
+        "Consumer spending on 'fantasy of wealth' (options/sports betting/speculation) and 'status/longevity shields' grows among anxious cohorts"
+      ],
+      "winner_archetypes": [
+        "Solo/micro-team agentic operators owning cash-flowing B2B workflows or niche SMB acquisitions",
+        "Trusted high-touch private AI chief-of-staff & scam-protection services for affluent Boomer asset-holders"
+      ],
+      "loser_archetypes": [
+        "Unleveraged mid-tier salaried white-collar specialists selling hours without agentic multiplication",
+        "Speculative retail traders chasing narrative tail-overweight bets without structural edge"
+      ]
+    },
+    {
+      "id": "pred-platform-lockout-vs-harness-moat",
+      "domain": "Platform Lockouts vs Owned Context & Harness Defensibility",
+      "horizon": "2026–2028",
+      "consensus_prob_2027": 0.81,
+      "consensus_prob_2029": 0.85,
+      "expert_divergence": "Moderate on whether horizontal desktop/browser agents survive Meta/WhatsApp/OS platform gatekeeping.",
+      "thesis": "Mega-platforms aggressively block unauthorized headless/browser agents (e.g., Meta blocking Instinct on WhatsApp in Dec 2026) while frontier labs absorb generic UX features. Durable startups avoid brittle platform-scraping dependencies and anchor defensibility in proprietary customer context, multi-model routing harnesses, deterministic integration plumbing, and direct B2B data rights.",
+      "economic_transmission": "Distribution risk kills unauthorized wrapper/automation startups overnight; operators who build directly on client-authorized internal systems (repos, ERP, email, CRM, local hardware) or multi-source licensed data pipelines preserve durable equity value.",
+      "named_expert_sources": [
+        {
+          "speaker": "Jason Lemkin & Rory O'Driscoll",
+          "venue": "20VC (2026-12-17, id:twwbpWMRvv8)",
+          "claim": "Meta blocking Instinct on WhatsApp exposes fatal distribution risk for headless browser/messaging agents that lack platform permission."
+        },
+        {
+          "speaker": "Harrison Chase (CEO, LangChain) & David Tisch (BoxGroup)",
+          "venue": "20VC (2026-10-17 id:1jDCPEHwQfI; 2026-10-31 id:BsvXF-0_G-Y)",
+          "claim": "Competing head-on with mega-platforms is a losing game; winning vertical agents build deep harness + context engineering + post-trained domain loops."
+        },
+        {
+          "speaker": "Arthur Mensch (CEO, Mistral) & Peter Specht (Creandum)",
+          "venue": "20VC (2026-11-09 id:KotQbLX8pOw; 2026-12-14 id:6j05Rs-XxrA)",
+          "claim": "OpenAI and Anthropic will come after thin horizontal application layers; durable moats require vertical workflow ownership and customer context."
+        }
+      ],
+      "linked_why2_laws": [
+        "few-sellers",
+        "choke-point",
+        "firm-boundary",
+        "weak-link",
+        "status-quo-inertia"
+      ],
+      "linked_future_events": [
+        "machines"
+      ],
+      "falsifiable_2027_triggers": [
+        "At least 3 major consumer/messaging platforms enforce strict API/ToS blocks against third-party autonomous agents in 2027",
+        "Client-authorized internal workflow harnesses show >2x logo retention vs consumer browser-extension agents"
+      ],
+      "winner_archetypes": [
+        "Client-authorized internal codebase, ERP, RFP, and local-vault agent deployments",
+        "Multi-source compliant signal pipelines with licensed/public primary sources + fallback scrapers"
+      ],
+      "loser_archetypes": [
+        "Single-platform scraping or unauthorized headless-messaging bots exposed to instant ToS revocation"
+      ]
+    },
+    {
+      "id": "pred-rsi-and-economic-world-models",
+      "domain": "Automated Research Loops, Partial RSI & Counterfactual Economic World Models",
+      "horizon": "2027–2029",
+      "consensus_prob_2027": 0.58,
+      "consensus_prob_2029": 0.79,
+      "expert_divergence": "High — Richard Socher distinguishes practical 'auto-research' code/model optimization from true unbounded RSI; Dario Amodei & Leopold Aschenbrenner see accelerated 2027 capability curves; Daniel Dines emphasizes current AI memory != continuous learning.",
+      "thesis": "Even before full autonomous superintelligence, narrow recursive auto-research (AI improving codebases, CUDA kernels, chip layouts, and trading/pricing strategies) accelerates R&D cycles starting in 2027. Simultaneously, formal 'Economic World Models' (combining causal ontologies, mechanism libraries, and fast counterfactual simulators like FlashBranch / why-2) emerge to forecast shock cascades.",
+      "economic_transmission": "R&D half-lives compress rapidly—making static 3-year software roadmaps obsolete and rewarding systems (and founders) that run continuous automated eval-and-improve loops plus causal counterfactual simulations.",
+      "named_expert_sources": [
+        {
+          "speaker": "Richard Socher (CEO, Recursive Superintelligence — $650M raised)",
+          "venue": "20VC (2026-12-05, id:YjTriVKrMnI)",
+          "claim": "Distinguishes auto-research (AI optimizing specific codebases/systems, already working) from full RSI (models improving next-gen models across dimensions)."
+        },
+        {
+          "speaker": "Leopold Aschenbrenner (discussed on 20VC) & Dario Amodei",
+          "venue": "20VC (2026-12-03, id:fhVLtBTbe9A)",
+          "claim": "2027 likely exhibits visibly accelerated model development (early RSI hints), widening the capability gap faster than static enterprise forecasts expect."
+        },
+        {
+          "speaker": "Quera-Bofarull, Beinhocker & J. Doyne Farmer / FlashBranch",
+          "venue": "arXiv:2612.31123 & arXiv:2612.34053 (Dec 2026)",
+          "claim": "Formal Economic World Models (causal ontology + mechanism library + counterfactual simulation) paired with 23x faster branching simulators make causal forecasting tractable."
+        }
+      ],
+      "linked_why2_laws": [
+        "compute-growth",
+        "scaling-laws",
+        "ideas-harder",
+        "people-make-ideas",
+        "chaos-horizon",
+        "crowd-forecast",
+        "learning-curve"
+      ],
+      "linked_future_events": [
+        "machines",
+        "crash"
+      ],
+      "falsifiable_2027_triggers": [
+        "Autonomous coding/kernel auto-research agents produce verified >20% efficiency gains in production labs",
+        "Causal/counterfactual world-model tooling enters institutional macro and enterprise planning suites"
+      ],
+      "winner_archetypes": [
+        "Automated eval-and-improve agent harnesses (like TypeSafe Jev + continuous benchmark loops)",
+        "Causal graph & counterfactual simulation platforms grounded in empirical laws (why-2 architecture)"
+      ],
+      "loser_archetypes": [
+        "Static 24-month waterfall software/consulting roadmaps and non-falsifiable macro narratives"
+      ]
+    }
+  ]
+}

@@ -24,6 +24,10 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import karaoke_captions  # noqa: E402
+
 ROOT = HERE.parents[1]
 PIC_DIR = ROOT / "Assets" / "Resources" / "Data" / "pictures"
 OUT_DIR = ROOT / "Captures" / "stories-v1"
@@ -35,6 +39,23 @@ FONT_BOLD = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
 FONT_REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 RATE = 30
 AUDIO_DELAY = 0.40
+
+# Compact sleek picture-in-picture card dimensions (65% less area than 780x488 -> zero focal occlusion)
+CARD_W = 456
+CARD_H = 290
+CARD_SHADOW_PAD = 22
+CANVAS_W = 1080
+CANVAS_H = 1920
+
+# Safe unobstructed anchor zones on 1080x1920 vertical canvas.
+# Bottom zones stay above y=1560 so they never collide with karaoke captions (y=1600..1760).
+POPUP_ZONES = {
+    "top-left":     (34, 78),
+    "top-right":    (CANVAS_W - CARD_W - 34, 78),
+    "top-center":   ((CANVAS_W - CARD_W) // 2, 78),
+    "bottom-left":  (34, 1230),
+    "bottom-right": (CANVAS_W - CARD_W - 34, 1230),
+}
 
 STORIES = [
     {
@@ -212,24 +233,32 @@ def find_picture(pic_id: str) -> Path:
     raise FileNotFoundError(f"Picture not found in {PIC_DIR}: {pic_id}")
 
 
+def popup_rect(zone: str):
+    """Returns (x, y, w, h) of the visible card body on the 1080x1920 vertical canvas."""
+    if zone not in POPUP_ZONES:
+        raise ValueError(f"Unknown pop-up zone '{zone}'. Expected one of {sorted(POPUP_ZONES)}")
+    x, y = POPUP_ZONES[zone]
+    return (x, y, CARD_W, CARD_H)
+
+
 def make_popup_card(pic_id: str, caption: str, out_png: Path, accent=(235, 198, 122)):
-    """Renders a sleek, dark-glass museum pop-up picture card with rounded corners, soft shadow, and crisp caption."""
-    pad_shadow = 28
-    cw, ch = 780, 488
-    iw, ih = cw - 28, 396
+    """Renders a compact, dark-glass museum PiP pop-up card (456x290) sized to never occlude highlighted 3D subjects."""
+    pad_shadow = CARD_SHADOW_PAD
+    cw, ch = CARD_W, CARD_H
+    iw, ih = cw - 20, 224
     canvas = Image.new("RGBA", (cw + 2 * pad_shadow, ch + 2 * pad_shadow), (0, 0, 0, 0))
 
     # Soft outer shadow
     shadow = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
     sd = ImageDraw.Draw(shadow)
-    sd.rounded_rectangle([pad_shadow, pad_shadow + 8, pad_shadow + cw, pad_shadow + ch + 8], radius=24, fill=(0, 0, 0, 185))
-    shadow = shadow.filter(ImageFilter.GaussianBlur(14))
+    sd.rounded_rectangle([pad_shadow, pad_shadow + 6, pad_shadow + cw, pad_shadow + ch + 6], radius=18, fill=(0, 0, 0, 175))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(10))
     canvas.alpha_composite(shadow)
 
     # Dark glass card body + crisp subtle accent border
     card = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     cd = ImageDraw.Draw(card)
-    cd.rounded_rectangle([0, 0, cw - 1, ch - 1], radius=22, fill=(11, 13, 19, 232), outline=(accent[0], accent[1], accent[2], 170), width=2)
+    cd.rounded_rectangle([0, 0, cw - 1, ch - 1], radius=18, fill=(10, 12, 18, 226), outline=(accent[0], accent[1], accent[2], 185), width=2)
 
     # Center-cropped image fitted cleanly inside rounded inner frame
     src = Image.open(find_picture(pic_id)).convert("RGB")
@@ -240,15 +269,23 @@ def make_popup_card(pic_id: str, caption: str, out_png: Path, accent=(235, 198, 
     crop = src.crop((x0, y0, x0 + iw, y0 + ih)).convert("RGBA")
 
     mask = Image.new("L", (iw, ih), 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, iw - 1, ih - 1], radius=14, fill=255)
-    card.paste(crop, (14, 14), mask)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, iw - 1, ih - 1], radius=11, fill=255)
+    card.paste(crop, (10, 10), mask)
 
-    # Crisp centered caption along the bottom strip
-    font = ImageFont.truetype(FONT_BOLD if Path(FONT_BOLD).exists() else FONT_REG, 27)
+    # Crisp centered caption along the bottom strip (auto-scales slightly if long)
+    font_path = FONT_BOLD if Path(FONT_BOLD).exists() else FONT_REG
+    fsize = 20
+    font = ImageFont.truetype(font_path, fsize)
+    while fsize > 15:
+        bbox = cd.textbbox((0, 0), caption, font=font)
+        if bbox[2] - bbox[0] <= cw - 24:
+            break
+        fsize -= 1
+        font = ImageFont.truetype(font_path, fsize)
     bbox = cd.textbbox((0, 0), caption, font=font)
     tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
     tx = (cw - tw) // 2
-    ty = 14 + ih + (ch - (14 + ih) - th) // 2 - 4
+    ty = 10 + ih + (ch - (10 + ih) - th) // 2 - 2
     cd.text((tx, ty), caption, font=font, fill=(244, 245, 250, 255))
 
     canvas.alpha_composite(card, (pad_shadow, pad_shadow))
@@ -309,15 +346,17 @@ def build_jobs(durations, ts_paths, only=None):
             "set view=kpg arrive=0 cleanhud=1 cleanlabels=1 wait=2.5",
             f"s0 film={t5:.2f} {cues5}",
         ]) + "\n", encoding="utf-8")
+        # Each pop-up is placed in a frame-verified dead-space zone clear of highlighted 3D subjects & labels:
+        # (t0, t1, pic_id, caption, zone, focal_box=(x0, y0, x1, y1))
         popups5 = [
-            (0.8, min(t_earth - 0.5, 6.2), "chicxulub-impact-painting", "Chicxulub Impact — 66 Million Years Ago", 115),
-            (t_theia, t_tides - 0.2, "moon-impact", "Theia Collides With Proto-Earth", 115),
-            (t_tides, t_cyano - 0.4, "moon-tides", "Lunar Tides & Stabilized Axial Tilt", 115),
-            (t_cyano, t_rust - 0.2, "anabaena-cyanobacteria", "Cyanobacteria — Splitting Water for Sunlight", 115),
-            (t_rust, t_chicx - 0.6, "banded-iron-dales-gorge", "Great Oxidation — Rusting Earth's Oceans", 115),
-            (t_chicx, t_mamm - 0.3, "chicxulub-crater-relief", "Buried Chicxulub Crater, Yucatan", 115),
-            (t_mamm, t_hom - 0.3, "eomaia-fossil", "Eomaia — Small Mammals Inherit Earth", 115),
-            (t_foot, t_stack - 0.5, "hominins-laetoli", "Laetoli Footprints — 3.66 Million Years Ago", 115),
+            (0.8, min(t_earth - 0.5, 6.2), "chicxulub-impact-painting", "Chicxulub Impact — 66M Years Ago", "bottom-right", (120, 140, 880, 920)),
+            (t_theia, t_tides - 0.2, "moon-impact", "Theia Collides With Proto-Earth", "bottom-right", (180, 220, 880, 980)),
+            (t_tides, t_cyano - 0.4, "moon-tides", "Lunar Tides & Axial Stability", "bottom-right", (180, 220, 880, 980)),
+            (t_cyano, t_rust - 0.2, "anabaena-cyanobacteria", "Cyanobacteria Splitting Water", "top-left", (120, 740, 1020, 1780)),
+            (t_rust, t_chicx - 0.6, "banded-iron-dales-gorge", "Great Oxidation — Oceans Rust", "top-left", (120, 740, 1020, 1780)),
+            (t_chicx, t_mamm - 0.3, "chicxulub-crater-relief", "Buried Chicxulub Crater, Yucatan", "bottom-right", (120, 140, 880, 920)),
+            (t_mamm, t_hom - 0.3, "eomaia-fossil", "Eomaia — Mammals Inherit Earth", "top-right", (80, 440, 980, 1220)),
+            (t_foot, t_stack - 0.5, "hominins-laetoli", "Laetoli Footprints — 3.66M Years Ago", "top-left", (80, 460, 1040, 1280)),
         ]
         jobs.append((sid5, [("why", p5)], popups5))
 
@@ -373,10 +412,10 @@ def build_jobs(durations, ts_paths, only=None):
         ]) + "\n", encoding="utf-8")
 
         popups6 = [
-            (t_srgap, t_neand - 0.3, "sapiens-jebel-irhoud", "Early Homo sapiens — Doubled Synaptic Wiring", 115),
-            (t_neand, t_dunbar - 1.8, "ooa-neanderthal-skull", "Kin Bands of 6–8 vs Language Tribes of 150", 115),
-            (t_gossip, t_present - 0.5, "primates-chimps-grooming", "Gossip Replaced Grooming at Dunbar's 150", 115),
-            (t_social, min(t6 - 1.0, t_social + 6.5), "earth-at-night-2012", "Global Feeds Hijacking a Village Circuit", 115),
+            (t_srgap, t_neand - 0.3, "sapiens-jebel-irhoud", "Homo sapiens — Doubled Synapses", "top-left", (60, 450, 1040, 1340)),
+            (t_neand, t_dunbar - 1.8, "ooa-neanderthal-skull", "Kin Bands (6–8) vs Tribes (150)", "top-right", (40, 460, 920, 1620)),
+            (t_gossip, t_present - 0.5, "primates-chimps-grooming", "Gossip Replaced Grooming at 150", "top-right", (20, 120, 520, 1580)),
+            (t_social, min(t6 - 1.0, t_social + 6.5), "earth-at-night-2012", "Global Feeds Hijack Village Circuit", "top-center", (40, 960, 1040, 1660)),
         ]
         jobs.append((sid6, [("why", p6a), ("why", p6b)], popups6))
 
@@ -439,10 +478,10 @@ def build_jobs(durations, ts_paths, only=None):
         ]) + "\n", encoding="utf-8")
 
         popups7 = [
-            (t_before, t_watt - 0.3, "agri-emmer-wheat", "10,000 Years Capped by Sunlight & Crops", 115),
-            (t_watt, t_pop - 0.3, "watt-type-beam-engine", "Coal & Steam — Breaking the Energy Ceiling", 115),
-            (t_pop, t_tree - 0.3, "explosion-population-curve", "World Population Explodes After 1800", 115),
-            (t_stop + 1.5, min(t7 - 1.2, t_stop + 6.5), "earth-at-night-2012", "8 Billion People Wired to One Silicon Chokepoint", 115),
+            (t_before, t_watt - 0.3, "agri-emmer-wheat", "10,000 Years Capped by Crops", "top-left", (40, 410, 1040, 1540)),
+            (t_watt, t_pop - 0.3, "watt-type-beam-engine", "Coal & Steam Break Energy Ceiling", "top-left", (520, 520, 1060, 1620)),
+            (t_pop, t_tree - 0.3, "explosion-population-curve", "Population Explodes After 1800", "top-left", (540, 460, 1060, 1620)),
+            (t_stop + 1.5, min(t7 - 1.2, t_stop + 6.5), "earth-at-night-2012", "8B People on One Silicon Island", "top-center", (80, 760, 1000, 1740)),
         ]
         jobs.append((sid7, [("why", p7a), ("why", p7b)], popups7))
 
@@ -508,11 +547,11 @@ def build_jobs(durations, ts_paths, only=None):
         ]) + "\n", encoding="utf-8")
 
         popups8 = [
-            (t_ent, t_res - 0.3, "crab-nebula-hubble", "Entropy — Energy Always Disperses Downhill", 115),
-            (t_gibbs, t_gibbs + 3.8, "sun-planets-sun", "Solar Gradient Fueling Local Order", 115),
-            (t_gibbs + 4.0, t_bio - 0.4, "paleoarchean-stromatolite", "Stromatolites — Harvesting Free Energy", 115),
-            (t_bio + 0.5, t_econ - 0.5, "cheetah-impala", "Trophic Food Chain — 10% Caloric Transfer", 115),
-            (t_climb + 0.5, min(t8 - 1.0, t_climb + 5.5), "shenzhen-futian-skyline", "New Value Gradients Compound Exponentially", 115),
+            (t_ent, t_res - 0.3, "crab-nebula-hubble", "Entropy — Energy Runs Downhill", "top-right", (120, 380, 560, 1460)),
+            (t_gibbs, t_gibbs + 3.8, "sun-planets-sun", "Solar Gradient Fuels Local Order", "top-left", (500, 440, 980, 1460)),
+            (t_gibbs + 4.0, t_bio - 0.4, "paleoarchean-stromatolite", "Stromatolites Harvest Free Energy", "top-left", (500, 440, 980, 1460)),
+            (t_bio + 0.5, t_econ - 0.5, "cheetah-impala", "Food Chain — 10% Caloric Shortcut", "top-right", (40, 740, 880, 1860)),
+            (t_climb + 0.5, min(t8 - 1.0, t_climb + 5.5), "shenzhen-futian-skyline", "New Gradients Compound Wealth", "top-center", (40, 960, 1040, 1660)),
         ]
         jobs.append((sid8, [("why", p8a), ("why", p8b), ("why", p8c)], popups8))
 
@@ -542,20 +581,28 @@ def stitch_parts(part_mp4s, out_mp4: Path, xf=0.60):
         cur = target
 
 
-def composite_popups_and_mux(silent_mp4: Path, audio_mp3: Path, popups, cards_dir: Path, final_mp4: Path):
+def composite_popups_and_mux(silent_mp4: Path, audio_mp3: Path, ts_json: Path, popups, cards_dir: Path, captions_dir: Path, final_mp4: Path):
     cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(silent_mp4), "-i", str(audio_mp3)]
     valid_popups = []
-    for idx, (t0, t1, pic_id, caption, ypos) in enumerate(popups):
+    for idx, item in enumerate(popups):
+        t0, t1, pic_id, caption, zone = item[:5]
         if t1 - t0 < 0.8:
             continue
         card_png = cards_dir / f"{final_mp4.stem}_card_{idx}_{pic_id}.png"
         make_popup_card(pic_id, caption, card_png)
-        valid_popups.append((t0, t1, card_png, ypos))
+        x, y, _, _ = popup_rect(zone)
+        # Offset by shadow padding so the visible card body lands at exact (x, y)
+        ox = max(0, x - CARD_SHADOW_PAD)
+        oy = max(0, y - CARD_SHADOW_PAD)
+        valid_popups.append((t0, t1, card_png, ox, oy))
         cmd.extend(["-loop", "1", "-t", f"{t1 + 0.5:.2f}", "-i", str(card_png)])
+
+    ass_path = captions_dir / f"{final_mp4.stem}.ass"
+    karaoke_captions.write_karaoke_ass(ts_json, ass_path, audio_delay=AUDIO_DELAY)
 
     filters = []
     v_cur = "[0:v]"
-    for idx, (t0, t1, _, ypos) in enumerate(valid_popups):
+    for idx, (t0, t1, _, ox, oy) in enumerate(valid_popups):
         inp = idx + 2
         fade_d = 0.28
         fade_out_t = max(t0 + fade_d, t1 - fade_d)
@@ -567,9 +614,14 @@ def composite_popups_and_mux(silent_mp4: Path, audio_mp3: Path, popups, cards_di
             f"fade=t=out:st={fade_out_t:.2f}:d={fade_d:.2f}:alpha=1{c_lbl}"
         )
         filters.append(
-            f"{v_cur}{c_lbl}overlay=(W-w)/2:{ypos}:eof_action=pass:enable='between(t,{t0:.2f},{t1:.2f})'{v_nxt}"
+            f"{v_cur}{c_lbl}overlay={ox}:{oy}:eof_action=pass:enable='between(t,{t0:.2f},{t1:.2f})'{v_nxt}"
         )
         v_cur = v_nxt
+
+    # Burn karaoke-style active-word highlighted captions in the lower safe band
+    v_cap = "[vcap]"
+    filters.append(f"{v_cur}{karaoke_captions.ffmpeg_ass_filter(ass_path)}{v_cap}")
+    v_cur = v_cap
 
     filters.append(
         f"[1:a]adelay={int(AUDIO_DELAY * 1000)}|{int(AUDIO_DELAY * 1000)},"
@@ -595,11 +647,29 @@ def make_strip(mp4: Path, out_png: Path):
     ], check=True)
 
 
-def render_all(durations, jobs, mux_only=False):
+def prepare_assets_only(jobs, ts_paths):
+    """Generates compact non-overlapping pop-up cards + karaoke ASS captions without re-rendering any video."""
+    cards_dir = OUT_DIR / "cards"
+    cards_dir.mkdir(parents=True, exist_ok=True)
+    captions_dir = OUT_DIR / "captions"
+    captions_dir.mkdir(parents=True, exist_ok=True)
+    for sid, _, popups in jobs:
+        stats = karaoke_captions.write_karaoke_ass(ts_paths[sid], captions_dir / f"{sid}.ass", audio_delay=AUDIO_DELAY)
+        for idx, item in enumerate(popups):
+            t0, t1, pic_id, caption, zone = item[:5]
+            if t1 - t0 < 0.8:
+                continue
+            make_popup_card(pic_id, caption, cards_dir / f"{sid}_card_{idx}_{pic_id}.png")
+        print(f"DRY-RUN READY {sid}: {len(popups)} compact PiP cards + karaoke ASS ({stats['words']} words, {stats['chunks']} chunks)")
+
+
+def render_all(durations, jobs, ts_paths, mux_only=False):
     silent_dir = OUT_DIR / "silent"
     silent_dir.mkdir(parents=True, exist_ok=True)
     cards_dir = OUT_DIR / "cards"
     cards_dir.mkdir(parents=True, exist_ok=True)
+    captions_dir = OUT_DIR / "captions"
+    captions_dir.mkdir(parents=True, exist_ok=True)
     audio_dir = OUT_DIR / "audio"
     preview_dir = OUT_DIR / "previews"
     preview_dir.mkdir(parents=True, exist_ok=True)
@@ -619,26 +689,30 @@ def render_all(durations, jobs, mux_only=False):
         if not mux_only or not stitched.exists():
             stitch_parts(part_mp4s, stitched, xf=0.60)
         final_mp4 = OUT_DIR / f"{sid}.mp4"
-        composite_popups_and_mux(stitched, audio_dir / f"{sid}.mp3", popups, cards_dir, final_mp4)
+        composite_popups_and_mux(stitched, audio_dir / f"{sid}.mp3", ts_paths[sid], popups, cards_dir, captions_dir, final_mp4)
         make_strip(final_mp4, preview_dir / f"{sid}-strip.png")
         mb = final_mp4.stat().st_size / (1024 * 1024)
-        print(f"FINAL: {final_mp4.name} | {probe_duration(final_mp4):.2f} s | {mb:.1f} MB | {len(popups)} pop-ups")
+        print(f"FINAL: {final_mp4.name} | {probe_duration(final_mp4):.2f} s | {mb:.1f} MB | {len(popups)} pop-ups + karaoke captions")
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--voice-only", action="store_true")
+    ap.add_argument("--dry-run-assets", action="store_true", help="Build compact PiP cards + karaoke ASS files without re-recording video")
     ap.add_argument("--render", action="store_true")
     ap.add_argument("--mux-only", action="store_true")
     ap.add_argument("--only", nargs="*", default=None)
     args = ap.parse_args()
 
     durations, ts_paths = voice_all(args.only)
-    if args.voice_only or (not args.render and not args.mux_only):
-        print("Voicing complete. Run with --render to render and mux vertical stories.")
-        return
     jobs = build_jobs(durations, ts_paths, args.only)
-    render_all(durations, jobs, mux_only=args.mux_only)
+    if args.dry_run_assets:
+        prepare_assets_only(jobs, ts_paths)
+        return
+    if args.voice_only or (not args.render and not args.mux_only):
+        print("Voicing complete. Run with --render or --mux-only to render and mux vertical stories.")
+        return
+    render_all(durations, jobs, ts_paths, mux_only=args.mux_only)
 
 
 if __name__ == "__main__":

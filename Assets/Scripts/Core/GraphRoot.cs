@@ -583,7 +583,7 @@ namespace Why
             }
 
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = GraphStyle.Background;
+            cam.backgroundColor = Xr.XrSession.Active ? new Color(0f, 0f, 0f, 1f) : GraphStyle.Background;
             cam.allowHDR = true;
             cam.allowMSAA = true;
             cam.fieldOfView = CameraRig.FieldOfView;

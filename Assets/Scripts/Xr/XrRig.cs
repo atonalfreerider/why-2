@@ -88,6 +88,9 @@ namespace Why.Xr
             root = graphRoot;
             rig = root.Rig;
             Camera cam = rig.Cam;
+            // Default Quest background: pure opaque black (no passthrough, no alpha clear)
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = new Color(0f, 0f, 0f, 1f);
 
             Transform origin = new GameObject("XR Origin").transform;
             Transform offset = new GameObject("Camera Offset").transform;

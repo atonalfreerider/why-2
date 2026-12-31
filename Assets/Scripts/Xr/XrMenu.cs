@@ -37,6 +37,7 @@ namespace Why.Xr
         TextMeshProUGUI replayCaption;
         readonly List<(Image ring, string preset)> chapterButtons = new List<(Image, string)>();
         int builtChapters = -1, builtPresent = -1;
+        bool builtGraph;
         readonly XrPresent present = new XrPresent();
 
         public bool Hidden => canvas == null || !canvas.gameObject.activeSelf;
@@ -84,8 +85,9 @@ namespace Why.Xr
         {
             DirectorMode director = root.Modules.OfType<DirectorMode>().FirstOrDefault();
             IReadOnlyList<TourChapter> chapters = director != null ? director.Chapters : System.Array.Empty<TourChapter>();
-            int key = GraphScene.IsEconomy ? 0 : XrPresent.Key;
-            if (force || chapters.Count != builtChapters || key != builtPresent) Build(director, chapters, key);
+            int key = GraphScene.IsEconomy || GraphScene.IsPersonal ? 0 : XrPresent.Key;
+            bool graphOn = GraphScene.Current == GraphScene.Why && CauseGraph.CgState.On;
+            if (force || chapters.Count != builtChapters || key != builtPresent || graphOn != builtGraph) Build(director, chapters, key, graphOn);
             if (key != 0) present.Refresh();
             if (director == null) return;
 
@@ -116,7 +118,7 @@ namespace Why.Xr
             return $"Stop {step + 1}  ·  {chapter}{(director.Paused ? "  ·  paused" : "")}";
         }
 
-        void Build(DirectorMode director, IReadOnlyList<TourChapter> chapters, int key)
+        void Build(DirectorMode director, IReadOnlyList<TourChapter> chapters, int key, bool graphOn)
         {
             foreach (Transform c in panel) Destroy(c.gameObject);
             chapterButtons.Clear();
@@ -124,9 +126,15 @@ namespace Why.Xr
             replayCaption = null;
             builtChapters = chapters.Count;
             builtPresent = key;
+            builtGraph = graphOn;
 
             float y = -Pad;
-            TextMeshProUGUI title = UiFactory.Text(panel, "Title", GraphScene.IsEconomy ? "The economy" : key != 0 ? "The present" : "Why: the universe", 26f,
+            string header = GraphScene.IsEconomy ? "The economy"
+                : GraphScene.IsPersonal ? "Your life"
+                : key != 0 ? "The present"
+                : graphOn ? "Graph of causes"
+                : "Why: the universe";
+            TextMeshProUGUI title = UiFactory.Text(panel, "Title", header, 26f,
                 GraphStyle.Text, TextAlignmentOptions.Left, FontStyles.Bold);
             title.rectTransform.Place(new Vector2(0, 1), new Vector2(0, 1), new Vector2(Pad, y), new Vector2(Width - 2 * Pad, 34));
             y -= 34;
@@ -136,8 +144,23 @@ namespace Why.Xr
 
             if (key != 0) y = present.Build(panel, y + 32, Pad, Width) - 6;
 
+            // Personal scene views (hands-only navigation across all 4 life pictures)
+            if (GraphScene.IsPersonal)
+            {
+                (string id, string label)[] pviews = { ("overview", "Ways ahead"), ("narrow", "Narrow places"), ("came", "How you came here"), ("before", "Earlier drawing") };
+                float pw = (Width - 2 * Pad - 10) / 2f;
+                for (int i = 0; i < pviews.Length; i++)
+                {
+                    string pid = pviews[i].id;
+                    Vector2 at = new Vector2(Pad + (i % 2) * (pw + 10), y - (i / 2) * 56);
+                    Button b = UiFactory.Button(panel, "Personal " + pid, pviews[i].label, 17f, () => root.Focus(pid));
+                    ((RectTransform)b.transform).Place(new Vector2(0, 1), new Vector2(0, 1), at, new Vector2(pw, 48));
+                }
+                y -= 2 * 56 + 8;
+            }
+
             // transport
-            if (director != null && key == 0)
+            if (director != null && key == 0 && !GraphScene.IsPersonal)
             {
                 float bw = (Width - 2 * Pad - 3 * 10) / 4f;
                 string[] ids = { "back", "play", "next", "stop" };
@@ -159,18 +182,54 @@ namespace Why.Xr
 
             // chapters
             float cw = (Width - 2 * Pad) / Columns;
-            int shown = key != 0 ? 0 : chapters.Count;
+            int shown = key != 0 || GraphScene.IsPersonal ? 0 : chapters.Count;
             for (int i = 0; i < shown; i++)
             {
                 TourChapter c = chapters[i];
                 int first = c.FirstStep;
                 Vector2 at = new Vector2(Pad + i % Columns * cw, y - i / Columns * IconCell);
-                IconButton(panel, c.PresetId, () => director.PlayFrom(first), at, new Vector2(cw - 6, IconCell - 6),
+                IconButton(panel, c.PresetId, () => { if (CauseGraph.CgState.On) CauseGraph.CgState.Go(CauseGraph.CgState.Clock); director.PlayFrom(first); }, at, new Vector2(cw - 6, IconCell - 6),
                     ChapterIcons.Tint(c.PresetId), c.Title, out Image ring);
                 chapterButtons.Add((ring, c.PresetId));
             }
 
             if (shown > 0) y -= (shown + Columns - 1) / Columns * IconCell + 8;
+
+            // Hands-only quick navigation row in Why scene: Graph of Causes, The rules, Economy, Your life
+            if (GraphScene.Current == GraphScene.Why && key == 0)
+            {
+                (string label, System.Action act)[] nav =
+                {
+                    (graphOn ? "Back to clock" : "Cause graph", () =>
+                    {
+                        if (director != null && director.TourRunning) director.ExitTour();
+                        if (!CauseGraph.CgState.On)
+                        {
+                            if (root.CurrentPreset == null || root.CurrentPreset.Id != "overview") root.Focus("overview", 0.5f);
+                            CauseGraph.CgState.Go(CauseGraph.CgState.Graph);
+                        }
+                        else
+                        {
+                            CauseGraph.CgState.Go(CauseGraph.CgState.Clock);
+                        }
+                    }),
+                    ("The rules", () =>
+                    {
+                        if (director != null && director.TourRunning) director.ExitTour();
+                        if (CauseGraph.CgState.On) CauseGraph.CgState.Go(CauseGraph.CgState.Clock);
+                        root.Focus(Laws.RootsFrame.View);
+                    }),
+                    ("Economy", () => GraphRoot.OpenScene(GraphScene.Economy)),
+                    ("Your life", () => GraphRoot.OpenScene(GraphScene.Personal)),
+                };
+                float nw = (Width - 2 * Pad - 10 * (nav.Length - 1)) / nav.Length;
+                for (int i = 0; i < nav.Length; i++)
+                {
+                    Button b = UiFactory.Button(panel, "Nav " + nav[i].label, nav[i].label, 16f, nav[i].act);
+                    ((RectTransform)b.transform).Place(new Vector2(0, 1), new Vector2(0, 1), new Vector2(Pad + i * (nw + 10), y), new Vector2(nw, 48));
+                }
+                y -= 48 + 10;
+            }
 
             // the present and back, the economy's replay, recenter
             int cells = GraphScene.IsEconomy ? 3 : 2;
@@ -178,7 +237,7 @@ namespace Why.Xr
             // from the present the same place leads back to the clock
             System.Action other = key != 0 ? () => root.Focus("overview") : (System.Action)GraphRoot.OpenOtherScene;
             IconButton(panel, "scene", other, new Vector2(Pad, y), new Vector2(cell, 56), Color.white,
-                GraphScene.IsEconomy ? "The universe" : key != 0 ? "Back to the clock" : "The present", out _);
+                GraphScene.IsEconomy || GraphScene.IsPersonal ? "The universe" : key != 0 ? "Back to the clock" : "The present", out _);
             if (GraphScene.IsEconomy)
             {
                 replayIcon = IconButton(panel, "replay", () => Economy.EconomyReplay.Toggle(), new Vector2(Pad + cell + 10, y),

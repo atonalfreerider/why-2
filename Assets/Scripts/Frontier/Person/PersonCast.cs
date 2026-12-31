@@ -197,16 +197,33 @@ namespace Why.Frontier
             float a = Two[0].Self != null ? PersonLaw.Breadth(Two[0].Self.Flows) : 0, b = Two[1].Self != null ? PersonLaw.Breadth(Two[1].Self.Flows) : 0, all = a + 0.45f + b;
             Ease(ref Two[0].Shift, new Vector3(-all / 2 + a / 2, 0, -0.7f) * two, dt);
             Ease(ref Two[1].Shift, new Vector3(all / 2 - b / 2, 0, -0.7f * two), dt);
+            bool clean = PersonDrivesLayer.CleanMode;
             for (int i = 0; i < 2; i++) Body(Two[i], i, dt);
-            Moat.Tick(this, dt);
-                        Children(dt);
-            Others(dt);
-            Outputs(dt);
-            made.Tick(this, dt);
-            for (int i = 0; i < 2; i++) Two[i].Up.Write();
-            child.Write();
-            Air();
-            PersonSeen.Now?.Draw(this);
+            if (clean)
+            {
+                Moat.Clear();
+                child.Shown = false;
+                for (int i = 0; i < Payers; i++) { payers[i].Shown = false; payers[i].Write(); }
+                for (int i = 0; i < Waiting; i++) { waiting[i].Shown = false; waiting[i].Write(); }
+                for (int i = 0; i < Working; i++) { working[i].Shown = false; working[i].Write(); }
+                for (int i = 0; i < 2; i++) wheels[i].Stand(default, 0, 0, null, null);
+                PersonDrivesLayer.Now?.LightHead(this, Two[0]);
+                for (int i = 0; i < 2; i++) Two[i].Up.Write();
+                child.Write();
+            }
+            else
+            {
+                Moat.Tick(this, dt);
+                Children(dt);
+                Others(dt);
+                Outputs(dt);
+                made.Tick(this, dt);
+                PersonDrivesLayer.Now?.LightHead(this, Two[0]);
+                for (int i = 0; i < 2; i++) Two[i].Up.Write();
+                child.Write();
+                Air();
+                PersonSeen.Now?.Draw(this);
+            }
             // before the chart of all work nothing of the stage is left
             if (PersonChooser.Shown > 0.98f) lights = 0;
             PersonChooser.Now?.Draw(this);
@@ -269,8 +286,8 @@ namespace Why.Frontier
             up.Place = o.Shift + new Vector3(0, PersonRiver.MindHigh, 0);
             up.Yaw = 0;
             Vector2 r = PersonLaw.Heart(o.Keeps, PersonState.Net.GoldFrom);
-            up.Pool = r.x;
-            up.Inner = PersonRoot.Came(2.5f, 3.2f);
+            up.Pool = PersonDrivesLayer.CleanMode ? 0f : r.x;
+            up.Inner = PersonDrivesLayer.CleanMode ? 0f : PersonRoot.Came(2.5f, 3.2f);
             up.Asleep = Mathf.SmoothStep(0, 1, o.Asleep);
             up.Here = there;
             up.Light = PersonRoot.Ground;

@@ -131,6 +131,15 @@ namespace Why.Frontier
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
             if (Now == null || PersonCast.Now == null || !PersonRoot.Stage.gameObject.activeSelf) return;
+            if (PersonDrivesLayer.CleanMode)
+            {
+                for (int k = 0; k < gold.Length; k++) gold[k].Show(false);
+                for (int k = 0; k < sky.Length; k++) sky[k].Show(false);
+                post.Show(false);
+                wear.Show(false);
+                haze.Show(false);
+                return;
+            }
             float dt = GraphTime.Delta, yaw = rig.Pose.Yaw * Mathf.Deg2Rad;
             for (int i = 0; i < 2; i++) Ring(i, PersonCast.Now.Two[i], new Vector2(Mathf.Cos(yaw), -Mathf.Sin(yaw)), dt);
             Posts();

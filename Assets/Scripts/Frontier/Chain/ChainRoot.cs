@@ -262,7 +262,7 @@ namespace Why.Frontier
             Shown = Assembling ? FrontierRoot.Open * Mathf.Lerp(0.95f, 1f, Assemble)
                 : Passage.HoldsTree ? 1 : FrontierRoot.Open * Mathf.Min(FrontierMode.Shown(Mode.Why), Passage.TreeMost);
             if (Back <= 0) Transform.localPosition = Place + Vector3.down * (Passage.Sunk * (Height + 4));
-            bool on = Shown > 0.002f && !Aside;
+            bool on = Shown > 0.002f && !Aside && !(PersonDrivesLayer.CleanMode && PersonRoot.Open > 0.01f);
             if (Transform.gameObject.activeSelf != on) Transform.gameObject.SetActive(on);
             if (Shape() && FrontierMode.Now == Mode.Why && FrontierRoot.Here && Back <= 0) rig.FlyTo(Opening(), 0.8f);
             Focus = ToChain(rig.Pose.Target);

@@ -216,7 +216,11 @@ namespace Why.Frontier
             if (pick != null && pick.Kind == PersonState.Kind)
             {
                 // looked up on the map: they have no place there
-                if (FrontierMode.Now != Mode.Why) FrontierMode.Now = Mode.Why;
+                if (FrontierMode.Now != Mode.Why)
+                {
+                    if (PersonDrivesLayer.CleanMode) FrontierMode.Set(Mode.Why, 1.35f);
+                    else FrontierMode.Now = Mode.Why;
+                }
                 if (pick.Data is PersonSelf s) PersonState.Open(s);
                 else if (pick.Data is PersonNet.Work w && (PersonState.Self?.Work != w || PersonState.Self.Own != null)) PersonState.Open(w);
             }
@@ -343,8 +347,8 @@ namespace Why.Frontier
                 ChainScene.Begin(Scene.None);
                 bool again = Leaving && Open > 0.02f;
                 Leaving = false;
-                // coming from the lands the Tree itself is there first
-                Since = again ? leftAt : Passage.Returns ? 1.1f : FrontierMode.Shown(Mode.Why) < 0.6f ? -2.2f : 0;
+                // coming from the lands the Tree itself is there first (in CleanMode, dive directly onto the single actor)
+                Since = PersonDrivesLayer.CleanMode ? 1.50f : again ? leftAt : Passage.Returns ? 1.1f : FrontierMode.Shown(Mode.Why) < 0.6f ? -2.2f : 0;
                 door = FrontierState.Lens = Lens.People;
                 turn = tilt = nudge = Near = nearTo = climb = climbBy = 0;
                 climbTo = 0;
@@ -487,6 +491,13 @@ namespace Why.Frontier
         /// <summary>The view asked for: the door, how near, and what a hand has turned.</summary>
         static Look Wanted()
         {
+            if (PersonDrivesLayer.CleanMode)
+            {
+                if (door == Lens.Future)
+                    return new Look(-0.08f, 0.44f, 1.18f, (Upright ? 6.6f : 3.9f) * Longer, 22f, -114f + turn);
+                return new Look(0f, 0.58f, PersonDrivesLayer.FocusZ, PersonDrivesLayer.FocusDist * (Upright ? 1f : 0.68f) * Longer, PersonDrivesLayer.FocusPitch + tilt, PersonDrivesLayer.FocusYaw + turn);
+            }
+
             Look[] of = Upright ? tall : wide;
             Look l;
             if (PersonState.Beside != null)
@@ -839,8 +850,8 @@ namespace Why.Frontier
             Vector3 foot = Vector3.Lerp(round * Foot, Quaternion.Euler(0, swung + (Upright ? tall : wide)[6].Yaw, 0) * new Vector3(middle - 3.5f, -1.05f, 14.2f), Mathf.SmoothStep(0, 1, Two));
             foot.y -= lowered;
             float k = Stage.localScale.x, size = Behind * k;
-            float quiet = At(0.50f, 0.36f, 0.26f, 0, Upright ? 0.50f : 0.62f) * (1 - PersonChooser.Shown);
-            bright = Mathf.Lerp(bright, !open || Since < 0.8f ? 1 : Since < 1.7f ? 0.30f : quiet, 1 - Mathf.Exp(-5 * dt));
+            float quiet = PersonDrivesLayer.CleanMode ? 0f : At(0.50f, 0.36f, 0.26f, 0, Upright ? 0.50f : 0.62f) * (1 - PersonChooser.Shown);
+            bright = PersonDrivesLayer.CleanMode ? 0f : Mathf.Lerp(bright, !open || Since < 0.8f ? 1 : Since < 1.7f ? 0.30f : quiet, 1 - Mathf.Exp(-5 * dt));
             Vector3 stands = Stage.localPosition + foot * k;
             ChainRoot.Behind(stands, size, looks, much, bright);
             if (much >= 1) return;

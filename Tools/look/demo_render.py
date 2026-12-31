@@ -91,19 +91,21 @@ SCRIPTS = [
     },
     {
         "id": "04-individual-mobility-and-agents",
-        "title": "Part 4 — The Individual Actor in an Agentic World",
+        "title": "Part 4 — The Individual Actor, Five Fears, Five Desires & Probability Field",
         "narration": (
-            "So where does one person stand inside this vast economic river? "
-            "Zoom down to a single actor. Every dollar of their work runs through one mind, "
-            "pushed forward by fear of scarcity and desire for security, belonging, and status. "
-            "Now watch what happens when that individual deploys autonomous agentic helpers. "
-            "One agent scans markets and compares offers. Another bargains. "
-            "A third pauses at your brow for human approval before spending a cent, while another builds deliverables with you. "
-            "Open the future lens and we simulate eight hundred branching life trajectories across the topology. "
-            "Trading raw hours keeps most paths flat. "
-            "But position yourself in a real economic stream and build scalable intelligence that works while you sleep, "
-            "and the probability distribution bends upward. "
-            "In a world ruled by intelligence and agents, understanding causality is how you climb the ladder."
+            "Step back from the dependency tree, and descend smoothly onto the living economic topology beneath it. "
+            "Dive down through the golden peaks of the global economy, all the way to one individual actor. "
+            "Strip away the noise, and human decision-making reduces to two opposing rivers. "
+            "Behind the actor, five primal fears—scarcity, illness, ostracism, harm, and no lineage—"
+            "drive straight into the rear base of the skull, pushing directly on the limbic brain. "
+            "In front, the frontal cortex lights up, sending five primal desires extending outward: "
+            "mastery, love and family, status and belonging, pleasure, and shelter and wealth. "
+            "Fear pushes from behind; desire pulls from ahead. "
+            "Now project those forces forward into the probability field directly in front of the actor: "
+            "eight hundred branching life paths across twenty years. "
+            "Trading raw hours keeps most trajectories flat. "
+            "Position yourself in a high-leverage stream amplified by agentic intelligence, "
+            "and the probability distribution bends upward."
         ),
     },
 ]
@@ -230,19 +232,19 @@ def build_film_lists(durations, only=None):
     ]) + "\n", encoding="utf-8")
     paths.append((p3, t3))
 
-    # Video 4: Individual Actor, Agentic Helpers & Upward Mobility
+    # Video 4 (Pass 3): Tree View -> Topology View -> Dive to ONE clean actor -> 5 Fear forces (rear skull base -> limbic brain) -> 5 Desire forces (frontal cortex -> outward) -> Probability Field in front of the actor
     t4 = round(durations["04-individual-mobility-and-agents"] + 1.6, 2)
-    d = scale_segs([10.0, 12.0, 12.0, 13.0, 13.0], t4)
+    d = scale_segs([6.4, 7.2, 15.0, 13.4, 18.0], t4)
     p4 = lists_dir / "04-individual-mobility-and-agents.txt"
     p4.write_text("\n".join([
         "@1080x1920",
         "set view=frontier wait=1",
-        "set2 mode=why wait=6",
-        f"s0 film={d[0]} cue=0.4:fly=4.0,closer:0.86 cue=4.6:person=school-teacher",
-        f"s1 film={d[1]} cue=0.3:agents=1 cue=0.3:hands=0.45 cue=2.0:errand=find cue=6.5:errand=bargain",
-        f"s2 film={d[2]} cue=0.2:errand=pay cue=6.0:errand=make",
-        f"s3 film={d[3]} cue=0.2:errand=0 cue=0.5:door=future",
-        f"s4 film={d[4]} cue=0.5:output=made-once",
+        "set2 mode=why wait=3.5",
+        f"s0 film={d[0]} cue=0.8:modefly=where,{max(3.6, d[0]-1.2):.2f}",
+        f"s1 film={d[1]} cue=0.2:fly=4.0,x:-1.85,y:0.25,z:0.15,yaw:-14,pitch:32,dist:2.2 cue=4.4:drivesclean=1 cue=4.4:drivesfocus=-0.10,4.55,-98,9 cue=4.5:person=school-teacher",
+        f"s2 film={d[2]} cue=0.8:fearfly=1,3.2 cue=1.0:drivesfocus=-0.16,4.35,-96,8",
+        f"s3 film={d[3]} cue=0.5:desirefly=1,3.2 cue=0.6:drivesfocus=0.02,4.85,-98,9",
+        f"s4 film={d[4]} cue=0.4:door=future cue={max(6.5, d[4]*0.48):.2f}:output=made-once",
     ]) + "\n", encoding="utf-8")
     paths.append((p4, t4))
 

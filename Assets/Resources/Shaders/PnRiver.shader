@@ -224,6 +224,15 @@ Shader "Why/PnRiver"
                     float run = frac(t * lerp(1.6, 2.6, chance) - PnRun(lerp(0.16, 0.24, frac(chance * 7))) + chance * 5);
                     light = (0.12 + 0.88 * smoothstep(0.08, 0.62, t)) * (1 - smoothstep(0.95, 1, t)) * (0.075 + 0.30 * pow(run, 9)) * lerp(0.5, 1.4, frac(chance * 13));
                 }
+                else if (i.light.y > 1.5)
+                {
+                    // Smooth fluid river current (C-infinity sinusoidal flow, zero sawtooth banding)
+                    float phase = t * 14.0 - PnRun(0.75) * 6.2831853 + chance * 6.2831853;
+                    float wave = 0.5 + 0.5 * sin(phase);
+                    float shimmer = 0.5 + 0.5 * sin(phase * 1.9 - 1.3);
+                    float ends = smoothstep(0.0, 0.07, t) * (1.0 - smoothstep(0.93, 1.0, t));
+                    light = (0.26 + 0.52 * pow(wave, 3.0) + 0.24 * pow(shimmer, 5.0)) * ends;
+                }
                 else
                 {
                     float run = frac(t * 3 - PnRun(0.33) + chance);

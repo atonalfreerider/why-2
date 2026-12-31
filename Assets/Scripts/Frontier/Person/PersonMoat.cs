@@ -75,6 +75,13 @@ namespace Why.Frontier
         /// <summary>The colour of the strongest protection.</summary>
         public Color Strongest(int who) => rim[who];
 
+        /// <summary>Clears all moat rings immediately (used when CleanMode strips peripheral clutter).</summary>
+        public void Clear()
+        {
+            rings.Clear();
+            rings.Draw();
+        }
+
         /// <summary>As many rings as the years are said (<see cref="ChainMoatWords.Rows"/>).</summary>
         static float RowsOf(float years) => years < 0.9f ? 0.5f : years < 1.35f ? 1 : years < 1.75f ? 1.5f : Mathf.Min(MostYears, Mathf.Round(years));
 

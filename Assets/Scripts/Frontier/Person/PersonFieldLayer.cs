@@ -403,7 +403,7 @@ namespace Why.Frontier
             f.Unfold = Mathf.MoveTowards(f.Unfold, PersonRoot.Door(Lens.Future) > 0.35f ? 1 : 0.62f, dt / 1.9f);
             // of two each has them only where one asks what may come: anywhere else it would be a crowd
             float two = Mathf.SmoothStep(0, 1, PersonRoot.Two), ahead = PersonRoot.Door(Lens.Future), soft = PersonState.Choosing ? 0.1f : 1, there = which == 0 ? 1 : o.There;
-            float much = Mathf.Lerp(PersonRoot.At(0.46f, 0.26f, 0.0f, 0.06f, 1.0f), ahead, two) * there * soft, open = PersonRoot.Came(3.1f, 5.2f) * 1.16f;
+            float much = (PersonDrivesLayer.CleanMode ? ahead : Mathf.Lerp(PersonRoot.At(0.46f, 0.26f, 0.0f, 0.06f, 1.0f), ahead, two)) * there * soft, open = PersonDrivesLayer.CleanMode ? 1.16f * ahead : PersonRoot.Came(3.1f, 5.2f) * 1.16f;
             // of whoever owns the firm there are none before one asks: there is enough to look at
             if (o.Self.Work.id == "giant-founder") much *= f.Unfold;
             float lean = 0;
@@ -614,7 +614,7 @@ namespace Why.Frontier
             }
 
             Field f = fields[0];
-            on &= f.Version > 0 && f.Of == PersonState.Self && FrontierState.Lens == Lens.Future && PersonRoot.Since > 4.6f && PersonRoot.Door(Lens.Future) > 0.6f;
+            on &= f.Version > 0 && f.Of == PersonState.Self && FrontierState.Lens == Lens.Future && (PersonDrivesLayer.CleanMode || PersonRoot.Since > 4.6f) && PersonRoot.Door(Lens.Future) > 0.6f;
             if (saidFor != f.Version && f.Version > 0)
             {
                 saidFor = f.Version;

@@ -237,7 +237,7 @@ namespace Why.Frontier
             {
                 PersonRiver r = i == 0 ? Own : Other;
                 PersonCast.One o = PersonCast.Now.Two[i];
-                bool on = o.Self != null && o.There > 0.001f;
+                bool on = !PersonDrivesLayer.CleanMode && o.Self != null && o.There > 0.001f;
                 r.Shown = on;
                 if (!on)
                 {

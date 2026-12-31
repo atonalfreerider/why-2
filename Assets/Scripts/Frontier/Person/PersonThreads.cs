@@ -15,7 +15,7 @@ namespace Why.Frontier
 
         public static PersonThreads Now { get; private set; }
 
-        const int Ways = 48, Rows = 6, Pieces = 44;
+        const int Ways = 64, Rows = 6, Pieces = 44;
 
         /// <summary>What explains how far somebody gets, from top to bottom: its part of 96, and what it is made of.</summary>
         static readonly (string name, int part, int tier)[] made = { ("luck", 27, 2), ("schooling", 8, 2), ("genes", 24, 1), ("parents", 10, 0), ("birthplace", 27, 0) };
@@ -212,10 +212,10 @@ namespace Why.Frontier
         }
 
         /// <summary>One more way for this frame, bent by its two middle places: money that runs along it from the first to the last. upto: how far it has come, 0 to 1.</summary>
-        public void Way(Vector3 a, Vector3 b, Vector3 c, Vector3 d, Color colour, float light, float thick, float chance, float upto = 1.1f)
+        public void Way(Vector3 a, Vector3 b, Vector3 c, Vector3 d, Color colour, float light, float thick, float chance, float upto = 1.1f, float kind = 1f)
         {
             if (ways >= Ways || light <= 0.002f) return;
-            Set(ways++, a, b, c, d, colour, light, thick, 1, chance, upto);
+            Set(ways++, a, b, c, d, colour, light, thick, kind, chance, upto);
         }
 
         void Set(int i, Vector3 a, Vector3 b, Vector3 c, Vector3 d, Color colour, float light, float thick, float kind, float chance, float upto)
@@ -259,7 +259,7 @@ namespace Why.Frontier
             if (whose != PersonState.Self) (asked, whose) = (false, PersonState.Self);
             shown = Mathf.MoveTowards(shown, asked ? 1 : 0, GraphTime.Delta / 1.2f);
             // there from the first, quiet; where one looks elsewhere they step back
-            float on = o.Self == null || !o.Self.Work.Person ? 0 : o.There * PersonRoot.Came(2.2f, 3.4f) * PersonRoot.At(1, 0.35f, 0.25f, 0.2f, 0.6f) * (1 - 0.5f * Mathf.SmoothStep(0, 1, o.Asleep))
+            float on = o.Self == null || !o.Self.Work.Person || PersonDrivesLayer.CleanMode ? 0 : o.There * PersonRoot.Came(2.2f, 3.4f) * PersonRoot.At(1, 0.35f, 0.25f, 0.2f, 0.6f) * (1 - 0.5f * Mathf.SmoothStep(0, 1, o.Asleep))
                 * (1 - PersonRoot.Two) * PersonRoot.Ground * PersonRoot.Show.x;
             Shows = on * shown;
             if (roots.gameObject.activeSelf != on > 0.01f) roots.gameObject.SetActive(on > 0.01f);

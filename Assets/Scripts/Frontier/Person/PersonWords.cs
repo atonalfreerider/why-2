@@ -283,6 +283,7 @@ namespace Why.Frontier
 
         static string Sentence()
         {
+            if (PersonDrivesLayer.CleanMode) return PersonDrivesLayer.CleanSentence();
             PersonSelf s = PersonState.Self;
             if (s == null) return First;
             if (PersonState.Choosing) return PersonState.ChoosingBeside ? Whom : Choose;
@@ -303,6 +304,10 @@ namespace Why.Frontier
 
         static string LightIs()
         {
+            if (PersonDrivesLayer.CleanMode)
+                return FrontierState.Lens == Lens.Future
+                    ? "800 simulated life paths — breadth shows probability"
+                    : "5 fears into limbic brain · 5 desires from frontal cortex";
             if (PersonState.Choosing) return "The light is what stays in a year";
             if (rootsNamed) return "The thicker a root, the more it explains.";
             // at the first glance of a share the picture is the crown, and the line says how to read it
@@ -1224,6 +1229,29 @@ namespace Why.Frontier
                 saidTall = tall;
                 Write(s, tall);
                 Places(s);
+            }
+
+            if (PersonDrivesLayer.CleanMode)
+            {
+                dirty = false;
+                for (int i = 0; i < hair.Length; i++) Hair(i, default, default, 0);
+                foreach (LabelSpec l in all)
+                {
+                    if (!l.Hidden) { l.Hidden = true; dirty = true; }
+                }
+                if (FrontierState.Lens == Lens.Future && field != null)
+                {
+                    for (int i = 0; i < 3; i++)
+                    {
+                        Side(years[i], tall ? TextAlignmentOptions.Center : TextAlignmentOptions.Left);
+                        Vector3 ends = field.YearEnd(0, i);
+                        bool fits = true;
+                        if (tall) ends = Year(i, ends, out fits);
+                        Put(years[i], fits, YearText[i], ends, tall ? Vector2.zero : new Vector2(2, -4));
+                    }
+                }
+                if (dirty) labels.MarkDirty();
+                return;
             }
 
             dirty = false;

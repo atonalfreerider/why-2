@@ -1,374 +1,328 @@
 # why
 
-A causality graph that starts at the Big Bang and ends at the present moment. It is built to show,
-cleanly and at every scale, how each thing that happened made the next one possible, by which rule, and to use that to
-say what may come next: every forecast can be turned back and tested on what really happened.
+A causality graph that starts at the Big Bang and ends at the present moment. It is built to show, cleanly and at every scale, how each layer of reality made the next possible—from fundamental physics and chemistry, through the biosphere and human civilization, into today's global economy, firms, states, individual actors, and autonomous AI swarms—by which empirical law, and to use that causal structure to forecast what may come next. Every forecast can be turned backward in time and tested against what actually happened.
 
-![Everything: the clock of deep time, the tree of life and the human branch](Docs/images/overview.jpg)
+![Everything: the clock of deep time, the tree of life, and the human branch](Docs/images/overview.jpg)
 
-## Reading the graph
+---
 
-| | |
+## Contents
+
+1. [Reading the Graph](#reading-the-graph)
+2. [Scene 1 — Deep Time & History (`Why.unity`)](#scene-1--deep-time--history-whyunity)
+   - [The Rules (E8 & 291 Empirical Laws)](#the-rules-e8--291-empirical-laws)
+   - [Red — Matter & Cosmos](#red--matter--cosmos)
+   - [Green — Biosphere & Evolution](#green--biosphere--evolution)
+   - [Blue — Human Civilization, Lifelines & Footprint](#blue--human-civilization-lifelines--footprint)
+3. [What Rests on What — The 3D Graph of Causes (`K`)](#what-rests-on-what--the-3d-graph-of-causes-k)
+4. [The Present (`0` / `Tab`) — Why, Where & What Next](#the-present-0--tab--why-where--what-next)
+   - [Why: The Dependency Tree & One Actor](#why-the-dependency-tree--one-actor)
+   - [Where: True Earth Globe & Economic Power Cartogram](#where-true-earth-globe--economic-power-cartogram)
+   - [What Next: Backtested Forecasts & Accountability](#what-next-backtested-forecasts--accountability)
+5. [Scene 2 — The American Economy (`Economy.unity`, All 26 Views)](#scene-2--the-american-economy-economyunity-all-26-views)
+6. [Scene 3 — Your Life (`Personal.unity`)](#scene-3--your-life-personalunity)
+7. [Controls](#controls)
+8. [Narration & Vertical Product Demo Pipeline](#narration--vertical-product-demo-pipeline)
+9. [Meta Quest (Hand-Tracked XR)](#meta-quest-hand-tracked-xr)
+10. [Project Architecture, Testing & Tooling](#project-architecture-testing--tooling)
+11. [Sources](#sources)
+
+---
+
+## Reading the Graph
+
+| Dimension | Meaning |
 | --- | --- |
-| **Path** | Time runs clockwise. From the Big Bang at 6 o'clock the path circles a super-logarithmic clock of deep time (`Ft(t) = t^(t^(-1.4 - 2.39t))`): stars and the Sun, Earth, life near 10 o'clock. At 3 o'clock, 5,000 years ago, it stops being a clock: human history leaves the circle on a straight branch with near-linear time, ending at the present moment. |
-| **Color** | Used for the three levels of the universe: **red** = all matter, **green** = all life, **blue** = humans and what they know. The economy keeps them for what a thing is made of: goods on their way, the plates of the Tree, what lies open. **Gold** is kept for great wealth, and on the map for the most watched and the most powerful. Everything else is neutral grey. |
-| **Height** | The same hierarchy: matter at the bottom, life above it, humans on top. Human lifelines rise and fall with modeled social market value. |
-| **Radius** | How far from us. The inner track is our own line: the matter that became the Sun, the Earth, the first cells ... great apes, civilizations. Outward lies what is not our way: in the red part space itself, a blade for every thousandfold size; in the green the branches of life that split off; in the blue the other peoples. |
-| **Glow** | Attention: our lineage, famous figures, and whatever the guide is pointing at. |
+| **Path** | Time runs clockwise. From the Big Bang at 6 o'clock the path circles a super-logarithmic clock of deep time (`Ft(t) = t^(t^(-1.4 - 2.39t))`): stars and the Sun, Earth, and life near 10 o'clock. At 3 o'clock (5,000 years ago) it leaves the circle onto a straight near-linear human branch ending at the present moment. |
+| **Color** | The three tiers of the universe: **red** = physical matter, **green** = biosphere & life, **blue** = human minds, civilization, and knowledge. In the present economy they encode what work acts upon (matter, life, knowledge). **Gold** marks extraordinary wealth, excess profit, and the most watched or powerful actors. Everything else stays neutral grey. |
+| **Height** | The same hierarchy: matter at the bottom, life above it, humans on top. Individual human lifelines rise and fall with modeled social market value. |
+| **Radius** | Distance from our lineage. The inner track is our own line—the matter that became the Sun, Earth, first cells, vertebrates, primates, and civilizations. Outward lies everything else: in red, space itself (one blade per thousandfold scale); in green, diverging branches of life; in blue, competing peoples arranged west to east. |
+| **Glow** | Attention: our direct lineage, famous figures, active laws, and narration-cued highlights. |
 
-**The rules.** There was no before. In its place stands, under the Big Bang, one white drawing: E8, 240 points in eight dimensions, each joined to its 56
-nearest. Out of it grow five branches, one for each question (*What stays the same? What is the best way? What is likely? What
-grows? What reaches what?*), along them the equations of fifteen kinds, and on their twigs those of **270 laws**, from the light cone
-to the odds that a firm is still there in ten years, as many as there is room for ("+18 more ›" leads to the rest). Every one has its formula and a function that runs, and all but four a number
-somebody measured, so that the card says how far off the law is ("It says 33,000. Measured 49,000. 33 in 100 too low."). The whiter an
-equation, the better it is proven; the ten that failed are the darkest. Nobody knows whether nature is built on E8: here it stands for all rules. Where the chain of causes runs along the clock, the formula of the law that brought a turning point about stands beside it. The first minutes, the ages of
-people and 41 stops of the guided tour carry the law at work there too, one press from its card. And in every view one quiet line says how many rules are at work there. On 162 of the cards one number can be turned (the mass of a star, the price of a
-loan, how many share a wall): the curve answers at once. The book itself: [Tools/laws](Tools/laws/README.md); what it
-adds up to: [THEORY-4.md](Docs/theory/THEORY-4.md).
+---
 
-![The rules: E8, five questions, fifteen kinds of equation, 270 laws](Docs/images/rules.jpg)
+## Scene 1 — Deep Time & History (`Why.unity`)
 
-**Red - matter.** Space is the wheel of a compressor. Ten blades leave our own line, and **each is a
-thousand times wider than the next**: everything we can see, our supercluster, the Milky Way, the stars around us, the cloud the
-Sun came from, where the rocky planets are, the Sun, a large country, a village, you. A blade leaves the line where the line has its
-size: there our own matter still filled so much space. It runs with the line at first, close outside it, then its way turns over and it
-bends outward and back, ever faster: what is far falls behind, for its light left long ago. No two blades ever cross, and none reaches
-back before the Big Bang. Every blade is a folded wall that hangs from its rim and goes on downward without an end; its light fades, and
-after a hundred units nothing of it is seen. The grid between two blades counts the way from one to the next: two thinner lines, at ten
-and at a hundred times, and at the tips the powers of ten. The inner line itself is our own matter, one thread of cut plates from the Big Bang to the cloud, the Sun, the
-Earth and us. The things we came out of float over the blades, and from each a thin grey line leads to the moment on the thread when
-our own matter was that. Point at a blade, a name, an icon or its line and it says how wide it is; click it and the camera flies there
-(on a phone the first tap opens its card, and "Go there" flies);
-the probe (G) reads real numbers anywhere over the blades. The blades dissolve before the human branch.
+`Why.unity` renders all **18 deep-time and historical views**, the **Book of Laws**, the **3D Graph of Causes**, the **Present Frontier**, the **67-stop guided tour**, and a **9:16 vertical mode**.
 
-**Green - life.** The TimeTree of Life (1610 families) drawn as an expanding set of roots. Branches are
-ordered by food chain with the top predator on the inside track, so the innermost root is the one that
-leads to us: our direct ancestors glow, everything else stays dim, and the red layer recedes in the
-life views. Life dissolves before the human branch; only our lineage rises into it (Homo sapiens,
-300,000 years ago).
+### The Rules (E8 & 291 Empirical Laws)
 
-**Calories flow upward.** The food-chain order is also drawn as what it means: every level lives on the
-calories of the level beneath it. At three moments - the Devonian seas, the age of dinosaurs and the Miocene
-grasslands - a pyramid of cut slabs stands on the tree: plants below, plant eaters on them, hunters on top, each
-step a tenth of the one it lives on in volume, because only roughly 10% of the energy passes a step: of ten shards of
-light one climbs, nine leave as heat. While the tour speaks of them the steps carry the names of real families of that age (grasses, moths, swallows,
-falcons); each chain is checked against the data when the picture is built.
+There was no before. Under the Big Bang stands one white drawing: **E8**, 240 points in eight dimensions, each joined to its 56 nearest neighbors. Out of it grow **5 branches**, one for each fundamental question (*What stays the same? What is the best way? What is likely? What grows? What reaches what?*), along them **15 equation forms**, and on their twigs **291 laws across 18 eras**—spanning fundamental physics, physical and prebiotic chemistry, cellular evolution, ecology, neurobiology (`SRGAP2C`), evolutionary social dynamics (Dunbar's number `150`, gossip/exile, male reproductive skew), categorized cognitive biases and neurochemical storytelling circuits, market competition, and autonomous agent swarms.
 
-**Beneath the humans - domination.** Under the people lies the life they control - livestock and crops, in
-green, by the land it takes - and beneath that the matter they dig up - fuels, ores and minerals, in red, by the
-tonnes of a year. Each of the three bodies is drawn against its own size today, so the picture compares how they
-grew, not how much there is of each. Food rises from the green one to people, metal and stone from the red one.
+**287 laws** carry measured empirical checks (`28` laws, `151` rules, `97` models, `5` conjectures, and `10` failed hypotheses shown darkest), and **275** plot live interactive curves where parameters can be tuned directly on the card. Every view displays a quiet count of the laws active there. See [Tools/laws](Tools/laws/README.md) and [THEORY-4.md](Docs/theory/THEORY-4.md).
 
-**Blue - humans.** People are heads here, and nothing but heads: a face, and a mind that one sees through a vault of glass. The
-forebears stand in a row at one scale, each with a mind of its true size. Civilization streams from the *Histomap* (Sparks 1931) whose widths are relative
-power, continued to today with GDP shares. Inside each stream a gender-separated population curve holds
-individual lifelines (women inside, men outside) that rise and fall with social market value; each line
-stands for N people (shown on screen). West is at the foot of the branch and east at its top, and the ten states alive now stand at
-their ends. The whole human layer starts as a thread and explodes outward with population. Famous lives begin with a bright point
-and end in an ember, each named with its role and marked with the role's own shape of points; pointing at one shows its dates and
-lights who shaped whom, and a click follows that life from birth to death. The people panel (F) lists who was alive at any moment.
-The United States 1950 - now is simulated in detail from UN age pyramids with marriage, divorce, births and partner counts (the
-former `smv` project), and drawn as two bands, men and women, with one typical life in each marked at its peak. Today's most
-followed people (the social graph behind Unity-FDG) live as faint blue lines in their region's streams - the United States, East
-Asia (China and Japan), South Asia (India), Europe, and a band for the rest of the world - and arrive at the present in one bundle
-per region; from close by each opens into a cloud laid out by who follows whom.
+| ![The rules: E8, five questions, fifteen kinds of equation, 291 laws](Docs/images/rules.jpg) | ![A law and its card: formula, measured test, and tunable curve](Docs/images/law-card.jpg) |
+| --- | --- |
+| **The rules (`view=rules`).** E8, five questions, fifteen equation forms, and 291 empirical laws across 18 eras. | **A law and its card.** Interactive formula, empirical check against measurements, and matching law forms across tiers. |
 
-## What rests on what
+### Red — Matter & Cosmos
+
+Space is drawn as the wheel of a compressor. **Ten blades** leave our line, each **1,000× wider than the next**—from the observable universe (`10²⁷ m`) through our supercluster, the Milky Way, the solar nebula, the rocky planets, the Sun, Earth, a country, and a village down to one person (`1 m`). Our own matter travels along the inner white-hot thread from the Big Bang to today. Point at any blade, icon, or tie-line to read its scale; press **G** for the live distance/time scale probe.
+
+| ![Cosmos: Big Bang to the Sun](Docs/images/cosmos.jpg) | ![Stars: Galaxy, solar nebula, Sun](Docs/images/stars.jpg) | ![Early Earth: 4.6 to 3.5 billion years ago](Docs/images/earth.jpg) |
+| --- | --- | --- |
+| **Cosmos (`2`).** Ten logarithmic scale blades from the Big Bang to the Sun. | **Stars.** The Milky Way, collapsing solar nebula, and ignition of the Sun. | **Early Earth.** Accretion, the Theia Moon-forming impact, and the first oceans. |
+
+### Green — Biosphere & Evolution
+
+The **TimeTree of Life** (`1,610` families) unfolds as an expanding canopy of roots ordered by trophic food chain, with apex predators and our direct lineage glowing along the inner track. At three key epochs (Devonian seas, Mesozoic dinosaurs, Miocene grasslands), trophic pyramids visualize the **~10% caloric transfer rule** between levels. Mass-extinction views expand the end-Permian (**The Great Dying**) and end-Cretaceous (**The asteroid**) collapses and rebounds so species loss and ecological radiation are legible in detail.
+
+| ![Life: 4.2 billion years of evolution](Docs/images/life.jpg) | ![Complex life: the last billion years](Docs/images/complex-life.jpg) | ![The Great Dying: 300 to 170 Ma](Docs/images/great-dying.jpg) |
+| --- | --- | --- |
+| **Life (`3`).** 4.2 billion years of evolution from LUCA to primates, our ancestors glowing on the inside track. | **Complex life.** Multicellular radiation, Ediacaran to modern phyla across the last billion years. | **The Great Dying.** End-Permian collapse (300–170 Ma): the tree narrows with lost families, then rebounds. |
+
+| ![Mammals: the last 250 million years](Docs/images/mammals.jpg) | ![The asteroid: 100 to 30 Ma](Docs/images/asteroid.jpg) |
+| --- | --- |
+| **Mammals.** Last 250 million years from early synapsids through mammalian radiation. | **The asteroid.** The Chicxulub impact (66 Ma) narrowing the canopy and opening the age of mammals. |
+
+### Blue — Human Civilization, Lifelines & Footprint
+
+People are rendered as translucent-cranium heads whose brain volumes match fossil records across the hominin line. From *Homo sapiens* (`300,000` years ago), regional streams fan out **west to east** from the *Histomap* (Sparks 1931) continued through modern GDP shares, with **exponential population-size width scaling** flaring outward into the modern era. Inside the US band (`1950–now`), simulated gender-separated lifelines rise and fall with modeled social market value (`smv`); famous historical figures illuminate influence networks (`figure`); and regional Instagram fame clouds converge at **Lives today** (`8`). **Human footprint** (`9`) stacks the three tiers vertically: **8.3 billion people** above **livestock & crops** (biosphere biomass controlled) above **minerals & fuels** (physical Earth extracted).
+
+| ![Hominins: the last 9 million years](Docs/images/hominins.jpg) | ![Prehistory: 300,000 years of Homo sapiens](Docs/images/prehistory.jpg) | ![Civilizations: 3000 BCE to now](Docs/images/civilizations.jpg) |
+| --- | --- | --- |
+| **Hominins (`4`).** True brain-volume progression along our ancestral line. | **Prehistory.** Out-of-Africa dispersion and 300,000 years of *Homo sapiens* migrations. | **Civilizations (`5`).** West-to-east streams flaring exponentially with global population to today. |
+
+| ![Modern era: 1776 to now](Docs/images/modern.jpg) | ![Women and men: US 1950 to now](Docs/images/smv.jpg) | ![Lives today: where every line arrives](Docs/images/present.jpg) |
+| --- | --- | --- |
+| **Modern era (`6`).** 1776 to today by GDP power share, west to east. | **Women and men (`7`).** Simulated US cohorts (1950–now) with marriage, births, and social market value. | **Lives today (`8`).** Every regional stream converging into today's global population and fame clouds. |
+
+| ![Human footprint: People above Biosphere above Earth](Docs/images/footprint.jpg) | ![Following Isaac Newton](Docs/images/figure.jpg) | ![Guided tour](Docs/images/tour.jpg) |
+| --- | --- | --- |
+| **Human footprint (`9`).** Three-tier living stack: people on top, farmed biosphere in the middle, extracted minerals below. | **Following a figure (`F`).** Isaac Newton among contemporaries, highlighting who shaped whom. | **Guided tour (`T`).** 67 stops (63 voiced in John V4) with attention beacons from the Big Bang to today. |
+
+![Vertical 9:16 mode](Docs/images/vertical.jpg)
+
+*Vertical mode (`V`): every view, HUD, and tour card automatically re-lays out for 9:16 phone video (`1080×1920`).*
+
+---
+
+## What Rests on What — The 3D Graph of Causes (`K`)
 
 ![The graph of causes: every law stands on what it cannot do without](Docs/images/graph.jpg)
 
-The clock says *since when* a thing has been. One switch at the top (or **K**) turns it into its other half, which says *on what it stands*: a graph in
-three dimensions with one direction, from the bottom to the top. **Each thing stands on what it cannot do without.** Half way there every law hangs over its
-own moment on the clock; then it goes to its place among the others. Clock and graph were made apart, and in 81 of 100 links the older law is the lower one.
+The clock shows *when* something began. Pressing **K** (or dragging the top switch) morphs it into a **3D directed dependency graph** showing *what rests on what*—**1,038 nodes** and **3,084 causal links** rising from physics at the bottom to human decisions and agent swarms at the top. In 81 of 100 links, the older law sits strictly below what depends on it.
 
-* **Laws.** 260 of the book (all 18 eras, including prebiotic & physical chemistry), 16 rules for dealing with many and with strangers, and one open step, in the same red, green and blue. The larger a body, the
-  more rests on it, near or far: on "Many ways win" (entropy) stand 232 laws. **"Without it"** takes a body away, and all that has nothing to stand on goes dark.
-* **Four kinds of players** stand at the human end: a person, an organisation, a swarm of agents, a state. Each is moved along one axis, five fears at the left
-  (dark, with a bright rim) and five wants at the right. Those of a person are the ones this project began with: food, collective, law, shelter, sex;
-  starvation, isolation, murder, exposure, childless. An organisation fears to shrink and wants to grow; a state fears its own people and other states.
-* **556 causes** come out when a group is opened: what lifts or lowers a person's money, a firm's trust, a swarm's true input, a state's peace. Each says
-  how much, how sure that is, what speaks against it and who found it, and hangs on the law at work.
-* **By name.** 44 firms and 29 states as a cloud over their kind, the faster growing the further right, now, in 2027 and in 2029, by the forecasts locked in
-  December 2026.
-* **Streams.** Swarms of agents are the new player. Nineteen streams run from their fears and wants through throats—fifteen covering what swarms buy, plus four high-value commercial rivers where an operator's swarm earns directly (enterprise migration, information & deal brokerage, bespoke video/3D production, and remote physical-digital making). The narrower a throat is, the fewer can supply it; the more gold on its walls, the more room should be left; where they are broken, a giant may give it away. Gold strands behind the throat reflect measured small-seller and commercial benchmarks.
-  Gold rings are businesses that would stand there, each with a number; a list beside the picture names them in rank order (with author & mode tags when comparing competing proposals), with
-  how many of 100 such tries earn anything after a year. The app comes with three made-up ones; whoever keeps an own list (`~/.why-personal/proposals.json`)
-  sees that one, on their own computer only.
+* **298 causal rules (`281` laws from the Book of Laws + `16` multi-agent/stranger interaction rules + `1` open step)** across red (matter), green (life), and blue (mind/civilization). Node size scales with downstream dependents: on **"Many ways win" (Entropy, `S = k ln W`)** stand **236 laws** (**920 total nodes**). Clicking **"Without it"** removes any node and darkens everything whose support collapses.
+* **4 decision-making players** sit at the summit: **Person**, **Organisation**, **Swarm of agents**, and **State**—each driven by **5 fears** on the left and **5 wants** on the right (**40 drives** total). For a person, these are the project's canonical ten: **Starvation, Isolation, Murder, Exposure, Childless** (fears) vs **Food, Collective, Law, Shelter, Sex** (wants).
+* **572 empirical causes** and **32 outcomes** unpack what raises or lowers income, status, firm trust, state stability, and storytelling/cognitive-bias dynamics—including cynical true-desire / true-fear models distinguishing root incentives from surface-level narrative shields.
+* **By name (`73` entities):** **44 large firms** and **29 states** plotted as forecast clouds for today, 2027, and 2029 (locked December 2026).
+* **19 Agent Swarm streams:** 15 bottlenecks showing what autonomous agent swarms buy plus 4 high-value commercial revenue rivers (enterprise migration, information/deal brokerage, bespoke video/3D production, and remote physical-digital manufacturing). Gold rings rank candidate businesses with 1-year survival odds; the repository ships with 3 synthetic sample proposals, while a user's own `~/.why-personal/proposals.json` stays strictly local and outside Git.
 
-![Streams: what swarms buy, and how narrow the place is where they get it](Docs/images/graph-streams.jpg)
+See [THEORY-5.md](Docs/theory/THEORY-5.md) and [Tools/graph](Tools/graph/README.md).
 
-| ![Half way between clock and graph](Docs/images/graph-stair.jpg) | ![A person with ten drives](Docs/images/graph-person.jpg) | ![The graph without entropy](Docs/images/graph-without.jpg) |
+| ![Half way between clock and graph](Docs/images/graph-stair.jpg) | ![A person with ten canonical drives](Docs/images/graph-person.jpg) | ![The graph without entropy](Docs/images/graph-without.jpg) |
 | --- | --- | --- |
-| Half way: every law over the moment on the clock at which it began to rule. | A person: five fears at the left, five wants at the right, and all they stand on. | "Without it": entropy is taken away, and 217 laws have nothing to stand on. |
+| **Half way (`graph=0.5`).** Every law suspended directly above the moment on the clock when it began to rule. | **A person.** Five canonical fears (left), five canonical desires (right), and the full causal tower underneath. | **"Without it".** Removing entropy leaves 236 laws (920 total nodes) without support. |
 
-It shows ways and foretells nothing: on 71 shocks of the past its links named the direction no better than knowing whether the news was good or bad. What it
-adds up to: [THEORY-5.md](Docs/theory/THEORY-5.md). The data and how they were judged: [Tools/graph](Tools/graph/README.md).
+| ![By name: 44 firms and 29 states forecast cloud](Docs/images/graph-names.jpg) | ![Agent swarm streams and ranked business proposals](Docs/images/graph-streams.jpg) |
+| --- | --- |
+| **By name.** 44 firms and 29 states arranged by growth trajectory through 2027 and 2029. | **19 Swarm streams.** Bottleneck throats, gold supplier benchmarks, and ranked business proposals. |
 
-## The present
+---
+
+## The Present (`0` / `Tab`) — Why, Where & What Next
+
+Press **0** or **Tab** to enter the present moment, navigable across three lenses (**Space** cycles between **Why**, **Where**, and **What next**; **1–5** filter by People, Money, Power, Attention, and Future). See [FRONTIER.md](Docs/FRONTIER.md), [CHAIN.md](Docs/CHAIN.md), and [DATA.md](Docs/DATA.md).
+
+### Why: The Dependency Tree & One Actor
 
 ![The Tree: everything stands on what it needs](Docs/images/tree.jpg)
 
-The human branch ends in the present. Tab goes there and back. The same people, firms and states can be seen in three ways, three words at the top of
-the screen (Space goes to the next); what is picked in one stays picked in the others.
+Every industry and firm stands on its physical, biological, and knowledge dependencies: frontier AI at the canopy, then clouds, servers, chips, lithography, electricity, and coal/minerals at the roots. Each plate represents **$1 billion/year** of value added; gold marks excess returns above normal profit, rising to the golden ownership ring (top 1% owning ~42% of global wealth).
 
-**Why: the Tree.** This is what opens. Everything we make stands on what it cannot do without: machines that think at the top, then clouds, servers,
-chips, the machines that make chips, power, coal. Roots, trunk and branches carry crowns that are thin shells of plates: one plate is one billion dollars a
-year that stays there, red where the work is on matter, green on life, blue on knowledge, and gold only where somebody keeps more than an ordinary
-business would.
+| ![NVIDIA supply-chain stack](Docs/images/why-nvidia.jpg) | ![TSMC competitive moat rings](Docs/images/moat.jpg) | ![Laws of competition: gold draws rivals](Docs/images/law.jpg) |
+| --- | --- | --- |
+| **Firm stack (`NVIDIA`).** Live root links connecting TSMC, ASML, SK hynix, Zeiss, power, and cloud fleets. | **Moats (`TSMC`).** Each ring equals one year a well-funded rival needs to catch up (ASML ≈ 18, TSMC ≈ 11, OpenAI ≈ 2). | **Laws of competition (`L`).** Nine animated empirical laws of firm survival and margin erosion. |
 
-| | |
+| ![Shifting field: machines do the work](Docs/images/push.jpg) | ![What if Taiwan stops?](Docs/images/stop.jpg) | ![Historical Tree: 1900](Docs/images/tree-years.jpg) |
+| --- | --- | --- |
+| **Shifting field.** Live structural shocks pushing the tree (AI build-out, tariffs, demographics, energy). | **What if it stops? (`Taiwan`).** Shock propagation tested on 21 historical supply halts (18/21 directional accuracy). | **The years (`1900`–`Today`).** Seven historical trees showing supply chains deepening from 5–8 steps to 10–14. |
+
+| ![What may come: OpenAI 10-year probability field](Docs/images/future.jpg) | ![One person: hospital nurse](Docs/images/person.jpg) |
 | --- | --- |
-| **Moats** | What one has to cross: flat rings round a crown, one for each year a rich newcomer would need: ASML ≈ 18, TSMC ≈ 11, OpenAI ≈ 2. From five years on it is called deep, below that shallow. No moat, no ring. |
-| **Laws** | Nine laws of competition and survival, each a play of eight seconds with the number that proves it ("Gold draws rivals": of 100 firms in the best fifth, 43 are still there after five years). |
-| **The shifting field** | One second is one day: plates join and come loose where trades really grow and shrink. Technology pushes from above, the environment from below, states from the side. |
-| **What may come** | The future is a field of loose plates. A plate is as solid as its chance, counted from what became of 5,900 firms. The card of a firm or a state shows **its coming years**: what was forecast for it on 27 December 2026 and locked. |
-| **The golden ring** | Those who own and steer it all. One person in a hundred owns 42 of every 100 dollars; the gold rises to them and rains back. |
-| **One person** | A nurse, a programmer, a cashier, you: a head that a river of money runs through. What stays makes the mind shine, what protects them lies round the neck as rings, what made them are five roots, and the years ahead are roads that leave the brow, as broad as they are likely. |
-| **What if it stops?** | Take TSMC, the electricity or a whole land away. Who stands still at once, who lives on stock and for how long, who climbs up again, told in words: tried on 21 real stops, the rule knew *whether* something falls in 18, and was often far off about how much. |
-| **At home in** | Pick a firm, and one root goes down from its crown to the land it stands on. |
-| **The years** | 1900, 1929, 1955, 1980, 2000, 2015, today. In 1900 the longest chain of work had some 5 to 8 steps and stood on farmers; today it has some 10 to 14. **All years** sets the seven Trees in one row, with the work that is not drawn as dark wood behind each. |
+| **What may come (`OpenAI`).** Loose-plate 10-year outcome field calibrated from 5,900 firm histories. | **One person (`hospital-nurse`).** Income river, protective skill moats, five roots, and forward paths. |
 
-![The map: land is power, lights are people](Docs/images/frontier.jpg)
-
-**Where: the map.** Every land is as large as its power, the mean of seven shares: what it makes, its arms, its atom bombs, its money, its knowledge,
-what it owns and what others need from it. Its lights are its people; height is what they own, one step for each ten times more, and the colour says
-the same: dark grey below $1,000, pale grey at $100,000, gold from $1 million. Drag the sea to an amount of money, and whoever is still dry owns more. **Place me** asks for four things anyone knows and lets a hundred lives
-like yours walk to where they end up. Nothing you enter leaves the computer.
-
-![What next: the past runs into what could come](Docs/images/next.jpg)
-
-**What next: the forecast.** Turn the light back to any year since 1950. The rule sees only what was known then, spreads out what could come, and then
-the true course runs through it, hits and misses alike. Ten years ahead it beats "nothing changes" for nearly everything that grows; for the wealth of
-the richest hundredth it does not, and only for the number of people is it proven better than the best simple guess. How it was tested is in [PREDICTION.md](Docs/frontier-review/PREDICTION.md).
-
-More pictures stand in the same row:
-
-* **Six months.** What machines do may double by June; jobs and electricity hardly move. 148 lines that are counted today, from the longest task a machine
-  finishes alone to the buyers of small jobs, run into a head; what may come by 30 June 2027 leaves it as loose plates, with the middle and the room that
-  holds 80 of 100. Beside them stand 59 questions that will be answered with yes or no, the robots as they are counted, with nothing foretold, and a calendar
-  of 78 days for which something is set. Each line is carried on by a law that was tried on its kind at six clocks before. All of it was
-  locked before the new year and will be counted from July on ([RESULT.md](Tools/laws/now/RESULT.md)). The same as one page to open in a browser:
-  [Docs/theory/six-months](Docs/theory/six-months/index.html).
-* **What holds.** Why do firms, states and persons win? 165 ideas that are praised, and how each did when somebody tested it: few are well tested, and some
-  of the best loved lie on the floor ([IDEAS.md](Tools/laws/wins/IDEAS.md)). Beside them whose forecasts came true: 59 forecasters with counted records.
-* **What we said.** Every forecast this project has locked is one plate on a wall. It turns solid when the truth is in, and cracks where a simple guess was nearer.
-* **Old clocks.** The clock is set back 39 times, from one second after the Big Bang to 2025: how warm will the Earth be, seen from 1980? Which empires last?
-  How long a task can a machine do alone? Several laws say what will come, each a road of loose planks; then comes what came. Under each stands why that
-  one was nearest. What it taught: a law whose numbers were measured somewhere else beats the best simple guess in 67 of 100 clocks, one fitted to the
-  curve in 27; what others of its kind did teaches more than a thing's own past, in 13 of 13 kinds ([RESULT.md](Tools/laws/clock/RESULT.md)).
-* **Who stays.** The leaders of 29 states (today, at the end of 2027, 2028 and 2030), the chiefs of 44 large firms (2027 and 2029) and the ten richest (spring 2027 and 2031). A head is as solid as
-  its chance: of 100 like it so many stayed. 522 such forecasts were locked on 27 December 2026 and will be counted ([today](Tools/laws/today/README.md)).
-
-![Six months: 148 lines run into a head](Docs/images/six-months.jpg)
-
-![What holds: 165 praised ideas and how they did when tested](Docs/images/what-holds.jpg)
-
-![Who will still be in office at the end of 2028?](Docs/images/stays.jpg)
-
-![Set the clock to 1980: how warm will the Earth be?](Docs/images/clocks.jpg)
-
-Five questions stand at the foot of each way (keys 1 to 5): people, money, power, attention, future. **Show me around** (T) explains all of it in
-seventeen short stops.
-
-What is measured, what was judged and what is assumed is written down in [FRONTIER.md](Docs/FRONTIER.md) (the map), [CHAIN.md](Docs/CHAIN.md) (the
-Tree) and [DATA.md](Docs/DATA.md); how the forms were chosen, with the ones that lost, in [REVIEW.md](Docs/frontier-review/REVIEW.md).
-
-## In pictures
-
-| | |
+| ![Canonical 5 Fears and 5 Desires](Docs/images/person-drives.jpg) | ![Company hill: concentric Wage Path vs steep Wealth Climb](Docs/images/person-paths.jpg) |
 | --- | --- |
-| ![Space as the wheel of a compressor](Docs/images/cosmos.jpg) | ![The tree of life](Docs/images/life.jpg) |
-| **Space.** Ten blades, each a thousand times wider than the next, from everything we can see down to you, with the powers of ten at their tips; a grey line leads from each icon to the moment our own matter was that. | **Life.** The roots of the tree of life, our direct ancestors glowing on the inside track. |
-| ![The forebears](Docs/images/hominins.jpg) | ![A law and its card](Docs/images/law-card.jpg) |
-| **The forebears.** One branch of apes stands up, picks up stones, and becomes us; the mind in each head has its true size. | **A law and its card.** The formula, what it says, what was measured, how far off it is, and which laws in the other tiers have the same shape. |
-| ![Civilizations](Docs/images/civilizations.jpg) | ![Human footprint](Docs/images/footprint.jpg) |
-| **Civilizations.** Each stream is a people, from west at the foot to east at the top; the wider it runs, the more power it holds. | **Human footprint.** People above the life they farm, above the matter they dig, each against its size today. |
-| ![United States](Docs/images/smv.jpg) | ![Following Isaac Newton](Docs/images/figure.jpg) |
-| **United States 1950 - now.** Gender-separated lifelines rising and falling with social market value, with the people of the moment. | **Following a figure.** Isaac Newton's life among his contemporaries, with who shaped him and whom he shaped. |
-| ![Guided tour](Docs/images/tour.jpg) | ![Vertical mode](Docs/images/vertical.jpg) |
-| **Guided tour.** 67 stops with attention arrows, 63 of them spoken, from the Big Bang to this moment. | **Vertical mode.** Every view, the tour and the HUD re-laid out for 9:16 phone videos. |
-| ![Who moved up or down, and what came with it](Docs/images/economy-mobility.jpg) | ![Where you stand](Docs/images/economy-you.jpg) |
-| **What moves people up or down.** The decade's ladder: five rungs of household income in 2015 and 2025, streams of people that climbed or fell, what came with the moves, the forces at each rung, and the model against the tax records. | **Where you stand.** Your household placed among the year's simulated Americans: your rung on your hill, where your money flows and which way, your runway, and the odds of people like you. |
-| ![Companies spend too](Docs/images/economy-strategy.jpg) | ![The price of money, and trade](Docs/images/economy-money.jpg) |
-| **Companies spend too.** Each large firm's year of money from its filing, in the directions it flows, with Jev's arrows for which way it moves the firm; the AI build-out pouring down the hill. | **The price of money and the edge of trade.** The state's levers on the market layer: interest rates and the tariff rate on the wave's own time axis. |
-| ![What if: the US economy on China's state](Docs/images/economy-regimes-china.jpg) | ![What if: on Saudi Arabia's state](Docs/images/economy-regimes-saudi.jpg) |
-| **What if: China's government.** The same US hills on China's state: a bedrock 33% of GDP deep, and steel summits where the state controls the industry's largest firm (banks, oil, the grid, telecom), gold where private firms lead (Huawei, Tencent, JD.com). | **What if: Saudi Arabia's government.** A state that lives on oil (the amber stratum, 60% of its revenue) and controls the oil, chemicals, telecom and power summits; its vote threads nearly vanish (electoral democracy 0.02 of 1, V-Dem). |
+| **Canonical 5+5 Actor Drives.** Five fears (`Starvation, Isolation, Murder, Exposure, Childless`) driving into the rear skull base/limbic brain; five desires (`Food, Collective, Law, Shelter, Sex`) projecting from the frontal cortex. | **Wage Orbit vs Wealth Climb.** Forward probability field contrasting a flat concentric **Wage path** orbiting a **Company hill** against a steep entrepreneurial **Wealth climb**. |
 
-## Your life
+### Where: True Earth Globe & Economic Power Cartogram
 
-The last word on the time bar opens a scene about one person: **your next five years** as roads from the brow, one for each way of going, as high as what is
-kept and as broad as the share that stands on its own feet, with a hundred lives walking along the chosen one; **the narrow places**, where few can pass and many
-want through, how long each stays narrow and what tests it; and **how you came here**, one plate for each chapter, as long as it lasted. The app comes with a
-person who does not exist (Alex Mercer). Whoever writes a file of their own (`~/.why-personal/`, made by [Tools/personal](Tools/personal/README.md)) sees
-their own life, on their own computer only: nothing is sent anywhere, and a run that takes pictures never opens such a file.
+The map supports a continuous geometric transition from the **true geographic 3D Earth globe** (`geoscale=1 globe=1`), unwrapping west-to-east and rescaling countries by **economic power and populated density** (shrinking uninhabited regions while elevating dense hubs of wealth), with sub-surface supply-chain dependencies curving underneath the terrain. Drag the left sea-level ruler to flood any wealth threshold; click **Place me** to simulate 100 trajectories from your starting point (offline only).
 
-![One life, five years ahead (made up)](Docs/images/ways.jpg)
+| ![True geographic 3D Earth globe](Docs/images/frontier-globe.jpg) | ![Economic power cartogram](Docs/images/frontier.jpg) |
+| --- | --- |
+| **True Earth globe.** Exact planet geography prior to unwrapping and economic rescaling. | **Where: Power (`lens=power`).** Each state sized by its 7-factor share of global power, lights as people, gold as wealth. |
+
+| ![Where: Money and wealth relief](Docs/images/frontier-money.jpg) | ![Where: Global attention cloud](Docs/images/frontier-attention.jpg) |
+| --- | --- |
+| **Where: Money (`lens=money`).** Logarithmic wealth topography with the interactive net-worth sea-level slider. | **Where: Attention (`lens=attention`).** Global visibility and social-media fame clouds floating over regions. |
+
+### What Next: Backtested Forecasts & Accountability
+
+Every forecasting rule is backtested out-of-sample before being locked forward. See [PREDICTION.md](Docs/frontier-review/PREDICTION.md), [Six Months RESULT.md](Tools/laws/now/RESULT.md), [Old Clocks RESULT.md](Tools/laws/clock/RESULT.md), and [IDEAS.md](Tools/laws/wins/IDEAS.md).
+
+| ![What next: 1990 backtest](Docs/images/next.jpg) | ![Six months: 148 tracked lines](Docs/images/six-months.jpg) | ![What holds: 165 praised ideas tested](Docs/images/what-holds.jpg) |
+| --- | --- | --- |
+| **What next (`1990`).** Roll the clock back to any year since 1950, fan out what was predicted, and overlay reality. | **Six months.** 148 live series, 59 yes/no questions, and a 78-day calendar locked for H1 2027. | **What holds.** 165 popular strategies for people, firms, and states graded against empirical evidence, plus 59 forecasters. |
+
+| ![What we said: locked forecast wall](Docs/images/what-we-said.jpg) | ![Old clocks: 1980 climate backtest](Docs/images/clocks.jpg) | ![Who stays: 2028 leaders and CEOs](Docs/images/stays.jpg) |
+| --- | --- | --- |
+| **What we said.** Accountability wall tracking 635 locked forecasts—plates turn solid on hits and crack on misses. | **Old clocks (`1980`).** 39 historical clock backtests comparing cross-domain laws (67% beat naive) vs curve fits (27%). | **Who stays.** 522 locked survival forecasts for 29 state leaders, 44 CEOs, and the 10 richest individuals. |
+
+---
+
+## Scene 2 — The American Economy (`Economy.unity`, All 26 Views)
+
+Open `Assets/Scenes/Economy.unity` (or choose **"The American economy"** via `C`) for the deep US macroeconomic topology—an interactive hill country whose strata stack **Government (bedrock) → Raw Materials → Manufacturing & Infrastructure → Services → Tech**, stretching from 1947 to the live crest with simulated American households since 1950. Press **R** to replay history year by year (`Shift + R` from 1950), **T** for its 21-stop guided tour, and **1–9, 0** for quick views. Full documentation in [Docs/ECONOMY.md](Docs/ECONOMY.md).
+
+### The Wave, Strata & Bedrock
+
+| ![The US economy overview](Docs/images/economy-overview.jpg) | ![Families through time](Docs/images/economy-section.jpg) | ![Layers of the economy](Docs/images/economy-landscape.jpg) |
+| --- | --- | --- |
+| **The US economy (`1`).** Cut-stone industry output, gold market caps, owners, households, and eight capital flows. | **Families through time (`2`).** Simulated American lifelines joining at marriage and branching at birth. | **Layers of the economy (`3`).** Industry ridges stacked from raw materials up through tech. |
+
+| ![Government, the bedrock](Docs/images/economy-foundation.jpg) | ![Industries depend on each other](Docs/images/economy-roots.jpg) | ![The economy in 1972 vs today](Docs/images/economy-y1972.jpg) |
+| --- | --- | --- |
+| **Government, the bedrock (`9`).** Federal spending strata underneath every industry, with tax inflows and program outflows. | **Supply chains (`roots`).** Input-output roads linking industries weighted by annual dollar flows. | **1972 vs today (`y1972`).** Historical cross-section overlaid against today's crest. |
+
+### The Contest, Power & Regimes
+
+| ![The present, taken apart](Docs/images/economy-present.jpg) | ![The present as a contest](Docs/images/economy-advantage.jpg) | ![Advantage through history](Docs/images/economy-history.jpg) |
+| --- | --- | --- |
+| **The present, taken apart.** 88 major firms exploded by market share (width) and excess margin (gold height). | **The present as a contest (`I`).** 2026 arena of balance sheets inside market value, inter-firm flows, and owners above. | **Advantage through history.** States, armies, alliances, firms, and AI labs tracked as tubes through time. |
+
+| ![Who holds power](Docs/images/economy-politics.jpg) | ![What if: China's government](Docs/images/economy-regimes-china.jpg) | ![What if: Saudi Arabia's government](Docs/images/economy-regimes-saudi.jpg) |
+| --- | --- | --- |
+| **Who holds power (`politics`).** Political parties through time, executive cascade, and armed-forces ring. | **What if: China's state.** Same US hills on a 33%-GDP state bedrock with state-owned summits (steel) vs private (gold). | **What if: Saudi Arabia's state.** Resource-revenue stratum (60% oil) and state-controlled energy/telecom summits. |
+
+### Money, Firms & Attention
+
+| ![Who keeps the money](Docs/images/economy-capture.jpg) | ![Rivers of desire and fear](Docs/images/economy-rivers.jpg) | ![Companies live and die](Docs/images/economy-companies.jpg) |
+| --- | --- | --- |
+| **Who keeps the money (`4`).** Each household dollar split across wages, owners, upkeep, imports, and taxes. | **Rivers of desire and fear (`6`).** Household spending flowing into industries—rose for wants, ice blue for fears. | **Companies live and die (`0`).** Corporate lifelines rising and falling along industry ridges by market cap. |
+
+| ![Companies spend too](Docs/images/economy-strategy.jpg) | ![The price of money, and trade](Docs/images/economy-money.jpg) | ![Attention above capital](Docs/images/economy-social.jpg) |
+| --- | --- | --- |
+| **Companies spend too (`strategy`).** Filing-backed corporate spending directions with Jev causal arrows. | **Price of money & trade (`money`).** Fed funds, mortgage, Treasury yields, and tariff rates on the wave's time axis. | **Attention above capital (`social`).** Most-followed Americans floating above the hills by Instagram follow graph. |
+
+### People, Mobility, Decisions & Games
+
+| ![Class is height on the hill](Docs/images/economy-people.jpg) | ![Who moved up or down](Docs/images/economy-mobility.jpg) | ![Inside one decision](Docs/images/economy-mind.jpg) |
+| --- | --- | --- |
+| **Class on the hill (`5`).** Households positioned on the industry that pays them, with the top 1% floating above. | **10-year mobility ladder (`mobility`).** Five income rungs (2015→2025) showing climbs, falls, and tax-record validation. | **Inside one decision (`7`).** One household mind balancing wants ahead, fears behind, and capital outlay. |
+
+| ![Repeated encounters](Docs/images/economy-society.jpg) | ![One betrayal](Docs/images/economy-betrayal.jpg) | ![One person, up close](Docs/images/economy-atom.jpg) |
+| --- | --- | --- |
+| **Repeated encounters (`8`).** Iterated tit-for-tat cooperation and defection between household groups. | **One betrayal (`betrayal`).** Watch retaliation propagate in rose and forgiveness restore blue rounds. | **One person, up close (`atom`).** Individual simulated actor's wants, fears, and income source. |
+
+| ![The economic ladder](Docs/images/economy-ladder.jpg) | ![Cooperate or cheat](Docs/images/economy-dilemma.jpg) | ![Where you stand](Docs/images/economy-you.jpg) |
+| --- | --- | --- |
+| **The economic ladder (`ladder`).** One household's year-by-year climb or fall along the hill. | **Cooperate or cheat? (`dilemma`).** Live iterated prisoner's dilemma arena across social roles. | **Where you stand (`you`).** Place your own household on your hill, inspect runway and odds (100% offline). |
+
+---
+
+## Scene 3 — Your Life (`Personal.unity`)
+
+The final word on the time bar opens `Assets/Scenes/Personal.unity`, mapping an individual's life chapters, economic mobility, narrow bottleneck opportunities, and relative standing in the 1,074-person global Instagram fame cloud. The repository ships with a synthetic sample profile (**Alex Mercer**). Anyone can generate their own offline profile locally in `~/.why-personal/` (see [Tools/personal](Tools/personal/README.md)); personal data never leaves your computer, is excluded from Git, and is never opened by headless screenshot or demo-rendering runs.
+
+| ![Your next five years](Docs/images/ways.jpg) | ![Where it stays narrow](Docs/images/life-narrow.jpg) |
+| --- | --- |
+| **Your next five years (`1`).** Forward roads from the brow sized by odds of self-sufficiency and capital kept, with 100 simulated lives walking each path. | **Where it stays narrow (`2`).** Defensible economic bottlenecks, how long each stays narrow, and what tests it. |
+
+| ![How you came here](Docs/images/life-came.jpg) | ![Your life on the causality graph](Docs/images/life-before.jpg) |
+| --- | --- |
+| **How you came here (`3`).** Chronological chapter plates scaled by duration and inflection points. | **Earlier 4-tier causality drawing (`4`).** Full life timeline anchored over Matter/Life/Civilization with 2026–2027 mobility rivers and the 1,074-person Fame Cloud above. |
+
+---
 
 ## Controls
 
-| Input | Action |
-| --- | --- |
-| Right drag | orbit |
-| Middle drag / Shift + left drag | pan |
-| Scroll | zoom toward the cursor |
-| W A S D / Q E | move |
-| 1 - 9, 0 | views: everything, cosmos, life, hominins, civilizations, modern era, US population, lives today, human footprint, and 0 for the present |
-| C | all the ways to see, a picture each; click one to go there |
-| U | unroll the timeline around what you are looking at (again to roll back up) |
-| [ / ] | widen / narrow the unrolled time window |
-| K | from the clock to the graph of causes and back; there a click chooses a body, a drag turns the graph, a drag on a body pulls it, Esc goes one step back |
-| L | what rules here: the laws at work in the view, each a click from its card (in the unrolled window, after [ or ]: log, mixed, linear time; in the Tree: the laws of competition) |
-| , / . | on a law's card: turn its number down or up |
-| / | find anything by name: a law, a cause, a moment, a view, a life, a person or a firm of today |
-| T | guided tour (director mode): Space / Right next, Left back, P pause, M mute the narration, Esc exit; it ends by continuing into the present, where you are shown around |
-| Tab | down into the present and back up to the clock |
-| R | in the economy scene: play the years, from the one shown on, with what changed in each (again to pause, Shift + R from 1950; also the play button on the year chip) |
-| F | people of this time: famous figures alive at the moment you are looking at; click one to follow their life |
-| G | scale probe: point at the red layer to read the distance from us in metres, and how many metres (and years) one unit of the graph stands for there |
-| V | vertical mode: a 9:16 layout for recording phone videos (again to go back) |
-| H | help |
-| Hover / click a label | details / focus and highlight it |
-
-In the present (0 or Tab), which opens in the Tree:
+### Deep Time, History & Graph of Causes (`Why.unity`)
 
 | Input | Action |
 | --- | --- |
-| Space | the next of its three ways: where, why, what next |
-| 1 - 5 | one question each: people, money, power, attention, the future |
-| Click | who or what it is, what it stands on and what stands on it; click nothing or press Esc to go back |
-| L | in the Tree: the laws of competition, one after the other |
-| Drag the year | in the Tree seven years from 1900 to today, on the map 1980 to 2050, in What next the year the forecast starts from |
-| Drag the ring at the left | on the map: raise the sea to an amount of money; whoever is still dry owns more |
-| 0 | back to the whole view |
-| T | show me around, in seventeen short stops |
+| Right drag | Orbit |
+| Middle drag / Shift + left drag | Pan |
+| Scroll | Zoom toward cursor |
+| `W A S D` / `Q E` | Move camera |
+| `1`–`9`, `0` | Views: Everything, Cosmos, Life, Hominins, Civilizations, Modern era, Women & men, Lives today, Human footprint, and `0` for The present |
+| `C` | Visual view picker across all scenes |
+| `U` / `[` `]` | Unroll timeline window around focus / widen or narrow window |
+| `K` | Morph between the Clock of Deep Time and the 3D Graph of Causes (click to focus node, drag to orbit/pull, `Esc` step back) |
+| `L` | Show laws active in current view (or cycle competition laws in the Tree; in unrolled windows: log / mixed / linear time) |
+| `,` / `.` | Turn the interactive parameter on an open law card down or up |
+| `/` | Global search: any law, cause, moment, view, historical figure, person, firm, or state |
+| `T` | Guided tour (`Space`/`Right` next, `Left` back, `P` pause, `M` mute, `Esc` exit) |
+| `Tab` | Jump between the Present and the Clock |
+| `F` | Historical figures alive at the current moment |
+| `G` | Scale probe on the matter blades (distance in meters & years per world unit) |
+| `V` | Toggle 9:16 vertical video layout |
+| `H` | Help overlay |
 
-## Narration
+### The Present (`0` / `Tab`) & Economy Scene (`Economy.unity`)
 
-The whole model has a spoken, guided walkthrough in John's own voice (an ElevenLabs clone, "JohnV4"), top to
-bottom: it opens with why the graph exists - understand cause and effect and you can build a working model of the
-universe from the Big Bang to this moment - walks the three levels across 67 stops (63 of them spoken), and at its end leads into the
-present, where a walk of seventeen stops goes on in writing. The older economy scene has a tour of its own (T there), 21 stops, from families through time to
-where you stand. Its six newest stops (`hills_money`,
-`hills_regimes`, `hills_strategy`, `hills_attention`, `hills_mobility`, `hills_you`) are written and checked but not yet
-voiced, so they read their on-screen text until `python3 Tools/synthesize-narration-elevenlabs.py --only economy_narration`
-is run.
-
-* Scripts (tracked): `Assets/Resources/Data/Walkthrough/` - `tour.json` and `economy_tour.json` hold each stop's view,
-  arrow target and on-screen text; `tour_narration.json` and `economy_narration.json` hold what is spoken. Each spoken
-  stop was checked against its on-screen text with Jev (contradiction, unsupported claims, faithfulness).
-* Voice: `python3 Tools/synthesize-narration-elevenlabs.py` writes `Assets/Resources/Audio/Tour/<id>.ogg` and
-  `Audio/EconomyTour/<id>.ogg` (key from `$ELEVENLABS_API_KEY` or `~/Desktop/eleven-key.txt`, never printed; only
-  stops whose text changed are re-voiced; ffmpeg converts to Ogg). The clips are generated, so they stay out of Git.
-* A local `Data/tour.json` still overrides the walkthrough while drafting; a stop without a clip reads its on-screen
-  text at the usual pace. The older OpenAI/Cartesia scripts (`Tools/generate-narration.ps1`,
-  `Tools/synthesize-narration.ps1`) remain for reference.
-
-## Meta Quest
-
-Both scenes run on Meta Quest (OpenXR, Android, Vulkan, single-pass instanced). Desktop builds are unaffected: XR
-starts only on Android.
-
-* Build: `Tools/build-quest.sh` (add `--copy` while the Editor has the project open, `--install` to sideload over USB
-  with developer mode on), or **Why > Quest > Build APK** in the Editor. Output: `Builds/Quest/why.apk`
-  (`io.primitive.why`); on the headset it is under Library > Unknown Sources. **Why > Quest > Configure XR** (also run
-  by every build) sets OpenXR with the Meta Quest feature, hand tracking (XR Hands 1.10) and Meta hand aim, and no
-  controller profiles.
-* In the headset every view is a diorama: the view's subject sits at arm's length and the world is scaled to it, so
-  the Big Bang, a clade or one lifeline can each be walked around - and the world can be grabbed and resized at will.
-
-Input is hands only (no controllers; the manifest requires hand tracking, so the headset never asks for them):
-
-| Hands | Action |
+| Input | Action |
 | --- | --- |
-| Point with the right hand, pinch | select (labels, people, companies, panel buttons) |
-| Pinch with either hand and move | drag the world |
-| Pinch with both hands | pull apart / together: grow / shrink the world; twist: turn it |
-| Turn the left palm toward your face | the menu: the guided tour's transport (back, play / pause, next, leave), one icon per chapter of the tour (pinch to hear the narration from there; the chapter on screen is lit), the other scene, in the economy the replay of the wave (play / pause), recenter |
+| `Space` | In The present: cycle **Where** → **Why** → **What next** |
+| `1`–`5` | In The present: filter by People, Money, Power, Attention, Future |
+| Click / `Esc` | Inspect firm, state, person, or dependency stack / step back |
+| Year slider / Sea-level ring | Scrub 1900–2026 Trees, 1980–2050 maps, historical backtests, or raise the wealth sea level |
+| `R` / `Shift + R` | In `Economy.unity`: play/pause the economic wave through time (from current year or 1950) |
+| `I` | In `Economy.unity`: open "The present as a contest" arena |
 
-Both hands are drawn as glowing skeletons; the pointing ray is Meta's hand aim (from the shoulder through the hand).
-Nothing to press floats in the room: the screen's buttons and panels are replaced by the hand menu; only what you read
-(the tour's narration card, tooltips) stays in front of you. The narration keeps playing while you move the world.
+---
 
-The launch icon and the headset's splash are the graph itself (`Assets/Branding`, rendered by `Tools/make-branding.sh`
-from a desktop player's `-iconshot` mode).
-Panels float on a HUD plane that follows your gaze; the tour's target is marked by a beacon in the world instead of the
-screen arrow. Line widths are still in pixels per eye, and frame rate on device has not been profiled yet.
+## Narration & Vertical Product Demo Pipeline
 
-## Vertical mode
+* **Guided Tour Narration:** Both the 67-stop `Why` tour (`Assets/Resources/Data/Walkthrough/tour.json`, 66 narration scripts) and 21-stop `Economy` tour (`economy_tour.json`) are voiced in **John V4** (ElevenLabs) and verified against on-screen captions via TypeSafe Jev. Regenerate audio locally (gitignored) with `python3 Tools/synthesize-narration-elevenlabs.py`.
+* **4-Part 60-Second Vertical Product Demo Pipeline (`Tools/look/demo_render.py` + `Tools/look/film.py`):**
+  1. Synthesizes narration via ElevenLabs `/with-timestamps` (key read from `$ELEVENLABS_API_KEY` or `~/.secrets/api-keys/eleven-key.txt`, never printed or committed) so every camera beat, icon pop-up, close-up zoom, and HDR label glow fires on the exact spoken word.
+  2. Supports clean presentation flags (`cleanhud=1`, `cleanlabels=1`, `glow=...`), Genesis HDR E8 unfold (`unfold=`, `spiralfly=`), close-up causal node flights (`gfocus=`), true-geography globe unwrap & economic rescaling (`geoscale=`, `globefly=`, `geofly=`, `spikesfly=`), live HQ-to-tree assembly (`assemblefly=`, `nodezoom=`), and clean actor drives/paths (`drivesclean=1`, `fearfly=`, `desirefly=`, `pathsfly=`).
+  3. Renders 30 fps `1080×1920` H.264 MP4s across both `Why` and `Economy` scenes (with seamless `ffmpeg xfade` cross-dissolve and `-16 LUFS` loudness normalization) plus 12-frame timestamped audit strips into gitignored `Captures/demo-v1/`.
 
-For tutorial videos watched on a phone, the whole experience re-lays itself out whenever the window is
-taller than it is wide: the HUD and tour text grow to phone size, the tour narration docks as a bottom
-(or top) sheet clear of its arrow, and unrolled views turn so time runs down the screen. In the Editor,
-press V in Play mode or use **Why > Game View > Portrait 1080x1920** (and **Landscape 1920x1080** to go
-back); record with Unity Recorder or any screen recorder. In a built player, V opens a 9:16 window.
+---
 
-## The economy scene
+## Meta Quest (Hand-Tracked XR)
 
-Open `Assets/Scenes/Economy.unity` and press Play, or choose "The American economy" among the views (C). It is the first drawing
-of the economy this project made: the United States as a hill country whose ridges are industries and whose layers are government,
-raw materials, manufacturing and infrastructure, services and tech. The crest in front is the year shown, the years back to 1947
-lie behind it, and a road of American lives since 1950 (simulated) ends at the same present. It joins measured national accounts to
-a model of people whose motives, choices and dealings with each other are assumed; "≈" marks what is judged, recalled, estimated
-or simulated.
+All scenes run natively on **Meta Quest** (OpenXR 1.19, Android, Vulkan, single-pass instanced, XR Hands 1.10) with zero impact on desktop builds. Every view becomes a walkable room-scale diorama controlled purely by hand tracking (no controllers required):
 
-[`Docs/ECONOMY.md`](Docs/ECONOMY.md) goes through all 26 views, the controls, the model and its limits. In short:
+| Hand Gesture | Action |
+| --- | --- |
+| Right-hand Meta aim ray + pinch | Select labels, figures, firms, laws, or panels |
+| Pinch + drag (either hand) | Grab and move the world |
+| Two-hand pinch | Pull/push to scale the world; twist to rotate |
+| Turn left palm toward face | Open wrist menu (tour transport, chapters, scene switch, replay, recenter) |
 
-* **The US economy**, where it opens: industries as cut stones as large as their share of the year's output, the market values of
-  their companies as gold stones beside them, owners and households at the right, and eight roads of money between them all.
-* **The wave**: the layers, government as the bedrock, what industries buy from each other, 1972, families through time.
-* **The contest**: 88 firms as peaks with gold above a normal profit; advantage as walls, and its history; who holds power; the same
-  industries on the state of Sweden, China, Saudi Arabia or the Soviet Union.
-* **Money**: where a household's dollar goes, rivers of desire and fear, companies that live and die, what firms spend on, interest
-  rates and trade, attention.
-* **People**: class as height on the hill that pays you, who moved up or down within ten years, one decision, encounters that repeat,
-  one betrayal.
-* **One life**: one person up close, the ladder, cooperate or cheat, and "Where do you stand?" (nothing you enter is stored or sent).
+Build with `Tools/build-quest.sh` (`--copy`, `--install`) or **Why > Quest > Build APK** (`Builds/Quest/why.apk`, `io.primitive.why`).
 
-The words at the foot choose a view, 1 to 9 and 0 lead to ten of them, R plays the years, T starts the tour, H shows the rest.
-It is an exploratory model, not a calibrated forecast; the revision of the national accounts of 30 September 2026 is not in its
-industry files yet.
+---
 
-## Project
+## Project Architecture, Testing & Tooling
 
-Unity 6000.7.1f1, URP 17.7, OpenXR 1.19. Open `Assets/Scenes/Why.unity` (or `Assets/Scenes/Economy.unity`) and press Play; everything is built at
-runtime, in five to eight seconds on a desktop of 2020 (one screen after the other: the clock is there first, the present follows).
+**Engine:** Unity `6000.7.1f1`, URP `17.7`, OpenXR `1.19`. Open `Assets/Scenes/Why.unity`, `Assets/Scenes/Economy.unity`, or `Assets/Scenes/Personal.unity` and press Play—all geometry, shaders, and datasets build procedurally at runtime in ~4–8 seconds. On a fresh clone, run `Window > TextMeshPro > Import TMP Essential Resources` once in the Editor.
 
-A fresh clone shows no text until the font is there: once, in the Editor, `Window > TextMeshPro > Import TMP Essential Resources`. The narration's sound files are not in Git either; without them the tours are silent.
+| Path / Tool | Purpose |
+| --- | --- |
+| [Docs/handoff/README.md](Docs/handoff/README.md) | Developer starting point: current state, open issues, and roadmap |
+| [Docs/ARCHITECTURE.md](Docs/ARCHITECTURE.md) | Data-space rendering core, GPU clock/branch/lens warp, shaders, anchors, layers, and modules |
+| [Docs/DATA.md](Docs/DATA.md) | Complete schema and provenance for every dataset under `Assets/Resources/Data/` |
+| [Docs/FRONTIER.md](Docs/FRONTIER.md) & [Docs/CHAIN.md](Docs/CHAIN.md) | Present-day map and dependency tree methodology, measurements, and assumptions |
+| [Docs/ECONOMY.md](Docs/ECONOMY.md) | Complete reference for all 26 views and economic models in `Economy.unity` |
+| [Docs/unity-6000.7.md](Docs/unity-6000.7.md) | Unity 6000.7 capabilities evaluated and adopted |
+| `python3 Tools/compile-check.py` (`--editor`) | Fast out-of-Editor C# compilation check (`615` runtime / `648` editor scripts) |
+| Unity EditMode Test Suite | **207 automated EditMode tests** covering Genesis curves, Frontier globe/cartogram math, canonical 5+5 drives & paths, laws, and economy models |
+| `python3 Tools/look/look.py` | Headless Linux build, smoke test, and screenshot runner (`build`, `shots`, `test`) |
+| `python3 Tools/look/docs.py --player Builds/Look/why.x86_64` | Rebuilds all **79 updated `1600×900` view images** in `Docs/images/` across `Why`, `Economy`, and `Personal` |
+| `python3 Tools/look/demo_render.py --render` | End-to-end 4-part vertical `1080×1920` demo renderer with John V4 word-synced narration |
+| `Tools/jev.py` / `Tools/jev.ps1` | TypeSafe AI **Jev** structured semantic judgments ([Docs/jev-setup.md](Docs/jev-setup.md)) |
 
-* **`Docs/handoff/README.md` - start here to work on it**: how things stand, what is still wrong, and what comes next, for each kind of work.
-* `Docs/ARCHITECTURE.md` - the rendering core: data space, the GPU warp (clock + branch + lens),
-  line/surface shaders, highlight ids, anchors, layers and modules.
-* `Docs/DATA.md` - every data file, its schema and its sources.
-* `Docs/FRONTIER.md`, `Docs/CHAIN.md` - the present as a map and as a tree: what each mark means, and what is measured,
-  judged or assumed. `Docs/frontier-review/` - how these forms were found, and how the forecasts were tested.
-* `Docs/unity-6000.7.md` - what the new Unity version offers this project, what was tried and measured, what was taken.
-* `Tools/look/look.py` - compiles, builds and photographs the app without opening the Editor or a window, and runs its self-test (Linux).
-* `Tools/compile-check.py` (`.ps1` on Windows) - compiles the scripts against Unity's assemblies outside the Editor.
-* `Tools/jev.py` - calls Jev for typed judgments (key from the environment, or from a file that `Tools/jev.py` names; never in the repository).
+---
 
 ## Sources
 
-https://people.cs.umass.edu/~immerman/stanford/universe.html
-https://en.wikipedia.org/wiki/Observable_universe#/media/File:Home_in_Relation_to_Everything-Observable_Universe.png
-https://en.wikipedia.org/wiki/Chronology_of_the_universe
-https://en.wikipedia.org/wiki/Geologic_time_scale
-
-Phylogenetic Timetree:
-http://www.timetree.org/book
-
-Human History:
-https://www.thehistomap.com/about
-
-Population data:
-https://ourworldindata.org/population-growth-over-time
-https://econosystemics.com/?p=9
-https://population.un.org/wpp/Download/Standard/Population/
-https://www.census.gov/data/tables/time-series/demo/fertility/his-cps.html
-
-Life expectancy:
-https://ourworldindata.org/life-expectancy-how-is-it-calculated-and-how-should-it-be-interpreted
-https://ourworldindata.org/why-do-women-live-longer-than-men
-
-Sex partners:
-https://bedbible.com/average-number-of-sexual-partners-promiscuity-statistics/
-https://www.cdc.gov/nchs/nsfg/key_statistics/n-keystat.htm
+* **Cosmic Scale & Chronology:** [Observable Universe Scale](https://people.cs.umass.edu/~immerman/stanford/universe.html) · [Home in Relation to Everything](https://en.wikipedia.org/wiki/Observable_universe#/media/File:Home_in_Relation_to_Everything-Observable_Universe.png) · [Chronology of the Universe](https://en.wikipedia.org/wiki/Chronology_of_the_universe) · [Geologic Time Scale](https://en.wikipedia.org/wiki/Geologic_time_scale)
+* **Phylogenetic Tree of Life:** [TimeTree of Life](http://www.timetree.org/book)
+* **Human History & Population:** [The Histomap](https://www.thehistomap.com/about) · [OWID Population Growth](https://ourworldindata.org/population-growth-over-time) · [Econosystemics](https://econosystemics.com/?p=9) · [UN World Population Prospects](https://population.un.org/wpp/Download/Standard/Population/) · [US Census Fertility](https://www.census.gov/data/tables/time-series/demo/fertility/his-cps.html)
+* **Demography & Life Expectancy:** [OWID Life Expectancy](https://ourworldindata.org/life-expectancy-how-is-it-calculated-and-how-should-it-be-interpreted) · [Why Women Live Longer Than Men](https://ourworldindata.org/why-do-women-live-longer-than-men) · [CDC NSFG Key Statistics](https://www.cdc.gov/nchs/nsfg/key_statistics/n-keystat.htm) · [Partner Statistics](https://bedbible.com/average-number-of-sexual-partners-promiscuity-statistics/)

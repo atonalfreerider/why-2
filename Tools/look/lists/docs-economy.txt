@@ -1,9 +1,35 @@
-# The pictures of the first drawing in README.md, each under the name of its file.
+# The pictures of the Economy scene in README.md, covering every view preset.
 @1600x900
-z0 view=overview wait=9 cost=0
-economy-mobility view=mobility wait=6 cost=0
-economy-you view=you wait=6 cost=0
+economy-overview view=overview wait=9 cost=0
+economy-section view=section wait=6 cost=0
+economy-landscape view=landscape wait=6 cost=0
+economy-foundation view=foundation wait=6 cost=0
+economy-roots view=roots wait=6 cost=0
+economy-y1972 view=y1972 wait=6 cost=0
+economy-capture view=capture wait=6 cost=0
+economy-rivers view=rivers wait=6 cost=0
+economy-companies view=companies wait=6 cost=0
 economy-strategy view=strategy wait=6 cost=0
 economy-money view=money wait=6 cost=0
+economy-social view=social wait=6 cost=0
+
+@1600x900
+z1 view=overview wait=6 cost=0
+economy-present view=present wait=8 cost=0
+economy-advantage view=advantage wait=8 cost=0
+economy-history view=history wait=7 cost=0
+economy-politics view=politics wait=7 cost=0
 economy-regimes-china view=regimes regime=cn wait=8 cost=0
 economy-regimes-saudi regime=sa wait=6 cost=0
+
+@1600x900
+z2 view=overview wait=6 cost=0
+economy-people view=people wait=6 cost=0
+economy-mobility view=mobility wait=6 cost=0
+economy-mind view=mind wait=6 cost=0
+economy-society view=society wait=6 cost=0
+economy-betrayal view=betrayal wait=6 cost=0
+economy-atom view=atom wait=6 cost=0
+economy-ladder view=ladder wait=6 cost=0
+economy-dilemma view=dilemma wait=6 cost=0
+economy-you view=you wait=6 cost=0

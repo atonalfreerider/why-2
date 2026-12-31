@@ -524,6 +524,11 @@ namespace Why.Frontier
             bool showDesireLabels = DesireAlpha > 0.35f && showDriveLabels;
 
             float width = PersonRoot.Width;
+            float screenHigh = GraphRoot.Instance != null && GraphRoot.Instance.Rig != null && GraphRoot.Instance.Rig.Cam != null
+                ? GraphRoot.Instance.Rig.Cam.pixelHeight / Mathf.Max(0.01f, LabelSystem.UiScale)
+                : PersonRoot.High;
+            float topPad = Mathf.Min(140f, screenHigh * 0.14f);
+            float botPad = Mathf.Min(180f, screenHigh * 0.14f);
             float leftEdge = 24f;
             float rightEdge = width - 24f;
             float fearTopY = 1e5f, desireTopY = 1e5f;
@@ -532,14 +537,14 @@ namespace Why.Frontier
             {
                 PersonDrivesMath.FearCurve(i, 1, nape, limbic, turn, out Vector3 fp0, out Vector3 fp1, out Vector3 fp2, out Vector3 fp3);
                 Vector2 fSeen = PersonRoot.Seen(PersonDrivesMath.Eval(fp0, fp1, fp2, fp3, 0.30f));
-                float fy = Mathf.Clamp(fSeen.y, 140f, PersonRoot.High - 180f);
+                float fy = Mathf.Clamp(fSeen.y, topPad, screenHigh - botPad);
                 if (i == 0) fearTopY = fy;
                 float flocal = Mathf.Clamp01((FearAlpha - i * 0.08f) / 0.55f);
                 dirty |= PutLabel(fearLabels[i], showFearLabels && flocal > 0.55f, PersonDrivesMath.FearNames[i], PersonRoot.Spot(leftEdge, fy), Vector2.zero);
 
                 PersonDrivesMath.DesireCurve(i, 1, frontal, brow, turn, out Vector3 dp0, out Vector3 dp1, out Vector3 dp2, out Vector3 dp3);
                 Vector2 dSeen = PersonRoot.Seen(PersonDrivesMath.Eval(dp0, dp1, dp2, dp3, 0.70f));
-                float dy = Mathf.Clamp(dSeen.y, 140f, PersonRoot.High - 180f);
+                float dy = Mathf.Clamp(dSeen.y, topPad, screenHigh - botPad);
                 if (i == 0) desireTopY = dy;
                 float dlocal = Mathf.Clamp01((DesireAlpha - i * 0.08f) / 0.55f);
                 dirty |= PutLabel(desireLabels[i], showDesireLabels && dlocal > 0.55f, PersonDrivesMath.DesireNames[i], PersonRoot.Spot(rightEdge, dy), Vector2.zero);
@@ -554,8 +559,8 @@ namespace Why.Frontier
             dirty |= PutLabel(hillTag, showPathLabels, "Company hill", hillCenter + Vector3.up * (hillHeight + 0.14f), Vector2.zero);
             Vector2 wageSeen = PersonRoot.Seen(hillCenter + new Vector3(0f, 0.02f, 0.10f));
             Vector2 climbSeen = PersonRoot.Seen(climbAnchor);
-            dirty |= PutLabel(wageTag, showPathLabels, "Wage path\n<size=84%>concentric orbit</size>", PersonRoot.Spot(Mathf.Clamp(wageSeen.x - 40f, 220f, rightEdge - 190f), Mathf.Clamp(wageSeen.y + 84f, 160f, PersonRoot.High - 180f)), Vector2.zero);
-            dirty |= PutLabel(climbTag, showPathLabels, "Wealth climb\n<size=84%>entrepreneurial</size>", PersonRoot.Spot(Mathf.Clamp(climbSeen.x - 30f, 200f, rightEdge - 190f), Mathf.Clamp(climbSeen.y - 52f, 140f, PersonRoot.High - 220f)), Vector2.zero);
+            dirty |= PutLabel(wageTag, showPathLabels, "Wage path\n<size=84%>concentric orbit</size>", PersonRoot.Spot(Mathf.Clamp(wageSeen.x - 40f, 220f, rightEdge - 190f), Mathf.Clamp(wageSeen.y + 84f, topPad, screenHigh - botPad)), Vector2.zero);
+            dirty |= PutLabel(climbTag, showPathLabels, "Wealth climb\n<size=84%>entrepreneurial</size>", PersonRoot.Spot(Mathf.Clamp(climbSeen.x - 30f, 200f, rightEdge - 190f), Mathf.Clamp(climbSeen.y - 52f, topPad, screenHigh - botPad)), Vector2.zero);
 
             if (dirty) labels.MarkDirty();
         }

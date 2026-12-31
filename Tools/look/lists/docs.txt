@@ -5,32 +5,55 @@ tree mode=why wait=7
 why-nvidia node=nvidia wait=7
 moat node=none moat=tsmc wait=9
 law moat=none law=erode lawtime=.75 wait=6
-stop law=none stop=TWN month=6 wait=5
+push law=none mode=why push=ai-work pushtime=4 wait=6
+tree-years push=none mode=why year=1900 wait=6
+stop year=2026 mode=why stop=TWN month=6 wait=5
 
 @1600x900
+z1a view=frontier lens=people geoscale=1 spikes=0.02 globe=1,-22 x=0.35 y=2.15 z=-0.10 yaw=0 pitch=16 dist=10.4 wait=3
+frontier-globe globe=1,-22 wait=3
+z1b view=frontier globe=0 geoscale=0 spikes=1 lens=power wait=2
 frontier view=frontier lens=power wait=5
-z1 mode=next tab=none lens=people wait=5
+frontier-money lens=money wait=5
+frontier-attention lens=attention wait=5
+z1c mode=next tab=none lens=people wait=5
 next year=1990 then=6
 z2 year=2026 tab=stays date=2 wait=2
 stays date=2 wait=4
 clocks tab=clocks clock=warming run=4 ran=1 wait=6
 six-months clock=none tab=months months=at-a-glance wait=6
 what-holds tab=wins wait=6
+what-we-said tab=said wait=6
 z3 clock=none tab=none mode=why wait=2
 person person=hospital-nurse wait=8
 future person=none node=openai fate=10 wait=8
+
+@1600x900
+z3a view=frontier wait=1
+z3b mode=why cleanhud=1 drivesclean=1 drivesfocus=-0.10,4.25,-98,9 person=school-teacher wait=2.5
+person-drives fear=1 desire=1 wait=1.5
+person-paths door=future output=made-once paths=1 wait=1.5
 
 @1600x900
 overview view=overview wait=6
 rules view=rules wait=6
 law-card view=overview lawcard=kleiber wait=5
 cosmos lawcard=none view=cosmos wait=6
+stars view=stars wait=6
+earth view=earth wait=6
 life view=life wait=6
+complex-life view=complex_life wait=6
+great-dying view=permian_triassic wait=6
+mammals view=mammals wait=6
+asteroid view=kpg wait=6
 hominins view=hominins wait=6
+prehistory view=prehistory wait=6
 civilizations view=civilizations wait=6
+modern view=modern wait=6
 figure figure=isaac_newton wait=7
 z4 figure=none wait=2
 smv view=smv wait=6
+present view=present wait=6
 footprint view=footprint wait=6
 
 @1600x900
@@ -39,14 +62,15 @@ graph graph=1 wait=7
 graph-stair graph=0.5 wait=6
 graph-person graph=1 gnode=person wait=6
 graph-without gnode=entropy gwithout=1 wait=5
-graph-streams gwithout=0 gnode=none gopen=streams wait=7
+graph-names gwithout=0 gnode=none gopen=names wait=6
+graph-streams gopen=streams wait=7
 
 @1600x900
 z5 view=overview wait=3
 z6 key=T then=5
 z7 key=RightArrow,RightArrow,RightArrow,RightArrow then=3
 z8 key=RightArrow,RightArrow,RightArrow,RightArrow then=3
-z9 key=RightArrow,RightArrow,RightArrow,RightArrow then=3
+z9b key=RightArrow,RightArrow,RightArrow,RightArrow then=3
 tour key=RightArrow,RightArrow,RightArrow,RightArrow then=9
 
 @1080x1920

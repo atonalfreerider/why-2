@@ -425,6 +425,23 @@ namespace Why.Matter
         public static int Version { get; private set; }
 
         static MatterBodiesLayer current;
+        static string popTarget;
+
+        static bool MatchesPop(Look look)
+        {
+            if (string.IsNullOrEmpty(popTarget)) return false;
+            switch (popTarget)
+            {
+                case "galaxy":
+                case "milkyway":
+                case "milky_way": return look == Look.Galaxy;
+                case "solar":
+                case "solarsystem":
+                case "solar_system": return look == Look.Rocky || look == Look.Sun || look == Look.FirstDisc || look == Look.FirstSun || look == Look.Planets;
+                case "earth": return look == Look.Earth || look == Look.YoungEarth || look == Look.FirstEarth;
+                default: return false;
+            }
+        }
 
         void OnDestroy()
         {
@@ -728,6 +745,8 @@ namespace Why.Matter
             leads.Build(AddMesh);
             ctx.Labels.Obstacles.Add(InTheWay);
             current = this;
+            popTarget = null;
+            Frontier.FrontierShots.Setting("popicon", v => popTarget = string.IsNullOrWhiteSpace(v) || v == "none" || v == "0" ? null : v.Trim().ToLowerInvariant());
             places = new SpacePlaces(Views, Search);
             FastFlight.Reset();
         }
@@ -1071,8 +1090,14 @@ namespace Why.Matter
                 if (body.Look == Look.Moon) continue;
                 body.End = GraphWarp.ToWorld(body.Was, GraphStyle.MatterY, 0);
                 Vector3 at = body.Leads ? SpaceChain.At(SpaceLaw.Now, body.Over, body.S, body.High) : body.End;
-                body.Lit = Mathf.MoveTowards(body.Lit, body.Leads && SpacePointer.Over == body.Shell ? 1 : 0, dt * PointSpeed);
-                body.Drawn = body.Radius * (1 + Pointed * body.Lit);
+                bool popped = MatchesPop(body.Look);
+                body.Lit = Mathf.MoveTowards(body.Lit, popped || body.Leads && SpacePointer.Over == body.Shell ? 1 : 0, dt * PointSpeed);
+                body.Drawn = body.Radius * (1 + (popped ? 0.85f : Pointed) * body.Lit);
+                if (popped && body.Name != null && body.Name.Hidden)
+                {
+                    body.Name.Hidden = false;
+                    moved = true;
+                }
                 if (here) body.Turn = Quaternion.Slerp(body.Turn, Standing.Facing(at - eye, head, body.Now.Value.Above, body.Now.Value.Roll), lights || travels ? 1 : k);
                 Set(body, at, rig.Cam);
                 if (body.Leads)

@@ -411,6 +411,19 @@ namespace Why.Frontier
                     size *= 1 + by.z;
                 }
 
+                if (FrontierGlobe.GeoScale > 0.0001f)
+                {
+                    // Smoothly blend between economic-power/populated-area cartogram (0) and true geographic Earth proportions (1).
+                    Tile t = tiles[i];
+                    Vector2 geoAt = new Vector2(
+                        FrontierGlobe.CentreX + (t.lon / 180f) * FrontierGlobe.HalfWidth,
+                        FrontierGlobe.CentreZ + (t.lat / 78f) * FrontierGlobe.HalfHeight);
+                    float geoSize = Mathf.Clamp(2.85f / Mathf.Max(0.45f, t.scale), 0.22f, 2.25f);
+                    float g01 = FrontierGlobe.GeoScale;
+                    at = Vector2.Lerp(at, geoAt, g01);
+                    size = Mathf.Lerp(size, geoSize, g01);
+                }
+
                 flat[i] = at;
                 bare[i] = size;
                 room[i] = bare[i] * (float)Math.Sqrt(tiles[i].area / (1000 * People(i, year)));

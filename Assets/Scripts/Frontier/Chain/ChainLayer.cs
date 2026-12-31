@@ -102,7 +102,11 @@ namespace Why.Frontier
                 Sentence = ChainWords.Sentence, Questions = ChainWords.Questions, Key = ChainWords.Key, Light = () => ChainForm.Now?.Light, Find = Find,
                 Years = () => (1, 0), Stops = stops.Length > 1 ? stops : null, YearNote = () => "", YearPlace = () => ChainTree.Land
             };
-            FrontierShots.Setting("mode", v => FrontierMode.Set((Mode)Enum.Parse(typeof(Mode), v, true), 0));
+            FrontierShots.Setting("mode", v =>
+            {
+                ChainRoot.SetAssemble(-1f);
+                FrontierMode.Set((Mode)Enum.Parse(typeof(Mode), v, true), 0);
+            });
             FrontierShots.Setting("modefly", v =>
             {
                 string[] p = v.Split(',');
@@ -128,6 +132,26 @@ namespace Why.Frontier
                 ChainRoot.FlyAssemble(target, sec, true);
             });
             FrontierShots.Setting("node", v => FrontierState.Picked = v == "none" ? null : PickOf(net.Of(v)));
+            FrontierShots.Setting("nodezoom", v =>
+            {
+                string[] p = v.Split(',');
+                if (p[0] == "none")
+                {
+                    FrontierState.Picked = null;
+                    GraphRoot.Instance?.Rig?.FlyTo(ChainRoot.Opening(), 1.6f);
+                    return;
+                }
+                ChainNet.Node n = net.Of(p[0]);
+                if (n == null || ChainGpu.Now == null) return;
+                FrontierState.Picked = PickOf(n);
+                float dist = p.Length > 1 && float.TryParse(p[1], NumberStyles.Float, CultureInfo.InvariantCulture, out float d) ? d : 3.4f;
+                float sec = p.Length > 2 && float.TryParse(p[2], NumberStyles.Float, CultureInfo.InvariantCulture, out float s) ? s : 1.7f;
+                CameraRig rig = GraphRoot.Instance?.Rig;
+                if (rig == null) return;
+                Vector3 world = ChainRoot.ToWorld(ChainGpu.Now.At[n.Index]);
+                CameraPose cur = rig.Pose;
+                rig.FlyTo(new CameraPose { Target = world, Yaw = cur.Yaw, Pitch = 8f, Distance = dist }, sec);
+            });
             FrontierShots.Setting("land", v => FrontierState.Picked = UI.FrontierPlaces.Land(FrontierRoot.Land.ZoneOf(v)));
             FrontierShots.Setting("recite", Recite);
             FrontierShots.Setting("stop", v =>

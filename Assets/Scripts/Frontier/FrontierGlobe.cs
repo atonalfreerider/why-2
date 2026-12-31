@@ -25,18 +25,25 @@ namespace Why.Frontier
         public static float TargetSpin { get; private set; }
         public static float Spikes { get; private set; } = 1f;
         public static float TargetSpikes { get; private set; } = 1f;
+        /// <summary>0 = economic-power + populated-area cartogram (default), 1 = true geographic Earth proportions &amp; coordinates.</summary>
+        public static float GeoScale { get; private set; }
+        public static float TargetGeoScale { get; private set; }
+        public static bool GeoMoving { get; private set; }
 
         static float globeFrom, globeT = 1f, globeDur = 1f;
         static float spinFrom;
         static float spikesFrom = 1f, spikesT = 1f, spikesDur = 1f;
+        static float geoFrom, geoT = 1f, geoDur = 1f;
 
         public static void Reset()
         {
             Globe = TargetGlobe = globeFrom = 0f;
             Spin = TargetSpin = spinFrom = 0f;
             Spikes = TargetSpikes = spikesFrom = 1f;
-            globeT = spikesT = 1f;
-            globeDur = spikesDur = 1f;
+            GeoScale = TargetGeoScale = geoFrom = 0f;
+            GeoMoving = false;
+            globeT = spikesT = geoT = 1f;
+            globeDur = spikesDur = geoDur = 1f;
             Push();
         }
 
@@ -94,6 +101,30 @@ namespace Why.Frontier
             Push();
         }
 
+        public static void SetGeoScale(float value)
+        {
+            GeoScale = TargetGeoScale = geoFrom = Mathf.Clamp01(value);
+            geoT = 1f;
+            GeoMoving = true;
+        }
+
+        public static void FlyGeoScale(float target, float seconds)
+        {
+            geoFrom = GeoScale;
+            TargetGeoScale = Mathf.Clamp01(target);
+            if (seconds <= 0.001f)
+            {
+                GeoScale = TargetGeoScale;
+                geoT = 1f;
+            }
+            else
+            {
+                geoDur = seconds;
+                geoT = 0f;
+            }
+            GeoMoving = true;
+        }
+
         public static void Tick(float dt)
         {
             if (globeT < 1f)
@@ -108,6 +139,17 @@ namespace Why.Frontier
             {
                 spikesT = Mathf.Min(1f, spikesT + dt / Mathf.Max(spikesDur, 1e-4f));
                 Spikes = Mathf.Lerp(spikesFrom, TargetSpikes, Smooth(spikesT));
+            }
+
+            if (geoT < 1f)
+            {
+                geoT = Mathf.Min(1f, geoT + dt / Mathf.Max(geoDur, 1e-4f));
+                GeoScale = Mathf.Lerp(geoFrom, TargetGeoScale, Smooth(geoT));
+                GeoMoving = true;
+            }
+            else
+            {
+                GeoMoving = false;
             }
 
             Push();
@@ -140,6 +182,14 @@ namespace Why.Frontier
                 float s = float.Parse(p[0], CultureInfo.InvariantCulture);
                 float sec = p.Length > 1 ? float.Parse(p[1], CultureInfo.InvariantCulture) : 3.5f;
                 FlySpikes(s, sec);
+            });
+            FrontierShots.Setting("geoscale", v => SetGeoScale(float.Parse(v, CultureInfo.InvariantCulture)));
+            FrontierShots.Setting("geofly", v =>
+            {
+                string[] p = v.Split(',');
+                float g = float.Parse(p[0], CultureInfo.InvariantCulture);
+                float sec = p.Length > 1 ? float.Parse(p[1], CultureInfo.InvariantCulture) : 4.5f;
+                FlyGeoScale(g, sec);
             });
         }
 

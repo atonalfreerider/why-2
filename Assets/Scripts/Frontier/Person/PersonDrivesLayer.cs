@@ -9,47 +9,50 @@ namespace Why.Frontier
 {
     /// <summary>
     /// Pure anatomical curve math for the five primal Fear forces (pushing into the rear base of the skull onto
-    /// the limbic brain) and five primal Desire forces (emerging from the frontal cortex and extending outward forward).
+    /// the limbic brain), five primal Desire forces (emerging from the frontal cortex and extending outward forward),
+    /// and the forward Company Hill trajectory contrast (concentric wage orbit vs steep entrepreneurial wealth climb).
     /// Separated from MonoBehaviour state so EditMode tests can verify every geometric invariant directly.
     /// </summary>
     public static class PersonDrivesMath
     {
         public const int ForceCount = 5;
 
+        // John's exact original 5 Fears (IMG_0044: Cortisol / Adrenaline pushing into the rear skull base & limbic brain)
         public static readonly string[] FearNames =
         {
-            "Scarcity",
-            "Illness & cold",
-            "Ostracism",
-            "Physical harm",
-            "No lineage"
+            "Starvation",
+            "Isolation",
+            "Murder",
+            "Exposure",
+            "Childless"
         };
 
+        // John's exact original 5 Desires (IMG_0044: Dopamine / Oxytocin / Serotonin emerging from the frontal cortex)
         public static readonly string[] DesireNames =
         {
-            "Mastery",
-            "Love & family",
-            "Status & belonging",
-            "Pleasure",
-            "Shelter & wealth"
+            "Food",
+            "Collective",
+            "Law",
+            "Shelter",
+            "Sex"
         };
 
         public static readonly Color[] FearColors =
         {
-            new Color(1.00f, 0.38f, 0.16f), // Scarcity — fiery ember-orange
-            new Color(0.96f, 0.24f, 0.18f), // Illness & cold — deep vermilion
-            new Color(0.98f, 0.18f, 0.36f), // Ostracism — crimson-rose (Dunbar exclusion)
-            new Color(1.00f, 0.22f, 0.12f), // Physical harm — scarlet
-            new Color(0.90f, 0.30f, 0.16f)  // No lineage — warm rust-crimson
+            new Color(1.00f, 0.38f, 0.16f), // Starvation — fiery ember-orange
+            new Color(0.98f, 0.18f, 0.36f), // Isolation — crimson-rose (Dunbar exclusion)
+            new Color(1.00f, 0.18f, 0.12f), // Murder — intense scarlet
+            new Color(0.94f, 0.26f, 0.20f), // Exposure — deep vermilion
+            new Color(0.88f, 0.30f, 0.16f)  // Childless — warm rust-crimson
         };
 
         public static readonly Color[] DesireColors =
         {
-            new Color(0.24f, 0.88f, 1.00f), // Mastery — bright electric cyan
-            new Color(0.32f, 0.94f, 0.80f), // Love & family — luminous aqua-mint
-            new Color(0.54f, 0.86f, 1.00f), // Status & belonging — sky ice-blue
-            new Color(0.94f, 0.84f, 0.44f), // Pleasure — warm champagne-gold
-            new Color(1.00f, 0.78f, 0.30f)  // Shelter & wealth — radiant gold
+            new Color(0.24f, 0.88f, 1.00f), // Food — bright electric cyan
+            new Color(0.32f, 0.94f, 0.82f), // Collective — luminous aqua-mint
+            new Color(0.54f, 0.84f, 1.00f), // Law — crisp sky-blue
+            new Color(0.96f, 0.84f, 0.44f), // Shelter — warm champagne-gold
+            new Color(1.00f, 0.72f, 0.34f)  // Sex — radiant amber-gold
         };
 
         /// <summary>Limbic brain target inside the rear-lower cranial vault, upward and forward from the rear base of the skull (Nape).</summary>
@@ -93,12 +96,9 @@ namespace Why.Frontier
             // Exact rear base of the skull (occipital base right where skull meets top of neck).
             Vector3 skullBase = nape + up * (-0.050f) - fwd * 0.012f;
 
-            // Start cleanly behind the skull (-fwd), gently curving down-and-in toward the rear skull base.
             p0 = skullBase + right * (xFan + braid * 1.4f) + up * (yFan + braid * 0.7f) - fwd * (0.86f + 0.08f * arch);
             p1 = skullBase + right * (xFan * 0.48f + braid) + up * (yFan * 0.50f - 0.04f + braid * 0.5f) - fwd * 0.36f;
-            // Funnel tightly into the rear base of the skull (Nape / occipital base), angled upward toward the limbic brain.
             p2 = skullBase + right * (xFan * 0.10f + braid * 0.20f) + up * (v * 0.025f - 0.008f) + fwd * 0.015f;
-            // Push upward and forward directly into the lower-rear limbic brain core!
             p3 = limbic + right * (braid * 0.16f) + up * (v * 0.024f) + fwd * 0.02f;
         }
 
@@ -129,14 +129,42 @@ namespace Why.Frontier
 
             Vector3 cortexOut = brow + up * 0.025f;
 
-            // Originate inside the anterior frontal cortex.
             p0 = frontal + right * (braid * 0.16f) + up * (v * 0.024f);
-            // Emerge cleanly through the frontal cortex / forehead surface.
             p1 = cortexOut + right * (xFan * 0.14f + braid * 0.24f) + up * (v * 0.055f + 0.01f) + fwd * 0.045f;
-            // Sweep gracefully outward and forward.
             p2 = cortexOut + right * (xFan * 0.56f + braid) + up * (yFan * 0.62f + braid * 0.5f) + fwd * 0.44f;
-            // Extend outward forward into the horizon ahead of the actor.
             p3 = cortexOut + right * (xFan + braid * 1.4f) + up * (yFan + braid * 0.7f) + fwd * (0.90f + 0.08f * arch);
+        }
+
+        /// <summary>
+        /// Cubic Bezier segment for one quarter-arc of a horizontal concentric circle around a Company Hill
+        /// (used both for the sculpted Company Hill contours and the flat concentric Wage Path orbiting the hill).
+        /// </summary>
+        public static void ConcentricArc(Vector3 center, float radius, float yOffset, int quarter, out Vector3 p0, out Vector3 p1, out Vector3 p2, out Vector3 p3)
+        {
+            const float kappa = 0.55228475f;
+            float a0 = quarter * Mathf.PI * 0.5f;
+            float a1 = a0 + Mathf.PI * 0.5f;
+            Vector3 r0 = new Vector3(Mathf.Cos(a0), 0f, Mathf.Sin(a0));
+            Vector3 r1 = new Vector3(Mathf.Cos(a1), 0f, Mathf.Sin(a1));
+            Vector3 t0 = new Vector3(-Mathf.Sin(a0), 0f, Mathf.Cos(a0));
+            Vector3 t1 = new Vector3(-Mathf.Sin(a1), 0f, Mathf.Cos(a1));
+            Vector3 c = center + Vector3.up * yOffset;
+            p0 = c + r0 * radius;
+            p3 = c + r1 * radius;
+            p1 = p0 + t0 * (radius * kappa);
+            p2 = p3 - t1 * (radius * kappa);
+        }
+
+        /// <summary>
+        /// Steep, exaggerated entrepreneurial wealth-climb trajectory launching from the actor's brow/horizon,
+        /// breaking out of the concentric company-hill wage orbit, and ascending sharply above the company peak.
+        /// </summary>
+        public static void WealthClimbCurve(Vector3 origin, Vector3 hillCenter, float hillHeight, out Vector3 p0, out Vector3 p1, out Vector3 p2, out Vector3 p3)
+        {
+            p0 = origin + new Vector3(0f, -0.02f, 0.25f);
+            p1 = new Vector3(hillCenter.x + 0.12f, hillCenter.y + hillHeight * 0.35f, Mathf.Lerp(origin.z, hillCenter.z, 0.65f));
+            p2 = new Vector3(hillCenter.x + 0.18f, hillCenter.y + hillHeight * 1.45f, hillCenter.z + 0.35f);
+            p3 = new Vector3(hillCenter.x + 0.08f, hillCenter.y + hillHeight * 2.55f, hillCenter.z + 1.35f);
         }
 
         /// <summary>Evaluates a cubic Bezier at parameter t in [0, 1].</summary>
@@ -148,11 +176,11 @@ namespace Why.Frontier
     }
 
     /// <summary>
-    /// Renders the clean anatomical 5-Fear and 5-Desire rivers on the Person stage:
-    /// - 5 crimson/amber Fear forces funneling into the rear base of the skull (Nape) and pushing onto the glowing limbic brain.
-    /// - 5 cyan/gold Desire forces emerging from the glowing frontal cortex (Brow) and extending outward forward.
-    /// Also provides <see cref="CleanMode"/> (off by default) to strip peripheral stage clutter when showcasing an individual actor's
-    /// core causal drives and forward probability field.
+    /// Renders the clean anatomical 5-Fear and 5-Desire rivers on the Person stage (matching John's original IMG_0044 diagram):
+    /// - 5 crimson/amber Fear forces (Starvation, Isolation, Murder, Exposure, Childless) funneling into the rear base of the skull (Nape) onto the glowing limbic brain.
+    /// - 5 cyan/gold Desire forces (Food, Collective, Law, Shelter, Sex) emerging from the glowing frontal cortex (Brow) and extending outward forward.
+    /// - Optional Company Hill + Concentric Wage Orbit vs Steep Entrepreneurial Wealth-Climb trajectory ahead of the actor (<see cref="PathsAlpha"/>).
+    /// Also provides <see cref="CleanMode"/> (off by default) to strip peripheral stage clutter.
     /// </summary>
     public sealed class PersonDrivesLayer : GraphLayer
     {
@@ -161,21 +189,18 @@ namespace Why.Frontier
 
         public static PersonDrivesLayer Now { get; private set; }
 
-        /// <summary>When true, strips unnecessary graphics from the Person stage (moat rings, child head, roots, 100-strand neck river, output dots, agents, background tree).</summary>
         public static bool CleanMode { get; private set; }
-
-        /// <summary>Current 0..1 visibility of the 5 Fear forces and 5 Desire forces.</summary>
         public static float FearAlpha { get; private set; }
         public static float DesireAlpha { get; private set; }
+        public static float PathsAlpha { get; private set; }
 
-        /// <summary>Camera framing targets in CleanMode (Lens.People), smoothly interpolated so Fear/Desire/Whole profile shots frame cleanly on vertical and wide screens.</summary>
         public static float FocusZ { get; private set; }
         public static float FocusDist { get; private set; } = 4.65f;
         public static float FocusYaw { get; private set; } = -98f;
         public static float FocusPitch { get; private set; } = 9f;
 
-        static float fearTarget, desireTarget;
-        static float fearSpeed = 1f, desireSpeed = 1f;
+        static float fearTarget, desireTarget, pathsTarget;
+        static float fearSpeed = 1f, desireSpeed = 1f, pathsSpeed = 1f;
         static float targetZ, targetDist = 4.65f, targetYaw = -98f, targetPitch = 9f;
 
         LabelSystem labels;
@@ -184,6 +209,7 @@ namespace Why.Frontier
         readonly LabelSpec[] fearLabels = new LabelSpec[PersonDrivesMath.ForceCount];
         readonly LabelSpec[] desireLabels = new LabelSpec[PersonDrivesMath.ForceCount];
         LabelSpec fearHeader, desireHeader, limbicTag, frontalTag;
+        LabelSpec hillTag, wageTag, climbTag;
         float larger = 1f;
         bool open;
 
@@ -195,9 +221,9 @@ namespace Why.Frontier
         public static void ResetState()
         {
             CleanMode = false;
-            FearAlpha = DesireAlpha = 0f;
-            fearTarget = desireTarget = 0f;
-            fearSpeed = desireSpeed = 1f;
+            FearAlpha = DesireAlpha = PathsAlpha = 0f;
+            fearTarget = desireTarget = pathsTarget = 0f;
+            fearSpeed = desireSpeed = pathsSpeed = 1f;
             FocusZ = targetZ = 0f;
             FocusDist = targetDist = 4.65f;
             FocusYaw = targetYaw = -98f;
@@ -206,20 +232,15 @@ namespace Why.Frontier
 
         public static string CleanSentence()
         {
+            if (PathsAlpha > 0.25f)
+                return "Wage path orbits a company hill.\n<b><cspace=-0.04em><color=#FFFFFF>Entrepreneurial leverage climbs steeply upward.</color></cspace></b>";
             if (FrontierState.Lens == Lens.Future)
-            {
-                PersonSelf s = PersonState.Self;
-                int made = PersonState.Net?.Out("made-once")?.Index ?? -1;
-                if (s != null && made >= 0 && s.Does[made])
-                    return "Scalable leverage changes the odds.\n<b><cspace=-0.04em><color=#FFFFFF>The probability field bends upward.</color></cspace></b>";
                 return "Every choice shapes what comes next.\n<b><cspace=-0.04em><color=#FFFFFF>The probability field ahead of one life.</color></cspace></b>";
-            }
-
             if (FearAlpha > 0.15f && DesireAlpha < 0.15f)
                 return "Five primal fears.\n<b><cspace=-0.04em><color=#FFFFFF>Pushing into the rear skull base and limbic brain.</color></cspace></b>";
             if (DesireAlpha > 0.15f && FearAlpha > 0.15f)
                 return "Five fears push from behind.\n<b><cspace=-0.04em><color=#FFFFFF>Five desires extend from the frontal cortex.</color></cspace></b>";
-            return "One individual actor.\n<b><cspace=-0.04em><color=#FFFFFF>Inside the living economic topology.</color></cspace></b>";
+            return "One individual actor.\n<b><cspace=-0.04em><color=#FFFFFF>Inside the living economic landscape.</color></cspace></b>";
         }
 
         public override void Prepare(GraphContext ctx) { }
@@ -235,48 +256,46 @@ namespace Why.Frontier
             if (PersonRoot.Stage == null) return;
             labels = ctx.Labels;
 
-            // Left-aligned on the left side of the frame (Fear) and Right-aligned on the right side (Desire) so ZERO labels ever clip off portrait edges!
             fearHeader = AddLabel(15f, 9.5f, TextAlignmentOptions.Left, FearHeaderColor);
             desireHeader = AddLabel(15f, 9.5f, TextAlignmentOptions.Right, DesireHeaderColor);
             limbicTag = AddLabel(13f, 8.2f, TextAlignmentOptions.Right, new Color(1.00f, 0.56f, 0.40f));
             frontalTag = AddLabel(13f, 8.2f, TextAlignmentOptions.Left, new Color(0.58f, 0.96f, 1.00f));
+            hillTag = AddLabel(13.5f, 8.6f, TextAlignmentOptions.Center, new Color(0.72f, 0.78f, 0.90f));
+            wageTag = AddLabel(14f, 9.0f, TextAlignmentOptions.Left, new Color(0.52f, 0.78f, 1.00f));
+            climbTag = AddLabel(14.5f, 9.4f, TextAlignmentOptions.Left, new Color(1.00f, 0.84f, 0.36f));
 
             for (int i = 0; i < PersonDrivesMath.ForceCount; i++)
             {
-                fearLabels[i] = AddLabel(13.5f, 8.8f, TextAlignmentOptions.Left, FearTextColor);
-                desireLabels[i] = AddLabel(13.5f, 8.8f, TextAlignmentOptions.Right, DesireTextColor);
+                fearLabels[i] = AddLabel(14f, 8.8f, TextAlignmentOptions.Left, FearTextColor);
+                desireLabels[i] = AddLabel(14f, 8.8f, TextAlignmentOptions.Right, DesireTextColor);
             }
 
             labels.Replace(this, specs);
 
             FrontierShots.Setting("drivesclean", v => CleanMode = v != "0");
-            FrontierShots.Setting("fear", v =>
-            {
-                float a = Mathf.Clamp01(Parse(v));
-                FearAlpha = fearTarget = a;
-            });
-            FrontierShots.Setting("desire", v =>
-            {
-                float a = Mathf.Clamp01(Parse(v));
-                DesireAlpha = desireTarget = a;
-            });
+            FrontierShots.Setting("fear", v => FearAlpha = fearTarget = Mathf.Clamp01(Parse(v)));
+            FrontierShots.Setting("desire", v => DesireAlpha = desireTarget = Mathf.Clamp01(Parse(v)));
+            FrontierShots.Setting("paths", v => PathsAlpha = pathsTarget = Mathf.Clamp01(Parse(v)));
             FrontierShots.Setting("fearfly", v =>
             {
                 string[] p = v.Split(',');
                 fearTarget = Mathf.Clamp01(Parse(p[0]));
-                float sec = p.Length > 1 ? Mathf.Max(0.1f, Parse(p[1])) : 2.2f;
-                fearSpeed = 1f / sec;
+                fearSpeed = 1f / (p.Length > 1 ? Mathf.Max(0.1f, Parse(p[1])) : 2.2f);
             });
             FrontierShots.Setting("desirefly", v =>
             {
                 string[] p = v.Split(',');
                 desireTarget = Mathf.Clamp01(Parse(p[0]));
-                float sec = p.Length > 1 ? Mathf.Max(0.1f, Parse(p[1])) : 2.2f;
-                desireSpeed = 1f / sec;
+                desireSpeed = 1f / (p.Length > 1 ? Mathf.Max(0.1f, Parse(p[1])) : 2.2f);
+            });
+            FrontierShots.Setting("pathsfly", v =>
+            {
+                string[] p = v.Split(',');
+                pathsTarget = Mathf.Clamp01(Parse(p[0]));
+                pathsSpeed = 1f / (p.Length > 1 ? Mathf.Max(0.1f, Parse(p[1])) : 2.5f);
             });
             FrontierShots.Setting("drivesfocus", v =>
             {
-                // drivesfocus=z[,dist[,yaw[,pitch]]]
                 string[] p = v.Split(',');
                 if (p.Length > 0) targetZ = Parse(p[0]);
                 if (p.Length > 1) targetDist = Parse(p[1]);
@@ -309,10 +328,6 @@ namespace Why.Frontier
             return s;
         }
 
-        /// <summary>
-        /// Called from <see cref="PersonCast.Tick"/> right before <see cref="PersonHead.Write"/> so the rear-lower limbic brain shards
-        /// ignite in crimson-amber under Fear pressure and the frontal cortex shards ignite in electric cyan-gold under Desire pull.
-        /// </summary>
         internal void LightHead(PersonCast cast, PersonCast.One o)
         {
             if (o?.Self == null || o.Up == null || o.There <= 0.01f) return;
@@ -326,22 +341,18 @@ namespace Why.Frontier
             float fearPulse = 0.86f + 0.14f * Mathf.Sin(t * 3.1f);
             float desirePulse = 0.86f + 0.14f * Mathf.Sin(t * 2.6f + 1.2f);
 
-            // Light exact crystalline brain shards by anatomical region on the mind ellipsoid:
-            // rear-lower shards (z < -0.05, y < 0.42) = limbic brain; anterior shards (z > 0.14) = frontal cortex.
             for (int i = 0; i < HeadShapes.Shards; i++)
             {
                 Vector3 m = middles[i];
                 if (fear > 0.01f && m.z < -0.05f && m.y < 0.42f)
                 {
                     float w = Mathf.Clamp01((-m.z - 0.05f) / 0.80f) * Mathf.Clamp01((0.42f - m.y) / 0.90f);
-                    float intensity = fear * fearPulse * (0.52f + 0.48f * w);
-                    head.Light(i, new Color(1.00f, 0.28f, 0.14f), intensity);
+                    head.Light(i, new Color(1.00f, 0.28f, 0.14f), fear * fearPulse * (0.52f + 0.48f * w));
                 }
                 else if (desire > 0.01f && m.z > 0.14f)
                 {
                     float w = Mathf.Clamp01((m.z - 0.14f) / 0.78f);
-                    float intensity = desire * desirePulse * (0.50f + 0.50f * w);
-                    head.Light(i, new Color(0.30f, 0.90f, 1.00f), intensity);
+                    head.Light(i, new Color(0.30f, 0.90f, 1.00f), desire * desirePulse * (0.50f + 0.50f * w));
                 }
             }
 
@@ -352,7 +363,6 @@ namespace Why.Frontier
             Vector3 frontal = PersonDrivesMath.FrontalOrigin(o.Head, turn, o.Up.Scale);
             Vector3 skullBase = nape + (turn * Vector3.up) * (-0.050f) - (turn * Vector3.forward) * 0.012f;
 
-            // Subtle anatomical impact/emergence HDR glows right at the rear skull base -> limbic brain and frontal cortex -> brow.
             if (fear > 0.02f)
             {
                 Vector3 impact = Vector3.Lerp(skullBase, limbic, 0.55f);
@@ -375,6 +385,7 @@ namespace Why.Frontier
 
             FearAlpha = Mathf.MoveTowards(FearAlpha, fearTarget, dt * fearSpeed);
             DesireAlpha = Mathf.MoveTowards(DesireAlpha, desireTarget, dt * desireSpeed);
+            PathsAlpha = Mathf.MoveTowards(PathsAlpha, pathsTarget, dt * pathsSpeed);
             float ease = 1f - Mathf.Exp(-2.6f * dt);
             FocusZ = Mathf.Lerp(FocusZ, targetZ, ease);
             FocusDist = Mathf.Lerp(FocusDist, targetDist, ease);
@@ -382,7 +393,7 @@ namespace Why.Frontier
             FocusPitch = Mathf.Lerp(FocusPitch, targetPitch, ease);
 
             bool active = PersonRoot.Stage != null && PersonRoot.Stage.gameObject.activeSelf && !PersonRoot.Leaving
-                && PersonCast.Now != null && PersonCast.Now.Two[0].Self != null && (FearAlpha > 0.005f || DesireAlpha > 0.005f);
+                && PersonCast.Now != null && PersonCast.Now.Two[0].Self != null && (FearAlpha > 0.005f || DesireAlpha > 0.005f || PathsAlpha > 0.005f);
 
             if (!active)
             {
@@ -413,7 +424,7 @@ namespace Why.Frontier
 
             float future = PersonRoot.Door(Lens.Future);
             float show = o.There * PersonRoot.Show.x;
-            float riverDim = Mathf.Lerp(1f, 0.72f, future);
+            float riverDim = Mathf.Lerp(1f, 0.70f, Mathf.Max(future, PathsAlpha * 0.7f));
             bool dirty = false;
 
             // --- 5 FEAR FORCES: sleek fluid crimson-amber rivers curving into the rear base of the skull -> limbic brain ---
@@ -462,9 +473,55 @@ namespace Why.Frontier
                 }
             }
 
-            // --- Crisp, margin-safe labels anchored right along each of the 5 Fear and 5 Desire rivers ---
-            bool showFearLabels = FearAlpha > 0.35f && future < 0.25f && show > 0.4f;
-            bool showDesireLabels = DesireAlpha > 0.35f && future < 0.25f && show > 0.4f;
+            // --- COMPANY HILL + CONCENTRIC WAGE ORBIT vs STEEP ENTREPRENEURIAL WEALTH-CLIMB PATH ---
+            Vector3 hillCenter = o.Head + new Vector3(0.08f, -0.44f, 1.95f);
+            float hillHeight = 0.72f;
+            Vector3 climbAnchor = hillCenter + new Vector3(0.08f, hillHeight * 1.4f, 0.10f);
+
+            if (threads != null && PathsAlpha > 0.005f)
+            {
+                float pVis = Mathf.SmoothStep(0f, 1f, PathsAlpha) * show;
+                // 4 subtle translucent concentric contour rings forming a sculpted Company Hill ahead of the actor
+                Color hillCol = new Color(0.36f, 0.48f, 0.72f);
+                for (int ring = 0; ring < 4; ring++)
+                {
+                    float frac = ring / 3f;
+                    float rad = Mathf.Lerp(0.76f, 0.16f, frac);
+                    float y = hillHeight * Mathf.Pow(frac, 1.15f);
+                    for (int q = 0; q < 4; q++)
+                    {
+                        PersonDrivesMath.ConcentricArc(hillCenter, rad, y, q, out Vector3 a0, out Vector3 a1, out Vector3 a2, out Vector3 a3);
+                        threads.Way(a0, a1, a2, a3, hillCol, 0.85f * pVis, 0.007f, 0.11f * ring + 0.25f * q, 1.1f, 2f);
+                    }
+                }
+
+                // Concentric Wage Path orbiting steadily around the flank of the Company Hill (flat contour loop)
+                Color wageCol = new Color(0.38f, 0.74f, 1.00f);
+                float wageR = 0.62f;
+                float wageY = 0.20f;
+                for (int q = 0; q < 4; q++)
+                {
+                    PersonDrivesMath.ConcentricArc(hillCenter, wageR, wageY, q, out Vector3 w0, out Vector3 w1, out Vector3 w2, out Vector3 w3);
+                    threads.Way(w0, w1, w2, w3, wageCol, 2.85f * pVis, 0.011f, 0.25f * q, 1.1f, 2f);
+                }
+                // Connector from actor's brow into the concentric wage orbit
+                Vector3 orbitEntry = hillCenter + new Vector3(0f, wageY, -wageR);
+                threads.Way(brow + new Vector3(0f, -0.08f, 0.15f), Vector3.Lerp(brow, orbitEntry, 0.45f) + new Vector3(0f, -0.10f, 0f), orbitEntry + new Vector3(0f, 0f, -0.25f), orbitEntry, wageCol, 2.1f * pVis, 0.009f, 0.05f, 1.1f, 2f);
+
+                // Steep, exaggerated Entrepreneurial Wealth-Climb trajectory shooting high above the company hill!
+                PersonDrivesMath.WealthClimbCurve(brow, hillCenter, hillHeight, out Vector3 c0, out Vector3 c1, out Vector3 c2, out Vector3 c3);
+                climbAnchor = PersonDrivesMath.Eval(c0, c1, c2, c3, 0.46f);
+                Color climbCore = new Color(1.00f, 0.88f, 0.42f);
+                Color climbHalo = new Color(1.00f, 0.62f, 0.16f);
+                float uptoClimb = Mathf.Lerp(0.05f, 1.12f, Mathf.SmoothStep(0f, 1f, PathsAlpha));
+                threads.Way(c0, c1, c2, c3, climbCore, 3.8f * pVis, 0.012f, 0.12f, uptoClimb, 2f);
+                threads.Way(c0 + Vector3.up * 0.01f, c1 + Vector3.up * 0.015f, c2 + Vector3.up * 0.02f, c3 + Vector3.up * 0.02f, climbHalo, 1.6f * pVis, 0.024f, 0.44f, uptoClimb, 2f);
+            }
+
+            // --- Crisp, margin-safe labels anchored cleanly along the 5 Fear, 5 Desire, and Forward Path curves ---
+            bool showDriveLabels = future < 0.25f && PathsAlpha < 0.25f && show > 0.4f;
+            bool showFearLabels = FearAlpha > 0.35f && showDriveLabels;
+            bool showDesireLabels = DesireAlpha > 0.35f && showDriveLabels;
 
             float width = PersonRoot.Width;
             float leftEdge = 24f;
@@ -475,23 +532,30 @@ namespace Why.Frontier
             {
                 PersonDrivesMath.FearCurve(i, 1, nape, limbic, turn, out Vector3 fp0, out Vector3 fp1, out Vector3 fp2, out Vector3 fp3);
                 Vector2 fSeen = PersonRoot.Seen(PersonDrivesMath.Eval(fp0, fp1, fp2, fp3, 0.30f));
-                float fy = Mathf.Clamp(fSeen.y, 260f, PersonRoot.High - 360f);
+                float fy = Mathf.Clamp(fSeen.y, 140f, PersonRoot.High - 180f);
                 if (i == 0) fearTopY = fy;
                 float flocal = Mathf.Clamp01((FearAlpha - i * 0.08f) / 0.55f);
                 dirty |= PutLabel(fearLabels[i], showFearLabels && flocal > 0.55f, PersonDrivesMath.FearNames[i], PersonRoot.Spot(leftEdge, fy), Vector2.zero);
 
                 PersonDrivesMath.DesireCurve(i, 1, frontal, brow, turn, out Vector3 dp0, out Vector3 dp1, out Vector3 dp2, out Vector3 dp3);
                 Vector2 dSeen = PersonRoot.Seen(PersonDrivesMath.Eval(dp0, dp1, dp2, dp3, 0.70f));
-                float dy = Mathf.Clamp(dSeen.y, 260f, PersonRoot.High - 360f);
+                float dy = Mathf.Clamp(dSeen.y, 140f, PersonRoot.High - 180f);
                 if (i == 0) desireTopY = dy;
                 float dlocal = Mathf.Clamp01((DesireAlpha - i * 0.08f) / 0.55f);
                 dirty |= PutLabel(desireLabels[i], showDesireLabels && dlocal > 0.55f, PersonDrivesMath.DesireNames[i], PersonRoot.Spot(rightEdge, dy), Vector2.zero);
             }
 
-            dirty |= PutLabel(fearHeader, showFearLabels && fearTopY < 1e4f, "<b>5 FEAR FORCES</b>", PersonRoot.Spot(leftEdge, fearTopY - 72f), Vector2.zero);
-            dirty |= PutLabel(desireHeader, showDesireLabels && desireTopY < 1e4f, "<b>5 DESIRE FORCES</b>", PersonRoot.Spot(rightEdge, desireTopY - 72f), Vector2.zero);
+            dirty |= PutLabel(fearHeader, showFearLabels && fearTopY < 1e4f, "<b>5 FEAR FORCES</b>", PersonRoot.Spot(leftEdge, fearTopY - 68f), Vector2.zero);
+            dirty |= PutLabel(desireHeader, showDesireLabels && desireTopY < 1e4f, "<b>5 DESIRE FORCES</b>", PersonRoot.Spot(rightEdge, desireTopY - 68f), Vector2.zero);
             dirty |= PutLabel(limbicTag, showFearLabels && !showDesireLabels, "Limbic brain", nape + new Vector3(0f, -0.24f, -0.02f), new Vector2(-4f, -4f));
             dirty |= PutLabel(frontalTag, showDesireLabels, "Frontal cortex", brow + new Vector3(0f, 0.24f, 0.02f), new Vector2(4f, 4f));
+
+            bool showPathLabels = PathsAlpha > 0.45f && show > 0.4f;
+            dirty |= PutLabel(hillTag, showPathLabels, "Company hill", hillCenter + Vector3.up * (hillHeight + 0.14f), Vector2.zero);
+            Vector2 wageSeen = PersonRoot.Seen(hillCenter + new Vector3(0f, 0.02f, 0.10f));
+            Vector2 climbSeen = PersonRoot.Seen(climbAnchor);
+            dirty |= PutLabel(wageTag, showPathLabels, "Wage path\n<size=84%>concentric orbit</size>", PersonRoot.Spot(Mathf.Clamp(wageSeen.x - 40f, 220f, rightEdge - 190f), Mathf.Clamp(wageSeen.y + 84f, 160f, PersonRoot.High - 180f)), Vector2.zero);
+            dirty |= PutLabel(climbTag, showPathLabels, "Wealth climb\n<size=84%>entrepreneurial</size>", PersonRoot.Spot(Mathf.Clamp(climbSeen.x - 30f, 200f, rightEdge - 190f), Mathf.Clamp(climbSeen.y - 52f, 140f, PersonRoot.High - 220f)), Vector2.zero);
 
             if (dirty) labels.MarkDirty();
         }

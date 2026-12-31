@@ -39,6 +39,8 @@ namespace Why.CauseGraph
         int seen = -1;
         bool settled;
 
+        public static float FocusBloom = 1f;
+
         /// <summary>How much light lies on a body (0 none, 1 it is chosen) and how much of it shows (1 all, less while others are looked at).</summary>
         public float Light(int i) => light[i];
         public float Dim(int i) => dim[i];
@@ -128,12 +130,13 @@ namespace Why.CauseGraph
             {
                 int[] up = book.RestsOn(chosen), down = book.StandsOn(chosen);
                 bool without = CgState.Without;
+                float fb = FocusBloom;
                 for (int i = 0; i < nodes; i++)
                 {
                     int far = up[i] >= 0 ? up[i] : down[i];
                     if (without) (lightTo[i], dimTo[i]) = (0, up[i] >= 0 ? 0.30f : 1);
-                    else if (far < 0) (lightTo[i], dimTo[i]) = (0, 0.16f);
-                    else (lightTo[i], dimTo[i]) = (far == 0 ? 1 : far == 1 ? 0.45f : 0.16f, Mathf.Max(0.62f, 1 - 0.10f * far));
+                    else if (far < 0) (lightTo[i], dimTo[i]) = (0, fb > 1.1f ? 0.08f : 0.16f);
+                    else (lightTo[i], dimTo[i]) = (far == 0 ? 1f * fb : far == 1 ? 0.55f * fb : 0.20f * fb, Mathf.Max(0.62f, 1 - 0.10f * far));
                 }
 
                 for (int k = 0; k < links; k++)
@@ -150,9 +153,9 @@ namespace Why.CauseGraph
                     if (under || over)
                     {
                         int far = under ? down[l.B] : up[l.A];
-                        (glowTo[k], showTo[k]) = far == 0 ? (1, 0.85f) : far == 1 ? (0.35f, 0.34f) : (0.08f, 0.16f);
+                        (glowTo[k], showTo[k]) = far == 0 ? (1f * fb, Mathf.Min(1f, 0.92f * fb)) : far == 1 ? (0.45f * fb, 0.45f) : (0.12f * fb, 0.20f);
                     }
-                    else showTo[k] *= 0.10f;
+                    else showTo[k] *= fb > 1.1f ? 0.04f : 0.10f;
                 }
 
                 // what it pushes and what pushes it

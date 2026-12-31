@@ -130,7 +130,7 @@ namespace Why.CauseGraph
         public void Tick(CgLayer of, CameraRig rig, float seconds, bool on)
         {
             if (root == null || !root.IsLoaded) return;
-            bool quiet = LawUi.Quiet || FrontierShots.Bared || Xr.XrSession.Active || Hud.FrontierShown;
+            bool quiet = LawUi.Quiet || FrontierShots.Bared || FrontierShots.CleanHud || Xr.XrSession.Active || Hud.FrontierShown;
             bool home = root.CurrentPreset != null && root.CurrentPreset.Id == Home;
             if (on && !wasOn)
             {

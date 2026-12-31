@@ -355,18 +355,16 @@ namespace Why.Humans
         public const double WidthExponent = 0.8;
 
         /// <summary>
-        /// The same exponent in the causality graph since the first cities, and before them. A layer nearly proportional to
-        /// population leaves the first four thousand years of streams a line on the screen: here it still widens whenever
-        /// humanity grows, but every age has room for its streams, and prehistory tapers to a thread.
+        /// The same exponent in the causality graph since the first cities, and before them. Restored to track true
+        /// exponential world population growth into the modern era while keeping ancient streams legible.
         /// </summary>
-        const double HistoryExponent = 0.15, PrehistoryExponent = 0.45, FirstCitiesYear = -3000;
+        const double HistoryExponent = 0.54, PrehistoryExponent = 0.54, FirstCitiesYear = -3000;
 
         /// <summary>How sharply one exponent hands over to the other around the first cities.</summary>
         const double HandOverSharpness = 3;
 
         /// <summary>
-        /// Total radial width of the human layer at a year. It grows with world population: almost linearly in the economy,
-        /// compressed in the causality graph (<see cref="HistoryExponent"/>).
+        /// Total radial width of the human layer at a year. Grows exponentially with world population into the modern era.
         /// </summary>
         public float LayerWidth(double year)
         {
@@ -374,7 +372,7 @@ namespace Why.Humans
             double now = Math.Max(WorldPopulation(NowYear), 1e9);
             if (Layout == null) return (float)(0.004 + WidthNow * Math.Pow(pop / now, WidthExponent));
             double before = Math.Pow(WorldPopulation(FirstCitiesYear) / pop, HandOverSharpness);
-            return (float)(WidthNow * Math.Pow(pop / now, HistoryExponent) *
+            return (float)(0.06 + (WidthNow - 0.06) * Math.Pow(pop / now, HistoryExponent) *
                            Math.Pow(1 + before, (HistoryExponent - PrehistoryExponent) / HandOverSharpness));
         }
 

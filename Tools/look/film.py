@@ -46,6 +46,7 @@ def main():
     p.add_argument("lists", nargs="+")
     p.add_argument("--out", default=os.path.join(ROOT, "Captures", "films"))
     p.add_argument("--player", help="another build than Builds/Look")
+    p.add_argument("--scene", default="why", help="scene to film: why (default) or economy")
     p.add_argument("--keep", action="store_true", help="keep the single frames")
     a = p.parse_args()
     out = os.path.abspath(a.out)
@@ -73,7 +74,7 @@ def main():
     frames = os.path.join(out, "frames")
     listed = os.path.join(out, "films.list")
     open(listed, "w", encoding="utf-8").write("\n\n".join(groups) + "\n")
-    command = [sys.executable, os.path.join(HERE, "look.py"), "shots", listed, "--out", frames, "--limit", "900", "--wide", "0"]
+    command = [sys.executable, os.path.join(HERE, "look.py"), "shots", listed, "--scene", a.scene, "--out", frames, "--limit", "900", "--wide", "0"]
     subprocess.call(command + (["--player", a.player] if a.player else []))
     for name, (wide, high), shown, said in films:
         order = [f for own, n in shown for f in sorted(glob.glob(os.path.join(frames, f"fr-{own}-*.png")), key=lambda f: int(f[:-4].rsplit("-", 1)[1]))]

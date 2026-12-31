@@ -881,7 +881,7 @@ namespace Why.Frontier
             float d = FrontierRoot.Distance, dt = GraphTime.Delta;
             float want = !FrontierRoot.Here || FrontierCardPanel.Covers ? 0 : FrontierRoot.Presence * (1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(FadeFrom, FadeTo, Across)));
             alpha = Mathf.MoveTowards(alpha, want, 3 * dt);
-            bool on = alpha > 0.002f && !FrontierShots.Bared;
+            bool on = alpha > 0.002f && !FrontierShots.Bared && !FrontierShots.CleanHud;
             if (canvas.enabled != on)
             {
                 canvas.enabled = on;

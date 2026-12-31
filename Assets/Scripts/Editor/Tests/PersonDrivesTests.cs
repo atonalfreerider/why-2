@@ -7,18 +7,13 @@ namespace Why.Tests
     public sealed class PersonDrivesTests
     {
         [Test]
-        public void CanonicalForceCountsAreFiveAndFive()
+        public void CanonicalForceCountsAndOriginalNamesMatchSpecification()
         {
             Assert.AreEqual(5, PersonDrivesMath.ForceCount);
-            Assert.AreEqual(5, PersonDrivesMath.FearNames.Length);
-            Assert.AreEqual(5, PersonDrivesMath.DesireNames.Length);
+            CollectionAssert.AreEqual(new[] { "Starvation", "Isolation", "Murder", "Exposure", "Childless" }, PersonDrivesMath.FearNames);
+            CollectionAssert.AreEqual(new[] { "Food", "Collective", "Law", "Shelter", "Sex" }, PersonDrivesMath.DesireNames);
             Assert.AreEqual(5, PersonDrivesMath.FearColors.Length);
             Assert.AreEqual(5, PersonDrivesMath.DesireColors.Length);
-            for (int i = 0; i < 5; i++)
-            {
-                Assert.IsFalse(string.IsNullOrWhiteSpace(PersonDrivesMath.FearNames[i]));
-                Assert.IsFalse(string.IsNullOrWhiteSpace(PersonDrivesMath.DesireNames[i]));
-            }
         }
 
         [Test]
@@ -66,12 +61,29 @@ namespace Why.Tests
         }
 
         [Test]
+        public void ConcentricWageOrbitIsFlatWhileEntrepreneurialClimbIsSteep()
+        {
+            Vector3 center = new Vector3(0f, 0.25f, 2f);
+            for (int q = 0; q < 4; q++)
+            {
+                PersonDrivesMath.ConcentricArc(center, 0.62f, 0.20f, q, out Vector3 p0, out Vector3 p1, out Vector3 p2, out Vector3 p3);
+                Assert.AreEqual(center.y + 0.20f, p0.y, 1e-4f);
+                Assert.AreEqual(center.y + 0.20f, p3.y, 1e-4f);
+            }
+
+            PersonDrivesMath.WealthClimbCurve(new Vector3(0f, 0.62f, 0.34f), center, 0.72f, out Vector3 c0, out Vector3 c1, out Vector3 c2, out Vector3 c3);
+            Assert.Greater(c3.y - c0.y, 1.2f, "Entrepreneurial wealth climb must rise steeply above the concentric wage orbit.");
+            Assert.Greater(c3.z, center.z, "Wealth climb must advance forward past the company hill.");
+        }
+
+        [Test]
         public void DrivesStateDefaultsOff()
         {
             PersonDrivesLayer.ResetState();
             Assert.IsFalse(PersonDrivesLayer.CleanMode);
             Assert.AreEqual(0f, PersonDrivesLayer.FearAlpha);
             Assert.AreEqual(0f, PersonDrivesLayer.DesireAlpha);
+            Assert.AreEqual(0f, PersonDrivesLayer.PathsAlpha);
         }
     }
 }

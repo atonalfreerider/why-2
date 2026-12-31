@@ -440,14 +440,15 @@ namespace Why.Matter
             if (Layout != null && Highlighter.IsHighlighted(Layout.AllIds)) target = 1f;
             float next = emphasis < 0 ? target : Mathf.MoveTowards(emphasis, target, GraphTime.Delta * EmphasisSpeed);
             float named = Mathf.MoveTowards(told, GraphReveal.On ? 0 : 1, GraphTime.Delta * EmphasisSpeed);
-            // our thread dims less than the blades: it stays readable
-            thread.Tick(Mathf.Lerp(LineEmphasisFloor, 1f, next));
+            float preBang = GraphReveal.On ? Mathf.Clamp01(GraphReveal.Front / 0.12f) : 1f;
+            // our thread dims less than the blades: it stays readable (hidden before Big Bang ignition so E8 stands pure on black)
+            thread.Tick(Mathf.Lerp(LineEmphasisFloor, 1f, next) * preBang);
+            float line = Mathf.Lerp(LineEmphasisFloor, 1f, next);
+            // (where matter has no say, in "The rules", our line begins at one point)
+            GraphMaterials.SetAlpha(burstMat, line * Mathf.Clamp01(next * 10) * preBang);
             if (Mathf.Abs(next - emphasis) < 1e-3f && named == told) return;
             emphasis = next;
             told = named;
-            float line = Mathf.Lerp(LineEmphasisFloor, 1f, emphasis);
-            // (where matter has no say, in "The rules", our line begins at one point)
-            GraphMaterials.SetAlpha(burstMat, line * Mathf.Clamp01(emphasis * 10));
             GraphMaterials.SetAlpha(tickMat, line * told); // the marks of the epochs come with their names, after the opening
         }
 

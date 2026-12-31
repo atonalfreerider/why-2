@@ -49,14 +49,15 @@ namespace Why.Director
         {
             u = Mathf.Clamp01(u);
             const float before = -0.05f;
-            float e8Eq = Mathf.Lerp(0.75f, 0.95f, Smoother(Mathf.InverseLerp(0.0f, 0.14f, u)));
-            float pull = Smoother(Mathf.InverseLerp(0.11f, 0.27f, u));
+            // Laws sprout smoothly outward from E8 (0 -> 1) across the opening before pullback begins
+            float e8Eq = Smoother(Mathf.InverseLerp(0.01f, 0.20f, u));
+            float pull = Smoother(Mathf.InverseLerp(0.16f, 0.36f, u));
             float e8Center = 1f - pull;
-            float e8Bloom = Mathf.Lerp(4.6f, 0.40f, Smoother(Mathf.InverseLerp(0.14f, 0.34f, u))) * (1f - Smoother(Mathf.InverseLerp(0.88f, 1.0f, u)));
+            float e8Bloom = Mathf.Lerp(4.8f, 0.40f, Smoother(Mathf.InverseLerp(0.16f, 0.38f, u))) * (1f - Smoother(Mathf.InverseLerp(0.88f, 1.0f, u)));
 
-            // Big Bang ignition flash peaking right as pullback begins and cosmos blades launch
-            float flashRise = Smoother(Mathf.InverseLerp(0.09f, 0.19f, u));
-            float flashFall = 1f - Smoother(Mathf.InverseLerp(0.20f, 0.35f, u));
+            // Big Bang ignition flash peaking right as pullback begins and cosmos blades launch (keeps E8 + sprouting laws crystal-clear at u < 0.18)
+            float flashRise = Smoother(Mathf.InverseLerp(0.18f, 0.25f, u));
+            float flashFall = 1f - Smoother(Mathf.InverseLerp(0.26f, 0.39f, u));
             float flash = flashRise * flashFall;
 
             // Sequential Cosmos fan blades (0 -> 1 across 0.24..0.58)
@@ -244,7 +245,12 @@ namespace Why.Director
         public override void OnLoaded(GraphRoot graphRoot)
         {
             // a list of pictures can let the graph grow again, over so many seconds, into the view it shows
-            graphRoot.FocusChanged += p => { if (p != null && p.Id == GraphRoot.Frontier) SpiralActive = false; };
+            graphRoot.FocusChanged += p =>
+            {
+                if (p == null) return;
+                if (p.Id == GraphRoot.Frontier) SpiralActive = false;
+                if (p.Id != "overview" && Playing) Stop();
+            };
             Frontier.FrontierShots.Setting("grow", v => Play(float.Parse(v, CultureInfo.InvariantCulture), root.CurrentPreset, false));
             Frontier.FrontierShots.Setting("unfold", v => PlayUnfold(float.Parse(v, CultureInfo.InvariantCulture)));
             Frontier.FrontierShots.Setting("unfoldat", v => ApplyUnfoldAt(float.Parse(v, CultureInfo.InvariantCulture)));
@@ -308,9 +314,9 @@ namespace Why.Director
                 root.Labels.MarkDirty();
             }
 
-            // Camera starts close-in framing ONLY E8 + its surrounding equations on pure black, then pulls smoothly out to God's-Eye
-            float closeDist = ScreenLayout.IsPortrait ? 2.65f : 2.15f;
-            CameraPose closePose = new CameraPose { Target = bang, Yaw = overviewPose.Yaw, Pitch = 18f, Distance = closeDist };
+            // Camera starts close and intimate on E8 + sprouting equations, then smoothly pulls out to God's-Eye with zero jump
+            float closeDist = ScreenLayout.IsPortrait ? 3.20f : 2.25f;
+            CameraPose closePose = new CameraPose { Target = bang, Yaw = overviewPose.Yaw, Pitch = 20f, Distance = closeDist };
             float d = Mathf.Exp(Mathf.Lerp(Mathf.Log(closePose.Distance), Mathf.Log(overviewPose.Distance), s.Pullback));
             root.Rig.SetPose(new CameraPose
             {
@@ -327,7 +333,7 @@ namespace Why.Director
             labelsWereHidden = root.Labels.DataLabelsHidden && !Frontier.FrontierRoot.Here;
             root.Labels.DataLabelsHidden = true;
             ViewPreset end = ViewPresets.Get("overview");
-            root.Focus(end, 0.01f);
+            if (root.CurrentPreset == null || root.CurrentPreset.Id != "overview") root.Focus(end, 0.01f);
             GraphWarp.Set(end.Warp());
             overviewPose = end.Pose();
             bang = Tip(0);
@@ -373,27 +379,26 @@ namespace Why.Director
             float distScale = tall ? 1.18f : 1.0f;
 
             Vector3 At(double yearsAgo, float y, float rho) => GraphWarp.ToWorld(DeepTime.Arc(yearsAgo), y, rho, polar);
-            Vector3 AtU(float u, float y, float rho) => GraphWarp.ToWorld(u, y, rho, polar);
 
             // Unwrapped yaw angles sweep gently without ever flipping or snapping
             return new[]
             {
                 // 0: God's-Eye Overview (seamless handoff from Unfold finale)
                 over,
-                // 1: Sweep in toward Big Bang + E8 + inner cosmic fan blades (6 o'clock -> 8 o'clock)
-                new CameraPose { Target = AtU(0.92f, GraphStyle.MatterY, 1.8f), Yaw = -12f, Pitch = 48f, Distance = 11.2f * distScale },
-                // 2: Glide clockwise over Galaxies, Stars & Solar Nebula (9 o'clock, ~4.6-8 Ga)
-                new CameraPose { Target = At(5.2e9, GraphStyle.MatterY, 2.2f), Yaw = -26f, Pitch = 50f, Distance = 10.6f * distScale },
-                // 3: Early Earth & Chemistry -> Threshold of Life (10:30, ~4.0 Ga)
-                new CameraPose { Target = At(3.8e9, Mathf.Lerp(GraphStyle.MatterY, GraphStyle.LifeY, 0.55f), 1.3f), Yaw = -18f, Pitch = 52f, Distance = 9.2f * distScale },
-                // 4: Lush Biosphere Tree of Life — Cambrian, Dinosaurs & Mammals (12:30 -> 2 o'clock)
-                new CameraPose { Target = At(2.2e8, GraphStyle.LifeY, 1.2f), Yaw = 4f, Pitch = 54f, Distance = 9.0f * distScale },
-                // 5: 3 o'clock Handoff — Hominins, Synaptic Wiring & Dunbar-150
-                new CameraPose { Target = At(1.2e5, GraphStyle.HumansY, 0.9f), Yaw = 14f, Pitch = 50f, Distance = 8.4f * distScale },
-                // 6: Glide smoothly South down the blue Human Civilization streams toward Modern Era & Today
-                new CameraPose { Target = At(220.0, GraphStyle.HumansY, 1.4f), Yaw = 8f, Pitch = 48f, Distance = 9.4f * distScale },
-                // 7: Pull gracefully back up to the sweeping God's-Eye Overview of the entire unbroken chain
-                over
+                // 1: Milky Way & cosmic scale blades (8 o'clock)
+                new CameraPose { Target = At(1.1e10, GraphStyle.MatterY, 2.0f), Yaw = -16f, Pitch = 46f, Distance = 9.4f * distScale },
+                // 2: Solar System & nebula (9:30, ~4.6 Ga)
+                new CameraPose { Target = At(4.65e9, GraphStyle.MatterY, 1.8f), Yaw = -24f, Pitch = 46f, Distance = 8.2f * distScale },
+                // 3: Early Earth & threshold of life (10:30, ~4.2 Ga)
+                new CameraPose { Target = At(4.1e9, Mathf.Lerp(GraphStyle.MatterY, GraphStyle.LifeY, 0.6f), 1.1f), Yaw = -16f, Pitch = 44f, Distance = 6.8f * distScale },
+                // 4: Zoomed DOWN onto the emerald Biosphere Tree of Life sprouting branches (Cambrian -> Vertebrates)
+                new CameraPose { Target = At(4.5e8, GraphStyle.LifeY, 1.0f), Yaw = 2f, Pitch = 40f, Distance = 4.6f * distScale },
+                // 5: Biosphere Tree of Life -> Mammals & Hominins handoff
+                new CameraPose { Target = At(8.0e7, GraphStyle.LifeY, 1.0f), Yaw = 12f, Pitch = 42f, Distance = 4.8f * distScale },
+                // 6: West-to-East Human Civilization stream flaring exponentially with world population
+                new CameraPose { Target = At(450.0, GraphStyle.HumansY, 1.5f), Yaw = 8f, Pitch = 48f, Distance = 8.4f * distScale },
+                // 7: Modern Era exponential population cross-section (ready for smooth transition to Earth -> Biomass -> Population stack)
+                new CameraPose { Target = At(15.0, GraphStyle.HumansY, 1.9f), Yaw = 4f, Pitch = 46f, Distance = 7.4f * distScale }
             };
         }
 

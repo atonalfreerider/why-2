@@ -344,6 +344,7 @@ namespace Why.Frontier
             {
                 // somebody comes: whatever else was told on the Tree is over
                 open = true;
+                ChainRoot.SetAssemble(-1f);
                 ChainScene.Begin(Scene.None);
                 bool again = Leaving && Open > 0.02f;
                 Leaving = false;
@@ -493,8 +494,8 @@ namespace Why.Frontier
         {
             if (PersonDrivesLayer.CleanMode)
             {
-                if (door == Lens.Future)
-                    return new Look(-0.08f, 0.44f, 1.18f, (Upright ? 6.6f : 3.9f) * Longer, 22f, -114f + turn);
+                if (door == Lens.Future || PersonDrivesLayer.PathsAlpha > 0.05f)
+                    return new Look(0.02f, 0.56f, 1.32f, (Upright ? 6.8f : 4.2f) * Longer, 20f, -108f + turn);
                 return new Look(0f, 0.58f, PersonDrivesLayer.FocusZ, PersonDrivesLayer.FocusDist * (Upright ? 1f : 0.68f) * Longer, PersonDrivesLayer.FocusPitch + tilt, PersonDrivesLayer.FocusYaw + turn);
             }
 

@@ -220,9 +220,10 @@ namespace Why.Frontier
 
                 Vector3 pTo = currentAt[l.to], pFrom = currentAt[l.from];
                 float dist = Vector3.Distance(pTo, pFrom);
-                float lift = (0.28f + 0.22f * dist) * archScale;
-                Vector3 c1 = Vector3.Lerp(pTo, pFrom, 0.33f) + Vector3.up * lift;
-                Vector3 c2 = Vector3.Lerp(pTo, pFrom, 0.67f) + Vector3.up * lift;
+                // Curve supply-chain dependencies UNDERNEATH the map surface (sub-surface roots, never overhead arches!)
+                float depth = (0.54f + 0.22f * dist) * archScale;
+                Vector3 c1 = Vector3.Lerp(pTo, pFrom, 0.33f) - Vector3.up * depth;
+                Vector3 c2 = Vector3.Lerp(pTo, pFrom, 0.67f) - Vector3.up * depth;
                 float length = 0f;
                 Vector3 prev = default;
                 for (int s = 0; s < WaySteps; s++)

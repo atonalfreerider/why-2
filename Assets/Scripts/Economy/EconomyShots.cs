@@ -61,6 +61,15 @@ namespace Why.Economy
                 case "bare":
                     FrontierShots.Bare(root, N(v) > 0);
                     return true;
+                case "cleanhud":
+                    FrontierShots.SetCleanHud(root, N(v) > 0);
+                    return true;
+                case "cleanlabels":
+                    LabelSystem.SetCleanDemo(N(v) > 0);
+                    return true;
+                case "glow":
+                    LabelSystem.SetCueGlow(v);
+                    return true;
                 case "fear":
                 case "reason":
                     var program = Model.PlayerMindProgram.Active;

@@ -98,6 +98,8 @@ namespace Why.CauseGraph
             foreach (ICgPart p in parts) p.Drop();
             Draw?.Drop();
             if (backOurs) Shader.SetGlobalFloat(BackId, 0);
+            CgDraw.FocusBloom = 1f;
+            if (Root?.Bloom != null && bloomBase > 0f) Root.Bloom.intensity.Override(bloomBase);
             if (Current == this) (Current, CgBook.Current) = (null, null);
             CgState.Reset();
         }
@@ -175,6 +177,40 @@ namespace Why.CauseGraph
         }
 
         float wanted;
+
+        float bloomBase;
+        int closeFocus = -1;
+        float closeScale = 0.34f, closeYaw = 14f;
+
+        /// <summary>Flies the camera in close to one causal node and boosts HDR bloom on that node and its connected causal links (-1 restores overview).</summary>
+        public void FocusClose(int nodeIndex, float distScale, float yawDeg)
+        {
+            closeFocus = nodeIndex;
+            closeScale = Mathf.Clamp(distScale, 0.16f, 0.9f);
+            closeYaw = yawDeg;
+            CgDraw.FocusBloom = nodeIndex >= 0 ? 2.25f : 1f;
+            if (Root?.Bloom != null)
+            {
+                if (bloomBase <= 0f) bloomBase = Root.Bloom.intensity.value;
+                Root.Bloom.intensity.Override(nodeIndex >= 0 ? bloomBase * 1.65f : bloomBase);
+            }
+
+            CgState.Choose(nodeIndex);
+            if (Root?.Rig == null) return;
+            if (nodeIndex >= 0 && nodeIndex < Book.nodes.Length)
+            {
+                CameraPose full = Pose(1f);
+                Vector3 at = CgPlaces.At[nodeIndex];
+                float dist = Mathf.Max(1.6f, full.Distance * closeScale);
+                Root.Rig.FlyTo(new CameraPose { Target = at, Yaw = closeYaw, Pitch = 10f, Distance = dist }, 1.65f);
+                seen = CgState.Version; // prevent Steer from overriding this close-up flight
+            }
+            else
+            {
+                Root.Rig.FlyTo(Pose(1f), 1.6f);
+                seen = CgState.Version;
+            }
+        }
 
         /// <summary>The room has changed: the camera is asked again in the next frame.</summary>
         internal void Reframe() => seen = -1;

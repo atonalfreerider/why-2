@@ -15,7 +15,7 @@ namespace Why.Frontier
 
         public static PersonThreads Now { get; private set; }
 
-        const int Ways = 64, Rows = 6, Pieces = 44;
+        const int Ways = 96, Rows = 6, Pieces = 44;
 
         /// <summary>What explains how far somebody gets, from top to bottom: its part of 96, and what it is made of.</summary>
         static readonly (string name, int part, int tier)[] made = { ("luck", 27, 2), ("schooling", 8, 2), ("genes", 24, 1), ("parents", 10, 0), ("birthplace", 27, 0) };

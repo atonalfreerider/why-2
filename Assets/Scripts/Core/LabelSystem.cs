@@ -139,6 +139,56 @@ namespace Why
         public int MaxVisible = 110;
         public float Padding = 4;
 
+        /// <summary>When true (demo video capture), dims irrelevant background labels so only the immediately relevant and narration-cued labels stand out.</summary>
+        public static bool CleanDemo { get; private set; }
+
+        static string[] glowTokens;
+        static float glowUntil;
+        bool wasCueGlow;
+
+        public static void SetCleanDemo(bool on)
+        {
+            CleanDemo = on;
+            if (!on) (glowTokens, glowUntil) = (null, 0f);
+            GraphRoot.Instance?.Labels?.MarkDirty();
+        }
+
+        /// <summary>
+        /// Cues an HDR glow spotlight on labels matching pipe-separated tokens (e.g. "Milky Way|Galaxy,3.5" or "clear").
+        /// Underscores are treated as spaces so shot lists stay single-token.
+        /// </summary>
+        public static void SetCueGlow(string spec)
+        {
+            if (string.IsNullOrWhiteSpace(spec) || spec == "clear" || spec == "none" || spec == "0")
+            {
+                glowTokens = null;
+                glowUntil = 0f;
+                GraphRoot.Instance?.Labels?.MarkDirty();
+                return;
+            }
+
+            string[] parts = spec.Split(',');
+            string query = parts[0].Replace('_', ' ');
+            float dur = parts.Length > 1 && float.TryParse(parts[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float s) ? s : 4.5f;
+            glowTokens = query.Split(new[] { '|' }, StringSplitOptions.RemoveEmptyEntries);
+            glowUntil = GraphTime.Now + Mathf.Max(0.2f, dur);
+            GraphRoot.Instance?.Labels?.MarkDirty();
+        }
+
+        public static bool IsCueGlowing(LabelSpec s)
+        {
+            if (s == null || glowTokens == null || glowTokens.Length == 0 || GraphTime.Now > glowUntil) return false;
+            string t = s.Text;
+            if (string.IsNullOrEmpty(t)) return false;
+            for (int i = 0; i < glowTokens.Length; i++)
+            {
+                if (t.IndexOf(glowTokens[i], StringComparison.OrdinalIgnoreCase) >= 0) return true;
+            }
+            return false;
+        }
+
+        static bool HasActiveCueGlow => glowTokens != null && glowTokens.Length > 0 && GraphTime.Now <= glowUntil;
+
         /// <summary>Icon quad size in em beside text; the glyph fills it minus the atlas margin.</summary>
         const float IconEm = 1.45f;
 
@@ -1156,8 +1206,10 @@ namespace Why
             GlanceTier pointed = FirstGlance.Pointed;
             FirstGlance.Tick(this, rig);
             bool turned = Soften() || was != FirstGlance.Held || pointed != FirstGlance.Pointed;
+            bool cueNow = HasActiveCueGlow;
             bool changed = turned || dirty || blocksMoved || partsChanged || rig.Version != lastCam || GraphWarp.Version != lastWarp ||
-                           hiHash != lastHighlightHash;
+                           hiHash != lastHighlightHash || cueNow || wasCueGlow;
+            wasCueGlow = cueNow;
             if (changed)
             {
                 Layout();
@@ -1895,9 +1947,20 @@ namespace Why
             // a label bound to a part fades with it (a removed part's row stays, so the index holds)
             float part = s.PartIndex >= 0 && s.PartIndex < partAlpha.Count ? partAlpha[s.PartIndex] : 1f;
             bool role = s.Role != LabelRole.None;
-            Color c = role ? Ldr(s.Color) : s.Color;
+            bool cueGlow = IsCueGlowing(s);
+            Color c = role && !cueGlow ? Ldr(s.Color) : s.Color;
             float soft = s.Soft < 0 ? 1 : s.Soft;
-            c.a *= slot.Alpha * fade * boost * part * soft;
+            if (cueGlow)
+            {
+                // Vivid HDR gold-white bloom spotlight synced to the spoken narration cue
+                Color warm = Color.Lerp(c, new Color(1f, 0.94f, 0.72f), 0.55f);
+                c = new Color(warm.r * 2.15f, warm.g * 2.15f, warm.b * 2.15f, Mathf.Clamp01(s.Color.a * slot.Alpha * fade));
+            }
+            else
+            {
+                float demoDim = CleanDemo ? (HasActiveCueGlow ? 0.22f : 0.62f) : 1f;
+                c.a *= slot.Alpha * fade * boost * part * soft * demoDim;
+            }
             if (slot.Tmp.color != c) slot.Tmp.color = c;
             if (slot.IconShown && slot.Icon.color != c) slot.Icon.color = c;
             if (slot.PlateShown)

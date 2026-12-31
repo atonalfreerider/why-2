@@ -567,9 +567,9 @@ namespace Why.Laws
             if (showcase)
             {
                 float c01 = Mathf.Clamp01(GenesisCenter);
-                float rCenter = ScreenLayout.IsPortrait ? 0.28f : 0.34f;
-                // Offset E8 slightly left so E8 + its surrounding equations sit dead-center in the frame
-                Place centered = new Place { At = new Vector2(-rCenter * 1.12f, 0f), Radius = rCenter, Unit = aim.Unit };
+                float rCenter = ScreenLayout.IsPortrait ? 0.30f : 0.34f;
+                // Center E8 gracefully over the Big Bang so the laws sprout cleanly outward around it
+                Place centered = new Place { At = new Vector2(-rCenter * 0.92f, 0f), Radius = rCenter, Unit = aim.Unit * Mathf.Lerp(0.30f, 1.05f, Mathf.Clamp01(GenesisEquations)) };
                 place = Place.Move(aim, centered, c01);
             }
             else

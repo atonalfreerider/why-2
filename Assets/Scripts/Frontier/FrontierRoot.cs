@@ -145,7 +145,7 @@ namespace Why.Frontier
         static readonly Vector3 Place = new Vector3(5.5f, 0f, -11.95f);
 
         static Transform[] tileSpaces;
-        static float turned, asked = FrontierState.Today;   // the year that was asked for a frame ago
+        static float turned, asked = FrontierState.Today, lastGeoScale;   // the year that was asked for a frame ago
 
         /// <summary>
         /// The space of a tile: x and z are the files' u and v (world units at the 2025 size, from the tile's centre), y is
@@ -573,7 +573,8 @@ namespace Why.Frontier
                 FrontierGlobe.Toggle();
             FrontierView.Set();
             bool gone = Presence <= 0;
-            float mapShare = ChainRoot.Assembling ? 1f - Mathf.SmoothStep(0.28f, 0.88f, ChainRoot.Assemble) : FrontierMode.Shown(Mode.Where);
+            float mapShare = PersonDrivesLayer.CleanMode && PersonRoot.Open > 0.01f ? 0f
+                : ChainRoot.Assembling ? 1f - Mathf.SmoothStep(0.28f, 0.88f, ChainRoot.Assemble) : FrontierMode.Shown(Mode.Where);
             Presence = Open * mapShare;
             Away = Presence <= 0 && gone;
             Carried = Vector3.zero;
@@ -621,6 +622,11 @@ namespace Why.Frontier
             }
 
             moves |= FrontierWorldLands.Tick(Land, FrontierFutureLayer.World, Year, jumped ? 9 : dt);
+            if (FrontierGlobe.GeoMoving || Mathf.Abs(FrontierGlobe.GeoScale - lastGeoScale) > 1e-4f)
+            {
+                lastGeoScale = FrontierGlobe.GeoScale;
+                moves = true;
+            }
             if (moves || Land.Year != Mathf.Clamp(Year, Land.FirstYear, Land.LastYear))
             {
                 Land.Show(Year, mix, Mathf.SmoothStep(0, 1, parted));
@@ -670,8 +676,13 @@ namespace Why.Frontier
             Between = Mathf.MoveTowards(Between, 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(WholeTo, QuietFrom, Across)), 1.5f * dt);
             bool own = GraphRoot.Instance.CurrentPreset != null && GraphRoot.Instance.CurrentPreset.Id == View;
             float over = Mathf.Max(!own ? 0 : ScreenLayout.IsPortrait ? BackLeastTall : BackLeast, BackMost * Mathf.SmoothStep(0, 1, Mathf.InverseLerp(BackFrom, BackTo, Across)));
-            float back = Here ? Mathf.Lerp(over, BackWhy, Mathf.Clamp01(FrontierMode.Shown(Mode.Why) + FrontierMode.Shown(Mode.Next))) : 0;
-            if (back != Back)
+            float back = FrontierGlobe.Globe > 0.01f ? 1f : Here ? Mathf.Lerp(over, BackWhy, Mathf.Clamp01(FrontierMode.Shown(Mode.Why) + FrontierMode.Shown(Mode.Next))) : 0;
+            if (FrontierGlobe.Globe > 0.01f)
+            {
+                Back = 1f;
+                Shader.SetGlobalFloat(BackId, 1f);
+            }
+            else if (back != Back)
             {
                 Back = Mathf.MoveTowards(Back, back, dt * 1.6f);
                 Shader.SetGlobalFloat(BackId, Back);

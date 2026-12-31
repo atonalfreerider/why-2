@@ -67,6 +67,9 @@ namespace Why.Frontier
         /// <summary>Nothing is written on the screen: a part that switches its own words on and off leaves them off.</summary>
         public static bool Bared { get; private set; }
 
+        /// <summary>All UI chrome canvases are hidden for clean demo shots while 3D labels stay active.</summary>
+        public static bool CleanHud { get; private set; }
+
         /// <summary>Everything written on the screen goes, or comes back.</summary>
         internal static void Bare(GraphRoot root, bool bare)
         {
@@ -77,6 +80,19 @@ namespace Why.Frontier
             }
 
             root.Labels.gameObject.SetActive(!bare);
+        }
+
+        /// <summary>Hides all UI HUD chrome canvases while keeping 3D world labels (and narration-cued glowing labels) visible.</summary>
+        internal static void SetCleanHud(GraphRoot root, bool clean)
+        {
+            CleanHud = clean;
+            Bared = false;
+            foreach (Canvas c in UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include))
+            {
+                if (c.isRootCanvas) c.enabled = !clean;
+            }
+
+            if (root?.Labels != null) root.Labels.gameObject.SetActive(true);
         }
 
         static float Number(string s) => float.Parse(s, NumberStyles.Float, CultureInfo.InvariantCulture);
@@ -92,6 +108,9 @@ namespace Why.Frontier
                 case "goal": FrontierState.Goal = FrontierLaw.Money((double)Number(v)); break; // dollars
                 case "true": FrontierState.TrueHeight = Number(v) > 0; break;
                 case "loose": FrontierGroundLayer.Loose = Number(v); break;
+                case "cleanhud": SetCleanHud(GraphRoot.Instance, Number(v) > 0); break;
+                case "cleanlabels": LabelSystem.SetCleanDemo(Number(v) > 0); break;
+                case "glow": LabelSystem.SetCueGlow(v); break;
                 default:
                     if (settings.TryGetValue(key, out Action<string> apply)) apply(v);
                     else Debug.LogError($"[Why] frontier shots: '{line}' has a setting nobody knows, '{key}'");
@@ -196,6 +215,7 @@ namespace Why.Frontier
                             cues.Add((Number(v.Substring(0, colon)), v.Substring(colon + 1, equals - colon - 1), v.Substring(equals + 1)));
                             break;
                         case "bare": Bare(root, Number(v) > 0); break;
+                        case "cleanhud": SetCleanHud(root, Number(v) > 0); break;
                         case "view":
                             opened = true;
                             root.Focus(v, 0);

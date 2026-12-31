@@ -21,6 +21,7 @@ namespace Why.CauseGraph
             FrontierShots.Setting("gfly", v => { if (Number("gfly", v, out float s)) CgState.Go(s); });
             FrontierShots.Setting("gopen", Open);
             FrontierShots.Setting("gnode", v => { if (Body("gnode", v, out int i)) CgState.Choose(i); });
+            FrontierShots.Setting("gfocus", Focus);
             FrontierShots.Setting("ghot", v => { if (Body("ghot", v, out int i)) graph.Hold(i); });
             FrontierShots.Setting("gwithout", v => CgState.TakeAway(v == "1"));
             FrontierShots.Setting("gwhen", v => { if (Number("gwhen", v, out float w)) CgState.At(Mathf.RoundToInt(w)); });
@@ -65,6 +66,21 @@ namespace Why.CauseGraph
         {
             CgState.Snap(Mathf.Clamp01(s));
             graph.Arrive();
+        }
+
+        void Focus(string v)
+        {
+            string[] p = v.Split(',');
+            if (p[0] == "none" || p[0] == "0")
+            {
+                graph.FocusClose(-1, 1f, 0f);
+                return;
+            }
+
+            if (!Body("gfocus", p[0], out int idx)) return;
+            float scale = p.Length > 1 && Number("gfocus", p[1], out float s) ? s : 0.34f;
+            float yaw = p.Length > 2 && Number("gfocus", p[2], out float y) ? y : 14f;
+            graph.FocusClose(idx, scale, yaw);
         }
 
         void Turn(string v)

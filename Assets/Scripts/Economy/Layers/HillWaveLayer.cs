@@ -625,12 +625,34 @@ namespace Why.Economy.Layers
                 lines.AddPolyline(top, WithAlpha(Steel, .55f), 1, 0, Id(Part.Face), 1);
                 Vector2 band = land.TierBand(year, k); float mid = (band.x + band.y) * .5f;
                 string[] names = { "", "RAW MATERIALS", "MANUFACTURING · INFRASTRUCTURE", "SERVICES", "TECH" };
-                Vector3 at = new Vector3(mid, (land.LayerAt(year, k - 1, mid) + land.LayerAt(year, k, mid)) * .5f, z + .3f);
-                // on its plate, so the crest line that crosses it does not strike it through
-                var tierName = Label(names[k], at, .5f, Color.Lerp(tier[k], White, .5f), plate: true);
-                labels.Add((tierName, Structure, false)); tierNames.Add(tierName); tierPlaces.Add(new Placed { Text = tierName, At = at, Margin = PlateMargin });
-                if (k == 1) rawName = new Placed { Text = tierName, At = at };
-                Then(k, at, Color.Lerp(tier[k], White, .5f));
+                if (k == 4)
+                {
+                    // Tech sits at the top of the stack above Services, split into Social Media beneath Intelligence
+                    var midLine = new List<Vector3>();
+                    for (float x = x0; x <= x1; x += 1)
+                    {
+                        float a = land.LayerAt(year, 3, x), b = land.LayerAt(year, 4, x);
+                        midLine.Add(new Vector3(x, Mathf.Lerp(a, b, 0.5f), z + .02f));
+                    }
+                    lines.AddPolyline(midLine, WithAlpha(Steel, .45f), 0.9f, 0, Id(Part.Face), 1);
+                    float yLow = land.LayerAt(year, 3, mid), yHigh = land.LayerAt(year, 4, mid);
+                    Vector3 atSocial = new Vector3(mid, Mathf.Lerp(yLow, yHigh, 0.25f), z + .3f);
+                    Vector3 atIntel = new Vector3(mid, Mathf.Lerp(yLow, yHigh, 0.78f), z + .3f);
+                    var socialName = Label("TECH · SOCIAL MEDIA", atSocial, .46f, Color.Lerp(tier[k], White, .45f), plate: true);
+                    var intelName = Label("TECH · INTELLIGENCE", atIntel, .5f, Color.Lerp(tier[k], White, .65f), plate: true);
+                    labels.Add((socialName, Structure, false)); tierNames.Add(socialName); tierPlaces.Add(new Placed { Text = socialName, At = atSocial, Margin = PlateMargin });
+                    labels.Add((intelName, Structure, false)); tierNames.Add(intelName); tierPlaces.Add(new Placed { Text = intelName, At = atIntel, Margin = PlateMargin });
+                    Then(k, atIntel, Color.Lerp(tier[k], White, .5f));
+                }
+                else
+                {
+                    Vector3 at = new Vector3(mid, (land.LayerAt(year, k - 1, mid) + land.LayerAt(year, k, mid)) * .5f, z + .3f);
+                    // on its plate, so the crest line that crosses it does not strike it through
+                    var tierName = Label(names[k], at, .5f, Color.Lerp(tier[k], White, .5f), plate: true);
+                    labels.Add((tierName, Structure, false)); tierNames.Add(tierName); tierPlaces.Add(new Placed { Text = tierName, At = at, Margin = PlateMargin });
+                    if (k == 1) rawName = new Placed { Text = tierName, At = at };
+                    Then(k, at, Color.Lerp(tier[k], White, .5f));
+                }
             }
             // beside today's crest the shares stand under the names: the bedrock's name steps down and up the hillside, clear
             // of the raw materials' share above it and, in 1972's pose, of the wake's "1970" at the right end of its row;

@@ -363,11 +363,19 @@ namespace Why.Economy.Land
         // ------------------------------------------------------------------ the strata
 
         /// <summary>
-        /// The strata top to bottom: each market tier by the households' share of its sales (personal consumption over
-        /// intermediate sales to the 25 industries plus every final use, circuit.json's 2024 Use table), the government last
-        /// as the base; each stratum's industries most household-facing first. Measured, never written in: in 2024 services
-        /// .502, manufacturing and infrastructure .331, tech .223, raw materials .218, government .027.
+        /// The strata top to bottom: Tech always sits at the top of the stack above Services, split into Intelligence
+        /// (computers, chips, software &amp; AI) on top and Social Media (internet platforms, media &amp; telecom) directly
+        /// beneath it, followed by Services, Manufacturing &amp; Infrastructure, Raw Materials, and Government at the base.
+        /// Within each stratum, industries are ordered most household-facing first from the 2024 Use table.
         /// </summary>
+        static string StratumKey(Industry ind)
+        {
+            if (ind.TierId != "tech") return ind.TierId;
+            return ind.Id == "internet" || ind.Id == "media_telecom" ? "social_media" : "intelligence";
+        }
+
+        static readonly string[] CanonicalStack = { "intelligence", "social_media", "services", "make", "raw", "gov" };
+
         static Stratum[] MeasureStrata(EconomyData data)
         {
             var inter = new Dictionary<string, double>(StringComparer.Ordinal);
@@ -387,33 +395,29 @@ namespace Why.Economy.Land
                 }
 
                 share[ind.Index] = all > 0 ? pce / all : 0;
-                tierPce[ind.TierId] = (tierPce.TryGetValue(ind.TierId, out double p) ? p : 0) + pce;
-                tierAll[ind.TierId] = (tierAll.TryGetValue(ind.TierId, out double a) ? a : 0) + all;
+                string sk = StratumKey(ind);
+                tierPce[sk] = (tierPce.TryGetValue(sk, out double p) ? p : 0) + pce;
+                tierAll[sk] = (tierAll.TryGetValue(sk, out double a) ? a : 0) + all;
             }
 
-            var tiers = new List<string>();
-            foreach (var t in data.Tiers)
-                if (t.Id != "gov")
-                    tiers.Add(t.Id);
             double TierShare(string t) => tierAll.TryGetValue(t, out double a) && a > 0 ? tierPce[t] / a : 0;
-            tiers.Sort((a, b) => TierShare(b).CompareTo(TierShare(a)));
-            tiers.Add("gov");
-            var strata = new Stratum[tiers.Count];
-            for (int s = 0; s < tiers.Count; s++)
+            var strata = new List<Stratum>(CanonicalStack.Length);
+            foreach (string tier in CanonicalStack)
             {
                 var members = new List<int>();
                 foreach (var ind in data.Industries)
-                    if (ind.TierId == tiers[s])
+                    if (StratumKey(ind) == tier)
                         members.Add(ind.Index);
+                if (members.Count == 0) continue;
                 members.Sort((a, b) =>
                 {
                     int byShare = share[b].CompareTo(share[a]);
                     return byShare != 0 ? byShare : a.CompareTo(b);
                 });
-                strata[s] = new Stratum { Tier = tiers[s], HouseholdShare = TierShare(tiers[s]), Industries = members.ToArray() };
+                strata.Add(new Stratum { Tier = tier, HouseholdShare = TierShare(tier), Industries = members.ToArray() });
             }
 
-            return strata;
+            return strata.ToArray();
         }
 
         static double Get(Dictionary<string, double> d, string key) => d.TryGetValue(key, out double v) ? v : 0;

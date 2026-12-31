@@ -130,7 +130,8 @@ namespace Why.CauseGraph
         public void Tick(CgLayer of, CameraRig rig, float seconds, bool on)
         {
             if (root == null || !root.IsLoaded) return;
-            bool quiet = LawUi.Quiet || FrontierShots.Bared || FrontierShots.CleanHud || Xr.XrSession.Active || Hud.FrontierShown;
+            bool quiet = LawUi.Quiet || FrontierShots.Bared || FrontierShots.CleanHud || Hud.FrontierShown;
+            bool xr = Xr.XrSession.Active;
             bool home = root.CurrentPreset != null && root.CurrentPreset.Id == Home;
             if (on && !wasOn)
             {
@@ -140,17 +141,18 @@ namespace Why.CauseGraph
             }
 
             wasOn = on;
-            Keys(quiet);
+            Keys(quiet || xr);
             // by where the picture is, not by where it is going: the words are true of what is seen
-            Words(!on || quiet || CgState.Blend < 0.25f ? 0 : CgState.Blend <= 0.75f ? 1 : 2);
+            Words(!on || quiet || xr || CgState.Blend < 0.25f ? 0 : CgState.Blend <= 0.75f ? 1 : 2);
 
             bool portrait = ScreenLayout.IsPortrait;
             int chosen = CgState.Chosen;
+            // Keep the node/law definition card visible in VR so pinching any node defines its law immediately
             bool showCard = chosen >= 0 && on && !quiet && !cardHidden && LawDesk.Shown == null && !Hud.SheetUp;
-            bool showList = on && !quiet && CgState.Blend > 0.75f && LawDesk.Shown == null && !Hud.SheetUp && CgScreenList.Shows(graph.Book, portrait);
+            bool showList = on && !quiet && !xr && CgState.Blend > 0.75f && LawDesk.Shown == null && !Hud.SheetUp && CgScreenList.Shows(graph.Book, portrait);
             bool panel = showCard || showList;
-            bool switchShown = !quiet && home && !(portrait && panel);
-            footShown = on && !quiet && CgState.Blend > 0.75f && !(portrait && panel);
+            bool switchShown = !quiet && !xr && home && !(portrait && panel);
+            footShown = on && !quiet && !xr && CgState.Blend > 0.75f && !(portrait && panel);
             across.Fade.Show(switchShown);
             foot.Fade.Show(footShown);
             if (!showCard)

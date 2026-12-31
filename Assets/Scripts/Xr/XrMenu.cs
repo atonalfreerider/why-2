@@ -231,25 +231,48 @@ namespace Why.Xr
                 y -= 48 + 10;
             }
 
-            // the present and back, the economy's replay, recenter
-            int cells = GraphScene.IsEconomy ? 3 : 2;
-            float cell = (Width - 2 * Pad - 10 * (cells - 1)) / cells;
-            // from the present the same place leads back to the clock
-            System.Action other = key != 0 ? () => root.Focus("overview") : (System.Action)GraphRoot.OpenOtherScene;
-            IconButton(panel, "scene", other, new Vector2(Pad, y), new Vector2(cell, 56), Color.white,
-                GraphScene.IsEconomy || GraphScene.IsPersonal ? "The universe" : key != 0 ? "Back to the clock" : "The present", out _);
-            if (GraphScene.IsEconomy)
+            // the Industry Tree / World Map / Back, the economy's replay, recenter
+            if (GraphScene.Current == GraphScene.Why && key == 0)
             {
-                replayIcon = IconButton(panel, "replay", () => Economy.EconomyReplay.Toggle(), new Vector2(Pad + cell + 10, y),
-                    new Vector2(cell, 56), Color.white, "Replay the wave", out _);
-                replayCaption = replayIcon.transform.parent.Find("Caption")?.GetComponent<TextMeshProUGUI>();
+                float cell = (Width - 2 * Pad - 20f) / 3f;
+                IconButton(panel, "scene", () => OpenPresent(Frontier.Mode.Why), new Vector2(Pad, y), new Vector2(cell, 56), Color.white,
+                    "Industry tree", out _);
+                IconButton(panel, "scene", () => OpenPresent(Frontier.Mode.Where), new Vector2(Pad + cell + 10, y), new Vector2(cell, 56), Color.white,
+                    "World map", out _);
+                IconButton(panel, "recenter", () => XrRig.Instance?.Recenter(), new Vector2(Pad + 2 * (cell + 10), y),
+                    new Vector2(cell, 56), Color.white, "Recenter", out _);
             }
+            else
+            {
+                int cells = GraphScene.IsEconomy ? 3 : 2;
+                float cell = (Width - 2 * Pad - 10 * (cells - 1)) / cells;
+                // from the present the same place leads back to the clock
+                System.Action other = key != 0 ? () => root.Focus("overview") : (System.Action)GraphRoot.OpenOtherScene;
+                IconButton(panel, "scene", other, new Vector2(Pad, y), new Vector2(cell, 56), Color.white,
+                    GraphScene.IsEconomy || GraphScene.IsPersonal ? "The universe" : key != 0 ? "Back to the clock" : "The present", out _);
+                if (GraphScene.IsEconomy)
+                {
+                    replayIcon = IconButton(panel, "replay", () => Economy.EconomyReplay.Toggle(), new Vector2(Pad + cell + 10, y),
+                        new Vector2(cell, 56), Color.white, "Replay the wave", out _);
+                    replayCaption = replayIcon.transform.parent.Find("Caption")?.GetComponent<TextMeshProUGUI>();
+                }
 
-            IconButton(panel, "recenter", () => XrRig.Instance?.Recenter(), new Vector2(Pad + (cells - 1) * (cell + 10), y),
-                new Vector2(cell, 56), Color.white, "Recenter", out _);
+                IconButton(panel, "recenter", () => XrRig.Instance?.Recenter(), new Vector2(Pad + (cells - 1) * (cell + 10), y),
+                    new Vector2(cell, 56), Color.white, "Recenter", out _);
+            }
             y -= 56 + Pad;
 
             ((RectTransform)canvas.transform).sizeDelta = new Vector2(Width, -y);
+        }
+
+        void OpenPresent(Frontier.Mode mode)
+        {
+            DirectorMode director = root.Modules.OfType<DirectorMode>().FirstOrDefault();
+            if (director != null && director.TourRunning) director.ExitTour();
+            if (CauseGraph.CgState.On) CauseGraph.CgState.Go(CauseGraph.CgState.Clock);
+            Laws.LawDesk.Show(null);
+            root.Focus(GraphRoot.Frontier);
+            if (Frontier.FrontierMode.Has(mode)) Frontier.FrontierMode.Now = mode;
         }
 
         /// <summary>A button with an icon (and an optional caption under or beside it); returns the icon image.</summary>

@@ -119,9 +119,8 @@ namespace Why.Matter
         /// <summary>E-folds a panel is long: it spans this share of how far away things are on its blade.</summary>
         public const float FacetLong = 0.25f;
 
-        /// <summary>How deep under its rim a panel is cut into facets (world units): from the outer edge of the lip (below 0) and the rim ever farther down. The last cut
-        /// lies far below the last of the light, so nobody sees a blade end.</summary>
-        public static readonly float[] Cuts = { -1, 0, 0.4f, 1.4f, 4, 11, 30, 80, 200 };
+        /// <summary>How deep under its rim a panel is cut into facets (world units): from the outer edge of the lip (below 0) and the rim exponentially down to 100 units.</summary>
+        public static readonly float[] Cuts = { -1, 0, 0.5f, 1.8f, 5f, 13f, 28f, 56f, 100f };
 
         /// <summary>Which way the cut across a panel goes in a row of facets: from its lower fold up to the next one, or down.</summary>
         public static bool Rises(int panel, int row) => ((panel + row) & 1) == 0;
@@ -129,9 +128,18 @@ namespace Why.Matter
         /// <summary>The lip outside the rim is so broad a share of how far out it is.</summary>
         public const float Lip = 0.05f;
 
-        /// <summary>How the light falls off below the rim: over so many units at first, then ever more slowly by this power; from one depth on it goes out, and at the
-        /// other it is gone (world units).</summary>
-        public const float Falls = 1.3f, Slowly = 0.6f, GoesOut = 45, Gone = 110;
+        /// <summary>How the light falls off below the rim: over so many units at first, then ever more slowly by this power; opacity fades from GoesOut down to zero at 100 units.</summary>
+        public const float Falls = 1.3f, Slowly = 0.6f, GoesOut = 28f, Gone = 100f;
+
+        /// <summary>Exponential depth-growth steepness along each blade from its own start point (0 height at start -> 100m at outer tip).</summary>
+        public const float DepthExp = 3.5f;
+
+        /// <summary>Normalized exponential depth growth (0 at blade start u=0, 1 at outer tip u=1), repeating for every blade's own start point.</summary>
+        public static float DepthGrowth(float u)
+        {
+            u = Mathf.Clamp01(u);
+            return (Mathf.Exp(DepthExp * u) - 1f) / (Mathf.Exp(DepthExp) - 1f);
+        }
 
         /// <summary>The share of its length from which on a blade fades toward its tip.</summary>
         public const float FadesFrom = 0.55f;
@@ -156,10 +164,12 @@ namespace Why.Matter
         /// outer edge of its lip). The shader's Corner.</summary>
         public static void Corner(SpaceLaw law, double size, float s, float deep, float open, out double along, out double outward, out float high)
         {
-            double out0 = law.Outward(s), lip = deep < 0 ? Lip * (out0 + 0.6 * law.Depth * Soft(0, 0.1f, s / (float)law.Ends)) : 0;
+            float u = Mathf.Clamp01(s / Mathf.Max((float)law.Ends, 1e-4f));
+            float grow = DepthGrowth(u);
+            double out0 = law.Outward(s), lip = deep < 0 ? Lip * (out0 + 0.6 * law.Depth * Soft(0, 0.1f, u)) : 0;
             along = law.Along(size, s);
             outward = out0 + lip;
-            high = (float)(-Mathf.Max(deep, 0) * open * open - 0.35 * lip);
+            high = (float)(-Mathf.Max(deep, 0) * grow * open * open - 0.35 * lip);
         }
 
         static float Soft(float from, float to, float x)

@@ -336,17 +336,30 @@ namespace Why.Tests
         public void ABladeHangsStraightDownAndOnlyItsLightEnds()
         {
             SpaceLaw law = SpaceLaw.For("overview", WarpState.Polar);
-            foreach (float s in new[] { 0.2f, 1, 2, 3 })
+            // At each blade's start point (s=0), height starts at 0 for every depth cut
+            foreach (float deep in BladeForm.Cuts.Where(d => d >= 0))
+            {
+                BladeForm.Corner(law, 21, 0f, deep, 1, out _, out _, out float atStart);
+                Assert.That(atStart, Is.EqualTo(0f).Within(1e-6f), "every blade starts at zero height at its own start point");
+            }
+
+            float prevTipDepth = 0f;
+            foreach (float s in new[] { 0.2f, 1f, 2f, (float)law.Ends })
             {
                 BladeForm.Corner(law, 21, s, 0, 1, out double along, out double outward, out float rim);
                 Assert.That(rim, Is.EqualTo(0), "the rim lies at the height of our own line");
+                float grow = BladeForm.DepthGrowth(s / (float)law.Ends);
                 foreach (float deep in BladeForm.Cuts.Where(d => d > 0))
                 {
                     BladeForm.Corner(law, 21, s, deep, 1, out double a, out double o, out float high);
                     Assert.That((a, o), Is.EqualTo((along, outward)), $"{deep} units down it stands under its rim");
-                    Assert.That(high, Is.EqualTo(-deep).Within(1e-6f));
+                    Assert.That(high, Is.EqualTo(-deep * grow).Within(1e-4f));
                 }
+                BladeForm.Corner(law, 21, s, 100f, 1, out _, out _, out float bottom);
+                Assert.That(-bottom, Is.GreaterThan(prevTipDepth), "depth grows monotonically along each blade");
+                prevTipDepth = -bottom;
             }
+            Assert.That(prevTipDepth, Is.EqualTo(100f).Within(1e-4f), "reaches 100m depth at the outer sweep");
 
             float before = 2;
             for (float deep = 0; deep <= BladeForm.Gone; deep += 1)
@@ -357,10 +370,10 @@ namespace Why.Tests
             }
 
             Assert.That(BladeForm.Light(0) * BladeForm.There(0), Is.EqualTo(1));
-            Assert.That(BladeForm.There(30), Is.EqualTo(1), "all of it still stands thirty units down");
-            Assert.That(BladeForm.There(100), Is.GreaterThan(0).And.LessThan(0.1f), "about a hundred units down the last of it goes");
-            Assert.That(BladeForm.There(BladeForm.Gone), Is.EqualTo(0));
-            Assert.That(BladeForm.Cuts.Last(), Is.GreaterThan(1.5f * BladeForm.Gone), "nobody sees a blade end");
+            Assert.That(BladeForm.There(20), Is.EqualTo(1), "full opacity near the rim");
+            Assert.That(BladeForm.There(95), Is.GreaterThan(0).And.LessThan(0.1f), "fades toward zero approaching 100m depth");
+            Assert.That(BladeForm.There(100), Is.EqualTo(0), "opacity reaches zero at 100m depth");
+            Assert.That(BladeForm.Cuts.Last(), Is.EqualTo(BladeForm.Gone), "last cut sits at 100m depth");
         }
 
         /// <summary>What a place says of itself: half the size of the blade that runs through it is how far away things are there.</summary>

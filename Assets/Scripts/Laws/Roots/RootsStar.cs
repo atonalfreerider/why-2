@@ -108,30 +108,37 @@ namespace Why.Laws
             t.localPosition = at + (Vector3)off;
             t.localScale = new Vector3(wide / pixels, high / pixels, 1);
 
-            int fine = Mathf.Max(wide, high) * 2 <= Fine ? 2 : 1;
-            Vector4 light = new Vector4(Mathf.Min(Most, Light * r / Mathf.Max(0.5f, ScreenLayout.UiScale)), fine, alpha, lift);
+            // Clamp offscreen RenderTexture size (prevents 250k+ pixel requests when zooming close to E8 in VR)
+            const int MaxTex = 2048;
+            float fit = Mathf.Min(1f, (float)MaxTex / Mathf.Max(1, Mathf.Max(wide, high)));
+            int texW = Mathf.Max(1, Mathf.RoundToInt(wide * fit));
+            int texH = Mathf.Max(1, Mathf.RoundToInt(high * fit));
+            int fine = Mathf.Max(texW, texH) * 2 <= Fine && Mathf.Max(texW, texH) * 2 <= MaxTex ? 2 : 1;
+            float drawScale = fit * fine;
+            Vector4 light = new Vector4(Mathf.Min(Most, Light * (r * fit) / Mathf.Max(0.5f, ScreenLayout.UiScale)), fine, alpha, lift);
             if (light != star) material.SetVector(StarId, star = light);
-            (Vector2, float, float, int, int) now = (middle - lo, r, turn, wide, high);
-            bool same = picture != null && picture.IsCreated() && (drawn.At - now.Item1).sqrMagnitude < 1e-5f && Mathf.Abs(drawn.Radius - r) < 0.01f && drawn.Turn == turn
-                && drawn.Wide == wide && drawn.High == high;
+            (Vector2, float, float, int, int) now = ((middle - lo) * fit, r * fit, turn, texW, texH);
+            bool same = picture != null && picture.IsCreated() && (drawn.At - now.Item1).sqrMagnitude < 1e-5f && Mathf.Abs(drawn.Radius - now.Item2) < 0.01f && drawn.Turn == turn
+                && drawn.Wide == texW && drawn.High == texH;
             if (same) return;
             drawn = now;
-            if (picture == null || picture.width < wide * fine || picture.height < high * fine)
+            if (picture == null || picture.width < texW * fine || picture.height < texH * fine)
             {
-                int w = Mathf.Max(picture != null ? picture.width : 0, (wide * fine + 63) / 64 * 64), h = Mathf.Max(picture != null ? picture.height : 0, (high * fine + 63) / 64 * 64);
+                int w = Mathf.Min(MaxTex, Mathf.Max(picture != null ? picture.width : 0, (texW * fine + 63) / 64 * 64));
+                int h = Mathf.Min(MaxTex, Mathf.Max(picture != null ? picture.height : 0, (texH * fine + 63) / 64 * 64));
                 if (picture != null) picture.Release();
                 Object.Destroy(picture);
                 picture = new RenderTexture(w, h, 0, RenderTextureFormat.RHalf, RenderTextureReadWrite.Linear) { name = "E8", filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
                 material.mainTexture = picture;
             }
 
-            Vector4 used = new Vector4((float)wide * fine / picture.width, (float)high * fine / picture.height, 0, 0);
+            Vector4 used = new Vector4((float)texW * fine / picture.width, (float)texH * fine / picture.height, 0, 0);
             if (used != part) material.SetVector(PartId, part = used);
             draw.Clear();
             draw.SetRenderTarget(picture);
             draw.ClearRenderTarget(false, true, Color.clear);
             draw.SetViewProjectionMatrices(Matrix4x4.identity, Matrix4x4.Ortho(0, picture.width, 0, picture.height, -1, 1));
-            draw.DrawMesh(lace, Matrix4x4.TRS((middle - lo) * fine, Quaternion.Euler(0, 0, turn), Vector3.one * (r * fine)), material, 0, pass);
+            draw.DrawMesh(lace, Matrix4x4.TRS((middle - lo) * drawScale, Quaternion.Euler(0, 0, turn), Vector3.one * (r * drawScale)), material, 0, pass);
             Graphics.ExecuteCommandBuffer(draw);
         }
     }

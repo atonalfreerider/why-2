@@ -15,7 +15,7 @@ Shader "Why/SpaceBlade"
         _Rim ("Draws the lit edges and the lines between the blades, not the blades", Float) = 0
         _Part ("Of the blades: 0 all, 1 what stands whole and hides what is behind it, 2 what is about to go, and hides nothing", Float) = 0
         _Lip ("Breadth of the lip outside the rim (a share of how far out)", Float) = 0.05
-        _Deep ("Down a blade: units in which its light falls off, by which power; where it goes out, where it is gone (units)", Vector) = (1.3, 0.6, 45, 110)
+        _Deep ("Down a blade: units in which its light falls off, by which power; where it goes out, where it is gone (units)", Vector) = (1.3, 0.6, 28, 100)
         _Lines ("Down a fold: by which power of the wall's light its own falls off. A fine line between two blades: px to the next (at 1080p) from which on it shows, at which it is whole; one of ten: from which on it shows", Vector) = (0.5, 9, 18, 3)
         _Between ("How strong the lines between two blades are: at ten and a hundred times; at two, three ... nine times; across, from line to line. Powers of ten from a blade to the next", Vector) = (0.65, 0.2, 0.24, 3)
         _Marks ("Across a wall at every so many units of its depth: they show from so far off, are whole from so far off (units)", Vector) = (25, 45, 0, 0)
@@ -97,14 +97,17 @@ Shader "Why/SpaceBlade"
     float2 Screen(float3 w) { return Screen(TransformWorldToHClip(w)); }
 
     // where a corner of a blade stands in the world. along: panels from the root; deep: units under the rim. s: e-folds from the root
+    // Each blade starts at 0 height at its own start point (s=0) and grows exponentially to 100m depth along its sweep, repeating per blade.
     float3 Corner(float size, float along, float deep, float open, out float s, out float path)
     {
         s = clamp(along * _Cells.x, 0.0, _WhySpace.w * open);
+        float u = saturate(s / max(_WhySpace.w, 1e-4));
+        float grow = (exp(3.5 * u) - 1.0) / (exp(3.5) - 1.0);
         float2 on = WhySpaceOn(size, s);
-        float lip = deep < 0.0 ? _Lip * (on.y + 0.6 * _WhySpace.z * smoothstep(0.0, 0.1, s / _WhySpace.w)) : 0.0;
+        float lip = deep < 0.0 ? _Lip * (on.y + 0.6 * _WhySpace.z * smoothstep(0.0, 0.1, u)) : 0.0;
         path = on.x;
         float2 p = WhyOnPath(path, on.y + lip);
-        return float3(p.x, -max(deep, 0.0) * open * open - 0.35 * lip, p.y);
+        return float3(p.x, -max(deep, 0.0) * grow * open * open - 0.35 * lip, p.y);
     }
 
     Varyings vert(Attributes v)

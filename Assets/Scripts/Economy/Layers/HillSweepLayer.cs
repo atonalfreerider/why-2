@@ -1344,7 +1344,7 @@ namespace Why.Economy.Layers
             }
 
             Vector3 households = frame.Households - new Vector3(SweepLayout.HouseholdsR, 0, 0);
-            Vector3 services = new Vector3(0, StratumY("services"), 0), make = new Vector3(0, frame.Households.y, 0), tech = new Vector3(0, StratumY("tech"), 0);
+            Vector3 services = new Vector3(0, StratumY("services"), 0), make = new Vector3(0, frame.Households.y, 0), tech = new Vector3(0, StratumY("raw"), 0);
             Vector3 gov = new Vector3(0, StratumY("gov"), 0), top = new Vector3(0, frame.Rows.Length > 0 ? frame.Rows[0].Base : 0, 0);
             float ownersR = 0;
             Vector3 ownersMid = Vector3.zero;
@@ -1462,7 +1462,14 @@ namespace Why.Economy.Layers
 
         static string StratumName(string tier) => tier switch
         {
-            "services" => "SERVICES", "make" => "MANUFACTURING & INFRASTRUCTURE", "tech" => "TECH", "raw" => "RAW MATERIALS", "gov" => "GOVERNMENT", _ => tier.ToUpperInvariant(),
+            "intelligence" => "TECH · INTELLIGENCE",
+            "social_media" => "TECH · SOCIAL MEDIA",
+            "services" => "SERVICES",
+            "make" => "MANUFACTURING & INFRASTRUCTURE",
+            "tech" => "TECH",
+            "raw" => "RAW MATERIALS",
+            "gov" => "GOVERNMENT",
+            _ => tier.ToUpperInvariant(),
         };
 
         static string FateWords(Companies.Company co, Companies m)

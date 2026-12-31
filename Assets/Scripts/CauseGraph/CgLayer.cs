@@ -422,7 +422,8 @@ namespace Why.CauseGraph
             if (over >= 0 || !forced) CgState.Point(over);
             if (PointerInput.PressedThisFrame) (down, pressedAt, pressed) = (true, at, over);
             float far = (at - pressedAt).magnitude;
-            if (down && pressed >= 0 && PointerInput.Pressed && far > 8 * LabelSystem.UiScale && CgState.Blend > 0.99f)
+            float dragPx = (PointerInput.IsXr ? 28f : 8f) * LabelSystem.UiScale;
+            if (down && pressed >= 0 && PointerInput.Pressed && far > dragPx && CgState.Blend > 0.99f)
             {
                 sheet = new Plane(-rig.Cam.transform.forward, CgPlaces.At[pressed]);
                 Ray r = PointerInput.WorldRay(rig.Cam);
@@ -434,7 +435,11 @@ namespace Why.CauseGraph
 
             if (!PointerInput.ReleasedThisFrame || !down) return;
             down = false;
-            if (far <= 8 * LabelSystem.UiScale) CgState.Choose(over);
+            if (far <= dragPx)
+            {
+                int pick = over >= 0 ? over : pressed;
+                if (pick >= 0 || !PointerInput.IsXr) CgState.Choose(pick);
+            }
         }
 
         /// <summary>A test holds the pointer on a body.</summary>
@@ -446,15 +451,39 @@ namespace Why.CauseGraph
             CgState.Point(node);
         }
 
-        /// <summary>The body under a point of the screen: the nearest whose disc, or a little room around a small one, holds the point. -1: none.</summary>
+        /// <summary>The body under a point of the screen (or exact 3D hand ray in VR): the nearest whose disc/sphere holds the pointer. -1: none.</summary>
         public int Under(CameraRig rig, Vector2 at)
         {
+            if (PointerInput.IsXr)
+            {
+                Ray ray = PointerInput.WorldRay(rig.Cam);
+                float bestT = float.MaxValue;
+                int hit = -1;
+                for (int i = 0; i < Book.nodes.Length; i++)
+                {
+                    float r = CgPlaces.Radius[i];
+                    if (r <= 0.001f) continue;
+                    Vector3 to = CgPlaces.At[i] - ray.origin;
+                    float t = Vector3.Dot(to, ray.direction);
+                    if (t <= 0.05f || t >= bestT) continue;
+                    float tall = CgHeads.Half(i);
+                    float hitR = Mathf.Max(tall > 0f ? tall * 1.15f : r * 1.55f, t * 0.024f);
+                    float perp2 = (to - ray.direction * t).sqrMagnitude;
+                    if (perp2 <= hitR * hitR)
+                    {
+                        bestT = t;
+                        hit = i;
+                    }
+                }
+                return hit;
+            }
+
             foreach (ICgPart p in parts)
                 if (p is ICgHits hits && hits.Under(rig, at) is int own && own >= 0) return own;
             var map = new ScreenMap(rig.Cam);
             float best = float.MaxValue;
             int found = -1;
-            float least = 9 * LabelSystem.UiScale;
+            float least = (PointerInput.IsXr ? 26f : 9f) * LabelSystem.UiScale;
             for (int i = 0; i < Book.nodes.Length; i++)
             {
                 float r = CgPlaces.Radius[i];

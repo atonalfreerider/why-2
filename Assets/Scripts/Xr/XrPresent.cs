@@ -56,7 +56,9 @@ namespace Why.Xr
             for (int i = 0; i < FrontierModeBar.Modes.Length; i++)
             {
                 Mode mode = (Mode)i;
-                if (FrontierMode.Has(mode)) ways.Add((FrontierModeBar.Modes[i].word, () => FrontierMode.Now = mode, () => FrontierMode.Now == mode));
+                if (!FrontierMode.Has(mode)) continue;
+                string label = mode == Mode.Why ? "Industry tree" : mode == Mode.Where ? "World map" : FrontierModeBar.Modes[i].word;
+                ways.Add((label, () => FrontierMode.Now = mode, () => FrontierMode.Now == mode));
             }
 
             if (ways.Count > 1) y = Cells(panel, y, pad, wide, ways.ToArray()) - 6;

@@ -286,7 +286,7 @@ namespace Why.Humans.Bands
                 {
                     Add(PresentDoor = new LabelSpec
                     {
-                        Text = "The present \u25B8",
+                        Text = "The present \u203A",
                         Plate = PlateColor,
                         Data = new Vector3(0, Axis.TimeAxisLayer.AxisY, Axis.TimeAxisLayer.RingRho),
                         Priority = DoorPriority,

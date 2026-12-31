@@ -106,7 +106,7 @@ namespace Why.Economy.UI
 
             accounts = UiFactory.Text(panel, "Accounts", "", HudKit.SizeSmall - 0.5f, GraphStyle.TextDim);
             notes = UiFactory.Text(panel, "Notes", "", HudKit.SizeSmall - 1.5f, HudKit.TextFaint);
-            notesToggle = HudKit.Button(panel, "NotesToggle", "all notes \u25B8", HudKit.SizeSmall - 2f, ToggleNotes);
+            notesToggle = HudKit.Button(panel, "NotesToggle", "all notes \u203A", HudKit.SizeSmall - 2f, ToggleNotes);
             notesToggleText = notesToggle.GetComponentInChildren<TextMeshProUGUI>();
             fade = new UiFade(panel.gameObject, 0, FadeSpeed, false);
             root.FocusChanged += OnFocusChanged;
@@ -310,7 +310,7 @@ namespace Why.Economy.UI
             notesToggle.gameObject.SetActive(more);
             if (!hasNotes) return Mathf.Ceil(y + pad - 3);
             y += 2;
-            notesToggleText.text = expanded ? "fewer notes \u25B4" : "all notes \u25B8";
+            notesToggleText.text = expanded ? "fewer notes ^" : "all notes \u203A";
             Vector2 button = HudKit.FitText(notesToggleText) + new Vector2(10, 4);
             if (expanded)
             {

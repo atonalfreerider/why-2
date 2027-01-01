@@ -7,7 +7,7 @@ Usage (from the repository root):
 REQUEST.json holds {"state": ..., "questions": {...}} (see Tools/jev-smoke.json). Prints the answers as JSON.
 
 The key comes from $TYPESAFE_API_KEY (a direct key, "apikey_..." -> api.typesafe.ai), $AI_GATEWAY_API_KEY
-(Vercel AI Gateway), or the first line of ~/Desktop/jev-key.txt (routed by its prefix). It is never printed.
+(Vercel AI Gateway), or the first line of ~/.secrets/api-keys/jev-key.txt (routed by its prefix). It is never printed.
 Other tools import call_jev() from here, and ask_each() or ask_whole() to ask many things: one request that fails, or a
 run that is stopped, must not throw away the answers to the others, which are paid for.
 """
@@ -22,7 +22,6 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 KEY_FILES = (
-    os.path.expanduser("~/Desktop/jev-key.txt"),
     os.path.expanduser("~/.secrets/api-keys/jev-key.txt"),
 )
 DIRECT_URL = "https://api.typesafe.ai/v1/systemone"
@@ -77,7 +76,7 @@ def call(state, questions, timeout=90):
     validate({"state": state, "questions": questions})
     key, direct = _key()
     if key is None:
-        raise RuntimeError("No Jev credential: set TYPESAFE_API_KEY / AI_GATEWAY_API_KEY or create ~/Desktop/jev-key.txt")
+        raise RuntimeError("No Jev credential: set TYPESAFE_API_KEY / AI_GATEWAY_API_KEY or create ~/.secrets/api-keys/jev-key.txt")
     body = {"model": "jev-latest" if direct else "typesafe-ai/jev", "state": state, "questions": questions}
     req = urllib.request.Request(DIRECT_URL if direct else GATEWAY_URL, data=json.dumps(body).encode("utf-8"),
                                  headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},

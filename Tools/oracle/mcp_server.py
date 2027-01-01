@@ -18,6 +18,7 @@ from typing import Any
 from mcp.server.mcpserver import MCPServer
 from mcp.server.transport_security import TransportSecuritySettings
 
+from .benchmark import BenchmarkEngine
 from .decisions import DualModelDecisionEngine
 from .discovery import build_llms_txt
 from .engine import Why2Oracle, get_oracle
@@ -30,12 +31,14 @@ def create_mcp_server(
     decision_engine: DualModelDecisionEngine | None = None,
     market_engine: PredictionMarketBiasEngine | None = None,
     security_controller: SecurityController | None = None,
+    benchmark_engine: BenchmarkEngine | None = None,
 ) -> MCPServer:
-    """Construct the why-2 MCPServer with all atomic tools, MOBIUS+Jev HITL, markets, and resources."""
+    """Construct the why-2 MCPServer with all atomic tools, MOBIUS+Jev HITL, markets, benchmarks, and resources."""
     eng = oracle if oracle is not None else get_oracle()
     decisions = decision_engine if decision_engine is not None else DualModelDecisionEngine(base_url=eng.base_url)
     markets = market_engine if market_engine is not None else PredictionMarketBiasEngine(oracle=eng)
     sec = security_controller if security_controller is not None else SecurityController()
+    bench = benchmark_engine if benchmark_engine is not None else BenchmarkEngine(oracle=eng, market_engine=markets)
 
     mcp = MCPServer(
         name="why2-oracle",
@@ -365,6 +368,18 @@ def create_mcp_server(
         ]
         return json.dumps({"count": len(items), "laws": items}, indent=2)
 
+    @mcp.tool(
+        name="benchmark_leaderboard",
+        description=(
+            "Return the unified 6-suite predictive benchmark comparing raw Kalshi & Polymarket pre-resolution "
+            "odds vs why-2 cognitive-bias debiasing (Brier, Log-Loss, ECE, contract-clustered 95% bootstrap CI), "
+            "39 historical clocks, technical/macro series, 21 supply-chain stops, CEO promise keep-rates, "
+            "and live SHA-256 pre-registered forward arena. Reports misses first."
+        ),
+    )
+    def benchmark_leaderboard() -> dict[str, Any]:
+        return bench.get_leaderboard_envelope().model_dump()
+
     @mcp.resource(
         "why2://markets/bias-snapshot",
         name="why2_markets_bias_snapshot",
@@ -374,6 +389,16 @@ def create_mcp_server(
     )
     def resource_markets_snapshot() -> str:
         return json.dumps(markets.list_markets(limit=30).model_dump(), indent=2)
+
+    @mcp.resource(
+        "why2://benchmark/leaderboard",
+        name="why2_benchmark_leaderboard",
+        title="Public Predictive Benchmark Leaderboard",
+        description="Reproducible 6-suite Brier/Log-Loss/ECE benchmark comparing why-2 against Kalshi, Polymarket, and naive baselines.",
+        mime_type="application/json",
+    )
+    def resource_benchmark_leaderboard() -> str:
+        return json.dumps(bench.get_leaderboard_envelope().model_dump(), indent=2)
 
     return mcp
 

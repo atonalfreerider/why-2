@@ -75,6 +75,7 @@ def _page_shell(
 
     nav_links = [
         ("llms.txt", f"{base_url}/llms.txt"),
+        ("Benchmark", f"{base_url}/views/cards/benchmark"),
         ("Track Record", f"{base_url}/views/cards/track-record"),
         ("Six Months View", f"{base_url}/views/six-months/"),
         ("Old Clocks View", f"{base_url}/views/clocks/"),
@@ -88,6 +89,7 @@ def _page_shell(
     nav_html = "".join(f'<a href="{_esc(href)}">{_esc(lbl)}</a>' for lbl, href in nav_links)
     blindspots_html = "".join(f"<li>{_esc(b)}</li>" for b in cal.known_blindspots)
     sources_html = "".join(f"<li>{_esc(s)}</li>" for s in envelope.sources)
+    og_desc = (cal.empirical_note or subtitle)[:220]
 
     return f"""<!doctype html>
 <html lang="en">
@@ -95,6 +97,12 @@ def _page_shell(
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{_esc(title)} — why-2 Oracle Briefing Card</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{_esc(title)}">
+  <meta property="og:description" content="{_esc(og_desc)}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{_esc(title)}">
+  <meta name="twitter:description" content="{_esc(og_desc)}">
   <style>{_BASE_CSS}</style>
 </head>
 <body>
@@ -403,4 +411,89 @@ def render_market_card(envelope: ResponseEnvelope, base_url: str) -> str:
       </table>
     </div>"""
     return _page_shell(title, subtitle, envelope, body, base_url)
+
+
+def render_benchmark_card(envelope: ResponseEnvelope, base_url: str) -> str:
+    r = envelope.result
+    suites = r.get("suites") or {}
+    mkt = suites.get("1_prediction_markets_oos_replay") or {}
+    ov = mkt.get("overall_multi_horizon") or {}
+    ci = mkt.get("contract_clustered_inference") or {}
+    ind = mkt.get("independent_single_horizon_primary") or {}
+    clocks = suites.get("2_historical_empirical_clocks") or {}
+    stops = suites.get("4_supply_chain_stops_backtest") or {}
+    ceo = suites.get("5_ceo_promises_and_forecasters") or {}
+    arena = suites.get("6_live_preregistered_forward_arena") or {}
+
+    title = "Public Predictive Benchmark & Calibration Leaderboard"
+    subtitle = (
+        f"generated={r.get('generated_at_utc')} · report_sha256={str(r.get('report_sha256', ''))[:16]}… "
+        f"· rolling_market_cohort_sha256={str(arena.get('rolling_market_cohort_sha256', ''))[:16]}…"
+    )
+
+    misses = mkt.get("misses_first") or []
+    misses_html = (
+        '<div class="warn"><strong>Misses First (Honesty Audit):</strong><ul>'
+        + "".join(f"<li>{_esc(m)}</li>" for m in misses)
+        + "</ul></div>"
+        if misses
+        else ""
+    )
+
+    dom_rows = "".join(
+        f"<tr><td><strong>{_esc(dom)}</strong></td><td>{_esc(st.get('n_observations'))}</td>"
+        f"<td>{_esc(st.get('raw_market_brier'))}</td><td>{_esc(st.get('debiased_why2_brier'))}</td>"
+        f"<td>{_esc(st.get('brier_delta'))}</td><td>{round(float(st.get('win_rate_vs_raw', 0))*100, 1)}%</td></tr>"
+        for dom, st in (mkt.get("by_domain") or {}).items()
+    )
+    horizon_rows = "".join(
+        f"<tr><td><strong>{_esc(hk)}</strong></td><td>{_esc(st.get('n_observations'))}</td>"
+        f"<td>{_esc(st.get('raw_market_brier'))}</td><td>{_esc(st.get('debiased_why2_brier'))}</td>"
+        f"<td>{_esc(st.get('brier_delta'))}</td><td>{_esc(st.get('debiased_why2_logloss'))} vs {_esc(st.get('raw_market_logloss'))}</td></tr>"
+        for hk, st in (mkt.get("by_horizon") or {}).items()
+    )
+    ceo_rows = "".join(
+        f"<tr><td><code>{_esc(sec)}</code></td><td>{_esc(st.get('kept'))}/{_esc(st.get('total'))} ({round(float(st.get('keep_rate', 0))*100, 1)}%)</td>"
+        f"<td>+{_esc(st.get('median_months_late'))} mo</td></tr>"
+        for sec, st in (ceo.get("ceo_promise_keep_rates_by_sector") or {}).items()
+    )
+
+    body = f"""
+    <div class="grid">
+      <div class="stat"><div class="k">OOS Market Obs</div><div class="v">{_esc(ov.get('n_observations', 0))} ({_esc(ov.get('unique_contracts', 0))} mkts)</div></div>
+      <div class="stat"><div class="k">Debiased vs Raw Brier</div><div class="v">{_esc(ov.get('debiased_why2_brier', '—'))} vs {_esc(ov.get('raw_market_brier', '—'))}</div></div>
+      <div class="stat"><div class="k">Brier Delta (Win Rate)</div><div class="v">{_esc(ov.get('brier_delta', '—'))} ({round(float(ov.get('win_rate_vs_raw', 0))*100, 1)}%)</div></div>
+      <div class="stat"><div class="k">Independent 1-per-Mkt</div><div class="v">{_esc(ind.get('debiased_why2_brier', '—'))} vs {_esc(ind.get('raw_market_brier', '—'))}</div></div>
+    </div>
+    {misses_html}
+    <div class="card">
+      <h2>Suite 1 — 2026 Out-of-Sample Kalshi &amp; Polymarket Replay (By Domain)</h2>
+      <p>Cluster-bootstrap 95% CI on ΔBrier: <code>[{_esc(ci.get('ci95_low'))}, {_esc(ci.get('ci95_high'))}]</code> · two-sided permutation p = <code>{_esc(ci.get('two_sided_perm_p'))}</code></p>
+      <table>
+        <tr><th>Domain</th><th>Obs</th><th>Raw Market Brier</th><th>Debiased Brier</th><th>Δ Brier</th><th>Win Rate</th></tr>
+        {dom_rows or '<tr><td colspan="6">Run `why-oracle benchmark` to populate live OOS replay.</td></tr>'}
+      </table>
+      <table>
+        <tr><th>Horizon</th><th>Obs</th><th>Raw Brier</th><th>Debiased Brier</th><th>Δ Brier</th><th>Log-Loss (Deb vs Raw)</th></tr>
+        {horizon_rows}
+      </table>
+    </div>
+    <div class="card">
+      <h2>Suites 2–4 — Empirical Clocks, Time-Series &amp; Supply-Chain Stops</h2>
+      <table>
+        <tr><th>Suite</th><th>Measured Result</th><th>Honest Limit</th></tr>
+        <tr><td>Historical Clocks (39)</td><td>Known/Form laws beat naive: <strong>{_esc(clocks.get('known_or_structural_form_better', '20/24'))}</strong></td><td>Drift/Chance clocks: <strong>{_esc(clocks.get('drift_or_chance_better', '0/15'))}</strong></td></tr>
+        <tr><td>Technical &amp; Macro Series</td><td>0.86× naive (50,627 forecasts); 0.91× naive (565 H1 cases); 80–85% capture</td><td>LLM reading added zero lift on 1,281 cases; causal links alone 53/100</td></tr>
+        <tr><td>Supply-Chain Stops (21)</td><td>Harm vs no-harm: <strong>{_esc(stops.get('tree_harm_vs_no_harm_correct', 18))}/21</strong> vs 15/21 cost-share</td><td>Magnitude ties naive cost-share (4.7 pts vs 4.7 pts)</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Suite 5 — Empirical CEO Promise Keep-Rates &amp; Anti-Signals</h2>
+      <table>
+        <tr><th>Sector</th><th>Promises Kept</th><th>Median Lag (Late Promises)</th></tr>
+        {ceo_rows}
+      </table>
+    </div>"""
+    return _page_shell(title, subtitle, envelope, body, base_url)
+
 

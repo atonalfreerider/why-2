@@ -25,8 +25,10 @@ from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi.responses import HTMLResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 
+from .benchmark import BenchmarkEngine
 from .billing import BillingAndX402Middleware, BillingConfig, BillingController
 from .cards import (
+    render_benchmark_card,
     render_catalysts_card,
     render_causal_card,
     render_entity_card,
@@ -85,9 +87,10 @@ def create_app(
     security_config: SecurityConfig | None = None,
     decision_engine: DualModelDecisionEngine | None = None,
     market_engine: PredictionMarketBiasEngine | None = None,
+    benchmark_engine: BenchmarkEngine | None = None,
     mount_mcp: bool = True,
 ) -> FastAPI:
-    """Create the hardened FastAPI application with OpenAPI 3.1, discovery, HITL, markets, billing, and MCP."""
+    """Create the hardened FastAPI application with OpenAPI 3.1, discovery, HITL, markets, benchmarks, billing, and MCP."""
     eng = oracle if oracle is not None else get_oracle()
     controller = (
         billing_controller
@@ -112,6 +115,11 @@ def create_app(
         if market_engine is not None
         else PredictionMarketBiasEngine(oracle=eng)
     )
+    benchmark = (
+        benchmark_engine
+        if benchmark_engine is not None
+        else BenchmarkEngine(oracle=eng, market_engine=markets)
+    )
 
     mcp_server = (
         create_mcp_server(
@@ -119,6 +127,7 @@ def create_app(
             decision_engine=decisions,
             market_engine=markets,
             security_controller=sec_controller,
+            benchmark_engine=benchmark,
         )
         if mount_mcp
         else None
@@ -157,6 +166,7 @@ def create_app(
     app.state.security = sec_controller
     app.state.decisions = decisions
     app.state.markets = markets
+    app.state.benchmark = benchmark
     app.state.mcp_server = mcp_server
 
     # Middleware order (Starlette executes last-added outermost):
@@ -554,10 +564,32 @@ def create_app(
         env = eng.upcoming_catalysts(start_date=start_date, end_date=end_date, domain=domain)
         return _etag_response(request, render_catalysts_card(env, eng.base_url).encode("utf-8"), "text/html; charset=utf-8")
 
+    @app.get("/v1/benchmark/leaderboard", response_model=ResponseEnvelope, tags=["Public Benchmark"], summary="Unified 6-suite predictive benchmark & Kalshi/Polymarket OOS leaderboard")
+    def get_benchmark_leaderboard() -> ResponseEnvelope:
+        return benchmark.get_leaderboard_envelope()
+
+    @app.post("/v1/benchmark/run", tags=["Public Benchmark"], summary="Run a fresh reproducible predictive benchmark (offline or live Kalshi/Polymarket OOS replay)")
+    def run_benchmark_endpoint(
+        include_live_markets: bool = Query(default=False, description="Fetch resolved 2026 Polymarket & Kalshi pre-resolution histories live"),
+        max_polymarket_contracts: int = Query(default=80, ge=10, le=200),
+        max_kalshi_contracts: int = Query(default=30, ge=5, le=100),
+    ) -> dict[str, Any]:
+        return benchmark.run_benchmark(
+            include_live_markets=include_live_markets,
+            max_polymarket_contracts=max_polymarket_contracts,
+            max_kalshi_contracts=max_kalshi_contracts,
+            persist=False,
+        )
+
     @app.get("/views/cards/track-record", response_class=HTMLResponse, tags=["Visual Cards"], summary="Zero-JS HTML briefing card for cryptographic track record")
     def card_track_record(request: Request) -> Response:
         env = eng.track_record(reverify_locks=True)
         return _etag_response(request, render_track_record_card(env, eng.base_url).encode("utf-8"), "text/html; charset=utf-8")
+
+    @app.get("/views/cards/benchmark", response_class=HTMLResponse, tags=["Visual Cards"], summary="Zero-JS OpenGraph HTML public benchmark & calibration leaderboard card")
+    def card_benchmark(request: Request) -> Response:
+        env = benchmark.get_leaderboard_envelope()
+        return _etag_response(request, render_benchmark_card(env, eng.base_url).encode("utf-8"), "text/html; charset=utf-8")
 
     # Mount existing static interactive web views (Docs/theory/{clocks,six-months,why,year}/)
     views_dir = eng.store.web_views_dir()

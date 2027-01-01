@@ -73,6 +73,9 @@ def build_llms_txt(oracle: Why2Oracle) -> str:
 11. **Agentic DDoS Hardening & Mousetrap** — `GET /robots.txt`, `GET /v1/security/status`
    - Multi-axis swarm burst protection (IP + `/24` subnet + fingerprint), OWASP AISVS prompt-injection/token-attack filter, Anubis-style SHA-256 Proof-of-Work (`X-Why2-PoW`), honeytoken canary keys, and a zero-LLM-cost Nepenthes/Iocaine-style labyrinth tarpit for rule-ignoring scrapers (respects `/robots.txt`; never traps authenticated or compliant `/v1/*` / `/mcp` callers).
 
+12. `benchmark_leaderboard()` — `GET /v1/benchmark/leaderboard` (HTML card: `{base}/views/cards/benchmark`)
+   - Unified 6-suite empirical benchmark comparing raw Kalshi & Polymarket pre-resolution odds vs `why-2` cognitive-bias debiasing (Brier, Log-Loss, 10-bin ECE, contract-clustered 95% bootstrap CI), historical empirical clocks (`39`), technical/macro time-series (`50,627` forecasts), supply-chain stops (`21`), CEO promise keep-rates (`68`), and live SHA-256 pre-registered forward arena.
+
 ## Raw Mirrors & Human Visual Proof
 
 - Raw locked register JSON: {base}/data/register/2026-12.json (ETag cached)

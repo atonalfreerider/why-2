@@ -69,6 +69,7 @@ EXPENSIVE_PATH_PREFIXES = (
     "/v1/supply-halt",
     "/v1/decisions/classify",
     "/v1/markets/sync",
+    "/v1/benchmark/run",
 )
 
 # Prompt-injection / jailbreak / role-confusion regex patterns (OWASP AISVS)

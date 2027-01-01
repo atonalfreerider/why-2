@@ -1,4 +1,5 @@
 """why-2 Probabilistic Cause-Effect Oracle package (zero-Unity)."""
+from .benchmark import BenchmarkEngine, brier_score, expected_calibration_error, log_loss
 from .decisions import DecisionModelConfig, DualModelDecisionEngine
 from .engine import Why2Oracle, get_oracle
 from .markets import PredictionMarketBiasEngine
@@ -8,6 +9,7 @@ from .shock import ChainShockSimulator, qualitative_band
 from .store import OracleStore, verify_manifest_file
 
 __all__ = [
+    "BenchmarkEngine",
     "CalibrationInfo",
     "ChainShockSimulator",
     "DecisionModelConfig",
@@ -19,7 +21,10 @@ __all__ = [
     "SecurityConfig",
     "SecurityController",
     "Why2Oracle",
+    "brier_score",
+    "expected_calibration_error",
     "get_oracle",
+    "log_loss",
     "qualitative_band",
     "solve_pow_challenge",
     "verify_manifest_file",

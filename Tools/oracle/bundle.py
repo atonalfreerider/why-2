@@ -39,7 +39,9 @@ REQUIRED_DATA_FILES: list[tuple[str, str]] = [
     ("Tools/laws/today/forecasts-2026-12.json", "data/today/forecasts-2026-12.json"),
     ("Tools/laws/now/forecasts-2027-06.json", "data/now/forecasts-2027-06.json"),
     ("Tools/laws/swarms/forecasts-2027.json", "data/swarms/forecasts-2027.json"),
+    ("Tools/laws/clock/scores.json", "data/clock/scores.json"),
     ("Tools/oracle/data/market_snapshots.json", "data/oracle/market_snapshots.json"),
+    ("Tools/oracle/data/benchmark_report.json", "data/oracle/benchmark_report.json"),
 ]
 
 # Complete LOCK directories needed so live SHA-256 lock verification passes inside the standalone bundle

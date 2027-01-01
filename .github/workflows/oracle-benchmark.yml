@@ -1,0 +1,37 @@
+name: Oracle Weekly Public Benchmark
+
+on:
+  schedule:
+    - cron: "0 6 * * 0"  # Weekly Sunday 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install why-oracle
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install -e .
+
+      - name: Verify cryptographic locks
+        run: why-oracle check-locks
+
+      - name: Run 6-suite leak-free OOS benchmark (Polymarket + Kalshi + Technical)
+        run: why-oracle benchmark --max-pm 150 --max-kalshi 45 --no-persist --out benchmark_report.json
+
+      - name: Upload reproducible benchmark artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: why2-public-benchmark-report
+          path: benchmark_report.json
+          retention-days: 90

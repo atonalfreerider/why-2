@@ -57,6 +57,13 @@ def main(argv: list[str] | None = None) -> int:
     p_mkt.add_argument("--out", help="Optional JSON file to export the synced snapshot & bias summary")
     p_mkt.add_argument("--no-persist", action="store_true", help="Do not update Tools/oracle/data/market_snapshots.json")
 
+    p_bench = sub.add_parser("benchmark", help="Run unified 6-suite predictive benchmark (Kalshi/Polymarket OOS replay + technical suites)")
+    p_bench.add_argument("--offline", action="store_true", help="Skip live Polymarket/Kalshi replay network calls")
+    p_bench.add_argument("--max-pm", type=int, default=120, help="Max resolved Polymarket contracts to sample")
+    p_bench.add_argument("--max-kalshi", type=int, default=40, help="Max resolved Kalshi contracts to sample")
+    p_bench.add_argument("--no-persist", action="store_true", help="Do not write Tools/oracle/data/benchmark_report.json")
+    p_bench.add_argument("--out", help="Optional extra JSON output file")
+
     args = ap.parse_args(argv)
 
     if args.command == "serve":
@@ -135,6 +142,33 @@ def main(argv: list[str] | None = None) -> int:
             out_p.parent.mkdir(parents=True, exist_ok=True)
             out_p.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
         print(json.dumps(sync_info, indent=2))
+        return 0
+
+    if args.command == "benchmark":
+        from .benchmark import BenchmarkEngine
+
+        oracle = Why2Oracle()
+        bench = BenchmarkEngine(oracle=oracle)
+        report = bench.run_benchmark(
+            include_live_markets=not args.offline,
+            max_polymarket_contracts=args.max_pm,
+            max_kalshi_contracts=args.max_kalshi,
+            persist=not args.no_persist,
+        )
+        if args.out:
+            out_p = Path(args.out)
+            out_p.parent.mkdir(parents=True, exist_ok=True)
+            out_p.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+        summary = {
+            "generated_at_utc": report["generated_at_utc"],
+            "report_sha256": report["report_sha256"],
+            "markets_overall": report["suites"]["1_prediction_markets_oos_replay"]["overall_multi_horizon"],
+            "markets_cluster_ci": report["suites"]["1_prediction_markets_oos_replay"]["contract_clustered_inference"],
+            "markets_independent": report["suites"]["1_prediction_markets_oos_replay"]["independent_single_horizon_primary"],
+            "clocks": report["suites"]["2_historical_empirical_clocks"],
+            "ceo_promises": report["suites"]["5_ceo_promises_and_forecasters"]["ceo_promise_keep_rates_by_sector"],
+        }
+        print(json.dumps(summary, indent=2))
         return 0
 
     return 1

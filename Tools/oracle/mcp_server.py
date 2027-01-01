@@ -24,6 +24,7 @@ from .discovery import build_llms_txt
 from .engine import Why2Oracle, get_oracle
 from .markets import PredictionMarketBiasEngine
 from .security import SecurityController
+from .story_shield import StoryShieldSignalEngine
 
 
 def create_mcp_server(
@@ -32,13 +33,15 @@ def create_mcp_server(
     market_engine: PredictionMarketBiasEngine | None = None,
     security_controller: SecurityController | None = None,
     benchmark_engine: BenchmarkEngine | None = None,
+    story_shield_engine: StoryShieldSignalEngine | None = None,
 ) -> MCPServer:
-    """Construct the why-2 MCPServer with all atomic tools, MOBIUS+Jev HITL, markets, benchmarks, and resources."""
+    """Construct the CausalityIndex MCPServer with all atomic tools, MOBIUS+Jev HITL, markets, Story-Shield, benchmarks, and resources."""
     eng = oracle if oracle is not None else get_oracle()
     decisions = decision_engine if decision_engine is not None else DualModelDecisionEngine(base_url=eng.base_url)
     markets = market_engine if market_engine is not None else PredictionMarketBiasEngine(oracle=eng)
     sec = security_controller if security_controller is not None else SecurityController()
     bench = benchmark_engine if benchmark_engine is not None else BenchmarkEngine(oracle=eng, market_engine=markets)
+    shield = story_shield_engine if story_shield_engine is not None else StoryShieldSignalEngine(oracle=eng, decision_engine=decisions)
 
     mcp = MCPServer(
         name="why2-oracle",
@@ -372,13 +375,80 @@ def create_mcp_server(
         name="benchmark_leaderboard",
         description=(
             "Return the unified 6-suite predictive benchmark comparing raw Kalshi & Polymarket pre-resolution "
-            "odds vs why-2 cognitive-bias debiasing (Brier, Log-Loss, ECE, contract-clustered 95% bootstrap CI), "
+            "odds vs CausalityIndex Story-Shield debiasing (Brier, Log-Loss, ECE, contract-clustered 95% bootstrap CI), "
             "39 historical clocks, technical/macro series, 21 supply-chain stops, CEO promise keep-rates, "
             "and live SHA-256 pre-registered forward arena. Reports misses first."
         ),
     )
     def benchmark_leaderboard() -> dict[str, Any]:
         return bench.get_leaderboard_envelope().model_dump()
+
+    @mcp.tool(
+        name="discount_ceo_claim",
+        description=(
+            "Separate directional operational signal from motivational Story-Shield optimism on a CEO, founder, "
+            "or analyst claim using empirical keep-rates & lags (promises.json: chip 10/15 +1mo, lab 6/15 +2mo, "
+            "tesla 6/15 +6.5mo, scale 7/15 +11mo) and 59 graded forecasters / anti-signals (forecasters.json)."
+        ),
+    )
+    def discount_ceo_claim(
+        speaker: str,
+        claim_text: str,
+        sector: str | None = None,
+        stated_horizon_months: float | None = None,
+        stated_prob: float = 0.80,
+        incentive_context: str | None = None,
+        skin_in_game: float = 0.70,
+    ) -> dict[str, Any]:
+        return shield.discount_ceo_claim(
+            speaker=speaker,
+            claim_text=claim_text,
+            sector=sector,
+            stated_horizon_months=stated_horizon_months,
+            stated_prob=stated_prob,
+            incentive_context=incentive_context,
+            skin_in_game=skin_in_game,
+        ).model_dump()
+
+    @mcp.tool(
+        name="list_speaker_ledger",
+        description=(
+            "List empirical CEO promise keep-rates by sector and 59 graded forecasters/anti-signals "
+            "(e.g. huang=good, superforecasters=good, iea-sun=poor/too-late anti-signal, musk/amodei/dalio/wef=poor/too-early)."
+        ),
+    )
+    def list_speaker_ledger(grade: str | None = None, only_anti_signals: bool = False) -> dict[str, Any]:
+        return shield.list_speaker_ledger(grade=grade, only_anti_signals=only_anti_signals)
+
+    @mcp.tool(
+        name="ingest_transcript_signals",
+        description=(
+            "Extract falsifiable forward claims from a podcast/interview transcript (raw text or Apify Dataset/Actor "
+            "when APIFY_API_TOKEN is configured) and apply Story-Shield CEO optimism & anti-signal discounts."
+        ),
+    )
+    def ingest_transcript_signals(
+        speaker: str,
+        transcript_text: str | None = None,
+        apify_dataset_id: str | None = None,
+        podcast_or_event: str = "",
+        sector: str | None = None,
+    ) -> dict[str, Any]:
+        if transcript_text:
+            return shield.extract_claims_from_transcript(
+                transcript_text=transcript_text,
+                speaker=speaker,
+                podcast_or_event=podcast_or_event,
+                sector=sector,
+                persist=False,
+            )
+        return shield.ingest_from_apify(
+            speaker=speaker,
+            dataset_id=apify_dataset_id,
+            podcast_or_event=podcast_or_event,
+            sector=sector,
+            persist=False,
+        )
 
     @mcp.resource(
         "why2://markets/bias-snapshot",

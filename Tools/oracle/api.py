@@ -44,6 +44,7 @@ from .engine import Why2Oracle, get_oracle
 from .markets import PredictionMarketBiasEngine
 from .mcp_server import build_streamable_http_app, create_mcp_server
 from .models import (
+    CeoDiscountRequest,
     ClassifyEnsembleRequest,
     CodeMutationGateRequest,
     DebiasMarketRequest,
@@ -54,6 +55,7 @@ from .models import (
     ResponseEnvelope,
     RiskGateOutcomeRequest,
     SupplyHaltRequest,
+    TranscriptIngestRequest,
 )
 from .security import (
     AgenticHardeningMiddleware,
@@ -61,6 +63,7 @@ from .security import (
     SecurityController,
     render_robots_txt,
 )
+from .story_shield import StoryShieldSignalEngine
 
 
 def _etag_response(
@@ -88,9 +91,10 @@ def create_app(
     decision_engine: DualModelDecisionEngine | None = None,
     market_engine: PredictionMarketBiasEngine | None = None,
     benchmark_engine: BenchmarkEngine | None = None,
+    story_shield_engine: StoryShieldSignalEngine | None = None,
     mount_mcp: bool = True,
 ) -> FastAPI:
-    """Create the hardened FastAPI application with OpenAPI 3.1, discovery, HITL, markets, benchmarks, billing, and MCP."""
+    """Create the hardened FastAPI application with OpenAPI 3.1, discovery, HITL, markets, Story-Shield, benchmarks, billing, and MCP."""
     eng = oracle if oracle is not None else get_oracle()
     controller = (
         billing_controller
@@ -120,6 +124,11 @@ def create_app(
         if benchmark_engine is not None
         else BenchmarkEngine(oracle=eng, market_engine=markets)
     )
+    story_shield = (
+        story_shield_engine
+        if story_shield_engine is not None
+        else StoryShieldSignalEngine(oracle=eng, decision_engine=decisions)
+    )
 
     mcp_server = (
         create_mcp_server(
@@ -128,6 +137,7 @@ def create_app(
             market_engine=markets,
             security_controller=sec_controller,
             benchmark_engine=benchmark,
+            story_shield_engine=story_shield,
         )
         if mount_mcp
         else None
@@ -147,15 +157,15 @@ def create_app(
             yield
 
     app = FastAPI(
-        title="why-2 Probabilistic Cause-Effect Oracle",
-        version="1.1.0",
-        summary="Hardened empirical causality, executable laws, MOBIUS-1+Jev HITL, Kalshi/Polymarket bias debiasing, and counterfactual oracle for agent swarms.",
+        title="CausalityIndex — Probabilistic Cause-Effect & Story-Shield API",
+        version="1.2.0",
+        summary="Hardened empirical causality, 291 executable laws, MOBIUS-1+Jev HITL, Story-Shield market/CEO debiasing, and counterfactual engine for agent swarms.",
         description=(
-            "Sub-50ms typed REST + MCP v2 oracle over why-2's empirical corpus (1,038 causal nodes, "
+            "Sub-50ms typed REST + MCP v2 engine over CausalityIndex's empirical corpus (1,038 causal nodes, "
             "291 executable Python laws across 18 eras, 835 SHA-256-locked forward forecasts, "
             "152-node supply-chain shock simulator, 78 H1-2027 catalysts, MOBIUS-1 + TypeSafe Jev HITL "
-            "classification, and Kalshi/Polymarket cognitive-bias debiasing), hardened against agentic DDoS "
-            "and token attacks."
+            "classification, Story-Shield CEO/transcript/Twitter debiasing, and Kalshi/Polymarket replay), "
+            "hardened against agentic DDoS and token attacks."
         ),
         lifespan=lifespan,
     )
@@ -167,6 +177,7 @@ def create_app(
     app.state.decisions = decisions
     app.state.markets = markets
     app.state.benchmark = benchmark
+    app.state.story_shield = story_shield
     app.state.mcp_server = mcp_server
 
     # Middleware order (Starlette executes last-added outermost):
@@ -413,6 +424,10 @@ def create_app(
             partisan_trader_skew=req.partisan_trader_skew,
             salience_override=req.salience_override,
             incumbent_is_yes=req.incumbent_is_yes,
+            twitter_hype_score=req.twitter_hype_score,
+            physical_confirmation=req.physical_confirmation,
+            cross_venue_prob=req.cross_venue_prob,
+            ceo_signal_logit=req.ceo_signal_logit,
         )
 
     @app.post("/v1/markets/sync", tags=["Prediction Markets"], summary="Trigger a live read-only sync of active Kalshi and Polymarket contracts")
@@ -427,6 +442,52 @@ def create_app(
             raw_yes_prob=req.raw_yes_prob,
             debiased_yes_prob=req.debiased_yes_prob,
             notes=req.notes,
+            persist=False,
+        )
+
+    # ------------------------------------------------------------------ Story-Shield: CEO Optimism Discount, Anti-Signals & Apify Transcripts
+    @app.post("/v1/signals/ceo-discount", response_model=ResponseEnvelope, tags=["Story-Shield Signals"], summary="Strip motivational Story Shield from a CEO/founder claim using promises.json & forecasters.json")
+    def post_ceo_discount(req: CeoDiscountRequest) -> ResponseEnvelope:
+        return story_shield.discount_ceo_claim(
+            speaker=req.speaker,
+            claim_text=req.claim_text,
+            sector=req.sector,
+            stated_horizon_months=req.stated_horizon_months,
+            stated_prob=req.stated_prob,
+            direction=req.direction,
+            incentive_context=req.incentive_context,
+            skin_in_game=req.skin_in_game,
+        )
+
+    @app.get("/v1/signals/speakers", tags=["Story-Shield Signals"], summary="List empirical speaker credibility, CEO promise keep-rates, and verified anti-signals")
+    def get_speakers(
+        grade: str | None = Query(default=None, description="Optional filter: good|mixed|poor|not scored"),
+        only_anti_signals: bool = Query(default=False, description="Only return verified anti-signal or poor-grade sources"),
+    ) -> dict[str, Any]:
+        return story_shield.list_speaker_ledger(grade=grade, only_anti_signals=only_anti_signals)
+
+    @app.post("/v1/signals/transcripts/ingest", tags=["Story-Shield Signals"], summary="Ingest public podcast/interview transcripts (raw text or live Apify Actor/Dataset) and extract Story-Shield signals")
+    def post_ingest_transcript(req: TranscriptIngestRequest) -> dict[str, Any]:
+        if req.transcript_text:
+            return story_shield.extract_claims_from_transcript(
+                transcript_text=req.transcript_text,
+                speaker=req.speaker,
+                source_url=req.source_url,
+                podcast_or_event=req.podcast_or_event,
+                sector=req.sector,
+                skin_in_game=req.skin_in_game,
+                use_decision_ensemble=req.use_decision_ensemble,
+                persist=False,
+            )
+        return story_shield.ingest_from_apify(
+            speaker=req.speaker,
+            actor_id=req.apify_actor_id or "streamers~youtube-scraper",
+            actor_input=req.apify_input,
+            dataset_id=req.apify_dataset_id,
+            podcast_or_event=req.podcast_or_event,
+            sector=req.sector,
+            skin_in_game=req.skin_in_game,
+            use_decision_ensemble=req.use_decision_ensemble,
             persist=False,
         )
 

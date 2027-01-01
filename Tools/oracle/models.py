@@ -201,6 +201,57 @@ class DebiasMarketRequest(BaseModel):
         default=None,
         description="Whether YES represents the status-quo / incumbent outcome (for status-quo-inertia).",
     )
+    twitter_hype_score: float = Field(
+        default=0.0,
+        ge=-1.0,
+        le=1.0,
+        description="Signed viral Twitter/X narrative distortion in [-1, +1] (+1 = viral X narrative pushing YES).",
+    )
+    physical_confirmation: float = Field(
+        default=0.0,
+        ge=0.0,
+        le=1.0,
+        description="Confirmation from hard-to-fake physical/capital signals (AIS, ADS-B, CDS, FX, customs, grid) in [0, 1].",
+    )
+    cross_venue_prob: float | None = Field(
+        default=None,
+        gt=0.0,
+        lt=1.0,
+        description="Optional cross-venue or institutional anchor probability (e.g. Kalshi/SOFR/options vs Polymarket).",
+    )
+    ceo_signal_logit: float = Field(
+        default=0.0,
+        ge=-1.5,
+        le=1.5,
+        description="Optional debiased CEO/founder log-odds contribution from `/v1/signals/ceo-discount`.",
+    )
+
+
+class CeoDiscountRequest(BaseModel):
+    speaker: str = Field(description="Speaker name or forecaster ID (e.g. 'huang', 'altman', 'musk', 'iea-sun', or any CEO name).")
+    claim_text: str = Field(description="Public CEO/founder/analyst prediction or transcript excerpt.")
+    sector: str | None = Field(default=None, description="Optional sector override (chip|scale|lab|tesla|power|software|macro_policy|other).")
+    stated_horizon_months: float | None = Field(default=None, gt=0.0, le=240.0, description="Stated delivery/settlement horizon in months.")
+    stated_prob: float = Field(default=0.80, gt=0.0, lt=1.0, description="Implied certainty of the speaker's public claim.")
+    direction: Literal["bullish_yes", "bearish_no"] = Field(default="bullish_yes")
+    incentive_context: str | None = Field(
+        default=None,
+        description="Story-Shield context (none|team_motivation|recruiting|product_launch|fundraising_or_ipo|regulatory_lobbying|partisan_campaign).",
+    )
+    skin_in_game: float = Field(default=0.70, ge=0.0, le=1.0, description="Degree of direct operational P&L accountability in [0, 1].")
+
+
+class TranscriptIngestRequest(BaseModel):
+    speaker: str = Field(description="Primary speaker name or ID.")
+    transcript_text: str | None = Field(default=None, description="Raw podcast/interview/earnings transcript text (offline/direct mode).")
+    apify_actor_id: str | None = Field(default=None, description="Optional Apify Actor ID (requires APIFY_API_TOKEN env var).")
+    apify_dataset_id: str | None = Field(default=None, description="Optional existing Apify Dataset ID to pull transcript items from.")
+    apify_input: dict[str, Any] | None = Field(default=None, description="Optional input JSON passed to the Apify Actor.")
+    podcast_or_event: str = Field(default="", description="Podcast, conference, or earnings call title.")
+    source_url: str = Field(default="", description="Public source URL.")
+    sector: str | None = Field(default=None)
+    skin_in_game: float = Field(default=0.70, ge=0.0, le=1.0)
+    use_decision_ensemble: bool = Field(default=False, description="Optionally cross-verify extracted claims via MOBIUS-1 + TypeSafe Jev.")
 
 
 class MarketResolutionRequest(BaseModel):

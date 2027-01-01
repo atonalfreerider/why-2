@@ -7,6 +7,7 @@ from .models import CalibrationInfo, EpistemicStatus, ResponseEnvelope
 from .security import SecurityConfig, SecurityController, solve_pow_challenge
 from .shock import ChainShockSimulator, qualitative_band
 from .store import OracleStore, verify_manifest_file
+from .story_shield import StoryShieldSignalEngine
 
 __all__ = [
     "BenchmarkEngine",
@@ -20,6 +21,7 @@ __all__ = [
     "ResponseEnvelope",
     "SecurityConfig",
     "SecurityController",
+    "StoryShieldSignalEngine",
     "Why2Oracle",
     "brier_score",
     "expected_calibration_error",

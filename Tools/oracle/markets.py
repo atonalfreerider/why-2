@@ -89,11 +89,11 @@ DOMAIN_CALIBRATION: dict[str, dict[str, float]] = {
         "salience_factor": 0.28,
     },
     "economics": {
-        "flb_strength": 0.20,
-        "domain_slope_offset": 0.06,
-        "kalshi_scale_offset": 0.04,
+        "flb_strength": 0.06,          # Macro Fed/CPI strikes are bond-market arbitraged; cap tail sharpening
+        "domain_slope_offset": 0.02,
+        "kalshi_scale_offset": 0.0,
         "partisan_sensitivity": 0.12,
-        "salience_factor": 0.15,
+        "salience_factor": 0.12,
     },
     "weather": {
         "flb_strength": 0.10,
@@ -647,11 +647,15 @@ class PredictionMarketBiasEngine:
         partisan_trader_skew: float = 0.0,
         salience_override: str | None = None,
         incumbent_is_yes: bool | None = None,
+        twitter_hype_score: float = 0.0,
+        physical_confirmation: float = 0.0,
+        cross_venue_prob: float | None = None,
+        ceo_signal_logit: float = 0.0,
         market_id: str | None = None,
         url: str | None = None,
         linked_why2_ask_id: str | None = None,
     ) -> ResponseEnvelope:
-        """Decompose and debias any Kalshi/Polymarket probability using why-2's executable cognitive-bias laws."""
+        """Decompose and debias any Kalshi/Polymarket probability using why-2's executable cognitive-bias laws & Story-Shield v2."""
         p_raw = _clamp_p(raw_yes_prob)
         venue_norm = venue.strip().lower()
         dom = (domain or classify_market_domain(title)).strip().lower()
@@ -661,6 +665,9 @@ class PredictionMarketBiasEngine:
         days = max(0.05, float(days_to_resolution))
         vol = max(0.0, float(volume_usd))
         skew = max(-1.0, min(1.0, float(partisan_trader_skew)))
+        tw_hype = max(-1.0, min(1.0, float(twitter_hype_score)))
+        phys_conf = max(0.0, min(1.0, float(physical_confirmation)))
+        ceo_logit = max(-0.85, min(0.85, float(ceo_signal_logit)))
 
         # Invoke why-2's REAL executable Python laws from Tools/laws/eras/*.py
         law_funcs = self.oracle.store.law_funcs
@@ -675,9 +682,12 @@ class PredictionMarketBiasEngine:
         l_cur = _logit(p_raw)
         decomposition: list[dict[str, Any]] = []
 
+        # Macro / bond-arbitraged tail guard prevents over-sharpening near-certain Fed/CPI strikes
+        tail_guard = 1.0 / (1.0 + max(0.0, abs(l_cur) - 2.0)) if dom == "economics" else 1.0
+
         # 1. Favorite-Longshot Bias via why-2 `tail-overweight` (prospect_weight inverse + arXiv:2609.12878)
         p_unweighted = _invert_prospect_weight(p_raw, prospect_fn, gamma=0.61)
-        flb_weight = dom_cfg["flb_strength"]
+        flb_weight = dom_cfg["flb_strength"] * tail_guard
         delta_flb = flb_weight * (_logit(p_unweighted) - l_cur)
         l_cur += delta_flb
         decomposition.append(
@@ -690,20 +700,22 @@ class PredictionMarketBiasEngine:
                 "note": (
                     "Sports contracts show empirically absent FLB (arXiv:2609.12878); zero adjustment applied."
                     if dom == "sports"
-                    else "Longshots (<10c) empirically lose ~19.3c/$ and favorites (>=90c) underpay slightly on Polymarket."
+                    else "Longshots (<10c) empirically lose ~19.3c/$ and favorites (>=90c) underpay slightly; tail-capped on bond-arbitraged macro strikes."
                 ),
             }
         )
 
         # 2. Universal Horizon Underconfidence via why-2 `present-bias` (Mazur hyperbolic_value + arXiv:2602.19520)
-        # arXiv:2602.19520: slope rises from 0.99 (<1hr) to 1.32 (>30d); hyperbolic_value drops from 1.0 -> 0.0
+        # Taper short horizons (<=10d) and keep Sports <=21d un-stretched per arXiv:2602.19520 & 2026 OOS replay
         pv_factor = float(present_fn(1.0, days, 0.016))  # 1/(1 + 0.016 * days)
-        horizon_slope = 0.99 + 0.33 * (1.0 - pv_factor)
-        domain_slope = horizon_slope + dom_cfg["domain_slope_offset"] + (
-            dom_cfg["kalshi_scale_offset"] if venue_norm == "kalshi" else 0.0
+        horizon_taper = min(1.0, max(0.0, (days - 5.0) / 10.0))
+        if dom == "sports" and days <= 21.0:
+            horizon_taper = 0.0
+        horizon_slope = 1.0 + (0.33 * (1.0 - pv_factor) - 0.01) * horizon_taper
+        domain_slope = horizon_slope + (dom_cfg["domain_slope_offset"] * horizon_taper) + (
+            dom_cfg["kalshi_scale_offset"] * horizon_taper if venue_norm == "kalshi" else 0.0
         )
-        # Apply slope recalibration around 0 logit (50%): compressed long-horizon prices expand away from 50%
-        delta_horizon = (domain_slope - 1.0) * l_cur * 0.65
+        delta_horizon = (domain_slope - 1.0) * l_cur * 0.65 * tail_guard
         l_cur += delta_horizon
         decomposition.append(
             {
@@ -715,7 +727,7 @@ class PredictionMarketBiasEngine:
                 "active": abs(delta_horizon) >= 0.005,
                 "note": (
                     f"At {days:.1f} days to resolution in '{dom}' on {venue_norm}, empirical slope ≈ {domain_slope:.2f} "
-                    "(>1.0 decompresses underconfident prices away from 50%; <1.0 dampens overconfident prices)."
+                    "(tapered at <=10d and Sports <=21d where markets are already near-calibrated)."
                 ),
             }
         )
@@ -723,10 +735,8 @@ class PredictionMarketBiasEngine:
         # 3. Political / Tribal Predisposition via why-2 `in-group-bias` + `confirmation-filter`
         ingroup_p = float(ingroup_fn(0.32))           # ~0.589 (vs 0.50 neutral)
         confirm_share = float(confirm_fn(2.0))        # ~0.667 congenial proof share
-        # Liquidity dampens partisan retail distortion (deeper markets attract neutral arbitrageurs)
         liq_dampener = 1.0 / (1.0 + math.log10(max(10.0, vol / 25_000.0 + 1.0)))
         partisan_excess = (ingroup_p - 0.5) * (confirm_share / 0.5)  # ~0.119
-        # Positive partisan_trader_skew means traders emotionally favor YES -> market overprices YES -> adjust DOWN
         delta_partisan = -skew * dom_cfg["partisan_sensitivity"] * partisan_excess * 3.8 * liq_dampener
         l_cur += delta_partisan
         decomposition.append(
@@ -747,25 +757,48 @@ class PredictionMarketBiasEngine:
             }
         )
 
-        # 4. Headline Vividness via why-2 `availability-bias` (square-root compression of felt risk)
+        # 4. Headline Vividness & Twitter/X Story-Shield Reflex via `availability-bias` + `confirmation-filter`
         is_vivid = salience_override == "high" or (
             salience_override is None and any(k in title.lower() for k in _VIVID_KEYWORDS)
         )
         avail_compression = float(avail_fn(100.0, 0.5)) / 100.0  # 0.10 (10x perceived vs 100x true)
         delta_avail = 0.0
         if is_vivid and p_raw < 0.35:
-            # Vivid rare catastrophes/breakthroughs get overpriced in headlines -> moderate downward adjustment
             delta_avail = -dom_cfg["salience_factor"] * (0.35 - p_raw) * (1.0 - avail_compression) * 1.1
-        l_cur += delta_avail
+
+        # Twitter/X Story-Shield rule:
+        #   - High viral Twitter push + LOW physical/capital confirmation (<0.35) => fade the Story Shield
+        #   - High viral Twitter push + HIGH physical confirmation (>=0.65) => confirmed regime break (do NOT fade!)
+        delta_twitter = 0.0
+        regime = "efficient_market_passthrough" if dom == "sports" and days <= 21.0 else "baseline_debias"
+        regime_uncertainty_boost = 0.0
+        if abs(tw_hype) >= 0.15:
+            if phys_conf >= 0.65:
+                regime = "confirmed_regime_break"
+                regime_uncertainty_boost = 0.25
+            else:
+                unconfirmed_frac = max(0.0, 1.0 - phys_conf / 0.65)
+                delta_twitter = -tw_hype * unconfirmed_frac * 0.55 * (0.55 + 0.45 * liq_dampener)
+                regime = "story_shield_fade"
+
+        l_cur += delta_avail + delta_twitter
         decomposition.append(
             {
                 "law_id": "availability-bias",
-                "mechanism": "Vivid News / Dramatic Tail Salience Overweighting (perceived_ratio)",
+                "companion_law_id": "confirmation-filter",
+                "mechanism": "Story-Shield Narrative Reflex & Vivid Tail Salience (Twitter/X vs. Physical Confirmation)",
                 "law_output_value": round(avail_compression, 4),
                 "vivid_event_detected": is_vivid,
-                "delta_logit": round(delta_avail, 4),
-                "active": abs(delta_avail) >= 0.005,
-                "note": "High-salience geopolitical, crisis, or breakthrough headlines inflate perceived tail odds.",
+                "twitter_hype_score": tw_hype,
+                "physical_confirmation": phys_conf,
+                "regime": regime,
+                "delta_logit": round(delta_avail + delta_twitter, 4),
+                "active": abs(delta_avail + delta_twitter) >= 0.005 or abs(tw_hype) >= 0.15,
+                "note": (
+                    "Confirmed by hard physical/capital signals — Story-Shield fade suppressed and uncertainty widened."
+                    if regime == "confirmed_regime_break"
+                    else "Unconfirmed Twitter/X hype & vivid headlines trigger an explicit Story-Shield fade."
+                ),
             }
         )
 
@@ -778,7 +811,6 @@ class PredictionMarketBiasEngine:
         )
         delta_sq = 0.0
         if inferred_incumbent_yes and dom in ("politics", "geopolitics", "economics") and days > 14:
-            # Markets slightly underprice institutional inertia at long horizons
             delta_sq = 0.08 * (sq_share - 0.5)
         l_cur += delta_sq
         decomposition.append(
@@ -793,9 +825,9 @@ class PredictionMarketBiasEngine:
             }
         )
 
-        # 6. Thin-Liquidity Crowd Correlation & Uncertainty Band via `overconfidence-gap` + `crowd-forecast`
+        # 6. Thin-Liquidity Crowd Correlation via `overconfidence-gap` + `crowd-forecast`
         overconf_share = float(overconf_fn(0.84))
-        thin_market = vol < 250_000.0
+        thin_market = vol < 250_000.0 and dom not in ("economics", "sports")
         delta_thin = -0.10 * l_cur if thin_market else 0.0
         l_cur += delta_thin
         decomposition.append(
@@ -808,19 +840,53 @@ class PredictionMarketBiasEngine:
                 "delta_logit": round(delta_thin, 4),
                 "active": thin_market,
                 "note": (
-                    "Thin order books (<$250k volume) reflect small correlated trader pools (error^2 = rho + (1-rho)/k); "
-                    "shrunk lightly toward 50% with wider 80% uncertainty bounds."
+                    "Thin order books (<$250k volume in non-macro/sports markets) reflect correlated trader pools "
+                    "(error^2 = rho + (1-rho)/k); shrunk lightly toward 50% with wider 80% uncertainty bounds."
                 ),
             }
         )
 
+        # 7. Cross-Venue / Institutional Anchor & Debiased CEO Signal Fusion (optional)
+        cross_div_pts = None
+        if cross_venue_prob is not None:
+            p_anchor = _clamp_p(cross_venue_prob)
+            cross_div_pts = round((p_raw - p_anchor) * 100.0, 2)
+            l_anchor = _logit(p_anchor)
+            # Large cross-venue divergence (>=10 pts) is direct evidence of single-venue retail skew:
+            # pull strongly toward the institutional anchor rather than letting FLB amplify the outlier venue.
+            anchor_weight = 0.60 if abs(p_raw - p_anchor) >= 0.10 else 0.35
+            delta_cross = anchor_weight * (l_anchor - l_cur)
+            l_cur += delta_cross
+            decomposition.append(
+                {
+                    "law_id": "crowd-forecast",
+                    "mechanism": "Cross-Venue / Institutional Anchor Reconciliation (e.g. Kalshi/SOFR/CDS vs Polymarket)",
+                    "law_output_value": round(p_anchor, 4),
+                    "cross_venue_divergence_pct_pts": cross_div_pts,
+                    "delta_logit": round(delta_cross, 4),
+                    "active": abs(delta_cross) >= 0.005,
+                    "note": "Pulls single-venue retail skew toward deeper institutional/cross-venue pricing.",
+                }
+            )
+
+        if abs(ceo_logit) >= 0.005:
+            l_cur += ceo_logit
+            decomposition.append(
+                {
+                    "law_id": "overconfidence-gap",
+                    "mechanism": "Incentive-Discounted CEO / Operator Transcript Signal Fusion",
+                    "law_output_value": round(ceo_logit, 4),
+                    "delta_logit": round(ceo_logit, 4),
+                    "active": True,
+                    "note": "Bounded log-odds contribution from `/v1/signals/ceo-discount` after stripping optimism Story Shield.",
+                }
+            )
+
         p_debiased = round(_clamp_p(_sigmoid(l_cur)), 4)
-        # 80% uncertainty band in logit space (wider for thin markets and long horizons)
-        half_width_logit = 0.25 + (0.35 if thin_market else 0.0) + 0.18 * (1.0 - pv_factor)
+        half_width_logit = 0.25 + (0.35 if thin_market else 0.0) + 0.18 * (1.0 - pv_factor) + regime_uncertainty_boost
         p10 = round(_clamp_p(_sigmoid(l_cur - half_width_logit)), 4)
         p90 = round(_clamp_p(_sigmoid(l_cur + half_width_logit)), 4)
 
-        # Cross-reference with why-2 locked forecast if linked
         why2_anchor = None
         if linked_why2_ask_id and linked_why2_ask_id in self.oracle.store.months_asks:
             ask = self.oracle.store.months_asks[linked_why2_ask_id]
@@ -833,6 +899,7 @@ class PredictionMarketBiasEngine:
 
         decomposition.sort(key=lambda d: -abs(float(d["delta_logit"])))
         cid = market_id or f"{venue_norm}:custom"
+        story_shield_gap_pts = round((p_raw - p_debiased) * 100.0, 2)
         return ResponseEnvelope(
             result={
                 "market_id": cid,
@@ -847,6 +914,15 @@ class PredictionMarketBiasEngine:
                 "p10_approx": p10,
                 "p90_approx": p90,
                 "estimate_marker": "≈",
+                "story_shield_report": {
+                    "story_shield_gap_pct_pts": story_shield_gap_pts,
+                    "regime_classification": regime,
+                    "twitter_hype_score": tw_hype,
+                    "physical_confirmation": phys_conf,
+                    "cross_venue_divergence_pct_pts": cross_div_pts,
+                    "ceo_signal_logit": ceo_logit,
+                    "dominant_mechanisms": [d["law_id"] for d in decomposition if d.get("active")][:3],
+                },
                 "bias_decomposition": decomposition,
                 "why2_locked_anchor": why2_anchor,
                 "url": url,

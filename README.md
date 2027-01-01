@@ -1,5 +1,13 @@
 # why
 
+> **Repository Status — Superseded & Ready for Read-Only Archive**
+>
+> Active development has separated cleanly out of this Unity monorepo into the **CausalityIndex** ecosystem so `why-2` can be preserved intact as a read-only historical archive:
+>
+> - **[`why-3`](https://github.com/atonalfreerider/why-3)** — Standalone 3D WebGL & WebXR spatial observatory (TypeScript, React Three Fiber, Three.js, WebXR) consuming CausalityIndex over HTTPS and read-only visual snapshots.
+> - **[`causalityindex-public`](https://github.com/atonalfreerider/causalityindex-public)** — Public Python SDK, remote MCP v2 proxy, immutable SHA-256 forecast commitments, Misses-First 6-suite benchmark leaderboard, and agent discovery endpoints (`/llms.txt`, `agent.json`, OpenAPI 3.1).
+> - **`atonalfreerider/causalityindex-engine`** *(private)* — Standalone zero-Unity forecasting engine, Story-Shield v2 debiasing weights, CEO/transcript signal pipelines, MOBIUS + TypeSafe Jev HITL routing, and agentic DDoS/mousetrap hardening.
+
 A causality graph that starts at the Big Bang and ends at the present moment. It is built to show, cleanly and at every scale, how each layer of reality made the next possible—from fundamental physics and chemistry, through the biosphere and human civilization, into today's global economy, firms, states, individual actors, and autonomous AI swarms—by which empirical law, and to use that causal structure to forecast what may come next. Every forecast can be turned backward in time and tested against what actually happened.
 
 ![Everything: the clock of deep time, the tree of life, and the human branch](Docs/images/overview.jpg)

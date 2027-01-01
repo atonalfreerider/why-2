@@ -1,0 +1,43 @@
+name: Weekly Forecast Settlement & Calibration Check
+
+on:
+  schedule:
+    # Mondays at 14:00 UTC
+    - cron: "0 14 * * 1"
+  workflow_dispatch:
+    inputs:
+      target_year:
+        description: "Settlement year to inspect for today/settle.py --due"
+        required: false
+        default: "2027"
+
+jobs:
+  settlement-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install why-oracle
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install -e .
+
+      - name: Run due-settlement audit and verify SHA-256 locks
+        env:
+          TARGET_YEAR: ${{ github.event.inputs.target_year || '2027' }}
+        run: |
+          python3 -m Tools.oracle.settlement_runner --year "$TARGET_YEAR" --write-report /tmp/why2-settlement
+          cat /tmp/why2-settlement.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload live settlement scorecard artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: why2-settlement-scorecard
+          path: |
+            /tmp/why2-settlement.json
+            /tmp/why2-settlement.md
+          retention-days: 90

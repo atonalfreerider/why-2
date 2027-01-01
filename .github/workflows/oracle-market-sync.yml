@@ -1,0 +1,50 @@
+name: Periodic Kalshi & Polymarket Sync + Bias Analysis
+
+on:
+  schedule:
+    # Run every 6 hours to capture live Kalshi & Polymarket prices and grow the longitudinal archive
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      limit_per_venue:
+        description: "Number of top active contracts to pull per venue"
+        required: false
+        default: "25"
+
+jobs:
+  sync-markets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install why-oracle
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install -e .
+
+      - name: Sync Kalshi & Polymarket snapshots and run cognitive-bias debiasing
+        env:
+          LIMIT_PER_VENUE: ${{ github.event.inputs.limit_per_venue || '25' }}
+        run: |
+          python3 -m Tools.oracle.cli sync-markets --limit "$LIMIT_PER_VENUE" --out /tmp/why2-market-snapshot.json
+          python3 - << 'EOF'
+          import json, os
+          data = json.load(open("/tmp/why2-market-snapshot.json", encoding="utf-8"))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write("# why-2 Kalshi & Polymarket Cognitive-Bias Sync\n\n")
+              f.write(f"- Synced UTC: `{data['sync']['synced_at_utc']}`\n")
+              f.write(f"- Polymarket fetched: **{data['sync']['polymarket_fetched']}**\n")
+              f.write(f"- Kalshi fetched: **{data['sync']['kalshi_fetched']}**\n")
+              f.write(f"- Total tracked contracts: **{data['sync']['total_tracked_markets']}**\n")
+          EOF
+
+      - name: Upload market bias snapshot artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: why2-market-bias-snapshots
+          path: /tmp/why2-market-snapshot.json
+          retention-days: 90

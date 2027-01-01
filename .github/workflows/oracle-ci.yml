@@ -1,0 +1,45 @@
+name: Oracle CI & Lock Verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Tools/oracle/**"
+      - "Tools/frontier/counterfactual_engine.py"
+      - "pyproject.toml"
+      - "Dockerfile"
+      - ".github/workflows/oracle-*.yml"
+  pull_request:
+    paths:
+      - "Tools/oracle/**"
+      - "Tools/frontier/counterfactual_engine.py"
+      - "pyproject.toml"
+      - "Dockerfile"
+      - ".github/workflows/oracle-*.yml"
+  workflow_dispatch:
+
+jobs:
+  test-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install why-oracle and dev dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install -e ".[dev]"
+
+      - name: Verify all 7 SHA-256 forecast LOCK manifests
+        run: why-oracle check-locks
+
+      - name: Run full oracle test suite (core, REST, MCP, billing/x402, integrations)
+        run: pytest -v Tools/oracle/tests
+
+      - name: Verify zero-Unity runtime bundle staging and lock check
+        run: |
+          why-oracle bundle --out /tmp/why2-bundle
+          WHY_ORACLE_DATA_DIR=/tmp/why2-bundle why-oracle check-locks
